@@ -1,7 +1,8 @@
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { ChevronRight, Flame, Plus, Target, UserPlus, Users } from 'lucide-react-native';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useRef, useState, type ReactNode } from 'react';
 import {
+  AppState,
   Pressable,
   StyleSheet,
   View,
@@ -53,14 +54,19 @@ export default function FriendsScreen() {
   const [now, setNow] = useState(() => Date.now());
   const [showAll, setShowAll] = useState(false);
 
+  // Sólo con la pestaña a la vista y la app en primer plano: las pestañas quedan montadas, y antes
+  // esto seguía recargando cada 30 s desde cualquier otra pestaña (y en segundo plano en Android).
   const { refetch } = friends;
-  useEffect(() => {
-    const t = setInterval(() => {
-      setNow(Date.now());
-      void refetch();
-    }, REFRESH_MS);
-    return () => clearInterval(t);
-  }, [refetch]);
+  useFocusEffect(
+    useCallback(() => {
+      const t = setInterval(() => {
+        if (AppState.currentState !== 'active') return;
+        setNow(Date.now());
+        void refetch();
+      }, REFRESH_MS);
+      return () => clearInterval(t);
+    }, [refetch]),
+  );
 
   if (friends.isPending) return <LoadingState />;
   if (friends.isError || !friends.data)

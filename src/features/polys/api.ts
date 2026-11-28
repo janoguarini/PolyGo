@@ -4,6 +4,7 @@ import type { PolyReason } from '@shared/polys';
 
 import { useAuth } from '@/features/auth/AuthProvider';
 import { userTimeZone } from '@/features/learning/api';
+import { invalidateLearningProgress } from '@/features/learning/invalidate';
 import { requireSupabase } from '@/lib/supabase';
 
 export interface PolyGrant {
@@ -56,7 +57,7 @@ export function useBuyStreakFreeze() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: buyStreakFreeze,
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['learning'] }),
+    onSuccess: () => invalidateLearningProgress(qc),
   });
 }
 
@@ -104,6 +105,6 @@ export function useRepairStreak() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: repairStreak,
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['learning'] }),
+    onSuccess: () => invalidateLearningProgress(qc),
   });
 }

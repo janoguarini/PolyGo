@@ -12,9 +12,13 @@ import { syncWidgets, widgetsSupported } from './sync';
 
 /**
  * Mantiene los widgets al día mientras la app está abierta: al cargar los datos, cuando cambian
- * (p. ej. tras una lección) y cada vez que la app vuelve a primer plano.
+ * (p. ej. tras una lección) y cada vez que la app vuelve a primer plano. Donde no hay widgets (web,
+ * Expo Go) no hace nada: antes igual bajaba el banco de palabras entero y todas tus palabras al abrir.
+ * La elección es fija por plataforma (constante de módulo), así que el orden de hooks nunca cambia.
  */
-export function useWidgetSync(): void {
+export const useWidgetSync: () => void = widgetsSupported ? useWidgetSyncNative : () => {};
+
+function useWidgetSyncNative(): void {
   const myWords = useMyWords();
   const pool = useWordPool();
   const wordOfDay = useWordOfTheDay();

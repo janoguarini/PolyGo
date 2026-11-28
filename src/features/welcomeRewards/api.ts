@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { useAuth } from '@/features/auth/AuthProvider';
 import { userTimeZone } from '@/features/learning/api';
+import { invalidateLearningProgress } from '@/features/learning/invalidate';
 import { callPendingRpc, isMissingRpc } from '@/lib/pendingRpc';
 
 /**
@@ -71,7 +72,7 @@ export function useClaimWelcomeReward() {
     mutationFn: () =>
       callPendingRpc<WelcomeClaim>('claim_welcome_reward', { p_time_zone: userTimeZone() }),
     onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: ['learning'] });
+      void invalidateLearningProgress(qc);
       void qc.invalidateQueries({ queryKey: ['cosmetics'] });
     },
   });

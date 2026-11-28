@@ -4,6 +4,7 @@ import type { MissionId } from '@shared/missions';
 
 import { useAuth } from '@/features/auth/AuthProvider';
 import { userTimeZone } from '@/features/learning/api';
+import { invalidateLearningProgress } from '@/features/learning/invalidate';
 import { requireSupabase } from '@/lib/supabase';
 
 export interface DailyMission {
@@ -68,6 +69,6 @@ export function useClaimMissionReward() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: claimMissionReward,
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['learning'] }),
+    onSuccess: () => invalidateLearningProgress(qc),
   });
 }

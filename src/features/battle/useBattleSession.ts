@@ -3,7 +3,7 @@ import * as Haptics from 'expo-haptics';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import type { ArcadeAnswer } from '@shared/arcade';
-import type { BattleMode } from '@shared/protocol';
+import type { BattleFinish, BattleMode } from '@shared/protocol';
 
 import { notifyBattleInvite } from '@/features/friends/push';
 import { playSound } from '@/lib/sounds';
@@ -33,6 +33,29 @@ export function useBattleSession() {
   const socketRef = useRef<BattleSocket | null>(null);
   const dispatch = useBattleStore((s) => s.dispatch);
   const queryClient = useQueryClient();
+  /** Resultado de la partida: por battle:finish o recuperado en battle:sync tras terminar desconectado. */
+  const applyFinish = useCallback(
+    (result: BattleFinish) => {
+      dispatch({ type: 'finished', result });
+      // Amistoso: se guardó (historial con ese amigo y misiones de amigos), sin ELO.
+      if (result.mode === 'friendly') {
+        void queryClient.invalidateQueries({ queryKey: ['friends'] });
+        void queryClient.invalidateQueries({ queryKey: ['profile'] });
+      }
+      // Práctica (sola o contra un bot fuera del cupo): no cambió nada en la base.
+      if (result.mode === 'ranked' && result.rating !== 'unrated') {
+        // Rating, historial, logros y clasificación cambiaron en el servidor.
+        void queryClient.invalidateQueries({ queryKey: ['profile'] });
+        void queryClient.invalidateQueries({ queryKey: ['leaderboard'] });
+        void queryClient.invalidateQueries({ queryKey: ['learning', 'missions'] });
+        // Las victorias de hoy y los rangos nuevos pagan Polys.
+        void queryClient.invalidateQueries({ queryKey: ['learning', 'polys'] });
+        // Y XP (ganar o perder una ranked suma experiencia; lo decide la base).
+        void queryClient.invalidateQueries({ queryKey: ['learning', 'xp'] });
+      }
+    },
+    [dispatch, queryClient],
+  );
   /** Desafío propio mientras se espera al amigo (para reanunciarlo al reconectar y anularlo al salir). */
   const hostingRef = useRef<string | null>(null);
   const declinePollRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -113,7 +136,12 @@ export function useBattleSession() {
             if (res.ok && res.data) {
               dispatch({ type: 'snapshot', snapshot: res.data, receivedAt: Date.now() });
             } else if (res.ok && isInBattle(useBattleStore.getState())) {
-              dispatch({ type: 'lost' });
+              // Terminó mientras no estábamos: el servidor guardó el resultado (antes: «cancelada»).
+              if (res.finished && res.finished.battleId === useBattleStore.getState().battleId) {
+                applyFinish(res.finished);
+              } else {
+                dispatch({ type: 'lost' });
+              }
             }
           })
           .catch(() => {});
@@ -141,23 +169,7 @@ export function useBattleSession() {
     socket.on('battle:score', ({ scores }) => dispatch({ type: 'scores', scores }));
     socket.on('battle:opponent_status', (p) => dispatch({ type: 'opponent_status', ...p }));
     socket.on('battle:finish', (result) => {
-      dispatch({ type: 'finished', result });
-      // Amistoso: se guardó (historial con ese amigo y misiones de amigos), sin ELO.
-      if (result.mode === 'friendly') {
-        void queryClient.invalidateQueries({ queryKey: ['friends'] });
-        void queryClient.invalidateQueries({ queryKey: ['profile'] });
-      }
-      // Práctica (sola o contra un bot fuera del cupo): no cambió nada en la base.
-      if (result.mode === 'ranked' && result.rating !== 'unrated') {
-        // Rating, historial, logros y clasificación cambiaron en el servidor.
-        void queryClient.invalidateQueries({ queryKey: ['profile'] });
-        void queryClient.invalidateQueries({ queryKey: ['leaderboard'] });
-        void queryClient.invalidateQueries({ queryKey: ['learning', 'missions'] });
-        // Las victorias de hoy y los rangos nuevos pagan Polys.
-        void queryClient.invalidateQueries({ queryKey: ['learning', 'polys'] });
-        // Y XP (ganar o perder una ranked suma experiencia; lo decide la base).
-        void queryClient.invalidateQueries({ queryKey: ['learning', 'xp'] });
-      }
+      applyFinish(result);
     });
     socket.on('battle:cancel', ({ reason }) => dispatch({ type: 'cancelled', reason }));
     socket.on('server:error', ({ code }) => {
@@ -168,7 +180,7 @@ export function useBattleSession() {
       dispatch({ type: 'connection_error', code });
     });
     return socket;
-  }, [dispatch, join, host, queryClient, stopDeclinePoll]);
+  }, [dispatch, join, host, applyFinish, stopDeclinePoll]);
 
   /** Corre `action` con el socket conectado (conecta si hace falta). */
   const withSocket = useCallback(
@@ -309,10 +321,17 @@ export function useBattleSession() {
       .then((res) => {
         if (res.ok && res.data) {
           dispatch({ type: 'snapshot', snapshot: res.data, receivedAt: Date.now() });
+        } else if (
+          res.ok &&
+          res.finished &&
+          isInBattle(useBattleStore.getState()) &&
+          res.finished.battleId === useBattleStore.getState().battleId
+        ) {
+          applyFinish(res.finished);
         }
       })
       .catch(() => {});
-  }, [dispatch]);
+  }, [dispatch, applyFinish]);
 
   /**
    * Arcade: qué hizo el jugador en su desafío actual. La pantalla avanza enseguida (Swipe, Audio,

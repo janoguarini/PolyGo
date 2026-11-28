@@ -46,5 +46,10 @@ export function friendChallengeById(id: string): FriendDailyMission | undefined 
 
 /** Minutos sin latido para dejar de mostrar a alguien "en línea" (= SQL online_window). */
 export const ONLINE_WINDOW_MINUTES = 2;
-/** Cada cuánto la app avisa que sigue abierta y busca invitaciones a partidas. */
-export const PRESENCE_PING_MS = 10_000;
+/**
+ * Cada cuánto la app avisa que sigue abierta y busca invitaciones a partidas. 30 s (antes 10 s): con
+ * la ventana de 2 min nadie deja de verse "en línea", y una invitación con la app abierta llega al
+ * instante por push (push.ts invalida ['friends'] y fuerza el latido); sin permiso de push, en ≤30 s.
+ * Un tercio de las RPC: con 1.000 usuarios en la app, ~33/s en vez de ~100/s.
+ */
+export const PRESENCE_PING_MS = 30_000;

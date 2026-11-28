@@ -23,8 +23,16 @@ import {
   type ServerReviewAttempt,
 } from './api';
 import { withStatus } from './curriculum';
+import { invalidateLearningProgress } from './invalidate';
+import {
+  isTransientSubmitError,
+  lessonOutbox,
+  shouldRetrySubmit,
+  type SubmitInput,
+} from './lessonOutbox';
 import { reviewAnswerQueue } from './reviewAnswerQueue';
 import { activeCourseOf, type CourseDef } from '@shared/courses';
+import { retryDelayMs } from '@shared/retryPolicy';
 import { languageConfig } from '@shared/languages';
 
 /**
@@ -159,7 +167,9 @@ export function wordPoolQuery(language: string, courseCode: string) {
   return {
     queryKey: learningKeys.pool(courseCode),
     queryFn: () => fetchWordPool(language),
-    staleTime: 30 * 60_000,
+    // 12 h (antes 30 min): sólo son distractores y palabras del widget, cambian al publicar contenido y
+    // pesan ~2,2 MB en inglés. Con la caché en disco (queryDiskCache) un arranque en frío ya no los rebaja.
+    staleTime: 12 * 60 * 60_000,
   };
 }
 
@@ -198,15 +208,27 @@ export function lessonContentQuery(lessonId: string) {
 /** Envía la sesión (idempotente por sessionId) y refresca progreso, resumen, palabras y logros. */
 export function useSubmitSession() {
   const qc = useQueryClient();
+  const userId = useAuth().session?.user.id;
   return useMutation({
+    // Antes de mandar, queda guardada en el dispositivo (lessonOutbox): si la app se cierra sin red,
+    // se reenvía al volver a abrirla en vez de perder la lección.
+    onMutate: async (input: SubmitInput) => {
+      if (userId) await lessonOutbox.put(userId, input);
+    },
     mutationFn: submitLearningSession,
     // Los resultados no esperan al guardado (se puede seguir enseguida): si la red falla, se reintenta
     // solo. Es seguro: el envío es idempotente por session_id (un reenvío nunca duplica la sesión).
-    retry: 3,
-    retryDelay: (attempt) => Math.min(8_000, 1_000 * 2 ** attempt),
-    onSuccess: () =>
+    // Un rechazo definitivo (lección bloqueada, sin energía…) no se reintenta: daría lo mismo.
+    retry: (failureCount, error) => shouldRetrySubmit(failureCount, error),
+    retryDelay: (attempt, error) => retryDelayMs(attempt, error, { capMs: 8_000 }),
+    onError: (error, input) => {
+      // Lo pasajero queda en la bandeja para el reenvío; lo definitivo se descarta, como antes.
+      if (!isTransientSubmitError(error)) void lessonOutbox.remove(input.sessionId);
+    },
+    onSuccess: (_result, input) =>
       Promise.all([
-        qc.invalidateQueries({ queryKey: learningKeys.all }),
+        lessonOutbox.remove(input.sessionId),
+        invalidateLearningProgress(qc),
         qc.invalidateQueries({ queryKey: ['profile', 'achievements'] }),
         qc.invalidateQueries({ queryKey: ['profile', 'player'] }),
       ]),
@@ -283,7 +305,7 @@ export function useSubmitServerReview() {
       }),
     onSuccess: () =>
       Promise.all([
-        qc.invalidateQueries({ queryKey: learningKeys.all }),
+        invalidateLearningProgress(qc),
         qc.invalidateQueries({ queryKey: ['profile', 'achievements'] }),
         qc.invalidateQueries({ queryKey: ['profile', 'player'] }),
       ]),

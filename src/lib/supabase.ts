@@ -4,6 +4,7 @@ import { AppState, Platform } from 'react-native';
 import { clientHeaders } from './clientInfo';
 import type { Database } from './database.types';
 import { env } from './env';
+import { createFetchWithTimeout } from './network';
 import { sessionStorage } from './secureStorage';
 
 /**
@@ -21,7 +22,8 @@ export const supabase: SupabaseClient<Database> | null = env
         flowType: 'pkce',
       },
       // Fase C.5: el servidor sabe qué recorrido puede dibujar esta build (sin cabecera = build antigua).
-      global: { headers: clientHeaders() },
+      // Con tope de tiempo (src/lib/network.ts): con señal débil nada queda colgado para siempre.
+      global: { headers: clientHeaders(), fetch: createFetchWithTimeout() },
     })
   : null;
 

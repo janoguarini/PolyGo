@@ -3,6 +3,7 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 
 import { clearWidgets } from '@/features/widgets/sync';
 import { queryClient } from '@/lib/queryClient';
+import { clearDiskCache } from '@/lib/queryDiskCache';
 import { supabase } from '@/lib/supabase';
 
 interface AuthState {
@@ -34,13 +35,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (mounted) setInitializing(false);
       });
 
+    // Para saber de quién era la sesión al cerrarla (SIGNED_OUT llega con next = null).
+    let lastUserId: string | null = null;
     const { data } = supabase.auth.onAuthStateChange((event, next) => {
       setSession(next);
+      if (next?.user.id) lastUserId = next.user.id;
       if (event === 'PASSWORD_RECOVERY') setRecoveringPassword(true);
       if (event === 'SIGNED_OUT') {
         setRecoveringPassword(false);
         // No dejar datos del usuario anterior en caché.
         queryClient.clear();
+        if (lastUserId) clearDiskCache(lastUserId);
+        lastUserId = null;
         clearWidgets();
       }
     });

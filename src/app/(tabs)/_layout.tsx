@@ -9,6 +9,8 @@ import { BattleInviteBanner } from '@/features/friends/components/BattleInviteBa
 import { useBattleInvitePush } from '@/features/friends/push';
 import { usePresence } from '@/features/friends/social';
 import { useWarmNextSteps } from '@/features/learning/reviewWarmup';
+import { useLessonOutboxReplay } from '@/features/learning/useLessonOutboxReplay';
+import { useQueryDiskCache } from '@/features/learning/useQueryDiskCache';
 import { useSpeechLanguage } from '@/features/learning/speech';
 import { AppTour } from '@/features/onboarding/AppTour';
 import { useFinishTour, useTourPending } from '@/features/onboarding/tour';
@@ -23,9 +25,13 @@ import { tabsStrings } from '@/i18n/screens/tabs';
 export default function TabsLayout() {
   useTheme();
   const t = useStrings(tabsStrings);
+  // Antes que cualquier consulta: camino y banco de palabras desde el disco (no se rebajan en cada arranque).
+  useQueryDiskCache();
   // Con sesión y onboarding completo: los widgets reflejan las palabras del usuario.
   useWidgetSync();
   useReminderSync();
+  // Lecciones terminadas sin red que no llegaron a guardarse: se reenvían al abrir y al volver.
+  useLessonOutboxReplay();
   // Latido de "en línea"; trae las invitaciones a amistosos que te mandaron.
   const invites = usePresence().data ?? [];
   // Push de desafíos: registra el token y abre la partida al tocar la notificación.
