@@ -11,6 +11,7 @@ import {
   WORD_RUSH_PROTOCOL_VERSION,
   WORD_RUSH,
   type Ack,
+  type BattleFinish,
   type BattleMode,
   type ClientToServerEvents,
   type ErrorCode,
@@ -56,6 +57,12 @@ import {
   type PlayerInfo,
   type VerifyToken,
 } from './types';
+
+/** Cuánto se guarda el resultado de quien terminó desconectado (ver recentFinish). */
+export const RECENT_FINISH_MS = 3 * 60_000;
+const RECENT_FINISH_MAX = 20_000;
+/** Tope de lastBotIdentity: sólo evita repetir el bot de la partida anterior; perder una entrada vieja no importa. */
+const LAST_BOT_IDENTITY_MAX = 50_000;
 
 export interface BattleServerOptions {
   store: BattleStore;
@@ -103,6 +110,12 @@ export interface BattleServer {
   http: HttpServer;
   io: Server<ClientToServerEvents, ServerToClientEvents, object, SocketData>;
   close(): Promise<void>;
+  /**
+   * Apagado ordenado (SIGTERM de un deploy): deja de aceptar partidas nuevas, /health responde 503 y
+   * espera a que terminen las que están en curso (o a que venza `maxMs`). Después hay que llamar close().
+   * Antes, cada deploy cortaba todas las partidas en vivo (quedaban canceladas sin ELO).
+   */
+  drain(maxMs?: number): Promise<{ remaining: number }>;
   /** Para tests y /health. `matching`: jugadores cuya partida se está creando. */
   stats(): {
     connected: number;
@@ -200,12 +213,16 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
   });
   const contentKey = (userId: string, languageCode: string) => `${userId}:${languageCode}`;
 
+  /** Drenando para un deploy: no entran partidas nuevas (ver drain). */
+  let draining = false;
+
   const http = createServer((req, res) => {
     if (req.url === '/health') {
-      res.writeHead(200, { 'content-type': 'application/json' });
+      res.writeHead(draining ? 503 : 200, { 'content-type': 'application/json' });
       res.end(
         JSON.stringify({
-          ok: true,
+          ok: !draining,
+          draining,
           // La más nueva que acepta (como antes) y todas las que acepta.
           protocolVersion: Math.max(...accepted),
           protocolVersions: accepted,
@@ -227,6 +244,28 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
 
   const send: Send = (userId, event, ...args) => {
     sockets.get(userId)?.emit(event, ...args);
+  };
+
+  /**
+   * Último resultado de cada jugador, por RECENT_FINISH_MS: si terminó desconectado (cambio de red), el
+   * battle:finish fue a un socket muerto y al reconectar no hay partida. Con tope de entradas (las más
+   * viejas salen primero: Map conserva el orden de inserción) para que la memoria no crezca sin límite.
+   */
+  const recentFinish = new Map<string, { result: BattleFinish; at: number }>();
+  const rememberFinish = (userId: string, result: BattleFinish) => {
+    recentFinish.delete(userId);
+    recentFinish.set(userId, { result, at: clock.now() });
+    while (recentFinish.size > RECENT_FINISH_MAX) {
+      const oldest = recentFinish.keys().next().value;
+      if (oldest === undefined) break;
+      recentFinish.delete(oldest);
+    }
+  };
+  const takeRecentFinish = (userId: string): BattleFinish | undefined => {
+    const entry = recentFinish.get(userId);
+    if (!entry) return undefined;
+    recentFinish.delete(userId);
+    return clock.now() - entry.at <= RECENT_FINISH_MS ? entry.result : undefined;
   };
 
   const release = (battle: Battle) => {
@@ -313,7 +352,7 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
       for (const player of battle.players) {
         if (player.isBot) continue;
         const slot = battle.finalLines().find((l) => l.info.userId === player.userId)!.slot;
-        send(player.userId, 'battle:finish', {
+        const result: BattleFinish = {
           battleId: battle.id,
           mode: battle.mode,
           status,
@@ -323,7 +362,10 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
           rating: settled.rating,
           calibration: settled.calibration,
           ...(battle.mode === 'friendly' ? { friendly: true } : {}),
-        });
+        };
+        // Por si está desconectado justo ahora: al volver, battle:sync se lo entrega.
+        rememberFinish(player.userId, result);
+        send(player.userId, 'battle:finish', result);
       }
     } catch (err) {
       logger.error('settlement_failed', { battleId: battle.id, err: String(err) });
@@ -543,6 +585,10 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
       playerAvatarId: info.avatarId,
     });
     lastBotIdentity.set(info.userId, identity.id);
+    if (lastBotIdentity.size > LAST_BOT_IDENTITY_MAX) {
+      const oldest = lastBotIdentity.keys().next().value;
+      if (oldest !== undefined) lastBotIdentity.delete(oldest);
+    }
     return {
       userId: `${BOT_ID_PREFIX}${randomUUID()}`,
       username: identity.name,
@@ -808,6 +854,8 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
 
     socket.on('queue:join', (payload, ack) => {
       const reply = safe(ack);
+      // Drenando: una partida nueva empezaría en una instancia que está por apagarse.
+      if (draining) return reply({ ok: false, code: 'server_error' });
       const mode = payload?.mode;
       if (mode !== 'ranked' && mode !== 'practice' && mode !== 'bot_practice')
         return reply({ ok: false, code: 'invalid_payload' });
@@ -900,6 +948,7 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
 
     socket.on('challenge:host', (payload, ack) => {
       const reply = safe(ack);
+      if (draining) return reply({ ok: false, code: 'server_error' });
       const code = challengeCodeOf(payload, reply);
       if (!code) return;
       void (async () => {
@@ -935,6 +984,7 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
 
     socket.on('challenge:join', (payload, ack) => {
       const reply = safe(ack);
+      if (draining) return reply({ ok: false, code: 'server_error' });
       const code = challengeCodeOf(payload, reply);
       if (!code) return;
       void (async () => {
@@ -1029,7 +1079,13 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
 
     socket.on('battle:sync', (ack) => {
       const current = battleByUser.get(userId);
-      safe(ack)({ ok: true, data: current ? current.snapshot(userId) : null });
+      if (typeof ack !== 'function') return;
+      if (current) {
+        ack({ ok: true, data: current.snapshot(userId) });
+        return;
+      }
+      const finished = takeRecentFinish(userId);
+      ack(finished ? { ok: true, data: null, finished } : { ok: true, data: null });
     });
 
     socket.on('disconnect', () => {
@@ -1047,6 +1103,25 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
     http,
     io,
     stats,
+    drain: async (maxMs = 120_000) => {
+      draining = true;
+      // Railway manda SIGTERM cuando la instancia nueva YA está en línea. Quien no está jugando (en la
+      // cola, esperando a un amigo o mirando) se pasa a la nueva: se cierra sólo el transporte, así
+      // socket.io-client reconecta solo (motivo "transport close", no "io server disconnect") y la app
+      // vuelve a entrar a la cola o a anunciar el desafío como en cualquier reconexión. Las partidas en
+      // curso (y las que se están armando) siguen acá hasta terminar.
+      for (const [userId, socket] of sockets) {
+        if (battleByUser.has(userId) || pending.has(userId)) continue;
+        dequeue(userId);
+        stopHosting(userId);
+        socket.conn.close();
+      }
+      const deadline = Date.now() + maxMs;
+      while ((battles.size > 0 || pending.size > 0) && Date.now() < deadline) {
+        await new Promise<void>((resolve) => setTimeout(resolve, 500).unref());
+      }
+      return { remaining: battles.size + pending.size };
+    },
     close: async () => {
       closed = true;
       if (tickHandle !== null) clock.clearTimeout(tickHandle);

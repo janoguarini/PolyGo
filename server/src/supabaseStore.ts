@@ -27,9 +27,25 @@ import {
 } from './types';
 
 /** Cliente con la service_role key: salta RLS. Sólo existe en este proceso. */
+/**
+ * Tope por llamada a Supabase: sin esto una llamada colgada (red, base saturada) dejaba la partida
+ * sin liquidar ni liberar para siempre y a los jugadores esperando. Con tope, falla y settleBattle
+ * reintenta (isTransientDbError).
+ */
+export const DB_REQUEST_TIMEOUT_MS = 10_000;
+
+export const fetchWithTimeout =
+  (ms: number = DB_REQUEST_TIMEOUT_MS): typeof fetch =>
+  (input, init) => {
+    const timeout = AbortSignal.timeout(ms);
+    const signal = init?.signal ? AbortSignal.any([init.signal, timeout]) : timeout;
+    return fetch(input, { ...init, signal });
+  };
+
 export function createServiceClient(url: string, serviceRoleKey: string): SupabaseClient<Database> {
   return createClient<Database>(url, serviceRoleKey, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+    global: { fetch: fetchWithTimeout() },
   });
 }
 

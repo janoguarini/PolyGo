@@ -295,7 +295,18 @@ export interface ClientToServerEvents {
   /** Abandono voluntario: antes de empezar cancela; en juego es derrota inmediata. */
   'battle:leave': (ack: Ack<null>) => void;
   /** Pide la foto actual (p. ej. al volver de segundo plano). */
-  'battle:sync': (ack: Ack<BattleSnapshot | null>) => void;
+  /**
+   * Foto actual. Sin partida en curso, `finished` trae el resultado de la última si terminó hace poco
+   * mientras el jugador estaba desconectado (el battle:finish se perdió): sin esto la app mostraba
+   * «cancelada» aunque el ELO ya se había movido. Opcional: los clientes viejos lo ignoran.
+   */
+  'battle:sync': (
+    ack: (
+      response:
+        | { ok: true; data: BattleSnapshot | null; finished?: BattleFinish }
+        | { ok: false; code: ErrorCode },
+    ) => void,
+  ) => void;
 }
 
 /** Datos del handshake (`io(url, { auth })`). */

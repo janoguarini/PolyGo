@@ -5,6 +5,7 @@ import type {
   PlayerResult,
 } from '../../shared/protocol';
 import { computeRatingChange, isPlaced } from '../../shared/ranking';
+import { classifyError, retryDelayMs, withinBudget } from '../../shared/retryPolicy';
 import { decideOutcomes } from '../../shared/wordRush';
 import type { Battle } from './battle';
 import { StaleRatingError, type BattleStore, type SettlementPlayer } from './types';
@@ -24,12 +25,58 @@ export interface SettledBattle {
  * (stale_rating) y se recalcula con datos frescos. Lo que no mueve el ELO (práctica sola o contra
  * bot) no se guarda; un bot fuera del cupo de calibración se cierra sin rating.
  */
+/**
+ * ¿Reintentar la liquidación? Política común (shared/retryPolicy.ts): red, timeout, PGRST000–003,
+ * deadlock y serialización sí; sobrecarga de la base (57014, 53300, 53200) una sola vez; negocio, datos,
+ * permisos y JWT nunca. Repetir settle_battle es seguro: bloquea la fila de la partida y, si ya estaba
+ * cerrada, devuelve duplicate (el resultado se informa igual, sin variación de ELO).
+ */
+export function isTransientDbError(err: unknown): boolean {
+  if (err instanceof StaleRatingError) return false;
+  const kind = classifyError(err);
+  return kind === 'transient' || kind === 'overload';
+}
+
+/** Presupuesto total de la liquidación (además del tope de intentos): un pico no deja partidas colgadas. */
+export const SETTLE_RETRY_BUDGET_MS = 20_000;
+
+/** Espera antes del reintento n (1, 2…) por error pasajero: 0,5 s, 1 s, 2 s, tope 4 s; sobrecarga ≥ 4 s. */
+export const transientBackoffMs = (
+  attempt: number,
+  error?: unknown,
+  random: () => number = Math.random,
+) => retryDelayMs(attempt - 1, error, { baseMs: 500, capMs: 4_000 }, random);
+
 export async function settleBattle(
   store: BattleStore,
   battle: Battle,
   status: 'completed' | 'forfeited',
   maxAttempts = 3,
+  options: {
+    maxTransientAttempts?: number;
+    sleep?: (ms: number) => Promise<void>;
+    budgetMs?: number;
+    now?: () => number;
+  } = {},
 ): Promise<SettledBattle> {
+  const maxTransient = options.maxTransientAttempts ?? 4;
+  const budgetMs = options.budgetMs ?? SETTLE_RETRY_BUDGET_MS;
+  const now = options.now ?? Date.now;
+  const startedAt = now();
+  let overloadFailures = 0;
+  /** ¿Otro intento? Tope por clase de error (sobrecarga: 1) y presupuesto total de tiempo. */
+  const retryAfter = async (err: unknown): Promise<boolean> => {
+    if (!isTransientDbError(err)) return false;
+    if (classifyError(err) === 'overload') {
+      if (++overloadFailures > 1) return false;
+    } else if (++transientFailures >= maxTransient) return false;
+    const delay = transientBackoffMs(transientFailures + overloadFailures, err);
+    if (!withinBudget(startedAt, delay, budgetMs, now())) return false;
+    await sleep(delay);
+    return true;
+  };
+  const sleep = options.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
+  let transientFailures = 0;
   const lines = battle.finalLines();
 
   // Práctica (sola o contra un bot): no se guarda nada. El amistoso sí (sin ELO: la base lo guardó
@@ -60,7 +107,16 @@ export async function settleBattle(
   const outcomes = decideOutcomes(lines[0]!, lines[1]!);
 
   for (let attempt = 1; ; attempt++) {
-    const context = await store.settlementContext(battle.id);
+    let context: Awaited<ReturnType<BattleStore['settlementContext']>>;
+    try {
+      context = await store.settlementContext(battle.id);
+    } catch (err) {
+      if (await retryAfter(err)) {
+        attempt--;
+        continue;
+      }
+      throw err;
+    }
     const bySlot = (slot: 1 | 2) => context.find((c) => c.slot === slot);
     // La base manda: una partida contra bot fuera del cupo quedó guardada como no ranked.
     const rated = context.every((c) => c.isRanked) && battle.rating !== 'unrated';
@@ -130,6 +186,12 @@ export async function settleBattle(
       };
     } catch (err) {
       if (err instanceof StaleRatingError && attempt < maxAttempts) continue;
+      // Red o base momentáneamente caída: antes se cancelaba la partida al primer fallo (y si el
+      // commit sí había llegado, el jugador veía «cancelada» con el ELO ya movido).
+      if (await retryAfter(err)) {
+        attempt--;
+        continue;
+      }
       throw err;
     }
   }

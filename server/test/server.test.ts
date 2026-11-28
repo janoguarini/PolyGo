@@ -284,6 +284,40 @@ test('reconexión: el jugador vuelve a su partida con la misma pregunta; si no v
   erin.disconnect();
 });
 
+test('terminó desconectado: al volver, battle:sync entrega el resultado (no «cancelada»)', async () => {
+  const erin = client('erin');
+  const fran = client('fran');
+  await Promise.all([connected(erin), connected(fran)]);
+  const found = next(erin, 'match:found');
+  await erin.emitWithAck('queue:join', { mode: 'ranked' });
+  await fran.emitWithAck('queue:join', { mode: 'ranked' });
+  const { battleId } = await found;
+  const firstQ = next(fran, 'battle:question');
+  await erin.emitWithAck('match:ready', { battleId });
+  await fran.emitWithAck('match:ready', { battleId });
+  await firstQ;
+
+  // Fran se cae y no vuelve dentro de la gracia: la partida termina sin ella conectada.
+  const erinFinish = next(erin, 'battle:finish');
+  fran.disconnect();
+  await erinFinish;
+
+  const fran2 = client('fran');
+  await connected(fran2);
+  const res = await fran2.emitWithAck('battle:sync');
+  assert.equal(res.ok, true);
+  if (!res.ok) return;
+  assert.equal(res.data, null);
+  assert.equal(res.finished?.battleId, battleId);
+  assert.equal(res.finished?.status, 'forfeited');
+  assert.equal(res.finished?.players.find((p) => p.username === 'fran')?.outcome, 'loss');
+  // Se entrega una sola vez.
+  const again = await fran2.emitWithAck('battle:sync');
+  assert.deepEqual(again, { ok: true, data: null });
+  erin.disconnect();
+  fran2.disconnect();
+});
+
 test('práctica: sin rival, sin confirmación y sin tocar el ELO', async () => {
   const gus = client('gus');
   await connected(gus);
