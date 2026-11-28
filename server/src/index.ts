@@ -62,9 +62,26 @@ const server = createBattleServer({
 });
 server.http.listen(port, () => consoleLogger.info('listening', { port }));
 
+/**
+ * Apagado ordenado: con la primera señal se drena (no entran partidas nuevas y se espera a que terminen
+ * las que están en curso, hasta DRAIN_MAX_MS); con una segunda, se cierra en el acto. Para que Railway
+ * no corte antes, el tiempo de drenaje del servicio tiene que ser mayor (ver docs/PERFORMANCE_AUDIT.md).
+ */
+const DRAIN_MAX_MS = Number(process.env.BATTLE_DRAIN_MAX_MS ?? 120_000);
+let stopping = false;
 const shutdown = (signal: string) => {
-  consoleLogger.info('shutdown', { signal });
-  void server.close().then(() => process.exit(0));
+  if (stopping) {
+    consoleLogger.warn('shutdown_forced', { signal });
+    void server.close().then(() => process.exit(0));
+    return;
+  }
+  stopping = true;
+  consoleLogger.info('shutdown', { signal, ...server.stats() });
+  void server
+    .drain(DRAIN_MAX_MS)
+    .then(({ remaining }) => consoleLogger.info('drained', { remaining }))
+    .then(() => server.close())
+    .then(() => process.exit(0));
 };
 process.on('SIGTERM', () => shutdown('SIGTERM'));
 process.on('SIGINT', () => shutdown('SIGINT'));

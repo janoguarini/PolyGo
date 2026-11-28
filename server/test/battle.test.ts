@@ -5,7 +5,8 @@ import { WORD_RUSH, type AnswerResult, type QuestionView } from '../../shared/pr
 import { generateQuestions } from '../../shared/wordRush';
 import { Battle, type BattleHooks } from '../src/battle';
 import { ManualClock } from '../src/clock';
-import { settleBattle } from '../src/settlement';
+import { isTransientDbError, settleBattle } from '../src/settlement';
+import { StaleRatingError } from '../src/types';
 import { FakeStore, WORDS, flush, player, seededRandom } from './helpers';
 
 const QUESTIONS = generateQuestions(WORDS, 5, seededRandom(4));
@@ -288,6 +289,80 @@ test('liquidación: se rinde tras varios stale seguidos', async () => {
   store.staleTimes = 5;
   await assert.rejects(settleBattle(store, s.battle, 'completed'), /stale_rating/);
   assert.equal(store.settleCalls, 3);
+});
+
+test('liquidación: reintenta errores pasajeros de red/base y no cancela la partida', async () => {
+  const s = setup();
+  await startPlaying(s);
+  s.answer('alice', 0, s.correctOf(0));
+  s.clock.advance(WORD_RUSH.durationMs);
+  const store = new FakeStore().add(player('alice'), player('bob'));
+  store.started.set('b1', ['alice', 'bob']);
+  const realSettle = store.settleBattle.bind(store);
+  const realContext = store.settlementContext.bind(store);
+  let contextFailures = 1;
+  let settleFailures = 2;
+  store.settlementContext = async (id) => {
+    if (contextFailures-- > 0) throw { message: 'TypeError: fetch failed', code: '' };
+    return realContext(id);
+  };
+  store.settleBattle = async (id, status, players) => {
+    if (settleFailures-- > 0) throw { message: 'deadlock detected', code: '40P01' };
+    return realSettle(id, status, players);
+  };
+  const waits: number[] = [];
+  const result = await settleBattle(store, s.battle, 'completed', 3, {
+    sleep: async (ms) => void waits.push(ms),
+  });
+  assert.equal(result.duplicate, false);
+  assert.equal(store.settled.get('b1')!.status, 'completed');
+  assert.equal(waits.length, 3, 'esperó antes de cada reintento');
+  assert.ok(waits[1]! >= waits[0]!, 'espera creciente');
+});
+
+test('liquidación: un error de negocio no se reintenta', async () => {
+  const s = setup();
+  await startPlaying(s);
+  s.clock.advance(WORD_RUSH.durationMs);
+  const store = new FakeStore().add(player('alice'), player('bob'));
+  store.started.set('b1', ['alice', 'bob']);
+  let calls = 0;
+  store.settleBattle = async () => {
+    calls++;
+    throw { message: 'battle not found', code: 'P0001' };
+  };
+  await assert.rejects(
+    settleBattle(store, s.battle, 'completed', 3, { sleep: async () => {} }),
+    (e: { code?: string }) => e.code === 'P0001',
+  );
+  assert.equal(calls, 1);
+});
+
+test('liquidación: con la red caída se rinde tras el tope de reintentos', async () => {
+  const s = setup();
+  await startPlaying(s);
+  s.clock.advance(WORD_RUSH.durationMs);
+  const store = new FakeStore().add(player('alice'), player('bob'));
+  store.started.set('b1', ['alice', 'bob']);
+  let calls = 0;
+  store.settleBattle = async () => {
+    calls++;
+    throw { message: 'TypeError: fetch failed', code: '' };
+  };
+  await assert.rejects(settleBattle(store, s.battle, 'completed', 3, { sleep: async () => {} }));
+  assert.equal(calls, 4);
+});
+
+test('isTransientDbError: clasifica red, deadlock y negocio', () => {
+  assert.equal(isTransientDbError({ message: 'fetch failed', code: '' }), true);
+  assert.equal(isTransientDbError(new Error('The operation was aborted due to timeout')), true);
+  assert.equal(isTransientDbError({ code: '40P01' }), true);
+  assert.equal(isTransientDbError({ code: '40001' }), true);
+  assert.equal(isTransientDbError({ code: '57014' }), true);
+  assert.equal(isTransientDbError({ code: 'P0001' }), false);
+  assert.equal(isTransientDbError({ code: '42501' }), false);
+  assert.equal(isTransientDbError({ code: 'PGRST202' }), false);
+  assert.equal(isTransientDbError(new StaleRatingError()), false);
 });
 
 test('liquidación de práctica: no toca la base', async () => {

@@ -24,12 +24,35 @@ export interface SettledBattle {
  * (stale_rating) y se recalcula con datos frescos. Lo que no mueve el ELO (práctica sola o contra
  * bot) no se guarda; un bot fuera del cupo de calibración se cierra sin rating.
  */
+/**
+ * Errores que pueden pasar solos: red caída o lenta (supabase-js los devuelve sin código SQL), 5xx de
+ * PostgREST, serialización/deadlock (40001/40P01), recursos (53xxx), cancelación por timeout (57014),
+ * conexión (08xxx). Los de negocio o de datos (22/23/42/P0, PGRST1xx–3xx) no cambian al repetir.
+ * Repetir settle_battle es seguro: bloquea la fila de la partida y, si ya estaba cerrada, devuelve
+ * duplicate (el resultado se informa igual, sin variación de ELO).
+ */
+export function isTransientDbError(err: unknown): boolean {
+  if (err instanceof StaleRatingError) return false;
+  const code = (err as { code?: unknown } | null)?.code;
+  if (typeof code !== 'string' || code === '') return true;
+  if (/^PGRST[123]\d\d$/.test(code)) return false;
+  return !/^(22|23|42|P0)[0-9A-Z]{3}$/.test(code);
+}
+
+/** Espera antes del reintento n por error pasajero: 0,5 s, 1 s, 2 s… con jitter (hasta +50 %). */
+export const transientBackoffMs = (attempt: number, random: () => number = Math.random) =>
+  Math.round(Math.min(4_000, 500 * 2 ** (attempt - 1)) * (1 + random() * 0.5));
+
 export async function settleBattle(
   store: BattleStore,
   battle: Battle,
   status: 'completed' | 'forfeited',
   maxAttempts = 3,
+  options: { maxTransientAttempts?: number; sleep?: (ms: number) => Promise<void> } = {},
 ): Promise<SettledBattle> {
+  const maxTransient = options.maxTransientAttempts ?? 4;
+  const sleep = options.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
+  let transientFailures = 0;
   const lines = battle.finalLines();
 
   // Práctica (sola o contra un bot): no se guarda nada. El amistoso sí (sin ELO: la base lo guardó
@@ -60,7 +83,17 @@ export async function settleBattle(
   const outcomes = decideOutcomes(lines[0]!, lines[1]!);
 
   for (let attempt = 1; ; attempt++) {
-    const context = await store.settlementContext(battle.id);
+    let context: Awaited<ReturnType<BattleStore['settlementContext']>>;
+    try {
+      context = await store.settlementContext(battle.id);
+    } catch (err) {
+      if (isTransientDbError(err) && ++transientFailures < maxTransient) {
+        await sleep(transientBackoffMs(transientFailures));
+        attempt--;
+        continue;
+      }
+      throw err;
+    }
     const bySlot = (slot: 1 | 2) => context.find((c) => c.slot === slot);
     // La base manda: una partida contra bot fuera del cupo quedó guardada como no ranked.
     const rated = context.every((c) => c.isRanked) && battle.rating !== 'unrated';
@@ -130,6 +163,13 @@ export async function settleBattle(
       };
     } catch (err) {
       if (err instanceof StaleRatingError && attempt < maxAttempts) continue;
+      // Red o base momentáneamente caída: antes se cancelaba la partida al primer fallo (y si el
+      // commit sí había llegado, el jugador veía «cancelada» con el ELO ya movido).
+      if (isTransientDbError(err) && ++transientFailures < maxTransient) {
+        await sleep(transientBackoffMs(transientFailures));
+        attempt--;
+        continue;
+      }
       throw err;
     }
   }
