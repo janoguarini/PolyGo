@@ -353,6 +353,59 @@ test('liquidación: con la red caída se rinde tras el tope de reintentos', asyn
   assert.equal(calls, 4);
 });
 
+test('liquidación: ante sobrecarga (57014) reintenta una sola vez', async () => {
+  const s = setup();
+  await startPlaying(s);
+  s.clock.advance(WORD_RUSH.durationMs);
+  const store = new FakeStore().add(player('alice'), player('bob'));
+  store.started.set('b1', ['alice', 'bob']);
+  let calls = 0;
+  store.settleBattle = async () => {
+    calls++;
+    throw { message: 'canceling statement due to statement timeout', code: '57014' };
+  };
+  const waits: number[] = [];
+  await assert.rejects(
+    settleBattle(store, s.battle, 'completed', 3, { sleep: async (ms) => void waits.push(ms) }),
+  );
+  assert.equal(calls, 2, 'un intento más, no cuatro');
+  assert.ok(waits[0]! >= 2_000, 'espera larga ante sobrecarga');
+});
+
+test('liquidación: respeta el presupuesto total de tiempo', async () => {
+  const s = setup();
+  await startPlaying(s);
+  s.clock.advance(WORD_RUSH.durationMs);
+  const store = new FakeStore().add(player('alice'), player('bob'));
+  store.started.set('b1', ['alice', 'bob']);
+  let calls = 0;
+  store.settleBattle = async () => {
+    calls++;
+    throw { message: 'fetch failed', code: '' };
+  };
+  let t = 0;
+  // Cada intento "tarda" 12 s (timeout de red): con 20 s de presupuesto entran exactamente 2.
+  await assert.rejects(
+    settleBattle(store, s.battle, 'completed', 3, {
+      maxTransientAttempts: 10,
+      budgetMs: 20_000,
+      now: () => (t += 12_000),
+      sleep: async () => {},
+    }),
+  );
+  assert.equal(calls, 2, 'cortó por presupuesto, no por el tope de 10');
+});
+
+test('liquidación: PGRST003 (pool agotado) se reintenta; un AbortError no', async () => {
+  assert.equal(
+    isTransientDbError({ code: 'PGRST003', message: 'timed out acquiring connection' }),
+    true,
+  );
+  assert.equal(isTransientDbError(Object.assign(new Error('x'), { name: 'AbortError' })), false);
+  assert.equal(isTransientDbError(Object.assign(new Error('x'), { name: 'TimeoutError' })), true);
+  assert.equal(isTransientDbError({ code: '28P01' }), false);
+});
+
 test('isTransientDbError: clasifica red, deadlock y negocio', () => {
   assert.equal(isTransientDbError({ message: 'fetch failed', code: '' }), true);
   assert.equal(isTransientDbError(new Error('The operation was aborted due to timeout')), true);

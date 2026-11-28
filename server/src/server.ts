@@ -1105,6 +1105,17 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
     stats,
     drain: async (maxMs = 120_000) => {
       draining = true;
+      // Railway manda SIGTERM cuando la instancia nueva YA está en línea. Quien no está jugando (en la
+      // cola, esperando a un amigo o mirando) se pasa a la nueva: se cierra sólo el transporte, así
+      // socket.io-client reconecta solo (motivo "transport close", no "io server disconnect") y la app
+      // vuelve a entrar a la cola o a anunciar el desafío como en cualquier reconexión. Las partidas en
+      // curso (y las que se están armando) siguen acá hasta terminar.
+      for (const [userId, socket] of sockets) {
+        if (battleByUser.has(userId) || pending.has(userId)) continue;
+        dequeue(userId);
+        stopHosting(userId);
+        socket.conn.close();
+      }
       const deadline = Date.now() + maxMs;
       while ((battles.size > 0 || pending.size > 0) && Date.now() < deadline) {
         await new Promise<void>((resolve) => setTimeout(resolve, 500).unref());
