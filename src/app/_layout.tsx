@@ -155,6 +155,7 @@ function RootNavigator() {
           <Stack.Screen name="achievements" options={{ animation: 'slide_from_right' }} />
           <Stack.Screen name="missions" options={{ animation: 'slide_from_bottom' }} />
           <Stack.Screen name="shop" options={{ animation: 'slide_from_bottom' }} />
+          <Stack.Screen name="buy-polys" options={{ animation: 'slide_from_right' }} />
           <Stack.Screen name="plus" options={{ animation: 'slide_from_bottom' }} />
           <Stack.Screen name="review-topics" options={{ animation: 'slide_from_right' }} />
           <Stack.Screen name="lesson-intro/[id]" options={{ animation: 'slide_from_right' }} />

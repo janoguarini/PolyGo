@@ -9,6 +9,10 @@
 //   POST desde la app (Authorization = JWT del usuario, {action: 'sync'}):
 //     después de comprar o restaurar, para no esperar al webhook. Sólo sincroniza la propia cuenta.
 //
+// En las dos entradas, además de Plus / Sin publicidad, acredita las compras de Polys que la tienda
+// confirmó (store_credit_poly_purchases, idempotente): el webhook es la recuperación si la app no
+// llegó a sincronizar después de pagar.
+//
 // Desplegar con --no-verify-jwt (como learning-session): el webhook no trae un JWT de Supabase. El token de la app se
 // valida con auth.getUser, igual que learning-session.
 //
@@ -18,7 +22,11 @@
 // Sin ellos responde 503 store_not_configured y no toca nada.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
-import { accountsInWebhook, snapshotFromRevenueCat } from './store.generated.js';
+import {
+  accountsInWebhook,
+  polyPurchasesFromRevenueCat,
+  snapshotFromRevenueCat,
+} from './store.generated.js';
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -84,13 +92,26 @@ Deno.serve(async (req: Request) => {
   }
 
   const syncAccount = async (userId: string) => {
-    const snapshot = snapshotFromRevenueCat(await fetchSubscriber(userId, rcKey));
+    const subscriber = await fetchSubscriber(userId, rcKey);
+    const snapshot = snapshotFromRevenueCat(subscriber);
     const { data, error } = await admin.rpc('store_sync_entitlements', {
       p_user: userId,
       p_snapshot: snapshot,
     });
     if (error) throw new Error(error.message);
-    return data as { plus: boolean; ad_free: boolean };
+    // Compras de Polys (consumibles): las que RevenueCat validó y todavía no se acreditaron. La base
+    // decide la cantidad por producto y no repite ninguna (docs/POLY_PURCHASES.md).
+    const purchases = polyPurchasesFromRevenueCat(subscriber);
+    let polys: { credited: unknown[]; polys: number; balance: number } | null = null;
+    if (purchases.length > 0) {
+      const credit = await admin.rpc('store_credit_poly_purchases', {
+        p_user: userId,
+        p_purchases: purchases,
+      });
+      if (credit.error) throw new Error(credit.error.message);
+      polys = credit.data as { credited: unknown[]; polys: number; balance: number };
+    }
+    return { ...(data as { plus: boolean; ad_free: boolean }), polys };
   };
 
   // Webhook de RevenueCat.

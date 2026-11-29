@@ -79,6 +79,13 @@ export async function forgetPurchaser(): Promise<void> {
   }
 }
 
+/** ¿El SDK está configurado para una cuenta? Espera la configuración en curso (no lanza). */
+export async function purchaserReady(): Promise<boolean> {
+  if (!storeSupported()) return false;
+  if (configuring) await configuring;
+  return configuredFor !== null;
+}
+
 function planOf(pkg: PurchasesPackage | null | undefined): StorePlan | null {
   if (!pkg) return null;
   return {

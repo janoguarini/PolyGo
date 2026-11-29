@@ -11,6 +11,8 @@
  * suscripción sigue a la cuenta en cualquier dispositivo, no al teléfono.
  */
 
+import { POLY_PRODUCT_IDS, type PolyProductId } from './polyPacks';
+
 /**
  * Derechos que maneja la tienda. Clave = nombre en user_entitlements; valor = identificador del
  * entitlement en RevenueCat (dashboard → Entitlements). Plus se llama 'polygo_pro' en RevenueCat.
@@ -128,6 +130,36 @@ export function snapshotFromRevenueCat(body: RcSubscriberResponse): StoreSnapsho
       billing_issue_at: sub?.billing_issues_detected_at ?? null,
       external_id: sub?.store_transaction_id ?? once?.store_transaction_id ?? once?.id ?? null,
     };
+  }
+  return out;
+}
+
+/** Una compra de Polys confirmada por la tienda (para store_credit_poly_purchases). */
+export interface PolyPurchase {
+  /** Id de la transacción en RevenueCat: clave de idempotencia (una compra = un crédito). */
+  id: string;
+  product_id: PolyProductId;
+  source: 'app_store' | 'play_store';
+  purchased_at: string | null;
+}
+
+/**
+ * Compras de Polys (consumibles) que RevenueCat validó contra la tienda. Cada compra legítima es una
+ * entrada propia (comprar dos veces el mismo pack = dos entradas, dos créditos). Sólo App Store y
+ * Google Play, sólo productos de POLY_PACKS y sólo con id de transacción. La cantidad de Polys NO
+ * viaja: la decide la base por el producto.
+ */
+export function polyPurchasesFromRevenueCat(body: RcSubscriberResponse): PolyPurchase[] {
+  const nonSubscriptions = body.subscriber?.non_subscriptions ?? {};
+  const out: PolyPurchase[] = [];
+  for (const productId of POLY_PRODUCT_IDS) {
+    for (const p of nonSubscriptions[productId] ?? []) {
+      const source = sourceOf(p.store);
+      if (source !== 'app_store' && source !== 'play_store') continue;
+      const id = typeof p.id === 'string' ? p.id.trim() : '';
+      if (!id || id.length > 200) continue;
+      out.push({ id, product_id: productId, source, purchased_at: p.purchase_date ?? null });
+    }
   }
   return out;
 }

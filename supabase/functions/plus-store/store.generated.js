@@ -1,4 +1,14 @@
 // GENERADO por scripts/build-functions.ts desde shared/ (npm run functions:build). No editar.
+// shared/polyPacks.ts
+var POLY_PACKS = [
+  { productId: "polygo_polys_200", polys: 200, bonusPct: 0, usd: 0.99 },
+  { productId: "polygo_polys_650", polys: 650, bonusPct: 8, usd: 2.99 },
+  { productId: "polygo_polys_1150", polys: 1150, bonusPct: 15, usd: 4.99, popular: true },
+  { productId: "polygo_polys_2400", polys: 2400, bonusPct: 20, usd: 9.99 },
+  { productId: "polygo_polys_5000", polys: 5e3, bonusPct: 25, usd: 19.99, chest: true }
+];
+var POLY_PRODUCT_IDS = POLY_PACKS.map((p) => p.productId);
+
 // shared/storeEntitlements.ts
 var STORE_ENTITLEMENTS = {
   plus: "polygo_pro",
@@ -52,6 +62,20 @@ function snapshotFromRevenueCat(body) {
   }
   return out;
 }
+function polyPurchasesFromRevenueCat(body) {
+  const nonSubscriptions = body.subscriber?.non_subscriptions ?? {};
+  const out = [];
+  for (const productId of POLY_PRODUCT_IDS) {
+    for (const p of nonSubscriptions[productId] ?? []) {
+      const source = sourceOf(p.store);
+      if (source !== "app_store" && source !== "play_store") continue;
+      const id = typeof p.id === "string" ? p.id.trim() : "";
+      if (!id || id.length > 200) continue;
+      out.push({ id, product_id: productId, source, purchased_at: p.purchase_date ?? null });
+    }
+  }
+  return out;
+}
 var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 function isAccountId(id) {
   return typeof id === "string" && UUID.test(id);
@@ -72,5 +96,6 @@ export {
   STORE_ENTITLEMENTS,
   accountsInWebhook,
   isAccountId,
+  polyPurchasesFromRevenueCat,
   snapshotFromRevenueCat
 };

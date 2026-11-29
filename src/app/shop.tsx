@@ -1,6 +1,6 @@
 import * as Haptics from 'expo-haptics';
-import { router } from 'expo-router';
-import { Check, Paintbrush, ScanFace, Smile } from 'lucide-react-native';
+import { router, type Href } from 'expo-router';
+import { Check, Paintbrush, PlusCircle, ScanFace, Smile } from 'lucide-react-native';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
@@ -36,6 +36,7 @@ import { RARITY_COLORS } from '@/features/cosmetics/visuals';
 import { useDailyMissions } from '@/features/missions/api';
 import { useMyProfile } from '@/features/profile/hooks';
 import { usePolys, useStreakRepair } from '@/features/polys/api';
+import { buyPolysStrings } from '@/features/polys/buyPolysStrings';
 import { FreezeCard, StreakRepairCard } from '@/features/polys/StreakCards';
 import { avatarPhotoUrl } from '@/lib/avatarPhoto';
 import { useStrings } from '@/i18n';
@@ -58,6 +59,7 @@ const TABS: { kind: CosmeticKind; label: TabLabel; Icon: typeof ScanFace }[] = [
 export default function ShopScreen() {
   const styles = useStyles();
   const t = useStrings(shopStrings);
+  const buy = useStrings(buyPolysStrings);
   const profile = useMyProfile();
   const owned = useOwnedCosmetics();
   const polys = usePolys();
@@ -102,12 +104,21 @@ export default function ShopScreen() {
         <View style={styles.flex}>
           <ScreenHeader title={t.title} onBack={() => router.back()} />
         </View>
-        <View style={styles.balance} accessibilityLabel={t.balanceA11y(polys.data?.balance ?? 0)}>
+        {/* Tocar el saldo abre «Comprar Polys». */}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t.balanceA11y(polys.data?.balance ?? 0)}
+          accessibilityHint={buy.title}
+          onPress={() => router.push('/buy-polys' as Href)}
+          hitSlop={6}
+          style={({ pressed }) => [styles.balance, pressed && styles.balancePressed]}
+        >
           <PolyCoin size={22} />
           <Text variant="heading" color="gold" style={styles.tabular}>
             {polys.data?.balance ?? '–'}
           </Text>
-        </View>
+          <PlusCircle color={colors.gold} size={18} />
+        </Pressable>
       </View>
 
       {repair.data ? <StreakRepairCard offer={repair.data} /> : null}
@@ -273,6 +284,7 @@ const useStyles = themedStyles(() =>
   StyleSheet.create({
     flex: { flex: 1 },
     header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+    balancePressed: { opacity: 0.75 },
     balance: {
       flexDirection: 'row',
       alignItems: 'center',
