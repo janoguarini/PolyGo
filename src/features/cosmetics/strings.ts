@@ -12,6 +12,9 @@ import {
 
 import { defineStrings } from '@/i18n';
 
+import { STREAK_DAYS_FOR } from '@shared/cosmeticRewards';
+import { courseLabel } from '@shared/cosmetics';
+
 import type { CosmeticStatus } from './state';
 
 /**
@@ -70,6 +73,16 @@ const NAMES_EN: Record<CosmeticId, string> = {
   bg_wine: 'Wine',
   bg_sunset: 'Classic Sunset',
   bg_gold: 'Gold',
+  'skin-french': 'French Fox',
+  'skin-british': 'British Fox',
+  'skin-italian': 'Italian Fox',
+  'skin-chinese': 'Chinese Fox',
+  'skin-portuguese': 'Portuguese Fox',
+  frame_streak_30: 'Streak 30',
+  frame_streak_100: 'Streak 100',
+  frame_streak_365: 'Streak 365',
+  frame_season_1: 'Season 1',
+  bg_plus_diamond: 'Plus Diamond',
 };
 
 const NAMES_PT: Record<CosmeticId, string> = {
@@ -124,6 +137,16 @@ const NAMES_PT: Record<CosmeticId, string> = {
   bg_wine: 'Vinho',
   bg_sunset: 'Pôr do Sol Clássico',
   bg_gold: 'Ouro',
+  'skin-french': 'Raposa Francesa',
+  'skin-british': 'Raposa Britânica',
+  'skin-italian': 'Raposa Italiana',
+  'skin-chinese': 'Raposa Chinesa',
+  'skin-portuguese': 'Raposa Portuguesa',
+  frame_streak_30: 'Sequência 30',
+  frame_streak_100: 'Sequência 100',
+  frame_streak_365: 'Sequência 365',
+  frame_season_1: 'Temporada 1',
+  bg_plus_diamond: 'Plus Diamante',
 };
 
 const NAMES_IT: Record<CosmeticId, string> = {
@@ -178,6 +201,16 @@ const NAMES_IT: Record<CosmeticId, string> = {
   bg_wine: 'Vino',
   bg_sunset: 'Tramonto Classico',
   bg_gold: 'Oro',
+  'skin-french': 'Volpe Francese',
+  'skin-british': 'Volpe Britannica',
+  'skin-italian': 'Volpe Italiana',
+  'skin-chinese': 'Volpe Cinese',
+  'skin-portuguese': 'Volpe Portoghese',
+  frame_streak_30: 'Serie 30',
+  frame_streak_100: 'Serie 100',
+  frame_streak_365: 'Serie 365',
+  frame_season_1: 'Stagione 1',
+  bg_plus_diamond: 'Plus Diamante',
 };
 
 const RARITY_PT: Record<CosmeticRarity, string> = {
@@ -211,6 +244,8 @@ const SOURCE_PT: Record<CosmeticSource, string> = {
   referral: 'Recompensa por convite',
   event: 'Recompensa de evento',
   rank: 'Progressão competitiva',
+  streak: 'Recompensa de sequência',
+  course: 'Recompensa de idioma',
 };
 
 const SOURCE_IT: Record<CosmeticSource, string> = {
@@ -222,6 +257,8 @@ const SOURCE_IT: Record<CosmeticSource, string> = {
   referral: 'Ricompensa per inviti',
   event: 'Ricompensa evento',
   rank: 'Progressione competitiva',
+  streak: 'Ricompensa della serie',
+  course: 'Ricompensa di lingua',
 };
 
 function unlockHintPt(item: CosmeticItem): string {
@@ -243,6 +280,10 @@ function unlockHintPt(item: CosmeticItem): string {
       return 'Conquistado em um evento por tempo limitado.';
     case 'season':
       return 'Esta foi uma recompensa de temporada.';
+    case 'streak':
+      return `Alcance uma sequência de ${STREAK_DAYS_FOR(item.id) ?? 30} dias.`;
+    case 'course':
+      return `Conclua ${courseLabel(item.id)} (as 12 unidades).`;
     case 'premium':
       return 'Edição especial.';
   }
@@ -267,6 +308,10 @@ function unlockHintIt(item: CosmeticItem): string {
       return 'Si ottiene in un evento a tempo limitato.';
     case 'season':
       return 'Era una ricompensa stagionale.';
+    case 'streak':
+      return `Raggiungi una serie di ${STREAK_DAYS_FOR(item.id) ?? 30} giorni.`;
+    case 'course':
+      return `Completa ${courseLabel(item.id)} (tutte le 12 unità).`;
     case 'premium':
       return 'Edizione speciale.';
   }
@@ -303,6 +348,8 @@ const SOURCE_EN: Record<CosmeticSource, string> = {
   referral: 'Invite reward',
   event: 'Event reward',
   rank: 'Competitive progression',
+  streak: 'Streak reward',
+  course: 'Language reward',
 };
 
 function unlockHintEn(item: CosmeticItem): string {
@@ -324,6 +371,10 @@ function unlockHintEn(item: CosmeticItem): string {
       return 'Earned in a limited-time event.';
     case 'season':
       return 'This was a season reward.';
+    case 'streak':
+      return `Reach a ${STREAK_DAYS_FOR(item.id) ?? 30}-day streak.`;
+    case 'course':
+      return `Complete ${courseLabel(item.id)} (all 12 units).`;
     case 'premium':
       return 'Special edition.';
   }
@@ -345,7 +396,9 @@ const STATUS_ES = {
   event: 'Evento',
   rank: 'Ranked',
   missing_art: 'Próximamente',
-  season: 'Temporada',
+  season: 'Ranked · Temporada',
+  streak: 'Racha',
+  course: 'Idioma',
 } as const;
 
 const STATUS_EN: Record<keyof typeof STATUS_ES, string> = {
@@ -356,6 +409,8 @@ const STATUS_EN: Record<keyof typeof STATUS_ES, string> = {
   event: 'Event',
   rank: 'Ranked',
   missing_art: 'Coming soon',
+  streak: 'Streak',
+  course: 'Language',
   season: 'Season',
 };
 
@@ -367,6 +422,8 @@ const STATUS_PT: Record<keyof typeof STATUS_ES, string> = {
   event: 'Evento',
   rank: 'Ranked',
   missing_art: 'Em breve',
+  streak: 'Sequência',
+  course: 'Idioma',
   season: 'Temporada',
 };
 
@@ -378,6 +435,8 @@ const STATUS_IT: Record<keyof typeof STATUS_ES, string> = {
   event: 'Evento',
   rank: 'Ranked',
   missing_art: 'In arrivo',
+  streak: 'Serie',
+  course: 'Lingua',
   season: 'Stagione',
 };
 
@@ -433,6 +492,16 @@ const NAMES_FR: Record<CosmeticId, string> = {
   bg_wine: 'Bordeaux',
   bg_sunset: 'Coucher de soleil classique',
   bg_gold: 'Or',
+  'skin-french': 'Renard Français',
+  'skin-british': 'Renard Britannique',
+  'skin-italian': 'Renard Italien',
+  'skin-chinese': 'Renard Chinois',
+  'skin-portuguese': 'Renard Portugais',
+  frame_streak_30: 'Série 30',
+  frame_streak_100: 'Série 100',
+  frame_streak_365: 'Série 365',
+  frame_season_1: 'Saison 1',
+  bg_plus_diamond: 'Plus Diamant',
 };
 
 const RARITY_FR: Record<CosmeticRarity, string> = {
@@ -455,6 +524,8 @@ const SOURCE_FR: Record<CosmeticSource, string> = {
   referral: 'Récompense de parrainage',
   event: 'Récompense d’événement',
   rank: 'Progression compétitive',
+  streak: 'Récompense de série',
+  course: 'Récompense de langue',
 };
 
 function unlockHintFr(item: CosmeticItem): string {
@@ -476,6 +547,10 @@ function unlockHintFr(item: CosmeticItem): string {
       return 'Obtenu lors d’un événement à durée limitée.';
     case 'season':
       return 'C’était une récompense de saison.';
+    case 'streak':
+      return `Atteins une série de ${STREAK_DAYS_FOR(item.id) ?? 30} jours.`;
+    case 'course':
+      return `Termine ${courseLabel(item.id)} (les 12 unités).`;
     case 'premium':
       return 'Édition spéciale.';
   }
@@ -491,6 +566,8 @@ const STATUS_FR: Record<keyof typeof STATUS_ES, string> = {
   event: 'Événement',
   rank: 'Ranked',
   missing_art: 'Bientôt',
+  streak: 'Série',
+  course: 'Langue',
   season: 'Saison',
 };
 
@@ -516,6 +593,7 @@ export const cosmeticStrings = defineStrings({
     status: statusText(STATUS_ES),
     tileA11y: (name: string, rarity: string, status: string) => `${name}, ${rarity}. ${status}`,
     pricePolys: (price: number) => `${price} Polys`,
+    rewardUnlocked: (name: string) => `¡Desbloqueaste ${name}!`,
     none: 'Ninguno',
     noneA11y: (equipped: boolean) => `Ninguno${equipped ? ', equipado' : ''}`,
     combos: (skins: string) => `Combina con Clásico, los avatares básicos y ${skins}.`,
@@ -550,6 +628,7 @@ export const cosmeticStrings = defineStrings({
     status: statusText(STATUS_EN),
     tileA11y: (name: string, rarity: string, status: string) => `${name}, ${rarity}. ${status}`,
     pricePolys: (price: number) => `${price} Polys`,
+    rewardUnlocked: (name: string) => `You unlocked ${name}!`,
     none: 'None',
     noneA11y: (equipped: boolean) => `None${equipped ? ', equipped' : ''}`,
     combos: (skins: string) => `Goes with Classic, the basic avatars and ${skins}.`,
@@ -584,6 +663,7 @@ export const cosmeticStrings = defineStrings({
     status: statusText(STATUS_PT),
     tileA11y: (name: string, rarity: string, status: string) => `${name}, ${rarity}. ${status}`,
     pricePolys: (price: number) => `${price} Polys`,
+    rewardUnlocked: (name: string) => `Você desbloqueou ${name}!`,
     none: 'Nenhum',
     noneA11y: (equipped: boolean) => `Nenhum${equipped ? ', equipado' : ''}`,
     combos: (skins: string) => `Combina com Clássico, os avatares básicos e ${skins}.`,
@@ -617,6 +697,7 @@ export const cosmeticStrings = defineStrings({
     status: statusText(STATUS_IT),
     tileA11y: (name: string, rarity: string, status: string) => `${name}, ${rarity}. ${status}`,
     pricePolys: (price: number) => `${price} Polys`,
+    rewardUnlocked: (name: string) => `Hai sbloccato ${name}!`,
     none: 'Nessuno',
     noneA11y: (equipped: boolean) => `Nessuno${equipped ? ', equipaggiato' : ''}`,
     combos: (skins: string) => `Si abbina a Classico, agli avatar base e a ${skins}.`,
@@ -651,6 +732,7 @@ export const cosmeticStrings = defineStrings({
     status: statusText(STATUS_FR),
     tileA11y: (name: string, rarity: string, status: string) => `${name}, ${rarity}. ${status}`,
     pricePolys: (price: number) => `${price} Polys`,
+    rewardUnlocked: (name: string) => `Tu as débloqué ${name}!`,
     none: 'Aucun',
     noneA11y: (equipped: boolean) => `Aucun${equipped ? ', équipé' : ''}`,
     combos: (skins: string) => `Va avec Classique, les avatars de base et ${skins}.`,

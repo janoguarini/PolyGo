@@ -38,6 +38,8 @@ export const shopStrings = defineStrings({
       referral: 'Recompensa de invitación',
       event: 'Recompensa de evento',
       rank: 'Progresión competitiva',
+      streak: 'Recompensa de racha',
+      course: 'Recompensa de idioma',
     } satisfies Record<CosmeticSource, string>,
   },
   en: {
@@ -71,6 +73,8 @@ export const shopStrings = defineStrings({
       referral: 'Invite reward',
       event: 'Event reward',
       rank: 'Competitive progression',
+      streak: 'Streak reward',
+      course: 'Language reward',
     },
   },
   'pt-BR': {
@@ -105,6 +109,8 @@ export const shopStrings = defineStrings({
       referral: 'Recompensa de convite',
       event: 'Recompensa de evento',
       rank: 'Progressão competitiva',
+      streak: 'Recompensa de sequência',
+      course: 'Recompensa de idioma',
     },
   },
   it: {
@@ -139,6 +145,8 @@ export const shopStrings = defineStrings({
       referral: 'Ricompensa invito',
       event: 'Ricompensa evento',
       rank: 'Progressione competitiva',
+      streak: 'Ricompensa della serie',
+      course: 'Ricompensa di lingua',
     },
   },
   fr: {
@@ -173,6 +181,8 @@ export const shopStrings = defineStrings({
       referral: 'Récompense d’invitation',
       event: 'Récompense d’événement',
       rank: 'Progression compétitive',
+      streak: 'Récompense de série',
+      course: 'Récompense de langue',
     },
   },
 });

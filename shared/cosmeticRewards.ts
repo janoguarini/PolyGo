@@ -1,0 +1,50 @@
+/**
+ * Recompensas de catálogo por progresión (no se venden). Fuente única: la base las replica en
+ * public.cosmetic_reward_rules() (supabase/pending/20270121120000_catalog_rewards.sql) y un test compara
+ * ambos lados. Agregar un idioma, un nivel o un hito = agregar una fila acá y en la función.
+ *
+ * - Racha: según la MEJOR racha de la vida que calcula el servidor (achievement_metrics, la misma de los
+ *   hitos de Polys, que no cambian). Se entregan una vez (user_cosmetics: PK usuario + ítem).
+ * - Idioma: las 12 unidades del nivel publicadas y con todas sus lecciones terminadas (la misma regla
+ *   que compartir un nivel, claim_share_reward). Elegir o empezar un curso no alcanza.
+ * - Temporada: por el RANGO FINAL al cerrar la temporada (close_season), nunca durante.
+ */
+import type { TierId } from './ranking';
+
+export const STREAK_FRAME_REWARDS = [
+  { item: 'frame_streak_30', days: 30 },
+  { item: 'frame_streak_100', days: 100 },
+  { item: 'frame_streak_365', days: 365 },
+] as const;
+
+export const COURSE_SKIN_REWARDS = [
+  { item: 'skin-french', language: 'fr', level: 'A2' },
+  { item: 'skin-british', language: 'en', level: 'B2' },
+  { item: 'skin-italian', language: 'it', level: 'A2' },
+  { item: 'skin-chinese', language: 'zh', level: 'A2' },
+  { item: 'skin-portuguese', language: 'pt', level: 'A2' },
+] as const;
+
+/** Unidades que tiene un nivel completo (PLANNED_UNITS_PER_LEVEL). */
+export const UNITS_PER_LEVEL = 12;
+
+/** Insignias de temporada (además de las de invitaciones de shared/referrals.ts). */
+export const SEASON_BADGES = ['season_1_gold', 'season_1_diamond', 'season_1_grandmaster'] as const;
+export type SeasonBadgeId = (typeof SEASON_BADGES)[number];
+
+/**
+ * Premios de la Temporada 1 por rango FINAL: se toma la fila de mayor rango alcanzado al cierre.
+ * Oro, Platino y Esmeralda → Oro; Diamante y Maestro → Diamante; Gran Maestro → Gran Maestro.
+ * Debajo de Oro, nada.
+ */
+export const SEASON_1_REWARDS: readonly { minTier: TierId; items: string[]; badge: SeasonBadgeId }[] = [
+  { minTier: 'gold', items: ['frame_season_1'], badge: 'season_1_gold' },
+  { minTier: 'diamond', items: ['frame_season_1'], badge: 'season_1_diamond' },
+  { minTier: 'grandmaster', items: ['frame_season_1'], badge: 'season_1_grandmaster' },
+];
+
+export const STREAK_DAYS_FOR = (item: string): number | undefined =>
+  STREAK_FRAME_REWARDS.find((r) => r.item === item)?.days;
+
+export const COURSE_FOR = (item: string): { language: string; level: string } | undefined =>
+  COURSE_SKIN_REWARDS.find((r) => r.item === item);

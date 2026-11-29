@@ -112,10 +112,14 @@ export async function as(db, role, userId, fn) {
 export const SHARED_MIRROR_PENDING = [
   '20270116120000_ranked_ladder_v2.sql',
   '20270117120000_ranked_level_mix.sql',
+  // Catálogo, colección 3 (shared/cosmetics.ts, cosmeticCompatibility.ts y cosmeticRewards.ts).
+  '20270121120000_catalog_rewards.sql',
 ];
 
 export async function applySharedMirrorPending(db) {
   for (const file of SHARED_MIRROR_PENDING) {
+    // Ya aplicada por la corrida (POLYGO_TEST_EXTRA_PENDING): no repetirla (no todas son idempotentes).
+    if (EXTRA_PENDING.includes(file)) continue;
     await db.exec(readFileSync(join(MIGRATIONS_DIR, '..', 'pending', file), 'utf8'));
   }
 }

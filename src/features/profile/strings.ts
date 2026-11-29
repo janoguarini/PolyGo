@@ -281,30 +281,42 @@ export const achievementStrings = defineStrings({
   },
 });
 
-// --- Insignias de invitaciones (shared/referrals.ts, en español): por id.
+// --- Insignias de invitaciones y de temporada (shared/referrals.ts, en español): por id.
 
 const BADGE_NAMES_EN: Record<BadgeId, string> = {
   recruiter: 'Recruiter',
   ambassador: 'PolyGo Ambassador',
   elite_inviter: 'Elite Inviter',
+  season_1_gold: 'Season 1 · Gold',
+  season_1_diamond: 'Season 1 · Diamond',
+  season_1_grandmaster: 'Season 1 · Grandmaster',
 };
 
 const BADGE_NAMES_PT: Record<BadgeId, string> = {
   recruiter: 'Recrutador',
   ambassador: 'Embaixador PolyGo',
   elite_inviter: 'Convidador de elite',
+  season_1_gold: 'Temporada 1 · Ouro',
+  season_1_diamond: 'Temporada 1 · Diamante',
+  season_1_grandmaster: 'Temporada 1 · Grão-Mestre',
 };
 
 const BADGE_NAMES_IT: Record<BadgeId, string> = {
   recruiter: 'Reclutatore',
   ambassador: 'Ambasciatore PolyGo',
   elite_inviter: 'Invitatore d’élite',
+  season_1_gold: 'Stagione 1 · Oro',
+  season_1_diamond: 'Stagione 1 · Diamante',
+  season_1_grandmaster: 'Stagione 1 · Gran Maestro',
 };
 
 const BADGE_NAMES_FR: Record<BadgeId, string> = {
   recruiter: 'Recruteur',
   ambassador: 'Ambassadeur PolyGo',
   elite_inviter: 'Parrain d’élite',
+  season_1_gold: 'Saison 1 · Or',
+  season_1_diamond: 'Saison 1 · Diamant',
+  season_1_grandmaster: 'Saison 1 · Grand Maître',
 };
 
 /** Tarjeta del jugador y tarjeta de rango (ProfileHeader). */

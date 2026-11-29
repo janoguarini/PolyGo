@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import * as SecureStore from 'expo-secure-store';
 import { Platform } from 'react-native';
 
-import type { BadgeId, ReferralMissingStep } from '@shared/referrals';
+import type { ReferralBadgeId, ReferralMissingStep } from '@shared/referrals';
 
 import { useAuth } from '@/features/auth/AuthProvider';
 import { getStrings } from '@/i18n';
@@ -29,7 +29,7 @@ export interface ReferralMilestoneState {
   polys: number;
   /** Días de Plus (20261225120100_referral_plus_days); ausente en un servidor anterior. */
   plus_days?: number;
-  badge: BadgeId;
+  badge: ReferralBadgeId;
   items: string[];
   granted_at: string | null;
 }

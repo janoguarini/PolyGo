@@ -15,12 +15,25 @@
  *   jugador (shared/ranking.ts). Nunca se elige un rango: sale del rating.
  */
 
+import { COURSE_FOR, STREAK_DAYS_FOR } from './cosmeticRewards';
+
 export type CosmeticKind = 'skin' | 'frame' | 'background';
 export type CosmeticRarity =
   'free' | 'common' | 'rare' | 'epic' | 'legendary' | 'mythic' | 'exclusive' | 'limited';
 /** Cómo se consigue. */
 export type CosmeticSource =
-  'free' | 'polys' | 'season' | 'premium' | 'plus' | 'referral' | 'event' | 'rank';
+  | 'free'
+  | 'polys'
+  | 'season'
+  | 'premium'
+  | 'plus'
+  | 'referral'
+  | 'event'
+  | 'rank'
+  /** Hito de racha (shared/cosmeticRewards.ts). */
+  | 'streak'
+  /** Nivel de idioma completado (shared/cosmeticRewards.ts). */
+  | 'course';
 
 export interface CosmeticItem {
   id: string;
@@ -53,10 +66,10 @@ const ROWS = [
   ['skin-ninja', 'skin', 'common', 'Ninja', 250, 'polys'],
   ['skin-explorer', 'skin', 'common', 'Explorador', 250, 'polys'],
   ['skin-academic', 'skin', 'rare', 'Académico', 500, 'polys'],
-  ['skin-samurai', 'skin', 'epic', 'Samurái', 850, 'polys', 'missing-art'],
+  ['skin-samurai', 'skin', 'epic', 'Samurái', 850, 'polys'],
   ['skin-cyber', 'skin', 'epic', 'Cyber', 850, 'polys'],
-  ['skin-guardian', 'skin', 'legendary', 'Guardián', 1300, 'polys', 'missing-art'],
-  ['skin-omega', 'skin', 'mythic', 'Omega', 2000, 'polys', 'missing-art'],
+  ['skin-guardian', 'skin', 'legendary', 'Guardián', 1300, 'polys'],
+  ['skin-omega', 'skin', 'mythic', 'Omega', 2000, 'polys'],
   [
     'skin-social-explorer',
     'skin',
@@ -64,20 +77,20 @@ const ROWS = [
     'Explorador Social',
     null,
     'referral',
-    'missing-art',
   ],
-  ['skin-team-legend', 'skin', 'exclusive', 'Leyenda del Equipo', null, 'referral', 'missing-art'],
+  ['skin-team-legend', 'skin', 'exclusive', 'Leyenda del Equipo', null, 'referral'],
   // ---------- marcos ----------
   ['frame_basic', 'frame', 'free', 'Básico', null, 'free'],
   ['frame_leaf', 'frame', 'common', 'Hoja', 150, 'polys'],
   ['frame_stellar', 'frame', 'common', 'Estelar', 250, 'polys'],
   ['frame_crystal', 'frame', 'rare', 'Cristal', 400, 'polys'],
   ['frame_elite', 'frame', 'epic', 'Élite', 700, 'polys'],
-  ['frame_diamond', 'frame', 'legendary', 'Diamante', 1100, 'polys', 'missing-art'],
+  // 1.300 (aprobado 2026-11-29): mismo escalón que los demás legendarios. Nunca se vendió a 1.100.
+  ['frame_diamond', 'frame', 'legendary', 'Diamante', 1300, 'polys'],
   ['frame_master', 'frame', 'legendary', 'Maestro', 1500, 'polys'],
   ['frame_plus', 'frame', 'exclusive', 'PolyGo Plus', null, 'plus'],
-  ['frame_referral_legend', 'frame', 'exclusive', 'Leyenda', null, 'referral', 'missing-art'],
-  ['frame_event', 'frame', 'limited', 'Evento', null, 'event', 'missing-art'],
+  ['frame_referral_legend', 'frame', 'exclusive', 'Leyenda', null, 'referral'],
+  ['frame_event', 'frame', 'limited', 'Evento', null, 'event'],
   ['frame_rank', 'frame', 'free', 'Marco de rango', null, 'rank'],
   // ---------- fondos ----------
   ['bg_solid', 'background', 'free', 'Sólido', null, 'free'],
@@ -86,7 +99,8 @@ const ROWS = [
   ['bg_aurora', 'background', 'rare', 'Aurora', 400, 'polys'],
   ['bg_neon', 'background', 'epic', 'Ciudad Neón', 650, 'polys'],
   ['bg_space', 'background', 'epic', 'Espacial', 850, 'polys'],
-  ['bg_temple', 'background', 'legendary', 'Templo', 1100, 'polys', 'missing-art'],
+  // 1.300 (aprobado 2026-11-29), como el marco Diamante. Nunca se vendió a 1.100.
+  ['bg_temple', 'background', 'legendary', 'Templo', 1300, 'polys'],
   ['bg_galaxy', 'background', 'legendary', 'Galaxia', 1400, 'polys'],
   ['bg_dimension', 'background', 'mythic', 'Dimensión', 2000, 'polys'],
   // ---------- skins de la colección 2 (posiciones 32–36) ----------
@@ -95,6 +109,17 @@ const ROWS = [
   ['skin-king', 'skin', 'legendary', 'Rey', 1300, 'polys'],
   ['skin-titan', 'skin', 'mythic', 'Titán', 2000, 'polys'],
   ['skin-diamond', 'skin', 'exclusive', 'Diamante', null, 'plus'],
+  // ---------- colección 3: recompensas (posiciones 37–46). No se venden. ----------
+  ['skin-french', 'skin', 'exclusive', 'Zorro Francés', null, 'course'],
+  ['skin-british', 'skin', 'exclusive', 'Zorro Británico', null, 'course'],
+  ['skin-italian', 'skin', 'exclusive', 'Zorro Italiano', null, 'course'],
+  ['skin-chinese', 'skin', 'exclusive', 'Zorro Chino', null, 'course'],
+  ['skin-portuguese', 'skin', 'exclusive', 'Zorro Portugués', null, 'course'],
+  ['frame_streak_30', 'frame', 'exclusive', 'Racha 30', null, 'streak'],
+  ['frame_streak_100', 'frame', 'exclusive', 'Racha 100', null, 'streak'],
+  ['frame_streak_365', 'frame', 'exclusive', 'Racha 365', null, 'streak'],
+  ['frame_season_1', 'frame', 'exclusive', 'Temporada 1', null, 'season'],
+  ['bg_plus_diamond', 'background', 'exclusive', 'Plus Diamante', null, 'plus'],
   // ---------- catálogo anterior: retirado, lo conserva quien lo tiene ----------
   ['frame_mint', 'frame', 'common', 'Menta', 150, 'polys', 'retired'],
   ['frame_coral', 'frame', 'common', 'Coral', 150, 'polys', 'retired'],
@@ -180,8 +205,27 @@ export function cosmeticSourceLabel(source: CosmeticSource): string {
       return 'Recompensa de evento';
     case 'rank':
       return 'Progresión competitiva';
+    case 'streak':
+      return 'Recompensa de racha';
+    case 'course':
+      return 'Recompensa de idioma';
   }
 }
+
+/** «Francés A2», «Inglés B2»… para las pistas de las skins de idioma. */
+export function courseLabel(id: string): string {
+  const c = COURSE_FOR(id);
+  return c ? `${LANGUAGE_NAMES_ES[c.language] ?? c.language} ${c.level}` : 'el nivel';
+}
+
+const LANGUAGE_NAMES_ES: Record<string, string> = {
+  en: 'Inglés',
+  fr: 'Francés',
+  it: 'Italiano',
+  pt: 'Portugués',
+  zh: 'Chino',
+  es: 'Español',
+};
 
 /** Requisito de invitaciones de cada premio (shared/referrals.ts lo usa para los hitos). */
 export const REFERRAL_ITEM_MILESTONE: Partial<Record<CosmeticId, number>> = {
@@ -209,7 +253,11 @@ export function unlockHint(item: CosmeticItem): string {
     case 'event':
       return 'Se gana en un evento por tiempo limitado.';
     case 'season':
-      return 'Fue un premio de temporada.';
+      return 'Premio por el rango final de una temporada de Ranked.';
+    case 'streak':
+      return `Alcanza una racha de ${STREAK_DAYS_FOR(item.id) ?? 30} días.`;
+    case 'course':
+      return `Completa ${courseLabel(item.id)} (las 12 unidades).`;
     case 'premium':
       return 'Edición especial.';
   }

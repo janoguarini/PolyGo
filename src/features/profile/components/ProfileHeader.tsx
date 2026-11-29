@@ -2,7 +2,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { Gem, Info, Pencil } from 'lucide-react-native';
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Image, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 
 import { flagEmoji } from '@shared/profile';
 import { getRank, isPlaced } from '@shared/ranking';
@@ -20,6 +20,7 @@ import {
   themedStyles,
 } from '@/design-system';
 import { useProfileFlair } from '@/features/cosmetics/api';
+import { BADGE_IMAGES } from '@/features/cosmetics/assets';
 import { FramedAvatar } from '@/features/cosmetics/FramedAvatar';
 import { ProfileBackdrop } from '@/features/cosmetics/ProfileBackdrop';
 import { useRankLabels } from '@/features/ranked/rankNames';
@@ -163,6 +164,8 @@ export function ProfileHeader({
                     style={[styles.badge, b === 'elite_inviter' && styles.badgeElite]}
                     accessibilityLabel={t.badgeA11y(t.badgeName(b, BADGES[b].name))}
                   >
+                    {/* Insignia ilustrada (assets/profile/badges) junto a su nombre. */}
+                    <Image source={BADGE_IMAGES[b]} style={styles.badgeImage} resizeMode="contain" />
                     <Text
                       variant="caption"
                       style={b === 'elite_inviter' ? styles.onDarkGold : styles.onDark}
@@ -319,7 +322,11 @@ const useStyles = themedStyles(() =>
     eloUnit: { fontWeight: '800' },
     info: { position: 'absolute', top: spacing.sm, right: spacing.sm },
     badges: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs, marginTop: spacing.xxs },
+    badgeImage: { width: 22, height: 22 },
     badge: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 4,
       paddingHorizontal: spacing.sm,
       paddingVertical: 2,
       borderRadius: 999,

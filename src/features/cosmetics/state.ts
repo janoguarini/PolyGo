@@ -1,3 +1,4 @@
+import { STREAK_DAYS_FOR, UNITS_PER_LEVEL } from '@shared/cosmeticRewards';
 import type { CosmeticItem } from '@shared/cosmetics';
 
 import { getStrings } from '@/i18n';
@@ -13,9 +14,41 @@ export type CosmeticStatus =
   | { kind: 'equipped' }
   | { kind: 'unlocked' }
   | { kind: 'buy'; price: number }
-  | { kind: 'locked'; reason: LockReason; hint: string };
+  | { kind: 'locked'; reason: LockReason; hint: string; progress?: { done: number; goal: number } };
 
-export type LockReason = 'plus' | 'referral' | 'event' | 'rank' | 'season' | 'missing_art';
+/** Lo que devuelve el servidor sobre el avance hacia las recompensas de racha e idioma. */
+export interface RewardProgress {
+  /** Mejor racha de la vida (la que usan los hitos). */
+  bestStreak: number;
+  /** Unidades completas por ítem de idioma (sobre UNITS_PER_LEVEL). */
+  courseUnits: Record<string, number>;
+}
+
+/** Avance de una recompensa de racha o idioma (null si el servidor todavía no respondió). */
+export function rewardProgress(
+  item: CosmeticItem,
+  progress: RewardProgress | undefined,
+): { done: number; goal: number } | undefined {
+  if (!progress) return undefined;
+  if (item.source === 'streak') {
+    const goal = STREAK_DAYS_FOR(item.id) ?? 0;
+    return goal ? { done: Math.min(progress.bestStreak, goal), goal } : undefined;
+  }
+  if (item.source === 'course') {
+    return { done: Math.min(progress.courseUnits[item.id] ?? 0, UNITS_PER_LEVEL), goal: UNITS_PER_LEVEL };
+  }
+  return undefined;
+}
+
+export type LockReason =
+  | 'plus'
+  | 'referral'
+  | 'event'
+  | 'rank'
+  | 'season'
+  | 'streak'
+  | 'course'
+  | 'missing_art';
 
 export interface CosmeticContext {
   owned: ReadonlySet<string>;
@@ -23,6 +56,8 @@ export interface CosmeticContext {
   plus: boolean | undefined;
   /** Ganó al menos una ranked en su idioma. */
   placed: boolean;
+  /** Progreso hacia las recompensas (lo calcula el servidor: sync_cosmetic_rewards). */
+  progress?: RewardProgress;
 }
 
 export function isUnlocked(item: CosmeticItem, ctx: CosmeticContext): boolean {
@@ -58,6 +93,9 @@ export function cosmeticStatus(
       return { kind: 'locked', reason: 'event', hint };
     case 'rank':
       return { kind: 'locked', reason: 'rank', hint };
+    case 'streak':
+    case 'course':
+      return { kind: 'locked', reason: item.source, hint, progress: rewardProgress(item, ctx.progress) };
     default:
       return { kind: 'locked', reason: 'season', hint };
   }

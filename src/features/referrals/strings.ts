@@ -1,4 +1,4 @@
-import type { BadgeId, ReferralMissingStep } from '@shared/referrals';
+import type { ReferralBadgeId, ReferralMissingStep } from '@shared/referrals';
 
 import { defineStrings } from '@/i18n';
 
@@ -12,7 +12,7 @@ export const referralStrings = defineStrings({
       recruiter: { name: 'Reclutador', description: '3 amigos aprendiendo contigo' },
       ambassador: { name: 'Embajador PolyGo', description: '5 amigos aprendiendo contigo' },
       elite_inviter: { name: 'Invitador Élite', description: '10 amigos aprendiendo contigo' },
-    } satisfies Record<BadgeId, { name: string; description: string }>,
+    } satisfies Record<ReferralBadgeId, { name: string; description: string }>,
     missingStep: {
       verify_email: 'Falta verificar su email',
       onboarding: 'Falta terminar el registro',

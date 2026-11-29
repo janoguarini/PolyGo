@@ -1,8 +1,22 @@
 import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import { Ban, Check, Crown, Gem, Gift, Hourglass, Lock, Swords, Trophy } from 'lucide-react-native';
+import {
+  Ban,
+  BookOpen,
+  Check,
+  Crown,
+  Flame,
+  Gem,
+  Gift,
+  Hourglass,
+  Lock,
+  Swords,
+  Trophy,
+} from 'lucide-react-native';
 import { Image, Pressable, StyleSheet, View } from 'react-native';
+
+import { useCosmeticRewards } from './rewards';
 
 import { useState } from 'react';
 
@@ -46,7 +60,9 @@ export function useCosmeticContext(owned: ReadonlySet<string>): CosmeticContext 
   const me = useMyProfile();
   const r = me.data?.rating ?? null;
   const placed = Boolean(r && r.wins > 0);
-  return { owned, plus, placed, rating: placed && r ? r.rating : null };
+  // Avance hacia recompensas de racha e idioma (servidor). Sin datos, no se muestra progreso.
+  const progress = useCosmeticRewards().data?.progress;
+  return { owned, plus, placed, progress, rating: placed && r ? r.rating : null };
 }
 
 /** Ficha de un ítem en la grilla: cómo queda, rareza, estado y precio o requisito. */
@@ -224,12 +240,19 @@ function StatusChip({ status }: { status: CosmeticStatus }) {
               ? Swords
               : status.reason === 'missing_art'
                 ? Hourglass
-                : Lock;
+                : status.reason === 'streak'
+                  ? Flame
+                  : status.reason === 'course'
+                    ? BookOpen
+                    : status.reason === 'season'
+                      ? Trophy
+                      : Lock;
       return (
         <View style={styles.chipRow}>
           <Icon color={colors.textMuted} size={13} />
           <Text variant="caption" color="textMuted" numberOfLines={1}>
             {t.status(status)}
+            {status.progress ? ` ${status.progress.done}/${status.progress.goal}` : ''}
           </Text>
         </View>
       );

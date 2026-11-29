@@ -1,7 +1,7 @@
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { createDb, createUser, as } from './harness.mjs';
+import { createDb, createUser, as, applySharedMirrorPending } from './harness.mjs';
 import { COSMETICS } from '../../shared/cosmetics.ts';
 import { POLYS } from '../../shared/polys.ts';
 
@@ -9,6 +9,8 @@ let db;
 
 before(async () => {
   db = await createDb();
+  // El catálogo de shared/ va con las pendientes que lo cambian (harness: SHARED_MIRROR_PENDING).
+  await applySharedMirrorPending(db);
 });
 
 const TZ = 'UTC';
@@ -124,12 +126,17 @@ test('equipar: sólo lo propio y del tipo correcto; null lo saca', async () => {
   await equip(u, 'frame', 'frame_basic');
   await equip(u, 'background', 'bg_solid');
   assert.deepEqual(await equipped(u), { frame_id: 'frame_basic', background_id: 'bg_solid' });
-  // Sin arte aprobado no se puede poner, aunque fuera tuyo.
+  // Sin arte aprobado no se puede poner, aunque fuera tuyo (se simula «sin arte»: hoy todos lo tienen).
+  const diamondWas = (
+    await db.query(`select is_available as a from public.cosmetic_items where id = 'frame_diamond'`)
+  ).rows[0].a;
+  await db.query(`update public.cosmetic_items set is_available = false where id = 'frame_diamond'`);
   await db.query(
     `insert into public.user_cosmetics (user_id, item_id, source) values ($1, 'frame_diamond', 'gift')`,
     [u],
   );
   await assert.rejects(equip(u, 'frame', 'frame_diamond'), /item_unavailable/);
+  await db.query(`update public.cosmetic_items set is_available = $1 where id = 'frame_diamond'`, [diamondWas]);
   await equip(u, 'frame', 'frame_stellar');
 
   // La app no puede ponerse un marco directo en el perfil.
@@ -169,7 +176,12 @@ test('skins: comprar, equipar y no poder ponerse una ajena', async () => {
   await assert.rejects(setAvatar(u, 'skin-ninja'), /item_not_owned/);
   await assert.rejects(equip(u, 'skin', 'skin-ninja'), /item_not_owned/);
   await assert.rejects(setAvatar(u, 'skin-inventada'), /invalid_avatar/);
+  const omegaWas = (
+    await db.query(`select is_available as a from public.cosmetic_items where id = 'skin-omega'`)
+  ).rows[0].a;
+  await db.query(`update public.cosmetic_items set is_available = false where id = 'skin-omega'`);
   await assert.rejects(setAvatar(u, 'skin-omega'), /item_unavailable/);
+  await db.query(`update public.cosmetic_items set is_available = $1 where id = 'skin-omega'`, [omegaWas]);
   assert.equal(await avatarOf(u), 'skin-classic');
 
   assert.deepEqual(await buy(u, 'skin-ninja'), {

@@ -68,7 +68,8 @@ describe('catálogo de cosméticos', () => {
   it('lo exclusivo (Plus e invitaciones) nunca tiene precio', () => {
     for (const item of COSMETICS.filter((c) => c.rarity === 'exclusive')) {
       expect(item.price).toBeNull();
-      expect(['plus', 'referral']).toContain(item.source);
+      // Exclusivo = se gana: Plus, invitaciones, racha, idioma o temporada (shared/cosmeticRewards.ts).
+      expect(['plus', 'referral', 'streak', 'course', 'season']).toContain(item.source);
     }
   });
 

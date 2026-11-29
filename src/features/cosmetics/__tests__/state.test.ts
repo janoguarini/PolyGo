@@ -1,4 +1,4 @@
-import { cosmeticById, type CosmeticItem } from '@shared/cosmetics';
+import { COSMETICS, cosmeticById, type CosmeticItem } from '@shared/cosmetics';
 
 import { cosmeticStatus, isUnlocked, type CosmeticContext } from '../state';
 
@@ -41,11 +41,9 @@ describe('estado de un cosmético', () => {
   it('premios de invitación: sin precio y con su requisito', () => {
     const legend = item('frame_referral_legend');
     expect(legend.price).toBeNull();
-    // Hoy falta el arte: aunque lo tuviera, todavía no se equipa.
-    expect(cosmeticStatus(legend, ctx({ owned: new Set([legend.id]) }), null)).toMatchObject({
-      kind: 'locked',
-      reason: 'missing_art',
-    });
+    // Con arte (colección 3): si lo ganó, se usa; si no, pide las invitaciones.
+    expect(cosmeticStatus(legend, ctx({ owned: new Set([legend.id]) }), null)).toEqual({ kind: 'unlocked' });
+    expect(cosmeticStatus(legend, ctx(), null)).toMatchObject({ kind: 'locked', reason: 'referral' });
     expect(isUnlocked(legend, ctx({ plus: true }))).toBe(false);
   });
 
@@ -62,7 +60,9 @@ describe('estado de un cosmético', () => {
   it('gratis siempre; sin arte, nunca', () => {
     expect(isUnlocked(item('skin-classic'), ctx())).toBe(true);
     expect(isUnlocked(item('bg_solid'), ctx())).toBe(true);
-    expect(cosmeticStatus(item('skin-omega'), ctx(), null)).toMatchObject({
+    // Hoy ningún ítem del catálogo espera arte: se prueba la regla con uno marcado «sin arte».
+    const noArt = { ...item('skin-omega'), available: false };
+    expect(cosmeticStatus(noArt, ctx({ owned: new Set([noArt.id]) }), null)).toMatchObject({
       kind: 'locked',
       reason: 'missing_art',
     });
@@ -73,5 +73,30 @@ describe('estado de un cosmético', () => {
     expect(cosmeticStatus(item('bg_ocean'), ctx({ owned: new Set(['bg_ocean']) }), null)).toEqual({
       kind: 'unlocked',
     });
+  });
+});
+
+describe('recompensas de racha e idioma', () => {
+  const progress = { bestStreak: 18, courseUnits: { 'skin-italian': 7 } };
+  it('muestran el requisito con el avance del servidor', () => {
+    const streak = COSMETICS.find((c) => c.id === 'frame_streak_30')!;
+    expect(cosmeticStatus(streak, { owned: new Set(), plus: false, placed: false, progress }, null)).toMatchObject({
+      kind: 'locked',
+      reason: 'streak',
+      progress: { done: 18, goal: 30 },
+    });
+    const skin = COSMETICS.find((c) => c.id === 'skin-italian')!;
+    expect(cosmeticStatus(skin, { owned: new Set(), plus: false, placed: false, progress }, null)).toMatchObject({
+      kind: 'locked',
+      reason: 'course',
+      progress: { done: 7, goal: 12 },
+    });
+  });
+  it('ganadas: se usan; y nunca se venden', () => {
+    const streak = COSMETICS.find((c) => c.id === 'frame_streak_30')!;
+    expect(streak.price).toBeNull();
+    expect(
+      cosmeticStatus(streak, { owned: new Set([streak.id]), plus: false, placed: false, progress }, null),
+    ).toEqual({ kind: 'unlocked' });
   });
 });

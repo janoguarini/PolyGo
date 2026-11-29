@@ -16,6 +16,7 @@ import { useApplyProfileInterfaceLanguage } from '@/features/courses/hooks';
 import { useClientCompatibility } from '@/features/compat/hooks';
 import { mustUpdate } from '@/features/compat/status';
 import { UpdateRequired } from '@/features/compat/UpdateRequired';
+import { RewardToast } from '@/features/cosmetics/RewardToast';
 import { PolysToast } from '@/features/polys/PolysToast';
 import { useApplySoundEffectsPref } from '@/features/preferences/soundEffects';
 import { useMyProfile } from '@/features/profile/hooks';
@@ -188,6 +189,7 @@ function RootNavigator() {
         <Stack.Screen name="invite/[code]" options={{ animation: 'none' }} />
       </Stack>
       {signedIn && onboarded ? <PolysToast /> : null}
+      {signedIn && onboarded ? <RewardToast /> : null}
       {signedIn && onboarded ? <XpCelebration /> : null}
       {signedIn && onboarded ? <ReferralBootstrap /> : null}
       {/* AdMob Fase 1: sólo builds de desarrollo (anuncios de prueba). Siempre montado mientras

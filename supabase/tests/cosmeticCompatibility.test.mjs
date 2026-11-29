@@ -3,7 +3,7 @@
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { createDb, createUser, as } from './harness.mjs';
+import { createDb, createUser, as, applySharedMirrorPending } from './harness.mjs';
 import { COSMETICS } from '../../shared/cosmetics.ts';
 import { SKIN_COMPATIBILITY, isCosmeticCompatible } from '../../shared/cosmeticCompatibility.ts';
 
@@ -11,6 +11,8 @@ let db;
 
 before(async () => {
   db = await createDb();
+  // El catálogo de shared/ va con las pendientes que lo cambian (harness: SHARED_MIRROR_PENDING).
+  await applySharedMirrorPending(db);
 });
 
 const one = async (sql, params = []) => (await db.query(sql, params)).rows[0];

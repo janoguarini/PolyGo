@@ -1,6 +1,7 @@
 import type { ImageSourcePropType } from 'react-native';
 
 import type { TierId } from '@shared/ranking';
+import type { BadgeId } from '@shared/referrals';
 
 /**
  * Arte de la colección de perfil (assets/profile, WebP optimizados desde los PNG originales; ver
@@ -54,6 +55,14 @@ export const FRAME_ART: Record<string, FrameArt> = {
     0.2969,
   ),
   frame_plus: art(require('../../../assets/profile/frames/exclusive/plus.webp'), 0.497, 0.5, 0.327),
+  // Colección 3: hueco medido con scripts/measure-frame-hole.cjs sobre los PNG limpios.
+  frame_diamond: art(require('../../../assets/profile/frames/cosmetic/diamond-shop.png'), 0.5067, 0.5126, 0.2711),
+  frame_referral_legend: art(require('../../../assets/profile/frames/exclusive/referral-legend.png'), 0.4977, 0.5152, 0.2797),
+  frame_event: art(require('../../../assets/profile/frames/exclusive/event.png'), 0.5035, 0.5158, 0.2808),
+  frame_streak_30: art(require('../../../assets/profile/frames/exclusive/streak-30.png'), 0.4923, 0.5084, 0.2908),
+  frame_streak_100: art(require('../../../assets/profile/frames/exclusive/streak-100.png'), 0.4983, 0.5088, 0.2926),
+  frame_streak_365: art(require('../../../assets/profile/frames/exclusive/streak-365.png'), 0.5012, 0.5079, 0.2883),
+  frame_season_1: art(require('../../../assets/profile/frames/exclusive/season-1.png'), 0.4996, 0.515, 0.2879),
 };
 
 export const RANK_FRAME_ART: Record<TierId, FrameArt> = {
@@ -80,4 +89,16 @@ export const BACKGROUND_IMAGES: Record<string, ImageSourcePropType> = {
   bg_space: require('../../../assets/profile/backgrounds/space.webp'),
   bg_galaxy: require('../../../assets/profile/backgrounds/galaxy.webp'),
   bg_dimension: require('../../../assets/profile/backgrounds/dimension.webp'),
+  bg_temple: require('../../../assets/profile/backgrounds/temple.png'),
+  bg_plus_diamond: require('../../../assets/profile/backgrounds/plus-diamond.png'),
+};
+
+/** Insignias ilustradas del perfil (assets/profile/badges, 256 × 256). */
+export const BADGE_IMAGES: Record<BadgeId, ImageSourcePropType> = {
+  recruiter: require('../../../assets/profile/badges/recruiter.png'),
+  ambassador: require('../../../assets/profile/badges/ambassador.png'),
+  elite_inviter: require('../../../assets/profile/badges/elite-inviter.png'),
+  season_1_gold: require('../../../assets/profile/badges/season-1-gold.png'),
+  season_1_diamond: require('../../../assets/profile/badges/season-1-diamond.png'),
+  season_1_grandmaster: require('../../../assets/profile/badges/season-1-grandmaster.png'),
 };

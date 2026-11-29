@@ -7,7 +7,12 @@
  * El código de invitación es el código de amigo de siempre (profiles.public_code, 'PG-XXXXXX').
  */
 
-export type BadgeId = 'recruiter' | 'ambassador' | 'elite_inviter';
+import type { SeasonBadgeId } from './cosmeticRewards';
+
+/** Insignias de invitaciones (las entrega refresh_referrals). */
+export type ReferralBadgeId = 'recruiter' | 'ambassador' | 'elite_inviter';
+/** Todas las insignias del perfil: invitaciones y temporadas (shared/cosmeticRewards.ts). */
+export type BadgeId = ReferralBadgeId | SeasonBadgeId;
 
 export interface ReferralMilestone {
   /** Amigos válidos necesarios. */
@@ -15,7 +20,7 @@ export interface ReferralMilestone {
   polys: number;
   /** Días de PolyGo Plus (energía ilimitada) que se suman (20261225120100_referral_plus_days). */
   plus_days: number;
-  badge: BadgeId;
+  badge: ReferralBadgeId;
   /** Cosméticos exclusivos que se desbloquean (ids de shared/cosmetics.ts). */
   items: readonly string[];
 }
@@ -45,6 +50,15 @@ export const BADGES: Record<BadgeId, { name: string; description: string }> = {
   recruiter: { name: 'Reclutador', description: '3 amigos aprendiendo contigo' },
   ambassador: { name: 'Embajador PolyGo', description: '5 amigos aprendiendo contigo' },
   elite_inviter: { name: 'Invitador Élite', description: '10 amigos aprendiendo contigo' },
+  season_1_gold: { name: 'Temporada 1 · Oro', description: 'Terminaste la Temporada 1 en Oro o más' },
+  season_1_diamond: {
+    name: 'Temporada 1 · Diamante',
+    description: 'Terminaste la Temporada 1 en Diamante o más',
+  },
+  season_1_grandmaster: {
+    name: 'Temporada 1 · Gran Maestro',
+    description: 'Terminaste la Temporada 1 en Gran Maestro',
+  },
 };
 
 /** Paso que le falta a una invitación pendiente (lo calcula el servidor). */

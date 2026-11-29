@@ -61,11 +61,11 @@ export const SKIN_COMPATIBILITY: Partial<Record<SkinId, SkinCompatibility>> = {
     backgrounds: ['bg_aurora', 'bg_mountain', 'bg_galaxy', 'bg_dimension'],
   },
   'skin-titan': {
-    frames: ['frame_crystal', 'frame_elite', 'frame_master'],
+    frames: ['frame_crystal', 'frame_elite', 'frame_master', 'frame_diamond'],
     backgrounds: ['bg_neon', 'bg_space', 'bg_galaxy', 'bg_dimension'],
   },
   'skin-diamond': {
-    frames: ['frame_stellar', 'frame_crystal', 'frame_elite'],
+    frames: ['frame_stellar', 'frame_crystal', 'frame_elite', 'frame_diamond'],
     backgrounds: ['bg_aurora', 'bg_space', 'bg_galaxy', 'bg_dimension'],
   },
 };
