@@ -156,11 +156,13 @@ function Reward({
 }) {
   const styles = useStyles();
   const t = useStrings(friendsStrings);
+  // Economía v2: los retos de Amigos siguen como progreso social, sin Polys (reward 0).
+  const paid = mission.reward > 0;
   if (claimable)
     return (
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={t.claimA11y(mission.reward)}
+        accessibilityLabel={paid ? t.claimA11y(mission.reward) : t.markDoneA11y}
         accessibilityState={{ busy: claiming }}
         disabled={claiming}
         onPress={onClaim}
@@ -169,16 +171,24 @@ function Reward({
       >
         {claiming ? (
           <ActivityIndicator color={colors.backgroundDeep} size="small" />
-        ) : (
+        ) : paid ? (
           <>
             <PolyCoin size={14} />
             <Text variant="caption" style={styles.claimText}>
               +{mission.reward}
             </Text>
           </>
+        ) : (
+          <CheckCircle2 color={colors.backgroundDeep} size={18} />
         )}
       </Pressable>
     );
+  if (!paid)
+    return mission.claimed ? (
+      <View style={styles.reward} accessible accessibilityLabel={t.doneA11y}>
+        <CheckCircle2 color={colors.success} size={18} />
+      </View>
+    ) : null;
   return (
     <View
       style={[styles.reward, mission.claimed && styles.rewardClaimed]}

@@ -7,6 +7,8 @@ import { userTimeZone } from '@/features/learning/api';
 import { invalidateLearningProgress } from '@/features/learning/invalidate';
 import { requireSupabase } from '@/lib/supabase';
 
+import type { PolyDailyBuckets } from './daily';
+
 export interface PolyGrant {
   reason: PolyReason;
   ref: string;
@@ -17,6 +19,8 @@ export interface PolysState {
   balance: number;
   /** Lo acreditado en esta sincronización (vacío si no había nada nuevo). */
   granted: PolyGrant[];
+  /** Presupuestos del día (sólo con la economía v2 encendida). */
+  daily?: PolyDailyBuckets;
 }
 
 /**

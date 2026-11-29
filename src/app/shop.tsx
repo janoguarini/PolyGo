@@ -35,6 +35,7 @@ import { cosmeticStatus, type CosmeticStatus } from '@/features/cosmetics/state'
 import { RARITY_COLORS } from '@/features/cosmetics/visuals';
 import { useDailyMissions } from '@/features/missions/api';
 import { useMyProfile } from '@/features/profile/hooks';
+import { DailyEarningsCard } from '@/features/polys/DailyEarningsCard';
 import { usePolys, useStreakRepair } from '@/features/polys/api';
 import { buyPolysStrings } from '@/features/polys/buyPolysStrings';
 import { FreezeCard, StreakRepairCard } from '@/features/polys/StreakCards';
@@ -121,6 +122,8 @@ export default function ShopScreen() {
         </Pressable>
       </View>
 
+      {/* Polys de hoy (sólo con la economía v2 encendida: si no, no dibuja nada). */}
+      <DailyEarningsCard />
       {repair.data ? <StreakRepairCard offer={repair.data} /> : null}
       {missions.data ? (
         <FreezeCard freezes={missions.data.freezes} max={missions.data.max_freezes} />

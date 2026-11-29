@@ -1,0 +1,41 @@
+{
+  "generated": "2026-11-29T15:17:07.407Z",
+  "md5": {
+    "public.poly_credit(uuid, integer, text, text)": "e7fdfe09281bd81d22204842f596120f",
+    "public.sync_polys(text)": "7803f16b3f2cebd4716fdc16e4b391fd",
+    "public.get_daily_missions(text)": "1ebb6ccedd459221be478cf61d9996bf",
+    "public.claim_mission_reward(text)": "8df5fba40063f1d9b10c2202edf6f97c",
+    "public.get_friend_daily_missions(text)": "cb8988a637469f024275d591549009e4",
+    "public.claim_friend_daily_mission(text, text)": "0d2685d3ef53a59db09d89a780f5d1a7"
+  },
+  "allowed": {
+    "public.poly_credit(uuid, integer, text, text)": [
+      "e7fdfe09281bd81d22204842f596120f"
+    ],
+    "public.sync_polys(text)": [
+      "7803f16b3f2cebd4716fdc16e4b391fd",
+      "4ed2dee19dd5202d2519d8187860ad1d"
+    ],
+    "public.get_daily_missions(text)": [
+      "1ebb6ccedd459221be478cf61d9996bf"
+    ],
+    "public.claim_mission_reward(text)": [
+      "8df5fba40063f1d9b10c2202edf6f97c"
+    ],
+    "public.get_friend_daily_missions(text)": [
+      "cb8988a637469f024275d591549009e4"
+    ],
+    "public.claim_friend_daily_mission(text, text)": [
+      "0d2685d3ef53a59db09d89a780f5d1a7"
+    ]
+  },
+  "prod_verified": {
+    "public.sync_polys(text)": {
+      "md5": "4ed2dee19dd5202d2519d8187860ad1d",
+      "file": "prod-sync_polys.sql",
+      "note": "prechequeo 2026-11-29: igual al repo salvo el comentario «El bloqueo serializa…»"
+    }
+  },
+  "reason_check": "CHECK ((reason = ANY ('{achievement,chest,friend_challenge,iap,lesson_perfect,mission,rank,ranked_win,referral,season,shop_freeze,shop_item,streak,streak_repair,unit,weekly,welcome,welcome_week,share}'::text[])))",
+  "reason_count": 19
+}

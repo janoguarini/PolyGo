@@ -1,4 +1,5 @@
 import { missionTitle, type MissionId } from '@shared/missions';
+import type { MissionMetric, MissionSlot } from '@shared/polysDaily';
 
 import { defineStrings } from '@/i18n';
 
@@ -79,18 +80,38 @@ function missionTitleFr(id: MissionId, target: number): string {
 export const missionStrings = defineStrings({
   es: {
     title: (id: MissionId, target: number) => missionTitle(id, target),
+    /** Una meta de misión v2 (shared/polysDaily.ts). */
+    goal: (metric: MissionMetric, n: number) =>
+      metric === 'review' ? `Haz ${n} ${s(n, 'repaso', 'repasos')}` : missionTitle(metric, n),
+    slot: {
+      learn: 'Aprender',
+      compete: 'Competir',
+      combo: 'Misión combinada',
+    } satisfies Record<MissionSlot, string>,
   },
   en: {
     title: (id: MissionId, target: number) => missionTitleEn(id, target),
+    goal: (metric: MissionMetric, n: number) =>
+      metric === 'review' ? `Do ${n} ${s(n, 'review', 'reviews')}` : missionTitleEn(metric, n),
+    slot: { learn: 'Learn', compete: 'Compete', combo: 'Combo mission' },
   },
   'pt-BR': {
     title: (id: MissionId, target: number) => missionTitlePt(id, target),
+    goal: (metric: MissionMetric, n: number) =>
+      metric === 'review' ? `Faça ${n} ${s(n, 'revisão', 'revisões')}` : missionTitlePt(metric, n),
+    slot: { learn: 'Aprender', compete: 'Competir', combo: 'Missão combinada' },
   },
   it: {
     title: (id: MissionId, target: number) => missionTitleIt(id, target),
+    goal: (metric: MissionMetric, n: number) =>
+      metric === 'review' ? `Fai ${n} ${s(n, 'ripasso', 'ripassi')}` : missionTitleIt(metric, n),
+    slot: { learn: 'Imparare', compete: 'Competere', combo: 'Missione combinata' },
   },
   fr: {
     title: (id: MissionId, target: number) => missionTitleFr(id, target),
+    goal: (metric: MissionMetric, n: number) =>
+      metric === 'review' ? `Fais ${n} ${s(n, 'révision', 'révisions')}` : missionTitleFr(metric, n),
+    slot: { learn: 'Apprendre', compete: 'Rivaliser', combo: 'Mission combinée' },
   },
 });
 
@@ -111,6 +132,12 @@ export const dailyRewardStrings = defineStrings({
     weeklyA11y: 'Progreso del bonus semanal',
     jackpot: '¡Cofre de la suerte!',
     includesWeekly: (bonus: number) => `Incluye el bonus semanal (+${bonus})`,
+    // Economía v2: el 5.º cofre de la semana da un protector de racha.
+    introFreeze: (total: number, days: number) =>
+      `Completa las ${total} misiones y abre el cofre del día.\nÁbrelo ${days} días de la semana y gana un protector de racha.`,
+    weeklyFreezeProgress: (opened: number, days: number) => `Protector semanal: ${opened}/${days} cofres`,
+    weeklyFreezeClaimed: 'Protector semanal cobrado',
+    includesFreeze: 'Incluye un protector de racha',
     opened: '¡Cofre abierto!',
     alreadyOpened: 'Ya abriste el cofre de hoy. ¡Mañana hay misiones nuevas!',
     claim: 'Reclamar recompensa',
@@ -131,6 +158,11 @@ export const dailyRewardStrings = defineStrings({
     weeklyA11y: 'Weekly bonus progress',
     jackpot: 'Lucky chest!',
     includesWeekly: (bonus: number) => `Includes the weekly bonus (+${bonus})`,
+    introFreeze: (total: number, days: number) =>
+      `Complete all ${total} missions and open today’s chest.\nOpen it ${days} days this week to earn a streak freeze.`,
+    weeklyFreezeProgress: (opened: number, days: number) => `Weekly freeze: ${opened}/${days} chests`,
+    weeklyFreezeClaimed: 'Weekly freeze claimed',
+    includesFreeze: 'Includes a streak freeze',
     opened: 'Chest opened!',
     alreadyOpened: 'You already opened today’s chest. New missions tomorrow!',
     claim: 'Claim reward',
@@ -151,6 +183,11 @@ export const dailyRewardStrings = defineStrings({
     weeklyA11y: 'Progresso do bônus semanal',
     jackpot: 'Baú da sorte!',
     includesWeekly: (bonus: number) => `Inclui o bônus semanal (+${bonus})`,
+    introFreeze: (total: number, days: number) =>
+      `Complete as ${total} missões e abra o baú do dia.\nAbra ${days} dias na semana e ganhe um protetor de sequência.`,
+    weeklyFreezeProgress: (opened: number, days: number) => `Protetor semanal: ${opened}/${days} baús`,
+    weeklyFreezeClaimed: 'Protetor semanal resgatado',
+    includesFreeze: 'Inclui um protetor de sequência',
     opened: 'Baú aberto!',
     alreadyOpened: 'Você já abriu o baú de hoje. Amanhã tem missões novas!',
     claim: 'Resgatar recompensa',
@@ -173,6 +210,12 @@ export const dailyRewardStrings = defineStrings({
     weeklyA11y: 'Progressi del bonus settimanale',
     jackpot: 'Forziere fortunato!',
     includesWeekly: (bonus: number) => `Include il bonus settimanale (+${bonus})`,
+    introFreeze: (total: number, days: number) =>
+      `Completa tutte le ${total} missioni e apri il forziere del giorno.\nAprilo ${days} giorni a settimana e ottieni una protezione serie.`,
+    weeklyFreezeProgress: (opened: number, days: number) =>
+      `Protezione settimanale: ${opened}/${days} forzieri`,
+    weeklyFreezeClaimed: 'Protezione settimanale riscattata',
+    includesFreeze: 'Include una protezione serie',
     opened: 'Forziere aperto!',
     alreadyOpened: 'Hai già aperto il forziere di oggi. Domani ci sono nuove missioni!',
     claim: 'Riscatta ricompensa',
@@ -194,6 +237,12 @@ export const dailyRewardStrings = defineStrings({
     weeklyA11y: 'Progression du bonus de la semaine',
     jackpot: 'Coffre chanceux !',
     includesWeekly: (bonus: number) => `Inclut le bonus de la semaine (+${bonus})`,
+    introFreeze: (total: number, days: number) =>
+      `Termine les ${total} missions et ouvre le coffre du jour.\nOuvre-le ${days} jours dans la semaine et gagne une protection de série.`,
+    weeklyFreezeProgress: (opened: number, days: number) =>
+      `Protection de la semaine : ${opened}/${days} coffres`,
+    weeklyFreezeClaimed: 'Protection de la semaine récupérée',
+    includesFreeze: 'Inclut une protection de série',
     opened: 'Coffre ouvert !',
     alreadyOpened: 'Tu as déjà ouvert le coffre du jour. Nouvelles missions demain !',
     claim: 'Récupérer la récompense',

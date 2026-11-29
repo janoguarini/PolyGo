@@ -72,7 +72,11 @@ export type PolyReason =
   /** Calendario de bienvenida de 7 días (shared/welcomeRewards.ts). */
   | 'welcome_week'
   /** Compartir un logro como tarjeta (shared/share.ts). */
-  | 'share';
+  | 'share'
+  /** Economía v2 (shared/polysDaily.ts): lección nueva, repaso y partida Ranked válida. */
+  | 'lesson'
+  | 'review'
+  | 'ranked_match';
 
 /** Texto corto de cada movimiento, para el aviso de "+5 Polys". */
 export function polyReasonLabel(reason: PolyReason): string {
@@ -111,5 +115,11 @@ export function polyReasonLabel(reason: PolyReason): string {
       return 'Recompensa de bienvenida';
     case 'share':
       return 'Logro compartido';
+    case 'lesson':
+      return 'Lección nueva';
+    case 'review':
+      return 'Repaso';
+    case 'ranked_match':
+      return 'Partida Ranked';
   }
 }

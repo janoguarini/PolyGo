@@ -180,6 +180,8 @@ export const friendsStrings = defineStrings({
     claimA11y: (n: number) => `Reclamar ${n} Polys`,
     rewardClaimed: 'Premio cobrado',
     rewardA11y: (n: number) => `Premio: ${n} Polys`,
+    markDoneA11y: 'Marcar el reto como cumplido',
+    doneA11y: 'Reto cumplido',
     friendsDone: (first: string, others: number, done: number) =>
       `${first}${others > 0 ? ` y ${others} más` : ''} ${done === 1 ? 'ya la completó' : 'ya la completaron'}`,
     // FriendActivityFeed
@@ -270,6 +272,8 @@ export const friendsStrings = defineStrings({
     claimA11y: (n: number) => `Claim ${n} Polys`,
     rewardClaimed: 'Reward claimed',
     rewardA11y: (n: number) => `Reward: ${n} Polys`,
+    markDoneA11y: 'Mark the challenge as done',
+    doneA11y: 'Challenge done',
     // En inglés el verbo no cambia con la cantidad.
     friendsDone: (first: string, others: number, _done: number) =>
       `${first}${others > 0 ? ` and ${others} more` : ''} already did it`,
@@ -354,6 +358,8 @@ export const friendsStrings = defineStrings({
     claimA11y: (n: number) => `Resgatar ${n} Polys`,
     rewardClaimed: 'Prêmio resgatado',
     rewardA11y: (n: number) => `Prêmio: ${n} Polys`,
+    markDoneA11y: 'Marcar o desafio como concluído',
+    doneA11y: 'Desafio concluído',
     friendsDone: (first: string, others: number, done: number) =>
       `${first}${others > 0 ? ` e mais ${others}` : ''} ${done === 1 ? 'já concluiu' : 'já concluíram'}`,
     loadingActivity: 'Carregando atividade',
@@ -438,6 +444,8 @@ export const friendsStrings = defineStrings({
     claimA11y: (n: number) => `Riscuoti ${n} Polys`,
     rewardClaimed: 'Premio riscosso',
     rewardA11y: (n: number) => `Premio: ${n} Polys`,
+    markDoneA11y: 'Segna la sfida come completata',
+    doneA11y: 'Sfida completata',
     friendsDone: (first: string, others: number, done: number) =>
       `${first}${others > 0 ? ` e altri ${others}` : ''} ${done === 1 ? 'l’ha già completata' : 'l’hanno già completata'}`,
     loadingActivity: 'Caricamento attività',
@@ -522,6 +530,8 @@ export const friendsStrings = defineStrings({
     claimA11y: (n: number) => `Récupérer ${n} Polys`,
     rewardClaimed: 'Récompense récupérée',
     rewardA11y: (n: number) => `Récompense : ${n} Polys`,
+    markDoneA11y: 'Marquer le défi comme réussi',
+    doneA11y: 'Défi réussi',
     friendsDone: (first: string, others: number, done: number) =>
       `${first}${others > 0 ? ` et ${others} autres` : ''} ${done === 1 ? 'l’a déjà terminée' : 'l’ont déjà terminée'}`,
     loadingActivity: 'Chargement de l’activité',

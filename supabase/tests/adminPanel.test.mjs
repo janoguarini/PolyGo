@@ -83,6 +83,7 @@ function rpcs() {
     ['admin_health()', []],
     ['admin_content($1)', [null]],
     ['admin_audit($1, $2)', [50, 0]],
+    ['admin_economy($1, $2, $3)', range],
   ];
 }
 

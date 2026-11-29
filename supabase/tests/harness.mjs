@@ -43,6 +43,11 @@ const EXCLUDED = new Set(
     .filter(Boolean),
 );
 
+const EXTRA_PENDING = (process.env.POLYGO_TEST_EXTRA_PENDING ?? '')
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean);
+
 /**
  * Base con todas las migraciones, o sólo con `files` (nombres de supabase/migrations/, en ese orden)
  * para probar cómo una migración trata datos que ya existían. `beforeMigrations(db)` corre después del
@@ -63,6 +68,17 @@ export async function createDb({ files: only, beforeMigrations } = {}) {
       await db.exec(readFileSync(join(MIGRATIONS_DIR, file), 'utf8'));
     } catch (err) {
       throw new Error(`Migración ${file} falló: ${err.message}`);
+    }
+  }
+  // Regresión con migraciones pendientes encima (POLYGO_TEST_EXTRA_PENDING="a.sql,b.sql", de
+  // supabase/pending/): las pruebas de siempre corren contra la base como quedaría al aplicarlas.
+  if (!only) {
+    for (const file of EXTRA_PENDING) {
+      try {
+        await db.exec(readFileSync(join(MIGRATIONS_DIR, '..', 'pending', file), 'utf8'));
+      } catch (err) {
+        throw new Error(`Pendiente ${file} falló: ${err.message}`);
+      }
     }
   }
   return db;

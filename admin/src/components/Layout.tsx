@@ -14,6 +14,7 @@ const CONTROLS: Record<SectionId, { period: boolean; filters: boolean }> = {
   growth: { period: true, filters: true },
   learning: { period: true, filters: true },
   ranked: { period: true, filters: true },
+  economy: { period: true, filters: true },
   retention: { period: true, filters: true },
   social: { period: true, filters: true },
   monetization: { period: true, filters: true },

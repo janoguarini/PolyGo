@@ -7,6 +7,7 @@ import { PanelProvider } from './lib/context.tsx';
 import { useRoute } from './lib/router.ts';
 import { AdminTools, Content, Health } from './pages/Ops.tsx';
 import { Marketing, Monetization, Notifications, Social } from './pages/Business.tsx';
+import { Economy } from './pages/Economy.tsx';
 import { Growth } from './pages/Growth.tsx';
 import { Learning } from './pages/Learning.tsx';
 import { Overview } from './pages/Overview.tsx';
@@ -40,6 +41,9 @@ function Panel({ session }: { session: Parameters<typeof Layout>[0]['session'] }
       break;
     case 'ranked':
       page = <Ranked />;
+      break;
+    case 'economy':
+      page = <Economy />;
       break;
     case 'retention':
       page = <Retention />;

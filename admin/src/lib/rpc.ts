@@ -14,6 +14,7 @@ export type AdminRpc =
   | 'admin_learning'
   | 'admin_ranked'
   | 'admin_leaderboard'
+  | 'admin_economy'
   | 'admin_retention'
   | 'admin_social'
   | 'admin_monetization'

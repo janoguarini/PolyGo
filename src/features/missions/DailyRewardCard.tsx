@@ -40,6 +40,16 @@ export function DailyRewardCard({ missions }: { missions: DailyMissions }) {
   const doneCount = missions.missions.filter((m) => m.done).length;
   const total = missions.missions.length;
   const opened = week.data?.days.filter((d) => d.polys !== null).length ?? 0;
+  // Economía v2: el bonus semanal es un protector de racha (su marca en el registro vale 0 Polys).
+  const freezeWeek = missions.version === 2;
+  const weeklyDone = week.data != null && week.data.weeklyBonus !== null;
+  const weeklyLabel = freezeWeek
+    ? weeklyDone
+      ? t.weeklyFreezeClaimed
+      : t.weeklyFreezeProgress(Math.min(opened, POLYS.weekly.days), POLYS.weekly.days)
+    : week.data?.weeklyBonus
+      ? t.weeklyClaimed(week.data.weeklyBonus)
+      : t.weeklyProgress(Math.min(opened, POLYS.weekly.days), POLYS.weekly.days);
 
   const onClaim = () =>
     claim.mutate(undefined, {
@@ -69,7 +79,9 @@ export function DailyRewardCard({ missions }: { missions: DailyMissions }) {
         </Animated.View>
       </View>
       <Text variant="bodyStrong" color="textStrong" align="center">
-        {t.intro(total, POLYS.weekly.days, POLYS.weekly.bonus)}
+        {freezeWeek
+          ? t.introFreeze(total, POLYS.weekly.days)
+          : t.intro(total, POLYS.weekly.days, POLYS.weekly.bonus)}
       </Text>
 
       <View style={styles.days} accessibilityLabel={t.weekA11y(opened)}>
@@ -116,13 +128,15 @@ export function DailyRewardCard({ missions }: { missions: DailyMissions }) {
 
       <View style={styles.weekly}>
         <Text variant="caption" color="text" style={styles.flex}>
-          {week.data?.weeklyBonus
-            ? t.weeklyClaimed(week.data.weeklyBonus)
-            : t.weeklyProgress(Math.min(opened, POLYS.weekly.days), POLYS.weekly.days)}
+          {weeklyLabel}
         </Text>
         <View style={styles.weeklyBar}>
           <ProgressBar
-            value={week.data?.weeklyBonus ? 1 : Math.min(1, opened / POLYS.weekly.days)}
+            value={
+              (freezeWeek ? weeklyDone : week.data?.weeklyBonus)
+                ? 1
+                : Math.min(1, opened / POLYS.weekly.days)
+            }
             colors={[colors.gold, colors.goldStrong]}
             accessibilityLabel={t.weeklyA11y}
           />
@@ -139,7 +153,9 @@ export function DailyRewardCard({ missions }: { missions: DailyMissions }) {
             <Text variant="bodyStrong" color="text" style={styles.shrink}>
               {claim.data.jackpot
                 ? t.jackpot
-                : claim.data.weekly_bonus > 0
+                : claim.data.weekly_freeze
+                  ? t.includesFreeze
+                  : claim.data.weekly_bonus > 0
                   ? t.includesWeekly(claim.data.weekly_bonus)
                   : t.opened}
             </Text>

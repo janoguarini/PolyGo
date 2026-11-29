@@ -7,7 +7,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { PolyCoin, Text, colors, radii, spacing, themedStyles } from '@/design-system';
 import { getStrings, useStrings } from '@/i18n';
 
+import { trackPolysSync } from './analytics';
 import { usePolys, type PolyGrant } from './api';
+import { newlyCapped, type PolyDailyBuckets } from './daily';
+import { polysDailyStrings } from './dailyStrings';
 import { polysStrings } from './strings';
 
 /** Ganancias ya anunciadas en esta sesión (la misma respuesta puede volver del caché). */
@@ -36,18 +39,36 @@ export function PolysToast() {
   const t = useStrings(polysStrings);
   const polys = usePolys();
   const insets = useSafeAreaInsets();
-  const [shown, setShown] = useState<{ id: number; total: number; label: string } | null>(null);
+  const daily = useStrings(polysDailyStrings);
+  const [shown, setShown] = useState<{
+    id: number;
+    total: number;
+    label: string;
+    note: string | null;
+  } | null>(null);
   const counter = useRef(0);
+  /** Presupuestos del día de la sincronización anterior (economía v2). */
+  const lastDaily = useRef<PolyDailyBuckets | undefined>(undefined);
 
-  const granted = polys.data?.granted;
+  const data = polys.data;
   useEffect(() => {
-    const fresh = (granted ?? []).filter((g) => !announced.has(`${g.reason}:${g.ref}`));
+    if (!data) return;
+    // Llegar al máximo siempre ocurre con una ganancia, así que el aviso va junto con ella.
+    const capped = newlyCapped(lastDaily.current, data.daily);
+    lastDaily.current = data.daily;
+    const fresh = data.granted.filter((g) => !announced.has(`${g.reason}:${g.ref}`));
     if (fresh.length === 0) return;
     for (const g of fresh) announced.add(`${g.reason}:${g.ref}`);
+    // Mismo criterio que el aviso: cada ganancia se cuenta una vez por sesión.
+    trackPolysSync(fresh, data.daily, capped);
     counter.current += 1;
-    setShown({ id: counter.current, ...grantSummary(fresh) });
+    setShown({
+      id: counter.current,
+      ...grantSummary(fresh),
+      note: capped.length ? capped.map((b) => daily.capToast(daily.buckets[b])).join(' · ') : null,
+    });
     void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-  }, [granted]);
+  }, [data, daily]);
 
   useEffect(() => {
     if (!shown) return;
@@ -65,16 +86,21 @@ export function PolysToast() {
         style={styles.toast}
         accessible
         accessibilityLiveRegion="polite"
-        accessibilityLabel={t.toastA11y(shown.total, shown.label)}
+        accessibilityLabel={`${t.toastA11y(shown.total, shown.label)}${shown.note ? `. ${shown.note}` : ''}`}
       >
         <PolyCoin size={30} />
-        <View>
+        <View style={styles.shrink}>
           <Text variant="bodyStrong" color="gold">
             +{shown.total} Polys
           </Text>
           <Text variant="caption" color="text">
             {shown.label}
           </Text>
+          {shown.note ? (
+            <Text variant="caption" color="success">
+              {shown.note}
+            </Text>
+          ) : null}
         </View>
       </Animated.View>
     </View>
@@ -84,6 +110,7 @@ export function PolysToast() {
 const useStyles = themedStyles(() =>
   StyleSheet.create({
     wrap: { position: 'absolute', left: 0, right: 0, alignItems: 'center', zIndex: 100 },
+    shrink: { flexShrink: 1 },
     toast: {
       flexDirection: 'row',
       alignItems: 'center',

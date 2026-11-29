@@ -8,6 +8,7 @@ export type SectionId =
   | 'growth'
   | 'learning'
   | 'ranked'
+  | 'economy'
   | 'retention'
   | 'social'
   | 'monetization'
@@ -23,6 +24,7 @@ export const SECTIONS: { id: SectionId; label: string; icon: string }[] = [
   { id: 'growth', label: 'Crecimiento', icon: '↗' },
   { id: 'learning', label: 'Aprendizaje', icon: '✎' },
   { id: 'ranked', label: 'Ranked', icon: '⚔' },
+  { id: 'economy', label: 'Economía', icon: '◈' },
   { id: 'retention', label: 'Retención', icon: '↻' },
   { id: 'social', label: 'Social', icon: '☍' },
   { id: 'monetization', label: 'Monetización', icon: '$' },
