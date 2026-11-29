@@ -175,7 +175,7 @@ nadie los tiene, los 10 nuevos no existen, posiciones 60–75 libres, tablas y f
 niveles de las reglas publicados (fr/it/pt/zh A2, en B2 en 4 cursos). Última migración en prod:
 `20270119120100_polys_economy_metrics`.
 
-- **Temporada 1 = Temporada Beta** (id 1, activa hasta 2027-01-01): decidido (A). Al cerrarla con
+- **Temporada 1 = Temporada Beta** (id 1; el 2026-11-29 se extendió hasta el 2027-03-31 23:59:59 hora de Buenos Aires): decidido (A). Al cerrarla con
   `close_season(1)` se entregan el marco y las insignias «TEMPORADA 1».
 - **Regla de idioma por curso:** la skin pide TODAS las unidades publicadas del nivel en un mismo curso (y al
   menos 12). Mezclar cursos (inglés desde es/pt/it/fr) no suma, y Francés A2 pide sus 13.
