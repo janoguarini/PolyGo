@@ -62,7 +62,7 @@ function dropBorderDebris(png) {
   for (const c of comps) {
     if (c === main) continue;
     // Restos de la hoja: tocan el borde, o son motas mínimas (< 0,05 % del dibujo principal).
-    if (c.border || c.pixels.length < main.pixels.length * 0.0005) {
+    if (c.border || c.pixels.length < main.pixels.length * 0.002) {
       for (const i of c.pixels) png.data[i * 4 + 3] = 0;
       cleared += c.pixels.length;
     }
@@ -87,14 +87,15 @@ function clearFrameCenter(png) {
       const x = Math.round(cx + Math.cos(ang) * r);
       const y = Math.round(cy + Math.sin(ang) * r);
       const i = y * w + x;
-      if (data[i * 4 + 3] >= SOLID && !gray(i)) {
+      // Primer píxel SÓLIDO de color: las motas semitransparentes del hueco no cuentan como aro.
+      if (data[i * 4 + 3] >= 200 && !gray(i)) {
         hits.push(r);
         break;
       }
     }
   }
   hits.sort((a, b) => a - b);
-  const limit = (hits[Math.floor(hits.length / 2)] ?? 0) + 2;
+  const limit = (hits[Math.floor(hits.length / 2)] ?? 0) - 2;
   const seen = new Uint8Array(w * h);
   const start = cy * w + cx;
   const stack = [start];
@@ -104,7 +105,8 @@ function clearFrameCenter(png) {
     const i = stack.pop();
     const opaque = data[i * 4 + 3] >= SOLID;
     if (opaque) {
-      if (!gray(i)) continue; // el aro de color: frontera
+      // Frontera: el aro (sólido y con color). Se vacían grises y motas semitransparentes.
+      if (!gray(i) && data[i * 4 + 3] >= 200) continue;
       data[i * 4 + 3] = 0;
       cleared++;
     }

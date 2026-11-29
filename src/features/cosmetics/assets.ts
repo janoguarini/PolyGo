@@ -56,13 +56,13 @@ export const FRAME_ART: Record<string, FrameArt> = {
   ),
   frame_plus: art(require('../../../assets/profile/frames/exclusive/plus.webp'), 0.497, 0.5, 0.327),
   // Colección 3: hueco medido con scripts/measure-frame-hole.cjs sobre los PNG limpios.
-  frame_diamond: art(require('../../../assets/profile/frames/cosmetic/diamond-shop.png'), 0.5067, 0.5126, 0.2711),
-  frame_referral_legend: art(require('../../../assets/profile/frames/exclusive/referral-legend.png'), 0.4977, 0.5152, 0.2797),
-  frame_event: art(require('../../../assets/profile/frames/exclusive/event.png'), 0.5035, 0.5158, 0.2808),
-  frame_streak_30: art(require('../../../assets/profile/frames/exclusive/streak-30.png'), 0.4923, 0.5084, 0.2908),
-  frame_streak_100: art(require('../../../assets/profile/frames/exclusive/streak-100.png'), 0.4983, 0.5088, 0.2926),
-  frame_streak_365: art(require('../../../assets/profile/frames/exclusive/streak-365.png'), 0.5012, 0.5079, 0.2883),
-  frame_season_1: art(require('../../../assets/profile/frames/exclusive/season-1.png'), 0.4996, 0.515, 0.2879),
+  frame_diamond: art(require('../../../assets/profile/frames/cosmetic/diamond-shop.png'), 0.4984, 0.5034, 0.2943),
+  frame_referral_legend: art(require('../../../assets/profile/frames/exclusive/referral-legend.png'), 0.4993, 0.4997, 0.3032),
+  frame_event: art(require('../../../assets/profile/frames/exclusive/event.png'), 0.4996, 0.5172, 0.3115),
+  frame_streak_30: art(require('../../../assets/profile/frames/exclusive/streak-30.png'), 0.4998, 0.5083, 0.2971),
+  frame_streak_100: art(require('../../../assets/profile/frames/exclusive/streak-100.png'), 0.4996, 0.5234, 0.2973),
+  frame_streak_365: art(require('../../../assets/profile/frames/exclusive/streak-365.png'), 0.4991, 0.5114, 0.282),
+  frame_season_1: art(require('../../../assets/profile/frames/exclusive/season-1.png'), 0.4992, 0.5023, 0.2833),
 };
 
 export const RANK_FRAME_ART: Record<TierId, FrameArt> = {
