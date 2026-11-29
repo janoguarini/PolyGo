@@ -106,11 +106,14 @@ describe('palabras según el rango', () => {
     }));
   const words = [...leveled('A1', 6), ...leveled('A2', 6)];
 
-  it('Bronce sólo A1; desde Plata (400) se suma el A2', () => {
+  it('cada rango pide niveles más difíciles (escalera v2, fase 2)', () => {
     expect(rushLevels(100)).toEqual(['A1']);
     expect(rushLevels(399)).toEqual(['A1']);
     expect(rushLevels(400)).toEqual(['A1', 'A2']);
-    expect(rushLevels(2500)).toEqual(['A1', 'A2']);
+    expect(rushLevels(750)).toEqual(['A1', 'A2', 'B1']);
+    expect(rushLevels(1150)).toEqual(['A2', 'B1', 'B2']);
+    expect(rushLevels(1600)).toEqual(['B1', 'B2', 'C1']);
+    expect(rushLevels(3300)).toEqual(['B2', 'C1', 'IDIOM']);
   });
 
   it('las preguntas y los distractores de un Bronce son sólo del A1', () => {

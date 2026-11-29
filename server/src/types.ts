@@ -132,6 +132,29 @@ export class StaleRatingError extends Error {
 }
 
 /** Todo lo que el servidor lee o escribe en Supabase. En tests se reemplaza por uno en memoria. */
+/** Palabra o dicho del banco de Ranked avanzado; translations por idioma de apoyo (es, pt, it, fr…). */
+export interface RankedBankWordItem {
+  id: string;
+  level: string;
+  text: string;
+  translations: Readonly<Record<string, string>>;
+}
+
+/** Frase del banco de Ranked avanzado. */
+export interface RankedBankSentenceItem {
+  id: string;
+  level: string;
+  tokens: string[];
+  answer: string;
+  acceptedAnswers: string[];
+  translations: Readonly<Record<string, string>>;
+}
+
+export interface RankedBank {
+  words: RankedBankWordItem[];
+  sentences: RankedBankSentenceItem[];
+}
+
 export interface BattleStore {
   /** null si el usuario no existe o no completó el onboarding. */
   getPlayer(userId: string): Promise<PlayerInfo | null>;
@@ -162,6 +185,12 @@ export interface BattleStore {
    * que no la tienen. Sin curso: como antes.
    */
   loadSentences(languageCode: string, course?: CourseInfo | null): Promise<ArcadeSentence[]>;
+  /**
+   * Fase 3 de la escalera: banco de Ranked avanzado (public.ranked_bank_words / _sentences, publicados):
+   * palabras C1, dichos y frases de esos niveles, con la traducción a cada idioma de apoyo. Sólo Ranked
+   * lo usa. Si no se puede leer, lanza: el servidor juega sin banco (lo registra).
+   */
+  loadRankedBank(languageCode: string): Promise<RankedBank>;
   /** protocolVersion: 2 (Word Rush) o 3 (Arcade), se guarda en battles.protocol_version. */
   startBattle(
     battleId: string,

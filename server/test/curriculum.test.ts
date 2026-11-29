@@ -1,6 +1,7 @@
-// Fases C.7 y C.8 (docs/LEARNING_PHASE_C.md §C7, §C8): el servidor de partidas arma el mazo sólo con el
-// vocabulario común a los jugadores humanos (rush_common_unit_ids) y ambos reciben las mismas
-// preguntas, en el mismo orden. Desde la C.8 cada cliente declara su nivel curricular en el handshake
+// Fases C.7 y C.8 (docs/LEARNING_PHASE_C.md §C7, §C8): en los AMISTOSOS el servidor de partidas arma el
+// mazo sólo con el vocabulario común a los jugadores humanos (rush_common_unit_ids). Ranked, desde la fase
+// 2 de la escalera (docs/RANKING_SYSTEM.md), lo arma según el rango: ver el final de este archivo.
+// En los dos casos ambos jugadores reciben las mismas preguntas, en el mismo orden. Desde la C.8 cada cliente declara su nivel curricular en el handshake
 // (campo opcional `curriculumApi`, misma PROTOCOL_VERSION): sin él cuenta como 0. Sin cambios en
 // reglas, ELO ni contratos.
 //
@@ -221,7 +222,28 @@ async function playAll(socket: Client, battleId: string, first: Promise<Question
   }
 }
 
-/** Una partida ranked entre a y b (cada uno con el nivel de su cliente): lo que vio cada uno. */
+let codeSeq = 0;
+
+/**
+ * Arma una partida entre dos personas por amistoso (código). Desde la fase 2 de la escalera, Ranked
+ * arma el mazo según el RANGO y no según lo desbloqueado; el filtro de unidades C.7/C.8 sigue valiendo
+ * para los amistosos, que es lo que prueban estos casos.
+ */
+async function friendlyPair(st: FakeStore, ca: Client, a: string, cb: Client, b: string) {
+  const code = `CUR${String(++codeSeq).padStart(3, '0')}`;
+  st.addChallenge(code, a, b);
+  const hosted = await ca.emitWithAck('challenge:host', { code });
+  if (!hosted.ok) throw new Error('host: ' + JSON.stringify(hosted));
+  const joined = await cb.emitWithAck('challenge:join', { code });
+  if (!joined.ok) throw new Error('join: ' + JSON.stringify(joined));
+}
+
+/**
+ * Una partida Ranked de protocolo 2 (builds anteriores) entre a y b. El filtro C.7/C.8 entre dos
+ * personas se prueba con Arcade (amistosos, más abajo): el amistoso no existe en protocolo 2 y Ranked
+ * ya no filtra por lo desbloqueado. Los casos de rutas y progreso distintos están en SQL
+ * (supabase/tests/curriculumIsolation.test.mjs y curriculumPropagation.test.mjs).
+ */
 async function rankedMatch([a, apiA]: [string, unknown], [b, apiB]: [string, unknown]) {
   const ca = client(a, apiA);
   const cb = client(b, apiB);
@@ -272,63 +294,6 @@ test('handshake: curriculumApi opcional; ausente o inválido = 0 (misma regla qu
   }
 });
 
-test('dos v1 con cliente antiguo (protocolo anterior): mismas preguntas y orden, sólo U1', async () => {
-  const { seenA, seenB } = await rankedMatch(['v1-a', OLD], ['v1-b', OLD]);
-  assert.equal(seenA.length, RULES.questionCount);
-  assert.deepEqual(seenA, seenB);
-  assertOnly(seenA, U1);
-  assert.deepEqual(store.rushUnitCalls.at(-1), ['en', ['v1-a', 'v1-b']]);
-  assert.deepEqual(lastApis(), { 'v1-a': 0, 'v1-b': 0 });
-});
-
-test('dos v1 con cliente nuevo: el nivel viaja, la ruta sigue siendo la v1 (sólo U1)', async () => {
-  const { seenA, seenB } = await rankedMatch(['v1-a', NEW], ['v1-b', NEW]);
-  assert.deepEqual(seenA, seenB);
-  assertOnly(seenA, U1);
-  assert.deepEqual(lastApis(), { 'v1-a': 1, 'v1-b': 1 });
-});
-
-test('dos v2 con cliente compatible: lo común a ambos, U13/U14 incluidas, mismas preguntas', async () => {
-  const { seenA, seenB } = await rankedMatch(['v2-a', NEW], ['v2-b', NEW]);
-  assert.deepEqual(seenA, seenB);
-  assertOnly(seenA, ALL);
-  assert.ok(
-    texts(seenA).some((t) => textsOf([...U13, ...U14]).includes(t)),
-    'con 12 preguntas sobre 12 palabras aparece vocabulario de U13/U14',
-  );
-  assert.deepEqual(lastApis(), { 'v2-a': 1, 'v2-b': 1 });
-});
-
-test('v2 con cliente compatible + v2 con cliente antiguo: sin U13/U14 (lo que el antiguo puede mostrar)', async () => {
-  const { seenA, seenB } = await rankedMatch(['v2-a', NEW], ['v2-b', OLD]);
-  assert.deepEqual(seenA, seenB);
-  assertOnly(seenA, [...U1, ...U2]);
-  assert.deepEqual(lastApis(), { 'v2-a': 1, 'v2-b': 0 });
-});
-
-test('rutas distintas (v2 + v1, ambos con cliente nuevo): sólo lo común (U1)', async () => {
-  const { seenA, seenB } = await rankedMatch(['v2-a', NEW], ['v1-b', NEW]);
-  assert.deepEqual(seenA, seenB);
-  assertOnly(seenA, U1);
-});
-
-test('progreso distinto: v1 adelantado + v1 nuevo = U1; v2 + v2 con menos progreso = U1 + U13', async () => {
-  const v1 = await rankedMatch(['v1-ahead', NEW], ['v1-a', OLD]);
-  assert.deepEqual(v1.seenA, v1.seenB);
-  assertOnly(v1.seenA, U1);
-
-  const v2 = await rankedMatch(['v2-a', NEW], ['v2-new', NEW]);
-  assert.deepEqual(v2.seenA, v2.seenB);
-  assertOnly(v2.seenA, [...U1, ...U13]); // U2 y U14 no las desbloqueó v2-new
-});
-
-test('un nivel inválido o falsificado no da más: cuenta v1 con «999» sigue en U1; basura = 0', async () => {
-  const forged = await rankedMatch(['v1-a', '999'], ['v1-b', 'abc']);
-  assert.deepEqual(forged.seenA, forged.seenB);
-  assertOnly(forged.seenA, U1);
-  assert.deepEqual(lastApis(), { 'v1-a': 999, 'v1-b': 0 });
-});
-
 test('los resultados no cambian de forma: battle:finish igual para clientes antiguos y nuevos', async () => {
   const oldMatch = await rankedMatch(['v1-a', OLD], ['v1-b', OLD]);
   const newMatch = await rankedMatch(['v1-a', NEW], ['v1-b', NEW]);
@@ -361,53 +326,6 @@ test('contra un bot del servidor: sólo cuenta el humano, con el nivel de su cli
   assert.equal((await found).mode, 'bot_practice');
   assert.deepEqual(store.rushApiCalls.at(-1), ['en', [['v2-a', 1]]]);
   c.disconnect();
-});
-
-test('el nivel es el de la conexión que entra a la cola (una reconexión con build vieja vuelve a 0)', async () => {
-  const fresh = client('v2-a', NEW);
-  await connected(fresh);
-  fresh.disconnect();
-  const { seenA } = await rankedMatch(['v2-a', OLD], ['v2-b', NEW]);
-  assertOnly(seenA, [...U1, ...U2]);
-  assert.deepEqual(lastApis(), { 'v2-a': 0, 'v2-b': 1 });
-});
-
-test('sin conjunto de unidades no hay partida (nunca «todas las palabras»)', async () => {
-  const failing = new FakeStore().add(player('x1'), player('x2'));
-  failing.rushUnits = async () => {
-    throw new Error('rush_common_unit_ids: sin unidades');
-  };
-  const s = createBattleServer({
-    store: failing,
-    verifyToken: async (token) => (token.startsWith('tok-') ? token.slice(4) : null),
-    logger: silentLogger,
-    rules: RULES,
-    tickMs: 20,
-    random: seededRandom(3),
-    botAfterMs: null,
-  });
-  await new Promise<void>((resolve) => s.http.listen(0, resolve));
-  const u = `http://127.0.0.1:${(s.http.address() as AddressInfo).port}`;
-  const mk = (id: string) =>
-    connect(u, {
-      transports: ['websocket'],
-      auth: { token: `tok-${id}`, protocolVersion: PROTOCOL_VERSION, curriculumApi: NEW },
-      reconnection: false,
-      forceNew: true,
-    }) as Client;
-  const a = mk('x1');
-  const b = mk('x2');
-  await Promise.all([connected(a), connected(b)]);
-  let found = false;
-  a.on('match:found', () => (found = true));
-  await a.emitWithAck('queue:join', { mode: 'ranked' });
-  await b.emitWithAck('queue:join', { mode: 'ranked' });
-  await new Promise((r) => setTimeout(r, 300));
-  assert.equal(found, false);
-  assert.equal(failing.started.size, 0);
-  a.disconnect();
-  b.disconnect();
-  await s.close();
 });
 
 // =================================================================================================
@@ -458,8 +376,7 @@ async function arcadeMatch([a, apiA]: [string, unknown], [b, apiB]: [string, unk
   await Promise.all([connected(ca), connected(cb)]);
   const fa = next(ca, 'match:found');
   const fb = next(cb, 'match:found');
-  assert.equal((await ca.emitWithAck('queue:join', { mode: 'ranked' })).ok, true);
-  assert.equal((await cb.emitWithAck('queue:join', { mode: 'ranked' })).ok, true);
+  await friendlyPair(store, ca, a, cb, b);
   const found: BattleSnapshot = await fa;
   await fb;
   assert.ok(found.arcade, 'la partida es arcade');
@@ -565,12 +482,50 @@ test('arcade · sin conjunto de unidades no hay partida', async () => {
   await Promise.all([connected(a), connected(b)]);
   let found = false;
   a.on('match:found', () => (found = true));
-  await a.emitWithAck('queue:join', { mode: 'ranked' });
-  await b.emitWithAck('queue:join', { mode: 'ranked' });
+  await friendlyPair(failing, a, 'y1', b, 'y2').catch(() => undefined);
   await new Promise((r) => setTimeout(r, 300));
   assert.equal(found, false);
   assert.equal(failing.started.size, 0);
   a.disconnect();
   b.disconnect();
   await s.close();
+});
+
+// =================================================================================================
+// Ranked desde la fase 2 de la escalera: el contenido lo decide el rango, no lo desbloqueado
+// =================================================================================================
+
+test('ranked: dos cuentas con sólo la U1 desbloqueada reciben también otras unidades publicadas', async () => {
+  const before = store.rushUnitCalls.length;
+  const ca = client('v1-a', NEW);
+  const cb = client('v1-b', NEW);
+  await Promise.all([connected(ca), connected(cb)]);
+  const fa = next(ca, 'match:found');
+  const fb = next(cb, 'match:found');
+  assert.equal((await ca.emitWithAck('queue:join', { mode: 'ranked' })).ok, true);
+  assert.equal((await cb.emitWithAck('queue:join', { mode: 'ranked' })).ok, true);
+  const found: BattleSnapshot = await fa;
+  await fb;
+  const qa = next(ca, 'battle:question');
+  const qb = next(cb, 'battle:question');
+  const finishA = next(ca, 'battle:finish', 8_000);
+  const finishB = next(cb, 'battle:finish', 8_000);
+  await ca.emitWithAck('match:ready', { battleId: found.battleId });
+  await cb.emitWithAck('match:ready', { battleId: found.battleId });
+  const [seenA, seenB] = await Promise.all([
+    playAll(ca, found.battleId, qa),
+    playAll(cb, found.battleId, qb),
+  ]);
+  await Promise.all([finishA, finishB]);
+  ca.disconnect();
+  cb.disconnect();
+  // No se pidió el conjunto de unidades desbloqueadas.
+  assert.equal(store.rushUnitCalls.length, before);
+  // Mismas preguntas para los dos, y aparece contenido fuera de la U1 (lo publicado del rango).
+  assert.deepEqual(seenA, seenB);
+  const u1 = new Set(textsOf(U1));
+  assert.ok(
+    texts(seenA).some((t) => !u1.has(t)),
+    'en Ranked el mazo no se limita a lo desbloqueado',
+  );
 });

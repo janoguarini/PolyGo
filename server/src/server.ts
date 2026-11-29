@@ -21,7 +21,10 @@ import { pickBotIdentity } from '../../shared/botIdentities';
 import { botTargetScore } from '../../shared/botPacing';
 import { BOT_CALIBRATION, BOT_CONFIG, BOT_ID_PREFIX, pickBot } from '../../shared/bots';
 import {
+  RUSH_MIN_LEVEL_ITEMS,
+  closeDistractors,
   generateQuestions,
+  levelMixFor,
   pictureEmojis,
   rushPool,
   withPictures,
@@ -53,6 +56,7 @@ import {
   consoleLogger,
   type BattleStore,
   type CourseInfo,
+  type RankedBank,
   type Logger,
   type PlayerInfo,
   type VerifyToken,
@@ -410,6 +414,28 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
     return sentences;
   }
 
+  const bankCache = new Map<string, { bank: RankedBank; loadedAt: number }>();
+
+  /**
+   * Fase 3 de la escalera: banco de Ranked avanzado (C1, dichos), cacheado como el contenido. Si no se
+   * puede leer (tablas sin crear, red), null: la partida sigue con el contenido de los cursos.
+   */
+  async function rankedBankFor(languageCode: string): Promise<RankedBank | null> {
+    const cached = bankCache.get(languageCode);
+    if (cached && clock.now() - cached.loadedAt < wordCacheMs) return cached.bank;
+    try {
+      const bank = await store.loadRankedBank(languageCode);
+      bankCache.set(languageCode, { bank, loadedAt: clock.now() });
+      return bank;
+    } catch (err) {
+      logger.warn('ranked_bank_unavailable', {
+        languageCode,
+        err: String((err as { message?: unknown } | null)?.message ?? err),
+      });
+      return null;
+    }
+  }
+
   /**
    * Ranked compartido: catálogo de cursos (cacheado como el contenido). Si no se puede leer, null: la
    * partida se arma como antes de los cursos por idioma (todo el idioma, textos canónicos).
@@ -460,14 +486,20 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
     // jugador ± 40). Mismas reglas que shared/wordRush.ts y shared/arcade.ts.
     const humans = players.filter((p) => !p.isBot);
     const rating = Math.min(...humans.map((p) => p.rating));
-    // Fases C.7/C.8: sólo el contenido de las unidades que pueden usar TODOS los humanos, cada uno con
-    // el nivel curricular de su cliente (public.rush_common_unit_ids; el bot no cuenta). Si la base no
-    // da el conjunto, esto lanza y la partida no se crea: nunca «todas las palabras».
-    const units = await store.rushUnits(
-      languageCode,
-      humans.map((p) => ({ userId: p.userId, curriculumApi: p.curriculumApi ?? 0 })),
-    );
-    const inUnits = (unitId: string | null | undefined) => unitId != null && units.has(unitId);
+    // Ranked (fase 2 de la escalera): el contenido lo decide el RANGO, no lo desbloqueado en Aprender.
+    // Un Oro ve A2/B1 aunque no haya llegado a esas unidades: así el rango mide cuánto sabés. El resto
+    // de los modos (amistosos) sigue con las fases C.7/C.8: sólo las unidades que pueden usar TODOS los
+    // humanos (public.rush_common_unit_ids; el bot no cuenta); si la base no da el conjunto, esto lanza
+    // y la partida no se crea: nunca «todas las palabras».
+    const byRank = mode === 'ranked';
+    const units = byRank
+      ? null
+      : await store.rushUnits(
+          languageCode,
+          humans.map((p) => ({ userId: p.userId, curriculumApi: p.curriculumApi ?? 0 })),
+        );
+    const inUnits = (unitId: string | null | undefined) =>
+      unitId != null && (units === null || units.has(unitId));
     // Ranked compartido (docs/RANKED_SHARED_POOL.md): el contenido sale siempre del curso canónico del
     // idioma (rush_common_unit_ids devuelve sus unidades), igual para todos los asientos. Los asientos de
     // otro curso del mismo idioma reciben además sus textos de apoyo (support). Una partida de un solo
@@ -514,19 +546,61 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
           ).map((x) => x.id),
         );
       }
+      // Fase 3: en Ranked se suma el banco avanzado (C1 y dichos), con la consigna en el idioma de
+      // apoyo del curso canónico y la de cada asiento de otro curso en `support`. La mezcla del rango
+      // decide cuánto sale (rushPool / sentencePool): en Bronce u Oro no aparece.
+      if (byRank) {
+        const bank = await rankedBankFor(languageCode);
+        if (bank) {
+          const source = canonical?.sourceLanguage ?? (languageCode === 'es' ? 'en' : 'es');
+          const supportOf = (tr: Readonly<Record<string, string>>) => {
+            const entries = foreign.flatMap((c) =>
+              tr[c.sourceLanguage] ? [[c.code, tr[c.sourceLanguage]!] as const] : [],
+            );
+            return entries.length ? { support: Object.fromEntries(entries) } : {};
+          };
+          const known = new Set(words.map((w) => w.text.trim().toLowerCase()));
+          words = [
+            ...words,
+            ...bank.words
+              .filter((w) => w.translations[source] && !known.has(w.text.trim().toLowerCase()))
+              .map((w): RushWord => ({
+                id: w.id,
+                text: w.text,
+                translationEs: w.translations[source]!,
+                level: w.level,
+                unitId: null,
+                ...supportOf(w.translations),
+              })),
+          ];
+          canonicalSentences = [
+            ...canonicalSentences,
+            ...bank.sentences
+              .filter((x) => x.translations[source])
+              .map((x): ArcadeSentence => ({
+                id: x.id,
+                tokens: x.tokens,
+                answer: x.answer,
+                acceptedAnswers: x.acceptedAnswers,
+                translation: x.translations[source]!,
+                unitId: null,
+                level: x.level,
+                ...supportOf(x.translations),
+              })),
+          ];
+        }
+      }
       // Word Rush: la misma secuencia para todos, como flujo continuo. Las frases pasan por el mismo
       // filtro de unidades; sin frases suficientes, Sentence Rush queda fuera (nunca se inventan).
       const sentences = sentencePool(canonicalSentences, languageCode, rating);
+      const pool = rushPool(words, rating);
       if (aborted()) return null;
-      const stream = createChallengeStream(
-        rushPool(words, rating),
-        sentences,
-        random,
-        arcadeRules,
-        {
-          recent: recentContent.recentFor(humans.map((p) => contentKey(p.userId, languageCode))),
-        },
-      );
+      const stream = createChallengeStream(pool, sentences, random, arcadeRules, {
+        recent: recentContent.recentFor(humans.map((p) => contentKey(p.userId, languageCode))),
+        // Mezcla de niveles del rango (con los que este idioma tiene) y distractores parecidos desde Oro.
+        levelMix: levelMixFor(pool, (w) => w.level, RUSH_MIN_LEVEL_ITEMS.words, rating),
+        closeDistractors: closeDistractors(rating),
+      });
       battle = new ArcadeBattle(
         randomUUID(),
         mode,

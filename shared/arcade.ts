@@ -9,7 +9,15 @@
 
 import { verdictForText } from './answers';
 import { BOT_CONFIG, botSkill, type BotSkill } from './bots';
-import { rushLabel, rushLevels, wordLevel, type RushWord } from './wordRush';
+import {
+  RUSH_MIN_LEVEL_ITEMS,
+  closeDistractors,
+  levelMixFor,
+  rushLabel,
+  wordLevel,
+  type RushLevel,
+  type RushWord,
+} from './wordRush';
 
 // ---------------------------------------------------------------------------------------------
 // Reglas
@@ -202,11 +210,20 @@ export interface ArcadeSentence {
   /** Unidad (curriculum_units.id): de ahí sale el nivel. */
   unitId: string | null;
   /**
+   * Nivel explícito (banco de Ranked avanzado: C1, IDIOM), para frases que no son de ninguna unidad.
+   * Si falta, el nivel sale de la unidad (sentenceLevel).
+   */
+  level?: string | null;
+  /**
    * Ranked compartido (docs/RANKED_SHARED_POOL.md): la consigna de esta misma frase (mismo inglés) en
    * el curso de otro asiento, por código de curso. Ausente en las partidas de un solo curso.
    */
   support?: Readonly<Record<string, string>>;
 }
+
+/** Nivel de una frase: el explícito (banco de Ranked) o el de su unidad. */
+export const sentenceLevel = (s: Pick<ArcadeSentence, 'level' | 'unitId'>): string | null =>
+  s.level ?? wordLevel(s.unitId);
 
 /**
  * Conectores que permiten reordenar la frase («Marco es italiano y Claire es francesa» admite los dos
@@ -221,21 +238,37 @@ const REORDERABLE: Record<string, readonly string[]> = {
   zh: ['和', '跟', '或者', '还是', '但是', '可是'],
 };
 
-/** Frases aptas para Sentence Rush en un curso y nivel. */
+/**
+ * Fichas máximas de una frase según el rango: hasta Plata, las de siempre (6); desde Oro, hasta 8 (las
+ * frases de B1/B2 son más largas). Más de 8, en 60 s, ya mide tiempo más que idioma.
+ */
+export const LONG_SENTENCE_TOKENS = 8;
+
+export function sentenceTokensFor(
+  rating: number,
+  rules: ArcadeRules = ARCADE,
+): { min: number; max: number } {
+  return closeDistractors(rating)
+    ? {
+        min: rules.sentenceTokens.min,
+        max: Math.max(rules.sentenceTokens.max, LONG_SENTENCE_TOKENS),
+      }
+    : rules.sentenceTokens;
+}
+
+/** Frases aptas para Sentence Rush en un curso y nivel (niveles según la mezcla del rango). */
 export function sentencePool(
   sentences: readonly ArcadeSentence[],
   languageCode: string,
   rating: number,
   rules: ArcadeRules = ARCADE,
 ): ArcadeSentence[] {
-  const levels = rushLevels(rating);
+  const tokens = sentenceTokensFor(rating, rules);
   const connectors = new Set(REORDERABLE[languageCode] ?? []);
   const seen = new Set<string>();
-  return sentences.filter((s) => {
-    const level = wordLevel(s.unitId);
-    if (level === null || !levels.includes(level)) return false;
-    if (s.tokens.length < rules.sentenceTokens.min || s.tokens.length > rules.sentenceTokens.max)
-      return false;
+  const valid = sentences.filter((s) => {
+    if (sentenceLevel(s) === null) return false;
+    if (s.tokens.length < tokens.min || s.tokens.length > tokens.max) return false;
     if (!s.answer.trim() || !s.translation.trim()) return false;
     // Los bloques tienen que formar la respuesta: si no, el contenido está roto y no se usa.
     if (!verdictForText(s.tokens.join(' '), [s.answer], false).correct) return false;
@@ -246,6 +279,14 @@ export function sentencePool(
     seen.add(key);
     return true;
   });
+  // Niveles según la mezcla del rango, con los que este idioma tiene frases suficientes.
+  const mix = levelMixFor(
+    valid,
+    sentenceLevel,
+    RUSH_MIN_LEVEL_ITEMS.sentences,
+    rating,
+  );
+  return valid.filter((s) => mix.has(sentenceLevel(s) as RushLevel));
 }
 
 /**
@@ -724,6 +765,14 @@ export interface ChallengeStreamOptions {
   /** Contenido visto hace poco por los jugadores: va al final del mazo (RecentContentMemory). */
   recent?: RecentContent;
   rotation?: KindRotationConfig;
+  /**
+   * Ranked: peso de cada nivel (rushLevelMix). Cada palabra o frase sale de un nivel elegido con estos
+   * pesos, así un Oro ve mayormente A2/B1 aunque haya muchas más A1. Sin mezcla (o un solo nivel): el
+   * mazo de siempre, sin pesos.
+   */
+  levelMix?: ReadonlyMap<string, number>;
+  /** Desde Oro: «mentiras» y distractores del mismo nivel y unidad que la respuesta (closeDistractors). */
+  closeDistractors?: boolean;
 }
 
 /**
@@ -744,8 +793,33 @@ export function createChallengeStream(
     throw new Error(`arcade: hacen falta al menos ${rules.audioOptions} palabras distintas`);
   }
   const rotation = createKindRotation(kinds, random, options.rotation);
-  const wordDeck = cycler(usable, random, (w) => w.id, options.recent?.words);
-  const sentenceDeck = cycler(sentences, random, (s) => s.id, options.recent?.sentences);
+  const wordDeck = leveledDeck(
+    usable,
+    (w) => w.level,
+    options.levelMix,
+    random,
+    (w) => w.id,
+    options.recent?.words,
+  );
+  const sentenceDeck = leveledDeck(
+    sentences,
+    sentenceLevel,
+    options.levelMix,
+    random,
+    (s) => s.id,
+    options.recent?.sentences,
+  );
+  // Desde Oro, lo más parecido primero: misma unidad, después mismo nivel (orden estable).
+  const closeness = (word: RushWord, other: RushWord) =>
+    other.unitId != null && other.unitId === word.unitId
+      ? 0
+      : other.level != null && other.level === word.level
+        ? 1
+        : 2;
+  const byCloseness = (word: RushWord, candidates: RushWord[]) =>
+    options.closeDistractors
+      ? [...candidates].sort((a, b) => closeness(word, a) - closeness(word, b))
+      : candidates;
   const challenges: ArcadeChallenge[] = [];
   const distractorCount = rules.audioOptions - 1;
   // Ranked compartido: los cursos de los otros asientos. Vacío en una partida de un solo curso: ningún
@@ -762,7 +836,14 @@ export function createChallengeStream(
     switch (kind) {
       case 'swipe': {
         const word = wordDeck.next();
-        const others = distinctFrom(usable, [word]);
+        const all = distinctFrom(usable, [word]);
+        // Desde Oro la «mentira» sale del grupo más parecido que tenga candidatas.
+        const closest = options.closeDistractors
+          ? [0, 1]
+              .map((rank) => all.filter((o) => closeness(word, o) <= rank))
+              .find((group) => group.length > 0)
+          : undefined;
+        const others = closest ?? all;
         const truthful = others.length === 0 || random() < 0.5;
         const lie = others.length > 0 ? others[Math.floor(random() * others.length)]! : word;
         const shown = truthful ? word : lie;
@@ -785,13 +866,13 @@ export function createChallengeStream(
         // demasiadas, se pasa a la siguiente del mazo.
         let word = wordDeck.next();
         let distractors = unambiguousSet(
-          shuffle(distinctFrom(usable, [word]), random),
+          byCloseness(word, shuffle(distinctFrom(usable, [word]), random)),
           distractorCount,
         );
         for (let i = 0; distractors.length < distractorCount && i < usable.length; i++) {
           word = wordDeck.next();
           distractors = unambiguousSet(
-            shuffle(distinctFrom(usable, [word]), random),
+            byCloseness(word, shuffle(distinctFrom(usable, [word]), random)),
             distractorCount,
           );
         }
@@ -1163,6 +1244,43 @@ function cycler<T>(
       lastDrawn.push(id(item));
       if (lastDrawn.length > spacing) lastDrawn.shift();
       return item;
+    },
+  };
+}
+
+/**
+ * Mazo con pesos por nivel: cada extracción elige un nivel según `mix` (entre los que tienen
+ * elementos) y saca del mazo de ese nivel (cycler, con sus mismas reglas de repetición). Con un solo
+ * nivel o sin mezcla, es el cycler de siempre: Bronce juega exactamente igual que antes.
+ */
+function leveledDeck<T>(
+  items: readonly T[],
+  levelOf: (item: T) => string | null | undefined,
+  mix: ReadonlyMap<string, number> | undefined,
+  random: () => number,
+  id: (item: T) => string,
+  recent?: ReadonlyMap<string, number>,
+): { next(): T } {
+  if (!mix || mix.size <= 1) return cycler(items, random, id, recent);
+  const groups = new Map<string, T[]>();
+  for (const item of items) {
+    const level = levelOf(item);
+    if (level && (mix.get(level) ?? 0) > 0) groups.set(level, [...(groups.get(level) ?? []), item]);
+  }
+  const decks = [...groups].map(([level, group]) => ({
+    weight: mix.get(level)!,
+    deck: cycler(group, random, id, recent),
+  }));
+  if (decks.length <= 1) return cycler(items, random, id, recent);
+  const total = decks.reduce((sum, d) => sum + d.weight, 0);
+  return {
+    next(): T {
+      let r = random() * total;
+      for (const d of decks) {
+        r -= d.weight;
+        if (r < 0) return d.deck.next();
+      }
+      return decks[decks.length - 1]!.deck.next();
     },
   };
 }
