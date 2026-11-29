@@ -49,6 +49,7 @@ import { PolysChip } from '@/features/polys/PolysChip';
 import { useStreakRepair } from '@/features/polys/api';
 import { useTabPressScroll } from '@/lib/useTabPressScroll';
 import { LevelCompleteShare } from '@/features/share/LevelCompleteShare';
+import { StreakWidgetPrompt } from '@/features/widgets/StreakWidgetPrompt';
 import { usePrefetchLanguagePaths } from '@/features/profile/components/LanguagesRow';
 import { TourTarget } from '@/features/onboarding/tourTargets';
 import { useLanguageStartLevel } from '@/features/courses/hooks';
@@ -309,6 +310,8 @@ export default function HomeScreen() {
     >
       {/* Terminaste un nivel entero: festejo con la tarjeta para compartir (una vez). */}
       <LevelCompleteShare language={language.code} level={doneLevel} />
+      {/* Tras la 3.ª lección, una vez: «¡Protege tu racha!» con el widget de la racha. */}
+      <StreakWidgetPrompt />
       {/* La lección que toca se precarga: al tocarla abre al instante (lessonWarmup.ts). */}
       <WarmLesson lessonId={curriculum.data.currentByLevel[level]?.id} />
       <LearnHero level={level} completed={completed} total={total} />

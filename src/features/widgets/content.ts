@@ -17,11 +17,14 @@ export const WIDGET_LINKS = {
   quiz: 'polygo://review',
 } as const;
 
-/** Horas de contenido que se precargan en el timeline de iOS (cada hora, una palabra). */
-export const WORD_TIMELINE_HOURS = 12;
+/**
+ * Horas de contenido que se precargan en el timeline de iOS (cada hora, una palabra). 24: en la
+ * pantalla de bloqueo la palabra sigue cambiando todo el día aunque la app no se abra.
+ */
+export const WORD_TIMELINE_HOURS = 24;
 export const QUIZ_SIZE = 10;
 
-export type WordCardKind = 'daily' | 'review' | 'mistake' | 'new';
+export type WordCardKind = 'daily' | 'review' | 'mistake' | 'new' | 'studied';
 
 export interface WordCardProps {
   kind: WordCardKind;
@@ -32,6 +35,8 @@ export interface WordCardProps {
   emoji: string;
   example: string;
   url: string;
+  /** Android: agenda de tarjetas (ver withSchedule). iOS usa la timeline del sistema. */
+  schedule?: ScheduledCard<WordCardProps>[];
 }
 
 export interface QuizQuestion {
@@ -102,14 +107,14 @@ export function toWordCard(word: WordRow, kind: WordCardKind): WordCardProps {
  * La preferencia vale para todos los widgets «Palabra» del teléfono: expo-widgets no permite
  * configurar cada widget por separado (App Intents en iOS / actividad de configuración en Android).
  */
-export type WidgetContent = 'mixed' | 'review' | 'mistakes' | 'new';
+export type WidgetContent = 'mixed' | 'studied' | 'new' | 'review';
 
 /** Opciones en orden; los títulos y descripciones están en strings.ts (`options`). */
 export const WIDGET_CONTENT_OPTIONS: { id: WidgetContent }[] = [
   { id: 'mixed' },
-  { id: 'review' },
-  { id: 'mistakes' },
+  { id: 'studied' },
   { id: 'new' },
+  { id: 'review' },
 ];
 
 /**
@@ -136,15 +141,23 @@ export function rankWidgetWords(
     });
   const studiedIds = new Set(myWords.map((e) => e.word.id));
   const fresh = pool.filter((w) => w.is_published && !studiedIds.has(w.id));
-  const mistakes = studied
-    .filter((e) => e.incorrectCount > 0)
-    .sort((a, b) => b.incorrectCount - a.incorrectCount);
 
+  // Ya estudiadas: todas tus palabras, las que mejor sabes primero (refuerzo). Para repasar: las
+  // vencidas y las que te costaron, en ese orden. Nuevas: publicadas que todavía no viste.
+  const known = [...studied].sort((a, b) => b.stage - a.stage);
+  const toReview = studied.filter(
+    (e) =>
+      e.incorrectCount > 0 ||
+      (e.nextReviewAt !== null && new Date(e.nextReviewAt).getTime() <= now),
+  );
   const only =
-    content === 'review'
-      ? studied.map((e) => ({ word: e.word, kind: 'review' as const }))
-      : content === 'mistakes'
-        ? mistakes.map((e) => ({ word: e.word, kind: 'mistake' as const }))
+    content === 'studied'
+      ? known.map((e) => ({ word: e.word, kind: 'studied' as const }))
+      : content === 'review'
+        ? toReview.map((e) => ({
+            word: e.word,
+            kind: e.incorrectCount > 0 ? ('mistake' as const) : ('review' as const),
+          }))
         : content === 'new'
           ? fresh.map((word) => ({ word, kind: 'new' as const }))
           : [];
@@ -171,24 +184,62 @@ export function nextHour(date: Date): Date {
   return next;
 }
 
+/** Comienzo del día siguiente a `date` (medianoche local). */
+export function nextLocalDay(date: Date): Date {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1);
+}
+
 /**
- * Timeline de iOS: la primera entrada es ahora y las siguientes al comienzo de cada hora.
- * iOS decide cuándo recarga de verdad; precargar evita depender de la red o de abrir la app.
+ * Cada cuánto cambia la palabra del widget: 'daily' (gratis, una por día; la de hoy es la palabra del
+ * día) o 'hourly' (PolyGo Plus, una por hora).
+ */
+export type WordCadence = 'daily' | 'hourly';
+
+/** Días que se precargan en modo diario (la app suele abrirse antes de que se acaben). */
+export const WORD_TIMELINE_DAYS = 7;
+
+/**
+ * Agenda del widget: la primera entrada es ahora y las siguientes al comienzo de cada hora (Plus) o
+ * de cada día (gratis). En iOS es la timeline del sistema; en Android viaja en las props (schedule) y
+ * el layout elige con la hora del teléfono (ver withSchedule). Precargar evita depender de la red o
+ * de abrir la app.
  */
 export function buildWordTimeline(
   ranked: readonly { word: WordRow; kind: WordCardKind }[],
   now: Date,
-  hours = WORD_TIMELINE_HOURS,
+  cadence: WordCadence = 'hourly',
+  count = cadence === 'hourly' ? WORD_TIMELINE_HOURS : WORD_TIMELINE_DAYS,
 ): { date: Date; props: WordCardProps }[] {
   if (ranked.length === 0) return [{ date: now, props: emptyWordCard() }];
+  const step = cadence === 'hourly' ? nextHour : nextLocalDay;
   const entries: { date: Date; props: WordCardProps }[] = [];
   let at = now;
-  for (let i = 0; i < hours; i++) {
+  for (let i = 0; i < count; i++) {
     const item = ranked[i % ranked.length]!;
     entries.push({ date: at, props: toWordCard(item.word, item.kind) });
-    at = nextHour(at);
+    at = step(at);
   }
   return entries;
+}
+
+/** Una tarjeta de la agenda de Android: desde cuándo vale (ms) y qué muestra. */
+export interface ScheduledCard<P> {
+  at: number;
+  card: P;
+}
+
+/**
+ * Props para Android (sin timeline en expo-widgets): la primera tarjeta y la agenda completa. El
+ * layout se vuelve a ejecutar cada ~30 min (plugins/withWidgetUpdatePeriod.js) y muestra la última
+ * tarjeta cuyo `at` ya pasó.
+ */
+export function withSchedule<P extends object>(
+  timeline: readonly { date: Date; props: P }[],
+): P & { schedule: ScheduledCard<P>[] } {
+  return {
+    ...timeline[0]!.props,
+    schedule: timeline.map((e) => ({ at: e.date.getTime(), card: e.props })),
+  };
 }
 
 /**

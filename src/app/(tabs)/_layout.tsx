@@ -18,6 +18,7 @@ import { useMyProfile } from '@/features/profile/hooks';
 import { useAskPushPermissionOnce, usePushOpen, useReminderSync } from '@/features/reminders/hooks';
 import { useStoreReviewPrompt } from '@/features/storeReview/useStoreReviewPrompt';
 import { useWelcomeAutoOpen } from '@/features/welcomeRewards/useWelcomeAutoOpen';
+import { useStreakWidgetSync } from '@/features/widgets/useStreakWidgetSync';
 import { useWidgetSync } from '@/features/widgets/useWidgetSync';
 import { useStrings } from '@/i18n';
 import { tabsStrings } from '@/i18n/screens/tabs';
@@ -29,6 +30,8 @@ export default function TabsLayout() {
   useQueryDiskCache();
   // Con sesión y onboarding completo: los widgets reflejan las palabras del usuario.
   useWidgetSync();
+  // Racha: feliz si hoy ya estudió, triste si no (mismo resumen que la pantalla de inicio).
+  useStreakWidgetSync();
   useReminderSync();
   // Lecciones terminadas sin red que no llegaron a guardarse: se reenvían al abrir y al volver.
   useLessonOutboxReplay();

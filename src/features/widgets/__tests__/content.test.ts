@@ -4,7 +4,9 @@ import {
   EMPTY_WORD_CARD,
   WIDGET_LINKS,
   buildQuiz,
+  WORD_TIMELINE_DAYS,
   buildWordTimeline,
+  withSchedule,
   nextHour,
   rankWidgetWords,
   toWordCard,
@@ -72,26 +74,36 @@ describe('rankWidgetWords', () => {
     expect(ranked.find((r) => r.word.id === 'please')).toBeUndefined();
   });
 
-  it('contenido elegido (Plus): sólo repasos, errores o nuevas; si está vacío, variado', () => {
+  it('contenido elegido (Plus): ya estudiadas, nuevas o para repasar; si está vacío, variado', () => {
     const mine = [
-      entry(POOL[1]!, { incorrectCount: 1 }),
-      entry(POOL[2]!, { incorrectCount: 4 }),
-      entry(POOL[3]!),
+      entry(POOL[1]!, { incorrectCount: 1, stage: 1 }),
+      entry(POOL[2]!, { incorrectCount: 4, stage: 2 }),
+      entry(POOL[3]!, { stage: 5 }),
     ];
     const ids = (content: Parameters<typeof rankWidgetWords>[4]) =>
       rankWidgetWords(mine, POOL, POOL[0]!, NOW, content).map((r) => `${r.word.id}:${r.kind}`);
-    expect(ids('mistakes')).toEqual(['thanks:mistake', 'bye:mistake']);
-    expect(ids('review')).toEqual(['thanks:review', 'bye:review', 'please:review']);
+    // Ya estudiadas: todas las tuyas, las que mejor sabes primero.
+    expect(ids('studied')).toEqual([
+      `${POOL[3]!.id}:studied`,
+      `${POOL[2]!.id}:studied`,
+      `${POOL[1]!.id}:studied`,
+    ]);
+    // Para repasar: sólo las vencidas o con errores (la de stage 5 sin errores no entra).
+    expect(ids('review')).toEqual(
+      expect.arrayContaining([`${POOL[1]!.id}:mistake`, `${POOL[2]!.id}:mistake`]),
+    );
+    expect(ids('review')).toHaveLength(2);
     expect(ids('new')).toEqual(['hello:new', 'yes:new', 'water:new']);
-    const noMistakes = rankWidgetWords([entry(POOL[3]!)], POOL, POOL[0]!, NOW, 'mistakes');
-    expect(noMistakes[0]).toMatchObject({ kind: 'daily' });
+    // Sin nada para repasar: variado (empieza por la palabra del día).
+    const nothingDue = rankWidgetWords([entry(POOL[3]!)], POOL, POOL[0]!, NOW, 'review');
+    expect(nothingDue[0]).toMatchObject({ kind: 'daily' });
   });
 });
 
 describe('buildWordTimeline', () => {
   it('empieza ahora y sigue al comienzo de cada hora, rotando las palabras', () => {
     const ranked = rankWidgetWords([], POOL.slice(0, 2), null, NOW);
-    const timeline = buildWordTimeline(ranked, new Date(NOW), 4);
+    const timeline = buildWordTimeline(ranked, new Date(NOW), 'hourly', 4);
     expect(timeline.map((e) => e.date.getTime())).toEqual([
       NOW,
       new Date('2026-10-29T11:00:00').getTime(),
@@ -99,6 +111,31 @@ describe('buildWordTimeline', () => {
       new Date('2026-10-29T13:00:00').getTime(),
     ]);
     expect(timeline.map((e) => e.props.text)).toEqual(['hello', 'goodbye', 'hello', 'goodbye']);
+  });
+
+  it('gratis (diario): una palabra por día, cambiando a medianoche, una semana', () => {
+    const ranked = rankWidgetWords([], POOL.slice(0, 3), POOL[0]!, NOW);
+    const timeline = buildWordTimeline(ranked, new Date(NOW), 'daily');
+    expect(timeline).toHaveLength(WORD_TIMELINE_DAYS);
+    expect(timeline.map((e) => e.date.getTime()).slice(0, 3)).toEqual([
+      NOW,
+      new Date('2026-10-30T00:00:00').getTime(),
+      new Date('2026-10-31T00:00:00').getTime(),
+    ]);
+    // Hoy, la palabra del día.
+    expect(timeline[0]!.props).toMatchObject({ text: 'hello', kind: 'daily' });
+    expect(timeline[1]!.props.text).not.toBe('hello');
+  });
+
+  it('agenda de Android: la primera tarjeta y todas con su horario', () => {
+    const ranked = rankWidgetWords([], POOL.slice(0, 2), null, NOW);
+    const props = withSchedule(buildWordTimeline(ranked, new Date(NOW), 'hourly', 3));
+    expect(props.text).toBe('hello');
+    expect(props.schedule.map((e) => [e.at, e.card.text])).toEqual([
+      [NOW, 'hello'],
+      [new Date('2026-10-29T11:00:00').getTime(), 'goodbye'],
+      [new Date('2026-10-29T12:00:00').getTime(), 'hello'],
+    ]);
   });
 
   it('sin palabras muestra una tarjeta que invita a abrir la app', () => {

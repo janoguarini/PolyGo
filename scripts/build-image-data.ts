@@ -4,7 +4,7 @@
  * imagen venía de Metro por la red y tardaba en aparecer) ni en producción.
  *
  * Uso: npx tsx scripts/build-image-data.ts   (después de cambiar algo en assets/avatars,
- * assets/mascot, assets/images o assets/languages; las imágenes ya deben estar optimizadas en WebP).
+ * assets/mascot, assets/images o assets/languages; las imágenes ya deben estar optimizadas: WebP, o JPEG/PNG chicos).
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -45,13 +45,22 @@ const IMAGES: Record<string, string> = {
   languagePt: 'assets/languages/pt.webp',
   languageZh: 'assets/languages/zh.webp',
   languageFr: 'assets/languages/fr.webp',
+  // Vista previa de los widgets en Repaso (360 px; los originales del widget están en assets/widgets/streak).
+  widgetStreakDone: 'assets/widgets/preview/streak-done.jpg',
+  widgetStreakPending: 'assets/widgets/preview/streak-pending.jpg',
+  widgetFlame: 'assets/widgets/preview/flame.png',
+  widgetFlameOff: 'assets/widgets/preview/flame-off.png',
 };
+
+/** Tipo MIME por extensión (casi todo es WebP; las vistas previas de widgets, JPEG y PNG). */
+const mime = (file: string) =>
+  file.endsWith('.jpg') ? 'image/jpeg' : file.endsWith('.png') ? 'image/png' : 'image/webp';
 
 let total = 0;
 const lines = Object.entries(IMAGES).map(([name, file]) => {
   const data = readFileSync(join(ROOT, file));
   total += data.length;
-  return `export const ${name} = { uri: 'data:image/webp;base64,${data.toString('base64')}' };`;
+  return `export const ${name} = { uri: 'data:${mime(file)};base64,${data.toString('base64')}' };`;
 });
 
 writeFileSync(

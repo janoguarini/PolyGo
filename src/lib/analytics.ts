@@ -36,7 +36,10 @@ export type AnalyticsEvent =
   | 'plus_viewed'
   | 'purchase_started'
   | 'purchase_completed'
-  | 'purchase_failed';
+  | 'purchase_failed'
+  | 'widget_prompt_shown'
+  | 'widget_prompt_add'
+  | 'widget_prompt_dismissed';
 
 type Props = Record<string, string | number | boolean | null | undefined>;
 

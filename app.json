@@ -63,19 +63,43 @@
           "backgroundColor": "#0B0A1A"
         }
       ],
+      "./plugins/withWidgetUpdatePeriod",
       [
         "expo-widgets",
         {
           "enableAndroid": true,
           "widgets": [
             {
-              "name": "PolygoWord",
-              "displayName": "Palabra",
-              "description": "Palabra del día y tus palabras para repasar, con pronunciación y ejemplo.",
+              "name": "PolygoStreak",
+              "displayName": "Racha",
+              "description": "Tu racha de días con PolyGo y si ya estudiaste hoy.",
               "ios": {
                 "supportedFamilies": [
                   "systemSmall",
-                  "systemMedium"
+                  "systemLarge"
+                ],
+                "contentMarginsDisabled": true,
+                "initialLayout": "./src/widgets/PolygoStreak.ios.tsx"
+              },
+              "android": {
+                "targetCellWidth": 2,
+                "targetCellHeight": 2,
+                "minWidth": 110,
+                "minHeight": 110,
+                "resizeMode": "both",
+                "initialLayout": "./src/widgets/PolygoStreak.android.tsx"
+              }
+            },
+            {
+              "name": "PolygoWord",
+              "displayName": "Palabra",
+              "description": "Palabra del día y tus palabras para repasar, con pronunciación y ejemplo. También en la pantalla de bloqueo, cambiando cada hora.",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium",
+                  "accessoryRectangular",
+                  "accessoryInline"
                 ],
                 "initialLayout": "./src/widgets/PolygoWord.ios.tsx"
               },

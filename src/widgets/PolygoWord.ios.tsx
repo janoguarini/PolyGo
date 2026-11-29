@@ -21,8 +21,42 @@ const PolygoWord = (props: WordCardProps, environment: WidgetEnvironment) => {
   const strong = '#FFFFFF';
   const text = '#E7E5F7';
   const muted = '#8D88B5';
-  const small = environment.widgetFamily === 'systemSmall';
+  const family = environment.widgetFamily;
+  const small = family === 'systemSmall';
   const title = props.emoji ? `${props.emoji} ${props.text}` : props.text;
+
+  // Pantalla de bloqueo, una línea sobre la hora: «hello · hola». iOS la pinta en el color del reloj.
+  if (family === 'accessoryInline') {
+    return <Text modifiers={[widgetURL(props.url)]}>{`${props.text} · ${props.translation}`}</Text>;
+  }
+
+  // Pantalla de bloqueo, rectangular: etiqueta, palabra y traducción. iOS la pinta monocroma (vibrante):
+  // los colores de acá se ignoran, así que la jerarquía va por tamaño y peso.
+  if (family === 'accessoryRectangular') {
+    return (
+      <VStack
+        alignment="leading"
+        spacing={0}
+        modifiers={[containerBackground('#17142F', 'widget'), widgetURL(props.url)]}
+      >
+        <Text modifiers={[font({ size: 11, weight: 'semibold' }), lineLimit(1)]}>
+          {props.label}
+        </Text>
+        <Text
+          modifiers={[
+            font({ size: 18, weight: 'heavy', design: 'rounded' }),
+            lineLimit(1),
+            minimumScaleFactor(0.6),
+          ]}
+        >
+          {title}
+        </Text>
+        <Text modifiers={[font({ size: 14 }), lineLimit(1), minimumScaleFactor(0.7)]}>
+          {props.translation}
+        </Text>
+      </VStack>
+    );
+  }
 
   return (
     <VStack

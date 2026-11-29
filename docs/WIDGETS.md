@@ -9,19 +9,25 @@
 
 | Archivo | Qué es |
 | --- | --- |
+| `src/widgets/PolygoStreak.{ios,android}.tsx` | Layout del widget «Racha» |
 | `src/widgets/PolygoWord.{ios,android}.tsx` | Layout del widget «Palabra» |
 | `src/widgets/PolygoQuiz.{ios,android}.tsx` | Layout del widget «Pregunta rápida» |
 | `src/widgets/*.d.ts` | Tipos de `@/widgets/PolygoWord` (Metro elige el archivo por plataforma) |
 | `src/features/widgets/content.ts` | Contenido: orden de palabras, timeline, ronda de preguntas (lógica pura) |
 | `src/features/widgets/sync.ts` | Publica el contenido en los widgets; no-op en Expo Go/web |
 | `src/features/widgets/useWidgetSync.ts` | Sincroniza al cargar datos, al cambiar y al volver a primer plano |
+| `src/features/widgets/streak.ts` | Racha: estado, fondo del día, proyección de medianoche (lógica pura) |
+| `src/features/widgets/streakAssets.ts` | Copia los fondos y la llama a la carpeta compartida (una vez por versión) |
+| `src/features/widgets/useStreakWidgetSync.ts` | Publica la racha con el mismo resumen que la pantalla de inicio |
+| `assets/widgets/streak/` | 6 fondos JPEG 940×1041 + llama PNG (`scripts/build-streak-widget-images.ts`) |
 | `app.json` → plugin `expo-widgets` | Nombres, tamaños, `initialLayout`, `enableAndroid` |
 
 ## Widgets
 
 | Widget | iOS | Android | Contenido | Toque |
 | --- | --- | --- | --- | --- |
-| **Palabra** (`PolygoWord`) | pequeño, mediano | 3×2 | Palabra del día → tus palabras para repasar (vencidas y con más errores primero) → palabras nuevas publicadas. Palabra, IPA, traducción y ejemplo | iOS: abre Repaso (`polygo://practice`). Android: sin deep link (expo-widgets no lo expone) |
+| **Racha** (`PolygoStreak`) | pequeño, grande (fondo a sangre: `contentMarginsDisabled`) | 2×2, redimensionable | Días de racha y llama arriba: llama y número naranjas si hoy ya estudiaste, grises si no sobre una ilustración del zorro: 3 tristes si falta el día, 3 felices si está hecho | Abre la app (`polygo://`) |
+| **Palabra** (`PolygoWord`) | pequeño, mediano y **pantalla de bloqueo** (rectangular: etiqueta + palabra + traducción; en línea: «hello · hola») | 3×2 (Android no tiene widgets de pantalla de bloqueo en teléfonos) | Palabra del día → tus palabras para repasar (vencidas y con más errores primero) → palabras nuevas publicadas. Palabra, IPA, traducción y ejemplo | iOS: abre Repaso (`polygo://practice`). Android: sin deep link (expo-widgets no lo expone) |
 | **Pregunta rápida** (`PolygoQuiz`) | mediano, grande (botones: iOS 17+) | 4×3 | Ronda de 10 preguntas de 4 opciones (generador de Word Rush) con tus palabras estudiadas o, si tenés menos de 8, el currículo | Responder, ver la corrección, siguiente, resultado y «Otra ronda», **sin abrir la app** |
 
 ## Reglas del runtime de widgets
@@ -34,10 +40,22 @@ El componente marcado con `'widget'` se convierte en un string (plugin de Babel)
 
 `src/widgets/__tests__/layouts.test.ts` compila los layouts con el mismo plugin, los evalúa con componentes stub y simula toques: falla si un layout depende del módulo o si la ronda no avanza bien.
 
+## Widget «Racha»
+
+- **Fuente de verdad:** el resumen del servidor (`get_learning_summary` con la zona horaria del teléfono), el mismo que la pantalla de inicio. `active_today` decide feliz/triste; `streak_days` es el número. No hay otra lógica de rachas en la app ni en el widget.
+- **Fondo del día:** determinista por usuario + fecha local + estado (`streakBackground`). Bloques de 3 días con orden mezclado por usuario: no cambia al refrescar, salen los tres y nunca se repite el de ayer.
+- **Imágenes:** dentro de la app (sin descargas). El widget sólo lee la carpeta compartida de expo-widgets (`widgetsDirectory`): se copian una vez (`streak-v1-*`); si se cambian las imágenes, subir `STREAK_ASSETS_VERSION`.
+- **Cuándo se publica:** sólo si cambia usuario, día, número, estado, protectores o idioma (`streakSyncKey`). Terminar una lección invalida el resumen → feliz. Al volver a primer plano en otro día local, se relee el resumen una vez.
+- **Cambio de día sin abrir la app:** iOS recibe una timeline con la medianoche siguiente y dos más, proyectando la respuesta del servidor sin actividad (`nextDayWithoutActivity`: hecho → sigue el número, pendiente; pendiente → se corta salvo que alcancen los protectores). Android recibe la misma agenda en las props y pasa a gris a medianoche con el redibujo cada ~30 min.
+- **Cerrar sesión:** 0 días, sin fondo.
+
 ## Frecuencia de actualización
 
-- **iOS:** timeline de 12 entradas, una por hora (la primera, ahora). iOS decide cuándo redibuja; **no se promete** el minuto exacto. Al abrir la app se reprograma.
-- **Android:** no hay timeline (limitación de expo-widgets): la palabra se renueva cada vez que se abre la app.
+- **Dónde se ofrece cada uno** (tarjeta de Repaso, `WidgetsCard`): Racha en la pantalla de inicio (iOS y Android); Palabra en la **pantalla bloqueada en iOS** y en la de inicio en Android. La tarjeta muestra la Racha real (zorro feliz/triste, fuego naranja/gris), la Palabra donde va a estar, un botón con la guía corta por plataforma y, sin Plus, una sola línea que invita a Plus; con Plus, el selector **Variado / Ya estudiadas / Nuevas / Para repasar** (`WidgetContent`: `mixed`/`studied`/`new`/`review`; una preferencia guardada con el valor viejo `mistakes` vuelve a Variado).
+- **Aviso en Inicio** (`StreakWidgetPrompt`): una sola vez por usuario y dispositivo, tras la 3.ª lección terminada, nunca sobre el tutorial y 1,5 s después de ver Inicio (si se abre otra pantalla, espera). «¡Protege tus N días de racha!» con el widget real y la guía de 2 pasos. Sin premio: expo-widgets no permite saber si el widget se agregó. Eventos: `widget_prompt_shown`, `widget_prompt_add`, `widget_prompt_dismissed`.
+- **Palabra — cada cuánto cambia:** gratis, **una palabra por día** (hoy la palabra del día; se precargan 7 días, cambiando a medianoche). **PolyGo Plus, una por hora** (24 horas precargadas). Sin abrir la app en los dos casos; al abrirla se reprograma.
+- **iOS:** la agenda es la timeline del sistema. iOS decide cuándo redibuja (puede demorar unos minutos); la misma timeline mueve la pantalla de bloqueo (sólo iOS).
+- **Android:** expo-widgets no tiene timeline. La agenda viaja en las props (`schedule`, `withSchedule`) y `plugins/withWidgetUpdatePeriod.js` pone `updatePeriodMillis` = 30 min (mínimo de Android) en «Palabra» y «Racha»: en cada redibujo el layout muestra la última tarjeta cuyo horario ya llegó. El cambio llega con hasta ~30 min de diferencia. El plugin va ANTES de `expo-widgets` en app.json (los dangerous mods corren al revés); verificado con `expo prebuild`.
 - **Pregunta rápida:** la ronda cambia una vez por día o cuando cambian tus palabras estudiadas; abrir la app no pisa una ronda a medias.
 
 ## Privacidad y seguridad
@@ -56,6 +74,6 @@ El componente marcado con `'widget'` se convierte en un string (plugin de Babel)
 
 ## Fuera del MVP
 
-- Widgets de pantalla bloqueada (`accessory*` en iOS) y Live Activities (p. ej. partida ranked en curso).
+- Live Activities (p. ej. partida ranked en curso).
 - Sincronizar las respuestas del widget con el repaso espaciado (hoy son sólo práctica: Android no permite leer el estado del widget desde la app).
 - Configuración por widget (App Intents / actividad de configuración). Hoy, con PolyGo Plus, se elige en Repaso qué muestra «Palabra» para todos los widgets del teléfono (ver `docs/PLUS.md`).

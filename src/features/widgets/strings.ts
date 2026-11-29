@@ -3,16 +3,23 @@ import { defineStrings } from '@/i18n';
 import type { WidgetContent, WordCardKind } from './content';
 
 /**
- * Textos de los widgets. El widget corre aislado (sin imports ni estado de la app): todo lo que
- * muestra viaja en sus props, así que los textos se eligen con getStrings al sincronizar.
+ * Textos de los widgets y de su tarjeta en Repaso. El widget corre aislado (sin imports ni estado de
+ * la app): todo lo que muestra viaja en sus props, así que los textos se eligen con getStrings al
+ * sincronizar. En la tarjeta, lo justo: la imagen explica más que el texto.
+ *
+ * Los nombres de la galería de widgets («Racha», «Palabra») son fijos en app.json (expo-widgets no los
+ * traduce): la guía los cita tal cual en todos los idiomas.
  */
 export const widgetStrings = defineStrings({
   es: {
+    /** Widget «Racha»: texto bajo el número. */
+    streakDays: (n: number): string => (n === 1 ? 'día de racha' : 'días de racha'),
     labels: {
       daily: 'PALABRA DEL DÍA',
       review: 'PARA REPASAR',
       mistake: 'TE COSTÓ',
       new: 'PALABRA NUEVA',
+      studied: 'TU PALABRA',
     } satisfies Record<WordCardKind, string>,
     emptyText: 'Abre PolyGo',
     emptyTranslation: 'para cargar tus palabras',
@@ -27,46 +34,67 @@ export const widgetStrings = defineStrings({
       result: 'Ver resultado',
       next: 'Siguiente',
     },
-    // WidgetContentPicker
+    /** Qué palabras muestra «Palabra» (elegir es de Plus). */
     options: {
-      mixed: { title: 'Variado', caption: 'Palabra del día, tus repasos y palabras nuevas' },
-      review: { title: 'Para repasar', caption: 'Tus palabras, las vencidas primero' },
-      mistakes: { title: 'Tus errores', caption: 'Las palabras en las que más te equivocaste' },
-      new: { title: 'Palabras nuevas', caption: 'Vocabulario publicado que todavía no viste' },
+      mixed: { title: 'Variado', caption: 'Del día, repaso y nuevas' },
+      studied: { title: 'Ya estudiadas', caption: 'Las que ya aprendiste' },
+      new: { title: 'Nuevas', caption: 'Las que todavía no viste' },
+      review: { title: 'Para repasar', caption: 'Vencidas y las que te cuestan' },
     } satisfies Record<WidgetContent, { title: string; caption: string }>,
-    pickerTitle: 'Qué muestra «Palabra»',
-    pickerNote: 'En el idioma que estudias. Si un grupo está vacío, muestra «Variado».',
-    customizeWithPlus: 'Personalizar con PolyGo Plus',
     // Tarjeta de widgets (pestaña Repaso)
     cardTitle: 'Widgets',
-    cardSubtitle: 'Aprende sin abrir la app',
+    cardSubtitle: 'Tu racha y tus palabras, sin abrir la app',
+    streakName: 'Racha',
     wordName: 'Palabra',
-    quizName: 'Pregunta rápida',
+    placeHome: 'Inicio',
+    placeLock: 'Bloqueo',
+    wordFree: '1 por día',
+    wordPlus: 'Cada hora',
     previewDaily: 'PALABRA DEL DÍA',
-    previewQuestion: '¿Cómo se dice?',
-    add: 'Agregar widget',
+    plusPitch: 'Con Plus: una palabra nueva cada hora y eliges cuáles',
+    pickerTitle: 'Palabras del widget',
+    add: 'Agregar widgets',
     unavailable: 'Hace falta la app instalada (no funciona en Expo Go)',
-    guideTitle: 'Agrega PolyGo a tu pantalla',
-    guideSteps: {
-      ios: [
-        'Mantén presionado un espacio vacío de la pantalla de inicio',
-        'Toca «Editar» y después «Agregar widget»',
-        'Busca «PolyGo» y elige «Palabra» o «Pregunta rápida»',
-      ],
+    guideTitle: 'Agrega tus widgets',
+    guide: {
+      /** iOS: la racha va en inicio y la palabra en la pantalla bloqueada. */
+      ios: {
+        streak: [
+          'Mantén presionada la pantalla de inicio y toca «Editar»',
+          '«Agregar widget» → PolyGo → «Racha»',
+        ],
+        word: [
+          'Mantén presionada la pantalla bloqueada y toca «Personalizar»',
+          'Toca los widgets → PolyGo → «Palabra»',
+        ],
+      },
+      /** Android: los dos en inicio (no hay widgets de pantalla bloqueada en teléfonos). */
       android: [
         'Mantén presionado un espacio vacío de la pantalla de inicio',
-        'Toca «Widgets»',
-        'Busca «PolyGo» y arrastra «Palabra» o «Pregunta rápida»',
+        '«Widgets» → PolyGo → arrastra «Racha» o «Palabra»',
       ],
     },
     guideDone: 'Entendido',
+    /** Aviso en inicio (una vez, tras 3 lecciones): que agregue el widget de la racha. */
+    prompt: {
+      title: (days: number): string =>
+        days >= 2 ? `¡Protege tus ${days} días de racha!` : '¡Que no se apague tu racha!',
+      body: 'Pon el widget en tu pantalla de inicio: tu zorro te recuerda estudiar cada vez que mires el celular.',
+      add: 'Agregar widget',
+      later: 'Ahora no',
+      stepsTitle: 'Así de fácil',
+      done: '¡Listo!',
+    },
   },
   en: {
+    // En inglés se dice «5 day streak» en singular, también con varios días.
+    streakDays: (_days: number) => 'day streak',
     labels: {
       daily: 'WORD OF THE DAY',
       review: 'TO REVIEW',
       mistake: 'TRICKY ONE',
       new: 'NEW WORD',
+      studied: 'YOUR WORD',
     },
     emptyText: 'Open PolyGo',
     emptyTranslation: 'to load your words',
@@ -81,43 +109,60 @@ export const widgetStrings = defineStrings({
       next: 'Next',
     },
     options: {
-      mixed: { title: 'Mixed', caption: 'Word of the day, your reviews and new words' },
-      review: { title: 'To review', caption: 'Your words, overdue ones first' },
-      mistakes: { title: 'Your mistakes', caption: 'The words you got wrong most often' },
-      new: { title: 'New words', caption: 'Published vocabulary you haven’t seen yet' },
+      mixed: { title: 'Mixed', caption: 'Daily, review and new' },
+      studied: { title: 'Learned', caption: 'The ones you already learned' },
+      new: { title: 'New', caption: 'The ones you haven’t seen yet' },
+      review: { title: 'To review', caption: 'Overdue and the tricky ones' },
     },
-    pickerTitle: 'What “Word” shows',
-    pickerNote: 'In the language you’re learning. If a group is empty, it shows “Mixed”.',
-    customizeWithPlus: 'Customize with PolyGo Plus',
     cardTitle: 'Widgets',
-    cardSubtitle: 'Learn without opening the app',
+    cardSubtitle: 'Your streak and your words, without opening the app',
+    streakName: 'Streak',
     wordName: 'Word',
-    quizName: 'Quick question',
+    placeHome: 'Home',
+    placeLock: 'Lock screen',
+    wordFree: '1 a day',
+    wordPlus: 'Every hour',
     previewDaily: 'WORD OF THE DAY',
-    previewQuestion: 'How do you say it?',
-    add: 'Add widget',
+    plusPitch: 'With Plus: a new word every hour, and you choose which',
+    pickerTitle: 'Widget words',
+    add: 'Add widgets',
     unavailable: 'Needs the installed app (doesn’t work in Expo Go)',
-    guideTitle: 'Add PolyGo to your screen',
-    guideSteps: {
-      ios: [
-        'Press and hold an empty spot on your Home Screen',
-        'Tap “Edit”, then “Add Widget”',
-        'Search for “PolyGo” and pick “Word” or “Quick question”',
-      ],
+    guideTitle: 'Add your widgets',
+    guide: {
+      ios: {
+        streak: [
+          'Touch and hold your Home Screen, then tap “Edit”',
+          '“Add Widget” → PolyGo → “Racha” (streak)',
+        ],
+        word: [
+          'Touch and hold your Lock Screen, then tap “Customize”',
+          'Tap the widgets area → PolyGo → “Palabra” (word)',
+        ],
+      },
       android: [
-        'Press and hold an empty spot on your Home Screen',
-        'Tap “Widgets”',
-        'Search for “PolyGo” and drag “Word” or “Quick question”',
+        'Touch and hold an empty spot on your Home Screen',
+        '“Widgets” → PolyGo → drag “Racha” or “Palabra”',
       ],
     },
     guideDone: 'Got it',
+    prompt: {
+      title: (days: number) =>
+        days >= 2 ? `Protect your ${days}-day streak!` : 'Don’t let your streak go out!',
+      body: 'Add the widget to your Home Screen: your fox reminds you to study every time you check your phone.',
+      add: 'Add widget',
+      later: 'Not now',
+      stepsTitle: 'It’s this easy',
+      done: 'Done!',
+    },
   },
   'pt-BR': {
+    streakDays: (n: number) => (n === 1 ? 'dia de ofensiva' : 'dias de ofensiva'),
     labels: {
       daily: 'PALAVRA DO DIA',
       review: 'PARA REVISAR',
       mistake: 'FOI DIFÍCIL',
       new: 'PALAVRA NOVA',
+      studied: 'SUA PALAVRA',
     },
     emptyText: 'Abra o PolyGo',
     emptyTranslation: 'para carregar suas palavras',
@@ -132,43 +177,60 @@ export const widgetStrings = defineStrings({
       next: 'Próxima',
     },
     options: {
-      mixed: { title: 'Variado', caption: 'Palavra do dia, suas revisões e palavras novas' },
-      review: { title: 'Para revisar', caption: 'Suas palavras, as vencidas primeiro' },
-      mistakes: { title: 'Seus erros', caption: 'As palavras em que você mais errou' },
-      new: { title: 'Palavras novas', caption: 'Vocabulário publicado que você ainda não viu' },
+      mixed: { title: 'Variado', caption: 'Do dia, revisão e novas' },
+      studied: { title: 'Já estudadas', caption: 'As que você já aprendeu' },
+      new: { title: 'Novas', caption: 'As que você ainda não viu' },
+      review: { title: 'Para revisar', caption: 'Vencidas e as mais difíceis' },
     },
-    pickerTitle: 'O que «Palavra» mostra',
-    pickerNote: 'No idioma que você estuda. Se um grupo estiver vazio, mostra «Variado».',
-    customizeWithPlus: 'Personalizar com PolyGo Plus',
     cardTitle: 'Widgets',
-    cardSubtitle: 'Aprenda sem abrir o app',
+    cardSubtitle: 'Sua ofensiva e suas palavras, sem abrir o app',
+    streakName: 'Ofensiva',
     wordName: 'Palavra',
-    quizName: 'Pergunta rápida',
+    placeHome: 'Início',
+    placeLock: 'Bloqueio',
+    wordFree: '1 por dia',
+    wordPlus: 'A cada hora',
     previewDaily: 'PALAVRA DO DIA',
-    previewQuestion: 'Como se diz?',
-    add: 'Adicionar widget',
+    plusPitch: 'Com o Plus: uma palavra nova a cada hora, e você escolhe quais',
+    pickerTitle: 'Palavras do widget',
+    add: 'Adicionar widgets',
     unavailable: 'Precisa do app instalado (não funciona no Expo Go)',
-    guideTitle: 'Adicione o PolyGo à sua tela',
-    guideSteps: {
-      ios: [
-        'Toque e segure um espaço vazio da tela de início',
-        'Toque em «Editar» e depois em «Adicionar widget»',
-        'Procure «PolyGo» e escolha «Palavra» ou «Pergunta rápida»',
-      ],
+    guideTitle: 'Adicione seus widgets',
+    guide: {
+      ios: {
+        streak: [
+          'Toque e segure a tela de início e toque em «Editar»',
+          '«Adicionar widget» → PolyGo → «Racha» (ofensiva)',
+        ],
+        word: [
+          'Toque e segure a tela bloqueada e toque em «Personalizar»',
+          'Toque nos widgets → PolyGo → «Palabra» (palavra)',
+        ],
+      },
       android: [
         'Toque e segure um espaço vazio da tela inicial',
-        'Toque em «Widgets»',
-        'Procure «PolyGo» e arraste «Palavra» ou «Pergunta rápida»',
+        '«Widgets» → PolyGo → arraste «Racha» ou «Palabra»',
       ],
     },
     guideDone: 'Entendi',
+    prompt: {
+      title: (days: number) =>
+        days >= 2 ? `Proteja seus ${days} dias de ofensiva!` : 'Não deixe sua ofensiva apagar!',
+      body: 'Coloque o widget na tela de início: sua raposa lembra você de estudar toda vez que olhar o celular.',
+      add: 'Adicionar widget',
+      later: 'Agora não',
+      stepsTitle: 'Simples assim',
+      done: 'Pronto!',
+    },
   },
   it: {
+    streakDays: (n: number) => (n === 1 ? 'giorno di fila' : 'giorni di fila'),
     labels: {
       daily: 'PAROLA DEL GIORNO',
       review: 'DA RIPASSARE',
       mistake: 'PAROLA OSTICA',
       new: 'PAROLA NUOVA',
+      studied: 'LA TUA PAROLA',
     },
     emptyText: 'Apri PolyGo',
     emptyTranslation: 'per caricare le tue parole',
@@ -183,43 +245,60 @@ export const widgetStrings = defineStrings({
       next: 'Avanti',
     },
     options: {
-      mixed: { title: 'Misto', caption: 'Parola del giorno, i tuoi ripassi e parole nuove' },
-      review: { title: 'Da ripassare', caption: 'Le tue parole, prima quelle scadute' },
-      mistakes: { title: 'I tuoi errori', caption: 'Le parole che hai sbagliato più spesso' },
-      new: { title: 'Parole nuove', caption: 'Vocabolario pubblicato che non hai ancora visto' },
+      mixed: { title: 'Misto', caption: 'Del giorno, ripasso e nuove' },
+      studied: { title: 'Già studiate', caption: 'Quelle che hai già imparato' },
+      new: { title: 'Nuove', caption: 'Quelle che non hai ancora visto' },
+      review: { title: 'Da ripassare', caption: 'Scadute e quelle più ostiche' },
     },
-    pickerTitle: 'Cosa mostra «Parola»',
-    pickerNote: 'Nella lingua che studi. Se un gruppo è vuoto, mostra «Misto».',
-    customizeWithPlus: 'Personalizza con PolyGo Plus',
     cardTitle: 'Widget',
-    cardSubtitle: 'Impara senza aprire l’app',
+    cardSubtitle: 'La tua serie e le tue parole, senza aprire l’app',
+    streakName: 'Serie',
     wordName: 'Parola',
-    quizName: 'Domanda veloce',
+    placeHome: 'Home',
+    placeLock: 'Blocco',
+    wordFree: '1 al giorno',
+    wordPlus: 'Ogni ora',
     previewDaily: 'PAROLA DEL GIORNO',
-    previewQuestion: 'Come si dice?',
+    plusPitch: 'Con Plus: una parola nuova ogni ora, e scegli quali',
+    pickerTitle: 'Parole del widget',
     add: 'Aggiungi widget',
     unavailable: 'Serve l’app installata (non funziona su Expo Go)',
-    guideTitle: 'Aggiungi PolyGo alla tua schermata',
-    guideSteps: {
-      ios: [
-        'Tieni premuto uno spazio vuoto della schermata Home',
-        'Tocca «Modifica» e poi «Aggiungi widget»',
-        'Cerca «PolyGo» e scegli «Parola» o «Domanda veloce»',
-      ],
+    guideTitle: 'Aggiungi i tuoi widget',
+    guide: {
+      ios: {
+        streak: [
+          'Tieni premuto sulla schermata Home e tocca «Modifica»',
+          '«Aggiungi widget» → PolyGo → «Racha» (serie)',
+        ],
+        word: [
+          'Tieni premuto sulla schermata bloccata e tocca «Personalizza»',
+          'Tocca i widget → PolyGo → «Palabra» (parola)',
+        ],
+      },
       android: [
-        'Tieni premuto uno spazio vuoto della schermata Home',
-        'Tocca «Widget»',
-        'Cerca «PolyGo» e trascina «Parola» o «Domanda veloce»',
+        'Tieni premuto su uno spazio vuoto della schermata Home',
+        '«Widget» → PolyGo → trascina «Racha» o «Palabra»',
       ],
     },
     guideDone: 'Ho capito',
+    prompt: {
+      title: (days: number) =>
+        days >= 2 ? `Proteggi la tua serie di ${days} giorni!` : 'Non far spegnere la tua serie!',
+      body: 'Metti il widget nella schermata Home: la tua volpe ti ricorda di studiare ogni volta che guardi il telefono.',
+      add: 'Aggiungi widget',
+      later: 'Non ora',
+      stepsTitle: 'È facilissimo',
+      done: 'Fatto!',
+    },
   },
   fr: {
+    streakDays: (n: number) => (n === 1 ? 'jour de série' : 'jours de série'),
     labels: {
       daily: 'MOT DU JOUR',
       review: 'À RÉVISER',
       mistake: 'MOT DIFFICILE',
       new: 'NOUVEAU MOT',
+      studied: 'TON MOT',
     },
     emptyText: 'Ouvre PolyGo',
     emptyTranslation: 'pour charger tes mots',
@@ -228,41 +307,56 @@ export const widgetStrings = defineStrings({
       done: 'MANCHE TERMINÉE',
       again: 'Encore une manche',
       question: 'QUESTION',
-      correct: 'Bravo !',
-      was: 'Réponse :',
+      correct: 'Bravo !',
+      was: 'Réponse :',
       result: 'Voir le résultat',
       next: 'Suivant',
     },
     options: {
-      mixed: { title: 'Varié', caption: 'Mot du jour, tes révisions et des nouveaux mots' },
-      review: { title: 'À réviser', caption: 'Tes mots, les plus en retard d’abord' },
-      mistakes: { title: 'Tes erreurs', caption: 'Les mots sur lesquels tu te trompes le plus' },
-      new: { title: 'Nouveaux mots', caption: 'Du vocabulaire publié que tu n’as pas encore vu' },
+      mixed: { title: 'Varié', caption: 'Du jour, révision et nouveaux' },
+      studied: { title: 'Déjà appris', caption: 'Ceux que tu as déjà appris' },
+      new: { title: 'Nouveaux', caption: 'Ceux que tu n’as pas encore vus' },
+      review: { title: 'À réviser', caption: 'En retard et les plus difficiles' },
     },
-    pickerTitle: 'Ce que montre « Mot »',
-    pickerNote: 'Dans la langue que tu apprends. Si un groupe est vide, il montre « Varié ».',
-    customizeWithPlus: 'Personnaliser avec PolyGo Plus',
     cardTitle: 'Widgets',
-    cardSubtitle: 'Apprends sans ouvrir l’app',
+    cardSubtitle: 'Ta série et tes mots, sans ouvrir l’app',
+    streakName: 'Série',
     wordName: 'Mot',
-    quizName: 'Question rapide',
+    placeHome: 'Accueil',
+    placeLock: 'Verrouillage',
+    wordFree: '1 par jour',
+    wordPlus: 'Chaque heure',
     previewDaily: 'MOT DU JOUR',
-    previewQuestion: 'Comment on dit ?',
-    add: 'Ajouter un widget',
+    plusPitch: 'Avec Plus : un nouveau mot chaque heure, et tu choisis lesquels',
+    pickerTitle: 'Mots du widget',
+    add: 'Ajouter des widgets',
     unavailable: 'Il faut l’app installée (ne marche pas dans Expo Go)',
-    guideTitle: 'Ajoute PolyGo à ton écran',
-    guideSteps: {
-      ios: [
-        'Appuie longuement sur un espace vide de l’écran d’accueil',
-        'Touche « Modifier », puis « Ajouter un widget »',
-        'Cherche « PolyGo » et choisis « Mot » ou « Question rapide »',
-      ],
+    guideTitle: 'Ajoute tes widgets',
+    guide: {
+      ios: {
+        streak: [
+          'Appuie longuement sur l’écran d’accueil, puis touche « Modifier »',
+          '« Ajouter un widget » → PolyGo → « Racha » (série)',
+        ],
+        word: [
+          'Appuie longuement sur l’écran verrouillé, puis touche « Personnaliser »',
+          'Touche les widgets → PolyGo → « Palabra » (mot)',
+        ],
+      },
       android: [
         'Appuie longuement sur un espace vide de l’écran d’accueil',
-        'Touche « Widgets »',
-        'Cherche « PolyGo » et fais glisser « Mot » ou « Question rapide »',
+        '« Widgets » → PolyGo → fais glisser « Racha » ou « Palabra »',
       ],
     },
     guideDone: 'Compris',
+    prompt: {
+      title: (days: number) =>
+        days >= 2 ? `Protège ta série de ${days} jours !` : 'Ne laisse pas ta série s’éteindre !',
+      body: 'Ajoute le widget sur ton écran d’accueil : ton renard te rappelle d’étudier chaque fois que tu regardes ton téléphone.',
+      add: 'Ajouter le widget',
+      later: 'Pas maintenant',
+      stepsTitle: 'C’est tout simple',
+      done: 'C’est fait !',
+    },
   },
 });

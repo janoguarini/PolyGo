@@ -5,6 +5,7 @@
  * un dispositivo, pero valida que el layout no dependa del módulo y que la ronda avance bien.
  */
 import type { QuizProps, WordCardProps } from '@/features/widgets/content';
+import type { StreakWidgetProps } from '@/features/widgets/streak';
 
 interface Node {
   type: string;
@@ -20,8 +21,27 @@ jest.mock('expo-widgets', () => ({
   },
 }));
 
-const COMPONENTS = ['Button', 'Column', 'Row', 'Spacer', 'Text', 'HStack', 'VStack'];
+const COMPONENTS = [
+  'Box',
+  'Button',
+  'Column',
+  'HStack',
+  'Image',
+  'Row',
+  'Spacer',
+  'Text',
+  'VStack',
+  'ZStack',
+];
 const MODIFIERS = [
+  'aspectRatio',
+  'clipped',
+  'frame',
+  'opacity',
+  'padding',
+  'resizable',
+  'shadow',
+  'size',
   'background',
   'buttonStyle',
   'containerBackground',
@@ -133,6 +153,17 @@ describe.each(['ios', 'android'] as const)('widgets %s', (platform) => {
     );
   });
 
+  if (platform === 'ios') {
+    it('Palabra en la pantalla de bloqueo: rectangular (etiqueta, palabra, traducción) y en línea', () => {
+      expect(texts(word(CARD, { widgetFamily: 'accessoryRectangular' }))).toEqual([
+        'PALABRA DEL DÍA',
+        '👋 hello',
+        'hola',
+      ]);
+      expect(texts(word(CARD, { widgetFamily: 'accessoryInline' }))).toEqual(['hello · hola']);
+    });
+  }
+
   it('Palabra: las props iniciales invitan a abrir la app', () => {
     const shown = texts(word(registered.PolygoWord!.initialProps as WordCardProps, {}));
     expect(shown).toContain('Abre PolyGo');
@@ -173,5 +204,119 @@ describe.each(['ios', 'android'] as const)('widgets %s', (platform) => {
     const tree = quiz(registered.PolygoQuiz!.initialProps as QuizProps, {});
     expect(texts(tree)).toContain('Abre PolyGo para cargar preguntas');
     expect(buttons(tree)).toHaveLength(0);
+  });
+});
+
+const STREAK: StreakWidgetProps = {
+  state: 'pending',
+  days: 5,
+  label: 'días de racha',
+  image: 'file:///widgets/streak-v1-sad-room-rain.jpg',
+  flame: 'file:///widgets/streak-v1-flame.png',
+  url: 'polygo://',
+};
+
+const images = (tree: Node) => flatten(tree).filter((n) => n.type === 'Image');
+const imageUri = (n: Node) =>
+  (n.props.uiImage as string | undefined) ?? (n.props.source as { uri: string } | undefined)?.uri;
+/** Colores de los textos: `color` en Android, el modificador foregroundStyle en iOS. */
+function textColors(tree: Node): string[] {
+  return flatten(tree)
+    .filter((n) => n.type === 'Text')
+    .map((n) => {
+      if (typeof n.props.color === 'string') return n.props.color;
+      const mods = (n.props.modifiers ?? []) as { $modifier: string; args: unknown[] }[];
+      return mods.find((m) => m.$modifier === 'foregroundStyle')?.args[0] as string;
+    });
+}
+
+describe.each(['ios', 'android'] as const)('widget Racha %s', (platform) => {
+  let streak: Layout;
+
+  beforeAll(() => {
+    jest.isolateModules(() => {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      require(platform === 'ios' ? '../PolygoStreak.ios' : '../PolygoStreak.android');
+    });
+    expect(typeof registered.PolygoStreak?.layout).toBe('string');
+    streak = compile(registered.PolygoStreak!.layout);
+  });
+
+  it.each(['systemSmall', 'systemLarge'])('9. número, texto, fondo y llama en %s', (family) => {
+    const tree = streak(STREAK, { widgetFamily: family });
+    expect(texts(tree)).toEqual(expect.arrayContaining(['5', 'días de racha']));
+    const [background, flame] = images(tree);
+    // El fondo va primero (abajo de todo en la pila) y el número después, encima.
+    expect(imageUri(background!)).toBe(STREAK.image);
+    expect(imageUri(flame!)).toBe(STREAK.flame);
+  });
+
+  it('pendiente: número y texto grises; hecho: naranjas (como la llama)', () => {
+    const pending = textColors(streak(STREAK, { widgetFamily: 'systemSmall' }));
+    const done = textColors(streak({ ...STREAK, state: 'done' }, { widgetFamily: 'systemSmall' }));
+    expect(new Set(pending)).toEqual(new Set(['#D9D5E4']));
+    expect(new Set(done)).toEqual(new Set(['#FF9600']));
+  });
+
+  it('sin archivos (o props iniciales): no dibuja imágenes vacías e invita a abrir la app', () => {
+    const tree = streak(registered.PolygoStreak!.initialProps as StreakWidgetProps, {});
+    expect(images(tree)).toHaveLength(0);
+    expect(texts(tree)).toEqual(expect.arrayContaining(['0', 'Abre PolyGo']));
+  });
+});
+
+describe('Android: el layout elige de la agenda con la hora del teléfono', () => {
+  let word: Layout;
+  let streak: Layout;
+
+  beforeAll(() => {
+    jest.isolateModules(() => {
+      /* eslint-disable @typescript-eslint/no-require-imports */
+      require('../PolygoWord.android');
+      require('../PolygoStreak.android');
+      /* eslint-enable @typescript-eslint/no-require-imports */
+    });
+    word = compile(registered.PolygoWord!.layout);
+    streak = compile(registered.PolygoStreak!.layout);
+  });
+
+  afterEach(() => jest.restoreAllMocks());
+
+  const T0 = new Date('2026-11-28T10:00:00').getTime();
+  const at = (ms: number) => jest.spyOn(Date, 'now').mockReturnValue(ms);
+
+  it('Palabra: muestra la última tarjeta cuyo horario ya llegó', () => {
+    const second = { ...CARD, text: 'water', translation: 'agua', emoji: '' };
+    const props: WordCardProps = {
+      ...CARD,
+      schedule: [
+        { at: T0, card: CARD },
+        { at: T0 + 3_600_000, card: second },
+      ],
+    };
+    at(T0 + 10 * 60_000);
+    expect(texts(word(props))).toContain('hola');
+    at(T0 + 3_600_000 + 1);
+    expect(texts(word(props))).toEqual(expect.arrayContaining(['water', 'agua']));
+  });
+
+  it('Racha: a medianoche pasa sola a gris', () => {
+    const midnight = new Date('2026-11-29T00:00:00').getTime();
+    const done: StreakWidgetProps = { ...STREAK, state: 'done', days: 6 };
+    const props: StreakWidgetProps = {
+      ...done,
+      schedule: [
+        { at: T0, card: done },
+        { at: midnight, card: { ...STREAK, days: 6 } },
+      ],
+    };
+    at(T0 + 1);
+    expect(new Set(textColors(streak(props)))).toEqual(new Set(['#FF9600']));
+    at(midnight + 1);
+    expect(new Set(textColors(streak(props)))).toEqual(new Set(['#D9D5E4']));
+  });
+
+  it('sin agenda (props viejas): se ven las props tal cual', () => {
+    expect(texts(word(CARD))).toContain('hola');
   });
 });

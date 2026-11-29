@@ -10,12 +10,21 @@ import {
   WIDGET_LINKS,
   buildQuiz,
   buildWordTimeline,
+  withSchedule,
+  type WordCadence,
   emptyWordCard,
   rankWidgetWords,
   type QuizProps,
   type WidgetContent,
   type WordCardProps,
 } from './content';
+import {
+  EMPTY_STREAK,
+  buildStreakTimeline,
+  streakSyncKey,
+  type StreakWidgetInput,
+  type StreakWidgetProps,
+} from './streak';
 import { widgetStrings } from './strings';
 
 /**
@@ -58,6 +67,8 @@ export interface WidgetSyncInput {
   now?: Date;
   /** Qué muestra el widget «Palabra» (por defecto, variado). */
   content?: WidgetContent;
+  /** Cada cuánto cambia la palabra: gratis una por día, PolyGo Plus una por hora (por defecto, diario). */
+  cadence?: WordCadence;
 }
 
 /** Ronda vacía en español. */
@@ -92,11 +103,13 @@ export function syncWidgets(input: WidgetSyncInput): boolean {
     now.getTime(),
     input.content,
   );
+  const timeline = buildWordTimeline(ranked, now, input.cadence ?? 'daily');
   if (Platform.OS === 'ios') {
-    widgets.word.updateTimeline(buildWordTimeline(ranked, now));
+    widgets.word.updateTimeline(timeline);
   } else {
-    // Android no tiene timeline: muestra la primera y se renueva cada vez que se abre la app.
-    widgets.word.updateSnapshot(buildWordTimeline(ranked, now, 1)[0]!.props);
+    // Android no tiene timeline: la agenda viaja en las props y el layout elige con la hora del
+    // teléfono cada vez que Android lo redibuja (~30 min, plugins/withWidgetUpdatePeriod.js).
+    widgets.word.updateSnapshot(withSchedule(timeline));
   }
 
   const studiedIds = input.myWords
@@ -115,17 +128,75 @@ export function syncWidgets(input: WidgetSyncInput): boolean {
   return true;
 }
 
+// ---------- Widget «Racha» ----------
+
+let loadedStreak: Widget<StreakWidgetProps> | null | undefined;
+
+/** El widget «Racha» se carga aparte: si faltara (build vieja), los otros dos siguen funcionando. */
+function loadStreakWidget(): Widget<StreakWidgetProps> | null {
+  if (loadedStreak !== undefined) return loadedStreak;
+  if (!widgetsSupported) return (loadedStreak = null);
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    loadedStreak = (require('@/widgets/PolygoStreak') as { default: Widget<StreakWidgetProps> })
+      .default;
+  } catch {
+    loadedStreak = null;
+  }
+  return loadedStreak;
+}
+
+/** Carpeta compartida app ↔ widget ('' si no hay módulo nativo). */
+export function widgetsDirectory(): string {
+  if (!widgetsSupported) return '';
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    return (require('expo-widgets') as { widgetsDirectory?: string }).widgetsDirectory ?? '';
+  } catch {
+    return '';
+  }
+}
+
+let lastStreakKey: string | null = null;
+
+/**
+ * Publica la racha. Sólo si cambió algo que se ve (ver streakSyncKey): refrescar la app, volver a
+ * primer plano o recibir el mismo resumen no recarga el widget. iOS recibe además las medianoches
+ * siguientes (pasa solo a «pendiente» al empezar el día); Android, la misma agenda en las props.
+ */
+export function syncStreakWidget(input: StreakWidgetInput, language: string): boolean {
+  const widget = loadStreakWidget();
+  if (!widget) return false;
+  const key = streakSyncKey(input, language);
+  if (key === lastStreakKey) return true;
+  const timeline = buildStreakTimeline(input);
+  if (Platform.OS === 'ios') widget.updateTimeline(timeline);
+  // Android: la agenda (ahora + medianoches) viaja en las props; el layout elige con la hora.
+  else widget.updateSnapshot(withSchedule(timeline));
+  lastStreakKey = key;
+  return true;
+}
+
 /** Al cerrar sesión: los widgets no deben seguir mostrando las palabras de la cuenta anterior. */
 export function clearWidgets(): void {
   const widgets = loadWidgets();
-  if (!widgets) return;
-  widgets.word.updateSnapshot(emptyWordCard());
-  widgets.quiz.updateSnapshot(emptyQuiz());
-  lastQuizKey = null;
+  if (widgets) {
+    widgets.word.updateSnapshot(emptyWordCard());
+    widgets.quiz.updateSnapshot(emptyQuiz());
+    lastQuizKey = null;
+  }
+  // La racha tampoco: 0 días, sin fondo (los archivos de imagen son de la app, no de la cuenta).
+  const streak = loadStreakWidget();
+  if (streak) {
+    streak.updateSnapshot({ ...EMPTY_STREAK, label: getStrings(widgetStrings).emptyText });
+    lastStreakKey = null;
+  }
 }
 
 /** Sólo para tests. */
 export function resetWidgetSyncForTests(): void {
   loaded = undefined;
+  loadedStreak = undefined;
   lastQuizKey = null;
+  lastStreakKey = null;
 }

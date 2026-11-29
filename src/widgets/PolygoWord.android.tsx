@@ -8,8 +8,20 @@ import type { WordCardProps } from '@/features/widgets/content';
  * Widget "Palabra" (Android, Glance). Mismas reglas que la versión iOS; Android sólo admite un
  * subconjunto de componentes y modificadores (ver docs/WIDGETS.md) y no tiene timeline.
  */
-const PolygoWord = (props: WordCardProps) => {
+const PolygoWord = (input: WordCardProps) => {
   'widget';
+  // Sin timeline en Android: la app manda la agenda (schedule) y Android redibuja cada ~30 min
+  // (plugins/withWidgetUpdatePeriod.js). Se muestra la última tarjeta cuyo horario ya llegó: la
+  // palabra de hoy (gratis) o la de esta hora (PolyGo Plus).
+  // No es un componente de React: el runtime del widget lo ejecuta en cada redibujo y leer la hora
+  // es justamente lo que hace avanzar la agenda.
+  // eslint-disable-next-line react-hooks/purity
+  const now = Date.now();
+  let props = input;
+  const schedule = input.schedule || [];
+  for (let i = 0; i < schedule.length; i++) {
+    if (schedule[i]!.at <= now) props = schedule[i]!.card;
+  }
   const title = props.emoji ? `${props.emoji} ${props.text}` : props.text;
   return (
     <Column modifiers={[fillMaxSize(), background('#17142F'), paddingAll(14)]}>

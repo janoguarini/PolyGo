@@ -48,6 +48,8 @@ function useWidgetSyncNative(): void {
         localDate: localDateString(new Date(foregroundAt)),
         now: new Date(foregroundAt),
         content,
+        // Gratis: una palabra nueva por día. PolyGo Plus: una por hora.
+        cadence: plus ? 'hourly' : 'daily',
       });
     } catch {
       // Un widget que no se pudo actualizar nunca debe romper la app; queda el contenido anterior.
@@ -59,6 +61,7 @@ function useWidgetSyncNative(): void {
     wordOfDay.isPending,
     foregroundAt,
     content,
+    plus,
     language,
   ]);
 }
