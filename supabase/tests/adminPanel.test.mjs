@@ -5,7 +5,7 @@
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { createDb, createUser } from './harness.mjs';
+import { createDb, createUser, applySharedMirrorPending } from './harness.mjs';
 import { TIERS } from '../../shared/ranking.ts';
 
 const ADMIN = '267762e4-8145-4e48-900b-9b14ccefb59b';
@@ -91,6 +91,7 @@ const callRpc = (role, uid, aal, [sig, params]) =>
 
 before(async () => {
   db = await createDb({ beforeMigrations: internalUsersFirst });
+  await applySharedMirrorPending(db);
   // Las cuentas internas existían antes de la migración: el trigger de alta no corrió para ellas.
   for (const [id, username] of [
     [ADMIN, 'janitogap'],

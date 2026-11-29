@@ -9,7 +9,7 @@ Si cambiás un valor, actualizá este documento y los `CHECK` de la base de dato
 | -------------- | ----------------------------------------------------------------------------------------------------- |
 | Rating inicial | 100, oculto: el jugador está **sin posicionar** hasta su primera victoria                             |
 | Piso de rating | 100 (también `CHECK (rating >= 100)` en SQL)                                                          |
-| K estándar     | 32                                                                                                    |
+| K base         | 32, multiplicado por el rango del jugador (ver «Escalera v2»)                                         |
 | Sin posicionar | 0 victorias: perder o empatar no mueve el rating; la primera victoria lo posiciona (~115, Bronce III) |
 | Redondeo       | `Math.round` sobre el delta                                                                           |
 
@@ -17,14 +17,43 @@ Si cambiás un valor, actualizá este documento y los `CHECK` de la base de dato
 
 ```
 Expected_A = 1 / (1 + 10^((R_B − R_A) / 400))
-Delta_A    = round(K × multiplicador_repetición × (S_A − Expected_A))
+Sorpresa  = S_A − Expected_A
+M_rango    = winMultiplier del rango de A si Sorpresa > 0 · lossMultiplier si < 0 · 1 si = 0
+Delta_A    = round(K × multiplicador_repetición × M_rango × Sorpresa)
 R_A'       = max(100, R_A + Delta_A)
 S = 1 victoria · 0.5 empate · 0 derrota
 ```
 
-Entre dos jugadores posicionados el sistema es de suma cero (testeado). Si uno está sin posicionar y pierde, no pierde rating aunque el rival gane: es intencional para que nadie arranque frustrado. Una victoria pareja suma ~16, así que cada división (100 puntos) lleva varias victorias netas: se sube de a poco.
+El rango que cuenta es el de **antes** de la partida. Entre rangos distintos ya no es de suma cero: abajo entra rating al sistema (se gana más de lo que se pierde) y arriba sale, que es lo que hace que cada rango cueste más que el anterior. Si uno está sin posicionar y pierde, no pierde rating aunque el rival gane: es intencional para que nadie arranque frustrado.
 
-En la base: `ranked_rating_after()` (bots y personas, sin servidor). El servidor de partidas (`server/src/settlement.ts`) aplica la misma fórmula con `computeRatingChange`, incluido "sin posicionar" (`isPlaced`).
+En la base: `ranked_rating_after()` (RPC viejas sin servidor), con los multiplicadores de `public.rank_tiers()`. El servidor de partidas (`server/src/settlement.ts`) aplica la misma fórmula con `computeRatingChange`, incluido "sin posicionar" (`isPlaced`); `settle_battle` guarda lo que calcula el servidor. Un test (`supabase/tests/rankedLadderV2.test.mjs`) compara las dos implementaciones en ~3.500 casos.
+
+## Escalera v2 (2026-11-28): ganar menos y perder más al subir
+
+| Rango        | Desde | Ancho | Victoria pareja | Derrota pareja | % de victorias para no bajar |
+| ------------ | ----- | ----- | --------------- | -------------- | ---------------------------- |
+| Bronce       | 0     | 300¹  | +26 (×1,6)      | −8 (×0,5)      | 24 %                         |
+| Plata        | 400   | 350   | +21 (×1,3)      | −12 (×0,75)    | 37 %                         |
+| Oro          | 750   | 400   | +18 (×1,1)      | −15 (×0,95)    | 46 %                         |
+| Platino      | 1150  | 450   | +16 (×1)        | −17 (×1,05)    | 51 %                         |
+| Esmeralda    | 1600  | 500   | +15 (×0,95)     | −18 (×1,15)    | 55 %                         |
+| Diamante     | 2100  | 550   | +14 (×0,9)      | −20 (×1,25)    | 58 %                         |
+| Maestro      | 2650  | 600   | +14 (×0,85)     | −22 (×1,35)    | 61 %                         |
+| Gran Maestro | 3250  | —     | +13 (×0,8)      | −24 (×1,5)     | 65 %                         |
+
+¹ Desde el piso de 100.
+
+Partidas que hacen falta para pasar cada rango según el % de victorias (esperanza, sin rachas):
+
+| Rango     | 78 % | 72 % | 65 % | 55 %  | 35 % |
+| --------- | ---- | ---- | ---- | ----- | ---- |
+| Bronce    | 16   | 19   | 22   | 29    | 80   |
+| Plata     | 26   | 30   | 38   | 58    | baja |
+| Oro       | 39   | 48   | 65   | 141   | baja |
+| Platino   | 51   | 66   | 100  | 363   | baja |
+| Esmeralda | 64   | 86   | 145  | 6.250 | baja |
+| Diamante  | 81   | 115  | 233  | baja  | baja |
+| Maestro   | 102  | 160  | 469  | baja  | baja |
 
 ## Modo de juego: Word Rush
 
@@ -55,6 +84,14 @@ Con el servidor de partidas (`server/`), Ranked siempre se puede jugar:
 
 **Cómo juega el bot** (`shared/arcadeBot.ts`): forma del día, dificultad por formato (Swipe le resulta más fácil que Sentence Rush), rachas, errores que suelen tardar más, demora de feedback entre desafíos y nunca más rápido que lo que el servidor acepta de una persona. Las rachas están centradas en su precisión base: en promedio acierta lo de su rating (±2,5 puntos, verificado por simulación), así que el ELO contra el bot mide lo mismo que antes.
 
+**Rival a tu altura y vara por rango** (`shared/botPacing.ts`): con historial, el bot apunta a `max(mediana de tus últimas 10 partidas × factor del rango, piso del rango)`, con variación entre partidas.
+
+- Factor: Bronce 0,87 · Plata 0,92 · Oro 0,97 · Platino 1 · Esmeralda 1,03 · Diamante 1,06 · Maestro 1,09 · GM 1,12.
+- Piso (`tierFloorScore`, **provisorio**): ninguno en Bronce y Plata; Oro 5.500 · Platino 7.000 · Esmeralda 8.500 · Diamante 10.000 · Maestro 11.500 · GM 13.000 puntos. Sin historial, en un rango con piso el bot apunta al piso.
+- Sin el piso, el bot se adaptaba a cualquiera: si un A1 llegaba a Oro y su puntaje caía con el contenido difícil, el bot bajaba con él y volvía a dejarlo ganar. Con el piso, quien no tiene el nivel no se sostiene.
+- Simulación (`server/test/botPacing.test.ts`, motor real): jugador típico gana ~81 % en Bronce y ~68 % en Plata; con el nivel justo del rango, ~62 % en Oro, ~55 % Platino, ~51 % Esmeralda, ~45 % Diamante y ~33–36 % en Maestro/GM; un jugador débil (≈ 3.500 puntos) gana 75 % en Bronce y ~1 % en Oro.
+- Recalibrar los pisos con el puntaje mediano real por rango apenas haya datos.
+
 Las builds anteriores (formato clásico, protocolo 2) también reciben el bot a los 3 s y la partida sin ELO fuera del cupo; la oferta «Practicar contra un bot» que tenían tras 30 s ya no llega a mostrarse. Sin servidor (flujo viejo, hasta revocar sus RPC: ver DEPLOYMENT.md), las partidas contra bots siguen moviendo el ELO sin cupo.
 
 ## Tiers y divisiones
@@ -62,13 +99,13 @@ Las builds anteriores (formato clásico, protocolo 2) también reciben el bot a 
 | Tier         | Rating mínimo | Divisiones (III → II → I)          |
 | ------------ | ------------- | ---------------------------------- |
 | Bronce       | 0             | III < 200 · II 200–299 · I 300–399 |
-| Plata        | 400           | III 400 · II 500 · I 600           |
-| Oro          | 700           | III 700 · II 800 · I 900           |
-| Platino      | 1000          | III 1000 · II 1100 · I 1200        |
-| Esmeralda    | 1300          | III 1300 · II 1400 · I 1500        |
-| Diamante     | 1600          | III 1600 · II 1700 · I 1800        |
-| Maestro      | 1900          | sin divisiones                     |
-| Gran Maestro | 2200          | sin divisiones                     |
+| Plata        | 400           | III 400 · II 517 · I 633           |
+| Oro          | 750           | III 750 · II 883 · I 1017          |
+| Platino      | 1150          | III 1150 · II 1300 · I 1450        |
+| Esmeralda    | 1600          | III 1600 · II 1767 · I 1933        |
+| Diamante     | 2100          | III 2100 · II 2283 · I 2467        |
+| Maestro      | 2650          | sin divisiones                     |
+| Gran Maestro | 3250          | sin divisiones                     |
 
 Un usuario nuevo se muestra **"Sin posicionar"** (sin número de ELO, fuera de la clasificación) hasta ganar una partida; entonces entra en **Bronce III**. El logro "Escalador" (rango máximo) también cuenta recién al posicionarse.
 
@@ -87,12 +124,26 @@ El rating mide desempeño en Word Rush. El progreso lingüístico (lecciones, pa
 
 ## Palabras según el rango
 
-El ranked se pone más difícil a medida que subís: las palabras y las frases de Word Rush (los cuatro formatos) salen sólo de los niveles del currículo que habilita el rating (`RUSH_LEVELS` en `shared/wordRush.ts`, espejo SQL `public.rush_levels`; frases: `sentencePool` en `shared/arcade.ts`) y de las unidades que puede usar cada jugador (`rush_common_unit_ids`).
+**Fase 2 de la escalera (2026-11-29): en Ranked el contenido lo decide el RANGO, no lo desbloqueado en Aprender.** Un Oro ve mayormente A2/B1 aunque no haya llegado a esas unidades: así el rango mide cuánto sabés y un A1 no se sostiene arriba. Entra sólo contenido **publicado** del curso principal del idioma (nada sin publicar ni de rutas no habilitadas). Los amistosos y la práctica siguen con el filtro de unidades de las fases C.7/C.8 (`rush_common_unit_ids`).
 
-| Rating         | Palabras |
-| -------------- | -------- |
-| < 400 (Bronce) | A1       |
-| ≥ 400 (Plata+) | A1 + A2  |
+Mezcla de niveles por rango (`RANKED_LEVEL_MIX` en `shared/wordRush.ts`; espejo SQL sin pesos: `public.rush_levels`, migración pendiente `20270117120000_ranked_level_mix`):
+
+| Rango        | Mezcla                          | Frases       | Distractores        |
+| ------------ | ------------------------------- | ------------ | ------------------- |
+| Bronce       | A1 100 %                        | 3–6 fichas   | cualquiera          |
+| Plata        | A1 60 % · A2 40 %               | 3–6          | cualquiera          |
+| Oro          | A1 10 % · A2 50 % · B1 40 %     | hasta 8      | mismo nivel/unidad  |
+| Platino      | A2 20 % · B1 50 % · B2 30 %     | hasta 8      | mismo nivel/unidad  |
+| Esmeralda    | B1 35 % · B2 50 % · C1 15 %     | hasta 8      | mismo nivel/unidad  |
+| Diamante     | B2 45 % · C1 40 % · dichos 15 % | hasta 8      | mismo nivel/unidad  |
+| Maestro      | B2 25 % · C1 55 % · dichos 20 % | hasta 8      | mismo nivel/unidad  |
+| Gran Maestro | B2 15 % · C1 55 % · dichos 30 % | hasta 8      | mismo nivel/unidad  |
+
+- **Pesos de verdad:** cada palabra o frase sale de un nivel elegido con esos pesos (`leveledDeck` en `shared/arcade.ts`), aunque haya muchas más palabras A1. Con un solo nivel (Bronce) es el mazo de siempre, sin pesos.
+- **Niveles que el idioma no tiene:** el peso pasa al nivel más cercano **de abajo** que sí tenga (`rushLevelMix`); nunca hacia arriba (un Bronce jamás recibe algo más difícil). Un nivel cuenta si tiene al menos 24 palabras / 8 frases (`RUSH_MIN_LEVEL_ITEMS`). Hoy: inglés llega a B2, español a B1, francés/italiano/portugués/chino a A2. **C1 y dichos todavía no existen en ningún idioma (fase 3):** hasta entonces, de Esmeralda arriba el contenido es el más alto que tenga cada idioma.
+- **Fase 3 — banco de Ranked avanzado (`content/ranked-bank/`, tablas `ranked_bank_words` / `ranked_bank_sentences`, migraciones pendientes `20270118120000` + `20270118120100`):** C1 y dichos fuera de las lecciones, con la traducción a cada idioma de apoyo (inglés: es, pt, it, fr; cada asiento lee la suya). Sólo Ranked lo usa (el servidor lo suma al contenido del curso; la mezcla del rango decide cuánto sale: en Bronce u Oro no aparece). Si el banco no se puede leer, se juega con el contenido de los cursos (`ranked_bank_unavailable`). **Inglés (2026-11-29):** 400 palabras C1 (200 sustantivos; 200 verbos, adjetivos, adverbios y phrasal verbs), 200 dichos y expresiones, 100 frases C1 y 60 frases con dichos. **Los seis idiomas (2026-11-29):** inglés C1 400 · dichos 200 · frases 160; español B2 250 · C1 247 · refranes 200 · frases 278 (B1–C1 y con refranes); francés B1 200 · B2 200 · C1 193 · dichos 150 · frases 220; italiano B1 200 · B2 200 · C1 191 · dichos 150 · frases 220; portugués B1 200 · B2 200 · C1 186 · dichos 150 · frases 220; chino B1 200 · B2 200 · C1 200 · chengyu y frases hechas 150 · frases 220 (≈ HSK 4–6). Traducciones: inglés → es/pt/it/fr; español → en; francés, italiano, portugués y chino → es. Con esto los seis idiomas tienen contenido para cada rango (antes francés/italiano/portugués/chino llegaban a A2). Controles: `content/ranked-bank/checks.ts` (duplicados, nada que ya esté en los cursos, 4 traducciones, sin explicaciones gramaticales, frases de 3–8 fichas que forman la respuesta, conectores con órdenes alternativos). SQL: `node --import tsx scripts/build-ranked-bank-sql.ts`. Revisión nativa pendiente, como el resto del contenido nuevo.
+- **Distractores parecidos desde Oro:** las «mentiras» de Swipe y las opciones de Audio salen primero de la misma unidad, después del mismo nivel que la respuesta (`closeDistractors`).
+- **Frases más largas desde Oro:** hasta 8 fichas (`sentenceTokensFor`): casi la mitad de las frases A2–B2 tienen 7–8 y antes quedaban afuera.
 
 En partidas entre personas y desafíos manda el rating más bajo de los dos. Contra bots, tu rating (el servidor no cuenta al bot). Las traducciones se muestran sin las aclaraciones entre paréntesis (`rushLabel` / `public.rush_label`). En Word Rush tampoco entran las palabras cuya traducción es una explicación gramatical («auxiliar…», «partícula…»), y una «mentira» de Swipe o un distractor nunca comparte un significado con la respuesta (`translationKeys`).
 
@@ -100,6 +151,6 @@ En partidas entre personas y desafíos manda el rating más bajo de los dos. Con
 
 Esto rige sólo para el formato clásico de 75 s: los desafíos con amigos y las builds anteriores con el protocolo 2 hasta el corte (BATTLE_PROTOCOL). Word Rush no tiene preguntas para escribir.
 
-Desde Oro (700) una de cada tres preguntas (la 3.ª, 6.ª, 9.ª…) no tiene opciones: se muestra la palabra en español y hay que escribirla en inglés (`WRITING`, `withWriting` en `shared/wordRush.ts`; espejo SQL `public.rush_writing` y la marca `write` en `public.rush_questions`). Se corrige como en las lecciones (`checkWritten`: sin importar mayúsculas, espacios ni contracciones; un error de tipeo se tolera desde 8 letras). En esas preguntas el bonus de velocidad tiene el doble de margen y el bot tarda el doble (`start_bot_match` / `settle_bot_match`). Al fallar se muestra cómo se escribía.
+Desde Oro (750) una de cada tres preguntas (la 3.ª, 6.ª, 9.ª…) no tiene opciones: se muestra la palabra en español y hay que escribirla en inglés (`WRITING`, `withWriting` en `shared/wordRush.ts`; espejo SQL `public.rush_writing` y la marca `write` en `public.rush_questions`). Se corrige como en las lecciones (`checkWritten`: sin importar mayúsculas, espacios ni contracciones; un error de tipeo se tolera desde 8 letras). En esas preguntas el bonus de velocidad tiene el doble de margen y el bot tarda el doble (`start_bot_match` / `settle_bot_match`). Al fallar se muestra cómo se escribía.
 
 En chino no hay preguntas para escribir (`writingEnabled`, espejo `public.rush_writing_for`). El servidor de partidas las manda desde el protocolo 2 (`battle:answer` con `text`) y las corrige él. La migración `20261104150000_ranked_server_authority` corrige el flujo viejo: `settle_bot_match` usaba `rush_writing` sin idioma y en chino desde Oro le daba al bot más bonus de velocidad que el que mostraba la app.

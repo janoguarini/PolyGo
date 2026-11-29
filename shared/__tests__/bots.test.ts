@@ -50,7 +50,7 @@ describe('botSkill', () => {
     expect(high.accuracy).toBeGreaterThan(low.accuracy);
     expect(high.meanMs).toBeLessThan(low.meanMs);
     expect(botSkill(0)).toEqual(botSkill(BOT_CONFIG.skillCurve[0].rating));
-    expect(botSkill(3000)).toEqual(botSkill(BOT_CONFIG.skillCurve.at(-1)!.rating));
+    expect(botSkill(4000)).toEqual(botSkill(BOT_CONFIG.skillCurve.at(-1)!.rating));
     // Entre puntos de la curva interpola.
     expect(botSkill(250).meanMs).toBeCloseTo((6_500 + 4_200) / 2);
   });

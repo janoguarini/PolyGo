@@ -1,7 +1,7 @@
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { createDb, createUser, as } from './harness.mjs';
+import { createDb, createUser, as, applySharedMirrorPending } from './harness.mjs';
 import { SHARE_REWARD_POLYS } from '../../shared/share.ts';
 import { TIERS } from '../../shared/ranking.ts';
 import { PLANNED_UNITS_PER_LEVEL } from '../../shared/languages.ts';
@@ -10,6 +10,7 @@ let db;
 
 before(async () => {
   db = await createDb();
+  await applySharedMirrorPending(db);
 });
 
 const one = async (sql, params = []) => (await db.query(sql, params)).rows[0];
@@ -47,21 +48,24 @@ async function ranked(u, ratingAfter) {
 test('el monto y los umbrales replican shared/', async () => {
   assert.equal((await one('select public.share_reward_polys() as n')).n, SHARE_REWARD_POLYS);
   assert.equal(PLANNED_UNITS_PER_LEVEL, 12);
-  // Los umbrales de la función son los de TIERS (sin Bronce).
+  // Los umbrales de la función salen de public.rank_tiers(), que es TIERS (escalera v2).
   const def = (
     await one(
       `select pg_get_functiondef('public.claim_share_reward(text,text)'::regprocedure) as d`,
     )
   ).d;
-  for (const t of TIERS.filter((t) => t.id !== 'bronze')) {
-    assert.ok(def.includes(`('${t.id}', ${t.minRating})`), t.id);
-  }
+  assert.ok(def.includes('public.rank_tiers()'));
+  const { rows } = await db.query('select tier, min_rating from public.rank_tiers() order by i');
+  assert.deepEqual(
+    rows.map((r) => [r.tier, r.min_rating]),
+    TIERS.map((t) => [t.id, t.minRating]),
+  );
 });
 
 test('rango: paga 20 una sola vez si llegaste; no si no llegaste', async () => {
   const u = await createUser(db, 'share_rank@test.dev');
   await rejects(claim(u, 'rank', 'rank:gold'), 'not_achieved');
-  await ranked(u, 720);
+  await ranked(u, 760); // Oro (750) sin llegar a Platino (1150)
   const first = await claim(u, 'rank', 'rank:gold');
   assert.deepEqual(first.granted, [{ reason: 'share', ref: 'rank:gold', amount: 20 }]);
   assert.equal(first.balance, 20);

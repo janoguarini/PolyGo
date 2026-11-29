@@ -50,7 +50,7 @@ function friend(partial: Partial<FriendEntry>): FriendEntry {
 }
 
 test('liga: rango, sin posicionar o sin rango', () => {
-  expect(leagueLabel(812, true)).toBe('Oro II');
+  expect(leagueLabel(950, true)).toBe('Oro II');
   expect(leagueLabel(100, false)).toBe('Sin posicionar');
   expect(leagueLabel(null, false)).toBe('Sin rango');
 });
@@ -64,7 +64,7 @@ test('estado de conexión', () => {
 });
 
 test('actividad: sólo cuenta como subida si cambia el rango visible', () => {
-  expect(activityText(event({ kind: 'rank_up', value: 695, value2: 712 }))).toBe('subió a Oro III');
+  expect(activityText(event({ kind: 'rank_up', value: 745, value2: 760 }))).toBe('subió a Oro III');
   expect(activityText(event({ kind: 'rank_up', value: 410, value2: 405 }))).toBeNull();
   expect(activityText(event({ kind: 'wins_week', value: 3 }))).toBe('ganó 3 partidas esta semana');
   expect(activityText(event({ kind: 'reviews_week', value: 20 }))).toBe(

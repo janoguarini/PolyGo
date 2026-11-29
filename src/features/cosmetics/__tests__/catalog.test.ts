@@ -38,9 +38,9 @@ describe('catálogo de cosméticos', () => {
   });
 
   it('el marco de rango sale del ELO real', () => {
-    expect(frameArt('frame_rank', 1650)).toBe(RANK_FRAME_ART.diamond);
+    expect(frameArt('frame_rank', 2200)).toBe(RANK_FRAME_ART.diamond);
     expect(frameArt('frame_rank', 120)).toBe(RANK_FRAME_ART.bronze);
-    expect(frameArt('frame_rank', 2400)).toBe(RANK_FRAME_ART.grandmaster);
+    expect(frameArt('frame_rank', 3400)).toBe(RANK_FRAME_ART.grandmaster);
     expect(frameArt('frame_rank', null)).toBeNull();
   });
 

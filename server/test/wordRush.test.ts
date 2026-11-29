@@ -51,7 +51,11 @@ after(async () => {
   for (const s of openServers) await s.close();
 });
 
-/** Store cuya lectura de unidades se puede frenar: simula una base lenta mientras se arma la partida. */
+/**
+ * Store cuya lectura de palabras se puede frenar: simula una base lenta mientras se arma la partida.
+ * (Antes frenaba la lectura de unidades; desde la fase 2 Ranked ya no la pide: el contenido sale del
+ * rango, no de lo desbloqueado.)
+ */
 class GatedStore extends FakeStore {
   private gate: Promise<void> | null = null;
   private open: () => void = () => {};
@@ -66,9 +70,9 @@ class GatedStore extends FakeStore {
   release() {
     this.open();
   }
-  override async rushUnits(languageCode: string, players: readonly RushPlayer[]) {
+  override async loadWords(languageCode = 'en', courseCode?: string | null) {
     if (this.gate) await this.gate;
-    return super.rushUnits(languageCode, players);
+    return super.loadWords(languageCode, courseCode);
   }
 }
 
@@ -405,8 +409,8 @@ test('carreras: si vuelve a conectarse (misma versión) mientras se arma, la par
 
 test('carreras: si la base falla al armar la partida, se avisa y no se reintenta en bucle', async () => {
   const store = bankStore(player('kevin', 1000), player('lola', 1000));
-  store.rushUnits = async () => {
-    throw new Error('sin unidades');
+  store.loadWords = async () => {
+    throw new Error('sin palabras');
   };
   const h = await harness(store, { botAfterMs: null });
   const a = h.client('kevin');

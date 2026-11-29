@@ -369,6 +369,66 @@ export function createSupabaseStore(
       return merged.sentences;
     },
 
+    async loadRankedBank(languageCode) {
+      // Tablas nuevas (20270118120000): todavía no están en los tipos generados.
+      const untyped = db as unknown as SupabaseClient;
+      const [words, sentences] = await Promise.all([
+        untyped
+          .from('ranked_bank_words')
+          .select('id, level, text, translations')
+          .eq('language_code', languageCode)
+          .eq('is_published', true),
+        untyped
+          .from('ranked_bank_sentences')
+          .select('id, level, tokens, answer, accepted_answers, translations')
+          .eq('language_code', languageCode)
+          .eq('is_published', true),
+      ]);
+      if (words.error) throw words.error;
+      if (sentences.error) throw sentences.error;
+      const translationsOf = (value: unknown): Record<string, string> =>
+        value && typeof value === 'object' && !Array.isArray(value)
+          ? Object.fromEntries(
+              Object.entries(value as Record<string, unknown>).filter(
+                (e): e is [string, string] => typeof e[1] === 'string' && e[1].trim() !== '',
+              ),
+            )
+          : {};
+      const isStrings = (v: unknown): v is string[] =>
+        Array.isArray(v) && v.every((x) => typeof x === 'string');
+      return {
+        words: ((words.data ?? []) as Record<string, unknown>[]).flatMap((r) =>
+          typeof r.id === 'string' && typeof r.level === 'string' && typeof r.text === 'string'
+            ? [
+                {
+                  id: r.id,
+                  level: r.level,
+                  text: r.text,
+                  translations: translationsOf(r.translations),
+                },
+              ]
+            : [],
+        ),
+        sentences: ((sentences.data ?? []) as Record<string, unknown>[]).flatMap((r) =>
+          typeof r.id === 'string' &&
+          typeof r.level === 'string' &&
+          typeof r.answer === 'string' &&
+          isStrings(r.tokens)
+            ? [
+                {
+                  id: r.id,
+                  level: r.level,
+                  tokens: r.tokens,
+                  answer: r.answer,
+                  acceptedAnswers: isStrings(r.accepted_answers) ? r.accepted_answers : [],
+                  translations: translationsOf(r.translations),
+                },
+              ]
+            : [],
+        ),
+      };
+    },
+
     async startBattle(battleId, languageCode, player1, player2, protocolVersion) {
       const { error } = await db.rpc('start_battle', {
         p_battle_id: battleId,

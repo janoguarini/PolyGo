@@ -1,7 +1,7 @@
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { createDb, createUser, as } from './harness.mjs';
+import { createDb, createUser, as, applySharedMirrorPending } from './harness.mjs';
 import { POLYS } from '../../shared/polys.ts';
 import { TIERS } from '../../shared/ranking.ts';
 
@@ -9,6 +9,7 @@ let db;
 
 before(async () => {
   db = await createDb();
+  await applySharedMirrorPending(db);
 });
 
 const TZ = 'UTC';

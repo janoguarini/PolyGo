@@ -316,7 +316,7 @@ describe('rival encontrado (lobby)', () => {
       username: 'bob',
       avatarId: 'panda-red',
       frameId: 'frame_crystal',
-      rating: 990,
+      rating: 1100,
       gamesPlayed: 12,
     };
     await render(
@@ -327,7 +327,7 @@ describe('rival encontrado (lobby)', () => {
       />,
     );
     expect(screen.getByText('bob')).toBeTruthy();
-    expect(screen.getByText(/^990 ELO/)).toBeTruthy();
+    expect(screen.getByText(/^1100 ELO/)).toBeTruthy();
     expect(screen.getByText(/·\s+Oro I$/)).toBeTruthy();
     expect(screen.getByText('avatar:panda-red marco:frame_crystal')).toBeTruthy();
     // Mi propio perfil, también tal cual.

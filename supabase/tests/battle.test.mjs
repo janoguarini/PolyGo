@@ -138,19 +138,19 @@ test('liquidación completa: ratings, historial, partida y logros en una transac
   const { result, players } = await settle(id, ['win', 'loss']);
 
   assert.equal(result.duplicate, false);
-  // Ambos en colocación (K = 48), mismo rating: ±24.
-  assert.equal(players[0].rating_after, 1016);
-  assert.equal(players[1].rating_after, 984);
+  // Mismo rating en Oro (1000): +16 × 1,1 = +18 y −16 × 0,95 = −15 (escalera v2).
+  assert.equal(players[0].rating_after, 1018);
+  assert.equal(players[1].rating_after, 985);
 
   const a = await rating(alice);
   const b = await rating(bob);
-  assert.equal(a.rating, 1016);
-  assert.equal(a.peak_rating, 1016);
+  assert.equal(a.rating, 1018);
+  assert.equal(a.peak_rating, 1018);
   assert.equal(a.games_played, 1);
   assert.equal(a.wins, 1);
   assert.equal(a.win_streak, 1);
   assert.equal(a.best_win_streak, 1);
-  assert.equal(b.rating, 984);
+  assert.equal(b.rating, 985);
   assert.equal(b.peak_rating, 1000);
   assert.equal(b.losses, 1);
   assert.equal(b.win_streak, 0);
@@ -161,8 +161,8 @@ test('liquidación completa: ratings, historial, partida y logros en una transac
     [id],
   );
   assert.deepEqual(history, [
-    { user_id: alice, reason: 'battle', rating_before: 1000, rating_after: 1016, delta: 16 },
-    { user_id: bob, reason: 'battle', rating_before: 1000, rating_after: 984, delta: -16 },
+    { user_id: alice, reason: 'battle', rating_before: 1000, rating_after: 1018, delta: 18 },
+    { user_id: bob, reason: 'battle', rating_before: 1000, rating_after: 985, delta: -15 },
   ]);
 
   const { rows: bp } = await db.query(
@@ -170,8 +170,8 @@ test('liquidación completa: ratings, historial, partida y logros en una transac
     [id],
   );
   assert.deepEqual(bp, [
-    { slot: 1, score: 900, result: 'win', rating_before: 1000, rating_after: 1016 },
-    { slot: 2, score: 400, result: 'loss', rating_before: 1000, rating_after: 984 },
+    { slot: 1, score: 900, result: 'win', rating_before: 1000, rating_after: 1018 },
+    { slot: 2, score: 400, result: 'loss', rating_before: 1000, rating_after: 985 },
   ]);
   const { rows: battle } = await db.query(
     'select status, ended_at from public.battles where id = $1',

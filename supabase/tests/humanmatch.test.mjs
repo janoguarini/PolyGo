@@ -1,14 +1,15 @@
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { createDb, createUser, as } from './harness.mjs';
-import { computeRatingChange } from '../../shared/ranking.ts';
-import { RUSH_LEVELS, rushLabel, rushLevels } from '../../shared/wordRush.ts';
+import { createDb, createUser, as, applySharedMirrorPending } from './harness.mjs';
+import { TIERS, computeRatingChange } from '../../shared/ranking.ts';
+import { rushLabel, rushLevels } from '../../shared/wordRush.ts';
 
 let db;
 
 before(async () => {
   db = await createDb();
+  await applySharedMirrorPending(db);
 });
 
 const one = async (sql, params = []) => (await db.query(sql, params)).rows[0];
@@ -96,7 +97,7 @@ test('las preguntas son válidas: 4 opciones, una sola correcta y sin palabra re
 });
 
 test('las palabras dependen del rango: Bronce sólo A1, desde Plata también A2 (como shared/wordRush.ts)', async () => {
-  for (const rating of [0, 100, 399, ...RUSH_LEVELS.map((s) => s.minRating), 1500]) {
+  for (const rating of [0, 100, 399, ...TIERS.map((t) => t.minRating), 1500, 3400]) {
     const { levels } = await one('select public.rush_levels($1) as levels', [rating]);
     assert.deepEqual(levels, [...rushLevels(rating)], `rating ${rating}`);
   }
@@ -263,8 +264,13 @@ test('liquidación: espera los dos puntajes y aplica el ELO de shared/ranking.ts
   assert.deepEqual([f.result, f.rating_after], ['loss', expectedF.after]);
   assert.deepEqual(
     r.achievements[eva].map((x) => x.id),
-    // Al posicionarse en ~1016 cuenta el rango máximo (Platino).
-    ['first_win', 'peak_silver', 'peak_gold', 'peak_platinum'],
+    // Al posicionarse cuenta el rango máximo: todos los rangos cuyo mínimo ya alcanzó (escalera v2).
+    [
+      'first_win',
+      ...TIERS.filter((t) => t.minRating > 0 && t.minRating <= expectedE.after).map(
+        (t) => `peak_${t.id}`,
+      ),
+    ],
   );
   assert.deepEqual(r.achievements[fran], []);
 

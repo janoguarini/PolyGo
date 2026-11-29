@@ -11,7 +11,11 @@ export const RATING_CONFIG = {
    */
   initialRating: 100,
   ratingFloor: 100,
-  /** K fijo: una victoria pareja suma ~16, así que cada división (100) lleva varias victorias. */
+  /**
+   * K base: una partida pareja mueve ~16 antes del multiplicador del rango del jugador
+   * (TierDefinition.winMultiplier / lossMultiplier): abajo se gana más de lo que se pierde y arriba al
+   * revés, como en los juegos competitivos. Ver docs/RANKING_SYSTEM.md.
+   */
   kFactor: 32,
   /**
    * Anti-farming: multiplicador de K según cuántas partidas ranked se jugaron
@@ -37,19 +41,40 @@ export interface TierDefinition {
   minRating: number;
   /** Si tiene divisiones III → II → I. */
   hasDivisions: boolean;
+  /** Multiplica lo que se GANA en este rango (antes de redondear). */
+  winMultiplier: number;
+  /** Multiplica lo que se PIERDE en este rango (antes de redondear). */
+  lossMultiplier: number;
 }
 
-/** Ordenados de menor a mayor. */
+/**
+ * Ordenados de menor a mayor. Cada rango es más ancho que el anterior (Bronce 300 → Maestro 600) y, a
+ * medida que se sube, se gana menos y se pierde más: en Bronce una victoria pareja da +26 y una derrota
+ * −8; en Gran Maestro, +13 y −24. El % de victorias para no bajar pasa de 24 % (Bronce) a 65 % (GM).
+ * Espejos en SQL (supabase/pending/20270116120000_ranked_ladder_v2.sql): public.rank_tiers(),
+ * public.ranked_rating_after, admin.tier_index, public.rush_writing, recompensas y logros por rango.
+ */
 export const TIERS: readonly TierDefinition[] = [
-  { id: 'bronze', name: 'Bronce', minRating: 0, hasDivisions: true },
-  { id: 'silver', name: 'Plata', minRating: 400, hasDivisions: true },
-  { id: 'gold', name: 'Oro', minRating: 700, hasDivisions: true },
-  { id: 'platinum', name: 'Platino', minRating: 1000, hasDivisions: true },
-  { id: 'emerald', name: 'Esmeralda', minRating: 1300, hasDivisions: true },
-  { id: 'diamond', name: 'Diamante', minRating: 1600, hasDivisions: true },
-  { id: 'master', name: 'Maestro', minRating: 1900, hasDivisions: false },
-  { id: 'grandmaster', name: 'Gran Maestro', minRating: 2200, hasDivisions: false },
+  tier('bronze', 'Bronce', 0, true, 1.6, 0.5),
+  tier('silver', 'Plata', 400, true, 1.3, 0.75),
+  tier('gold', 'Oro', 750, true, 1.1, 0.95),
+  tier('platinum', 'Platino', 1150, true, 1, 1.05),
+  tier('emerald', 'Esmeralda', 1600, true, 0.95, 1.15),
+  tier('diamond', 'Diamante', 2100, true, 0.9, 1.25),
+  tier('master', 'Maestro', 2650, false, 0.85, 1.35),
+  tier('grandmaster', 'Gran Maestro', 3250, false, 0.8, 1.5),
 ];
+
+function tier(
+  id: TierId,
+  name: string,
+  minRating: number,
+  hasDivisions: boolean,
+  winMultiplier: number,
+  lossMultiplier: number,
+): TierDefinition {
+  return { id, name, minRating, hasDivisions, winMultiplier, lossMultiplier };
+}
 
 /** Bronce no tiene límite inferior real; sus divisiones se calculan desde este piso visual. */
 const BRONZE_DIVISION_BASE = 100;
@@ -150,20 +175,42 @@ export interface RatingChange {
   delta: number;
   expected: number;
   kFactor: number;
+  /** Multiplicador del rango que se aplicó (winMultiplier si suma, lossMultiplier si resta). */
+  tierMultiplier: number;
+}
+
+/** Multiplicador del rango de `rating` para un cambio de ese signo (> 0 gana, < 0 pierde). */
+export function tierMultiplier(rating: number, sign: number): number {
+  const { tier: current } = getRank(rating);
+  if (sign > 0) return current.winMultiplier;
+  if (sign < 0) return current.lossMultiplier;
+  return 1;
 }
 
 /**
- * NewRatingA = RatingA + K * (ActualScoreA - ExpectedScoreA), redondeado y con piso.
- * Sin posicionar, sólo una victoria mueve el rating.
+ * NewRatingA = RatingA + K * M * (ActualScoreA - ExpectedScoreA), redondeado y con piso. M es el
+ * multiplicador del rango de A antes de la partida: winMultiplier si suma, lossMultiplier si resta.
+ * Sin posicionar, sólo una victoria mueve el rating. Entre rangos distintos ya no es de suma cero:
+ * abajo entra rating al sistema y arriba sale, que es lo que hace que subir cueste cada vez más.
+ * Espejo en SQL: public.ranked_rating_after.
  */
 export function computeRatingChange(input: RatingChangeInput): RatingChange {
   const expected = expectedScore(input.rating, input.opponentRating);
   const kFactor =
     RATING_CONFIG.kFactor * repeatOpponentMultiplier(input.matchesAgainstOpponentInWindow ?? 1);
   const counts = (input.placed ?? true) || input.outcome === 'win';
-  const rawDelta = counts ? Math.round(kFactor * (OUTCOME_SCORE[input.outcome] - expected)) : 0;
+  const surprise = OUTCOME_SCORE[input.outcome] - expected;
+  const multiplier = tierMultiplier(input.rating, surprise);
+  const rawDelta = counts ? Math.round(kFactor * multiplier * surprise) : 0;
   const after = Math.max(RATING_CONFIG.ratingFloor, input.rating + rawDelta);
-  return { before: input.rating, after, delta: after - input.rating, expected, kFactor };
+  return {
+    before: input.rating,
+    after,
+    delta: after - input.rating,
+    expected,
+    kFactor,
+    tierMultiplier: multiplier,
+  };
 }
 
 /** Posicionado = ganó al menos una partida ranked. Antes se muestra "Sin posicionar". */

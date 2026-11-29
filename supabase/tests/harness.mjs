@@ -87,3 +87,19 @@ export async function as(db, role, userId, fn) {
     await db.query(`select set_config('request.jwt.claim.sub', '', false)`);
   }
 }
+
+/**
+ * Migraciones de supabase/pending/ que cambian espejos SQL de shared/ (fórmulas, umbrales): los tests
+ * que comparan la base con shared/ las aplican encima. Son idempotentes, así que siguen valiendo
+ * cuando la migración pasa a supabase/migrations/.
+ */
+export const SHARED_MIRROR_PENDING = [
+  '20270116120000_ranked_ladder_v2.sql',
+  '20270117120000_ranked_level_mix.sql',
+];
+
+export async function applySharedMirrorPending(db) {
+  for (const file of SHARED_MIRROR_PENDING) {
+    await db.exec(readFileSync(join(MIGRATIONS_DIR, '..', 'pending', file), 'utf8'));
+  }
+}

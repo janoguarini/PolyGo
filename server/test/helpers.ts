@@ -7,6 +7,7 @@ import {
   type BattleStore,
   type CourseInfo,
   type PlayerInfo,
+  type RankedBank,
   type RushPlayer,
   type SettlementContextRow,
   type SettlementPlayer,
@@ -140,6 +141,14 @@ export class FakeStore implements BattleStore {
   async loadWords(languageCode = 'en', courseCode?: string | null) {
     this.wordLoads.push([languageCode, courseCode ?? null]);
     return (courseCode && this.wordsByCourse.get(courseCode)) || this.words;
+  }
+
+  /** Banco de Ranked avanzado (fase 3); por defecto vacío. */
+  rankedBank: RankedBank = { words: [], sentences: [] };
+  rankedBankCalls: string[] = [];
+  async loadRankedBank(languageCode: string) {
+    this.rankedBankCalls.push(languageCode);
+    return this.rankedBank;
   }
 
   async loadSentences(_languageCode = 'en', course?: CourseInfo | null) {

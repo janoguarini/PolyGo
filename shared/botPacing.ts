@@ -4,12 +4,14 @@
  * El bot de siempre (botArcadeMove) juega según el RATING: con poco ELO juega flojo. Pero un jugador
  * nuevo tiene poco ELO aunque juegue bien, y en el modo de 60 s con combos la diferencia se multiplica
  * (8000 a 900). Acá el bot apunta a un PUNTAJE: la mediana de las últimas partidas del jugador, ajustada
- * por su rango (en Bronce un 10 % menos; cada rango, más exigente) y con variación entre partidas, y
- * regula precisión y ritmo durante la partida para terminar cerca de ese objetivo. No mira al rival: sólo su propio puntaje contra su propio plan, así que ganarle depende de
- * jugar mejor que tu promedio.
+ * por su rango (en Bronce un 13 % menos; cada rango, más exigente) y con variación entre partidas, y
+ * regula precisión y ritmo durante la partida para terminar cerca de ese objetivo. No mira al rival:
+ * sólo su propio puntaje contra su propio plan. Desde Oro hay además una vara absoluta
+ * (tierFloorScore): el rival nunca apunta por debajo de lo que saca alguien con el nivel del rango, así
+ * que quien no sabe lo suficiente no se sostiene arriba aunque el bot "se adapte".
  *
- * Sin historial suficiente (las primeras partidas), botTargetScore devuelve null y se usa el bot de
- * siempre. Ver BOT_PACING y la simulación en server/test/botPacing.test.ts.
+ * Sin historial suficiente (las primeras partidas), botTargetScore devuelve el piso del rango o, en
+ * Bronce/Plata, null y se usa el bot de siempre. Ver BOT_PACING y server/test/botPacing.test.ts.
  */
 import { KIND_RULES, type ArcadeRules, type ChallengeKind } from './arcade';
 import { BOT_CONFIG } from './bots';
@@ -27,14 +29,34 @@ export const BOT_PACING = {
    * server/test/botPacing.test.ts.
    */
   targetFactorByTier: {
-    bronze: 0.9,
-    silver: 0.93,
-    gold: 0.96,
-    platinum: 0.99,
-    emerald: 1.02,
-    diamond: 1.05,
-    master: 1.08,
-    grandmaster: 1.1,
+    bronze: 0.87,
+    silver: 0.92,
+    gold: 0.97,
+    platinum: 1,
+    emerald: 1.03,
+    diamond: 1.06,
+    master: 1.09,
+    grandmaster: 1.12,
+  } as Readonly<Record<TierId, number>>,
+  /**
+   * Vara absoluta desde Oro: el rival nunca apunta por debajo de lo que saca alguien que de verdad
+   * tiene el nivel de ese rango. Sin esto el bot se adapta a cualquiera: si un A1 llega a Oro y su
+   * puntaje cae con el contenido difícil, su mediana baja, el bot baja con ella y vuelve a ganar el
+   * 70 %. En Bronce y Plata no hay piso (el rival se adapta a vos y subir es accesible).
+   *
+   * PROVISORIO: puntajes de referencia de un jugador del nivel del rango con el contenido del rango,
+   * estimados con la única referencia real (≈ 8.000–11.500 de un jugador fuerte con contenido A1).
+   * Recalibrar con datos reales (puntaje mediano por rango) antes de que haya volumen.
+   */
+  tierFloorScore: {
+    bronze: 0,
+    silver: 0,
+    gold: 5_500,
+    platinum: 7_000,
+    emerald: 8_500,
+    diamond: 10_000,
+    master: 11_500,
+    grandmaster: 13_000,
   } as Readonly<Record<TierId, number>>,
   /** Variación del objetivo entre partidas (log-normal): unas veces el rival está mejor, otras peor. */
   targetSpread: 0.15,
@@ -85,7 +107,8 @@ const clamp = (x: number, min: number, max: number) => Math.min(max, Math.max(mi
 
 /**
  * Puntaje objetivo del bot para esta partida, a partir de los puntajes recientes del jugador (más
- * nuevos primero). null sin historial suficiente.
+ * nuevos primero): max(mediana × factor del rango, piso del rango) con variación. Sin historial
+ * suficiente: el piso del rango si lo tiene, si no null (bot de siempre).
  */
 export function botTargetScore(
   recentScores: readonly number[] | null | undefined,
@@ -97,13 +120,20 @@ export function botTargetScore(
   const scores = (recentScores ?? [])
     .filter((n) => Number.isFinite(n) && n > 0)
     .slice(0, config.historySize);
-  if (scores.length < config.minHistory) return null;
-  const sorted = [...scores].sort((a, b) => a - b);
-  const mid = Math.floor(sorted.length / 2);
-  const median = sorted.length % 2 === 1 ? sorted[mid]! : (sorted[mid - 1]! + sorted[mid]!) / 2;
+  const tierId = getRank(playerRating).tier.id;
+  const floor = config.tierFloorScore[tierId];
+  let base: number;
+  if (scores.length < config.minHistory) {
+    if (floor <= 0) return null;
+    base = floor;
+  } else {
+    const sorted = [...scores].sort((a, b) => a - b);
+    const mid = Math.floor(sorted.length / 2);
+    const median = sorted.length % 2 === 1 ? sorted[mid]! : (sorted[mid - 1]! + sorted[mid]!) / 2;
+    base = Math.max(median * config.targetFactorByTier[tierId], floor);
+  }
   const spread = Math.exp(config.targetSpread * gaussian(random));
-  const factor = config.targetFactorByTier[getRank(playerRating).tier.id];
-  return Math.max(1, Math.round(median * factor * spread));
+  return Math.max(1, Math.round(base * spread));
 }
 
 /**

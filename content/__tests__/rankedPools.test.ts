@@ -1,7 +1,10 @@
 import { LANGUAGES } from '../../shared/languages';
 import { WORD_RUSH } from '../../shared/protocol';
+import { TIERS } from '../../shared/ranking';
 import {
-  RUSH_LEVELS,
+  RUSH_MIN_LEVEL_ITEMS,
+  availableLevels,
+  rushLevelMix,
   WRITING,
   generateQuestions,
   rushLabel,
@@ -79,8 +82,13 @@ describe.each(RANKED.map((c) => [c]))('%s', (language) => {
     expect(words.every((w) => w.level === 'A1' || w.level === 'A2')).toBe(true);
   });
 
-  // Bronce (sólo A1), Plata (A1 + A2) y Oro (además, una de cada tres para escribir, salvo en chino).
-  const ratings = [...RUSH_LEVELS.map((s) => s.minRating), WRITING.minRating];
+  // Un rango por mezcla distinta con este contenido (A1/A2): Bronce (A1), Plata (A1+A2), Oro (A1+A2 con
+  // el B1 pasado al A2, y escritura salvo en chino) y Esmeralda (de ahí arriba todo cae al A2). Probar
+  // los 8 rangos daría lo mismo y triplica el tiempo.
+  const ratings = ['bronze', 'silver', 'gold', 'emerald'].map((id) =>
+    Math.max(TIERS.find((t) => t.id === id)!.minRating, 100),
+  );
+  expect(ratings).toContain(WRITING.minRating);
   it.each(ratings.map((r) => [r]))(
     'rating %i: preguntas válidas, sin dos opciones correctas',
     (rating) => {
@@ -88,8 +96,13 @@ describe.each(RANKED.map((c) => [c]))('%s', (language) => {
       const pool = rushPool(words, rating).filter(
         (w, i, all) => all.findIndex((x) => norm(x.text) === norm(w.text)) === i,
       );
-      const levels = RUSH_LEVELS.filter((s) => rating >= s.minRating).at(-1)!.levels;
-      // Si el nivel tiene palabras, el banco no se sale de él.
+      const levels = [
+        ...rushLevelMix(
+          rating,
+          availableLevels(words, (w) => w.level, RUSH_MIN_LEVEL_ITEMS.words),
+        ).keys(),
+      ] as string[];
+      // El banco no se sale de los niveles de la mezcla del rango (con los que el idioma tiene).
       expect(pool.every((w) => w.level && levels.includes(w.level))).toBe(true);
       const byId = new Map(pool.map((w) => [w.id, w]));
       let questions = generateQuestions(pool, 300, seeded(rating + language.length));

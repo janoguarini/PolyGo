@@ -5,6 +5,7 @@ import { after, before, test } from 'node:test';
 import { io as connect, type Socket } from 'socket.io-client';
 
 import { BOT_CONFIG } from '../../shared/bots';
+import { TIERS } from '../../shared/ranking';
 import {
   WORD_RUSH_PROTOCOL_VERSION as PROTOCOL_VERSION,
   WORD_RUSH,
@@ -120,7 +121,9 @@ test('liquidación contra un bot: el ELO usa el rating del bot y el bot no guard
   const expected = 1 / (1 + 10 ** (100 / 400));
   assert.equal(alice!.outcome, 'loss');
   assert.equal(alice!.ratingBefore, 1000);
-  assert.equal(alice!.ratingAfter, 1000 - Math.round(32 * expected));
+  // 1000 es Oro: una derrota pesa × lossMultiplier de Oro (shared/ranking.ts).
+  const gold = TIERS.find((t) => t.id === 'gold')!;
+  assert.equal(alice!.ratingAfter, 1000 - Math.round(32 * gold.lossMultiplier * expected));
   assert.equal(kiko!.isBot, true);
   assert.equal(kiko!.ratingAfter, null);
 });

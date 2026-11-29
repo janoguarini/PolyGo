@@ -39,9 +39,9 @@ describe('nombres de rango en los cinco idiomas', () => {
     const rank = getRank(450);
     expect(rankLabel(rank, 'pt-BR')).toBe('Prata III');
     expect(rankLabel(rank, 'it')).toBe('Argento III');
-    expect(rankLabelForRating(2300, 'pt-BR')).toBe('Grão-Mestre');
+    expect(rankLabelForRating(3300, 'pt-BR')).toBe('Grão-Mestre');
     expect(rankLabel(rank, 'fr')).toBe('Argent III');
-    expect(rankLabelForRating(2300, 'fr')).toBe('Grand Maître');
+    expect(rankLabelForRating(3300, 'fr')).toBe('Grand Maître');
   });
 
   it('sin posicionar', () => {
