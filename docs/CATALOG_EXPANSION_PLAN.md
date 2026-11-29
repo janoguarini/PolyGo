@@ -181,3 +181,11 @@ niveles de las reglas publicados (fr/it/pt/zh A2, en B2 en 4 cursos). Última mi
   menos 12). Mezclar cursos (inglés desde es/pt/it/fr) no suma, y Francés A2 pide sus 13.
   `level_course_progress()` reemplaza a `completed_level_units()`; `sync_cosmetic_rewards` devuelve también
   `course_totals` (la meta que muestra la app). Pruebas: catalogRewards 13/13.
+
+### Aplicada en producción (2026-11-29)
+
+`ops/catalog-c3/apply-20270121120000.sql` (guardia + migración + historial, una transacción) con `psql -f`.
+Historial 178 → 179. Postchequeo `ops/catalog-c3/postcheck.sql` 14/14; humo de `sync_cosmetic_rewards`
+dentro de una transacción con ROLLBACK (metas 13/12, nada entregado). Ensayo local:
+`node --import tsx ops/catalog-c3/rehearse.mjs`. La migración pasó a `supabase/migrations/`.
+Falta: build (assets nuevos) y, al terminar la Temporada Beta, `select public.close_season(1);` como servicio.

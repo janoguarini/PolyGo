@@ -1,4 +1,4 @@
-// Catálogo, colección 3 (supabase/pending/20270121120000_catalog_rewards.sql).
+// Catálogo, colección 3 (supabase/migrations/20270121120000_catalog_rewards.sql).
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -10,7 +10,6 @@ import { TIERS } from '../../shared/ranking.ts';
 let db;
 before(async () => {
   db = await createDb();
-  // La migración va en SHARED_MIRROR_PENDING (harness): se aplica una sola vez.
   await applySharedMirrorPending(db);
 });
 

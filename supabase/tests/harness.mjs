@@ -112,8 +112,6 @@ export async function as(db, role, userId, fn) {
 export const SHARED_MIRROR_PENDING = [
   '20270116120000_ranked_ladder_v2.sql',
   '20270117120000_ranked_level_mix.sql',
-  // Catálogo, colección 3 (shared/cosmetics.ts, cosmeticCompatibility.ts y cosmeticRewards.ts).
-  '20270121120000_catalog_rewards.sql',
 ];
 
 export async function applySharedMirrorPending(db) {

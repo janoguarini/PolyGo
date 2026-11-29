@@ -1,6 +1,6 @@
 /**
  * Recompensas de catálogo por progresión (no se venden). Fuente única: la base las replica en
- * public.cosmetic_reward_rules() (supabase/pending/20270121120000_catalog_rewards.sql) y un test compara
+ * public.cosmetic_reward_rules() (supabase/migrations/20270121120000_catalog_rewards.sql) y un test compara
  * ambos lados. Agregar un idioma, un nivel o un hito = agregar una fila acá y en la función.
  *
  * - Racha: según la MEJOR racha de la vida que calcula el servidor (achievement_metrics, la misma de los

@@ -2,7 +2,7 @@
 -- Catálogo, colección 3: los 9 objetos pendientes con arte, recompensas por racha, idioma y temporada,
 -- insignias de temporada, ventanas de eventos y fondo Plus. Diseño: docs/CATALOG_EXPANSION_PLAN.md.
 --
--- ESTADO: PREPARADA, NO APLICADA (supabase/pending: nada la aplica sola).
+-- ESTADO: APLICADA en producción 2026-11-29 (ops/catalog-c3: guardia + historial; postchequeo 14/14).
 -- Espejos: shared/cosmetics.ts (cosmetic_items; shop.test.mjs) y shared/cosmeticRewards.ts
 -- (cosmetic_reward_rules(); catalogRewards.test.mjs).
 --

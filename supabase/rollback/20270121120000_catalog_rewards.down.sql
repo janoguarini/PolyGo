@@ -1,4 +1,4 @@
--- Rollback de supabase/pending/20270121120000_catalog_rewards.sql (catálogo, colección 3).
+-- Rollback de supabase/migrations/20270121120000_catalog_rewards.sql (catálogo, colección 3).
 --
 -- Conservador: NO borra nada que un usuario tenga (compras, premios, insignias, historial de
 -- temporadas se conservan) ni achica los CHECK (las filas con orígenes nuevos los violarían).
