@@ -1,19 +1,13 @@
-// Compra de Polys con dinero real (supabase/pending/20270120130000_poly_iap.sql).
+// Compra de Polys con dinero real (supabase/migrations/20270120130000_poly_iap.sql).
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 import { createDb, createUser, as } from './harness.mjs';
 import { POLY_PACKS } from '../../shared/polyPacks.ts';
 
-const PENDING = join(dirname(fileURLToPath(import.meta.url)), '..', 'pending', '20270120130000_poly_iap.sql');
-
 let db;
 before(async () => {
   db = await createDb();
-  await db.exec(readFileSync(PENDING, 'utf8'));
 });
 
 const one = async (sql, params = []) => (await db.query(sql, params)).rows[0];

@@ -3,7 +3,7 @@
 -- Diseño: docs/POLY_PURCHASES.md. Valores: shared/polyPacks.ts (poly_iap_packs() los replica; un
 -- test compara ambos lados).
 --
--- ESTADO: PREPARADA, NO APLICADA. Vive en supabase/pending/ para que nada la aplique sola.
+-- ESTADO: APLICADA en producción 2026-11-29 (ops/poly-iap: guardia + historial; postchequeo 6/6).
 --
 -- Sin tablas nuevas: cada compra es UNA fila de poly_transactions con reason 'iap' (motivo reservado
 -- desde 20261101025216) y ref = 'rc:' || id de la transacción en RevenueCat. Esa fila es el registro

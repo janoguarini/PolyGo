@@ -1,7 +1,7 @@
 /**
  * Packs de Polys que se compran con dinero real (consumibles de App Store / Google Play, vía
  * RevenueCat). Fuente única: la base los replica en public.poly_iap_packs()
- * (supabase/pending/20270120130000_poly_iap.sql) y un test compara ambos lados.
+ * (supabase/migrations/20270120130000_poly_iap.sql) y un test compara ambos lados.
  *
  * `polys` es lo que recibe el usuario (ya incluye el bonus: el % es sólo la etiqueta). Los PRECIOS
  * no están acá: los da la tienda, localizados por país (los USD son los precios base que se cargan

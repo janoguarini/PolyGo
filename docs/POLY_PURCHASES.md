@@ -1,8 +1,8 @@
 # Comprar Polys (dinero real)
 
-**Estado (2026-11-29):** implementado en local, sin commit. Nada en producción: la migración está en
-`supabase/pending/` (sin aplicar) y la Edge Function `plus-store` actualizada sin desplegar. Los productos
-todavía no existen en App Store Connect, Play Console ni RevenueCat.
+**Estado (2026-11-29):** código en c4a6fda. Migración `20270120130000_poly_iap` **APLICADA en producción**
+(historial 180). Falta: secretos de RevenueCat y desplegar la Edge Function `plus-store` actualizada. Productos
+creados en App Store Connect y RevenueCat iOS; Google Play bloqueado (falta la cuenta de comercio).
 
 ## Cómo funciona
 
@@ -44,7 +44,7 @@ RevenueCat ── webhook ──► plus-store  (mismo camino: recuperación si 
 |---|---|
 | `shared/polyPacks.ts` | Los 5 packs (fuente única) |
 | `shared/storeEntitlements.ts` | `polyPurchasesFromRevenueCat` (puro; se empaqueta para la función) |
-| `supabase/pending/20270120130000_poly_iap.sql` | `poly_iap_packs()`, índice único, `store_credit_poly_purchases()` |
+| `supabase/migrations/20270120130000_poly_iap.sql` | `poly_iap_packs()`, índice único, `store_credit_poly_purchases()` |
 | `supabase/functions/plus-store/index.ts` (+ `store.generated.js`) | Acredita compras de Polys al sincronizar y en el webhook |
 | `src/features/polys/buyPolys.ts` | Productos, compra, sincronización y resultados |
 | `src/features/polys/buyPolysStrings.ts` | Textos (5 idiomas, español neutro) |
@@ -94,7 +94,9 @@ RevenueCat ── webhook ──► plus-store  (mismo camino: recuperación si 
 ### Supabase (con autorización, en este orden)
 1. Secretos de la función `plus-store` (según el código todavía **no están cargados**):
    `REVENUECAT_SECRET_API_KEY` y `REVENUECAT_WEBHOOK_AUTH`. Sin ellos la función responde 503 y no toca nada.
-2. Aplicar `supabase/pending/20270120130000_poly_iap.sql` (prechequeo: no hay filas `iap` repetidas).
+2. ~~Aplicar la migración~~ **HECHO 2026-11-29:** `ops/poly-iap/apply-20270120130000.sql` (guardia + historial, 179 → 180),
+   postchequeo 6/6 y humo con ROLLBACK (acredita 650 una vez, la repetida 0, producto falso y tienda
+   `promotional` descartados). Ensayo: `node --import tsx ops/poly-iap/rehearse.mjs`.
 3. Desplegar `plus-store` (`--no-verify-jwt`, como hoy).
 
 ## Para probar compras reales
