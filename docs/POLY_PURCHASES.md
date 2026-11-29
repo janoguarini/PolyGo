@@ -1,7 +1,7 @@
 # Comprar Polys (dinero real)
 
 **Estado (2026-11-29):** código en c4a6fda. Migración `20270120130000_poly_iap` **APLICADA en producción**
-(historial 180). Falta: secretos de RevenueCat y desplegar la Edge Function `plus-store` actualizada. Productos
+(historial 180). Secretos de RevenueCat cargados y `plus-store` v7 DESPLEGADA (2026-11-29). Productos
 creados en App Store Connect y RevenueCat iOS; Google Play bloqueado (falta la cuenta de comercio).
 
 ## Cómo funciona
@@ -92,12 +92,14 @@ RevenueCat ── webhook ──► plus-store  (mismo camino: recuperación si 
 3. **API keys → Secret API key (v1)**: es `REVENUECAT_SECRET_API_KEY` para la función.
 
 ### Supabase (con autorización, en este orden)
-1. Secretos de la función `plus-store` (según el código todavía **no están cargados**):
+1. ~~Secretos~~ **HECHO 2026-11-29** (cargados por el dueño en el panel) — secretos de la función `plus-store`:
    `REVENUECAT_SECRET_API_KEY` y `REVENUECAT_WEBHOOK_AUTH`. Sin ellos la función responde 503 y no toca nada.
 2. ~~Aplicar la migración~~ **HECHO 2026-11-29:** `ops/poly-iap/apply-20270120130000.sql` (guardia + historial, 179 → 180),
    postchequeo 6/6 y humo con ROLLBACK (acredita 650 una vez, la repetida 0, producto falso y tienda
    `promotional` descartados). Ensayo: `node --import tsx ops/poly-iap/rehearse.mjs`.
-3. Desplegar `plus-store` (`--no-verify-jwt`, como hoy).
+3. ~~Desplegar `plus-store`~~ **HECHO 2026-11-29:** versión 7 (`--no-verify-jwt`). Humo: sin credenciales y con
+   contraseña de webhook falsa → 401 (no 503: los secretos están). Rollback: redesplegar `ops/plus-store/v6/`
+   (la versión 6, anterior a las compras de Polys).
 
 ## Para probar compras reales
 
