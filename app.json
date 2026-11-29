@@ -129,8 +129,22 @@
                 "minHeight": 180,
                 "initialLayout": "./src/widgets/PolygoQuiz.android.tsx"
               }
+            },
+            {
+              "name": "PolygoStreakAlert",
+              "displayName": "Salva tu racha",
+              "description": "En la pantalla de bloqueo: te avisa con un cronómetro cuando faltan 2 horas para perder la racha.",
+              "ios": {
+                "supportedFamilies": [
+                  "accessoryRectangular",
+                  "accessoryInline"
+                ],
+                "initialLayout": "./src/widgets/PolygoStreakAlert.ios.tsx"
+              },
+              "android": null
             }
-          ]
+          ],
+          "enablePushNotifications": true
         }
       ],
       [

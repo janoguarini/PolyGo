@@ -1,6 +1,7 @@
 import type { Session } from '@supabase/supabase-js';
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
+import { clearStreakAlert } from '@/features/widgets/streakAlertSync';
 import { clearWidgets } from '@/features/widgets/sync';
 import { queryClient } from '@/lib/queryClient';
 import { clearDiskCache } from '@/lib/queryDiskCache';
@@ -48,6 +49,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (lastUserId) clearDiskCache(lastUserId);
         lastUserId = null;
         clearWidgets();
+        clearStreakAlert();
       }
     });
 

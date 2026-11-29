@@ -18,6 +18,7 @@ import { useMyProfile } from '@/features/profile/hooks';
 import { useAskPushPermissionOnce, usePushOpen, useReminderSync } from '@/features/reminders/hooks';
 import { useStoreReviewPrompt } from '@/features/storeReview/useStoreReviewPrompt';
 import { useWelcomeAutoOpen } from '@/features/welcomeRewards/useWelcomeAutoOpen';
+import { useStreakAlertSync } from '@/features/widgets/useStreakAlertSync';
 import { useStreakWidgetSync } from '@/features/widgets/useStreakWidgetSync';
 import { useWidgetSync } from '@/features/widgets/useWidgetSync';
 import { useStrings } from '@/i18n';
@@ -32,6 +33,8 @@ export default function TabsLayout() {
   useWidgetSync();
   // Racha: feliz si hoy ya estudió, triste si no (mismo resumen que la pantalla de inicio).
   useStreakWidgetSync();
+  // Pantalla de bloqueo (iOS): alerta para salvar la racha en las últimas 2 h del día (widget + Live Activity).
+  useStreakAlertSync();
   useReminderSync();
   // Lecciones terminadas sin red que no llegaron a guardarse: se reenvían al abrir y al volver.
   useLessonOutboxReplay();
