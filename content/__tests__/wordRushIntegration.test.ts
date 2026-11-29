@@ -119,7 +119,9 @@ describe('Word Rush: el banco sólo lo lee el servidor de partidas', () => {
   it('ni la app, ni las lecciones, ni los desafíos con amigos, ni las migraciones aplicables las usan', () => {
     const scanned = ['src', 'shared', 'supabase/functions', 'supabase/migrations', 'server/src']
       .flatMap((d) => files(join(ROOT, d)))
-      .filter((f) => /\.(ts|tsx|mjs|js|sql)$/.test(f));
+      .filter((f) => /\.(ts|tsx|mjs|js|sql)$/.test(f))
+      // Los tipos generados describen todo el esquema de producción: nombrarlas ahí no es leerlas.
+      .filter((f) => !f.replace(/\\/g, '/').endsWith('src/lib/database.generated.ts'));
     const users = scanned
       .filter((f) => TABLES.test(readFileSync(f, 'utf8')))
       .map((f) => relative(ROOT, f).replace(/\\/g, '/'));

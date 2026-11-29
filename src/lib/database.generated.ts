@@ -50,6 +50,33 @@ export type Database = {
         };
         Relationships: [];
       };
+      app_client_policy: {
+        Row: {
+          message_es: string;
+          min_curriculum_api: number;
+          min_version: string | null;
+          platform: string;
+          update_url: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          message_es: string;
+          min_curriculum_api?: number;
+          min_version?: string | null;
+          platform: string;
+          update_url?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          message_es?: string;
+          min_curriculum_api?: number;
+          min_version?: string | null;
+          platform?: string;
+          update_url?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       avatar_reports: {
         Row: {
           avatar_path: string;
@@ -221,6 +248,48 @@ export type Database = {
           },
         ];
       };
+      coach_sessions: {
+        Row: {
+          created_at: string;
+          language_code: string;
+          session_id: string;
+          trial: boolean;
+          unit_ids: string[];
+          user_id: string;
+        };
+        Insert: {
+          created_at?: string;
+          language_code: string;
+          session_id: string;
+          trial: boolean;
+          unit_ids: string[];
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          language_code?: string;
+          session_id?: string;
+          trial?: boolean;
+          unit_ids?: string[];
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'coach_sessions_language_code_fkey';
+            columns: ['language_code'];
+            isOneToOne: false;
+            referencedRelation: 'languages';
+            referencedColumns: ['code'];
+          },
+          {
+            foreignKeyName: 'coach_sessions_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       concepts: {
         Row: {
           description_es: string | null;
@@ -363,9 +432,41 @@ export type Database = {
           },
         ];
       };
+      cosmetic_compatibility: {
+        Row: {
+          item_id: string;
+          skin_id: string;
+        };
+        Insert: {
+          item_id: string;
+          skin_id: string;
+        };
+        Update: {
+          item_id?: string;
+          skin_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'cosmetic_compatibility_item_id_fkey';
+            columns: ['item_id'];
+            isOneToOne: false;
+            referencedRelation: 'cosmetic_items';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'cosmetic_compatibility_skin_id_fkey';
+            columns: ['skin_id'];
+            isOneToOne: false;
+            referencedRelation: 'cosmetic_items';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       cosmetic_items: {
         Row: {
           id: string;
+          is_available: boolean;
+          is_retired: boolean;
           kind: string;
           position: number;
           price: number | null;
@@ -374,6 +475,8 @@ export type Database = {
         };
         Insert: {
           id: string;
+          is_available?: boolean;
+          is_retired?: boolean;
           kind: string;
           position: number;
           price?: number | null;
@@ -382,6 +485,8 @@ export type Database = {
         };
         Update: {
           id?: string;
+          is_available?: boolean;
+          is_retired?: boolean;
           kind?: string;
           position?: number;
           price?: number | null;
@@ -390,8 +495,210 @@ export type Database = {
         };
         Relationships: [];
       };
+      courses: {
+        Row: {
+          code: string;
+          content_prefix: string | null;
+          created_at: string;
+          is_default: boolean;
+          position: number;
+          source_language: string;
+          status: string | null;
+          target_language: string;
+        };
+        Insert: {
+          code: string;
+          content_prefix?: string | null;
+          created_at?: string;
+          is_default?: boolean;
+          position: number;
+          source_language: string;
+          status?: string | null;
+          target_language: string;
+        };
+        Update: {
+          code?: string;
+          content_prefix?: string | null;
+          created_at?: string;
+          is_default?: boolean;
+          position?: number;
+          source_language?: string;
+          status?: string | null;
+          target_language?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'courses_source_language_fkey';
+            columns: ['source_language'];
+            isOneToOne: false;
+            referencedRelation: 'languages';
+            referencedColumns: ['code'];
+          },
+          {
+            foreignKeyName: 'courses_target_language_fkey';
+            columns: ['target_language'];
+            isOneToOne: false;
+            referencedRelation: 'languages';
+            referencedColumns: ['code'];
+          },
+        ];
+      };
+      curriculum_route_client_requirements: {
+        Row: {
+          created_at: string;
+          min_curriculum_api: number;
+          route_id: string;
+        };
+        Insert: {
+          created_at?: string;
+          min_curriculum_api: number;
+          route_id: string;
+        };
+        Update: {
+          created_at?: string;
+          min_curriculum_api?: number;
+          route_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'curriculum_route_client_requirements_route_id_fkey';
+            columns: ['route_id'];
+            isOneToOne: true;
+            referencedRelation: 'curriculum_routes';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      curriculum_route_enrollment: {
+        Row: {
+          language_code: string;
+          level: string;
+          route_id: string;
+          updated_at: string;
+        };
+        Insert: {
+          language_code: string;
+          level: string;
+          route_id: string;
+          updated_at?: string;
+        };
+        Update: {
+          language_code?: string;
+          level?: string;
+          route_id?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'curriculum_route_enrollment_language_code_fkey';
+            columns: ['language_code'];
+            isOneToOne: false;
+            referencedRelation: 'languages';
+            referencedColumns: ['code'];
+          },
+          {
+            foreignKeyName: 'curriculum_route_enrollment_level_fkey';
+            columns: ['level'];
+            isOneToOne: false;
+            referencedRelation: 'ref_levels';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'curriculum_route_enrollment_route_id_fkey';
+            columns: ['route_id'];
+            isOneToOne: false;
+            referencedRelation: 'curriculum_routes';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      curriculum_route_units: {
+        Row: {
+          position: number;
+          route_id: string;
+          unit_id: string;
+        };
+        Insert: {
+          position: number;
+          route_id: string;
+          unit_id: string;
+        };
+        Update: {
+          position?: number;
+          route_id?: string;
+          unit_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'curriculum_route_units_route_id_fkey';
+            columns: ['route_id'];
+            isOneToOne: false;
+            referencedRelation: 'curriculum_routes';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'curriculum_route_units_unit_id_fkey';
+            columns: ['unit_id'];
+            isOneToOne: false;
+            referencedRelation: 'curriculum_units';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      curriculum_routes: {
+        Row: {
+          created_at: string;
+          description_es: string;
+          enabled: boolean;
+          enabled_at: string | null;
+          fallback: boolean;
+          id: string;
+          language_code: string;
+          level: string;
+          version: number;
+        };
+        Insert: {
+          created_at?: string;
+          description_es: string;
+          enabled?: boolean;
+          enabled_at?: string | null;
+          fallback?: boolean;
+          id: string;
+          language_code: string;
+          level: string;
+          version: number;
+        };
+        Update: {
+          created_at?: string;
+          description_es?: string;
+          enabled?: boolean;
+          enabled_at?: string | null;
+          fallback?: boolean;
+          id?: string;
+          language_code?: string;
+          level?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'curriculum_routes_language_code_fkey';
+            columns: ['language_code'];
+            isOneToOne: false;
+            referencedRelation: 'languages';
+            referencedColumns: ['code'];
+          },
+          {
+            foreignKeyName: 'curriculum_routes_level_fkey';
+            columns: ['level'];
+            isOneToOne: false;
+            referencedRelation: 'ref_levels';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       curriculum_units: {
         Row: {
+          course_code: string;
           created_at: string;
           description_es: string;
           emoji: string;
@@ -410,6 +717,7 @@ export type Database = {
           updated_at: string;
         };
         Insert: {
+          course_code: string;
           created_at?: string;
           description_es: string;
           emoji: string;
@@ -428,6 +736,7 @@ export type Database = {
           updated_at?: string;
         };
         Update: {
+          course_code?: string;
           created_at?: string;
           description_es?: string;
           emoji?: string;
@@ -447,11 +756,47 @@ export type Database = {
         };
         Relationships: [
           {
+            foreignKeyName: 'curriculum_units_course_fkey';
+            columns: ['course_code', 'language_code'];
+            isOneToOne: false;
+            referencedRelation: 'courses';
+            referencedColumns: ['code', 'target_language'];
+          },
+          {
             foreignKeyName: 'curriculum_units_language_code_fkey';
             columns: ['language_code'];
             isOneToOne: false;
             referencedRelation: 'languages';
             referencedColumns: ['code'];
+          },
+        ];
+      };
+      event_windows: {
+        Row: {
+          ends_at: string;
+          id: number;
+          item_id: string;
+          starts_at: string;
+        };
+        Insert: {
+          ends_at: string;
+          id?: number;
+          item_id: string;
+          starts_at: string;
+        };
+        Update: {
+          ends_at?: string;
+          id?: number;
+          item_id?: string;
+          starts_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'event_windows_item_id_fkey';
+            columns: ['item_id'];
+            isOneToOne: false;
+            referencedRelation: 'cosmetic_items';
+            referencedColumns: ['id'];
           },
         ];
       };
@@ -1768,6 +2113,32 @@ export type Database = {
           },
         ];
       };
+      player_level_ups: {
+        Row: {
+          level: number;
+          reached_at: string;
+          user_id: string;
+        };
+        Insert: {
+          level: number;
+          reached_at?: string;
+          user_id: string;
+        };
+        Update: {
+          level?: number;
+          reached_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'player_level_ups_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       player_ratings: {
         Row: {
           best_win_streak: number;
@@ -1825,29 +2196,126 @@ export type Database = {
           },
         ];
       };
+      player_xp: {
+        Row: {
+          initialized: boolean;
+          level: number;
+          synced_at: string | null;
+          total_xp: number;
+          updated_at: string;
+          user_id: string;
+        };
+        Insert: {
+          initialized?: boolean;
+          level?: number;
+          synced_at?: string | null;
+          total_xp?: number;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          initialized?: boolean;
+          level?: number;
+          synced_at?: string | null;
+          total_xp?: number;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'player_xp_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      poly_daily_earnings: {
+        Row: {
+          day: string;
+          lessons: number;
+          missions: number;
+          ranked: number;
+          updated_at: string;
+          user_id: string;
+        };
+        Insert: {
+          day: string;
+          lessons?: number;
+          missions?: number;
+          ranked?: number;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          day?: string;
+          lessons?: number;
+          missions?: number;
+          ranked?: number;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'poly_daily_earnings_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      poly_economy_settings: {
+        Row: {
+          id: boolean;
+          updated_at: string;
+          v2_from: string | null;
+        };
+        Insert: {
+          id?: boolean;
+          updated_at?: string;
+          v2_from?: string | null;
+        };
+        Update: {
+          id?: boolean;
+          updated_at?: string;
+          v2_from?: string | null;
+        };
+        Relationships: [];
+      };
       poly_transactions: {
         Row: {
           amount: number;
+          bucket: string | null;
           created_at: string;
+          day: string | null;
           id: number;
           reason: string;
           ref: string;
+          requested: number | null;
           user_id: string;
         };
         Insert: {
           amount: number;
+          bucket?: string | null;
           created_at?: string;
+          day?: string | null;
           id?: never;
           reason: string;
           ref: string;
+          requested?: number | null;
           user_id: string;
         };
         Update: {
           amount?: number;
+          bucket?: string | null;
           created_at?: string;
+          day?: string | null;
           id?: never;
           reason?: string;
           ref?: string;
+          requested?: number | null;
           user_id?: string;
         };
         Relationships: [
@@ -1930,6 +2398,7 @@ export type Database = {
       };
       profiles: {
         Row: {
+          active_course_code: string | null;
           avatar_id: string;
           avatar_path: string | null;
           background_id: string | null;
@@ -1938,16 +2407,19 @@ export type Database = {
           display_name: string | null;
           frame_id: string | null;
           id: string;
+          interface_language: string | null;
           onboarding_completed_at: string | null;
           public_code: string;
           region: string | null;
           start_level: string;
+          suspended_cosmetics: Json;
           target_language: string;
           tutorial_completed_at: string | null;
           updated_at: string;
           username: string | null;
         };
         Insert: {
+          active_course_code?: string | null;
           avatar_id?: string;
           avatar_path?: string | null;
           background_id?: string | null;
@@ -1956,16 +2428,19 @@ export type Database = {
           display_name?: string | null;
           frame_id?: string | null;
           id: string;
+          interface_language?: string | null;
           onboarding_completed_at?: string | null;
           public_code: string;
           region?: string | null;
           start_level?: string;
+          suspended_cosmetics?: Json;
           target_language?: string;
           tutorial_completed_at?: string | null;
           updated_at?: string;
           username?: string | null;
         };
         Update: {
+          active_course_code?: string | null;
           avatar_id?: string;
           avatar_path?: string | null;
           background_id?: string | null;
@@ -1974,16 +2449,25 @@ export type Database = {
           display_name?: string | null;
           frame_id?: string | null;
           id?: string;
+          interface_language?: string | null;
           onboarding_completed_at?: string | null;
           public_code?: string;
           region?: string | null;
           start_level?: string;
+          suspended_cosmetics?: Json;
           target_language?: string;
           tutorial_completed_at?: string | null;
           updated_at?: string;
           username?: string | null;
         };
         Relationships: [
+          {
+            foreignKeyName: 'profiles_active_course_code_fkey';
+            columns: ['active_course_code'];
+            isOneToOne: false;
+            referencedRelation: 'courses';
+            referencedColumns: ['code'];
+          },
           {
             foreignKeyName: 'profiles_background_id_fkey';
             columns: ['background_id'];
@@ -2041,6 +2525,145 @@ export type Database = {
             referencedColumns: ['id'];
           },
         ];
+      };
+      ranked_bank_sentences: {
+        Row: {
+          accepted_answers: string[];
+          answer: string;
+          created_at: string;
+          id: string;
+          is_published: boolean;
+          language_code: string;
+          level: string;
+          tokens: string[];
+          translations: Json;
+          updated_at: string;
+        };
+        Insert: {
+          accepted_answers?: string[];
+          answer: string;
+          created_at?: string;
+          id: string;
+          is_published?: boolean;
+          language_code: string;
+          level: string;
+          tokens: string[];
+          translations: Json;
+          updated_at?: string;
+        };
+        Update: {
+          accepted_answers?: string[];
+          answer?: string;
+          created_at?: string;
+          id?: string;
+          is_published?: boolean;
+          language_code?: string;
+          level?: string;
+          tokens?: string[];
+          translations?: Json;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'ranked_bank_sentences_language_code_fkey';
+            columns: ['language_code'];
+            isOneToOne: false;
+            referencedRelation: 'languages';
+            referencedColumns: ['code'];
+          },
+        ];
+      };
+      ranked_bank_words: {
+        Row: {
+          created_at: string;
+          id: string;
+          is_published: boolean;
+          language_code: string;
+          level: string;
+          text: string;
+          translations: Json;
+          updated_at: string;
+        };
+        Insert: {
+          created_at?: string;
+          id: string;
+          is_published?: boolean;
+          language_code: string;
+          level: string;
+          text: string;
+          translations: Json;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          is_published?: boolean;
+          language_code?: string;
+          level?: string;
+          text?: string;
+          translations?: Json;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'ranked_bank_words_language_code_fkey';
+            columns: ['language_code'];
+            isOneToOne: false;
+            referencedRelation: 'languages';
+            referencedColumns: ['code'];
+          },
+        ];
+      };
+      ranked_legacy_switch: {
+        Row: {
+          changed_at: string;
+          client_scoring_open: boolean;
+          id: boolean;
+          note: string | null;
+        };
+        Insert: {
+          changed_at?: string;
+          client_scoring_open?: boolean;
+          id?: boolean;
+          note?: string | null;
+        };
+        Update: {
+          changed_at?: string;
+          client_scoring_open?: boolean;
+          id?: boolean;
+          note?: string | null;
+        };
+        Relationships: [];
+      };
+      ranked_legacy_switch_log: {
+        Row: {
+          cancelled_battles: number;
+          changed_at: string;
+          changed_by: string;
+          cleared_queue: number;
+          client_scoring_open: boolean;
+          id: number;
+          note: string | null;
+        };
+        Insert: {
+          cancelled_battles?: number;
+          changed_at?: string;
+          changed_by?: string;
+          cleared_queue?: number;
+          client_scoring_open: boolean;
+          id?: never;
+          note?: string | null;
+        };
+        Update: {
+          cancelled_battles?: number;
+          changed_at?: string;
+          changed_by?: string;
+          cleared_queue?: number;
+          client_scoring_open?: boolean;
+          id?: never;
+          note?: string | null;
+        };
+        Relationships: [];
       };
       ranked_queue: {
         Row: {
@@ -2361,6 +2984,83 @@ export type Database = {
         };
         Relationships: [];
       };
+      referral_attributions: {
+        Row: {
+          code: string;
+          created_at: string;
+          invitee_id: string;
+          qualified_at: string | null;
+          referrer_id: string;
+          rejected_reason: string | null;
+          status: string;
+        };
+        Insert: {
+          code: string;
+          created_at?: string;
+          invitee_id: string;
+          qualified_at?: string | null;
+          referrer_id: string;
+          rejected_reason?: string | null;
+          status?: string;
+        };
+        Update: {
+          code?: string;
+          created_at?: string;
+          invitee_id?: string;
+          qualified_at?: string | null;
+          referrer_id?: string;
+          rejected_reason?: string | null;
+          status?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'referral_attributions_invitee_id_fkey';
+            columns: ['invitee_id'];
+            isOneToOne: true;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'referral_attributions_referrer_id_fkey';
+            columns: ['referrer_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      referral_rewards: {
+        Row: {
+          granted_at: string;
+          milestone: number;
+          plus_days: number;
+          polys: number;
+          user_id: string;
+        };
+        Insert: {
+          granted_at?: string;
+          milestone: number;
+          plus_days?: number;
+          polys?: number;
+          user_id: string;
+        };
+        Update: {
+          granted_at?: string;
+          milestone?: number;
+          plus_days?: number;
+          polys?: number;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'referral_rewards_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       review_presentation_answers: {
         Row: {
           answered_at: string;
@@ -2486,6 +3186,74 @@ export type Database = {
             columns: ['user_id'];
             isOneToOne: false;
             referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      season_reward_grants: {
+        Row: {
+          final_rating: number;
+          granted_at: string;
+          min_tier: string;
+          season_id: number;
+          user_id: string;
+        };
+        Insert: {
+          final_rating: number;
+          granted_at?: string;
+          min_tier: string;
+          season_id: number;
+          user_id: string;
+        };
+        Update: {
+          final_rating?: number;
+          granted_at?: string;
+          min_tier?: string;
+          season_id?: number;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'season_reward_grants_season_id_fkey';
+            columns: ['season_id'];
+            isOneToOne: false;
+            referencedRelation: 'seasons';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'season_reward_grants_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      season_rewards: {
+        Row: {
+          badge_id: string | null;
+          item_ids: string[];
+          min_tier: string;
+          season_id: number;
+        };
+        Insert: {
+          badge_id?: string | null;
+          item_ids?: string[];
+          min_tier: string;
+          season_id: number;
+        };
+        Update: {
+          badge_id?: string | null;
+          item_ids?: string[];
+          min_tier?: string;
+          season_id?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'season_rewards_season_id_fkey';
+            columns: ['season_id'];
+            isOneToOne: false;
+            referencedRelation: 'seasons';
             referencedColumns: ['id'];
           },
         ];
@@ -3141,6 +3909,18 @@ export type Database = {
           },
         ];
       };
+      time_zone_names: {
+        Row: {
+          name: string;
+        };
+        Insert: {
+          name: string;
+        };
+        Update: {
+          name?: string;
+        };
+        Relationships: [];
+      };
       user_achievements: {
         Row: {
           achievement_id: string;
@@ -3167,6 +3947,35 @@ export type Database = {
           },
           {
             foreignKeyName: 'user_achievements_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      user_badges: {
+        Row: {
+          badge_id: string;
+          granted_at: string;
+          source: string;
+          user_id: string;
+        };
+        Insert: {
+          badge_id: string;
+          granted_at?: string;
+          source: string;
+          user_id: string;
+        };
+        Update: {
+          badge_id?: string;
+          granted_at?: string;
+          source?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'user_badges_user_id_fkey';
             columns: ['user_id'];
             isOneToOne: false;
             referencedRelation: 'profiles';
@@ -3401,6 +4210,109 @@ export type Database = {
           },
         ];
       };
+      user_courses: {
+        Row: {
+          course_code: string;
+          enrolled_at: string;
+          last_selected_at: string | null;
+          placement_completed_at: string | null;
+          placement_correct: number | null;
+          placement_level: string | null;
+          placement_total: number | null;
+          placement_version: string | null;
+          start_level: string;
+          user_id: string;
+        };
+        Insert: {
+          course_code: string;
+          enrolled_at?: string;
+          last_selected_at?: string | null;
+          placement_completed_at?: string | null;
+          placement_correct?: number | null;
+          placement_level?: string | null;
+          placement_total?: number | null;
+          placement_version?: string | null;
+          start_level?: string;
+          user_id: string;
+        };
+        Update: {
+          course_code?: string;
+          enrolled_at?: string;
+          last_selected_at?: string | null;
+          placement_completed_at?: string | null;
+          placement_correct?: number | null;
+          placement_level?: string | null;
+          placement_total?: number | null;
+          placement_version?: string | null;
+          start_level?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'user_courses_course_code_fkey';
+            columns: ['course_code'];
+            isOneToOne: false;
+            referencedRelation: 'courses';
+            referencedColumns: ['code'];
+          },
+          {
+            foreignKeyName: 'user_courses_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      user_curriculum_routes: {
+        Row: {
+          assigned_at: string;
+          language_code: string;
+          level: string;
+          route_id: string;
+          source: string;
+          user_id: string;
+        };
+        Insert: {
+          assigned_at?: string;
+          language_code: string;
+          level: string;
+          route_id: string;
+          source: string;
+          user_id: string;
+        };
+        Update: {
+          assigned_at?: string;
+          language_code?: string;
+          level?: string;
+          route_id?: string;
+          source?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'user_curriculum_routes_language_code_fkey';
+            columns: ['language_code'];
+            isOneToOne: false;
+            referencedRelation: 'languages';
+            referencedColumns: ['code'];
+          },
+          {
+            foreignKeyName: 'user_curriculum_routes_level_fkey';
+            columns: ['level'];
+            isOneToOne: false;
+            referencedRelation: 'ref_levels';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'user_curriculum_routes_route_id_fkey';
+            columns: ['route_id'];
+            isOneToOne: false;
+            referencedRelation: 'curriculum_routes';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       user_daily_activity: {
         Row: {
           activity_date: string;
@@ -3467,31 +4379,43 @@ export type Database = {
       };
       user_entitlements: {
         Row: {
+          billing_issue_at: string | null;
           entitlement: string;
           expires_at: string | null;
           external_id: string | null;
+          product_id: string | null;
           source: string;
           starts_at: string;
+          store_synced_at: string | null;
           updated_at: string;
           user_id: string;
+          will_renew: boolean | null;
         };
         Insert: {
+          billing_issue_at?: string | null;
           entitlement: string;
           expires_at?: string | null;
           external_id?: string | null;
+          product_id?: string | null;
           source: string;
           starts_at?: string;
+          store_synced_at?: string | null;
           updated_at?: string;
           user_id: string;
+          will_renew?: boolean | null;
         };
         Update: {
+          billing_issue_at?: string | null;
           entitlement?: string;
           expires_at?: string | null;
           external_id?: string | null;
+          product_id?: string | null;
           source?: string;
           starts_at?: string;
+          store_synced_at?: string | null;
           updated_at?: string;
           user_id?: string;
+          will_renew?: boolean | null;
         };
         Relationships: [
           {
@@ -5316,9 +6240,212 @@ export type Database = {
           },
         ];
       };
+      waitlist_signups: {
+        Row: {
+          consent_text_version: string;
+          consented_at: string;
+          country: string | null;
+          created_at: string;
+          email: string;
+          id: string;
+          ip_hash: string | null;
+          locale: string;
+          source: string | null;
+          unsubscribed_at: string | null;
+        };
+        Insert: {
+          consent_text_version: string;
+          consented_at?: string;
+          country?: string | null;
+          created_at?: string;
+          email: string;
+          id?: string;
+          ip_hash?: string | null;
+          locale: string;
+          source?: string | null;
+          unsubscribed_at?: string | null;
+        };
+        Update: {
+          consent_text_version?: string;
+          consented_at?: string;
+          country?: string | null;
+          created_at?: string;
+          email?: string;
+          id?: string;
+          ip_hash?: string | null;
+          locale?: string;
+          source?: string | null;
+          unsubscribed_at?: string | null;
+        };
+        Relationships: [];
+      };
+      welcome_reward_claims: {
+        Row: {
+          claimed_at: string;
+          day: number;
+          item_id: string | null;
+          local_date: string;
+          polys: number;
+          user_id: string;
+        };
+        Insert: {
+          claimed_at?: string;
+          day: number;
+          item_id?: string | null;
+          local_date: string;
+          polys?: number;
+          user_id: string;
+        };
+        Update: {
+          claimed_at?: string;
+          day?: number;
+          item_id?: string | null;
+          local_date?: string;
+          polys?: number;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'welcome_reward_claims_item_id_fkey';
+            columns: ['item_id'];
+            isOneToOne: false;
+            referencedRelation: 'cosmetic_items';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      word_rush_exercise_variants: {
+        Row: {
+          accepted_answers: string[];
+          created_at: string;
+          exercise_id: string;
+          reason: string;
+          updated_at: string;
+        };
+        Insert: {
+          accepted_answers: string[];
+          created_at?: string;
+          exercise_id: string;
+          reason: string;
+          updated_at?: string;
+        };
+        Update: {
+          accepted_answers?: string[];
+          created_at?: string;
+          exercise_id?: string;
+          reason?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'word_rush_exercise_variants_exercise_id_fkey';
+            columns: ['exercise_id'];
+            isOneToOne: true;
+            referencedRelation: 'exercises';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      word_rush_sentence_translations: {
+        Row: {
+          created_at: string;
+          sentence_id: string;
+          source_language: string;
+          translation: string;
+          updated_at: string;
+        };
+        Insert: {
+          created_at?: string;
+          sentence_id: string;
+          source_language: string;
+          translation: string;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          sentence_id?: string;
+          source_language?: string;
+          translation?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'word_rush_sentence_translations_sentence_id_fkey';
+            columns: ['sentence_id'];
+            isOneToOne: false;
+            referencedRelation: 'word_rush_sentences';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'word_rush_sentence_translations_source_language_fkey';
+            columns: ['source_language'];
+            isOneToOne: false;
+            referencedRelation: 'languages';
+            referencedColumns: ['code'];
+          },
+        ];
+      };
+      word_rush_sentences: {
+        Row: {
+          accepted_answers: string[];
+          answer: string;
+          created_at: string;
+          id: string;
+          is_published: boolean;
+          language_code: string;
+          level: string;
+          tokens: string[];
+          translation: string;
+          unit_id: string;
+          updated_at: string;
+        };
+        Insert: {
+          accepted_answers?: string[];
+          answer: string;
+          created_at?: string;
+          id: string;
+          is_published?: boolean;
+          language_code: string;
+          level: string;
+          tokens: string[];
+          translation: string;
+          unit_id: string;
+          updated_at?: string;
+        };
+        Update: {
+          accepted_answers?: string[];
+          answer?: string;
+          created_at?: string;
+          id?: string;
+          is_published?: boolean;
+          language_code?: string;
+          level?: string;
+          tokens?: string[];
+          translation?: string;
+          unit_id?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'word_rush_sentences_language_code_fkey';
+            columns: ['language_code'];
+            isOneToOne: false;
+            referencedRelation: 'languages';
+            referencedColumns: ['code'];
+          },
+          {
+            foreignKeyName: 'word_rush_sentences_unit_id_fkey';
+            columns: ['unit_id'];
+            isOneToOne: false;
+            referencedRelation: 'curriculum_units';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       words: {
         Row: {
           accepted_translations: string[];
+          course_code: string;
           created_at: string;
           difficulty: number;
           emoji: string | null;
@@ -5340,6 +6467,7 @@ export type Database = {
         };
         Insert: {
           accepted_translations?: string[];
+          course_code: string;
           created_at?: string;
           difficulty?: number;
           emoji?: string | null;
@@ -5361,6 +6489,7 @@ export type Database = {
         };
         Update: {
           accepted_translations?: string[];
+          course_code?: string;
           created_at?: string;
           difficulty?: number;
           emoji?: string | null;
@@ -5382,6 +6511,13 @@ export type Database = {
         };
         Relationships: [
           {
+            foreignKeyName: 'words_course_fkey';
+            columns: ['course_code'];
+            isOneToOne: false;
+            referencedRelation: 'courses';
+            referencedColumns: ['code'];
+          },
+          {
             foreignKeyName: 'words_language_code_fkey';
             columns: ['language_code'];
             isOneToOne: false;
@@ -5393,6 +6529,44 @@ export type Database = {
             columns: ['unit_id'];
             isOneToOne: false;
             referencedRelation: 'curriculum_units';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      xp_events: {
+        Row: {
+          amount: number;
+          created_at: string;
+          day: string;
+          id: number;
+          ref: string;
+          source: string;
+          user_id: string;
+        };
+        Insert: {
+          amount: number;
+          created_at?: string;
+          day: string;
+          id?: never;
+          ref: string;
+          source: string;
+          user_id: string;
+        };
+        Update: {
+          amount?: number;
+          created_at?: string;
+          day?: string;
+          id?: never;
+          ref?: string;
+          source?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'xp_events_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
             referencedColumns: ['id'];
           },
         ];
@@ -5445,6 +6619,94 @@ export type Database = {
     Functions: {
       accept_friend_challenge: { Args: { p_code: string }; Returns: Json };
       achievement_metrics: { Args: { p_user_id: string }; Returns: Json };
+      admin_audit: {
+        Args: { p_limit?: number; p_offset?: number };
+        Returns: Json;
+      };
+      admin_content: { Args: { p_language?: string }; Returns: Json };
+      admin_economy: {
+        Args: { p_filters?: Json; p_from: string; p_to: string };
+        Returns: Json;
+      };
+      admin_filter_options: { Args: never; Returns: Json };
+      admin_growth: {
+        Args: { p_filters?: Json; p_from: string; p_to: string };
+        Returns: Json;
+      };
+      admin_health: { Args: never; Returns: Json };
+      admin_leaderboard: {
+        Args: {
+          p_include_internal?: boolean;
+          p_language?: string;
+          p_limit?: number;
+        };
+        Returns: Json;
+      };
+      admin_learning: {
+        Args: {
+          p_filters?: Json;
+          p_from: string;
+          p_min_attempts?: number;
+          p_to: string;
+        };
+        Returns: Json;
+      };
+      admin_marketing: { Args: { p_from: string; p_to: string }; Returns: Json };
+      admin_monetization: {
+        Args: { p_filters?: Json; p_from: string; p_to: string };
+        Returns: Json;
+      };
+      admin_notifications: {
+        Args: { p_filters?: Json; p_from: string; p_to: string };
+        Returns: Json;
+      };
+      admin_overview: {
+        Args: { p_filters?: Json; p_from: string; p_to: string };
+        Returns: Json;
+      };
+      admin_ranked: {
+        Args: { p_filters?: Json; p_from: string; p_to: string };
+        Returns: Json;
+      };
+      admin_retention: {
+        Args: {
+          p_filters?: Json;
+          p_from: string;
+          p_segment?: string;
+          p_to: string;
+        };
+        Returns: Json;
+      };
+      admin_session_check: { Args: never; Returns: Json };
+      admin_social: {
+        Args: { p_filters?: Json; p_from: string; p_to: string };
+        Returns: Json;
+      };
+      admin_user_battles: {
+        Args: { p_limit?: number; p_offset?: number; p_user: string };
+        Returns: Json;
+      };
+      admin_user_detail: { Args: { p_user: string }; Returns: Json };
+      admin_users_list: {
+        Args: {
+          p_filters?: Json;
+          p_include_internal?: boolean;
+          p_limit?: number;
+          p_offset?: number;
+          p_search?: string;
+          p_sort?: string;
+        };
+        Returns: Json;
+      };
+      app_client_status: {
+        Args: {
+          p_app_version?: string;
+          p_curriculum_api?: number;
+          p_platform?: string;
+        };
+        Returns: Json;
+      };
+      app_version_parts: { Args: { p: string }; Returns: number[] };
       apply_word_result: {
         Args: {
           p_at: string;
@@ -5455,6 +6717,14 @@ export type Database = {
         Returns: undefined;
       };
       are_friends: { Args: { p_a: string; p_b: string }; Returns: boolean };
+      battle_server_challenge_host: {
+        Args: { p_code: string; p_host: string };
+        Returns: Json;
+      };
+      battle_server_challenge_join: {
+        Args: { p_code: string; p_guest: string };
+        Returns: Json;
+      };
       battle_settlement_context: {
         Args: { p_battle_id: string; p_window_hours: number };
         Returns: {
@@ -5464,14 +6734,6 @@ export type Database = {
           slot: number;
           user_id: string;
         }[];
-      };
-      battle_server_challenge_host: {
-        Args: { p_code: string; p_host: string };
-        Returns: Json;
-      };
-      battle_server_challenge_join: {
-        Args: { p_code: string; p_guest: string };
-        Returns: Json;
       };
       battle_settlement_context_v2: {
         Args: { p_battle_id: string; p_window_hours: number };
@@ -5511,12 +6773,34 @@ export type Database = {
         Args: { p_code: string; p_host: string };
         Returns: Json;
       };
+      claim_event_item: { Args: { p_item_id: string }; Returns: Json };
       claim_friend_challenge: { Args: { p_id: string }; Returns: Json };
       claim_friend_daily_mission: {
         Args: { p_id: string; p_time_zone: string };
         Returns: Json;
       };
       claim_mission_reward: { Args: { p_time_zone: string }; Returns: Json };
+      claim_referral: { Args: { p_code: string }; Returns: Json };
+      claim_share_reward: {
+        Args: { p_kind: string; p_ref: string };
+        Returns: Json;
+      };
+      claim_welcome_reward: { Args: { p_time_zone: string }; Returns: Json };
+      close_legacy_ranked: { Args: { p_note?: string }; Returns: Json };
+      close_season: {
+        Args: { p_force?: boolean; p_season: number };
+        Returns: Json;
+      };
+      coach_claim_session: {
+        Args: {
+          p_lang: string;
+          p_session_id: string;
+          p_units: string[];
+          p_user: string;
+        };
+        Returns: boolean;
+      };
+      coach_config: { Args: never; Returns: Json };
       complete_onboarding: {
         Args: {
           p_avatar_id: string;
@@ -5526,6 +6810,7 @@ export type Database = {
           p_username: string;
         };
         Returns: {
+          active_course_code: string | null;
           avatar_id: string;
           avatar_path: string | null;
           background_id: string | null;
@@ -5534,10 +6819,50 @@ export type Database = {
           display_name: string | null;
           frame_id: string | null;
           id: string;
+          interface_language: string | null;
           onboarding_completed_at: string | null;
           public_code: string;
           region: string | null;
           start_level: string;
+          suspended_cosmetics: Json;
+          target_language: string;
+          tutorial_completed_at: string | null;
+          updated_at: string;
+          username: string | null;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'profiles';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      complete_onboarding_v2: {
+        Args: {
+          p_avatar_id: string;
+          p_course_code: string;
+          p_daily_goal_minutes: number;
+          p_interface_language: string;
+          p_placement_level?: string;
+          p_start_level: string;
+          p_username: string;
+        };
+        Returns: {
+          active_course_code: string | null;
+          avatar_id: string;
+          avatar_path: string | null;
+          background_id: string | null;
+          created_at: string;
+          daily_goal_minutes: number;
+          display_name: string | null;
+          frame_id: string | null;
+          id: string;
+          interface_language: string | null;
+          onboarding_completed_at: string | null;
+          public_code: string;
+          region: string | null;
+          start_level: string;
+          suspended_cosmetics: Json;
           target_language: string;
           tutorial_completed_at: string | null;
           updated_at: string;
@@ -5552,8 +6877,72 @@ export type Database = {
       };
       complete_tutorial: { Args: never; Returns: undefined };
       consume_lesson_energy: { Args: { p_user: string }; Returns: number };
+      content_prefix_allowed: {
+        Args: { p_language: string; p_prefix: string };
+        Returns: boolean;
+      };
+      cosmetic_compatible: {
+        Args: { p_avatar_id: string; p_item_id: string };
+        Returns: boolean;
+      };
+      cosmetic_lock_reason: {
+        Args: { p_item_id: string; p_user: string };
+        Returns: string;
+      };
+      cosmetic_reward_rules: { Args: never; Returns: Json };
+      cosmetic_unlocked: {
+        Args: { p_item_id: string; p_user: string };
+        Returns: boolean;
+      };
       create_friend_challenge: { Args: never; Returns: Json };
       current_streak: { Args: { p_user: string }; Returns: number };
+      curriculum_enable_route: { Args: { p_route_id: string }; Returns: Json };
+      curriculum_exercise_visible: {
+        Args: { p_exercise: string };
+        Returns: boolean;
+      };
+      curriculum_lesson_visible: {
+        Args: { p_lesson: string };
+        Returns: boolean;
+      };
+      curriculum_route_for: {
+        Args: {
+          p_api: number;
+          p_language: string;
+          p_level: string;
+          p_user: string;
+        };
+        Returns: string;
+      };
+      curriculum_route_min_api: {
+        Args: { p_route_id: string };
+        Returns: number;
+      };
+      curriculum_route_problems: {
+        Args: { p_route_id: string };
+        Returns: string[];
+      };
+      curriculum_unit_order: {
+        Args: { p_user: string };
+        Returns: {
+          language_code: string;
+          level: string;
+          ord: number;
+          route_id: string;
+          unit_id: string;
+        }[];
+      };
+      curriculum_unit_visible: { Args: { p_unit: string }; Returns: boolean };
+      curriculum_unit_visible_for: {
+        Args: { p_api: number; p_unit: string; p_user: string };
+        Returns: boolean;
+      };
+      curriculum_unlocked_unit_ids: {
+        Args: { p_language: string; p_user: string };
+        Returns: string[];
+      };
+      curriculum_visible_unit_ids: { Args: never; Returns: string[] };
+      curriculum_word_visible: { Args: { p_word: string }; Returns: boolean };
       daily_missions_for: {
         Args: { p_day: string; p_user: string };
         Returns: Json;
@@ -5569,7 +6958,7 @@ export type Database = {
         Returns: Record<string, unknown>;
       };
       equip_cosmetic: {
-        Args: { p_item_id: string | null; p_kind: string };
+        Args: { p_item_id: string; p_kind: string };
         Returns: undefined;
       };
       evaluate_achievements: { Args: { p_user_id: string }; Returns: string[] };
@@ -5629,9 +7018,9 @@ export type Database = {
           username: string;
         }[];
       };
-      get_competitive_stats: { Args: { p_days: number | null }; Returns: Json };
-      get_daily_missions: { Args: { p_time_zone: string }; Returns: Json };
       get_coach_status: { Args: never; Returns: Json };
+      get_competitive_stats: { Args: { p_days: number }; Returns: Json };
+      get_daily_missions: { Args: { p_time_zone: string }; Returns: Json };
       get_energy: { Args: never; Returns: Json };
       get_entitlements: { Args: never; Returns: Json };
       get_friend_activity: {
@@ -5690,7 +7079,7 @@ export type Database = {
       };
       get_human_match: { Args: { p_battle_id: string }; Returns: Json };
       get_leaderboard: {
-        Args: { p_language_code?: string | null; p_limit?: number };
+        Args: { p_language_code?: string; p_limit?: number };
         Returns: {
           avatar_id: string;
           avatar_path: string;
@@ -5744,7 +7133,7 @@ export type Database = {
         }[];
       };
       get_my_leaderboard_entry: {
-        Args: { p_language_code?: string | null };
+        Args: { p_language_code?: string };
         Returns: {
           games_played: number;
           position: number;
@@ -5754,12 +7143,14 @@ export type Database = {
         }[];
       };
       get_my_leaderboard_position: {
-        Args: { p_language_code?: string | null };
+        Args: { p_language_code?: string };
         Returns: {
           position: number;
           total: number;
         }[];
       };
+      get_poly_daily: { Args: { p_time_zone: string }; Returns: Json };
+      get_profile_flair: { Args: { p_user_id: string }; Returns: Json };
       get_public_profile: { Args: { p_user_id: string }; Returns: Json };
       get_public_stars: {
         Args: { p_user_ids: string[] };
@@ -5768,7 +7159,14 @@ export type Database = {
           user_id: string;
         }[];
       };
+      get_referral_status: { Args: never; Returns: Json };
       get_streak_repair: { Args: { p_time_zone: string }; Returns: Json };
+      get_welcome_rewards: { Args: { p_time_zone: string }; Returns: Json };
+      grant_plus_days: {
+        Args: { p_days: number; p_user: string };
+        Returns: undefined;
+      };
+      has_ad_free: { Args: { p_user: string }; Returns: boolean };
       has_plus: { Args: { p_user: string }; Returns: boolean };
       human_match_result: { Args: { p_battle_id: string }; Returns: Json };
       invite_friend_to_battle: { Args: { p_user_id: string }; Returns: Json };
@@ -5784,19 +7182,6 @@ export type Database = {
       is_lesson_unlocked: {
         Args: { p_lesson_id: string; p_user_id: string };
         Returns: boolean;
-      };
-      app_client_status: {
-        Args: { p_app_version?: string | null; p_platform?: string | null; p_curriculum_api?: number | null };
-        Returns: Json;
-      };
-      my_curriculum_route: {
-        Args: { p_language_code: string };
-        Returns: {
-          level: string;
-          route_id: string | null;
-          unit_id: string;
-          unit_order: number;
-        }[];
       };
       is_online: { Args: { p_user: string }; Returns: boolean };
       is_username_available: { Args: { p_username: string }; Returns: boolean };
@@ -5961,6 +7346,15 @@ export type Database = {
       };
       leave_human_queue: { Args: never; Returns: Json };
       lesson_star_totals: { Args: { p_user_id: string }; Returns: Json };
+      level_course_progress: {
+        Args: {
+          p_language: string;
+          p_level: string;
+          p_min_units: number;
+          p_user: string;
+        };
+        Returns: Json;
+      };
       live_battle_invites: { Args: { p_user: string }; Returns: Json };
       local_day_start: { Args: { p_time_zone: string }; Returns: string };
       mastery_assist_factor: { Args: { p_assists: Json }; Returns: number };
@@ -6028,8 +7422,19 @@ export type Database = {
         Args: { p_day: string; p_mission: string; p_tz: string; p_user: string };
         Returns: number;
       };
+      my_curriculum_route: {
+        Args: { p_language_code: string };
+        Returns: {
+          level: string;
+          route_id: string;
+          unit_id: string;
+          unit_order: number;
+        }[];
+      };
       new_challenge_code: { Args: never; Returns: string };
+      normalize_invite_code: { Args: { p_code: string }; Returns: string };
       online_window: { Args: never; Returns: string };
+      parse_curriculum_api: { Args: { p: string }; Returns: number };
       parse_learning_attempts: {
         Args: { p_attempts: Json };
         Returns: {
@@ -6043,6 +7448,21 @@ export type Database = {
         }[];
       };
       ping_presence: { Args: never; Returns: Json };
+      poly_award: {
+        Args: {
+          p_amount: number;
+          p_bucket: string;
+          p_day: string;
+          p_reason: string;
+          p_ref: string;
+          p_user: string;
+        };
+        Returns: number;
+      };
+      poly_combo_dominates: {
+        Args: { p_combo: Json; p_other: Json };
+        Returns: boolean;
+      };
       poly_config: { Args: never; Returns: Json };
       poly_credit: {
         Args: {
@@ -6052,6 +7472,15 @@ export type Database = {
           p_user: string;
         };
         Returns: number;
+      };
+      poly_daily_config: { Args: never; Returns: Json };
+      poly_daily_missions_for: {
+        Args: { p_day: string; p_user: string };
+        Returns: Json;
+      };
+      poly_daily_view: {
+        Args: { p_day: string; p_tz: string; p_user: string };
+        Returns: Json;
       };
       poly_debit: {
         Args: {
@@ -6070,8 +7499,56 @@ export type Database = {
           ref: string;
         }[];
       };
+      poly_earnings_v2: {
+        Args: { p_tz: string; p_user: string };
+        Returns: {
+          amount: number;
+          at: string;
+          bucket: string;
+          day: string;
+          reason: string;
+          ref: string;
+        }[];
+      };
+      poly_iap_packs: { Args: never; Returns: Json };
+      poly_mission_metric: {
+        Args: { p_day: string; p_metric: string; p_tz: string; p_user: string };
+        Returns: number;
+      };
+      poly_missions_state: {
+        Args: { p_day: string; p_tz: string; p_user: string };
+        Returns: Json;
+      };
+      poly_ranked_valid: {
+        Args: { p_from: string; p_tz: string; p_user: string };
+        Returns: {
+          battle_id: string;
+          day: string;
+          ended_at: string;
+          won: boolean;
+        }[];
+      };
+      poly_v2_active: { Args: never; Returns: boolean };
+      poly_v2_from: { Args: never; Returns: string };
+      presentation_answered: {
+        Args: { p_presentation_id: number };
+        Returns: boolean;
+      };
       push_tokens_per_user: { Args: never; Returns: number };
       queue_window: { Args: { p_joined_at: string }; Returns: number };
+      rank_min_ratings: { Args: never; Returns: number[] };
+      rank_tiers: {
+        Args: never;
+        Returns: {
+          i: number;
+          loss_mult: number;
+          min_rating: number;
+          tier: string;
+          win_mult: number;
+        }[];
+      };
+      ranked_legacy_guard: { Args: never; Returns: undefined };
+      ranked_legacy_open: { Args: never; Returns: boolean };
       ranked_rating_after: {
         Args: {
           p_mult: number;
@@ -6091,6 +7568,7 @@ export type Database = {
         };
         Returns: number;
       };
+      reconcile_plus_cosmetics: { Args: { p_user: string }; Returns: Json };
       record_learning_session: {
         Args: {
           p_client?: Json;
@@ -6103,16 +7581,29 @@ export type Database = {
         };
         Returns: Json;
       };
+      referral_config: { Args: never; Returns: Json };
+      referral_invitee_state: { Args: { p_invitee: string }; Returns: Json };
+      referral_missing_step: { Args: { p_state: Json }; Returns: string };
+      refresh_referrals: { Args: { p_referrer: string }; Returns: Json };
+      refresh_time_zone_names: {
+        Args: never;
+        Returns: {
+          added: number;
+          removed: number;
+        }[];
+      };
       register_push_token: {
         Args: { p_platform: string; p_token: string };
         Returns: undefined;
       };
       remove_friend: { Args: { p_user_id: string }; Returns: undefined };
+      reopen_legacy_ranked: { Args: { p_note?: string }; Returns: Json };
       repair_streak: { Args: { p_time_zone: string }; Returns: Json };
       report_avatar: {
         Args: { p_reason: string; p_user_id: string };
         Returns: Json;
       };
+      request_curriculum_api: { Args: never; Returns: number };
       respond_friend_request: {
         Args: { p_accept: boolean; p_user_id: string };
         Returns: string;
@@ -6132,6 +7623,10 @@ export type Database = {
           rung: string;
         }[];
       };
+      review_item_in_route: {
+        Args: { p_item: string; p_user: string };
+        Returns: boolean;
+      };
       review_item_known: {
         Args: { p_item: string; p_mode: string; p_user: string };
         Returns: boolean;
@@ -6144,13 +7639,22 @@ export type Database = {
         Args: { p_session_id: string };
         Returns: boolean;
       };
+      rush_canonical_unit_id: { Args: { p_unit: string }; Returns: string };
       rush_common_unit_ids: {
         Args: { p_apis?: number[]; p_language: string; p_players: string[] };
+        Returns: string[];
+      };
+      rush_fallback_unit_ids: {
+        Args: { p_language: string };
         Returns: string[];
       };
       rush_label: { Args: { p_translation: string }; Returns: string };
       rush_levels: { Args: { p_rating: number }; Returns: string[] };
       rush_my_unit_ids: { Args: { p_language_code: string }; Returns: string[] };
+      rush_player_unit_ids: {
+        Args: { p_api: number; p_language: string; p_user: string };
+        Returns: string[];
+      };
       rush_points: {
         Args: { p_correct: boolean; p_elapsed_ms: number };
         Returns: number;
@@ -6159,6 +7663,20 @@ export type Database = {
         | { Args: { p_count: number; p_language: string }; Returns: Json }
         | {
             Args: { p_count: number; p_language: string; p_rating: number };
+            Returns: Json;
+          };
+      rush_questions_in_units:
+        | {
+            Args: {
+              p_count: number;
+              p_language: string;
+              p_rating: number;
+              p_units: string[];
+            };
+            Returns: Json;
+          }
+        | {
+            Args: { p_count: number; p_language: string; p_units: string[] };
             Returns: Json;
           };
       rush_streak_bonus: { Args: { p_streak: number }; Returns: number };
@@ -6181,10 +7699,12 @@ export type Database = {
           username: string;
         }[];
       };
+      season_tier_floor: { Args: { p_tier: string }; Returns: number };
       send_friend_request: { Args: { p_user_id: string }; Returns: string };
-      set_target_language: {
-        Args: { p_language: string };
+      set_active_course: {
+        Args: { p_course_code: string };
         Returns: {
+          active_course_code: string | null;
           avatar_id: string;
           avatar_path: string | null;
           background_id: string | null;
@@ -6193,10 +7713,93 @@ export type Database = {
           display_name: string | null;
           frame_id: string | null;
           id: string;
+          interface_language: string | null;
           onboarding_completed_at: string | null;
           public_code: string;
           region: string | null;
           start_level: string;
+          suspended_cosmetics: Json;
+          target_language: string;
+          tutorial_completed_at: string | null;
+          updated_at: string;
+          username: string | null;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'profiles';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      set_course_start_level: {
+        Args: { p_course_code: string; p_level: string };
+        Returns: {
+          course_code: string;
+          enrolled_at: string;
+          last_selected_at: string | null;
+          placement_completed_at: string | null;
+          placement_correct: number | null;
+          placement_level: string | null;
+          placement_total: number | null;
+          placement_version: string | null;
+          start_level: string;
+          user_id: string;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'user_courses';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      set_interface_language: {
+        Args: { p_language: string };
+        Returns: {
+          active_course_code: string | null;
+          avatar_id: string;
+          avatar_path: string | null;
+          background_id: string | null;
+          created_at: string;
+          daily_goal_minutes: number;
+          display_name: string | null;
+          frame_id: string | null;
+          id: string;
+          interface_language: string | null;
+          onboarding_completed_at: string | null;
+          public_code: string;
+          region: string | null;
+          start_level: string;
+          suspended_cosmetics: Json;
+          target_language: string;
+          tutorial_completed_at: string | null;
+          updated_at: string;
+          username: string | null;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'profiles';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      set_target_language: {
+        Args: { p_language: string };
+        Returns: {
+          active_course_code: string | null;
+          avatar_id: string;
+          avatar_path: string | null;
+          background_id: string | null;
+          created_at: string;
+          daily_goal_minutes: number;
+          display_name: string | null;
+          frame_id: string | null;
+          id: string;
+          interface_language: string | null;
+          onboarding_completed_at: string | null;
+          public_code: string;
+          region: string | null;
+          start_level: string;
+          suspended_cosmetics: Json;
           target_language: string;
           tutorial_completed_at: string | null;
           updated_at: string;
@@ -6225,6 +7828,7 @@ export type Database = {
         Returns: Json;
       };
       settle_human_match: { Args: { p_battle_id: string }; Returns: Json };
+      share_reward_polys: { Args: never; Returns: number };
       silent_decline_window: { Args: never; Returns: string };
       srs_apply_me_hint: {
         Args: { p_limit?: number; p_now?: string };
@@ -6388,16 +7992,6 @@ export type Database = {
         Args: { p_exclude: string; p_user: string };
         Returns: number;
       };
-      start_friendly_battle: {
-        Args: {
-          p_battle_id: string;
-          p_code: string;
-          p_guest: string;
-          p_host: string;
-          p_protocol_version: number;
-        };
-        Returns: undefined;
-      };
       start_battle: {
         Args: {
           p_battle_id: string;
@@ -6434,6 +8028,35 @@ export type Database = {
         Returns: Json;
       };
       start_bot_match: { Args: never; Returns: Json };
+      start_course: {
+        Args: {
+          p_course_code: string;
+          p_placement_correct?: number;
+          p_placement_level?: string;
+          p_placement_total?: number;
+          p_placement_version?: string;
+          p_start_level: string;
+        };
+        Returns: Json;
+      };
+      start_friendly_battle: {
+        Args: {
+          p_battle_id: string;
+          p_code: string;
+          p_guest: string;
+          p_host: string;
+          p_protocol_version: number;
+        };
+        Returns: undefined;
+      };
+      store_credit_poly_purchases: {
+        Args: { p_purchases: Json; p_user: string };
+        Returns: Json;
+      };
+      store_sync_entitlements: {
+        Args: { p_snapshot: Json; p_user: string };
+        Returns: Json;
+      };
       streak_ending: {
         Args: { p_day: string; p_user: string };
         Returns: number;
@@ -6464,13 +8087,40 @@ export type Database = {
         };
         Returns: Json;
       };
+      sync_cosmetic_rewards: { Args: never; Returns: Json };
+      sync_cosmetics: { Args: never; Returns: Json };
       sync_polys: { Args: { p_time_zone: string }; Returns: Json };
+      sync_referral: { Args: never; Returns: Json };
+      sync_xp: { Args: never; Returns: Json };
       unblock_user: { Args: { p_user_id: string }; Returns: undefined };
       unregister_push_token: { Args: { p_token: string }; Returns: undefined };
+      user_course_for: {
+        Args: { p_language: string; p_user: string };
+        Returns: string;
+      };
+      waitlist_count: { Args: never; Returns: number };
+      waitlist_join: {
+        Args: {
+          p_consent_version: string;
+          p_country?: string;
+          p_email: string;
+          p_ip_hash?: string;
+          p_locale: string;
+          p_max_per_hour?: number;
+          p_source?: string;
+        };
+        Returns: Json;
+      };
+      welcome_rewards_config: { Args: never; Returns: Json };
+      welcome_rewards_state: {
+        Args: { p_time_zone: string; p_user: string };
+        Returns: Json;
+      };
       word_of_the_day: {
         Args: { p_date: string; p_language?: string };
         Returns: {
           accepted_translations: string[];
+          course_code: string;
           created_at: string;
           difficulty: number;
           emoji: string | null;
@@ -6497,6 +8147,21 @@ export type Database = {
           isSetofReturn: true;
         };
       };
+      xp_config: { Args: never; Returns: Json };
+      xp_grant: {
+        Args: {
+          p_amount: number;
+          p_cap: number;
+          p_day: string;
+          p_group: string[];
+          p_ref: string;
+          p_source: string;
+          p_user: string;
+        };
+        Returns: number;
+      };
+      xp_level_need: { Args: { p_level: number }; Returns: number };
+      xp_progress: { Args: { p_total: number }; Returns: Json };
     };
     Enums: {
       [_ in never]: never;

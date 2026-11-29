@@ -199,6 +199,7 @@ describe('buildReviewExercises', () => {
     text,
     translation_es: translation,
     language_code: 'en',
+    course_code: 'en-from-es',
     unit_id: 'u',
     accepted_translations: [],
     ipa: null,
