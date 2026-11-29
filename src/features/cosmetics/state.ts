@@ -20,8 +20,10 @@ export type CosmeticStatus =
 export interface RewardProgress {
   /** Mejor racha de la vida (la que usan los hitos). */
   bestStreak: number;
-  /** Unidades completas por ítem de idioma (sobre UNITS_PER_LEVEL). */
+  /** Unidades completas por ítem de idioma, en el mejor curso del nivel. */
   courseUnits: Record<string, number>;
+  /** Unidades que tiene ese nivel en ese curso (la meta; UNITS_PER_LEVEL si el servidor no la manda). */
+  courseTotals?: Record<string, number>;
 }
 
 /** Avance de una recompensa de racha o idioma (null si el servidor todavía no respondió). */
@@ -35,7 +37,8 @@ export function rewardProgress(
     return goal ? { done: Math.min(progress.bestStreak, goal), goal } : undefined;
   }
   if (item.source === 'course') {
-    return { done: Math.min(progress.courseUnits[item.id] ?? 0, UNITS_PER_LEVEL), goal: UNITS_PER_LEVEL };
+    const goal = Math.max(progress.courseTotals?.[item.id] ?? UNITS_PER_LEVEL, UNITS_PER_LEVEL);
+    return { done: Math.min(progress.courseUnits[item.id] ?? 0, goal), goal };
   }
   return undefined;
 }

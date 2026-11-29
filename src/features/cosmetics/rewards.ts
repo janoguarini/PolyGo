@@ -20,7 +20,11 @@ export interface CosmeticRewardsSync {
 
 interface ServerResponse {
   granted?: string[];
-  progress?: { best_streak?: number; course_units?: Record<string, number> };
+  progress?: {
+    best_streak?: number;
+    course_units?: Record<string, number>;
+    course_totals?: Record<string, number>;
+  };
 }
 
 export const cosmeticRewardKeys = {
@@ -35,6 +39,7 @@ export async function syncCosmeticRewards(): Promise<CosmeticRewardsSync | null>
       progress: {
         bestStreak: r?.progress?.best_streak ?? 0,
         courseUnits: r?.progress?.course_units ?? {},
+        courseTotals: r?.progress?.course_totals ?? {},
       },
     };
   } catch (error) {

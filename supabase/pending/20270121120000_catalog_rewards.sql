@@ -14,7 +14,8 @@
 --     1.300 Polys (aprobado; nunca se vendieron a 1.100). Ningún otro precio cambia.
 --   * 10 objetos nuevos (posiciones 37–46); el catálogo retirado se corre a 60–75 (sólo orden).
 --   * sync_cosmetic_rewards(): entrega lo ganado por racha (mejor racha que calcula el servidor) e
---     idioma (12 unidades completas del nivel), una vez cada uno; devuelve el progreso.
+--     idioma (TODAS las unidades publicadas del nivel en UN mismo curso, y al menos 12: mezclar cursos
+--     no suma), una vez cada uno; devuelve el progreso.
 --   * Temporadas: season_rewards (configurable por temporada) + close_season() (sólo servidor):
 --     premia el RANGO FINAL al cerrar, una vez por jugador y temporada, con historial.
 --   * Eventos: event_windows + claim_event_item() (sólo dentro de la ventana).
@@ -105,28 +106,42 @@ as $$
     'unitsPerLevel', 12);
 $$;
 
-/** Unidades publicadas de un idioma y nivel con TODAS sus lecciones publicadas terminadas (como claim_share_reward). */
-create or replace function public.completed_level_units(p_user uuid, p_language text, p_level text)
-returns integer
+/**
+ * Avance en un nivel de idioma, POR CURSO (un idioma puede tener varios: inglés desde es/pt/it/fr). Una
+ * unidad cuenta si está publicada y tiene TODAS sus lecciones publicadas terminadas (como
+ * claim_share_reward). Devuelve {done, total, complete} del mejor curso: primero uno completo
+ * (done = total, total >= p_min_units), si no el de más unidades terminadas. Mezclar cursos no suma.
+ */
+create or replace function public.level_course_progress(p_user uuid, p_language text, p_level text, p_min_units integer)
+returns jsonb
 language sql
 stable
 security definer
 set search_path = ''
 as $$
-  select count(*)::int from (
-    select u.id
-    from public.curriculum_units u
-    join public.lessons l on l.unit_id = u.id and l.is_published
-    left join public.user_lesson_progress p on p.lesson_id = l.id and p.user_id = p_user
-    where u.language_code = p_language and u.level = p_level and u.is_published
-    group by u.id
-    having bool_and(coalesce(p.times_completed, 0) > 0)
-  ) done;
+  select coalesce((
+    select jsonb_build_object('done', c.done, 'total', c.total,
+                              'complete', c.done = c.total and c.total >= p_min_units)
+    from (
+      select pu.course, count(*)::int as total, (count(*) filter (where pu.complete))::int as done
+      from (
+        select u.course_code as course, u.id, bool_and(coalesce(p.times_completed, 0) > 0) as complete
+        from public.curriculum_units u
+        join public.lessons l on l.unit_id = u.id and l.is_published
+        left join public.user_lesson_progress p on p.lesson_id = l.id and p.user_id = p_user
+        where u.language_code = p_language and u.level = p_level and u.is_published
+        group by u.course_code, u.id
+      ) pu
+      group by pu.course
+    ) c
+    order by (c.done = c.total and c.total >= p_min_units) desc, c.done desc, c.total, c.course
+    limit 1),
+    jsonb_build_object('done', 0, 'total', p_min_units, 'complete', false));
 $$;
 
 /**
  * Entrega lo ganado por racha e idioma (una vez: PK de user_cosmetics) y devuelve
- * {granted: [item], progress: {best_streak, course_units: {item: n}}}. La app la llama al abrir y al
+ * {granted: [item], progress: {best_streak, course_units: {item: n}, course_totals: {item: total}}}. La app la llama al abrir y al
  * terminar una lección. Todo sale de datos del servidor: la racha de achievement_metrics (la misma de
  * los hitos de Polys, que no cambian) y el avance de user_lesson_progress.
  */
@@ -141,8 +156,10 @@ declare
   rules jsonb := public.cosmetic_reward_rules();
   best integer;
   r jsonb;
-  units integer;
+  lvl jsonb;
+  min_units integer := (rules ->> 'unitsPerLevel')::int;
   course_units jsonb := '{}'::jsonb;
+  course_totals jsonb := '{}'::jsonb;
   granted jsonb := '[]'::jsonb;
 begin
   if uid is null then
@@ -157,9 +174,10 @@ begin
     end if;
   end loop;
   for r in select * from jsonb_array_elements(rules -> 'course') loop
-    units := public.completed_level_units(uid, r ->> 'language', r ->> 'level');
-    course_units := course_units || jsonb_build_object(r ->> 'item', units);
-    if units >= (rules ->> 'unitsPerLevel')::int then
+    lvl := public.level_course_progress(uid, r ->> 'language', r ->> 'level', min_units);
+    course_units := course_units || jsonb_build_object(r ->> 'item', (lvl ->> 'done')::int);
+    course_totals := course_totals || jsonb_build_object(r ->> 'item', greatest((lvl ->> 'total')::int, min_units));
+    if (lvl ->> 'complete')::boolean then
       insert into public.user_cosmetics (user_id, item_id, source)
       values (uid, r ->> 'item', 'course') on conflict do nothing;
       if found then granted := granted || to_jsonb(r ->> 'item'); end if;
@@ -167,7 +185,7 @@ begin
   end loop;
   return jsonb_build_object(
     'granted', granted,
-    'progress', jsonb_build_object('best_streak', best, 'course_units', course_units));
+    'progress', jsonb_build_object('best_streak', best, 'course_units', course_units, 'course_totals', course_totals));
 end;
 $$;
 
@@ -330,7 +348,7 @@ $$;
 -- ---------- permisos ----------
 revoke all on function public.cosmetic_reward_rules() from public, anon;
 grant execute on function public.cosmetic_reward_rules() to authenticated;
-revoke all on function public.completed_level_units(uuid, text, text) from public, anon, authenticated;
+revoke all on function public.level_course_progress(uuid, text, text, integer) from public, anon, authenticated;
 revoke all on function public.sync_cosmetic_rewards() from public, anon;
 grant execute on function public.sync_cosmetic_rewards() to authenticated;
 revoke all on function public.season_tier_floor(text) from public, anon, authenticated;

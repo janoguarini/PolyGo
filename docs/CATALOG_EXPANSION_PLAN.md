@@ -167,3 +167,17 @@ ganarse todavía.
 **Para producción (con autorización):** prechequeo de solo lectura (constraints, temporada 1 = primera
 temporada, niveles publicados) → aplicar la migración → build (assets nuevos) → al terminar la temporada,
 `select public.close_season(<id>);` como servicio → para un evento, insertar una fila en `event_windows`.
+
+### Prechequeo de producción (2026-11-29, solo lectura) y decisiones
+
+Sin conflictos: restricciones iguales a las que reemplaza la migración, los 9 objetos existen apagados y
+nadie los tiene, los 10 nuevos no existen, posiciones 60–75 libres, tablas y funciones nuevas inexistentes,
+niveles de las reglas publicados (fr/it/pt/zh A2, en B2 en 4 cursos). Última migración en prod:
+`20270119120100_polys_economy_metrics`.
+
+- **Temporada 1 = Temporada Beta** (id 1, activa hasta 2027-01-01): decidido (A). Al cerrarla con
+  `close_season(1)` se entregan el marco y las insignias «TEMPORADA 1».
+- **Regla de idioma por curso:** la skin pide TODAS las unidades publicadas del nivel en un mismo curso (y al
+  menos 12). Mezclar cursos (inglés desde es/pt/it/fr) no suma, y Francés A2 pide sus 13.
+  `level_course_progress()` reemplaza a `completed_level_units()`; `sync_cosmetic_rewards` devuelve también
+  `course_totals` (la meta que muestra la app). Pruebas: catalogRewards 13/13.

@@ -92,6 +92,15 @@ describe('recompensas de racha e idioma', () => {
       progress: { done: 7, goal: 12 },
     });
   });
+  it('idioma: la meta es la del nivel en ese curso (Francés A2 tiene 13)', () => {
+    const skin = COSMETICS.find((c) => c.id === 'skin-french')!;
+    const p = { bestStreak: 0, courseUnits: { 'skin-french': 12 }, courseTotals: { 'skin-french': 13 } };
+    expect(cosmeticStatus(skin, { owned: new Set(), plus: false, placed: false, progress: p }, null)).toMatchObject({
+      kind: 'locked',
+      reason: 'course',
+      progress: { done: 12, goal: 13 },
+    });
+  });
   it('ganadas: se usan; y nunca se venden', () => {
     const streak = COSMETICS.find((c) => c.id === 'frame_streak_30')!;
     expect(streak.price).toBeNull();

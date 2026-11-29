@@ -110,7 +110,7 @@ test('racha: el marco se entrega por la mejor racha del servidor, una sola vez',
   assert.deepEqual(await owned(u), ['frame_streak_30']);
 });
 
-test('idioma: la skin pide las 12 unidades del nivel completas (empezar el curso no alcanza)', async () => {
+test('idioma: la skin pide el nivel completo (empezar el curso no alcanza)', async () => {
   const u = await player('course');
   // Preparación: en la base de pruebas sólo están publicados los A1 (y el A2 de inglés); se publica
   // localmente Italiano A2 (12 unidades y sus lecciones) para tener un nivel completo que probar.
@@ -150,6 +150,58 @@ test('idioma: la skin pide las 12 unidades del nivel completas (empezar el curso
   r = await rpc(u, 'select public.sync_cosmetic_rewards() as r');
   assert.ok(r.granted.includes(rule.item));
   await rpc(u, `select public.equip_cosmetic('skin', $1) as r`, [rule.item]);
+});
+
+// Publica localmente un nivel de un curso (unidades y lecciones) y devuelve sus unidades en orden.
+async function publishLevel(course, level) {
+  await db.query(`update public.curriculum_units set is_published = true where course_code = $1 and level = $2`, [course, level]);
+  await db.query(
+    `update public.lessons set is_published = true
+     where unit_id in (select id from public.curriculum_units where course_code = $1 and level = $2)`,
+    [course, level],
+  );
+  const { rows } = await db.query(
+    `select id from public.curriculum_units where course_code = $1 and level = $2 order by position`,
+    [course, level],
+  );
+  return rows.map((r) => r.id);
+}
+const completeUnits = (u, unitIds) =>
+  db.query(
+    `insert into public.user_lesson_progress (user_id, lesson_id, times_completed, best_accuracy, last_accuracy, first_completed_at, last_completed_at)
+     select $1, l.id, 1, 1, 1, now(), now() from public.lessons l where l.unit_id = any($2::text[]) and l.is_published
+     on conflict do nothing`,
+    [u, unitIds],
+  );
+
+test('idioma: mezclar cursos del mismo idioma no suma (Inglés B2 desde es + desde pt)', async () => {
+  const u = await player('mix');
+  const es = await publishLevel('en-from-es', 'B2');
+  const pt = await publishLevel('en-from-pt', 'B2');
+  assert.equal(es.length, 12);
+  assert.equal(pt.length, 12);
+  await completeUnits(u, [...es.slice(0, 6), ...pt.slice(0, 6)]); // 12 unidades, pero 6 + 6
+  let r = await rpc(u, 'select public.sync_cosmetic_rewards() as r');
+  assert.ok(!r.granted.includes('skin-british'), '6 + 6 de cursos distintos no alcanza');
+  assert.equal(r.progress.course_units['skin-british'], 6);
+  assert.equal(r.progress.course_totals['skin-british'], 12);
+  await completeUnits(u, es.slice(6));
+  r = await rpc(u, 'select public.sync_cosmetic_rewards() as r');
+  assert.ok(r.granted.includes('skin-british'), 'un curso completo sí');
+});
+
+test('idioma: si el nivel tiene más de 12 unidades hacen falta todas (Francés A2 tiene 13)', async () => {
+  const u = await player('fr13');
+  const fr = await publishLevel('fr-from-es', 'A2');
+  assert.equal(fr.length, 13);
+  await completeUnits(u, fr.slice(0, 12));
+  let r = await rpc(u, 'select public.sync_cosmetic_rewards() as r');
+  assert.ok(!r.granted.includes('skin-french'), '12 de 13 no alcanza');
+  assert.equal(r.progress.course_units['skin-french'], 12);
+  assert.equal(r.progress.course_totals['skin-french'], 13);
+  await completeUnits(u, [fr[12]]);
+  r = await rpc(u, 'select public.sync_cosmetic_rewards() as r');
+  assert.ok(r.granted.includes('skin-french'));
 });
 
 test('temporada: premia el rango FINAL al cerrar, una vez, sólo el servidor', async () => {

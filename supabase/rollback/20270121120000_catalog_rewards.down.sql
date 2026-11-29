@@ -12,7 +12,7 @@
 begin;
 
 drop function if exists public.sync_cosmetic_rewards();
-drop function if exists public.completed_level_units(uuid, text, text);
+drop function if exists public.level_course_progress(uuid, text, text, integer);
 drop function if exists public.cosmetic_reward_rules();
 drop function if exists public.close_season(integer, boolean);
 drop function if exists public.season_tier_floor(text);
