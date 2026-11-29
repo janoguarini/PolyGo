@@ -2,7 +2,8 @@ import { defineStrings } from '@/i18n';
 
 /**
  * Recordatorios. Las notificaciones son locales: se arman con getStrings al programarlas, así que
- * salen en el idioma de la interfaz de ese momento (se reprograman al abrir la app).
+ * salen en el idioma de la interfaz de ese momento (se reprograman al abrir la app). Sin mensajes de
+ * repaso («antes de que se te olviden»): el dueño los sacó (2026-11-29).
  */
 export const reminderStrings = defineStrings({
   es: {
@@ -10,7 +11,6 @@ export const reminderStrings = defineStrings({
     generic: [
       { title: 'Hora de practicar', body: 'Una lección corta y sumas un día a tu racha.' },
       { title: 'Tu camino te espera', body: 'Cinco minutos hoy hacen la diferencia.' },
-      { title: 'Vuelve a PolyGo', body: 'Repasa tus palabras antes de que se te olviden.' },
     ],
     streakAlertTitle: (hours: number) => `🔥 Quedan ${hours} horas para tu racha`,
     streakAlertSaved: (days: string) =>
@@ -35,7 +35,6 @@ export const reminderStrings = defineStrings({
     generic: [
       { title: 'Time to practice', body: 'One short lesson adds a day to your streak.' },
       { title: 'Your path is waiting', body: 'Five minutes today makes a difference.' },
-      { title: 'Come back to PolyGo', body: 'Review your words before you forget them.' },
     ],
     streakAlertTitle: (hours: number) => `🔥 ${hours} hours left for your streak`,
     streakAlertSaved: (days: string) =>
@@ -58,7 +57,6 @@ export const reminderStrings = defineStrings({
     generic: [
       { title: 'Hora de praticar', body: 'Uma lição rápida e você soma um dia à sua sequência.' },
       { title: 'Sua trilha está te esperando', body: 'Cinco minutos hoje fazem a diferença.' },
-      { title: 'Volte ao PolyGo', body: 'Revise suas palavras antes de esquecer.' },
     ],
     streakAlertTitle: (hours: number) =>
       `🔥 Sua sequência acaba em ${hours} ${hours === 1 ? 'hora' : 'horas'}`,
@@ -85,7 +83,6 @@ export const reminderStrings = defineStrings({
         body: 'Una lezione breve e aggiungi un giorno alla tua serie.',
       },
       { title: 'Il tuo percorso ti aspetta', body: 'Cinque minuti oggi fanno la differenza.' },
-      { title: 'Torna su PolyGo', body: 'Ripassa le tue parole prima di dimenticarle.' },
     ],
     streakAlertTitle: (hours: number) =>
       `🔥 ${hours === 1 ? 'Resta 1 ora' : `Restano ${hours} ore`} per salvare la tua serie`,
@@ -110,7 +107,6 @@ export const reminderStrings = defineStrings({
     generic: [
       { title: 'C’est l’heure de pratiquer', body: 'Une petite leçon et ta série gagne un jour.' },
       { title: 'Ton parcours t’attend', body: 'Cinq minutes aujourd’hui, ça change tout.' },
-      { title: 'Reviens sur PolyGo', body: 'Révise tes mots avant de les oublier.' },
     ],
     streakAlertTitle: (hours: number) =>
       `🔥 Plus que ${hours} ${hours === 1 ? 'heure' : 'heures'} pour ta série`,
