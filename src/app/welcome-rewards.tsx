@@ -123,8 +123,10 @@ export default function WelcomeRewardsScreen() {
   };
 
   const inner = contentWidth(width);
-  // Todo tiene que entrar sin scroll en un teléfono común (≈844 pt): el cofre se ajusta al alto.
-  const chestSize = Math.round(Math.min(Math.max(height * 0.12, 80), 130, inner * 0.4));
+  // Todo tiene que entrar sin scroll en un teléfono común (≈844 pt) y llenar la pantalla en los altos:
+  // el cofre y las casillas crecen con el alto disponible.
+  const chestSize = Math.round(Math.min(Math.max(height * 0.16, 80), 170, inner * 0.46));
+  const tileArt = Math.round(Math.min(Math.max(height * 0.05, 36), 52));
   const regular = data.days.filter((d) => d.day < data.total);
   const finale = data.days.find((d) => d.day === data.total);
   const rows = [regular.slice(0, 3), regular.slice(3, 6)];
@@ -200,8 +202,7 @@ export default function WelcomeRewardsScreen() {
             variant="heading"
             align="center"
             style={[styles.onDark, styles.heroTitle]}
-            numberOfLines={1}
-            adjustsFontSizeToFit
+            numberOfLines={2}
           >
             {data.completed ? t.completed : t.heroTitle}
           </Text>
@@ -226,7 +227,7 @@ export default function WelcomeRewardsScreen() {
         {rows.map((row, i) => (
           <View key={i} style={styles.row}>
             {row.map((d) => (
-              <DayTile key={d.day} day={d} state={stateOf(d)} onClaim={onClaim} />
+              <DayTile key={d.day} day={d} state={stateOf(d)} art={tileArt} onClaim={onClaim} />
             ))}
           </View>
         ))}
@@ -268,10 +269,13 @@ function rewardLabel(reward: ShownReward, polys: (n: number) => string) {
 function DayTile({
   day,
   state,
+  art,
   onClaim,
 }: {
   day: WelcomeDay;
   state: DayState;
+  /** Tamaño del arte del premio (crece con el alto de la pantalla). */
+  art: number;
   onClaim: () => void;
 }) {
   const styles = useStyles();
@@ -292,8 +296,8 @@ function DayTile({
       >
         {t.day(day.day).toUpperCase()}
       </Text>
-      <View style={[styles.dayArt, state === 'locked' && styles.dim]}>
-        <RewardArt reward={reward} size={36} />
+      <View style={[styles.dayArt, { height: art + 6 }, state === 'locked' && styles.dim]}>
+        <RewardArt reward={reward} size={art} />
       </View>
       <Text
         variant="caption"
@@ -587,7 +591,14 @@ const useStyles = themedStyles(() =>
       alignItems: 'center',
       justifyContent: 'center',
     },
-    content: { gap: spacing.md, paddingTop: spacing.sm, paddingBottom: spacing.md },
+    // Llena el alto: lo que sobra se reparte entre el cofre y el calendario (sin hueco abajo).
+    content: {
+      flexGrow: 1,
+      justifyContent: 'space-evenly',
+      gap: spacing.md,
+      paddingTop: spacing.sm,
+      paddingBottom: spacing.md,
+    },
 
     hero: {
       borderRadius: radii.xl,
@@ -600,7 +611,7 @@ const useStyles = themedStyles(() =>
       overflow: 'hidden',
     },
     heroText: { gap: 2, marginTop: -spacing.xs, alignItems: 'center', alignSelf: 'stretch' },
-    heroTitle: { fontSize: 20, lineHeight: 26, fontWeight: '800' },
+    heroTitle: { fontSize: 22, lineHeight: 28, fontWeight: '800' },
 
     calendar: { gap: spacing.sm },
     calendarHead: {

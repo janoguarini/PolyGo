@@ -36,7 +36,14 @@ const STORAGE_KEY = 'polygo.theme';
 /** Por defecto oscuro (la identidad visual original de Polygo). */
 const DEFAULT_PREFERENCE: ThemePreference = 'dark';
 
+/**
+ * La app es sólo modo oscuro (2026-11-29: Ajustes ya no ofrece Apariencia). Se ignora una elección
+ * guardada de antes («Claro» o «Automático»), así nadie queda en claro sin forma de volver.
+ */
+const DARK_ONLY = true;
+
 function readPreference(): ThemePreference {
+  if (DARK_ONLY) return 'dark';
   try {
     const raw =
       Platform.OS === 'web'

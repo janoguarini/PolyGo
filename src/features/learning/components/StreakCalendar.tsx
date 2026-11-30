@@ -12,7 +12,15 @@ import {
   Zap,
 } from 'lucide-react-native';
 import { useEffect, useState, type ReactNode } from 'react';
-import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Image,
+  Modal,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  View,
+} from 'react-native';
 import Animated, {
   Easing,
   ZoomIn,
@@ -364,6 +372,10 @@ export function StreakCalendar({
   );
 }
 
+/** Llama 3D (Fluent Emoji, MIT: assets/streak/LICENSE-fluent-emoji.txt); en gris si hoy no estudiaste. */
+const FLAME_3D = require('../../../../assets/streak/flame-3d.png');
+const FLAME_3D_OFF = require('../../../../assets/streak/flame-3d-off.png');
+
 /** Fuego del héroe: late y brilla si hoy ya estudiaste; apagado y quieto si no. */
 function PulsingFlame({ lit, animate }: { lit: boolean; animate: boolean }) {
   const styles = useStyles();
@@ -394,12 +406,14 @@ function PulsingFlame({ lit, animate }: { lit: boolean; animate: boolean }) {
   }));
   return (
     <View style={styles.flameBox}>
+      {/* Halo dorado en dos capas (afuera suave, adentro intenso) que late con la llama. */}
       <Animated.View style={[styles.flameGlow, glow]} />
+      <Animated.View style={[styles.flameGlowCore, glow]} />
       <Animated.View style={flame}>
-        <Flame
-          color={lit ? '#FFFFFF' : 'rgba(255,255,255,0.55)'}
-          fill={lit ? '#FEF3C7' : 'transparent'}
-          size={52}
+        <Image
+          source={lit ? FLAME_3D : FLAME_3D_OFF}
+          style={styles.flameArt}
+          accessibilityIgnoresInvertColors
         />
       </Animated.View>
     </View>
@@ -548,14 +562,22 @@ const useStyles = themedStyles(() =>
     heroBody: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
     heroCount: { flex: 1 },
     bigNumber: { fontSize: 52, lineHeight: 58, fontVariant: ['tabular-nums'] },
-    flameBox: { width: 84, height: 84, alignItems: 'center', justifyContent: 'center' },
+    flameBox: { width: 96, height: 96, alignItems: 'center', justifyContent: 'center' },
     flameGlow: {
       position: 'absolute',
-      width: 84,
-      height: 84,
-      borderRadius: 42,
+      width: 96,
+      height: 96,
+      borderRadius: 48,
       backgroundColor: '#FDE68A',
     },
+    flameGlowCore: {
+      position: 'absolute',
+      width: 58,
+      height: 58,
+      borderRadius: 29,
+      backgroundColor: '#FFF7D6',
+    },
+    flameArt: { width: 80, height: 80 },
     milestone: { gap: 6 },
     milestoneRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
     track: {

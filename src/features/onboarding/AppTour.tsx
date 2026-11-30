@@ -80,6 +80,8 @@ const DIM = 'rgba(7, 6, 15, 0.74)';
 const FADE_MS = 160;
 /** Intentos de medir el destino (cada ~120 ms) antes de mostrar el paso centrado. */
 const MAX_TRIES = 20;
+/** Cada cuánto se vuelve a medir el destino ya mostrado (por si la pantalla termina de cargar y se mueve). */
+const WATCH_MS = 350;
 
 export type TourLayout =
   | { kind: 'center' }
@@ -252,10 +254,32 @@ export function AppTour({
       if (stable || tries >= MAX_TRIES) {
         // Si no apareció (pantalla sin ese elemento), el paso se muestra centrado.
         setMeasured({ index: stepIndex, rect: local });
+        // Después de mostrarse sigue mirando: si la pantalla termina de cargar y el destino se mueve
+        // o cambia de tamaño (p. ej. Ranked cuando llegan los datos del jugador), el foco lo sigue.
+        if (local) setTimeout(() => void watch(local), WATCH_MS);
         return;
       }
       last = local;
       setTimeout(() => void tick(), 120);
+    };
+    const watch = async (shown: TourRect) => {
+      if (cancelled) return;
+      const [found, origin] = await Promise.all([measureTourTarget(target), measureOverlay()]);
+      if (cancelled) return;
+      let next = shown;
+      if (found) {
+        const local = { ...found, x: found.x - (origin?.x ?? 0), y: found.y - (origin?.y ?? 0) };
+        const moved =
+          Math.abs(local.x - shown.x) >= 1 ||
+          Math.abs(local.y - shown.y) >= 1 ||
+          Math.abs(local.width - shown.width) >= 1 ||
+          Math.abs(local.height - shown.height) >= 1;
+        if (moved) {
+          setMeasured({ index: stepIndex, rect: local });
+          next = local;
+        }
+      }
+      setTimeout(() => void watch(next), WATCH_MS);
     };
     const first = setTimeout(() => void tick(), 180);
     return () => {

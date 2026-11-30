@@ -28,7 +28,9 @@ export type PendingRpc =
   | 'claim_share_reward'
   // Colección 3 (20270121120000_catalog_rewards).
   | 'sync_cosmetic_rewards'
-  | 'claim_event_item';
+  | 'claim_event_item'
+  // Idiomas del perfil público (supabase/pending/20270122130000_public_profile_languages.sql).
+  | 'get_public_languages';
 
 type UntypedRpc = (
   fn: string,

@@ -1,0 +1,86 @@
+// Idiomas del perfil público (supabase/pending/20270122130000_public_profile_languages.sql).
+import { test, before } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { createDb, createUser, as } from './harness.mjs';
+
+const PENDING = join(dirname(fileURLToPath(import.meta.url)), '..', 'pending', '20270122130000_public_profile_languages.sql');
+
+let db;
+before(async () => {
+  db = await createDb();
+  await db.exec(readFileSync(PENDING, 'utf8'));
+});
+
+let n = 0;
+async function player(prefix) {
+  n += 1;
+  const id = await createUser(db, `${prefix}${n}@test.dev`);
+  await db.query(`update public.profiles set username = $2, onboarding_completed_at = now() where id = $1`, [id, `${prefix}${n}`]);
+  return id;
+}
+const langs = (viewer, target) =>
+  as(db, 'authenticated', viewer, async () => (await db.query('select public.get_public_languages($1) as r', [target])).rows[0].r);
+const enroll = (u, course, level = 'A1') =>
+  db.query(
+    `insert into public.user_courses (user_id, course_code, start_level, enrolled_at, last_selected_at)
+     values ($1, $2, $3, now(), now())
+     on conflict (user_id, course_code) do update set start_level = excluded.start_level, last_selected_at = now()`,
+    [u, course, level],
+  );
+const visibility = (u, v) =>
+  db.query(
+    `insert into public.user_settings (user_id, profile_visibility) values ($1, $2)
+     on conflict (user_id) do update set profile_visibility = excluded.profile_visibility`,
+    [u, v],
+  );
+
+test('público: muestra sus cursos con el activo primero', async () => {
+  const viewer = await player('pl_v');
+  const target = await player('pl_t');
+  await visibility(target, 'public');
+  await enroll(target, 'fr-from-es');
+  await enroll(target, 'en-from-es', 'A2');
+  await db.query(`update public.profiles set active_course_code = 'en-from-es', target_language = 'en' where id = $1`, [target]);
+  const r = await langs(viewer, target);
+  assert.ok(r.length >= 2);
+  assert.equal(r[0].course_code, 'en-from-es');
+  assert.equal(r[0].current, true);
+  assert.equal(r[0].language_code, 'en');
+  assert.equal(r[0].start_level, 'A2');
+  assert.ok(r.some((x) => x.course_code === 'fr-from-es' && x.current === false && x.language_code === 'fr'));
+});
+
+test('privado: nada para los demás, todo para uno mismo', async () => {
+  const viewer = await player('pl_v');
+  const target = await player('pl_p');
+  await visibility(target, 'private');
+  await enroll(target, 'it-from-es');
+  assert.deepEqual(await langs(viewer, target), []);
+  assert.ok((await langs(target, target)).some((x) => x.course_code === 'it-from-es'));
+});
+
+test('sólo amigos: lo ven sus amigos, no el resto', async () => {
+  const friend = await player('pl_f');
+  const stranger = await player('pl_s');
+  const target = await player('pl_a');
+  await visibility(target, 'friends');
+  await enroll(target, 'pt-from-es');
+  await db.query(
+    `insert into public.friendships (requester_id, addressee_id, status, responded_at) values ($1, $2, 'accepted', now())`,
+    [friend, target],
+  );
+  assert.ok((await langs(friend, target)).some((x) => x.course_code === 'pt-from-es'));
+  assert.deepEqual(await langs(stranger, target), []);
+});
+
+test('permisos: anon no puede llamarla', async () => {
+  const target = await player('pl_x');
+  await assert.rejects(
+    as(db, 'anon', null, () => db.query('select public.get_public_languages($1)', [target])),
+    /permission denied/,
+  );
+});

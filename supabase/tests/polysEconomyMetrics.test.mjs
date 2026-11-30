@@ -4,6 +4,7 @@ import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { createDb, createUser, as, applySharedMirrorPending } from './harness.mjs';
+import { POLYS } from '../../shared/polys.ts';
 
 const ADMIN = '267762e4-8145-4e48-900b-9b14ccefb59b';
 const HOLA = '4540f36f-73e5-447e-95a6-8a0c1682b40d';
@@ -164,14 +165,19 @@ test('métricas: perfiles, topes y flujo, sin cuentas internas', async () => {
 
 test('gastos: una compra aparece en spent y en gastado / generado', async () => {
   const u = users.player;
-  // Regalo de bienvenida (100, fuera de los topes) para que alcance el protector (100).
+  // Regalo de bienvenida (100, fuera de los topes) y saldo para que alcance el protector (1.500).
+  const price = POLYS.prices.streakFreeze;
   await as(db, 'authenticated', u, () => db.query(`select public.finish_tutorial()`));
+  await db.query(
+    `update public.poly_wallets set balance = greatest(balance, $2) where user_id = $1`,
+    [u, price],
+  );
   await as(db, 'authenticated', u, () => db.query(`select public.buy_streak_freeze()`));
   // La caché de auditoría no afecta al resultado: los datos se leen en cada llamada.
   const { r } = await economy(ADMIN);
-  assert.equal(r.flow.spent, 100);
-  assert.ok(r.flow.spent_over_generated > 0 && r.flow.spent_over_generated < 1);
-  assert.ok(r.flow.by_reason.some((x) => x.reason === 'shop_freeze' && x.polys === -100));
+  assert.equal(r.flow.spent, price);
+  assert.ok(r.flow.spent_over_generated > 0);
+  assert.ok(r.flow.by_reason.some((x) => x.reason === 'shop_freeze' && x.polys === -price));
   assert.ok(r.flow.generated_outside >= 100, 'la bienvenida cuenta fuera de los topes');
   assert.equal(r.summary.user_days, 3, 'lo de fuera de los topes no cambia lo que se mide por día');
 });

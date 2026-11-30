@@ -39,14 +39,14 @@ const HERO = require('../../../../assets/images/welcome-hero.webp') as number;
 
 // Íconos de las tarjetas, en el mismo orden que welcomeStrings.features.
 const FEATURE_ICONS: { icon: LucideIcon; active?: boolean }[] = [
-  { icon: BookOpen },
   { icon: Swords, active: true },
+  { icon: BookOpen },
   { icon: ChartNoAxesColumnIncreasing },
 ];
 
 const TAGS: { icon: LucideIcon; label: string }[] = [
-  { icon: GraduationCap, label: 'A1 – C1' },
   { icon: Users, label: '1 VS 1' },
+  { icon: GraduationCap, label: 'A1 – C1' },
   { icon: Trophy, label: 'RANKED' },
 ];
 

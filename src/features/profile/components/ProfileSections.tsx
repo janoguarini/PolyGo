@@ -4,19 +4,14 @@ import {
   BarChart3,
   ChevronRight,
   Crown,
-  Flag,
   Flame,
   Settings,
-  Sparkles,
-  Swords,
-  Target,
   Trophy,
 } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { Alert, Image, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 
 import { defaultCourseFor } from '@shared/courses';
-import { getRank, isPlaced } from '@shared/ranking';
 
 import {
   BrandCard,
@@ -30,22 +25,18 @@ import {
 import { useLearningSummary } from '@/features/learning/hooks';
 import { useEnergy } from '@/features/plus/api';
 import { PolysChip } from '@/features/polys/PolysChip';
-import { useXp } from '@/features/xp/api';
 import { qaReadOnly } from '@/features/xp/previewGate';
-import { XP_BAR_COLORS } from '@/features/xp/LevelProgress';
 import { brandLogo } from '@/design-system/imageData.generated';
-import { useRankLabels } from '@/features/ranked/rankNames';
 import { useLocale, useStrings } from '@/i18n';
 import { useLanguageName } from '@/i18n/languages';
 import type { PlayerRatingRow } from '@/lib/database.types';
 
-import { familyProgress } from '../families';
 import { useSwitchCourse } from '@/features/courses/hooks';
 
 import { useMyAchievements } from '../hooks';
 import { levelColor } from '../levelColor';
 import { useLanguageRows, type LanguageProgressRow } from '../languageProgress';
-import { achievementStrings, sectionsStrings } from '../strings';
+import { sectionsStrings } from '../strings';
 import { AchievementsCarousel } from './AchievementsCarousel';
 
 /**
@@ -99,7 +90,11 @@ export function ProfileTopBar() {
 }
 
 /** Victorias, partidas y porcentaje de victorias del idioma que estudiás (datos de ranked). */
-export function StatsRow({ rating }: { rating: PlayerRatingRow | null }) {
+export function StatsRow({
+  rating,
+}: {
+  rating: Pick<PlayerRatingRow, 'games_played' | 'wins'> | null;
+}) {
   const styles = useStyles();
   const t = useStrings(sectionsStrings);
   const games = rating?.games_played ?? 0;
@@ -286,135 +281,6 @@ export function AchievementsCard() {
         action={{ label: t.seeAll, onPress: () => router.push('/achievements') }}
       />
       <AchievementsCarousel />
-    </BrandCard>
-  );
-}
-
-interface Goal {
-  key: string;
-  icon: ReactNode;
-  title: string;
-  detail: string;
-  ratio: number;
-  colors?: readonly [string, string, ...string[]];
-  onPress?: () => void;
-}
-
-/**
- * Próximos objetivos: lo que está más cerca de desbloquearse, con datos reales del servidor (nivel
- * por XP, escalón de ranked por ELO y el logro más avanzado). Sin recompensas inventadas: cada
- * objetivo dice qué falta, no qué se gana.
- */
-export function NextGoalsCard({ rating }: { rating: PlayerRatingRow | null }) {
-  const styles = useStyles();
-  const t = useStrings(sectionsStrings);
-  const a = useStrings(achievementStrings);
-  const ranks = useRankLabels();
-  const xp = useXp().data;
-  const achievements = useMyAchievements().data;
-  const goals: Goal[] = [];
-
-  if (xp && xp.need > 0) {
-    goals.push({
-      key: 'level',
-      icon: <Sparkles color={colors.gold} size={20} />,
-      title: t.reachLevel(xp.level + 1),
-      detail: t.xpLeft(xp.remaining),
-      ratio: xp.into / xp.need,
-      colors: XP_BAR_COLORS,
-    });
-  }
-
-  if (!rating || !isPlaced(rating)) {
-    goals.push({
-      key: 'rank',
-      icon: <Swords color={colors.primarySoft} size={20} />,
-      title: t.enterRanking,
-      detail: t.winARanked,
-      ratio: 0,
-      onPress: () => router.push('/ranked'),
-    });
-  } else {
-    const rank = getRank(rating.rating);
-    if (rank.nextStepMin !== null) {
-      goals.push({
-        key: 'rank',
-        icon: <Swords color={colors.primarySoft} size={20} />,
-        title: t.climbTo(ranks.label(getRank(rank.nextStepMin))),
-        detail: t.eloLeft(Math.max(0, rank.nextStepMin - rating.rating)),
-        ratio: rank.progress,
-        onPress: () => router.push('/leaderboard'),
-      });
-    }
-  }
-
-  if (achievements) {
-    const closest = familyProgress(achievements)
-      .filter((f) => f.next)
-      .sort((a, b) => b.ratio - a.ratio)[0];
-    if (closest?.next) {
-      goals.push({
-        key: 'achievement',
-        icon: <Flag color={colors.success} size={20} />,
-        title: a.tierDescription(closest.family, closest.next),
-        detail: `${closest.value} / ${closest.next.threshold}`,
-        ratio: closest.ratio,
-        colors: closest.family.colors,
-        onPress: () => router.push('/achievements'),
-      });
-    }
-  }
-
-  if (goals.length === 0) return null;
-  return (
-    <BrandCard>
-      <SectionTitle icon={<Target color={colors.primarySoft} size={20} />} title={t.nextGoals} />
-      {goals.map((g, i) => {
-        const row = (
-          <>
-            <View style={styles.goalIcon}>{g.icon}</View>
-            <View style={styles.goalBody}>
-              <Text variant="bodyStrong" color="textStrong" numberOfLines={1}>
-                {g.title}
-              </Text>
-              <View style={styles.goalBottom}>
-                <View style={styles.flex}>
-                  <ProgressBar value={g.ratio} height={6} colors={g.colors} />
-                </View>
-                <Text variant="caption" color="text" numberOfLines={1} style={styles.goalDetail}>
-                  {g.detail}
-                </Text>
-              </View>
-            </View>
-            {g.onPress ? <ChevronRight color={colors.textMuted} size={18} /> : null}
-          </>
-        );
-        const label = t.goalA11y(g.title, g.detail, Math.round(g.ratio * 100));
-        return g.onPress ? (
-          <Pressable
-            key={g.key}
-            accessibilityRole="button"
-            accessibilityLabel={label}
-            onPress={g.onPress}
-            style={({ pressed }) => [
-              styles.goal,
-              i > 0 && styles.langDivider,
-              pressed && styles.pressed,
-            ]}
-          >
-            {row}
-          </Pressable>
-        ) : (
-          <View
-            key={g.key}
-            accessible
-            accessibilityLabel={label}
-            style={[styles.goal, i > 0 && styles.langDivider]}
-          >
-            {row}
-          </View>
-        );
-      })}
     </BrandCard>
   );
 }

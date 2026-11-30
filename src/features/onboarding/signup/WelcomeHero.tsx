@@ -29,7 +29,7 @@ const ORBIT = [
 ] as const;
 
 /** Emoji de cada característica; el texto sale de signupStrings.features (mismo orden). */
-const FEATURE_EMOJIS = ['⚡', '🔥', '⚔️'] as const;
+const FEATURE_EMOJIS = ['⚔️', '⚡', '🔥'] as const;
 
 function FloatingFlag({ flag, index, size }: { flag: string; index: number; size: number }) {
   const y = useSharedValue(0);

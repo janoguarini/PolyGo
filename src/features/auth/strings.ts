@@ -172,8 +172,8 @@ export const welcomeStrings = defineStrings({
     headlineLine2: 'Compite para subir.',
     subtitle: 'Desafía a jugadores reales, mejora tu inglés\ny conquista nuevos rangos.',
     features: [
-      { title: 'Aprende', text: 'Lecciones cortas y efectivas' },
       { title: 'Compite', text: 'Batallas 1 vs 1 en tiempo real' },
+      { title: 'Aprende', text: 'Lecciones cortas y efectivas' },
       { title: 'Sube de rango', text: 'De Bronce a Gran Maestro' },
     ],
     createAccount: 'Crear cuenta',
@@ -185,8 +185,8 @@ export const welcomeStrings = defineStrings({
     headlineLine2: 'Compete to climb.',
     subtitle: 'Challenge real players, level up your language\nskills and conquer new ranks.',
     features: [
-      { title: 'Learn', text: 'Short, effective lessons' },
       { title: 'Compete', text: 'Real-time 1 vs 1 battles' },
+      { title: 'Learn', text: 'Short, effective lessons' },
       { title: 'Rank up', text: 'From Bronze to Grandmaster' },
     ],
     createAccount: 'Create account',
@@ -199,8 +199,8 @@ export const welcomeStrings = defineStrings({
     headlineLine2: 'Compita para subir.',
     subtitle: 'Desafie jogadores reais, melhore seus idiomas\ne conquiste novos ranks.',
     features: [
-      { title: 'Aprenda', text: 'Lições curtas e eficazes' },
       { title: 'Dispute', text: 'Batalhas 1 vs 1 em tempo real' },
+      { title: 'Aprenda', text: 'Lições curtas e eficazes' },
       { title: 'Suba de rank', text: 'Do Bronze ao Grão-Mestre' },
     ],
     createAccount: 'Criar conta',
@@ -213,8 +213,8 @@ export const welcomeStrings = defineStrings({
     headlineLine2: 'Sfida gli altri per salire.',
     subtitle: 'Sfida giocatori veri, migliora le tue lingue\ne conquista nuovi ranghi.',
     features: [
-      { title: 'Impara', text: 'Lezioni brevi ed efficaci' },
       { title: 'Competi', text: 'Sfide 1 vs 1 in tempo reale' },
+      { title: 'Impara', text: 'Lezioni brevi ed efficaci' },
       { title: 'Sali di rango', text: 'Dal Bronzo a Gran Maestro' },
     ],
     createAccount: 'Crea account',
@@ -227,8 +227,8 @@ export const welcomeStrings = defineStrings({
     headlineLine2: 'Affronte les autres pour grimper.',
     subtitle: 'Défie de vrais joueurs, progresse en langues\net conquiers de nouveaux rangs.',
     features: [
-      { title: 'Apprends', text: 'Des leçons courtes et efficaces' },
       { title: 'Affronte', text: 'Des duels 1 vs 1 en temps réel' },
+      { title: 'Apprends', text: 'Des leçons courtes et efficaces' },
       { title: 'Monte en rang', text: 'De Bronze à Grand Maître' },
     ],
     createAccount: 'Créer un compte',

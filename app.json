@@ -30,10 +30,9 @@
     "android": {
       "package": "com.polygoidioma.app",
       "adaptiveIcon": {
-        "backgroundColor": "#0B0A1A",
+        "backgroundColor": "#8818EA",
         "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "backgroundImage": "./assets/android-icon-background.png"
       },
       "predictiveBackGestureEnabled": false,
       "blockedPermissions": [

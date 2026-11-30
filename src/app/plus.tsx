@@ -1,20 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import {
-  AlertTriangle,
-  BarChart3,
-  Brain,
-  Check,
-  Crown,
-  GraduationCap,
-  ImageOff,
-  Info,
-  Sparkles,
-  Trophy,
-  X,
-  Zap,
-} from 'lucide-react-native';
+import { AlertTriangle, Check, Crown, Info, X } from 'lucide-react-native';
 import { useEffect, useState, type ReactNode } from 'react';
 import {
   Image,
@@ -95,7 +82,7 @@ function usePlusLayout(): PlusLayout {
   return {
     rowH: short ? 32 : tall ? 40 : 36,
     headH: short ? 34 : 40,
-    fox: short ? 76 : tall ? 120 : 100,
+    fox: short ? 86 : tall ? 138 : 116,
     titleSize: short || narrow ? 21 : 25,
     freeW: narrow ? 56 : 62,
     plusW: narrow ? 68 : 78,
@@ -118,17 +105,17 @@ type FeatureKey = 'lessons' | 'progress' | 'ranked' | 'coach' | 'energy' | 'smar
  */
 const FEATURES: {
   key: FeatureKey;
-  icon: typeof Zap;
+  emoji: string;
   free: boolean | 'trial';
   plus?: '∞';
 }[] = [
-  { key: 'lessons', icon: GraduationCap, free: true },
-  { key: 'progress', icon: BarChart3, free: true },
-  { key: 'ranked', icon: Trophy, free: true },
-  { key: 'coach', icon: Sparkles, free: 'trial', plus: '∞' },
-  { key: 'energy', icon: Zap, free: false, plus: '∞' },
-  { key: 'smart', icon: Brain, free: false },
-  { key: 'ads', icon: ImageOff, free: false },
+  { key: 'lessons', emoji: '📚', free: true },
+  { key: 'progress', emoji: '📈', free: true },
+  { key: 'ranked', emoji: '🏆', free: true },
+  { key: 'coach', emoji: '🤖', free: 'trial', plus: '∞' },
+  { key: 'energy', emoji: '⚡', free: false, plus: '∞' },
+  { key: 'smart', emoji: '🧠', free: false },
+  { key: 'ads', emoji: '🚫', free: false },
 ];
 
 type Busy = null | 'purchase' | 'restore';
@@ -269,9 +256,13 @@ export default function PlusScreen() {
       <View style={[styles.page, { gap: layout.gap }]}>
         <View style={styles.topBar}>
           <CloseButton />
-          <View style={styles.brandPill}>
-            <Crown color={INK} fill={INK} size={14} />
-            <Text style={styles.brandPillText}>{t.brandPill}</Text>
+          <View style={styles.brandPillWrap}>
+            <View style={styles.brandPill}>
+              <Crown color={INK} fill={INK} size={14} />
+              <Text style={styles.brandPillText} numberOfLines={1}>
+                {t.brandPill}
+              </Text>
+            </View>
           </View>
           <View style={styles.closeSpacer} />
         </View>
@@ -283,6 +274,8 @@ export default function PlusScreen() {
               { width: layout.fox, height: layout.fox, borderRadius: layout.fox / 2 },
             ]}
           >
+            <Text style={[styles.spark, styles.sparkLeft]}>✨</Text>
+            <Text style={[styles.spark, styles.sparkRight]}>✨</Text>
             <Image
               source={FOX}
               // Ancho y alto explícitos: con sólo aspectRatio, iOS dibujaba la imagen a su tamaño original.
@@ -553,7 +546,6 @@ function Comparison({ layout }: { layout: PlusLayout }) {
         <View style={{ height: layout.headH }} />
         <View style={styles.featureCard}>
           {FEATURES.map((f, i) => {
-            const Icon = f.icon;
             return (
               <View
                 key={f.key}
@@ -565,7 +557,7 @@ function Comparison({ layout }: { layout: PlusLayout }) {
                   true,
                 )}
               >
-                <Icon color={f.free === true ? colors.textMuted : colors.primarySoft} size={17} />
+                <Text style={styles.featureEmoji}>{f.emoji}</Text>
                 <Text
                   color="textStrong"
                   style={styles.featureText}
@@ -741,9 +733,8 @@ const useStyles = themedStyles(() =>
       backgroundColor: 'rgba(139,92,246,0.22)',
     },
     closeSpacer: { width: 36 },
+    brandPillWrap: { flex: 1, alignItems: 'center' },
     brandPill: {
-      flex: 0,
-      marginHorizontal: 'auto',
       flexDirection: 'row',
       alignItems: 'center',
       gap: spacing.xxs,
@@ -754,16 +745,21 @@ const useStyles = themedStyles(() =>
     },
     brandPillText: { color: INK, fontWeight: '900', fontSize: 14, letterSpacing: 0.4 },
     hero: { alignItems: 'center', marginTop: -spacing.xs },
+    spark: { position: 'absolute', fontSize: 22, zIndex: 2 },
+    sparkLeft: { left: -26, top: 6 },
+    sparkRight: { right: -24, top: 28 },
     foxGlow: {
       width: 108,
       height: 108,
       borderRadius: 54,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: 'rgba(168,85,247,0.22)',
-      shadowColor: '#C084FC',
-      shadowOpacity: 0.8,
-      shadowRadius: 18,
+      backgroundColor: 'rgba(168,85,247,0.26)',
+      borderWidth: 2,
+      borderColor: 'rgba(255, 213, 74, 0.55)',
+      shadowColor: '#FFD54A',
+      shadowOpacity: 0.55,
+      shadowRadius: 22,
       shadowOffset: { width: 0, height: 0 },
     },
     // Ancho y alto explícitos: con sólo aspectRatio, iOS dibujaba la imagen a su tamaño original.
@@ -802,7 +798,8 @@ const useStyles = themedStyles(() =>
       paddingLeft: spacing.sm,
       paddingRight: spacing.xxs,
     },
-    featureText: { flex: 1, fontSize: 14, lineHeight: 17, fontWeight: '600' },
+    featureText: { flex: 1, fontSize: 14, lineHeight: 17, fontWeight: '700' },
+    featureEmoji: { fontSize: 17, lineHeight: 21, width: 22, textAlign: 'center' },
     rowLine: { borderTopWidth: 1, borderTopColor: colors.brandBorder },
     rowLinePlus: { borderTopWidth: 1, borderTopColor: 'rgba(255,255,255,0.10)' },
     freeCol: {

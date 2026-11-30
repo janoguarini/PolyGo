@@ -85,17 +85,13 @@ export function GoldButton(props: {
           )}
           <View style={styles.row}>
             {props.icon ?? <Crown color={PLUS_INK} fill={PLUS_INK} size={20} />}
-            <Text
-              style={styles.label}
-              numberOfLines={1}
-              adjustsFontSizeToFit
-              maxFontSizeMultiplier={1.25}
-            >
+            {/* Hasta dos líneas: el texto se lee entero en cualquier ancho (sin «…» ni letra diminuta). */}
+            <Text style={styles.label} numberOfLines={2} maxFontSizeMultiplier={1.25}>
               {props.label}
             </Text>
           </View>
           {props.sublabel ? (
-            <Text style={styles.sub} numberOfLines={1} maxFontSizeMultiplier={1.25}>
+            <Text style={styles.sub} numberOfLines={2} maxFontSizeMultiplier={1.25}>
               {props.sublabel}
             </Text>
           ) : null}
@@ -127,6 +123,14 @@ const styles = StyleSheet.create({
   },
   shine: { position: 'absolute', top: -40, bottom: -40, width: 70 },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  label: { color: PLUS_INK, fontSize: 19, fontWeight: '900', letterSpacing: 0.2, flexShrink: 1 },
-  sub: { color: PLUS_INK, fontSize: 12, fontWeight: '700', opacity: 0.75 },
+  label: {
+    color: PLUS_INK,
+    fontSize: 18,
+    lineHeight: 22,
+    fontWeight: '900',
+    letterSpacing: 0.2,
+    flexShrink: 1,
+    textAlign: 'center',
+  },
+  sub: { color: PLUS_INK, fontSize: 12, fontWeight: '700', opacity: 0.8, textAlign: 'center' },
 });

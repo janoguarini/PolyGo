@@ -2,7 +2,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useFocusEffect } from 'expo-router';
-import { ChevronLeft, Frame, Image as ImageIcon, Shirt, Snowflake, Sparkles, Star } from 'lucide-react-native';
+import { ChevronLeft, Sparkles, Star } from 'lucide-react-native';
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Image, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, {
@@ -55,7 +55,8 @@ const C = {
 /** El zorro festejando con el puño arriba (480 × 556, fondo transparente). */
 const CELEBRATE = require('../../assets/mascot/celebrate.webp');
 
-const USE_ICONS = [Frame, ImageIcon, Shirt, Snowflake] as const;
+/** Qué se consigue con Polys (mismo orden que buyPolysStrings.uses): emojis a color, grandes. */
+const USE_EMOJIS = ['🖼️', '🌄', '🦊', '🛡️'] as const;
 
 /**
  * Comprar Polys con dinero real (App Store / Google Play vía RevenueCat). Los precios son los de la
@@ -168,11 +169,17 @@ export default function BuyPolysScreen() {
           </Pressable>
           <View style={styles.titleRow}>
             <PolyCoin size={34} />
-            <Text style={styles.title} accessibilityRole="header">
+            <Text style={styles.title} accessibilityRole="header" numberOfLines={1}>
               {t.title}
             </Text>
           </View>
-          <View style={styles.backSpacer} />
+          {/* Tu saldo, a la vista (sube en vivo después de comprar). */}
+          <View style={styles.balance}>
+            <PolyCoin size={18} />
+            <Text style={styles.balanceText}>
+              {polys.data ? formatPolys(polys.data.balance) : '…'}
+            </Text>
+          </View>
         </View>
 
         <Hero subtitle={t.subtitle} />
@@ -217,15 +224,12 @@ export default function BuyPolysScreen() {
           <View style={styles.line} />
         </View>
         <View style={styles.uses}>
-          {t.uses.map((label, i) => {
-            const Icon = USE_ICONS[i]!;
-            return (
-              <View key={label} style={styles.use}>
-                <Icon color={i === 0 ? C.gold : C.violetBright} size={34} strokeWidth={2.2} />
-                <Text style={styles.useText}>{label}</Text>
-              </View>
-            );
-          })}
+          {t.uses.map((label, i) => (
+            <View key={label} style={styles.use}>
+              <Text style={styles.useEmoji}>{USE_EMOJIS[i]}</Text>
+              <Text style={styles.useText}>{label}</Text>
+            </View>
+          ))}
         </View>
         <Text style={styles.legal}>{t.legal}</Text>
       </ScrollView>
@@ -365,10 +369,9 @@ function PackCard({
       >
         <PackArt pack={pack} />
         <View style={styles.cardBody}>
+          {/* El título se lee entero (sin «…»); el bonus va en píldora dorada debajo si no entra. */}
           <View style={styles.cardTitleRow}>
-            <Text style={styles.cardTitle} numberOfLines={1} adjustsFontSizeToFit>
-              {title}
-            </Text>
+            <Text style={styles.cardTitle}>{title}</Text>
             {bonus ? (
               <View style={styles.bonus}>
                 <Text style={styles.bonusText}>{bonus}</Text>
@@ -395,7 +398,10 @@ function PackCard({
             {loading ? (
               <ActivityIndicator color={C.white} />
             ) : (
-              <Text style={styles.priceText} numberOfLines={1} adjustsFontSizeToFit>
+              <Text
+                style={[styles.priceText, disabled && !loading && styles.priceTextOff]}
+                numberOfLines={2}
+              >
                 {price}
               </Text>
             )}
@@ -457,26 +463,40 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: C.cardBorder,
   },
-  backSpacer: { width: 46 },
+  balance: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 999,
+    backgroundColor: 'rgba(255, 213, 74, 0.14)',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 213, 74, 0.45)',
+  },
+  balanceText: { color: C.gold, fontSize: 15, fontWeight: '900' },
   pressed: { opacity: 0.75 },
   titleRow: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
-  title: { color: C.white, fontSize: 26, fontWeight: '900' },
-  hero: { minHeight: 210, justifyContent: 'flex-end' },
+  title: { color: C.white, fontSize: 24, fontWeight: '900', flexShrink: 1 },
+  hero: { minHeight: 236, justifyContent: 'flex-end' },
   rays: { ...StyleSheet.absoluteFill, alignItems: 'flex-end' },
   raysGlow: { width: '70%', height: '100%', borderRadius: 200 },
   subtitle: {
     position: 'absolute',
     top: 0,
     right: 0,
-    width: '62%',
-    color: C.soft,
-    fontSize: 14,
-    lineHeight: 19,
+    width: '58%',
+    color: C.white,
+    fontSize: 16,
+    lineHeight: 22,
     textAlign: 'center',
-    fontWeight: '600',
+    fontWeight: '800',
+    textShadowColor: 'rgba(0, 0, 0, 0.45)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 6,
   },
   heroArt: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' },
-  mascot: { width: 147, height: 170 },
+  mascot: { width: 166, height: 192 },
   pile: { width: 150, height: 130, marginBottom: 8, marginRight: 6 },
   gem: { position: 'absolute' },
   sparkA: { position: 'absolute', left: 0, top: 10 },
@@ -508,13 +528,13 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(177,108,255,0.08)',
   },
   dim: { opacity: 0.55 },
-  packArt: { width: 66, height: 60 },
+  packArt: { width: 62, height: 60 },
   cardBody: { flex: 1, gap: 4 },
   cardTitleRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 6 },
-  cardTitle: { color: C.white, fontSize: 21, fontWeight: '900', flexShrink: 1 },
-  bonus: { backgroundColor: C.pill, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 3 },
-  bonusText: { color: C.white, fontSize: 12, fontWeight: '800' },
-  cardDesc: { color: C.soft, fontSize: 13, fontWeight: '500' },
+  cardTitle: { color: C.white, fontSize: 21, lineHeight: 25, fontWeight: '900' },
+  bonus: { backgroundColor: C.gold, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 3 },
+  bonusText: { color: '#4A2300', fontSize: 12, fontWeight: '900' },
+  cardDesc: { color: C.soft, fontSize: 14, fontWeight: '600' },
   buyCol: { alignItems: 'center', gap: 6 },
   badge: {
     position: 'absolute',
@@ -529,14 +549,16 @@ const styles = StyleSheet.create({
   },
   badgeText: { color: '#5A2A00', fontSize: 12, fontWeight: '800' },
   price: {
-    minWidth: 104,
+    minWidth: 96,
+    maxWidth: 112,
     minHeight: 48,
     paddingHorizontal: 14,
     borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  priceText: { color: C.white, fontSize: 17, fontWeight: '900' },
+  priceText: { color: C.white, fontSize: 17, fontWeight: '900', textAlign: 'center' },
+  priceTextOff: { fontSize: 12, lineHeight: 15 },
   notice: {
     borderRadius: 16,
     padding: 12,
@@ -563,7 +585,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: C.cardBorder,
   },
-  useText: { color: C.white, fontSize: 12, fontWeight: '700', textAlign: 'center' },
+  useEmoji: { fontSize: 34, lineHeight: 42 },
+  useText: { color: C.white, fontSize: 12, fontWeight: '800', textAlign: 'center' },
   legal: { color: 'rgba(217,204,255,0.6)', fontSize: 11, textAlign: 'center', marginTop: 4 },
   modalBackdrop: {
     flex: 1,

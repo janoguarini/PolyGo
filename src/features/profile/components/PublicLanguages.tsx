@@ -1,0 +1,129 @@
+import { useQuery } from '@tanstack/react-query';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Globe2 } from 'lucide-react-native';
+import { StyleSheet, View } from 'react-native';
+
+import { languageConfig } from '@shared/languages';
+
+import { BrandCard, Text, colors, radii, spacing, themedStyles } from '@/design-system';
+import { useStrings } from '@/i18n';
+import { useLanguageName } from '@/i18n/languages';
+import { callPendingRpc, isMissingRpc } from '@/lib/pendingRpc';
+
+import { levelColor } from '../levelColor';
+import { sectionsStrings } from '../strings';
+import { SectionTitle } from './ProfileSections';
+
+/** Un curso del jugador, como lo devuelve get_public_languages. */
+export interface PublicLanguage {
+  course_code: string;
+  language_code: string;
+  source_language: string;
+  start_level: string;
+  current: boolean;
+}
+
+/**
+ * Idiomas que estudia otro jugador. El servidor aplica la misma visibilidad que el perfil (si no
+ * puede verse, lista vacía). Sin la migración aplicada (función inexistente), no se muestra nada.
+ */
+export function usePublicLanguages(userId: string | undefined) {
+  return useQuery({
+    queryKey: ['profile', 'public-languages', userId ?? 'none'],
+    enabled: Boolean(userId),
+    queryFn: async (): Promise<PublicLanguage[]> => {
+      try {
+        const r = await callPendingRpc<PublicLanguage[] | null>('get_public_languages', {
+          p_user_id: userId,
+        });
+        return Array.isArray(r) ? r : [];
+      } catch (error) {
+        if (isMissingRpc(error)) return [];
+        throw error;
+      }
+    },
+  });
+}
+
+/** Tarjeta «Idiomas que estudia»: bandera grande, idioma, nivel con su color y cuál estudia ahora. */
+export function PublicLanguagesCard({ userId }: { userId: string }) {
+  const styles = useStyles();
+  const t = useStrings(sectionsStrings);
+  const languageName = useLanguageName();
+  const { data } = usePublicLanguages(userId);
+  if (!data || data.length === 0) return null;
+  return (
+    <BrandCard>
+      <SectionTitle icon={<Globe2 color={colors.primarySoft} size={20} />} title={t.theirLanguages} />
+      <View style={styles.list}>
+        {data.map((l) => {
+          const language = languageConfig(l.language_code);
+          return (
+            <View
+              key={l.course_code}
+              style={[styles.row, l.current && styles.rowCurrent]}
+              accessible
+              accessibilityLabel={`${languageName(l.language_code)} ${l.start_level}${l.current ? `, ${t.nowStudying}` : ''}`}
+            >
+              {l.current ? (
+                <LinearGradient
+                  colors={['rgba(139, 92, 246, 0.32)', 'rgba(139, 92, 246, 0.06)']}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 0 }}
+                  style={StyleSheet.absoluteFill}
+                />
+              ) : null}
+              <View style={styles.flagBubble}>
+                <Text style={styles.flag}>{language.flag}</Text>
+              </View>
+              <View style={styles.name}>
+                <Text variant="bodyStrong" color="textStrong" numberOfLines={1}>
+                  {languageName(l.language_code)}
+                </Text>
+                {l.current ? (
+                  <Text variant="caption" color="primarySoft" style={styles.now}>
+                    🔥 {t.nowStudying}
+                  </Text>
+                ) : null}
+              </View>
+              <View style={[styles.level, { backgroundColor: levelColor(l.start_level) }]}>
+                <Text variant="caption" color="onPrimary" style={styles.levelText}>
+                  {l.start_level}
+                </Text>
+              </View>
+            </View>
+          );
+        })}
+      </View>
+    </BrandCard>
+  );
+}
+
+const useStyles = themedStyles(() =>
+  StyleSheet.create({
+    list: { gap: spacing.xs },
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.sm,
+      paddingVertical: spacing.sm,
+      paddingHorizontal: spacing.sm,
+      borderRadius: radii.lg,
+      overflow: 'hidden',
+    },
+    rowCurrent: { borderWidth: 1, borderColor: 'rgba(167, 139, 250, 0.55)' },
+    flagBubble: {
+      width: 44,
+      height: 44,
+      borderRadius: 22,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: colors.surfaceRaised,
+    },
+    flag: { fontSize: 26, lineHeight: 32 },
+    name: { flex: 1, gap: 2 },
+    now: { fontWeight: '800' },
+    level: { paddingHorizontal: spacing.sm, paddingVertical: 3, borderRadius: radii.pill },
+    levelText: { fontWeight: '900' },
+  }),
+);

@@ -11,7 +11,6 @@ import { ProfileHeader, RankSummaryCard } from '@/features/profile/components/Pr
 import {
   AchievementsCard,
   LanguagesCard,
-  NextGoalsCard,
   PlusCard,
   ProfileTopBar,
   StatsRow,
@@ -33,7 +32,7 @@ import { useTabPressScroll } from '@/lib/useTabPressScroll';
  * Perfil propio (Perfil 2.0), en orden de prioridad: encabezado en una fila (marca, racha, Polys y
  * Ajustes); tarjeta del jugador con avatar, marco y fondo equipados y, debajo, el nivel global (a la
  * izquierda) con la barra de XP y lo que falta (a la derecha); liga y ELO con lo que falta para el
- * próximo escalón; estadísticas de ranked; idiomas; próximos objetivos; logros; Plus. Debajo, el detalle de aprendizaje y el historial competitivo.
+ * próximo escalón; estadísticas de ranked; idiomas; logros; Plus. Debajo, el detalle de aprendizaje y el historial competitivo.
  * Todo con datos del servidor: el XP lo otorga la base (sync_xp) y es independiente del ELO.
  */
 export default function ProfileScreen() {
@@ -80,7 +79,6 @@ export default function ProfileScreen() {
       {rating ? <RankSummaryCard rating={rating} interactive /> : null}
       <StatsRow rating={rating} />
       <LanguagesCard current={profile.target_language} startLevel={startLevel} />
-      <NextGoalsCard rating={rating} />
       <AchievementsCard />
       <PlusCard />
 

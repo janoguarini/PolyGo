@@ -20,7 +20,9 @@ import { BlockUserButton } from '@/features/blocks/BlockUserButton';
 import { useBlockedIds, useUnblockUser } from '@/features/blocks/api';
 import { FriendButton } from '@/features/friends/FriendButton';
 import { FamilyBadge } from '@/features/profile/components/AchievementBadge';
-import { ProfileHeader } from '@/features/profile/components/ProfileHeader';
+import { ProfileHeader, RankSummaryCard } from '@/features/profile/components/ProfileHeader';
+import { StatsRow } from '@/features/profile/components/ProfileSections';
+import { PublicLanguagesCard } from '@/features/profile/components/PublicLanguages';
 import { ReportPhotoButton } from '@/features/profile/components/ReportPhotoButton';
 import { familyLevels } from '@/features/profile/families';
 import { usePublicProfile } from '@/features/profile/hooks';
@@ -80,17 +82,21 @@ export default function PlayerScreen() {
   const games = stats ? stats.wins + stats.losses + stats.draws : 0;
   const families = familyLevels(p.achievements?.map((a) => a.id) ?? []);
   const isOther = p.id !== session?.user.id;
+  // Sin estadísticas (perfil privado) no se sabe si ganó alguna: se muestra sin posicionar.
+  const headerRating = p.rating ? { rating: p.rating.rating, wins: stats?.wins ?? 0 } : null;
 
   return (
     <Screen onRefresh={() => void player.refetch()} refreshing={player.isRefetching}>
       <ScreenHeader title={t.profile} onBack={back} />
 
-      <ProfileHeader
-        profile={p}
-        // Sin estadísticas (perfil privado) no se sabe si ganó alguna: se muestra sin posicionar.
-        rating={p.rating ? { rating: p.rating.rating, wins: stats?.wins ?? 0 } : null}
-        readonly
-      />
+      <ProfileHeader profile={p} rating={headerRating} readonly showRank={false} />
+      {/* Igual que el perfil propio: rango, y debajo partidas, victorias y % de victorias. */}
+      {headerRating ? <RankSummaryCard rating={headerRating} interactive={false} /> : null}
+      {stats ? <StatsRow rating={{ games_played: games, wins: stats.wins }} /> : null}
+      {p.friendship && p.friendship !== 'self' ? (
+        <FriendButton userId={p.id} username={p.username} state={p.friendship} />
+      ) : null}
+      {p.is_public ? <PublicLanguagesCard userId={p.id} /> : null}
 
       <View style={styles.meta}>
         <Text variant="caption" align="center">
@@ -111,10 +117,6 @@ export default function PlayerScreen() {
         ) : null}
       </View>
 
-      {p.friendship && p.friendship !== 'self' ? (
-        <FriendButton userId={p.id} username={p.username} state={p.friendship} />
-      ) : null}
-
       {!p.is_public ? (
         <Card style={styles.private}>
           <Lock color={colors.textMuted} size={20} />
@@ -126,14 +128,8 @@ export default function PlayerScreen() {
         <>
           {stats ? (
             <>
-              <SectionHeader title={t.competitive} />
+              <SectionHeader title={`⚔️ ${t.competitive}`} />
               <View style={styles.grid}>
-                <StatTile label={t.games} value={String(games)} />
-                <StatTile
-                  label={t.wins}
-                  value={games > 0 ? `${Math.round((stats.wins / games) * 100)}%` : '—'}
-                  hint={t.record(stats.wins, stats.losses, stats.draws)}
-                />
                 <StatTile
                   label={t.bestStreak}
                   value={String(stats.best_win_streak)}
@@ -146,7 +142,7 @@ export default function PlayerScreen() {
 
           {p.learning ? (
             <>
-              <SectionHeader title={t.learning} />
+              <SectionHeader title={`📚 ${t.learning}`} />
               <View style={styles.grid}>
                 <StatTile
                   label={t.stars}
@@ -171,7 +167,9 @@ export default function PlayerScreen() {
             </>
           ) : null}
 
-          <SectionHeader title={t.achievements(families.reduce((n, f) => n + f.level, 0))} />
+          <SectionHeader
+            title={`🏆 ${t.achievements(families.reduce((n, f) => n + f.level, 0))}`}
+          />
           <Card style={styles.gap}>
             {families.length > 0 ? (
               <View style={styles.icons}>

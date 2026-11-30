@@ -1,4 +1,4 @@
-import { Swords, Timer } from 'lucide-react-native';
+import { Timer } from 'lucide-react-native';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeIn, ZoomIn, useReducedMotion } from 'react-native-reanimated';
 
@@ -47,28 +47,40 @@ export function ArcadeLobby({
   if (state.phase === 'countdown') {
     const left = remainingMs(state.startsAt, state.clockOffset, now);
     const shown = left === null ? null : left > 0 ? Math.ceil(left / 1000) : null;
+    // Igual que «¡Rival encontrado!»: tú arriba, el rival abajo, a todo el ancho; la cuenta regresiva
+    // ocupa el lugar del VS, entre los dos.
+    const counter = (
+      <View style={styles.countWrap}>
+        {shown === null ? (
+          <Text style={styles.go}>{left === null ? '…' : t.go}</Text>
+        ) : (
+          <Animated.Text
+            key={shown}
+            entering={reduceMotion ? undefined : ZoomIn.duration(220)}
+            style={styles.count}
+            accessibilityLabel={a.countdownA11y(shown)}
+            accessibilityLiveRegion="polite"
+          >
+            {shown}
+          </Animated.Text>
+        )}
+      </View>
+    );
     return (
       <View style={styles.center}>
-        <Text style={arcadeText.label}>{a.getReady}</Text>
-        <Text style={styles.mode}>{a.modeName}</Text>
-        <View style={styles.countWrap}>
-          {shown === null ? (
-            <Text style={styles.go}>{left === null ? '…' : t.go}</Text>
-          ) : (
-            <Animated.Text
-              key={shown}
-              entering={reduceMotion ? undefined : ZoomIn.duration(220)}
-              style={styles.count}
-              accessibilityLabel={a.countdownA11y(shown)}
-              accessibilityLiveRegion="polite"
-            >
-              {shown}
-            </Animated.Text>
-          )}
+        <View style={styles.countHead}>
+          <Text style={arcadeText.label}>{a.getReady}</Text>
+          <Text style={styles.mode}>{a.modeName}</Text>
         </View>
         {opponent ? (
-          <Versus me={me} opponent={opponent} youLabel={t.you} myLook={myLook} compact />
-        ) : null}
+          <View style={styles.versusStack}>
+            <PlayerBanner player={me} name={t.you} override={myLook} />
+            {counter}
+            <PlayerBanner player={opponent} name={opponent.username ?? '…'} />
+          </View>
+        ) : (
+          counter
+        )}
       </View>
     );
   }
@@ -114,26 +126,12 @@ function Versus({
   opponent,
   youLabel,
   myLook,
-  compact = false,
 }: {
   me: PublicPlayer | undefined;
   opponent: PublicPlayer | undefined;
   youLabel: string;
   myLook?: MyLook;
-  compact?: boolean;
 }) {
-  if (compact) {
-    // Cuenta regresiva: las dos tarjetas chicas, lado a lado.
-    return (
-      <View style={styles.versus}>
-        <PlayerTag player={me} name={youLabel} override={myLook} compact />
-        <View style={styles.swords}>
-          <Swords color={arcade.violetGlow} size={22} />
-        </View>
-        <PlayerTag player={opponent} name={opponent?.username ?? '…'} compact />
-      </View>
-    );
-  }
   // Rival encontrado: uno arriba del otro, cada uno a todo el ancho para que se vea su fondo entero.
   return (
     <View style={styles.versusStack}>
@@ -210,52 +208,6 @@ function resolveLook(player: PublicPlayer | undefined, override?: MyLook) {
   };
 }
 
-/**
- * Una tarjeta de jugador: fondo de perfil, avatar con marco, nombre y ELO. Las dos del enfrentamiento
- * tienen el mismo formato. Un rival de práctica se presenta con su identidad (avatar, marco y fondo) y
- * su ELO estimado, sin distintivo; el jugador, con lo que tiene puesto en su perfil (`override`).
- */
-function PlayerTag({
-  player,
-  name,
-  override,
-  compact,
-}: {
-  player: PublicPlayer | undefined;
-  name: string;
-  override?: MyLook;
-  compact: boolean;
-}) {
-  const t = useStrings(battleScreenStrings);
-  const ranks = useRankLabels();
-  const look = resolveLook(player, override);
-  const placed = Boolean(player?.isBot) || (player?.gamesPlayed ?? 0) > 0;
-  const rating = player?.rating;
-  const a11y = t.playerA11y(name, placed ? String(rating ?? '') : null);
-  return (
-    <ProfileBackdrop
-      backgroundId={look.backgroundId}
-      style={[styles.tag, compact ? styles.tagCompact : styles.tagFull]}
-    >
-      <View style={styles.tagContent} accessible accessibilityLabel={a11y}>
-        <FramedAvatar
-          avatarId={look.avatarId}
-          photoUrl={avatarPhotoUrl(player?.avatarPath)}
-          size={compact ? 40 : look.frameId ? 60 : 68}
-          frameId={look.frameId}
-          rating={rating}
-        />
-        <Text style={styles.name} numberOfLines={1}>
-          {name}
-        </Text>
-        {!compact && rating !== undefined ? (
-          <Text style={styles.rating}>{placed ? `${rating} ELO` : ranks.unplaced}</Text>
-        ) : null}
-      </View>
-    </ProfileBackdrop>
-  );
-}
-
 /** Lo que el jugador tiene puesto en su perfil (la foto del servidor no trae el fondo). */
 export interface MyLook {
   avatarId?: string | null;
@@ -265,15 +217,7 @@ export interface MyLook {
 
 const styles = StyleSheet.create({
   center: { flex: 1, justifyContent: 'center', alignItems: 'stretch', gap: 18 },
-  // Dos tarjetas iguales (mismo ancho y alto) a cada lado de las espadas, centradas.
-  versus: { flexDirection: 'row', alignItems: 'stretch', justifyContent: 'center', gap: 6 },
-  swords: { width: 34, alignItems: 'center', justifyContent: 'center' },
-  tag: { flex: 1, justifyContent: 'center' },
-  tagFull: { paddingVertical: 14, paddingHorizontal: 8 },
-  tagCompact: { paddingVertical: 8, paddingHorizontal: 6 },
-  tagContent: { alignItems: 'center', gap: 4 },
-  name: { ...arcadeText.body, fontWeight: '800', maxWidth: '100%', textAlign: 'center' },
-  rating: { color: arcade.muted, fontSize: 13, fontWeight: '700' },
+  countHead: { alignItems: 'center', gap: 2 },
   // Rival encontrado: tarjetas a todo el ancho, una arriba de la otra, con un VS en el medio.
   versusStack: { alignSelf: 'stretch', gap: 10 },
   banner: { alignSelf: 'stretch', minHeight: 104, justifyContent: 'center', paddingVertical: 16 },
@@ -327,7 +271,7 @@ const styles = StyleSheet.create({
   readyText: { color: arcade.bgDeep, fontSize: 18, fontWeight: '900' },
   readyTextDone: { color: arcade.muted },
   caption: { color: arcade.muted, fontSize: 13, fontWeight: '600', textAlign: 'center' },
-  countWrap: { alignItems: 'center', justifyContent: 'center', minHeight: 150 },
+  countWrap: { alignItems: 'center', justifyContent: 'center', minHeight: 120 },
   count: { color: arcade.gold, fontSize: 120, lineHeight: 140, fontWeight: '900' },
   go: { color: arcade.success, fontSize: 64, fontWeight: '900' },
 });

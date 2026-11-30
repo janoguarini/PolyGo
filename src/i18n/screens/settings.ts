@@ -24,6 +24,7 @@ export const settingsStrings = defineStrings({
     soundEffectsHint:
       'Sonidos de acierto, error y fin de lección o partida. La pronunciación siempre suena.',
     privacy: 'PRIVACIDAD',
+    whoSeesProfile: 'Quién ve tu perfil',
     usageData: 'Compartir datos de uso',
     usageDataHint:
       'Nos ayuda a mejorar PolyGo: qué pantallas usas y dónde te atascas. Nunca tu email ni tus respuestas.',
@@ -82,6 +83,7 @@ export const settingsStrings = defineStrings({
     soundEffectsHint:
       'Sounds for right and wrong answers and for finishing a lesson or match. Pronunciation always plays.',
     privacy: 'PRIVACY',
+    whoSeesProfile: 'Who can see your profile',
     usageData: 'Share usage data',
     usageDataHint:
       'Helps us improve PolyGo: which screens you use and where you get stuck. Never your email or your answers.',
@@ -139,6 +141,7 @@ export const settingsStrings = defineStrings({
     soundEffects: 'Efeitos sonoros',
     soundEffectsHint: 'Sons de acerto, erro e fim de lição ou partida. A pronúncia sempre toca.',
     privacy: 'PRIVACIDADE',
+    whoSeesProfile: 'Quem vê seu perfil',
     usageData: 'Compartilhar dados de uso',
     usageDataHint:
       'Ajuda a gente a melhorar o PolyGo: quais telas você usa e onde você trava. Nunca seu e-mail nem suas respostas.',
@@ -204,6 +207,7 @@ export const settingsStrings = defineStrings({
     soundEffectsHint:
       'Suoni per risposte giuste e sbagliate e per la fine di una lezione o partita. La pronuncia si sente sempre.',
     privacy: 'PRIVACY',
+    whoSeesProfile: 'Chi vede il tuo profilo',
     usageData: 'Condividi dati di utilizzo',
     usageDataHint:
       'Ci aiuta a migliorare PolyGo: quali schermate usi e dove ti blocchi. Mai la tua email né le tue risposte.',
@@ -269,6 +273,7 @@ export const settingsStrings = defineStrings({
     soundEffectsHint:
       'Sons pour les bonnes et mauvaises réponses et pour la fin d’une leçon ou d’une partie. La prononciation est toujours audible.',
     privacy: 'CONFIDENTIALITÉ',
+    whoSeesProfile: 'Qui voit ton profil',
     usageData: 'Partager les données d’utilisation',
     usageDataHint:
       'Ça nous aide à améliorer PolyGo : les écrans que tu utilises et où tu bloques. Jamais ton e-mail ni tes réponses.',

@@ -1,8 +1,9 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { ChevronRight, CloudOff, Infinity as InfinityIcon, Zap } from 'lucide-react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { ENERGY, type EnergyView } from '@shared/energy';
+import type { EnergyView } from '@shared/energy';
 
 import { Button, Card, Text, colors, radii, spacing, themedStyles } from '@/design-system';
 import { getStrings, useStrings } from '@/i18n';
@@ -10,8 +11,6 @@ import { getStrings, useStrings } from '@/i18n';
 import { useEnergy } from '../api';
 import { energyStrings, energyWait } from '../strings';
 import { PlusBadge } from './PlusBadge';
-
-const REGEN_HOURS = ENERGY.regenSeconds / 3600;
 
 /** Texto de estado: «Llena», «Próxima en 2 h 10 min». */
 export function energyStatusText(view: EnergyView): string {
@@ -78,8 +77,8 @@ function EnergyPips({ view }: { view: EnergyView }) {
 }
 
 /**
- * Explicación de la energía: cuánta hay, cuándo vuelve y qué no la usa. Con 0 lo dice claro y
- * sugiere qué hacer mientras tanto; el link a Plus es discreto.
+ * Energía: cuánta hay y cuándo vuelve (las barras lo explican, sin reglas en texto) y un solo llamado:
+ * «¿Quieres energía ilimitada?», que lleva a PolyGo Plus.
  */
 export function EnergyPanel({ compact = false }: { compact?: boolean }) {
   const styles = useStyles();
@@ -129,23 +128,26 @@ export function EnergyPanel({ compact = false }: { compact?: boolean }) {
           </Text>
         </View>
       ) : null}
-      {compact ? null : (
-        <Text variant="caption">
-          {view.plus ? t.plusBody : t.rules(ENERGY.lessonCost, REGEN_HOURS, ENERGY.max)}
-        </Text>
-      )}
+      {/* Las barras ya explican la energía: sólo un llamado a Plus (sin reglas en texto). */}
       {view.plus ? null : (
         <Pressable
           accessibilityRole="link"
           accessibilityLabel={t.plusLinkA11y}
           onPress={() => router.push('/plus')}
-          hitSlop={8}
-          style={({ pressed }) => [styles.plusLink, pressed && styles.pressed]}
+          style={({ pressed }) => [pressed && styles.pressed]}
         >
-          <Text variant="caption" color="primarySoft" style={styles.flex}>
-            {t.plusLink}
-          </Text>
-          <ChevronRight color={colors.primarySoft} size={16} />
+          <LinearGradient
+            colors={['#8B5CF6', '#6D28D9']}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={styles.plusCta}
+          >
+            <Zap color="#FFE066" fill="#FFE066" size={18} />
+            <Text variant="bodyStrong" style={styles.plusCtaText}>
+              {t.plusLink}
+            </Text>
+            <ChevronRight color="#FFFFFF" size={18} />
+          </LinearGradient>
         </Pressable>
       )}
     </Card>
@@ -180,6 +182,15 @@ const useStyles = themedStyles(() =>
       backgroundColor: colors.surfaceHighlight,
     },
     pipOn: { backgroundColor: colors.info },
-    plusLink: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, minHeight: 32 },
+    plusCta: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: spacing.xs,
+      minHeight: 46,
+      paddingHorizontal: spacing.md,
+      borderRadius: radii.pill,
+    },
+    plusCtaText: { color: '#FFFFFF', fontWeight: '800' },
   }),
 );

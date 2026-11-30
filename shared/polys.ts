@@ -44,7 +44,7 @@ export const POLYS = {
   /** Subir un logro al nivel N da min(N × perLevel, max). */
   achievement: { perLevel: 10, max: 50 },
   /** Precios de la tienda. */
-  prices: { streakFreeze: 100 },
+  prices: { streakFreeze: 1500 },
   /**
    * Recuperar una racha perdida: si faltaste hasta maxMissedDays días seguidos y no tenías
    * protectores, se pagan los días que faltaron. Rachas de bigStreak días o más cuestan bigPrice.

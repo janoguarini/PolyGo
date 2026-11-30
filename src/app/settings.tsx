@@ -1,24 +1,20 @@
 import { useMutation } from '@tanstack/react-query';
 import * as Linking from 'expo-linking';
 import { router } from 'expo-router';
-import { GraduationCap, LogOut, Pencil } from 'lucide-react-native';
-import { useState } from 'react';
-import { Platform, StyleSheet, Switch, View } from 'react-native';
+import { Check, ChevronRight } from 'lucide-react-native';
+import { Fragment, useState, type ReactNode } from 'react';
+import { Platform, Pressable, StyleSheet, Switch, View } from 'react-native';
 
 import {
-  Button,
-  Card,
   ErrorState,
   LoadingState,
   Screen,
   ScreenHeader,
-  SelectCard,
   Text,
   colors,
+  radii,
   spacing,
   useTheme,
-  useThemePreference,
-  type ThemePreference,
 } from '@/design-system';
 import { AdsDebugPanel, AdsPrivacyOptionsButton } from '@/features/ads/AdsSettings';
 import { signOut } from '@/features/auth/api';
@@ -31,6 +27,7 @@ import { useSetSoundEffects, useSoundEffectsPref } from '@/features/preferences/
 import { useMyProfile, useUpdateSettings } from '@/features/profile/hooks';
 import { ReminderSettings } from '@/features/reminders/ReminderSettings';
 import {
+  INTERFACE_LANGUAGE_FLAGS,
   INTERFACE_LANGUAGE_LABELS,
   INTERFACE_LANGUAGES,
   useInterfaceLanguage,
@@ -45,12 +42,14 @@ import { toUserMessage } from '@/lib/errors';
 
 const VISIBILITY: readonly ProfileVisibility[] = ['public', 'friends', 'private'];
 
-const APPEARANCE: readonly ThemePreference[] = ['dark', 'light', 'system'];
-
 /** Cuentas que ven «Rehacer el tutorial» (para revisar cómo quedó). */
 const TUTORIAL_TESTERS = ['janitogap'];
 
-/** Ajustes: recordatorio, apariencia, sonido, privacidad, usuarios bloqueados y cuenta. */
+/**
+ * Ajustes, compactos: recordatorio, idioma de la app (con bandera), sonido, privacidad, bloqueados y
+ * cuenta. Cada opción es una fila con emoji; sólo hay texto de ayuda cuando hace falta hacer algo
+ * (notificaciones apagadas, país sin elegir). La app es sólo modo oscuro: no hay «Apariencia».
+ */
 export default function SettingsScreen() {
   useTheme();
   const t = useStrings(settingsStrings);
@@ -62,205 +61,326 @@ export default function SettingsScreen() {
   // Analítica (PostHog): el interruptor sólo aparece en builds que la tienen.
   const [usageData, setUsageData] = useState(analyticsEnabled);
   const replayTour = useReplayTour(data?.profile.id);
-  const theme = useThemePreference();
   const interfaceLanguage = useInterfaceLanguage();
   const changeLanguage = useChangeInterfaceLanguage();
 
   if (isPending) return <LoadingState />;
   if (isError || !data) return <ErrorState onRetry={() => void refetch()} />;
   const { settings, profile } = data;
+  const visibility = settings?.profile_visibility ?? 'public';
+  const links = [
+    env?.privacyPolicyUrl ? { label: t.privacyPolicy, url: env.privacyPolicyUrl } : null,
+    env?.termsUrl ? { label: t.terms, url: env.termsUrl } : null,
+    env?.supportUrl ? { label: t.support, url: env.supportUrl } : null,
+  ].filter((l): l is { label: string; url: string } => l !== null);
 
   return (
-    <Screen edges={['top', 'bottom']}>
+    <Screen edges={['top', 'bottom']} contentStyle={styles.content}>
       <ScreenHeader title={t.title} onBack={() => router.back()} />
 
       {/* Los recordatorios son notificaciones del teléfono: no existen en la web. */}
       {Platform.OS === 'web' ? null : (
-        <>
-          <Text variant="overline">{t.reminder}</Text>
+        <Section title={t.reminder}>
           <ReminderSettings />
-        </>
+        </Section>
       )}
 
-      <Text variant="overline" style={styles.section}>
-        {t.appearance}
-      </Text>
-      {APPEARANCE.map((id) => (
-        <SelectCard
-          key={id}
-          title={t.themes[id].title}
-          description={t.themes[id].description}
-          selected={theme.preference === id}
-          onPress={() => theme.setPreference(id)}
-        />
-      ))}
+      <Section title={t.interfaceLanguage}>
+        <Group>
+          {INTERFACE_LANGUAGES.map((id, i) => {
+            const selected = interfaceLanguage === id;
+            return (
+              <Fragment key={id}>
+                {i > 0 ? <Divider /> : null}
+                <Pressable
+                  accessibilityRole="radio"
+                  accessibilityState={{ selected }}
+                  accessibilityLabel={INTERFACE_LANGUAGE_LABELS[id]}
+                  onPress={() => changeLanguage.mutate(id)}
+                  style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+                >
+                  <Text style={styles.emoji}>{INTERFACE_LANGUAGE_FLAGS[id]}</Text>
+                  <Text
+                    variant="bodyStrong"
+                    color={selected ? 'textStrong' : 'text'}
+                    style={styles.flex}
+                  >
+                    {INTERFACE_LANGUAGE_LABELS[id]}
+                  </Text>
+                  {selected ? (
+                    <View style={styles.check}>
+                      <Check color="#FFFFFF" size={14} strokeWidth={3.5} />
+                    </View>
+                  ) : null}
+                </Pressable>
+              </Fragment>
+            );
+          })}
+        </Group>
+      </Section>
 
-      <Text variant="overline" style={styles.section}>
-        {t.interfaceLanguage}
-      </Text>
-      <Text variant="caption">{t.interfaceLanguageHint}</Text>
-      {INTERFACE_LANGUAGES.map((id) => (
-        <SelectCard
-          key={id}
-          title={INTERFACE_LANGUAGE_LABELS[id]}
-          selected={interfaceLanguage === id}
-          onPress={() => changeLanguage.mutate(id)}
-        />
-      ))}
-
-      <Text variant="overline" style={styles.section}>
-        {t.sound}
-      </Text>
-      <Card style={styles.switchRow}>
-        <View style={styles.flex}>
-          <Text variant="bodyStrong">{t.soundEffects}</Text>
-          <Text variant="caption">{t.soundEffectsHint}</Text>
-        </View>
-        <Switch
-          accessibilityLabel={t.soundEffects}
-          value={soundPref.data ?? true}
-          disabled={soundPref.data === undefined || setSound.isPending}
-          onValueChange={(enabled) => setSound.mutate(enabled)}
-          trackColor={{ false: colors.surfaceHighlight, true: colors.primary }}
-          thumbColor={colors.textStrong}
-        />
-      </Card>
-
-      <Text variant="overline" style={styles.section}>
-        {t.privacy}
-      </Text>
-      {analyticsAvailable() ? (
-        <Card style={styles.switchRow}>
-          <View style={styles.flex}>
-            <Text variant="bodyStrong">{t.usageData}</Text>
-            <Text variant="caption">{t.usageDataHint}</Text>
-          </View>
-          <Switch
-            accessibilityLabel={t.usageData}
-            value={usageData}
-            onValueChange={(enabled) => {
-              setAnalyticsEnabled(enabled);
-              setMetaEnabled(enabled);
-              setUsageData(enabled);
-            }}
-            trackColor={{ false: colors.surfaceHighlight, true: colors.primary }}
-            thumbColor={colors.textStrong}
+      <Section title={t.sound}>
+        <Group>
+          <SwitchRow
+            emoji="🔊"
+            label={t.soundEffects}
+            value={soundPref.data ?? true}
+            disabled={soundPref.data === undefined || setSound.isPending}
+            onChange={(enabled) => setSound.mutate(enabled)}
           />
-        </Card>
-      ) : null}
-      {VISIBILITY.map((id) => (
-        <SelectCard
-          key={id}
-          title={t.visibility[id].title}
-          description={t.visibility[id].description}
-          selected={settings?.profile_visibility === id}
-          disabled={updateSettings.isPending}
-          onPress={() => updateSettings.mutate({ profile_visibility: id })}
-        />
-      ))}
-      <Card style={styles.switchRow}>
-        <View style={styles.flex}>
-          <Text variant="bodyStrong">{t.showCountry}</Text>
-          <Text variant="caption">{profile.region ? t.showCountryOn : t.showCountryNone}</Text>
-        </View>
-        <Switch
-          accessibilityLabel={t.showCountryA11y}
-          value={settings?.show_region ?? false}
-          disabled={updateSettings.isPending || !profile.region}
-          onValueChange={(show) => updateSettings.mutate({ show_region: show })}
-          trackColor={{ false: colors.surfaceHighlight, true: colors.primary }}
-          thumbColor={colors.textStrong}
-        />
-      </Card>
-      <Card style={styles.switchRow}>
-        <View style={styles.flex}>
-          <Text variant="bodyStrong">{t.showOnline}</Text>
-          <Text variant="caption">{t.showOnlineHint}</Text>
-        </View>
-        <Switch
-          accessibilityLabel={t.showOnlineA11y}
-          value={settings?.show_online ?? true}
-          disabled={updateSettings.isPending}
-          onValueChange={(show) => updateSettings.mutate({ show_online: show })}
-          trackColor={{ false: colors.surfaceHighlight, true: colors.primary }}
-          thumbColor={colors.textStrong}
-        />
-      </Card>
-      <ChallengePushSetting
-        enabled={settings?.notify_challenges ?? true}
-        disabled={updateSettings.isPending}
-        onChange={(on) => updateSettings.mutate({ notify_challenges: on })}
-      />
-      {updateSettings.isError ? (
-        <FormMessage tone="error" message={toUserMessage(updateSettings.error)} />
-      ) : null}
-      <AdsPrivacyOptionsButton />
-      <AdsDebugPanel />
+        </Group>
+      </Section>
 
-      <Text variant="overline" style={styles.section}>
-        {t.blocked}
-      </Text>
-      <BlockedUsersSection />
+      <Section title={t.privacy}>
+        <Group>
+          <View style={styles.rowTall}>
+            <View style={styles.rowHead}>
+              <Text style={styles.emoji}>👁️</Text>
+              <Text variant="bodyStrong" color="textStrong" style={styles.flex}>
+                {t.whoSeesProfile}
+              </Text>
+            </View>
+            <View style={styles.segment} accessibilityRole="radiogroup">
+              {VISIBILITY.map((id) => {
+                const selected = visibility === id;
+                return (
+                  <Pressable
+                    key={id}
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected, disabled: updateSettings.isPending }}
+                    accessibilityLabel={t.visibility[id].title}
+                    accessibilityHint={t.visibility[id].description}
+                    disabled={updateSettings.isPending}
+                    onPress={() => updateSettings.mutate({ profile_visibility: id })}
+                    style={[styles.segmentItem, selected && styles.segmentItemOn]}
+                  >
+                    <Text
+                      variant="caption"
+                      color={selected ? 'textStrong' : 'textMuted'}
+                      style={styles.segmentText}
+                      numberOfLines={1}
+                    >
+                      {t.visibility[id].title}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </View>
+          <Divider />
+          <SwitchRow
+            emoji="🌎"
+            label={t.showCountry}
+            a11y={t.showCountryA11y}
+            hint={profile.region ? undefined : t.showCountryNone}
+            value={settings?.show_region ?? false}
+            disabled={updateSettings.isPending || !profile.region}
+            onChange={(show) => updateSettings.mutate({ show_region: show })}
+          />
+          <Divider />
+          <SwitchRow
+            emoji="🟢"
+            label={t.showOnline}
+            a11y={t.showOnlineA11y}
+            value={settings?.show_online ?? true}
+            disabled={updateSettings.isPending}
+            onChange={(show) => updateSettings.mutate({ show_online: show })}
+          />
+          <Divider />
+          <ChallengePushSetting
+            enabled={settings?.notify_challenges ?? true}
+            disabled={updateSettings.isPending}
+            onChange={(on) => updateSettings.mutate({ notify_challenges: on })}
+          />
+          {analyticsAvailable() ? (
+            <>
+              <Divider />
+              <SwitchRow
+                emoji="📊"
+                label={t.usageData}
+                a11y={`${t.usageData}. ${t.usageDataHint}`}
+                value={usageData}
+                onChange={(enabled) => {
+                  setAnalyticsEnabled(enabled);
+                  setMetaEnabled(enabled);
+                  setUsageData(enabled);
+                }}
+              />
+            </>
+          ) : null}
+        </Group>
+        {updateSettings.isError ? (
+          <FormMessage tone="error" message={toUserMessage(updateSettings.error)} />
+        ) : null}
+        <AdsPrivacyOptionsButton />
+        <AdsDebugPanel />
+      </Section>
 
-      <Text variant="overline" style={styles.section}>
-        {t.account}
-      </Text>
-      <Button
-        label={t.editProfile}
-        variant="secondary"
-        icon={<Pencil color={colors.text} size={16} />}
-        onPress={() => router.push('/edit-profile')}
-      />
-      {profile.username && TUTORIAL_TESTERS.includes(profile.username) ? (
-        <Button
-          label={t.replayTutorial}
-          variant="secondary"
-          icon={<GraduationCap color={colors.text} size={16} />}
-          onPress={() => {
-            replayTour();
-            router.navigate('/');
-          }}
-        />
-      ) : null}
-      {logout.isError ? <FormMessage tone="error" message={toUserMessage(logout.error)} /> : null}
-      <Button
-        label={t.signOut}
-        variant="danger"
-        loading={logout.isPending}
-        icon={<LogOut color={colors.danger} size={18} />}
-        onPress={() => logout.mutate()}
-      />
-      <Button
-        label={t.deleteAccount}
-        variant="ghost"
-        accessibilityHint={t.deleteAccountHint}
-        onPress={() => router.push('/delete-account')}
-      />
-      {env?.privacyPolicyUrl ? (
-        <Button
-          label={t.privacyPolicy}
-          variant="ghost"
-          accessibilityHint={t.privacyPolicyHint}
-          onPress={() => void Linking.openURL(env!.privacyPolicyUrl!)}
-        />
-      ) : null}
-      {env?.termsUrl ? (
-        <Button
-          label={t.terms}
-          variant="ghost"
-          accessibilityHint={t.termsHint}
-          onPress={() => void Linking.openURL(env!.termsUrl!)}
-        />
-      ) : null}
-      {env?.supportUrl ? (
-        <Button
-          label={t.support}
-          variant="ghost"
-          accessibilityHint={t.supportHint}
-          onPress={() => void Linking.openURL(env!.supportUrl!)}
-        />
+      <Section title={t.blocked}>
+        <BlockedUsersSection />
+      </Section>
+
+      <Section title={t.account}>
+        <Group>
+          <LinkRow emoji="✏️" label={t.editProfile} onPress={() => router.push('/edit-profile')} />
+          {profile.username && TUTORIAL_TESTERS.includes(profile.username) ? (
+            <>
+              <Divider />
+              <LinkRow
+                emoji="🎓"
+                label={t.replayTutorial}
+                onPress={() => {
+                  replayTour();
+                  router.navigate('/');
+                }}
+              />
+            </>
+          ) : null}
+          <Divider />
+          <LinkRow
+            emoji="🚪"
+            label={t.signOut}
+            tone="danger"
+            disabled={logout.isPending}
+            onPress={() => logout.mutate()}
+          />
+          <Divider />
+          <LinkRow
+            emoji="🗑️"
+            label={t.deleteAccount}
+            a11yHint={t.deleteAccountHint}
+            tone="muted"
+            onPress={() => router.push('/delete-account')}
+          />
+        </Group>
+        {logout.isError ? <FormMessage tone="error" message={toUserMessage(logout.error)} /> : null}
+      </Section>
+
+      {links.length > 0 ? (
+        <View style={styles.links}>
+          {links.map((l, i) => (
+            <Fragment key={l.url}>
+              {i > 0 ? (
+                <Text variant="caption" color="textMuted">
+                  ·
+                </Text>
+              ) : null}
+              <Pressable
+                accessibilityRole="link"
+                hitSlop={8}
+                onPress={() => void Linking.openURL(l.url)}
+              >
+                <Text variant="caption" color="primarySoft">
+                  {l.label}
+                </Text>
+              </Pressable>
+            </Fragment>
+          ))}
+        </View>
       ) : null}
     </Screen>
+  );
+}
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <View style={styles.section}>
+      <Text variant="overline" color="textMuted" style={styles.sectionTitle}>
+        {title}
+      </Text>
+      {children}
+    </View>
+  );
+}
+
+function Group({ children }: { children: ReactNode }) {
+  useTheme();
+  return <View style={[styles.group, { backgroundColor: colors.surface, borderColor: colors.border }]}>{children}</View>;
+}
+
+function Divider() {
+  useTheme();
+  return <View style={[styles.divider, { backgroundColor: colors.border }]} />;
+}
+
+function SwitchRow({
+  emoji,
+  label,
+  a11y,
+  hint,
+  value,
+  disabled,
+  onChange,
+}: {
+  emoji: string;
+  label: string;
+  a11y?: string;
+  /** Sólo cuando hace falta hacer algo (p. ej. elegir tu país). */
+  hint?: string;
+  value: boolean;
+  disabled?: boolean;
+  onChange: (value: boolean) => void;
+}) {
+  useTheme();
+  return (
+    <View style={styles.row}>
+      <Text style={styles.emoji}>{emoji}</Text>
+      <View style={styles.flex}>
+        <Text variant="bodyStrong" color="textStrong">
+          {label}
+        </Text>
+        {hint ? (
+          <Text variant="caption" color="textMuted">
+            {hint}
+          </Text>
+        ) : null}
+      </View>
+      <Switch
+        accessibilityLabel={a11y ?? label}
+        value={value}
+        disabled={disabled}
+        onValueChange={onChange}
+        trackColor={{ false: colors.surfaceHighlight, true: colors.primary }}
+        thumbColor={colors.textStrong}
+      />
+    </View>
+  );
+}
+
+function LinkRow({
+  emoji,
+  label,
+  onPress,
+  tone,
+  disabled,
+  a11yHint,
+}: {
+  emoji: string;
+  label: string;
+  onPress: () => void;
+  tone?: 'danger' | 'muted';
+  disabled?: boolean;
+  a11yHint?: string;
+}) {
+  useTheme();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityHint={a11yHint}
+      disabled={disabled}
+      onPress={onPress}
+      style={({ pressed }) => [styles.row, (pressed || disabled) && styles.pressed]}
+    >
+      <Text style={styles.emoji}>{emoji}</Text>
+      <Text
+        variant="bodyStrong"
+        color={tone === 'danger' ? 'danger' : tone === 'muted' ? 'textMuted' : 'textStrong'}
+        style={styles.flex}
+      >
+        {label}
+      </Text>
+      {tone ? null : <ChevronRight color={colors.textMuted} size={18} />}
+    </Pressable>
   );
 }
 
@@ -279,23 +399,26 @@ function ChallengePushSetting({
   const permission = usePushPermission();
   const enable = useEnablePush();
   const phone = permission.data;
+  // Sólo se explica algo cuando el teléfono las tiene apagadas (y el usuario las quiere).
+  const blocked = phone === 'blocked' && enabled;
   return (
-    <Card style={styles.switchRow}>
+    <View style={styles.row}>
+      <Text style={styles.emoji}>⚔️</Text>
       <View style={styles.flex}>
-        <Text variant="bodyStrong">{t.challengePush}</Text>
-        <Text variant="caption">
-          {phone === 'blocked'
-            ? t.pushBlocked
-            : phone === 'unsupported'
-              ? t.pushUnsupported
-              : t.pushOn}
+        <Text variant="bodyStrong" color="textStrong">
+          {t.challengePush}
         </Text>
-        {phone === 'blocked' && enabled ? (
-          <Button
-            label={t.openPhoneSettings}
-            variant="ghost"
-            onPress={() => void Linking.openSettings()}
-          />
+        {blocked ? (
+          <>
+            <Text variant="caption" color="textMuted">
+              {t.pushBlocked}
+            </Text>
+            <Pressable accessibilityRole="button" onPress={() => void Linking.openSettings()}>
+              <Text variant="caption" color="primarySoft" style={styles.inlineAction}>
+                {t.openPhoneSettings}
+              </Text>
+            </Pressable>
+          </>
         ) : null}
       </View>
       <Switch
@@ -309,12 +432,58 @@ function ChallengePushSetting({
         trackColor={{ false: colors.surfaceHighlight, true: colors.primary }}
         thumbColor={colors.textStrong}
       />
-    </Card>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  section: { marginTop: spacing.lg },
-  switchRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  flex: { flex: 1, gap: spacing.xxs },
+  content: { gap: spacing.md, paddingBottom: spacing.xl },
+  section: { gap: spacing.sm },
+  sectionTitle: { paddingHorizontal: spacing.xxs },
+  group: { borderRadius: radii.lg, borderWidth: 1, overflow: 'hidden' },
+  divider: { height: StyleSheet.hairlineWidth, marginLeft: spacing.md + 32 },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    minHeight: 54,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+  },
+  rowTall: { gap: spacing.sm, paddingHorizontal: spacing.md, paddingVertical: spacing.sm + 2 },
+  rowHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  emoji: { fontSize: 22, lineHeight: 28, width: 30, textAlign: 'center' },
+  flex: { flex: 1, gap: 2 },
+  pressed: { opacity: 0.6 },
+  check: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#7C3AED',
+  },
+  segment: {
+    flexDirection: 'row',
+    gap: spacing.xxs,
+    padding: 3,
+    borderRadius: radii.pill,
+    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+  },
+  segmentItem: {
+    flex: 1,
+    alignItems: 'center',
+    paddingVertical: spacing.xs + 1,
+    borderRadius: radii.pill,
+  },
+  segmentItemOn: { backgroundColor: '#7C3AED' },
+  segmentText: { fontWeight: '800' },
+  inlineAction: { fontWeight: '800', marginTop: 2 },
+  links: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    gap: spacing.xs,
+    paddingTop: spacing.sm,
+  },
 });

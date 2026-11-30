@@ -197,15 +197,19 @@ test('protector: se compra con Polys, máximo 2 y sin saldo negativo', async () 
   const u = await player('poly_shop@test.dev');
   await sync(u);
   await welcome(u); // 100 de bienvenida
-  const first = await buyFreeze(u);
-  assert.deepEqual(first, { balance: POLYS.welcome - POLYS.prices.streakFreeze, freezes: 1 });
+  const price = POLYS.prices.streakFreeze;
+  // Con lo de bienvenida no alcanza (es algo valioso: 1.500) y no queda saldo negativo.
   await assert.rejects(buyFreeze(u), /insufficient_polys/);
-  assert.equal(await balance(u), 0);
+  assert.equal(await balance(u), POLYS.welcome);
 
-  await db.query(`update public.poly_wallets set balance = 500 where user_id = $1`, [u]);
+  await db.query(`update public.poly_wallets set balance = $2 where user_id = $1`, [u, price]);
+  const first = await buyFreeze(u);
+  assert.deepEqual(first, { balance: 0, freezes: 1 });
+
+  await db.query(`update public.poly_wallets set balance = $2 where user_id = $1`, [u, price * 2 + 100]);
   await buyFreeze(u);
   await assert.rejects(buyFreeze(u), /freezes_full/);
-  assert.equal(await balance(u), 400);
+  assert.equal(await balance(u), price + 100);
 });
 
 test('permisos: la app no escribe Polys ni llama a las funciones internas', async () => {

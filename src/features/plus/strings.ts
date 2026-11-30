@@ -25,7 +25,7 @@ export const energyStrings = defineStrings({
     rules: (cost: number, hours: number, max: number) =>
       `Completar una lección usa ${cost}. Equivocarte, entrar o salir de una lección no gasta nada. Recuperas 1 cada ${hours} horas hasta ${max}. Ranked, el repaso y Amigos nunca usan energía.`,
     plusLinkA11y: 'Conoce PolyGo Plus: energía ilimitada',
-    plusLink: '¿No quieres esperar? Conoce PolyGo Plus',
+    plusLink: '¿Quieres energía ilimitada?',
     // Sin energía (en lugar del reproductor)
     outTitle: 'Te quedaste sin energía',
     outWait: (wait: string) => `Recuperas 1 en ${wait} y podrás seguir con esta lección.`,
@@ -60,7 +60,7 @@ export const energyStrings = defineStrings({
     rules: (cost: number, hours: number, max: number) =>
       `Completing a lesson uses ${cost}. Mistakes, opening or leaving a lesson cost nothing. You get 1 back every ${hours} hours, up to ${max}. Ranked, review and Friends never use energy.`,
     plusLinkA11y: 'Discover PolyGo Plus: unlimited energy',
-    plusLink: 'Don’t want to wait? Discover PolyGo Plus',
+    plusLink: 'Want unlimited energy?',
     outTitle: 'You’re out of energy',
     outWait: (wait: string) => `You’ll get 1 back in ${wait} and can continue this lesson.`,
     outRecharging: 'It’s already recharging.',
@@ -94,7 +94,7 @@ export const energyStrings = defineStrings({
     rules: (cost: number, hours: number, max: number) =>
       `Concluir uma lição usa ${cost}. Errar, entrar ou sair de uma lição não gasta nada. Você recupera 1 a cada ${hours} horas, até ${max}. Ranked, revisão e Amigos nunca usam energia.`,
     plusLinkA11y: 'Conheça o PolyGo Plus: energia ilimitada',
-    plusLink: 'Não quer esperar? Conheça o PolyGo Plus',
+    plusLink: 'Quer energia ilimitada?',
     outTitle: 'Sua energia acabou',
     outWait: (wait: string) => `Você recupera 1 em ${wait} e vai poder continuar esta lição.`,
     outRecharging: 'Ela já está recarregando.',
@@ -127,7 +127,7 @@ export const energyStrings = defineStrings({
     rules: (cost: number, hours: number, max: number) =>
       `Completare una lezione costa ${cost}. Sbagliare, entrare o uscire da una lezione non costa nulla. Ne recuperi 1 ogni ${hours} ore, fino a ${max}. Ranked, ripasso e Amici non usano mai energia.`,
     plusLinkA11y: 'Scopri PolyGo Plus: energia illimitata',
-    plusLink: 'Non vuoi aspettare? Scopri PolyGo Plus',
+    plusLink: 'Vuoi energia illimitata?',
     outTitle: 'Hai finito l’energia',
     outWait: (wait: string) => `Ne recuperi 1 tra ${wait} e potrai continuare questa lezione.`,
     outRecharging: 'Si sta già ricaricando.',
@@ -162,7 +162,7 @@ export const energyStrings = defineStrings({
     rules: (cost: number, hours: number, max: number) =>
       `Terminer une leçon coûte ${cost}. Se tromper, entrer dans une leçon ou en sortir ne coûte rien. Tu en récupères 1 toutes les ${hours} heures, jusqu’à ${max}. Ranked, la révision et Amis n’utilisent jamais d’énergie.`,
     plusLinkA11y: 'Découvre PolyGo Plus : énergie illimitée',
-    plusLink: 'Pas envie d’attendre ? Découvre PolyGo Plus',
+    plusLink: 'Tu veux de l’énergie illimitée ?',
     outTitle: 'Tu n’as plus d’énergie',
     outWait: (wait: string) => `Tu en récupères 1 dans ${wait} et tu pourras continuer cette leçon.`,
     outRecharging: 'Elle est déjà en train de se recharger.',
