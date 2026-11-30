@@ -46,7 +46,7 @@ import { playSound } from '@/lib/sounds';
 
 import { RANK_FRAME_ART } from './assets';
 import { FramedAvatar } from './FramedAvatar';
-import { ProfileBackdrop } from './ProfileBackdrop';
+import { PROFILE_CARD_ASPECT, ProfileBackdrop } from './ProfileBackdrop';
 import { useBuyCosmetic } from './api';
 import { type CosmeticContext, type CosmeticStatus } from './state';
 import { cosmeticStrings } from './strings';
@@ -112,7 +112,9 @@ export function ItemTile({
         style={StyleSheet.absoluteFill}
       />
       <View style={[styles.rarityBar, { backgroundColor: rarity }]} />
-      <View style={[styles.art, locked && styles.dim]}>
+      <View
+        style={[styles.art, item.kind === 'background' && styles.artWide, locked && styles.dim]}
+      >
         <ItemPreview
           item={item}
           avatarId={avatarId}
@@ -527,7 +529,15 @@ const useStyles = themedStyles(() =>
     art: { height: 72, alignItems: 'center', justifyContent: 'center', marginBottom: spacing.xxs },
     dim: { opacity: 0.55 },
     rarityLabel: { fontSize: 11, lineHeight: 14, fontWeight: '700' },
-    swatch: { width: 72, height: 48, padding: 0, borderRadius: radii.md },
+    // El fondo ocupa todo el ancho de la ficha, con la proporción de la tarjeta del perfil.
+    artWide: { alignSelf: 'stretch' },
+    swatch: {
+      width: '100%',
+      aspectRatio: PROFILE_CARD_ASPECT,
+      maxHeight: 72,
+      padding: 0,
+      borderRadius: radii.md,
+    },
     missing: {
       borderRadius: radii.md,
       borderWidth: 1.5,

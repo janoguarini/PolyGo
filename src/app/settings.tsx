@@ -5,6 +5,8 @@ import { Check, ChevronRight } from 'lucide-react-native';
 import { Fragment, useState, type ReactNode } from 'react';
 import { Platform, Pressable, StyleSheet, Switch, View } from 'react-native';
 
+import { COUNTRIES, flagEmoji } from '@shared/profile';
+
 import {
   ErrorState,
   LoadingState,
@@ -16,7 +18,7 @@ import {
   spacing,
   useTheme,
 } from '@/design-system';
-import { AdsDebugPanel, AdsPrivacyOptionsButton } from '@/features/ads/AdsSettings';
+import { AdsPrivacyOptionsButton } from '@/features/ads/AdsSettings';
 import { useIsSuperadminAccount } from '@/features/admin/api';
 import { signOut } from '@/features/auth/api';
 import { FormMessage } from '@/features/auth/FormMessage';
@@ -25,7 +27,7 @@ import { useChangeInterfaceLanguage } from '@/features/courses/hooks';
 import { useEnablePush, usePushPermission } from '@/features/friends/components/PushPromptCard';
 import { useReplayTour } from '@/features/onboarding/tour';
 import { useSetSoundEffects, useSoundEffectsPref } from '@/features/preferences/soundEffects';
-import { useMyProfile, useUpdateSettings } from '@/features/profile/hooks';
+import { useMyProfile, useUpdateProfile, useUpdateSettings } from '@/features/profile/hooks';
 import { ReminderSettings } from '@/features/reminders/ReminderSettings';
 import {
   INTERFACE_LANGUAGE_FLAGS,
@@ -34,14 +36,12 @@ import {
   useInterfaceLanguage,
   useStrings,
 } from '@/i18n';
+import { editProfileStrings } from '@/i18n/screens/editProfile';
 import { settingsStrings } from '@/i18n/screens/settings';
-import type { ProfileVisibility } from '@/lib/database.types';
 import { analyticsAvailable, analyticsEnabled, setAnalyticsEnabled } from '@/lib/analytics';
 import { setMetaEnabled } from '@/lib/metaEvents';
 import { env } from '@/lib/env';
 import { toUserMessage } from '@/lib/errors';
-
-const VISIBILITY: readonly ProfileVisibility[] = ['public', 'friends', 'private'];
 
 /** Cuentas que ven «Rehacer el tutorial» (para revisar cómo quedó). */
 const TUTORIAL_TESTERS = ['janitogap'];
@@ -69,7 +69,6 @@ export default function SettingsScreen() {
   if (isPending) return <LoadingState />;
   if (isError || !data) return <ErrorState onRetry={() => void refetch()} />;
   const { settings, profile } = data;
-  const visibility = settings?.profile_visibility ?? 'public';
   const links = [
     env?.privacyPolicyUrl ? { label: t.privacyPolicy, url: env.privacyPolicyUrl } : null,
     env?.termsUrl ? { label: t.terms, url: env.termsUrl } : null,
@@ -148,41 +147,6 @@ export default function SettingsScreen() {
 
       <Section title={t.privacy}>
         <Group>
-          <View style={styles.rowTall}>
-            <View style={styles.rowHead}>
-              <Text style={styles.emoji}>👁️</Text>
-              <Text variant="bodyStrong" color="textStrong" style={styles.flex}>
-                {t.whoSeesProfile}
-              </Text>
-            </View>
-            <View style={styles.segment} accessibilityRole="radiogroup">
-              {VISIBILITY.map((id) => {
-                const selected = visibility === id;
-                return (
-                  <Pressable
-                    key={id}
-                    accessibilityRole="radio"
-                    accessibilityState={{ selected, disabled: updateSettings.isPending }}
-                    accessibilityLabel={t.visibility[id].title}
-                    accessibilityHint={t.visibility[id].description}
-                    disabled={updateSettings.isPending}
-                    onPress={() => updateSettings.mutate({ profile_visibility: id })}
-                    style={[styles.segmentItem, selected && styles.segmentItemOn]}
-                  >
-                    <Text
-                      variant="caption"
-                      color={selected ? 'textStrong' : 'textMuted'}
-                      style={styles.segmentText}
-                      numberOfLines={1}
-                    >
-                      {t.visibility[id].title}
-                    </Text>
-                  </Pressable>
-                );
-              })}
-            </View>
-          </View>
-          <Divider />
           <SwitchRow
             emoji="🌎"
             label={t.showCountry}
@@ -192,6 +156,8 @@ export default function SettingsScreen() {
             disabled={updateSettings.isPending || !profile.region}
             onChange={(show) => updateSettings.mutate({ show_region: show })}
           />
+          <Divider />
+          <CountryPicker region={profile.region} />
           <Divider />
           <SwitchRow
             emoji="🟢"
@@ -228,7 +194,6 @@ export default function SettingsScreen() {
           <FormMessage tone="error" message={toUserMessage(updateSettings.error)} />
         ) : null}
         <AdsPrivacyOptionsButton />
-        <AdsDebugPanel />
       </Section>
 
       <Section title={t.blocked}>
@@ -409,6 +374,68 @@ function LinkRow({
   );
 }
 
+/**
+ * País del perfil (bandera en el perfil y en la tarjeta del rival en Ranked). Una fila con la bandera
+ * elegida; al tocarla se despliegan los países y elegir uno lo guarda al instante.
+ */
+function CountryPicker({ region }: { region: string | null }) {
+  useTheme();
+  const t = useStrings(editProfileStrings);
+  const update = useUpdateProfile();
+  const [open, setOpen] = useState(false);
+  const current = COUNTRIES.find((c) => c.code === region);
+  const nameOf = (c: { code: string; name: string }) => t.countryName(c.code, c.name);
+  return (
+    <>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ expanded: open }}
+        accessibilityLabel={`${t.countryA11y}: ${current ? nameOf(current) : t.noCountry}`}
+        onPress={() => setOpen((o) => !o)}
+        style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+      >
+        <Text style={styles.emoji}>{current ? flagEmoji(current.code) : '🏳️'}</Text>
+        <Text variant="bodyStrong" color="textStrong" style={styles.flex}>
+          {current ? nameOf(current) : t.noCountry}
+        </Text>
+        <ChevronRight
+          color={colors.textMuted}
+          size={18}
+          style={{ transform: [{ rotate: open ? '90deg' : '0deg' }] }}
+        />
+      </Pressable>
+      {open ? (
+        <View style={styles.countries} accessibilityRole="radiogroup">
+          {COUNTRIES.map((c) => {
+            const selected = region === c.code;
+            return (
+              <Pressable
+                key={c.code}
+                accessibilityRole="radio"
+                accessibilityLabel={nameOf(c)}
+                accessibilityState={{ selected, disabled: update.isPending }}
+                disabled={update.isPending}
+                onPress={() => {
+                  if (!selected) update.mutate({ region: c.code });
+                  setOpen(false);
+                }}
+                style={[styles.country, selected && styles.countryOn]}
+              >
+                <Text variant="caption" color={selected ? 'textStrong' : 'text'}>
+                  {`${flagEmoji(c.code)} ${nameOf(c)}`}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      ) : null}
+      {update.isError ? (
+        <FormMessage tone="error" message={toUserMessage(update.error)} />
+      ) : null}
+    </>
+  );
+}
+
 /** Avisos de desafíos: la preferencia vive en la cuenta; el permiso, en el teléfono. */
 function ChallengePushSetting({
   enabled,
@@ -475,8 +502,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
   },
-  rowTall: { gap: spacing.sm, paddingHorizontal: spacing.md, paddingVertical: spacing.sm + 2 },
-  rowHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   emoji: { fontSize: 22, lineHeight: 28, width: 30, textAlign: 'center' },
   flex: { flex: 1, gap: 2 },
   pressed: { opacity: 0.6 },
@@ -488,21 +513,22 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: '#7C3AED',
   },
-  segment: {
+  countries: {
     flexDirection: 'row',
-    gap: spacing.xxs,
-    padding: 3,
-    borderRadius: radii.pill,
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    flexWrap: 'wrap',
+    gap: spacing.xs,
+    paddingHorizontal: spacing.md,
+    paddingBottom: spacing.md,
   },
-  segmentItem: {
-    flex: 1,
-    alignItems: 'center',
-    paddingVertical: spacing.xs + 1,
+  country: {
+    paddingHorizontal: spacing.md,
+    minHeight: 34,
+    justifyContent: 'center',
     borderRadius: radii.pill,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.14)',
   },
-  segmentItemOn: { backgroundColor: '#7C3AED' },
-  segmentText: { fontWeight: '800' },
+  countryOn: { borderColor: '#A78BFA', backgroundColor: 'rgba(124, 58, 237, 0.35)' },
   inlineAction: { fontWeight: '800', marginTop: 2 },
   links: {
     flexDirection: 'row',

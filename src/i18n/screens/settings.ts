@@ -1,5 +1,4 @@
 import type { ThemePreference } from '@/design-system';
-import type { ProfileVisibility } from '@/lib/database.types';
 
 import { defineStrings } from '..';
 
@@ -24,24 +23,12 @@ export const settingsStrings = defineStrings({
     soundEffectsHint:
       'Sonidos de acierto, error y fin de lección o partida. La pronunciación siempre suena.',
     privacy: 'PRIVACIDAD',
-    whoSeesProfile: 'Quién ve tu perfil',
     usageData: 'Compartir datos de uso',
     usageDataHint:
       'Nos ayuda a mejorar PolyGo: qué pantallas usas y dónde te atascas. Nunca tu email ni tus respuestas.',
-    visibility: {
-      public: { title: 'Público', description: 'Cualquier jugador ve tu perfil y estadísticas.' },
-      friends: {
-        title: 'Sólo amigos',
-        description: 'Tus amigos ven todo; el resto, sólo nombre, avatar y rango.',
-      },
-      private: {
-        title: 'Privado',
-        description: 'Los demás sólo ven tu nombre, avatar y rango; no tus estadísticas ni logros.',
-      },
-    } satisfies Record<ProfileVisibility, Option>,
     showCountry: 'Mostrar mi país',
     showCountryOn: 'La bandera aparece en tu perfil público.',
-    showCountryNone: 'Elige tu país en Editar perfil.',
+    showCountryNone: 'Elige tu país abajo.',
     showCountryA11y: 'Mostrar mi país en el perfil público',
     showOnline: 'Mostrar cuando estoy en línea',
     showOnlineHint: 'Tus amigos te ven conectado y pueden invitarte a un amistoso.',
@@ -84,24 +71,12 @@ export const settingsStrings = defineStrings({
     soundEffectsHint:
       'Sounds for right and wrong answers and for finishing a lesson or match. Pronunciation always plays.',
     privacy: 'PRIVACY',
-    whoSeesProfile: 'Who can see your profile',
     usageData: 'Share usage data',
     usageDataHint:
       'Helps us improve PolyGo: which screens you use and where you get stuck. Never your email or your answers.',
-    visibility: {
-      public: { title: 'Public', description: 'Any player can see your profile and stats.' },
-      friends: {
-        title: 'Friends only',
-        description: 'Your friends see everything; everyone else only sees name, avatar and rank.',
-      },
-      private: {
-        title: 'Private',
-        description: 'Others only see your name, avatar and rank; not your stats or achievements.',
-      },
-    },
     showCountry: 'Show my country',
     showCountryOn: 'The flag shows on your public profile.',
-    showCountryNone: 'Choose your country in Edit profile.',
+    showCountryNone: 'Choose your country below.',
     showCountryA11y: 'Show my country on my public profile',
     showOnline: 'Show when I’m online',
     showOnlineHint: 'Your friends see you’re online and can invite you to a friendly match.',
@@ -143,28 +118,12 @@ export const settingsStrings = defineStrings({
     soundEffects: 'Efeitos sonoros',
     soundEffectsHint: 'Sons de acerto, erro e fim de lição ou partida. A pronúncia sempre toca.',
     privacy: 'PRIVACIDADE',
-    whoSeesProfile: 'Quem vê seu perfil',
     usageData: 'Compartilhar dados de uso',
     usageDataHint:
       'Ajuda a gente a melhorar o PolyGo: quais telas você usa e onde você trava. Nunca seu e-mail nem suas respostas.',
-    visibility: {
-      public: {
-        title: 'Público',
-        description: 'Qualquer jogador vê seu perfil e suas estatísticas.',
-      },
-      friends: {
-        title: 'Só amigos',
-        description: 'Seus amigos veem tudo; os outros, só nome, avatar e rank.',
-      },
-      private: {
-        title: 'Privado',
-        description:
-          'Os outros só veem seu nome, avatar e rank; não suas estatísticas nem conquistas.',
-      },
-    },
     showCountry: 'Mostrar meu país',
     showCountryOn: 'A bandeira aparece no seu perfil público.',
-    showCountryNone: 'Escolha seu país em Editar perfil.',
+    showCountryNone: 'Escolha seu país abaixo.',
     showCountryA11y: 'Mostrar meu país no perfil público',
     showOnline: 'Mostrar quando estou online',
     showOnlineHint: 'Seus amigos veem que você está online e podem te convidar para um amistoso.',
@@ -210,28 +169,12 @@ export const settingsStrings = defineStrings({
     soundEffectsHint:
       'Suoni per risposte giuste e sbagliate e per la fine di una lezione o partita. La pronuncia si sente sempre.',
     privacy: 'PRIVACY',
-    whoSeesProfile: 'Chi vede il tuo profilo',
     usageData: 'Condividi dati di utilizzo',
     usageDataHint:
       'Ci aiuta a migliorare PolyGo: quali schermate usi e dove ti blocchi. Mai la tua email né le tue risposte.',
-    visibility: {
-      public: {
-        title: 'Pubblico',
-        description: 'Qualsiasi giocatore vede il tuo profilo e le tue statistiche.',
-      },
-      friends: {
-        title: 'Solo amici',
-        description: 'I tuoi amici vedono tutto; gli altri solo nome, avatar e rango.',
-      },
-      private: {
-        title: 'Privato',
-        description:
-          'Gli altri vedono solo nome, avatar e rango; non le tue statistiche né i tuoi traguardi.',
-      },
-    },
     showCountry: 'Mostra il mio paese',
     showCountryOn: 'La bandiera compare sul tuo profilo pubblico.',
-    showCountryNone: 'Scegli il tuo paese in Modifica profilo.',
+    showCountryNone: 'Scegli il tuo paese qui sotto.',
     showCountryA11y: 'Mostra il mio paese sul profilo pubblico',
     showOnline: 'Mostra quando sono online',
     showOnlineHint: 'I tuoi amici vedono che sei online e possono invitarti a un’amichevole.',
@@ -277,28 +220,12 @@ export const settingsStrings = defineStrings({
     soundEffectsHint:
       'Sons pour les bonnes et mauvaises réponses et pour la fin d’une leçon ou d’une partie. La prononciation est toujours audible.',
     privacy: 'CONFIDENTIALITÉ',
-    whoSeesProfile: 'Qui voit ton profil',
     usageData: 'Partager les données d’utilisation',
     usageDataHint:
       'Ça nous aide à améliorer PolyGo : les écrans que tu utilises et où tu bloques. Jamais ton e-mail ni tes réponses.',
-    visibility: {
-      public: {
-        title: 'Public',
-        description: 'N’importe quel joueur voit ton profil et tes statistiques.',
-      },
-      friends: {
-        title: 'Amis uniquement',
-        description: 'Tes amis voient tout ; les autres, seulement le nom, l’avatar et le rang.',
-      },
-      private: {
-        title: 'Privé',
-        description:
-          'Les autres ne voient que ton nom, ton avatar et ton rang ; pas tes statistiques ni tes succès.',
-      },
-    },
     showCountry: 'Afficher mon pays',
     showCountryOn: 'Le drapeau apparaît sur ton profil public.',
-    showCountryNone: 'Choisis ton pays dans Modifier le profil.',
+    showCountryNone: 'Choisis ton pays ci-dessous.',
     showCountryA11y: 'Afficher mon pays sur mon profil public',
     showOnline: 'Afficher quand je suis en ligne',
     showOnlineHint: 'Tes amis voient que tu es en ligne et peuvent t’inviter à un match amical.',

@@ -93,6 +93,36 @@ export const BACKGROUND_IMAGES: Record<string, ImageSourcePropType> = {
   bg_plus_diamond: require('../../../assets/profile/backgrounds/plus-diamond.webp'),
 };
 
+/** Todas las escenas de fondo miden lo mismo (panorámicas 3:1). */
+export const BACKGROUND_ART_SIZE = { width: 1200, height: 400 } as const;
+
+/**
+ * Encuadre de cada escena: el punto (en fracciones del arte) que queda en el centro de la tarjeta y
+ * cuánto se acerca. La tarjeta es más angosta que el arte, así que sin esto se ve una franja del
+ * medio que a veces no tiene lo mejor. Templo y Diamante traen un borde negro con neón horneado en
+ * el arte: el zoom lo deja afuera.
+ */
+export const BACKGROUND_FOCUS: Record<string, { x: number; y: number; zoom: number }> = {
+  // La aurora (arriba, centro-derecha) con el pico nevado y el reflejo en el lago.
+  bg_aurora: { x: 0.6, y: 0.4, zoom: 1 },
+  // El pico más alto y el sol del atardecer en el mismo cuadro.
+  bg_mountain: { x: 0.64, y: 0.4, zoom: 1 },
+  // Los rayos de luz y la cascada.
+  bg_forest: { x: 0.6, y: 0.5, zoom: 1.1 },
+  // La torre más alta, la luna rosa y el puente.
+  bg_neon: { x: 0.69, y: 0.5, zoom: 1 },
+  // La galaxia espiral y el planeta gigante juntos.
+  bg_space: { x: 0.56, y: 0.45, zoom: 1 },
+  // El núcleo de la galaxia, más cerca.
+  bg_galaxy: { x: 0.53, y: 0.45, zoom: 1.15 },
+  // El portal con la luna y las islas flotantes.
+  bg_dimension: { x: 0.66, y: 0.5, zoom: 1 },
+  // El templo, la luna y las cascadas, sin el borde del arte.
+  bg_temple: { x: 0.5, y: 0.5, zoom: 1.16 },
+  // La corona de neón entre los cristales, sin el borde del arte.
+  bg_plus_diamond: { x: 0.5, y: 0.5, zoom: 1.16 },
+};
+
 /** Insignias ilustradas del perfil (assets/profile/badges, 256 × 256). */
 export const BADGE_IMAGES: Record<BadgeId, ImageSourcePropType> = {
   recruiter: require('../../../assets/profile/badges/recruiter.webp'),

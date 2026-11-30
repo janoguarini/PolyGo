@@ -211,6 +211,8 @@ export const editProfileStrings = defineStrings({
       'PREVIEW: guardar está deshabilitado (esta build usa la base real). Puedes probar todo en la vista previa.',
     save: 'Guardar cambios',
     buyAndSave: (price: number) => `Comprar y guardar · ${price}`,
+    purchased: (n: number): string =>
+      n === 1 ? '¡Comprado! Ya es tuyo y lo llevas puesto.' : '¡Comprados! Ya son tuyos y los llevas puestos.',
     buyingOnSave: (names: string[]) =>
       `Al guardar se compra${names.length > 1 ? 'n' : ''} ${names.join(' y ')} y queda${names.length > 1 ? 'n' : ''} puesto${names.length > 1 ? 's' : ''}.`,
     notEnough: (missing: number) => `Te faltan ${missing} Polys para comprarlo.`,
@@ -244,8 +246,6 @@ export const editProfileStrings = defineStrings({
     countryA11y: 'País',
     noCountry: 'Sin país',
     countryName: (_code: string, fallback: string) => fallback,
-    dailyGoal: 'OBJETIVO DIARIO',
-    minutesPerDay: (minutes: number) => `${minutes} minutos al día`,
     groups: { cosmetic: 'COSMÉTICOS', exclusive: 'EXCLUSIVOS', competitive: 'COMPETITIVO' },
     compatPrefix: (kind: 'frame' | 'background') =>
       `${kind === 'frame' ? 'Marcos' : 'Fondos'} que combinan con `,
@@ -283,6 +283,8 @@ export const editProfileStrings = defineStrings({
       'PREVIEW: saving is disabled (this build uses the real database). You can try everything in the preview.',
     save: 'Save changes',
     buyAndSave: (price: number) => `Buy and save · ${price}`,
+    purchased: (n: number): string =>
+      n === 1 ? "Bought! It's yours and you're wearing it." : "Bought! They're yours and you're wearing them.",
     buyingOnSave: (names: string[]) =>
       `Saving buys ${names.join(' and ')} and puts ${names.length > 1 ? 'them' : 'it'} on.`,
     notEnough: (missing: number) => `You need ${missing} more Polys to buy it.`,
@@ -315,8 +317,6 @@ export const editProfileStrings = defineStrings({
     countryA11y: 'Country',
     noCountry: 'No country',
     countryName: (code: string, fallback: string) => COUNTRIES_EN[code] ?? fallback,
-    dailyGoal: 'DAILY GOAL',
-    minutesPerDay: (minutes: number) => `${minutes} minutes a day`,
     groups: { cosmetic: 'COSMETIC', exclusive: 'EXCLUSIVE', competitive: 'COMPETITIVE' },
     compatPrefix: (kind: 'frame' | 'background') =>
       `${kind === 'frame' ? 'Frames' : 'Backgrounds'} that go with `,
@@ -354,6 +354,8 @@ export const editProfileStrings = defineStrings({
       'PREVIEW: salvar está desativado (esta build usa a base real). Você pode testar tudo na pré-visualização.',
     save: 'Salvar alterações',
     buyAndSave: (price: number) => `Comprar e salvar · ${price}`,
+    purchased: (n: number): string =>
+      n === 1 ? 'Comprado! Agora é seu e você já está usando.' : 'Comprados! Agora são seus e você já está usando.',
     buyingOnSave: (names: string[]) =>
       `Ao salvar, você compra e equipa ${names.join(' e ')}${names.length > 1 ? ' de uma vez' : ''}.`,
     notEnough: (missing: number) => `Faltam ${missing} Polys para comprar.`,
@@ -386,8 +388,6 @@ export const editProfileStrings = defineStrings({
     countryA11y: 'País',
     noCountry: 'Sem país',
     countryName: (code: string, fallback: string) => COUNTRIES_PT[code] ?? fallback,
-    dailyGoal: 'META DIÁRIA',
-    minutesPerDay: (minutes: number) => `${minutes} minutos por dia`,
     groups: { cosmetic: 'COSMÉTICOS', exclusive: 'EXCLUSIVOS', competitive: 'COMPETITIVO' },
     compatPrefix: (kind: 'frame' | 'background') =>
       `${kind === 'frame' ? 'Molduras' : 'Fundos'} que combinam com `,
@@ -425,6 +425,8 @@ export const editProfileStrings = defineStrings({
       'PREVIEW: il salvataggio è disattivato (questa build usa il database reale). Puoi provare tutto nell’anteprima.',
     save: 'Salva modifiche',
     buyAndSave: (price: number) => `Compra e salva · ${price}`,
+    purchased: (n: number): string =>
+      n === 1 ? 'Acquistato! Ora è tuo e lo stai già usando.' : 'Acquistati! Ora sono tuoi e li stai già usando.',
     buyingOnSave: (names: string[]) =>
       `Salvando, compri ${names.join(' e ')} e ${names.length > 1 ? 'li equipaggi' : 'lo equipaggi'}.`,
     notEnough: (missing: number) => `Ti mancano ${missing} Polys per comprarlo.`,
@@ -457,8 +459,6 @@ export const editProfileStrings = defineStrings({
     countryA11y: 'Paese',
     noCountry: 'Nessun paese',
     countryName: (code: string, fallback: string) => COUNTRIES_IT[code] ?? fallback,
-    dailyGoal: 'OBIETTIVO GIORNALIERO',
-    minutesPerDay: (minutes: number) => `${minutes} minuti al giorno`,
     groups: { cosmetic: 'COSMETICI', exclusive: 'ESCLUSIVI', competitive: 'COMPETITIVO' },
     compatPrefix: (kind: 'frame' | 'background') =>
       `${kind === 'frame' ? 'Cornici' : 'Sfondi'} che si abbinano a `,
@@ -498,6 +498,8 @@ export const editProfileStrings = defineStrings({
       'PREVIEW : l’enregistrement est désactivé (cette build utilise la vraie base). Tu peux tout essayer dans l’aperçu.',
     save: 'Enregistrer',
     buyAndSave: (price: number) => `Acheter et enregistrer · ${price}`,
+    purchased: (n: number): string =>
+      n === 1 ? 'Acheté ! Il est à toi et tu le portes déjà.' : 'Achetés ! Ils sont à toi et tu les portes déjà.',
     buyingOnSave: (names: string[]) =>
       `En enregistrant, tu achètes et équipes ${names.join(' et ')}${names.length > 1 ? ' d’un coup' : ''}.`,
     notEnough: (missing: number) => `Il te manque ${missing} Polys pour l’acheter.`,
@@ -530,8 +532,6 @@ export const editProfileStrings = defineStrings({
     countryA11y: 'Pays',
     noCountry: 'Aucun pays',
     countryName: (code: string, fallback: string) => COUNTRIES_FR[code] ?? fallback,
-    dailyGoal: 'OBJECTIF QUOTIDIEN',
-    minutesPerDay: (minutes: number) => `${minutes} minutes par jour`,
     groups: { cosmetic: 'COSMÉTIQUES', exclusive: 'EXCLUSIFS', competitive: 'COMPÉTITIF' },
     compatPrefix: (kind: 'frame' | 'background') =>
       `${kind === 'frame' ? 'Cadres' : 'Fonds'} qui vont avec `,

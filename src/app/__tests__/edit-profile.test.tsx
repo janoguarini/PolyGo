@@ -103,7 +103,8 @@ describe('personalización: probar y comprar al guardar', () => {
 
     await fireEvent.press(screen.getByText('Comprar y guardar · 200'));
     expect(mockBuy).toHaveBeenCalledWith('bg_forest');
-    expect(mockBack).toHaveBeenCalled();
+    // Comprar no cierra la tienda: se queda para seguir mirando.
+    expect(mockBack).not.toHaveBeenCalled();
   });
 
   it('sin Polys suficientes no deja comprar y dice cuánto falta', async () => {

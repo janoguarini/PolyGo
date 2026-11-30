@@ -1,12 +1,51 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import type { ReactNode } from 'react';
-import { Image, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { useState, type ReactNode } from 'react';
+import {
+  Image,
+  StyleSheet,
+  View,
+  type ImageStyle,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native';
 import Svg, { Circle, Line, Path } from 'react-native-svg';
 
 import { colors, radii, spacing, themedStyles } from '@/design-system';
 
-import { BACKGROUND_IMAGES } from './assets';
+import { BACKGROUND_ART_SIZE, BACKGROUND_FOCUS, BACKGROUND_IMAGES } from './assets';
 import { DEFAULT_BACKGROUND, backgroundStyle, type BackgroundStyle } from './visuals';
+
+/**
+ * Proporción de la tarjeta del perfil (ancho / alto, con el panel de XP). La ficha de cada fondo en
+ * la tienda usa la misma, así se ve el mismo recorte que vas a tener puesto.
+ */
+export const PROFILE_CARD_ASPECT = 1.65;
+
+const DEFAULT_FOCUS = { x: 0.5, y: 0.5, zoom: 1 };
+// La tarjeta tiene borde de 1 px: lo de adentro mide 2 px menos por lado.
+const BORDER = 1;
+
+/** Tamaño y posición del arte para que el punto focal quede centrado sin dejar huecos. */
+function artFrame(
+  box: { width: number; height: number },
+  focus: { x: number; y: number; zoom: number },
+): ImageStyle {
+  const boxW = Math.max(0, box.width - BORDER * 2);
+  const boxH = Math.max(0, box.height - BORDER * 2);
+  const scale =
+    Math.max(boxW / BACKGROUND_ART_SIZE.width, boxH / BACKGROUND_ART_SIZE.height) *
+    Math.max(1, focus.zoom);
+  const width = BACKGROUND_ART_SIZE.width * scale;
+  const height = BACKGROUND_ART_SIZE.height * scale;
+  const clamp = (v: number, min: number) => Math.min(0, Math.max(min, v));
+  return {
+    position: 'absolute',
+    width,
+    height,
+    left: clamp(boxW / 2 - focus.x * width, boxW - width),
+    top: clamp(boxH / 2 - focus.y * height, boxH - height),
+  };
+}
 
 // Posiciones fijas (en %) para que el dibujo no cambie entre renders.
 const STARS = [
@@ -39,23 +78,36 @@ export function ProfileBackdrop({
   style?: StyleProp<ViewStyle>;
 }) {
   const styles = useStyles();
+  const [box, setBox] = useState<{ width: number; height: number } | null>(null);
   const image = backgroundId ? BACKGROUND_IMAGES[backgroundId] : undefined;
   if (image) {
-    // Panorámico con recorte "cover" (nunca se deforma) y un velo oscuro que deja el centro tranquilo
-    // para que nombre, rango y ELO se lean sobre cualquier arte.
+    // Panorámico recortado según el encuadre de cada escena (nunca se deforma): lo más llamativo
+    // queda en el centro, igual en el perfil y en la ficha de la tienda. Hasta medir la tarjeta no
+    // se dibuja, así no salta de un encuadre a otro. El velo es suave y va hacia abajo: el arte se
+    // ve entero y el texto se sigue leyendo.
+    const focus = (backgroundId && BACKGROUND_FOCUS[backgroundId]) || DEFAULT_FOCUS;
     return (
-      <View style={[styles.card, styles.imageCard, style]}>
-        <Image
-          source={image}
-          style={StyleSheet.absoluteFill}
-          resizeMode="cover"
-          fadeDuration={0}
-          accessibilityIgnoresInvertColors
-        />
+      <View
+        style={[styles.card, styles.imageCard, style]}
+        onLayout={(e) => {
+          const { width, height } = e.nativeEvent.layout;
+          if (width !== box?.width || height !== box?.height) setBox({ width, height });
+        }}
+      >
+        {box ? (
+          <Image
+            source={image}
+            style={artFrame(box, focus)}
+            resizeMode="stretch"
+            fadeDuration={0}
+            accessibilityIgnoresInvertColors
+          />
+        ) : null}
         <LinearGradient
-          colors={['rgba(12,8,32,0.30)', 'rgba(12,8,32,0.62)', 'rgba(12,8,32,0.30)']}
+          colors={['rgba(12,8,32,0.08)', 'rgba(12,8,32,0.22)', 'rgba(12,8,32,0.55)']}
+          locations={[0, 0.5, 1]}
           start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 0 }}
+          end={{ x: 0, y: 1 }}
           style={StyleSheet.absoluteFill}
           pointerEvents="none"
         />

@@ -14,7 +14,7 @@ import {
   type CosmeticRarity,
 } from '@shared/cosmetics';
 import { compatibilityFor, isCosmeticCompatible } from '@shared/cosmeticCompatibility';
-import { COUNTRIES, DAILY_GOALS, DEFAULT_AVATAR, flagEmoji } from '@shared/profile';
+import { DEFAULT_AVATAR } from '@shared/profile';
 
 import {
   Avatar,
@@ -24,7 +24,6 @@ import {
   PolyCoin,
   Screen,
   ScreenHeader,
-  SelectCard,
   Text,
   TextField,
   colors,
@@ -76,7 +75,7 @@ const TABS: { id: Exclude<Tab, 'skin'>; Icon: typeof Smile }[] = [
   { id: 'avatar', Icon: Smile },
   { id: 'frame', Icon: ScanFace },
   { id: 'background', Icon: Paintbrush },
-  // Nombre visible, título, país y meta diaria (Configuración abre directo esta pestaña).
+  // Nombre visible y título (Configuración abre directo esta pestaña).
   { id: 'identity', Icon: PenLine },
 ];
 
@@ -160,14 +159,11 @@ function EditProfileForm({
   const userId = session?.user.id;
   const storedTitle = useTitleChoice(userId);
   const [titleChoice, setTitleChoiceDraft] = useState(storedTitle);
-  const [dailyGoal, setDailyGoal] = useState(profile.daily_goal_minutes);
-  const [region, setRegion] = useState(profile.region);
-  const [initial] = useState(() => ({
+  // Lo guardado: se actualiza después de guardar sin salir (comprar no cierra la tienda).
+  const [initial, setInitial] = useState(() => ({
     displayName: profile.display_name ?? profile.username ?? '',
     avatarId: profile.avatar_id,
     avatarPath: profile.avatar_path,
-    dailyGoal: profile.daily_goal_minutes,
-    region: profile.region,
   }));
   // Foto propia: la actual (URL pública), una elegida de la galería sin subir todavía, o ninguna.
   const initialPhoto = avatarPhotoUrl(initial.avatarPath);
@@ -245,8 +241,6 @@ function EditProfileForm({
   const profileChanged =
     trimmed !== initial.displayName ||
     avatarChanged ||
-    dailyGoal !== initial.dailyGoal ||
-    region !== initial.region ||
     photoChanged ||
     frameChanged ||
     backgroundChanged;
@@ -254,6 +248,8 @@ function EditProfileForm({
   const titleChanged = titleChoice !== storedTitle;
   const changed = profileChanged || titleChanged || toBuy.length > 0;
 
+  // Aviso de compra hecha: se borra apenas se prueba otra cosa.
+  const [boughtCount, setBoughtCount] = useState(0);
   // La foto se sube recién al guardar; si falla, no se toca el perfil.
   const save = useMutation({
     mutationFn: async () => {
@@ -279,7 +275,7 @@ function EditProfileForm({
       const finalAvatar = savedAvatar;
       if (!profileChanged && !bought.has(avatarId)) {
         if (bought.size > 0) await qc.invalidateQueries({ queryKey: ['profile'] });
-        return;
+        return { bought: bought.size, avatarPath: initial.avatarPath };
       }
       let avatarPath = initial.avatarPath;
       if (photo?.local) avatarPath = await uploadAvatarPhoto(session!.user.id, photo.uri);
@@ -290,8 +286,6 @@ function EditProfileForm({
         // Lo que se está probando sin tenerlo (y no se vende) no se guarda: queda el avatar actual.
         avatar_id: finalAvatar,
         avatar_path: avatarPath,
-        daily_goal_minutes: dailyGoal,
-        region,
       });
       if (frameChanged) await equipCosmetic('frame', frameId);
       if (backgroundChanged) await equipCosmetic('background', backgroundId);
@@ -301,9 +295,24 @@ function EditProfileForm({
           qc.invalidateQueries({ queryKey: ['profile'] }),
         ]);
       }
+      return { bought: bought.size, avatarPath };
     },
-    onSuccess: () => router.back(),
+    // Si se compró algo, la tienda queda abierta para seguir mirando: lo guardado pasa a ser el punto
+    // de partida (el botón vuelve a quedar apagado) y se avisa la compra. Sin compras, guardar vuelve.
+    onSuccess: ({ bought, avatarPath }) => {
+      if (bought === 0) {
+        router.back();
+        return;
+      }
+      setInitial({ displayName: trimmed, avatarId: savedAvatar, avatarPath });
+      const url = avatarPhotoUrl(avatarPath);
+      setPhoto(url ? { uri: url, local: false } : null);
+      setFrameTouched(false);
+      setBackgroundTouched(false);
+      setBoughtCount(bought);
+    },
   });
+  const purchaseDone = boughtCount > 0 && !changed;
 
   const previewProfile: ProfileRow = {
     ...profile,
@@ -311,7 +320,6 @@ function EditProfileForm({
     avatar_id: avatarId,
     frame_id: frameId,
     background_id: backgroundId,
-    region,
   };
 
   return (
@@ -374,6 +382,7 @@ function EditProfileForm({
       footer={
         <>
           {save.isError ? <FormMessage tone="error" message={toUserMessage(save.error)} /> : null}
+          {purchaseDone ? <FormMessage tone="success" message={t.purchased(boughtCount)} /> : null}
           {tryingOn.length > 0 ? (
             <Text variant="caption" align="center">
               {t.tryingOn(tryingOn)}
@@ -475,7 +484,7 @@ function EditProfileForm({
             end={{ x: 1, y: 1 }}
             style={styles.identityCard}
           >
-            <View style={styles.identityHead}>
+            <View style={[styles.identityHead, styles.centered]}>
               <PenLine color={colors.gold} size={18} />
               <Text variant="overline" style={styles.goldText}>
                 {t.displayName.toUpperCase()}
@@ -488,9 +497,13 @@ function EditProfileForm({
               maxLength={MAX_NAME}
               autoCapitalize="words"
               error={nameError}
-              hint={t.displayNameHint}
               style={styles.nameInput}
             />
+            {nameError ? null : (
+              <Text variant="caption" align="center">
+                {t.displayNameHint}
+              </Text>
+            )}
           </LinearGradient>
 
           <View style={styles.identityHead}>
@@ -558,44 +571,6 @@ function EditProfileForm({
               );
             })}
           </View>
-
-          <Text variant="overline">{t.countryCaps}</Text>
-          <Text variant="caption">{t.countryHint}</Text>
-          <View
-            style={styles.countries}
-            accessibilityRole="radiogroup"
-            accessibilityLabel={t.countryA11y}
-          >
-            {[{ code: null, name: t.noCountry }, ...COUNTRIES].map((c) => {
-              const selected = region === c.code;
-              const name = c.code ? t.countryName(c.code, c.name) : c.name;
-              return (
-                <Pressable
-                  key={c.code ?? 'none'}
-                  accessibilityRole="radio"
-                  accessibilityLabel={name}
-                  accessibilityState={{ selected }}
-                  onPress={() => setRegion(c.code)}
-                  style={[styles.country, selected && styles.countrySelected]}
-                >
-                  <Text variant="caption" color={selected ? 'textStrong' : 'text'}>
-                    {c.code ? `${flagEmoji(c.code)} ` : ''}
-                    {name}
-                  </Text>
-                </Pressable>
-              );
-            })}
-          </View>
-
-          <Text variant="overline">{t.dailyGoal}</Text>
-          {DAILY_GOALS.map((g) => (
-            <SelectCard
-              key={g}
-              title={t.minutesPerDay(g)}
-              selected={dailyGoal === g}
-              onPress={() => setDailyGoal(g)}
-            />
-          ))}
         </>
       ) : null}
     </Screen>
@@ -884,7 +859,6 @@ const useStyles = themedStyles(() =>
       justifyContent: 'center',
       gap: 2,
     },
-    countries: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
     bold: { fontWeight: '700' },
     compatNote: {
       paddingHorizontal: spacing.md,
@@ -899,20 +873,6 @@ const useStyles = themedStyles(() =>
     // Sobre el fondo del perfil (siempre oscuro): colores claros fijos.
     loadoutLabel: { color: '#C4B5FD' },
     loadoutValue: { color: '#FFFFFF', fontWeight: '700' },
-    country: {
-      paddingHorizontal: spacing.md,
-      paddingVertical: spacing.sm,
-      minHeight: 36,
-      justifyContent: 'center',
-      borderRadius: radii.pill,
-      borderWidth: 1,
-      borderColor: colors.borderStrong,
-      backgroundColor: colors.surface,
-    },
-    countrySelected: {
-      borderColor: colors.primaryBright,
-      backgroundColor: colors.surfaceHighlight,
-    },
     titleChip: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
     titleLocked: { opacity: 0.5 },
     shrink: { flexShrink: 1 },
@@ -925,7 +885,8 @@ const useStyles = themedStyles(() =>
       borderWidth: 1.5,
       borderColor: 'rgba(245,197,66,0.4)',
     },
-    nameInput: { fontSize: 22, fontWeight: '800' },
+    nameInput: { fontSize: 22, fontWeight: '800', textAlign: 'center' },
+    centered: { justifyContent: 'center' },
     // Títulos: fichas grandes de dos en dos; el elegido, dorado.
     titleGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
     titleCard: {

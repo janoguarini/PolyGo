@@ -358,7 +358,13 @@ const useStyles = themedStyles(() =>
       shadowOffset: { width: 0, height: 0 },
       elevation: 12,
     },
-    name: { flexShrink: 1 },
+    // Sombra suave: el fondo ilustrado ya no lleva un velo oscuro en el centro.
+    name: {
+      flexShrink: 1,
+      textShadowColor: 'rgba(0,0,0,0.55)',
+      textShadowOffset: { width: 0, height: 1 },
+      textShadowRadius: 6,
+    },
     flag: { fontSize: 22, lineHeight: 28 },
     eloRow: { flexDirection: 'row', alignItems: 'baseline', gap: spacing.xs },
   }),
