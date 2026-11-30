@@ -114,9 +114,11 @@ export const tone = (
   ...extra,
 });
 
-/** Velocidad del audio: A1 más lento, A2 un poco menos (nunca acelerado). */
+/** Velocidad del audio: A1 más lento, A2 un poco menos, B1 un poco menos todavía (nunca acelerado). */
 export const ZH_A1_RATE = 0.8;
 export const ZH_A2_RATE = 0.85;
+/** B1: conversación pausada, todavía por debajo de la velocidad normal (docs/ZH_B1.md). */
+export const ZH_B1_RATE = 0.9;
 
 export const dialogue = (
   id: string,

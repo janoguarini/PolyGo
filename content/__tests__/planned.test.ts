@@ -27,7 +27,7 @@ import { B2_PATH } from '../b2';
 import { IT_PATH } from '../it-course';
 import { ES_B1_PATH, ES_PATH } from '../es-course';
 import { FR_PATH } from '../fr-course';
-import { ZH_PATH } from '../zh-course';
+import { ZH_B1_PATH, ZH_PATH } from '../zh-course';
 import { PT_PATH } from '../pt-course';
 import { SUPPLEMENT_PATH } from '../supplement';
 import { plannedProblems, plannedUnitProblems } from '../planned-checks';
@@ -184,7 +184,9 @@ describe('fase C.3: estructura', () => {
         // Español A1 y A2 (docs/ES_A1_A2.md).
         ES_PATH.length +
         // Español B1 (docs/ES_B1.md): 12 unidades nuevas.
-        ES_B1_PATH.length,
+        ES_B1_PATH.length +
+        // Chino B1 (docs/ZH_B1.md): 12 unidades nuevas.
+        ZH_B1_PATH.length,
     );
   });
 
