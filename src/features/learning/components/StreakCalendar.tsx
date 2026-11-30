@@ -9,7 +9,6 @@ import {
   Snowflake,
   Trophy,
   X,
-  Zap,
 } from 'lucide-react-native';
 import { useContext, useEffect, useState, type ReactNode } from 'react';
 import {
@@ -202,7 +201,7 @@ export function StreakCalendar({
                     label={t.statMonth}
                   />
                   <Stat
-                    icon={<Zap color={colors.gold} fill={colors.gold} size={14} />}
+                    icon={<Flame color={colors.streak} fill={colors.streak} size={14} />}
                     value={stats.bestRun}
                     label={t.statBest}
                   />
@@ -570,12 +569,14 @@ const useStyles = themedStyles(() =>
       borderRadius: 14,
     },
     ctaPressed: { opacity: 0.85, transform: [{ scale: 0.98 }] },
-    stats: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+    // Las tres en una sola fila: se achican si el ancho no alcanza.
+    stats: { flexDirection: 'row', gap: 6 },
     stat: {
       flexDirection: 'row',
       alignItems: 'center',
       gap: 4,
-      paddingHorizontal: 8,
+      paddingHorizontal: 7,
+      flexShrink: 1,
       paddingVertical: 3,
       borderRadius: 999,
       backgroundColor: 'rgba(0,0,0,0.25)',

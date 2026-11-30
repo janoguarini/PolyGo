@@ -615,7 +615,7 @@ export const streakStrings = defineStrings({
     milestoneLeft: (left: number, target: number, polys: number | null) =>
       `${left === 1 ? 'Falta 1 día' : `Faltan ${left} días`} ${polys ? `para los ${target}: +${polys} Polys` : `para tu meta de ${target}`}`,
     statMonth: 'Este mes',
-    statBest: 'Mejor tanda',
+    statBest: 'Mejor',
     statFreezes: 'Protectores',
     legendPerfect: 'Semana perfecta',
   },
@@ -662,7 +662,7 @@ export const streakStrings = defineStrings({
     milestoneLeft: (left: number, target: number, polys: number | null) =>
       `${left === 1 ? '1 day' : `${left} days`} ${polys ? `to ${target}: +${polys} Polys` : `to your ${target}-day goal`}`,
     statMonth: 'This month',
-    statBest: 'Best run',
+    statBest: 'Best',
     statFreezes: 'Freezes',
     legendPerfect: 'Perfect week',
   },
@@ -709,7 +709,7 @@ export const streakStrings = defineStrings({
     milestoneLeft: (left: number, target: number, polys: number | null) =>
       `${left === 1 ? 'Falta 1 dia' : `Faltam ${left} dias`} ${polys ? `para os ${target}: +${polys} Polys` : `para sua meta de ${target}`}`,
     statMonth: 'Este mês',
-    statBest: 'Melhor série',
+    statBest: 'Melhor',
     statFreezes: 'Protetores',
     legendPerfect: 'Semana perfeita',
   },
@@ -756,7 +756,7 @@ export const streakStrings = defineStrings({
     milestoneLeft: (left: number, target: number, polys: number | null) =>
       `${left === 1 ? 'Manca 1 giorno' : `Mancano ${left} giorni`} ${polys ? `ai ${target}: +${polys} Polys` : `al tuo obiettivo di ${target}`}`,
     statMonth: 'Questo mese',
-    statBest: 'Serie migliore',
+    statBest: 'Migliore',
     statFreezes: 'Protezioni',
     legendPerfect: 'Settimana perfetta',
   },
@@ -803,7 +803,7 @@ export const streakStrings = defineStrings({
     milestoneLeft: (left: number, target: number, polys: number | null) =>
       `${left === 1 ? 'Plus que 1 jour' : `Plus que ${left} jours`} ${polys ? `avant les ${target} : +${polys} Polys` : `avant ton objectif de ${target}`}`,
     statMonth: 'Ce mois-ci',
-    statBest: 'Meilleure série',
+    statBest: 'Meilleure',
     statFreezes: 'Protections',
     legendPerfect: 'Semaine parfaite',
   },
