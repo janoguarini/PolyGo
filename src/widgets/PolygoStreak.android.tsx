@@ -12,7 +12,7 @@ import type { StreakWidgetProps } from '@/features/widgets/streak';
 
 /**
  * Widget «Racha» (Android, Glance). Mismo diseño que iOS: fondo recortado a pantalla completa, número
- * y llama arriba a la izquierda. Una Image sin archivo dibuja un error, así que sólo se pone si hay
+ * y llama arriba al centro. Una Image sin archivo dibuja un error, así que sólo se pone si hay
  * URI.
  */
 const PolygoStreak = (input: StreakWidgetProps) => {
@@ -33,7 +33,7 @@ const PolygoStreak = (input: StreakWidgetProps) => {
   const color = done ? '#FF9600' : '#D9D5E4';
   return (
     <Box
-      contentAlignment="topStart"
+      contentAlignment="topCenter"
       modifiers={[fillMaxSize(), background(done ? '#7C4DFF' : '#6A4BD8')]}
     >
       {props.image ? (
@@ -44,7 +44,7 @@ const PolygoStreak = (input: StreakWidgetProps) => {
           modifiers={[fillMaxSize()]}
         />
       ) : null}
-      <Column modifiers={[paddingAll(14)]}>
+      <Column horizontalAlignment="center" modifiers={[paddingAll(14)]}>
         <Row verticalAlignment="center">
           {props.flame ? (
             <Image

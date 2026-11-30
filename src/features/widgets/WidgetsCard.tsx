@@ -341,7 +341,7 @@ const useStyles = themedStyles(() =>
       borderColor: 'rgba(255,255,255,0.14)',
     },
     // Racha
-    streakOverlay: { padding: spacing.sm + 2 },
+    streakOverlay: { padding: spacing.sm + 2, alignItems: 'center' },
     streakRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
     flame: { width: 22, height: 22 },
     streakNumber: { fontSize: 26, lineHeight: 30, fontWeight: '900', ...shadow },

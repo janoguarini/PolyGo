@@ -5,7 +5,6 @@ import { useCallback, useEffect, useState } from 'react';
 import { Image, Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
   FadeIn,
-  ZoomIn,
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
@@ -193,14 +192,14 @@ export function StreakWidgetPromptView({
   );
 }
 
-/** El widget de la racha, grande e inclinado, con el fuego latiendo. */
+/** El widget de la racha, grande e inclinado, con el fuego latiendo suave. */
 function WidgetHero({ days, label }: { days: number; label: string }) {
   const reduceMotion = useReducedMotion();
   const pulse = useSharedValue(1);
   useEffect(() => {
     if (reduceMotion) return;
     pulse.value = withRepeat(
-      withSequence(withTiming(1.15, { duration: 520 }), withTiming(1, { duration: 520 })),
+      withSequence(withTiming(1.06, { duration: 900 }), withTiming(1, { duration: 900 })),
       -1,
       false,
     );
@@ -209,7 +208,7 @@ function WidgetHero({ days, label }: { days: number; label: string }) {
 
   return (
     <Animated.View
-      entering={reduceMotion ? undefined : ZoomIn.springify().damping(12).delay(120)}
+      entering={reduceMotion ? undefined : FadeIn.duration(280).delay(80)}
       style={styles.heroWrap}
       accessible
       accessibilityLabel={`${days} ${label}`}
@@ -272,7 +271,7 @@ const styles = StyleSheet.create({
     borderWidth: 3,
     borderColor: 'rgba(255,255,255,0.9)',
   },
-  heroOverlay: { padding: 14 },
+  heroOverlay: { padding: 14, alignItems: 'center' },
   heroRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   heroFlame: { width: 34, height: 34 },
   heroNumber: { color: FLAME_ON, fontSize: 40, lineHeight: 44, fontWeight: '900', ...glow },

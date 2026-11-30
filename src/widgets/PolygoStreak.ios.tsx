@@ -19,7 +19,7 @@ import type { StreakWidgetProps } from '@/features/widgets/streak';
 
 /**
  * Widget «Racha» (iOS). Fondo ilustrado a sangre (contentMarginsDisabled en app.json), con el zorro
- * abajo y el número arriba a la izquierda, donde la ilustración deja cielo libre. La llama y el número
+ * abajo y el número arriba al centro, donde la ilustración deja cielo libre. La llama y el número
  * van naranjas con el día hecho y grises con el día pendiente. Corre aislado: sin hooks, imports en
  * ejecución ni constantes de módulo. Datos: src/features/widgets/streak.ts.
  */
@@ -34,7 +34,7 @@ const PolygoStreak = (props: StreakWidgetProps, environment: WidgetEnvironment) 
 
   return (
     <ZStack
-      alignment="topLeading"
+      alignment="top"
       modifiers={[
         containerBackground(done ? '#7C4DFF' : '#6A4BD8', 'widget'),
         widgetURL(props.url),
@@ -52,11 +52,11 @@ const PolygoStreak = (props: StreakWidgetProps, environment: WidgetEnvironment) 
         />
       ) : null}
       <VStack
-        alignment="leading"
+        alignment="center"
         spacing={0}
         modifiers={[
-          padding({ top: large ? 20 : 14, leading: large ? 20 : 14, trailing: 14 }),
-          frame({ maxWidth: Infinity, maxHeight: Infinity, alignment: 'topLeading' }),
+          padding({ top: large ? 20 : 14, leading: 14, trailing: 14 }),
+          frame({ maxWidth: Infinity, maxHeight: Infinity, alignment: 'top' }),
         ]}
       >
         <HStack spacing={large ? 6 : 4}>
