@@ -1,18 +1,20 @@
 import { HAN } from '../shared/languages';
 import { EXTRA_READINGS, segmentReadings, type ReadingDictionary } from '../shared/readings';
 import { writingTaskProblems } from '../shared/writing';
+import { ZH_B1_READINGS } from '../shared/zh-b1-readings';
 import { ZH_COURSE_READINGS } from '../shared/zh-course-readings';
 import { AUTHORED_ID } from './ids-lock';
 import { CURRICULUM_PATH, type PathUnit } from './index';
 import { gradingProblems } from './supplement-checks';
 import type { ExerciseDef, WordDef } from './types';
-import { ZH_COURSE, ZH_PATH } from './zh-course';
+import { ZH_B1_PATH, ZH_COURSE, ZH_LEVELS, ZH_PATH } from './zh-course';
 import { misplacedToneMarks, samePinyin, syllables } from './zh-pinyin';
+import { ZH_B1_WRITING_TASKS } from './zh/b1';
 import { ZH_WRITING_TASKS } from './zh/writing';
 
 /**
- * Reglas del chino A1 U13–U16 y A2 U1–U12 (content/zh-course.ts, docs/ZH_A1_A2.md) y de su escritura
- * (content/zh/writing.ts). Las usan content/__tests__/zh.test.ts y scripts/build-zh-sql.ts (que no
+ * Reglas del chino A1 U13–U16, A2 U1–U12 y B1 U1–U12 (content/zh-course.ts, docs/ZH_A1_A2.md,
+ * docs/ZH_B1.md) y de su escritura (content/zh/writing.ts, content/zh/b1/*.ts). Las usan content/__tests__/zh.test.ts y scripts/build-zh-sql.ts (que no
  * escribe si hay problemas). Vacío = válido. Son las reglas del italiano adaptadas al chino:
  *
  * - Estándar de lección, ids propios, 14–20 palabras por unidad, objetivo y gramática, draft.
@@ -28,6 +30,9 @@ import { ZH_WRITING_TASKS } from './zh/writing';
  * - Pinyin de las respuestas: el que se escribe coincide con el que la app muestra encima de los
  *   caracteres (cambio de tono de 不 y 一 aparte).
  * - Corrección del servidor, context_choice sin `words`, con conceptos y explicación.
+ * - B1: enlaza sólo palabras propias del B1 (publicarlo no depende de otra publicación), audio hasta
+ *   1.0, al menos dos ejercicios de tonos por unidad, y ni sus palabras ni sus lecturas de apoyo
+ *   cambian el pinyin que la app muestra en el A1 y el A2 (zhB1SegmentationChanges).
  */
 
 const PRODUCTION = new Set(['translate_write', 'short_answer']);
@@ -42,7 +47,11 @@ export const TRADITIONAL = new Set([
 ]);
 
 /** Caracteres que se leen distinto según la palabra (sin contar el tono). */
-const POLYPHONES = new Set([...'了得觉长还行都地只乐便重差着干调数和儿哪那什']);
+const POLYPHONES = new Set([
+  ...'了得觉长还行都地只乐便重差着干调数和儿哪那什',
+  // B1: 好 (爱好 hào), 为 (认为 wéi), 空 (空气 kōng).
+  ...'好为空',
+]);
 
 const HAN_RUN = /[㐀-䶿一-鿿]+/g;
 const hanRuns = (text: string) => text.match(HAN_RUN) ?? [];
@@ -56,18 +65,27 @@ const pilotWords = (): WordDef[] => zhPilot().flatMap((p) => p.unit.words);
 
 /** Lecturas del piloto que no son palabras (王明, 妈, 了…): EXTRA_READINGS sin las del curso nuevo. */
 const PILOT_EXTRA = Object.fromEntries(
-  Object.entries(EXTRA_READINGS).filter(([k]) => !(k in ZH_COURSE_READINGS)),
+  Object.entries(EXTRA_READINGS).filter(
+    ([k]) => !(k in ZH_COURSE_READINGS) && !(k in ZH_B1_READINGS),
+  ),
 );
 
-const ORDER = ZH_COURSE.flatMap((l) =>
+/** Lecturas de apoyo y nombres de las unidades nuevas (A1 U13–U16, A2 y B1). */
+const COURSE_READINGS: Readonly<Record<string, string>> = {
+  ...ZH_COURSE_READINGS,
+  ...ZH_B1_READINGS,
+};
+
+const ORDER = ZH_LEVELS.flatMap((l) =>
   l.units.map((u) => ({ level: l.level, position: u.unit.position, def: u })),
 );
 const indexOf = (level: string, position: number) =>
   ORDER.findIndex((o) => o.level === level && o.position === position);
+const ALL_PATHS = [...ZH_PATH, ...ZH_B1_PATH];
 const pathOf = (level: string, position: number) =>
-  ZH_PATH.find((p) => p.level === level && p.unit.position === position);
+  ALL_PATHS.find((p) => p.level === level && p.unit.position === position);
 
-const reading = (text: string) => ZH_COURSE_READINGS[text];
+const reading = (text: string) => COURSE_READINGS[text];
 
 /** Diccionario (texto → pinyin) de lo enseñado antes de la unidad nueva número `index`. */
 export function zhKnownBefore(index: number): Map<string, string> {
@@ -126,7 +144,7 @@ export function zhCharReadingProblems(): string[] {
     ...ORDER.flatMap((o) =>
       o.def.unit.words.map((w) => [w.id, w.text, w.romanization ?? ''] as [string, string, string]),
     ),
-    ...Object.entries(ZH_COURSE_READINGS).map(
+    ...Object.entries(COURSE_READINGS).map(
       ([k, v]) => [`lectura ${k}`, k, v] as [string, string, string],
     ),
   ];
@@ -149,7 +167,11 @@ export function zhCharReadingProblems(): string[] {
   return problems;
 }
 
-export function zhProblems(): string[] {
+/**
+ * Problemas del chino nuevo. `only` («B1 U5») informa sólo los de esa unidad (las demás se recorren
+ * igual, porque lo enseñado se acumula).
+ */
+export function zhProblems(only?: string): string[] {
   const problems: string[] = [...zhCharReadingProblems()];
   const existing = pilotWords();
   const byId = new Map(existing.map((w) => [w.id, w]));
@@ -164,9 +186,12 @@ export function zhProblems(): string[] {
   const stimuli = new Map<string, string>();
   const usedReadings = new Set<string>();
 
-  for (const { level, first, units } of ZH_COURSE)
+  const b1Words = new Set(zhB1WordIds());
+  for (const { level, first, units } of ZH_LEVELS)
     units.forEach(({ unit, names, support }, ui) => {
       const where = `zh ${level} U${unit.position}`;
+      const mark = problems.length;
+      const b1 = level === 'B1';
       const index = indexOf(level, unit.position);
       if (unit.position !== first + ui) problems.push(`${where}: las unidades van seguidas`);
       if (!unit.objective?.trim()) problems.push(`${where}: falta el objetivo comunicativo`);
@@ -269,6 +294,8 @@ export function zhProblems(): string[] {
           for (const id of targets) {
             if (!byId.has(id)) problems.push(`${ex}: palabra ${id} inexistente`);
             else if (!linkable.has(id)) problems.push(`${ex}: enlaza ${id}, que no es de chino`);
+            else if (b1 && !b1Words.has(id))
+              problems.push(`${ex}: enlaza ${id}, que no es del B1 (sólo palabras propias)`);
           }
           if (e.type === 'context_choice') {
             if (e.words.length) problems.push(`${ex}: context_choice va sin words (SRS v1)`);
@@ -283,9 +310,9 @@ export function zhProblems(): string[] {
             if (!e.explanation) problems.push(`${ex}: falta la explicación con la evidencia`);
             if (
               p.stimulus.kind === 'listening' &&
-              (p.stimulus.rate < 0.75 || p.stimulus.rate > 0.9)
+              (p.stimulus.rate < 0.75 || p.stimulus.rate > (b1 ? 1 : 0.9))
             )
-              problems.push(`${ex}: velocidad del audio fuera de 0.75–0.9`);
+              problems.push(`${ex}: velocidad del audio fuera de 0.75–${b1 ? '1.0' : '0.9'}`);
           }
           const bad = new Set<string>();
           const early = new Set<string>();
@@ -356,6 +383,13 @@ export function zhProblems(): string[] {
       for (const w of unit.words)
         if (!introducedTexts.has(w.text))
           problems.push(`${where}: la palabra ${w.id} no se practica`);
+      if (b1) {
+        const tones = unit.lessons
+          .flatMap((l) => l.exercises)
+          .filter((e) => e.prompt === TONE_PROMPT);
+        if (tones.length < 2)
+          problems.push(`${where}: ${tones.length} ejercicios de tonos (al menos 2)`);
+      }
 
       // Ejemplos de palabras, gramática y repasos generados: vocabulario de toda la unidad.
       const generated = pathOf(level, unit.position);
@@ -392,12 +426,62 @@ export function zhProblems(): string[] {
       const joined = [...unitHan].join('|');
       for (const s of support)
         if (!joined.includes(s)) problems.push(`${where}: la palabra de apoyo «${s}» no se usa`);
+      if (only && only !== `${level} U${unit.position}`) problems.length = mark;
     });
 
-  for (const k of Object.keys(ZH_COURSE_READINGS))
+  if (only) return problems;
+  for (const k of Object.keys(COURSE_READINGS))
     if (!usedReadings.has(k))
       problems.push(`lectura «${k}»: no es apoyo ni nombre de ninguna unidad`);
+  for (const k of Object.keys(ZH_B1_READINGS))
+    if (k in ZH_COURSE_READINGS)
+      problems.push(`lectura «${k}»: ya está en shared/zh-course-readings.ts`);
+  problems.push(...zhB1SegmentationChanges().map((c) => `el B1 cambia el pinyin del A1/A2: ${c}`));
   return problems;
+}
+
+/** Palabras del B1 (los ejercicios del B1 sólo enlazan éstas). */
+const zhB1WordIds = () =>
+  ZH_LEVELS.filter((l) => l.level === 'B1').flatMap((l) =>
+    l.units.flatMap((u) => u.unit.words.map((w) => w.id)),
+  );
+
+/**
+ * Textos del A1 y el A2 (piloto, U13–U16, A2 y sus tareas de escritura) cuyo pinyin mostrado cambia
+ * con las palabras y las lecturas de apoyo del B1. Tienen que ser ninguno: publicar el B1 (o las
+ * lecturas nuevas, que viajan con la app) no cambia lo que ya se ve ni los conjuntos de opciones.
+ */
+export function zhB1SegmentationChanges(): string[] {
+  const before = new Map<string, string>(
+    Object.entries(EXTRA_READINGS).filter(([k]) => !(k in ZH_B1_READINGS)),
+  );
+  const after = new Map<string, string>(Object.entries(EXTRA_READINGS));
+  const old = [...pilotWords(), ...ZH_COURSE.flatMap((l) => l.units.flatMap((u) => u.unit.words))];
+  for (const w of old)
+    if (w.romanization) {
+      before.set(w.text, w.romanization);
+      after.set(w.text, w.romanization);
+    }
+  for (const l of ZH_LEVELS.filter((x) => x.level === 'B1'))
+    for (const u of l.units)
+      for (const w of u.unit.words) if (w.romanization) after.set(w.text, w.romanization);
+  const texts = new Map<string, string>();
+  for (const p of [...zhPilot(), ...ZH_PATH]) {
+    for (const w of p.unit.words) for (const run of hanRuns(w.exampleEn)) texts.set(run, w.id);
+    for (const x of p.unit.grammar?.examples ?? [])
+      for (const run of hanRuns(x.target)) texts.set(run, p.unit.title);
+    for (const l of p.lessons) {
+      for (const e of l.exercises) for (const run of hanOf(e)) texts.set(run, l.id);
+      for (const x of l.intro?.examples ?? [])
+        for (const run of hanRuns(x.target)) texts.set(run, l.id);
+    }
+  }
+  for (const t of ZH_WRITING_TASKS)
+    for (const run of hanRuns([t.model, ...t.prompts].join(' '))) texts.set(run, t.id);
+  const out: string[] = [];
+  for (const [run, at] of texts)
+    if (displayedPinyin(run, before) !== displayedPinyin(run, after)) out.push(`${at}: ${run}`);
+  return out;
 }
 
 /**
@@ -424,7 +508,7 @@ export function zhPilotSegmentationChanges(): string[] {
 
 /** Lo enseñado hasta la lección tras la que se ofrece una tarea de escritura. */
 function knownForLesson(lesson: string): Map<string, string> | null {
-  const m = /^zh-(a[12])-u(\d{2})-/.exec(lesson);
+  const m = /^zh-(a[12]|b1)-u(\d{2})-/.exec(lesson);
   if (!m) return null;
   const level = m[1]!.toUpperCase();
   const position = Number(m[2]);
@@ -441,15 +525,15 @@ function knownForLesson(lesson: string): Map<string, string> | null {
 export function zhWritingProblems(): string[] {
   const problems: string[] = [];
   const lessons = new Set(
-    [...zhPilot(), ...ZH_PATH].flatMap((p: PathUnit) => p.lessons.map((l) => l.id)),
+    [...zhPilot(), ...ALL_PATHS].flatMap((p: PathUnit) => p.lessons.map((l) => l.id)),
   );
   const ids = new Set<string>();
-  for (const task of ZH_WRITING_TASKS) {
+  for (const task of [...ZH_WRITING_TASKS, ...ZH_B1_WRITING_TASKS]) {
     problems.push(...writingTaskProblems(task));
     if (ids.has(task.id)) problems.push(`${task.id}: id repetido`);
     ids.add(task.id);
-    if (task.language !== 'zh' || !/^zh\.a[12]\.wt\./.test(task.id))
-      problems.push(`${task.id}: no es una tarea de chino A1/A2`);
+    if (task.language !== 'zh' || !/^zh\.(a[12]|b1)\.wt\./.test(task.id))
+      problems.push(`${task.id}: no es una tarea de chino A1/A2/B1`);
     if (!task.lesson || !lessons.has(task.lesson)) {
       problems.push(`${task.id}: la lección ${task.lesson} no existe`);
       continue;

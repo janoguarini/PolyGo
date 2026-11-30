@@ -3,6 +3,7 @@ import { unitId, type PathUnit } from './index';
 import { unitPath } from './path';
 import { ZH_A1_EXTRA_UNITS } from './zh/a1/extra';
 import { ZH_A2_UNITS } from './zh/a2';
+import { ZH_B1_UNITS } from './zh/b1';
 import type { Level } from './types';
 
 /**
@@ -64,3 +65,27 @@ export const ZH_PATH: PathUnit[] = ZH_COURSE.flatMap(({ language, level, units }
     }),
   })),
 );
+
+/**
+ * Chino B1 U1–U12 (docs/ZH_B1.md). Como el español B1, vive en su propio camino (`ZH_B1_PATH`),
+ * fuera de `ZH_PATH`: la carga y la publicación del A1/A2, la nivelación y Ranked no cambian.
+ * Vocabulario de apoyo y nombres del B1 con su pinyin en shared/zh-b1-readings.ts.
+ */
+export const ZH_B1: ZhLevelDef = { language: 'zh', level: 'B1', first: 1, units: ZH_B1_UNITS };
+
+/** Niveles nuevos en orden (A1 U13–U16, A2, B1): el validador cuenta lo enseñado en este orden. */
+export const ZH_LEVELS: readonly ZhLevelDef[] = [...ZH_COURSE, ZH_B1];
+
+/** Palabras con las que el generador del B1 descarta traducciones ambiguas: todo el chino con B1. */
+export function zhB1KnownWords() {
+  return [...zhKnownWords(), ...ZH_B1.units.flatMap((u) => u.unit.words)];
+}
+
+export const ZH_B1_PATH: PathUnit[] = ZH_B1.units.map(({ unit }) => ({
+  language: ZH_B1.language,
+  level: ZH_B1.level,
+  unit,
+  lessons: unitPath(unit, zhB1KnownWords(), unitId(ZH_B1.language, ZH_B1.level, unit), 'zh', {
+    unitWordsOnly: true,
+  }),
+}));

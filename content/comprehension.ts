@@ -6,7 +6,7 @@ import { ES_B1_PATH, ES_PATH } from './es-course';
 import { FR_B1_PATH, FR_PATH } from './fr-course';
 import { IT_B1_PATH, IT_PATH } from './it-course';
 import { PT_B1_PATH, PT_PATH } from './pt-course';
-import { ZH_PATH } from './zh-course';
+import { ZH_B1_PATH, ZH_PATH } from './zh-course';
 import {
   COMPREHENSION_CODES,
   EN_A1_COMPREHENSION_MAP,
@@ -143,6 +143,7 @@ export const ITEM_REGISTRY_PATH: PathUnit[] = [
   ...ES_PATH,
   ...ES_B1_PATH,
   ...PT_B1_PATH,
+  ...ZH_B1_PATH,
 ];
 
 /**
@@ -168,6 +169,7 @@ export function registryCatalog(base: Catalog = buildCatalog(CURRICULUM_PATH)): 
     buildCatalog(ES_PATH),
     buildCatalog(ES_B1_PATH),
     buildCatalog(PT_B1_PATH),
+    buildCatalog(ZH_B1_PATH),
   ];
   const items = [...base.items, ...extras.flatMap((e) => e.items)];
   const seen = new Set<string>();

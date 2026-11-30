@@ -14,6 +14,7 @@ import { IT_B1_WRITING_TASKS } from './it/b1';
 import { IT_WRITING_TASKS } from './it/writing';
 import { PT_B1_WRITING_TASKS } from './pt/b1';
 import { PT_WRITING_TASKS } from './pt/writing';
+import { ZH_B1_WRITING_TASKS } from './zh/b1';
 import { ZH_WRITING_TASKS } from './zh/writing';
 
 /**
@@ -32,6 +33,7 @@ export const WRITING_TASKS: readonly WritingTaskDef[] = [
   ...IT_B1_WRITING_TASKS,
   // Chino mandarín A1 y A2 (docs/ZH_A1_A2.md).
   ...ZH_WRITING_TASKS,
+  ...ZH_B1_WRITING_TASKS,
   // Francés A1 y A2 (docs/FR_A1_A2.md).
   ...FR_WRITING_TASKS,
   ...FR_B1_WRITING_TASKS,

@@ -1,4 +1,5 @@
 import { HAN } from './languages';
+import { ZH_B1_READINGS } from './zh-b1-readings';
 import { ZH_COURSE_READINGS } from './zh-course-readings';
 
 /**
@@ -22,6 +23,8 @@ export const EXTRA_READINGS: Readonly<Record<string, string>> = {
   没: 'méi',
   // Chino A1 U13–U16 y A2 (docs/ZH_A1_A2.md): nombres y vocabulario de apoyo.
   ...ZH_COURSE_READINGS,
+  // Chino B1 (docs/ZH_B1.md): nombres y vocabulario de apoyo.
+  ...ZH_B1_READINGS,
 };
 
 export interface ReadingSegment {
