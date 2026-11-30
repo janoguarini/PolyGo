@@ -356,6 +356,7 @@ export class Battle {
         isBot: s.info.isBot ?? false,
         rating: s.info.rating,
         gamesPlayed: s.info.gamesPlayed,
+        country: s.info.country ?? null,
       })),
       serverNow: this.clock.now(),
       readyDeadline: this.readyDeadline,

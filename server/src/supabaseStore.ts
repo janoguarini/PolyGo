@@ -139,12 +139,27 @@ export function createSupabaseStore(
       const { data: profile, error } = await db
         .from('profiles')
         .select(
-          'id, username, avatar_id, avatar_path, frame_id, target_language, onboarding_completed_at',
+          'id, username, avatar_id, avatar_path, frame_id, region, target_language, onboarding_completed_at',
         )
         .eq('id', userId)
         .maybeSingle();
       if (error) throw error;
       if (!profile?.username || !profile.onboarding_completed_at) return null;
+
+      // País para el rival: el que eligió, salvo que lo oculte en Configuración (user_settings.show_region).
+      // Si la consulta falla, se juega sin país: nunca impide entrar a la cola.
+      let country: string | null = null;
+      if (profile.region) {
+        const { data: settings, error: settingsError } = await db
+          .from('user_settings')
+          .select('show_region')
+          .eq('user_id', userId)
+          .maybeSingle();
+        if (settingsError)
+          logger.warn('show_region_unavailable', { userId, err: settingsError.message });
+        // Visible por defecto: sólo se oculta si el jugador lo apagó (sin fila de ajustes, se muestra).
+        else if (settings?.show_region !== false) country = profile.region;
+      }
 
       const { data: rating, error: ratingError } = await db
         .from('player_ratings')
@@ -201,6 +216,7 @@ export function createSupabaseStore(
         avatarId: profile.avatar_id,
         avatarPath: profile.avatar_path,
         frameId: profile.frame_id,
+        country,
         languageCode: profile.target_language,
         rating: rating.rating,
         gamesPlayed: rating.games_played,

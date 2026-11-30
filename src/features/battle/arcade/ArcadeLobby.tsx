@@ -3,6 +3,8 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeIn, ZoomIn, useReducedMotion } from 'react-native-reanimated';
 
 import type { PublicPlayer } from '@shared/protocol';
+import { botCountryFor } from '@shared/botIdentities';
+import { COUNTRIES, flagEmoji } from '@shared/profile';
 import { getRank } from '@shared/ranking';
 
 import { TIER_COLORS } from '@/design-system';
@@ -11,6 +13,7 @@ import { ProfileBackdrop } from '@/features/cosmetics/ProfileBackdrop';
 import { useRankLabels } from '@/features/ranked/strings';
 import { useStrings } from '@/i18n';
 import { battleScreenStrings } from '@/i18n/screens/battle';
+import { editProfileStrings } from '@/i18n/screens/editProfile';
 import { avatarPhotoUrl } from '@/lib/avatarPhoto';
 
 import { ratingNote } from '../labels';
@@ -76,7 +79,7 @@ export function ArcadeLobby({
           <View style={styles.versusStack}>
             <PlayerBanner player={me} name={t.you} override={myLook} />
             {counter}
-            <PlayerBanner player={opponent} name={opponent.username ?? '…'} />
+            <PlayerBanner player={opponent} name={opponent.username ?? '…'} seed={state.battleId} />
           </View>
         ) : (
           counter
@@ -90,7 +93,7 @@ export function ArcadeLobby({
   return (
     <Animated.View entering={reduceMotion ? undefined : FadeIn.duration(200)} style={styles.center}>
       <Text style={arcadeText.label}>{t.opponentFound}</Text>
-      <Versus me={me} opponent={opponent} youLabel={t.you} myLook={myLook} />
+      <Versus me={me} opponent={opponent} youLabel={t.you} myLook={myLook} seed={state.battleId} />
       <View style={styles.modeRow}>
         <Text style={styles.mode}>{a.modeName}</Text>
         <View style={styles.duration}>
@@ -126,11 +129,13 @@ function Versus({
   opponent,
   youLabel,
   myLook,
+  seed,
 }: {
   me: PublicPlayer | undefined;
   opponent: PublicPlayer | undefined;
   youLabel: string;
   myLook?: MyLook;
+  seed: string | null;
 }) {
   // Rival encontrado: uno arriba del otro, cada uno a todo el ancho para que se vea su fondo entero.
   return (
@@ -143,7 +148,7 @@ function Versus({
         </View>
         <View style={styles.vsLine} />
       </View>
-      <PlayerBanner player={opponent} name={opponent?.username ?? '…'} />
+      <PlayerBanner player={opponent} name={opponent?.username ?? '…'} seed={seed} />
     </View>
   );
 }
@@ -156,25 +161,38 @@ function PlayerBanner({
   player,
   name,
   override,
+  seed,
 }: {
   player: PublicPlayer | undefined;
   name: string;
   override?: MyLook;
+  /** Id de la partida: con servidores que no mandan el país, el del bot varía por partida. */
+  seed?: string | null;
 }) {
   const t = useStrings(battleScreenStrings);
   const ranks = useRankLabels();
   const look = resolveLook(player, override);
+  const e = useStrings(editProfileStrings);
+  // País: el que manda el servidor; si no lo manda (servidor viejo) y es un bot, uno por partida.
+  const countryCode =
+    player?.country ??
+    (player?.isBot && seed ? botCountryFor(`${seed}:${player.username}`) : null) ??
+    null;
+  const flag = flagEmoji(countryCode);
+  const countryLabel = countryCode
+    ? e.countryName(countryCode, COUNTRIES.find((c) => c.code === countryCode)?.name ?? countryCode)
+    : null;
   const placed = Boolean(player?.isBot) || (player?.gamesPlayed ?? 0) > 0;
   const rating = player?.rating;
   const rank = rating !== undefined ? getRank(rating) : null;
-  const a11y = t.playerA11y(name, placed ? String(rating ?? '') : null);
+  const a11y = `${t.playerA11y(name, placed ? String(rating ?? '') : null)}${countryLabel ? `, ${countryLabel}` : ''}`;
   return (
     <ProfileBackdrop backgroundId={look.backgroundId} style={styles.banner}>
       <View style={styles.bannerContent} accessible accessibilityLabel={a11y}>
         <FramedAvatar
           avatarId={look.avatarId}
           photoUrl={avatarPhotoUrl(player?.avatarPath)}
-          size={look.frameId ? 66 : 72}
+          size={look.frameId ? 84 : 90}
           frameId={look.frameId}
           rating={rating}
         />
@@ -182,6 +200,14 @@ function PlayerBanner({
           <Text style={styles.bannerName} numberOfLines={1}>
             {name}
           </Text>
+          {flag && countryLabel ? (
+            <View style={styles.country}>
+              <Text style={styles.countryFlag}>{flag}</Text>
+              <Text style={styles.countryName} numberOfLines={1}>
+                {countryLabel}
+              </Text>
+            </View>
+          ) : null}
           {rating !== undefined ? (
             <Text style={styles.bannerRating} numberOfLines={1}>
               {placed ? `${rating} ELO` : ranks.unplaced}
@@ -220,11 +246,26 @@ const styles = StyleSheet.create({
   countHead: { alignItems: 'center', gap: 2 },
   // Rival encontrado: tarjetas a todo el ancho, una arriba de la otra, con un VS en el medio.
   versusStack: { alignSelf: 'stretch', gap: 10 },
-  banner: { alignSelf: 'stretch', minHeight: 104, justifyContent: 'center', paddingVertical: 16 },
+  // Tarjetas altas: el fondo de perfil se ve más y la pantalla no queda vacía.
+  // Altura FIJA e igual para todas las tarjetas (rival encontrado y «Prepárate»): el fondo se recorta
+  // siempre igual, tenga o no la línea del país.
+  banner: { alignSelf: 'stretch', height: 168, justifyContent: 'center', paddingVertical: 0 },
+  bannerText: { flex: 1, gap: 4 },
   bannerContent: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingHorizontal: 4 },
-  bannerText: { flex: 1, gap: 2 },
-  bannerName: { color: arcade.text, fontSize: 22, fontWeight: '900' },
-  bannerRating: { color: arcade.muted, fontSize: 15, fontWeight: '800' },
+  bannerName: { color: arcade.text, fontSize: 26, fontWeight: '900' },
+  bannerRating: { color: arcade.muted, fontSize: 16, fontWeight: '800' },
+  country: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    gap: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: arcadeRadii.pill,
+    backgroundColor: 'rgba(0,0,0,0.35)',
+  },
+  countryFlag: { fontSize: 16 },
+  countryName: { color: arcade.text, fontSize: 13, fontWeight: '800' },
   vsRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   vsLine: { flex: 1, height: 1, backgroundColor: arcade.border },
   vsBadge: {

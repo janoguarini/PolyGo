@@ -11,6 +11,8 @@ export interface PlayerInfo {
   frameId?: string | null;
   /** Bot de shared/bots.ts: no tiene cuenta y nunca se conecta. */
   isBot?: boolean;
+  /** País que ve el rival (null si no lo eligió o lo oculta). */
+  country?: string | null;
   languageCode: string;
   rating: number;
   gamesPlayed: number;

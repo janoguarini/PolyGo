@@ -17,7 +17,7 @@ import {
   type ErrorCode,
   type ServerToClientEvents,
 } from '../../shared/protocol';
-import { pickBotIdentity } from '../../shared/botIdentities';
+import { pickBotCountry, pickBotIdentity } from '../../shared/botIdentities';
 import { botTargetScore } from '../../shared/botPacing';
 import { BOT_CALIBRATION, BOT_CONFIG, BOT_ID_PREFIX, pickBot } from '../../shared/bots';
 import {
@@ -669,6 +669,8 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
       avatarId: persona.avatarId,
       avatarPath: null,
       isBot: true,
+      // Varía de partida en partida (la identidad sigue siendo la misma).
+      country: pickBotCountry(random),
       languageCode: info.languageCode,
       rating: persona.rating,
       gamesPlayed: BOT_CONFIG.displayedGames,

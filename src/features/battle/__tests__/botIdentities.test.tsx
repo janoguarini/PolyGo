@@ -290,7 +290,8 @@ describe('rival encontrado (lobby)', () => {
     // Uno arriba del otro con un VS en el medio.
     expect(screen.getByText('VS', { includeHiddenElements: true })).toBeTruthy();
     expect(screen.getByTestId(`fondo:${FEDE.backgroundId}`)).toBeTruthy();
-    expect(screen.getByLabelText('Fede Martínez, 174 ELO')).toBeTruthy();
+    // Con su país (bandera + nombre), para que se sienta internacional.
+    expect(screen.getByLabelText(/^Fede Martínez, 174 ELO, \S/)).toBeTruthy();
     // Ni distintivo ni la palabra «bot» en ningún texto o etiqueta de accesibilidad.
     expect(screen.queryByText('BOT')).toBeNull();
     expect(allText()).not.toMatch(/\bbots?\b|rival(es)? de pr[áa]ctica/i);
@@ -349,7 +350,8 @@ describe('rival encontrado (lobby)', () => {
     expect(screen.getByText('avatar:cat-red marco:frame_master')).toBeTruthy();
     expect(screen.getByTestId(`fondo:${FEDE.backgroundId}`)).toBeTruthy();
     expect(screen.getByLabelText('Tú, 182 ELO')).toBeTruthy();
-    expect(screen.getByLabelText('Fede Martínez, 174 ELO')).toBeTruthy();
+    // Con su país (bandera + nombre), para que se sienta internacional.
+    expect(screen.getByLabelText(/^Fede Martínez, 174 ELO, \S/)).toBeTruthy();
   });
 });
 

@@ -36,6 +36,8 @@ export interface BotIdentity {
   backgroundId: string;
   style: BotIdentityStyle;
   personality: BotPersonality;
+  /** País que se muestra (código ISO de dos letras), fijo por identidad. */
+  country: string;
 }
 
 type Row = readonly [
@@ -217,6 +219,58 @@ const ROWS: readonly Row[] = [
   ],
 ];
 
+/**
+ * Países posibles de un rival de práctica (códigos ISO de COUNTRIES en shared/profile.ts): los nombres
+ * del catálogo son hispanos, así que salen de países hispanohablantes y de EE. UU. Se elige fijo por
+ * id (siempre el mismo país para la misma identidad), para que la partida se sienta internacional.
+ */
+const BOT_COUNTRIES = [
+  'AR',
+  'MX',
+  'ES',
+  'CO',
+  'CL',
+  'UY',
+  'PE',
+  'US',
+  'EC',
+  'VE',
+  'PY',
+  'CR',
+  'DO',
+  'BO',
+  'GT',
+  'PA',
+] as const;
+
+/**
+ * País de un bot para UNA partida: va variando de partida en partida (el servidor lo elige al crear el
+ * bot y lo manda en PublicPlayer.country).
+ */
+export function pickBotCountry(random: () => number): string {
+  return BOT_COUNTRIES[
+    Math.min(BOT_COUNTRIES.length - 1, Math.floor(random() * BOT_COUNTRIES.length))
+  ]!;
+}
+
+/**
+ * País estable para una semilla (p. ej. id de la partida + nombre del bot): con servidores que todavía
+ * no mandan el país, el cliente lo deriva así y también varía de partida en partida.
+ */
+export function botCountryFor(seed: string): string {
+  return countryFor(seed);
+}
+
+/** Hash estable (FNV-1a) → índice en BOT_COUNTRIES. */
+function countryFor(id: string): string {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < id.length; i++) {
+    h ^= id.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return BOT_COUNTRIES[h % BOT_COUNTRIES.length]!;
+}
+
 export const BOT_IDENTITIES: readonly BotIdentity[] = ROWS.map(
   ([id, name, avatarId, frameId, backgroundId, style, personality]) => ({
     id,
@@ -226,6 +280,7 @@ export const BOT_IDENTITIES: readonly BotIdentity[] = ROWS.map(
     backgroundId,
     style,
     personality,
+    country: countryFor(id),
   }),
 );
 
