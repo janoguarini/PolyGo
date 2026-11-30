@@ -54,14 +54,15 @@ describe('pantalla de actualización', () => {
     jest.clearAllMocks();
   });
 
-  it('muestra la versión vieja y la nueva, lo que se conserva y lleva a la tienda', async () => {
+  it('título, novedades y un solo botón «Actualizar PolyGo» que lleva a la tienda (sin versiones)', async () => {
     const onRetry = jest.fn();
     await render(<UpdateRequired compat={compat()} onRetry={onRetry} />);
     expect(screen.getByText('¡Hay una versión nueva de PolyGo!')).toBeTruthy();
-    expect(screen.getByText('1.0.0')).toBeTruthy();
-    expect(screen.getByText('1.2.0')).toBeTruthy();
-    expect(screen.getByText(/Tu progreso, tu racha y tus Polys quedan guardados/)).toBeTruthy();
-    await fireEvent.press(screen.getByText(/Actualizar ahora/));
+    expect(screen.queryByText('1.0.0')).toBeNull();
+    expect(screen.queryByText('1.2.0')).toBeNull();
+    expect(screen.queryByText(/quedan guardados/)).toBeNull();
+    expect(screen.getByText(/Novedades/)).toBeTruthy();
+    await fireEvent.press(screen.getByText(/Actualizar PolyGo/));
     expect(Linking.openURL).toHaveBeenCalledWith('https://apps.apple.com/app/id123');
     await fireEvent.press(screen.getByText('Ya actualicé, reintentar'));
     expect(onRetry).toHaveBeenCalled();

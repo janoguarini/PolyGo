@@ -25,8 +25,8 @@ const NEWS_RING: readonly RingItem[] = [
 
 /**
  * Actualización obligatoria (versión o nivel curricular por debajo del mínimo de app_client_policy).
- * Mismo formato que la pantalla de mantenimiento: degradé, el zorro con la ronda de emojis, la versión
- * nueva en dorado y un botón grande que lleva a la tienda (storeUrl.ts).
+ * Mismo formato que la pantalla de mantenimiento: degradé, el zorro con la ronda de emojis y un botón
+ * grande «Actualizar PolyGo» que lleva a la tienda (storeUrl.ts).
  */
 export function UpdateRequired({
   compat,
@@ -76,24 +76,6 @@ export function UpdateRequired({
             {message}
           </Text>
 
-          {compat.minVersion ? (
-            <View style={styles.versions}>
-              <View style={styles.versionCol}>
-                <Text variant="overline" color="textMuted">
-                  {t.yourVersion}
-                </Text>
-                <Text style={styles.oldVersion}>{compat.installedVersion ?? t.unknownVersion}</Text>
-              </View>
-              <Text style={styles.arrow}>➜</Text>
-              <View style={styles.versionCol}>
-                <Text variant="overline" color="primarySoft">
-                  {t.newVersion}
-                </Text>
-                <Text style={styles.newVersion}>{compat.minVersion}</Text>
-              </View>
-            </View>
-          ) : null}
-
           <View style={styles.perks}>
             {[`⚡ ${t.perkFast}`, `🎁 ${t.perkNew}`, `🛠️ ${t.perkFix}`].map((perk) => (
               <View key={perk} style={styles.perk}>
@@ -102,13 +84,6 @@ export function UpdateRequired({
                 </Text>
               </View>
             ))}
-          </View>
-
-          <View style={styles.safe}>
-            <Text style={styles.safeIcon}>🔒</Text>
-            <Text variant="caption" color="text" style={styles.flex}>
-              {t.safe}
-            </Text>
           </View>
         </View>
 
@@ -130,7 +105,6 @@ const useStyles = themedStyles(() =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.background },
     body: { flex: 1, paddingHorizontal: spacing.xl, justifyContent: 'space-between' },
-    flex: { flex: 1 },
     badge: {
       alignSelf: 'center',
       paddingHorizontal: spacing.md,
@@ -142,27 +116,6 @@ const useStyles = themedStyles(() =>
     },
     content: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.md },
     message: { maxWidth: 340 },
-    versions: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: spacing.lg,
-      paddingVertical: spacing.md,
-      paddingHorizontal: spacing.xl,
-      borderRadius: radii.xl,
-      backgroundColor: colors.brandSolid,
-      borderWidth: 2,
-      borderColor: colors.gold,
-    },
-    versionCol: { alignItems: 'center', gap: spacing.xxs },
-    oldVersion: {
-      fontSize: 22,
-      lineHeight: 28,
-      fontWeight: '700',
-      color: colors.textMuted,
-      textDecorationLine: 'line-through',
-    },
-    arrow: { fontSize: 24, lineHeight: 28, color: colors.gold },
-    newVersion: { fontSize: 32, lineHeight: 38, fontWeight: '900', color: colors.gold },
     perks: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: spacing.sm },
     perk: {
       paddingHorizontal: spacing.md,
@@ -172,19 +125,6 @@ const useStyles = themedStyles(() =>
       borderWidth: 1,
       borderColor: colors.brandBorder,
     },
-    safe: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: spacing.sm,
-      maxWidth: 360,
-      paddingVertical: spacing.sm,
-      paddingHorizontal: spacing.md,
-      borderRadius: radii.lg,
-      backgroundColor: colors.inset,
-      borderWidth: 1,
-      borderColor: colors.border,
-    },
-    safeIcon: { fontSize: 18, lineHeight: 22 },
     actions: { gap: spacing.xs },
   }),
 );
