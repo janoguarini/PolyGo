@@ -23,14 +23,12 @@ import {
 } from 'react-native';
 import Animated, {
   Easing,
-  ZoomIn,
   cancelAnimation,
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
   withRepeat,
   withSequence,
-  withSpring,
   withTiming,
 } from 'react-native-reanimated';
 
@@ -166,14 +164,9 @@ export function StreakCalendar({
                 >
                   <PulsingFlame lit={activeToday} animate={visible && !reduceMotion} />
                   <View style={styles.heroCount}>
-                    <Animated.View
-                      key={visible ? 'open' : 'closed'}
-                      entering={reduceMotion ? undefined : ZoomIn.springify().damping(9)}
-                    >
-                      <Text variant="display" style={[styles.onFire, styles.bigNumber]}>
-                        {streak}
-                      </Text>
-                    </Animated.View>
+                    <Text variant="display" style={[styles.onFire, styles.bigNumber]}>
+                      {streak}
+                    </Text>
                     <Text variant="bodyStrong" style={styles.onFireSoft}>
                       {t.streakCount(streak)}
                     </Text>
@@ -191,7 +184,7 @@ export function StreakCalendar({
                       )}
                     </Text>
                   </View>
-                  <ProgressBar progress={milestone.progress} animate={visible && !reduceMotion} />
+                  <ProgressBar progress={milestone.progress} />
                 </View>
               </LinearGradient>
 
@@ -318,8 +311,6 @@ export function StreakCalendar({
                             <DayCell
                               key={day.key}
                               day={day}
-                              order={w * 7 + i}
-                              animate={visible && !reduceMotion}
                               perfect={perfect}
                               linkLeft={inChain && linked(week[i - 1])}
                               linkRight={inChain && linked(week[i + 1])}
@@ -394,42 +385,29 @@ function PulsingFlame({ lit, animate }: { lit: boolean; animate: boolean }) {
     );
     return () => cancelAnimation(pulse);
   }, [animate, lit, pulse]);
+  // Sólo el halo respira (brillo, sin cambiar de tamaño); la llama queda quieta.
   const glow = useAnimatedStyle(() => ({
-    opacity: (lit ? 0.35 : 0.12) + pulse.value * (lit ? 0.35 : 0.12),
-    transform: [{ scale: 1 + pulse.value * (lit ? 0.25 : 0.1) }],
-  }));
-  const flame = useAnimatedStyle(() => ({
-    transform: [
-      { scale: 1 + pulse.value * (lit ? 0.08 : 0.03) },
-      { rotate: `${pulse.value * 4 - 2}deg` },
-    ],
+    opacity: (lit ? 0.35 : 0.12) + pulse.value * (lit ? 0.2 : 0.06),
   }));
   return (
     <View style={styles.flameBox}>
-      {/* Halo dorado en dos capas (afuera suave, adentro intenso) que late con la llama. */}
+      {/* Halo dorado en dos capas (afuera suave, adentro intenso). */}
       <Animated.View style={[styles.flameGlow, glow]} />
       <Animated.View style={[styles.flameGlowCore, glow]} />
-      <Animated.View style={flame}>
-        <Image
-          source={lit ? FLAME_3D : FLAME_3D_OFF}
-          style={styles.flameArt}
-          accessibilityIgnoresInvertColors
-        />
-      </Animated.View>
+      <Image
+        source={lit ? FLAME_3D : FLAME_3D_OFF}
+        style={styles.flameArt}
+        accessibilityIgnoresInvertColors
+      />
     </View>
   );
 }
 
-function ProgressBar({ progress, animate }: { progress: number; animate: boolean }) {
+function ProgressBar({ progress }: { progress: number }) {
   const styles = useStyles();
-  const fill = useSharedValue(animate ? 0 : progress);
-  useEffect(() => {
-    fill.value = animate ? withSpring(progress, { damping: 14 }) : progress;
-  }, [animate, progress, fill]);
-  const bar = useAnimatedStyle(() => ({ width: `${Math.max(4, fill.value * 100)}%` }));
   return (
     <View style={styles.track}>
-      <Animated.View style={[styles.trackFill, bar]} />
+      <View style={[styles.trackFill, { width: `${Math.max(4, progress * 100)}%` }]} />
     </View>
   );
 }
@@ -437,33 +415,19 @@ function ProgressBar({ progress, animate }: { progress: number; animate: boolean
 function DayCell({
   day,
   label,
-  order,
-  animate,
   perfect,
   linkLeft,
   linkRight,
 }: {
   day: CalendarDay;
   label: string;
-  order: number;
-  animate: boolean;
   perfect: boolean;
   linkLeft: boolean;
   linkRight: boolean;
 }) {
   const styles = useStyles();
   const band = perfect ? styles.bandPerfect : styles.band;
-  const pulse = useSharedValue(0);
   const pendingToday = day.isToday && !day.studied && !day.frozen;
-  useEffect(() => {
-    if (!animate || !pendingToday) return;
-    pulse.value = withRepeat(withTiming(1, { duration: 900 }), -1, true);
-    return () => cancelAnimation(pulse);
-  }, [animate, pendingToday, pulse]);
-  const ring = useAnimatedStyle(() => ({
-    opacity: 1 - pulse.value * 0.6,
-    transform: [{ scale: 1 + pulse.value * 0.12 }],
-  }));
 
   const dot = (
     <View
@@ -492,18 +456,8 @@ function DayCell({
     <View style={styles.cell} accessible accessibilityLabel={label}>
       {linkLeft ? <View style={[band, styles.bandLeft]} /> : null}
       {linkRight ? <View style={[band, styles.bandRight]} /> : null}
-      {pendingToday ? <Animated.View style={[styles.todayRing, ring]} /> : null}
-      {animate && day.studied ? (
-        <Animated.View
-          entering={ZoomIn.delay(Math.min(order * 14, 500))
-            .springify()
-            .damping(11)}
-        >
-          {dot}
-        </Animated.View>
-      ) : (
-        dot
-      )}
+      {pendingToday ? <View style={styles.todayRing} /> : null}
+      {dot}
     </View>
   );
 }
@@ -533,7 +487,7 @@ function Legend({ swatch, children }: { swatch: ReactNode; children: string }) {
   );
 }
 
-const DOT = 34;
+const DOT = 30;
 
 const useStyles = themedStyles(() =>
   StyleSheet.create({
@@ -541,10 +495,12 @@ const useStyles = themedStyles(() =>
       flex: 1,
       justifyContent: 'center',
       padding: spacing.lg,
+      // Margen arriba y abajo: el calendario no ocupa toda la pantalla.
+      paddingVertical: spacing.huge + spacing.xxl,
       backgroundColor: 'rgba(7,6,15,0.78)',
     },
     sheetWrap: { width: '100%', maxWidth: 420, maxHeight: '100%', alignSelf: 'center' },
-    sheet: { gap: spacing.md, borderColor: colors.brandBorder, overflow: 'hidden' },
+    sheet: { gap: spacing.sm + 2, borderColor: colors.brandBorder, overflow: 'hidden' },
     flex: { flex: 1 },
     pressed: { opacity: 0.7 },
     hero: { borderRadius: 18, padding: spacing.md, gap: spacing.sm },
@@ -561,23 +517,23 @@ const useStyles = themedStyles(() =>
     },
     heroBody: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
     heroCount: { flex: 1 },
-    bigNumber: { fontSize: 52, lineHeight: 58, fontVariant: ['tabular-nums'] },
-    flameBox: { width: 96, height: 96, alignItems: 'center', justifyContent: 'center' },
+    bigNumber: { fontSize: 44, lineHeight: 50, fontVariant: ['tabular-nums'] },
+    flameBox: { width: 72, height: 72, alignItems: 'center', justifyContent: 'center' },
     flameGlow: {
       position: 'absolute',
-      width: 96,
-      height: 96,
-      borderRadius: 48,
+      width: 72,
+      height: 72,
+      borderRadius: 36,
       backgroundColor: '#FDE68A',
     },
     flameGlowCore: {
       position: 'absolute',
-      width: 58,
-      height: 58,
-      borderRadius: 29,
+      width: 44,
+      height: 44,
+      borderRadius: 22,
       backgroundColor: '#FFF7D6',
     },
-    flameArt: { width: 80, height: 80 },
+    flameArt: { width: 60, height: 60 },
     milestone: { gap: 6 },
     milestoneRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
     track: {
@@ -602,7 +558,7 @@ const useStyles = themedStyles(() =>
       alignItems: 'center',
       justifyContent: 'center',
       gap: spacing.xs,
-      paddingVertical: 14,
+      paddingVertical: 12,
       borderRadius: 14,
     },
     ctaPressed: { opacity: 0.85, transform: [{ scale: 0.98 }] },
@@ -628,7 +584,7 @@ const useStyles = themedStyles(() =>
     },
     navDisabled: { opacity: 0.35 },
     week: { flexDirection: 'row' },
-    grid: { gap: spacing.xs, minHeight: 6 * DOT },
+    grid: { gap: 2, minHeight: 6 * DOT },
     cell: { flex: 1, alignItems: 'center', justifyContent: 'center', minHeight: DOT },
     band: {
       position: 'absolute',

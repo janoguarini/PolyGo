@@ -62,9 +62,6 @@ export const smartStrings = defineStrings({
     ],
     smartChannelName: 'Avisos personalizados',
     smartChannelDescription: 'Un aviso por día a tu hora de práctica, con lo que más te sirve.',
-    smartToggle: 'Avisos inteligentes',
-    smartHint:
-      'Un segundo aviso a la hora en que sueles practicar, con lo que más te sirve ese día.',
   },
   en: {
     streak: (days: number): [Msg, Msg] => [
@@ -109,9 +106,6 @@ export const smartStrings = defineStrings({
     ],
     smartChannelName: 'Personalized reminders',
     smartChannelDescription: 'One reminder a day at your practice time, with what helps you most.',
-    smartToggle: 'Smart reminders',
-    smartHint:
-      'A second reminder at the time you usually practice, with what helps you most that day.',
   },
   'pt-BR': {
     streak: (days: number): [Msg, Msg] => [
@@ -174,9 +168,6 @@ export const smartStrings = defineStrings({
     ],
     smartChannelName: 'Avisos personalizados',
     smartChannelDescription: 'Um aviso por dia no seu horário de prática, com o que mais te ajuda.',
-    smartToggle: 'Avisos inteligentes',
-    smartHint:
-      'Um segundo aviso no horário em que você costuma praticar, com o que mais te ajuda naquele dia.',
   },
   it: {
     streak: (days: number): [Msg, Msg] => [
@@ -243,9 +234,6 @@ export const smartStrings = defineStrings({
     smartChannelName: 'Avvisi personalizzati',
     smartChannelDescription:
       'Un avviso al giorno all’ora in cui fai pratica, con ciò che ti serve di più.',
-    smartToggle: 'Avvisi intelligenti',
-    smartHint:
-      'Un secondo avviso all’ora in cui di solito fai pratica, con ciò che ti serve di più quel giorno.',
   },
   fr: {
     streak: (days: number): [Msg, Msg] => [
@@ -301,9 +289,7 @@ export const smartStrings = defineStrings({
       { title: '🦊 On continue ?', body: `Reviens à ton ${language} avec une petite leçon.` },
     ],
     smartChannelName: 'Rappels personnalisés',
-    smartChannelDescription: 'Un rappel par jour à ton heure de pratique, avec ce qui t’aide le plus.',
-    smartToggle: 'Rappels intelligents',
-    smartHint:
-      'Un deuxième rappel à l’heure où tu pratiques d’habitude, avec ce qui t’aide le plus ce jour-là.',
+    smartChannelDescription:
+      'Un rappel par jour à ton heure de pratique, avec ce qui t’aide le plus.',
   },
 });

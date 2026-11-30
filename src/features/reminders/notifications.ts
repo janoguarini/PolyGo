@@ -179,7 +179,8 @@ export async function syncReminders(
     now,
     prefs,
     ...state,
-    smart: smart ? { enabled: prefs.smart !== false, ...smart } : null,
+    // Siempre activos: quien acepta las notificaciones de la app recibe también los inteligentes.
+    smart: smart ? { enabled: true, ...smart } : null,
   });
   let daily = 0;
   let smartN = 0;
