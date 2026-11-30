@@ -13,7 +13,7 @@ import {
 } from 'react-native';
 import Animated, {
   Easing,
-  ZoomIn,
+  FadeIn,
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
@@ -125,7 +125,8 @@ export default function WelcomeRewardsScreen() {
   const inner = contentWidth(width);
   // Todo tiene que entrar sin scroll en un teléfono común (≈844 pt) y llenar la pantalla en los altos:
   // el cofre y las casillas crecen con el alto disponible.
-  const chestSize = Math.round(Math.min(Math.max(height * 0.16, 80), 170, inner * 0.46));
+  // Cofre más chico que antes: así la recompensa legendaria (día 7) entra sin scroll.
+  const chestSize = Math.round(Math.min(Math.max(height * 0.115, 72), 120, inner * 0.36));
   const tileArt = Math.round(Math.min(Math.max(height * 0.05, 36), 52));
   const regular = data.days.filter((d) => d.day < data.total);
   const finale = data.days.find((d) => d.day === data.total);
@@ -552,7 +553,7 @@ function ClaimResult({ result }: { result: WelcomeClaim }) {
   const t = useStrings(welcomeRewardsStrings);
   const item = cosmeticById(result.item);
   return (
-    <Animated.View entering={ZoomIn.springify()} style={styles.prize}>
+    <Animated.View entering={FadeIn.duration(220)} style={styles.prize}>
       {item ? <Gift color={colors.gold} size={24} /> : <PolyCoin size={26} />}
       <Text variant="bodyStrong" color="gold" style={styles.shrink}>
         {item
@@ -605,13 +606,13 @@ const useStyles = themedStyles(() =>
       borderWidth: 1,
       borderColor: 'rgba(184, 77, 255, 0.5)',
       alignItems: 'center',
-      paddingTop: spacing.xxs,
-      paddingBottom: spacing.md,
+      paddingTop: 0,
+      paddingBottom: spacing.sm,
       paddingHorizontal: spacing.lg,
       overflow: 'hidden',
     },
     heroText: { gap: 2, marginTop: -spacing.xs, alignItems: 'center', alignSelf: 'stretch' },
-    heroTitle: { fontSize: 22, lineHeight: 28, fontWeight: '800' },
+    heroTitle: { fontSize: 19, lineHeight: 24, fontWeight: '800' },
 
     calendar: { gap: spacing.sm },
     calendarHead: {

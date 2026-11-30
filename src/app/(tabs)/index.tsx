@@ -43,7 +43,7 @@ import { WarmLesson } from '@/features/learning/lessonWarmup';
 import { daysLabel } from '@/features/learning/streak';
 import { streakStrings } from '@/features/learning/strings';
 import { useDailyMissions } from '@/features/missions/api';
-import { EnergyChip, EnergyPanel } from '@/features/plus/components/Energy';
+import { EnergyButton, EnergyPanel } from '@/features/plus/components/Energy';
 import { useEnergy } from '@/features/plus/api';
 import { PolysChip } from '@/features/polys/PolysChip';
 import { useStreakRepair } from '@/features/polys/api';
@@ -79,7 +79,6 @@ export default function HomeScreen() {
   const missions = useDailyMissions();
   const streakRepair = useStreakRepair();
   const energy = useEnergy();
-  const [energyOpen, setEnergyOpen] = useState(false);
   const [calendarOpen, setCalendarOpen] = useState(false);
   usePrefetchLanguagePaths(me.data?.profile.target_language);
   const scrollRef = useRef<ScrollViewInstance>(null);
@@ -182,7 +181,7 @@ export default function HomeScreen() {
           </Pressable>
         </View>
         <TourTarget id="learn-stats" style={styles.stats}>
-          <EnergyChip open={energyOpen} onPress={() => setEnergyOpen((o) => !o)} />
+          <EnergyButton />
           <PolysChip />
           {/* Tocar la racha abre su calendario (sólo lectura: no cambia la racha). */}
           <Pressable
@@ -227,7 +226,8 @@ export default function HomeScreen() {
         activeToday={activeToday}
         freezes={freezes}
       />
-      {energyOpen || outOfEnergy ? <EnergyPanel compact={!energyOpen} /> : null}
+      {/* Sin energía, el panel queda a la vista; si no, se abre en un globo desde el chip. */}
+      {outOfEnergy ? <EnergyPanel compact /> : null}
       {streakRepair.data ? (
         <Pressable
           accessibilityRole="button"

@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, {
   Easing,
-  ZoomIn,
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
@@ -44,6 +43,18 @@ export const LEGEND = {
  * luz; `celebrate` reproduce la apertura (sólo tras un cobro real). Decorativo: el texto accesible
  * lo pone la pantalla.
  */
+/** Apertura suave del cofre: fundido y un 8 % de escala, sin rebote. */
+const openIn = () => {
+  'worklet';
+  return {
+    initialValues: { opacity: 0, transform: [{ scale: 0.92 }] },
+    animations: {
+      opacity: withTiming(1, { duration: 220 }),
+      transform: [{ scale: withTiming(1, { duration: 320, easing: Easing.out(Easing.quad) }) }],
+    },
+  };
+};
+
 export function LegendaryChest({
   size,
   open,
@@ -136,7 +147,7 @@ export function LegendaryChest({
       <Animated.View style={floatStyle}>
         <Animated.View
           key={open ? 'open' : 'closed'}
-          entering={celebrate && !reduceMotion ? ZoomIn.springify().damping(9) : undefined}
+          entering={celebrate && !reduceMotion ? openIn : undefined}
         >
           {open ? (
             <OpenChestArt width={chestW} height={chestH} />

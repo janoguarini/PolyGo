@@ -11,7 +11,7 @@ import {
   X,
   Zap,
 } from 'lucide-react-native';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useContext, useEffect, useState, type ReactNode } from 'react';
 import {
   ActivityIndicator,
   Image,
@@ -21,6 +21,7 @@ import {
   StyleSheet,
   View,
 } from 'react-native';
+import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import Animated, {
   Easing,
   cancelAnimation,
@@ -78,6 +79,8 @@ export function StreakCalendar({
   const t = useStrings(streakStrings);
   const locale = useLocale();
   const reduceMotion = useReducedMotion();
+  // Sin proveedor (tests), sin márgenes extra.
+  const insets = useContext(SafeAreaInsetsContext) ?? { top: 0, bottom: 0 };
   const now = new Date();
   const [month, setMonth] = useState({ year: now.getFullYear(), month: now.getMonth() });
   const { from, to } = monthRange(month.year, month.month);
@@ -131,7 +134,11 @@ export function StreakCalendar({
 
   return (
     <Modal transparent visible={visible} animationType="fade" onRequestClose={close}>
-      <Pressable style={styles.backdrop} accessibilityLabel={t.close} onPress={close}>
+      <Pressable
+        style={[styles.backdrop, { paddingTop: insets.top + 8, paddingBottom: insets.bottom + 8 }]}
+        accessibilityLabel={t.close}
+        onPress={close}
+      >
         {/* Los toques dentro de la tarjeta no cierran el calendario. */}
         <Pressable onPress={() => undefined} accessible={false} style={styles.sheetWrap}>
           <ScrollView bounces={false} showsVerticalScrollIndicator={false}>
@@ -186,28 +193,43 @@ export function StreakCalendar({
                   </View>
                   <ProgressBar progress={milestone.progress} />
                 </View>
+
+                {/* Estadísticas del mes en pastillas chicas: lo principal es la racha y el calendario. */}
+                <View style={styles.stats}>
+                  <Stat
+                    icon={<CalendarCheck color="#FFFFFF" size={14} />}
+                    value={stats.studied}
+                    label={t.statMonth}
+                  />
+                  <Stat
+                    icon={<Zap color={colors.gold} fill={colors.gold} size={14} />}
+                    value={stats.bestRun}
+                    label={t.statBest}
+                  />
+                  <Stat
+                    icon={<Snowflake color={colors.info} size={14} />}
+                    value={freezes}
+                    label={t.statFreezes}
+                  />
+                </View>
               </LinearGradient>
 
-              <View
-                style={[styles.status, activeToday ? styles.statusSafe : styles.statusRisk]}
-                accessible
-                accessibilityLabel={`${status.title}. ${status.sub}`}
-              >
-                {activeToday ? (
-                  <ShieldCheck color={colors.success} size={22} />
-                ) : (
-                  <Flame color={colors.streak} size={22} />
-                )}
-                <View style={styles.flex}>
-                  <Text variant="bodyStrong" color={activeToday ? 'success' : 'streak'}>
+              {/* Un solo bloque: si hoy ya estudiaste, la confirmación; si no, el botón con el aviso. */}
+              {activeToday ? (
+                <View
+                  style={[styles.status, styles.statusSafe]}
+                  accessible
+                  accessibilityLabel={`${status.title}. ${status.sub}`}
+                >
+                  <ShieldCheck color={colors.success} size={20} />
+                  <Text variant="bodyStrong" color="success" style={styles.flex}>
                     {status.title}
                   </Text>
-                  <Text variant="caption">{status.sub}</Text>
                 </View>
-              </View>
-              {!activeToday ? (
+              ) : (
                 <Pressable
                   accessibilityRole="button"
+                  accessibilityLabel={`${t.practiceNow}. ${status.title}`}
                   onPress={practice}
                   style={({ pressed }) => [pressed && styles.ctaPressed]}
                 >
@@ -217,31 +239,18 @@ export function StreakCalendar({
                     end={{ x: 1, y: 0 }}
                     style={styles.cta}
                   >
-                    <Flame color="#FFFFFF" fill="#FFFFFF" size={18} />
-                    <Text variant="bodyStrong" style={styles.onFire}>
-                      {t.practiceNow}
-                    </Text>
+                    <Flame color="#FFFFFF" fill="#FFFFFF" size={20} />
+                    <View>
+                      <Text variant="bodyStrong" style={styles.onFire}>
+                        {t.practiceNow}
+                      </Text>
+                      <Text variant="caption" style={styles.onFireSoft} numberOfLines={1}>
+                        {status.title}
+                      </Text>
+                    </View>
                   </LinearGradient>
                 </Pressable>
-              ) : null}
-
-              <View style={styles.stats}>
-                <Stat
-                  icon={<CalendarCheck color={colors.streak} size={18} />}
-                  value={stats.studied}
-                  label={t.statMonth}
-                />
-                <Stat
-                  icon={<Zap color={colors.gold} fill={colors.gold} size={18} />}
-                  value={stats.bestRun}
-                  label={t.statBest}
-                />
-                <Stat
-                  icon={<Snowflake color={colors.info} size={18} />}
-                  value={freezes}
-                  label={t.statFreezes}
-                />
-              </View>
+              )}
 
               <View style={styles.monthRow}>
                 <Pressable
@@ -467,10 +476,10 @@ function Stat({ icon, value, label }: { icon: ReactNode; value: number; label: s
   return (
     <View style={styles.stat} accessible accessibilityLabel={`${label}: ${value}`}>
       {icon}
-      <Text variant="bodyStrong" color="textStrong" style={styles.tabular}>
+      <Text variant="caption" style={[styles.onFire, styles.statValue]}>
         {value}
       </Text>
-      <Text variant="caption" numberOfLines={1}>
+      <Text variant="caption" style={styles.onFireSoft} numberOfLines={1}>
         {label}
       </Text>
     </View>
@@ -494,16 +503,15 @@ const useStyles = themedStyles(() =>
     backdrop: {
       flex: 1,
       justifyContent: 'center',
-      padding: spacing.lg,
-      // Margen arriba y abajo: el calendario no ocupa toda la pantalla.
-      paddingVertical: spacing.huge + spacing.xxl,
+      // Margen mínimo a los costados; arriba y abajo lo pone el área segura (ver el componente).
+      paddingHorizontal: spacing.md,
       backgroundColor: 'rgba(7,6,15,0.78)',
     },
     sheetWrap: { width: '100%', maxWidth: 420, maxHeight: '100%', alignSelf: 'center' },
     sheet: { gap: spacing.sm + 2, borderColor: colors.brandBorder, overflow: 'hidden' },
     flex: { flex: 1 },
     pressed: { opacity: 0.7 },
-    hero: { borderRadius: 18, padding: spacing.md, gap: spacing.sm },
+    hero: { borderRadius: 18, padding: spacing.md, gap: spacing.xs + 2 },
     heroTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     onFire: { color: '#FFFFFF' },
     onFireSoft: { color: 'rgba(255,255,255,0.88)' },
@@ -517,23 +525,23 @@ const useStyles = themedStyles(() =>
     },
     heroBody: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
     heroCount: { flex: 1 },
-    bigNumber: { fontSize: 44, lineHeight: 50, fontVariant: ['tabular-nums'] },
-    flameBox: { width: 72, height: 72, alignItems: 'center', justifyContent: 'center' },
+    bigNumber: { fontSize: 38, lineHeight: 42, fontVariant: ['tabular-nums'] },
+    flameBox: { width: 58, height: 58, alignItems: 'center', justifyContent: 'center' },
     flameGlow: {
       position: 'absolute',
-      width: 72,
-      height: 72,
-      borderRadius: 36,
+      width: 58,
+      height: 58,
+      borderRadius: 29,
       backgroundColor: '#FDE68A',
     },
     flameGlowCore: {
       position: 'absolute',
-      width: 44,
-      height: 44,
-      borderRadius: 22,
+      width: 36,
+      height: 36,
+      borderRadius: 18,
       backgroundColor: '#FFF7D6',
     },
-    flameArt: { width: 60, height: 60 },
+    flameArt: { width: 48, height: 48 },
     milestone: { gap: 6 },
     milestoneRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
     track: {
@@ -557,20 +565,22 @@ const useStyles = themedStyles(() =>
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      gap: spacing.xs,
-      paddingVertical: 12,
+      gap: spacing.sm,
+      paddingVertical: 8,
       borderRadius: 14,
     },
     ctaPressed: { opacity: 0.85, transform: [{ scale: 0.98 }] },
-    stats: { flexDirection: 'row', gap: spacing.sm },
+    stats: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
     stat: {
-      flex: 1,
+      flexDirection: 'row',
       alignItems: 'center',
-      gap: 2,
-      paddingVertical: spacing.sm,
-      borderRadius: 14,
-      backgroundColor: colors.surfaceRaised,
+      gap: 4,
+      paddingHorizontal: 8,
+      paddingVertical: 3,
+      borderRadius: 999,
+      backgroundColor: 'rgba(0,0,0,0.25)',
     },
+    statValue: { fontWeight: '900', fontVariant: ['tabular-nums'] },
     tabular: { fontVariant: ['tabular-nums'] },
     monthRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     monthTitle: { flex: 1, textAlign: 'center' },

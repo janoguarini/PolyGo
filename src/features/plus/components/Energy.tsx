@@ -1,7 +1,9 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { ChevronRight, CloudOff, Infinity as InfinityIcon, Zap } from 'lucide-react-native';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { useRef, useState, type ComponentRef } from 'react';
+import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import Animated, { FadeIn } from 'react-native-reanimated';
 
 import type { EnergyView } from '@shared/energy';
 
@@ -64,6 +66,47 @@ export function EnergyChip({ open, onPress }: { open: boolean; onPress: () => vo
   );
 }
 
+/**
+ * Chip de energía con su globo: al tocarlo, el panel aparece al instante flotando debajo del chip
+ * (sin mover la pantalla). El estado abierto vive acá, no en la pantalla de Aprender: abrirlo no
+ * vuelve a dibujar el mapa de lecciones, que era lo que lo hacía lento.
+ */
+export function EnergyButton() {
+  const styles = useStyles();
+  const t = useStrings(energyStrings);
+  const anchor = useRef<ComponentRef<typeof View>>(null);
+  const [top, setTop] = useState<number | null>(null);
+  const close = () => setTop(null);
+  const open = () => {
+    const node = anchor.current;
+    if (!node) return;
+    node.measureInWindow((_x, y, _w, h) => setTop(y + h + 8));
+  };
+  return (
+    <>
+      <View ref={anchor} collapsable={false}>
+        <EnergyChip open={top !== null} onPress={top === null ? open : close} />
+      </View>
+      <Modal transparent visible={top !== null} animationType="none" onRequestClose={close}>
+        <Pressable
+          style={StyleSheet.absoluteFill}
+          onPress={close}
+          accessibilityLabel={t.chipHideHint}
+        />
+        {top !== null ? (
+          <Animated.View
+            entering={FadeIn.duration(120)}
+            style={[styles.popover, { top }]}
+            pointerEvents="box-none"
+          >
+            <EnergyPanel onNavigate={close} />
+          </Animated.View>
+        ) : null}
+      </Modal>
+    </>
+  );
+}
+
 /** Barra de unidades (5 segmentos). */
 function EnergyPips({ view }: { view: EnergyView }) {
   const styles = useStyles();
@@ -80,7 +123,14 @@ function EnergyPips({ view }: { view: EnergyView }) {
  * Energía: cuánta hay y cuándo vuelve (las barras lo explican, sin reglas en texto) y un solo llamado:
  * «¿Quieres energía ilimitada?», que lleva a PolyGo Plus.
  */
-export function EnergyPanel({ compact = false }: { compact?: boolean }) {
+export function EnergyPanel({
+  compact = false,
+  onNavigate,
+}: {
+  compact?: boolean;
+  /** Se llama antes de ir a otra pantalla (p. ej. cerrar el globo que lo contiene). */
+  onNavigate?: () => void;
+}) {
   const styles = useStyles();
   const t = useStrings(energyStrings);
   const { view, isPending, isError, isStale, refetch } = useEnergy();
@@ -133,7 +183,10 @@ export function EnergyPanel({ compact = false }: { compact?: boolean }) {
         <Pressable
           accessibilityRole="link"
           accessibilityLabel={t.plusLinkA11y}
-          onPress={() => router.push('/plus')}
+          onPress={() => {
+            onNavigate?.();
+            router.push('/plus');
+          }}
           style={({ pressed }) => [pressed && styles.pressed]}
         >
           <LinearGradient
@@ -172,6 +225,16 @@ const useStyles = themedStyles(() =>
     amount: { fontVariant: ['tabular-nums'] },
     pressed: { opacity: 0.75 },
     panel: { gap: spacing.sm },
+    popover: {
+      position: 'absolute',
+      left: spacing.lg,
+      right: spacing.lg,
+      shadowColor: '#000',
+      shadowOpacity: 0.5,
+      shadowRadius: 20,
+      shadowOffset: { width: 0, height: 8 },
+      elevation: 16,
+    },
     row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
     flex: { flex: 1 },
     pips: { flexDirection: 'row', gap: spacing.xs },

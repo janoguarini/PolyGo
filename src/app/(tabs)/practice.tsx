@@ -80,42 +80,39 @@ export default function PracticeScreen() {
           <Text color="text">{t.subtitle}</Text>
         </View>
         <View style={styles.mascot} pointerEvents="none">
-          <Mascot pose="thinking" height={124} />
+          <Mascot pose="thinking" height={84} />
         </View>
       </View>
 
       {wordOfDay.data ? (
-        <BrandCard contentStyle={styles.wordCard}>
+        <BrandCard glow contentStyle={styles.wordCard}>
+          {/* Todo centrado: la etiqueta, la palabra en dorado (protagonista) y su ejemplo. */}
           <View style={styles.wordTop}>
             <View style={styles.overlinePill}>
-              <Text variant="overline" color="textStrong">
-                {t.wordOfDay}
+              <Text variant="overline" style={styles.goldText}>
+                ⭐ {t.wordOfDay}
               </Text>
             </View>
-            <SpeakButton text={wordOfDay.data.text} />
-          </View>
-          <View style={styles.wordBody}>
-            <View style={styles.flex}>
-              <Text variant="title" color="textStrong" style={styles.word} numberOfLines={2}>
-                {wordOfDay.data.emoji ? `${wordOfDay.data.emoji} ` : ''}
-                {wordOfDay.data.text}
-              </Text>
-              <Text color="text" style={styles.ipa}>
-                {wordOfDay.data.ipa} · {wordOfDay.data.translation_es}
-              </Text>
+            <View style={styles.speak}>
+              <SpeakButton text={wordOfDay.data.text} />
             </View>
-            {wordOfDay.data.example_en ? (
-              <>
-                <View style={styles.divider} />
-                <View style={styles.flex}>
-                  <HighlightedExample
-                    sentence={wordOfDay.data.example_en}
-                    word={wordOfDay.data.text}
-                  />
-                </View>
-              </>
-            ) : null}
           </View>
+          <Text style={styles.word} numberOfLines={2} adjustsFontSizeToFit>
+            {wordOfDay.data.emoji ? `${wordOfDay.data.emoji} ` : ''}
+            {capitalize(wordOfDay.data.text)}
+          </Text>
+          <Text color="text" align="center">
+            {wordOfDay.data.ipa ? `${wordOfDay.data.ipa} · ` : ''}
+            <Text variant="bodyStrong" color="textStrong">
+              {wordOfDay.data.translation_es}
+            </Text>
+          </Text>
+          {wordOfDay.data.example_en ? (
+            <>
+              <View style={styles.divider} />
+              <HighlightedExample sentence={wordOfDay.data.example_en} word={wordOfDay.data.text} />
+            </>
+          ) : null}
         </BrandCard>
       ) : null}
 
@@ -246,12 +243,17 @@ function HighlightedExample({ sentence, word }: { sentence: string; word: string
   return (
     <Text variant="bodyStrong" color="textStrong" style={styles.example}>
       “{sentence.slice(0, at)}
-      <Text variant="bodyStrong" color="primarySoft" style={styles.highlight}>
+      <Text variant="bodyStrong" style={styles.highlight}>
         {sentence.slice(at, end)}
       </Text>
       {sentence.slice(end)}”
     </Text>
   );
+}
+
+/** Primera letra en mayúscula (la palabra del día se destaca como título). */
+function capitalize(text: string): string {
+  return text ? text.charAt(0).toLocaleUpperCase() + text.slice(1) : text;
 }
 
 /** Diana con degradé violeta (el ícono del diseño, sin imagen). */
@@ -310,25 +312,47 @@ const useStyles = themedStyles(() =>
     flex: { flex: 1 },
     bold: { fontWeight: '700' },
     row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-    header: { flexDirection: 'row', alignItems: 'center', minHeight: 128 },
+    header: { flexDirection: 'row', alignItems: 'center', minHeight: 88 },
     headerText: { flex: 1, gap: spacing.xs, zIndex: 1 },
     titleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
     // Al costado del texto, sin superponerse (sólo sobresale hacia el margen derecho).
     mascot: { marginLeft: spacing.sm, marginRight: -spacing.sm },
-    wordCard: { gap: spacing.sm, padding: spacing.lg },
-    wordTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+    wordCard: { gap: spacing.sm, padding: spacing.lg, alignItems: 'center' },
+    // Etiqueta centrada; el parlante va a la derecha sin correrla del centro.
+    wordTop: {
+      alignSelf: 'stretch',
+      alignItems: 'center',
+      justifyContent: 'center',
+      minHeight: 40,
+    },
+    speak: { position: 'absolute', right: 0 },
+    goldText: { color: colors.gold },
     overlinePill: {
       paddingHorizontal: spacing.md,
       paddingVertical: spacing.xxs,
       borderRadius: radii.pill,
-      backgroundColor: 'rgba(139,92,246,0.28)',
+      backgroundColor: 'rgba(245,197,66,0.16)',
+      borderWidth: 1,
+      borderColor: 'rgba(245,197,66,0.5)',
     },
-    wordBody: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-    word: { fontSize: 30, lineHeight: 36 },
-    ipa: { marginTop: spacing.xxs },
-    divider: { width: 1, alignSelf: 'stretch', backgroundColor: colors.brandBorder },
-    example: { lineHeight: 24 },
-    highlight: { backgroundColor: 'rgba(139,92,246,0.35)' },
+    word: {
+      color: colors.gold,
+      fontSize: 42,
+      lineHeight: 50,
+      fontWeight: '900',
+      textAlign: 'center',
+      textShadowColor: 'rgba(245,197,66,0.45)',
+      textShadowOffset: { width: 0, height: 0 },
+      textShadowRadius: 14,
+    },
+    divider: {
+      height: 1,
+      alignSelf: 'stretch',
+      marginVertical: spacing.xs,
+      backgroundColor: colors.brandBorder,
+    },
+    example: { lineHeight: 24, textAlign: 'center' },
+    highlight: { color: colors.gold, backgroundColor: 'rgba(245,197,66,0.18)' },
     todayCard: { gap: spacing.md, padding: spacing.lg },
     todayTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     chip: {
