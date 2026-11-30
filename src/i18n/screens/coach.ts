@@ -15,24 +15,24 @@ export const coachStrings = defineStrings({
     badgeError: (n: number): string =>
       n === 1 ? '🎯 Tu error · la fallaste 1 vez' : `🎯 Tu error · la fallaste ${n} veces`,
     badgeCheck: (step: number): string => `📅 Control ${step} de 3 · si la aciertas, avanza`,
-    journeyTitle: 'TU RUTA PARA ELIMINAR ERRORES',
-    stageToFix: 'Por eliminar',
+    journeyTitle: 'TU RUTA PARA MEJORAR TUS ERRORES',
+    stageToFix: 'Por mejorar',
     stageInCheck: 'En control',
-    stageEliminated: 'Eliminados',
+    stageEliminated: 'Mejorados',
     eliminatedProgress: (done: number, total: number): string =>
-      `${done} de ${total} errores eliminados para siempre`,
+      `${done} de ${total} errores mejorados`,
     checksDueNow: (n: number): string =>
       n === 1 ? '1 control te espera hoy' : `${n} controles te esperan hoy`,
     nextCheckIn: (days: number, n: number): string =>
       `Próximo control ${days === 1 ? 'mañana' : `en ${days} días`}: ${n === 1 ? '1 palabra' : `${n} palabras`}`,
     journeyExplain:
-      'Un error se elimina cuando lo aciertas en 3 controles: al día siguiente, a los 3 y a los 7 días.',
+      'Un error cuenta como mejorado cuando lo aciertas en 3 controles: al día siguiente, a los 3 y a los 7 días.',
     bubbleWord: (name: string, word: string, times: number): string =>
       times >= 2
         ? `${name}, «${word}» ya te costó ${times} veces. Hoy la atacamos primero.`
         : `${name}, empecemos por «${word}»: hoy la dejamos lista.`,
     bubbleChecks: (name: string, n: number): string =>
-      `${name}, tienes ${n === 1 ? '1 error' : `${n} errores`} en control. Si los aciertas, quedan eliminados.`,
+      `${name}, tienes ${n === 1 ? '1 error' : `${n} errores`} en control. Si los aciertas, avanzan.`,
     mixErrors: (n: number): string => (n === 1 ? '1 error' : `${n} errores`),
     mixChecks: (n: number): string => (n === 1 ? '1 control' : `${n} controles`),
     mixBoost: (n: number): string => `${n} de refuerzo`,
@@ -42,7 +42,10 @@ export const coachStrings = defineStrings({
     resultPending: 'Siguen en entrenamiento',
     resultCheckTomorrow: 'Mañana te tomo el primer control de lo que corregiste.',
     resultEliminatedTotal: (n: number): string =>
-      n === 1 ? '1 error eliminado para siempre' : `${n} errores eliminados para siempre`,
+      n === 1 ? '1 error mejorado en total' : `${n} errores mejorados en total`,
+    monthImproved: (n: number): string => `${n} este mes`,
+    resultMonth: (n: number): string =>
+      n === 1 ? 'Este mes mejoraste 1 error' : `Este mes mejoraste ${n} errores`,
     errorsNone: '¡Ningún error frecuente!',
     errorsNoneBody: 'Cuando te equivoques en una palabra, aparece acá para entrenarla.',
     lockTitle: 'Desbloquea tu Coach',
@@ -152,24 +155,24 @@ export const coachStrings = defineStrings({
     badgeError: (n: number): string =>
       n === 1 ? '🎯 Your mistake · missed it once' : `🎯 Your mistake · missed it ${n} times`,
     badgeCheck: (step: number): string => `📅 Check ${step} of 3 · get it right to move on`,
-    journeyTitle: 'YOUR PATH TO WIPE OUT MISTAKES',
+    journeyTitle: 'YOUR PATH TO IMPROVE YOUR MISTAKES',
     stageToFix: 'To fix',
     stageInCheck: 'In check',
-    stageEliminated: 'Wiped out',
+    stageEliminated: 'Improved',
     eliminatedProgress: (done: number, total: number): string =>
-      `${done} of ${total} mistakes wiped out for good`,
+      `${done} of ${total} mistakes improved`,
     checksDueNow: (n: number): string =>
       n === 1 ? '1 check is waiting today' : `${n} checks are waiting today`,
     nextCheckIn: (days: number, n: number): string =>
       `Next check ${days === 1 ? 'tomorrow' : `in ${days} days`}: ${n === 1 ? '1 word' : `${n} words`}`,
     journeyExplain:
-      'A mistake is wiped out once you get it right in 3 checks: the next day, after 3 days and after 7.',
+      'A mistake counts as improved once you get it right in 3 checks: the next day, after 3 days and after 7.',
     bubbleWord: (name: string, word: string, times: number): string =>
       times >= 2
         ? `${name}, “${word}” has tripped you up ${times} times. Today we tackle it first.`
         : `${name}, let’s start with “${word}”: today we nail it.`,
     bubbleChecks: (name: string, n: number): string =>
-      `${name}, you have ${n === 1 ? '1 mistake' : `${n} mistakes`} in check. Get them right and they’re gone.`,
+      `${name}, you have ${n === 1 ? '1 mistake' : `${n} mistakes`} in check. Get them right and they move ahead.`,
     mixErrors: (n: number): string => (n === 1 ? '1 mistake' : `${n} mistakes`),
     mixChecks: (n: number): string => (n === 1 ? '1 check' : `${n} checks`),
     mixBoost: (n: number): string => `${n} boost`,
@@ -179,7 +182,10 @@ export const coachStrings = defineStrings({
     resultPending: 'Still in training',
     resultCheckTomorrow: 'Tomorrow I’ll give you the first check on what you fixed.',
     resultEliminatedTotal: (n: number): string =>
-      n === 1 ? '1 mistake wiped out for good' : `${n} mistakes wiped out for good`,
+      n === 1 ? '1 mistake improved so far' : `${n} mistakes improved so far`,
+    monthImproved: (n: number): string => `${n} this month`,
+    resultMonth: (n: number): string =>
+      n === 1 ? 'You improved 1 mistake this month' : `You improved ${n} mistakes this month`,
     errorsNone: 'No frequent mistakes!',
     errorsNoneBody: 'When you miss a word, it shows up here so you can train it.',
     lockTitle: 'Unlock your Coach',
@@ -283,24 +289,24 @@ export const coachStrings = defineStrings({
     badgeError: (n: number): string =>
       n === 1 ? '🎯 Seu erro · errou 1 vez' : `🎯 Seu erro · errou ${n} vezes`,
     badgeCheck: (step: number): string => `📅 Controle ${step} de 3 · se acertar, avança`,
-    journeyTitle: 'SEU CAMINHO PARA ELIMINAR ERROS',
-    stageToFix: 'A eliminar',
+    journeyTitle: 'SEU CAMINHO PARA MELHORAR SEUS ERROS',
+    stageToFix: 'A melhorar',
     stageInCheck: 'Em controle',
-    stageEliminated: 'Eliminados',
+    stageEliminated: 'Melhorados',
     eliminatedProgress: (done: number, total: number): string =>
-      `${done} de ${total} erros eliminados para sempre`,
+      `${done} de ${total} erros melhorados`,
     checksDueNow: (n: number): string =>
       n === 1 ? '1 controle te espera hoje' : `${n} controles te esperam hoje`,
     nextCheckIn: (days: number, n: number): string =>
       `Próximo controle ${days === 1 ? 'amanhã' : `em ${days} dias`}: ${n === 1 ? '1 palavra' : `${n} palavras`}`,
     journeyExplain:
-      'Um erro é eliminado quando você acerta em 3 controles: no dia seguinte, depois de 3 e de 7 dias.',
+      'Um erro conta como melhorado quando você acerta em 3 controles: no dia seguinte, depois de 3 e de 7 dias.',
     bubbleWord: (name: string, word: string, times: number): string =>
       times >= 2
         ? `${name}, «${word}» já te custou ${times} vezes. Hoje a atacamos primeiro.`
         : `${name}, vamos começar por «${word}»: hoje a deixamos pronta.`,
     bubbleChecks: (name: string, n: number): string =>
-      `${name}, você tem ${n === 1 ? '1 erro' : `${n} erros`} em controle. Se acertar, ficam eliminados.`,
+      `${name}, você tem ${n === 1 ? '1 erro' : `${n} erros`} em controle. Se acertar, eles avançam.`,
     mixErrors: (n: number): string => (n === 1 ? '1 erro' : `${n} erros`),
     mixChecks: (n: number): string => (n === 1 ? '1 controle' : `${n} controles`),
     mixBoost: (n: number): string => `${n} de reforço`,
@@ -310,7 +316,10 @@ export const coachStrings = defineStrings({
     resultPending: 'Ainda em treino',
     resultCheckTomorrow: 'Amanhã te faço o primeiro controle do que você corrigiu.',
     resultEliminatedTotal: (n: number): string =>
-      n === 1 ? '1 erro eliminado para sempre' : `${n} erros eliminados para sempre`,
+      n === 1 ? '1 erro melhorado no total' : `${n} erros melhorados no total`,
+    monthImproved: (n: number): string => `${n} este mês`,
+    resultMonth: (n: number): string =>
+      n === 1 ? 'Este mês você melhorou 1 erro' : `Este mês você melhorou ${n} erros`,
     errorsNone: 'Nenhum erro frequente!',
     errorsNoneBody: 'Quando você errar uma palavra, ela aparece aqui para treinar.',
     lockTitle: 'Desbloqueie seu Coach',
@@ -413,24 +422,24 @@ export const coachStrings = defineStrings({
     badgeError: (n: number): string =>
       n === 1 ? '🎯 Il tuo errore · sbagliata 1 volta' : `🎯 Il tuo errore · sbagliata ${n} volte`,
     badgeCheck: (step: number): string => `📅 Verifica ${step} di 3 · se la indovini, avanza`,
-    journeyTitle: 'IL TUO PERCORSO PER ELIMINARE GLI ERRORI',
-    stageToFix: 'Da eliminare',
+    journeyTitle: 'IL TUO PERCORSO PER MIGLIORARE I TUOI ERRORI',
+    stageToFix: 'Da migliorare',
     stageInCheck: 'In verifica',
-    stageEliminated: 'Eliminati',
+    stageEliminated: 'Migliorati',
     eliminatedProgress: (done: number, total: number): string =>
-      `${done} errori eliminati per sempre su ${total}`,
+      `${done} errori migliorati su ${total}`,
     checksDueNow: (n: number): string =>
       n === 1 ? '1 verifica ti aspetta oggi' : `${n} verifiche ti aspettano oggi`,
     nextCheckIn: (days: number, n: number): string =>
       `Prossima verifica ${days === 1 ? 'domani' : `tra ${days} giorni`}: ${n === 1 ? '1 parola' : `${n} parole`}`,
     journeyExplain:
-      'Un errore è eliminato quando lo indovini in 3 verifiche: il giorno dopo, dopo 3 e dopo 7 giorni.',
+      'Un errore conta come migliorato quando lo indovini in 3 verifiche: il giorno dopo, dopo 3 e dopo 7 giorni.',
     bubbleWord: (name: string, word: string, times: number): string =>
       times >= 2
         ? `${name}, «${word}» ti è costata già ${times} volte. Oggi la affrontiamo per prima.`
         : `${name}, partiamo da «${word}»: oggi la sistemiamo.`,
     bubbleChecks: (name: string, n: number): string =>
-      `${name}, hai ${n === 1 ? '1 errore' : `${n} errori`} in verifica. Se li indovini, sono eliminati.`,
+      `${name}, hai ${n === 1 ? '1 errore' : `${n} errori`} in verifica. Se li indovini, vanno avanti.`,
     mixErrors: (n: number): string => (n === 1 ? '1 errore' : `${n} errori`),
     mixChecks: (n: number): string => (n === 1 ? '1 verifica' : `${n} verifiche`),
     mixBoost: (n: number): string => `${n} di rinforzo`,
@@ -440,7 +449,10 @@ export const coachStrings = defineStrings({
     resultPending: 'Ancora in allenamento',
     resultCheckTomorrow: 'Domani ti faccio la prima verifica di ciò che hai corretto.',
     resultEliminatedTotal: (n: number): string =>
-      n === 1 ? '1 errore eliminato per sempre' : `${n} errori eliminati per sempre`,
+      n === 1 ? '1 errore migliorato in totale' : `${n} errori migliorati in totale`,
+    monthImproved: (n: number): string => `${n} questo mese`,
+    resultMonth: (n: number): string =>
+      n === 1 ? 'Questo mese hai migliorato 1 errore' : `Questo mese hai migliorato ${n} errori`,
     errorsNone: 'Nessun errore frequente!',
     errorsNoneBody: 'Quando sbagli una parola, compare qui per allenarla.',
     lockTitle: 'Sblocca il tuo Coach',
@@ -546,24 +558,24 @@ export const coachStrings = defineStrings({
     badgeError: (n: number): string =>
       n === 1 ? '🎯 Ton erreur · ratée 1 fois' : `🎯 Ton erreur · ratée ${n} fois`,
     badgeCheck: (step: number): string => `📅 Contrôle ${step} sur 3 · réussis-la pour avancer`,
-    journeyTitle: 'TON PARCOURS POUR ÉLIMINER TES ERREURS',
-    stageToFix: 'À éliminer',
+    journeyTitle: 'TON PARCOURS POUR AMÉLIORER TES ERREURS',
+    stageToFix: 'À améliorer',
     stageInCheck: 'En contrôle',
-    stageEliminated: 'Éliminées',
+    stageEliminated: 'Améliorées',
     eliminatedProgress: (done: number, total: number): string =>
-      `${done} erreur${done > 1 ? 's' : ''} éliminée${done > 1 ? 's' : ''} pour de bon sur ${total}`,
+      `${done} erreur${done > 1 ? 's' : ''} améliorée${done > 1 ? 's' : ''} sur ${total}`,
     checksDueNow: (n: number): string =>
       n === 1 ? '1 contrôle t’attend aujourd’hui' : `${n} contrôles t’attendent aujourd’hui`,
     nextCheckIn: (days: number, n: number): string =>
       `Prochain contrôle ${days === 1 ? 'demain' : `dans ${days} jours`} : ${n === 1 ? '1 mot' : `${n} mots`}`,
     journeyExplain:
-      'Une erreur est éliminée quand tu la réussis à 3 contrôles : le lendemain, après 3 jours et après 7.',
+      'Une erreur compte comme améliorée quand tu la réussis à 3 contrôles : le lendemain, après 3 jours et après 7.',
     bubbleWord: (name: string, word: string, times: number): string =>
       times >= 2
         ? `${name}, « ${word} » t’a déjà coûté ${times} fois. Aujourd’hui, on l’attaque en premier.`
         : `${name}, commençons par « ${word} » : aujourd’hui, on la maîtrise.`,
     bubbleChecks: (name: string, n: number): string =>
-      `${name}, tu as ${n === 1 ? '1 erreur' : `${n} erreurs`} en contrôle. Si tu les réussis, elles sont éliminées.`,
+      `${name}, tu as ${n === 1 ? '1 erreur' : `${n} erreurs`} en contrôle. Si tu les réussis, elles avancent.`,
     mixErrors: (n: number): string => (n <= 1 ? `${n} erreur` : `${n} erreurs`),
     mixChecks: (n: number): string => (n <= 1 ? `${n} contrôle` : `${n} contrôles`),
     mixBoost: (n: number): string => `${n} de renfort`,
@@ -573,7 +585,10 @@ export const coachStrings = defineStrings({
     resultPending: 'Encore à l’entraînement',
     resultCheckTomorrow: 'Demain, je te fais passer le premier contrôle de ce que tu as corrigé.',
     resultEliminatedTotal: (n: number): string =>
-      n <= 1 ? `${n} erreur éliminée pour de bon` : `${n} erreurs éliminées pour de bon`,
+      n <= 1 ? `${n} erreur améliorée au total` : `${n} erreurs améliorées au total`,
+    monthImproved: (n: number): string => `${n} ce mois-ci`,
+    resultMonth: (n: number): string =>
+      n <= 1 ? `Ce mois-ci, tu as amélioré ${n} erreur` : `Ce mois-ci, tu as amélioré ${n} erreurs`,
     errorsNone: 'Aucune erreur fréquente !',
     errorsNoneBody: 'Quand tu te trompes sur un mot, il apparaît ici pour l’entraîner.',
     lockTitle: 'Débloque ton Coach',

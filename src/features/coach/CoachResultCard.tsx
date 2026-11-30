@@ -9,18 +9,19 @@ import { errorJourney } from '@shared/coach';
 import { Button, Text, colors, radii, spacing } from '@/design-system';
 import { FramedAvatar } from '@/features/cosmetics/FramedAvatar';
 import { useMyWords } from '@/features/learning/hooks';
+import { useMyProfile } from '@/features/profile/hooks';
 import type { PlayerState } from '@/features/learning/player';
 import type { WordRow } from '@/features/learning/api';
 import { GoldButton } from '@/features/plus/components/GoldButton';
 import { useStrings } from '@/i18n';
 import { coachStrings } from '@/i18n/screens/coach';
 
-import { useCoachStatus } from './api';
+import { useCoachStatus, useImprovedThisMonth } from './api';
 
 /**
  * Cierre de una sesión del Coach (dentro de los resultados del repaso), con TUS palabras: qué errores
  * corregiste (la última respuesta de la sesión fue correcta), cuáles siguen en entrenamiento, cuándo
- * es el próximo control y cuántos errores llevás eliminados para siempre (shared/coach errorJourney,
+ * es el próximo control y cuántos errores mejoraste (este mes, del historial error_improvements) (shared/coach errorJourney,
  * con tus palabras ya actualizadas: se muestra recién cuando la sesión se guardó). Después, qué sigue:
  * otra sesión gratis, el plan, o Plus si ya no quedan pruebas (las cuenta el servidor).
  */
@@ -37,6 +38,8 @@ export function CoachResultCard({
   const status = useCoachStatus();
   const coach = status.data;
   const mine = useMyWords().data ?? [];
+  const improvedMonth =
+    useImprovedThisMonth(useMyProfile().data?.profile.target_language).data ?? null;
   const [now] = useState(() => Date.now());
   const p = Math.round(accuracy * 100);
   const exhausted = coach ? !coach.plus && coach.trialRemaining === 0 : false;
@@ -123,11 +126,11 @@ export function CoachResultCard({
           </Text>
         </View>
       ) : null}
-      {eliminated > 0 ? (
+      {improvedMonth || eliminated > 0 ? (
         <View style={styles.row}>
           <Trophy color={colors.gold} size={16} />
-          <Text variant="caption" color="gold" style={styles.bold}>
-            {t.resultEliminatedTotal(eliminated)}
+          <Text variant="caption" color="gold" style={[styles.bold, styles.flex]}>
+            {improvedMonth ? t.resultMonth(improvedMonth) : t.resultEliminatedTotal(eliminated)}
           </Text>
         </View>
       ) : null}

@@ -42,7 +42,7 @@ import {
   spacing,
   themedStyles,
 } from '@/design-system';
-import { useCoachStatus, type CoachStatus } from '@/features/coach/api';
+import { useCoachStatus, useImprovedThisMonth, type CoachStatus } from '@/features/coach/api';
 import { FramedAvatar } from '@/features/cosmetics/FramedAvatar';
 import { coachProgress, sessionAccuracy } from '@/features/coach/progress';
 import type { WordProgressEntry } from '@/features/learning/api';
@@ -54,7 +54,7 @@ import { coachStrings } from '@/i18n/screens/coach';
 
 /** Palabras que se muestran como adelanto de la sesión. */
 const PREVIEW_WORDS = 8;
-/** Colores de las etapas de un error: por eliminar (rojo), en control (ámbar), eliminado (verde). */
+/** Colores de las etapas de un error: por mejorar (rojo), en control (ámbar), mejorado (verde). */
 const STAGE_COLORS = { toFix: '#FB7185', inCheck: '#FBBF24', eliminated: '#34D399' } as const;
 /** Colores de prioridad de las áreas a mejorar (1.ª, 2.ª, 3.ª). */
 const PRIORITY = ['#FB7185', '#FB923C', '#A78BFA'] as const;
@@ -98,7 +98,7 @@ export default function CoachScreen() {
     () => (words.data && plan ? pickCoachReview(words.data, plan.unitIds, PREVIEW_WORDS) : []),
     [words.data, plan],
   );
-  // Tus errores según el repaso espaciado: por eliminar, en control (1, 3 y 7 días) y eliminados.
+  // Tus errores según el repaso espaciado: por mejorar, en control (1, 3 y 7 días) y mejorados.
   const [now] = useState(() => Date.now());
   const journey = useMemo(() => errorJourney(words.data ?? [], now), [words.data, now]);
   // La sesión que se propone, tal como la arma el servidor: para mostrar su mezcla.
@@ -108,6 +108,7 @@ export default function CoachScreen() {
   );
   const me = useMyProfile().data?.profile;
   const name = me?.display_name?.trim() || me?.username || '';
+  const improvedMonth = useImprovedThisMonth(me?.target_language).data ?? null;
   // El Coach se desbloquea al completar una unidad: antes no hay errores suficientes para entrenar.
   const unitGate = useMemo(() => {
     const all = curriculum.data?.units ?? [];
@@ -181,7 +182,7 @@ export default function CoachScreen() {
         {coach ? <StatusPill coach={coach} /> : null}
       </View>
 
-      {/* Lo primero que ves: tu ruta para eliminar errores (por eliminar → en control → eliminados). */}
+      {/* Lo primero que ves: tu ruta para mejorar tus errores (por mejorar → en control → mejorados). */}
       <LinearGradient
         colors={['#7A1F4E', '#4A1A8A', '#241258']}
         start={{ x: 0, y: 0 }}
@@ -219,6 +220,7 @@ export default function CoachScreen() {
               </View>
               <Text variant="caption" color="textStrong" style={styles.bold}>
                 🏆 {t.eliminatedProgress(journey.eliminated.length, journey.total)}
+                {improvedMonth ? ` · ${t.monthImproved(improvedMonth)}` : ''}
               </Text>
             </View>
             {journey.toFix.length > 0 ? (

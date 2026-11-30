@@ -290,11 +290,11 @@ export function coachSessionPlan(
 //
 // Un error es una palabra en la que te equivocaste alguna vez (incorrectCount > 0). Su etapa dice
 // en qué punto está: 0 = por eliminar (la fallaste y todavía no la aseguraste); 1–2 = en control (la
-// acertaste y el repaso espaciado te la vuelve a tomar al día, a los 3 y a los 7 días); 3 = eliminada
+// acertaste y el repaso espaciado te la vuelve a tomar al día, a los 3 y a los 7 días); 3 = mejorada
 // para siempre (pasó los tres controles). Un fallo la devuelve a 0. No hay datos inventados: es el
 // mismo estado que guarda la base (user_word_progress).
 
-/** Etapa en que un error cuenta como eliminado (la de «dominada» del SRS v1). */
+/** Etapa en que un error cuenta como mejorado (la de «dominada» del SRS v1). */
 export const ERROR_ELIMINATED_STAGE = 3;
 /** Controles que tiene que pasar un error para eliminarse (al día, a los 3 y a los 7 días). */
 export const ERROR_CHECKS = 3;
@@ -304,7 +304,7 @@ export interface ErrorJourney<T extends FocusProgress> {
   toFix: T[];
   /** En control: el próximo control primero. */
   inCheck: T[];
-  /** Eliminados para siempre. */
+  /** Mejorados. */
   eliminated: T[];
   /** Total de palabras con errores (las tres listas). */
   total: number;
