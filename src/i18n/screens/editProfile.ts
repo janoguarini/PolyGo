@@ -199,7 +199,7 @@ type RarityFilter = CosmeticRarity | 'all';
 /** Personalización (src/app/edit-profile.tsx). */
 export const editProfileStrings = defineStrings({
   es: {
-    tabs: { avatar: 'Avatares', frame: 'Marcos', background: 'Fondos' },
+    tabs: { avatar: 'Avatares', frame: 'Marcos', background: 'Fondos', identity: 'Nombre' },
     nameEmpty: 'El nombre no puede quedar vacío.',
     tryingOn: (names: string[]) =>
       `Estás probando ${names.join(' y ')}: ${
@@ -220,14 +220,13 @@ export const editProfileStrings = defineStrings({
     balanceA11y: (balance: number) => `Tienes ${balance} Polys`,
     previewA11y: 'Vista previa de tu perfil',
     collection: 'Colección',
-    basicAvatars: 'AVATARES BÁSICOS',
     avatarName: (_id: AvatarId, fallback: string) => fallback,
     photoA11y: (hasPhoto: boolean): string =>
       hasPhoto ? 'Tu foto. Toca para elegir otra' : 'Elegir una foto de la galería',
     gallery: 'Galería',
     removePhoto: 'Quitar foto',
     skinPhotoHint: 'Con una skin puesta, tu foto queda guardada: vuelve a ella cuando quieras.',
-    avatarHint: 'Elige una skin, un avatar o sube una foto tuya.',
+    avatarHint: 'Elige una skin o sube una foto tuya.',
     displayName: 'Nombre visible',
     displayNameHint: 'Tu nombre de usuario y tu código no cambian.',
     titleCaps: 'TÍTULO',
@@ -272,7 +271,7 @@ export const editProfileStrings = defineStrings({
     } satisfies Record<RarityFilter, string>,
   },
   en: {
-    tabs: { avatar: 'Avatars', frame: 'Frames', background: 'Backgrounds' },
+    tabs: { avatar: 'Avatars', frame: 'Frames', background: 'Backgrounds', identity: 'Name' },
     nameEmpty: 'Your name can’t be empty.',
     tryingOn: (names: string[]) =>
       `You’re trying on ${names.join(' and ')}: ${
@@ -293,14 +292,13 @@ export const editProfileStrings = defineStrings({
     balanceA11y: (balance: number) => `You have ${balance} Polys`,
     previewA11y: 'Preview of your profile',
     collection: 'Collection',
-    basicAvatars: 'BASIC AVATARS',
     avatarName: (id: AvatarId, fallback: string) => avatarNameEn(id, fallback),
     photoA11y: (hasPhoto: boolean) =>
       hasPhoto ? 'Your photo. Tap to choose another' : 'Choose a photo from your gallery',
     gallery: 'Gallery',
     removePhoto: 'Remove photo',
     skinPhotoHint: 'While a skin is on, your photo stays saved: switch back whenever you want.',
-    avatarHint: 'Pick a skin, an avatar or upload a photo of yourself.',
+    avatarHint: 'Pick a skin or upload a photo of yourself.',
     displayName: 'Display name',
     displayNameHint: 'Your username and code don’t change.',
     titleCaps: 'TITLE',
@@ -344,7 +342,7 @@ export const editProfileStrings = defineStrings({
     },
   },
   'pt-BR': {
-    tabs: { avatar: 'Avatares', frame: 'Molduras', background: 'Fundos' },
+    tabs: { avatar: 'Avatares', frame: 'Molduras', background: 'Fundos', identity: 'Nome' },
     nameEmpty: 'O nome não pode ficar vazio.',
     tryingOn: (names: string[]) =>
       `Você está provando ${names.join(' e ')}: ${
@@ -365,14 +363,13 @@ export const editProfileStrings = defineStrings({
     balanceA11y: (balance: number) => `Você tem ${balance} Polys`,
     previewA11y: 'Pré-visualização do seu perfil',
     collection: 'Coleção',
-    basicAvatars: 'AVATARES BÁSICOS',
     avatarName: (id: AvatarId, fallback: string) => avatarNamePt(id, fallback),
     photoA11y: (hasPhoto: boolean) =>
       hasPhoto ? 'Sua foto. Toque para escolher outra' : 'Escolher uma foto da galeria',
     gallery: 'Galeria',
     removePhoto: 'Remover foto',
     skinPhotoHint: 'Com uma skin equipada, sua foto continua salva: volte para ela quando quiser.',
-    avatarHint: 'Escolha uma skin, um avatar ou envie uma foto sua.',
+    avatarHint: 'Escolha uma skin ou envie uma foto sua.',
     displayName: 'Nome de exibição',
     displayNameHint: 'Seu nome de usuário e seu código não mudam.',
     titleCaps: 'TÍTULO',
@@ -416,7 +413,7 @@ export const editProfileStrings = defineStrings({
     },
   },
   it: {
-    tabs: { avatar: 'Avatar', frame: 'Cornici', background: 'Sfondi' },
+    tabs: { avatar: 'Avatar', frame: 'Cornici', background: 'Sfondi', identity: 'Nome' },
     nameEmpty: 'Il nome non può restare vuoto.',
     tryingOn: (names: string[]) =>
       `Stai provando ${names.join(' e ')}: ${
@@ -437,14 +434,13 @@ export const editProfileStrings = defineStrings({
     balanceA11y: (balance: number) => `Hai ${balance} Polys`,
     previewA11y: 'Anteprima del tuo profilo',
     collection: 'Collezione',
-    basicAvatars: 'AVATAR BASE',
     avatarName: (id: AvatarId, fallback: string) => avatarNameIt(id, fallback),
     photoA11y: (hasPhoto: boolean) =>
       hasPhoto ? 'La tua foto. Tocca per sceglierne un’altra' : 'Scegli una foto dalla galleria',
     gallery: 'Galleria',
     removePhoto: 'Rimuovi foto',
     skinPhotoHint: 'Con una skin attiva, la tua foto resta salvata: tornaci quando vuoi.',
-    avatarHint: 'Scegli una skin, un avatar o carica una tua foto.',
+    avatarHint: 'Scegli una skin o carica una tua foto.',
     displayName: 'Nome visibile',
     displayNameHint: 'Il tuo nome utente e il tuo codice non cambiano.',
     titleCaps: 'TITOLO',
@@ -488,7 +484,7 @@ export const editProfileStrings = defineStrings({
     },
   },
   fr: {
-    tabs: { avatar: 'Avatars', frame: 'Cadres', background: 'Fonds' },
+    tabs: { avatar: 'Avatars', frame: 'Cadres', background: 'Fonds', identity: 'Nom' },
     nameEmpty: 'Ton nom ne peut pas être vide.',
     tryingOn: (names: string[]) =>
       `Tu essaies ${names.join(' et ')} : ${
@@ -511,14 +507,13 @@ export const editProfileStrings = defineStrings({
     balanceA11y: (balance: number) => `Tu as ${balance} Polys`,
     previewA11y: 'Aperçu de ton profil',
     collection: 'Collection',
-    basicAvatars: 'AVATARS DE BASE',
     avatarName: (id: AvatarId, fallback: string) => avatarNameFr(id, fallback),
     photoA11y: (hasPhoto: boolean) =>
       hasPhoto ? 'Ta photo. Touche pour en choisir une autre' : 'Choisir une photo dans la galerie',
     gallery: 'Galerie',
     removePhoto: 'Retirer la photo',
     skinPhotoHint: 'Avec une skin équipée, ta photo reste enregistrée : reviens-y quand tu veux.',
-    avatarHint: 'Choisis une skin, un avatar ou importe une photo de toi.',
+    avatarHint: 'Choisis une skin ou importe une photo de toi.',
     displayName: 'Nom affiché',
     displayNameHint: 'Ton nom d’utilisateur et ton code ne changent pas.',
     titleCaps: 'TITRE',

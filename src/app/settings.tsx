@@ -188,7 +188,7 @@ export default function SettingsScreen() {
             label={t.showCountry}
             a11y={t.showCountryA11y}
             hint={profile.region ? undefined : t.showCountryNone}
-            value={settings?.show_region ?? false}
+            value={settings?.show_region ?? true}
             disabled={updateSettings.isPending || !profile.region}
             onChange={(show) => updateSettings.mutate({ show_region: show })}
           />
@@ -237,6 +237,12 @@ export default function SettingsScreen() {
 
       <Section title={t.account}>
         <Group>
+          <LinkRow
+            emoji="🪪"
+            label={`${t.displayName} · ${profile.display_name ?? profile.username ?? ''}`}
+            onPress={() => router.push({ pathname: '/edit-profile', params: { tab: 'identity' } })}
+          />
+          <Divider />
           <LinkRow emoji="✏️" label={t.editProfile} onPress={() => router.push('/edit-profile')} />
           {profile.username && TUTORIAL_TESTERS.includes(profile.username) ? (
             <>

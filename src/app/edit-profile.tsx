@@ -1,7 +1,8 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import * as Haptics from 'expo-haptics';
-import { router } from 'expo-router';
-import { Crown, ImagePlus, Lock, Paintbrush, ScanFace, Smile } from 'lucide-react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { router, useLocalSearchParams } from 'expo-router';
+import { Crown, ImagePlus, Lock, Paintbrush, PenLine, ScanFace, Smile } from 'lucide-react-native';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
@@ -12,11 +13,8 @@ import {
   type CosmeticKind,
   type CosmeticRarity,
 } from '@shared/cosmetics';
-import {
-  compatibilityFor,
-  isCosmeticCompatible,
-} from '@shared/cosmeticCompatibility';
-import { AVATARS, COUNTRIES, DAILY_GOALS, DEFAULT_AVATAR, flagEmoji } from '@shared/profile';
+import { compatibilityFor, isCosmeticCompatible } from '@shared/cosmeticCompatibility';
+import { COUNTRIES, DAILY_GOALS, DEFAULT_AVATAR, flagEmoji } from '@shared/profile';
 
 import {
   Avatar,
@@ -39,7 +37,6 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { FormMessage } from '@/features/auth/FormMessage';
 import {
   CosmeticAction,
-  EquippedBadge,
   ItemTile,
   NoneTile,
   RankLadder,
@@ -73,13 +70,18 @@ import { toUserMessage } from '@/lib/errors';
 // Mismo límite que el CHECK de profiles.display_name.
 const MAX_NAME = 40;
 
-type Tab = 'avatar' | CosmeticKind;
+type Tab = 'avatar' | 'identity' | CosmeticKind;
 
 const TABS: { id: Exclude<Tab, 'skin'>; Icon: typeof Smile }[] = [
   { id: 'avatar', Icon: Smile },
   { id: 'frame', Icon: ScanFace },
   { id: 'background', Icon: Paintbrush },
+  // Nombre visible, título, país y meta diaria (Configuración abre directo esta pestaña).
+  { id: 'identity', Icon: PenLine },
 ];
+
+const isTab = (v: unknown): v is Tab =>
+  v === 'avatar' || v === 'frame' || v === 'background' || v === 'identity';
 
 export default function EditProfileScreen() {
   const me = useMyProfile();
@@ -130,7 +132,8 @@ function EditProfileForm({
   const qc = useQueryClient();
   const { session } = useAuth();
   const ctx = useCosmeticContext(owned);
-  const [tab, setTab] = useState<Tab>('avatar');
+  const params = useLocalSearchParams<{ tab?: string }>();
+  const [tab, setTab] = useState<Tab>(isTab(params.tab) ? params.tab : 'avatar');
   const [displayName, setDisplayName] = useState(profile.display_name ?? profile.username ?? '');
   const [avatarId, setAvatarIdRaw] = useState(profile.avatar_id);
   const [frameId, setFrameId] = useState(profile.frame_id);
@@ -220,7 +223,7 @@ function EditProfileForm({
     });
   const savedAvatarName = cosmeticById(savedAvatar) ? ct.name(cosmeticById(savedAvatar)!) : '';
   // Un avatar común para volver desde una skin a la foto o a los zorros de siempre.
-  const [lastBasicAvatar, setLastBasicAvatar] = useState(
+  const [lastBasicAvatar] = useState(
     isSkinId(profile.avatar_id) ? DEFAULT_AVATAR : profile.avatar_id,
   );
   const skinOn = isSkinId(avatarId);
@@ -353,7 +356,13 @@ function EditProfileForm({
                   style={[styles.tab, active && styles.tabActive]}
                 >
                   <Icon color={active ? colors.onPrimary : colors.textMuted} size={16} />
-                  <Text variant="bodyStrong" color={active ? 'onPrimary' : 'textMuted'}>
+                  <Text
+                    variant="bodyStrong"
+                    color={active ? 'onPrimary' : 'textMuted'}
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    style={styles.shrink}
+                  >
                     {t.tabs[id]}
                   </Text>
                 </Pressable>
@@ -415,28 +424,8 @@ function EditProfileForm({
             avatarId={avatarId}
             photoUrl={null}
           />
-          <Text variant="overline">{t.basicAvatars}</Text>
+          {/* Sin avatares básicos: las skins de arriba o una foto propia. */}
           <View style={styles.avatarGrid}>
-            {AVATARS.map((a) => {
-              const selected = !photo && avatarId === a.id;
-              return (
-                <Pressable
-                  key={a.id}
-                  accessibilityRole="radio"
-                  accessibilityLabel={t.avatarName(a.id, a.name)}
-                  accessibilityState={{ selected }}
-                  onPress={() => {
-                    setAvatarId(a.id);
-                    setLastBasicAvatar(a.id);
-                    setPhoto(null);
-                  }}
-                  style={[styles.avatarCell, selected && styles.avatarSelected]}
-                >
-                  <Avatar avatarId={a.id} size={64} />
-                  {a.id === profile.avatar_id && !profile.avatar_path ? <EquippedBadge /> : null}
-                </Pressable>
-              );
-            })}
             <Pressable
               accessibilityRole="radio"
               accessibilityLabel={t.photoA11y(Boolean(photo))}
@@ -464,7 +453,7 @@ function EditProfileForm({
             </Text>
           )}
         </>
-      ) : (
+      ) : tab !== 'identity' ? (
         <CosmeticPicker
           kind={tab}
           selectedId={tab === 'frame' ? frameId : backgroundId}
@@ -475,107 +464,140 @@ function EditProfileForm({
           avatarId={avatarId}
           photoUrl={photo?.uri ?? null}
         />
-      )}
+      ) : null}
 
-      <TextField
-        label={t.displayName}
-        value={displayName}
-        onChangeText={setDisplayName}
-        maxLength={MAX_NAME}
-        autoCapitalize="words"
-        error={nameError}
-        hint={t.displayNameHint}
-      />
-
-      <Text variant="overline">{t.titleCaps}</Text>
-      <Text variant="caption">{t.titleHint}</Text>
-      <View
-        style={styles.countries}
-        accessibilityRole="radiogroup"
-        accessibilityLabel={t.titleA11y}
-      >
-        {[{ title: null, minLevel: 0 }, ...LEVEL_TITLES].map((option) => {
-          const selected = titleChoice === option.title;
-          const unlocked = option.title === null || isTitleUnlocked(option.title, level);
-          return (
-            <Pressable
-              key={option.title ?? 'auto'}
-              accessibilityRole="radio"
-              accessibilityLabel={
-                option.title === null
-                  ? t.autoA11y(xt.title(levelTitle(level)))
-                  : unlocked
-                    ? xt.title(option.title)
-                    : t.lockedTitleA11y(xt.title(option.title), option.minLevel)
-              }
-              accessibilityState={{ selected, disabled: !unlocked }}
-              disabled={!unlocked}
-              onPress={() => {
-                void Haptics.selectionAsync();
-                setTitleChoiceDraft(option.title);
-              }}
-              style={[
-                styles.country,
-                styles.titleChip,
-                selected && styles.countrySelected,
-                !unlocked && styles.titleLocked,
-              ]}
-            >
-              {unlocked ? (
-                <Crown
-                  color={colors.gold}
-                  fill={selected ? colors.gold : 'transparent'}
-                  size={12}
-                />
-              ) : (
-                <Lock color={colors.textMuted} size={12} />
-              )}
-              <Text variant="caption" color={selected ? 'textStrong' : 'text'}>
-                {option.title === null ? t.auto : xt.title(option.title)}
-                {unlocked ? '' : t.levelShort(option.minLevel)}
+      {tab === 'identity' ? (
+        <>
+          {/* Nombre visible: tarjeta destacada, el nombre grande. */}
+          <LinearGradient
+            colors={['#3F2391', '#24145C', '#160F3A']}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={styles.identityCard}
+          >
+            <View style={styles.identityHead}>
+              <PenLine color={colors.gold} size={18} />
+              <Text variant="overline" style={styles.goldText}>
+                {t.displayName.toUpperCase()}
               </Text>
-            </Pressable>
-          );
-        })}
-      </View>
+            </View>
+            <TextField
+              label=""
+              value={displayName}
+              onChangeText={setDisplayName}
+              maxLength={MAX_NAME}
+              autoCapitalize="words"
+              error={nameError}
+              hint={t.displayNameHint}
+              style={styles.nameInput}
+            />
+          </LinearGradient>
 
-      <Text variant="overline">{t.countryCaps}</Text>
-      <Text variant="caption">{t.countryHint}</Text>
-      <View
-        style={styles.countries}
-        accessibilityRole="radiogroup"
-        accessibilityLabel={t.countryA11y}
-      >
-        {[{ code: null, name: t.noCountry }, ...COUNTRIES].map((c) => {
-          const selected = region === c.code;
-          const name = c.code ? t.countryName(c.code, c.name) : c.name;
-          return (
-            <Pressable
-              key={c.code ?? 'none'}
-              accessibilityRole="radio"
-              accessibilityLabel={name}
-              accessibilityState={{ selected }}
-              onPress={() => setRegion(c.code)}
-              style={[styles.country, selected && styles.countrySelected]}
-            >
-              <Text variant="caption" color={selected ? 'textStrong' : 'text'}>
-                {c.code ? `${flagEmoji(c.code)} ` : ''}
-                {name}
-              </Text>
-            </Pressable>
-          );
-        })}
-      </View>
+          <View style={styles.identityHead}>
+            <Crown color={colors.gold} fill={colors.gold} size={18} />
+            <Text variant="overline" style={styles.goldText}>
+              {t.titleCaps}
+            </Text>
+          </View>
+          <Text variant="caption">{t.titleHint}</Text>
+          <View
+            style={styles.titleGrid}
+            accessibilityRole="radiogroup"
+            accessibilityLabel={t.titleA11y}
+          >
+            {[{ title: null, minLevel: 0 }, ...LEVEL_TITLES].map((option) => {
+              const selected = titleChoice === option.title;
+              const unlocked = option.title === null || isTitleUnlocked(option.title, level);
+              return (
+                <Pressable
+                  key={option.title ?? 'auto'}
+                  accessibilityRole="radio"
+                  accessibilityLabel={
+                    option.title === null
+                      ? t.autoA11y(xt.title(levelTitle(level)))
+                      : unlocked
+                        ? xt.title(option.title)
+                        : t.lockedTitleA11y(xt.title(option.title), option.minLevel)
+                  }
+                  accessibilityState={{ selected, disabled: !unlocked }}
+                  disabled={!unlocked}
+                  onPress={() => {
+                    void Haptics.selectionAsync();
+                    setTitleChoiceDraft(option.title);
+                  }}
+                  style={[
+                    styles.titleCard,
+                    selected && styles.titleCardSelected,
+                    !unlocked && styles.titleLocked,
+                  ]}
+                >
+                  {unlocked ? (
+                    <Crown
+                      color={colors.gold}
+                      fill={selected ? colors.gold : 'transparent'}
+                      size={20}
+                    />
+                  ) : (
+                    <Lock color={colors.textMuted} size={18} />
+                  )}
+                  <View style={styles.shrink}>
+                    <Text
+                      variant="bodyStrong"
+                      color={selected ? 'textStrong' : 'text'}
+                      numberOfLines={1}
+                    >
+                      {option.title === null ? t.auto : xt.title(option.title)}
+                    </Text>
+                    {unlocked ? null : (
+                      <Text variant="caption" numberOfLines={1}>
+                        {t.levelShort(option.minLevel).replace(/^\s*·\s*/, '')}
+                      </Text>
+                    )}
+                  </View>
+                </Pressable>
+              );
+            })}
+          </View>
 
-      <Text variant="overline">{t.dailyGoal}</Text>
-      {DAILY_GOALS.map((g) => (
-        <SelectCard
-          key={g}
-          title={t.minutesPerDay(g)}
-          selected={dailyGoal === g}
-          onPress={() => setDailyGoal(g)}
-        />
-      ))}
+          <Text variant="overline">{t.countryCaps}</Text>
+          <Text variant="caption">{t.countryHint}</Text>
+          <View
+            style={styles.countries}
+            accessibilityRole="radiogroup"
+            accessibilityLabel={t.countryA11y}
+          >
+            {[{ code: null, name: t.noCountry }, ...COUNTRIES].map((c) => {
+              const selected = region === c.code;
+              const name = c.code ? t.countryName(c.code, c.name) : c.name;
+              return (
+                <Pressable
+                  key={c.code ?? 'none'}
+                  accessibilityRole="radio"
+                  accessibilityLabel={name}
+                  accessibilityState={{ selected }}
+                  onPress={() => setRegion(c.code)}
+                  style={[styles.country, selected && styles.countrySelected]}
+                >
+                  <Text variant="caption" color={selected ? 'textStrong' : 'text'}>
+                    {c.code ? `${flagEmoji(c.code)} ` : ''}
+                    {name}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+
+          <Text variant="overline">{t.dailyGoal}</Text>
+          {DAILY_GOALS.map((g) => (
+            <SelectCard
+              key={g}
+              title={t.minutesPerDay(g)}
+              selected={dailyGoal === g}
+              onPress={() => setDailyGoal(g)}
+            />
+          ))}
+        </>
+      ) : null}
     </Screen>
   );
 }
@@ -893,5 +915,35 @@ const useStyles = themedStyles(() =>
     },
     titleChip: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
     titleLocked: { opacity: 0.5 },
+    shrink: { flexShrink: 1 },
+    goldText: { color: colors.gold },
+    identityHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+    identityCard: {
+      gap: spacing.sm,
+      padding: spacing.lg,
+      borderRadius: radii.xl,
+      borderWidth: 1.5,
+      borderColor: 'rgba(245,197,66,0.4)',
+    },
+    nameInput: { fontSize: 22, fontWeight: '800' },
+    // Títulos: fichas grandes de dos en dos; el elegido, dorado.
+    titleGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+    titleCard: {
+      flexBasis: '47%',
+      flexGrow: 1,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.sm,
+      minHeight: 56,
+      paddingHorizontal: spacing.md,
+      borderRadius: radii.lg,
+      borderWidth: 1.5,
+      borderColor: colors.borderStrong,
+      backgroundColor: colors.surface,
+    },
+    titleCardSelected: {
+      borderColor: colors.gold,
+      backgroundColor: 'rgba(245,197,66,0.14)',
+    },
   }),
 );

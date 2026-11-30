@@ -26,7 +26,10 @@ const profile = {
 
 jest.mock('@/lib/sounds', () => ({ playSound: jest.fn() }));
 jest.mock('@/features/profile/components/ProfileHeader', () => ({ ProfileHeader: () => null }));
-jest.mock('expo-router', () => ({ router: { back: () => mockBack() } }));
+jest.mock('expo-router', () => ({
+  router: { back: () => mockBack() },
+  useLocalSearchParams: () => ({}),
+}));
 jest.mock('expo-haptics', () => ({
   notificationAsync: jest.fn(),
   selectionAsync: jest.fn(),
