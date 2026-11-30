@@ -4,7 +4,7 @@ import { B1_PATH } from './b1';
 import { B2_PATH } from './b2';
 import { ES_B1_PATH, ES_PATH } from './es-course';
 import { FR_PATH } from './fr-course';
-import { IT_PATH } from './it-course';
+import { IT_B1_PATH, IT_PATH } from './it-course';
 import { PT_PATH } from './pt-course';
 import { ZH_PATH } from './zh-course';
 import {
@@ -136,6 +136,7 @@ export const ITEM_REGISTRY_PATH: PathUnit[] = [
   ...B2_PATH,
   ...PT_PATH,
   ...IT_PATH,
+  ...IT_B1_PATH,
   ...ZH_PATH,
   ...FR_PATH,
   ...ES_PATH,
@@ -158,6 +159,7 @@ export function registryCatalog(base: Catalog = buildCatalog(CURRICULUM_PATH)): 
     buildCatalog(B2_PATH),
     buildCatalog(PT_PATH),
     buildCatalog(IT_PATH),
+    buildCatalog(IT_B1_PATH),
     buildCatalog(ZH_PATH),
     buildCatalog(FR_PATH),
     buildCatalog(ES_PATH),

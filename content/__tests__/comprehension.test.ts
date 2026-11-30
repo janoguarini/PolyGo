@@ -30,7 +30,7 @@ import { PLANNED_PATH } from '../planned';
 import { A2_EXPANSION_PATH } from '../a2-expansion';
 import { B1_PATH } from '../b1';
 import { B2_PATH } from '../b2';
-import { IT_PATH } from '../it-course';
+import { IT_B1_PATH, IT_PATH } from '../it-course';
 import { ES_B1_PATH, ES_PATH } from '../es-course';
 import { FR_PATH } from '../fr-course';
 import { ZH_PATH } from '../zh-course';
@@ -260,6 +260,8 @@ describe('fase C: identidad', () => {
         PT_PATH.length +
         // Italiano A1 U13–U16 y A2 U1–U12 (docs/IT_A1_A2.md).
         IT_PATH.length +
+        // Italiano B1 (docs/IT_B1.md): 12 unidades nuevas.
+        IT_B1_PATH.length +
         // Chino A1 U13–U16 y A2 U1–U12 (docs/ZH_A1_A2.md).
         ZH_PATH.length +
         // Francés A1 y A2 (docs/FR_A1_A2.md).
