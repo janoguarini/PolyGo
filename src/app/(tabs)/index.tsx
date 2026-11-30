@@ -51,6 +51,7 @@ import { useTabPressScroll } from '@/lib/useTabPressScroll';
 import { LevelCompleteShare } from '@/features/share/LevelCompleteShare';
 import { StreakWidgetPrompt } from '@/features/widgets/StreakWidgetPrompt';
 import { usePrefetchLanguagePaths } from '@/features/profile/components/LanguagesRow';
+import { CourseSwitcher } from '@/features/courses/CourseSwitcher';
 import { TourTarget } from '@/features/onboarding/tourTargets';
 import { useLanguageStartLevel } from '@/features/courses/hooks';
 import { useMyProfile } from '@/features/profile/hooks';
@@ -79,6 +80,8 @@ export default function HomeScreen() {
   const missions = useDailyMissions();
   const streakRepair = useStreakRepair();
   const energy = useEnergy();
+  // Línea de cursos bajo el idioma (cambiar de curso o «+» para abrir «Tus cursos»).
+  const [coursesOpen, setCoursesOpen] = useState(false);
   const [calendarOpen, setCalendarOpen] = useState(false);
   usePrefetchLanguagePaths(me.data?.profile.target_language);
   const scrollRef = useRef<ScrollViewInstance>(null);
@@ -163,12 +166,13 @@ export default function HomeScreen() {
     <View style={styles.header} onTouchStart={openLesson ? closeLesson : undefined}>
       <View style={styles.headerRow}>
         <View style={styles.flex}>
-          {/* Curso que estudiás: tocándolo se abre «Tus cursos» (cambiar de curso o agregar otro). */}
+          {/* Curso que estudias: tocándolo se despliega la línea de tus cursos (CourseSwitcher); su «+» abre «Tus cursos». */}
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={t.studying(languageName(language.code), language.status === 'beta')}
             accessibilityHint={t.languagesHint}
-            onPress={() => router.push('/courses')}
+            accessibilityState={{ expanded: coursesOpen }}
+            onPress={() => setCoursesOpen((o) => !o)}
             hitSlop={8}
             style={({ pressed }) => [styles.language, pressed && styles.pressed]}
           >
@@ -177,7 +181,11 @@ export default function HomeScreen() {
               {languageName(language.code).toUpperCase()}
               {language.status === 'beta' ? ' · BETA' : ''}
             </Text>
-            <ChevronDown color={colors.primarySoft} size={14} />
+            <ChevronDown
+              color={colors.primarySoft}
+              size={14}
+              style={coursesOpen ? styles.chevronOpen : undefined}
+            />
           </Pressable>
         </View>
         <TourTarget id="learn-stats" style={styles.stats}>
@@ -219,6 +227,7 @@ export default function HomeScreen() {
           </Pressable>
         </TourTarget>
       </View>
+      <CourseSwitcher open={coursesOpen} onClose={() => setCoursesOpen(false)} />
       <StreakCalendar
         visible={calendarOpen}
         onClose={() => setCalendarOpen(false)}
@@ -357,6 +366,7 @@ const useStyles = themedStyles(() =>
       alignSelf: 'flex-start',
     },
     languageFlag: { fontSize: 20, lineHeight: 24 },
+    chevronOpen: { transform: [{ rotate: '180deg' }] },
     pressed: { opacity: 0.7 },
     flex: { flex: 1 },
     // Racha: apagada mientras no estudiaste hoy, encendida en naranja cuando ya cumpliste.

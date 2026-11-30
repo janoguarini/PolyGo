@@ -2,7 +2,6 @@ import * as Haptics from 'expo-haptics';
 import { Check, ChevronDown, ChevronRight } from 'lucide-react-native';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
 
 import { languageConfig } from '@shared/languages';
 
@@ -23,6 +22,10 @@ import { coursePickerStrings } from './strings';
  * Selector de cursos agrupado por idioma de origen (picker.ts), en acordeón: la sección del idioma de
  * la interfaz abierta arriba y las demás cerradas debajo (tocar el título las abre o cierra; puede
  * haber varias abiertas). Cada curso muestra bandera, idioma y niveles; los tuyos van marcados.
+ *
+ * Jerarquía visual: cada idioma de origen es un bloque propio (barra violeta llena con la bandera
+ * grande y, debajo, sus cursos dentro del mismo recuadro), así se ve de un vistazo dónde termina un
+ * grupo y empieza «Idiomas para hablantes de …» del siguiente.
  *
  * Lo usan el registro (elige un curso: `selectedCode`) y «Agregar curso» en «Tus cursos» (tocar uno
  * tuyo te pasa a ese curso; uno nuevo abre por dónde empezar). Qué pasa al tocar lo decide `onPick`.
@@ -47,7 +50,7 @@ export function CoursePicker({
         const expanded = open.has(section.source);
         const title = t.section[section.source];
         return (
-          <View key={section.source} style={styles.section}>
+          <View key={section.source} style={[styles.section, expanded && styles.sectionOpen]}>
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={t.sectionA11y(title, section.courses.length)}
@@ -60,37 +63,37 @@ export function CoursePicker({
               style={({ pressed }) => [
                 styles.header,
                 expanded && styles.headerOpen,
-                pressed && styles.pressed,
+                pressed && styles.headerPressed,
               ]}
             >
-              <Text style={styles.sourceFlag}>{languageConfig(section.source).flag}</Text>
+              <View style={styles.sourceFlagBox}>
+                <Text style={styles.sourceFlag}>{languageConfig(section.source).flag}</Text>
+              </View>
               <View style={styles.flex}>
-                <Text variant="bodyStrong" color="textStrong">
+                <Text variant="heading" color="textStrong">
                   {title}
                 </Text>
-                <Text variant="caption" color="textMuted">
+                <Text variant="caption" color="primarySoft">
                   {t.courseCount(section.courses.length)}
                 </Text>
               </View>
-              <ChevronDown
-                color={colors.primarySoft}
-                size={20}
-                style={expanded ? styles.chevronOpen : undefined}
-              />
+              <View style={styles.chevronBox}>
+                <ChevronDown
+                  color={colors.textStrong}
+                  size={20}
+                  style={expanded ? styles.chevronOpen : undefined}
+                />
+              </View>
             </Pressable>
             {expanded ? (
               <View style={styles.courses}>
-                {section.courses.map((c, i) => (
-                  <Animated.View
+                {section.courses.map((c) => (
+                  <CourseOption
                     key={c.course.code}
-                    entering={FadeInDown.delay(i * 40).duration(200)}
-                  >
-                    <CourseOption
-                      course={c}
-                      selected={selectedCode === c.course.code}
-                      onPress={() => onPick(c)}
-                    />
-                  </Animated.View>
+                    course={c}
+                    selected={selectedCode === c.course.code}
+                    onPress={() => onPick(c)}
+                  />
                 ))}
               </View>
             ) : null}
@@ -162,24 +165,49 @@ function CourseOption({
 const useStyles = themedStyles(() =>
   StyleSheet.create({
     flex: { flex: 1 },
-    list: { gap: spacing.md },
-    section: { gap: spacing.sm },
+    // Entre un idioma de origen y el siguiente, aire de sobra: son bloques distintos.
+    list: { gap: spacing.xxl },
+    // El bloque entero: la barra del idioma de origen arriba y sus cursos adentro.
+    section: {
+      borderRadius: radii.xl,
+      borderWidth: 1.5,
+      borderColor: colors.borderStrong,
+      backgroundColor: colors.backgroundDeep,
+      overflow: 'hidden',
+    },
+    sectionOpen: { borderColor: colors.primaryBright },
     header: {
       flexDirection: 'row',
       alignItems: 'center',
       gap: spacing.md,
-      minHeight: 56,
-      paddingVertical: spacing.sm,
-      paddingHorizontal: spacing.md,
-      borderRadius: radii.lg,
+      minHeight: 72,
+      paddingVertical: spacing.md,
+      paddingHorizontal: spacing.lg,
       backgroundColor: colors.surfaceRaised,
-      borderWidth: 1,
-      borderColor: colors.borderStrong,
     },
-    headerOpen: { borderColor: colors.brandBorder },
-    sourceFlag: { fontSize: 24, lineHeight: 30 },
+    // Abierto: barra violeta llena, claramente distinta de las tarjetas de curso de abajo.
+    headerOpen: { backgroundColor: colors.brandSolid },
+    headerPressed: { opacity: 0.85 },
+    sourceFlagBox: {
+      width: 48,
+      height: 48,
+      borderRadius: radii.md,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: colors.inset,
+    },
+    sourceFlag: { fontSize: 30, lineHeight: 36 },
+    chevronBox: {
+      width: 32,
+      height: 32,
+      borderRadius: 16,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: colors.inset,
+    },
     chevronOpen: { transform: [{ rotate: '180deg' }] },
-    courses: { gap: spacing.sm },
+    // Los cursos, metidos dentro del bloque (con margen), más livianos que la barra.
+    courses: { gap: spacing.sm, padding: spacing.md },
     row: {
       flexDirection: 'row',
       alignItems: 'center',
