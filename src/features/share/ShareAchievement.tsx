@@ -18,21 +18,16 @@ import {
 import Animated, {
   Easing,
   FadeIn,
-  FadeInUp,
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
-  withDelay,
-  withRepeat,
-  withSequence,
-  withSpring,
   withTiming,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { SHARE_REWARD_POLYS, type ShareAchievement } from '@shared/share';
 
-import { PolyCoin } from '@/design-system';
+import { calmEnter, PolyCoin } from '@/design-system';
 import { Confetti } from '@/features/battle/components/Confetti';
 import { useMyProfile } from '@/features/profile/hooks';
 import { useReferralStatus } from '@/features/referrals/api';
@@ -166,14 +161,10 @@ export function ShareAchievementView({
               onSettled={onSettled}
             />
           </View>
-          {!reduceMotion ? <Shine /> : null}
         </FlipIn>
       </View>
 
-      <Animated.View
-        entering={reduceMotion ? undefined : FadeInUp.delay(900).duration(350)}
-        style={styles.actions}
-      >
+      <Animated.View entering={reduceMotion ? undefined : calmEnter(900)} style={styles.actions}>
         <Text style={styles.title}>{title ?? t.shareTitle}</Text>
         <Text style={styles.body}>
           {error ? t.shareError : claimed ? t.shareBodyDone : t.shareBody(SHARE_REWARD_POLYS)}
@@ -213,7 +204,7 @@ export function ShareAchievementView({
         </Pressable>
       </Animated.View>
 
-      {!reduceMotion ? <Confetti pieces={50} /> : null}
+      {!reduceMotion ? <Confetti /> : null}
     </View>
   );
 }
@@ -246,55 +237,20 @@ function FlipIn({
   reduceMotion: boolean;
   children: ReactNode;
 }) {
-  const turn = useSharedValue(reduceMotion ? 0 : -100);
-  const grow = useSharedValue(reduceMotion ? 1 : 0.6);
+  const grow = useSharedValue(reduceMotion ? 1 : 0.95);
   useEffect(() => {
     if (reduceMotion) return;
-    turn.value = withSpring(0, { damping: 11, stiffness: 90 });
-    grow.value = withSpring(1, { damping: 9, stiffness: 110 });
-  }, [grow, reduceMotion, turn]);
+    grow.value = withTiming(1, { duration: 250, easing: Easing.out(Easing.quad) });
+  }, [grow, reduceMotion]);
   const style = useAnimatedStyle(() => ({
     transform: [
       { translateX: (CARD_WIDTH * (scale - 1)) / 2 },
       { translateY: (CARD_HEIGHT * (scale - 1)) / 2 },
       { perspective: 900 },
       { scale: scale * grow.value },
-      { rotateY: `${turn.value}deg` },
     ],
   }));
   return <Animated.View style={[styles.flip, style]}>{children}</Animated.View>;
-}
-
-/** Brillo que cruza la tarjeta en diagonal cada tanto. */
-function Shine() {
-  const x = useSharedValue(-1);
-  useEffect(() => {
-    x.value = withDelay(
-      1_200,
-      withRepeat(
-        withSequence(
-          withTiming(1, { duration: 900, easing: Easing.inOut(Easing.quad) }),
-          withDelay(2_200, withTiming(-1, { duration: 0 })),
-        ),
-        -1,
-      ),
-    );
-  }, [x]);
-  const style = useAnimatedStyle(() => ({
-    transform: [{ translateX: x.value * (CARD_WIDTH + 120) }, { rotate: '20deg' }],
-  }));
-  return (
-    <View pointerEvents="none" style={styles.shineClip}>
-      <Animated.View style={[styles.shine, style]}>
-        <LinearGradient
-          colors={['#FFFFFF00', '#FFFFFF59', '#FFFFFF00']}
-          start={{ x: 0, y: 0.5 }}
-          end={{ x: 1, y: 0.5 }}
-          style={StyleSheet.absoluteFill}
-        />
-      </Animated.View>
-    </View>
-  );
 }
 
 const styles = StyleSheet.create({

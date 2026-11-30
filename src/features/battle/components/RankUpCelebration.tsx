@@ -6,22 +6,18 @@ import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, {
   Easing,
   FadeIn,
-  FadeInUp,
-  ZoomIn,
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
   withDelay,
-  withRepeat,
   withSequence,
-  withSpring,
   withTiming,
 } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 
 import { getRank, type RankInfo } from '@shared/ranking';
 
-import { RankEmblem, TIER_COLORS } from '@/design-system';
+import { calmEnter, RankEmblem, TIER_COLORS } from '@/design-system';
 import { useRankLabels } from '@/features/ranked/strings';
 import { ShareAchievementView, canShareImages } from '@/features/share/ShareAchievement';
 import { shareStrings } from '@/features/share/strings';
@@ -148,7 +144,7 @@ export function RankUpCelebration({
 
         <View style={styles.stage}>
           {revealed && !reduceMotion ? <Rays color={tier.light} /> : null}
-          {revealed ? <Glow color={tier.light} reduceMotion={reduceMotion} /> : null}
+          {revealed ? <Glow color={tier.light} /> : null}
           {!revealed ? <OldEmblem rank={before} placed={kind !== 'placed'} /> : null}
           {!reduceMotion ? <Flash /> : null}
           {revealed ? <NewEmblem rank={after} reduceMotion={reduceMotion} /> : null}
@@ -162,13 +158,13 @@ export function RankUpCelebration({
         {revealed ? (
           <View style={styles.texts}>
             <Animated.Text
-              entering={reduceMotion ? undefined : FadeInUp.delay(150).duration(350)}
+              entering={reduceMotion ? undefined : calmEnter(150)}
               style={[styles.overline, { color: tier.accent }]}
             >
               {title}
             </Animated.Text>
             <Animated.Text
-              entering={reduceMotion ? undefined : ZoomIn.delay(250).springify().damping(9)}
+              entering={reduceMotion ? undefined : calmEnter(250)}
               style={[styles.rank, { textShadowColor: tier.light }]}
             >
               {afterLabel}
@@ -185,10 +181,7 @@ export function RankUpCelebration({
         ) : null}
 
         {canClose ? (
-          <Animated.View
-            entering={reduceMotion ? undefined : FadeInUp.duration(300)}
-            style={styles.actions}
-          >
+          <Animated.View entering={reduceMotion ? undefined : calmEnter()} style={styles.actions}>
             {offerShare ? (
               <Pressable
                 accessibilityRole="button"
@@ -222,7 +215,7 @@ export function RankUpCelebration({
 
         {revealed && !reduceMotion ? (
           <Confetti
-            pieces={kind === 'division' ? 40 : 70}
+            pieces={kind === 'division' ? 16 : 24}
             palette={[tier.light, tier.accent, tier.dark, '#FFFFFF', '#FFC83D']}
           />
         ) : null}
@@ -263,28 +256,17 @@ function OldEmblem({ rank, placed }: { rank: RankInfo; placed: boolean }) {
   );
 }
 
-/** El rango nuevo: entra con rebote y queda "respirando". */
+/** El rango nuevo: crece apenas, sin rebote, y queda quieto. */
 function NewEmblem({ rank, reduceMotion }: { rank: RankInfo; reduceMotion: boolean }) {
-  const scale = useSharedValue(reduceMotion ? 1 : 0.2);
-  const breathe = useSharedValue(1);
+  const scale = useSharedValue(reduceMotion ? 1 : 0.9);
 
   useEffect(() => {
     if (reduceMotion) return;
-    scale.value = withSpring(1, { damping: 7, stiffness: 140, mass: 0.9 });
-    breathe.value = withDelay(
-      900,
-      withRepeat(
-        withSequence(
-          withTiming(1.05, { duration: 900, easing: Easing.inOut(Easing.quad) }),
-          withTiming(1, { duration: 900, easing: Easing.inOut(Easing.quad) }),
-        ),
-        -1,
-      ),
-    );
-  }, [breathe, scale, reduceMotion]);
+    scale.value = withTiming(1, { duration: 250, easing: Easing.out(Easing.quad) });
+  }, [scale, reduceMotion]);
 
   const style = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value * breathe.value }],
+    transform: [{ scale: scale.value }],
   }));
 
   return (
@@ -304,46 +286,29 @@ function Flash() {
     );
   }, [t]);
   const style = useAnimatedStyle(() => ({
-    opacity: t.value === 0 ? 0 : 0.9 * (1 - t.value),
-    transform: [{ scale: 0.3 + 3.2 * t.value }],
+    opacity: t.value === 0 ? 0 : 0.35 * (1 - t.value),
+    transform: [{ scale: 1 + 0.4 * t.value }],
   }));
   return <Animated.View pointerEvents="none" style={[styles.flash, style]} />;
 }
 
-/** Halo del color del rango detrás del emblema, latiendo. */
-function Glow({ color, reduceMotion }: { color: string; reduceMotion: boolean }) {
-  const pulse = useSharedValue(reduceMotion ? 1 : 0.6);
-  useEffect(() => {
-    if (reduceMotion) return;
-    pulse.value = withRepeat(
-      withSequence(
-        withTiming(1.15, { duration: 1_000, easing: Easing.inOut(Easing.quad) }),
-        withTiming(0.95, { duration: 1_000, easing: Easing.inOut(Easing.quad) }),
-      ),
-      -1,
-    );
-  }, [pulse, reduceMotion]);
-  const style = useAnimatedStyle(() => ({ transform: [{ scale: pulse.value }] }));
+/** Halo quieto del color del rango detrás del emblema. */
+function Glow({ color }: { color: string }) {
   return (
-    <Animated.View
+    <View
       pointerEvents="none"
-      style={[styles.glow, { backgroundColor: `${color}40`, shadowColor: color }, style]}
+      style={[styles.glow, { backgroundColor: `${color}40`, shadowColor: color }]}
     />
   );
 }
 
-/** Rayos de luz que giran lento detrás del emblema. */
+/** Rayos de luz quietos detrás del emblema (aparecen con un fundido). */
 function Rays({ color }: { color: string }) {
-  const turn = useSharedValue(0);
   const opacity = useSharedValue(0);
   useEffect(() => {
     opacity.value = withTiming(1, { duration: 500 });
-    turn.value = withRepeat(withTiming(360, { duration: 16_000, easing: Easing.linear }), -1);
-  }, [opacity, turn]);
-  const style = useAnimatedStyle(() => ({
-    opacity: opacity.value,
-    transform: [{ rotate: `${turn.value}deg` }],
-  }));
+  }, [opacity]);
+  const style = useAnimatedStyle(() => ({ opacity: opacity.value }));
   const size = RAY_RADIUS * 2;
   const c = RAY_RADIUS;
   const half = Math.PI / RAYS / 2;

@@ -1,9 +1,9 @@
 import { StyleSheet, View } from 'react-native';
-import Animated, { FadeInUp } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 
 import type { PlayerResult } from '@shared/protocol';
 
-import { Card, Text, spacing } from '@/design-system';
+import { calmEnter, Card, Text, spacing } from '@/design-system';
 import { useStrings } from '@/i18n';
 
 import { arcadeStrings } from './strings';
@@ -31,7 +31,7 @@ export function ArcadeResultStats({
     [t.answers, me.answered, false],
   ];
   return (
-    <Animated.View entering={FadeInUp.delay(200).duration(350)}>
+    <Animated.View entering={calmEnter(200)}>
       <Card style={styles.card}>
         {lost && gap > 0 ? (
           <Text variant="bodyStrong" color="gold" align="center">

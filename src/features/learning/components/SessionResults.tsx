@@ -2,11 +2,12 @@ import * as Haptics from 'expo-haptics';
 import { CheckCircle2, CloudOff, RotateCcw, Star, Trophy } from 'lucide-react-native';
 import { useEffect, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { FadeInUp, ZoomIn, useReducedMotion } from 'react-native-reanimated';
+import Animated, { FadeIn, useReducedMotion } from 'react-native-reanimated';
 
 import type { Exercise } from '@shared/exercises';
 
 import {
+  calmEnter,
   Button,
   Card,
   Screen,
@@ -119,7 +120,7 @@ export function SessionResults(props: Props) {
     >
       <View style={styles.hero}>
         <Animated.View
-          entering={reduceMotion ? undefined : ZoomIn.springify().damping(8)}
+          entering={reduceMotion ? undefined : calmEnter()}
           style={[styles.trophy, stats.accuracy >= 0.8 && styles.trophyGlow]}
         >
           <Trophy color={stats.accuracy >= 0.8 ? colors.gold : colors.primaryBright} size={64} />
@@ -133,9 +134,7 @@ export function SessionResults(props: Props) {
                 entering={
                   reduceMotion || !earned
                     ? undefined
-                    : ZoomIn.delay(STAR_START_MS + i * STAR_STEP_MS)
-                        .springify()
-                        .damping(7)
+                    : FadeIn.delay(STAR_START_MS + i * STAR_STEP_MS).duration(200)
                 }
                 style={i === 1 && styles.starMiddle}
               >
@@ -149,7 +148,7 @@ export function SessionResults(props: Props) {
             );
           })}
         </View>
-        <Animated.View entering={reduceMotion ? undefined : FadeInUp.delay(250).duration(400)}>
+        <Animated.View entering={reduceMotion ? undefined : calmEnter(250)}>
           <Text variant="display" align="center">
             {headline(stats.accuracy, t)}
           </Text>
@@ -159,10 +158,7 @@ export function SessionResults(props: Props) {
         </Animated.View>
       </View>
 
-      <Animated.View
-        entering={reduceMotion ? undefined : FadeInUp.delay(400).duration(400)}
-        style={styles.grid}
-      >
+      <Animated.View entering={reduceMotion ? undefined : calmEnter(400)} style={styles.grid}>
         <StatTile label={t.accuracy} value={`${shownPct}%`} hint={t.firstTry} />
         <StatTile label={t.correct} value={`${shownCorrect}/${stats.total}`} />
         <StatTile label={t.time} value={formatDuration(shownSeconds)} />
@@ -210,7 +206,7 @@ export function SessionResults(props: Props) {
       ) : null}
 
       {props.achievements.length > 0 ? (
-        <Animated.View entering={FadeInUp.delay(300).duration(400)}>
+        <Animated.View entering={calmEnter(300)}>
           <Card style={[styles.gap, styles.achievements]} accessibilityLabel={t.newAchievements}>
             <Text variant="overline" color="gold">
               {t.unlocked(props.achievements.length)}

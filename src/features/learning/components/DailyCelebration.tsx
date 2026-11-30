@@ -2,11 +2,21 @@ import * as Haptics from 'expo-haptics';
 import { Bell, Check, Flame, Snowflake, Target } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, FadeInUp, ZoomIn } from 'react-native-reanimated';
+import Animated, { FadeIn } from 'react-native-reanimated';
 
 import { isStreakShareMilestone, type ShareAchievement } from '@shared/share';
 
-import { Button, Card, Screen, Text, colors, radii, spacing, themedStyles } from '@/design-system';
+import {
+  calmEnter,
+  Button,
+  Card,
+  Screen,
+  Text,
+  colors,
+  radii,
+  spacing,
+  themedStyles,
+} from '@/design-system';
 import { useMyProfile } from '@/features/profile/hooks';
 import { useReminderPrefs, useSetReminderPrefs } from '@/features/reminders/hooks';
 import { ShareAchievementModal, canShareImages } from '@/features/share/ShareAchievement';
@@ -87,14 +97,14 @@ export function DailyCelebration({
       }
     >
       <ShareAchievementModal achievement={sharing} onClose={() => setSharing(null)} />
-      <Animated.View entering={FadeInUp.duration(450)} style={styles.hero}>
+      <Animated.View entering={calmEnter()} style={styles.hero}>
         {celebration.streakExtended ? (
           <View
             style={styles.flame}
             accessible
             accessibilityLabel={t.streakLabel(daysLabel(celebration.streakDays))}
           >
-            <Animated.View entering={ZoomIn.delay(150).springify().damping(8)}>
+            <Animated.View entering={calmEnter(150)}>
               <Flame color={colors.streak} fill={colors.streak} size={96} />
             </Animated.View>
             <Text variant="display" color="streak">

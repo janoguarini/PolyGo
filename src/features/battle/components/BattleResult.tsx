@@ -1,13 +1,14 @@
 import { RotateCcw } from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { FadeInUp, ZoomIn } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 
 import type { BattleFinish, PlayerResult } from '@shared/protocol';
 import { getRank } from '@shared/ranking';
 import { accuracy } from '@shared/wordRush';
 
 import {
+  calmEnter,
   Button,
   Card,
   RankEmblemForRating,
@@ -90,9 +91,9 @@ export function BattleResult({ result, onPlayAgain, onExit, reward }: Props) {
           subtitle={subtitle}
         />
       ) : (
-        <Animated.View entering={FadeInUp.duration(400)} style={styles.header}>
+        <Animated.View entering={calmEnter()} style={styles.header}>
           <Animated.View
-            entering={ZoomIn.springify().damping(10)}
+            entering={calmEnter()}
             style={[styles.emojiWrap, me.outcome === 'win' && styles.emojiWin]}
           >
             <Text style={styles.emoji} accessibilityElementsHidden importantForAccessibility="no">
@@ -137,7 +138,7 @@ export function BattleResult({ result, onPlayAgain, onExit, reward }: Props) {
       ) : null}
 
       {result.achievementsUnlocked.length > 0 ? (
-        <Animated.View entering={FadeInUp.delay(300).duration(400)}>
+        <Animated.View entering={calmEnter(300)}>
           <Card style={[styles.gap, styles.achievements]} accessibilityLabel={t.newAchievements}>
             <Text variant="overline" color="gold">
               {t.achievementsUnlocked(result.achievementsUnlocked.length)}

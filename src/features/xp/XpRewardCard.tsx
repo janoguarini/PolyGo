@@ -5,8 +5,6 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import Animated, {
   Easing,
-  FadeInUp,
-  ZoomIn,
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
@@ -15,7 +13,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
-import { Card, Text, colors, spacing, themedStyles } from '@/design-system';
+import { calmEnter, Card, Text, colors, spacing, themedStyles } from '@/design-system';
 import { useCountUp } from '@/features/learning/useCountUp';
 import { useLocale, useStrings } from '@/i18n';
 import { playSound } from '@/lib/sounds';
@@ -117,10 +115,7 @@ export function XpRewardCard({
   const maxed = current.need === 0;
 
   const badge = (size: number) => (
-    <Animated.View
-      key={shownLevel}
-      entering={levelUp && !reduceMotion ? ZoomIn.springify().damping(8) : undefined}
-    >
+    <Animated.View key={shownLevel} entering={levelUp && !reduceMotion ? calmEnter() : undefined}>
       <LevelBadge level={shownLevel} size={size} />
     </Animated.View>
   );
@@ -143,7 +138,7 @@ export function XpRewardCard({
   if (compact) {
     return (
       <Animated.View
-        entering={reduceMotion ? undefined : FadeInUp.delay(200).duration(400)}
+        entering={reduceMotion ? undefined : calmEnter(200)}
         accessible
         accessibilityLabel={after ? t.rewardA11y(gained, current.level) : t.rewardAdding}
       >
@@ -180,7 +175,7 @@ export function XpRewardCard({
 
   return (
     <Animated.View
-      entering={reduceMotion ? undefined : FadeInUp.delay(200).duration(400)}
+      entering={reduceMotion ? undefined : calmEnter(200)}
       accessible
       accessibilityLabel={after ? t.rewardA11y(gained, current.level) : t.rewardAdding}
     >
@@ -218,10 +213,7 @@ export function XpRewardCard({
         </View>
 
         {levelUp ? (
-          <Animated.View
-            entering={reduceMotion ? undefined : ZoomIn.springify().damping(9)}
-            style={styles.levelUp}
-          >
+          <Animated.View entering={reduceMotion ? undefined : calmEnter()} style={styles.levelUp}>
             <Text style={styles.levelUpText}>{t.rewardLevelUp(levelUp)}</Text>
           </Animated.View>
         ) : null}

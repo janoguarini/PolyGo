@@ -3,16 +3,10 @@ import * as Haptics from 'expo-haptics';
 import { Sparkles } from 'lucide-react-native';
 import { useEffect, useRef, useState } from 'react';
 import { Modal, StyleSheet, View } from 'react-native';
-import Animated, {
-  FadeIn,
-  FadeInUp,
-  FadeOutUp,
-  useReducedMotion,
-  ZoomIn,
-} from 'react-native-reanimated';
+import Animated, { FadeIn, FadeOutUp, useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Button, Text, colors, radii, spacing, themedStyles } from '@/design-system';
+import { calmEnter, Button, Text, colors, radii, spacing, themedStyles } from '@/design-system';
 import { useStrings } from '@/i18n';
 import { playSound } from '@/lib/sounds';
 
@@ -86,7 +80,7 @@ export function XpCelebration() {
         >
           <Animated.View
             key={toast.id}
-            entering={reduceMotion ? undefined : FadeInUp.springify().damping(14)}
+            entering={reduceMotion ? undefined : calmEnter()}
             exiting={reduceMotion ? undefined : FadeOutUp.duration(200)}
             style={styles.toast}
             accessible
@@ -121,7 +115,7 @@ export function XpCelebration() {
               <Text variant="overline" color="gold" align="center">
                 {t.levelUp(!!data?.preview)}
               </Text>
-              <Animated.View entering={reduceMotion ? undefined : ZoomIn.springify().damping(11)}>
+              <Animated.View entering={reduceMotion ? undefined : calmEnter()}>
                 <LevelBadge level={levelUp.level} size={112} />
               </Animated.View>
               <Text variant="display" color="textStrong" align="center">

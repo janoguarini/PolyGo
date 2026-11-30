@@ -11,7 +11,8 @@ import Animated, {
 
 import { colors } from '@/design-system';
 
-const PIECES = 36;
+// Tranquilo: pocas piezas, caída lenta, poco giro y poca deriva.
+const PIECES = 16;
 const PALETTE = [
   colors.primaryBright,
   colors.gold,
@@ -70,15 +71,15 @@ function Piece({
 }) {
   const t = useSharedValue(0);
   const x = rand(index, 1) * width;
-  const drift = (rand(index, 2) - 0.5) * 120;
-  const spin = (rand(index, 3) > 0.5 ? 1 : -1) * (360 + rand(index, 4) * 540);
+  const drift = (rand(index, 2) - 0.5) * 40;
+  const spin = (rand(index, 3) > 0.5 ? 1 : -1) * (60 + rand(index, 4) * 120);
   const w = 6 + rand(index, 5) * 6;
   const h = w * (rand(index, 6) > 0.5 ? 1.8 : 1);
   const delay = rand(index, 7) * 900;
-  const duration = 2200 + rand(index, 8) * 1600;
+  const duration = 3200 + rand(index, 8) * 1400;
 
   useEffect(() => {
-    t.value = withDelay(delay, withTiming(1, { duration, easing: Easing.in(Easing.quad) }));
+    t.value = withDelay(delay, withTiming(1, { duration, easing: Easing.linear }));
   }, [t, delay, duration]);
 
   const style = useAnimatedStyle(() => ({

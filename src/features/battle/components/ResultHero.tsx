@@ -5,8 +5,6 @@ import { Image, StyleSheet, View, useWindowDimensions } from 'react-native';
 import Animated, {
   Easing,
   FadeIn,
-  FadeInUp,
-  ZoomIn,
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
@@ -19,6 +17,7 @@ import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { getRank, type RankInfo } from '@shared/ranking';
 
 import {
+  calmEnter,
   Card,
   RankEmblemForRating,
   Text,
@@ -83,14 +82,11 @@ export function ResultHero({ outcome, ratingBefore, ratingAfter, placedBefore, s
   return (
     <View style={styles.wrap}>
       {win ? (
-        <Animated.View entering={ZoomIn.springify().damping(9)} style={styles.crown}>
+        <Animated.View entering={calmEnter()} style={styles.crown}>
           <Crown color={colors.primaryBright} size={34} strokeWidth={2.2} />
         </Animated.View>
       ) : null}
-      <Animated.View
-        entering={FadeInUp.duration(400)}
-        style={[styles.titles, !win && styles.lossTitles]}
-      >
+      <Animated.View entering={calmEnter()} style={[styles.titles, !win && styles.lossTitles]}>
         <Text variant="display" align="center" color="textStrong" style={styles.title}>
           {win ? t.victory : t.defeat}
         </Text>
@@ -123,7 +119,7 @@ export function ResultHero({ outcome, ratingBefore, ratingAfter, placedBefore, s
       ) : null}
 
       {rated && !placedBefore && !win ? (
-        <Animated.View entering={FadeInUp.delay(250).duration(400)}>
+        <Animated.View entering={calmEnter(250)}>
           <Card style={styles.division} accessibilityLabel={t.stillUnplaced}>
             <RankEmblemForRating rating={ratingAfter} size={64} dimmed />
             <View style={styles.flex}>
@@ -134,7 +130,7 @@ export function ResultHero({ outcome, ratingBefore, ratingAfter, placedBefore, s
           </Card>
         </Animated.View>
       ) : rated ? (
-        <Animated.View entering={FadeInUp.delay(250).duration(400)}>
+        <Animated.View entering={calmEnter(250)}>
           <DivisionProgress before={ratingBefore} after={ratingAfter} placedBefore={placedBefore} />
         </Animated.View>
       ) : null}

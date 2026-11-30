@@ -1,10 +1,11 @@
 import { CheckCircle2, Info, MapPin } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 
 import type { PlacementBank, PlacementResult } from '@shared/placement';
 
 import {
+  calmEnter,
   BrandCard,
   Button,
   Mascot,
@@ -50,7 +51,7 @@ export function PlacementResultView({
 
   return (
     <View style={styles.wrapper}>
-      <Animated.View entering={FadeInDown.duration(320)}>
+      <Animated.View entering={calmEnter()}>
         <BrandCard glow highlight contentStyle={styles.hero}>
           <View style={styles.mascot} pointerEvents="none">
             <Mascot pose="pointUp" height={110} />
@@ -67,7 +68,7 @@ export function PlacementResultView({
               {t.estimated}
             </Text>
             <Animated.View
-              entering={FadeInUp.delay(150).duration(360)}
+              entering={calmEnter(150)}
               style={[styles.levelBadge, { backgroundColor: levelColor(result.level) }]}
             >
               <Text style={styles.levelText} color="onPrimary">
@@ -88,7 +89,7 @@ export function PlacementResultView({
         </BrandCard>
       </Animated.View>
 
-      <Animated.View entering={FadeInDown.delay(120).duration(300)} style={styles.card}>
+      <Animated.View entering={calmEnter(120)} style={styles.card}>
         <Text color="text">{t.explain(result)}</Text>
         {info ? (
           <View style={styles.startPoint} accessible>
