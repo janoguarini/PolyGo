@@ -103,6 +103,8 @@
     "content:pt-publish": "tsx scripts/build-pt-publish-sql.ts",
     "content:it": "tsx scripts/build-it-sql.ts",
     "content:it-publish": "tsx scripts/build-it-publish-sql.ts",
+    "content:it-b1": "tsx scripts/build-it-b1-sql.ts",
+    "content:it-b1-publish": "tsx scripts/build-it-b1-publish-sql.ts",
     "content:zh": "tsx scripts/build-zh-sql.ts",
     "content:zh-publish": "tsx scripts/build-zh-publish-sql.ts",
     "content:fr": "tsx scripts/build-fr-sql.ts",

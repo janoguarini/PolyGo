@@ -1,14 +1,15 @@
 import { writingTaskProblems, writingTokens } from '../shared/writing';
 import { AUTHORED_ID } from './ids-lock';
 import { COURSES, CURRICULUM_PATH, type PathUnit } from './index';
-import { IT_COURSE, IT_PATH } from './it-course';
+import { IT_B1_PATH, IT_LEVELS, IT_PATH } from './it-course';
+import { IT_B1_WRITING_TASKS } from './it/b1';
 import { IT_WRITING_TASKS } from './it/writing';
 import { englishTexts, gradingProblems } from './supplement-checks';
 import type { ExerciseDef, WordDef } from './types';
 
 /**
- * Reglas del italiano A1 U13–U16 y A2 U1–U12 (content/it-course.ts, docs/IT_A1_A2.md) y de
- * su escritura (content/it/writing.ts). Las usan content/__tests__/it.test.ts y scripts/build-it-sql.ts
+ * Reglas del italiano A1 U13–U16, A2 U1–U12 y B1 U1–U12 (content/it-course.ts, docs/IT_A1_A2.md,
+ * docs/IT_B1.md) y de su escritura (content/it/writing.ts, content/it/b1/*.ts). Las usan content/__tests__/it.test.ts y scripts/build-it-sql.ts
  * (que no escribe si hay problemas). Vacío = válido. Son las reglas del inglés B1/B2 adaptadas al
  * italiano:
  *
@@ -23,6 +24,8 @@ import type { ExerciseDef, WordDef } from './types';
  *   verbales nuevas se enseñan o se declaran.
  * - Corrección del servidor (`gradeWithSpec`), context_choice sin `words`, con conceptos, pregunta
  *   con «?» y explicación; repasos generados sin cognados en traducciones.
+ * - B1 (docs/IT_B1.md): 8–10 ejercicios por lección, 4–5 estímulos por unidad con 2–3 preguntas cada
+ *   uno y audio hasta 1.0.
  * - Vínculos: palabras publicadas del italiano (piloto) o propias de estas unidades.
  */
 
@@ -100,14 +103,15 @@ function addPathForms(out: Set<string>, p: PathUnit) {
   }
 }
 
-/** Orden de las unidades nuevas: A1 U13–U16 y después A2 U1–U12 (0…15). */
-const ORDER = IT_COURSE.flatMap((l) =>
+/** Orden de las unidades nuevas: A1 U13–U16, A2 U1–U12 y B1 U1–U12 (0…27). */
+const ORDER = IT_LEVELS.flatMap((l) =>
   l.units.map((u) => ({ level: l.level, position: u.unit.position, def: u })),
 );
 const indexOf = (level: string, position: number) =>
   ORDER.findIndex((o) => o.level === level && o.position === position);
+const ALL_PATHS = [...IT_PATH, ...IT_B1_PATH];
 const pathOf = (level: string, position: number) =>
-  IT_PATH.find((p) => p.level === level && p.unit.position === position);
+  ALL_PATHS.find((p) => p.level === level && p.unit.position === position);
 
 /** Formas enseñadas antes de la unidad nueva número `index` (0 = A1 U13): piloto y anteriores. */
 export function itTaughtFormsBefore(index: number): Set<string> {
@@ -131,13 +135,14 @@ const pilotWords = (): WordDef[] =>
 const cognate = (w: WordDef) =>
   [w.translation, ...(w.acceptedTranslations ?? [])].map(plain).includes(plain(w.text));
 
-export function itProblems(): string[] {
-  const problems: string[] = [];
+/** Problemas de las unidades. Con `only` (p. ej. «it B1 U5»), sólo los de esa unidad. */
+export function itProblems(only?: string): string[] {
+  const all: string[] = [];
   const existing = pilotWords();
   const byId = new Map(existing.map((w) => [w.id, w]));
   const linkable = new Set([
     ...existing.map((w) => w.id),
-    ...IT_COURSE.flatMap((l) => l.units.flatMap((u) => u.unit.words.map((w) => w.id))),
+    ...IT_LEVELS.flatMap((l) => l.units.flatMap((u) => u.unit.words.map((w) => w.id))),
   ]);
   const texts = new Map(existing.map((w) => [plain(w.text), w.id]));
   const translations = new Map<string, string>();
@@ -146,9 +151,14 @@ export function itProblems(): string[] {
       translations.set(plain(t), w.id);
   const stimuli = new Map<string, string>();
 
-  for (const { level, first, units } of IT_COURSE)
+  for (const { level, first, units } of IT_LEVELS)
     units.forEach(({ unit, names: unitNames, support }, ui) => {
       const where = `it ${level} U${unit.position}`;
+      const problems = {
+        push: (...p: string[]) => {
+          if (!only || where === only) all.push(...p);
+        },
+      };
       const index = indexOf(level, unit.position);
       if (unit.position !== first + ui) problems.push(`${where}: las unidades van seguidas`);
       if (!unit.objective?.trim()) problems.push(`${where}: falta el objetivo comunicativo`);
@@ -208,6 +218,7 @@ export function itProblems(): string[] {
       const introduced = new Set<string>();
       const introducedForms = new Set<string>();
       const unitTokens = new Set<string>();
+      const stimulusQuestions = new Map<string, number>();
       const stimulusPrefix = `it.stim.${level.toLowerCase()}-u${unit.position}-`;
 
       unit.lessons.forEach((lesson, li) => {
@@ -240,12 +251,15 @@ export function itProblems(): string[] {
             const prev = stimuli.get(p.stimulus.id);
             if (prev && prev !== key) problems.push(`${ex}: ${p.stimulus.id} con otro contenido`);
             stimuli.set(p.stimulus.id, key);
+            stimulusQuestions.set(p.stimulus.id, (stimulusQuestions.get(p.stimulus.id) ?? 0) + 1);
             if (!e.explanation) problems.push(`${ex}: falta la explicación con la evidencia`);
             if (
               p.stimulus.kind === 'listening' &&
-              (p.stimulus.rate < 0.75 || p.stimulus.rate > 0.9)
+              (p.stimulus.rate < 0.75 || p.stimulus.rate > (level === 'B1' ? 1 : 0.9))
             )
-              problems.push(`${ex}: velocidad del audio fuera de 0.75–0.9`);
+              problems.push(
+                `${ex}: velocidad del audio fuera de 0.75–${level === 'B1' ? '1.0' : '0.9'}`,
+              );
           }
           const tokens = [...new Set(itTexts(e).flatMap(itTokens))];
           tokens.forEach((t) => unitTokens.add(t));
@@ -267,7 +281,9 @@ export function itProblems(): string[] {
 
         // --- Estándar de lección
         const count = lesson.exercises.length;
-        if (count < 6 || count > 10) problems.push(`${at}: ${count} ejercicios (6–10)`);
+        const minCount = level === 'B1' ? 8 : 6;
+        if (count < minCount || count > 10)
+          problems.push(`${at}: ${count} ejercicios (${minCount}–10)`);
         if (!lesson.intro?.explanation.trim() || (lesson.intro?.examples.length ?? 0) < 2)
           problems.push(`${at}: falta la introducción con dos ejemplos`);
         if ((lesson.takeaways?.length ?? 0) < 2) problems.push(`${at}: faltan los cierres`);
@@ -279,6 +295,13 @@ export function itProblems(): string[] {
 
       for (const id of own.keys())
         if (!introduced.has(id)) problems.push(`${where}: la palabra ${id} no se practica`);
+      // B1 (docs/IT_B1.md): 4–5 estímulos por unidad, con 2–3 preguntas cada uno.
+      if (level === 'B1') {
+        if (stimulusQuestions.size < 4 || stimulusQuestions.size > 5)
+          problems.push(`${where}: ${stimulusQuestions.size} estímulos (4–5)`);
+        for (const [id, n] of stimulusQuestions)
+          if (n < 2 || n > 3) problems.push(`${where}: ${id} con ${n} preguntas (2–3)`);
+      }
 
       // Ejemplos de las palabras, gramática y consolidación generada: vocabulario de toda la unidad.
       const generated = pathOf(level, unit.position);
@@ -323,12 +346,12 @@ export function itProblems(): string[] {
       for (const s of supportSet)
         if (!used.has(s)) problems.push(`${where}: la forma de apoyo «${s}» no se usa`);
     });
-  return problems;
+  return all;
 }
 
 /** Unidad nueva (índice en ORDER) o del piloto (-1) de la lección tras la que se ofrece una tarea. */
 function taughtForLesson(lesson: string): Set<string> | null {
-  const m = /^it-(a[12])-u(\d{2})-/.exec(lesson);
+  const m = /^it-(a[12]|b1)-u(\d{2})-/.exec(lesson);
   if (!m) return null;
   const level = m[1]!.toUpperCase();
   const position = Number(m[2]);
@@ -346,17 +369,17 @@ function taughtForLesson(lesson: string): Set<string> | null {
 export function itWritingProblems(): string[] {
   const problems: string[] = [];
   const lessons = new Set(
-    [...CURRICULUM_PATH.filter((p) => p.language === 'it'), ...IT_PATH].flatMap((p) =>
+    [...CURRICULUM_PATH.filter((p) => p.language === 'it'), ...ALL_PATHS].flatMap((p) =>
       p.lessons.map((l) => l.id),
     ),
   );
   const ids = new Set<string>();
-  for (const task of IT_WRITING_TASKS) {
+  for (const task of [...IT_WRITING_TASKS, ...IT_B1_WRITING_TASKS]) {
     problems.push(...writingTaskProblems(task));
     if (ids.has(task.id)) problems.push(`${task.id}: id repetido`);
     ids.add(task.id);
-    if (task.language !== 'it' || !/^it\.a[12]\.wt\./.test(task.id))
-      problems.push(`${task.id}: no es una tarea de italiano A1/A2`);
+    if (task.language !== 'it' || !/^it\.(a[12]|b1)\.wt\./.test(task.id))
+      problems.push(`${task.id}: no es una tarea de italiano A1/A2/B1`);
     if (!task.lesson || !lessons.has(task.lesson)) {
       problems.push(`${task.id}: la lección ${task.lesson} no existe`);
       continue;
