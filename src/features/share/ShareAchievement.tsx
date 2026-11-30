@@ -1,11 +1,12 @@
+import { requireOptionalNativeModule } from 'expo';
 import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
-import * as Sharing from 'expo-sharing';
 import { Share2 } from 'lucide-react-native';
 import { useCallback, useEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import {
   ActivityIndicator,
   Modal,
+  NativeModules,
   Platform,
   Pressable,
   Share,
@@ -28,7 +29,6 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { captureRef } from 'react-native-view-shot';
 
 import { SHARE_REWARD_POLYS, type ShareAchievement } from '@shared/share';
 
@@ -43,8 +43,21 @@ import { useClaimShareReward, wasShareClaimed } from './api';
 import { CARD_HEIGHT, CARD_WIDTH, ShareCard } from './ShareCard';
 import { shareStrings } from './strings';
 
-/** Compartir imágenes necesita la app nativa (en la web no hay hoja de compartir de archivos). */
-export const canShareImages = Platform.OS === 'ios' || Platform.OS === 'android';
+/**
+ * Compartir imágenes necesita la app nativa con react-native-view-shot (y expo-sharing en Android).
+ * Una app vieja que recibe este JS sin esos módulos nativos (dev build u OTA sobre un build anterior)
+ * no debe romperse al importar: los módulos se cargan recién al compartir y, si faltan, no se ofrece.
+ */
+function nativeShareAvailable(): boolean {
+  if (Platform.OS !== 'ios' && Platform.OS !== 'android') return false;
+  try {
+    if (NativeModules.RNViewShot == null) return false;
+    return Platform.OS === 'ios' || requireOptionalNativeModule('ExpoSharing') != null;
+  } catch {
+    return false;
+  }
+}
+export const canShareImages = nativeShareAvailable();
 
 /**
  * Pantalla completa con la tarjeta del logro: entra girando como una carta, le pasa un brillo, cae
@@ -105,6 +118,7 @@ export function ShareAchievementView({
     setBusy(true);
     setError(false);
     try {
+      const { captureRef } = await import('react-native-view-shot');
       const uri = await captureRef(cardRef, { format: 'png', quality: 1, result: 'tmpfile' });
       let shared: boolean;
       if (Platform.OS === 'ios') {
@@ -113,6 +127,7 @@ export function ShareAchievementView({
         shared = result.action === Share.sharedAction;
       } else {
         // Android no confirma si se compartió: cerrar la hoja cuenta.
+        const Sharing = await import('expo-sharing');
         await Sharing.shareAsync(uri, { mimeType: 'image/png', dialogTitle: t.shareDialogTitle });
         shared = true;
       }
