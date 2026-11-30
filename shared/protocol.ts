@@ -56,11 +56,18 @@ export const WORD_RUSH = {
   maxCorrectPoints: 180,
 } as const;
 
+/**
+ * Emparejamiento por RANGO (tier de shared/ranking.ts: Bronce, Plata, Oro…), no por diferencia de ELO.
+ * Primero sólo el mismo rango; cada `widenEveryMs` de espera se abre un rango más hacia arriba y
+ * hacia abajo, hasta `maxTierDistance` (1 = Plata puede jugar con Bronce u Oro). Siempre se prefiere
+ * el rango más parecido y, dentro de él, el ELO más cercano. Si no aparece nadie, a los
+ * BOT_CONFIG.afterMs entra el bot (hoy 3 s: 1,5 s mismo rango + 1,5 s ±1). Para priorizar personas
+ * cuando haya más jugadores: subir widenEveryMs y BOT_CONFIG.afterMs, sin tocar el código.
+ * El ELO que se gana o se pierde ya depende del rating del rival (computeRatingChange).
+ */
 export const MATCHMAKING = {
-  initialWindow: 100,
-  widenBy: 50,
-  widenEveryMs: 5_000,
-  maxWindow: 400,
+  widenEveryMs: 1_500,
+  maxTierDistance: 1,
 } as const;
 
 // ---------- máquina de estados ----------
@@ -252,6 +259,7 @@ export interface AnswerResult {
 export interface ServerToClientEvents {
   'queue:status': (p: {
     searching: boolean;
+    /** Cuántos rangos de distancia acepta hoy la búsqueda (0 = sólo el suyo). Antes era ±ELO; la app no lo muestra. */
     window: number;
     waitedMs: number;
     /** Partidas de calibración contra bots que le quedan (0 = sólo personas; ver BOT_CALIBRATION). */

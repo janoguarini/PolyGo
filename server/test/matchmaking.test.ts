@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { Matchmaker } from '../src/matchmaking';
+import { MATCHMAKING } from '../../shared/protocol';
+import { Matchmaker, tierIndex } from '../src/matchmaking';
 
 const entry = (userId: string, rating: number, joinedAt = 0, languageCode = 'en') => ({
   userId,
@@ -10,20 +11,35 @@ const entry = (userId: string, rating: number, joinedAt = 0, languageCode = 'en'
   languageCode,
 });
 
-test('la ventana arranca en ±100 y se amplía +50 cada 5 s hasta ±400', () => {
+// Rangos (shared/ranking.ts): Bronce 0–399 · Plata 400–749 · Oro 750–1149 · Platino 1150–1599.
+const BRONZE = 200;
+const SILVER = 500;
+const GOLD = 900;
+const PLATINUM = 1300;
+const WIDEN = MATCHMAKING.widenEveryMs;
+
+test('configuración: 1,5 s sólo el mismo rango, después ±1 rango, nunca más', () => {
+  assert.equal(MATCHMAKING.widenEveryMs, 1_500);
+  assert.equal(MATCHMAKING.maxTierDistance, 1);
   const mm = new Matchmaker();
-  const e = entry('a', 1000, 0);
-  assert.equal(mm.windowFor(e, 0), 100);
-  assert.equal(mm.windowFor(e, 4_999), 100);
-  assert.equal(mm.windowFor(e, 5_000), 150);
-  assert.equal(mm.windowFor(e, 30_000), 400);
-  assert.equal(mm.windowFor(e, 600_000), 400);
+  const e = entry('a', SILVER, 0);
+  assert.equal(mm.windowFor(e, 0), 0);
+  assert.equal(mm.windowFor(e, 1_499), 0);
+  assert.equal(mm.windowFor(e, 1_500), 1);
+  assert.equal(mm.windowFor(e, 600_000), 1);
 });
 
-test('empareja dentro de la ventana y saca a ambos de la cola', () => {
+test('rangos por rating', () => {
+  assert.deepEqual(
+    [0, 399, 400, 749, 750, 1149, 1150].map(tierIndex),
+    [0, 0, 1, 1, 2, 2, 3],
+  );
+});
+
+test('mismo rango: empareja al instante aunque el ELO esté lejos dentro del rango', () => {
   const mm = new Matchmaker();
-  mm.join(entry('a', 1000));
-  mm.join(entry('b', 1080));
+  mm.join(entry('a', 410, 0));
+  mm.join(entry('b', 740, 0));
   const pairs = mm.takePairs(0);
   assert.deepEqual(
     pairs.map(([x, y]) => [x.userId, y.userId]),
@@ -32,26 +48,58 @@ test('empareja dentro de la ventana y saca a ambos de la cola', () => {
   assert.equal(mm.size, 0);
 });
 
-test('fuera de la ventana espera a que se amplíe para ambos', () => {
+test('rango vecino: no al principio; sí después de 1,5 s (Bronce con Plata)', () => {
   const mm = new Matchmaker();
-  mm.join(entry('a', 1000, 0));
-  mm.join(entry('b', 1180, 0));
+  mm.join(entry('bronce', BRONZE, 0));
+  mm.join(entry('plata', SILVER, 0));
   assert.equal(mm.takePairs(0).length, 0);
-  assert.equal(mm.takePairs(10_000).length, 1, '±200 a los 10 s');
+  assert.equal(mm.takePairs(WIDEN - 1).length, 0);
+  assert.equal(mm.takePairs(WIDEN).length, 1);
 });
 
-test('quien recién entra no recibe un rival lejano aunque el otro espere hace rato', () => {
+test('Plata puede jugar con Bronce o con Oro después de la espera', () => {
+  for (const other of [BRONZE, GOLD]) {
+    const mm = new Matchmaker();
+    mm.join(entry('plata', SILVER, 0));
+    mm.join(entry('otro', other, 0));
+    assert.equal(mm.takePairs(WIDEN).length, 1, `Plata con ${other}`);
+  }
+});
+
+test('nunca a dos rangos de distancia, aunque esperen mucho (Bronce con Oro, Plata con Platino)', () => {
+  for (const [x, y] of [
+    [BRONZE, GOLD],
+    [SILVER, PLATINUM],
+  ]) {
+    const mm = new Matchmaker();
+    mm.join(entry('a', x!, 0));
+    mm.join(entry('b', y!, 0));
+    assert.equal(mm.takePairs(600_000).length, 0);
+  }
+});
+
+test('quien ya esperó puede recibir a alguien del rango vecino que recién entra', () => {
   const mm = new Matchmaker();
-  mm.join(entry('veteran', 1000, 0));
-  mm.join(entry('newbie', 1300, 30_000));
-  assert.equal(mm.takePairs(30_000).length, 0);
-  assert.equal(mm.takePairs(60_000).length, 1);
+  mm.join(entry('plata', SILVER, 0));
+  mm.join(entry('oro-nuevo', GOLD, 2_000));
+  const [pair] = mm.takePairs(2_000);
+  assert.deepEqual([pair![0].userId, pair![1].userId], ['plata', 'oro-nuevo']);
 });
 
-test('elige al rival más cercano y prioriza al que más espera', () => {
+test('siempre prefiere el mismo rango aunque el vecino tenga el ELO más cercano', () => {
+  const mm = new Matchmaker();
+  mm.join(entry('plata', 420, 0));
+  mm.join(entry('bronce-cerca', 395, 1));
+  mm.join(entry('plata-lejos', 740, 2));
+  const [pair] = mm.takePairs(10_000);
+  assert.deepEqual([pair![0].userId, pair![1].userId], ['plata', 'plata-lejos']);
+  assert.ok(mm.get('bronce-cerca'));
+});
+
+test('dentro del mismo rango elige el ELO más cercano y prioriza al que más espera', () => {
   const mm = new Matchmaker();
   mm.join(entry('a', 1000, 0));
-  mm.join(entry('far', 1090, 1));
+  mm.join(entry('far', 1140, 1));
   mm.join(entry('near', 1010, 2));
   const [pair] = mm.takePairs(10);
   assert.deepEqual([pair![0].userId, pair![1].userId], ['a', 'near']);
