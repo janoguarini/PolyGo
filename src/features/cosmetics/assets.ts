@@ -56,13 +56,13 @@ export const FRAME_ART: Record<string, FrameArt> = {
   ),
   frame_plus: art(require('../../../assets/profile/frames/exclusive/plus.webp'), 0.497, 0.5, 0.327),
   // Colección 3: hueco medido con scripts/measure-frame-hole.cjs sobre los PNG limpios.
-  frame_diamond: art(require('../../../assets/profile/frames/cosmetic/diamond-shop.png'), 0.4984, 0.5034, 0.2943),
-  frame_referral_legend: art(require('../../../assets/profile/frames/exclusive/referral-legend.png'), 0.4993, 0.4997, 0.3032),
-  frame_event: art(require('../../../assets/profile/frames/exclusive/event.png'), 0.4996, 0.5172, 0.3115),
-  frame_streak_30: art(require('../../../assets/profile/frames/exclusive/streak-30.png'), 0.4998, 0.5083, 0.2971),
-  frame_streak_100: art(require('../../../assets/profile/frames/exclusive/streak-100.png'), 0.4996, 0.5234, 0.2973),
-  frame_streak_365: art(require('../../../assets/profile/frames/exclusive/streak-365.png'), 0.4991, 0.5114, 0.282),
-  frame_season_1: art(require('../../../assets/profile/frames/exclusive/season-1.png'), 0.4992, 0.5023, 0.2833),
+  frame_diamond: art(require('../../../assets/profile/frames/cosmetic/diamond-shop.webp'), 0.4984, 0.5034, 0.2943),
+  frame_referral_legend: art(require('../../../assets/profile/frames/exclusive/referral-legend.webp'), 0.4993, 0.4997, 0.3032),
+  frame_event: art(require('../../../assets/profile/frames/exclusive/event.webp'), 0.4996, 0.5172, 0.3115),
+  frame_streak_30: art(require('../../../assets/profile/frames/exclusive/streak-30.webp'), 0.4998, 0.5083, 0.2971),
+  frame_streak_100: art(require('../../../assets/profile/frames/exclusive/streak-100.webp'), 0.4996, 0.5234, 0.2973),
+  frame_streak_365: art(require('../../../assets/profile/frames/exclusive/streak-365.webp'), 0.4991, 0.5114, 0.282),
+  frame_season_1: art(require('../../../assets/profile/frames/exclusive/season-1.webp'), 0.4992, 0.5023, 0.2833),
 };
 
 export const RANK_FRAME_ART: Record<TierId, FrameArt> = {
@@ -89,16 +89,16 @@ export const BACKGROUND_IMAGES: Record<string, ImageSourcePropType> = {
   bg_space: require('../../../assets/profile/backgrounds/space.webp'),
   bg_galaxy: require('../../../assets/profile/backgrounds/galaxy.webp'),
   bg_dimension: require('../../../assets/profile/backgrounds/dimension.webp'),
-  bg_temple: require('../../../assets/profile/backgrounds/temple.png'),
-  bg_plus_diamond: require('../../../assets/profile/backgrounds/plus-diamond.png'),
+  bg_temple: require('../../../assets/profile/backgrounds/temple.webp'),
+  bg_plus_diamond: require('../../../assets/profile/backgrounds/plus-diamond.webp'),
 };
 
 /** Insignias ilustradas del perfil (assets/profile/badges, 256 × 256). */
 export const BADGE_IMAGES: Record<BadgeId, ImageSourcePropType> = {
-  recruiter: require('../../../assets/profile/badges/recruiter.png'),
-  ambassador: require('../../../assets/profile/badges/ambassador.png'),
-  elite_inviter: require('../../../assets/profile/badges/elite-inviter.png'),
-  season_1_gold: require('../../../assets/profile/badges/season-1-gold.png'),
-  season_1_diamond: require('../../../assets/profile/badges/season-1-diamond.png'),
-  season_1_grandmaster: require('../../../assets/profile/badges/season-1-grandmaster.png'),
+  recruiter: require('../../../assets/profile/badges/recruiter.webp'),
+  ambassador: require('../../../assets/profile/badges/ambassador.webp'),
+  elite_inviter: require('../../../assets/profile/badges/elite-inviter.webp'),
+  season_1_gold: require('../../../assets/profile/badges/season-1-gold.webp'),
+  season_1_diamond: require('../../../assets/profile/badges/season-1-diamond.webp'),
+  season_1_grandmaster: require('../../../assets/profile/badges/season-1-grandmaster.webp'),
 };

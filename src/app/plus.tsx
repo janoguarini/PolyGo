@@ -27,12 +27,13 @@ import {
   spacing,
   themedStyles,
 } from '@/design-system';
+import { plusFox } from '@/design-system/imageData.generated';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { energyKeys, useEnergy } from '@/features/plus/api';
 import { entitlementKeys, useEntitlementsQuery } from '@/features/plus/entitlements';
 import {
-  getPlusOffer,
   manageSubscription,
+  plusOfferQuery,
   purchase,
   restore,
   storeSupported,
@@ -53,8 +54,9 @@ import { metaPurchase } from '@/lib/metaEvents';
 import { plusStrings } from '@/i18n/screens/plus';
 import { env } from '@/lib/env';
 
-const FOX = require('../../assets/plus/plus-fox.png') as number;
-/** Ancho / alto de assets/plus/plus-fox.png. */
+// Incrustado en el bundle (scripts/build-image-data.ts): se ve al instante, sin descarga aparte.
+const FOX = plusFox;
+/** Ancho / alto de assets/plus/plus-fox.webp. */
 const FOX_ASPECT = 531 / 451;
 
 /**
@@ -137,13 +139,7 @@ export default function PlusScreen() {
   const { session } = useAuth();
   const userId = session?.user.id ?? 'anonymous';
   const queryClient = useQueryClient();
-  const offer = useQuery({
-    queryKey: ['plus', 'offer', userId] as const,
-    queryFn: getPlusOffer,
-    enabled: storeSupported(),
-    staleTime: 10 * 60_000,
-    retry: 1,
-  });
+  const offer = useQuery(plusOfferQuery(userId));
   const [plan, setPlan] = useState<PlusPlanId>('annual');
   const [busy, setBusy] = useState<Busy>(null);
   const [notice, setNotice] = useState<Notice | null>(null);

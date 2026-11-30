@@ -8,6 +8,7 @@ import { useFriends } from '@/features/friends/api';
 import { BattleInviteBanner } from '@/features/friends/components/BattleInviteBanner';
 import { useBattleInvitePush } from '@/features/friends/push';
 import { usePresence } from '@/features/friends/social';
+import { useBackgroundWarmup } from '@/features/perf/useBackgroundWarmup';
 import { useWarmNextSteps } from '@/features/learning/reviewWarmup';
 import { useLessonOutboxReplay } from '@/features/learning/useLessonOutboxReplay';
 import { useQueryDiskCache } from '@/features/learning/useQueryDiskCache';
@@ -49,6 +50,8 @@ export default function TabsLayout() {
   useSpeechLanguage(me.data?.profile.target_language);
   // Lo que sigue, precargado en segundo plano: el repaso del día abre sin «Preparando repaso…».
   useWarmNextSteps();
+  // Imágenes de perfil/tienda y precios de Plus, en segundo plano tras la primera pantalla.
+  useBackgroundWarmup();
   // Recompensa diaria: se abre sola tras la primera lección o Ranked del día (una vez por sesión).
   useWelcomeAutoOpen(Boolean(me.data));
   const tourPending = useTourPending(userId);

@@ -38,6 +38,9 @@ const IMAGES: Record<string, string> = {
   brandLogo: 'assets/images/logo.webp',
   foxVictory: 'assets/images/fox-victory.webp',
   foxDefeat: 'assets/images/fox-defeat.webp',
+  // Pantallas de conversión: tienen que verse siempre al instante (Plus y bienvenida).
+  plusFox: 'assets/plus/plus-fox.webp',
+  welcomeHero: 'assets/images/welcome-hero.webp',
   // Fondos de Aprender por idioma (720 px de ancho; ver src/design-system/languageImages.ts).
   languageEn: 'assets/languages/en.webp',
   languageEs: 'assets/languages/es.webp',

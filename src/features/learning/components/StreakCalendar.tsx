@@ -372,8 +372,8 @@ export function StreakCalendar({
 }
 
 /** Llama 3D (Fluent Emoji, MIT: assets/streak/LICENSE-fluent-emoji.txt); en gris si hoy no estudiaste. */
-const FLAME_3D = require('../../../../assets/streak/flame-3d.png');
-const FLAME_3D_OFF = require('../../../../assets/streak/flame-3d-off.png');
+const FLAME_3D = require('../../../../assets/streak/flame-3d.webp');
+const FLAME_3D_OFF = require('../../../../assets/streak/flame-3d-off.webp');
 
 /** Fuego del héroe: late y brilla si hoy ya estudiaste; apagado y quieto si no. */
 function PulsingFlame({ lit, animate }: { lit: boolean; animate: boolean }) {

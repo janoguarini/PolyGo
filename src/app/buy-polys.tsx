@@ -21,6 +21,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { PolyProductId } from '@shared/polyPacks';
 
 import { PolyCoin, Text } from '@/design-system';
+import { mascotCelebrate } from '@/design-system/imageData.generated';
 import { invalidateLearningProgress } from '@/features/learning/invalidate';
 import { usePolys } from '@/features/polys/api';
 import {
@@ -53,7 +54,8 @@ const C = {
 } as const;
 
 /** El zorro festejando con el puño arriba (480 × 556, fondo transparente). */
-const CELEBRATE = require('../../assets/mascot/celebrate.webp');
+// Incrustado en el bundle (el mismo de Aprender y de compartir): se ve al instante.
+const CELEBRATE = mascotCelebrate;
 
 /** Qué se consigue con Polys (mismo orden que buyPolysStrings.uses): emojis a color, grandes. */
 const USE_EMOJIS = ['🖼️', '🌄', '🦊', '🛡️'] as const;

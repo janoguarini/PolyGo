@@ -204,3 +204,15 @@ export async function manageSubscription(): Promise<void> {
       : 'https://play.google.com/store/account/subscriptions',
   );
 }
+
+/**
+ * Consulta de la oferta de Plus (precios de la tienda). La comparten el paywall y la precarga en
+ * segundo plano (src/features/perf/useBackgroundWarmup.ts): el paywall abre con los precios ya listos.
+ */
+export const plusOfferQuery = (userId: string) => ({
+  queryKey: ['plus', 'offer', userId] as const,
+  queryFn: getPlusOffer,
+  enabled: storeSupported(),
+  staleTime: 10 * 60_000,
+  retry: 1,
+});

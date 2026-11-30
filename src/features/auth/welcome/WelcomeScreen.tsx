@@ -28,6 +28,7 @@ import Animated, { FadeIn, FadeInDown, FadeInUp } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useTheme } from '@/design-system';
+import { welcomeHero } from '@/design-system/imageData.generated';
 import { useStrings } from '@/i18n';
 
 import { AppleButton } from '../AppleSignInButton';
@@ -35,7 +36,8 @@ import { authStrings, welcomeStrings } from '../strings';
 import { GoogleIcon, Headline, WelcomeBackdrop } from './WelcomeArt';
 import { GUTTER, welcome, welcomeMetrics } from './welcomeTheme';
 
-const HERO = require('../../../../assets/images/welcome-hero.webp') as number;
+// Incrustado en el bundle (scripts/build-image-data.ts): la primera pantalla nunca espera la imagen.
+const HERO = welcomeHero;
 
 // Íconos de las tarjetas, en el mismo orden que welcomeStrings.features.
 const FEATURE_ICONS: { icon: LucideIcon; active?: boolean }[] = [
