@@ -1031,15 +1031,6 @@ export const reportStrings = defineStrings({
   },
 });
 
-/** Subida de la foto de perfil (avatarUpload). */
-export const avatarUploadStrings = defineStrings({
-  es: { processError: 'No se pudo procesar la imagen.' },
-  en: { processError: 'We couldn’t process the image.' },
-  'pt-BR': { processError: 'Não foi possível processar a imagem.' },
-  it: { processError: 'Non è stato possibile elaborare l’immagine.' },
-  fr: { processError: 'Impossible de traiter l’image.' },
-});
-
 // --- Títulos de logro que llegan del servidor (title_es = «Erudito · Nivel 2»): por id de nivel.
 
 /**

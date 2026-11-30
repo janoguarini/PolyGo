@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Crown, ImagePlus, Lock, Paintbrush, PenLine, ScanFace, Smile } from 'lucide-react-native';
+import { Crown, Lock, Paintbrush, PenLine, ScanFace, Smile } from 'lucide-react-native';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
@@ -45,7 +45,6 @@ import { buyCosmetic, equipCosmetic, useOwnedCosmetics } from '@/features/cosmet
 import { cosmeticStatus, isUnlocked } from '@/features/cosmetics/state';
 import { cosmeticStrings } from '@/features/cosmetics/strings';
 import { usePolys } from '@/features/polys/api';
-import { pickAvatarPhoto, uploadAvatarPhoto } from '@/features/profile/avatarUpload';
 import { ProfileHeader } from '@/features/profile/components/ProfileHeader';
 import { useMyProfile, useUpdateProfile } from '@/features/profile/hooks';
 import { avatarPhotoUrl } from '@/lib/avatarPhoto';
@@ -165,12 +164,12 @@ function EditProfileForm({
     avatarId: profile.avatar_id,
     avatarPath: profile.avatar_path,
   }));
-  // Foto propia: la actual (URL pública), una elegida de la galería sin subir todavía, o ninguna.
+  // Foto propia subida antes (URL pública) o ninguna: ya no se suben fotos nuevas.
   const initialPhoto = avatarPhotoUrl(initial.avatarPath);
-  const [photo, setPhoto] = useState<{ uri: string; local: boolean } | null>(
-    initialPhoto ? { uri: initialPhoto, local: false } : null,
+  const [photo, setPhoto] = useState<{ uri: string } | null>(
+    initialPhoto ? { uri: initialPhoto } : null,
   );
-  const photoChanged = Boolean(photo?.local) || (photo === null) !== (initial.avatarPath === null);
+  const photoChanged = (photo === null) !== (initial.avatarPath === null);
 
   // Lo bloqueado se puede probar en la vista previa, pero nunca se guarda: sólo lo que el jugador
   // puede usar (comprado, gratis, Plus activo o rango alcanzado). La base lo vuelve a validar.
@@ -224,16 +223,9 @@ function EditProfileForm({
   );
   const skinOn = isSkinId(avatarId);
 
-  const choosePhoto = async () => {
-    if (photo && skinOn) {
-      setAvatarId(lastBasicAvatar);
-      return;
-    }
-    const uri = await pickAvatarPhoto();
-    if (uri) {
-      setPhoto({ uri, local: true });
-      if (skinOn) setAvatarId(lastBasicAvatar);
-    }
+  // Ya no se suben fotos de la galería: quien tenía una puede volver a ella o quitarla.
+  const choosePhoto = () => {
+    if (photo && skinOn) setAvatarId(lastBasicAvatar);
   };
 
   const trimmed = displayName.trim();
@@ -250,7 +242,6 @@ function EditProfileForm({
 
   // Aviso de compra hecha: se borra apenas se prueba otra cosa.
   const [boughtCount, setBoughtCount] = useState(0);
-  // La foto se sube recién al guardar; si falla, no se toca el perfil.
   const save = useMutation({
     mutationFn: async () => {
       if (titleChanged && userId) setTitleChoice(userId, titleChoice);
@@ -277,9 +268,7 @@ function EditProfileForm({
         if (bought.size > 0) await qc.invalidateQueries({ queryKey: ['profile'] });
         return { bought: bought.size, avatarPath: initial.avatarPath };
       }
-      let avatarPath = initial.avatarPath;
-      if (photo?.local) avatarPath = await uploadAvatarPhoto(session!.user.id, photo.uri);
-      else if (!photo) avatarPath = null;
+      const avatarPath = photo ? initial.avatarPath : null;
       // Primero el avatar: la base valida marco y fondo contra el avatar que ya quedó guardado.
       await update.mutateAsync({
         display_name: trimmed,
@@ -306,7 +295,7 @@ function EditProfileForm({
       }
       setInitial({ displayName: trimmed, avatarId: savedAvatar, avatarPath });
       const url = avatarPhotoUrl(avatarPath);
-      setPhoto(url ? { uri: url, local: false } : null);
+      setPhoto(url ? { uri: url } : null);
       setFrameTouched(false);
       setBackgroundTouched(false);
       setBoughtCount(bought);
@@ -433,34 +422,29 @@ function EditProfileForm({
             avatarId={avatarId}
             photoUrl={null}
           />
-          {/* Sin avatares básicos: las skins de arriba o una foto propia. */}
-          <View style={styles.avatarGrid}>
-            <Pressable
-              accessibilityRole="radio"
-              accessibilityLabel={t.photoA11y(Boolean(photo))}
-              accessibilityState={{ selected: Boolean(photo) && !skinOn }}
-              onPress={() => void choosePhoto()}
-              style={[styles.avatarCell, photo && !skinOn && styles.avatarSelected]}
-            >
-              {photo ? (
-                <Avatar avatarId={lastBasicAvatar} photoUrl={photo.uri} size={64} />
+          {/* Sólo las skins de arriba. Una foto subida antes se puede volver a elegir o quitar. */}
+          {photo ? (
+            <>
+              <View style={styles.avatarGrid}>
+                <Pressable
+                  accessibilityRole="radio"
+                  accessibilityLabel={t.photoA11y}
+                  accessibilityState={{ selected: !skinOn }}
+                  onPress={choosePhoto}
+                  style={[styles.avatarCell, !skinOn && styles.avatarSelected]}
+                >
+                  <Avatar avatarId={lastBasicAvatar} photoUrl={photo.uri} size={64} />
+                </Pressable>
+              </View>
+              {skinOn ? (
+                <Text variant="caption" align="center">
+                  {t.skinPhotoHint}
+                </Text>
               ) : (
-                <View style={styles.addPhoto}>
-                  <ImagePlus color={colors.primarySoft} size={24} />
-                  <Text variant="caption" color="primarySoft">
-                    {t.gallery}
-                  </Text>
-                </View>
+                <Button label={t.removePhoto} variant="ghost" onPress={() => setPhoto(null)} />
               )}
-            </Pressable>
-          </View>
-          {photo && !skinOn ? (
-            <Button label={t.removePhoto} variant="ghost" onPress={() => setPhoto(null)} />
-          ) : (
-            <Text variant="caption" align="center">
-              {skinOn ? t.skinPhotoHint : t.avatarHint}
-            </Text>
-          )}
+            </>
+          ) : null}
         </>
       ) : tab !== 'identity' ? (
         <CosmeticPicker
@@ -848,17 +832,6 @@ const useStyles = themedStyles(() =>
       backgroundColor: colors.surface,
     },
     avatarSelected: { borderColor: colors.primaryBright, backgroundColor: colors.surfaceRaised },
-    addPhoto: {
-      width: 64,
-      height: 64,
-      borderRadius: 32,
-      borderWidth: 2,
-      borderStyle: 'dashed',
-      borderColor: colors.primaryBright,
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: 2,
-    },
     bold: { fontWeight: '700' },
     compatNote: {
       paddingHorizontal: spacing.md,

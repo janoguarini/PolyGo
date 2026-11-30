@@ -62,10 +62,6 @@ jest.mock('@/features/polys/api', () => ({
 jest.mock('@/features/plus/api', () => ({ usePlus: () => false }));
 jest.mock('@/features/xp/api', () => ({ useXp: () => ({ data: null }) }));
 jest.mock('@/features/xp/previewGate', () => ({ qaReadOnly: false }));
-jest.mock('@/features/profile/avatarUpload', () => ({
-  pickAvatarPhoto: jest.fn(),
-  uploadAvatarPhoto: jest.fn(),
-}));
 
 // gcTime infinito: sin timers de recolección (5 min por defecto) que dejen a Jest esperando al terminar.
 const newClient = () =>
