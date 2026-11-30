@@ -112,8 +112,6 @@ export async function as(db, role, userId, fn) {
 export const SHARED_MIRROR_PENDING = [
   '20270116120000_ranked_ladder_v2.sql',
   '20270117120000_ranked_level_mix.sql',
-  // Protector de racha a 1.500 (shared/polys.ts).
-  '20270122120000_streak_freeze_price.sql',
 ];
 
 export async function applySharedMirrorPending(db) {

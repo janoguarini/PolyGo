@@ -1,5 +1,5 @@
 -- =====================================================================
--- Rollback de supabase/pending/20270122120000_streak_freeze_price.sql: el protector vuelve a 100.
+-- Rollback de supabase/migrations/20270122120000_streak_freeze_price.sql: el protector vuelve a 100.
 -- Restaura poly_config() de 20261101025309_polys_shop (misma guardia: sólo si el resto no cambió).
 --
 -- =====================================================================

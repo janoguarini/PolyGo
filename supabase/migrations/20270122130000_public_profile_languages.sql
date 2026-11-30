@@ -1,7 +1,7 @@
 -- =====================================================================
 -- Perfil de otro jugador: los idiomas que estudia (como en el perfil propio).
 --
--- ESTADO: PREPARADA, NO APLICADA (supabase/pending: nada la aplica sola).
+-- ESTADO: APLICADA en producción 2026-11-29 (historial 182).
 -- Función nueva, sin tocar get_public_profile ni datos: get_public_languages(p_user_id) devuelve sus
 -- cursos [{course_code, language_code, source_language, start_level, current}] con la MISMA regla de
 -- visibilidad que el perfil (público, sólo amigos o privado; uno mismo siempre). Si no puede verlo,

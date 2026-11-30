@@ -25,7 +25,7 @@ export interface PublicLanguage {
 
 /**
  * Idiomas que estudia otro jugador. El servidor aplica la misma visibilidad que el perfil (si no
- * puede verse, lista vacía). Sin la migración aplicada (función inexistente), no se muestra nada.
+ * puede verse, lista vacía). Si la función no existiera (base vieja), no se muestra nada.
  */
 export function usePublicLanguages(userId: string | undefined) {
   return useQuery({

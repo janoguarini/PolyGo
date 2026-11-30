@@ -1,18 +1,12 @@
-// Idiomas del perfil público (supabase/pending/20270122130000_public_profile_languages.sql).
+// Idiomas del perfil público (supabase/migrations/20270122130000_public_profile_languages.sql).
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 import { createDb, createUser, as } from './harness.mjs';
-
-const PENDING = join(dirname(fileURLToPath(import.meta.url)), '..', 'pending', '20270122130000_public_profile_languages.sql');
 
 let db;
 before(async () => {
   db = await createDb();
-  await db.exec(readFileSync(PENDING, 'utf8'));
 });
 
 let n = 0;

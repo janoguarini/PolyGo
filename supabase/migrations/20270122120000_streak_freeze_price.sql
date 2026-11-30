@@ -2,7 +2,7 @@
 -- Protector de racha: 100 → 1.500 Polys (decisión del dueño, 2026-11-29: que sea algo valioso).
 -- Espejo: shared/polys.ts (POLYS.prices.streakFreeze; polys.test.mjs compara ambos lados).
 --
--- ESTADO: PREPARADA, NO APLICADA (supabase/pending: nada la aplica sola).
+-- ESTADO: APLICADA en producción 2026-11-29 (historial 181).
 -- Sólo cambia prices.streakFreeze dentro de poly_config(); el resto de la configuración queda igual.
 -- buy_streak_freeze() ya lee el precio de poly_config(): no hace falta tocarla. Lo ya comprado no
 -- cambia (los protectores guardados siguen guardados).
