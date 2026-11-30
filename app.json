@@ -169,7 +169,10 @@
           "icon": "./assets/android-icon-monochrome.png",
           "color": "#7C3AED",
           "defaultChannel": "daily-reminder",
-          "enableRemoteNotifications": true
+          "enableRemoteNotifications": true,
+          "sounds": [
+            "./assets/sounds/kching.wav"
+          ]
         }
       ],
       "expo-web-browser",

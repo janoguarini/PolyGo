@@ -8,6 +8,7 @@ import { useFriends } from '@/features/friends/api';
 import { BattleInviteBanner } from '@/features/friends/components/BattleInviteBanner';
 import { useBattleInvitePush } from '@/features/friends/push';
 import { usePresence } from '@/features/friends/social';
+import { useSalesAlertChannel } from '@/features/admin/useSalesAlertChannel';
 import { useBackgroundWarmup } from '@/features/perf/useBackgroundWarmup';
 import { useWarmNextSteps } from '@/features/learning/reviewWarmup';
 import { useLessonOutboxReplay } from '@/features/learning/useLessonOutboxReplay';
@@ -52,6 +53,8 @@ export default function TabsLayout() {
   useWarmNextSteps();
   // Imágenes de perfil/tienda y precios de Plus, en segundo plano tras la primera pantalla.
   useBackgroundWarmup();
+  // Sólo janitogap: canal de Android con el sonido de caja para los avisos de venta.
+  useSalesAlertChannel();
   // Recompensa diaria: se abre sola tras la primera lección o Ranked del día (una vez por sesión).
   useWelcomeAutoOpen(Boolean(me.data));
   const tourPending = useTourPending(userId);

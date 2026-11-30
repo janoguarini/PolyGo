@@ -23,10 +23,18 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 import {
+  SALES_ALERT_USER_IDS,
+  SALES_CHANNEL_ID,
+  SALES_SOUND,
+  saleAlertFromWebhook,
+} from './sales.generated.js';
+import {
   accountsInWebhook,
   polyPurchasesFromRevenueCat,
   snapshotFromRevenueCat,
 } from './store.generated.js';
+
+const EXPO_PUSH_URL = 'https://exp.host/--/api/v2/push/send';
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -114,6 +122,51 @@ Deno.serve(async (req: Request) => {
     return { ...(data as { plus: boolean; ad_free: boolean }), polys };
   };
 
+  /**
+   * «¡Ka-ching!»: push con sonido de caja a los teléfonos de SALES_ALERT_USER_IDS (sólo janitogap) por
+   * cada venta nueva (shared/salesAlert.ts). Nunca hace fallar el webhook: si la push no sale, la
+   * compra igual queda sincronizada y RevenueCat no reintenta por esto.
+   */
+  const notifySale = async () => {
+    try {
+      const alert = saleAlertFromWebhook(body);
+      if (!alert) return;
+      const { data: rows, error } = await admin
+        .from('push_tokens')
+        .select('token')
+        .in('user_id', SALES_ALERT_USER_IDS as string[])
+        .eq('active', true);
+      if (error) throw new Error(error.message);
+      const tokens = (rows ?? []).map((r: { token: string }) => r.token);
+      if (tokens.length === 0) return;
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      };
+      const accessToken = Deno.env.get('EXPO_ACCESS_TOKEN');
+      if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
+      const res = await fetch(EXPO_PUSH_URL, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(
+          tokens.map((to: string) => ({
+            to,
+            title: alert.title,
+            body: alert.body,
+            data: { type: 'sale', kind: alert.kind },
+            sound: SALES_SOUND,
+            channelId: SALES_CHANNEL_ID,
+            priority: 'high',
+          })),
+        ),
+      });
+      // Sin tokens ni montos en los logs: sólo el tipo y el resultado.
+      console.log(JSON.stringify({ message: 'sale_alert', kind: alert.kind, ok: res.ok }));
+    } catch (e) {
+      console.error('plus-store sale alert:', e instanceof Error ? e.message : e);
+    }
+  };
+
   // Webhook de RevenueCat.
   if (sameSecret(authorization, webhookAuth)) {
     const accounts = accountsInWebhook(body);
@@ -127,6 +180,7 @@ Deno.serve(async (req: Request) => {
           throw e;
         }
       }
+      await notifySale();
       return json({ ok: true, accounts: accounts.length });
     } catch (e) {
       console.error('plus-store webhook:', e instanceof Error ? e.message : e);
