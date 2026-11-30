@@ -43,5 +43,12 @@ export interface AdsNativeAdapter {
   /** mobileAds().initialize(). */
   initialize(): Promise<void>;
   createInterstitial(adUnitId: string): FullscreenAdHandle;
-  createRewarded(adUnitId: string): FullscreenAdHandle;
+  /** `ssv`: datos que Google devuelve firmados al servidor (admob-ssv) cuando se termina el video. */
+  createRewarded(adUnitId: string, ssv?: SsvOptions): FullscreenAdHandle;
+}
+
+/** Verificación del lado del servidor: quién vio el video y para qué (shared/admobSsv.ts). */
+export interface SsvOptions {
+  userId: string;
+  customData: string;
 }

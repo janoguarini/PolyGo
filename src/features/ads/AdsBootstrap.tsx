@@ -6,7 +6,7 @@ import { useEntitlements } from '@/features/plus/entitlements';
 import { useMyProfile } from '@/features/profile/hooks';
 
 import { resolveAdsEligibility } from './eligibility';
-import { adsController, adsEnabled } from './index';
+import { adsController, adsEnabled, setAdsUser } from './index';
 
 /**
  * Conecta la elegibilidad del usuario con el ciclo de anuncios. No dibuja nada.
@@ -39,6 +39,10 @@ export function AdsBootstrap() {
   useEffect(() => {
     void adsController.setEligibility(eligibility);
   }, [eligibility]);
+
+  // La cuenta va en el pedido del video recompensado (verificación del servidor, admob-ssv).
+  const userId = session?.user.id ?? null;
+  useEffect(() => setAdsUser(userId), [userId]);
 
   // Si este componente deja de estar montado, nadie confirma la elegibilidad: no hay anuncios.
   useEffect(() => () => void adsController.setEligibility('unknown'), []);

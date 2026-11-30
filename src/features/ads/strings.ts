@@ -64,7 +64,8 @@ export const adsStrings = defineStrings({
     debugWatched: (label: string) =>
       `${label} : vidéo terminée (événement client). Rien n’a été crédité.`,
     debugLoad: 'Charger les pubs',
-    debugLoadRequested: 'Chargement demandé. Attends quelques secondes, puis essaie d’en afficher une.',
+    debugLoadRequested:
+      'Chargement demandé. Attends quelques secondes, puis essaie d’en afficher une.',
     debugRewardedEnergy: 'Rewarded énergie',
     debugRewardedFrame: 'Rewarded cadre',
   },

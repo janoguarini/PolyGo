@@ -30,6 +30,10 @@ export const FUNCTION_BUNDLES = [
     entry: 'shared/storeEntitlements.ts',
     out: 'supabase/functions/plus-store/store.generated.js',
   },
+  {
+    entry: 'shared/admobSsv.ts',
+    out: 'supabase/functions/admob-ssv/ssv.generated.js',
+  },
 ] as const;
 
 const BANNER =

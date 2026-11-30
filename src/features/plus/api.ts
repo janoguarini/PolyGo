@@ -88,3 +88,28 @@ export function useEnergy(): EnergyState {
 export function usePlus(): boolean | undefined {
   return useEnergy().view?.plus;
 }
+
+export interface AdEnergyStatus {
+  limit: number;
+  used: number;
+  remaining: number;
+}
+
+/**
+ * Videos de energía que quedan hoy (get_ad_energy_status, migración 20270126120000). null si no se
+ * pudo leer (p. ej. la migración todavía no está aplicada): la app no ofrece el video.
+ */
+export function useAdEnergyStatus(enabled: boolean) {
+  const { session } = useAuth();
+  const userId = session?.user.id;
+  return useQuery({
+    queryKey: ['learning', 'ad-energy', userId ?? 'anonymous'],
+    queryFn: async (): Promise<AdEnergyStatus | null> => {
+      // La función no está en los tipos generados todavía.
+      const { data, error } = await requireSupabase().rpc('get_ad_energy_status' as never);
+      return error ? null : (data as AdEnergyStatus);
+    },
+    enabled: enabled && Boolean(userId),
+    staleTime: 0,
+  });
+}

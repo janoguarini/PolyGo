@@ -79,3 +79,28 @@ export function assertTestAdUnit(id: string): void {
  * (además de lo que decida UMP para cada usuario).
  */
 export const REQUEST_OPTIONS = { requestNonPersonalizedAdsOnly: true } as const;
+
+/**
+ * IDs REALES de la cuenta de AdMob de PolyGo (2026-11-30). Todavía NO se usan: ADS_MODE no tiene
+ * modo 'live' y el config plugin de app.json sigue con los App IDs de prueba. Antes de activarlos:
+ * política de privacidad sin «sin publicidad», fichas de las tiendas, app vinculada a su tienda en
+ * AdMob (hoy «Publicación limitada») y la verificación del servidor (admob-ssv) configurada en los
+ * dos bloques de energía. Los bloques de energía también están en shared/admobSsv.ts (ENERGY_AD_UNITS).
+ */
+export const LIVE_APP_IDS = {
+  ios: 'ca-app-pub-6557649928705174~8435431668',
+  android: 'ca-app-pub-6557649928705174~1682321055',
+} as const;
+
+export const LIVE_UNITS = {
+  ios: {
+    interstitial: 'ca-app-pub-6557649928705174/5759121261',
+    rewardedEnergy: 'ca-app-pub-6557649928705174/4446039596',
+    rewardedSkin: 'ca-app-pub-6557649928705174/3224245233',
+  },
+  android: {
+    interstitial: 'ca-app-pub-6557649928705174/1222391710',
+    rewardedEnergy: 'ca-app-pub-6557649928705174/1141007378',
+    rewardedSkin: 'ca-app-pub-6557649928705174/8827925703',
+  },
+} as const;

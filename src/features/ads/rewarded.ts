@@ -1,5 +1,5 @@
 import { createFullscreenSlot, type FullscreenSlotDeps } from './fullscreen';
-import type { AdReward, FullscreenAdHandle } from './types';
+import type { AdReward, FullscreenAdHandle, SsvOptions } from './types';
 
 export type RewardedPlacement = 'energy' | 'skin';
 
@@ -28,12 +28,14 @@ export type RewardedShowResult =
 export function createRewardedService(deps: {
   placement: RewardedPlacement;
   adUnitId: string | null;
-  createRewarded: (adUnitId: string) => FullscreenAdHandle;
+  createRewarded: (adUnitId: string, ssv?: SsvOptions) => FullscreenAdHandle;
   canServe: FullscreenSlotDeps['canServe'];
+  /** Datos SSV del pedido (usuario y lugar). Sin ellos el video no puede dar premio en el servidor. */
+  ssv?: () => SsvOptions | null;
 }) {
   const slot = createFullscreenSlot({
     adUnitId: deps.adUnitId,
-    create: deps.createRewarded,
+    create: (adUnitId) => deps.createRewarded(adUnitId, deps.ssv?.() ?? undefined),
     canServe: deps.canServe,
   });
   return {

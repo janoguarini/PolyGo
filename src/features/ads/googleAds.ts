@@ -104,8 +104,13 @@ export const googleAds: AdsNativeAdapter = {
     assertTestAdUnit(adUnitId);
     return wrapInterstitial(InterstitialAd.createForAdRequest(adUnitId, REQUEST_OPTIONS));
   },
-  createRewarded(adUnitId) {
+  createRewarded(adUnitId, ssv) {
     assertTestAdUnit(adUnitId);
-    return wrapRewarded(RewardedAd.createForAdRequest(adUnitId, REQUEST_OPTIONS));
+    return wrapRewarded(
+      RewardedAd.createForAdRequest(adUnitId, {
+        ...REQUEST_OPTIONS,
+        ...(ssv ? { serverSideVerificationOptions: ssv } : {}),
+      }),
+    );
   },
 };
