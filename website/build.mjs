@@ -7,7 +7,15 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } fr
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { HEAD_EXTRA, indexJsonLd, indexSource, llmsTxt, loadPosts, postJsonLd, postSource } from './blog.mjs';
+import {
+  HEAD_EXTRA,
+  indexJsonLd,
+  indexSource,
+  llmsTxt,
+  loadPosts,
+  postJsonLd,
+  postSource,
+} from './blog.mjs';
 import { LOCALES, PAGE_META, pageFile, pagePath } from './i18n.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -138,7 +146,10 @@ for (const post of POSTS) {
 
 const warnings = [];
 const escape = (s) =>
-  String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  String(s).replace(
+    /[&<>"]/g,
+    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c],
+  );
 
 /** Datos que la política necesita: si faltan, se ve un aviso en la página y en la consola. */
 function required(key, label, locale = ES) {
@@ -149,7 +160,9 @@ function required(key, label, locale = ES) {
   if (locale !== ES && key === 'privacyUpdated') {
     const value = config.privacyUpdatedLocalized?.[locale.code];
     if (value) return escape(value);
-    warnings.push(`Falta "privacyUpdatedLocalized.${locale.code}" (${label}) en website/site.config.json`);
+    warnings.push(
+      `Falta "privacyUpdatedLocalized.${locale.code}" (${label}) en website/site.config.json`,
+    );
     return `<mark>[completar: ${label}]</mark>`;
   }
   if (config[key]) return escape(config[key]);
@@ -245,13 +258,17 @@ const textOf = (html) =>
 
 function jsonLd(page) {
   const scripts = (docs) =>
-    docs.map((d) => `<script type="application/ld+json">${JSON.stringify(d)}</script>`).join('\n    ');
+    docs
+      .map((d) => `<script type="application/ld+json">${JSON.stringify(d)}</script>`)
+      .join('\n    ');
   if (page.post) return scripts(postJsonLd(page.post, config.siteUrl));
   if (page.blogIndex) return scripts(indexJsonLd(POSTS, config.siteUrl));
   if (page.key !== 'home') return '';
-  const faq = [...readFileSync(join(src, page.file), 'utf8').matchAll(
-    /<details class="faq-item">\s*<summary>(.*?)<\/summary>\s*<p>(.*?)<\/p>/gs,
-  )].map(([, q, a]) => ({
+  const faq = [
+    ...readFileSync(join(src, page.file), 'utf8').matchAll(
+      /<details class="faq-item">\s*<summary>(.*?)<\/summary>\s*<p>(.*?)<\/p>/gs,
+    ),
+  ].map(([, q, a]) => ({
     '@type': 'Question',
     name: textOf(q),
     acceptedAnswer: { '@type': 'Answer', text: textOf(a) },
@@ -267,7 +284,11 @@ function jsonLd(page) {
     url: `${config.siteUrl}${page.path}`,
     image: `${config.siteUrl}/assets/img/og.png`,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    sameAs: ['https://www.instagram.com/polygo.idiomas/', config.appStoreUrl, config.playStoreUrl].filter(Boolean),
+    sameAs: [
+      'https://www.instagram.com/polygo.idiomas/',
+      config.appStoreUrl,
+      config.playStoreUrl,
+    ].filter(Boolean),
   };
   const faqPage = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq };
   return [app, faqPage]
@@ -277,12 +298,16 @@ function jsonLd(page) {
 
 /** Enlace relativo de la página «from» a la ruta «to» (así anda también bajo /PolyGo/ en GitHub Pages). */
 function relHref(from, to) {
-  const a = from.slice(0, from.lastIndexOf('/') + 1).split('/').filter(Boolean);
+  const a = from
+    .slice(0, from.lastIndexOf('/') + 1)
+    .split('/')
+    .filter(Boolean);
   const b = to.split('/').filter(Boolean);
   const toIsDir = to.endsWith('/');
   let i = 0;
   while (i < a.length && i < b.length - (toIsDir ? 0 : 1) && a[i] === b[i]) i++;
-  const rel = '../'.repeat(a.length - i) + b.slice(i).join('/') + (toIsDir && b.length > i ? '/' : '');
+  const rel =
+    '../'.repeat(a.length - i) + b.slice(i).join('/') + (toIsDir && b.length > i ? '/' : '');
   return rel || './';
 }
 
@@ -297,11 +322,15 @@ function render(page) {
   const fixedBase = page.base ?? (page.file === '404.html' ? `${config.siteUrl}/` : null);
   const base = fixedBase ?? '../'.repeat(page.path.split('/').length - 2);
   // Enlace a otra página del sitio: con base fija (404, blog) desde la raíz; si no, relativo a la página.
-  const link = (to) => (fixedBase != null ? `${fixedBase}${to.slice(1) || './'}` : relHref(page.path, to));
+  const link = (to) =>
+    fixedBase != null ? `${fixedBase}${to.slice(1) || './'}` : relHref(page.path, to);
   const alternates = alternatesOf(page);
   const hreflang = alternates.length
     ? [
-        ...alternates.map((p) => `<link rel="alternate" hreflang="${p.locale.lang}" href="${config.siteUrl}${p.path}" />`),
+        ...alternates.map(
+          (p) =>
+            `<link rel="alternate" hreflang="${p.locale.lang}" href="${config.siteUrl}${p.path}" />`,
+        ),
         `<link rel="alternate" hreflang="x-default" href="${config.siteUrl}${alternates[0].path}" />`,
         ...alternates
           .filter((p) => p !== page)
@@ -347,7 +376,9 @@ function render(page) {
   let html = page.source ?? readFileSync(join(src, page.file), 'utf8');
   html = html.replace(/\{\{> (\w+)\}\}/g, (_, name) => partial(name));
   html = html.replace(/\{\{> (\w+)\}\}/g, (_, name) => partial(name));
-  html = html.replace(/\{\{required:(\w+):([^}]+)\}\}/g, (_, key, label) => required(key, label, locale));
+  html = html.replace(/\{\{required:(\w+):([^}]+)\}\}/g, (_, key, label) =>
+    required(key, label, locale),
+  );
   html = html.replace(/\{\{([\w.]+)\}\}/g, (m, key) => {
     if (key === 'stores' && showWaitlist) {
       forms += 1;
@@ -368,28 +399,52 @@ mkdirSync(join(out, 'blog'), { recursive: true });
 for (const locale of LOCALES) if (locale.dir) mkdirSync(join(out, locale.dir), { recursive: true });
 for (const page of PAGES) writeFileSync(join(out, page.out ?? page.file), render(page));
 if (existsSync(join(src, '404.html'))) {
-  writeFileSync(join(out, '404.html'), render({ ...PAGES[0], key: undefined, file: '404.html', path: '/404', title: 'Página no encontrada · PolyGo' }));
+  writeFileSync(
+    join(out, '404.html'),
+    render({
+      ...PAGES[0],
+      key: undefined,
+      file: '404.html',
+      path: '/404',
+      title: 'Página no encontrada · PolyGo',
+    }),
+  );
 }
 
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(
   join(out, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${PAGES.map((p) => {
-    // Páginas con versión en otros idiomas: cada URL lista todas (hreflang), como pide Google.
-    const alternates = alternatesOf(p);
-    const links = alternates.length
-      ? [...alternates.map((a) => [a.locale.lang, a.path]), ['x-default', alternates[0].path]]
-          .map(([lang, path]) => `\n    <xhtml:link rel="alternate" hreflang="${lang}" href="${config.siteUrl}${path}"/>`)
-          .join('')
-      : '';
-    return `  <url><loc>${config.siteUrl}${p.path}</loc>${links}${links ? '\n    ' : ''}<lastmod>${p.lastmod ?? today}</lastmod><priority>${p.priority}</priority></url>`;
-  }).join('\n')}\n</urlset>\n`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${PAGES.map(
+    (p) => {
+      // Páginas con versión en otros idiomas: cada URL lista todas (hreflang), como pide Google.
+      const alternates = alternatesOf(p);
+      const links = alternates.length
+        ? [...alternates.map((a) => [a.locale.lang, a.path]), ['x-default', alternates[0].path]]
+            .map(
+              ([lang, path]) =>
+                `\n    <xhtml:link rel="alternate" hreflang="${lang}" href="${config.siteUrl}${path}"/>`,
+            )
+            .join('')
+        : '';
+      return `  <url><loc>${config.siteUrl}${p.path}</loc>${links}${links ? '\n    ' : ''}<lastmod>${p.lastmod ?? today}</lastmod><priority>${p.priority}</priority></url>`;
+    },
+  ).join('\n')}\n</urlset>\n`,
 );
 writeFileSync(
   join(out, 'robots.txt'),
   config.indexable
     ? // Buscadores y asistentes de IA (ChatGPT, Claude, Perplexity, Gemini) pueden leer todo.
-      `${['*', 'Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'PerplexityBot', 'Google-Extended']
+      `${[
+        '*',
+        'Googlebot',
+        'Bingbot',
+        'GPTBot',
+        'OAI-SearchBot',
+        'ChatGPT-User',
+        'ClaudeBot',
+        'PerplexityBot',
+        'Google-Extended',
+      ]
         .map((ua) => `User-agent: ${ua}\nAllow: /`)
         .join('\n\n')}\n\nSitemap: ${config.siteUrl}/sitemap.xml\n`
     : // Se deja rastrear para que vean el noindex de cada página.
@@ -398,7 +453,14 @@ writeFileSync(
 // Resumen para asistentes de IA (llmstxt.org).
 writeFileSync(join(out, 'llms.txt'), llmsTxt(POSTS, config.siteUrl));
 // AdMob: app-ads.txt en la raíz del dominio de desarrollador declarado en las tiendas.
-if (existsSync(join(src, 'app-ads.txt'))) cpSync(join(src, 'app-ads.txt'), join(out, 'app-ads.txt'));
+if (existsSync(join(src, 'app-ads.txt')))
+  cpSync(join(src, 'app-ads.txt'), join(out, 'app-ads.txt'));
+
+// Interruptor de la pantalla de mantenimiento de la app (shared/maintenance.ts). Lo cambia
+// scripts/maintenance.ts directo en gh-pages; acá va apagado para que publicar el sitio nunca lo prenda.
+// OJO: publicar el sitio DURANTE un mantenimiento lo apaga (vuelve a este archivo).
+if (existsSync(join(src, 'status.json')))
+  cpSync(join(src, 'status.json'), join(out, 'status.json'));
 // GitHub Pages: no procesar con Jekyll.
 writeFileSync(join(out, '.nojekyll'), '');
 // GitHub Pages con dominio propio: el archivo CNAME dice cuál (no aplica a *.github.io ni a Netlify).
@@ -408,4 +470,6 @@ if (!host.endsWith('.github.io') && !host.endsWith('.netlify.app')) {
 }
 
 for (const w of [...new Set(warnings)]) console.warn(`⚠ ${w}`);
-console.log(`Sitio listo en ${out} (${PAGES.length} páginas) para ${config.siteUrl}${config.indexable ? '' : ' · sin indexar (noindex)'}`);
+console.log(
+  `Sitio listo en ${out} (${PAGES.length} páginas) para ${config.siteUrl}${config.indexable ? '' : ' · sin indexar (noindex)'}`,
+);

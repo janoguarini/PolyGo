@@ -127,7 +127,8 @@
     "website:emblems": "tsx scripts/generate-website-emblems.ts",
     "functions:build": "tsx scripts/build-functions.ts",
     "env:check": "tsx scripts/check-env.ts",
-    "tts": "tsx --env-file=.env scripts/build-tts.ts"
+    "tts": "tsx --env-file=.env scripts/build-tts.ts",
+    "maintenance": "tsx scripts/maintenance.ts"
   },
   "private": true,
   "jest": {

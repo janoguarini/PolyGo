@@ -14,6 +14,7 @@ import { AuthProvider, useAuth } from '@/features/auth/AuthProvider';
 import { ConfigMissing } from '@/features/auth/ConfigMissing';
 import { useApplyProfileInterfaceLanguage } from '@/features/courses/hooks';
 import { useClientCompatibility } from '@/features/compat/hooks';
+import { MaintenanceGate } from '@/features/maintenance/MaintenanceGate';
 import { mustUpdate } from '@/features/compat/status';
 import { UpdateRequired } from '@/features/compat/UpdateRequired';
 import { RewardToast } from '@/features/cosmetics/RewardToast';
@@ -59,6 +60,8 @@ function ThemedRoot() {
           <View style={{ flex: 1, backgroundColor: colors.background }}>
             <StatusBar style={scheme === 'light' ? 'dark' : 'light'} />
             {envProblems.length > 0 ? <ConfigMissing missing={envProblems} /> : <RootNavigator />}
+            {/* Mantenimiento (polygoidiomas.com/status.json): tapa todo sin desmontar la app. */}
+            <MaintenanceGate />
           </View>
         </AuthProvider>
       </QueryClientProvider>
