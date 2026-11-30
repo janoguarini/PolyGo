@@ -13,7 +13,7 @@ import {
 import { B1_PATH } from '../b1';
 import { B2_PATH } from '../b2';
 import { enSrcCourse } from '../en-src/course';
-import { ES_PATH } from '../es-course';
+import { ES_B1_PATH, ES_PATH } from '../es-course';
 import { FR_PATH } from '../fr-course';
 import { CURRICULUM_PATH, type PathUnit } from '../index';
 import { IT_PATH } from '../it-course';
@@ -75,7 +75,8 @@ const SOURCES: Record<string, CourseSource> = {
   'it-from-es': pilotPlus('it', IT_PATH),
   'pt-from-es': pilotPlus('pt', PT_PATH),
   'zh-from-es': pilotPlus('zh', ZH_PATH),
-  'es-from-en': { path: ES_PATH, declaredIdsPublished: true },
+  // A1–A2 y B1 (docs/ES_B1.md, publicado el 2026-11-27).
+  'es-from-en': { path: [...ES_PATH, ...ES_B1_PATH], declaredIdsPublished: true },
   // Inglés para hablantes de portugués, italiano y francés (docs/EN_MULTI_SOURCE.md): A1–B1 cargado y
   // publicado junto (2026-11-27), todos los ítems con id declarado.
   'en-from-pt': { path: enSrcCourse('pt').path, declaredIdsPublished: true },

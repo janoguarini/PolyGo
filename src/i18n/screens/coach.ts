@@ -47,7 +47,7 @@ export const coachStrings = defineStrings({
     resultMonth: (n: number): string =>
       n === 1 ? 'Este mes mejoraste 1 error' : `Este mes mejoraste ${n} errores`,
     errorsNone: '¡Ningún error frecuente!',
-    errorsNoneBody: 'Cuando te equivoques en una palabra, aparece acá para entrenarla.',
+    errorsNoneBody: 'Cuando te equivoques en una palabra, aparece aquí para entrenarla.',
     lockTitle: 'Desbloquea tu Coach',
     lockBody:
       'Completa tu primera unidad: así tu Coach conoce tus errores y te arma un entrenamiento de verdad.',

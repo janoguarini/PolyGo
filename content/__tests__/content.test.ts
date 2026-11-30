@@ -7,7 +7,7 @@ import { readingDictionary, unreadHan } from '@shared/readings';
 import { ALL_WORDS, COURSES, CURRICULUM_PATH, idPrefix, unitId } from '..';
 import { B1_PATH } from '../b1';
 import { B2_PATH } from '../b2';
-import { ES_COURSE } from '../es-course';
+import { ES_LEVELS } from '../es-course';
 import { FR_COURSE } from '../fr-course';
 import { IT_COURSE } from '../it-course';
 import { PT_COURSE } from '../pt-course';
@@ -92,7 +92,7 @@ describe('estructura del currículo', () => {
     const pilot = (code: string) => COURSES.find((c) => c.language === code)?.levels ?? [];
     const own: Record<string, readonly string[]> = {
       fr: union(FR_COURSE),
-      es: union(ES_COURSE),
+      es: union(ES_LEVELS),
       it: union(pilot('it'), IT_COURSE),
       pt: union(pilot('pt'), PT_COURSE),
       zh: union(pilot('zh'), ZH_COURSE),

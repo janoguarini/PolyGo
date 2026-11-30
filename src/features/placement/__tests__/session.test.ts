@@ -42,8 +42,13 @@ describe('placementBankFor', () => {
     }
   });
 
-  it('italiano, portugués, chino y español (A1 y A2) también tienen test', () => {
-    for (const code of ['it-from-es', 'pt-from-es', 'zh-from-es', 'es-from-en']) {
+  it('italiano, portugués y chino (A1 y A2) y español (A1–B1) también tienen test', () => {
+    expect(placementBankFor(courseByCode('es-from-en')!)?.levels.map((l) => l.level)).toEqual([
+      'A1',
+      'A2',
+      'B1',
+    ]);
+    for (const code of ['it-from-es', 'pt-from-es', 'zh-from-es']) {
       expect(placementBankFor(courseByCode(code)!)?.levels.map((l) => l.level)).toEqual([
         'A1',
         'A2',

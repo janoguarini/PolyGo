@@ -10,7 +10,7 @@ import { esPublishSql } from '../../scripts/build-es-publish-sql';
 import { exercisesFor } from '../builders';
 import { ITEM_REGISTRY_PATH, registryCatalog } from '../comprehension';
 import { COURSES, CURRICULUM_PATH } from '../index';
-import { ES_COURSE, ES_PATH } from '../es-course';
+import { ES_COURSE, ES_LEVELS, ES_PATH } from '../es-course';
 import { esLemmas, esProblems, esTokens, esWritingProblems, soundKey } from '../es-checks';
 import { ES_WRITING_TASKS } from '../es/writing';
 import { FR_PATH } from '../fr-course';
@@ -56,14 +56,14 @@ describe('español A1 y A2 (content/es-course.ts)', () => {
     expect(esProblems()).toEqual([]);
   });
 
-  it('el idioma enseña el español neutro desde el inglés, disponible con A1, A2 y Ranked', () => {
+  it('el idioma enseña el español neutro desde el inglés, disponible con A1, A2, B1 y Ranked', () => {
     const es = languageConfig('es');
     expect([es.code, es.status, es.ranked, es.speechLocale, [...es.levels]]).toEqual([
       'es',
       'available',
       true,
       'es-MX',
-      ES_COURSE.map((l) => l.level),
+      ES_LEVELS.map((l) => l.level),
     ]);
     expect(es.support).toEqual({ code: 'en', targetName: 'Spanish' });
     // Sólo el español cambia de idioma de apoyo: los demás cursos siguen enseñándose desde el español.

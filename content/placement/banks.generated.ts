@@ -2663,6 +2663,11 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
         "level": "A2",
         "firstUnitTitle": "What did you do on the weekend?",
         "units": 12
+      },
+      {
+        "level": "B1",
+        "firstUnitTitle": "Life experiences",
+        "units": 12
       }
     ],
     "bands": [
@@ -3076,6 +3081,231 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 ]
               },
               "answer": "peleamos",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          }
+        ]
+      },
+      {
+        "level": "B1",
+        "half": 1,
+        "items": [
+          {
+            "sourceId": "es.ex.75tastxjylvqt0",
+            "dimension": "structures",
+            "unit": 2,
+            "exercise": {
+              "id": "placement.es.ex.75tastxjylvqt0",
+              "lessonId": null,
+              "position": 13,
+              "type": "order_words",
+              "skill": "sentence_building",
+              "prompt": "Put the words in order",
+              "payload": {
+                "type": "order_words",
+                "tokens": [
+                  "Mi",
+                  "pasatiempo",
+                  "favorito",
+                  "es",
+                  "correr",
+                  "en",
+                  "el",
+                  "parque"
+                ],
+                "translation": "My favorite hobby is running in the park."
+              },
+              "answer": "Mi pasatiempo favorito es correr en el parque.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 25,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "es.ex.ludeuhaz89mzyf",
+            "dimension": "context",
+            "unit": 4,
+            "exercise": {
+              "id": "placement.es.ex.ludeuhaz89mzyf",
+              "lessonId": null,
+              "position": 14,
+              "type": "context_choice",
+              "skill": "reading",
+              "prompt": "Read and answer",
+              "payload": {
+                "type": "context_choice",
+                "stimulus": {
+                  "kind": "reading",
+                  "id": "es.stim.b1-u4-cafeteria",
+                  "document": "post",
+                  "setting": "Tomás writes about his plans on his birthday.",
+                  "title": "Dentro de cinco años…",
+                  "from": "Tomás",
+                  "lines": [
+                    "Hoy es mi cumpleaños y pensé mucho en mi futuro.",
+                    "¿Dónde estaré dentro de cinco años?",
+                    "Todavía no lo sé, pero tengo un proyecto: quiero abrir una pequeña cafetería en Oaxaca.",
+                    "Primero, trabajaré dos años en un café de Puebla para aprender.",
+                    "Después, en mi cafetería pondré mesas en la calle y habrá música los viernes.",
+                    "Si no sale bien, por lo menos sabré que lo intenté."
+                  ]
+                },
+                "question": "What will Tomás know if his project doesn’t work out?",
+                "options": [
+                  "That at least he tried",
+                  "That he has to go back to Puebla",
+                  "That he needs more money",
+                  "That Oaxaca was a bad idea"
+                ]
+              },
+              "answer": "That at least he tried",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 50,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "es.ex.q6guna6l0ldfxj",
+            "dimension": "grammar",
+            "unit": 5,
+            "exercise": {
+              "id": "placement.es.ex.q6guna6l0ldfxj",
+              "lessonId": null,
+              "position": 15,
+              "type": "fill_blank",
+              "skill": "grammar",
+              "prompt": "Complete the sentence",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "Es importante que ___ la carta antes de la fecha límite.",
+                "translation": "It’s important that you send the letter before the deadline.",
+                "options": [
+                  "mandes",
+                  "mandas",
+                  "mandar",
+                  "mandaste"
+                ]
+              },
+              "answer": "mandes",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          }
+        ]
+      },
+      {
+        "level": "B1",
+        "half": 2,
+        "items": [
+          {
+            "sourceId": "es.ex.z80xwx73bdxpou",
+            "dimension": "structures",
+            "unit": 8,
+            "exercise": {
+              "id": "placement.es.ex.z80xwx73bdxpou",
+              "lessonId": null,
+              "position": 16,
+              "type": "order_words",
+              "skill": "sentence_building",
+              "prompt": "Put the words in order",
+              "payload": {
+                "type": "order_words",
+                "tokens": [
+                  "Te",
+                  "lo",
+                  "mando",
+                  "por",
+                  "mensaje",
+                  "esta",
+                  "noche"
+                ],
+                "translation": "I’ll send it to you in a message tonight."
+              },
+              "answer": "Te lo mando por mensaje esta noche.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 25,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "es.ex.6sapqtwv3eatgj",
+            "dimension": "context",
+            "unit": 10,
+            "exercise": {
+              "id": "placement.es.ex.6sapqtwv3eatgj",
+              "lessonId": null,
+              "position": 17,
+              "type": "context_choice",
+              "skill": "reading",
+              "prompt": "Read and answer",
+              "payload": {
+                "type": "context_choice",
+                "stimulus": {
+                  "kind": "reading",
+                  "id": "es.stim.b1-u10-articulo",
+                  "document": "description",
+                  "setting": "A newspaper article the day after the storm.",
+                  "title": "El día después de la tormenta",
+                  "lines": [
+                    "La tormenta de Veracruz terminó ayer por la tarde.",
+                    "Según el gobierno, más de 300 casas tienen problemas con el agua.",
+                    "Una testigo, Rosa, contó que el agua llegó a su cocina en diez minutos.",
+                    "Su vecino explicó que era la tormenta más fuerte del año.",
+                    "El gobierno anunció que las escuelas iban a abrir el lunes.",
+                    "Hoy ya hay sol en la ciudad."
+                  ]
+                },
+                "question": "What did Rosa tell the newspaper?",
+                "options": [
+                  "That the water reached her kitchen in ten minutes",
+                  "That it was the strongest storm of the year",
+                  "That 300 houses have problems with water",
+                  "That the schools were going to open on Monday"
+                ]
+              },
+              "answer": "That the water reached her kitchen in ten minutes",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 50,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "es.ex.952hlho64rewrx",
+            "dimension": "grammar",
+            "unit": 11,
+            "exercise": {
+              "id": "placement.es.ex.952hlho64rewrx",
+              "lessonId": null,
+              "position": 18,
+              "type": "fill_blank",
+              "skill": "grammar",
+              "prompt": "Complete the sentence",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "Me ___: ahora estoy de acuerdo contigo.",
+                "translation": "You’ve convinced me: now I agree with you.",
+                "options": [
+                  "convenciste",
+                  "convencer",
+                  "confiar"
+                ]
+              },
+              "answer": "convenciste",
               "acceptedAnswers": [],
               "explanation": null,
               "difficulty": 1,
