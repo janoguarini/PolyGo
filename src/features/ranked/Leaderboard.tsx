@@ -3,7 +3,6 @@ import { router } from 'expo-router';
 import { Crown, Trophy } from 'lucide-react-native';
 import { memo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
 
 import { getRank } from '@shared/ranking';
 
@@ -30,8 +29,6 @@ const MEDALS = [
   { light: '#F6C29A', mid: '#D9905F', dark: '#7A4122', glow: 'rgba(217, 144, 95, 0.18)' },
 ] as const;
 
-/** Sólo las primeras filas entran animadas: el resto aparece directo (lista de hasta 100). */
-const ANIMATED_ROWS = 14;
 
 function openPlayer(entry: LeaderboardEntry, isMe: boolean) {
   if (isMe) router.navigate('/profile');
@@ -58,18 +55,12 @@ function LeaderboardRowBase({
   entry,
   isMe,
   language,
-  index = 0,
-  animate = false,
   pinned = false,
 }: {
   entry: LeaderboardEntry;
   isMe: boolean;
   language?: RowLanguage;
-  /** Orden en la lista (para escalonar la entrada). */
-  index?: number;
-  /** Entrada animada (sólo la primera carga de la lista). */
-  animate?: boolean;
-  /** Fila propia fija abajo (sin animación de entrada). */
+  /** Fila propia fija abajo. */
   pinned?: boolean;
 }) {
   const styles = useStyles();
@@ -80,7 +71,7 @@ function LeaderboardRowBase({
   const tierColor = TIER_COLORS[rank.tier.id];
   const medal = entry.position <= 3 ? MEDALS[entry.position - 1] : undefined;
 
-  const row = (
+  return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={t.rowA11y(
@@ -165,13 +156,6 @@ function LeaderboardRowBase({
         <RankEmblemForRating rating={entry.rating} size={40} />
       </View>
     </Pressable>
-  );
-
-  if (!animate || pinned || index >= ANIMATED_ROWS) return row;
-  return (
-    <Animated.View entering={FadeInDown.delay(index * 35).duration(320).springify().damping(18)}>
-      {row}
-    </Animated.View>
   );
 }
 

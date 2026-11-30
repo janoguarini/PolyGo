@@ -83,13 +83,7 @@ export default function LeaderboardScreen() {
   const rowLanguage = (entry: LeaderboardEntry) =>
     languages.get((entry.languageCode ?? scope) || '');
 
-  // Las filas entran animadas sólo al abrir la pantalla; después de cambiar de pestaña se
-  // reemplazan en el lugar, sin moverse.
-  const [switched, setSwitched] = useState(false);
-  const changeScope = (next: string | null) => {
-    setSwitched(true);
-    setScope(next);
-  };
+  const changeScope = (next: string | null) => setScope(next);
 
   const myPos = position.data?.position ?? null;
   const myRating = position.data?.rating ?? null;
@@ -238,12 +232,10 @@ export default function LeaderboardScreen() {
             <Text style={[styles.column, styles.columnPlayer]}>{t.playerColumn}</Text>
             <Text style={styles.column}>{t.rankColumn}</Text>
           </View>
-          {entries.map((entry, index) => (
+          {entries.map((entry) => (
             <LeaderboardRow
               key={entry.userId}
               entry={entry}
-              index={index}
-              animate={!switched}
               isMe={entry.userId === meId}
               language={rowLanguage(entry)}
             />
