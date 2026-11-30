@@ -1,149 +1,186 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import { Star } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 
-import { SKILLS, type Skill } from '@shared/exercises';
-
-import {
-  Card,
-  ErrorState,
-  ProgressBar,
-  StatTile,
-  Text,
-  colors,
-  gradients,
-  spacing,
-  useTheme,
-} from '@/design-system';
+import { ErrorState, Text, gradients, radii, spacing, useTheme } from '@/design-system';
 import { useStrings } from '@/i18n';
 
-import { useCurriculum, useLearningMastery, useLearningSummary } from '../hooks';
-import { MasteryCard, totalCounts } from './MasteryCard';
+import { useCurriculum } from '../hooks';
 import { starTotals } from '../path';
 import { statsStrings } from '../strings';
 
-function formatMinutes(seconds: number) {
-  const minutes = Math.round(seconds / 60);
-  if (minutes < 60) return `${minutes} min`;
-  return `${Math.floor(minutes / 60)} h ${minutes % 60} min`;
-}
+/** Metas de estrellas cada 25 (la última, el total del curso). */
+const GOAL_STEP = 25;
 
-/** Estadísticas educativas reales del perfil. Independientes del rating competitivo. */
-export function LearningStats({ level }: { level: string }) {
+const GOLD = '#F5C542';
+const GOLD_SOFT = '#FDE68A';
+/** Fondo de trofeo: dorado oscuro que se funde con el violeta de la app. */
+const TROPHY_BG = ['#5A3A06', '#3A1F6B', '#1A1240'] as const;
+
+/**
+ * Sección «Aprendizaje» del perfil: sólo las estrellas, como un trofeo. Número grande, barra dorada,
+ * tres fichas (doradas, % completado, próxima meta) y un empujón hacia la siguiente meta. Quieta: sin
+ * animaciones de entrada.
+ */
+export function LearningStats() {
   useTheme();
   const t = useStrings(statsStrings);
-  const summary = useLearningSummary();
-  // Fase 4: «Dominadas» sólo del motor (AL12) y «Para repasar» del SRS vigente (v2 si está encendido).
-  const mastery = useLearningMastery();
   const curriculum = useCurriculum();
-  const stars = curriculum.data ? starTotals(curriculum.data.units) : null;
 
-  if (summary.isError)
-    return <ErrorState message={t.loadError} onRetry={() => void summary.refetch()} />;
-  if (!summary.data) return <Text variant="caption">{t.loading}</Text>;
-  const s = summary.data;
+  if (curriculum.isError)
+    return <ErrorState message={t.loadError} onRetry={() => void curriculum.refetch()} />;
+  if (!curriculum.data) return <Text variant="caption">{t.loading}</Text>;
 
-  const skills = SKILLS.map((skill) => {
-    const row = s.skills.find((x) => x.skill === skill);
-    return { skill, answers: row?.answers ?? 0, correct: row?.correct ?? 0 };
-  }).filter((x) => x.answers > 0);
+  const { earned, max, golden } = starTotals(curriculum.data.units);
+  const progress = max ? earned / max : 0;
+  const percent = Math.round(progress * 100);
+  const done = max > 0 && earned >= max;
+  const target = Math.min(max, (Math.floor(earned / GOAL_STEP) + 1) * GOAL_STEP);
 
   return (
-    <View style={styles.wrapper}>
-      <Text variant="caption">{t.levelInProgress(level)}</Text>
-      {stars ? (
-        <Card
-          gradient={gradients.hero}
-          style={styles.stars}
-          accessibilityLabel={t.starsA11y(stars.earned, stars.max, stars.golden)}
-        >
-          <View style={styles.starsRow}>
-            <Star color={colors.gold} fill={colors.gold} size={32} />
-            <View style={styles.flex}>
-              <Text variant="stat">
-                {stars.earned}
-                <Text variant="heading" color="textMuted">
-                  {' '}
-                  / {stars.max}
-                </Text>
-              </Text>
-              <Text variant="caption">{t.starsCaption(stars.golden)}</Text>
-            </View>
-          </View>
-          <ProgressBar
-            value={stars.max ? stars.earned / stars.max : 0}
-            colors={gradients.gold}
-            accessibilityLabel={t.starsProgress}
-          />
-          <Text variant="caption">{t.starsExplain}</Text>
-        </Card>
-      ) : null}
-      <View style={styles.grid}>
-        <StatTile label={t.lessons} value={String(s.lessons_completed)} />
-        <StatTile label={t.streak} value={t.streakValue(s.streak_days)} />
-        <StatTile label={t.studied} value={String(s.words_seen)} hint={t.wordsSeen} />
-        {mastery.data?.available ? (
-          <StatTile
-            label={t.mastered}
-            value={String(totalCounts(mastery.data).mastered)}
-            hint={t.byEvidence}
-          />
-        ) : null}
-        <StatTile
-          label={t.toReview}
-          value={String(mastery.data ? mastery.data.review.due_now : s.words_due)}
-        />
-        <StatTile label={t.time} value={formatMinutes(s.seconds_learning)} />
+    <LinearGradient
+      colors={TROPHY_BG}
+      start={{ x: 0, y: 0 }}
+      end={{ x: 1, y: 1 }}
+      style={styles.card}
+      accessible
+      accessibilityLabel={t.starsA11y(earned, max, golden)}
+    >
+      <Text variant="overline" style={styles.overline}>
+        {t.starsTitle}
+      </Text>
+
+      <View style={styles.heroRow}>
+        <View style={styles.starBadge}>
+          <View style={styles.starGlow} />
+          <Star color={GOLD} fill={GOLD} size={44} strokeWidth={1.5} />
+        </View>
+        <View style={styles.flex}>
+          <Text style={styles.bigNumber}>
+            {earned}
+            <Text style={styles.ofMax}> / {max}</Text>
+          </Text>
+          <Text variant="caption" style={styles.soft}>
+            {t.starsCaption(golden)}
+          </Text>
+        </View>
       </View>
 
-      {mastery.data ? <MasteryCard mastery={mastery.data} /> : null}
+      {/* Barra gruesa dorada, con el porcentaje dentro. */}
+      <View style={styles.track}>
+        <LinearGradient
+          colors={gradients.gold}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 0 }}
+          style={[styles.fill, { width: `${Math.max(6, percent)}%` }]}
+        />
+        <Text style={styles.trackLabel}>{percent}%</Text>
+      </View>
 
-      <Card style={styles.gap}>
-        <Text variant="overline">{t.accuracyBySkill}</Text>
-        {skills.length === 0 ? (
-          <Text color="textMuted">{t.noSkills}</Text>
-        ) : (
-          skills.map(({ skill, answers, correct }) => (
-            <View key={skill} style={styles.skill}>
-              <View style={styles.skillHeader}>
-                <Text variant="bodyStrong">{t.skills[skill as Skill]}</Text>
-                <Text variant="caption">
-                  {t.skillAnswers(Math.round((correct / answers) * 100), answers)}
-                </Text>
-              </View>
-              <ProgressBar
-                value={correct / answers}
-                accessibilityLabel={t.accuracyIn(t.skills[skill as Skill])}
-              />
-            </View>
-          ))
-        )}
-        <Text variant="caption">{t.firstAttempt}</Text>
-      </Card>
+      <View style={styles.chips}>
+        <Chip emoji="🌟" value={String(golden)} label={t.goldenLabel} />
+        <Chip emoji="🏆" value={`${percent}%`} label={t.completeLabel} />
+        <Chip emoji="🎯" value={done ? '✓' : String(target)} label={t.nextGoalLabel} />
+      </View>
 
-      {s.frequent_mistakes.length > 0 ? (
-        <Card style={styles.gap}>
-          <Text variant="overline">{t.frequentMistakes}</Text>
-          {s.frequent_mistakes.map((m) => (
-            <Text key={m.word_id}>
-              <Text variant="bodyStrong" color="textStrong">
-                {m.text}
-              </Text>{' '}
-              · {m.translation} <Text variant="caption">{t.mistakesCount(m.incorrect)}</Text>
-            </Text>
-          ))}
-        </Card>
-      ) : null}
+      <View style={styles.nudge}>
+        <Text style={styles.nudgeText}>
+          {done ? t.allStars : t.nextGoal(target - earned, target)}
+        </Text>
+      </View>
+
+      <Text variant="caption" style={styles.explain}>
+        {t.starsExplain}
+      </Text>
+    </LinearGradient>
+  );
+}
+
+function Chip({ emoji, value, label }: { emoji: string; value: string; label: string }) {
+  return (
+    <View style={styles.chip} accessible accessibilityLabel={`${label}: ${value}`}>
+      <Text style={styles.chipEmoji}>{emoji}</Text>
+      <Text style={styles.chipValue} numberOfLines={1} adjustsFontSizeToFit>
+        {value}
+      </Text>
+      <Text variant="caption" style={styles.soft} numberOfLines={1}>
+        {label}
+      </Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  wrapper: { gap: spacing.md },
-  stars: { gap: spacing.sm },
-  starsRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  card: {
+    gap: spacing.md,
+    padding: spacing.lg,
+    borderRadius: radii.xl,
+    borderWidth: 1.5,
+    borderColor: 'rgba(245,197,66,0.45)',
+    overflow: 'hidden',
+  },
+  overline: { color: GOLD_SOFT, letterSpacing: 1.5 },
+  heroRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  starBadge: { width: 76, height: 76, alignItems: 'center', justifyContent: 'center' },
+  starGlow: {
+    position: 'absolute',
+    width: 76,
+    height: 76,
+    borderRadius: 38,
+    backgroundColor: 'rgba(245,197,66,0.22)',
+    borderWidth: 2,
+    borderColor: 'rgba(245,197,66,0.5)',
+  },
   flex: { flex: 1 },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
-  gap: { gap: spacing.sm },
-  skill: { gap: spacing.xs },
-  skillHeader: { flexDirection: 'row', justifyContent: 'space-between' },
+  bigNumber: {
+    color: '#FFFFFF',
+    fontSize: 44,
+    lineHeight: 50,
+    fontWeight: '900',
+    fontVariant: ['tabular-nums'],
+    textShadowColor: 'rgba(245,197,66,0.6)',
+    textShadowOffset: { width: 0, height: 0 },
+    textShadowRadius: 12,
+  },
+  ofMax: { color: 'rgba(255,255,255,0.55)', fontSize: 22, fontWeight: '800' },
+  soft: { color: 'rgba(255,255,255,0.82)' },
+  track: {
+    height: 22,
+    borderRadius: 11,
+    backgroundColor: 'rgba(0,0,0,0.35)',
+    overflow: 'hidden',
+    justifyContent: 'center',
+  },
+  fill: { position: 'absolute', left: 0, top: 0, bottom: 0, borderRadius: 11 },
+  trackLabel: {
+    alignSelf: 'center',
+    color: '#FFFFFF',
+    fontSize: 12,
+    fontWeight: '900',
+    textShadowColor: 'rgba(0,0,0,0.6)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 3,
+  },
+  chips: { flexDirection: 'row', gap: spacing.sm },
+  chip: {
+    flex: 1,
+    alignItems: 'center',
+    gap: 2,
+    paddingVertical: spacing.sm,
+    borderRadius: radii.lg,
+    backgroundColor: 'rgba(0,0,0,0.28)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.1)',
+  },
+  chipEmoji: { fontSize: 22 },
+  chipValue: { color: '#FFFFFF', fontSize: 20, fontWeight: '900', fontVariant: ['tabular-nums'] },
+  nudge: {
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.md,
+    borderRadius: radii.pill,
+    backgroundColor: 'rgba(245,197,66,0.16)',
+    alignItems: 'center',
+  },
+  nudgeText: { color: GOLD_SOFT, fontWeight: '800', fontSize: 15, textAlign: 'center' },
+  explain: { color: 'rgba(255,255,255,0.6)', textAlign: 'center' },
 });

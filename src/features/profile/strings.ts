@@ -780,6 +780,13 @@ export const historyStrings = defineStrings({
       `Evolución del ELO en ${games} partidas: de ${from} a ${to}, ${total}.`,
     chartFooter: (games: number, total: string) =>
       `${games} ${games === 1 ? 'partida' : 'partidas'} · ${total} en total · toca el gráfico para ver cada una`,
+    currentElo: 'ELO actual',
+    bestElo: 'Récord',
+    recentForm: 'FORMA RECIENTE',
+    formLetter: { win: 'V', loss: 'D', draw: 'E' } as Record<MatchResult, string>,
+    onFire: (n: number) => `¡${n} victorias seguidas! 🔥`,
+    rankingLabel: 'Ranking',
+    ofTotal: (total: number) => `de ${total.toLocaleString()}`,
   },
   en: {
     result: (r: MatchResult | null) => (r ? RESULTS_EN[r] : 'No result'),
@@ -808,6 +815,13 @@ export const historyStrings = defineStrings({
       `ELO over ${games} matches: from ${from} to ${to}, ${total}.`,
     chartFooter: (games: number, total: string) =>
       `${games} ${games === 1 ? 'match' : 'matches'} · ${total} overall · tap the chart to see each one`,
+    currentElo: 'Current ELO',
+    bestElo: 'Best',
+    recentForm: 'RECENT FORM',
+    formLetter: { win: 'W', loss: 'L', draw: 'D' } as Record<MatchResult, string>,
+    onFire: (n: number) => `${n} wins in a row! 🔥`,
+    rankingLabel: 'Ranking',
+    ofTotal: (total: number) => `of ${total.toLocaleString()}`,
   },
   'pt-BR': {
     result: (r: MatchResult | null) => (r ? RESULTS_PT[r] : 'Sem resultado'),
@@ -837,6 +851,13 @@ export const historyStrings = defineStrings({
       `Evolução do ELO em ${games} ${games === 1 ? 'partida' : 'partidas'}: de ${from} a ${to}, ${total}.`,
     chartFooter: (games: number, total: string) =>
       `${games} ${games === 1 ? 'partida' : 'partidas'} · ${total} no total · toque no gráfico para ver cada uma`,
+    currentElo: 'ELO atual',
+    bestElo: 'Recorde',
+    recentForm: 'FORMA RECENTE',
+    formLetter: { win: 'V', loss: 'D', draw: 'E' } as Record<MatchResult, string>,
+    onFire: (n: number) => `${n} vitórias seguidas! 🔥`,
+    rankingLabel: 'Ranking',
+    ofTotal: (total: number) => `de ${total.toLocaleString()}`,
   },
   it: {
     result: (r: MatchResult | null) => (r ? RESULTS_IT[r] : 'Nessun risultato'),
@@ -865,6 +886,13 @@ export const historyStrings = defineStrings({
       `Andamento dell’ELO in ${games} ${games === 1 ? 'partita' : 'partite'}: da ${from} a ${to}, ${total}.`,
     chartFooter: (games: number, total: string) =>
       `${games} ${games === 1 ? 'partita' : 'partite'} · ${total} in totale · tocca il grafico per vederle una per una`,
+    currentElo: 'ELO attuale',
+    bestElo: 'Record',
+    recentForm: 'FORMA RECENTE',
+    formLetter: { win: 'V', loss: 'S', draw: 'P' } as Record<MatchResult, string>,
+    onFire: (n: number) => `${n} vittorie di fila! 🔥`,
+    rankingLabel: 'Classifica',
+    ofTotal: (total: number) => `su ${total.toLocaleString()}`,
   },
   fr: {
     result: (r: MatchResult | null) => (r ? RESULTS_FR[r] : 'Aucun résultat'),
@@ -893,6 +921,13 @@ export const historyStrings = defineStrings({
       `Évolution de l’ELO sur ${games} ${games <= 1 ? 'partie' : 'parties'} : de ${from} à ${to}, ${total}.`,
     chartFooter: (games: number, total: string) =>
       `${games} ${games <= 1 ? 'partie' : 'parties'} · ${total} au total · touche le graphique pour voir chaque partie`,
+    currentElo: 'ELO actuel',
+    bestElo: 'Record',
+    recentForm: 'FORME RÉCENTE',
+    formLetter: { win: 'V', loss: 'D', draw: 'N' } as Record<MatchResult, string>,
+    onFire: (n: number) => `${n} victoires d’affilée ! 🔥`,
+    rankingLabel: 'Classement',
+    ofTotal: (total: number) => `sur ${total.toLocaleString()}`,
   },
 });
 

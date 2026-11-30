@@ -5,14 +5,7 @@ import Svg, { Circle, Line, Path } from 'react-native-svg';
 import { Text, colors, spacing, useTheme } from '@/design-system';
 import { useLocale, useStrings } from '@/i18n';
 
-import {
-  areaPath,
-  chartGeometry,
-  formatDelta,
-  linePath,
-  nearestIndex,
-  type RatingPoint,
-} from '../stats';
+import { areaPath, chartGeometry, formatDelta, nearestIndex, type RatingPoint } from '../stats';
 import { historyStrings } from '../strings';
 
 const HEIGHT = 160;
@@ -95,19 +88,31 @@ export function RatingChart({ series }: { series: readonly RatingPoint[] }) {
                     strokeWidth={1}
                   />
                 ))}
+                {/* Área teñida según el saldo del período: verde si subiste, rojo si bajaste. */}
                 <Path
                   d={areaPath(geo.points, HEIGHT - PADDING.bottom)}
-                  fill={colors.primaryBright}
-                  fillOpacity={0.1}
+                  fill={total >= 0 ? colors.success : colors.danger}
+                  fillOpacity={0.12}
                 />
-                <Path
-                  d={linePath(geo.points)}
-                  stroke={colors.primaryBright}
-                  strokeWidth={2}
-                  strokeLinejoin="round"
-                  strokeLinecap="round"
-                  fill="none"
-                />
+                {/* Cada tramo con su color: verde si esa partida subió el ELO, rojo si lo bajó. */}
+                {geo.points.slice(1).map((p, i) => {
+                  const prev = geo.points[i]!;
+                  const diff = series[i + 1]!.rating - series[i]!.rating;
+                  return (
+                    <Line
+                      key={i}
+                      x1={prev.x}
+                      y1={prev.y}
+                      x2={p.x}
+                      y2={p.y}
+                      stroke={
+                        diff > 0 ? colors.success : diff < 0 ? colors.danger : colors.textMuted
+                      }
+                      strokeWidth={2.5}
+                      strokeLinecap="round"
+                    />
+                  );
+                })}
                 {selected !== null ? (
                   <Line
                     x1={geo.points[active]!.x}
@@ -122,7 +127,7 @@ export function RatingChart({ series }: { series: readonly RatingPoint[] }) {
                   cx={geo.points[active]!.x}
                   cy={geo.points[active]!.y}
                   r={5}
-                  fill={colors.primaryBright}
+                  fill={point.delta < 0 ? colors.danger : colors.success}
                   stroke={colors.surface}
                   strokeWidth={2}
                 />

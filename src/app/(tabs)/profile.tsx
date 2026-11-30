@@ -82,7 +82,7 @@ export default function ProfileScreen() {
       <PeriodStats />
 
       <SectionHeader title={t.learning} />
-      <LearningStats level={startLevel} />
+      <LearningStats />
 
       {rating ? (
         <>
