@@ -2,6 +2,8 @@ import {
   COACH_EVIDENCE,
   coachSessionPlan,
   diagnose,
+  errorJourney,
+  sessionMix,
   parseCoachUnits,
   pickCoachReview,
 } from '../coach';
@@ -183,5 +185,44 @@ describe('sesión propuesta', () => {
     const units = [unit('r')];
     const entries = Array.from({ length: 9 }, () => word('r', 5, 0, 4));
     expect(coachSessionPlan(diagnose(units, entries), entries)).toBeNull();
+  });
+});
+
+describe('recorrido de tus errores', () => {
+  const NOW = Date.parse('2026-12-01T12:00:00Z');
+  const at = (days: number) => new Date(NOW + days * 86_400_000).toISOString();
+  const e = (id: string, stage: number, wrong: number, next: string | null, seen = 4) => ({
+    word: { id, unit_id: 'u' },
+    stage,
+    seenCount: seen,
+    incorrectCount: wrong,
+    nextReviewAt: next,
+  });
+
+  it('separa por eliminar, en control y eliminados (con el estado real del repaso espaciado)', () => {
+    const j = errorJourney(
+      [
+        e('a', 0, 3, at(0)),
+        e('b', 0, 1, at(0)),
+        e('c', 1, 2, at(1)),
+        e('d', 2, 1, at(-1)), // control vencido
+        e('f', 3, 2, at(21)),
+        e('g', 2, 0, at(3)), // nunca la fallaste: no es un error
+        e('h', 0, 2, at(0), 0), // sin vistas: no cuenta
+      ],
+      NOW,
+    );
+    expect(j.toFix.map((x) => x.word.id)).toEqual(['a', 'b']);
+    expect(j.inCheck.map((x) => x.word.id)).toEqual(['d', 'c']);
+    expect(j.eliminated.map((x) => x.word.id)).toEqual(['f']);
+    expect(j.total).toBe(5);
+    expect(j.checksDue).toBe(1);
+    expect(j.nextCheck).toEqual({ days: 1, count: 1 });
+  });
+
+  it('cuenta la mezcla de la sesión: errores, controles y refuerzo', () => {
+    expect(
+      sessionMix([e('a', 0, 2, null), e('b', 1, 1, null), e('c', 2, 0, null), e('d', 0, 0, null)]),
+    ).toEqual({ errors: 1, checks: 1, boost: 2 });
   });
 });

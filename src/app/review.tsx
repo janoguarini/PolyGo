@@ -77,6 +77,7 @@ import { useEnergy } from '@/features/plus/api';
 import { useXp, type XpState } from '@/features/xp/api';
 import { XpRewardCard } from '@/features/xp/XpRewardCard';
 import { useStrings } from '@/i18n';
+import { coachStrings } from '@/i18n/screens/coach';
 import { reviewStrings } from '@/i18n/screens/review';
 
 /** Palabras por práctica (la misma cantidad que el repaso básico). */
@@ -271,6 +272,25 @@ function ServerReviewScreen({ mode, focus }: { mode: ReviewMode; focus?: ReviewF
     () => (data?.status === 'ok' && data.items.length > 0 ? reviewSession(data.items) : null),
     [data],
   );
+  // Coach: cada ejercicio de una palabra que fallaste lo dice («Tu error · la fallaste 3 veces» o
+  // «Control 2 de 3»), con tu progreso de antes de la sesión (se relee recién al guardarla).
+  const ct = useStrings(coachStrings);
+  const myWords = useMyWords().data;
+  const badges = useMemo(() => {
+    if (mode !== 'coach' || !session || !myWords) return undefined;
+    const byWord = new Map(myWords.map((e) => [e.word.id, e]));
+    const out: Record<string, { label: string; color: string }> = {};
+    for (const ex of session.exercises) {
+      const e = ex.wordIds[0] ? byWord.get(ex.wordIds[0]) : undefined;
+      if (!e || e.incorrectCount <= 0) continue;
+      out[ex.id] =
+        e.stage <= 0
+          ? { label: ct.badgeError(e.incorrectCount), color: '#FB7185' }
+          : { label: ct.badgeCheck(Math.min(3, e.stage + 1)), color: '#FBBF24' };
+    }
+    return out;
+    // El progreso se relee recién al guardar la sesión: para entonces el reproductor ya terminó.
+  }, [mode, session, ct, myWords]);
   // Analítica: repaso empezado (una vez por sesión) y terminado.
   const startedId = session && open ? open.sessionId : null;
   const items = session?.exercises.length ?? 0;
@@ -472,6 +492,7 @@ function ServerReviewScreen({ mode, focus }: { mode: ReviewMode; focus?: ReviewF
         shownOptions={session.shownOptions}
         // «Dilo en voz alta» también en los repasos (nunca en Ranked).
         speakingIds={pickSpeakingExercises(session.exercises, open.sessionId)}
+        badges={badges}
         grade={grade}
         instant={instant}
         maxRetries={SERVER_REVIEW_RETRIES}
@@ -507,7 +528,11 @@ function ServerReviewScreen({ mode, focus }: { mode: ReviewMode; focus?: ReviewF
         <>
           {/* Coach: cierre con el resultado real y qué sigue (otra sesión gratis, el plan o Plus). */}
           {mode === 'coach' && submit.isSuccess ? (
-            <CoachResultCard accuracy={sessionStats(finished.state).accuracy} />
+            <CoachResultCard
+              accuracy={sessionStats(finished.state).accuracy}
+              state={finished.state}
+              words={session.words}
+            />
           ) : null}
           <PersistentHelp units={data.persistent ?? []} words={session.words} />
         </>

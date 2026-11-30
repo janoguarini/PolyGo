@@ -3,7 +3,9 @@ import { router } from 'expo-router';
 import {
   BookOpen,
   Brain,
+  CalendarClock,
   ChevronLeft,
+  ChevronRight,
   CircleCheck,
   Clock,
   Crown,
@@ -15,10 +17,17 @@ import {
   TrendingUp,
   Zap,
 } from 'lucide-react-native';
-import { useMemo, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { coachSessionPlan, diagnose, pickCoachReview, type CoachArea } from '@shared/coach';
+import {
+  coachSessionPlan,
+  diagnose,
+  errorJourney,
+  pickCoachReview,
+  sessionMix,
+  type CoachArea,
+} from '@shared/coach';
 import type { TopicUnit } from '@shared/focusReview';
 import { COACH } from '@shared/plus';
 
@@ -38,12 +47,15 @@ import { FramedAvatar } from '@/features/cosmetics/FramedAvatar';
 import { coachProgress, sessionAccuracy } from '@/features/coach/progress';
 import type { WordProgressEntry } from '@/features/learning/api';
 import { useCurriculum, useMyWords } from '@/features/learning/hooks';
+import { useMyProfile } from '@/features/profile/hooks';
 import { GoldButton, PLUS_INK } from '@/features/plus/components/GoldButton';
 import { useInterfaceLanguage, useLocale, useStrings } from '@/i18n';
 import { coachStrings } from '@/i18n/screens/coach';
 
 /** Palabras que se muestran como adelanto de la sesión. */
 const PREVIEW_WORDS = 8;
+/** Colores de las etapas de un error: por eliminar (rojo), en control (ámbar), eliminado (verde). */
+const STAGE_COLORS = { toFix: '#FB7185', inCheck: '#FBBF24', eliminated: '#34D399' } as const;
 /** Colores de prioridad de las áreas a mejorar (1.ª, 2.ª, 3.ª). */
 const PRIORITY = ['#FB7185', '#FB923C', '#A78BFA'] as const;
 
@@ -86,14 +98,16 @@ export default function CoachScreen() {
     () => (words.data && plan ? pickCoachReview(words.data, plan.unitIds, PREVIEW_WORDS) : []),
     [words.data, plan],
   );
-  // Lo que más duele primero: las palabras en las que te equivocas, de más a menos errores.
-  const mistakes = useMemo<WordProgressEntry[]>(
-    () =>
-      (words.data ?? [])
-        .filter((e) => e.seenCount > 0 && e.incorrectCount > 0)
-        .sort((a, b) => b.incorrectCount - a.incorrectCount || a.word.id.localeCompare(b.word.id)),
-    [words.data],
+  // Tus errores según el repaso espaciado: por eliminar, en control (1, 3 y 7 días) y eliminados.
+  const [now] = useState(() => Date.now());
+  const journey = useMemo(() => errorJourney(words.data ?? [], now), [words.data, now]);
+  // La sesión que se propone, tal como la arma el servidor: para mostrar su mezcla.
+  const sessionWords = useMemo<WordProgressEntry[]>(
+    () => (words.data && plan ? pickCoachReview(words.data, plan.unitIds) : []),
+    [words.data, plan],
   );
+  const me = useMyProfile().data?.profile;
+  const name = me?.display_name?.trim() || me?.username || '';
   // El Coach se desbloquea al completar una unidad: antes no hay errores suficientes para entrenar.
   const unitGate = useMemo(() => {
     const all = curriculum.data?.units ?? [];
@@ -124,21 +138,24 @@ export default function CoachScreen() {
   const strong = diagnosis.status === 'insufficient_data' ? [] : diagnosis.strong;
   // Sesión sólo con la unidad completada y al menos COACH.minSession ejercicios: nunca de 1 o 2.
   const ready = unitGate.unlocked && plan !== null && plan.exercises >= COACH.minSession;
-  const planErrors =
-    plan && words.data
-      ? pickCoachReview(words.data, plan.unitIds).filter((e) => e.incorrectCount > 0).length
-      : 0;
+  const mix = sessionMix(sessionWords);
   const bestUnit = unitGate.best;
   const bestUnitTitle = bestUnit ? (units.find((u) => u.id === bestUnit.id)?.title ?? '') : '';
+  // El Coach te habla a vos: tu nombre y la palabra concreta que más te cuesta de esta sesión.
+  const worst = sessionWords.find((e) => e.incorrectCount > 0 && e.stage <= 0);
   const bubble = !unitGate.unlocked
     ? t.bubbleLocked
     : diagnosis.status === 'insufficient_data'
       ? t.bubbleNew(diagnosis.studied, diagnosis.needed)
-      : ready && plan.kind === 'focus'
-        ? t.bubbleFocus(weak.map((a) => a.unit.title))
-        : ready
-          ? t.bubbleTraining(planErrors, plan.exercises)
-          : t.bubbleClean;
+      : ready && worst && name
+        ? t.bubbleWord(name, worst.word.text, worst.incorrectCount)
+        : ready && mix.checks > 0 && name
+          ? t.bubbleChecks(name, mix.checks)
+          : ready && plan.kind === 'focus'
+            ? t.bubbleFocus(weak.map((a) => a.unit.title))
+            : ready
+              ? t.bubbleTraining(mix.errors + mix.checks, plan.exercises)
+              : t.bubbleClean;
   const start = () =>
     plan &&
     router.push({ pathname: '/review', params: { mode: 'coach', units: plan.unitIds.join(',') } });
@@ -164,47 +181,77 @@ export default function CoachScreen() {
         {coach ? <StatusPill coach={coach} /> : null}
       </View>
 
-      {/* Lo primero que ves: las palabras en las que te equivocas (el diferencial del Coach). */}
+      {/* Lo primero que ves: tu ruta para eliminar errores (por eliminar → en control → eliminados). */}
       <LinearGradient
         colors={['#7A1F4E', '#4A1A8A', '#241258']}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={styles.hero}
       >
-        <Text style={styles.errorsOverline}>{t.errorsTitle}</Text>
-        {mistakes.length > 0 ? (
+        <Text style={styles.errorsOverline}>{t.journeyTitle}</Text>
+        {journey.total > 0 ? (
           <>
-            <View
-              style={styles.errorsHead}
-              accessible
-              accessibilityLabel={`${mistakes.length} ${t.errorsLabel(mistakes.length)}`}
-            >
-              <View style={styles.errorsBadge}>
-                <Text style={styles.errorsCount}>{mistakes.length}</Text>
+            <View style={styles.stages}>
+              <Stage color={STAGE_COLORS.toFix} value={journey.toFix.length} label={t.stageToFix} />
+              <ChevronRight color="rgba(255,255,255,0.45)" size={18} />
+              <Stage
+                color={STAGE_COLORS.inCheck}
+                value={journey.inCheck.length}
+                label={t.stageInCheck}
+              />
+              <ChevronRight color="rgba(255,255,255,0.45)" size={18} />
+              <Stage
+                color={STAGE_COLORS.eliminated}
+                value={journey.eliminated.length}
+                label={t.stageEliminated}
+              />
+            </View>
+            <View style={{ gap: spacing.xs }}>
+              <View style={styles.lockTrack}>
+                <View
+                  style={[
+                    styles.eliminatedFill,
+                    {
+                      width: `${Math.max(3, (journey.eliminated.length / journey.total) * 100)}%`,
+                    },
+                  ]}
+                />
               </View>
-              <Text style={styles.errorsLabel} color="textStrong">
-                {t.errorsLabel(mistakes.length)}
+              <Text variant="caption" color="textStrong" style={styles.bold}>
+                🏆 {t.eliminatedProgress(journey.eliminated.length, journey.total)}
               </Text>
             </View>
-            <View style={styles.chips}>
-              {mistakes.slice(0, 6).map((e) => (
-                <View key={e.word.id} style={styles.errorChip}>
-                  <Text style={styles.chipText} color="textStrong">
-                    {e.word.text}
-                  </Text>
-                  <Text style={styles.errorTimes}>×{e.incorrectCount}</Text>
-                </View>
-              ))}
-              {mistakes.length > 6 ? (
-                <View style={styles.errorChip}>
-                  <Text style={styles.chipText} color="text">
-                    +{mistakes.length - 6}
-                  </Text>
-                </View>
-              ) : null}
-            </View>
+            {journey.toFix.length > 0 ? (
+              <View style={styles.chips}>
+                {journey.toFix.slice(0, 6).map((e) => (
+                  <View key={e.word.id} style={styles.errorChip}>
+                    <Text style={styles.chipText} color="textStrong">
+                      {e.word.text}
+                    </Text>
+                    <Text style={styles.errorTimes}>×{e.incorrectCount}</Text>
+                  </View>
+                ))}
+                {journey.toFix.length > 6 ? (
+                  <View style={styles.errorChip}>
+                    <Text style={styles.chipText} color="text">
+                      +{journey.toFix.length - 6}
+                    </Text>
+                  </View>
+                ) : null}
+              </View>
+            ) : null}
+            {journey.checksDue > 0 || journey.nextCheck ? (
+              <View style={styles.row}>
+                <CalendarClock color={STAGE_COLORS.inCheck} size={16} />
+                <Text variant="caption" color="textStrong" style={[styles.bold, styles.flex]}>
+                  {journey.checksDue > 0
+                    ? t.checksDueNow(journey.checksDue)
+                    : t.nextCheckIn(journey.nextCheck!.days, journey.nextCheck!.count)}
+                </Text>
+              </View>
+            ) : null}
             <Text style={styles.errorsPromise} color="text">
-              {t.errorsPromise}
+              {t.journeyExplain}
             </Text>
           </>
         ) : (
@@ -260,10 +307,30 @@ export default function CoachScreen() {
                 />
               </View>
             </View>
+            {/* Qué trae TU sesión: errores por eliminar, controles y refuerzo. */}
+            <View style={styles.chips}>
+              {mix.errors > 0 ? (
+                <MixChip color={STAGE_COLORS.toFix} label={t.mixErrors(mix.errors)} />
+              ) : null}
+              {mix.checks > 0 ? (
+                <MixChip color={STAGE_COLORS.inCheck} label={t.mixChecks(mix.checks)} />
+              ) : null}
+              {mix.boost > 0 ? (
+                <MixChip color={colors.primarySoft} label={t.mixBoost(mix.boost)} />
+              ) : null}
+            </View>
             {preview.length > 0 ? (
               <View style={styles.chips}>
                 {preview.map((e) => (
-                  <View key={e.word.id} style={styles.chip}>
+                  <View
+                    key={e.word.id}
+                    style={[
+                      styles.chip,
+                      e.incorrectCount > 0 && {
+                        borderColor: e.stage <= 0 ? STAGE_COLORS.toFix : STAGE_COLORS.inCheck,
+                      },
+                    ]}
+                  >
                     <Text style={styles.chipText} color="textStrong">
                       {e.word.text}
                     </Text>
@@ -355,6 +422,32 @@ export default function CoachScreen() {
         </View>
       ) : null}
     </Screen>
+  );
+}
+
+/** Una etapa del recorrido de errores: número grande con su color y el nombre debajo. */
+function Stage({ color, value, label }: { color: string; value: number; label: string }) {
+  const styles = useStyles();
+  return (
+    <View style={styles.stage} accessible accessibilityLabel={`${label}: ${value}`}>
+      <Text style={[styles.stageValue, { color }]}>{value}</Text>
+      <Text style={styles.stageLabel} color="textStrong" numberOfLines={1} adjustsFontSizeToFit>
+        {label}
+      </Text>
+    </View>
+  );
+}
+
+/** Pastilla de la mezcla de la sesión (punto de color + texto). */
+function MixChip({ color, label }: { color: string; label: string }) {
+  const styles = useStyles();
+  return (
+    <View style={[styles.mixChip, { borderColor: color }]}>
+      <View style={[styles.mixDot, { backgroundColor: color }]} />
+      <Text variant="caption" color="textStrong" style={styles.bold}>
+        {label}
+      </Text>
+    </View>
   );
 }
 
@@ -639,26 +732,6 @@ const useStyles = themedStyles(() =>
     },
     errorsOverline: { color: '#FDA4AF', fontSize: 12, fontWeight: '900', letterSpacing: 1.5 },
     errorsHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-    // Número grande en un círculo rojo: lo que más duele, a la vista.
-    errorsBadge: {
-      minWidth: 72,
-      height: 72,
-      paddingHorizontal: spacing.sm,
-      borderRadius: 36,
-      alignItems: 'center',
-      justifyContent: 'center',
-      backgroundColor: 'rgba(244,63,94,0.22)',
-      borderWidth: 3,
-      borderColor: '#FB7185',
-    },
-    errorsCount: {
-      color: '#FFFFFF',
-      fontSize: 34,
-      lineHeight: 40,
-      fontWeight: '900',
-      fontVariant: ['tabular-nums'],
-    },
-    errorsLabel: { flex: 1, fontSize: 19, lineHeight: 24, fontWeight: '900' },
     errorChip: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -679,6 +752,28 @@ const useStyles = themedStyles(() =>
       backgroundColor: 'rgba(255,255,255,0.1)',
     },
     lockFill: { height: '100%', borderRadius: 5, backgroundColor: colors.gold },
+    eliminatedFill: { height: '100%', borderRadius: 5, backgroundColor: STAGE_COLORS.eliminated },
+    stages: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+    stage: {
+      flex: 1,
+      alignItems: 'center',
+      paddingVertical: spacing.sm,
+      borderRadius: radii.lg,
+      backgroundColor: 'rgba(0,0,0,0.25)',
+    },
+    stageValue: { fontSize: 30, lineHeight: 36, fontWeight: '900', fontVariant: ['tabular-nums'] },
+    stageLabel: { fontSize: 12, fontWeight: '800' },
+    mixChip: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+      paddingHorizontal: spacing.sm + 2,
+      paddingVertical: 4,
+      borderRadius: radii.pill,
+      borderWidth: 1.5,
+      backgroundColor: 'rgba(0,0,0,0.2)',
+    },
+    mixDot: { width: 8, height: 8, borderRadius: 4 },
     bubbleRow: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.sm },
     avatar: {
       width: 64,

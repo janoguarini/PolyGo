@@ -284,3 +284,76 @@ export function coachSessionPlan(
   if (exercises === 0) return null;
   return { kind: 'maintenance', unitIds, exercises, minutes: sessionMinutes(exercises) };
 }
+
+// ---------------------------------------------------------------------------------------------
+// Recorrido de tus errores (sólo lectura, sale del repaso espaciado v1: shared/srs.ts).
+//
+// Un error es una palabra en la que te equivocaste alguna vez (incorrectCount > 0). Su etapa dice
+// en qué punto está: 0 = por eliminar (la fallaste y todavía no la aseguraste); 1–2 = en control (la
+// acertaste y el repaso espaciado te la vuelve a tomar al día, a los 3 y a los 7 días); 3 = eliminada
+// para siempre (pasó los tres controles). Un fallo la devuelve a 0. No hay datos inventados: es el
+// mismo estado que guarda la base (user_word_progress).
+
+/** Etapa en que un error cuenta como eliminado (la de «dominada» del SRS v1). */
+export const ERROR_ELIMINATED_STAGE = 3;
+/** Controles que tiene que pasar un error para eliminarse (al día, a los 3 y a los 7 días). */
+export const ERROR_CHECKS = 3;
+
+export interface ErrorJourney<T extends FocusProgress> {
+  /** Por eliminar: más errores primero. */
+  toFix: T[];
+  /** En control: el próximo control primero. */
+  inCheck: T[];
+  /** Eliminados para siempre. */
+  eliminated: T[];
+  /** Total de palabras con errores (las tres listas). */
+  total: number;
+  /** Controles que tocan ya (vencidos). */
+  checksDue: number;
+  /** Próximo control futuro: días hasta él (redondeado hacia arriba) y cuántas palabras lo tienen. */
+  nextCheck: { days: number; count: number } | null;
+}
+
+const DAY_MS = 86_400_000;
+
+export function errorJourney<T extends FocusProgress>(
+  entries: readonly T[],
+  now: number,
+): ErrorJourney<T> {
+  const errors = entries.filter((e) => e.seenCount > 0 && e.incorrectCount > 0);
+  const byMistakes = (a: T, b: T) =>
+    b.incorrectCount - a.incorrectCount || a.word.id.localeCompare(b.word.id);
+  const dueAt = (e: T) => (e.nextReviewAt === null ? Infinity : Date.parse(e.nextReviewAt));
+  const toFix = errors.filter((e) => e.stage <= 0).sort(byMistakes);
+  const inCheck = errors
+    .filter((e) => e.stage > 0 && e.stage < ERROR_ELIMINATED_STAGE)
+    .sort((a, b) => dueAt(a) - dueAt(b) || byMistakes(a, b));
+  const eliminated = errors.filter((e) => e.stage >= ERROR_ELIMINATED_STAGE).sort(byMistakes);
+  const checksDue = inCheck.filter((e) => dueAt(e) <= now).length;
+  const future = inCheck.map(dueAt).filter((t) => t > now && Number.isFinite(t));
+  let nextCheck: ErrorJourney<T>['nextCheck'] = null;
+  if (future.length > 0) {
+    const days = Math.max(1, Math.ceil((Math.min(...future) - now) / DAY_MS));
+    nextCheck = {
+      days,
+      count: future.filter((t) => Math.max(1, Math.ceil((t - now) / DAY_MS)) === days).length,
+    };
+  }
+  return { toFix, inCheck, eliminated, total: errors.length, checksDue, nextCheck };
+}
+
+/** Qué hay en una sesión de Coach: errores por eliminar, controles y refuerzo (para mostrarlo antes). */
+export function sessionMix(picked: readonly FocusProgress[]): {
+  errors: number;
+  checks: number;
+  boost: number;
+} {
+  let errors = 0;
+  let checks = 0;
+  for (const e of picked) {
+    if (e.incorrectCount <= 0) continue;
+    if (e.stage <= 0) errors++;
+    else checks++;
+  }
+  return { errors, checks, boost: picked.length - errors - checks };
+}

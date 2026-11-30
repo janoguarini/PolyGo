@@ -105,6 +105,11 @@ interface Props {
    * y los repasos; nunca la nivelación ni Ranked.
    */
   speakingIds?: ReadonlySet<string>;
+  /**
+   * Etiqueta opcional por ejercicio, arriba del enunciado (el Coach marca «Tu error · fallaste 3
+   * veces» o «Control»): que se note que la sesión está hecha con TUS errores.
+   */
+  badges?: Record<string, { label: string; color: string }>;
 }
 
 export function SessionPlayer({
@@ -119,6 +124,7 @@ export function SessionPlayer({
   maxRetries,
   answered,
   speakingIds,
+  badges,
 }: Props) {
   const styles = useStyles();
   const t = useStrings(playerStrings);
@@ -289,6 +295,7 @@ export function SessionPlayer({
   const attemptNumber = state.attempts.filter((a) => a.exerciseId === exercise.id).length;
   const isRetry = attemptNumber > 0 && state.phase === 'answering';
   const word = exercise.wordIds.map((id) => words[id]).find(Boolean) ?? null;
+  const badge = badges?.[exercise.id];
 
   return (
     <SafeAreaView style={styles.fill} edges={['top', 'bottom']}>
@@ -312,6 +319,14 @@ export function SessionPlayer({
         </View>
 
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+          {badge ? (
+            <View style={[styles.badge, { borderColor: badge.color }]}>
+              <View style={[styles.badgeDot, { backgroundColor: badge.color }]} />
+              <Text variant="caption" color="textStrong" style={styles.badgeText}>
+                {badge.label}
+              </Text>
+            </View>
+          ) : null}
           {isRetry || readings ? (
             <View style={styles.meta}>
               {isRetry ? (
@@ -416,6 +431,19 @@ const useStyles = themedStyles(() =>
     },
     close: { width: 32, height: 44, justifyContent: 'center' },
     meta: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+    badge: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      alignSelf: 'flex-start',
+      gap: 6,
+      paddingHorizontal: spacing.sm + 2,
+      paddingVertical: 4,
+      borderRadius: radii.pill,
+      borderWidth: 1.5,
+      backgroundColor: 'rgba(0,0,0,0.2)',
+    },
+    badgeDot: { width: 8, height: 8, borderRadius: 4 },
+    badgeText: { fontWeight: '800' },
     pinyin: {
       marginLeft: 'auto',
       paddingHorizontal: spacing.md,
