@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Text, TextField } from '@/design-system';
 
 import { useAdmin, usePeriodArgs, type Json } from './api';
+import { AlertList, SERIES } from './charts';
 import {
   AdminAsync,
   BarList,
@@ -102,6 +103,9 @@ function Overview() {
         const p = d.previous;
         return (
           <>
+            <Section title="Alertas" hint="Reglas sobre datos reales">
+              <AlertList alerts={d.alerts as Json[]} />
+            </Section>
             <Overline>Usuarios (hoy)</Overline>
             <KpiGrid>
               <Kpi label="Registrados" value={s.total_users} />
@@ -173,25 +177,35 @@ function Overview() {
               />
             </KpiGrid>
             <Section title="Usuarios activos" hint="por día (por semana si el período es largo)">
-              <Columns data={compactSeries(d.series, 'active', 'avg')} format={fmtDec} />
+              <Columns
+                data={compactSeries(d.series, 'active', 'avg')}
+                format={fmtDec}
+                color={SERIES.active}
+                title="Activos por día"
+              />
             </Section>
             <Section title="Registros">
-              <Columns data={compactSeries(d.series, 'signups')} />
+              <Columns
+                data={compactSeries(d.series, 'signups')}
+                color={SERIES.signups}
+                title="Registros"
+              />
             </Section>
             <Section title="Lecciones · Repasos · Partidas">
-              <Columns data={compactSeries(d.series, 'lessons')} />
-              <Columns data={compactSeries(d.series, 'reviews')} />
-              <Columns data={compactSeries(d.series, 'battles')} />
-            </Section>
-            <Section title="Alertas" hint="Reglas sobre datos reales">
-              <Rows
-                empty="Sin alertas con los datos disponibles."
-                rows={(d.alerts as Json[]).map((a) => ({
-                  key: a.key,
-                  label: `${a.level === 'critical' ? '‼ Crítico' : a.level === 'warning' ? '▲ Atención' : 'ℹ Info'} · ${a.title}`,
-                  sub: a.detail,
-                  value: String(a.value),
-                }))}
+              <Columns
+                data={compactSeries(d.series, 'lessons')}
+                color={SERIES.lessons}
+                title="Lecciones"
+              />
+              <Columns
+                data={compactSeries(d.series, 'reviews')}
+                color={SERIES.lessons}
+                title="Repasos"
+              />
+              <Columns
+                data={compactSeries(d.series, 'battles')}
+                color={SERIES.battles}
+                title="Partidas"
               />
             </Section>
             <Unavailable items={d.unavailable} />
@@ -332,10 +346,11 @@ function Growth() {
               <Kpi label="Recurrentes activos" value={d.new_vs_returning.returning_active} />
             </KpiGrid>
             <Section title="Registros por día">
-              <Columns data={compactSeries(d.series, 'signups')} />
+              <Columns color={SERIES.signups} data={compactSeries(d.series, 'signups')} />
             </Section>
             <Section title="Embudo de activación" hint="registrados en el período">
               <BarList
+                color={SERIES.signups}
                 items={[
                   { key: 's', label: 'Registro', value: Number(f.signups) },
                   { key: 'o', label: 'Onboarding', value: Number(f.onboarding_completed) },
@@ -346,25 +361,31 @@ function Growth() {
               />
             </Section>
             <Section title="País" hint="el que elige el usuario">
-              <BarList items={items(dist.country, countryName)} />
+              <BarList color={SERIES.signups} items={items(dist.country, countryName)} />
             </Section>
             <Section title="Plataforma">
-              <BarList items={items(dist.platform, platformName)} />
+              <BarList color={SERIES.signups} items={items(dist.platform, platformName)} />
             </Section>
             <Section title="Free vs Plus">
-              <BarList items={items(dist.plan, (k) => (k === 'plus' ? 'Plus' : 'Free'))} />
+              <BarList
+                color={SERIES.signups}
+                items={items(dist.plan, (k) => (k === 'plus' ? 'Plus' : 'Free'))}
+              />
             </Section>
             <Section title="Idioma de la app">
-              <BarList items={items(dist.interface_language, langName)} />
+              <BarList color={SERIES.signups} items={items(dist.interface_language, langName)} />
             </Section>
             <Section title="Idioma de origen">
-              <BarList items={items(dist.source_language, langName)} />
+              <BarList color={SERIES.signups} items={items(dist.source_language, langName)} />
             </Section>
             <Section title="Idioma objetivo">
-              <BarList items={items(dist.target_language, langName)} />
+              <BarList color={SERIES.signups} items={items(dist.target_language, langName)} />
             </Section>
             <Section title="Curso activo">
-              <BarList items={items(dist.course, (k) => (k === '??' ? 'Sin curso' : k))} />
+              <BarList
+                color={SERIES.signups}
+                items={items(dist.course, (k) => (k === '??' ? 'Sin curso' : k))}
+              />
             </Section>
             <Unavailable items={d.unavailable} />
           </>
@@ -419,7 +440,7 @@ function Learning() {
                 <Kpi label="Tiempo por lección" value={t.avg_lesson_seconds} format={fmtSeconds} />
               </KpiGrid>
               <Section title="Lecciones por día">
-                <Columns data={compactSeries(d.series, 'lessons')} />
+                <Columns color={SERIES.lessons} data={compactSeries(d.series, 'lessons')} />
               </Section>
               <Section title="Por curso">
                 <Rows
@@ -500,6 +521,7 @@ function Learning() {
                   <Kpi label="Mejor racha" value={d.streaks.max_best} />
                 </KpiGrid>
                 <BarList
+                  color={SERIES.lessons}
                   items={(d.streaks.buckets as Json[]).map((b) => ({
                     key: b.bucket,
                     label: `${b.bucket} días`,
@@ -589,10 +611,11 @@ function Ranked() {
                 <Kpi label="En racha (3+)" value={e.on_win_streak_3plus} />
               </KpiGrid>
               <Section title="Partidas por día">
-                <Columns data={compactSeries(d.series, 'battles')} />
+                <Columns color={SERIES.battles} data={compactSeries(d.series, 'battles')} />
               </Section>
               <Section title="Usuarios por liga">
                 <BarList
+                  color={SERIES.battles}
                   max={8}
                   items={(e.by_tier as Json[]).map((b) => ({
                     key: b.tier,
@@ -603,6 +626,7 @@ function Ranked() {
               </Section>
               <Section title="Por hora" hint="hora de Buenos Aires">
                 <Columns
+                  color={SERIES.battles}
                   data={Array.from({ length: 24 }, (_, h) => ({
                     label: `${h} h`,
                     value: hours.get(h) ?? 0,
@@ -611,6 +635,7 @@ function Ranked() {
               </Section>
               <Section title="Por día de la semana">
                 <BarList
+                  color={SERIES.battles}
                   max={7}
                   items={[1, 2, 3, 4, 5, 6, 7].map((w) => ({
                     key: String(w),
@@ -646,6 +671,7 @@ function Ranked() {
               </Section>
               <Section title="Por país">
                 <BarList
+                  color={SERIES.battles}
                   items={(d.by_country as Json[]).map((r) => ({
                     key: r.country,
                     label: countryName(r.country),
@@ -1026,14 +1052,12 @@ function Health() {
           <Section title="Consultas más lentas" hint="pg_stat_statements, promedio por llamada">
             <Rows
               empty="Sin datos."
-              rows={((d.database.slow_queries ?? []) as Json[])
-                .slice(0, 10)
-                .map((r, i) => ({
-                  key: String(i),
-                  label: String(r.query).slice(0, 90),
-                  sub: `${fmtInt(r.calls)} llamadas`,
-                  value: `${fmtDec(r.mean_ms)} ms`,
-                }))}
+              rows={((d.database.slow_queries ?? []) as Json[]).slice(0, 10).map((r, i) => ({
+                key: String(i),
+                label: String(r.query).slice(0, 90),
+                sub: `${fmtInt(r.calls)} llamadas`,
+                value: `${fmtDec(r.mean_ms)} ms`,
+              }))}
             />
           </Section>
           <Section title="Tablas más grandes">

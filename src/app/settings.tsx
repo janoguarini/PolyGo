@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
 import * as Linking from 'expo-linking';
-import { router } from 'expo-router';
+import { router, type Href } from 'expo-router';
 import { Check, ChevronRight } from 'lucide-react-native';
 import { Fragment, useState, type ReactNode } from 'react';
 import { Platform, Pressable, StyleSheet, Switch, View } from 'react-native';
@@ -17,6 +17,7 @@ import {
   useTheme,
 } from '@/design-system';
 import { AdsDebugPanel, AdsPrivacyOptionsButton } from '@/features/ads/AdsSettings';
+import { useIsSuperadminAccount } from '@/features/admin/api';
 import { signOut } from '@/features/auth/api';
 import { FormMessage } from '@/features/auth/FormMessage';
 import { BlockedUsersSection } from '@/features/blocks/BlockedUsersSection';
@@ -58,6 +59,7 @@ export default function SettingsScreen() {
   const logout = useMutation({ mutationFn: signOut });
   const soundPref = useSoundEffectsPref();
   const setSound = useSetSoundEffects();
+  const isAdmin = useIsSuperadminAccount();
   // Analítica (PostHog): el interruptor sólo aparece en builds que la tienen.
   const [usageData, setUsageData] = useState(analyticsEnabled);
   const replayTour = useReplayTour(data?.profile.id);
@@ -77,6 +79,19 @@ export default function SettingsScreen() {
   return (
     <Screen edges={['top', 'bottom']} contentStyle={styles.content}>
       <ScreenHeader title={t.title} onBack={() => router.back()} />
+
+      {/* Sólo la cuenta administradora (janitogap); los datos los autoriza la base. */}
+      {isAdmin ? (
+        <Section title="Administración">
+          <Group>
+            <LinkRow
+              emoji="📊"
+              label="Panel de administración"
+              onPress={() => router.push('/admin' as Href)}
+            />
+          </Group>
+        </Section>
+      ) : null}
 
       {/* Los recordatorios son notificaciones del teléfono: no existen en la web. */}
       {Platform.OS === 'web' ? null : (
@@ -295,7 +310,11 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 
 function Group({ children }: { children: ReactNode }) {
   useTheme();
-  return <View style={[styles.group, { backgroundColor: colors.surface, borderColor: colors.border }]}>{children}</View>;
+  return (
+    <View style={[styles.group, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+      {children}
+    </View>
+  );
 }
 
 function Divider() {

@@ -34,7 +34,11 @@ export function fmtSeconds(v: unknown): string {
 
 export const fmtMs = (v: unknown) => {
   const n = num(v);
-  return n === null ? '—' : n < 1000 ? `${Math.round(n)} ms` : `${(n / 1000).toLocaleString('es-AR', { maximumFractionDigits: 1 })} s`;
+  return n === null
+    ? '—'
+    : n < 1000
+      ? `${Math.round(n)} ms`
+      : `${(n / 1000).toLocaleString('es-AR', { maximumFractionDigits: 1 })} s`;
 };
 
 export function fmtBytes(v: unknown): string {
@@ -80,7 +84,8 @@ const LANG: Record<string, string> = {
 export const langName = (c: unknown) =>
   typeof c === 'string' ? (LANG[c] ?? (c === '??' ? 'Sin dato' : c)) : '—';
 
-export const countryName = (c: unknown) => (typeof c !== 'string' || !c || c === '??' ? 'Sin país' : c);
+export const countryName = (c: unknown) =>
+  typeof c !== 'string' || !c || c === '??' ? 'Sin país' : c;
 
 const TIER: Record<string, string> = {
   bronze: 'Bronce',
@@ -95,10 +100,20 @@ const TIER: Record<string, string> = {
 export const tierName = (t: unknown) => (typeof t === 'string' ? (TIER[t] ?? t) : '—');
 
 export const platformName = (p: unknown) =>
-  p === 'ios' ? 'iOS' : p === 'android' ? 'Android' : p === 'unknown' ? 'Sin dato' : String(p ?? '—');
+  p === 'ios'
+    ? 'iOS'
+    : p === 'android'
+      ? 'Android'
+      : p === 'unknown'
+        ? 'Sin dato'
+        : String(p ?? '—');
 
 /** Agrupa una serie diaria por semana (lunes) cuando el período es largo, para que las barras se lean. */
-export function compactSeries(rows: Json[], key: string, mode: 'sum' | 'avg' = 'sum'): { label: string; value: number }[] {
+export function compactSeries(
+  rows: Json[],
+  key: string,
+  mode: 'sum' | 'avg' = 'sum',
+): { label: string; value: number }[] {
   const daily = rows.map((r) => ({ day: String(r.day), value: num(r[key]) ?? 0 }));
   if (daily.length <= 31) return daily.map((d) => ({ label: fmtDay(d.day), value: d.value }));
   const byWeek = new Map<string, { sum: number; n: number }>();

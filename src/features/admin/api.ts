@@ -51,7 +51,10 @@ export class AdminError extends Error {
   }
 }
 
-export async function adminRpc<T = Json>(fn: AdminRpc, args: Record<string, unknown> = {}): Promise<T> {
+export async function adminRpc<T = Json>(
+  fn: AdminRpc,
+  args: Record<string, unknown> = {},
+): Promise<T> {
   // Las RPC del panel no están en los tipos generados de la app (son sólo para el superadmin).
   const { data, error } = await requireSupabase().rpc(fn as never, args as never);
   if (error) throw new AdminError(error.message, error.code ?? null);
@@ -86,7 +89,8 @@ export function useAdmin<T = Json>(fn: AdminRpc, args: Record<string, unknown>) 
       try {
         return await adminRpc<T>(fn, args);
       } catch (e) {
-        if (e instanceof AdminError && e.denied) void qc.invalidateQueries({ queryKey: SESSION_KEY });
+        if (e instanceof AdminError && e.denied)
+          void qc.invalidateQueries({ queryKey: SESSION_KEY });
         throw e;
       }
     },
@@ -127,7 +131,10 @@ export function addDays(day: string, n: number): string {
   return d.toISOString().slice(0, 10);
 }
 
-export function presetRange(id: PresetId, today: string = localDate()): { from: string; to: string } {
+export function presetRange(
+  id: PresetId,
+  today: string = localDate(),
+): { from: string; to: string } {
   switch (id) {
     case 'today':
       return { from: today, to: today };

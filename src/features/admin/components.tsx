@@ -13,6 +13,7 @@ import {
 } from '@/design-system';
 
 import { AdminError, PRESETS, useAdminPrefs, type Json } from './api';
+import { DeltaPill, SERIES, TrendChart } from './charts';
 import { deltaPct, fmtInt, num } from './format';
 
 /** Tarjeta de indicador: valor, comparación con el período anterior y «Sin datos» con motivo. */
@@ -36,10 +37,11 @@ export function Kpi({
   const styles = useStyles();
   const noData = unavailable !== undefined || value === null || value === undefined;
   const d = previous === undefined || noData ? null : deltaPct(value, previous);
-  const good = d === null ? null : invert ? d < 0 : d > 0;
+  const tone =
+    d === null || d === 0 ? null : (invert ? d < 0 : d > 0) ? colors.success : colors.danger;
   return (
     <View
-      style={styles.kpi}
+      style={[styles.kpi, tone ? { borderLeftColor: tone, borderLeftWidth: 3 } : null]}
       accessible
       accessibilityLabel={`${label}: ${noData ? 'sin datos' : format(value)}`}
     >
@@ -56,10 +58,12 @@ export function Kpi({
         </Text>
       )}
       {d !== null ? (
-        <Text variant="caption" color={d === 0 ? 'textMuted' : good ? 'success' : 'danger'}>
-          {d > 0 ? '▲' : d < 0 ? '▼' : '■'} {Math.abs(d).toLocaleString('es-AR')} % vs{' '}
-          {format(previous)}
-        </Text>
+        <View style={styles.deltaRow}>
+          <DeltaPill value={value} previous={previous} invert={invert} />
+          <Text variant="caption" numberOfLines={1} style={{ flexShrink: 1 }}>
+            antes {format(previous)}
+          </Text>
+        </View>
       ) : previous !== undefined && !noData ? (
         <Text variant="caption">anterior: {format(previous)}</Text>
       ) : null}
@@ -104,11 +108,13 @@ export function BarList({
   format = fmtInt,
   max: maxItems = 10,
   empty = 'Sin datos.',
+  color = SERIES.active,
 }: {
   items: { key: string; label: string; value: number }[];
   format?: (v: unknown) => string;
   max?: number;
   empty?: string;
+  color?: string;
 }) {
   const styles = useStyles();
   if (!items.length) return <Text variant="caption">{empty}</Text>;
@@ -130,7 +136,13 @@ export function BarList({
             {i.label}
           </Text>
           <View style={styles.barTrack}>
-            <View style={[styles.barFill, { width: `${(i.value / top) * 100}%` }]} />
+            <View
+              style={[
+                styles.barFill,
+                { width: `${(i.value / top) * 100}%`, backgroundColor: color },
+                i.key === '__o' && { opacity: 0.45 },
+              ]}
+            />
           </View>
           <Text variant="caption" color="text" style={styles.barValue}>
             {format(i.value)}
@@ -141,50 +153,24 @@ export function BarList({
   );
 }
 
-/** Barras verticales de una serie (días, horas). Mantener presionada una barra muestra su valor. */
+/**
+ * Serie en el tiempo (días, semanas, horas): área con línea, máximo, último valor arriba a la derecha
+ * y lectura de cada punto deslizando el dedo. `color` = color fijo de la métrica (charts.SERIES).
+ */
 export function Columns({
   data,
   height = 120,
   format = fmtInt,
+  color = SERIES.active,
+  title,
 }: {
   data: { label: string; value: number }[];
   height?: number;
   format?: (v: unknown) => string;
+  color?: string;
+  title?: string;
 }) {
-  const styles = useStyles();
-  if (!data.length) return <Text variant="caption">Sin datos.</Text>;
-  const top = Math.max(0, ...data.map((d) => d.value));
-  const total = data.reduce((a, b) => a + b.value, 0);
-  const first = data[0];
-  const last = data[data.length - 1];
-  return (
-    <View>
-      <View style={[styles.cols, { height }]}>
-        {data.map((d, i) => (
-          <View
-            key={`${d.label}-${i}`}
-            style={styles.colSlot}
-            accessible
-            accessibilityLabel={`${d.label}: ${format(d.value)}`}
-          >
-            <View
-              style={[
-                styles.col,
-                { height: top > 0 ? Math.max(d.value > 0 ? 3 : 0, (d.value / top) * height) : 0 },
-              ]}
-            />
-          </View>
-        ))}
-      </View>
-      <View style={styles.colAxis}>
-        <Text variant="caption">{first?.label}</Text>
-        <Text variant="caption">
-          máx. {format(top)} · total {format(total)}
-        </Text>
-        <Text variant="caption">{last?.label}</Text>
-      </View>
-    </View>
-  );
+  return <TrendChart data={data} height={height} format={format} color={color} title={title} />;
 }
 
 /** Lista de filas clave → valor (tablas chicas). */
@@ -367,15 +353,7 @@ const useStyles = themedStyles(() =>
     },
     barFill: { height: '100%', borderRadius: 4, backgroundColor: colors.primaryBright },
     barValue: { minWidth: 48, textAlign: 'right', fontVariant: ['tabular-nums'] },
-    cols: { flexDirection: 'row', alignItems: 'flex-end', gap: 2 },
-    colSlot: { flex: 1, justifyContent: 'flex-end', height: '100%' },
-    col: { backgroundColor: colors.primaryBright, borderTopLeftRadius: 3, borderTopRightRadius: 3 },
-    colAxis: {
-      flexDirection: 'row',
-      justifyContent: 'space-between',
-      marginTop: spacing.xs,
-      gap: spacing.sm,
-    },
+    deltaRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 2 },
     row: {
       flexDirection: 'row',
       alignItems: 'center',

@@ -15,7 +15,10 @@ export function AdminGate({ children }: { children: ReactNode }) {
 
   if (!isAdminAccount) return <Denied />;
   if (session.isPending) return <LoadingState />;
-  if (session.error) return <Denied detail="No se pudo verificar el acceso." onRetry={() => void session.refetch()} />;
+  if (session.error)
+    return (
+      <Denied detail="No se pudo verificar el acceso." onRetry={() => void session.refetch()} />
+    );
   if (!session.data?.allowed) return <Denied />;
   return <>{children}</>;
 }
