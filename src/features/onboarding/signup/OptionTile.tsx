@@ -7,7 +7,7 @@ import Animated, {
   useAnimatedStyle,
   useSharedValue,
   withSequence,
-  withSpring,
+  withTiming,
 } from 'react-native-reanimated';
 
 import { Text, colors, radii, spacing, themedStyles } from '@/design-system';
@@ -51,13 +51,10 @@ export function OptionTile({
   const animated = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
 
   useEffect(() => {
-    // Un «pop» al quedar elegida: la respuesta visual del toque.
+    // Un leve agrande al quedar elegida, sin rebote.
     if (selected) {
       scale.set(
-        withSequence(
-          withSpring(1.06, { damping: 9, stiffness: 320 }),
-          withSpring(1, { damping: 12, stiffness: 220 }),
-        ),
+        withSequence(withTiming(1.02, { duration: 120 }), withTiming(1, { duration: 160 })),
       );
     }
   }, [selected, scale]);
@@ -70,10 +67,10 @@ export function OptionTile({
         accessibilityState={{ selected, disabled }}
         disabled={disabled}
         onPressIn={() => {
-          scale.set(withSpring(0.95, { damping: 15, stiffness: 400 }));
+          scale.set(withTiming(0.98, { duration: 100 }));
         }}
         onPressOut={() => {
-          if (!selected) scale.set(withSpring(1, { damping: 12, stiffness: 300 }));
+          if (!selected) scale.set(withTiming(1, { duration: 120 }));
         }}
         onPress={() => {
           void Haptics.selectionAsync();

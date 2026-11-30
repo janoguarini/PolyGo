@@ -2,13 +2,13 @@ import * as Haptics from 'expo-haptics';
 import { CheckCircle2, TrendingUp, XCircle } from 'lucide-react-native';
 import { useEffect, useRef } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 
 import { checkAnswer, serializeAnswer } from '@shared/answers';
 import type { UserAnswer } from '@shared/exercises';
 import { currentItem } from '@shared/placement';
 
-import { Button, Text, colors, radii, spacing, themedStyles } from '@/design-system';
+import { calmEnter, Button, Text, colors, radii, spacing, themedStyles } from '@/design-system';
 import { AnswerInput } from '@/features/learning/components/AnswerInput';
 import { AnswerRecap } from '@/features/learning/components/AnswerRecap';
 import { ExercisePrompt } from '@/features/learning/components/ExercisePrompt';
@@ -95,7 +95,7 @@ export function PlacementQuestion({
             <AnswerRecap exercise={exercise} verdict={last.verdict} answer={last.answer} />
           </View>
           <Animated.View
-            entering={FadeInDown.duration(220)}
+            entering={calmEnter()}
             style={[styles.panel, last.verdict.correct ? styles.correct : styles.incorrect]}
             accessibilityLiveRegion="assertive"
           >
@@ -110,7 +110,7 @@ export function PlacementQuestion({
               </Text>
             </View>
             {session.levelUp ? (
-              <Animated.View entering={FadeInUp.duration(260)} style={styles.levelUp}>
+              <Animated.View entering={calmEnter()} style={styles.levelUp}>
                 <TrendingUp color={colors.gold} size={18} />
                 <Text variant="bodyStrong" color="gold">
                   {t.levelUp(session.levelUp)}

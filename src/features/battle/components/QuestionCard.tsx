@@ -1,12 +1,13 @@
 import { Turtle, Volume2 } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import Animated, { ZoomIn } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 
 import { MAX_WRITTEN_ANSWER_LENGTH, type QuestionView } from '@shared/protocol';
 import { streakBonus, streakLevel } from '@shared/wordRush';
 
 import {
+  calmEnter,
   Button,
   Card,
   MIN_TOUCH,
@@ -78,7 +79,7 @@ export function QuestionCard({ question, feedback, streak, disabled, onAnswer }:
         {level > 0 ? (
           <Animated.View
             key={pulse}
-            entering={ZoomIn.springify().damping(12)}
+            entering={calmEnter()}
             style={[styles.streak, { backgroundColor: streakColor(level) }]}
             accessible
             accessibilityLabel={t.streakA11y(streak, streakBonus(streak + 1))}

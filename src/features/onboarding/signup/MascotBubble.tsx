@@ -1,8 +1,9 @@
 import { StyleSheet, View } from 'react-native';
-import Animated, { FadeInLeft, ZoomIn } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 
 import {
   Mascot,
+  calmEnter,
   Text,
   colors,
   radii,
@@ -24,10 +25,10 @@ export function MascotBubble({
   const styles = useStyles();
   return (
     <View style={styles.row}>
-      <Animated.View entering={ZoomIn.springify().damping(12)}>
+      <Animated.View entering={calmEnter()}>
         <Mascot pose={pose} height={104} />
       </Animated.View>
-      <Animated.View entering={FadeInLeft.delay(120).springify().damping(14)} style={styles.bubble}>
+      <Animated.View entering={calmEnter()} style={styles.bubble}>
         <View style={styles.tail} />
         <Text variant="heading" color="textStrong" accessibilityRole="header">
           {title}

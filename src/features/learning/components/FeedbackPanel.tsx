@@ -1,12 +1,12 @@
 import { CheckCircle2, XCircle } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 
 import { canonicalForm, type AnswerVerdict } from '@shared/answers';
 import type { Exercise } from '@shared/exercises';
 import { hasHan } from '@shared/readings';
 
-import { Button, Text, colors, radii, spacing, themedStyles } from '@/design-system';
+import { calmEnter, Button, Text, colors, radii, spacing, themedStyles } from '@/design-system';
 import { useStrings } from '@/i18n';
 
 import type { WordRow } from '../api';
@@ -49,7 +49,7 @@ export function FeedbackPanel({ exercise, verdict, word, answer, onContinue }: P
 
   return (
     <Animated.View
-      entering={FadeInDown.duration(220)}
+      entering={calmEnter()}
       style={[styles.panel, correct ? styles.correct : styles.incorrect]}
       accessibilityLiveRegion="assertive"
     >

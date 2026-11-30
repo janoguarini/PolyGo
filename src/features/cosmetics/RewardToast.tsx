@@ -2,12 +2,12 @@ import * as Haptics from 'expo-haptics';
 import { Gift } from 'lucide-react-native';
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { FadeInUp, FadeOutUp } from 'react-native-reanimated';
+import Animated, { FadeOutUp } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { cosmeticById } from '@shared/cosmetics';
 
-import { Text, colors, radii, spacing, themedStyles } from '@/design-system';
+import { calmEnter, Text, colors, radii, spacing, themedStyles } from '@/design-system';
 import { useStrings } from '@/i18n';
 
 import { useCosmeticRewards } from './rewards';
@@ -54,7 +54,7 @@ export function RewardToast() {
     <View pointerEvents="none" style={[styles.wrap, { top: insets.top + spacing.sm }]}>
       <Animated.View
         key={shown.id}
-        entering={FadeInUp.springify().damping(14)}
+        entering={calmEnter()}
         exiting={FadeOutUp.duration(200)}
         style={styles.toast}
         accessible

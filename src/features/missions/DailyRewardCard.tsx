@@ -2,11 +2,12 @@ import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Check, Gift, Sparkles } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
-import Animated, { ZoomIn } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 
 import { POLYS } from '@shared/polys';
 
 import {
+  calmEnter,
   BrandCard,
   Button,
   PolyCoin,
@@ -66,7 +67,7 @@ export function DailyRewardCard({ missions }: { missions: DailyMissions }) {
         <Sparkles color={colors.gold} size={14} style={styles.sparkleRight} />
         <Animated.View
           key={missions.claimed ? 'open' : 'closed'}
-          entering={missions.claimed ? ZoomIn.springify() : undefined}
+          entering={missions.claimed ? calmEnter() : undefined}
         >
           <LinearGradient
             colors={[colors.gold, colors.goldStrong]}
@@ -145,7 +146,7 @@ export function DailyRewardCard({ missions }: { missions: DailyMissions }) {
 
       {missions.claimed ? (
         claim.data ? (
-          <Animated.View entering={ZoomIn.springify()} style={styles.prize}>
+          <Animated.View entering={calmEnter()} style={styles.prize}>
             <PolyCoin size={28} />
             <Text variant="title" color="gold">
               +{claim.data.polys + claim.data.weekly_bonus}
@@ -156,8 +157,8 @@ export function DailyRewardCard({ missions }: { missions: DailyMissions }) {
                 : claim.data.weekly_freeze
                   ? t.includesFreeze
                   : claim.data.weekly_bonus > 0
-                  ? t.includesWeekly(claim.data.weekly_bonus)
-                  : t.opened}
+                    ? t.includesWeekly(claim.data.weekly_bonus)
+                    : t.opened}
             </Text>
           </Animated.View>
         ) : (

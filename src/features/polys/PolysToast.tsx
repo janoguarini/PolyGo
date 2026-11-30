@@ -1,10 +1,10 @@
 import * as Haptics from 'expo-haptics';
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { FadeInUp, FadeOutUp } from 'react-native-reanimated';
+import Animated, { FadeOutUp } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { PolyCoin, Text, colors, radii, spacing, themedStyles } from '@/design-system';
+import { calmEnter, PolyCoin, Text, colors, radii, spacing, themedStyles } from '@/design-system';
 import { getStrings, useStrings } from '@/i18n';
 
 import { trackPolysSync } from './analytics';
@@ -81,7 +81,7 @@ export function PolysToast() {
     <View pointerEvents="none" style={[styles.wrap, { top: insets.top + spacing.sm }]}>
       <Animated.View
         key={shown.id}
-        entering={FadeInUp.springify().damping(14)}
+        entering={calmEnter()}
         exiting={FadeOutUp.duration(200)}
         style={styles.toast}
         accessible

@@ -3,11 +3,12 @@ import { router } from 'expo-router';
 import { ChevronRight, Plus, Sparkles } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { Alert, Pressable, StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 
 import { languageConfig } from '@shared/languages';
 
 import {
+  calmEnter,
   BrandCard,
   Button,
   ErrorState,
@@ -93,7 +94,7 @@ export default function CoursesScreen() {
     <Screen scroll edges={['top', 'bottom']}>
       <ScreenHeader title={t.title} onBack={() => router.back()} />
 
-      <Animated.View entering={FadeInDown.duration(300)}>
+      <Animated.View entering={calmEnter()}>
         <BrandCard glow highlight>
           <Text variant="overline" color="primarySoft">
             {t.studyingNow}
@@ -160,7 +161,7 @@ export default function CoursesScreen() {
             {t.myCourses}
           </Text>
           {list.mine.map((entry, i) => (
-            <Animated.View key={entry.course.code} entering={FadeInDown.delay(60 * (i + 1))}>
+            <Animated.View key={entry.course.code} entering={calmEnter(60 * (i + 1))}>
               <CourseRow
                 entry={entry}
                 onPress={() => choose(entry)}
@@ -173,7 +174,7 @@ export default function CoursesScreen() {
       ) : null}
 
       {adding ? (
-        <Animated.View entering={FadeInDown.duration(250)} style={styles.picker}>
+        <Animated.View entering={calmEnter()} style={styles.picker}>
           <Text variant="overline" style={styles.section}>
             {t.available}
           </Text>

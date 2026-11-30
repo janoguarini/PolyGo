@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
-import Animated, { ZoomIn, useReducedMotion } from 'react-native-reanimated';
+import Animated, { useReducedMotion } from 'react-native-reanimated';
 
-import { ProgressBar, Text, spacing, themedStyles } from '@/design-system';
+import { calmEnter, ProgressBar, Text, spacing, themedStyles } from '@/design-system';
 import { useLocale, useStrings } from '@/i18n';
 
 import type { XpState } from './api';
@@ -64,7 +64,7 @@ export function PlayerXpPanel({ xp }: { xp: XpState | null | undefined }) {
             <Animated.View
               // Una ganancia nueva vuelve a animar la entrada.
               key={`${xp.total}`}
-              entering={reduceMotion ? undefined : ZoomIn.springify().damping(12)}
+              entering={reduceMotion ? undefined : calmEnter()}
               style={styles.gain}
             >
               <Text variant="caption" style={styles.gainText}>

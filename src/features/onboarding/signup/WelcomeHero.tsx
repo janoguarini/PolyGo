@@ -1,24 +1,12 @@
-import { useEffect } from 'react';
 import { StyleSheet, Text as RNText, View } from 'react-native';
-import Animated, {
-  Easing,
-  FadeInDown,
-  FadeInUp,
-  ZoomIn,
-  useAnimatedStyle,
-  useSharedValue,
-  withDelay,
-  withRepeat,
-  withSequence,
-  withTiming,
-} from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 
-import { Mascot, Text, colors, radii, spacing, themedStyles } from '@/design-system';
+import { Mascot, Text, calmEnter, colors, radii, spacing, themedStyles } from '@/design-system';
 import { useStrings } from '@/i18n';
 
 import { signupStrings } from './strings';
 
-/** Banderas que flotan alrededor del zorro (posición en % del recuadro). */
+/** Banderas quietas alrededor del zorro (posición en % del recuadro). */
 const ORBIT = [
   { flag: '🇺🇸', top: '4%', left: '6%', size: 38 },
   { flag: '🇮🇹', top: '0%', left: '74%', size: 34 },
@@ -31,68 +19,36 @@ const ORBIT = [
 /** Emoji de cada característica; el texto sale de signupStrings.features (mismo orden). */
 const FEATURE_EMOJIS = ['⚔️', '⚡', '🔥'] as const;
 
-function FloatingFlag({ flag, index, size }: { flag: string; index: number; size: number }) {
-  const y = useSharedValue(0);
-  useEffect(() => {
-    y.value = withDelay(
-      index * 180,
-      withRepeat(
-        withSequence(
-          withTiming(-7, { duration: 1300 + index * 90, easing: Easing.inOut(Easing.quad) }),
-          withTiming(7, { duration: 1300 + index * 90, easing: Easing.inOut(Easing.quad) }),
-        ),
-        -1,
-        true,
-      ),
-    );
-  }, [y, index]);
-  const float = useAnimatedStyle(() => ({ transform: [{ translateY: y.value }] }));
-  return (
-    <Animated.View style={float}>
-      <RNText style={{ fontSize: size, lineHeight: size * 1.2 }}>{flag}</RNText>
-    </Animated.View>
-  );
+function Flag({ flag, size }: { flag: string; size: number }) {
+  return <RNText style={{ fontSize: size, lineHeight: size * 1.2 }}>{flag}</RNText>;
 }
 
 /** Primer paso del registro: el zorro saluda rodeado de banderas; tres chips dicen de qué se trata. */
 export function WelcomeHero() {
   const styles = useStyles();
   const t = useStrings(signupStrings);
-  const bob = useSharedValue(0);
-  useEffect(() => {
-    bob.value = withRepeat(
-      withSequence(
-        withTiming(-6, { duration: 1600, easing: Easing.inOut(Easing.sin) }),
-        withTiming(0, { duration: 1600, easing: Easing.inOut(Easing.sin) }),
-      ),
-      -1,
-    );
-  }, [bob]);
-  const bobbing = useAnimatedStyle(() => ({ transform: [{ translateY: bob.value }] }));
 
   return (
     <View style={styles.wrap}>
       <View style={styles.stage}>
         <View style={styles.halo} />
-        <Animated.View entering={ZoomIn.springify().damping(10)} style={bobbing}>
+        <Animated.View entering={calmEnter()}>
           <Mascot pose="wave" height={250} />
         </Animated.View>
         {ORBIT.map((o, i) => (
           <Animated.View
             key={o.flag}
-            entering={ZoomIn.delay(350 + i * 110)
-              .springify()
-              .damping(9)}
+            entering={calmEnter(60 + i * 15)}
             style={[styles.flag, { top: o.top, left: o.left }]}
             pointerEvents="none"
             accessible={false}
           >
-            <FloatingFlag flag={o.flag} index={i} size={o.size} />
+            <Flag flag={o.flag} size={o.size} />
           </Animated.View>
         ))}
       </View>
 
-      <Animated.View entering={FadeInUp.delay(250).springify()} style={styles.texts}>
+      <Animated.View entering={calmEnter(80)} style={styles.texts}>
         <Text variant="display" align="center" color="textStrong">
           {t.hello}
         </Text>
@@ -103,11 +59,7 @@ export function WelcomeHero() {
 
       <View style={styles.chips}>
         {t.features.map((label, i) => (
-          <Animated.View
-            key={label}
-            entering={FadeInDown.delay(600 + i * 120).springify()}
-            style={styles.chip}
-          >
+          <Animated.View key={label} entering={calmEnter(100 + i * 20)} style={styles.chip}>
             <RNText style={styles.chipEmoji}>{FEATURE_EMOJIS[i]}</RNText>
             <Text variant="caption" color="textStrong" style={styles.chipLabel}>
               {label}

@@ -12,13 +12,14 @@ import {
   Trophy,
 } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
-import Animated, { FadeInUp } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 
 import { missionDestination, type MissionId } from '@shared/missions';
 import { POLYS } from '@shared/polys';
 import type { MissionMetric } from '@shared/polysDaily';
 
 import {
+  calmEnter,
   Card,
   ErrorState,
   LoadingState,
@@ -90,7 +91,7 @@ export default function MissionsScreen() {
       </Text>
       <View style={styles.list}>
         {list.map((m, i) => (
-          <Animated.View key={m.id} entering={FadeInUp.delay(80 * i).duration(300)}>
+          <Animated.View key={m.id} entering={calmEnter(80 * i)}>
             {isMissionV2(m) ? <MissionV2Row mission={m} /> : <MissionRow mission={m} />}
           </Animated.View>
         ))}

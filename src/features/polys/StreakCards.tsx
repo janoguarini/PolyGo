@@ -1,11 +1,20 @@
 import * as Haptics from 'expo-haptics';
 import { Flame, Snowflake } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
-import Animated, { ZoomIn } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 
 import { POLYS } from '@shared/polys';
 
-import { Button, Card, PolyCoin, Text, colors, spacing, themedStyles } from '@/design-system';
+import {
+  calmEnter,
+  Button,
+  Card,
+  PolyCoin,
+  Text,
+  colors,
+  spacing,
+  themedStyles,
+} from '@/design-system';
 import { FormMessage } from '@/features/auth/FormMessage';
 import { daysLabel } from '@/features/learning/streak';
 import { useStrings } from '@/i18n';
@@ -73,7 +82,7 @@ export function StreakRepairCard({ offer }: { offer: StreakRepairOffer }) {
 
   if (repair.isSuccess) {
     return (
-      <Animated.View entering={ZoomIn.springify()}>
+      <Animated.View entering={calmEnter()}>
         <Card style={[styles.card, styles.repair]}>
           <View style={styles.row}>
             <View style={[styles.icon, styles.iconOn]}>

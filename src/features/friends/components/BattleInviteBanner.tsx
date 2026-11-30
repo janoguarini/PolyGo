@@ -3,10 +3,10 @@ import { router } from 'expo-router';
 import { Swords } from 'lucide-react-native';
 import { useEffect, useRef, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
-import Animated, { FadeInUp, FadeOutUp } from 'react-native-reanimated';
+import Animated, { FadeOutUp } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Button, Card, Text, colors, spacing, themedStyles } from '@/design-system';
+import { calmEnter, Button, Card, Text, colors, spacing, themedStyles } from '@/design-system';
 import { useStrings } from '@/i18n';
 
 import { useDeclineBattleInvite, type BattleInvite } from '../social';
@@ -40,7 +40,7 @@ export function BattleInviteBanner({ invites }: { invites: BattleInvite[] }) {
   return (
     <Animated.View
       key={invite.code}
-      entering={FadeInUp}
+      entering={calmEnter()}
       exiting={FadeOutUp}
       style={[styles.wrap, { top: insets.top + spacing.sm }]}
       pointerEvents="box-none"

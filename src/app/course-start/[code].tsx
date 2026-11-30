@@ -12,13 +12,14 @@ import {
 } from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
 import { Alert, Image, Pressable, StyleSheet, View, type ImageSourcePropType } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 
 import { courseByCode, courseLanguage, courseLevels, isCourseSelectable } from '@shared/courses';
 import { languageConfig } from '@shared/languages';
 import { maxQuestions } from '@shared/placement';
 
 import {
+  calmEnter,
   BrandCard,
   EmptyState,
   ErrorState,
@@ -152,7 +153,7 @@ export default function CourseStartScreen() {
       <ScreenHeader title={t.title} onBack={() => router.back()} />
 
       {photo ? (
-        <Animated.View entering={FadeInDown.duration(280)}>
+        <Animated.View entering={calmEnter()}>
           <CourseHero photo={photo}>
             <View style={styles.heroFlag}>
               <Text style={styles.heroFlagText}>{language.flag}</Text>
@@ -175,7 +176,7 @@ export default function CourseStartScreen() {
         </Animated.View>
       ) : (
         // Idioma sin escena todavía: la portada predeterminada (bandera en un círculo, centrada).
-        <Animated.View entering={FadeInDown.duration(280)} style={styles.hero}>
+        <Animated.View entering={calmEnter()} style={styles.hero}>
           <View style={styles.plainFlag}>
             <Text style={styles.plainFlagText}>{language.flag}</Text>
           </View>
@@ -194,7 +195,7 @@ export default function CourseStartScreen() {
         </Animated.View>
       )}
 
-      <Animated.View entering={FadeInDown.delay(40).duration(280)} style={styles.facts}>
+      <Animated.View entering={calmEnter(40)} style={styles.facts}>
         <Fact
           icon={<Layers color={colors.primaryBright} size={18} />}
           label={t.levelsLabel}
@@ -212,7 +213,7 @@ export default function CourseStartScreen() {
       </Text>
 
       {bank ? (
-        <Animated.View entering={FadeInDown.delay(80).duration(280)}>
+        <Animated.View entering={calmEnter(80)}>
           <BrandCard
             glow={testReady}
             highlight={testReady}
@@ -256,7 +257,7 @@ export default function CourseStartScreen() {
         </View>
       )}
 
-      <Animated.View entering={FadeInDown.delay(140).duration(280)}>
+      <Animated.View entering={calmEnter(140)}>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t.fromStartTitle(firstLevel)}

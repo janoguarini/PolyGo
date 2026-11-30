@@ -1,9 +1,10 @@
 import { Search, SearchX, X } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, TextInput, View } from 'react-native';
-import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
+import Animated, { FadeIn } from 'react-native-reanimated';
 
 import {
+  calmEnter,
   Card,
   MIN_TOUCH,
   Text,
@@ -115,7 +116,7 @@ export function PlayerSearchResults({
     <View style={styles.results}>
       <Text variant="overline">{t.playersCount(search.data.length)}</Text>
       {search.data.map((p, i) => (
-        <Animated.View key={p.userId} entering={FadeInDown.delay(50 * i).duration(250)}>
+        <Animated.View key={p.userId} entering={calmEnter(50 * i)}>
           <Card style={styles.result}>
             <PlayerRow
               player={p}

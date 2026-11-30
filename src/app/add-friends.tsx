@@ -2,9 +2,10 @@ import { router } from 'expo-router';
 import { Inbox, Info, Send } from 'lucide-react-native';
 import { useEffect, useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, FadeInDown, FadeOut } from 'react-native-reanimated';
+import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
 import {
+  calmEnter,
   Card,
   ErrorState,
   LoadingState,
@@ -81,7 +82,7 @@ export default function AddFriendsScreen() {
       <SearchBar query={query} onChange={setQuery} />
 
       {feedback ? (
-        <Animated.View entering={FadeInDown.duration(200)} exiting={FadeOut.duration(200)}>
+        <Animated.View entering={calmEnter()} exiting={FadeOut.duration(200)}>
           <FormMessage tone={feedback.tone} message={feedback.message} />
         </Animated.View>
       ) : null}
@@ -159,7 +160,7 @@ function RequestSection({
         </View>
       ) : (
         requests.map((f, i) => (
-          <Animated.View key={f.userId} entering={FadeInDown.delay(60 * i).duration(250)}>
+          <Animated.View key={f.userId} entering={calmEnter(60 * i)}>
             <Card style={[styles.request, highlight && styles.requestHighlight]}>
               <PlayerRow player={f} subtitle={subtitle} trailing={renderAction(f)} />
             </Card>

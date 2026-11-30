@@ -17,12 +17,13 @@ import {
   type NativeSyntheticEvent,
   type ScrollViewInstance,
 } from 'react-native';
-import Animated, { FadeInDown, FadeOutDown } from 'react-native-reanimated';
+import Animated, { FadeOutDown } from 'react-native-reanimated';
 
 import { PLANNED_UNITS_PER_LEVEL, languageConfig } from '@shared/languages';
 import { nextStartLevel } from '@shared/profile';
 
 import {
+  calmEnter,
   EmptyState,
   ErrorState,
   LoadingState,
@@ -293,7 +294,7 @@ export default function HomeScreen() {
       overlay={
         away ? (
           <Animated.View
-            entering={FadeInDown.duration(180)}
+            entering={calmEnter()}
             exiting={FadeOutDown.duration(140)}
             style={styles.fabWrap}
             pointerEvents="box-none"

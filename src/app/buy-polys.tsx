@@ -4,10 +4,16 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router, useFocusEffect } from 'expo-router';
 import { ChevronLeft, Sparkles, Star } from 'lucide-react-native';
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Image, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Image,
+  Modal,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  View,
+} from 'react-native';
 import Animated, {
-  FadeInDown,
-  ZoomIn,
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
@@ -20,7 +26,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { PolyProductId } from '@shared/polyPacks';
 
-import { PolyCoin, Text } from '@/design-system';
+import { calmEnter, PolyCoin, Text } from '@/design-system';
 import { mascotCelebrate } from '@/design-system/imageData.generated';
 import { invalidateLearningProgress } from '@/features/learning/invalidate';
 import { usePolys } from '@/features/polys/api';
@@ -143,7 +149,11 @@ export default function BuyPolysScreen() {
   const packs = state?.packs ?? [];
   const notice =
     message ??
-    (state?.status === 'unavailable' ? t.unavailable : state?.status === 'error' ? t.loadError : null);
+    (state?.status === 'unavailable'
+      ? t.unavailable
+      : state?.status === 'error'
+        ? t.loadError
+        : null);
 
   return (
     <View style={styles.root}>
@@ -191,7 +201,7 @@ export default function BuyPolysScreen() {
             <ActivityIndicator color={C.soft} style={styles.loader} />
           ) : (
             packs.map((pack, i) => (
-              <Animated.View key={pack.productId} entering={FadeInDown.delay(90 * i).duration(360)}>
+              <Animated.View key={pack.productId} entering={calmEnter(90 * i)}>
                 <PackCard
                   pack={pack}
                   title={t.polys(formatPolys(pack.polys))}
@@ -299,14 +309,29 @@ function PackArt({ pack }: { pack: PolyPackOffer }) {
   if ('chest' in pack && pack.chest) {
     return <LegendaryChest size={66} open={false} celebrate={false} />;
   }
-  const index = ['polygo_polys_200', 'polygo_polys_650', 'polygo_polys_1150', 'polygo_polys_2400'].indexOf(
-    pack.productId,
-  );
+  const index = [
+    'polygo_polys_200',
+    'polygo_polys_650',
+    'polygo_polys_1150',
+    'polygo_polys_2400',
+  ].indexOf(pack.productId);
   const layout = [
     [[14, 16, 38]],
-    [[4, 22, 32], [24, 10, 34]],
-    [[2, 26, 30], [26, 26, 30], [14, 4, 32]],
-    [[0, 30, 28], [22, 30, 28], [10, 10, 30], [32, 6, 30]],
+    [
+      [4, 22, 32],
+      [24, 10, 34],
+    ],
+    [
+      [2, 26, 30],
+      [26, 26, 30],
+      [14, 4, 32],
+    ],
+    [
+      [0, 30, 28],
+      [22, 30, 28],
+      [10, 10, 30],
+      [32, 6, 30],
+    ],
   ][index] ?? [[14, 16, 38]];
   return (
     <View style={styles.packArt}>
@@ -358,7 +383,9 @@ function PackCard({
 
   return (
     <Animated.View style={[popular && styles.popularWrap, pressStyle]}>
-      {popular ? <Animated.View style={[styles.popularGlow, glowStyle]} pointerEvents="none" /> : null}
+      {popular ? (
+        <Animated.View style={[styles.popularGlow, glowStyle]} pointerEvents="none" />
+      ) : null}
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={a11y}
@@ -430,7 +457,7 @@ function SuccessModal({
   return (
     <Modal visible={polys !== null} transparent animationType="fade" onRequestClose={onClose}>
       <View style={styles.modalBackdrop}>
-        <Animated.View entering={ZoomIn.springify().damping(14)} style={styles.modalCard}>
+        <Animated.View entering={calmEnter()} style={styles.modalCard}>
           <LegendaryChest size={120} open celebrate />
           <Text style={styles.modalTitle} accessibilityRole="header">
             {title}
@@ -478,7 +505,13 @@ const styles = StyleSheet.create({
   },
   balanceText: { color: C.gold, fontSize: 15, fontWeight: '900' },
   pressed: { opacity: 0.75 },
-  titleRow: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
+  titleRow: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 10,
+  },
   title: { color: C.white, fontSize: 24, fontWeight: '900', flexShrink: 1 },
   hero: { minHeight: 236, justifyContent: 'flex-end' },
   rays: { ...StyleSheet.absoluteFill, alignItems: 'flex-end' },
@@ -517,7 +550,11 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: C.cardBorder,
   },
-  cardPopular: { borderWidth: 2, borderColor: '#D3A6FF', backgroundColor: 'rgba(110, 60, 220, 0.42)' },
+  cardPopular: {
+    borderWidth: 2,
+    borderColor: '#D3A6FF',
+    backgroundColor: 'rgba(110, 60, 220, 0.42)',
+  },
   popularWrap: { marginTop: 10 },
   popularGlow: {
     ...StyleSheet.absoluteFill,

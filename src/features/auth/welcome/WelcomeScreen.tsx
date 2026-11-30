@@ -24,10 +24,10 @@ import {
   View,
   useWindowDimensions,
 } from 'react-native';
-import Animated, { FadeIn, FadeInDown, FadeInUp } from 'react-native-reanimated';
+import Animated, { FadeIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useTheme } from '@/design-system';
+import { calmEnter, useTheme } from '@/design-system';
 import { welcomeHero } from '@/design-system/imageData.generated';
 import { useStrings } from '@/i18n';
 
@@ -137,7 +137,7 @@ export function WelcomeScreen({ onCreateAccount, onSignIn, google, apple }: Welc
 
         {/* B. Ilustración: ocupa el alto que sobra, entre heroMin y heroMax */}
         <Animated.View
-          entering={FadeInUp.duration(600)}
+          entering={calmEnter()}
           style={[styles.hero, { height: heroSpace }]}
           onLayout={(e) => {
             const { y, height: h } = e.nativeEvent.layout;
@@ -163,7 +163,7 @@ export function WelcomeScreen({ onCreateAccount, onSignIn, google, apple }: Welc
         >
           {/* C. Titular */}
           <Animated.View
-            entering={FadeInDown.delay(100).duration(500)}
+            entering={calmEnter(100)}
             style={[styles.headline, iosOnly(styles.headlineGlow)]}
             accessible
             accessibilityRole="header"
@@ -177,7 +177,7 @@ export function WelcomeScreen({ onCreateAccount, onSignIn, google, apple }: Welc
           </Animated.View>
 
           <Animated.Text
-            entering={FadeInDown.delay(160).duration(500)}
+            entering={calmEnter(160)}
             style={[styles.subtitle, m.compact && styles.subtitleCompact]}
             maxFontSizeMultiplier={1.3}
           >
@@ -185,7 +185,7 @@ export function WelcomeScreen({ onCreateAccount, onSignIn, google, apple }: Welc
           </Animated.Text>
 
           {/* D. Tarjetas + E. Etiquetas */}
-          <Animated.View entering={FadeInDown.delay(220).duration(500)} style={styles.grid}>
+          <Animated.View entering={calmEnter(220)} style={styles.grid}>
             <View style={styles.row}>
               {features.map(({ icon: Icon, title, text, active }) => (
                 <View
@@ -238,7 +238,7 @@ export function WelcomeScreen({ onCreateAccount, onSignIn, google, apple }: Welc
 
           {/* F. Botones */}
           <Animated.View
-            entering={FadeInDown.delay(300).duration(500)}
+            entering={calmEnter(300)}
             style={[styles.actions, { paddingTop: m.compact ? 2 : 6 }]}
           >
             {google ? (

@@ -2,7 +2,7 @@ import * as Haptics from 'expo-haptics';
 import { ChevronLeft } from 'lucide-react-native';
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text as RNText, View } from 'react-native';
-import Animated, { FadeInDown, FadeInRight } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 
 import {
   DAILY_GOALS,
@@ -16,6 +16,7 @@ import { DEFAULT_LANGUAGE } from '@shared/languages';
 
 import {
   Button,
+  calmEnter,
   MascotWarmup,
   ProgressBar,
   Screen,
@@ -253,7 +254,7 @@ export default function OnboardingScreen() {
 
       {/* Las poses quedan cargadas desde el primer paso: cambiar de pantalla es inmediato. */}
       <MascotWarmup />
-      <Animated.View key={step} entering={FadeInRight.springify().damping(16)} style={styles.body}>
+      <Animated.View key={step} entering={calmEnter()} style={styles.body}>
         {bubble ? <MascotBubble {...bubble} /> : <WelcomeHero />}
 
         {isWelcome && (
@@ -305,7 +306,7 @@ export default function OnboardingScreen() {
               const art = LEVEL_ART[l.id] ?? { emoji: '⭐', accent: '#8B5CF6' };
               const title = t.levelTitles[l.id] ?? l.title;
               return (
-                <Animated.View key={l.id} entering={FadeInDown.delay(60 + i * 50).springify()}>
+                <Animated.View key={l.id} entering={calmEnter(i * 30)}>
                   <OptionTile
                     accessibilityLabel={`${l.id}, ${title}`}
                     selected={level === l.id}
@@ -348,11 +349,7 @@ export default function OnboardingScreen() {
               const art = GOAL_ART[g];
               const label = t.goals[g] ?? String(g);
               return (
-                <Animated.View
-                  key={g}
-                  entering={FadeInDown.delay(80 + i * 70).springify()}
-                  style={styles.half}
-                >
+                <Animated.View key={g} entering={calmEnter(i * 30)} style={styles.half}>
                   <OptionTile
                     accessibilityLabel={t.goalA11y(g, label)}
                     selected={goal === g}

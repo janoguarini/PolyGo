@@ -10,7 +10,7 @@ import {
   StyleSheet,
   View,
 } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { courseByCode, courseLanguage, type CourseDef } from '@shared/courses';
@@ -23,6 +23,7 @@ import {
 } from '@shared/placement';
 
 import {
+  calmEnter,
   BrandCard,
   Button,
   EmptyState,
@@ -254,7 +255,7 @@ function Intro({
   const t = useStrings(placementStrings);
   return (
     <View style={styles.intro}>
-      <Animated.View entering={FadeInDown.duration(320)}>
+      <Animated.View entering={calmEnter()}>
         <BrandCard glow highlight contentStyle={styles.introHero}>
           <Mascot pose="wave" height={120} />
           <Text variant="overline" color="gold">
@@ -272,7 +273,7 @@ function Intro({
         </BrandCard>
       </Animated.View>
 
-      <Animated.View entering={FadeInDown.delay(100).duration(300)} style={styles.card}>
+      <Animated.View entering={calmEnter(100)} style={styles.card}>
         <Text variant="overline">{t.whatWeCheck}</Text>
         <View style={styles.dimensions}>
           {PLACEMENT_DIMENSIONS.map((d) => {
@@ -289,7 +290,7 @@ function Intro({
         </View>
       </Animated.View>
 
-      <Animated.View entering={FadeInDown.delay(180).duration(300)} style={styles.rules}>
+      <Animated.View entering={calmEnter(180)} style={styles.rules}>
         <Rule icon={<Zap color={colors.gold} size={18} />} text={t.ruleHarder} />
         <Rule icon={<Shield color={colors.success} size={18} />} text={t.ruleStop} />
         <Rule icon={<Shield color={colors.primarySoft} size={18} />} text={t.ruleSafe} />

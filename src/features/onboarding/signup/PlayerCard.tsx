@@ -1,5 +1,4 @@
 import { StyleSheet, Text as RNText, View } from 'react-native';
-import Animated, { ZoomIn } from 'react-native-reanimated';
 
 import { Avatar, BrandCard, Text, radii, spacing, themedStyles } from '@/design-system';
 import { useStrings } from '@/i18n';
@@ -25,7 +24,7 @@ export function PlayerCard({
   const styles = useStyles();
   const t = useStrings(signupStrings);
   return (
-    <Animated.View entering={ZoomIn.springify().damping(12)}>
+    <View>
       <BrandCard glow contentStyle={styles.card}>
         <Avatar avatarId={avatarId} size={84} />
         <View style={styles.info}>
@@ -55,7 +54,7 @@ export function PlayerCard({
           </View>
         </View>
       </BrandCard>
-    </Animated.View>
+    </View>
   );
 }
 

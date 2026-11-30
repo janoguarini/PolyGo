@@ -1,23 +1,28 @@
 import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Crown, Lock } from 'lucide-react-native';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
-  Easing,
   FadeIn,
-  FadeInDown,
-  ZoomIn,
   useAnimatedStyle,
   useSharedValue,
-  withRepeat,
   withSequence,
   withTiming,
 } from 'react-native-reanimated';
 
 import { COSMETICS, type CosmeticItem } from '@shared/cosmetics';
 
-import { Avatar, PolyCoin, Text, colors, radii, spacing, themedStyles } from '@/design-system';
+import {
+  Avatar,
+  PolyCoin,
+  Text,
+  calmEnter,
+  colors,
+  radii,
+  spacing,
+  themedStyles,
+} from '@/design-system';
 import { SKIN_IMAGES } from '@/design-system/skinImages';
 import { cosmeticStrings } from '@/features/cosmetics/strings';
 import { RARITY_COLORS } from '@/features/cosmetics/visuals';
@@ -51,26 +56,15 @@ export function SkinPicker({ selected }: { selected: string }) {
   // Se guarda la skin tocada (no el texto): si cambia el idioma, el aviso se traduce.
   const [hintItem, setHintItem] = useState<CosmeticItem | null>(null);
   const hint = hintItem ? unlockLine(hintItem, t, c.name(hintItem)) : null;
-  const pulse = useSharedValue(1);
-  useEffect(() => {
-    pulse.value = withRepeat(
-      withSequence(
-        withTiming(1.06, { duration: 1100, easing: Easing.inOut(Easing.sin) }),
-        withTiming(1, { duration: 1100, easing: Easing.inOut(Easing.sin) }),
-      ),
-      -1,
-    );
-  }, [pulse]);
-  const ring = useAnimatedStyle(() => ({ transform: [{ scale: pulse.value }] }));
 
   return (
     <View style={styles.wrap}>
       <View style={styles.hero}>
-        <Animated.View style={[styles.ring, ring]} />
-        <Animated.View entering={ZoomIn.springify().damping(9)}>
+        <View style={styles.ring} />
+        <Animated.View entering={calmEnter()}>
           <Avatar avatarId={selected} size={150} />
         </Animated.View>
-        <Animated.View entering={FadeInDown.delay(200).springify()} style={styles.freeTag}>
+        <Animated.View entering={calmEnter(60)} style={styles.freeTag}>
           <Text variant="overline" color="textStrong">
             {t.freeTag}
           </Text>
@@ -129,10 +123,7 @@ function LockedSkin({
   const shake = useSharedValue(0);
   const shaking = useAnimatedStyle(() => ({ transform: [{ translateX: shake.value }] }));
   return (
-    <Animated.View
-      entering={FadeInDown.delay(250 + index * 60).springify()}
-      style={[styles.cellWrap, shaking]}
-    >
+    <Animated.View entering={calmEnter(index * 20)} style={[styles.cellWrap, shaking]}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={t.lockedA11y(name, rarity)}

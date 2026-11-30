@@ -2,9 +2,9 @@ import * as Haptics from 'expo-haptics';
 import { CircleCheck, CircleX, Sparkles } from 'lucide-react-native';
 import { useEffect } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 
-import { Text, TextField, colors, radii, spacing, themedStyles } from '@/design-system';
+import { Text, TextField, calmEnter, colors, radii, spacing, themedStyles } from '@/design-system';
 import type { UsernameCheck } from '@/features/profile/useUsernameCheck';
 import { useStrings } from '@/i18n';
 
@@ -53,11 +53,7 @@ export function UsernameField({
     status === 'checking' ? (
       <ActivityIndicator color={colors.primarySoft} accessibilityLabel={t.usernameChecking} />
     ) : status === 'available' && !submitError ? (
-      <Animated.View
-        entering={ZoomIn.springify().damping(9)}
-        accessible
-        accessibilityLabel={t.usernameAvailableA11y}
-      >
+      <Animated.View entering={calmEnter()} accessible accessibilityLabel={t.usernameAvailableA11y}>
         <CircleCheck color={colors.success} size={26} strokeWidth={2.5} />
       </Animated.View>
     ) : status === 'taken' || submitError ? (
@@ -75,7 +71,8 @@ export function UsernameField({
         error={error}
         success={status === 'available' && !submitError}
         trailing={trailing}
-        hint={t.usernameHint}
+        // El aviso de «disponible» ocupa el lugar de la ayuda: escribir no corre nada para abajo.
+        hint={status === 'available' && !submitError ? undefined : t.usernameHint}
         autoCapitalize="none"
         autoCorrect={false}
         maxLength={20}
@@ -83,7 +80,7 @@ export function UsernameField({
       />
 
       {status === 'available' && !submitError ? (
-        <Animated.View entering={FadeInDown.springify()} style={styles.okRow}>
+        <Animated.View entering={calmEnter()} style={styles.okRow}>
           <Text variant="caption" color="success" accessibilityLiveRegion="polite">
             {t.usernameAvailable(check.name ?? value)}
           </Text>
@@ -91,7 +88,7 @@ export function UsernameField({
       ) : null}
 
       {status === 'taken' && suggestions.length > 0 ? (
-        <Animated.View entering={FadeInDown.springify()} style={styles.suggestions}>
+        <Animated.View entering={calmEnter()} style={styles.suggestions}>
           <View style={styles.suggestionsTitle}>
             <Sparkles color={colors.primarySoft} size={14} />
             <Text variant="caption" color="textMuted">
@@ -99,13 +96,8 @@ export function UsernameField({
             </Text>
           </View>
           <View style={styles.chips}>
-            {suggestions.map((s, i) => (
-              <Animated.View
-                key={s}
-                entering={ZoomIn.delay(i * 70)
-                  .springify()
-                  .damping(10)}
-              >
+            {suggestions.map((s) => (
+              <View key={s}>
                 <Pressable
                   accessibilityRole="button"
                   accessibilityLabel={t.useSuggestion(s)}
@@ -119,7 +111,7 @@ export function UsernameField({
                     {s}
                   </Text>
                 </Pressable>
-              </Animated.View>
+              </View>
             ))}
           </View>
         </Animated.View>
