@@ -3,6 +3,7 @@ import { unitId, type PathUnit } from './index';
 import { unitPath } from './path';
 import { PT_A1_EXTRA_UNITS } from './pt/a1/extra';
 import { PT_A2_UNITS } from './pt/a2';
+import { PT_B1_UNITS } from './pt/b1';
 import type { Level } from './types';
 
 /**
@@ -62,3 +63,27 @@ export const PT_PATH: PathUnit[] = PT_COURSE.flatMap(({ language, level, units }
     }),
   })),
 );
+
+/**
+ * Portugués de Brasil B1 U1–U12 (docs/PT_B1.md). Como el español B1, vive en su propio camino
+ * (`PT_B1_PATH`), fuera de `PT_PATH`: la carga y la publicación del A1/A2, la nivelación y Ranked no
+ * cambian.
+ */
+export const PT_B1: PtLevelDef = { language: 'pt', level: 'B1', first: 1, units: PT_B1_UNITS };
+
+/** Niveles nuevos en orden (A1 U13–U16, A2, B1): el validador cuenta lo enseñado en este orden. */
+export const PT_LEVELS: readonly PtLevelDef[] = [...PT_COURSE, PT_B1];
+
+/** Palabras con las que el generador del B1 descarta traducciones ambiguas: todo el portugués con B1. */
+export function ptB1KnownWords() {
+  return [...ptKnownWords(), ...PT_B1.units.flatMap((u) => u.unit.words)];
+}
+
+export const PT_B1_PATH: PathUnit[] = PT_B1.units.map(({ unit }) => ({
+  language: PT_B1.language,
+  level: PT_B1.level,
+  unit,
+  lessons: unitPath(unit, ptB1KnownWords(), unitId(PT_B1.language, PT_B1.level, unit), 'pt', {
+    unitWordsOnly: true,
+  }),
+}));
