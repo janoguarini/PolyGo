@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import Animated, {
   FadeIn,
+  FadeOut,
   FadeOutUp,
   useAnimatedStyle,
   useReducedMotion,
@@ -14,9 +15,10 @@ import Animated, {
   ZoomIn,
 } from 'react-native-reanimated';
 
-import type { ArcadeAnswer, ChallengeKind } from '@shared/arcade';
+import type { ArcadeAnswer, ChallengeKind, ChallengeView } from '@shared/arcade';
 
 import { SessionLanguageProvider } from '@/features/learning/SessionLanguageProvider';
+import { prefetchSpeech } from '@/features/learning/speech';
 import { useStrings } from '@/i18n';
 import { playSound } from '@/lib/sounds';
 
@@ -64,6 +66,7 @@ export function ArcadeStage({
 
   return (
     <SessionLanguageProvider>
+      <AudioPrefetch challenges={a.challenges} />
       <View style={styles.stage}>
         <FrenzyBorder active={frenzy} />
         <ArcadeHud
@@ -184,6 +187,30 @@ function VerdictFlash({ verdict }: { verdict: ArcadeVerdict | null }) {
   );
 }
 
+/**
+ * Baja el audio de los desafíos de escuchar apenas llegan (el servidor manda el actual y el
+ * siguiente): cuando aparece en pantalla, suena al instante. Va dentro del SessionLanguageProvider
+ * para usar la voz del idioma de la partida.
+ */
+function AudioPrefetch({ challenges }: { challenges: Record<number, ChallengeView> }) {
+  useEffect(() => {
+    for (const c of Object.values(challenges)) if (c.kind === 'audio') prefetchSpeech(c.prompt);
+  }, [challenges]);
+  return null;
+}
+
+/** Entrada apenas perceptible del cartel del Frenesí: fundido y un 4 % de escala (sin rebote). */
+const softIn = () => {
+  'worklet';
+  return {
+    initialValues: { opacity: 0, transform: [{ scale: 0.96 }] },
+    animations: {
+      opacity: withTiming(1, { duration: 180 }),
+      transform: [{ scale: withTiming(1, { duration: 220 }) }],
+    },
+  };
+};
+
 /** Frenesí: borde dorado que late mientras dura (no recibe toques). */
 function FrenzyBorder({ active }: { active: boolean }) {
   const reduceMotion = useReducedMotion();
@@ -229,8 +256,8 @@ function FrenzyBanner({ active }: { active: boolean }) {
   return (
     <Animated.View
       pointerEvents="none"
-      entering={reduceMotion ? undefined : ZoomIn.springify().damping(10)}
-      exiting={reduceMotion ? undefined : FadeOutUp.duration(250)}
+      entering={reduceMotion ? undefined : softIn}
+      exiting={reduceMotion ? undefined : FadeOut.duration(220)}
       style={styles.banner}
       accessibilityLiveRegion="assertive"
     >
@@ -242,7 +269,8 @@ function FrenzyBanner({ active }: { active: boolean }) {
 
 const styles = StyleSheet.create({
   stage: { flex: 1, gap: 14 },
-  game: { flex: 1 },
+  // Margen abajo: el desafío queda centrado un poco más arriba (no pegado al fondo).
+  game: { flex: 1, paddingBottom: 56 },
   fill: { flex: 1 },
   center: { alignItems: 'center', justifyContent: 'center', gap: 8 },
   kind: { ...arcadeText.label, color: arcade.violetGlow, marginBottom: 4 },

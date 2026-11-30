@@ -7,7 +7,13 @@ import { spokenText } from '@shared/tts';
 
 import { configureAudio } from '@/lib/sounds';
 
-import { hasNeuralClip, loadNeuralVoices, playNeural, stopNeural } from './neuralVoice';
+import {
+  hasNeuralClip,
+  loadNeuralVoices,
+  playNeural,
+  prefetchNeural,
+  stopNeural,
+} from './neuralVoice';
 
 const normalize = (language: string) => language.toLowerCase().replace('_', '-');
 
@@ -129,6 +135,11 @@ export interface SpeakOptions {
   onStart?: () => void;
   /** El motor falló: quien escucha muestra el texto en su lugar. */
   onError?: () => void;
+}
+
+/** Deja bajado el audio neural de un texto para que `speak` suene al instante (si no tiene, nada). */
+export function prefetchSpeech(text: string) {
+  if (spokenText(text)) prefetchNeural(currentLanguage, 'a', text);
 }
 
 export function speak(text: string, options: SpeakOptions = {}) {

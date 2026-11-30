@@ -134,9 +134,25 @@ function player(): AudioPlayer {
   return shared;
 }
 
+/** Descargas en curso por URL: precargar y reproducir el mismo audio comparten una sola bajada. */
+const inflight = new Map<string, Promise<string>>();
+
 /** Archivo local del audio; lo baja la primera vez. Si no se puede guardar, se reproduce online. */
-async function localUri(language: string, voice: string, key: string): Promise<string> {
+function localUri(language: string, voice: string, key: string): Promise<string> {
   const url = `${base}/${ttsClipPath(language, voice, key)}`;
+  const pending = inflight.get(url);
+  if (pending) return pending;
+  const job = downloadClip(language, voice, key, url).finally(() => inflight.delete(url));
+  inflight.set(url, job);
+  return job;
+}
+
+async function downloadClip(
+  language: string,
+  voice: string,
+  key: string,
+  url: string,
+): Promise<string> {
   try {
     const { File } = fileSystem();
     const dir = cacheDir(language, voice);
@@ -148,6 +164,16 @@ async function localUri(language: string, voice: string, key: string): Promise<s
   } catch {
     return url;
   }
+}
+
+/**
+ * Baja de antemano el audio neural de un texto (si lo tiene), para que después suene al instante.
+ * Ranked lo usa con el desafío siguiente, que el servidor manda antes de tiempo. Nunca falla.
+ */
+export function prefetchNeural(language: string, slot: TtsSlot, text: string): void {
+  if (!base || !hasNeuralClip(language, slot, text)) return;
+  const voice = indexes.get(language)!.voices[slot];
+  void localUri(language, voice, ttsKey(text)).catch(() => undefined);
 }
 
 export interface NeuralPlayback {
