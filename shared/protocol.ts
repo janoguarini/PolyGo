@@ -120,6 +120,11 @@ export interface PublicPlayer {
   isBot?: boolean;
   rating: number;
   gamesPlayed: number;
+  /**
+   * País del jugador (ISO de dos letras) si lo eligió y lo muestra en su perfil (show_region); el de
+   * la identidad si es un bot. Servidores viejos no lo mandan.
+   */
+  country?: string | null;
 }
 
 /** Lo único que el cliente ve de una pregunta antes de responder: nunca la respuesta correcta. */
