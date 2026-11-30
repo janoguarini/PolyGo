@@ -12,7 +12,9 @@ var LANGUAGES = [
     speechLocale: "en-US",
     script: "latin",
     variant: "Inglés general americano",
-    levels: ["A1", "A2"]
+    // A1, A2, B1 (20261122120000 + 20261123120000_publish_en_b1) y B2 (20261124120000 +
+    // 20261125120000_publish_en_b2) publicados en producción.
+    levels: ["A1", "A2", "B1", "B2"]
   },
   {
     code: "it",
@@ -25,7 +27,8 @@ var LANGUAGES = [
     speechLocale: "it-IT",
     script: "latin",
     variant: "Italiano estándar",
-    levels: ["A1"]
+    // A1 U1–U16 y A2 U1–U12 publicados (docs/IT_A1_A2.md).
+    levels: ["A1", "A2"]
   },
   {
     code: "pt",
@@ -38,7 +41,8 @@ var LANGUAGES = [
     speechLocale: "pt-BR",
     script: "latin",
     variant: "Portugués de Brasil",
-    levels: ["A1"]
+    // A1 U1–U16 y A2 U1–U12 publicados (docs/PT_A1_A2.md).
+    levels: ["A1", "A2"]
   },
   {
     code: "zh",
@@ -51,38 +55,40 @@ var LANGUAGES = [
     speechLocale: "zh-CN",
     script: "han",
     variant: "Chino mandarín, caracteres simplificados y pinyin",
-    levels: ["A1"]
+    // A1 U1–U16 y A2 U1–U12 publicados (docs/ZH_A1_A2.md).
+    levels: ["A1", "A2"]
   },
   {
     // Francés A1 U1–U17 y A2 U1–U13 (docs/FR_A1_A2.md), para todos (docs/FR_A1_A2_INTEGRATION.md).
-    // Requiere en la base la carga, la publicación y 20261203130000_enable_fr (content_status
-    // 'available'). Sin Ranked: ranked_available sigue en false.
+    // Ranked desde 20261226120000_ranked_all_courses (languages.ranked_available = true).
     code: "fr",
     name: "Francés",
     inName: "en francés",
     alName: "al francés",
     flag: "🇫🇷",
     status: "available",
-    ranked: false,
+    ranked: true,
     speechLocale: "fr-FR",
     script: "latin",
     variant: "Francés estándar de Francia",
     levels: ["A1", "A2"]
   },
   {
-    // El contenido se enseña desde el inglés (support); la interfaz de la app sigue en español, así
-    // que el idioma queda «Próximamente» hasta traducirla (docs/ES_A1_A2.md).
+    // El contenido se enseña desde el inglés (support): curso es-from-en, A1 U1–U17 y A2 U1–U12
+    // publicados (docs/ES_A1_A2.md). Disponible y con Ranked desde 20261226120000_ranked_all_courses;
+    // se elige desde «Tus cursos» (grupo «desde inglés»), no en el onboarding en español.
+    // Variante: español neutro de Latinoamérica, con tú y ustedes (docs/ES_NEUTRAL_GUIDE.md).
     code: "es",
     name: "Español",
     inName: "en español",
     alName: "al español",
     flag: "🇪🇸",
-    status: "soon",
-    ranked: false,
-    speechLocale: "es-AR",
+    status: "available",
+    ranked: true,
+    speechLocale: "es-MX",
     script: "latin",
-    variant: "Español rioplatense (Argentina), con voseo",
-    levels: [],
+    variant: "Español neutro de Latinoamérica (tú y ustedes)",
+    levels: ["A1", "A2"],
     support: { code: "en", targetName: "Spanish" }
   }
 ];

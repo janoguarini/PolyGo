@@ -131,9 +131,11 @@ export function diagnose(
 }
 
 /**
- * Palabras de la sesión de Coach: sólo de las unidades pedidas, las que más cuestan primero
- * (más errores, después etapa más baja, después id), repartidas por turnos entre unidades para que
- * ninguna se quede sin práctica.
+ * Palabras de la sesión de Coach, siempre de las unidades pedidas. Primero tus errores: las que más
+ * cuestan primero (más errores, después etapa más baja, después id), repartidas por turnos entre
+ * unidades para que ninguna se quede sin práctica. Si no llegan a `size`, se completa con refuerzo:
+ * otras palabras ya estudiadas de esas unidades, las más flojas primero (etapa más baja, más errores,
+ * menos vistas), para que la sesión nunca quede de 1 o 2 ejercicios.
  */
 export function pickCoachReview<T extends FocusProgress>(
   entries: readonly T[],
@@ -168,6 +170,24 @@ export function pickCoachReview<T extends FocusProgress>(
     }
     if (!added && queues.every((q) => round >= q.length)) break;
   }
+  if (out.length < size) {
+    // Sólo de las unidades pedidas: la base rechaza un plan de Coach con palabras de otra unidad.
+    const inUnits = new Set(unitIds);
+    const refill = entries
+      .filter((e) => e.seenCount > 0 && !seen.has(e.word.id) && inUnits.has(e.word.unit_id ?? ''))
+      .sort(
+        (a, b) =>
+          a.stage - b.stage ||
+          b.incorrectCount - a.incorrectCount ||
+          a.seenCount - b.seenCount ||
+          a.word.id.localeCompare(b.word.id),
+      );
+    for (const entry of refill) {
+      if (out.length >= size) break;
+      seen.add(entry.word.id);
+      out.push(entry);
+    }
+  }
   return out;
 }
 
@@ -185,6 +205,37 @@ export function sessionMinutes(exercises: number): { low: number; high: number }
     low: Math.max(1, Math.round((exercises * SECONDS_PER_EXERCISE.low) / 60)),
     high: Math.max(1, Math.round((exercises * SECONDS_PER_EXERCISE.high) / 60)),
   };
+}
+
+/**
+ * Si las unidades elegidas no alcanzan para COACH.minSession ejercicios, suma otras unidades que
+ * estudiaste (hasta COACH.maxAreas), las más flojas primero (etapa media más baja, después más palabras
+ * estudiadas). Así la sesión llega al mínimo sin salirse de las unidades pedidas (lo valida la base).
+ */
+function widenUnits(unitIds: readonly string[], entries: readonly FocusProgress[]): string[] {
+  const ids = [...unitIds];
+  if (pickCoachReview(entries, ids).length >= COACH.minSession) return ids;
+  const byUnit = new Map<string, { stages: number; words: number }>();
+  for (const e of entries) {
+    const unitId = e.word.unit_id;
+    if (e.seenCount <= 0 || !unitId || ids.includes(unitId)) continue;
+    const u = byUnit.get(unitId) ?? { stages: 0, words: 0 };
+    u.stages += e.stage;
+    u.words += 1;
+    byUnit.set(unitId, u);
+  }
+  const extra = [...byUnit.entries()]
+    .sort(
+      ([ai, a], [bi, b]) =>
+        a.stages / a.words - b.stages / b.words || b.words - a.words || ai.localeCompare(bi),
+    )
+    .map(([id]) => id);
+  for (const id of extra) {
+    if (ids.length >= COACH.maxAreas) break;
+    if (pickCoachReview(entries, ids).length >= COACH.minSession) break;
+    ids.push(id);
+  }
+  return ids;
 }
 
 export interface CoachSessionPlan {
@@ -206,12 +257,12 @@ export function coachSessionPlan(
   entries: readonly FocusProgress[],
 ): CoachSessionPlan | null {
   if (diagnosis.status === 'ok' && diagnosis.exercises > 0) {
-    return {
-      kind: 'focus',
-      unitIds: diagnosis.weak.map((a) => a.unit.id),
-      exercises: diagnosis.exercises,
-      minutes: diagnosis.minutes,
-    };
+    const unitIds = widenUnits(
+      diagnosis.weak.map((a) => a.unit.id),
+      entries,
+    );
+    const exercises = pickCoachReview(entries, unitIds).length;
+    return { kind: 'focus', unitIds, exercises, minutes: sessionMinutes(exercises) };
   }
   const mistakesByUnit = new Map<string, number>();
   for (const e of entries) {
@@ -223,11 +274,12 @@ export function coachSessionPlan(
       );
     }
   }
-  const unitIds = [...mistakesByUnit.entries()]
+  const withMistakes = [...mistakesByUnit.entries()]
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
     .slice(0, COACH.maxAreas)
     .map(([id]) => id);
-  if (unitIds.length === 0) return null;
+  if (withMistakes.length === 0) return null;
+  const unitIds = widenUnits(withMistakes, entries);
   const exercises = pickCoachReview(entries, unitIds).length;
   if (exercises === 0) return null;
   return { kind: 'maintenance', unitIds, exercises, minutes: sessionMinutes(exercises) };

@@ -12,26 +12,33 @@ export const coachStrings = defineStrings({
     back: 'Volver',
     loadError: 'No pudimos cargar tu diagnóstico.',
     overline: 'TU COACH POLYGO',
-    groups: { mastered: 'Dominadas', due: 'Para repasar hoy', struggling: 'Te cuestan' },
-    groupsHint: {
-      mastered: 'Las sabes',
-      due: 'Que no se olviden',
-      struggling: 'Te equivocas a menudo',
-    },
+    errorsTitle: 'TUS ERRORES FRECUENTES',
+    errorsLabel: (n: number): string =>
+      n === 1 ? 'palabra en la que te equivocas' : 'palabras en las que te equivocas',
+    errorsPromise: 'Tu Coach las entrena una por una hasta que no vuelvas a fallar.',
+    errorsNone: '¡Ningún error frecuente!',
+    errorsNoneBody: 'Cuando te equivoques en una palabra, aparece acá para entrenarla.',
+    lockTitle: 'Desbloquea tu Coach',
+    lockBody:
+      'Completa tu primera unidad: así tu Coach conoce tus errores y te arma un entrenamiento de verdad.',
+    lockProgress: (unit: string, done: number, total: number) =>
+      `${unit}: ${done} de ${total} lecciones`,
+    bubbleLocked:
+      'Primero quiero conocerte. Completa una unidad y te armo un plan con tus errores.',
+    sessionErrors: 'Entrenamiento de errores',
+    bubbleTraining: (errors: number, total: number) =>
+      errors === 0
+        ? `Te armé ${total} ejercicios con las palabras que más te cuestan.`
+        : `Te armé ${total} ejercicios: primero ${errors === 1 ? 'tu error' : `tus ${errors} errores`}, después lo que todavía está flojo.`,
     bubbleFocus: (topics: string[]) =>
       topics.length === 1
         ? `Te está costando ${topics[0]}. Armé una sesión para reforzarlo.`
         : `Te están costando ${topics.slice(0, -1).join(', ')} y ${topics[topics.length - 1]}. Armé una sesión para reforzarlos.`,
-    bubbleMaintenance: (n: number) =>
-      n === 1
-        ? 'No tienes temas flojos. Hay 1 palabra que se te resiste: la entrenamos.'
-        : `No tienes temas flojos. Hay ${n} palabras que se te resisten: las entrenamos.`,
     bubbleClean:
       'Sin errores para entrenar. Sigue con tus lecciones y repasos: te aviso si algo te cuesta.',
     bubbleNew: (studied: number, needed: number) =>
       `Te estoy conociendo: llevas ${studied} de ${needed} palabras. Con un poco más de práctica te armo tu plan.`,
     sessionFocus: 'Tu sesión personalizada',
-    sessionMaintenance: 'Sesión de mantenimiento',
     alsoInPlus: 'También incluye PolyGo Plus',
     perkSmart: 'Repaso inteligente',
     perkEnergy: 'Energía ilimitada',
@@ -54,10 +61,6 @@ export const coachStrings = defineStrings({
       `Necesito un poco más de práctica tuya para recomendarte algo preciso: llevas ${studied} de ${needed} palabras.`,
     goLearn: 'Seguir aprendiendo',
     // Números
-    mastered: 'dominadas',
-    ofTotal: (total: number) => `/${total}`,
-    groupsA11y: (m: number, d: number, s: number, total: number) =>
-      `De ${total} palabras: ${m} dominadas, ${d} para repasar hoy y ${s} te cuestan`,
     struggle: (n: number): string => (n === 1 ? 'palabra te cuesta' : 'palabras te cuestan'),
     studied: (n: number): string => (n === 1 ? 'palabra estudiada' : 'palabras estudiadas'),
     toImprove: (n: number): string => (n === 1 ? 'tema a mejorar' : 'temas a mejorar'),
@@ -119,26 +122,32 @@ export const coachStrings = defineStrings({
     back: 'Back',
     loadError: 'We couldn’t load your diagnosis.',
     overline: 'YOUR POLYGO COACH',
-    groups: { mastered: 'Mastered', due: 'Review today', struggling: 'Struggling' },
-    groupsHint: {
-      mastered: 'You know them',
-      due: 'Keep them fresh',
-      struggling: 'Frequent mistakes',
-    },
+    errorsTitle: 'YOUR FREQUENT MISTAKES',
+    errorsLabel: (n: number) => (n === 1 ? 'word you get wrong' : 'words you get wrong'),
+    errorsPromise: 'Your Coach drills them one by one until you stop missing them.',
+    errorsNone: 'No frequent mistakes!',
+    errorsNoneBody: 'When you miss a word, it shows up here so you can train it.',
+    lockTitle: 'Unlock your Coach',
+    lockBody:
+      'Finish your first unit so your Coach learns your mistakes and builds you a real workout.',
+    lockProgress: (unit: string, done: number, total: number) =>
+      `${unit}: ${done} of ${total} lessons`,
+    bubbleLocked:
+      'First I want to get to know you. Finish a unit and I’ll build a plan from your mistakes.',
+    sessionErrors: 'Mistake workout',
+    bubbleTraining: (errors: number, total: number) =>
+      errors === 0
+        ? `I built ${total} exercises with the words you struggle with most.`
+        : `I built ${total} exercises: first ${errors === 1 ? 'your mistake' : `your ${errors} mistakes`}, then what’s still shaky.`,
     bubbleFocus: (topics: string[]) =>
       topics.length === 1
         ? `You’re struggling with ${topics[0]}. I built a session to reinforce it.`
         : `You’re struggling with ${topics.slice(0, -1).join(', ')} and ${topics[topics.length - 1]}. I built a session to reinforce them.`,
-    bubbleMaintenance: (n: number) =>
-      n === 1
-        ? 'No weak topics. There’s 1 word that keeps slipping: let’s train it.'
-        : `No weak topics. There are ${n} words that keep slipping: let’s train them.`,
     bubbleClean:
       'No mistakes to train. Keep up your lessons and reviews: I’ll let you know if something gets hard.',
     bubbleNew: (studied: number, needed: number) =>
       `Getting to know you: ${studied} of ${needed} words so far. A bit more practice and I’ll build your plan.`,
     sessionFocus: 'Your personalized session',
-    sessionMaintenance: 'Maintenance session',
     alsoInPlus: 'Also included in PolyGo Plus',
     perkSmart: 'Smart review',
     perkEnergy: 'Unlimited energy',
@@ -158,10 +167,6 @@ export const coachStrings = defineStrings({
     newBody: (studied: number, needed: number) =>
       `I need a bit more practice from you to recommend something precise: you’ve studied ${studied} of ${needed} words.`,
     goLearn: 'Keep learning',
-    mastered: 'mastered',
-    ofTotal: (total: number) => `/${total}`,
-    groupsA11y: (m: number, d: number, s: number, total: number) =>
-      `Of ${total} words: ${m} mastered, ${d} to review today and ${s} you struggle with`,
     struggle: (n: number): string =>
       n === 1 ? 'word you struggle with' : 'words you struggle with',
     studied: (n: number): string => (n === 1 ? 'word studied' : 'words studied'),
@@ -220,26 +225,33 @@ export const coachStrings = defineStrings({
     back: 'Voltar',
     loadError: 'Não conseguimos carregar seu diagnóstico.',
     overline: 'SEU COACH POLYGO',
-    groups: { mastered: 'Dominadas', due: 'Para revisar hoje', struggling: 'Difíceis' },
-    groupsHint: {
-      mastered: 'Você já sabe',
-      due: 'Para não esquecer',
-      struggling: 'Você erra com frequência',
-    },
+    errorsTitle: 'SEUS ERROS FREQUENTES',
+    errorsLabel: (n: number) =>
+      n === 1 ? 'palavra em que você erra' : 'palavras em que você erra',
+    errorsPromise: 'Seu Coach treina cada uma até você parar de errar.',
+    errorsNone: 'Nenhum erro frequente!',
+    errorsNoneBody: 'Quando você errar uma palavra, ela aparece aqui para treinar.',
+    lockTitle: 'Desbloqueie seu Coach',
+    lockBody:
+      'Complete sua primeira unidade: assim seu Coach conhece seus erros e monta um treino de verdade.',
+    lockProgress: (unit: string, done: number, total: number) =>
+      `${unit}: ${done} de ${total} lições`,
+    bubbleLocked:
+      'Primeiro quero te conhecer. Complete uma unidade e eu monto um plano com seus erros.',
+    sessionErrors: 'Treino de erros',
+    bubbleTraining: (errors: number, total: number) =>
+      errors === 0
+        ? `Montei ${total} exercícios com as palavras que mais te custam.`
+        : `Montei ${total} exercícios: primeiro ${errors === 1 ? 'seu erro' : `seus ${errors} erros`}, depois o que ainda está fraco.`,
     bubbleFocus: (topics: string[]) =>
       topics.length === 1
         ? `${topics[0]} está sendo difícil para você. Montei uma sessão para reforçar.`
         : `${topics.slice(0, -1).join(', ')} e ${topics[topics.length - 1]} estão sendo difíceis para você. Montei uma sessão para reforçar.`,
-    bubbleMaintenance: (n: number) =>
-      n === 1
-        ? 'Nenhum tema fraco. Tem 1 palavra que está resistindo: vamos treiná-la.'
-        : `Nenhum tema fraco. Tem ${n} palavras que estão resistindo: vamos treiná-las.`,
     bubbleClean:
       'Sem erros para treinar. Continue com suas lições e revisões: eu aviso se algo ficar difícil.',
     bubbleNew: (studied: number, needed: number) =>
       `Estou te conhecendo: você já tem ${studied} de ${needed} palavras. Com um pouco mais de prática, eu monto seu plano.`,
     sessionFocus: 'Sua sessão personalizada',
-    sessionMaintenance: 'Sessão de manutenção',
     alsoInPlus: 'Também incluído no PolyGo Plus',
     perkSmart: 'Revisão inteligente',
     perkEnergy: 'Energia ilimitada',
@@ -259,10 +271,6 @@ export const coachStrings = defineStrings({
     newBody: (studied: number, needed: number) =>
       `Preciso de um pouco mais de prática sua para recomendar algo certeiro: você já estudou ${studied} de ${needed} palavras.`,
     goLearn: 'Continuar aprendendo',
-    mastered: 'dominadas',
-    ofTotal: (total: number) => `/${total}`,
-    groupsA11y: (m: number, d: number, s: number, total: number) =>
-      `De ${total} palavras: ${m} dominadas, ${d} para revisar hoje e ${s} difíceis para você`,
     struggle: (n: number): string => (n === 1 ? 'palavra difícil' : 'palavras difíceis'),
     studied: (n: number): string => (n === 1 ? 'palavra estudada' : 'palavras estudadas'),
     toImprove: (n: number): string => (n === 1 ? 'tema para melhorar' : 'temas para melhorar'),
@@ -320,26 +328,32 @@ export const coachStrings = defineStrings({
     back: 'Indietro',
     loadError: 'Non siamo riusciti a caricare la tua diagnosi.',
     overline: 'IL TUO COACH POLYGO',
-    groups: { mastered: 'Padroneggiate', due: 'Da ripassare oggi', struggling: 'Difficili' },
-    groupsHint: {
-      mastered: 'Le sai',
-      due: 'Per non dimenticarle',
-      struggling: 'Sbagli spesso',
-    },
+    errorsTitle: 'I TUOI ERRORI FREQUENTI',
+    errorsLabel: (n: number) => (n === 1 ? 'parola che sbagli' : 'parole che sbagli'),
+    errorsPromise: 'Il tuo Coach le allena una per una finché non sbagli più.',
+    errorsNone: 'Nessun errore frequente!',
+    errorsNoneBody: 'Quando sbagli una parola, compare qui per allenarla.',
+    lockTitle: 'Sblocca il tuo Coach',
+    lockBody:
+      'Completa la tua prima unità: così il Coach conosce i tuoi errori e ti prepara un vero allenamento.',
+    lockProgress: (unit: string, done: number, total: number) =>
+      `${unit}: ${done} di ${total} lezioni`,
+    bubbleLocked:
+      'Prima voglio conoscerti. Completa un’unità e ti preparo un piano con i tuoi errori.',
+    sessionErrors: 'Allenamento sugli errori',
+    bubbleTraining: (errors: number, total: number) =>
+      errors === 0
+        ? `Ho preparato ${total} esercizi con le parole che ti costano di più.`
+        : `Ho preparato ${total} esercizi: prima ${errors === 1 ? 'il tuo errore' : `i tuoi ${errors} errori`}, poi ciò che è ancora debole.`,
     bubbleFocus: (topics: string[]) =>
       topics.length === 1
         ? `${topics[0]} ti sta dando filo da torcere. Ho preparato una sessione per rinforzarlo.`
         : `${topics.slice(0, -1).join(', ')} e ${topics[topics.length - 1]} ti stanno dando filo da torcere. Ho preparato una sessione per rinforzarli.`,
-    bubbleMaintenance: (n: number) =>
-      n === 1
-        ? 'Nessun argomento debole. C’è 1 parola che ti sfugge: alleniamola.'
-        : `Nessun argomento debole. Ci sono ${n} parole che ti sfuggono: alleniamole.`,
     bubbleClean:
       'Nessun errore da allenare. Continua con lezioni e ripassi: ti avviso se qualcosa diventa difficile.',
     bubbleNew: (studied: number, needed: number) =>
       `Ti sto conoscendo: sei a ${studied} parole su ${needed}. Con un po’ più di pratica preparo il tuo piano.`,
     sessionFocus: 'La tua sessione personalizzata',
-    sessionMaintenance: 'Sessione di mantenimento',
     alsoInPlus: 'Incluso anche in PolyGo Plus',
     perkSmart: 'Ripasso intelligente',
     perkEnergy: 'Energia illimitata',
@@ -359,10 +373,6 @@ export const coachStrings = defineStrings({
     newBody: (studied: number, needed: number) =>
       `Mi serve un po’ più di pratica da parte tua per consigliarti qualcosa di preciso: sei a ${studied} parole su ${needed}.`,
     goLearn: 'Continua a imparare',
-    mastered: 'padroneggiate',
-    ofTotal: (total: number) => `/${total}`,
-    groupsA11y: (m: number, d: number, s: number, total: number) =>
-      `Su ${total} parole: ${m} padroneggiate, ${d} da ripassare oggi e ${s} difficili per te`,
     struggle: (n: number): string => (n === 1 ? 'parola difficile' : 'parole difficili'),
     studied: (n: number): string => (n === 1 ? 'parola studiata' : 'parole studiate'),
     toImprove: (n: number): string =>
@@ -423,26 +433,33 @@ export const coachStrings = defineStrings({
     back: 'Retour',
     loadError: 'Impossible de charger ton diagnostic.',
     overline: 'TON COACH POLYGO',
-    groups: { mastered: 'Maîtrisés', due: 'À réviser aujourd’hui', struggling: 'Difficiles' },
-    groupsHint: {
-      mastered: 'Tu les connais',
-      due: 'Pour ne pas les oublier',
-      struggling: 'Tu te trompes souvent',
-    },
+    errorsTitle: 'TES ERREURS FRÉQUENTES',
+    errorsLabel: (n: number) =>
+      n <= 1 ? 'mot sur lequel tu te trompes' : 'mots sur lesquels tu te trompes',
+    errorsPromise: 'Ton Coach les entraîne un par un jusqu’à ce que tu ne te trompes plus.',
+    errorsNone: 'Aucune erreur fréquente !',
+    errorsNoneBody: 'Quand tu te trompes sur un mot, il apparaît ici pour l’entraîner.',
+    lockTitle: 'Débloque ton Coach',
+    lockBody:
+      'Termine ta première unité : ton Coach connaîtra tes erreurs et te préparera un vrai entraînement.',
+    lockProgress: (unit: string, done: number, total: number) =>
+      `${unit} : ${done} sur ${total} leçons`,
+    bubbleLocked:
+      'D’abord, je veux te connaître. Termine une unité et je te prépare un plan avec tes erreurs.',
+    sessionErrors: 'Entraînement sur les erreurs',
+    bubbleTraining: (errors: number, total: number) =>
+      errors === 0
+        ? `J’ai préparé ${total} exercices avec les mots qui te posent le plus de problèmes.`
+        : `J’ai préparé ${total} exercices : d’abord ${errors === 1 ? 'ton erreur' : `tes ${errors} erreurs`}, puis ce qui est encore fragile.`,
     bubbleFocus: (topics: string[]) =>
       topics.length === 1
         ? `Tu as du mal avec ${topics[0]}. J’ai préparé une session pour le renforcer.`
         : `Tu as du mal avec ${topics.slice(0, -1).join(', ')} et ${topics[topics.length - 1]}. J’ai préparé une session pour les renforcer.`,
-    bubbleMaintenance: (n: number) =>
-      n === 1
-        ? 'Aucun thème faible. Il y a 1 mot qui te résiste : on l’entraîne.'
-        : `Aucun thème faible. Il y a ${n} mots qui te résistent : on les entraîne.`,
     bubbleClean:
       'Aucune erreur à entraîner. Continue tes leçons et tes révisions : je te préviens si quelque chose coince.',
     bubbleNew: (studied: number, needed: number) =>
       `J’apprends à te connaître : tu en es à ${studied} mots sur ${needed}. Encore un peu de pratique et je te prépare ton plan.`,
     sessionFocus: 'Ta session personnalisée',
-    sessionMaintenance: 'Session d’entretien',
     alsoInPlus: 'Aussi inclus dans PolyGo Plus',
     perkSmart: 'Révision intelligente',
     perkEnergy: 'Énergie illimitée',
@@ -450,8 +467,7 @@ export const coachStrings = defineStrings({
     unlimited: 'Illimité',
     freeLeft: (n: number) => `${n} gratuites`,
     unlimitedA11y: 'Sessions illimitées avec PolyGo Plus',
-    freeLeftA11y: (n: number, limit: number) =>
-      `Il te reste ${n} sessions gratuites sur ${limit}`,
+    freeLeftA11y: (n: number, limit: number) => `Il te reste ${n} sessions gratuites sur ${limit}`,
     headlineOk: (n: number) =>
       n === 1 ? 'J’ai trouvé 1 thème à améliorer' : `J’ai trouvé ${n} thèmes à améliorer`,
     headlineGood: 'Un sans-faute !',
@@ -463,10 +479,6 @@ export const coachStrings = defineStrings({
     newBody: (studied: number, needed: number) =>
       `J’ai besoin d’un peu plus de pratique de ta part pour te conseiller quelque chose de précis : tu en es à ${studied} mots sur ${needed}.`,
     goLearn: 'Continuer à apprendre',
-    mastered: 'maîtrisés',
-    ofTotal: (total: number) => `/${total}`,
-    groupsA11y: (m: number, d: number, s: number, total: number) =>
-      `Sur ${total} mots : ${m} maîtrisés, ${d} à réviser aujourd’hui et ${s} difficiles pour toi`,
     struggle: (n: number): string => (n === 1 ? 'mot difficile' : 'mots difficiles'),
     studied: (n: number): string => (n === 1 ? 'mot étudié' : 'mots étudiés'),
     toImprove: (n: number): string => (n === 1 ? 'thème à améliorer' : 'thèmes à améliorer'),

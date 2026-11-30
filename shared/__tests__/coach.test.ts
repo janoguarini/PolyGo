@@ -43,7 +43,7 @@ describe('diagnóstico del Coach', () => {
     });
   });
 
-  it('detecta las unidades débiles con números reales y propone una sesión de ~3 minutos', () => {
+  it('detecta las unidades débiles con números reales y propone la sesión (errores + refuerzo)', () => {
     const entries = [
       // u1: muchos errores.
       word('u1', 6, 3),
@@ -64,6 +64,7 @@ describe('diagnóstico del Coach', () => {
     expect(d.weak.map((a) => a.unit.id)).toEqual(['u1']);
     expect(d.weak[0]).toMatchObject({ studied: 3, seen: 15, mistakes: 7, struggling: 3 });
     expect(d.strong.map((a) => a.unit.id)).toContain('u2');
+    // Sólo las de u1 (las 3 tienen errores; el plan después suma unidades si no llega al mínimo).
     expect(d.exercises).toBe(3);
     expect(d.exercises).toBeLessThanOrEqual(COACH.sessionSize);
     expect(d.minutes.low).toBeGreaterThanOrEqual(1);
@@ -84,19 +85,36 @@ describe('diagnóstico del Coach', () => {
 });
 
 describe('selección de la sesión', () => {
-  it('sólo palabras con dificultad de las unidades pedidas, repartidas por turnos', () => {
+  it('primero los errores de las unidades pedidas (por turnos) y después el refuerzo', () => {
     const entries = [
       word('a', 4, 3),
       word('a', 4, 2),
       word('a', 4, 1),
       word('b', 4, 3),
-      word('b', 4, 0, 4), // sin errores ni dificultad: no entra
-      word('c', 4, 3), // otra unidad: no entra
+      word('b', 4, 0, 4), // sin errores: refuerzo de una unidad pedida
+      word('c', 4, 3), // otra unidad: nunca entra (la base lo rechazaría)
     ];
     const picked = pickCoachReview(entries, ['a', 'b']);
-    expect(picked.map((e) => e.word.unit_id)).toEqual(['a', 'b', 'a', 'a']);
-    expect(picked.every((e) => e.incorrectCount > 0)).toBe(true);
+    expect(picked.map((e) => e.word.unit_id)).toEqual(['a', 'b', 'a', 'a', 'b']);
+    expect(picked.slice(0, 4).every((e) => e.incorrectCount > 0)).toBe(true);
     expect(pickCoachReview(entries, ['a', 'b'], 2)).toHaveLength(2);
+  });
+
+  it('con un solo error, la sesión igual llega al mínimo con palabras flojas', () => {
+    const entries = [
+      word('a', 4, 2),
+      ...Array.from({ length: 14 }, (_, i) => word(i < 7 ? 'a' : 'b', 3, 0, i % 4)),
+    ];
+    // La unidad sola tiene 8 palabras: el refuerzo empieza por las más flojas (etapa más baja).
+    const picked = pickCoachReview(entries, ['a']);
+    expect(picked).toHaveLength(8);
+    expect(picked[0]!.incorrectCount).toBe(2);
+    expect(picked[1]!.stage).toBe(0);
+    // El plan suma la otra unidad estudiada para llegar al mínimo de la sesión.
+    const plan = coachSessionPlan(diagnose([unit('a'), unit('b')], entries), entries);
+    expect(plan?.unitIds).toEqual(['a', 'b']);
+    expect(plan!.exercises).toBe(COACH.sessionSize);
+    expect(plan!.exercises).toBeGreaterThanOrEqual(COACH.minSession);
   });
 
   it('el plan del servidor marca los ítems con el motivo coach y respeta el tope', () => {
@@ -141,7 +159,8 @@ describe('sesión propuesta', () => {
       word('y', 4, 0, 4),
     ];
     const plan = coachSessionPlan(diagnose(units, entries), entries);
-    expect(plan).toMatchObject({ kind: 'focus', unitIds: ['x'], exercises: 3 });
+    // x sola no llega a 10: se suma y. Las 3 de x con errores y las 5 de y de refuerzo (8).
+    expect(plan).toMatchObject({ kind: 'focus', unitIds: ['x', 'y'], exercises: 8 });
   });
 
   it('sin áreas débiles pero con errores sueltos: mantenimiento con esas unidades', () => {
@@ -155,8 +174,8 @@ describe('sesión propuesta', () => {
     expect(d.status).toBe('all_good');
     expect(coachSessionPlan(d, entries)).toMatchObject({
       kind: 'maintenance',
-      unitIds: ['p'],
-      exercises: 1,
+      unitIds: ['p', 'q'],
+      exercises: 9,
     });
   });
 

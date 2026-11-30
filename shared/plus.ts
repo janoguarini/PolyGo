@@ -16,9 +16,15 @@ export const FREE_LIMITS = {
   coachTrialSessions: 2,
 } as const;
 
-/** Sesiones de Coach: ~3 minutos (8 ejercicios a 20–28 s). */
+/**
+ * Sesiones de Coach: entre 10 y 12 ejercicios (~4–5 minutos a 20–28 s). Primero las palabras en las
+ * que te equivocas; si no alcanzan, se completa con palabras todavía flojas, para que siempre se sienta
+ * un entrenamiento de verdad. Espejo en la base: coach_config() (supabase/tests/plusStore.test.mjs).
+ */
 export const COACH = {
-  sessionSize: 8,
+  sessionSize: 12,
+  /** Mínimo de ejercicios para ofrecer una sesión (con menos, el Coach pide practicar más). */
+  minSession: 10,
   /** Áreas débiles que trabaja una sesión (y que muestra el plan de mejora). */
   maxAreas: 3,
 } as const;

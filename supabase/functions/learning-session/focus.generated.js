@@ -1,7 +1,9 @@
 // GENERADO por scripts/build-functions.ts desde shared/ (npm run functions:build). No editar.
 // shared/plus.ts
 var COACH = {
-  sessionSize: 8,
+  sessionSize: 12,
+  /** Mínimo de ejercicios para ofrecer una sesión (con menos, el Coach pide practicar más). */
+  minSession: 10,
   /** Áreas débiles que trabaja una sesión (y que muestra el plan de mejora). */
   maxAreas: 3
 };
@@ -29,6 +31,17 @@ function pickCoachReview(entries, unitIds, size = COACH.sessionSize) {
       if (out.length >= size) break;
     }
     if (!added && queues.every((q) => round >= q.length)) break;
+  }
+  if (out.length < size) {
+    const inUnits = new Set(unitIds);
+    const refill = entries.filter((e) => e.seenCount > 0 && !seen.has(e.word.id) && inUnits.has(e.word.unit_id ?? "")).sort(
+      (a, b) => a.stage - b.stage || b.incorrectCount - a.incorrectCount || a.seenCount - b.seenCount || a.word.id.localeCompare(b.word.id)
+    );
+    for (const entry of refill) {
+      if (out.length >= size) break;
+      seen.add(entry.word.id);
+      out.push(entry);
+    }
   }
   return out;
 }

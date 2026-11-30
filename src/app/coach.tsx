@@ -15,18 +15,17 @@ import {
   TrendingUp,
   Zap,
 } from 'lucide-react-native';
-import { useMemo, useState, type ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { coachSessionPlan, diagnose, pickCoachReview, type CoachArea } from '@shared/coach';
 import type { TopicUnit } from '@shared/focusReview';
-import { smartOverview } from '@shared/smartOverview';
+import { COACH } from '@shared/plus';
 
 import {
   Button,
   ErrorState,
   LoadingState,
-  Mascot,
   Screen,
   Text,
   colors,
@@ -35,11 +34,11 @@ import {
   themedStyles,
 } from '@/design-system';
 import { useCoachStatus, type CoachStatus } from '@/features/coach/api';
+import { FramedAvatar } from '@/features/cosmetics/FramedAvatar';
 import { coachProgress, sessionAccuracy } from '@/features/coach/progress';
 import type { WordProgressEntry } from '@/features/learning/api';
 import { useCurriculum, useMyWords } from '@/features/learning/hooks';
 import { GoldButton, PLUS_INK } from '@/features/plus/components/GoldButton';
-import { SegmentRing, WORD_GROUP_COLORS } from '@/features/plus/components/ProgressRing';
 import { useInterfaceLanguage, useLocale, useStrings } from '@/i18n';
 import { coachStrings } from '@/i18n/screens/coach';
 
@@ -50,11 +49,12 @@ const PRIORITY = ['#FB7185', '#FB923C', '#A78BFA'] as const;
 
 /**
  * Coach (PolyGo Plus, primera versión sin IA generativa), con el mismo lenguaje visual que el repaso
- * inteligente y el repaso por tema. Todo sale de datos reales: tus palabras en tres grupos
- * (shared/smartOverview), el diagnóstico por reglas (shared/coach), la sesión propuesta con las mismas
- * reglas que usa el servidor (coachSessionPlan / pickCoachReview) y tus sesiones anteriores
- * (get_coach_status). Diagnóstico, plan e historial son gratis; empezar una sesión requiere Plus o
- * una de las 2 de prueba (las cuenta el servidor).
+ * inteligente y el repaso por tema. Todo sale de datos reales: arriba, las palabras en las que te
+ * equivocas (lo que el Coach entrena); el diagnóstico por reglas (shared/coach), la sesión propuesta
+ * con las mismas reglas que usa el servidor (coachSessionPlan / pickCoachReview: primero tus errores
+ * y después refuerzo, de 10 a 12 ejercicios) y tus sesiones anteriores (get_coach_status). Se
+ * desbloquea al completar una unidad. Diagnóstico, plan e historial son gratis; empezar una sesión
+ * requiere Plus o una de las 2 de prueba (las cuenta el servidor).
  */
 export default function CoachScreen() {
   const styles = useStyles();
@@ -63,7 +63,6 @@ export default function CoachScreen() {
   const words = useMyWords();
   const curriculum = useCurriculum();
   const status = useCoachStatus();
-  const [now] = useState(() => Date.now());
 
   const units = useMemo<TopicUnit[]>(
     () =>
@@ -79,10 +78,6 @@ export default function CoachScreen() {
     () => (words.data ? diagnose(units, words.data) : null),
     [units, words.data],
   );
-  const overview = useMemo(
-    () => (words.data ? smartOverview(words.data, units, now) : null),
-    [words.data, units, now],
-  );
   const plan = useMemo(
     () => (diagnosis && words.data ? coachSessionPlan(diagnosis, words.data) : null),
     [diagnosis, words.data],
@@ -91,9 +86,26 @@ export default function CoachScreen() {
     () => (words.data && plan ? pickCoachReview(words.data, plan.unitIds, PREVIEW_WORDS) : []),
     [words.data, plan],
   );
+  // Lo que más duele primero: las palabras en las que te equivocas, de más a menos errores.
+  const mistakes = useMemo<WordProgressEntry[]>(
+    () =>
+      (words.data ?? [])
+        .filter((e) => e.seenCount > 0 && e.incorrectCount > 0)
+        .sort((a, b) => b.incorrectCount - a.incorrectCount || a.word.id.localeCompare(b.word.id)),
+    [words.data],
+  );
+  // El Coach se desbloquea al completar una unidad: antes no hay errores suficientes para entrenar.
+  const unitGate = useMemo(() => {
+    const all = curriculum.data?.units ?? [];
+    const scored = all
+      .filter((u) => u.lessons.length > 0)
+      .map((u) => ({ id: u.id, done: u.completedCount, total: u.lessons.length }));
+    const best = [...scored].sort((a, b) => b.done / b.total - a.done / a.total)[0] ?? null;
+    return { unlocked: scored.some((u) => u.done >= u.total), best };
+  }, [curriculum.data]);
 
   if (words.isPending || curriculum.isPending || status.isPending) return <LoadingState />;
-  if (words.isError || curriculum.isError || !diagnosis || !overview) {
+  if (words.isError || curriculum.isError || !diagnosis) {
     return (
       <Screen edges={['top', 'bottom']} scroll={false}>
         <ErrorState
@@ -110,14 +122,22 @@ export default function CoachScreen() {
   const coach = status.data;
   const weak = diagnosis.status === 'ok' ? diagnosis.weak : [];
   const strong = diagnosis.status === 'insufficient_data' ? [] : diagnosis.strong;
-  const g = overview.groups;
-  const bubble =
-    diagnosis.status === 'insufficient_data'
+  // Sesión sólo con la unidad completada y al menos COACH.minSession ejercicios: nunca de 1 o 2.
+  const ready = unitGate.unlocked && plan !== null && plan.exercises >= COACH.minSession;
+  const planErrors =
+    plan && words.data
+      ? pickCoachReview(words.data, plan.unitIds).filter((e) => e.incorrectCount > 0).length
+      : 0;
+  const bestUnit = unitGate.best;
+  const bestUnitTitle = bestUnit ? (units.find((u) => u.id === bestUnit.id)?.title ?? '') : '';
+  const bubble = !unitGate.unlocked
+    ? t.bubbleLocked
+    : diagnosis.status === 'insufficient_data'
       ? t.bubbleNew(diagnosis.studied, diagnosis.needed)
-      : plan?.kind === 'focus'
+      : ready && plan.kind === 'focus'
         ? t.bubbleFocus(weak.map((a) => a.unit.title))
-        : plan
-          ? t.bubbleMaintenance(plan.exercises)
+        : ready
+          ? t.bubbleTraining(planErrors, plan.exercises)
           : t.bubbleClean;
   const start = () =>
     plan &&
@@ -144,57 +164,69 @@ export default function CoachScreen() {
         {coach ? <StatusPill coach={coach} /> : null}
       </View>
 
-      {/* Tus palabras en tres grupos (mismo anillo que el repaso inteligente). */}
+      {/* Lo primero que ves: las palabras en las que te equivocas (el diferencial del Coach). */}
       <LinearGradient
-        colors={['#6D36E0', '#3F1D9E', '#241258']}
+        colors={['#7A1F4E', '#4A1A8A', '#241258']}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={styles.hero}
       >
-        <SegmentRing
-          size={124}
-          stroke={12}
-          segments={[
-            { value: g.mastered, color: WORD_GROUP_COLORS.mastered },
-            { value: g.due, color: WORD_GROUP_COLORS.due },
-            { value: g.struggling, color: WORD_GROUP_COLORS.struggling },
-          ]}
-          accessibilityLabel={t.groupsA11y(g.mastered, g.due, g.struggling, overview.studied)}
-        >
-          <Text style={styles.ringValue} color="textStrong">
-            {g.mastered}
-            <Text style={styles.ringTotal} color="text">
-              {t.ofTotal(overview.studied)}
-            </Text>
-          </Text>
-          <Text style={styles.ringCaption} color="text">
-            {t.mastered}
-          </Text>
-        </SegmentRing>
-        <View style={styles.legendCol}>
-          {(['mastered', 'due', 'struggling'] as const).map((k) => (
-            <View key={k} style={styles.groupRow}>
-              <View style={[styles.groupDot, { backgroundColor: WORD_GROUP_COLORS[k] }]} />
-              <Text style={styles.groupCount} color="textStrong">
-                {g[k]}
-              </Text>
-              <View style={styles.flex}>
-                <Text style={styles.groupLabel} color="textStrong" numberOfLines={1}>
-                  {t.groups[k]}
-                </Text>
-                <Text style={styles.groupHint} color="text" numberOfLines={1}>
-                  {t.groupsHint[k]}
-                </Text>
+        <Text style={styles.errorsOverline}>{t.errorsTitle}</Text>
+        {mistakes.length > 0 ? (
+          <>
+            <View
+              style={styles.errorsHead}
+              accessible
+              accessibilityLabel={`${mistakes.length} ${t.errorsLabel(mistakes.length)}`}
+            >
+              <View style={styles.errorsBadge}>
+                <Text style={styles.errorsCount}>{mistakes.length}</Text>
               </View>
+              <Text style={styles.errorsLabel} color="textStrong">
+                {t.errorsLabel(mistakes.length)}
+              </Text>
             </View>
-          ))}
-        </View>
+            <View style={styles.chips}>
+              {mistakes.slice(0, 6).map((e) => (
+                <View key={e.word.id} style={styles.errorChip}>
+                  <Text style={styles.chipText} color="textStrong">
+                    {e.word.text}
+                  </Text>
+                  <Text style={styles.errorTimes}>×{e.incorrectCount}</Text>
+                </View>
+              ))}
+              {mistakes.length > 6 ? (
+                <View style={styles.errorChip}>
+                  <Text style={styles.chipText} color="text">
+                    +{mistakes.length - 6}
+                  </Text>
+                </View>
+              ) : null}
+            </View>
+            <Text style={styles.errorsPromise} color="text">
+              {t.errorsPromise}
+            </Text>
+          </>
+        ) : (
+          <View style={styles.errorsHead}>
+            <CircleCheck color={colors.success} size={36} />
+            <View style={styles.flex}>
+              <Text variant="heading" color="textStrong">
+                {t.errorsNone}
+              </Text>
+              <Text style={styles.errorsPromise} color="text">
+                {t.errorsNoneBody}
+              </Text>
+            </View>
+          </View>
+        )}
       </LinearGradient>
 
       {/* El Coach te habla: diagnóstico corto y honesto. */}
       <View style={styles.bubbleRow}>
         <View style={styles.avatar} pointerEvents="none">
-          <Mascot pose={plan ? 'pointDown' : 'thinking'} height={58} />
+          {/* El zorro académico (anteojos, birrete y libro): tu profe. */}
+          <FramedAvatar avatarId="skin-academic" size={64} instant />
         </View>
         <View style={styles.bubble}>
           <Text style={styles.overline}>{t.overline}</Text>
@@ -204,12 +236,18 @@ export default function CoachScreen() {
         </View>
       </View>
 
-      {plan && coach ? (
+      {!unitGate.unlocked ? (
+        <UnitLock
+          progress={bestUnit}
+          unitTitle={bestUnitTitle}
+          onLearn={() => router.dismissTo('/')}
+        />
+      ) : ready && coach ? (
         coach.canStart ? (
           <View style={styles.sessionCard}>
             <View style={styles.sessionTop}>
               <Text variant="heading" color="textStrong">
-                {plan.kind === 'focus' ? t.sessionFocus : t.sessionMaintenance}
+                {plan.kind === 'focus' ? t.sessionFocus : t.sessionErrors}
               </Text>
               <View style={styles.metaRow}>
                 <Meta
@@ -262,7 +300,7 @@ export default function CoachScreen() {
             />
           </View>
         )
-      ) : diagnosis.status === 'insufficient_data' ? (
+      ) : diagnosis.status === 'insufficient_data' || (plan && !ready) ? (
         <Button
           label={t.goLearn}
           size="lg"
@@ -317,6 +355,50 @@ export default function CoachScreen() {
         </View>
       ) : null}
     </Screen>
+  );
+}
+
+/** Coach bloqueado: completa una unidad. Barra con la unidad más avanzada y botón a Aprender. */
+function UnitLock({
+  progress,
+  unitTitle,
+  onLearn,
+}: {
+  progress: { done: number; total: number } | null;
+  unitTitle: string;
+  onLearn: () => void;
+}) {
+  const styles = useStyles();
+  const t = useStrings(coachStrings);
+  const ratio = progress && progress.total > 0 ? progress.done / progress.total : 0;
+  return (
+    <View style={[styles.sessionCard, styles.locked]}>
+      <View style={styles.row}>
+        <View style={styles.lockIcon}>
+          <Lock color={PLUS_INK} size={16} />
+        </View>
+        <Text variant="heading" color="textStrong" style={styles.flex}>
+          {t.lockTitle}
+        </Text>
+      </View>
+      <Text color="text">{t.lockBody}</Text>
+      {progress ? (
+        <View style={{ gap: spacing.xs }}>
+          <View style={styles.lockTrack}>
+            <View style={[styles.lockFill, { width: `${Math.max(4, ratio * 100)}%` }]} />
+          </View>
+          <Text variant="caption" color="text">
+            {t.lockProgress(unitTitle, progress.done, progress.total)}
+          </Text>
+        </View>
+      ) : null}
+      <Button
+        label={t.goLearn}
+        size="lg"
+        icon={<BookOpen color={colors.onPrimary} size={20} />}
+        onPress={onLearn}
+      />
+    </View>
   );
 }
 
@@ -544,35 +626,59 @@ const useStyles = themedStyles(() =>
     },
     pillGoldText: { color: PLUS_INK, fontWeight: '900', fontSize: 13 },
     hero: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: spacing.md,
+      gap: spacing.sm,
       padding: spacing.lg,
       borderRadius: radii.xl,
       borderWidth: 1,
-      borderColor: 'rgba(233,213,255,0.35)',
-      shadowColor: '#A855F7',
+      borderColor: 'rgba(251,113,133,0.45)',
+      shadowColor: '#F43F5E',
       shadowOpacity: 0.55,
       shadowRadius: 20,
       shadowOffset: { width: 0, height: 0 },
       elevation: 10,
     },
-    ringValue: { fontSize: 30, lineHeight: 34, fontWeight: '900', fontVariant: ['tabular-nums'] },
-    ringTotal: { fontSize: 16, fontWeight: '800' },
-    ringCaption: { fontSize: 12, lineHeight: 14, fontWeight: '700' },
-    legendCol: { flex: 1, gap: spacing.sm },
-    groupRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-    groupDot: { width: 12, height: 12, borderRadius: 6 },
-    groupCount: {
-      width: 34,
-      fontSize: 20,
-      lineHeight: 24,
+    errorsOverline: { color: '#FDA4AF', fontSize: 12, fontWeight: '900', letterSpacing: 1.5 },
+    errorsHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+    // Número grande en un círculo rojo: lo que más duele, a la vista.
+    errorsBadge: {
+      minWidth: 72,
+      height: 72,
+      paddingHorizontal: spacing.sm,
+      borderRadius: 36,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: 'rgba(244,63,94,0.22)',
+      borderWidth: 3,
+      borderColor: '#FB7185',
+    },
+    errorsCount: {
+      color: '#FFFFFF',
+      fontSize: 34,
+      lineHeight: 40,
       fontWeight: '900',
       fontVariant: ['tabular-nums'],
-      textAlign: 'center',
     },
-    groupLabel: { fontSize: 13, lineHeight: 16, fontWeight: '800' },
-    groupHint: { fontSize: 11, lineHeight: 14 },
+    errorsLabel: { flex: 1, fontSize: 19, lineHeight: 24, fontWeight: '900' },
+    errorChip: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+      paddingHorizontal: spacing.sm + 2,
+      paddingVertical: 6,
+      borderRadius: radii.pill,
+      backgroundColor: 'rgba(0,0,0,0.28)',
+      borderWidth: 1,
+      borderColor: 'rgba(251,113,133,0.4)',
+    },
+    errorTimes: { color: '#FB7185', fontSize: 13, fontWeight: '900' },
+    errorsPromise: { fontSize: 13, lineHeight: 18 },
+    lockTrack: {
+      height: 10,
+      borderRadius: 5,
+      overflow: 'hidden',
+      backgroundColor: 'rgba(255,255,255,0.1)',
+    },
+    lockFill: { height: '100%', borderRadius: 5, backgroundColor: colors.gold },
     bubbleRow: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.sm },
     avatar: {
       width: 64,
