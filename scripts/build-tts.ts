@@ -261,18 +261,28 @@ async function upload() {
   let skipped = 0;
   const put = async (path: string, upsert: boolean) => {
     const isManifest = path.endsWith('.json');
-    const res = await fetch(`${url}/storage/v1/object/${TTS_BUCKET}/${path}`, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${service}`,
-        apikey: service,
-        'Content-Type': isManifest ? 'application/json' : 'audio/mpeg',
-        // Un audio nunca cambia (la ruta lleva la voz y el hash del texto); el índice sí.
-        'Cache-Control': isManifest ? 'max-age=300' : 'max-age=31536000, immutable',
-        'x-upsert': upsert ? 'true' : 'false',
-      },
-      body: readFileSync(join(OUT, path)),
-    });
+    // Un corte de red no tira abajo toda la subida: hasta 4 intentos por archivo.
+    const send = async (attempt = 1): Promise<Response> => {
+      try {
+        return await fetch(`${url}/storage/v1/object/${TTS_BUCKET}/${path}`, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${service}`,
+            apikey: service,
+            'Content-Type': isManifest ? 'application/json' : 'audio/mpeg',
+            // Un audio nunca cambia (la ruta lleva la voz y el hash del texto); el índice sí.
+            'Cache-Control': isManifest ? 'max-age=300' : 'max-age=31536000, immutable',
+            'x-upsert': upsert ? 'true' : 'false',
+          },
+          body: readFileSync(join(OUT, path)),
+        });
+      } catch (err) {
+        if (attempt >= 4) throw err;
+        await new Promise((resolve) => setTimeout(resolve, 1000 * attempt));
+        return send(attempt + 1);
+      }
+    };
+    const res = await send();
     if (res.ok) uploaded++;
     else if (
       !upsert &&
