@@ -828,7 +828,7 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
   let closed = false;
   const tick = () => {
     if (closed) return;
-    // Las ventanas de ELO se amplían con la espera: se reintenta periódicamente.
+    // La búsqueda se amplía de rango con la espera (MATCHMAKING): se reintenta periódicamente.
     runMatching();
     const now = clock.now();
     for (const userId of queued.keys()) {

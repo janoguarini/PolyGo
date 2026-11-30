@@ -227,7 +227,7 @@ test('partida ranked completa: cola → rival → listos → preguntas → liqui
   bob.disconnect();
 });
 
-test('ratings muy distintos no se emparejan de entrada', async () => {
+test('rangos muy distintos no se emparejan (Oro con Esmeralda: dos rangos de distancia)', async () => {
   const dave = client('dave');
   const carol = client('carol');
   await Promise.all([connected(dave), connected(carol)]);
@@ -235,7 +235,7 @@ test('ratings muy distintos no se emparejan de entrada', async () => {
   await carol.emitWithAck('queue:join', { mode: 'ranked' });
   const status = await next(carol, 'queue:status');
   assert.equal(status.searching, true);
-  assert.equal(status.window, 100);
+  assert.equal(status.window, 0, 'al entrar busca sólo su mismo rango');
   await new Promise((r) => setTimeout(r, 150));
   assert.equal(server.stats().battles, 0);
   assert.equal(server.stats().queued, 2);

@@ -1,4 +1,5 @@
 import { MATCHMAKING } from '../../shared/protocol';
+import { TIERS, getRank } from '../../shared/ranking';
 
 export interface QueueEntry {
   userId: string;
@@ -9,10 +10,21 @@ export interface QueueEntry {
   protocolVersion?: number;
 }
 
+/** Posición del rango (tier) del rating en TIERS: Bronce 0, Plata 1, Oro 2… */
+export function tierIndex(rating: number): number {
+  const id = getRank(rating).tier.id;
+  return TIERS.findIndex((t) => t.id === id);
+}
+
 /**
- * Cola ranked por idioma y versión de protocolo (Word Rush y Arcade no se mezclan).
- * Ventana inicial ±100 ELO, +50 cada 5 s hasta ±400; dos jugadores se emparejan sólo si la
- * diferencia entra en la ventana de AMBOS, así quien recién entra no recibe un rival lejano.
+ * Cola ranked por idioma y versión de protocolo (Word Rush y Arcade no se mezclan), emparejada por
+ * RANGO (MATCHMAKING en shared/protocol.ts):
+ * - Al entrar, sólo rivales del mismo rango.
+ * - Cada `widenEveryMs` de espera se acepta un rango más de distancia, hasta `maxTierDistance`
+ *   (1: Plata con Bronce u Oro). Vale la búsqueda más amplia de los dos: quien ya esperó puede recibir
+ *   a alguien del rango vecino que recién entra.
+ * - Entre los candidatos se prefiere el rango más parecido y, empatado, el ELO más cercano.
+ * - Los que más esperan eligen primero.
  */
 export class Matchmaker {
   private entries = new Map<string, QueueEntry>();
@@ -37,20 +49,24 @@ export class Matchmaker {
     return this.entries.size;
   }
 
+  /** Cuántos rangos de distancia acepta hoy la búsqueda de este jugador (0 = sólo el suyo). */
   windowFor(entry: QueueEntry, now: number): number {
     const steps = Math.floor(Math.max(0, now - entry.joinedAt) / this.config.widenEveryMs);
-    return Math.min(this.config.maxWindow, this.config.initialWindow + steps * this.config.widenBy);
+    return Math.min(this.config.maxTierDistance, steps);
   }
 
-  /** Empareja a los que más esperan primero con el rival más cercano. Saca de la cola a los emparejados. */
+  /** Empareja a los que más esperan primero con el rival más parecido. Saca de la cola a los emparejados. */
   takePairs(now: number): [QueueEntry, QueueEntry][] {
     const waiting = [...this.entries.values()].sort((a, b) => a.joinedAt - b.joinedAt);
+    const tierOf = new Map(waiting.map((e) => [e.userId, tierIndex(e.rating)]));
     const taken = new Set<string>();
     const pairs: [QueueEntry, QueueEntry][] = [];
 
     for (const a of waiting) {
       if (taken.has(a.userId)) continue;
       let best: QueueEntry | null = null;
+      let bestTier = Infinity;
+      let bestDiff = Infinity;
       for (const b of waiting) {
         if (
           b.userId === a.userId ||
@@ -59,9 +75,14 @@ export class Matchmaker {
           (b.protocolVersion ?? 2) !== (a.protocolVersion ?? 2)
         )
           continue;
+        const tierGap = Math.abs(tierOf.get(a.userId)! - tierOf.get(b.userId)!);
+        if (tierGap > Math.max(this.windowFor(a, now), this.windowFor(b, now))) continue;
         const diff = Math.abs(a.rating - b.rating);
-        if (diff > Math.min(this.windowFor(a, now), this.windowFor(b, now))) continue;
-        if (!best || diff < Math.abs(a.rating - best.rating)) best = b;
+        if (tierGap < bestTier || (tierGap === bestTier && diff < bestDiff)) {
+          best = b;
+          bestTier = tierGap;
+          bestDiff = diff;
+        }
       }
       if (best) {
         taken.add(a.userId);
