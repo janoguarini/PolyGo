@@ -9,7 +9,7 @@ import { frSql } from '../../scripts/build-fr-sql';
 import { frPublishSql } from '../../scripts/build-fr-publish-sql';
 import { ITEM_REGISTRY_PATH, registryCatalog } from '../comprehension';
 import { COURSES, CURRICULUM_PATH } from '../index';
-import { FR_COURSE, FR_PATH } from '../fr-course';
+import { FR_COURSE, FR_LEVELS, FR_PATH } from '../fr-course';
 import { frLemmas, frProblems, frWritingProblems } from '../fr-checks';
 import { FR_WRITING_TASKS } from '../fr/writing';
 import { WRITING_TASKS, writingTask, writingTasksForLesson } from '../writing';
@@ -52,11 +52,11 @@ describe('francés A1 y A2 (content/fr-course.ts)', () => {
       'available',
       true,
       'fr-FR',
-      ['A1', 'A2'],
+      ['A1', 'A2', 'B1'],
     ]);
     expect(VISIBLE_LANGUAGES.map((l) => l.code)).toContain('fr');
     // Los niveles que se eligen al registrarse son exactamente los del curso.
-    expect([...fr.levels]).toEqual(FR_COURSE.map((l) => l.level));
+    expect([...fr.levels]).toEqual(FR_LEVELS.map((l) => l.level));
   });
 
   it('A1 es U1–U17 y A2 es U1–U13, fuera de COURSES y de CURRICULUM_PATH', () => {

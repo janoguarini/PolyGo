@@ -14,11 +14,11 @@ import { B1_PATH } from '../b1';
 import { B2_PATH } from '../b2';
 import { enSrcCourse } from '../en-src/course';
 import { ES_B1_PATH, ES_PATH } from '../es-course';
-import { FR_PATH } from '../fr-course';
+import { FR_B1_PATH, FR_PATH } from '../fr-course';
 import { CURRICULUM_PATH, type PathUnit } from '../index';
-import { IT_PATH } from '../it-course';
-import { PT_PATH } from '../pt-course';
-import { ZH_PATH } from '../zh-course';
+import { IT_B1_PATH, IT_PATH } from '../it-course';
+import { PT_B1_PATH, PT_PATH } from '../pt-course';
+import { ZH_B1_PATH, ZH_PATH } from '../zh-course';
 import { lessonExerciseIndex, pathExerciseId } from '../path';
 import type { ExerciseDef, Level } from '../types';
 
@@ -71,10 +71,11 @@ const SOURCES: Record<string, CourseSource> = {
     declaredIdsPublished: false,
     declaredLevels: ['B1', 'B2'],
   },
-  'fr-from-es': { path: FR_PATH, declaredIdsPublished: true },
-  'it-from-es': pilotPlus('it', IT_PATH),
-  'pt-from-es': pilotPlus('pt', PT_PATH),
-  'zh-from-es': pilotPlus('zh', ZH_PATH),
+  // B1 de los cuatro publicado el 2026-11-30 (docs/FR_B1.md, IT_B1.md, PT_B1.md, ZH_B1.md).
+  'fr-from-es': { path: [...FR_PATH, ...FR_B1_PATH], declaredIdsPublished: true },
+  'it-from-es': pilotPlus('it', [...IT_PATH, ...IT_B1_PATH]),
+  'pt-from-es': pilotPlus('pt', [...PT_PATH, ...PT_B1_PATH]),
+  'zh-from-es': pilotPlus('zh', [...ZH_PATH, ...ZH_B1_PATH]),
   // A1–A2 y B1 (docs/ES_B1.md, publicado el 2026-11-27).
   'es-from-en': { path: [...ES_PATH, ...ES_B1_PATH], declaredIdsPublished: true },
   // Inglés para hablantes de portugués, italiano y francés (docs/EN_MULTI_SOURCE.md): A1–B1 cargado y

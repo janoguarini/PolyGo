@@ -1,5 +1,7 @@
 # Francés B1 (francés para hispanohablantes)
 
+Estado (2026-11-30, publicado): **en producción**. Carga `supabase/migrations/20270127120000_fr_b1.sql` y publicación `supabase/migrations/20270127120100_publish_fr_b1.sql`, aplicadas por psql (Session Pooler) con su fila de historial (`fr_b1`, `publish_fr_b1`). Audios subidos al bucket `tts`. La app ofrece A1–B1 (shared/languages.ts). Sin revisión de hablantes nativos (ver `review.notes`). Lo que sigue es el estado al terminar el contenido:
+
 Estado (2026-11-30): **implementado y validado en local**, rama `content/b1-fr`. Nada se aplicó en
 producción. Carga sin publicar `supabase/migrations/20270127120000_fr_b1.sql` (ítems en `draft`) y
 publicación aparte `supabase/pending/20270127120100_publish_fr_b1.sql`. Sin revisión de hablantes

@@ -8,10 +8,10 @@ import { ALL_WORDS, COURSES, CURRICULUM_PATH, idPrefix, unitId } from '..';
 import { B1_PATH } from '../b1';
 import { B2_PATH } from '../b2';
 import { ES_LEVELS } from '../es-course';
-import { FR_COURSE } from '../fr-course';
-import { IT_COURSE } from '../it-course';
-import { PT_COURSE } from '../pt-course';
-import { ZH_COURSE } from '../zh-course';
+import { FR_LEVELS } from '../fr-course';
+import { IT_LEVELS } from '../it-course';
+import { PT_LEVELS } from '../pt-course';
+import { ZH_LEVELS } from '../zh-course';
 import { joinHan, tokensOf } from '../builders';
 import { pathExerciseId } from '../path';
 import type { ExerciseDef, UnitDef } from '../types';
@@ -91,11 +91,11 @@ describe('estructura del currículo', () => {
     ];
     const pilot = (code: string) => COURSES.find((c) => c.language === code)?.levels ?? [];
     const own: Record<string, readonly string[]> = {
-      fr: union(FR_COURSE),
+      fr: union(FR_LEVELS),
       es: union(ES_LEVELS),
-      it: union(pilot('it'), IT_COURSE),
-      pt: union(pilot('pt'), PT_COURSE),
-      zh: union(pilot('zh'), ZH_COURSE),
+      it: union(pilot('it'), IT_LEVELS),
+      pt: union(pilot('pt'), PT_LEVELS),
+      zh: union(pilot('zh'), ZH_LEVELS),
       en: union(
         pilot('en'),
         [...B1_PATH, ...B2_PATH].filter((u) => u.language === 'en'),

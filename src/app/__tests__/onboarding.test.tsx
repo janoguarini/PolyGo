@@ -45,7 +45,7 @@ const press = (label: string | RegExp) => fireEvent.press(screen.getByText(label
 /** Bienvenida → Italiano → nivel → objetivo → avatar → nombre (con los textos en español). */
 async function toUsernameStep() {
   await press('¡Empecemos! 🚀');
-  await fireEvent.press(screen.getByLabelText('Italiano, A1–A2'));
+  await fireEvent.press(screen.getByLabelText('Italiano, A1–B1'));
   for (let i = 0; i < 4; i++) await press('Continuar');
 }
 
@@ -68,15 +68,17 @@ describe('registro gamificado', () => {
     expect(screen.getByText('Idiomas para hablantes de francés')).toBeTruthy();
     // El español (para hablantes de inglés) queda dentro de su sección, cerrada.
     expect(screen.queryByLabelText('Español, A1–B1')).toBeNull();
-    await fireEvent.press(screen.getByLabelText('Italiano, A1–A2'));
-    expect(screen.getByLabelText('Italiano, A1–A2').props.accessibilityState).toMatchObject({
+    await fireEvent.press(screen.getByLabelText('Italiano, A1–B1'));
+    expect(screen.getByLabelText('Italiano, A1–B1').props.accessibilityState).toMatchObject({
       selected: true,
     });
     await press('Continuar');
 
     // Niveles: los que no tienen contenido quedan bloqueados.
     expect(screen.getByText('🐣')).toBeTruthy();
-    expect(screen.getByLabelText(/B1, Me defiendo, PRONTO/)).toBeTruthy();
+    // Italiano llega hasta B1: el B2 queda «pronto».
+    expect(screen.getByLabelText(/^B1, Me defiendo$/)).toBeTruthy();
+    expect(screen.getByLabelText(/^B2, .*PRONTO/)).toBeTruthy();
     await fireEvent.press(screen.getByLabelText('A2, Sé lo básico'));
     await press('Continuar');
 
@@ -219,9 +221,9 @@ describe('registro en otros idiomas de interfaz', () => {
     await fireEvent.press(
       screen.getByRole('button', { name: 'Para quem fala espanhol, 5 cursos' }),
     );
-    await fireEvent.press(screen.getByLabelText('Italiano, A1–A2'));
+    await fireEvent.press(screen.getByLabelText('Italiano, A1–B1'));
     await press('Continuar');
-    expect(screen.getByLabelText(/B1, Me viro bem, EM BREVE/)).toBeTruthy();
+    expect(screen.getByLabelText(/^B2, .*EM BREVE/)).toBeTruthy();
     await press('Continuar');
     expect(screen.getByLabelText('10 minutos por dia, Constante')).toBeTruthy();
     await press('Continuar');
@@ -252,9 +254,9 @@ describe('registro en otros idiomas de interfaz', () => {
       'For French speakers, 1 course',
     ]);
     expect(screen.getByLabelText('Spanish, A1–B1')).toBeTruthy();
-    expect(screen.queryByLabelText('Italian, A1–A2')).toBeNull();
+    expect(screen.queryByLabelText('Italian, A1–B1')).toBeNull();
     await fireEvent.press(sections[1]!);
-    await fireEvent.press(screen.getByLabelText('Italian, A1–A2'));
+    await fireEvent.press(screen.getByLabelText('Italian, A1–B1'));
     for (let i = 0; i < 4; i++) await press('Continue');
     await fireEvent.changeText(screen.getByLabelText('Player name'), 'yankee');
     expect(screen.getByText('Italian')).toBeTruthy();
@@ -361,14 +363,14 @@ describe('registro en otros idiomas de interfaz', () => {
     expect(mockMutate.mock.calls[0][0].courseCode).toBeUndefined();
   });
 
-  it('español: un curso que publica sólo A1–A2 (francés) mantiene B1 y B2 cerrados', async () => {
+  it('español: un curso que publica hasta B1 (francés) abre B1 y mantiene B2 cerrado', async () => {
     __setInterfaceLanguageForTests('es');
     await render(<OnboardingScreen />);
     await press('¡Empecemos! 🚀');
-    await fireEvent.press(screen.getByLabelText('Francés, A1–A2'));
+    await fireEvent.press(screen.getByLabelText('Francés, A1–B1'));
     await press('Continuar');
     expect(screen.getByLabelText(/^A2, /).props.accessibilityState?.disabled).toBeFalsy();
-    expect(screen.getByLabelText(/^B1, /).props.accessibilityState?.disabled).toBe(true);
+    expect(screen.getByLabelText(/^B1, /).props.accessibilityState?.disabled).toBeFalsy();
     expect(screen.getByLabelText(/^B2, /).props.accessibilityState?.disabled).toBe(true);
   });
 });

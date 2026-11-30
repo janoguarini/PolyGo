@@ -1,5 +1,7 @@
 # Italiano B1 (italiano para hispanohablantes)
 
+Estado (2026-11-30, publicado): **en producción**. Carga `supabase/migrations/20270128120000_it_b1.sql` y publicación `supabase/migrations/20270128120100_publish_it_b1.sql`, aplicadas por psql (Session Pooler) con su fila de historial (`it_b1`, `publish_it_b1`). Audios subidos al bucket `tts`. La app ofrece A1–B1 (shared/languages.ts). Sin revisión de hablantes nativos (ver `review.notes`). Lo que sigue es el estado al terminar el contenido:
+
 Estado (2026-11-30): **escrito y validado en local, sin publicar**. Carga
 `supabase/migrations/20270128120000_it_b1.sql` (todo sin publicar, ítems en `draft`) y publicación
 `supabase/pending/20270128120100_publish_it_b1.sql`. Nada se aplicó en producción. Sin revisión de

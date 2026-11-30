@@ -1,5 +1,7 @@
 # Chino mandarín B1 (para hispanohablantes)
 
+Estado (2026-11-30, publicado): **en producción**. Carga `supabase/migrations/20270130120000_zh_b1.sql` y publicación `supabase/migrations/20270130120100_publish_zh_b1.sql`, aplicadas por psql (Session Pooler) con su fila de historial (`zh_b1`, `publish_zh_b1`). Audios subidos al bucket `tts`. La app ofrece A1–B1 (shared/languages.ts). Sin revisión de hablantes nativos (ver `review.notes`). Lo que sigue es el estado al terminar el contenido:
+
 Estado (2026-11-30): **implementado y validado en local** (rama `content/b1-zh`), sin commits en `main` ni push. Nada se aplicó en
 producción. Carga `supabase/migrations/20270130120000_zh_b1.sql` (sin publicar, ítems en `draft`) y
 publicación preparada en `supabase/pending/20270130120100_publish_zh_b1.sql`. Sin revisión de hablantes

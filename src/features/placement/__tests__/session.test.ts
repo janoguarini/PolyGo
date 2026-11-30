@@ -23,11 +23,12 @@ const answer = (s: PlacementSession, ok: boolean) =>
   });
 
 describe('placementBankFor', () => {
-  it('inglés (A1–B2 publicados) y francés (A1–A2) tienen test', () => {
+  it('inglés (A1–B2 publicados) y francés (A1–B1) tienen test', () => {
     expect(placementBankFor(en)?.levels.map((l) => l.level)).toEqual(['A1', 'A2', 'B1', 'B2']);
     expect(placementBankFor(courseByCode('fr-from-es')!)?.levels.map((l) => l.level)).toEqual([
       'A1',
       'A2',
+      'B1',
     ]);
   });
 
@@ -42,7 +43,7 @@ describe('placementBankFor', () => {
     }
   });
 
-  it('italiano, portugués y chino (A1 y A2) y español (A1–B1) también tienen test', () => {
+  it('italiano, portugués, chino y español (A1–B1) también tienen test', () => {
     expect(placementBankFor(courseByCode('es-from-en')!)?.levels.map((l) => l.level)).toEqual([
       'A1',
       'A2',
@@ -52,6 +53,7 @@ describe('placementBankFor', () => {
       expect(placementBankFor(courseByCode(code)!)?.levels.map((l) => l.level)).toEqual([
         'A1',
         'A2',
+        'B1',
       ]);
     }
   });

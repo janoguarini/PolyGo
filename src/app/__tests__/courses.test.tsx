@@ -117,18 +117,18 @@ it('«Agregar curso» abre el selector por idioma de origen: el del teléfono ab
   }
   // Tus cursos van marcados; los demás, con su rango de niveles.
   expect(screen.getByRole('button', { name: 'Inglés, A1–B2, ya lo estudias' })).toBeTruthy();
-  expect(screen.getByRole('button', { name: 'Italiano, A1–A2, ya lo estudias' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Italiano, A1–B1, ya lo estudias' })).toBeTruthy();
   expect(screen.getByText('Curso actual')).toBeTruthy();
   expect(screen.getByText('Ya lo estudias')).toBeTruthy();
-  expect(screen.getByRole('button', { name: 'Chino mandarín, A1–A2' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Chino mandarín, A1–B1' })).toBeTruthy();
   // El español (desde inglés) recién se ve al abrir su sección; se puede tener más de una abierta.
   expect(screen.queryByRole('button', { name: 'Español, A1–B1' })).toBeNull();
   await fireEvent.press(en);
   expect(screen.getByRole('button', { name: 'Español, A1–B1' })).toBeTruthy();
-  expect(screen.getByRole('button', { name: 'Chino mandarín, A1–A2' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Chino mandarín, A1–B1' })).toBeTruthy();
   // Y se vuelve a cerrar.
   await fireEvent.press(es);
-  expect(screen.queryByRole('button', { name: 'Chino mandarín, A1–A2' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Chino mandarín, A1–B1' })).toBeNull();
 });
 
 it('tocar uno de mis cursos lo elige y vuelve a Aprender; uno nuevo abre por dónde empezar', async () => {
@@ -142,7 +142,7 @@ it('tocar uno de mis cursos lo elige y vuelve a Aprender; uno nuevo abre por dó
 
   // En el selector, un curso tuyo también te pasa a ese curso (no se vuelve a empezar).
   await fireEvent.press(screen.getByText('Agregar curso'));
-  await fireEvent.press(screen.getByRole('button', { name: 'Italiano, A1–A2, ya lo estudias' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Italiano, A1–B1, ya lo estudias' }));
   expect(mockMutate).toHaveBeenCalledTimes(2);
   expect(mockPush).not.toHaveBeenCalled();
   // El que ya estudiás sólo vuelve a Aprender.
@@ -151,7 +151,7 @@ it('tocar uno de mis cursos lo elige y vuelve a Aprender; uno nuevo abre por dó
   expect(mockBack).toHaveBeenCalledTimes(3);
 
   // Un curso nuevo no se elige directo (Fase 4): se abre la elección entre test y A1.
-  await fireEvent.press(screen.getByRole('button', { name: 'Chino mandarín, A1–A2' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Chino mandarín, A1–B1' }));
   expect(mockMutate).toHaveBeenCalledTimes(2);
   expect(mockPush).toHaveBeenCalledWith({
     pathname: '/course-start/[code]',

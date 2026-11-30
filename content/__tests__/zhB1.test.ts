@@ -107,8 +107,8 @@ describe('chino B1', () => {
     expect(ZH_PATH.every((p) => p.level !== 'B1')).toBe(true);
     expect(ZH_PATH).toHaveLength(16);
     expect(ITEM_REGISTRY_PATH).toEqual(expect.arrayContaining(ZH_B1_PATH));
-    // La app no ofrece el B1 hasta publicarlo (lo cambia la sesión principal al publicar).
-    expect(languageConfig('zh').levels).toEqual(['A1', 'A2']);
+    // Publicado el 2026-11-30: la app ofrece el B1.
+    expect(languageConfig('zh').levels).toEqual(['A1', 'A2', 'B1']);
   });
 
   it('las lecturas nuevas son propias, se usan y no cambian el pinyin del A1/A2', () => {
@@ -219,7 +219,7 @@ describe('chino B1', () => {
     expect(zhB1PublishSql().sql).toBe(pub.sql);
     expect(
       readFileSync(
-        join(__dirname, '../../supabase/pending/20270130120100_publish_zh_b1.sql'),
+        join(__dirname, '../../supabase/migrations/20270130120100_publish_zh_b1.sql'),
         'utf8',
       ),
     ).toBe(pub.sql);

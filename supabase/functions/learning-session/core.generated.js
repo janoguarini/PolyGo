@@ -27,8 +27,8 @@ var LANGUAGES = [
     speechLocale: "it-IT",
     script: "latin",
     variant: "Italiano estándar",
-    // A1 U1–U16 y A2 U1–U12 publicados (docs/IT_A1_A2.md).
-    levels: ["A1", "A2"]
+    // A1 U1–U16 y A2 U1–U12 publicados (docs/IT_A1_A2.md); B1 U1–U12 publicado el 2026-11-30 (docs/IT_B1.md).
+    levels: ["A1", "A2", "B1"]
   },
   {
     code: "pt",
@@ -41,8 +41,8 @@ var LANGUAGES = [
     speechLocale: "pt-BR",
     script: "latin",
     variant: "Portugués de Brasil",
-    // A1 U1–U16 y A2 U1–U12 publicados (docs/PT_A1_A2.md).
-    levels: ["A1", "A2"]
+    // A1 U1–U16 y A2 U1–U12 publicados (docs/PT_A1_A2.md); B1 U1–U12 publicado el 2026-11-30 (docs/PT_B1.md).
+    levels: ["A1", "A2", "B1"]
   },
   {
     code: "zh",
@@ -55,8 +55,8 @@ var LANGUAGES = [
     speechLocale: "zh-CN",
     script: "han",
     variant: "Chino mandarín, caracteres simplificados y pinyin",
-    // A1 U1–U16 y A2 U1–U12 publicados (docs/ZH_A1_A2.md).
-    levels: ["A1", "A2"]
+    // A1 U1–U16 y A2 U1–U12 publicados (docs/ZH_A1_A2.md); B1 U1–U12 publicado el 2026-11-30 (docs/ZH_B1.md).
+    levels: ["A1", "A2", "B1"]
   },
   {
     // Francés A1 U1–U17 y A2 U1–U13 (docs/FR_A1_A2.md), para todos (docs/FR_A1_A2_INTEGRATION.md).
@@ -71,7 +71,8 @@ var LANGUAGES = [
     speechLocale: "fr-FR",
     script: "latin",
     variant: "Francés estándar de Francia",
-    levels: ["A1", "A2"]
+    // B1 U1–U12 publicado el 2026-11-30 (docs/FR_B1.md).
+    levels: ["A1", "A2", "B1"]
   },
   {
     // El contenido se enseña desde el inglés (support): curso es-from-en, A1 U1–U17 y A2 U1–U12

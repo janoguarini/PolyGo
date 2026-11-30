@@ -52,8 +52,8 @@ describe('francés B1', () => {
     expect(FR_PATH.every((p) => p.level !== 'B1')).toBe(true);
     expect(FR_PATH).toHaveLength(30);
     expect(ITEM_REGISTRY_PATH).toEqual(expect.arrayContaining(FR_B1_PATH));
-    // La app no ofrece el B1 hasta publicarlo (decisión aparte).
-    expect([...languageConfig('fr').levels]).toEqual(['A1', 'A2']);
+    // Publicado el 2026-11-30: la app ofrece el B1.
+    expect([...languageConfig('fr').levels]).toEqual(['A1', 'A2', 'B1']);
   });
 
   it('todos los ejercicios escritos tienen su id definitivo (content:ids)', () => {
