@@ -8,6 +8,7 @@ import { EN_FROM_IT_WRITING_TASKS } from './en-src/generated/writing-it';
 import { EN_FROM_PT_WRITING_TASKS } from './en-src/generated/writing-pt';
 import { ES_WRITING_TASKS } from './es/writing';
 import { ES_B1_WRITING_TASKS } from './es/b1';
+import { FR_B1_WRITING_TASKS } from './fr/b1';
 import { FR_WRITING_TASKS } from './fr/writing';
 import { IT_WRITING_TASKS } from './it/writing';
 import { PT_WRITING_TASKS } from './pt/writing';
@@ -30,6 +31,7 @@ export const WRITING_TASKS: readonly WritingTaskDef[] = [
   ...ZH_WRITING_TASKS,
   // Francés A1 y A2 (docs/FR_A1_A2.md).
   ...FR_WRITING_TASKS,
+  ...FR_B1_WRITING_TASKS,
   // Español rioplatense A1 y A2, con apoyo en inglés (docs/ES_A1_A2.md).
   ...ES_WRITING_TASKS,
   ...ES_B1_WRITING_TASKS,
