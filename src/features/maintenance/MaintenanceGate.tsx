@@ -1,6 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, AppState, Image, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, AppState, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
@@ -15,6 +15,7 @@ import {
 
 import { Button, Text, colors, radii, spacing, themedStyles } from '@/design-system';
 import { mascotThinking } from '@/design-system/imageData.generated';
+import { FoxRingHero, type RingItem } from '@/features/brand/FoxRingHero';
 import { useInterfaceLanguage, useStrings } from '@/i18n';
 import { setMaintenanceOffline } from '@/lib/onlineStatus';
 import { queryClient } from '@/lib/queryClient';
@@ -108,18 +109,15 @@ export function MaintenanceGate() {
   return <MaintenanceScreen status={status} checking={checking} onRetry={() => void retry()} />;
 }
 
-/** Banderas de los idiomas de PolyGo, en ronda alrededor del zorro (ángulo en grados, 0 = arriba). */
-const RING = [
-  { flag: '🇺🇸', deg: -60 },
-  { flag: '🇪🇸', deg: 0 },
-  { flag: '🇫🇷', deg: 60 },
-  { flag: '🇮🇹', deg: 120 },
-  { flag: '🇧🇷', deg: 180 },
-  { flag: '🇨🇳', deg: 240 },
-] as const;
-const HERO = 280;
-const RING_RADIUS = 118;
-const BUBBLE = 50;
+/** Banderas de los idiomas de PolyGo, en ronda alrededor del zorro (0° = arriba). */
+const LANGUAGE_RING: readonly RingItem[] = [
+  { emoji: '🇺🇸', deg: -60 },
+  { emoji: '🇪🇸', deg: 0 },
+  { emoji: '🇫🇷', deg: 60 },
+  { emoji: '🇮🇹', deg: 120 },
+  { emoji: '🇧🇷', deg: 180 },
+  { emoji: '🇨🇳', deg: 240 },
+];
 
 function MaintenanceScreen({
   status,
@@ -164,46 +162,7 @@ function MaintenanceScreen({
 
         <View style={styles.content}>
           {/* Zorro con halo y las banderas de los idiomas alrededor (quieto: sin animación). */}
-          <View style={styles.hero} accessible={false}>
-            <View style={styles.haloOuter} />
-            <View style={styles.haloInner} />
-            {RING.map(({ flag, deg }) => {
-              const rad = (deg * Math.PI) / 180;
-              return (
-                <View
-                  key={flag}
-                  style={[
-                    styles.bubble,
-                    {
-                      left: HERO / 2 + RING_RADIUS * Math.sin(rad) - BUBBLE / 2,
-                      top: HERO / 2 - RING_RADIUS * Math.cos(rad) - BUBBLE / 2,
-                    },
-                  ]}
-                >
-                  <Text style={styles.flag}>{flag}</Text>
-                </View>
-              );
-            })}
-            {/* Brillitos en los huecos entre banderas (a 30° y 210°). */}
-            {[30, 210].map((deg) => {
-              const rad = (deg * Math.PI) / 180;
-              return (
-                <Text
-                  key={deg}
-                  style={[
-                    styles.spark,
-                    {
-                      left: HERO / 2 + RING_RADIUS * Math.sin(rad) - 12,
-                      top: HERO / 2 - RING_RADIUS * Math.cos(rad) - 12,
-                    },
-                  ]}
-                >
-                  ✨
-                </Text>
-              );
-            })}
-            <Image source={mascotThinking} style={styles.mascot} resizeMode="contain" />
-          </View>
+          <FoxRingHero mascot={mascotThinking} items={LANGUAGE_RING} />
 
           <Text variant="title" align="center" accessibilityRole="header" style={styles.title}>
             {t.title}
@@ -276,39 +235,6 @@ const useStyles = themedStyles(() =>
       backgroundColor: colors.inset,
     },
     content: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.md },
-    hero: { width: HERO, height: HERO, alignItems: 'center', justifyContent: 'center' },
-    haloOuter: {
-      position: 'absolute',
-      width: 230,
-      height: 230,
-      borderRadius: 115,
-      backgroundColor: colors.primary,
-      opacity: 0.16,
-    },
-    haloInner: {
-      position: 'absolute',
-      width: 170,
-      height: 170,
-      borderRadius: 85,
-      backgroundColor: colors.primaryBright,
-      opacity: 0.22,
-      borderWidth: 2,
-      borderColor: colors.brandBorder,
-    },
-    bubble: {
-      position: 'absolute',
-      width: BUBBLE,
-      height: BUBBLE,
-      borderRadius: BUBBLE / 2,
-      alignItems: 'center',
-      justifyContent: 'center',
-      backgroundColor: colors.surfaceRaised,
-      borderWidth: 2,
-      borderColor: colors.brandBorder,
-    },
-    flag: { fontSize: 26, lineHeight: 32 },
-    spark: { position: 'absolute', fontSize: 20, lineHeight: 24 },
-    mascot: { width: 150, height: 150 },
     title: { marginTop: spacing.xs },
     message: { maxWidth: 340 },
     countdown: {

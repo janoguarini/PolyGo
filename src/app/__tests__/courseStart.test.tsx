@@ -91,7 +91,7 @@ it('ofrece los dos caminos: el test de nivel y empezar desde A1', async () => {
   expect(screen.getByText('¿Por dónde quieres empezar?')).toBeTruthy();
   expect(
     screen.getByRole('button', {
-      name: 'Hacer el test de nivel. Un desafío corto para ubicarte entre A1 – A2. Hasta 12 preguntas, unos 3 minutos.',
+      name: /^Hacer el test de nivel. Un desafío corto para ubicarte entre A1 – A2 – B1./,
     }),
   ).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Prefiero empezar desde A1' })).toBeTruthy();
@@ -149,7 +149,7 @@ it('un curso con un solo nivel no ofrece test: empieza desde el principio', asyn
   });
 });
 
-it('italiano, portugués, chino y español (A1 y A2) ofrecen el test de nivel', async () => {
+it('italiano, portugués, chino y español (A1–B1) ofrecen el test de nivel', async () => {
   for (const code of ['it-from-es', 'pt-from-es', 'zh-from-es', 'es-from-en']) {
     mockCode = code;
     const view = await render(<CourseStartScreen />);
