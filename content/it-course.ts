@@ -3,6 +3,7 @@ import { unitId, type PathUnit } from './index';
 import { unitPath } from './path';
 import { IT_A1_EXTRA_UNITS } from './it/a1/extra';
 import { IT_A2_UNITS } from './it/a2';
+import { IT_B1_UNITS } from './it/b1';
 import type { Level } from './types';
 
 /**
@@ -63,3 +64,27 @@ export const IT_PATH: PathUnit[] = IT_COURSE.flatMap(({ language, level, units }
     }),
   })),
 );
+
+/**
+ * Italiano B1 U1–U12 (docs/IT_B1.md). Como el inglés y el español B1, vive en su propio camino
+ * (`IT_B1_PATH`), fuera de `IT_PATH`: la carga y la publicación del A1/A2, la nivelación y Ranked no
+ * cambian.
+ */
+export const IT_B1: ItLevelDef = { language: 'it', level: 'B1', first: 1, units: IT_B1_UNITS };
+
+/** Niveles nuevos en orden (A1 U13–U16, A2, B1): el validador cuenta lo enseñado en este orden. */
+export const IT_LEVELS: readonly ItLevelDef[] = [...IT_COURSE, IT_B1];
+
+/** Palabras con las que el generador del B1 descarta traducciones ambiguas: todo el italiano con B1. */
+export function itB1KnownWords() {
+  return [...itKnownWords(), ...IT_B1.units.flatMap((u) => u.unit.words)];
+}
+
+export const IT_B1_PATH: PathUnit[] = IT_B1.units.map(({ unit }) => ({
+  language: IT_B1.language,
+  level: IT_B1.level,
+  unit,
+  lessons: unitPath(unit, itB1KnownWords(), unitId(IT_B1.language, IT_B1.level, unit), 'it', {
+    unitWordsOnly: true,
+  }),
+}));

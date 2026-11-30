@@ -1,6 +1,7 @@
 import type { ExpansionUnitDef } from './a2-expansion';
 import { FR_A1_UNITS } from './fr/a1';
 import { FR_A2_UNITS } from './fr/a2';
+import { FR_B1_UNITS } from './fr/b1';
 import { unitId, type PathUnit } from './index';
 import { unitPath } from './path';
 import type { Level } from './types';
@@ -55,3 +56,26 @@ export const FR_PATH: PathUnit[] = FR_COURSE.flatMap(({ language, level, units }
     }),
   })),
 );
+
+/**
+ * Francés B1 U1–U12 (docs/FR_B1.md). Como el español B1, vive en su propio camino (`FR_B1_PATH`),
+ * fuera de `FR_PATH`: la carga y la publicación del A1/A2, la nivelación y Ranked no cambian.
+ */
+export const FR_B1: FrLevelDef = { language: 'fr', level: 'B1', first: 1, units: FR_B1_UNITS };
+
+/** Niveles del curso en orden (A1, A2, B1): el validador cuenta lo enseñado en este orden. */
+export const FR_LEVELS: readonly FrLevelDef[] = [...FR_COURSE, FR_B1];
+
+/** Palabras con las que el generador del B1 descarta traducciones ambiguas: todo el francés con B1. */
+export function frB1KnownWords() {
+  return [...frKnownWords(), ...FR_B1.units.flatMap((u) => u.unit.words)];
+}
+
+export const FR_B1_PATH: PathUnit[] = FR_B1.units.map(({ unit }) => ({
+  language: FR_B1.language,
+  level: FR_B1.level,
+  unit,
+  lessons: unitPath(unit, frB1KnownWords(), unitId(FR_B1.language, FR_B1.level, unit), 'fr', {
+    unitWordsOnly: true,
+  }),
+}));

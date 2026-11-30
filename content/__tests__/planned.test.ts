@@ -24,11 +24,11 @@ import { PLANNED_PATH, PLANNED_WRITTEN } from '../planned';
 import { A2_EXPANSION_PATH } from '../a2-expansion';
 import { B1_PATH } from '../b1';
 import { B2_PATH } from '../b2';
-import { IT_PATH } from '../it-course';
+import { IT_B1_PATH, IT_PATH } from '../it-course';
 import { ES_B1_PATH, ES_PATH } from '../es-course';
-import { FR_PATH } from '../fr-course';
+import { FR_B1_PATH, FR_PATH } from '../fr-course';
 import { ZH_PATH } from '../zh-course';
-import { PT_PATH } from '../pt-course';
+import { PT_B1_PATH, PT_PATH } from '../pt-course';
 import { SUPPLEMENT_PATH } from '../supplement';
 import { plannedProblems, plannedUnitProblems } from '../planned-checks';
 import { PLANNED_OBJECTIVE_LINKS, PLANNED_OBJECTIVES } from '../planned-objectives';
@@ -177,14 +177,20 @@ describe('fase C.3: estructura', () => {
         PT_PATH.length +
         // Italiano A1 U13–U16 y A2 U1–U12 (docs/IT_A1_A2.md).
         IT_PATH.length +
+        // Italiano B1 (docs/IT_B1.md): 12 unidades nuevas.
+        IT_B1_PATH.length +
         // Chino A1 U13–U16 y A2 U1–U12 (docs/ZH_A1_A2.md).
         ZH_PATH.length +
         // Francés A1 y A2 (docs/FR_A1_A2.md).
         FR_PATH.length +
+        // Francés B1 (docs/FR_B1.md): 12 unidades nuevas.
+        FR_B1_PATH.length +
         // Español A1 y A2 (docs/ES_A1_A2.md).
         ES_PATH.length +
         // Español B1 (docs/ES_B1.md): 12 unidades nuevas.
-        ES_B1_PATH.length,
+        ES_B1_PATH.length +
+        // Portugués de Brasil B1 (docs/PT_B1.md): 12 unidades nuevas.
+        PT_B1_PATH.length,
     );
   });
 

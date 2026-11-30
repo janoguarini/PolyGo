@@ -1,16 +1,18 @@
 import { writingTaskProblems, writingTokens } from '../shared/writing';
 import { AUTHORED_ID } from './ids-lock';
 import { COURSES, CURRICULUM_PATH, type PathUnit } from './index';
-import { PT_COURSE, PT_PATH } from './pt-course';
+import { PT_B1_PATH, PT_LEVELS, PT_PATH } from './pt-course';
+import { PT_B1_WRITING_TASKS } from './pt/b1';
 import { PT_WRITING_TASKS } from './pt/writing';
 import { englishTexts, gradingProblems } from './supplement-checks';
 import type { ExerciseDef, WordDef } from './types';
 
 /**
- * Reglas del portugués de Brasil A1 U13–U16 y A2 U1–U12 (content/pt-course.ts, docs/PT_A1_A2.md) y de
- * su escritura (content/pt/writing.ts). Las usan content/__tests__/pt.test.ts y scripts/build-pt-sql.ts
- * (que no escribe si hay problemas). Vacío = válido. Son las reglas del inglés B1/B2 adaptadas al
- * portugués:
+ * Reglas del portugués de Brasil A1 U13–U16, A2 U1–U12 y B1 U1–U12 (content/pt-course.ts,
+ * docs/PT_A1_A2.md, docs/PT_B1.md) y de su escritura (content/pt/writing.ts, content/pt/b1/*.ts). Las
+ * usan content/__tests__/pt.test.ts, content/__tests__/ptB1.test.ts, scripts/build-pt-sql.ts y
+ * scripts/build-pt-b1-sql.ts (que no escriben si hay problemas). Vacío = válido. Son las reglas del
+ * inglés B1/B2 adaptadas al portugués (en el B1, el audio llega hasta 1.0):
  *
  * - Estándar de lección (introducción con dos ejemplos, cierres, 6–10 ejercicios, escucha, los dos
  *   últimos de producción), ids propios, 14–20 palabras por unidad, objetivo y gramática declarados.
@@ -31,6 +33,8 @@ const CONTACT = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}|\b\d{3}-\d{4}\b|https?:\/
 const MIN_WORDS = 14;
 const MAX_WORDS = 20;
 const MAX_SUPPORT = 90;
+/** Marcador de un ejercicio nuevo hasta que `npm run content:ids` le asigna su id definitivo. */
+const ID_PLACEHOLDER = ['pt', 'ex', 'new'].join('.');
 
 const plain = (s: string) =>
   s
@@ -91,14 +95,15 @@ function addPathForms(out: Set<string>, p: PathUnit) {
   }
 }
 
-/** Orden de las unidades nuevas: A1 U13–U16 y después A2 U1–U12 (0…15). */
-const ORDER = PT_COURSE.flatMap((l) =>
+/** Orden de las unidades nuevas: A1 U13–U16, A2 U1–U12 y B1 U1–U12 (0…27). */
+const ORDER = PT_LEVELS.flatMap((l) =>
   l.units.map((u) => ({ level: l.level, position: u.unit.position, def: u })),
 );
 const indexOf = (level: string, position: number) =>
   ORDER.findIndex((o) => o.level === level && o.position === position);
+const ALL_PATHS = [...PT_PATH, ...PT_B1_PATH];
 const pathOf = (level: string, position: number) =>
-  PT_PATH.find((p) => p.level === level && p.unit.position === position);
+  ALL_PATHS.find((p) => p.level === level && p.unit.position === position);
 
 /** Formas enseñadas antes de la unidad nueva número `index` (0 = A1 U13): piloto y anteriores. */
 export function ptTaughtFormsBefore(index: number): Set<string> {
@@ -122,13 +127,14 @@ const pilotWords = (): WordDef[] =>
 const cognate = (w: WordDef) =>
   [w.translation, ...(w.acceptedTranslations ?? [])].map(plain).includes(plain(w.text));
 
-export function ptProblems(): string[] {
+/** Problemas de las unidades. Con `only` (p. ej. «pt B1 U5»), sólo los de esa unidad. */
+export function ptProblems(only?: string): string[] {
   const problems: string[] = [];
   const existing = pilotWords();
   const byId = new Map(existing.map((w) => [w.id, w]));
   const linkable = new Set([
     ...existing.map((w) => w.id),
-    ...PT_COURSE.flatMap((l) => l.units.flatMap((u) => u.unit.words.map((w) => w.id))),
+    ...PT_LEVELS.flatMap((l) => l.units.flatMap((u) => u.unit.words.map((w) => w.id))),
   ]);
   const texts = new Map(existing.map((w) => [plain(w.text), w.id]));
   const translations = new Map<string, string>();
@@ -137,9 +143,10 @@ export function ptProblems(): string[] {
       translations.set(plain(t), w.id);
   const stimuli = new Map<string, string>();
 
-  for (const { level, first, units } of PT_COURSE)
+  for (const { level, first, units } of PT_LEVELS)
     units.forEach(({ unit, names: unitNames, support }, ui) => {
       const where = `pt ${level} U${unit.position}`;
+      const start = problems.length;
       const index = indexOf(level, unit.position);
       if (unit.position !== first + ui) problems.push(`${where}: las unidades van seguidas`);
       if (!unit.objective?.trim()) problems.push(`${where}: falta el objetivo comunicativo`);
@@ -212,7 +219,11 @@ export function ptProblems(): string[] {
 
         lesson.exercises.forEach((e, ei) => {
           const ex = `${at} e${ei + 1}`;
-          if (!e.id || !AUTHORED_ID.test(e.id) || !e.id.startsWith('pt.'))
+          if (
+            !e.id ||
+            !(AUTHORED_ID.test(e.id) || e.id === ID_PLACEHOLDER) ||
+            !e.id.startsWith('pt.')
+          )
             problems.push(`${ex}: falta el id propio`);
           if (e.personalData) problems.push(`${ex}: muestra o pide datos personales`);
           const targets = [...e.words, ...(e.concepts ?? [])];
@@ -235,9 +246,11 @@ export function ptProblems(): string[] {
             if (!e.explanation) problems.push(`${ex}: falta la explicación con la evidencia`);
             if (
               p.stimulus.kind === 'listening' &&
-              (p.stimulus.rate < 0.75 || p.stimulus.rate > 0.9)
+              (p.stimulus.rate < 0.75 || p.stimulus.rate > (level === 'B1' ? 1 : 0.9))
             )
-              problems.push(`${ex}: velocidad del audio fuera de 0.75–0.9`);
+              problems.push(
+                `${ex}: velocidad del audio fuera de 0.75–${level === 'B1' ? '1.0' : '0.9'}`,
+              );
           }
           const tokens = [...new Set(ptTexts(e).flatMap(ptTokens))];
           tokens.forEach((t) => unitTokens.add(t));
@@ -314,13 +327,14 @@ export function ptProblems(): string[] {
       const used = new Set([...unitTokens].flatMap((t) => ptLemmas(t)));
       for (const s of supportSet)
         if (!used.has(s)) problems.push(`${where}: la forma de apoyo «${s}» no se usa`);
+      if (only && where !== only) problems.splice(start);
     });
   return problems;
 }
 
 /** Unidad nueva (índice en ORDER) o del piloto (-1) de la lección tras la que se ofrece una tarea. */
 function taughtForLesson(lesson: string): Set<string> | null {
-  const m = /^pt-(a[12])-u(\d{2})-/.exec(lesson);
+  const m = /^pt-(a[12]|b1)-u(\d{2})-/.exec(lesson);
   if (!m) return null;
   const level = m[1]!.toUpperCase();
   const position = Number(m[2]);
@@ -338,17 +352,17 @@ function taughtForLesson(lesson: string): Set<string> | null {
 export function ptWritingProblems(): string[] {
   const problems: string[] = [];
   const lessons = new Set(
-    [...CURRICULUM_PATH.filter((p) => p.language === 'pt'), ...PT_PATH].flatMap((p) =>
+    [...CURRICULUM_PATH.filter((p) => p.language === 'pt'), ...ALL_PATHS].flatMap((p) =>
       p.lessons.map((l) => l.id),
     ),
   );
   const ids = new Set<string>();
-  for (const task of PT_WRITING_TASKS) {
+  for (const task of [...PT_WRITING_TASKS, ...PT_B1_WRITING_TASKS]) {
     problems.push(...writingTaskProblems(task));
     if (ids.has(task.id)) problems.push(`${task.id}: id repetido`);
     ids.add(task.id);
-    if (task.language !== 'pt' || !/^pt\.a[12]\.wt\./.test(task.id))
-      problems.push(`${task.id}: no es una tarea de portugués A1/A2`);
+    if (task.language !== 'pt' || !/^pt\.(a[12]|b1)\.wt\./.test(task.id))
+      problems.push(`${task.id}: no es una tarea de portugués A1/A2/B1`);
     if (!task.lesson || !lessons.has(task.lesson)) {
       problems.push(`${task.id}: la lección ${task.lesson} no existe`);
       continue;

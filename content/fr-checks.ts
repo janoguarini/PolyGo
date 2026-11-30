@@ -1,5 +1,6 @@
 import { writingTaskProblems, writingTokens } from '../shared/writing';
-import { FR_COURSE, FR_PATH } from './fr-course';
+import { FR_B1_PATH, FR_LEVELS, FR_PATH } from './fr-course';
+import { FR_B1_WRITING_TASKS } from './fr/b1';
 import { FR_WRITING_TASKS } from './fr/writing';
 import { AUTHORED_ID } from './ids-lock';
 import type { PathUnit } from './index';
@@ -7,8 +8,8 @@ import { englishTexts, gradingProblems } from './supplement-checks';
 import type { ExerciseDef, WordDef } from './types';
 
 /**
- * Reglas del francés A1 U1–U17 y A2 U1–U13 (content/fr-course.ts, docs/FR_A1_A2.md) y de su escritura
- * (content/fr/writing.ts). Las usan content/__tests__/fr.test.ts y scripts/build-fr-sql.ts (que no
+ * Reglas del francés A1 U1–U17, A2 U1–U13 y B1 U1–U12 (content/fr-course.ts, docs/FR_A1_A2.md,
+ * docs/FR_B1.md) y de su escritura (content/fr/writing.ts, content/fr/b1/*.ts). Las usan content/__tests__/fr.test.ts y scripts/build-fr-sql.ts (que no
  * escribe si hay problemas). Vacío = válido. Son las reglas del italiano adaptadas al francés, que no
  * tiene piloto:
  *
@@ -24,6 +25,8 @@ import type { ExerciseDef, WordDef } from './types';
  *   se declaran.
  * - Corrección del servidor (`gradeWithSpec`), context_choice sin `words`, con conceptos, pregunta con
  *   «?» y explicación; repasos generados sin cognados en traducciones.
+ * - B1 (docs/FR_B1.md): 8–10 ejercicios por lección, 4–5 estímulos por unidad con 2–3 preguntas cada
+ *   uno y audio hasta 1.0.
  * - Vínculos: sólo palabras del francés.
  */
 
@@ -117,14 +120,15 @@ function addPathForms(out: Set<string>, p: PathUnit) {
   }
 }
 
-/** Orden de las unidades: A1 U1–U17 y después A2 U1–U13 (0…29). */
-const ORDER = FR_COURSE.flatMap((l) =>
+/** Orden de las unidades: A1 U1–U17, A2 U1–U13 y B1 U1–U12 (0…41). */
+const ORDER = FR_LEVELS.flatMap((l) =>
   l.units.map((u) => ({ level: l.level, position: u.unit.position, def: u })),
 );
 const indexOf = (level: string, position: number) =>
   ORDER.findIndex((o) => o.level === level && o.position === position);
+const ALL_PATHS = [...FR_PATH, ...FR_B1_PATH];
 const pathOf = (level: string, position: number) =>
-  FR_PATH.find((p) => p.level === level && p.unit.position === position);
+  ALL_PATHS.find((p) => p.level === level && p.unit.position === position);
 
 /** Formas enseñadas antes de la unidad número `index` (0 = A1 U1): las unidades anteriores. */
 export function frTaughtFormsBefore(index: number): Set<string> {
@@ -146,13 +150,13 @@ export function frProblems(only?: string): string[] {
   const problems: string[] = [];
   const byId = new Map<string, WordDef>();
   const linkable = new Set(
-    FR_COURSE.flatMap((l) => l.units.flatMap((u) => u.unit.words.map((w) => w.id))),
+    FR_LEVELS.flatMap((l) => l.units.flatMap((u) => u.unit.words.map((w) => w.id))),
   );
   const texts = new Map<string, string>();
   const translations = new Map<string, string>();
   const stimuli = new Map<string, string>();
 
-  for (const { level, first, units } of FR_COURSE)
+  for (const { level, first, units } of FR_LEVELS)
     units.forEach(({ unit, names: unitNames, support }, ui) => {
       const where = `fr ${level} U${unit.position}`;
       const report = (p: string) => {
@@ -223,6 +227,7 @@ export function frProblems(only?: string): string[] {
       const introduced = new Set<string>();
       const introducedForms = new Set<string>();
       const unitTokens = new Set<string>();
+      const stimulusQuestions = new Map<string, number>();
       const stimulusPrefix = `fr.stim.${level.toLowerCase()}-u${unit.position}-`;
 
       unit.lessons.forEach((lesson, li) => {
@@ -262,9 +267,10 @@ export function frProblems(only?: string): string[] {
             if (!e.explanation) report(`${ex}: falta la explicación con la evidencia`);
             if (
               p.stimulus.kind === 'listening' &&
-              (p.stimulus.rate < 0.75 || p.stimulus.rate > 0.9)
+              (p.stimulus.rate < 0.75 || p.stimulus.rate > (level === 'B1' ? 1 : 0.9))
             )
-              report(`${ex}: velocidad del audio fuera de 0.75–0.9`);
+              report(`${ex}: velocidad del audio fuera de 0.75–${level === 'B1' ? '1.0' : '0.9'}`);
+            stimulusQuestions.set(p.stimulus.id, (stimulusQuestions.get(p.stimulus.id) ?? 0) + 1);
           }
           const tokens = [...new Set(frTexts(e).flatMap(frTokens))];
           tokens.forEach((t) => unitTokens.add(t));
@@ -285,7 +291,8 @@ export function frProblems(only?: string): string[] {
 
         // --- Estándar de lección
         const count = lesson.exercises.length;
-        if (count < 6 || count > 10) report(`${at}: ${count} ejercicios (6–10)`);
+        const minCount = level === 'B1' ? 8 : 6;
+        if (count < minCount || count > 10) report(`${at}: ${count} ejercicios (${minCount}–10)`);
         if (!lesson.intro?.explanation.trim() || (lesson.intro?.examples.length ?? 0) < 2)
           report(`${at}: falta la introducción con dos ejemplos`);
         if ((lesson.takeaways?.length ?? 0) < 2) report(`${at}: faltan los cierres`);
@@ -296,6 +303,12 @@ export function frProblems(only?: string): string[] {
 
       for (const id of own.keys())
         if (!introduced.has(id)) report(`${where}: la palabra ${id} no se practica`);
+      if (level === 'B1') {
+        if (stimulusQuestions.size < 4 || stimulusQuestions.size > 5)
+          report(`${where}: ${stimulusQuestions.size} estímulos (4–5)`);
+        for (const [id, n] of stimulusQuestions)
+          if (n < 2 || n > 3) report(`${where}: ${id} con ${n} preguntas (2–3)`);
+      }
 
       // Ejemplos de las palabras, gramática y consolidación generada: vocabulario de toda la unidad.
       const generated = pathOf(level, unit.position);
@@ -345,7 +358,7 @@ export function frProblems(only?: string): string[] {
 
 /** Lo enseñado hasta la unidad de la lección tras la que se ofrece una tarea (incluida). */
 function taughtForLesson(lesson: string): Set<string> | null {
-  const m = /^fr-(a[12])-u(\d{2})-/.exec(lesson);
+  const m = /^fr-(a[12]|b1)-u(\d{2})-/.exec(lesson);
   if (!m) return null;
   const index = indexOf(m[1]!.toUpperCase(), Number(m[2]));
   return index >= 0 ? frTaughtFormsBefore(index + 1) : null;
@@ -354,14 +367,14 @@ function taughtForLesson(lesson: string): Set<string> | null {
 /** Problemas de la escritura: definición, lección existente y vocabulario enseñado. */
 export function frWritingProblems(): string[] {
   const problems: string[] = [];
-  const lessons = new Set(FR_PATH.flatMap((p) => p.lessons.map((l) => l.id)));
+  const lessons = new Set(ALL_PATHS.flatMap((p) => p.lessons.map((l) => l.id)));
   const ids = new Set<string>();
-  for (const task of FR_WRITING_TASKS) {
+  for (const task of [...FR_WRITING_TASKS, ...FR_B1_WRITING_TASKS]) {
     problems.push(...writingTaskProblems(task));
     if (ids.has(task.id)) problems.push(`${task.id}: id repetido`);
     ids.add(task.id);
-    if (task.language !== 'fr' || !/^fr\.a[12]\.wt\./.test(task.id))
-      problems.push(`${task.id}: no es una tarea de francés A1/A2`);
+    if (task.language !== 'fr' || !/^fr\.(a[12]|b1)\.wt\./.test(task.id))
+      problems.push(`${task.id}: no es una tarea de francés A1/A2/B1`);
     if (!task.lesson || !lessons.has(task.lesson)) {
       problems.push(`${task.id}: la lección ${task.lesson} no existe`);
       continue;

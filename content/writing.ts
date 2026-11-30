@@ -8,8 +8,11 @@ import { EN_FROM_IT_WRITING_TASKS } from './en-src/generated/writing-it';
 import { EN_FROM_PT_WRITING_TASKS } from './en-src/generated/writing-pt';
 import { ES_WRITING_TASKS } from './es/writing';
 import { ES_B1_WRITING_TASKS } from './es/b1';
+import { FR_B1_WRITING_TASKS } from './fr/b1';
 import { FR_WRITING_TASKS } from './fr/writing';
+import { IT_B1_WRITING_TASKS } from './it/b1';
 import { IT_WRITING_TASKS } from './it/writing';
+import { PT_B1_WRITING_TASKS } from './pt/b1';
 import { PT_WRITING_TASKS } from './pt/writing';
 import { ZH_WRITING_TASKS } from './zh/writing';
 
@@ -26,13 +29,17 @@ export const WRITING_TASKS: readonly WritingTaskDef[] = [
   ...PT_WRITING_TASKS,
   // Italiano A1 y A2 (docs/IT_A1_A2.md).
   ...IT_WRITING_TASKS,
+  ...IT_B1_WRITING_TASKS,
   // Chino mandarín A1 y A2 (docs/ZH_A1_A2.md).
   ...ZH_WRITING_TASKS,
   // Francés A1 y A2 (docs/FR_A1_A2.md).
   ...FR_WRITING_TASKS,
+  ...FR_B1_WRITING_TASKS,
   // Español rioplatense A1 y A2, con apoyo en inglés (docs/ES_A1_A2.md).
   ...ES_WRITING_TASKS,
   ...ES_B1_WRITING_TASKS,
+  // Portugués de Brasil B1, con apoyo en español (docs/PT_B1.md).
+  ...PT_B1_WRITING_TASKS,
   // Inglés para hablantes de portugués, italiano y francés, A1–B1 (docs/EN_MULTI_SOURCE.md), generadas.
   ...EN_FROM_PT_WRITING_TASKS,
   ...EN_FROM_IT_WRITING_TASKS,
