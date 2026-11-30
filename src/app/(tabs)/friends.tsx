@@ -73,6 +73,7 @@ export default function FriendsScreen() {
     return <ErrorState onRetry={() => void friends.refetch()} />;
 
   const incoming = friends.data.filter((f) => f.state === 'incoming');
+  const outgoing = friends.data.filter((f) => f.state === 'outgoing').length;
   const accepted = sortFriends(friends.data.filter((f) => f.state === 'friends'));
 
   return (
@@ -92,8 +93,8 @@ export default function FriendsScreen() {
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={s.addFriends}
-          // Abre Invitar amigos; la búsqueda por usuario y las solicitudes siguen en /add-friends
-          // (enlace desde Invitar y tarjeta de solicitudes de abajo).
+          // Abre Invitar amigos; la búsqueda por usuario sigue en /add-friends (enlace desde Invitar).
+          // Las solicitudes, con el botón al lado de «Mis amigos».
           onPress={() => router.push('/invite-friends')}
           style={({ pressed }) => [styles.addButton, pressed && styles.pressed]}
         >
@@ -103,22 +104,6 @@ export default function FriendsScreen() {
           </Text>
         </Pressable>
       </View>
-
-      {incoming.length > 0 ? (
-        <Card
-          onPress={() => router.push('/add-friends')}
-          accessibilityLabel={s.requestsA11y(incoming.length)}
-          style={styles.requests}
-        >
-          <UserPlus color={colors.primarySoft} size={22} />
-          <Text variant="bodyStrong" color="textStrong" style={styles.flex}>
-            {incoming.length === 1
-              ? s.wantsToBeFriend(incoming[0]!.username)
-              : s.requestsCount(incoming.length)}
-          </Text>
-          <ChevronRight color={colors.textMuted} size={20} />
-        </Card>
-      ) : null}
 
       <ChallengeFriendsCard friends={accepted} />
 
@@ -133,7 +118,7 @@ export default function FriendsScreen() {
 
       <View style={styles.friendsHeader}>
         <SectionTitle icon={<Users color={colors.primarySoft} size={22} />}>
-          <Text variant="heading" color="textStrong">
+          <Text variant="heading" color="textStrong" numberOfLines={1}>
             {s.myFriends}
             {accepted.length > 0 ? (
               <Text variant="heading" color="textMuted">
@@ -142,22 +127,30 @@ export default function FriendsScreen() {
             ) : null}
           </Text>
         </SectionTitle>
-        {accepted.length > FRIENDS_PREVIEW ? (
+        {/* Las solicitudes van aparte: tus amigos siempre quedan primeros en la lista. */}
+        {incoming.length > 0 || outgoing > 0 ? (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={s.seeAllA11y(showAll)}
-            onPress={() => setShowAll((v) => !v)}
-            hitSlop={8}
-            style={({ pressed }) => [styles.seeAll, pressed && styles.pressed]}
+            accessibilityLabel={s.requestsA11y(incoming.length)}
+            onPress={() => router.push({ pathname: '/add-friends', params: { view: 'requests' } })}
+            hitSlop={6}
+            style={({ pressed }) => [
+              styles.requestsButton,
+              incoming.length > 0 && styles.requestsButtonHot,
+              pressed && styles.pressed,
+            ]}
           >
-            <Text variant="bodyStrong" color="primarySoft">
-              {s.seeAll(showAll)}
+            <UserPlus color={incoming.length > 0 ? colors.gold : colors.primarySoft} size={16} />
+            <Text variant="bodyStrong" color={incoming.length > 0 ? 'gold' : 'primarySoft'}>
+              {s.requests}
             </Text>
-            <ChevronRight
-              color={colors.primarySoft}
-              size={18}
-              style={showAll ? styles.chevronUp : undefined}
-            />
+            {incoming.length > 0 ? (
+              <View style={styles.badge}>
+                <Text variant="caption" style={styles.badgeText}>
+                  {incoming.length}
+                </Text>
+              </View>
+            ) : null}
           </Pressable>
         ) : null}
       </View>
@@ -174,6 +167,24 @@ export default function FriendsScreen() {
           {(showAll ? accepted : accepted.slice(0, FRIENDS_PREVIEW)).map((f) => (
             <FriendCard key={f.userId} friend={f} now={now} />
           ))}
+          {accepted.length > FRIENDS_PREVIEW ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={s.seeAllA11y(showAll)}
+              onPress={() => setShowAll((v) => !v)}
+              hitSlop={8}
+              style={({ pressed }) => [styles.seeAll, pressed && styles.pressed]}
+            >
+              <Text variant="bodyStrong" color="primarySoft">
+                {s.seeAll(showAll)}
+              </Text>
+              <ChevronRight
+                color={colors.primarySoft}
+                size={18}
+                style={showAll ? styles.chevronUp : styles.chevronDown}
+              />
+            </Pressable>
+          ) : null}
         </View>
       )}
 
@@ -206,6 +217,8 @@ function FriendCard({ friend, now }: { friend: FriendEntry; now: number }) {
   const rating = friend.placed ? friend.rating : null;
   const elo = rating !== null ? `${rating} ELO` : null;
   const presence = presenceLabel(friend, now);
+  const action = friend.online || Boolean(friend.inviteCode);
+  const eloInline = narrow || action;
   return (
     <Card style={styles.friendCard}>
       <Pressable
@@ -228,11 +241,11 @@ function FriendCard({ friend, now }: { friend: FriendEntry; now: number }) {
               style={styles.shrink}
             >
               {presence}
-              {narrow && elo ? ` · ${elo}` : ''}
+              {eloInline && elo ? ` · ${elo}` : ''}
             </Text>
           </View>
         </View>
-        {!narrow && rating !== null ? (
+        {!eloInline && rating !== null ? (
           <View style={styles.elo}>
             <RankEmblemForRating rating={rating} size={22} />
             <Text variant="body" color="text">
@@ -241,7 +254,7 @@ function FriendCard({ friend, now }: { friend: FriendEntry; now: number }) {
           </View>
         ) : null}
       </Pressable>
-      {friend.online || friend.inviteCode ? (
+      {action ? (
         <ChallengeAction friend={friend} outline />
       ) : (
         <View style={styles.streak} accessible accessibilityLabel={s.streakA11y(friend.streak)}>
@@ -269,7 +282,29 @@ const useStyles = themedStyles(() =>
       backgroundColor: colors.primary,
     },
     pressed: { opacity: 0.75 },
-    requests: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+    requestsButton: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.xs,
+      paddingHorizontal: spacing.md,
+      paddingVertical: spacing.xs,
+      borderRadius: radii.pill,
+      borderWidth: 1,
+      borderColor: 'rgba(167, 139, 250, 0.4)',
+      backgroundColor: colors.surface,
+    },
+    requestsButtonHot: { borderColor: colors.gold, backgroundColor: 'rgba(245, 197, 66, 0.10)' },
+    badge: {
+      minWidth: 20,
+      height: 20,
+      paddingHorizontal: 5,
+      borderRadius: 10,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: colors.gold,
+    },
+    badgeText: { color: '#1A1300', fontWeight: '800' },
+    chevronDown: { transform: [{ rotate: '90deg' }] },
     list: { gap: spacing.md },
     overline: { fontSize: 13, letterSpacing: 2 },
     sectionTitle: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flexShrink: 1 },
@@ -279,7 +314,13 @@ const useStyles = themedStyles(() =>
       justifyContent: 'space-between',
       gap: spacing.md,
     },
-    seeAll: { flexDirection: 'row', alignItems: 'center', gap: spacing.xxs },
+    seeAll: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: spacing.xxs,
+      minHeight: MIN_TOUCH,
+    },
     chevronUp: { transform: [{ rotate: '-90deg' }] },
     friendCard: {
       flexDirection: 'row',

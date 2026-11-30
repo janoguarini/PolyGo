@@ -1,33 +1,27 @@
-import { router } from 'expo-router';
-import { Inbox, Info, Send } from 'lucide-react-native';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState, type ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
+import { StyleSheet, Text as RNText, View } from 'react-native';
+import Animated, { FadeOut } from 'react-native-reanimated';
 
 import {
-  calmEnter,
   Card,
   ErrorState,
   LoadingState,
   Screen,
   ScreenHeader,
   Text,
+  calmEnter,
   colors,
   radii,
   spacing,
   themedStyles,
 } from '@/design-system';
 import { FormMessage } from '@/features/auth/FormMessage';
-import { useFriends, type FriendEntry } from '@/features/friends/api';
-import { IconTile } from '@/features/friends/components/IconTile';
-import { MyCodeCard } from '@/features/friends/components/MyCodeCard';
+import { useFriends } from '@/features/friends/api';
+import { IncomingRequestCard } from '@/features/friends/components/IncomingRequestCard';
 import { PlayerRow } from '@/features/friends/components/PlayerRow';
 import { PlayerSearchResults, SearchBar } from '@/features/friends/components/PlayerSearch';
-import {
-  CancelRequest,
-  IncomingActions,
-  type Feedback,
-} from '@/features/friends/components/RequestActions';
+import { CancelRequest, type Feedback } from '@/features/friends/components/RequestActions';
 import { useStrings } from '@/i18n';
 import { addFriendsStrings } from '@/i18n/screens/add-friends';
 
@@ -35,12 +29,14 @@ import { addFriendsStrings } from '@/i18n/screens/add-friends';
 const FEEDBACK_MS = 4000;
 
 /**
- * Agregar amigos: buscador arriba. Sin búsqueda se ven tu código y las solicitudes; mientras
- * buscás, sólo los resultados.
+ * Solicitudes de amistad (y buscador de jugadores): sin búsqueda, las recibidas en un renglón con ✓ y ✕
+ * y las enviadas. Tu código vive en Invitar amigos. Mientras buscás, sólo los resultados.
  */
 export default function AddFriendsScreen() {
   const styles = useStyles();
   const s = useStrings(addFriendsStrings);
+  // Desde «Solicitudes» (Amigos) el título es ése; desde Invitar → buscar, «Agregar amigos».
+  const { view } = useLocalSearchParams<{ view?: string }>();
   const friends = useFriends();
   const [query, setQuery] = useState('');
   const [feedback, setFeedback] = useState<Feedback | null>(null);
@@ -63,21 +59,20 @@ export default function AddFriendsScreen() {
   const pending = incoming.length > 0;
 
   const received = (
-    <RequestSection
-      icon={<Inbox color={colors.primarySoft} size={18} />}
-      title={s.received}
-      requests={incoming}
-      highlight
-      empty={s.receivedEmpty}
-      renderAction={(f) => (
-        <IncomingActions userId={f.userId} username={f.username} onFeedback={setFeedback} />
+    <Section emoji="📬" title={s.received} count={incoming.length} highlight>
+      {pending ? (
+        incoming.map((f) => (
+          <IncomingRequestCard key={f.userId} request={f} onFeedback={setFeedback} />
+        ))
+      ) : (
+        <Empty emoji="📭" text={s.receivedEmpty} />
       )}
-    />
+    </Section>
   );
 
   return (
     <Screen onRefresh={() => void friends.refetch()} refreshing={friends.isRefetching}>
-      <ScreenHeader title={s.title} onBack={back} />
+      <ScreenHeader title={view === 'requests' ? s.requestsTitle : s.title} onBack={back} />
 
       <SearchBar query={query} onChange={setQuery} />
 
@@ -90,83 +85,88 @@ export default function AddFriendsScreen() {
       {searching ? (
         <PlayerSearchResults query={query} onFeedback={setFeedback} />
       ) : (
-        <Animated.View entering={FadeIn.duration(250)} style={styles.sections}>
-          {/* Si hay solicitudes para responder, van primero. */}
-          {pending ? received : null}
-          <MyCodeCard />
-          {pending ? null : received}
+        <Animated.View entering={calmEnter()} style={styles.sections}>
+          {received}
 
-          <RequestSection
-            icon={<Send color={colors.primarySoft} size={18} />}
-            title={s.sent}
-            requests={outgoing}
-            subtitle={s.pending}
-            empty={s.sentEmpty}
-            renderAction={(f) => (
-              <CancelRequest userId={f.userId} username={f.username} onFeedback={setFeedback} />
+          <Section emoji="⏳" title={s.sent} count={outgoing.length}>
+            {outgoing.length === 0 ? (
+              <Empty emoji="🔍" text={s.sentEmpty} />
+            ) : (
+              <>
+                {outgoing.map((f) => (
+                  <Card key={f.userId} style={styles.sentCard}>
+                    <PlayerRow
+                      player={f}
+                      subtitle={s.pending}
+                      trailing={
+                        <CancelRequest
+                          userId={f.userId}
+                          username={f.username}
+                          onFeedback={setFeedback}
+                        />
+                      }
+                    />
+                  </Card>
+                ))}
+                <Text variant="caption" color="textSubtle" align="center">
+                  {s.declinedNote}
+                </Text>
+              </>
             )}
-          />
-
-          <View style={styles.note}>
-            <Info color={colors.textSubtle} size={16} style={styles.noteIcon} />
-            <Text variant="caption" style={styles.flex}>
-              {s.declinedNote}
-            </Text>
-          </View>
+          </Section>
         </Animated.View>
       )}
     </Screen>
   );
 }
 
-function RequestSection({
-  icon,
+function Section({
+  emoji,
   title,
-  requests,
-  empty,
-  subtitle,
+  count,
   highlight,
-  renderAction,
+  children,
 }: {
-  icon: ReactNode;
+  emoji: string;
   title: string;
-  requests: FriendEntry[];
-  empty: string;
-  subtitle?: string;
-  /** El contador resalta (solicitudes que esperan tu respuesta). */
+  count: number;
+  /** El contador va en dorado (solicitudes que esperan tu respuesta). */
   highlight?: boolean;
-  renderAction: (f: FriendEntry) => ReactNode;
+  children: ReactNode;
 }) {
   const styles = useStyles();
-  const count = requests.length;
   return (
     <View style={styles.section}>
       <View style={styles.sectionHeader}>
-        <IconTile size={32}>{icon}</IconTile>
+        <RNText style={styles.sectionEmoji}>{emoji}</RNText>
         <Text variant="heading" color="textStrong" style={styles.flex}>
           {title}
         </Text>
         {count > 0 ? (
-          <View style={[styles.count, highlight && styles.countHighlight]}>
-            <Text variant="caption" color={highlight ? 'onPrimary' : 'text'} style={styles.bold}>
+          <View style={[styles.count, highlight && styles.countHot]}>
+            <Text
+              variant="caption"
+              color={highlight ? 'onPrimary' : 'text'}
+              style={[styles.bold, highlight && styles.countHotText]}
+            >
               {count}
             </Text>
           </View>
         ) : null}
       </View>
-      {count === 0 ? (
-        <View style={styles.empty}>
-          <Text variant="caption">{empty}</Text>
-        </View>
-      ) : (
-        requests.map((f, i) => (
-          <Animated.View key={f.userId} entering={calmEnter(60 * i)}>
-            <Card style={[styles.request, highlight && styles.requestHighlight]}>
-              <PlayerRow player={f} subtitle={subtitle} trailing={renderAction(f)} />
-            </Card>
-          </Animated.View>
-        ))
-      )}
+      {children}
+    </View>
+  );
+}
+
+function Empty({ emoji, text }: { emoji: string; text: string }) {
+  const styles = useStyles();
+  return (
+    <View style={styles.empty}>
+      <RNText style={styles.emptyEmoji}>{emoji}</RNText>
+      <Text variant="caption" color="textMuted" style={styles.flex}>
+        {text}
+      </Text>
     </View>
   );
 }
@@ -175,31 +175,33 @@ const useStyles = themedStyles(() =>
   StyleSheet.create({
     flex: { flex: 1 },
     sections: { gap: spacing.xxl },
-    section: { gap: spacing.sm },
+    section: { gap: spacing.md },
     sectionHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+    sectionEmoji: { fontSize: 22, lineHeight: 28 },
     count: {
-      minWidth: 24,
-      height: 24,
+      minWidth: 26,
+      height: 26,
       paddingHorizontal: spacing.xs,
-      borderRadius: 12,
+      borderRadius: 13,
       alignItems: 'center',
       justifyContent: 'center',
       backgroundColor: colors.surfaceHighlight,
     },
-    countHighlight: { backgroundColor: colors.primary },
-    bold: { fontWeight: '700' },
+    countHot: { backgroundColor: colors.gold },
+    countHotText: { color: '#1A1300' },
+    bold: { fontWeight: '800' },
     empty: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.md,
       paddingVertical: spacing.md,
       paddingHorizontal: spacing.lg,
       borderRadius: radii.lg,
       borderWidth: 1,
       borderStyle: 'dashed',
       borderColor: colors.borderStrong,
-      alignItems: 'center',
     },
-    request: { paddingVertical: spacing.md, borderColor: 'rgba(167, 139, 250, 0.2)' },
-    requestHighlight: { borderColor: 'rgba(167, 139, 250, 0.5)' },
-    note: { flexDirection: 'row', gap: spacing.sm, paddingHorizontal: spacing.xs },
-    noteIcon: { marginTop: 1 },
+    emptyEmoji: { fontSize: 26, lineHeight: 32 },
+    sentCard: { paddingVertical: spacing.md, borderColor: 'rgba(167, 139, 250, 0.2)' },
   }),
 );

@@ -4,52 +4,52 @@ import { defineStrings } from '..';
 export const addFriendsStrings = defineStrings({
   es: {
     title: 'Agregar amigos',
+    requestsTitle: 'Solicitudes de amistad',
     received: 'Solicitudes recibidas',
     receivedEmpty: 'No tienes solicitudes nuevas.',
     sent: 'Solicitudes enviadas',
     pending: 'Pendiente',
-    sentEmpty: 'No tienes solicitudes pendientes.',
-    declinedNote:
-      'Si alguien rechaza tu solicitud no te avisamos: la sigues viendo pendiente durante 7 días y después desaparece. Entonces puedes volver a enviársela.',
+    sentEmpty: 'Todavía no enviaste ninguna. Busca a alguien arriba.',
+    declinedNote: 'Si no responden en 7 días, desaparece y puedes volver a enviarla.',
   },
   en: {
     title: 'Add friends',
+    requestsTitle: 'Friend requests',
     received: 'Requests received',
     receivedEmpty: 'You don’t have any new requests.',
     sent: 'Requests sent',
     pending: 'Pending',
-    sentEmpty: 'You don’t have any pending requests.',
-    declinedNote:
-      'If someone declines your request, we won’t tell you: it stays pending for 7 days and then disappears. After that you can send it again.',
+    sentEmpty: 'You haven’t sent any yet. Search for someone above.',
+    declinedNote: 'If there’s no reply in 7 days, it disappears and you can send it again.',
   },
   'pt-BR': {
     title: 'Adicionar amigos',
+    requestsTitle: 'Solicitações de amizade',
     received: 'Solicitações recebidas',
     receivedEmpty: 'Você não tem solicitações novas.',
     sent: 'Solicitações enviadas',
     pending: 'Pendente',
-    sentEmpty: 'Você não tem solicitações pendentes.',
-    declinedNote:
-      'Se alguém recusar sua solicitação, não avisamos: ela continua aparecendo como pendente por 7 dias e depois some. Aí você pode enviar de novo.',
+    sentEmpty: 'Você ainda não enviou nenhuma. Busque alguém acima.',
+    declinedNote: 'Se não responderem em 7 dias, ela some e você pode enviar de novo.',
   },
   it: {
     title: 'Aggiungi amici',
+    requestsTitle: 'Richieste di amicizia',
     received: 'Richieste ricevute',
     receivedEmpty: 'Non hai nuove richieste.',
     sent: 'Richieste inviate',
     pending: 'In attesa',
-    sentEmpty: 'Non hai richieste in attesa.',
-    declinedNote:
-      'Se qualcuno rifiuta la tua richiesta non te lo diciamo: la vedrai in attesa per 7 giorni e poi sparirà. A quel punto potrai inviarla di nuovo.',
+    sentEmpty: 'Non ne hai ancora inviata nessuna. Cerca qualcuno qui sopra.',
+    declinedNote: 'Se non rispondono entro 7 giorni, sparisce e puoi inviarla di nuovo.',
   },
   fr: {
     title: 'Ajouter des amis',
+    requestsTitle: 'Demandes d’ami',
     received: 'Demandes reçues',
     receivedEmpty: 'Tu n’as pas de nouvelle demande.',
     sent: 'Demandes envoyées',
     pending: 'En attente',
-    sentEmpty: 'Tu n’as aucune demande en attente.',
-    declinedNote:
-      'Si quelqu’un refuse ta demande, on ne te prévient pas : elle reste en attente pendant 7 jours, puis disparaît. Tu pourras alors la renvoyer.',
+    sentEmpty: 'Tu n’en as encore envoyé aucune. Cherche quelqu’un ci-dessus.',
+    declinedNote: 'Sans réponse sous 7 jours, elle disparaît et tu peux la renvoyer.',
   },
 });

@@ -7,8 +7,7 @@ export const friendsScreenStrings = defineStrings({
     subtitle: 'Compite y aprende con tus amigos.',
     add: 'Agregar',
     requestsA11y: (n: number) => `${n} solicitudes de amistad. Ver`,
-    wantsToBeFriend: (username: string) => `@${username} quiere ser tu amigo`,
-    requestsCount: (n: number) => `${n} solicitudes de amistad`,
+    requests: 'Solicitudes',
     dailyMissions: 'MISIONES DIARIAS',
     myFriends: 'Mis amigos',
     seeAllA11y: (showingAll: boolean): string =>
@@ -27,8 +26,7 @@ export const friendsScreenStrings = defineStrings({
     subtitle: 'Compete and learn with your friends.',
     add: 'Add',
     requestsA11y: (n: number) => `${n} friend requests. View`,
-    wantsToBeFriend: (username: string) => `@${username} wants to be your friend`,
-    requestsCount: (n: number) => `${n} friend requests`,
+    requests: 'Requests',
     dailyMissions: 'DAILY MISSIONS',
     myFriends: 'My friends',
     seeAllA11y: (showingAll: boolean): string =>
@@ -47,8 +45,7 @@ export const friendsScreenStrings = defineStrings({
     subtitle: 'Compita e aprenda com seus amigos.',
     add: 'Adicionar',
     requestsA11y: (n: number) => `${n} solicitações de amizade. Ver`,
-    wantsToBeFriend: (username: string) => `@${username} quer ser seu amigo`,
-    requestsCount: (n: number) => `${n} solicitações de amizade`,
+    requests: 'Solicitações',
     dailyMissions: 'MISSÕES DIÁRIAS',
     myFriends: 'Meus amigos',
     seeAllA11y: (showingAll: boolean): string =>
@@ -67,8 +64,7 @@ export const friendsScreenStrings = defineStrings({
     subtitle: 'Sfida e impara con i tuoi amici.',
     add: 'Aggiungi',
     requestsA11y: (n: number) => `${n} richieste di amicizia. Vedi`,
-    wantsToBeFriend: (username: string) => `@${username} vuole essere tuo amico`,
-    requestsCount: (n: number) => `${n} richieste di amicizia`,
+    requests: 'Richieste',
     dailyMissions: 'MISSIONI GIORNALIERE',
     myFriends: 'I miei amici',
     seeAllA11y: (showingAll: boolean): string =>
@@ -87,8 +83,7 @@ export const friendsScreenStrings = defineStrings({
     subtitle: 'Affronte tes amis et apprends avec eux.',
     add: 'Ajouter',
     requestsA11y: (n: number) => `${n} demandes d’ami. Voir`,
-    wantsToBeFriend: (username: string) => `@${username} veut être ton ami`,
-    requestsCount: (n: number) => `${n} demandes d’ami`,
+    requests: 'Demandes',
     dailyMissions: 'MISSIONS DU JOUR',
     myFriends: 'Mes amis',
     seeAllA11y: (showingAll: boolean): string =>

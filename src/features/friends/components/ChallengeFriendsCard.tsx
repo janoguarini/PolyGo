@@ -20,10 +20,7 @@ import { useStrings } from '@/i18n';
 import type { FriendEntry } from '../api';
 import { friendsStrings } from '../strings';
 import { IconTile } from './IconTile';
-import { PlayerRow, StatusTag } from './PlayerRow';
-
-/** Amigos conectados a la vista en la tarjeta (el resto, en "Mis amigos"). */
-const MAX_ONLINE = 5;
+import { StatusTag } from './PlayerRow';
 
 /** Ancho / alto de assets/mascot/challenge.webp. */
 const FOX_ASPECT = 520 / 486;
@@ -110,12 +107,11 @@ function Pill({
   );
 }
 
-/** Tarjeta principal: el zorro, amigos en línea (cada uno con "Desafiar") o cómo empezar. */
+/** Tarjeta principal: el zorro, cuántos amigos hay en línea y «Agregar amigos». */
 export function ChallengeFriendsCard({ friends }: { friends: FriendEntry[] }) {
   const styles = useStyles();
   const t = useStrings(friendsStrings);
   const online = friends.filter((f) => f.online);
-  const codeIsMain = friends.length > 0 && online.length === 0;
   return (
     <View style={styles.glow}>
       <LinearGradient
@@ -151,39 +147,20 @@ export function ChallengeFriendsCard({ friends }: { friends: FriendEntry[] }) {
           </View>
         </View>
 
-        {friends.length === 0 ? (
-          <Button
-            label={t.addFriends}
-            icon={<UserPlus color={colors.onPrimary} size={20} />}
-            onPress={() => router.push('/invite-friends')}
-            style={styles.glowButton}
-          />
-        ) : online.length === 0 ? (
-          <Text color="textMuted">{t.noneOnline}</Text>
-        ) : (
-          <View style={styles.list}>
-            {online.slice(0, MAX_ONLINE).map((f) => (
-              <PlayerRow
-                key={f.userId}
-                player={f}
-                online
-                trailing={<ChallengeAction friend={f} />}
-              />
-            ))}
-            {online.length > MAX_ONLINE ? (
-              <Text variant="caption">{t.moreOnline(online.length - MAX_ONLINE)}</Text>
-            ) : null}
-          </View>
-        )}
-
+        {/* Siempre «Agregar amigos» (Invitar y recompensas): para desafiar, «Mis amigos» abajo. */}
+        <Button
+          label={t.addFriends}
+          icon={<UserPlus color={colors.onPrimary} size={20} />}
+          onPress={() => router.push('/invite-friends')}
+          style={styles.glowButton}
+        />
         {friends.length > 0 ? (
           <Button
             label={t.challengeWithCode}
-            variant={codeIsMain ? 'primary' : 'ghost'}
-            icon={<KeyRound color={codeIsMain ? colors.onPrimary : colors.textMuted} size={18} />}
+            variant="ghost"
+            icon={<KeyRound color={colors.textMuted} size={18} />}
             accessibilityHint={t.challengeWithCodeHint}
             onPress={() => router.push('/challenge-friend')}
-            style={codeIsMain ? styles.glowButton : undefined}
           />
         ) : null}
       </LinearGradient>
@@ -209,7 +186,6 @@ const useStyles = themedStyles(() =>
     title: { fontSize: 22, lineHeight: 27, fontWeight: '800' },
     onlineCount: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
     dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.success },
-    list: { gap: spacing.md },
     glowButton: {
       shadowColor: colors.primaryBright,
       shadowOpacity: 0.7,
