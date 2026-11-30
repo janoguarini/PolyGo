@@ -1,12 +1,16 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
 
+import { ENERGY_AD_UNITS } from '@shared/admobSsv';
+
 import {
   ADS_MODE,
+  LIVE_APP_IDS,
+  LIVE_UNITS,
   REQUEST_OPTIONS,
   TEST_APP_IDS,
   adUnitsFor,
-  assertTestAdUnit,
+  assertAdUnitAllowed,
   isGoogleTestId,
 } from '../config';
 import { createAdsController } from '../controller';
@@ -20,39 +24,53 @@ import type { AdReward, AdsNativeAdapter, ConsentState, FullscreenAdHandle } fro
 const REAL_PUBLISHER = '6557649928705174';
 const root = join(__dirname, '..', '..', '..', '..');
 
-describe('config: sólo IDs de prueba', () => {
-  it('las unidades de iOS y Android son del publisher de prueba de Google', () => {
+describe('config: prueba en desarrollo, bloques reales de PolyGo en producción', () => {
+  it('en desarrollo las unidades son las de prueba de Google', () => {
     for (const platform of ['ios', 'android']) {
-      const units = adUnitsFor(platform)!;
+      const units = adUnitsFor(platform, 'test')!;
       for (const id of Object.values(units)) {
         expect(isGoogleTestId(id)).toBe(true);
         expect(id).not.toContain(REAL_PUBLISHER);
       }
     }
-    expect(adUnitsFor('web')).toBeNull();
+    expect(adUnitsFor('web', 'test')).toBeNull();
   });
 
-  it('los App IDs de app.json son los de prueba y coinciden con config.ts', () => {
+  it('en producción son los bloques reales de PolyGo (y el de energía coincide con el servidor)', () => {
+    for (const platform of ['ios', 'android'] as const) {
+      const units = adUnitsFor(platform, 'live')!;
+      expect(units).toEqual(LIVE_UNITS[platform]);
+      for (const id of Object.values(units)) expect(id).toContain(`ca-app-pub-${REAL_PUBLISHER}/`);
+      expect(ENERGY_AD_UNITS).toContain(units.rewardedEnergy);
+    }
+    expect(adUnitsFor('ios', 'off')).toBeNull();
+    expect(adUnitsFor('web', 'live')).toBeNull();
+  });
+
+  it('los App IDs de app.json son los reales de PolyGo y coinciden con config.ts', () => {
     const appJson = JSON.parse(readFileSync(join(root, 'app.json'), 'utf8'));
     const entry = appJson.expo.plugins.find(
       (p: unknown) => Array.isArray(p) && p[0] === 'react-native-google-mobile-ads',
     );
     expect(entry).toBeDefined();
-    expect(entry[1].androidAppId).toBe(TEST_APP_IDS.android);
-    expect(entry[1].iosAppId).toBe(TEST_APP_IDS.ios);
-    expect(isGoogleTestId(entry[1].androidAppId)).toBe(true);
-    expect(isGoogleTestId(entry[1].iosAppId)).toBe(true);
+    expect(entry[1].androidAppId).toBe(LIVE_APP_IDS.android);
+    expect(entry[1].iosAppId).toBe(LIVE_APP_IDS.ios);
+    expect(isGoogleTestId(entry[1].iosAppId)).toBe(false);
     // Sin ATT: no se declara NSUserTrackingUsageDescription.
     expect(entry[1].userTrackingUsageDescription).toBeUndefined();
-    expect(JSON.stringify(appJson)).not.toContain(REAL_PUBLISHER);
   });
 
-  it('rechaza cualquier unidad que no sea de prueba', () => {
-    // ID ficticio con formato válido (no es de ninguna cuenta real).
-    expect(() => assertTestAdUnit('ca-app-pub-1111111111111111/2222222222')).toThrow(
-      'ads_non_test_unit_blocked',
-    );
-    expect(() => assertTestAdUnit('ca-app-pub-3940256099942544/1033173712')).not.toThrow();
+  it('desarrollo sólo carga bloques de prueba; producción sólo los reales de PolyGo', () => {
+    const fake = 'ca-app-pub-1111111111111111/2222222222';
+    const test = 'ca-app-pub-3940256099942544/1033173712';
+    const live = LIVE_UNITS.ios.rewardedEnergy;
+    expect(() => assertAdUnitAllowed(test, 'test')).not.toThrow();
+    expect(() => assertAdUnitAllowed(live, 'test')).toThrow('ads_unit_not_allowed');
+    expect(() => assertAdUnitAllowed(live, 'live')).not.toThrow();
+    expect(() => assertAdUnitAllowed(test, 'live')).toThrow('ads_unit_not_allowed');
+    expect(() => assertAdUnitAllowed(fake, 'live')).toThrow('ads_unit_not_allowed');
+    expect(() => assertAdUnitAllowed(test, 'off')).toThrow('ads_unit_not_allowed');
+    expect(TEST_APP_IDS.ios).toContain('3940256099942544');
   });
 
   it('en Jest (__DEV__) el modo es test y los pedidos son no personalizados', () => {

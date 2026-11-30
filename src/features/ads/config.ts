@@ -13,10 +13,14 @@ import { Platform } from 'react-native';
  * Para reemplazarlos en una fase futura se cambian únicamente este archivo y app.json.
  */
 
-/** 'test' = anuncios de prueba de Google; 'off' = sin SDK ni anuncios. No existe 'live' todavía. */
-export type AdsMode = 'test' | 'off';
+/**
+ * 'test' = anuncios de prueba de Google (builds de desarrollo); 'live' = anuncios reales de la cuenta
+ * de PolyGo (preview y producción); 'off' = sin SDK ni anuncios.
+ * Desarrollo NUNCA pide anuncios reales (pedir y tocar los propios puede suspender la cuenta).
+ */
+export type AdsMode = 'test' | 'live' | 'off';
 
-export const ADS_MODE: AdsMode = __DEV__ ? 'test' : 'off';
+export const ADS_MODE: AdsMode = __DEV__ ? 'test' : 'live';
 
 /** Publisher de ejemplo de Google: todo ID de prueba oficial empieza así. */
 export const GOOGLE_TEST_PUBLISHER = 'ca-app-pub-3940256099942544';
@@ -44,8 +48,13 @@ const TEST_UNITS = {
 
 export type AdPlacement = 'interstitial' | 'rewardedEnergy' | 'rewardedSkin';
 
-export function adUnitsFor(platform: string): Record<AdPlacement, string> | null {
+export function adUnitsFor(
+  platform: string,
+  mode: AdsMode = ADS_MODE,
+): Record<AdPlacement, string> | null {
   if (platform !== 'android' && platform !== 'ios') return null;
+  if (mode === 'off') return null;
+  if (mode === 'live') return { ...LIVE_UNITS[platform] };
   const units = TEST_UNITS[platform];
   return {
     interstitial: units.interstitial,
@@ -56,22 +65,23 @@ export function adUnitsFor(platform: string): Record<AdPlacement, string> | null
   };
 }
 
-/** Unidades para esta plataforma (null en web u otras: ahí no hay anuncios). */
-export const AD_UNITS = adUnitsFor(Platform.OS);
-
 /** ¿Es un ID (de app o de unidad) del publisher de prueba de Google? */
 export function isGoogleTestId(id: string): boolean {
   return id.startsWith(`${GOOGLE_TEST_PUBLISHER}/`) || id.startsWith(`${GOOGLE_TEST_PUBLISHER}~`);
 }
 
+/** ¿Es uno de los bloques reales de la cuenta de PolyGo? */
+export function isLiveUnit(id: string): boolean {
+  return Object.values(LIVE_UNITS).some((units) => (Object.values(units) as string[]).includes(id));
+}
+
 /**
- * Cinturón de seguridad: en Fase 1 nunca se pide un anuncio con un ID que no sea de prueba.
- * Si alguien cambia los IDs de arriba por reales, los servicios se niegan a cargar.
+ * Cinturón de seguridad: en desarrollo sólo se cargan bloques de prueba de Google; en producción,
+ * sólo los bloques reales de PolyGo. Cualquier otro ID (o uno real en desarrollo) se niega a cargar.
  */
-export function assertTestAdUnit(id: string): void {
-  if (!isGoogleTestId(id)) {
-    throw new Error('ads_non_test_unit_blocked');
-  }
+export function assertAdUnitAllowed(id: string, mode: AdsMode = ADS_MODE): void {
+  const ok = mode === 'test' ? isGoogleTestId(id) : mode === 'live' ? isLiveUnit(id) : false;
+  if (!ok) throw new Error('ads_unit_not_allowed');
 }
 
 /**
@@ -81,11 +91,10 @@ export function assertTestAdUnit(id: string): void {
 export const REQUEST_OPTIONS = { requestNonPersonalizedAdsOnly: true } as const;
 
 /**
- * IDs REALES de la cuenta de AdMob de PolyGo (2026-11-30). Todavía NO se usan: ADS_MODE no tiene
- * modo 'live' y el config plugin de app.json sigue con los App IDs de prueba. Antes de activarlos:
- * política de privacidad sin «sin publicidad», fichas de las tiendas, app vinculada a su tienda en
- * AdMob (hoy «Publicación limitada») y la verificación del servidor (admob-ssv) configurada en los
- * dos bloques de energía. Los bloques de energía también están en shared/admobSsv.ts (ENERGY_AD_UNITS).
+ * IDs REALES de la cuenta de AdMob de PolyGo, activos desde 2026-11-30 en preview y producción
+ * (ADS_MODE 'live'). Los App IDs están también en app.json (config plugin). Hoy sólo se muestra el
+ * video de energía (AdEnergyButton); intersticial y marco quedan sin usar fuera del panel de prueba.
+ * Los bloques de energía también están en shared/admobSsv.ts (ENERGY_AD_UNITS) para el servidor.
  */
 export const LIVE_APP_IDS = {
   ios: 'ca-app-pub-6557649928705174~8435431668',
@@ -104,3 +113,6 @@ export const LIVE_UNITS = {
     rewardedSkin: 'ca-app-pub-6557649928705174/8827925703',
   },
 } as const;
+
+/** Unidades para esta plataforma (null en web u otras: ahí no hay anuncios). */
+export const AD_UNITS = adUnitsFor(Platform.OS);

@@ -45,6 +45,7 @@ import {
   spacing,
   themedStyles,
 } from '@/design-system';
+import { FramedAvatar } from '@/features/cosmetics/FramedAvatar';
 import { FormMessage } from '@/features/auth/FormMessage';
 import {
   referralErrorMessage,
@@ -264,6 +265,9 @@ function MilestoneCard({
   }, [celebrate, scale]);
   const badge = r.badges[milestone.badge];
   const items = milestone.items.map((id) => cosmeticById(id)).filter((i) => i !== undefined);
+  // Si la recompensa trae una skin, se muestra su arte (con el marco, si también lo trae).
+  const skin = items.find((i) => i.kind === 'skin');
+  const frame = items.find((i) => i.kind === 'frame');
   const missing = Math.max(0, milestone.at - qualified);
   const plusDays = milestone.plus_days ?? 0;
   // El premio principal del hito (como en el diseño): lo legendario, la skin, Plus o los Polys.
@@ -303,7 +307,9 @@ function MilestoneCard({
           end={{ x: 1, y: 1 }}
           style={[styles.milestoneIcon, !unlocked && !isNext && styles.dim]}
         >
-          {top ? (
+          {skin ? (
+            <FramedAvatar avatarId={skin.id} frameId={frame?.id ?? null} size={58} instant />
+          ) : top ? (
             <Crown color={colors.brandSolid} size={26} fill={colors.brandSolid} />
           ) : items.length > 0 ? (
             <Shirt color={colors.onPrimary} size={24} />
@@ -530,8 +536,8 @@ const useStyles = themedStyles(() =>
     energyIcon: { alignItems: 'center', justifyContent: 'center' },
     energyZap: { position: 'absolute', top: -10, right: -3 },
     milestoneIcon: {
-      width: 52,
-      height: 52,
+      width: 64,
+      height: 64,
       borderRadius: radii.md,
       alignItems: 'center',
       justifyContent: 'center',

@@ -16,7 +16,7 @@ import mobileAds, {
 } from 'react-native-google-mobile-ads';
 
 import { CONSENT_DEBUG } from './consentDebug';
-import { REQUEST_OPTIONS, assertTestAdUnit } from './config';
+import { REQUEST_OPTIONS, assertAdUnitAllowed } from './config';
 import type { AdReward, AdsNativeAdapter, ConsentState, FullscreenAdHandle } from './types';
 
 function toConsentState(info: AdsConsentInfo): ConsentState {
@@ -101,11 +101,11 @@ export const googleAds: AdsNativeAdapter = {
     await mobileAds().initialize();
   },
   createInterstitial(adUnitId) {
-    assertTestAdUnit(adUnitId);
+    assertAdUnitAllowed(adUnitId);
     return wrapInterstitial(InterstitialAd.createForAdRequest(adUnitId, REQUEST_OPTIONS));
   },
   createRewarded(adUnitId, ssv) {
-    assertTestAdUnit(adUnitId);
+    assertAdUnitAllowed(adUnitId);
     return wrapRewarded(
       RewardedAd.createForAdRequest(adUnitId, {
         ...REQUEST_OPTIONS,
