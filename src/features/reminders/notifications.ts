@@ -58,16 +58,22 @@ export function saveReminderPrefs(prefs: ReminderPrefs) {
   return deviceStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
 }
 
-/** Si la app está abierta no hace falta el aviso: ya estás practicando. */
+/**
+ * Si la app está abierta no hace falta el aviso: ya estás practicando. Excepción: los avisos de venta
+ * de janitogap («¡ka-ching!», data.type = 'sale', shared/salesAlert.ts) se muestran y suenan igual.
+ */
 export function configureNotifications() {
   if (!remindersSupported) return;
   Notifications.setNotificationHandler({
-    handleNotification: async () => ({
-      shouldShowBanner: false,
-      shouldShowList: true,
-      shouldPlaySound: false,
-      shouldSetBadge: false,
-    }),
+    handleNotification: async (notification) => {
+      const sale = notification.request.content.data?.type === 'sale';
+      return {
+        shouldShowBanner: sale,
+        shouldShowList: true,
+        shouldPlaySound: sale,
+        shouldSetBadge: false,
+      };
+    },
   });
 }
 
