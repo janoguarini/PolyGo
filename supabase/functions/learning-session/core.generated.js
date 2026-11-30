@@ -88,7 +88,8 @@ var LANGUAGES = [
     speechLocale: "es-MX",
     script: "latin",
     variant: "Español neutro de Latinoamérica (tú y ustedes)",
-    levels: ["A1", "A2"],
+    // B1 (13 unidades) publicado en producción el 2026-11-27 (docs/ES_B1.md).
+    levels: ["A1", "A2", "B1"],
     support: { code: "en", targetName: "Spanish" }
   }
 ];

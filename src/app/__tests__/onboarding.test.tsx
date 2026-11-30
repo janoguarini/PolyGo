@@ -67,7 +67,7 @@ describe('registro gamificado', () => {
     expect(screen.getByText('Idiomas para hablantes de italiano')).toBeTruthy();
     expect(screen.getByText('Idiomas para hablantes de francés')).toBeTruthy();
     // El español (para hablantes de inglés) queda dentro de su sección, cerrada.
-    expect(screen.queryByLabelText('Español, A1–A2')).toBeNull();
+    expect(screen.queryByLabelText('Español, A1–B1')).toBeNull();
     await fireEvent.press(screen.getByLabelText('Italiano, A1–A2'));
     expect(screen.getByLabelText('Italiano, A1–A2').props.accessibilityState).toMatchObject({
       selected: true,
@@ -173,7 +173,7 @@ describe('registro en otros idiomas de interfaz', () => {
       'en',
       'Let’s go! 🚀',
       'Which language do you want to learn?',
-      'Spanish, A1–A2',
+      'Spanish, A1–B1',
       'For English speakers',
     ],
     [
@@ -251,7 +251,7 @@ describe('registro en otros idiomas de interfaz', () => {
       'For Italian speakers, 1 course',
       'For French speakers, 1 course',
     ]);
-    expect(screen.getByLabelText('Spanish, A1–A2')).toBeTruthy();
+    expect(screen.getByLabelText('Spanish, A1–B1')).toBeTruthy();
     expect(screen.queryByLabelText('Italian, A1–A2')).toBeNull();
     await fireEvent.press(sections[1]!);
     await fireEvent.press(screen.getByLabelText('Italian, A1–A2'));
