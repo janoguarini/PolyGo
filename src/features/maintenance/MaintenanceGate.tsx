@@ -1,3 +1,4 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, AppState, Image, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -107,6 +108,19 @@ export function MaintenanceGate() {
   return <MaintenanceScreen status={status} checking={checking} onRetry={() => void retry()} />;
 }
 
+/** Banderas de los idiomas de PolyGo, en ronda alrededor del zorro (ángulo en grados, 0 = arriba). */
+const RING = [
+  { flag: '🇺🇸', deg: -60 },
+  { flag: '🇪🇸', deg: 0 },
+  { flag: '🇫🇷', deg: 60 },
+  { flag: '🇮🇹', deg: 120 },
+  { flag: '🇧🇷', deg: 180 },
+  { flag: '🇨🇳', deg: 240 },
+] as const;
+const HERO = 280;
+const RING_RADIUS = 118;
+const BUBBLE = 50;
+
 function MaintenanceScreen({
   status,
   checking,
@@ -130,56 +144,110 @@ function MaintenanceScreen({
   const remaining = maintenanceRemainingMs(status, now);
 
   return (
-    <View
-      style={[
-        styles.overlay,
-        { paddingTop: insets.top + spacing.xl, paddingBottom: insets.bottom + spacing.xl },
-      ]}
-      accessibilityViewIsModal
-    >
-      <View style={styles.content}>
-        <Image
-          source={mascotThinking}
-          style={styles.mascot}
-          resizeMode="contain"
-          accessible={false}
-        />
-        <Text variant="title" align="center" accessibilityRole="header">
-          {t.title}
-        </Text>
-        <Text color="textMuted" align="center">
-          {custom ?? t.message}
-        </Text>
-        {remaining !== null ? (
-          <View style={styles.countdown} accessibilityLiveRegion="polite">
-            {remaining > 0 ? (
-              <>
-                <Text variant="overline" color="primarySoft">
-                  {t.backIn}
-                </Text>
-                <Text style={styles.clock}>{formatCountdown(remaining)}</Text>
-              </>
-            ) : (
-              <Text variant="bodyStrong" align="center">
-                {t.almost}
-              </Text>
-            )}
-          </View>
-        ) : null}
-        <Text variant="caption" color="textMuted" align="center">
-          {t.safe}
-        </Text>
-      </View>
-      {checking ? (
-        <View style={styles.checking}>
-          <ActivityIndicator color={colors.primaryBright} />
-          <Text variant="caption" color="textMuted">
-            {t.checking}
+    <View style={styles.overlay} accessibilityViewIsModal>
+      <LinearGradient
+        colors={[colors.brandSolid, colors.background, colors.backgroundDeep]}
+        locations={[0, 0.55, 1]}
+        style={StyleSheet.absoluteFill}
+      />
+      <View
+        style={[
+          styles.body,
+          { paddingTop: insets.top + spacing.lg, paddingBottom: insets.bottom + spacing.lg },
+        ]}
+      >
+        <View style={styles.badge}>
+          <Text variant="overline" color="gold">
+            🛠️ {t.badge}
           </Text>
         </View>
-      ) : (
-        <Button label={t.retry} variant="ghost" onPress={onRetry} />
-      )}
+
+        <View style={styles.content}>
+          {/* Zorro con halo y las banderas de los idiomas alrededor (quieto: sin animación). */}
+          <View style={styles.hero} accessible={false}>
+            <View style={styles.haloOuter} />
+            <View style={styles.haloInner} />
+            {RING.map(({ flag, deg }) => {
+              const rad = (deg * Math.PI) / 180;
+              return (
+                <View
+                  key={flag}
+                  style={[
+                    styles.bubble,
+                    {
+                      left: HERO / 2 + RING_RADIUS * Math.sin(rad) - BUBBLE / 2,
+                      top: HERO / 2 - RING_RADIUS * Math.cos(rad) - BUBBLE / 2,
+                    },
+                  ]}
+                >
+                  <Text style={styles.flag}>{flag}</Text>
+                </View>
+              );
+            })}
+            {/* Brillitos en los huecos entre banderas (a 30° y 210°). */}
+            {[30, 210].map((deg) => {
+              const rad = (deg * Math.PI) / 180;
+              return (
+                <Text
+                  key={deg}
+                  style={[
+                    styles.spark,
+                    {
+                      left: HERO / 2 + RING_RADIUS * Math.sin(rad) - 12,
+                      top: HERO / 2 - RING_RADIUS * Math.cos(rad) - 12,
+                    },
+                  ]}
+                >
+                  ✨
+                </Text>
+              );
+            })}
+            <Image source={mascotThinking} style={styles.mascot} resizeMode="contain" />
+          </View>
+
+          <Text variant="title" align="center" accessibilityRole="header" style={styles.title}>
+            {t.title}
+          </Text>
+          <Text color="text" align="center" style={styles.message}>
+            {custom ?? t.message}
+          </Text>
+
+          {remaining !== null ? (
+            <View style={styles.countdown} accessibilityLiveRegion="polite">
+              {remaining > 0 ? (
+                <>
+                  <Text variant="overline" color="primarySoft">
+                    ⏳ {t.backIn}
+                  </Text>
+                  <Text style={styles.clock}>{formatCountdown(remaining)}</Text>
+                </>
+              ) : (
+                <Text variant="bodyStrong" align="center">
+                  ⏳ {t.almost}
+                </Text>
+              )}
+            </View>
+          ) : null}
+
+          <View style={styles.safe}>
+            <Text style={styles.safeIcon}>🔒</Text>
+            <Text variant="caption" color="text" style={styles.flex}>
+              {t.safe}
+            </Text>
+          </View>
+        </View>
+
+        {checking ? (
+          <View style={styles.checking}>
+            <ActivityIndicator color={colors.primaryBright} />
+            <Text variant="caption" color="textMuted">
+              {t.checking}
+            </Text>
+          </View>
+        ) : (
+          <Button label={`🔄 ${t.retry}`} variant="secondary" onPress={onRetry} />
+        )}
+      </View>
     </View>
   );
 }
@@ -195,35 +263,92 @@ const useStyles = themedStyles(() =>
       zIndex: 1000,
       elevation: 1000,
       backgroundColor: colors.background,
-      paddingHorizontal: spacing.xl,
-      justifyContent: 'space-between',
     },
-    content: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.lg },
-    mascot: { width: 180, height: 180 },
+    body: { flex: 1, paddingHorizontal: spacing.xl, justifyContent: 'space-between' },
+    flex: { flex: 1 },
+    badge: {
+      alignSelf: 'center',
+      paddingHorizontal: spacing.md,
+      paddingVertical: spacing.xs,
+      borderRadius: radii.pill,
+      borderWidth: 1,
+      borderColor: colors.gold,
+      backgroundColor: colors.inset,
+    },
+    content: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.md },
+    hero: { width: HERO, height: HERO, alignItems: 'center', justifyContent: 'center' },
+    haloOuter: {
+      position: 'absolute',
+      width: 230,
+      height: 230,
+      borderRadius: 115,
+      backgroundColor: colors.primary,
+      opacity: 0.16,
+    },
+    haloInner: {
+      position: 'absolute',
+      width: 170,
+      height: 170,
+      borderRadius: 85,
+      backgroundColor: colors.primaryBright,
+      opacity: 0.22,
+      borderWidth: 2,
+      borderColor: colors.brandBorder,
+    },
+    bubble: {
+      position: 'absolute',
+      width: BUBBLE,
+      height: BUBBLE,
+      borderRadius: BUBBLE / 2,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: colors.surfaceRaised,
+      borderWidth: 2,
+      borderColor: colors.brandBorder,
+    },
+    flag: { fontSize: 26, lineHeight: 32 },
+    spark: { position: 'absolute', fontSize: 20, lineHeight: 24 },
+    mascot: { width: 150, height: 150 },
+    title: { marginTop: spacing.xs },
+    message: { maxWidth: 340 },
     countdown: {
       alignItems: 'center',
-      gap: spacing.xs,
-      paddingVertical: spacing.lg,
+      gap: spacing.xxs,
+      marginTop: spacing.xs,
+      paddingVertical: spacing.md,
       paddingHorizontal: spacing.xxl,
       borderRadius: radii.xl,
       backgroundColor: colors.brandSolid,
-      borderWidth: 1,
-      borderColor: colors.brandBorder,
-      minWidth: 200,
+      borderWidth: 2,
+      borderColor: colors.gold,
+      minWidth: 220,
     },
     clock: {
-      fontSize: 44,
-      lineHeight: 52,
-      fontWeight: '800',
-      color: colors.textStrong,
+      fontSize: 48,
+      lineHeight: 56,
+      fontWeight: '900',
+      color: colors.gold,
       fontVariant: ['tabular-nums'],
     },
+    safe: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.sm,
+      maxWidth: 360,
+      paddingVertical: spacing.sm,
+      paddingHorizontal: spacing.md,
+      borderRadius: radii.lg,
+      backgroundColor: colors.inset,
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
+    safeIcon: { fontSize: 18, lineHeight: 22 },
     checking: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
       gap: spacing.sm,
-      minHeight: 48,
+      minHeight: 52,
     },
   }),
 );

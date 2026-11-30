@@ -62,7 +62,7 @@ it('prendido: tapa la app con cuenta regresiva, pausa la red y la renovación de
   await flush();
   expect(screen.getByText('¡Estamos mejorando PolyGo!')).toBeTruthy();
   expect(screen.getByText('Estamos ampliando el servidor.')).toBeTruthy();
-  expect(screen.getByText('Volvemos en')).toBeTruthy();
+  expect(screen.getByText(/Volvemos en/)).toBeTruthy();
   expect(screen.getByText(/^(10:00|9:5\d)$/)).toBeTruthy();
   expect(screen.getByText(/No hace falta volver a iniciar sesión/)).toBeTruthy();
   expect(mockOffline).toHaveBeenLastCalledWith(true);
@@ -76,7 +76,7 @@ it('al apagarse desaparece y reanuda todo (sin cerrar sesión)', async () => {
   expect(screen.getByText('¡Estamos mejorando PolyGo!')).toBeTruthy();
 
   mockResponse = json({ active: false });
-  await fireEvent.press(screen.getByText('Reintentar'));
+  await fireEvent.press(screen.getByText(/Reintentar/));
   await flush();
   expect(screen.queryByText('¡Estamos mejorando PolyGo!')).toBeNull();
   expect(mockOffline).toHaveBeenLastCalledWith(false);

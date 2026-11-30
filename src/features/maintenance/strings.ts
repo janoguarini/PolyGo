@@ -3,6 +3,7 @@ import { defineStrings } from '@/i18n';
 /** Pantalla de mantenimiento (MaintenanceGate). */
 export const maintenanceStrings = defineStrings({
   es: {
+    badge: 'Mantenimiento',
     title: '¡Estamos mejorando PolyGo!',
     message: 'Estamos haciendo unas mejoras en el servidor. Vuelve en unos minutos.',
     backIn: 'Volvemos en',
@@ -12,6 +13,7 @@ export const maintenanceStrings = defineStrings({
     checking: 'Comprobando…',
   },
   en: {
+    badge: 'Maintenance',
     title: 'We’re improving PolyGo!',
     message: 'We’re making some improvements to our servers. Please come back in a few minutes.',
     backIn: 'Back in',
@@ -21,6 +23,7 @@ export const maintenanceStrings = defineStrings({
     checking: 'Checking…',
   },
   'pt-BR': {
+    badge: 'Manutenção',
     title: 'Estamos melhorando o PolyGo!',
     message: 'Estamos fazendo algumas melhorias no servidor. Volte em alguns minutos.',
     backIn: 'Voltamos em',
@@ -30,6 +33,7 @@ export const maintenanceStrings = defineStrings({
     checking: 'Verificando…',
   },
   it: {
+    badge: 'Manutenzione',
     title: 'Stiamo migliorando PolyGo!',
     message: 'Stiamo facendo alcuni miglioramenti al server. Torna tra qualche minuto.',
     backIn: 'Torniamo tra',
@@ -39,6 +43,7 @@ export const maintenanceStrings = defineStrings({
     checking: 'Controllo…',
   },
   fr: {
+    badge: 'Maintenance',
     title: 'On améliore PolyGo !',
     message: 'Nous apportons quelques améliorations au serveur. Reviens dans quelques minutes.',
     backIn: 'De retour dans',
