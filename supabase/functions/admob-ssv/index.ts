@@ -12,6 +12,9 @@
 //   3. grant_ad_energy (service_role) decide: +1 energía si no es Plus / Sin publicidad, si le quedan
 //      videos hoy (3 por día UTC) y si la energía no está llena. Idempotente por transaction_id.
 //
+// La consola de AdMob prueba la URL con un callback firmado de verdad, pero sin user_id
+// (ad_unit 1234567890): firma válida, sin premio → 200 «ignored», y la URL se acepta.
+//
 // Responde 200 a todo callback con firma válida (aunque no dé premio), para que Google no reintente
 // algo que ya se decidió. Un error de la base responde 500: Google reintenta y la transacción no se
 // cuenta dos veces.
@@ -60,8 +63,6 @@ Deno.serve(async (req) => {
   const url = new URL(req.url);
   // La query cruda: lo firmado es el texto tal como llegó, sin decodificar.
   const callback = parseSsvQuery(url.search);
-  // La consola de AdMob prueba la URL con un GET sin parámetros: se responde 200 para que la acepte.
-  if (!url.search || url.search === '?') return json({ ok: true });
   if (!callback) return json({ error: 'bad_request' }, 400);
 
   let keys: VerifierKey[];

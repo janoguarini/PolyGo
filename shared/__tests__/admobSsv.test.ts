@@ -28,8 +28,8 @@ const USER = '267762e4-8145-4e48-900b-9b14ccefb59b';
 const NOW = Date.parse('2026-12-01T12:00:00Z');
 
 /** Arma la query como la manda Google: los datos, la firma DER en base64url y el key_id al final. */
-function callback(overrides: Record<string, string> = {}): string {
-  const fields: Record<string, string> = {
+function callback(overrides: Record<string, string | null> = {}): string {
+  const fields: Record<string, string | null> = {
     ad_network: '5450213213286189855',
     ad_unit: 'ca-app-pub-6557649928705174/4446039596',
     custom_data: ENERGY_CUSTOM_DATA,
@@ -41,6 +41,7 @@ function callback(overrides: Record<string, string> = {}): string {
     ...overrides,
   };
   const content = Object.entries(fields)
+    .filter((e): e is [string, string] => e[1] !== null)
     .map(([k, v]) => `${k}=${encodeURIComponent(v)}`)
     .join('&');
   const der = sign('sha256', Buffer.from(content), { key: privateKey, dsaEncoding: 'der' });
@@ -74,6 +75,20 @@ describe('verificación SSV de AdMob', () => {
         { keyId: KEY_ID, base64: other.export({ type: 'spki', format: 'der' }).toString('base64') },
       ]),
     ).toBe(false);
+  });
+
+  it('la prueba de la consola de AdMob (firmada, sin user_id) es válida pero no da energía', async () => {
+    // Así prueba Google la URL antes de guardarla: firma real, bloque ficticio y sin user_id.
+    const cb = parseSsvQuery(
+      callback({ ad_unit: '1234567890', custom_data: null, user_id: null, reward_item: 'Reward' }),
+    )!;
+    expect(cb).not.toBeNull();
+    expect(cb.userId).toBe('');
+    expect(await verifySsvSignature(cb, keys)).toBe(true);
+    expect(checkEnergyReward(cb, NOW)).toEqual({ ok: false, reason: 'ad_unit' });
+    // Un video de energía real sin user_id (la app no lo mandó): tampoco da energía, sin reintentos.
+    const noUser = parseSsvQuery(callback({ user_id: null }))!;
+    expect(checkEnergyReward(noUser, NOW)).toEqual({ ok: false, reason: 'user_id' });
   });
 
   it('sin firma o sin transacción no hay callback', () => {

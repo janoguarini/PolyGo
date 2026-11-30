@@ -30,7 +30,8 @@ function parseSsvQuery(rawQuery) {
   const userId = get("user_id");
   const timestamp = Number(get("timestamp"));
   const rewardAmount = Number(get("reward_amount"));
-  if (!signature || !keyId || !transactionId || !userId || !Number.isFinite(timestamp)) return null;
+  const timestampOk = get("timestamp") !== "" && Number.isFinite(timestamp);
+  if (!signature || !keyId || !transactionId || !timestampOk) return null;
   return {
     signedContent: query.slice(0, cut),
     signature,

@@ -70,7 +70,10 @@ export function parseSsvQuery(rawQuery: string): SsvCallback | null {
   const userId = get('user_id');
   const timestamp = Number(get('timestamp'));
   const rewardAmount = Number(get('reward_amount'));
-  if (!signature || !keyId || !transactionId || !userId || !Number.isFinite(timestamp)) return null;
+  // user_id es opcional para Google: la prueba de la consola de AdMob (firmada de verdad) no lo trae.
+  // Sin él no hay premio, pero el callback es válido: checkEnergyReward lo rechaza con 200 «ignored».
+  const timestampOk = get('timestamp') !== '' && Number.isFinite(timestamp);
+  if (!signature || !keyId || !transactionId || !timestampOk) return null;
   return {
     signedContent: query.slice(0, cut),
     signature,
