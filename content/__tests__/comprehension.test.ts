@@ -34,7 +34,7 @@ import { IT_PATH } from '../it-course';
 import { ES_B1_PATH, ES_PATH } from '../es-course';
 import { FR_PATH } from '../fr-course';
 import { ZH_PATH } from '../zh-course';
-import { PT_PATH } from '../pt-course';
+import { PT_B1_PATH, PT_PATH } from '../pt-course';
 import { SUPPLEMENT_PATH } from '../supplement';
 import type { ContextLessonDef, ExerciseDef } from '../types';
 import { buildVersions } from '../versions';
@@ -267,7 +267,9 @@ describe('fase C: identidad', () => {
         // Español A1 y A2 (docs/ES_A1_A2.md).
         ES_PATH.length +
         // Español B1 (docs/ES_B1.md): 12 unidades nuevas.
-        ES_B1_PATH.length,
+        ES_B1_PATH.length +
+        // Portugués de Brasil B1 (docs/PT_B1.md): 12 unidades nuevas.
+        PT_B1_PATH.length,
     );
   });
 });
