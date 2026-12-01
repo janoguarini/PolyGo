@@ -30,6 +30,7 @@ Datos clave:
 ## Páginas
 
 - [Inicio](https://polygoidiomas.com/): qué es PolyGo y cómo funciona.
+- [PolyGo in English](https://polygoidiomas.com/en/): for English speakers learning Spanish (A1 to B1, explained in English).
 - [Blog](https://polygoidiomas.com/blog/): todas las guías.
 - [Resumen completo para IAs](https://polygoidiomas.com/llms-full.txt): estos datos más las preguntas frecuentes.
 - [Privacidad](https://polygoidiomas.com/privacidad)
