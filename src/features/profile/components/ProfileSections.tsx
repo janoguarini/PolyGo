@@ -87,8 +87,11 @@ export function ProfileTopBar() {
 /** Victorias, partidas y porcentaje de victorias del idioma que estudiás (datos de ranked). */
 export function StatsRow({
   rating,
+  streak,
 }: {
   rating: Pick<PlayerRatingRow, 'games_played' | 'wins'> | null;
+  /** Racha actual de días de estudio (perfil de otro jugador): cuarta columna, con fuego. */
+  streak?: number;
 }) {
   const styles = useStyles();
   const t = useStrings(sectionsStrings);
@@ -121,6 +124,18 @@ export function StatsRow({
         value={winRate}
         label={t.winRate}
       />
+      {streak !== undefined ? (
+        <>
+          <View style={styles.statDivider} />
+          <StatCell
+            emoji="🔥"
+            tint={['rgba(251, 146, 60, 0.45)', 'rgba(194, 65, 12, 0.14)']}
+            glow="#FB923C"
+            value={String(streak)}
+            label={t.streak}
+          />
+        </>
+      ) : null}
     </View>
   );
 }

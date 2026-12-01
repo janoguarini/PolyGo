@@ -20,7 +20,6 @@ import { BlockUserButton } from '@/features/blocks/BlockUserButton';
 import { useBlockedIds, useUnblockUser } from '@/features/blocks/api';
 import { useFriends } from '@/features/friends/api';
 import { FriendButton } from '@/features/friends/FriendButton';
-import { PlayerStreakCard } from '@/features/profile/components/PlayerStreakCard';
 import { TrophyCase } from '@/features/profile/components/TrophyCase';
 import { ProfileHeader, RankSummaryCard } from '@/features/profile/components/ProfileHeader';
 import { StatsRow } from '@/features/profile/components/ProfileSections';
@@ -112,7 +111,13 @@ export default function PlayerScreen() {
       />
       {/* Igual que el perfil propio: rango, y debajo partidas, victorias y % de victorias. */}
       {headerRating ? <RankSummaryCard rating={headerRating} interactive={false} /> : null}
-      {stats ? <StatsRow rating={{ games_played: games, wins: stats.wins }} /> : null}
+      {/* Victorias, partidas, % y su racha actual (🔥), todo en la misma franja. */}
+      {stats || currentStreak !== undefined ? (
+        <StatsRow
+          rating={stats ? { games_played: games, wins: stats.wins } : null}
+          streak={currentStreak}
+        />
+      ) : null}
       {p.friendship && p.friendship !== 'self' ? (
         <FriendButton userId={p.id} username={p.username} state={p.friendship} />
       ) : null}
@@ -127,13 +132,7 @@ export default function PlayerScreen() {
         </Card>
       ) : (
         <>
-          {/* Lo primero: su racha, a lo grande; después los logros en su vitrina (tocarla abre todos). */}
-          {currentStreak !== undefined ? (
-            <PlayerStreakCard
-              current={currentStreak}
-              best={p.learning?.best_streak_days ?? currentStreak}
-            />
-          ) : null}
+          {/* Lo primero de sus estadísticas: los logros, en su vitrina (tocarla abre todos). */}
           <TrophyCase
             families={families}
             onPress={() =>
@@ -173,14 +172,11 @@ export default function PlayerScreen() {
                     hint={t.masteredHint}
                   />
                 ) : null}
-                {/* Con la tarjeta de racha arriba (que ya muestra la mejor), no se repite. */}
-                {currentStreak === undefined ? (
-                  <StatTile
-                    label={t.recordStreak}
-                    value={t.days(p.learning.best_streak_days)}
-                    hint={t.studyDays}
-                  />
-                ) : null}
+                <StatTile
+                  label={t.recordStreak}
+                  value={t.days(p.learning.best_streak_days)}
+                  hint={t.studyDays}
+                />
               </View>
             </>
           ) : null}

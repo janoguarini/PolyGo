@@ -36,12 +36,6 @@ export const playerStrings = defineStrings({
     familiesProgress: (n: number, total: number) => `${n} de ${total} logros`,
     best: 'MEJOR',
     seeAll: 'Ver todos',
-    streakDays: (n: number): string => (n === 1 ? 'día seguido' : 'días seguidos'),
-    onFire: '¡EN RACHA!',
-    noStreak: 'Sin racha activa',
-    bestStreakShort: (n: number) => `Mejor: ${n} ${n === 1 ? 'día' : 'días'}`,
-    streakA11y: (n: number, best: number) =>
-      `Racha de ${n} días seguidos. Mejor racha: ${best} días`,
   },
   en: {
     player: 'Player',
@@ -78,11 +72,6 @@ export const playerStrings = defineStrings({
     familiesProgress: (n: number, total: number) => `${n} of ${total} achievements`,
     best: 'TOP',
     seeAll: 'See all',
-    streakDays: (n: number): string => (n === 1 ? 'day in a row' : 'days in a row'),
-    onFire: 'ON FIRE!',
-    noStreak: 'No active streak',
-    bestStreakShort: (n: number) => `Best: ${n} ${n === 1 ? 'day' : 'days'}`,
-    streakA11y: (n: number, best: number) => `${n}-day streak. Best streak: ${best} days`,
   },
   'pt-BR': {
     player: 'Jogador',
@@ -119,12 +108,6 @@ export const playerStrings = defineStrings({
     familiesProgress: (n: number, total: number) => `${n} de ${total} conquistas`,
     best: 'MELHOR',
     seeAll: 'Ver todas',
-    streakDays: (n: number): string => (n === 1 ? 'dia seguido' : 'dias seguidos'),
-    onFire: 'EM CHAMAS!',
-    noStreak: 'Sem sequência ativa',
-    bestStreakShort: (n: number) => `Melhor: ${n} ${n === 1 ? 'dia' : 'dias'}`,
-    streakA11y: (n: number, best: number) =>
-      `Sequência de ${n} dias seguidos. Melhor: ${best} dias`,
   },
   it: {
     player: 'Giocatore',
@@ -162,11 +145,6 @@ export const playerStrings = defineStrings({
     familiesProgress: (n: number, total: number) => `${n} di ${total} traguardi`,
     best: 'TOP',
     seeAll: 'Vedi tutti',
-    streakDays: (n: number): string => (n === 1 ? 'giorno di fila' : 'giorni di fila'),
-    onFire: 'IN FIAMME!',
-    noStreak: 'Nessuna serie attiva',
-    bestStreakShort: (n: number) => `Record: ${n} ${n === 1 ? 'giorno' : 'giorni'}`,
-    streakA11y: (n: number, best: number) => `Serie di ${n} giorni di fila. Record: ${best} giorni`,
   },
   fr: {
     player: 'Joueur',
@@ -203,11 +181,5 @@ export const playerStrings = defineStrings({
     familiesProgress: (n: number, total: number) => `${n} sur ${total} succès`,
     best: 'TOP',
     seeAll: 'Voir tout',
-    streakDays: (n: number): string => (n === 1 ? 'jour d’affilée' : 'jours d’affilée'),
-    onFire: 'EN FEU !',
-    noStreak: 'Pas de série en cours',
-    bestStreakShort: (n: number) => `Record : ${n} ${n === 1 ? 'jour' : 'jours'}`,
-    streakA11y: (n: number, best: number) =>
-      `Série de ${n} jours d’affilée. Record : ${best} jours`,
   },
 });
