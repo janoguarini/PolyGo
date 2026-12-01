@@ -6,10 +6,7 @@ import {
   BookOpen,
   ChartNoAxesColumnIncreasing,
   Crown,
-  GraduationCap,
   Swords,
-  Trophy,
-  Users,
   type LucideIcon,
 } from 'lucide-react-native';
 import { useCallback, useState, type ReactNode } from 'react';
@@ -39,17 +36,12 @@ import { GUTTER, welcome, welcomeMetrics } from './welcomeTheme';
 // Incrustado en el bundle (scripts/build-image-data.ts): la primera pantalla nunca espera la imagen.
 const HERO = welcomeHero;
 
-// Íconos de las tarjetas, en el mismo orden que welcomeStrings.features.
+// Íconos de las tarjetas, en el mismo orden que welcomeStrings.features (Aprende, Compite, Sube de
+// rango). Sólo ícono y título: se leen de un vistazo. Compite (los duelos) va resaltada.
 const FEATURE_ICONS: { icon: LucideIcon; active?: boolean }[] = [
-  { icon: Swords, active: true },
   { icon: BookOpen },
+  { icon: Swords, active: true },
   { icon: ChartNoAxesColumnIncreasing },
-];
-
-const TAGS: { icon: LucideIcon; label: string }[] = [
-  { icon: Users, label: '1 VS 1' },
-  { icon: GraduationCap, label: 'A1 – C1' },
-  { icon: Trophy, label: 'RANKED' },
 ];
 
 export interface WelcomeScreenProps {
@@ -73,7 +65,7 @@ export function WelcomeScreen({ onCreateAccount, onSignIn, google, apple }: Welc
   const { scheme } = useTheme();
   const t = useStrings(welcomeStrings);
   const googleText = useStrings(authStrings).google;
-  const features = FEATURE_ICONS.map((f, i) => ({ ...f, ...t.features[i]! }));
+  const features = FEATURE_ICONS.map((f, i) => ({ ...f, title: t.features[i]! }));
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
   const m = welcomeMetrics(width, height - insets.top - insets.bottom);
@@ -91,7 +83,7 @@ export function WelcomeScreen({ onCreateAccount, onSignIn, google, apple }: Welc
   const heroSpace = measured
     ? Math.max(
         m.heroMin,
-        Math.floor(height - padTop - padBottom - headerHeight - bottomHeight - m.gap * 2),
+        Math.floor(height - padTop - padBottom - headerHeight - bottomHeight - m.gap * 5),
       )
     : m.heroMin;
   const heroHeight = Math.min(heroSpace, m.heroMax);
@@ -135,10 +127,13 @@ export function WelcomeScreen({ onCreateAccount, onSignIn, google, apple }: Welc
           </Text>
         </Animated.View>
 
-        {/* B. Ilustración: ocupa el alto que sobra, entre heroMin y heroMax */}
+        {/* Lo que sobra en pantallas altas se reparte parejo (arriba, en el medio y abajo): sin huecos. */}
+        <View style={styles.spacer} />
+
+        {/* B. Ilustración: ocupa el alto disponible, entre heroMin y heroMax */}
         <Animated.View
           entering={calmEnter()}
-          style={[styles.hero, { height: heroSpace }]}
+          style={[styles.hero, { height: heroHeight }]}
           onLayout={(e) => {
             const { y, height: h } = e.nativeEvent.layout;
             setHeroCenter(y + h / 2);
@@ -156,7 +151,9 @@ export function WelcomeScreen({ onCreateAccount, onSignIn, google, apple }: Welc
           />
         </Animated.View>
 
-        {/* C a F: un solo bloque medido, pegado abajo */}
+        <View style={styles.spacerSmall} />
+
+        {/* C a F: un solo bloque medido */}
         <View
           style={[styles.bottom, { gap: m.gap }]}
           onLayout={(e) => setBottomHeight(e.nativeEvent.layout.height)}
@@ -184,10 +181,10 @@ export function WelcomeScreen({ onCreateAccount, onSignIn, google, apple }: Welc
             {t.subtitle}
           </Animated.Text>
 
-          {/* D. Tarjetas + E. Etiquetas */}
+          {/* D. Tarjetas */}
           <Animated.View entering={calmEnter(220)} style={styles.grid}>
             <View style={styles.row}>
-              {features.map(({ icon: Icon, title, text, active }) => (
+              {features.map(({ icon: Icon, title, active }) => (
                 <View
                   key={title}
                   style={[
@@ -196,7 +193,7 @@ export function WelcomeScreen({ onCreateAccount, onSignIn, google, apple }: Welc
                     active && styles.cardActive,
                   ]}
                   accessible
-                  accessibilityLabel={`${title}. ${text}`}
+                  accessibilityLabel={title}
                 >
                   <View style={[styles.iconSpace, iosOnly(styles.iconGlow)]}>
                     <Icon color={welcome.iconBright} size={m.cardIcon} strokeWidth={1.9} />
@@ -210,27 +207,6 @@ export function WelcomeScreen({ onCreateAccount, onSignIn, google, apple }: Welc
                   >
                     {title}
                   </Text>
-                  <Text style={styles.cardText} numberOfLines={2} maxFontSizeMultiplier={1.2}>
-                    {text}
-                  </Text>
-                </View>
-              ))}
-            </View>
-            <View style={styles.row}>
-              {TAGS.map(({ icon: Icon, label }) => (
-                <View key={label} style={styles.tagCell}>
-                  <View style={styles.tag}>
-                    <Icon color={welcome.iconBright} size={15} strokeWidth={2} />
-                    <Text
-                      style={styles.tagText}
-                      numberOfLines={1}
-                      adjustsFontSizeToFit
-                      minimumFontScale={0.8}
-                      maxFontSizeMultiplier={1.2}
-                    >
-                      {label}
-                    </Text>
-                  </View>
                 </View>
               ))}
             </View>
@@ -290,6 +266,7 @@ export function WelcomeScreen({ onCreateAccount, onSignIn, google, apple }: Welc
             </Pressable>
           </Animated.View>
         </View>
+        <View style={styles.spacerSmall} />
       </ScrollView>
     </View>
   );
@@ -414,8 +391,9 @@ const styles = StyleSheet.create({
   brandText: { color: welcome.text, fontSize: 25, fontWeight: '800', letterSpacing: -0.3 },
   brandTextCompact: { fontSize: 22 },
   hero: { alignItems: 'center', justifyContent: 'center' },
-  // Lo que sobra en pantallas altas queda entre la imagen y este bloque.
-  bottom: { marginTop: 'auto' },
+  bottom: { width: '100%' },
+  spacer: { flexGrow: 1 },
+  spacerSmall: { flexGrow: 0.6 },
   heroImage: { width: '100%' },
   headline: { alignItems: 'center' },
   headlineGlow: { ...violetGlow, shadowOpacity: 0.55, shadowRadius: 10 },
@@ -433,7 +411,7 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     gap: 3,
-    paddingVertical: 10,
+    paddingVertical: 12,
     paddingHorizontal: 4,
     borderRadius: 18,
     borderWidth: 1,
@@ -452,27 +430,6 @@ const styles = StyleSheet.create({
   iconGlow: { ...violetGlow, shadowColor: welcome.glowPink, shadowRadius: 8 },
   cardTitle: { color: welcome.text, fontSize: 14, fontWeight: '800', textAlign: 'center' },
   cardTitleCompact: { fontSize: 13 },
-  cardText: {
-    color: welcome.textMuted,
-    fontSize: 12,
-    lineHeight: 15,
-    fontWeight: '500',
-    textAlign: 'center',
-  },
-  tagCell: { flex: 1, alignItems: 'center' },
-  tag: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: 12,
-    height: 28,
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: welcome.pillBorder,
-    backgroundColor: welcome.pillFill,
-    maxWidth: '100%',
-  },
-  tagText: { color: welcome.text, fontSize: 12, fontWeight: '800', letterSpacing: 0.6 },
   actions: { gap: 8 },
   glow: { ...violetGlow, shadowColor: '#A855F7', shadowRadius: 18, borderRadius: 999 },
   pill: {

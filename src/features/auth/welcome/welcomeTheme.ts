@@ -48,8 +48,8 @@ export function welcomeMetrics(width: number, usableHeight: number) {
     headlineSize,
     headlineLine: Math.round(headlineSize * 1.16),
     heroMin: compact ? 100 : 120,
-    /** Como máximo el 80 % del ancho: deja aire para el resto aunque sobre lugar. */
-    heroMax: Math.round((contentWidth * 0.8) / HERO_ASPECT),
+    /** Como máximo el 95 % del ancho (el sobrante de alto se reparte en la pantalla). */
+    heroMax: Math.round((contentWidth * 0.95) / HERO_ASPECT),
     gap: compact ? 7 : 10,
     cardIcon: compact ? 26 : 30,
     buttonHeight: compact ? 50 : 54,
