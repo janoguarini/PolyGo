@@ -29,6 +29,8 @@ import { usePublicProfile } from '@/features/profile/hooks';
 import { achievementStrings } from '@/features/profile/strings';
 import { useLocale, useStrings } from '@/i18n';
 import { playerStrings } from '@/i18n/screens/player';
+import { PlayerXpPanel } from '@/features/xp/PlayerXpPanel';
+import { STARTING_XP } from '@/features/xp/startingXp';
 
 const JOINED_OPTIONS: Intl.DateTimeFormatOptions = { month: 'long', year: 'numeric' };
 
@@ -84,12 +86,25 @@ export default function PlayerScreen() {
   const isOther = p.id !== session?.user.id;
   // Sin estadísticas (perfil privado) no se sabe si ganó alguna: se muestra sin posicionar.
   const headerRating = p.rating ? { rating: p.rating.rating, wins: stats?.wins ?? 0 } : null;
+  // Nivel y XP como en el perfil propio, sin el «+XP» recién ganado (eso es sólo para uno mismo).
+  const xp =
+    p.xp === undefined
+      ? undefined
+      : p.xp === null
+        ? STARTING_XP
+        : { ...p.xp, level_before: p.xp.level, initial: true, granted: [], granted_total: 0 };
 
   return (
     <Screen onRefresh={() => void player.refetch()} refreshing={player.isRefetching}>
       <ScreenHeader title={t.profile} onBack={back} />
 
-      <ProfileHeader profile={p} rating={headerRating} readonly showRank={false} />
+      <ProfileHeader
+        profile={p}
+        rating={headerRating}
+        readonly
+        showRank={false}
+        footer={xp ? <PlayerXpPanel xp={xp} /> : null}
+      />
       {/* Igual que el perfil propio: rango, y debajo partidas, victorias y % de victorias. */}
       {headerRating ? <RankSummaryCard rating={headerRating} interactive={false} /> : null}
       {stats ? <StatsRow rating={{ games_played: games, wins: stats.wins }} /> : null}

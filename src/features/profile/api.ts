@@ -259,6 +259,15 @@ export async function fetchMyAchievements(): Promise<Achievement[]> {
   }));
 }
 
+/** xp_progress() del servidor. */
+export interface PublicXp {
+  total: number;
+  level: number;
+  into: number;
+  need: number;
+  remaining: number;
+}
+
 export interface PublicProfile {
   id: string;
   username: string;
@@ -277,6 +286,11 @@ export interface PublicProfile {
   /** País (sólo si el jugador eligió mostrarlo). */
   region?: string | null;
   rating: { rating: number; games_played: number } | null;
+  /**
+   * Nivel y XP (lo último que sincronizó ese jugador; migración 20270203120000). null = nunca
+   * sincronizó (se muestra nivel 0); undefined = servidor sin la migración (no se muestra).
+   */
+  xp?: PublicXp | null;
   stats?: {
     wins: number;
     losses: number;
