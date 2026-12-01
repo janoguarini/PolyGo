@@ -27,6 +27,21 @@ Datos clave:
 - [Aprender idiomas compitiendo: partidas 1 contra 1 en vivo](https://polygoidiomas.com/blog/aprender-idiomas-compitiendo): Cómo funciona Word Rush, el modo competitivo de PolyGo: partidas en vivo de 60 segundos, cuatro microjuegos, combos, Frenesí, ELO por idioma y rangos de Bronce a Gran Maestro.
 - [Cómo elegir una app para aprender idiomas: 7 criterios](https://polygoidiomas.com/blog/como-elegir-app-para-aprender-idiomas): Qué mirar antes de elegir una app para aprender idiomas: método de repaso, práctica de escucha y escritura, niveles, motivación, precio y si te hace volver todos los días.
 
+## Inglés para quienes hablan portugués, italiano o francés
+
+PolyGo también tiene un curso de inglés (A1 a B2, 55 unidades, 570 lecciones) explicado en portugués, italiano y francés, con su propia web y guías en cada idioma.
+
+- [PolyGo em português](https://polygoidiomas.com/pt/): curso de inglês do A1 ao B2 explicado em português.
+- [PolyGo in italiano](https://polygoidiomas.com/it/): corso di inglese dall’A1 al B2 spiegato in italiano.
+- [PolyGo en français](https://polygoidiomas.com/fr/): cours d’anglais de A1 à B2 expliqué en français.
+- [Como aprender inglês sozinho do zero](https://polygoidiomas.com/blog/como-aprender-ingles-sozinho) (pt-BR): Guia para aprender inglês sozinho do zero: palavras mais usadas, gramática mínima, armadilhas de pronúncia de brasileiros e um plano de 15 minutos por dia.
+- [Falsos cognatos em inglês: os 30 que mais confundem brasileiros](https://polygoidiomas.com/blog/falsos-cognatos-ingles) (pt-BR): Os 30 falsos cognatos em inglês que mais confundem brasileiros, como actually, pretend e push, com tabela do que parecem, o que significam e dicas para memorizar.
+- [Quanto tempo leva para aprender inglês? (do A1 ao B2)](https://polygoidiomas.com/blog/quanto-tempo-aprender-ingles) (pt-BR): Quanto tempo leva para aprender inglês do A1 ao B2: níveis do QECR, horas estimadas pela Cambridge e prazos realistas estudando 15, 30 ou 60 minutos por dia.
+- [Come imparare l’inglese da zero (anche da solo)](https://polygoidiomas.com/blog/come-imparare-inglese-da-zero) (it): Guida pratica per imparare l’inglese da zero: prime parole, grammatica minima, trappole di pronuncia per italiani, tempi reali e un piano di 15 minuti al giorno.
+- [Falsi amici inglese-italiano: i 30 più comuni](https://polygoidiomas.com/blog/falsi-amici-inglese-italiano) (it): I 30 falsi amici inglese-italiano più comuni: actually, library, parents, eventually, argument e altri, con il significato vero e trucchi per non confonderli.
+- [Comment apprendre l’anglais seul quand on part de zéro](https://polygoidiomas.com/blog/comment-apprendre-anglais-seul) (fr): Apprendre l’anglais seul en partant de zéro : mots essentiels, grammaire minimum, pièges de prononciation des francophones et plan de 15 minutes par jour.
+- [Faux amis anglais-français : les 30 plus courants](https://polygoidiomas.com/blog/faux-amis-anglais-francais) (fr): Les 30 faux amis anglais-français les plus courants (actually, library, eventually, sensible…) avec leur vrai sens et une méthode simple pour les retenir.
+
 ## Páginas
 
 - [Inicio](https://polygoidiomas.com/): qué es PolyGo y cómo funciona.
