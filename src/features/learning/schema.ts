@@ -14,6 +14,8 @@ import {
   type ExercisePayload,
 } from '@shared/exercises';
 
+import { neutralPrompt } from './neutralPrompt';
+
 /** Valida el payload que llega de la base de datos: nunca se confía en un cast. */
 const options = z.array(z.string()).min(2);
 
@@ -121,7 +123,7 @@ export function parseExercise(row: ExerciseRow, wordIds: string[]): Exercise {
     position: row.position,
     type,
     skill,
-    prompt: row.prompt_es,
+    prompt: neutralPrompt(row.prompt_es),
     payload,
     answer: row.answer,
     acceptedAnswers: row.accepted_answers,
