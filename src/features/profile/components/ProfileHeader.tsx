@@ -151,9 +151,12 @@ export function ProfileHeader({
             </View>
             {subtitle !== undefined ? subtitle : null}
             {subtitle === undefined ? (
-              <Text style={styles.onDarkMuted} numberOfLines={1}>
-                @{profile.username}
-              </Text>
+              // Pastilla oscura detrás: se lee sobre cualquier fondo ilustrado (cielos y montañas claros).
+              <View style={styles.handle}>
+                <Text style={styles.handleText} numberOfLines={1}>
+                  @{profile.username}
+                </Text>
+              </View>
             ) : null}
             {plus || badges.length > 0 ? (
               <View style={styles.badges}>
@@ -165,7 +168,11 @@ export function ProfileHeader({
                     accessibilityLabel={t.badgeA11y(t.badgeName(b, BADGES[b].name))}
                   >
                     {/* Insignia ilustrada (assets/profile/badges) junto a su nombre. */}
-                    <Image source={BADGE_IMAGES[b]} style={styles.badgeImage} resizeMode="contain" />
+                    <Image
+                      source={BADGE_IMAGES[b]}
+                      style={styles.badgeImage}
+                      resizeMode="contain"
+                    />
                     <Text
                       variant="caption"
                       style={b === 'elite_inviter' ? styles.onDarkGold : styles.onDark}
@@ -294,6 +301,21 @@ const useStyles = themedStyles(() =>
     // Texto sobre el fondo del perfil (siempre oscuro), igual en ambos temas.
     onDark: { color: '#FFFFFF' },
     onDarkMuted: { color: '#C4B5FD' },
+    handle: {
+      alignSelf: 'flex-start',
+      maxWidth: '100%',
+      paddingHorizontal: spacing.sm,
+      paddingVertical: 2,
+      borderRadius: radii.pill,
+      backgroundColor: 'rgba(12, 8, 30, 0.55)',
+    },
+    handleText: {
+      color: '#EDE9FE',
+      fontWeight: '600',
+      textShadowColor: 'rgba(0,0,0,0.6)',
+      textShadowOffset: { width: 0, height: 1 },
+      textShadowRadius: 4,
+    },
     onDarkGold: { color: '#FACC15' },
     identity: { flex: 1, gap: spacing.xs, justifyContent: 'center' },
     pressed: { opacity: 0.75 },
