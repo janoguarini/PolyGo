@@ -253,17 +253,37 @@ export default function BuyPolysScreen() {
 }
 
 /** Zorro festejando, montón de gemas y destellos, sobre rayos de luz violeta. */
-/** Monedas de la pila del encabezado: [left, top, tamaño], de atrás hacia adelante. */
-const HERO_COINS: readonly (readonly [number, number, number])[] = [
-  [74, 0, 42],
-  [32, 12, 38],
-  [116, 10, 40],
-  [156, 30, 34],
-  [0, 40, 36],
-  [90, 30, 46],
-  [40, 40, 42],
-  [132, 50, 38],
-  [70, 62, 32],
+/**
+ * Montaña de monedas del encabezado (abundancia): filas de abajo más anchas y una moneda en la cima,
+ * más unas sueltas alrededor. [left, top, tamaño]; se dibujan de atrás (arriba) hacia adelante (abajo)
+ * para que las de la base tapen a las de atrás.
+ */
+const HERO_COINS: readonly (readonly [number, number, number])[] = (() => {
+  const rows = [
+    { n: 1, size: 44, top: 0 },
+    { n: 3, size: 40, top: 16 },
+    { n: 5, size: 38, top: 34 },
+    { n: 6, size: 36, top: 52 },
+    { n: 7, size: 34, top: 70 },
+  ];
+  const width = 194;
+  const coins: [number, number, number][] = [];
+  rows.forEach(({ n, size, top }, r) => {
+    const step = n === 1 ? 0 : Math.min(size * 0.82, (width - size) / (n - 1));
+    const start = (width - (step * (n - 1) + size)) / 2;
+    for (let i = 0; i < n; i++) {
+      // Un poco de desorden para que parezca una pila de verdad.
+      const jitter = ((i * 7 + r * 3) % 5) - 2;
+      coins.push([Math.round(start + i * step), top + jitter, size]);
+    }
+  });
+  return coins;
+})();
+/** Monedas sueltas que «saltan» de la pila. */
+const LOOSE_COINS: readonly (readonly [number, number, number])[] = [
+  [-6, 12, 24],
+  [176, 4, 26],
+  [146, -6, 20],
 ];
 
 function Hero({ subtitle }: { subtitle: string }) {
@@ -290,12 +310,12 @@ function Hero({ subtitle }: { subtitle: string }) {
       </View>
       <Text style={styles.subtitle}>{subtitle}</Text>
       <View style={styles.heroArt}>
-        <Image source={CELEBRATE} style={styles.mascot} accessible={false} />
+        <Image source={CELEBRATE} style={styles.mascot} resizeMode="contain" accessible={false} />
         <Animated.View style={[styles.pile, shineStyle]}>
           <Sparkles color={C.gold} size={22} style={styles.sparkA} />
           <Sparkles color={C.gold} size={18} style={styles.sparkB} />
           {/* Una montaña de monedas: las de atrás primero, las de adelante al final. */}
-          {HERO_COINS.map(([left, top, size], k) => (
+          {[...LOOSE_COINS, ...HERO_COINS].map(([left, top, size], k) => (
             <View key={k} style={[styles.gem, { left, top }]}>
               <PolyCoin size={size} />
             </View>
@@ -520,7 +540,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   title: { color: C.white, fontSize: 24, fontWeight: '900', flexShrink: 1 },
-  hero: { minHeight: 164, justifyContent: 'flex-end' },
+  hero: { minHeight: 172, justifyContent: 'flex-end' },
   rays: { ...StyleSheet.absoluteFill, alignItems: 'flex-end' },
   raysGlow: { width: '70%', height: '100%', borderRadius: 200 },
   subtitle: {
@@ -538,8 +558,9 @@ const styles = StyleSheet.create({
     textShadowRadius: 6,
   },
   heroArt: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' },
-  mascot: { width: 118, height: 137 },
-  pile: { width: 194, height: 96, marginBottom: 0, marginRight: 0 },
+  // Proporción del archivo (480×510): con otra, la imagen se recortaba a los costados (el puño).
+  mascot: { width: 130, height: 138 },
+  pile: { width: 194, height: 104, marginBottom: 0, marginRight: 0 },
   gem: { position: 'absolute' },
   sparkA: { position: 'absolute', left: 0, top: 10 },
   sparkB: { position: 'absolute', right: 0, top: 26 },
