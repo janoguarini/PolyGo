@@ -1,0 +1,117 @@
+import { fireEvent, render, screen } from '@testing-library/react-native';
+
+import ChallengeFriendScreen from '../challenge-friend';
+
+const mockPush = jest.fn();
+const mockReplace = jest.fn();
+let mockParams: Record<string, string> = {};
+jest.mock('expo-router', () => ({
+  router: {
+    push: (...args: unknown[]) => mockPush(...args),
+    replace: (...args: unknown[]) => mockReplace(...args),
+    back: jest.fn(),
+    canGoBack: () => true,
+  },
+  useLocalSearchParams: () => mockParams,
+}));
+jest.mock('react-native-safe-area-context', () => {
+  const { View } = jest.requireActual('react-native');
+  return {
+    SafeAreaView: View,
+    useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
+  };
+});
+jest.mock('@/lib/sounds', () => ({ playSound: jest.fn() }));
+
+const friend = (over: Record<string, unknown>) => ({
+  userId: 'u1',
+  username: 'ana',
+  avatarId: 'fox_classic',
+  avatarPath: null,
+  frameId: null,
+  state: 'friends',
+  rating: null,
+  placed: false,
+  streak: 0,
+  since: '2026-11-01',
+  online: false,
+  lastSeenAt: null,
+  invitedByMe: false,
+  inviteCode: null,
+  ...over,
+});
+let mockFriends: ReturnType<typeof friend>[] = [];
+jest.mock('@/features/friends/api', () => ({
+  useFriends: () => ({ data: mockFriends, isPending: false }),
+}));
+
+beforeEach(() => {
+  mockPush.mockClear();
+  mockReplace.mockClear();
+  mockParams = {};
+  mockFriends = [];
+});
+
+describe('Desafiar (centro de desafíos)', () => {
+  it('«Tengo un código»: al completar las 6 casillas entra solo a la partida', async () => {
+    await render(<ChallengeFriendScreen />);
+    expect(screen.queryByLabelText('Código de desafío de 6 caracteres')).toBeNull();
+    await fireEvent.press(screen.getByRole('button', { name: /^Tengo un código/ }));
+    const input = screen.getByLabelText('Código de desafío de 6 caracteres');
+    await fireEvent.changeText(input, 'hq4');
+    expect(mockReplace).not.toHaveBeenCalled();
+    await fireEvent.changeText(input, 'hq4rzt');
+    expect(mockReplace).toHaveBeenCalledWith({ pathname: '/battle', params: { code: 'HQ4RZT' } });
+  });
+
+  it('pegar el mensaje entero que mandó el amigo también sirve', async () => {
+    await render(<ChallengeFriendScreen />);
+    await fireEvent.press(screen.getByRole('button', { name: /^Tengo un código/ }));
+    await fireEvent.changeText(
+      screen.getByLabelText('Código de desafío de 6 caracteres'),
+      '¡Te desafío en PolyGo! Entra con el código XK7P2M (Amigos → ¡Desafiar! → Tengo un código)',
+    );
+    expect(mockReplace).toHaveBeenCalledWith({ pathname: '/battle', params: { code: 'XK7P2M' } });
+  });
+
+  it('«Crear código» abre la partida como anfitrión', async () => {
+    await render(<ChallengeFriendScreen />);
+    await fireEvent.press(screen.getByRole('button', { name: /^Crear código/ }));
+    expect(mockReplace).toHaveBeenCalledWith({
+      pathname: '/battle',
+      params: { challenge: 'host', game: 'word_rush' },
+    });
+  });
+
+  it('sin amigos: invita a agregarlos', async () => {
+    await render(<ChallengeFriendScreen />);
+    await fireEvent.press(screen.getByRole('button', { name: 'Agregar amigos' }));
+    expect(mockPush).toHaveBeenCalledWith('/invite-friends');
+  });
+
+  it('con amigos: quien te desafió primero, y «Desafiar» le manda el desafío de una', async () => {
+    mockFriends = [
+      friend({ userId: 'u1', username: 'zoe', online: true }),
+      friend({ userId: 'u2', username: 'bruno', inviteCode: 'ABC234' }),
+    ];
+    await render(<ChallengeFriendScreen />);
+    const names = screen.getAllByText(/^(zoe|bruno)$/).map((n) => n.props.children);
+    expect(names).toEqual(['bruno', 'zoe']);
+    await fireEvent.press(screen.getAllByRole('button', { name: /zoe/ }).at(-1)!);
+    expect(mockPush).toHaveBeenCalledWith({
+      pathname: '/battle',
+      params: { challenge: 'host', friend: 'u1', friendName: 'zoe', game: 'word_rush' },
+    });
+  });
+
+  it('con un amigo elegido: el desafío dirigido con «Enviar desafío»', async () => {
+    mockParams = { friend: 'u1', friendName: 'ana' };
+    mockFriends = [friend({})];
+    await render(<ChallengeFriendScreen />);
+    await fireEvent.press(screen.getByRole('button', { name: 'Enviar desafío' }));
+    expect(mockReplace).toHaveBeenCalledWith({
+      pathname: '/battle',
+      params: { challenge: 'host', friend: 'u1', friendName: 'ana', game: 'word_rush' },
+    });
+  });
+});

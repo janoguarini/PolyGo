@@ -1,6 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import { KeyRound, Swords, UserPlus } from 'lucide-react-native';
+import { Swords, UserPlus } from 'lucide-react-native';
 import { Image, Pressable, StyleSheet, View } from 'react-native';
 
 import {
@@ -15,6 +15,7 @@ import {
   gradients,
 } from '@/design-system';
 import { mascotChallenge } from '@/design-system/imageData.generated';
+import { DEFAULT_GAME_MODE, GAME_MODES } from '@/features/battle/gameModes';
 import { useStrings } from '@/i18n';
 
 import type { FriendEntry } from '../api';
@@ -31,8 +32,23 @@ const FOX_TUCK = 6;
 /** Alto de la parte de arriba: el zorro entra entero, sin pasarse del borde. */
 const HERO_HEIGHT = FOX_HEIGHT - spacing.lg - FOX_TUCK - spacing.xs;
 
-/** Abre la pantalla de desafío (elegir modo) con el amigo ya elegido. */
+/**
+ * Desafía al amigo. Con un solo modo de juego, de una (le llega la invitación y se espera a que acepte);
+ * con más modos, primero la pantalla para elegirlo.
+ */
 export function challengeFriend(friend: Pick<FriendEntry, 'userId' | 'username'>) {
+  if (GAME_MODES.length === 1) {
+    router.push({
+      pathname: '/battle',
+      params: {
+        challenge: 'host',
+        friend: friend.userId,
+        friendName: friend.username,
+        game: DEFAULT_GAME_MODE,
+      },
+    });
+    return;
+  }
   router.push({
     pathname: '/challenge-friend',
     params: { friend: friend.userId, friendName: friend.username },
@@ -147,22 +163,20 @@ export function ChallengeFriendsCard({ friends }: { friends: FriendEntry[] }) {
           </View>
         </View>
 
-        {/* Siempre «Agregar amigos» (Invitar y recompensas): para desafiar, «Mis amigos» abajo. */}
+        {/* «¡Desafiar!» abre el centro de desafíos: tus amigos, «Tengo un código» o «Crear código». */}
         <Button
-          label={t.addFriends}
-          icon={<UserPlus color={colors.onPrimary} size={20} />}
-          onPress={() => router.push('/invite-friends')}
+          label={t.challengeNow}
+          icon={<Swords color={colors.onPrimary} size={20} />}
+          accessibilityHint={t.challengeNowHint}
+          onPress={() => router.push('/challenge-friend')}
           style={styles.glowButton}
         />
-        {friends.length > 0 ? (
-          <Button
-            label={t.challengeWithCode}
-            variant="ghost"
-            icon={<KeyRound color={colors.textMuted} size={18} />}
-            accessibilityHint={t.challengeWithCodeHint}
-            onPress={() => router.push('/challenge-friend')}
-          />
-        ) : null}
+        <Button
+          label={t.addFriends}
+          variant="ghost"
+          icon={<UserPlus color={colors.textMuted} size={18} />}
+          onPress={() => router.push('/invite-friends')}
+        />
       </LinearGradient>
     </View>
   );

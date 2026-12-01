@@ -86,7 +86,7 @@ export const battleScreenStrings = defineStrings({
     practiceAgain: 'Practicar de nuevo',
     findAnother: 'Buscar otra partida',
     shareMessage: (code: string, language: string, link: string) =>
-      `¡Te desafío en PolyGo! 60 segundos de duelo ${languageConfig(language).inName}, tú contra mí. Entra con el código ${code} (Ranked → Tengo un código) o toca: ${link}`,
+      `¡Te desafío en PolyGo! 60 segundos de duelo ${languageConfig(language).inName}, tú contra mí. Entra con el código ${code} (Amigos → ¡Desafiar! → Tengo un código) o toca: ${link}`,
     waitingFor: (name: string) => `Esperando a @${name}`,
     inviteSent: 'Le llegó tu invitación en la app. Cuando la acepte, la partida empieza sola.',
     inviteNote:
@@ -159,7 +159,7 @@ export const battleScreenStrings = defineStrings({
     practiceAgain: 'Practice again',
     findAnother: 'Find another match',
     shareMessage: (code: string, language: string, link: string) =>
-      `I challenge you on PolyGo! A 60-second ${languageName(language, 'en')} duel, you vs. me. Join with the code ${code} (Ranked → I have a code) or tap: ${link}`,
+      `I challenge you on PolyGo! A 60-second ${languageName(language, 'en')} duel, you vs. me. Join with the code ${code} (Friends → Challenge! → I have a code) or tap: ${link}`,
     waitingFor: (name: string) => `Waiting for @${name}`,
     inviteSent:
       'Your invite reached them in the app. Once they accept, the match starts on its own.',
@@ -231,7 +231,7 @@ export const battleScreenStrings = defineStrings({
     practiceAgain: 'Treinar de novo',
     findAnother: 'Buscar outra partida',
     shareMessage: (code: string, language: string, link: string) =>
-      `Te desafio no PolyGo! Um duelo de 60 segundos em ${ptLanguage(language)}, você contra mim. Entre com o código ${code} (Ranked → Tenho um código) ou toque: ${link}`,
+      `Te desafio no PolyGo! Um duelo de 60 segundos em ${ptLanguage(language)}, você contra mim. Entre com o código ${code} (Amigos → Desafiar! → Tenho um código) ou toque: ${link}`,
     waitingFor: (name: string) => `Esperando @${name}`,
     inviteSent: 'Seu convite chegou no app. Quando aceitarem, a partida começa sozinha.',
     inviteNote:
@@ -304,7 +304,7 @@ export const battleScreenStrings = defineStrings({
     practiceAgain: 'Allenati di nuovo',
     findAnother: 'Cerca un’altra partita',
     shareMessage: (code: string, language: string, link: string) =>
-      `Ti sfido su PolyGo! Un duello di 60 secondi in ${itLanguage(language)}, tu contro me. Entra con il codice ${code} (Ranked → Ho un codice) o tocca: ${link}`,
+      `Ti sfido su PolyGo! Un duello di 60 secondi in ${itLanguage(language)}, tu contro me. Entra con il codice ${code} (Amici → Sfida! → Ho un codice) o tocca: ${link}`,
     waitingFor: (name: string) => `In attesa di @${name}`,
     inviteSent: 'Il tuo invito è arrivato nell’app. Quando lo accetta, la partita parte da sola.',
     inviteNote:
@@ -377,7 +377,7 @@ export const battleScreenStrings = defineStrings({
     practiceAgain: 'S’entraîner encore',
     findAnother: 'Chercher un autre match',
     shareMessage: (code: string, language: string, link: string) =>
-      `Je te défie sur PolyGo ! Un duel de 60 secondes en ${languageName(language, 'fr').toLowerCase()}, toi contre moi. Entre le code ${code} (Ranked → J’ai un code) ou touche : ${link}`,
+      `Je te défie sur PolyGo ! Un duel de 60 secondes en ${languageName(language, 'fr').toLowerCase()}, toi contre moi. Entre le code ${code} (Amis → Défier ! → J’ai un code) ou touche : ${link}`,
     waitingFor: (name: string) => `En attente de @${name}`,
     inviteSent:
       'Ton invitation est arrivée dans l’app. Dès qu’elle est acceptée, le match démarre tout seul.',

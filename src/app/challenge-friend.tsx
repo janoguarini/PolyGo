@@ -1,8 +1,10 @@
+import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Check, KeyRound, Send, Sparkles, Timer, Zap } from 'lucide-react-native';
-import { useState } from 'react';
+import { Check, KeyRound, Send, Sparkles, Timer, UserPlus, Users, Zap } from 'lucide-react-native';
+import { useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
+import Animated, { FadeInDown } from 'react-native-reanimated';
 
 import {
   Button,
@@ -24,38 +26,236 @@ import {
   type GameMode,
   type GameModeId,
 } from '@/features/battle/gameModes';
-import { useFriends } from '@/features/friends/api';
-import { IconTile } from '@/features/friends/components/IconTile';
+import { useFriends, type FriendEntry } from '@/features/friends/api';
+import { ChallengeAction } from '@/features/friends/components/ChallengeFriendsCard';
+import { ChallengeCodeEntry } from '@/features/friends/components/ChallengeCodeEntry';
 import { StatusAvatar } from '@/features/friends/components/PlayerRow';
 import { presenceLabel } from '@/features/friends/format';
 import { useStrings } from '@/i18n';
 import { challengeFriendStrings } from '@/i18n/screens/challenge-friend';
 
 /**
- * Antes de desafiar: a quién (un amigo o un código para compartir) y en qué modo de juego.
- * Params: friend (id) y friendName; sin friend, el desafío es con código.
+ * Desafiar. Sin amigo elegido es el centro de desafíos: «Tengo un código» (casillas que entran solas),
+ * «Crear código» y tus amigos con «Desafiar» a un toque. Con `friend` (id) y `friendName`, el desafío
+ * dirigido a ese amigo con la elección de modo.
  */
 export default function ChallengeFriendScreen() {
+  const params = useLocalSearchParams<{ friend?: string; friendName?: string }>();
+  return params.friend ? (
+    <DirectChallenge friendId={params.friend} friendName={params.friendName} />
+  ) : (
+    <ChallengeHub />
+  );
+}
+
+const back = () => (router.canGoBack() ? router.back() : router.replace('/friends'));
+
+/** Amigos para desafiar: primero quien te desafió, después los conectados, después el resto. */
+function rankFriends(friends: FriendEntry[]): FriendEntry[] {
+  const score = (f: FriendEntry) => (f.inviteCode ? 0 : f.online ? 1 : 2);
+  return friends
+    .filter((f) => f.state === 'friends')
+    .sort((a, b) => score(a) - score(b) || a.username.localeCompare(b.username));
+}
+
+function ChallengeHub() {
   const styles = useStyles();
   const s = useStrings(challengeFriendStrings);
-  const params = useLocalSearchParams<{ friend?: string; friendName?: string }>();
+  const friends = useFriends();
+  const [joining, setJoining] = useState(false);
+  const [now] = useState(() => Date.now());
+  const mode = GAME_MODES.find((m) => m.id === DEFAULT_GAME_MODE) ?? GAME_MODES[0]!;
+  const list = rankFriends(friends.data ?? []);
+
+  const toggleJoin = () => {
+    void Haptics.selectionAsync();
+    setJoining((j) => !j);
+  };
+  const createCode = () => {
+    void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    router.replace({ pathname: '/battle', params: { challenge: 'host', game: mode.id } });
+  };
+  const join = (code: string) => router.replace({ pathname: '/battle', params: { code } });
+
+  return (
+    <Screen>
+      <ScreenHeader title={s.title} onBack={back} />
+
+      {/* El modo (hoy uno solo): una línea, sin elegir. */}
+      <View
+        style={styles.modeChip}
+        accessible
+        accessibilityLabel={`${mode.name}, ${mode.duration}`}
+      >
+        <Zap color={colors.gold} fill={colors.gold} size={14} />
+        <Text variant="caption" color="textStrong" style={styles.modeName}>
+          {mode.name}
+        </Text>
+        <Text variant="caption" color="textMuted">
+          · {mode.duration} · {s.friendlyShort}
+        </Text>
+      </View>
+
+      <View style={styles.choices}>
+        <ChoiceTile
+          icon={<KeyRound color={colors.gold} size={26} />}
+          title={s.haveCode}
+          subtitle={s.haveCodeSub}
+          tone="gold"
+          active={joining}
+          onPress={toggleJoin}
+        />
+        <ChoiceTile
+          icon={<Sparkles color={colors.onPrimary} size={26} />}
+          title={s.createCode}
+          subtitle={s.createCodeSub}
+          tone="brand"
+          accessibilityHint={s.codeHint}
+          onPress={createCode}
+        />
+      </View>
+
+      {joining ? (
+        <Animated.View entering={FadeInDown.duration(220)}>
+          <Card style={styles.codeCard}>
+            <Text variant="heading" color="textStrong" align="center">
+              {s.enterCode}
+            </Text>
+            <ChallengeCodeEntry onComplete={join} accessibilityLabel={s.codeBoxesA11y} />
+            <Text variant="caption" align="center">
+              {s.enterCodeHint}
+            </Text>
+          </Card>
+        </Animated.View>
+      ) : null}
+
+      <View style={styles.sectionHead}>
+        <Users color={colors.primarySoft} size={18} />
+        <Text variant="overline" color="textStrong" style={styles.overline}>
+          {s.yourFriends}
+        </Text>
+      </View>
+      {list.length === 0 ? (
+        friends.isPending ? null : (
+          <Card style={styles.empty}>
+            <Text variant="heading" color="textStrong" align="center">
+              {s.noFriendsTitle}
+            </Text>
+            <Text variant="caption" align="center">
+              {s.noFriendsBody}
+            </Text>
+            <Button
+              label={s.addFriends}
+              variant="secondary"
+              icon={<UserPlus color={colors.textStrong} size={18} />}
+              onPress={() => router.push('/invite-friends')}
+            />
+          </Card>
+        )
+      ) : (
+        <>
+          <Text variant="caption" style={styles.hint}>
+            {s.friendsHint}
+          </Text>
+          <View style={styles.list}>
+            {list.map((f) => (
+              <Card key={f.userId} style={styles.friend}>
+                <StatusAvatar player={f} size={44} online={f.online} />
+                <View style={styles.flex}>
+                  <Text variant="bodyStrong" color="textStrong" numberOfLines={1}>
+                    {f.username}
+                  </Text>
+                  <Text
+                    variant="caption"
+                    color={f.online ? 'success' : 'textMuted'}
+                    numberOfLines={1}
+                  >
+                    {presenceLabel(f, now)}
+                  </Text>
+                </View>
+                <ChallengeAction friend={f} />
+              </Card>
+            ))}
+          </View>
+        </>
+      )}
+    </Screen>
+  );
+}
+
+/** Una de las dos opciones grandes del centro de desafíos. */
+function ChoiceTile({
+  icon,
+  title,
+  subtitle,
+  tone,
+  active,
+  accessibilityHint,
+  onPress,
+}: {
+  icon: ReactNode;
+  title: string;
+  subtitle: string;
+  tone: 'gold' | 'brand';
+  active?: boolean;
+  accessibilityHint?: string;
+  onPress: () => void;
+}) {
+  const styles = useStyles();
+  const brand = tone === 'brand';
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${title}. ${subtitle}`}
+      accessibilityHint={accessibilityHint}
+      accessibilityState={active === undefined ? undefined : { expanded: active }}
+      onPress={onPress}
+      style={({ pressed }) => [styles.choiceWrap, pressed && styles.choicePressed]}
+    >
+      <LinearGradient
+        colors={
+          brand
+            ? [gradients.brand[0], gradients.brand[1]]
+            : active
+              ? ['rgba(245, 197, 66, 0.22)', 'rgba(245, 197, 66, 0.06)']
+              : [colors.surfaceRaised, colors.surface]
+        }
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={[
+          styles.choice,
+          brand ? styles.choiceBrand : active ? styles.choiceGoldActive : styles.choiceGold,
+        ]}
+      >
+        <View style={[styles.choiceIcon, brand ? styles.choiceIconBrand : styles.choiceIconGold]}>
+          {icon}
+        </View>
+        <Text variant="bodyStrong" color="textStrong" align="center">
+          {title}
+        </Text>
+        <Text variant="caption" color={brand ? 'text' : 'textMuted'} align="center">
+          {subtitle}
+        </Text>
+      </LinearGradient>
+    </Pressable>
+  );
+}
+
+/** Desafío a un amigo puntual: el rival y el modo (hoy uno solo, la misma partida que Ranked). */
+function DirectChallenge({ friendId, friendName }: { friendId: string; friendName?: string }) {
+  const styles = useStyles();
+  const s = useStrings(challengeFriendStrings);
   const friends = useFriends();
   const [mode, setMode] = useState<GameModeId>(DEFAULT_GAME_MODE);
   const [now] = useState(() => Date.now());
 
-  const friend = params.friend
-    ? friends.data?.find((f) => f.userId === params.friend && f.state === 'friends')
-    : undefined;
-  const name = friend?.username ?? params.friendName;
-
-  const back = () => (router.canGoBack() ? router.back() : router.replace('/friends'));
+  const friend = friends.data?.find((f) => f.userId === friendId && f.state === 'friends');
+  const name = friend?.username ?? friendName;
 
   const start = () => {
     router.replace({
       pathname: '/battle',
-      params: params.friend
-        ? { challenge: 'host', friend: params.friend, friendName: name ?? '', game: mode }
-        : { challenge: 'host', game: mode },
+      params: { challenge: 'host', friend: friendId, friendName: name ?? '', game: mode },
     });
   };
 
@@ -63,60 +263,40 @@ export default function ChallengeFriendScreen() {
     <Screen
       footer={
         <Button
-          label={params.friend ? s.sendChallenge : s.createCode}
+          label={s.sendChallenge}
           size="lg"
-          icon={
-            params.friend ? (
-              <Send color={colors.onPrimary} size={20} />
-            ) : (
-              <KeyRound color={colors.onPrimary} size={20} />
-            )
-          }
-          accessibilityHint={params.friend ? s.sendHint(name) : s.codeHint}
+          icon={<Send color={colors.onPrimary} size={20} />}
+          accessibilityHint={s.sendHint(name)}
           onPress={start}
         />
       }
     >
       <ScreenHeader title={s.title} onBack={back} />
 
-      {params.friend ? (
-        <Card style={styles.rival}>
-          {friend ? <StatusAvatar player={friend} size={56} online={friend.online} /> : null}
-          <View style={styles.flex}>
-            <Text variant="overline" color="primarySoft">
-              {s.yourRival}
+      <Card style={styles.rival}>
+        {friend ? <StatusAvatar player={friend} size={56} online={friend.online} /> : null}
+        <View style={styles.flex}>
+          <Text variant="overline" color="primarySoft">
+            {s.yourRival}
+          </Text>
+          <Text variant="heading" color="textStrong" numberOfLines={1}>
+            {name ?? s.yourFriend}
+          </Text>
+          {friend ? (
+            <Text variant="caption" color={friend.online ? 'success' : 'textMuted'}>
+              {presenceLabel(friend, now)}
             </Text>
-            <Text variant="heading" color="textStrong" numberOfLines={1}>
-              {name ?? s.yourFriend}
-            </Text>
-            {friend ? (
-              <Text variant="caption" color={friend.online ? 'success' : 'textMuted'}>
-                {presenceLabel(friend, now)}
-              </Text>
-            ) : null}
-          </View>
-          {friend?.placed && friend.rating !== null ? (
-            <View style={styles.elo}>
-              <RankEmblemForRating rating={friend.rating} size={24} />
-              <Text variant="caption" color="text">
-                {s.elo(friend.rating)}
-              </Text>
-            </View>
           ) : null}
-        </Card>
-      ) : (
-        <Card style={styles.rival}>
-          <IconTile size={56}>
-            <KeyRound color={colors.primarySoft} size={26} />
-          </IconTile>
-          <View style={styles.flex}>
-            <Text variant="heading" color="textStrong">
-              {s.codeChallenge}
+        </View>
+        {friend?.placed && friend.rating !== null ? (
+          <View style={styles.elo}>
+            <RankEmblemForRating rating={friend.rating} size={24} />
+            <Text variant="caption" color="text">
+              {s.elo(friend.rating)}
             </Text>
-            <Text variant="caption">{s.codeChallengeHint}</Text>
           </View>
-        </Card>
-      )}
+        ) : null}
+      </Card>
 
       <Text variant="overline" color="textStrong" style={styles.overline}>
         {s.pickMode}
@@ -198,6 +378,59 @@ const useStyles = themedStyles(() =>
     rival: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
     elo: { alignItems: 'center', gap: spacing.xxs },
     overline: { letterSpacing: 2 },
+    modeChip: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.xs,
+      alignSelf: 'center',
+      paddingVertical: spacing.xs,
+      paddingHorizontal: spacing.md,
+      borderRadius: radii.pill,
+      backgroundColor: colors.inset,
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
+    modeName: { fontWeight: '800' },
+    choices: { flexDirection: 'row', gap: spacing.md },
+    choiceWrap: { flex: 1 },
+    choicePressed: { opacity: 0.9, transform: [{ scale: 0.97 }] },
+    choice: {
+      flex: 1,
+      alignItems: 'center',
+      gap: spacing.xs,
+      paddingVertical: spacing.lg,
+      paddingHorizontal: spacing.md,
+      borderRadius: radii.xl,
+      borderWidth: 1.5,
+    },
+    choiceBrand: { borderColor: colors.primaryBright, ...elevation.glow },
+    choiceGold: { borderColor: 'rgba(245, 197, 66, 0.45)' },
+    choiceGoldActive: { borderColor: colors.gold },
+    choiceIcon: {
+      width: 56,
+      height: 56,
+      borderRadius: 28,
+      alignItems: 'center',
+      justifyContent: 'center',
+      marginBottom: spacing.xs,
+    },
+    choiceIconGold: {
+      backgroundColor: 'rgba(245, 197, 66, 0.14)',
+      borderWidth: 1,
+      borderColor: 'rgba(245, 197, 66, 0.4)',
+    },
+    choiceIconBrand: { backgroundColor: 'rgba(255, 255, 255, 0.16)' },
+    codeCard: { gap: spacing.md, borderColor: colors.gold, borderWidth: 1.5 },
+    sectionHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+    hint: { marginTop: -spacing.sm },
+    list: { gap: spacing.sm },
+    friend: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.md,
+      paddingVertical: spacing.sm,
+    },
+    empty: { gap: spacing.sm, alignItems: 'stretch' },
     modes: { gap: spacing.md },
     mode: {
       flexDirection: 'row',
