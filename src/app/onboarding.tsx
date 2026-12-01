@@ -27,6 +27,8 @@ import {
   themedStyles,
   type MascotPose,
 } from '@/design-system';
+import { SKIN_IMAGES } from '@/design-system/skinImages';
+import { WarmImages } from '@/features/perf/WarmImages';
 import { FormMessage } from '@/features/auth/FormMessage';
 import { MascotBubble } from '@/features/onboarding/signup/MascotBubble';
 import { OptionTile } from '@/features/onboarding/signup/OptionTile';
@@ -102,6 +104,10 @@ const GOAL_ART: Record<DailyGoalMinutes, { emoji: string; accent: string }> = {
   15: { emoji: '⚡', accent: '#C084FC' },
   20: { emoji: '🔥', accent: '#FB923C' },
 };
+
+/** Skins del paso «look», precargadas en los tamaños de SkinPicker (grande y fichas). */
+const SKIN_SOURCES = Object.values(SKIN_IMAGES).filter((s) => s !== undefined);
+const SKIN_SIZES = [150, 64] as const;
 
 export default function OnboardingScreen() {
   const styles = useStyles();
@@ -222,6 +228,8 @@ export default function OnboardingScreen() {
       contentStyle={isWelcome ? styles.welcomeContent : undefined}
       footer={
         <>
+          {/* Desde el primer paso: las skins quedan listas para «¡Elige tu look!» (aparecen al instante). */}
+          <WarmImages sources={SKIN_SOURCES} sizes={SKIN_SIZES} />
           {complete.isError ? (
             <FormMessage tone="error" message={toUserMessage(complete.error)} />
           ) : null}
