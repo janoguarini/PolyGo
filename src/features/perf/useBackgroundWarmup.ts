@@ -10,6 +10,7 @@ import {
   RANK_FRAME_ART,
   SKIN_IMAGES,
 } from '@/features/cosmetics/assets';
+import { ownedCosmeticsQuery } from '@/features/cosmetics/api';
 import { plusOfferQuery } from '@/features/plus/purchases';
 
 /** Pausa antes de precargar: la primera pantalla carga primero (igual que reviewWarmup). */
@@ -50,6 +51,8 @@ export function useBackgroundWarmup() {
     if (!userId) return;
     const timer = setTimeout(() => {
       prefetchImages(metroImages());
+      // Lo propio de la Tienda: abre con la grilla lista en vez de la pantalla de carga.
+      void qc.prefetchQuery(ownedCosmeticsQuery(userId));
       const offer = plusOfferQuery(userId);
       if (offer.enabled) void qc.prefetchQuery(offer);
     }, IDLE_DELAY_MS);

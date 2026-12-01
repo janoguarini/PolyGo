@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { router, type Href } from 'expo-router';
 import { Check, Paintbrush, PlusCircle, ScanFace, Smile } from 'lucide-react-native';
-import { useState } from 'react';
+import { memo, useCallback, useDeferredValue, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 
@@ -68,8 +68,14 @@ export default function ShopScreen() {
   const repair = useStreakRepair();
   const [kind, setKind] = useState<CosmeticKind>('skin');
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const ownedSet = new Set(owned.data ?? []);
+  const ownedSet = useMemo(() => new Set(owned.data ?? []), [owned.data]);
   const ctx = useCosmeticContext(ownedSet);
+  // Primer dibujo sin la grilla (abre al instante); React la agrega enseguida con prioridad baja.
+  const gridReady = useDeferredValue(true, false);
+  const selectItem = useCallback((id: string) => {
+    void Haptics.selectionAsync();
+    setSelectedId(id);
+  }, []);
 
   if (profile.isPending || owned.isPending) return <LoadingState label={t.loading} />;
   if (profile.isError || owned.isError || !profile.data) {
@@ -90,6 +96,7 @@ export default function ShopScreen() {
   const selected =
     items.find((c) => c.id === selectedId) ?? items.find((c) => c.id === equippedId) ?? items[0]!;
   const statusOf = (item: CosmeticItem) => cosmeticStatus(item, ctx, equippedId);
+  const photoUrl = avatarPhotoUrl(me.avatar_path);
 
   return (
     <Screen
@@ -157,7 +164,7 @@ export default function ShopScreen() {
         item={selected}
         status={statusOf(selected)}
         avatarId={kind === 'skin' && selected.available ? selected.id : me.avatar_id}
-        photoUrl={avatarPhotoUrl(me.avatar_path)}
+        photoUrl={photoUrl}
         name={me.display_name ?? me.username ?? ''}
         frameId={kind === 'frame' ? selected.id : me.frame_id}
         backgroundId={kind === 'background' ? selected.id : me.background_id}
@@ -165,25 +172,27 @@ export default function ShopScreen() {
         balance={polys.data?.balance ?? 0}
       />
 
-      <View style={styles.grid}>
-        {items.map((item) => (
-          <ItemTile
-            key={item.id}
-            item={item}
-            status={statusOf(item)}
-            avatarId={me.avatar_id}
-            photoUrl={avatarPhotoUrl(me.avatar_path)}
-            rating={ctx.rating}
-            selected={item.id === selected.id}
-            onPress={() => {
-              void Haptics.selectionAsync();
-              setSelectedId(item.id);
-            }}
-          />
-        ))}
-      </View>
+      {/* La grilla entra un instante después: la pantalla se abre sin esperar a dibujar todas las fichas. */}
+      {gridReady ? (
+        <View style={styles.grid}>
+          {items.map((item) => (
+            <ShopTile
+              key={item.id}
+              item={item}
+              status={statusOf(item)}
+              avatarId={me.avatar_id}
+              photoUrl={photoUrl}
+              rating={ctx.rating}
+              selected={item.id === selected.id}
+              onSelect={selectItem}
+            />
+          ))}
+        </View>
+      ) : (
+        <View style={styles.gridPlaceholder} />
+      )}
 
-      {kind === 'frame' ? <RankLadder rating={ctx.rating} /> : null}
+      {kind === 'frame' && gridReady ? <RankLadder rating={ctx.rating} /> : null}
 
       <Text variant="caption" align="center">
         {t.footer}
@@ -191,6 +200,28 @@ export default function ShopScreen() {
     </Screen>
   );
 }
+
+type ShopTileProps = Omit<Parameters<typeof ItemTile>[0], 'onPress'> & {
+  onSelect: (id: string) => void;
+};
+
+/**
+ * Ficha memorizada: al elegir otro ítem sólo se redibujan las dos que cambian (la que se deselecciona y
+ * la nueva), no la grilla entera. El estado se compara por contenido (cosmeticStatus arma uno nuevo).
+ */
+const ShopTile = memo(
+  function ShopTile({ onSelect, ...props }: ShopTileProps) {
+    return <ItemTile {...props} onPress={() => onSelect(props.item.id)} />;
+  },
+  (a, b) =>
+    a.item === b.item &&
+    a.selected === b.selected &&
+    a.avatarId === b.avatarId &&
+    a.photoUrl === b.photoUrl &&
+    a.rating === b.rating &&
+    a.onSelect === b.onSelect &&
+    JSON.stringify(a.status) === JSON.stringify(b.status),
+);
 
 /** Vista previa grande del ítem elegido sobre tu perfil, con la acción que corresponda. */
 function FittingRoom({
@@ -330,5 +361,6 @@ const useStyles = themedStyles(() =>
     },
     roomInfo: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
     grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+    gridPlaceholder: { minHeight: 240 },
   }),
 );

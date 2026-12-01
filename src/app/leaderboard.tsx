@@ -1,7 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { ChevronDown, Globe2, Swords, Trophy } from 'lucide-react-native';
-import { useMemo, useState } from 'react';
+import { useDeferredValue, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
@@ -34,6 +34,8 @@ import { leaderboardScreenStrings } from '@/i18n/screens/leaderboard';
 
 /** Idiomas con clasificación propia (los que tienen Ranked). */
 const RANKED_LANGUAGES = LANGUAGES.filter((l) => l.ranked);
+/** Filas del primer dibujo (más que las que entran en un teléfono alto). */
+const FIRST_ROWS = 12;
 
 /** Degradé de la pestaña activa. */
 const ACTIVE_TAB = ['#8B5CFF', '#6A2BFF', '#4A15C8'] as const;
@@ -69,6 +71,9 @@ export default function LeaderboardScreen() {
 
   // Los bloqueados no se muestran; el resto conserva su puesto real.
   const entries = (leaderboard.data ?? []).filter((e) => !blockedIds.has(e.userId));
+  // Las primeras filas (lo que entra en pantalla) al abrir; las 100 completas un instante después.
+  const allRows = useDeferredValue(true, false);
+  const visibleEntries = allRows ? entries : entries.slice(0, FIRST_ROWS);
 
   // Bandera y nombre de cada idioma con Ranked, en el idioma de la interfaz.
   const languages = useMemo(
@@ -232,7 +237,7 @@ export default function LeaderboardScreen() {
             <Text style={[styles.column, styles.columnPlayer]}>{t.playerColumn}</Text>
             <Text style={styles.column}>{t.rankColumn}</Text>
           </View>
-          {entries.map((entry) => (
+          {visibleEntries.map((entry) => (
             <LeaderboardRow
               key={entry.userId}
               entry={entry}

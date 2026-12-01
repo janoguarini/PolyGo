@@ -59,12 +59,23 @@ export async function fetchOwnedCosmetics(): Promise<string[]> {
   return data.map((row) => row.item_id);
 }
 
+/** Comprar, equipar y las recompensas invalidan ['cosmetics']: no hace falta pedirlo cada 30 s. */
+const OWNED_STALE_MS = 5 * 60_000;
+
+/** Consulta de lo propio (también la precarga useBackgroundWarmup: la Tienda abre sin «Cargando…»). */
+export function ownedCosmeticsQuery(userId: string) {
+  return {
+    queryKey: cosmeticKeys.owned(userId),
+    queryFn: fetchOwnedCosmetics,
+    staleTime: OWNED_STALE_MS,
+  };
+}
+
 export function useOwnedCosmetics() {
   const { session } = useAuth();
   const userId = session?.user.id;
   return useQuery({
-    queryKey: cosmeticKeys.owned(userId ?? 'anonymous'),
-    queryFn: fetchOwnedCosmetics,
+    ...ownedCosmeticsQuery(userId ?? 'anonymous'),
     enabled: Boolean(userId),
   });
 }

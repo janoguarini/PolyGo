@@ -38,12 +38,12 @@ describe('StreakCalendar', () => {
     expect(mockUseActivityDays).toHaveBeenLastCalledWith('2026-10-01', '2026-10-31', true);
   });
 
-  it('no consulta nada mientras está cerrado, y cierra con el botón', async () => {
+  it('cerrado precarga el mes actual (abre sin espera), y cierra con el botón', async () => {
     const onClose = jest.fn();
     const { rerender } = await render(
       <StreakCalendar visible={false} onClose={onClose} streak={4} activeToday />,
     );
-    expect(mockUseActivityDays).toHaveBeenLastCalledWith('2026-11-01', '2026-11-30', false);
+    expect(mockUseActivityDays).toHaveBeenLastCalledWith('2026-11-01', '2026-11-30', true);
     await rerender(<StreakCalendar visible onClose={onClose} streak={4} activeToday />);
     await fireEvent.press(screen.getAllByLabelText('Cerrar').at(-1)!);
     expect(onClose).toHaveBeenCalledTimes(1);

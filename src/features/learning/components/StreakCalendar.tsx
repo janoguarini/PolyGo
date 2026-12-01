@@ -83,8 +83,11 @@ export function StreakCalendar({
   const now = new Date();
   const [month, setMonth] = useState({ year: now.getFullYear(), month: now.getMonth() });
   const { from, to } = monthRange(month.year, month.month);
-  const activity = useActivityDays(from, to, visible);
   const isCurrentMonth = month.year === now.getFullYear() && month.month === now.getMonth();
+  // El mes actual se pide apenas se monta Inicio (cerrado): al tocar el fuego ya está, sin ruedita.
+  const activity = useActivityDays(from, to, visible || isCurrentMonth);
+  // Un solo formateador para las 42 casillas (toLocaleDateString arma uno nuevo por llamada).
+  const dayFormat = dayFormatter(locale);
   const weeks = monthGrid(
     month.year,
     month.month,
@@ -323,10 +326,7 @@ export function StreakCalendar({
                               linkLeft={inChain && linked(week[i - 1])}
                               linkRight={inChain && linked(week[i + 1])}
                               label={t.dayA11y(
-                                new Date(month.year, month.month, day.day).toLocaleDateString(
-                                  locale,
-                                  { day: 'numeric', month: 'long' },
-                                ),
+                                dayFormat.format(new Date(month.year, month.month, day.day)),
                                 day.studied ? 'studied' : day.frozen ? 'frozen' : 'none',
                               )}
                             />
@@ -369,6 +369,16 @@ export function StreakCalendar({
       </Pressable>
     </Modal>
   );
+}
+
+const dayFormatters = new Map<string, Intl.DateTimeFormat>();
+function dayFormatter(locale: string): Intl.DateTimeFormat {
+  let f = dayFormatters.get(locale);
+  if (!f) {
+    f = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long' });
+    dayFormatters.set(locale, f);
+  }
+  return f;
 }
 
 /** Llama 3D (Fluent Emoji, MIT: assets/streak/LICENSE-fluent-emoji.txt); en gris si hoy no estudiaste. */
