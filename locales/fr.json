@@ -3,7 +3,8 @@
     "CFBundleDisplayName": "PolyGo",
     "NSUserTrackingUsageDescription": "PolyGo utilise cette autorisation pour savoir quelles publicités t’ont amené à l’app et te montrer des pubs plus pertinentes. Nous ne vendons jamais tes données.",
     "NSMicrophoneUsageDescription": "PolyGo utilise le micro uniquement pour les exercices de prononciation : il écoute ta réponse et la compare à la phrase. Ta voix n’est pas enregistrée.",
-    "NSSpeechRecognitionUsageDescription": "PolyGo transcrit ta voix pendant les exercices de prononciation pour corriger ta façon de dire la phrase."
+    "NSSpeechRecognitionUsageDescription": "PolyGo transcrit ta voix pendant les exercices de prononciation pour corriger ta façon de dire la phrase.",
+    "NSPhotoLibraryUsageDescription": "PolyGo n’accède pas à vos photos. Cette mention n’est exigée que par une bibliothèque interne ; l’app ne vous demandera jamais cette autorisation."
   },
   "android": {
     "app_name": "PolyGo"

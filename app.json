@@ -24,7 +24,8 @@
         "usesNonExemptEncryption": false
       },
       "infoPlist": {
-        "CFBundleAllowMixedLocalizations": true
+        "CFBundleAllowMixedLocalizations": true,
+        "NSPhotoLibraryUsageDescription": "PolyGo no accede a tus fotos. Este permiso sólo existe porque lo pide una biblioteca interna; la app nunca te lo va a solicitar."
       }
     },
     "android": {
