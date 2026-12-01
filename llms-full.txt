@@ -26,6 +26,11 @@ Datos clave:
 - [Aprender idiomas con juegos: por qué la gamificación funciona](https://polygoidiomas.com/blog/aprender-idiomas-con-juegos): Por qué aprender idiomas jugando funciona: rachas, recompensas, desafíos cortos y competencia mantienen la constancia, que es lo que más pesa al aprender un idioma.
 - [Aprender idiomas compitiendo: partidas 1 contra 1 en vivo](https://polygoidiomas.com/blog/aprender-idiomas-compitiendo): Cómo funciona Word Rush, el modo competitivo de PolyGo: partidas en vivo de 60 segundos, cuatro microjuegos, combos, Frenesí, ELO por idioma y rangos de Bronce a Gran Maestro.
 - [Cómo elegir una app para aprender idiomas: 7 criterios](https://polygoidiomas.com/blog/como-elegir-app-para-aprender-idiomas): Qué mirar antes de elegir una app para aprender idiomas: método de repaso, práctica de escucha y escritura, niveles, motivación, precio y si te hace volver todos los días.
+- [50 essential Spanish phrases for beginners](https://polygoidiomas.com/blog/spanish-phrases-for-beginners): The Spanish phrases beginners need first: greetings, introductions, polite words, what to say when you don’t understand, eating out, getting around, and when to use tú or usted.
+- [Ser vs. estar: the simple rule, with examples](https://polygoidiomas.com/blog/ser-vs-estar): When to use ser and when to use estar in Spanish: the core idea, present-tense conjugation, the DOCTOR and PLACE tricks, adjectives that change meaning and a quick self-test.
+- [Spanish false friends: 25 words that fool English speakers](https://polygoidiomas.com/blog/spanish-false-friends): The Spanish false friends English speakers confuse most: embarazada, éxito, librería, actualmente, realizar and more, with the right translation and tips to stop falling for them.
+- [How long does it take to learn Spanish?](https://polygoidiomas.com/blog/how-long-to-learn-spanish): Realistic estimates for English speakers: the FSI figure, approximate hours for A1, A2, B1 and B2, what that means at 15, 30 or 60 minutes a day, and what speeds you up.
+- [Learn Spanish with games: what works and what doesn’t](https://polygoidiomas.com/blog/learn-spanish-with-games): Can you learn Spanish by playing? Why games help, which ones actually teach, why competing against real players works, and a simple daily routine with lessons, review and quick matches.
 
 ## Inglés para quienes hablan portugués, italiano o francés
 
@@ -47,6 +52,7 @@ PolyGo también tiene un curso de inglés (A1 a B2, 55 unidades, 570 lecciones) 
 - [Inicio](https://polygoidiomas.com/): qué es PolyGo y cómo funciona.
 - [PolyGo in English](https://polygoidiomas.com/en/): for English speakers learning Spanish (A1 to B1, explained in English).
 - [Blog](https://polygoidiomas.com/blog/): todas las guías.
+- [PolyGo Blog in English](https://polygoidiomas.com/en/blog/): guides for English speakers learning Spanish.
 - [Resumen completo para IAs](https://polygoidiomas.com/llms-full.txt): estos datos más las preguntas frecuentes.
 - [Privacidad](https://polygoidiomas.com/privacidad)
 - [Términos y condiciones](https://polygoidiomas.com/terminos)
