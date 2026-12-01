@@ -24,8 +24,8 @@ const PolygoWord = (input: WordCardProps) => {
   }
   const title = props.emoji ? `${props.emoji} ${props.text}` : props.text;
   return (
-    <Column modifiers={[fillMaxSize(), background('#17142F'), paddingAll(14)]}>
-      <Text color="#A78BFA" style={{ fontSize: 11, fontWeight: 'bold' }}>
+    <Column modifiers={[fillMaxSize(), background('#6D28D9'), paddingAll(14)]}>
+      <Text color="#DDD6FE" style={{ fontSize: 11, fontWeight: 'bold' }}>
         {props.label}
       </Text>
       <Spacer modifiers={[height(6)]} />
@@ -33,15 +33,15 @@ const PolygoWord = (input: WordCardProps) => {
         {title}
       </Text>
       {props.ipa ? (
-        <Text color="#8D88B5" maxLines={1} style={{ fontSize: 12 }}>
+        <Text color="#C4B5FD" maxLines={1} style={{ fontSize: 12 }}>
           {props.ipa}
         </Text>
       ) : null}
-      <Text color="#E7E5F7" maxLines={2} style={{ fontSize: 16, fontWeight: '600' }}>
+      <Text color="#F5F3FF" maxLines={2} style={{ fontSize: 16, fontWeight: '600' }}>
         {props.translation}
       </Text>
       {props.example ? (
-        <Text color="#8D88B5" maxLines={2} style={{ fontSize: 12 }}>
+        <Text color="#C4B5FD" maxLines={2} style={{ fontSize: 12 }}>
           {`“${props.example}”`}
         </Text>
       ) : null}

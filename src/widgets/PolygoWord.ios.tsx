@@ -1,10 +1,12 @@
-import { Spacer, Text, VStack } from '@expo/ui/swift-ui';
+import { AccessoryWidgetBackground, Spacer, Text, VStack, ZStack } from '@expo/ui/swift-ui';
 import {
   containerBackground,
   font,
+  frame,
   foregroundStyle,
   lineLimit,
   minimumScaleFactor,
+  padding,
   widgetURL,
 } from '@expo/ui/swift-ui/modifiers';
 import { createWidget, type WidgetEnvironment } from 'expo-widgets';
@@ -17,10 +19,12 @@ import type { WordCardProps } from '@/features/widgets/content';
  */
 const PolygoWord = (props: WordCardProps, environment: WidgetEnvironment) => {
   'widget';
-  const violet = '#A78BFA';
+  // Fondo violeta de la marca (pantalla de inicio); textos claros encima.
+  const brand = '#6D28D9';
+  const label = '#DDD6FE';
   const strong = '#FFFFFF';
-  const text = '#E7E5F7';
-  const muted = '#8D88B5';
+  const text = '#F5F3FF';
+  const muted = '#C4B5FD';
   const family = environment.widgetFamily;
   const small = family === 'systemSmall';
   const title = props.emoji ? `${props.emoji} ${props.text}` : props.text;
@@ -30,31 +34,38 @@ const PolygoWord = (props: WordCardProps, environment: WidgetEnvironment) => {
     return <Text modifiers={[widgetURL(props.url)]}>{`${props.text} · ${props.translation}`}</Text>;
   }
 
-  // Pantalla de bloqueo, rectangular: etiqueta, palabra y traducción. iOS la pinta monocroma (vibrante):
-  // los colores de acá se ignoran, así que la jerarquía va por tamaño y peso.
+  // Pantalla de bloqueo, rectangular: etiqueta, palabra y traducción. iOS la pinta monocroma (vibrante)
+  // y no deja poner colores de fondo: la tarjeta es la de sistema (AccessoryWidgetBackground, como los
+  // widgets de Apple) y la jerarquía va por tamaño y peso.
   if (family === 'accessoryRectangular') {
     return (
-      <VStack
-        alignment="leading"
-        spacing={0}
-        modifiers={[containerBackground('#17142F', 'widget'), widgetURL(props.url)]}
-      >
-        <Text modifiers={[font({ size: 11, weight: 'semibold' }), lineLimit(1)]}>
-          {props.label}
-        </Text>
-        <Text
+      <ZStack modifiers={[widgetURL(props.url)]}>
+        <AccessoryWidgetBackground />
+        <VStack
+          alignment="leading"
+          spacing={0}
           modifiers={[
-            font({ size: 18, weight: 'heavy', design: 'rounded' }),
-            lineLimit(1),
-            minimumScaleFactor(0.6),
+            padding({ horizontal: 10, vertical: 4 }),
+            frame({ maxWidth: 10000, alignment: 'leading' }),
           ]}
         >
-          {title}
-        </Text>
-        <Text modifiers={[font({ size: 14 }), lineLimit(1), minimumScaleFactor(0.7)]}>
-          {props.translation}
-        </Text>
-      </VStack>
+          <Text modifiers={[font({ size: 11, weight: 'semibold' }), lineLimit(1)]}>
+            {props.label}
+          </Text>
+          <Text
+            modifiers={[
+              font({ size: 18, weight: 'heavy', design: 'rounded' }),
+              lineLimit(1),
+              minimumScaleFactor(0.6),
+            ]}
+          >
+            {title}
+          </Text>
+          <Text modifiers={[font({ size: 14 }), lineLimit(1), minimumScaleFactor(0.7)]}>
+            {props.translation}
+          </Text>
+        </VStack>
+      </ZStack>
     );
   }
 
@@ -62,9 +73,9 @@ const PolygoWord = (props: WordCardProps, environment: WidgetEnvironment) => {
     <VStack
       alignment="leading"
       spacing={2}
-      modifiers={[containerBackground('#17142F', 'widget'), widgetURL(props.url)]}
+      modifiers={[containerBackground(brand, 'widget'), widgetURL(props.url)]}
     >
-      <Text modifiers={[font({ size: 11, weight: 'bold' }), foregroundStyle(violet)]}>
+      <Text modifiers={[font({ size: 11, weight: 'bold' }), foregroundStyle(label)]}>
         {props.label}
       </Text>
       <Spacer />

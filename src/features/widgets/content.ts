@@ -89,12 +89,16 @@ export function emptyWordCard(): WordCardProps {
   return { ...EMPTY_WORD_CARD, text: t.emptyText, translation: t.emptyTranslation };
 }
 
+/** Primera letra en mayúscula («hello» → «Hello»); en chino y otras escrituras sin mayúsculas no cambia. */
+export const capitalize = (s: string): string =>
+  s ? s.charAt(0).toLocaleUpperCase() + s.slice(1) : s;
+
 export function toWordCard(word: WordRow, kind: WordCardKind): WordCardProps {
   return {
     kind,
     label: getStrings(widgetStrings).labels[kind],
-    text: word.text,
-    translation: word.translation_es,
+    text: capitalize(word.text),
+    translation: capitalize(word.translation_es),
     ipa: word.ipa ?? '',
     emoji: word.emoji ?? '',
     example: word.example_en ?? '',

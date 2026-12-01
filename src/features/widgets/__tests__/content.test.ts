@@ -110,7 +110,7 @@ describe('buildWordTimeline', () => {
       new Date('2026-10-29T12:00:00').getTime(),
       new Date('2026-10-29T13:00:00').getTime(),
     ]);
-    expect(timeline.map((e) => e.props.text)).toEqual(['hello', 'goodbye', 'hello', 'goodbye']);
+    expect(timeline.map((e) => e.props.text)).toEqual(['Hello', 'Goodbye', 'Hello', 'Goodbye']);
   });
 
   it('gratis (diario): una palabra por día, cambiando a medianoche, una semana', () => {
@@ -123,18 +123,18 @@ describe('buildWordTimeline', () => {
       new Date('2026-10-31T00:00:00').getTime(),
     ]);
     // Hoy, la palabra del día.
-    expect(timeline[0]!.props).toMatchObject({ text: 'hello', kind: 'daily' });
-    expect(timeline[1]!.props.text).not.toBe('hello');
+    expect(timeline[0]!.props).toMatchObject({ text: 'Hello', kind: 'daily' });
+    expect(timeline[1]!.props.text).not.toBe('Hello');
   });
 
   it('agenda de Android: la primera tarjeta y todas con su horario', () => {
     const ranked = rankWidgetWords([], POOL.slice(0, 2), null, NOW);
     const props = withSchedule(buildWordTimeline(ranked, new Date(NOW), 'hourly', 3));
-    expect(props.text).toBe('hello');
+    expect(props.text).toBe('Hello');
     expect(props.schedule.map((e) => [e.at, e.card.text])).toEqual([
-      [NOW, 'hello'],
-      [new Date('2026-10-29T11:00:00').getTime(), 'goodbye'],
-      [new Date('2026-10-29T12:00:00').getTime(), 'hello'],
+      [NOW, 'Hello'],
+      [new Date('2026-10-29T11:00:00').getTime(), 'Goodbye'],
+      [new Date('2026-10-29T12:00:00').getTime(), 'Hello'],
     ]);
   });
 
@@ -157,8 +157,8 @@ describe('toWordCard', () => {
     expect(card).toEqual({
       kind: 'daily',
       label: 'PALABRA DEL DÍA',
-      text: 'hello',
-      translation: 'hola',
+      text: 'Hello',
+      translation: 'Hola',
       ipa: '/hello/',
       emoji: '',
       example: '',

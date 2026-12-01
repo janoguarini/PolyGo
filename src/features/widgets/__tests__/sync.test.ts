@@ -57,7 +57,7 @@ it('iOS con PolyGo Plus: timeline de palabras por hora y una ronda de preguntas'
   expect(syncWidgets(input({ cadence: 'hourly' }))).toBe(true);
   const timeline = mockWord.updateTimeline.mock.calls[0]![0] as { props: { text: string } }[];
   expect(timeline).toHaveLength(WORD_TIMELINE_HOURS);
-  expect(timeline[0]!.props.text).toBe('hello');
+  expect(timeline[0]!.props.text).toBe('Hello');
   expect(mockWord.updateSnapshot).not.toHaveBeenCalled();
   expect(mockQuiz.updateSnapshot.mock.calls[0]![0].questions).toHaveLength(10);
 });
@@ -70,7 +70,7 @@ it('iOS gratis: una palabra por día (hoy, la del día) durante una semana', () 
     props: { text: string };
   }[];
   expect(timeline).toHaveLength(WORD_TIMELINE_DAYS);
-  expect(timeline[0]!.props.text).toBe('hello');
+  expect(timeline[0]!.props.text).toBe('Hello');
   expect(timeline[1]!.date).toEqual(new Date('2026-10-30T00:00:00'));
 });
 
@@ -79,7 +79,7 @@ it('Android: sin timeline, la primera palabra y la agenda en las props', () => {
   syncWidgets(input({ cadence: 'hourly' }));
   expect(mockWord.updateTimeline).not.toHaveBeenCalled();
   const props = mockWord.updateSnapshot.mock.calls[0]![0];
-  expect(props).toMatchObject({ text: 'hello', kind: 'daily' });
+  expect(props).toMatchObject({ text: 'Hello', kind: 'daily' });
   expect(props.schedule).toHaveLength(WORD_TIMELINE_HOURS);
 });
 

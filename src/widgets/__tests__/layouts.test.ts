@@ -30,6 +30,7 @@ const COMPONENTS = [
   'Row',
   'Spacer',
   'Text',
+  'AccessoryWidgetBackground',
   'VStack',
   'ZStack',
 ];
