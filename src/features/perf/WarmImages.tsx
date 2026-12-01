@@ -13,10 +13,13 @@ import { prefetchImages } from './prefetchImages';
 export function WarmImages({
   sources,
   sizes,
+  aspect = 1,
 }: {
   sources: readonly ImageSourcePropType[];
-  /** Tamaños (dp) en que se van a mostrar. */
+  /** Anchos (dp) en que se van a mostrar. */
   sizes: readonly number[];
+  /** Alto / ancho (1 = cuadrado). */
+  aspect?: number;
 }) {
   useEffect(() => {
     prefetchImages(sources);
@@ -33,7 +36,8 @@ export function WarmImages({
           <Image
             key={`${size}-${i}`}
             source={source}
-            style={{ width: size, height: size }}
+            style={{ width: size, height: size * aspect }}
+            resizeMode="cover"
             fadeDuration={0}
           />
         )),

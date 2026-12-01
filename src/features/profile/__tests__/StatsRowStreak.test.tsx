@@ -9,7 +9,7 @@ describe('StatsRow', () => {
     expect(screen.getByLabelText('Victorias: 7')).toBeTruthy();
   });
 
-  it('sin racha (perfil propio): sólo las tres de siempre', async () => {
+  it('sin el dato de racha: sólo las tres de siempre', async () => {
     await render(<StatsRow rating={{ games_played: 10, wins: 7 }} />);
     expect(screen.queryByLabelText(/^Racha/)).toBeNull();
   });

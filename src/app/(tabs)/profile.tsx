@@ -4,6 +4,7 @@ import { StyleSheet, View, type ScrollViewInstance } from 'react-native';
 import { ErrorState, LoadingState, Screen, Text, spacing, useTheme } from '@/design-system';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { LearningStats } from '@/features/learning/components/LearningStats';
+import { useLearningSummary } from '@/features/learning/hooks';
 import { usePrefetchLanguagePaths } from '@/features/profile/components/LanguagesRow';
 import { CompetitiveHistory } from '@/features/profile/components/CompetitiveHistory';
 import { ProfileHeader, RankSummaryCard } from '@/features/profile/components/ProfileHeader';
@@ -45,6 +46,8 @@ export default function ProfileScreen() {
   usePrefetchLanguagePaths(data?.profile.target_language);
   // Nivel del curso que estudia (modelo de cursos; sin él, profiles.start_level).
   const courseLevel = useLanguageStartLevel();
+  // Racha actual (la misma del encabezado): también como 4.ª columna de la franja, junto al % de victorias.
+  const streak = useLearningSummary().data?.streak_days;
 
   if (isPending) return <LoadingState />;
   if (isError || !data) return <ErrorState onRetry={() => void refetch()} />;
@@ -74,7 +77,7 @@ export default function ProfileScreen() {
         footer={xp.isError ? null : <PlayerXpPanel xp={xpOrStart(xp.data)} />}
       />
       {rating ? <RankSummaryCard rating={rating} interactive /> : null}
-      <StatsRow rating={rating} />
+      <StatsRow rating={rating} streak={streak ?? 0} />
       <LanguagesCard current={profile.target_language} startLevel={startLevel} />
       <AchievementsCard />
       <PlusCard />

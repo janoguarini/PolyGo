@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { ChevronLeft } from 'lucide-react-native';
 import { useEffect, useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text as RNText, View } from 'react-native';
+import { Pressable, StyleSheet, Text as RNText, View, useWindowDimensions } from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import {
@@ -11,7 +11,7 @@ import {
   usernameSchema,
   type DailyGoalMinutes,
 } from '@shared/profile';
-import { courseLanguage, courseLevels } from '@shared/courses';
+import { courseByCode, courseLanguage, courseLevels } from '@shared/courses';
 import { DEFAULT_LANGUAGE } from '@shared/languages';
 
 import {
@@ -27,6 +27,7 @@ import {
   themedStyles,
   type MascotPose,
 } from '@/design-system';
+import { languageBackground } from '@/design-system/languageImages';
 import { SKIN_IMAGES } from '@/design-system/skinImages';
 import { WarmImages } from '@/features/perf/WarmImages';
 import { FormMessage } from '@/features/auth/FormMessage';
@@ -127,6 +128,9 @@ export default function OnboardingScreen() {
   const nameCheck = useUsernameCheck(username);
   const [usedSuggestion, setUsedSuggestion] = useState(false);
   const avatar = STARTER_SKIN;
+  const screenSize = useWindowDimensions();
+  const scene = languageBackground(courseByCode(courseCode)?.target);
+  const sceneSources = useMemo(() => (scene ? [scene] : []), [scene]);
   const complete = useCompleteOnboarding();
 
   const step = STEPS[stepIndex]!;
@@ -230,6 +234,14 @@ export default function OnboardingScreen() {
         <>
           {/* Desde el primer paso: las skins quedan listas para «¡Elige tu look!» (aparecen al instante). */}
           <WarmImages sources={SKIN_SOURCES} sizes={SKIN_SIZES} />
+          {/* Elegido el idioma: su fondo de Aprender se prepara ya (al terminar, Aprender abre con él). */}
+          {sceneSources.length > 0 ? (
+            <WarmImages
+              sources={sceneSources}
+              sizes={[screenSize.width]}
+              aspect={screenSize.height / screenSize.width}
+            />
+          ) : null}
           {complete.isError ? (
             <FormMessage tone="error" message={toUserMessage(complete.error)} />
           ) : null}
