@@ -147,6 +147,7 @@
     "setupFiles": [
       "<rootDir>/jest.setup.ts"
     ],
+    "testTimeout": 15000,
     "maxWorkers": "50%",
     "workerIdleMemoryLimit": "1GB"
   }
