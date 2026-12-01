@@ -21,7 +21,7 @@ describe('aviso de venta (¡ka-ching!)', () => {
       ),
     ).toEqual({
       kind: 'polys',
-      title: '💸 ¡Ka-ching! Compra de Polys',
+      title: '💸 Compra de Polys',
       body: '1.150 Polys · USD 4,99 · 🇦🇷',
     });
   });
@@ -49,7 +49,7 @@ describe('aviso de venta (¡ka-ching!)', () => {
       ),
     ).toEqual({
       kind: 'subscription',
-      title: '💸 ¡Ka-ching! Nueva suscripción',
+      title: '💸 Nueva suscripción',
       body: '🧪 Sandbox · PolyGo Plus anual · ARS 29.999,00 · 🇲🇽',
     });
   });

@@ -61,7 +61,7 @@ export function saleAlertFromWebhook(body: unknown): SaleAlert | null {
   if (type === 'TEST') {
     return {
       kind: 'test',
-      title: '💸 ¡Ka-ching! (prueba)',
+      title: '💸 Venta de prueba',
       body: 'Así te va a sonar cada venta de PolyGo.',
     };
   }
@@ -78,14 +78,14 @@ export function saleAlertFromWebhook(body: unknown): SaleAlert | null {
   if (polys !== undefined) {
     return {
       kind: 'polys',
-      title: '💸 ¡Ka-ching! Compra de Polys',
+      title: '💸 Compra de Polys',
       body: `${sandbox}${nf(polys)} Polys${tail ? ` · ${tail}` : ''}`,
     };
   }
   if (productId === 'polygo_remove_ads') {
     return {
       kind: 'remove_ads',
-      title: '💸 ¡Ka-ching! Sin publicidad',
+      title: '💸 Compra: Sin publicidad',
       body: `${sandbox}Compra única${tail ? ` · ${tail}` : ''}`,
     };
   }
@@ -93,7 +93,7 @@ export function saleAlertFromWebhook(body: unknown): SaleAlert | null {
   const plan = PLAN_NAMES[productId] ?? 'PolyGo Plus';
   return {
     kind: 'subscription',
-    title: '💸 ¡Ka-ching! Nueva suscripción',
+    title: '💸 Nueva suscripción',
     body: `${sandbox}${plan}${trial}${tail && !trial ? ` · ${tail}` : where ? ` · ${where}` : ''}`,
   };
 }
