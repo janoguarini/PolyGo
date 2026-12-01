@@ -24,6 +24,7 @@ import { toUserMessage } from '@/lib/errors';
 import { playSound } from '@/lib/sounds';
 
 import type { WordRow } from '../api';
+import { lessonStars } from '../path';
 import type { SessionStats } from '../player';
 import { resultsStrings } from '../strings';
 import { useCountUp } from '../useCountUp';
@@ -66,12 +67,10 @@ function formatDuration(seconds: number) {
   return m > 0 ? `${m} min ${s} s` : `${s} s`;
 }
 
-/** Estrellas de la sesión: 3 perfecta, 2 desde 80 %, 1 desde 50 %. */
+/** Estrellas de la sesión: 3 perfecta, 2 desde 60 %, 1 por completarla. */
 export function sessionStars(accuracy: number): 0 | 1 | 2 | 3 {
-  if (accuracy >= 1) return 3;
-  if (accuracy >= 0.8) return 2;
-  if (accuracy >= 0.5) return 1;
-  return 0;
+  // La misma regla que el mapa (lessonStars): completar ya vale 1, desde 60 % 2, sin errores 3.
+  return lessonStars(accuracy) as 1 | 2 | 3;
 }
 
 const STAR_STEP_MS = 280;

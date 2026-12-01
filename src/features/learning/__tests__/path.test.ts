@@ -67,6 +67,9 @@ describe('camino de lecciones', () => {
   it('da estrellas según la mejor precisión', () => {
     expect(lessonStars(null)).toBe(0);
     expect(lessonStars(0.5)).toBe(1);
+    expect(lessonStars(0.59)).toBe(1);
+    expect(lessonStars(0.6)).toBe(2);
+    expect(lessonStars(5 / 7)).toBe(2);
     expect(lessonStars(0.85)).toBe(2);
     expect(lessonStars(0.96)).toBe(2);
     expect(lessonStars(1)).toBe(3);
