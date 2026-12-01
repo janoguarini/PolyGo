@@ -597,24 +597,31 @@ function CosmeticPicker({
   // Cuántos quedan ocultos: así se entiende que no desaparecieron, sino que combinan con otro avatar.
   const hidden = catalog.length - all.length;
   const themedFor = kind === 'skin' ? null : compatibilityFor(avatarId);
+  // El gratis que se ve igual que no tener nada (fondo Sólido) hace de «sin nada puesto»: no hay una
+  // ficha «Ninguno» aparte. Si el avatar no lo admite (temático), queda «Ninguno» como respaldo.
+  const defaultId = DEFAULT_ITEM[kind];
+  const hasDefault = defaultId !== undefined && all.some((c) => c.id === defaultId);
+  const eqId = equippedId ?? (hasDefault ? defaultId : null);
+  const selId = selectedId ?? (hasDefault ? defaultId : null);
   const [rarity, setRarity] = useState<CosmeticRarity | 'all'>('all');
   // Filtros sólo con las rarezas que hay en este catálogo.
   const filters = RARITY_FILTERS.filter((f) => f === 'all' || all.some((c) => c.rarity === f));
   const items = rarity === 'all' ? all : all.filter((c) => c.rarity === rarity);
-  const selected = all.find((c) => c.id === selectedId);
+  const selected = all.find((c) => c.id === selId);
   const pick = (id: string | null) => {
     void Haptics.selectionAsync();
-    onSelect(id);
+    // Elegir el gratis = no tener nada (null), salvo que ya lo tuviera puesto con su id.
+    onSelect(hasDefault && id === defaultId && equippedId !== defaultId ? null : id);
   };
   const tile = (item: (typeof items)[number]) => (
     <ItemTile
       key={item.id}
       item={item}
-      status={cosmeticStatus(item, ctx, equippedId)}
+      status={cosmeticStatus(item, ctx, eqId)}
       avatarId={avatarId}
       photoUrl={photoUrl}
       rating={ctx.rating}
-      selected={item.id === selectedId}
+      selected={item.id === selId}
       onPress={() => pick(item.id)}
     />
   );
@@ -678,7 +685,7 @@ function CosmeticPicker({
         <View key={g.label ?? i} style={styles.group}>
           {g.label ? <Text variant="overline">{g.label}</Text> : null}
           <View style={styles.grid}>
-            {i === 0 && kind !== 'skin' && rarity === 'all' ? (
+            {i === 0 && kind !== 'skin' && rarity === 'all' && !hasDefault ? (
               <NoneTile
                 selected={selectedId === null}
                 equipped={equippedId === null}
@@ -699,13 +706,19 @@ function CosmeticPicker({
         <CosmeticAction
           key={selected.id}
           item={selected}
-          status={cosmeticStatus(selected, ctx, equippedId)}
+          status={cosmeticStatus(selected, ctx, eqId)}
           balance={balance}
         />
       ) : null}
     </>
   );
 }
+
+/**
+ * Ítem gratis que equivale a no tener nada puesto (mismo dibujo que el valor null). Sólo el fondo:
+ * el marco Básico dibuja un aro que «sin marco» no tiene (clasificación, listas).
+ */
+const DEFAULT_ITEM: Partial<Record<CosmeticKind, string>> = { background: 'bg_solid' };
 
 const isExclusive = (c: { rarity: string }) => c.rarity === 'exclusive' || c.rarity === 'limited';
 
