@@ -17,6 +17,22 @@ import { courseLabel } from '@shared/cosmetics';
 
 import type { CosmeticStatus } from './state';
 
+/** Nombres de los idiomas de los cursos en cada interfaz (las pistas de las skins de idioma). */
+const LANGUAGE_NAMES_EN: Record<string, string> = {
+  en: 'English', fr: 'French', it: 'Italian', pt: 'Portuguese', zh: 'Chinese', es: 'Spanish',
+};
+const LANGUAGE_NAMES_PT: Record<string, string> = {
+  en: 'Inglês', fr: 'Francês', it: 'Italiano', pt: 'Português', zh: 'Chinês', es: 'Espanhol',
+};
+const LANGUAGE_NAMES_IT: Record<string, string> = {
+  en: 'Inglese', fr: 'Francese', it: 'Italiano', pt: 'Portoghese', zh: 'Cinese', es: 'Spagnolo',
+};
+const LANGUAGE_NAMES_FR: Record<string, string> = {
+  en: 'Anglais', fr: 'Français', it: 'Italien', pt: 'Portugais', zh: 'Chinois', es: 'Espagnol',
+};
+/** «de Français», pero «d’Anglais» (elisión ante vocal). */
+const deFr = (label: string) => (/^[AEIOUÉ]/i.test(label) ? `d’${label}` : `de ${label}`);
+
 /**
  * Textos de los cosméticos. shared/cosmetics.ts es la fuente del catálogo (la base lo replica y un
  * test compara ambos lados): sus nombres quedan en español y acá se traducen por id estable.
@@ -286,7 +302,7 @@ function unlockHintPt(item: CosmeticItem): string {
     case 'streak':
       return `Alcance uma sequência de ${STREAK_DAYS_FOR(item.id) ?? 30} dias.`;
     case 'course':
-      return `Conclua 12 unidades de ${courseLabel(item.id)}.`;
+      return `Conclua 12 unidades de ${courseLabel(item.id, LANGUAGE_NAMES_PT)}.`;
     case 'premium':
       return 'Edição especial.';
   }
@@ -314,7 +330,7 @@ function unlockHintIt(item: CosmeticItem): string {
     case 'streak':
       return `Raggiungi una serie di ${STREAK_DAYS_FOR(item.id) ?? 30} giorni.`;
     case 'course':
-      return `Completa 12 unità di ${courseLabel(item.id)}.`;
+      return `Completa 12 unità di ${courseLabel(item.id, LANGUAGE_NAMES_IT)}.`;
     case 'premium':
       return 'Edizione speciale.';
   }
@@ -377,7 +393,7 @@ function unlockHintEn(item: CosmeticItem): string {
     case 'streak':
       return `Reach a ${STREAK_DAYS_FOR(item.id) ?? 30}-day streak.`;
     case 'course':
-      return `Complete 12 units of ${courseLabel(item.id)}.`;
+      return `Complete 12 units of ${courseLabel(item.id, LANGUAGE_NAMES_EN)}.`;
     case 'premium':
       return 'Special edition.';
   }
@@ -554,7 +570,7 @@ function unlockHintFr(item: CosmeticItem): string {
     case 'streak':
       return `Atteins une série de ${STREAK_DAYS_FOR(item.id) ?? 30} jours.`;
     case 'course':
-      return `Termine 12 unités de ${courseLabel(item.id)}.`;
+      return `Termine 12 unités ${deFr(courseLabel(item.id, LANGUAGE_NAMES_FR))}.`;
     case 'premium':
       return 'Édition spéciale.';
   }

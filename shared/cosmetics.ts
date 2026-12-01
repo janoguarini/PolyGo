@@ -214,13 +214,16 @@ export function cosmeticSourceLabel(source: CosmeticSource): string {
   }
 }
 
-/** «Francés A2», «Inglés B2»… para las pistas de las skins de idioma. */
-export function courseLabel(id: string): string {
+/**
+ * «Francés A2», «Inglés B2»… para las pistas de las skins de idioma, con el nombre del idioma en el
+ * de la interfaz (`names`; por defecto, español): «French A2», «Inglês B2»…
+ */
+export function courseLabel(id: string, names: Record<string, string> = LANGUAGE_NAMES_ES): string {
   const c = COURSE_FOR(id);
-  return c ? `${LANGUAGE_NAMES_ES[c.language] ?? c.language} ${c.level}` : 'el nivel';
+  return c ? `${names[c.language] ?? c.language} ${c.level}` : 'el nivel';
 }
 
-const LANGUAGE_NAMES_ES: Record<string, string> = {
+export const LANGUAGE_NAMES_ES: Record<string, string> = {
   en: 'Inglés',
   fr: 'Francés',
   it: 'Italiano',
