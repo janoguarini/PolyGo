@@ -111,25 +111,6 @@ export default function PlayerScreen() {
       ) : null}
       {p.is_public ? <PublicLanguagesCard userId={p.id} /> : null}
 
-      <View style={styles.meta}>
-        <Text variant="caption" align="center">
-          {t.since(
-            p.public_code,
-            new Intl.DateTimeFormat(locale, JOINED_OPTIONS).format(new Date(p.created_at)),
-          )}
-        </Text>
-        {isOther ? (
-          <View style={styles.actions}>
-            <ReportPhotoButton
-              userId={p.id}
-              username={p.username}
-              hasPhoto={Boolean(p.avatar_path)}
-            />
-            <BlockUserButton userId={p.id} username={p.username} />
-          </View>
-        ) : null}
-      </View>
-
       {!p.is_public ? (
         <Card style={styles.private}>
           <Lock color={colors.textMuted} size={20} />
@@ -184,6 +165,26 @@ export default function PlayerScreen() {
           ) : null}
         </>
       )}
+
+      {/* Al final de todo: desde cuándo juega, y denunciar foto / bloquear. */}
+      <View style={styles.meta}>
+        <Text variant="caption" align="center">
+          {t.since(
+            p.public_code,
+            new Intl.DateTimeFormat(locale, JOINED_OPTIONS).format(new Date(p.created_at)),
+          )}
+        </Text>
+        {isOther ? (
+          <View style={styles.actions}>
+            <ReportPhotoButton
+              userId={p.id}
+              username={p.username}
+              hasPhoto={Boolean(p.avatar_path)}
+            />
+            <BlockUserButton userId={p.id} username={p.username} />
+          </View>
+        ) : null}
+      </View>
     </Screen>
   );
 }
@@ -198,7 +199,7 @@ function SectionHeader({ title }: { title: string }) {
 }
 
 const styles = StyleSheet.create({
-  meta: { alignItems: 'center', gap: spacing.xs },
+  meta: { alignItems: 'center', gap: spacing.xs, marginTop: spacing.lg },
   actions: { flexDirection: 'row', justifyContent: 'center', gap: spacing.xl },
   private: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   flex: { flex: 1, gap: spacing.xxs },
