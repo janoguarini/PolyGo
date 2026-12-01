@@ -164,6 +164,10 @@ function RootNavigator() {
           <Stack.Screen name="review-topics" options={{ animation: 'slide_from_right' }} />
           <Stack.Screen name="lesson-intro/[id]" options={{ animation: 'slide_from_right' }} />
           <Stack.Screen name="player/[id]" options={{ animation: 'slide_from_right' }} />
+          <Stack.Screen
+            name="player-achievements/[id]"
+            options={{ animation: 'slide_from_right' }}
+          />
           <Stack.Screen name="edit-profile" options={{ animation: 'slide_from_bottom' }} />
           <Stack.Screen name="settings" options={{ animation: 'slide_from_right' }} />
           <Stack.Screen name="courses" options={{ animation: 'slide_from_bottom' }} />

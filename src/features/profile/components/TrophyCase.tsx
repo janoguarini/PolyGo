@@ -1,7 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { Crown, Trophy } from 'lucide-react-native';
+import { ChevronRight, Crown, Trophy } from 'lucide-react-native';
 import { useEffect } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, {
   Easing,
   cancelAnimation,
@@ -34,7 +34,14 @@ interface Earned {
  * Vitrina de logros de otro jugador: contador grande de niveles, cuántas familias lleva y sus
  * distintivos grandes con un halo de su color, el mejor primero (con un halo que late).
  */
-export function TrophyCase({ families }: { families: readonly Earned[] }) {
+export function TrophyCase({
+  families,
+  onPress,
+}: {
+  families: readonly Earned[];
+  /** Abre todos sus logros (qué consiguió en cada uno). */
+  onPress?: () => void;
+}) {
   const styles = useStyles();
   const t = useStrings(playerStrings);
   const a = useStrings(achievementStrings);
@@ -45,7 +52,13 @@ export function TrophyCase({ families }: { families: readonly Earned[] }) {
   );
 
   return (
-    <View style={styles.glow}>
+    <Pressable
+      onPress={onPress}
+      disabled={!onPress}
+      accessibilityRole={onPress ? 'button' : undefined}
+      accessibilityHint={onPress ? t.seeAll : undefined}
+      style={({ pressed }) => [styles.glow, pressed && styles.pressed]}
+    >
       <LinearGradient
         colors={['#2A1B5E', '#171233']}
         start={{ x: 0, y: 0 }}
@@ -117,8 +130,16 @@ export function TrophyCase({ families }: { families: readonly Earned[] }) {
             ))}
           </ScrollView>
         )}
+        {onPress ? (
+          <View style={styles.seeAll}>
+            <Text variant="bodyStrong" color="gold">
+              {t.seeAll}
+            </Text>
+            <ChevronRight color={colors.gold} size={18} />
+          </View>
+        ) : null}
       </LinearGradient>
-    </View>
+    </Pressable>
   );
 }
 
@@ -168,6 +189,16 @@ const useStyles = themedStyles(() =>
       overflow: 'hidden',
     },
     header: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+    pressed: { opacity: 0.9, transform: [{ scale: 0.99 }] },
+    seeAll: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 2,
+      paddingTop: spacing.xs,
+      borderTopWidth: StyleSheet.hairlineWidth,
+      borderTopColor: 'rgba(245, 197, 66, 0.35)',
+    },
     flex: { flex: 1, gap: 2 },
     trophy: {
       width: 44,

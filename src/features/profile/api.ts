@@ -308,6 +308,8 @@ export interface PublicProfile {
      */
     concepts_mastered?: number | null;
     best_streak_days: number;
+    /** Racha actual de días de estudio (20270207120000; ausente con un servidor anterior). */
+    current_streak?: number;
     stars_earned: number;
     golden_lessons: number;
   };

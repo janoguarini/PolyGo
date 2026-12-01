@@ -18,7 +18,9 @@ import {
 import { useAuth } from '@/features/auth/AuthProvider';
 import { BlockUserButton } from '@/features/blocks/BlockUserButton';
 import { useBlockedIds, useUnblockUser } from '@/features/blocks/api';
+import { useFriends } from '@/features/friends/api';
 import { FriendButton } from '@/features/friends/FriendButton';
+import { PlayerStreakCard } from '@/features/profile/components/PlayerStreakCard';
 import { TrophyCase } from '@/features/profile/components/TrophyCase';
 import { ProfileHeader, RankSummaryCard } from '@/features/profile/components/ProfileHeader';
 import { StatsRow } from '@/features/profile/components/ProfileSections';
@@ -47,6 +49,10 @@ export default function PlayerScreen() {
   const { session } = useAuth();
   const blockedIds = useBlockedIds();
   const unblock = useUnblockUser();
+  // Racha de un amigo: la lista de amigos ya la trae (respaldo si el servidor todavía no la manda).
+  const friendStreak = useFriends().data?.find(
+    (f) => f.userId === id && f.state === 'friends',
+  )?.streak;
   const back = () => router.back();
 
   if (player.isPending) return <LoadingState />;
@@ -82,6 +88,7 @@ export default function PlayerScreen() {
   const games = stats ? stats.wins + stats.losses + stats.draws : 0;
   const families = familyLevels(p.achievements?.map((a) => a.id) ?? []);
   const isOther = p.id !== session?.user.id;
+  const currentStreak = p.learning?.current_streak ?? friendStreak;
   // Sin estadísticas (perfil privado) no se sabe si ganó alguna: se muestra sin posicionar.
   const headerRating = p.rating ? { rating: p.rating.rating, wins: stats?.wins ?? 0 } : null;
   // Nivel y XP como en el perfil propio, sin el «+XP» recién ganado (eso es sólo para uno mismo).
@@ -120,8 +127,19 @@ export default function PlayerScreen() {
         </Card>
       ) : (
         <>
-          {/* Lo primero que se ve de sus estadísticas: los logros, en su vitrina. */}
-          <TrophyCase families={families} />
+          {/* Lo primero: su racha, a lo grande; después los logros en su vitrina (tocarla abre todos). */}
+          {currentStreak !== undefined ? (
+            <PlayerStreakCard
+              current={currentStreak}
+              best={p.learning?.best_streak_days ?? currentStreak}
+            />
+          ) : null}
+          <TrophyCase
+            families={families}
+            onPress={() =>
+              router.push({ pathname: '/player-achievements/[id]', params: { id: p.id } })
+            }
+          />
 
           {stats ? (
             <>
@@ -155,11 +173,14 @@ export default function PlayerScreen() {
                     hint={t.masteredHint}
                   />
                 ) : null}
-                <StatTile
-                  label={t.recordStreak}
-                  value={t.days(p.learning.best_streak_days)}
-                  hint={t.studyDays}
-                />
+                {/* Con la tarjeta de racha arriba (que ya muestra la mejor), no se repite. */}
+                {currentStreak === undefined ? (
+                  <StatTile
+                    label={t.recordStreak}
+                    value={t.days(p.learning.best_streak_days)}
+                    hint={t.studyDays}
+                  />
+                ) : null}
               </View>
             </>
           ) : null}
