@@ -31,6 +31,10 @@ export const playerStrings = defineStrings({
     studyDays: 'días de estudio',
     achievements: (levels: number) => `Logros · ${levels} niveles`,
     noAchievements: 'Todavía no desbloqueó logros.',
+    trophyCase: 'Vitrina de logros',
+    levelsShort: 'niveles',
+    familiesProgress: (n: number, total: number) => `${n} de ${total} logros`,
+    best: 'MEJOR',
   },
   en: {
     player: 'Player',
@@ -62,6 +66,10 @@ export const playerStrings = defineStrings({
     studyDays: 'study days',
     achievements: (levels: number) => `Achievements · ${levels} levels`,
     noAchievements: 'No achievements unlocked yet.',
+    trophyCase: 'Trophy case',
+    levelsShort: 'levels',
+    familiesProgress: (n: number, total: number) => `${n} of ${total} achievements`,
+    best: 'TOP',
   },
   'pt-BR': {
     player: 'Jogador',
@@ -93,6 +101,10 @@ export const playerStrings = defineStrings({
     studyDays: 'dias de estudo',
     achievements: (levels: number) => `Conquistas · ${levels} ${levels === 1 ? 'nível' : 'níveis'}`,
     noAchievements: 'Ainda não desbloqueou nenhuma conquista.',
+    trophyCase: 'Vitrine de conquistas',
+    levelsShort: 'níveis',
+    familiesProgress: (n: number, total: number) => `${n} de ${total} conquistas`,
+    best: 'MELHOR',
   },
   it: {
     player: 'Giocatore',
@@ -125,6 +137,10 @@ export const playerStrings = defineStrings({
     achievements: (levels: number) =>
       `Traguardi · ${levels} ${levels === 1 ? 'livello' : 'livelli'}`,
     noAchievements: 'Non ha ancora sbloccato traguardi.',
+    trophyCase: 'Bacheca dei traguardi',
+    levelsShort: 'livelli',
+    familiesProgress: (n: number, total: number) => `${n} di ${total} traguardi`,
+    best: 'TOP',
   },
   fr: {
     player: 'Joueur',
@@ -156,5 +172,9 @@ export const playerStrings = defineStrings({
     studyDays: 'jours d’étude',
     achievements: (levels: number) => `Succès · ${levels} ${levels <= 1 ? 'niveau' : 'niveaux'}`,
     noAchievements: 'Aucun succès débloqué pour l’instant.',
+    trophyCase: 'Vitrine des succès',
+    levelsShort: 'niveaux',
+    familiesProgress: (n: number, total: number) => `${n} sur ${total} succès`,
+    best: 'TOP',
   },
 });

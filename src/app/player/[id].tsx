@@ -19,14 +19,13 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { BlockUserButton } from '@/features/blocks/BlockUserButton';
 import { useBlockedIds, useUnblockUser } from '@/features/blocks/api';
 import { FriendButton } from '@/features/friends/FriendButton';
-import { FamilyBadge } from '@/features/profile/components/AchievementBadge';
+import { TrophyCase } from '@/features/profile/components/TrophyCase';
 import { ProfileHeader, RankSummaryCard } from '@/features/profile/components/ProfileHeader';
 import { StatsRow } from '@/features/profile/components/ProfileSections';
 import { PublicLanguagesCard } from '@/features/profile/components/PublicLanguages';
 import { ReportPhotoButton } from '@/features/profile/components/ReportPhotoButton';
 import { familyLevels } from '@/features/profile/families';
 import { usePublicProfile } from '@/features/profile/hooks';
-import { achievementStrings } from '@/features/profile/strings';
 import { useLocale, useStrings } from '@/i18n';
 import { playerStrings } from '@/i18n/screens/player';
 import { PlayerXpPanel } from '@/features/xp/PlayerXpPanel';
@@ -42,7 +41,6 @@ const JOINED_OPTIONS: Intl.DateTimeFormatOptions = { month: 'long', year: 'numer
 export default function PlayerScreen() {
   useTheme();
   const t = useStrings(playerStrings);
-  const a = useStrings(achievementStrings);
   const locale = useLocale();
   const { id } = useLocalSearchParams<{ id: string }>();
   const player = usePublicProfile(id);
@@ -141,6 +139,9 @@ export default function PlayerScreen() {
         </Card>
       ) : (
         <>
+          {/* Lo primero que se ve de sus estadísticas: los logros, en su vitrina. */}
+          <TrophyCase families={families} />
+
           {stats ? (
             <>
               <SectionHeader title={`⚔️ ${t.competitive}`} />
@@ -181,31 +182,6 @@ export default function PlayerScreen() {
               </View>
             </>
           ) : null}
-
-          <SectionHeader
-            title={`🏆 ${t.achievements(families.reduce((n, f) => n + f.level, 0))}`}
-          />
-          <Card style={styles.gap}>
-            {families.length > 0 ? (
-              <View style={styles.icons}>
-                {families.map(({ family, level, maxLevel }) => (
-                  <View
-                    key={family.metric}
-                    style={styles.badge}
-                    accessible
-                    accessibilityLabel={a.familyA11y(a.familyTitle(family), level, maxLevel)}
-                  >
-                    <FamilyBadge family={family} level={level} size={52} />
-                    <Text variant="caption" align="center" numberOfLines={2}>
-                      {a.familyTitle(family)}
-                    </Text>
-                  </View>
-                ))}
-              </View>
-            ) : (
-              <Text color="textMuted">{t.noAchievements}</Text>
-            )}
-          </Card>
         </>
       )}
     </Screen>
@@ -227,8 +203,5 @@ const styles = StyleSheet.create({
   private: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   flex: { flex: 1, gap: spacing.xxs },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
-  gap: { gap: spacing.sm },
-  icons: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
-  badge: { width: 72, alignItems: 'center', gap: spacing.xs },
   section: { marginTop: spacing.sm },
 });
