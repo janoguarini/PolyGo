@@ -99,8 +99,8 @@ export const BACKGROUND_ART_SIZE = { width: 1200, height: 400 } as const;
 /**
  * Encuadre de cada escena: el punto (en fracciones del arte) que queda en el centro de la tarjeta y
  * cuánto se acerca. La tarjeta es más angosta que el arte, así que sin esto se ve una franja del
- * medio que a veces no tiene lo mejor. Templo y Diamante traen un borde negro con neón horneado en
- * el arte: el zoom lo deja afuera.
+ * medio que a veces no tiene lo mejor. Templo trae un borde negro con neón horneado en el arte: el
+ * zoom lo deja afuera.
  */
 export const BACKGROUND_FOCUS: Record<string, { x: number; y: number; zoom: number }> = {
   // La aurora (arriba, centro-derecha) con el pico nevado y el reflejo en el lago.
@@ -119,8 +119,8 @@ export const BACKGROUND_FOCUS: Record<string, { x: number; y: number; zoom: numb
   bg_dimension: { x: 0.66, y: 0.5, zoom: 1 },
   // El templo, la luna y las cascadas, sin el borde del arte.
   bg_temple: { x: 0.5, y: 0.5, zoom: 1.16 },
-  // La corona de neón entre los cristales, sin el borde del arte.
-  bg_plus_diamond: { x: 0.5, y: 0.5, zoom: 1.16 },
+  // La corona de diamante centrada (el arte tiene el brillo bajado para que el nombre se lea encima).
+  bg_plus_diamond: { x: 0.76, y: 0.45, zoom: 1 },
 };
 
 /** Insignias ilustradas del perfil (assets/profile/badges, 256 × 256). */

@@ -120,6 +120,8 @@ const ROWS = [
   ['frame_streak_365', 'frame', 'exclusive', 'Racha 365', null, 'streak'],
   ['frame_season_1', 'frame', 'exclusive', 'Temporada 1', null, 'season'],
   ['bg_plus_diamond', 'background', 'exclusive', 'Plus Diamante', null, 'plus'],
+  // Posición 47 (20270212120000_spanish_fox_skin): Español A2, para los que aprenden español.
+  ['skin-spanish', 'skin', 'exclusive', 'Zorro Español', null, 'course'],
   // ---------- catálogo anterior: retirado, lo conserva quien lo tiene ----------
   ['frame_mint', 'frame', 'common', 'Menta', 150, 'polys', 'retired'],
   ['frame_coral', 'frame', 'common', 'Coral', 150, 'polys', 'retired'],
@@ -257,7 +259,7 @@ export function unlockHint(item: CosmeticItem): string {
     case 'streak':
       return `Alcanza una racha de ${STREAK_DAYS_FOR(item.id) ?? 30} días.`;
     case 'course':
-      return `Completa ${courseLabel(item.id)} (las 12 unidades).`;
+      return `Completa 12 unidades de ${courseLabel(item.id)}.`;
     case 'premium':
       return 'Edición especial.';
   }

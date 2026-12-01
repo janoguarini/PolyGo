@@ -28,4 +28,5 @@ export const SKIN_IMAGES: Partial<Record<string, ImageSourcePropType>> = {
   'skin-italian': require('../../assets/profile/avatars/italian.webp'),
   'skin-chinese': require('../../assets/profile/avatars/chinese.webp'),
   'skin-portuguese': require('../../assets/profile/avatars/portuguese.webp'),
+  'skin-spanish': require('../../assets/profile/avatars/spanish.webp'),
 };

@@ -22,7 +22,7 @@ export interface RewardProgress {
   bestStreak: number;
   /** Unidades completas por ítem de idioma, en el mejor curso del nivel. */
   courseUnits: Record<string, number>;
-  /** Unidades que tiene ese nivel en ese curso (la meta; UNITS_PER_LEVEL si el servidor no la manda). */
+  /** Meta que manda el servidor (hoy siempre UNITS_PER_LEVEL). Se ignora: la meta es fija. */
   courseTotals?: Record<string, number>;
 }
 
@@ -37,7 +37,8 @@ export function rewardProgress(
     return goal ? { done: Math.min(progress.bestStreak, goal), goal } : undefined;
   }
   if (item.source === 'course') {
-    const goal = Math.max(progress.courseTotals?.[item.id] ?? UNITS_PER_LEVEL, UNITS_PER_LEVEL);
+    // Siempre 12 unidades del nivel, aunque tenga más (Francés A2 tiene 13): igual en todos.
+    const goal = UNITS_PER_LEVEL;
     return { done: Math.min(progress.courseUnits[item.id] ?? 0, goal), goal };
   }
   return undefined;
@@ -71,7 +72,8 @@ export function isUnlocked(item: CosmeticItem, ctx: CosmeticContext): boolean {
     case 'rank':
       return ctx.placed;
     case 'plus':
-      return ctx.plus === true;
+      // Quien tuvo Plus se queda los ítems para siempre (quedan en user_cosmetics; 20270213120000).
+      return ctx.plus === true || ctx.owned.has(item.id);
     default:
       return ctx.owned.has(item.id);
   }

@@ -189,18 +189,20 @@ test('idioma: mezclar cursos del mismo idioma no suma (Inglés B2 desde es + des
   assert.ok(r.granted.includes('skin-british'), 'un curso completo sí');
 });
 
-test('idioma: si el nivel tiene más de 12 unidades hacen falta todas (Francés A2 tiene 13)', async () => {
+test('idioma: alcanzan 12 unidades aunque el nivel tenga más (Francés A2 tiene 13; 20270212120000)', async () => {
   const u = await player('fr13');
   const fr = await publishLevel('fr-from-es', 'A2');
   assert.equal(fr.length, 13);
-  await completeUnits(u, fr.slice(0, 12));
+  await completeUnits(u, fr.slice(0, 11));
   let r = await rpc(u, 'select public.sync_cosmetic_rewards() as r');
-  assert.ok(!r.granted.includes('skin-french'), '12 de 13 no alcanza');
-  assert.equal(r.progress.course_units['skin-french'], 12);
-  assert.equal(r.progress.course_totals['skin-french'], 13);
+  assert.ok(!r.granted.includes('skin-french'), '11 no alcanza');
+  assert.equal(r.progress.course_units['skin-french'], 11);
+  assert.equal(r.progress.course_totals['skin-french'], 12);
+  // Cualquier 12 de las 13 (no hace falta que sean las primeras).
   await completeUnits(u, [fr[12]]);
   r = await rpc(u, 'select public.sync_cosmetic_rewards() as r');
   assert.ok(r.granted.includes('skin-french'));
+  assert.equal(r.progress.course_units['skin-french'], 12);
 });
 
 test('temporada: premia el rango FINAL al cerrar, una vez, sólo el servidor', async () => {

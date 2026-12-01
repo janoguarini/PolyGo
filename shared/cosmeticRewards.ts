@@ -5,10 +5,11 @@
  *
  * - Racha: según la MEJOR racha de la vida que calcula el servidor (achievement_metrics, la misma de los
  *   hitos de Polys, que no cambian). Se entregan una vez (user_cosmetics: PK usuario + ítem).
- * - Idioma: TODAS las unidades publicadas del nivel en UN mismo curso (al menos UNITS_PER_LEVEL), cada
- *   una con todas sus lecciones terminadas (como claim_share_reward). Un idioma puede tener varios cursos
- *   (inglés desde es/pt/it/fr): mezclar unidades de cursos distintos no suma. Si el nivel tiene más de 12
- *   (Francés A2 tiene 13), hacen falta todas. Elegir o empezar un curso no alcanza.
+ * - Idioma: UNITS_PER_LEVEL (12) unidades publicadas del nivel en UN mismo curso, cada una con todas sus
+ *   lecciones terminadas (como claim_share_reward). Un idioma puede tener varios cursos (inglés desde
+ *   es/pt/it/fr): mezclar unidades de cursos distintos no suma. Si el nivel tiene más de 12 (Francés A2
+ *   tiene 13), alcanzan 12 cualesquiera: la meta es igual para todos (20270212120000). Elegir o empezar
+ *   un curso no alcanza.
  * - Temporada: por el RANGO FINAL al cerrar la temporada (close_season), nunca durante.
  */
 import type { TierId } from './ranking';
@@ -25,6 +26,7 @@ export const COURSE_SKIN_REWARDS = [
   { item: 'skin-italian', language: 'it', level: 'A2' },
   { item: 'skin-chinese', language: 'zh', level: 'A2' },
   { item: 'skin-portuguese', language: 'pt', level: 'A2' },
+  { item: 'skin-spanish', language: 'es', level: 'A2' },
 ] as const;
 
 /** Mínimo de unidades de un nivel completo (PLANNED_UNITS_PER_LEVEL); la meta real la manda el servidor. */

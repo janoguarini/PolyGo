@@ -78,6 +78,7 @@ const NAMES_EN: Record<CosmeticId, string> = {
   'skin-italian': 'Italian Fox',
   'skin-chinese': 'Chinese Fox',
   'skin-portuguese': 'Portuguese Fox',
+  'skin-spanish': 'Spanish Fox',
   frame_streak_30: 'Streak 30',
   frame_streak_100: 'Streak 100',
   frame_streak_365: 'Streak 365',
@@ -142,6 +143,7 @@ const NAMES_PT: Record<CosmeticId, string> = {
   'skin-italian': 'Raposa Italiana',
   'skin-chinese': 'Raposa Chinesa',
   'skin-portuguese': 'Raposa Portuguesa',
+  'skin-spanish': 'Raposa Espanhola',
   frame_streak_30: 'Sequência 30',
   frame_streak_100: 'Sequência 100',
   frame_streak_365: 'Sequência 365',
@@ -206,6 +208,7 @@ const NAMES_IT: Record<CosmeticId, string> = {
   'skin-italian': 'Volpe Italiana',
   'skin-chinese': 'Volpe Cinese',
   'skin-portuguese': 'Volpe Portoghese',
+  'skin-spanish': 'Volpe Spagnola',
   frame_streak_30: 'Serie 30',
   frame_streak_100: 'Serie 100',
   frame_streak_365: 'Serie 365',
@@ -283,7 +286,7 @@ function unlockHintPt(item: CosmeticItem): string {
     case 'streak':
       return `Alcance uma sequência de ${STREAK_DAYS_FOR(item.id) ?? 30} dias.`;
     case 'course':
-      return `Conclua ${courseLabel(item.id)} (as 12 unidades).`;
+      return `Conclua 12 unidades de ${courseLabel(item.id)}.`;
     case 'premium':
       return 'Edição especial.';
   }
@@ -311,7 +314,7 @@ function unlockHintIt(item: CosmeticItem): string {
     case 'streak':
       return `Raggiungi una serie di ${STREAK_DAYS_FOR(item.id) ?? 30} giorni.`;
     case 'course':
-      return `Completa ${courseLabel(item.id)} (tutte le 12 unità).`;
+      return `Completa 12 unità di ${courseLabel(item.id)}.`;
     case 'premium':
       return 'Edizione speciale.';
   }
@@ -374,7 +377,7 @@ function unlockHintEn(item: CosmeticItem): string {
     case 'streak':
       return `Reach a ${STREAK_DAYS_FOR(item.id) ?? 30}-day streak.`;
     case 'course':
-      return `Complete ${courseLabel(item.id)} (all 12 units).`;
+      return `Complete 12 units of ${courseLabel(item.id)}.`;
     case 'premium':
       return 'Special edition.';
   }
@@ -396,7 +399,7 @@ const STATUS_ES = {
   event: 'Evento',
   rank: 'Ranked',
   missing_art: 'Próximamente',
-  season: 'Ranked · Temporada',
+  season: 'Temporada',
   streak: 'Racha',
   course: 'Idioma',
 } as const;
@@ -497,6 +500,7 @@ const NAMES_FR: Record<CosmeticId, string> = {
   'skin-italian': 'Renard Italien',
   'skin-chinese': 'Renard Chinois',
   'skin-portuguese': 'Renard Portugais',
+  'skin-spanish': 'Renard Espagnol',
   frame_streak_30: 'Série 30',
   frame_streak_100: 'Série 100',
   frame_streak_365: 'Série 365',
@@ -550,7 +554,7 @@ function unlockHintFr(item: CosmeticItem): string {
     case 'streak':
       return `Atteins une série de ${STREAK_DAYS_FOR(item.id) ?? 30} jours.`;
     case 'course':
-      return `Termine ${courseLabel(item.id)} (les 12 unités).`;
+      return `Termine 12 unités de ${courseLabel(item.id)}.`;
     case 'premium':
       return 'Édition spéciale.';
   }
@@ -608,7 +612,7 @@ export const cosmeticStrings = defineStrings({
     plusExclusive: 'Exclusivo de PolyGo Plus',
     referralReward: 'Recompensa de invitación',
     plusBody: (name: string) =>
-      `${name} es la identidad de quienes aprenden con Plus: no da ventajas en ranked y se activa mientras tu suscripción esté vigente.`,
+      `${name} es la identidad de quienes aprenden con Plus, y queda tuyo para siempre.`,
     referralBody: (name: string) =>
       `${name} no se compra con Polys, ni con dinero, ni con Plus. Es para quienes suman amigos a PolyGo.`,
     learnPlus: 'Conocer PolyGo Plus',
@@ -643,7 +647,7 @@ export const cosmeticStrings = defineStrings({
     plusExclusive: 'PolyGo Plus exclusive',
     referralReward: 'Invite reward',
     plusBody: (name: string) =>
-      `${name} is the look of people who learn with Plus: it gives no edge in ranked and stays active while your subscription is.`,
+      `${name} is the look of people who learn with Plus, and it’s yours forever.`,
     referralBody: (name: string) =>
       `${name} can’t be bought with Polys, money or Plus. It’s for people who bring friends to PolyGo.`,
     learnPlus: 'Learn about PolyGo Plus',
@@ -677,7 +681,7 @@ export const cosmeticStrings = defineStrings({
     plusExclusive: 'Exclusivo do PolyGo Plus',
     referralReward: 'Recompensa por convite',
     plusBody: (name: string) =>
-      `${name} é a identidade de quem aprende com o Plus: não dá vantagem no ranked e fica ativo enquanto sua assinatura estiver em dia.`,
+      `${name} é a identidade de quem aprende com o Plus, e fica seu para sempre.`,
     referralBody: (name: string) =>
       `${name} não se compra com Polys, nem com dinheiro, nem com o Plus. É para quem traz amigos para o PolyGo.`,
     learnPlus: 'Conhecer o PolyGo Plus',
@@ -712,7 +716,7 @@ export const cosmeticStrings = defineStrings({
     plusExclusive: 'Esclusiva PolyGo Plus',
     referralReward: 'Ricompensa per inviti',
     plusBody: (name: string) =>
-      `${name} è il look di chi impara con Plus: non dà vantaggi nel ranked e resta attivo finché il tuo abbonamento è valido.`,
+      `${name} è il look di chi impara con Plus, ed è tuo per sempre.`,
     referralBody: (name: string) =>
       `${name} non si compra con i Polys, né con soldi, né con Plus. È per chi porta amici su PolyGo.`,
     learnPlus: 'Scopri PolyGo Plus',
@@ -747,7 +751,7 @@ export const cosmeticStrings = defineStrings({
     plusExclusive: 'Exclusivité PolyGo Plus',
     referralReward: 'Récompense de parrainage',
     plusBody: (name: string) =>
-      `${name} est le look de celles et ceux qui apprennent avec Plus : aucun avantage en ranked, et il reste actif tant que ton abonnement l’est.`,
+      `${name} est le look de celles et ceux qui apprennent avec Plus, et il est à toi pour toujours.`,
     referralBody: (name: string) =>
       `${name} ne s’achète ni avec des Polys, ni avec de l’argent, ni avec Plus. Il est réservé à celles et ceux qui font venir des amis sur PolyGo.`,
     learnPlus: 'Découvrir PolyGo Plus',

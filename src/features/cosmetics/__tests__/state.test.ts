@@ -31,11 +31,17 @@ describe('estado de un cosmético', () => {
     // Mientras no se sabe si tiene Plus, no se muestra desbloqueado.
     expect(isUnlocked(frame, ctx({ plus: undefined }))).toBe(false);
     expect(cosmeticStatus(frame, ctx({ plus: true }), null)).toEqual({ kind: 'unlocked' });
-    // Si vence, el que lo tenía puesto lo ve bloqueado (no "equipado").
+    // Nunca tuvo Plus: aunque lo tenga puesto (dato viejo), lo ve bloqueado (no "equipado").
     expect(cosmeticStatus(frame, ctx({ plus: false }), 'frame_plus')).toMatchObject({
       kind: 'locked',
       reason: 'plus',
     });
+  });
+
+  it('ítems Plus: quien tuvo Plus se los queda para siempre (quedan en su inventario)', () => {
+    const expired = ctx({ plus: false, owned: new Set(['frame_plus', 'bg_plus_diamond']) });
+    expect(cosmeticStatus(item('frame_plus'), expired, 'frame_plus')).toEqual({ kind: 'equipped' });
+    expect(cosmeticStatus(item('bg_plus_diamond'), expired, null)).toEqual({ kind: 'unlocked' });
   });
 
   it('premios de invitación: sin precio y con su requisito', () => {
@@ -92,13 +98,13 @@ describe('recompensas de racha e idioma', () => {
       progress: { done: 7, goal: 12 },
     });
   });
-  it('idioma: la meta es la del nivel en ese curso (Francés A2 tiene 13)', () => {
+  it('idioma: la meta es siempre 12, aunque el nivel tenga más (Francés A2 tiene 13)', () => {
     const skin = COSMETICS.find((c) => c.id === 'skin-french')!;
-    const p = { bestStreak: 0, courseUnits: { 'skin-french': 12 }, courseTotals: { 'skin-french': 13 } };
+    const p = { bestStreak: 0, courseUnits: { 'skin-french': 11 }, courseTotals: { 'skin-french': 13 } };
     expect(cosmeticStatus(skin, { owned: new Set(), plus: false, placed: false, progress: p }, null)).toMatchObject({
       kind: 'locked',
       reason: 'course',
-      progress: { done: 12, goal: 13 },
+      progress: { done: 11, goal: 12 },
     });
   });
   it('ganadas: se usan; y nunca se venden', () => {
