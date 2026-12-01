@@ -1,13 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import {
-  BarChart3,
-  ChevronRight,
-  Crown,
-  Flame,
-  Settings,
-  Trophy,
-} from 'lucide-react-native';
+import { BarChart3, ChevronRight, Crown, Flame, Settings, Trophy } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { Alert, Image, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 
@@ -50,6 +43,8 @@ export function ProfileTopBar() {
   const summary = useLearningSummary();
   const { width } = useWindowDimensions();
   const streak = summary.data?.streak_days;
+  // Igual que en Aprender: el fuego se prende sólo si hoy ya practicó (si no, la racha está en riesgo).
+  const lit = Boolean(summary.data?.active_today);
   const showWordmark = width >= 360;
   return (
     <View style={styles.topBar}>
@@ -67,11 +62,11 @@ export function ProfileTopBar() {
         accessibilityLabel={streak === undefined ? t.streak : t.streakA11y(streak)}
       >
         <Flame
-          color={streak ? colors.streak : colors.textSubtle}
-          fill={streak ? colors.streak : 'transparent'}
+          color={lit ? colors.streak : colors.textSubtle}
+          fill={lit ? colors.streak : 'transparent'}
           size={18}
         />
-        <Text variant="bodyStrong" color={streak ? 'streak' : 'textMuted'} style={styles.tabular}>
+        <Text variant="bodyStrong" color={lit ? 'streak' : 'textMuted'} style={styles.tabular}>
           {streak ?? '–'}
         </Text>
       </View>
