@@ -8,7 +8,7 @@ export const LOCALES = [
     code: 'es',
     lang: 'es',
     dir: '',
-    ogLocale: 'es_AR',
+    ogLocale: 'es_LA',
     name: 'Español',
     slugs: {
       home: '',

@@ -205,13 +205,18 @@ export function indexJsonLd(posts, siteUrl) {
 }
 
 /** /llms.txt: resumen del sitio para asistentes de IA (formato llmstxt.org). */
-export function llmsTxt(posts, siteUrl) {
+export function llmsTxt(posts, siteUrl, { launched = false } = {}) {
+  const availability = launched
+    ? 'Disponible gratis en App Store (iPhone) y Google Play (Android).'
+    : 'Lanzamiento muy pronto en App Store (iPhone) y Google Play (Android); hoy se puede anotar en la lista de espera de la web.';
   return `# PolyGo
 
 > PolyGo es una app gratuita para iPhone y Android para aprender idiomas jugando: lecciones cortas, repaso con repetición espaciada y partidas competitivas 1 contra 1 en vivo (Word Rush, 60 segundos) con ELO y rangos de Bronce a Gran Maestro.
 
 Datos clave:
-- Idiomas: inglés, italiano, portugués, chino mandarín y francés para hispanohablantes; español para angloparlantes. Cursos desde cero (A1) y A2; inglés también B1 y B2.
+- Disponibilidad: ${availability}
+- Idiomas: inglés, italiano, portugués, chino mandarín y francés para hispanohablantes; español para angloparlantes; inglés también para quienes hablan portugués, italiano o francés.
+- Niveles (Marco Común Europeo): todos los cursos van desde cero (A1) hasta B1 (intermedio), pasando por A2; el de inglés llega hasta B2 (intermedio alto). Hay un test de nivel para empezar en el punto justo.
 - Aprender: un camino de lecciones de unos 5 minutos (elegir, escuchar, escribir, unir parejas); sin errores la lección queda dorada con 3 estrellas.
 - Repasar: las palabras vuelven justo antes de olvidarlas (repetición espaciada) y hay una palabra del día.
 - Competir: Word Rush, partidas en vivo de 60 segundos con 4 microjuegos (Swipe Battle, Connect, Audio Blitz y Sentence Rush), combos y «Frenesí» (puntos dobles los últimos 15 segundos). Ranking por ELO en cada idioma, 8 rangos y clasificación global.
@@ -227,6 +232,7 @@ ${posts.map((p) => `- [${p.h1}](${siteUrl}/blog/${p.slug}): ${p.description}`).j
 
 - [Inicio](${siteUrl}/): qué es PolyGo y cómo funciona.
 - [Blog](${siteUrl}/blog/): todas las guías.
+- [Resumen completo para IAs](${siteUrl}/llms-full.txt): estos datos más las preguntas frecuentes.
 - [Privacidad](${siteUrl}/privacidad)
 - [Términos y condiciones](${siteUrl}/terminos)
 - [Soporte](${siteUrl}/soporte)

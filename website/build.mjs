@@ -57,7 +57,7 @@ const PAGES = [
     path: '/',
     title: 'PolyGo · Aprende idiomas jugando y compite en vivo',
     description:
-      'Aprende inglés, italiano, portugués, francés y chino jugando: lecciones cortas, repaso inteligente y partidas 1 contra 1 de 60 segundos con ELO y rangos. Gratis en iPhone y Android.',
+      'Aprende inglés, italiano, portugués, francés y chino jugando, desde cero hasta B1 (inglés hasta B2): lecciones cortas, repaso inteligente y partidas 1 contra 1 de 60 segundos. Gratis en iPhone y Android.',
     priority: '1.0',
   },
   {
@@ -201,6 +201,17 @@ if (config.launchMode === 'stores' && !hasStoreLinks) {
   warnings.push('launch.mode = "stores" sin enlaces de las tiendas: se muestra la lista de espera');
 }
 
+// Antes del lanzamiento, ni los buscadores ni las IAs deben decir «ya está en las tiendas».
+const COMING_SOON = [
+  ['Gratis en iPhone y Android.', 'Gratis, muy pronto en iPhone y Android.'],
+  ['Grátis no iPhone e no Android.', 'Grátis, em breve no iPhone e no Android.'],
+  ['Gratis su iPhone e Android.', 'Gratis, presto su iPhone e Android.'],
+  ['Gratuit sur iPhone et Android.', 'Gratuit, bientôt sur iPhone et Android.'],
+];
+const availability = (text) =>
+  showWaitlist ? COMING_SOON.reduce((t, [now, soon]) => t.replace(now, soon), text) : text;
+for (const page of PAGES) if (page.description) page.description = availability(page.description);
+
 /**
  * Formulario de la lista de espera (en cada lugar donde iban los botones de las tiendas). Funciona sin
  * JS: envío común a la Edge Function, que vuelve a la página con #lista-ok o #lista-error (los avisos
@@ -284,14 +295,24 @@ function jsonLd(page) {
     url: `${config.siteUrl}${page.path}`,
     image: `${config.siteUrl}/assets/img/og.png`,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    sameAs: [
-      'https://www.instagram.com/polygo.idiomas/',
-      config.appStoreUrl,
-      config.playStoreUrl,
-    ].filter(Boolean),
+    // Los enlaces a las tiendas sólo cuando la app ya está publicada (antes darían 404).
+    ...(showWaitlist
+      ? {}
+      : { sameAs: [config.appStoreUrl, config.playStoreUrl].filter(Boolean) }),
+    publisher: { '@id': `${config.siteUrl}/#organization` },
+  };
+  const org = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': `${config.siteUrl}/#organization`,
+    name: 'PolyGo',
+    url: `${config.siteUrl}/`,
+    logo: `${config.siteUrl}/assets/img/icon-512.png`,
+    email: config.contactEmail,
+    sameAs: ['https://www.instagram.com/polygo.idiomas/'],
   };
   const faqPage = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq };
-  return [app, faqPage]
+  return [org, app, faqPage]
     .map((d) => `<script type="application/ld+json">${JSON.stringify(d)}</script>`)
     .join('\n    ');
 }
@@ -451,7 +472,20 @@ writeFileSync(
       'User-agent: *\nAllow: /\n',
 );
 // Resumen para asistentes de IA (llmstxt.org).
-writeFileSync(join(out, 'llms.txt'), llmsTxt(POSTS, config.siteUrl));
+writeFileSync(join(out, 'llms.txt'), llmsTxt(POSTS, config.siteUrl, { launched: !showWaitlist }));
+// /llms-full.txt: lo mismo más las preguntas frecuentes de la portada, en texto, para que una IA
+// pueda responder sin tener que recorrer la página.
+{
+  const faq = [
+    ...readFileSync(join(src, 'index.html'), 'utf8').matchAll(
+      /<details class="faq-item">\s*<summary>(.*?)<\/summary>\s*<p>(.*?)<\/p>/gs,
+    ),
+  ].map(([, q, a]) => `### ${textOf(q)}\n\n${textOf(a)}`);
+  writeFileSync(
+    join(out, 'llms-full.txt'),
+    `${llmsTxt(POSTS, config.siteUrl, { launched: !showWaitlist })}\n## Preguntas frecuentes\n\n${faq.join('\n\n')}\n`,
+  );
+}
 // AdMob: app-ads.txt en la raíz del dominio de desarrollador declarado en las tiendas.
 if (existsSync(join(src, 'app-ads.txt')))
   cpSync(join(src, 'app-ads.txt'), join(out, 'app-ads.txt'));
