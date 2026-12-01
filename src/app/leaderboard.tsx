@@ -20,7 +20,6 @@ import {
   themedStyles,
 } from '@/design-system';
 import { useAuth } from '@/features/auth/AuthProvider';
-import { useBlockedIds } from '@/features/blocks/api';
 import { useMyProfile, useMyRatings } from '@/features/profile/hooks';
 import {
   useLeaderboard,
@@ -66,11 +65,10 @@ export default function LeaderboardScreen() {
 
   const leaderboard = useLeaderboard(scope);
   const position = useMyLeaderboardPosition(scope);
-  const blockedIds = useBlockedIds();
   const myRatings = useMyRatings();
 
-  // Los bloqueados no se muestran; el resto conserva su puesto real.
-  const entries = (leaderboard.data ?? []).filter((e) => !blockedIds.has(e.userId));
+  // Todos con su puesto real, también los bloqueados (lo que no se ve es su perfil).
+  const entries = leaderboard.data ?? [];
   // Las primeras filas (lo que entra en pantalla) al abrir; las 100 completas un instante después.
   const allRows = useDeferredValue(true, false);
   const visibleEntries = allRows ? entries : entries.slice(0, FIRST_ROWS);
@@ -334,7 +332,13 @@ const useStyles = themedStyles(() =>
       borderWidth: 1,
       borderColor: 'rgba(255, 255, 255, 0.25)',
     },
-    tabLabel: { fontSize: 14, lineHeight: 18, fontWeight: '900', letterSpacing: 0.8, flexShrink: 1 },
+    tabLabel: {
+      fontSize: 14,
+      lineHeight: 18,
+      fontWeight: '900',
+      letterSpacing: 0.8,
+      flexShrink: 1,
+    },
     tabLabelActive: { color: '#FFFFFF' },
     tabLabelIdle: { color: colors.textMuted },
     tabFlag: { fontSize: 17, lineHeight: 21 },

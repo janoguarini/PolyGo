@@ -69,7 +69,7 @@ export default function PlayerScreen() {
     );
 
   const p = player.data;
-  if (blockedIds.has(p.id)) {
+  if (blockedIds.has(p.id) || p.blocked_by_me) {
     return (
       <Screen>
         <ScreenHeader title={t.player} onBack={back} />
@@ -79,6 +79,19 @@ export default function PlayerScreen() {
           message={t.blockedMessage}
           actionLabel={unblock.isPending ? t.unblocking : t.unblock}
           onAction={() => unblock.mutate(p.id)}
+        />
+      </Screen>
+    );
+  }
+  // Me bloqueó: no se ve su perfil (sin decir que fue un bloqueo).
+  if (p.blocked) {
+    return (
+      <Screen>
+        <ScreenHeader title={t.player} onBack={back} />
+        <EmptyState
+          icon={<UserX color={colors.textMuted} size={36} />}
+          title={t.unavailableTitle}
+          message={t.unavailableMessage}
         />
       </Screen>
     );

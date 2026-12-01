@@ -14,6 +14,7 @@ export const playerAchievementsStrings = defineStrings({
     on: (date: string) => `el ${date}`,
     maxed: '¡Nivel máximo!',
     privateProfile: 'Este perfil es privado.',
+    unavailable: 'Perfil no disponible.',
   },
   en: {
     title: (username: string) => `@${username}’s achievements`,
@@ -27,6 +28,7 @@ export const playerAchievementsStrings = defineStrings({
     on: (date: string) => `on ${date}`,
     maxed: 'Max level!',
     privateProfile: 'This profile is private.',
+    unavailable: 'Profile unavailable.',
   },
   'pt-BR': {
     title: (username: string) => `Conquistas de @${username}`,
@@ -40,6 +42,7 @@ export const playerAchievementsStrings = defineStrings({
     on: (date: string) => `em ${date}`,
     maxed: 'Nível máximo!',
     privateProfile: 'Este perfil é privado.',
+    unavailable: 'Perfil indisponível.',
   },
   it: {
     title: (username: string) => `Traguardi di @${username}`,
@@ -53,6 +56,7 @@ export const playerAchievementsStrings = defineStrings({
     on: (date: string) => `il ${date}`,
     maxed: 'Livello massimo!',
     privateProfile: 'Questo profilo è privato.',
+    unavailable: 'Profilo non disponibile.',
   },
   fr: {
     title: (username: string) => `Succès de @${username}`,
@@ -66,5 +70,6 @@ export const playerAchievementsStrings = defineStrings({
     on: (date: string) => `le ${date}`,
     maxed: 'Niveau max !',
     privateProfile: 'Ce profil est privé.',
+    unavailable: 'Profil indisponible.',
   },
 });

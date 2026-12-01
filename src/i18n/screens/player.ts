@@ -6,6 +6,8 @@ export const playerStrings = defineStrings({
     player: 'Jugador',
     notFound: 'Jugador no encontrado',
     notFoundMessage: 'Puede que haya borrado su cuenta.',
+    unavailableTitle: 'Perfil no disponible',
+    unavailableMessage: 'No puedes ver el perfil de este jugador.',
     blockedTitle: (username: string) => `Bloqueaste a @${username}`,
     blockedMessage: 'No se cruzan en ranked, no puede entrar a tus desafíos y no ves su perfil.',
     unblocking: 'Desbloqueando…',
@@ -41,6 +43,8 @@ export const playerStrings = defineStrings({
     player: 'Player',
     notFound: 'Player not found',
     notFoundMessage: 'They may have deleted their account.',
+    unavailableTitle: 'Profile unavailable',
+    unavailableMessage: 'You can’t view this player’s profile.',
     blockedTitle: (username: string) => `You blocked @${username}`,
     blockedMessage:
       'You won’t meet in ranked, they can’t join your challenges and you don’t see their profile.',
@@ -77,6 +81,8 @@ export const playerStrings = defineStrings({
     player: 'Jogador',
     notFound: 'Jogador não encontrado',
     notFoundMessage: 'Talvez essa pessoa tenha excluído a conta.',
+    unavailableTitle: 'Perfil indisponível',
+    unavailableMessage: 'Você não pode ver o perfil deste jogador.',
     blockedTitle: (username: string) => `Você bloqueou @${username}`,
     blockedMessage:
       'Vocês não se enfrentam no ranked, a pessoa não pode entrar nos seus desafios e você não vê o perfil dela.',
@@ -113,6 +119,8 @@ export const playerStrings = defineStrings({
     player: 'Giocatore',
     notFound: 'Giocatore non trovato',
     notFoundMessage: 'Potrebbe aver eliminato il suo account.',
+    unavailableTitle: 'Profilo non disponibile',
+    unavailableMessage: 'Non puoi vedere il profilo di questo giocatore.',
     blockedTitle: (username: string) => `Hai bloccato @${username}`,
     blockedMessage:
       'Non vi incontrerete nel ranked, non può entrare nelle tue sfide e tu non vedi il suo profilo.',
@@ -150,6 +158,8 @@ export const playerStrings = defineStrings({
     player: 'Joueur',
     notFound: 'Joueur introuvable',
     notFoundMessage: 'Cette personne a peut-être supprimé son compte.',
+    unavailableTitle: 'Profil indisponible',
+    unavailableMessage: 'Tu ne peux pas voir le profil de ce joueur.',
     blockedTitle: (username: string) => `Tu as bloqué @${username}`,
     blockedMessage:
       'Vous ne vous croiserez pas en ranked, cette personne ne peut pas rejoindre tes défis et tu ne vois pas son profil.',

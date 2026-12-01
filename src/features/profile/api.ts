@@ -271,6 +271,12 @@ export interface PublicXp {
 export interface PublicProfile {
   id: string;
   username: string;
+  /**
+   * Hay un bloqueo entre los dos (20270208120000): el servidor sólo manda id y nombre. blocked_by_me
+   * dice si lo bloqueé yo (para ofrecer desbloquear) o él a mí (perfil no disponible).
+   */
+  blocked?: boolean;
+  blocked_by_me?: boolean;
   display_name: string | null;
   avatar_id: string;
   avatar_path?: string | null;

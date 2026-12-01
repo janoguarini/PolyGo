@@ -31,7 +31,7 @@ export async function unblockUser(userId: string) {
   if (error) throw error;
 }
 
-/** Jugadores que bloqueé. La app los oculta de la clasificación y de su perfil. */
+/** Jugadores que bloqueé. Siguen en la clasificación; su perfil no se ve (ni el mío para ellos). */
 export function useBlockedUsers() {
   const { session } = useAuth();
   const userId = session?.user.id;
@@ -55,6 +55,8 @@ function useRefreshAfterBlock() {
       qc.invalidateQueries({ queryKey: ['blocks'] }),
       qc.invalidateQueries({ queryKey: ['leaderboard'] }),
       qc.invalidateQueries({ queryKey: ['friends'] }),
+      // El perfil del otro cambia (bloqueado / visible) según el servidor.
+      qc.invalidateQueries({ queryKey: ['profile', 'player'] }),
     ]);
 }
 

@@ -8,7 +8,8 @@ export const blockStrings = defineStrings({
     confirmTitle: (username: string) => `¿Bloquear a @${username}?`,
     effectRanked: '• No van a volver a cruzarse en ranked.',
     effectChallenges: '• No va a poder entrar a tus desafíos.',
-    effectVisibility: '• No lo vas a ver en la clasificación ni en su perfil.',
+    effectVisibility:
+      '• Ninguno de los dos va a poder ver el perfil del otro (en la clasificación siguen apareciendo).',
     noNotice: 'No le avisamos. Puedes desbloquearlo cuando quieras desde Ajustes.',
     confirm: 'Sí, bloquear',
     cancel: 'Cancelar',
@@ -22,7 +23,8 @@ export const blockStrings = defineStrings({
     confirmTitle: (username: string) => `Block @${username}?`,
     effectRanked: '• You won’t be matched in Ranked again.',
     effectChallenges: '• They won’t be able to join your challenges.',
-    effectVisibility: '• You won’t see them on the leaderboard or their profile.',
+    effectVisibility:
+      '• Neither of you will be able to see the other’s profile (you both still appear on the leaderboard).',
     noNotice: 'We won’t notify them. You can unblock them anytime in Settings.',
     confirm: 'Yes, block',
     cancel: 'Cancel',
@@ -36,7 +38,8 @@ export const blockStrings = defineStrings({
     confirmTitle: (username: string) => `Bloquear @${username}?`,
     effectRanked: '• Vocês não vão mais se enfrentar no Ranked.',
     effectChallenges: '• Essa pessoa não vai poder entrar nos seus desafios.',
-    effectVisibility: '• Você não vai ver essa pessoa na classificação nem o perfil dela.',
+    effectVisibility:
+      '• Nenhum dos dois vai poder ver o perfil do outro (na classificação continuam aparecendo).',
     noNotice: 'Não avisamos a pessoa. Você pode desbloquear quando quiser em Ajustes.',
     confirm: 'Sim, bloquear',
     cancel: 'Cancelar',
@@ -51,7 +54,8 @@ export const blockStrings = defineStrings({
     confirmTitle: (username: string) => `Bloccare @${username}?`,
     effectRanked: '• Non vi incontrerete più in Ranked.',
     effectChallenges: '• Non potrà entrare nelle tue sfide.',
-    effectVisibility: '• Non lo vedrai più in classifica né nel suo profilo.',
+    effectVisibility:
+      '• Nessuno dei due potrà vedere il profilo dell’altro (in classifica restate visibili).',
     noNotice: 'Non lo avvisiamo. Puoi sbloccarlo quando vuoi dalle Impostazioni.',
     confirm: 'Sì, blocca',
     cancel: 'Annulla',
@@ -65,7 +69,8 @@ export const blockStrings = defineStrings({
     confirmTitle: (username: string) => `Bloquer @${username} ?`,
     effectRanked: '• Vous ne vous affronterez plus en Ranked.',
     effectChallenges: '• Il ne pourra plus rejoindre tes défis.',
-    effectVisibility: '• Tu ne le verras plus dans le classement ni sur son profil.',
+    effectVisibility:
+      '• Aucun de vous deux ne pourra voir le profil de l’autre (vous restez visibles dans le classement).',
     noNotice: 'On ne le prévient pas. Tu peux le débloquer quand tu veux dans les Réglages.',
     confirm: 'Oui, bloquer',
     cancel: 'Annuler',

@@ -60,11 +60,14 @@ export default function PlayerAchievementsScreen() {
   if (player.isPending) return <LoadingState />;
   if (player.isError) return <ErrorState onRetry={() => void player.refetch()} />;
   const p = player.data;
-  if (!p || !p.is_public) {
+  if (!p || p.blocked || !p.is_public) {
     return (
       <Screen>
         <ScreenHeader title={p ? t.title(p.username) : ''} onBack={back} />
-        <EmptyState icon={<Lock color={colors.textMuted} size={36} />} title={t.privateProfile} />
+        <EmptyState
+          icon={<Lock color={colors.textMuted} size={36} />}
+          title={p?.blocked ? t.unavailable : t.privateProfile}
+        />
       </Screen>
     );
   }
