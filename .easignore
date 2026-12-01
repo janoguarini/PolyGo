@@ -30,26 +30,28 @@ server/dist/
 coverage/
 website/dist/
 .netlify
-/build/
+/build
 supabase/.temp/
 
 # ── Fuera del build de la app (no los importa src/ ni shared/) ───────
 # Ojo: content/ y supabase/functions/ SÍ se importan desde la app; no agregarlos acá.
-.git/
-.claude/
-.github/
-admin/
-server/
-batch/
-ops/
-tools/
-docs/
-website/
-supabase/migrations/
-supabase/recovery-review/
-supabase/pending/
-supabase/tests/
-supabase/rollback/
+# Siempre con «/» adelante (sólo la carpeta de la raíz): «admin/» solo también sacaba src/app/admin y
+# src/features/admin, y el build fallaba al empaquetar (Unable to resolve @/features/admin/...).
+/.git
+/.claude
+/.github
+/admin
+/server
+/batch
+/ops
+/tools
+/docs
+/website
+/supabase/migrations
+/supabase/recovery-review
+/supabase/pending
+/supabase/tests
+/supabase/rollback
 # Arte original suelto en la raíz (la app usa las versiones de assets/).
 /*.png
 PROJECT_AUDIT.md
