@@ -37,10 +37,13 @@ export function ContextStimulus({
   stimulus,
   question,
   answered,
+  noAudio = false,
 }: {
   stimulus: Stimulus;
   question: string;
   answered: boolean;
+  /** «Ahora no puedo escuchar»: no suena solo y la transcripción se ve desde el principio. */
+  noAudio?: boolean;
 }) {
   const styles = useStyles();
   const t = useStrings(stimulusStrings);
@@ -50,7 +53,7 @@ export function ContextStimulus({
       {stimulus.kind === 'reading' ? (
         <ReadingCard stimulus={stimulus} answered={answered} />
       ) : (
-        <ListeningCard stimulus={stimulus} answered={answered} />
+        <ListeningCard stimulus={stimulus} answered={answered} noAudio={noAudio} />
       )}
       <View style={styles.question} accessibilityRole="header">
         <Text variant="overline" color="primarySoft">
@@ -100,7 +103,15 @@ type AudioState =
   | { status: 'playing'; line: number; slow: boolean }
   | { status: 'error' };
 
-function ListeningCard({ stimulus, answered }: { stimulus: ListeningStimulus; answered: boolean }) {
+function ListeningCard({
+  stimulus,
+  answered,
+  noAudio,
+}: {
+  stimulus: ListeningStimulus;
+  answered: boolean;
+  noAudio: boolean;
+}) {
   const styles = useStyles();
   const t = useStrings(stimulusStrings);
   const { language } = useSessionLanguage();
@@ -140,7 +151,7 @@ function ListeningCard({ stimulus, answered }: { stimulus: ListeningStimulus; an
 
   // Suena solo al aparecer el estímulo por primera vez; al irse la pantalla, se corta.
   useEffect(() => {
-    if (lastAutoplayed !== stimulus.id) {
+    if (!noAudio && lastAutoplayed !== stimulus.id) {
       lastAutoplayed = stimulus.id;
       begin(false);
     }
@@ -204,7 +215,7 @@ function ListeningCard({ stimulus, answered }: { stimulus: ListeningStimulus; an
           {t.oneVoice(language)}
         </Text>
       ) : null}
-      {answered ? (
+      {answered || noAudio ? (
         <View style={styles.transcript} accessibilityLabel={t.transcriptLabel}>
           <Text variant="overline">{t.transcript}</Text>
           {stimulus.lines.map((l, i) => (

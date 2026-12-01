@@ -18,6 +18,7 @@ import {
 } from '@/features/learning/hooks';
 import { sessionStats, type PlayerState } from '@/features/learning/player';
 import { pickSpeakingExercises } from '@/features/learning/speaking';
+import { loadListeningPause } from '@/features/learning/listeningPause';
 import { loadSpeakingPause } from '@/features/learning/speakingPause';
 import { recordPractice } from '@/features/reminders/practiceLog';
 import { track } from '@/lib/analytics';
@@ -91,6 +92,7 @@ function LessonScreen() {
   );
   useEffect(() => {
     void loadSpeakingPause();
+    void loadListeningPause();
   }, []);
 
   // Analítica: lección abierta y terminada.
@@ -158,6 +160,7 @@ function LessonScreen() {
         seed={sessionId}
         shownOptions={presented?.shownOptions}
         speakingIds={speakingIds}
+        allowCantListen
         onClose={confirmExit}
         onFinished={handleFinished}
       />

@@ -8,7 +8,7 @@ import { useStrings } from '@/i18n';
 
 import { TargetText, useSessionLanguage } from '../readings';
 import { speak, spokenText } from '../speech';
-import { promptStrings, speakAnswerStrings } from '../strings';
+import { playerStrings, promptStrings, speakAnswerStrings } from '../strings';
 import { ContextStimulus } from './ContextStimulus';
 import { SpeakButton } from './SpeakButton';
 
@@ -20,22 +20,27 @@ export function ExercisePrompt({
   exercise,
   answered = false,
   spoken = false,
+  noAudio = false,
 }: {
   exercise: Exercise;
   answered?: boolean;
   /** Se responde hablando: el título pasa a «Dilo en <idioma>». */
   spoken?: boolean;
+  /** «Ahora no puedo escuchar»: nada suena solo y lo que había que escuchar se muestra escrito. */
+  noAudio?: boolean;
 }) {
   const styles = useStyles();
   const t = useStrings(promptStrings);
+  const playerT = useStrings(playerStrings);
   const speakT = useStrings(speakAnswerStrings);
   // Idioma de apoyo del curso: el de la frase a traducir (español salvo en el curso de español).
   const { language } = useSessionLanguage();
   const p = exercise.payload;
 
   // Si el ejercicio tiene algo para escuchar, suena una vez al aparecer (después, con el botón).
-  const autoplay =
-    p.type === 'listen_choice'
+  const autoplay = noAudio
+    ? null
+    : p.type === 'listen_choice'
       ? p.audioText
       : p.type === 'translation_choice'
         ? p.word
@@ -98,7 +103,12 @@ export function ExercisePrompt({
 
       {p.type === 'order_words' ? <Bubble text={p.translation} /> : null}
 
-      {p.type === 'listen_choice' ? (
+      {p.type === 'listen_choice' && noAudio ? (
+        <View style={styles.gap}>
+          <Bubble text={p.audioText} />
+          <Text variant="caption">{playerT.noAudioText}</Text>
+        </View>
+      ) : p.type === 'listen_choice' ? (
         <View style={styles.center}>
           <View style={styles.row}>
             <SpeakButton text={p.audioText} size="lg" />
@@ -110,7 +120,12 @@ export function ExercisePrompt({
 
       {p.type === 'context_choice' ? (
         // El audio de comprensión lo maneja ContextStimulus (diálogo con dos voces), no el autoplay.
-        <ContextStimulus stimulus={p.stimulus} question={p.question} answered={answered} />
+        <ContextStimulus
+          stimulus={p.stimulus}
+          question={p.question}
+          answered={answered}
+          noAudio={noAudio}
+        />
       ) : null}
 
       {p.type === 'short_answer' ? (

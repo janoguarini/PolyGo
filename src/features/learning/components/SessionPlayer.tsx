@@ -28,6 +28,7 @@ import {
   type PlayerState,
 } from '../player';
 import { useSessionLanguage } from '../readings';
+import { PAUSE_MINUTES, pauseListening, useListeningPaused } from '../listeningPause';
 import { pauseSpeaking, useSpeakingPaused } from '../speakingPause';
 import { speechRecognitionAvailable } from '../speechRecognition';
 import { stopSpeaking } from '../speech';
@@ -106,6 +107,11 @@ interface Props {
    */
   speakingIds?: ReadonlySet<string>;
   /**
+   * «Ahora no puedo escuchar» (lecciones y repasos; nunca la nivelación): durante 15 minutos lo que
+   * había que escuchar se muestra escrito.
+   */
+  allowCantListen?: boolean;
+  /**
    * Etiqueta opcional por ejercicio, arriba del enunciado (el Coach marca «Tu error · fallaste 3
    * veces» o «Control»): que se note que la sesión está hecha con TUS errores.
    */
@@ -124,6 +130,7 @@ export function SessionPlayer({
   maxRetries,
   answered,
   speakingIds,
+  allowCantListen = false,
   badges,
 }: Props) {
   const styles = useStyles();
@@ -150,6 +157,8 @@ export function SessionPlayer({
   const { language, readings, showReadings, setShowReadings } = useSessionLanguage();
   // Hablar: pausado por «Ahora no puedo hablar», o pasado al teclado en un ejercicio.
   const speakingPaused = useSpeakingPaused();
+  // Escuchar: pausado por «Ahora no puedo escuchar» (sólo donde se ofrece).
+  const listeningPaused = useListeningPaused() && allowCantListen;
   const [keyboardFor, setKeyboardFor] = useState<ReadonlySet<string>>(() => new Set());
 
   useEffect(() => {
@@ -177,9 +186,18 @@ export function SessionPlayer({
 
   if (!exercise || state.phase === 'finished') return null;
 
-  const assistsNow: Record<string, number | boolean> | undefined = readings
-    ? { reading_visible: showReadings }
-    : undefined;
+  // ¿Este ejercicio se resuelve escuchando? («Escucha y elige» o un audio de comprensión.)
+  const needsAudio =
+    exercise.payload.type === 'listen_choice' ||
+    (exercise.payload.type === 'context_choice' && exercise.payload.stimulus.kind === 'listening');
+  const noAudio = listeningPaused && needsAudio;
+  const assistsNow: Record<string, number | boolean> | undefined =
+    readings || noAudio
+      ? {
+          ...(readings ? { reading_visible: showReadings } : {}),
+          ...(noAudio ? { cant_listen: true } : {}),
+        }
+      : undefined;
 
   const applyVerdict = (
     verdict: AnswerVerdict,
@@ -355,7 +373,24 @@ export function SessionPlayer({
             exercise={shown}
             answered={state.phase === 'feedback'}
             spoken={speaking}
+            noAudio={listeningPaused}
           />
+          {allowCantListen && needsAudio && !listeningPaused && state.phase === 'answering' ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityHint={t.cantListenHint(PAUSE_MINUTES)}
+              onPress={() => {
+                stopSpeaking();
+                pauseListening();
+              }}
+              hitSlop={8}
+              style={styles.cantListen}
+            >
+              <Text variant="bodyStrong" color="textMuted" align="center">
+                {t.cantListen}
+              </Text>
+            </Pressable>
+          ) : null}
           {state.phase === 'feedback' && state.lastVerdict ? (
             // Abajo, donde estaba "Comprobar": el pulgar no tiene que moverse.
             <View style={styles.feedback}>
@@ -455,6 +490,7 @@ const useStyles = themedStyles(() =>
       borderColor: colors.border,
     },
     pinyinOn: { borderColor: colors.primaryBright, backgroundColor: colors.surfaceHighlight },
+    cantListen: { alignSelf: 'center', paddingVertical: spacing.xs },
     flex: { flex: 1 },
     content: { padding: spacing.xl, paddingTop: spacing.lg, gap: spacing.xl, flexGrow: 1 },
     feedback: { flex: 1, gap: spacing.xl },

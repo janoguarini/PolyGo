@@ -492,6 +492,7 @@ function ServerReviewScreen({ mode, focus }: { mode: ReviewMode; focus?: ReviewF
         shownOptions={session.shownOptions}
         // «Dilo en voz alta» también en los repasos (nunca en Ranked).
         speakingIds={pickSpeakingExercises(session.exercises, open.sessionId)}
+        allowCantListen
         badges={badges}
         grade={grade}
         instant={instant}
@@ -655,6 +656,7 @@ function LegacyReviewScreen({ mode }: { mode: 'practice' | 'mistakes' }) {
         words={review.words}
         seed={sessionId}
         speakingIds={pickSpeakingExercises(review.exercises, sessionId)}
+        allowCantListen
         onClose={() =>
           Alert.alert(t.exitPracticeTitle, t.exitPracticeMessage, [
             { text: t.stay, style: 'cancel' },
