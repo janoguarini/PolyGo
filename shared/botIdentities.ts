@@ -10,8 +10,9 @@
  * USERNAME_REGEX (shared/profile.ts) sólo admite minúsculas, números y "_", y estos nombres tienen
  * mayúsculas y un espacio.
  *
- * Fase 1: sólo arte que ya está en la app (avatares de shared/profile.ts AVATARS, skins de la
- * colección, marcos con arte y fondos de la tienda). Los ids se validan en
+ * Avatares: sólo skins de la colección nueva ('skin-…', shared/cosmetics.ts), nunca los avatares
+ * viejos (animales y zorros de shared/profile.ts AVATARS), repartidas para que cada rival se vea
+ * distinto. Marcos con arte y fondos de la tienda. Los ids se validan en
  * src/features/battle/__tests__/botIdentities.test.ts. Archivo autocontenido (sin imports) porque el
  * servidor de partidas lo copia tal cual.
  */
@@ -28,7 +29,7 @@ export interface BotIdentity {
   id: string;
   /** Nombre y apellido; único en el catálogo y de 20 caracteres como máximo. */
   name: string;
-  /** Un id de AVATARS (shared/profile.ts) o una skin con arte ('skin-…'). */
+  /** Una skin de la colección nueva ('skin-…'); nunca un avatar viejo de AVATARS. */
   avatarId: string;
   /** Un marco con arte (shared/cosmetics.ts). */
   frameId: string;
@@ -51,11 +52,11 @@ type Row = readonly [
 ];
 
 const ROWS: readonly Row[] = [
-  ['fede-martinez', 'Fede Martínez', 'bolt', 'frame_elite', 'bg_galaxy', 'esports', 'fast'],
+  ['fede-martinez', 'Fede Martínez', 'skin-samurai', 'frame_elite', 'bg_galaxy', 'esports', 'fast'],
   [
     'lucas-fernandez',
     'Lucas Fernández',
-    'lion-yellow',
+    'skin-king',
     'frame_master',
     'bg_aurora',
     'sport',
@@ -73,13 +74,13 @@ const ROWS: readonly Row[] = [
   [
     'nicolas-castro',
     'Nicolás Castro',
-    'panda-violet',
+    'skin-explorer',
     'frame_stellar',
     'bg_space',
     'futuristic',
     'precise',
   ],
-  ['mateo-gonzalez', 'Mateo González', 'dog-red', 'frame_leaf', 'bg_forest', 'sport', 'steady'],
+  ['mateo-gonzalez', 'Mateo González', 'skin-dragon', 'frame_leaf', 'bg_forest', 'sport', 'steady'],
   [
     'santiago-romero',
     'Santiago Romero',
@@ -89,13 +90,13 @@ const ROWS: readonly Row[] = [
     'fantasy',
     'risky',
   ],
-  ['franco-diaz', 'Franco Díaz', 'cat-red', 'frame_basic', 'bg_mountain', 'minimal', 'precise'],
-  ['bruno-acosta', 'Bruno Acosta', 'lion-red', 'frame_master', 'bg_neon', 'sport', 'steady'],
-  ['thiago-lopez', 'Thiago López', 'dog-violet', 'frame_stellar', 'bg_neon', 'cyberpunk', 'fast'],
+  ['franco-diaz', 'Franco Díaz', 'skin-titan', 'frame_basic', 'bg_mountain', 'minimal', 'precise'],
+  ['bruno-acosta', 'Bruno Acosta', 'skin-academic', 'frame_master', 'bg_neon', 'sport', 'steady'],
+  ['thiago-lopez', 'Thiago López', 'skin-aztec', 'frame_stellar', 'bg_neon', 'cyberpunk', 'fast'],
   [
     'joaquin-torres',
     'Joaquín Torres',
-    'lion-violet',
+    'skin-guardian',
     'frame_crystal',
     'bg_galaxy',
     'esports',
@@ -104,18 +105,18 @@ const ROWS: readonly Row[] = [
   [
     'valentina-ruiz',
     'Valentina Ruiz',
-    'cat-violet',
+    'skin-omega',
     'frame_stellar',
     'bg_aurora',
     'futuristic',
     'fast',
   ],
-  ['camila-sosa', 'Camila Sosa', 'crown', 'frame_leaf', 'bg_mountain', 'minimal', 'steady'],
-  ['martina-silva', 'Martina Silva', 'skin-explorer', 'frame_elite', 'bg_forest', 'sport', 'risky'],
+  ['camila-sosa', 'Camila Sosa', 'skin-french', 'frame_leaf', 'bg_mountain', 'minimal', 'steady'],
+  ['martina-silva', 'Martina Silva', 'skin-classic', 'frame_elite', 'bg_forest', 'sport', 'risky'],
   [
     'lucia-benitez',
     'Lucía Benítez',
-    'panda-yellow',
+    'skin-british',
     'frame_basic',
     'bg_forest',
     'minimal',
@@ -124,7 +125,7 @@ const ROWS: readonly Row[] = [
   [
     'sofia-medina',
     'Sofía Medina',
-    'skin-academic',
+    'skin-diamond',
     'frame_master',
     'bg_dimension',
     'fantasy',
@@ -133,7 +134,7 @@ const ROWS: readonly Row[] = [
   [
     'julieta-rios',
     'Julieta Ríos',
-    'panda-red',
+    'skin-italian',
     'frame_crystal',
     'bg_space',
     'futuristic',
@@ -142,38 +143,46 @@ const ROWS: readonly Row[] = [
   [
     'agustina-vega',
     'Agustina Vega',
-    'skin-classic',
+    'skin-social-explorer',
     'frame_stellar',
     'bg_mountain',
     'sport',
     'fast',
   ],
-  ['emma-navarro', 'Emma Navarro', 'cat-yellow', 'frame_master', 'bg_galaxy', 'esports', 'steady'],
+  [
+    'emma-navarro',
+    'Emma Navarro',
+    'skin-chinese',
+    'frame_master',
+    'bg_galaxy',
+    'esports',
+    'steady',
+  ],
   [
     'isabella-molina',
     'Isabella Molina',
-    'skin-cyber',
+    'skin-team-legend',
     'frame_stellar',
     'bg_space',
     'futuristic',
     'risky',
   ],
-  ['renata-paz', 'Renata Paz', 'flame', 'frame_elite', 'bg_neon', 'cyberpunk', 'precise'],
+  ['renata-paz', 'Renata Paz', 'skin-portuguese', 'frame_elite', 'bg_neon', 'cyberpunk', 'precise'],
   [
     'benjamin-ortiz',
     'Benjamín Ortiz',
-    'skin-academic',
+    'skin-dragon',
     'frame_basic',
     'bg_aurora',
     'minimal',
     'steady',
   ],
-  ['facundo-rojas', 'Facundo Rojas', 'lion-red', 'frame_leaf', 'bg_mountain', 'sport', 'risky'],
-  ['ignacio-suarez', 'Ignacio Suárez', 'lion-yellow', 'frame_elite', 'bg_space', 'sport', 'fast'],
+  ['facundo-rojas', 'Facundo Rojas', 'skin-cyber', 'frame_leaf', 'bg_mountain', 'sport', 'risky'],
+  ['ignacio-suarez', 'Ignacio Suárez', 'skin-king', 'frame_elite', 'bg_space', 'sport', 'fast'],
   [
     'delfina-correa',
     'Delfina Correa',
-    'panda-violet',
+    'skin-ninja',
     'frame_master',
     'bg_galaxy',
     'futuristic',
@@ -182,7 +191,7 @@ const ROWS: readonly Row[] = [
   [
     'maximiliano-gil',
     'Maximiliano Gil',
-    'skin-ninja',
+    'skin-samurai',
     'frame_master',
     'bg_galaxy',
     'fantasy',
@@ -191,18 +200,26 @@ const ROWS: readonly Row[] = [
   [
     'paula-dominguez',
     'Paula Domínguez',
-    'dog-yellow',
+    'skin-aztec',
     'frame_crystal',
     'bg_aurora',
     'minimal',
     'fast',
   ],
-  ['gael-morales', 'Gael Morales', 'cat-yellow', 'frame_basic', 'bg_solid', 'minimal', 'precise'],
-  ['abril-cabrera', 'Abril Cabrera', 'flame', 'frame_crystal', 'bg_dimension', 'cyberpunk', 'fast'],
+  ['gael-morales', 'Gael Morales', 'skin-titan', 'frame_basic', 'bg_solid', 'minimal', 'precise'],
+  [
+    'abril-cabrera',
+    'Abril Cabrera',
+    'skin-guardian',
+    'frame_crystal',
+    'bg_dimension',
+    'cyberpunk',
+    'fast',
+  ],
   [
     'lautaro-peralta',
     'Lautaro Peralta',
-    'bolt',
+    'skin-explorer',
     'frame_stellar',
     'bg_dimension',
     'fantasy',
@@ -211,7 +228,7 @@ const ROWS: readonly Row[] = [
   [
     'milagros-aguirre',
     'Milagros Aguirre',
-    'skin-classic',
+    'skin-omega',
     'frame_master',
     'bg_space',
     'esports',

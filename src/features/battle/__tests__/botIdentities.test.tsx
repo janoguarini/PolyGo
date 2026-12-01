@@ -139,8 +139,10 @@ describe('catálogo de identidades', () => {
 
   it('cada identidad tiene avatar, marco y fondo con arte que ya está en la app', () => {
     for (const identity of BOT_IDENTITIES) {
+      // Sólo skins de la colección nueva con arte: nunca un avatar viejo (animales o zorros de AVATARS).
       const avatarOk =
-        (AVATAR_IDS as readonly string[]).includes(identity.avatarId) ||
+        !(AVATAR_IDS as readonly string[]).includes(identity.avatarId) &&
+        identity.avatarId.startsWith('skin-') &&
         SKIN_IMAGES[identity.avatarId] !== undefined;
       expect({ id: identity.id, avatarOk }).toEqual({ id: identity.id, avatarOk: true });
 
