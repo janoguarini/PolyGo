@@ -1,5 +1,6 @@
-// Idiomas del sitio: español en la raíz (sin cambios de URL) y pt-BR, it y fr en /pt/, /it/ y /fr/.
-// Las páginas traducidas son para quien quiere aprender INGLÉS desde su idioma (en-from-pt/it/fr).
+// Idiomas del sitio: español en la raíz (sin cambios de URL) y pt-BR, it, fr y en en /pt/, /it/, /fr/ y /en/.
+// Las páginas en pt/it/fr son para quien quiere aprender INGLÉS desde su idioma (en-from-pt/it/fr); las de
+// /en/, para angloparlantes que aprenden ESPAÑOL (es-from-en).
 // Agregar un idioma: ver docs/WEB.md («Traducciones»).
 
 /** Páginas que existen en todos los idiomas: clave → archivo/ruta por idioma (sin «/» inicial ni .html). */
@@ -225,10 +226,90 @@ export const LOCALES = [
       wlErrServer: 'Un problème est survenu de notre côté. Réessaie dans quelques minutes.',
     },
   },
+  {
+    code: 'en',
+    lang: 'en',
+    dir: 'en',
+    ogLocale: 'en_US',
+    name: 'English',
+    slugs: {
+      home: '',
+      privacy: 'privacy',
+      terms: 'terms',
+      support: 'support',
+      delete: 'delete-account',
+    },
+    t: {
+      navAria: 'Sections',
+      navHome: 'PolyGo, home',
+      navHow: 'How it works',
+      navRanked: 'Ranked',
+      navFoxes: 'Foxes',
+      navFaq: 'FAQ',
+      navBlog: '',
+      download: 'Download',
+      footerAria: 'Legal',
+      footerBlog: '',
+      privacy: 'Privacy',
+      terms: 'Terms',
+      support: 'Support',
+      delete: 'Delete account',
+      legalAria: 'Legal documents',
+      tagline: 'Learn Spanish by playing',
+      langAria: 'Site language',
+      appStoreSmall: 'Download on the',
+      playSmall: 'GET IT ON',
+      instagramSmall: 'Follow us on',
+      instagramAria: 'PolyGo on Instagram',
+      wlNav: 'Join',
+      wlIntro: 'Coming very soon to iPhone and Android. Join the list and be one of the first.',
+      wlEmailLabel: 'Your email',
+      wlPlaceholder: 'you@email.com',
+      wlConsent: 'I want to get an email when PolyGo is available. I can unsubscribe anytime.',
+      wlPrivacyLink: 'How we use your email',
+      wlAnchor: 'waitlist',
+      wlSubmit: 'Join the list',
+      wlSending: 'Sending…',
+      wlHoneypot: 'Leave this field empty',
+      wlSuccess: 'Done! We’ll let you know on launch day.',
+      wlSuccessCount: '{n} people are already on the list.',
+      wlCounter: '{n} people are waiting for the launch',
+      wlErrInvalid: 'Check your email: it looks like there’s a typo.',
+      wlErrConsent: 'Tick the box so we can let you know.',
+      wlErrNetwork: 'We couldn’t connect. Check your connection and try again.',
+      wlErrRate: 'Too many attempts from this connection. Try again in a while.',
+      wlErrServer: 'Something went wrong on our side. Try again in a few minutes.',
+    },
+  },
 ];
 
 /** Título y descripción (SEO) de cada página traducida. El español sigue en build.mjs. */
 export const PAGE_META = {
+  en: {
+    home: {
+      title: 'PolyGo · Learn Spanish by playing and compete in live duels',
+      description:
+        'Spanish course from A1 to B1 explained in English: 410 short lessons, spaced repetition and live 60-second duels against players from around the world. Free on iPhone and Android.',
+    },
+    privacy: {
+      title: 'Privacy policy · PolyGo',
+      description: 'What data PolyGo keeps, what it uses it for and how to delete your account.',
+    },
+    terms: {
+      title: 'Terms and conditions · PolyGo',
+      description:
+        'The rules for using PolyGo: your account, fair play, Ranked, Polys, the PolyGo Plus subscription and how to cancel it.',
+    },
+    support: {
+      title: 'Support · PolyGo',
+      description:
+        'Help with PolyGo: contact, password, cancelling or restoring PolyGo Plus, refunds and how to delete your account.',
+    },
+    delete: {
+      title: 'Delete your account · PolyGo',
+      description: 'How to delete your PolyGo account and all your data, from the app or by email.',
+    },
+  },
   'pt-BR': {
     home: {
       title: 'PolyGo · Aprenda inglês jogando e dispute duelos ao vivo',

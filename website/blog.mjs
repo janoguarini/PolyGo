@@ -231,6 +231,7 @@ ${posts.map((p) => `- [${p.h1}](${siteUrl}/blog/${p.slug}): ${p.description}`).j
 ## Páginas
 
 - [Inicio](${siteUrl}/): qué es PolyGo y cómo funciona.
+- [PolyGo in English](${siteUrl}/en/): for English speakers learning Spanish (A1 to B1, explained in English).
 - [Blog](${siteUrl}/blog/): todas las guías.
 - [Resumen completo para IAs](${siteUrl}/llms-full.txt): estos datos más las preguntas frecuentes.
 - [Privacidad](${siteUrl}/privacidad)

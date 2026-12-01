@@ -1,7 +1,7 @@
 // Validación de la lista de espera (sin dependencias ni APIs de Deno: la usa la Edge Function y la
 // prueba Jest, shared/__tests__/waitlistJoin.test.ts). Ver docs/WAITLIST.md.
 
-export const WAITLIST_LOCALES = ['es', 'pt-BR', 'it', 'fr'] as const;
+export const WAITLIST_LOCALES = ['es', 'pt-BR', 'it', 'fr', 'en'] as const;
 export type WaitlistLocale = (typeof WAITLIST_LOCALES)[number];
 
 export const MAX_EMAIL_LENGTH = 254;

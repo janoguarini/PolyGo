@@ -207,6 +207,7 @@ const COMING_SOON = [
   ['Grátis no iPhone e no Android.', 'Grátis, em breve no iPhone e no Android.'],
   ['Gratis su iPhone e Android.', 'Gratis, presto su iPhone e Android.'],
   ['Gratuit sur iPhone et Android.', 'Gratuit, bientôt sur iPhone et Android.'],
+  ['Free on iPhone and Android.', 'Free, coming soon to iPhone and Android.'],
 ];
 const availability = (text) =>
   showWaitlist ? COMING_SOON.reduce((t, [now, soon]) => t.replace(now, soon), text) : text;

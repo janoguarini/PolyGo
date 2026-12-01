@@ -59,7 +59,8 @@ describe('lista de espera: validación', () => {
     expect(['es', 'pt-BR', 'it', 'fr'].map(normalizeLocale)).toEqual(['es', 'pt-BR', 'it', 'fr']);
     expect(normalizeLocale('pt')).toBe('pt-BR');
     expect(normalizeLocale('pt-br')).toBe('pt-BR');
-    expect(normalizeLocale('en')).toBeNull();
+    expect(normalizeLocale('en')).toBe('en');
+    expect(normalizeLocale('de')).toBeNull();
     expect(normalizeLocale(undefined)).toBeNull();
   });
 
