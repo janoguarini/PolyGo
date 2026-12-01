@@ -330,5 +330,211 @@
       "Busca audio en cada palabra y ejercicios de escribir, no solo elegir.",
       "La mejor app es la que te hace volver mañana."
     ]
+  },
+  {
+    "slug": "como-aprender-ingles-sozinho",
+    "section": "Em português",
+    "category": "Inglês",
+    "lang": "pt-BR",
+    "title": "Como aprender inglês sozinho do zero: guia prático · PolyGo",
+    "h1": "Como aprender inglês sozinho do zero",
+    "description": "Guia para aprender inglês sozinho do zero: palavras mais usadas, gramática mínima, armadilhas de pronúncia de brasileiros e um plano de 15 minutos por dia.",
+    "excerpt": "O que estudar primeiro, os erros de pronúncia típicos de brasileiros e um plano de 15 minutos por dia para começar hoje.",
+    "keywords": [
+      "como aprender inglês sozinho",
+      "aprender inglês do zero",
+      "inglês para iniciantes",
+      "pronúncia em inglês para brasileiros",
+      "estudar inglês 15 minutos por dia",
+      "app para aprender inglês"
+    ],
+    "date": "2026-12-01",
+    "minutes": 6,
+    "fox": "wave",
+    "related": [
+      "falsos-cognatos-ingles",
+      "quanto-tempo-aprender-ingles"
+    ],
+    "takeaways": [
+      "Comece pelas palavras mais usadas, sempre dentro de frases curtas.",
+      "Corrija o “i” extra no final, o th e o -ed: já faz muita diferença.",
+      "15 minutos todos os dias rendem mais do que uma maratona por semana."
+    ]
+  },
+  {
+    "slug": "falsos-cognatos-ingles",
+    "section": "Em português",
+    "category": "Inglês",
+    "lang": "pt-BR",
+    "title": "Falsos cognatos em inglês: os 30 que mais confundem · PolyGo",
+    "h1": "Falsos cognatos em inglês: os 30 que mais confundem brasileiros",
+    "description": "Os 30 falsos cognatos em inglês que mais confundem brasileiros, como actually, pretend e push, com tabela do que parecem, o que significam e dicas para memorizar.",
+    "excerpt": "Actually não é “atualmente” e pretend não é “pretender”: a tabela com os 30 mais traiçoeiros e como não cair mais neles.",
+    "keywords": [
+      "falsos cognatos em inglês",
+      "falsos cognatos inglês português",
+      "lista de falsos cognatos",
+      "actually significado",
+      "pretend significado",
+      "palavras parecidas em inglês"
+    ],
+    "date": "2026-12-01",
+    "minutes": 5,
+    "fox": "thinking",
+    "related": [
+      "como-aprender-ingles-sozinho",
+      "quanto-tempo-aprender-ingles"
+    ],
+    "takeaways": [
+      "A maioria das palavras parecidas ajuda; os falsos cognatos são poucas exceções frequentes.",
+      "Aprenda sempre em par: library = biblioteca, bookstore = livraria.",
+      "Revise em intervalos crescentes e use cada palavra em uma frase sua."
+    ]
+  },
+  {
+    "slug": "quanto-tempo-aprender-ingles",
+    "section": "Em português",
+    "category": "Inglês",
+    "lang": "pt-BR",
+    "title": "Quanto tempo leva para aprender inglês? Do A1 ao B2 · PolyGo",
+    "h1": "Quanto tempo leva para aprender inglês? (do A1 ao B2)",
+    "description": "Quanto tempo leva para aprender inglês do A1 ao B2: níveis do QECR, horas estimadas pela Cambridge e prazos realistas estudando 15, 30 ou 60 minutos por dia.",
+    "excerpt": "Horas por nível segundo a Cambridge, prazos realistas para 15, 30 e 60 minutos por dia e o que faz você avançar mais rápido.",
+    "keywords": [
+      "quanto tempo para aprender inglês",
+      "níveis de inglês A1 B2",
+      "QECR inglês",
+      "horas para aprender inglês",
+      "aprender inglês em 6 meses",
+      "inglês B2 quanto tempo"
+    ],
+    "date": "2026-12-01",
+    "minutes": 6,
+    "fox": "challenge",
+    "related": [
+      "como-aprender-ingles-sozinho",
+      "falsos-cognatos-ingles"
+    ],
+    "takeaways": [
+      "Do zero: cerca de 180–200 h até o A2, 350–400 até o B1 e 500–600 até o B2.",
+      "Com 1 hora por dia, o B1 chega em cerca de um ano.",
+      "Constância, repetição espaçada e exposição diária encurtam o caminho."
+    ]
+  },
+  {
+    "slug": "come-imparare-inglese-da-zero",
+    "section": "In italiano",
+    "category": "Inglese",
+    "lang": "it",
+    "title": "Come imparare l’inglese da zero (anche da solo) · PolyGo",
+    "h1": "Come imparare l’inglese da zero (anche da solo)",
+    "description": "Guida pratica per imparare l’inglese da zero: prime parole, grammatica minima, trappole di pronuncia per italiani, tempi reali e un piano di 15 minuti al giorno.",
+    "excerpt": "Da dove partire, quanto tempo ci vuole davvero e le cinque trappole di pronuncia che frenano quasi tutti gli italiani.",
+    "keywords": [
+      "imparare l’inglese",
+      "imparare l’inglese da zero",
+      "inglese da soli",
+      "pronuncia inglese per italiani",
+      "quanto tempo per imparare l’inglese",
+      "app per imparare l’inglese"
+    ],
+    "date": "2026-12-01",
+    "minutes": 6,
+    "fox": "wave",
+    "related": [
+      "falsi-amici-inglese-italiano"
+    ],
+    "takeaways": [
+      "Parti dalle 300 parole più usate, sempre dentro frasi brevi.",
+      "Th, h aspirata, vocali lunghe, consonanti finali e schwa: le cinque trappole degli italiani.",
+      "Cambridge stima circa 180–200 ore per l’A2 e 500–600 per il B2."
+    ]
+  },
+  {
+    "slug": "falsi-amici-inglese-italiano",
+    "section": "In italiano",
+    "category": "Inglese",
+    "lang": "it",
+    "title": "Falsi amici inglese-italiano: i 30 più comuni · PolyGo",
+    "h1": "Falsi amici inglese-italiano: i 30 più comuni",
+    "description": "I 30 falsi amici inglese-italiano più comuni: actually, library, parents, eventually, argument e altri, con il significato vero e trucchi per non confonderli.",
+    "excerpt": "Actually non è «attualmente» e parents non sono i parenti: la tabella dei 30 falsi amici da conoscere e come memorizzarli.",
+    "keywords": [
+      "falsi amici inglese",
+      "falsi amici inglese italiano",
+      "actually significato",
+      "eventually significato",
+      "errori comuni in inglese",
+      "vocabolario inglese per italiani"
+    ],
+    "date": "2026-12-01",
+    "minutes": 5,
+    "fox": "thinking",
+    "related": [
+      "come-imparare-inglese-da-zero"
+    ],
+    "takeaways": [
+      "Actually = in realtà; per «attualmente» si dice currently.",
+      "Impara i falsi amici a coppie: library = biblioteca, libreria = bookshop.",
+      "Ripassali a intervalli crescenti e sempre dentro una frase."
+    ]
+  },
+  {
+    "slug": "comment-apprendre-anglais-seul",
+    "section": "En français",
+    "category": "Anglais",
+    "lang": "fr",
+    "title": "Comment apprendre l’anglais seul en partant de zéro · PolyGo",
+    "h1": "Comment apprendre l’anglais seul quand on part de zéro",
+    "description": "Apprendre l’anglais seul en partant de zéro : mots essentiels, grammaire minimum, pièges de prononciation des francophones et plan de 15 minutes par jour.",
+    "excerpt": "Par où commencer, les sons qui trahissent l’accent français et un plan simple de 15 minutes par jour.",
+    "keywords": [
+      "apprendre l’anglais seul",
+      "apprendre l’anglais en partant de zéro",
+      "anglais pour débutants",
+      "prononciation anglaise francophones",
+      "combien de temps pour apprendre l’anglais",
+      "appli pour apprendre l’anglais"
+    ],
+    "date": "2026-12-01",
+    "minutes": 6,
+    "fox": "wave",
+    "related": [
+      "faux-amis-anglais-francais"
+    ],
+    "takeaways": [
+      "Commence par les mots fréquents, toujours dans une phrase courte.",
+      "Soigne le h aspiré, le th et l’accent tonique : c’est ce qui te fait comprendre.",
+      "15 minutes par jour valent mieux que 2 heures le dimanche."
+    ]
+  },
+  {
+    "slug": "faux-amis-anglais-francais",
+    "section": "En français",
+    "category": "Anglais",
+    "lang": "fr",
+    "title": "Faux amis anglais-français : les 30 plus courants · PolyGo",
+    "h1": "Faux amis anglais-français : les 30 plus courants",
+    "description": "Les 30 faux amis anglais-français les plus courants (actually, library, eventually, sensible…) avec leur vrai sens et une méthode simple pour les retenir.",
+    "excerpt": "Actually, library, eventually, sensible… le tableau des 30 pièges classiques et comment ne plus tomber dedans.",
+    "keywords": [
+      "faux amis anglais",
+      "faux amis anglais français",
+      "liste faux amis anglais",
+      "actually actuellement",
+      "faux amis anglais courants",
+      "vocabulaire anglais pièges"
+    ],
+    "date": "2026-12-01",
+    "minutes": 6,
+    "fox": "thinking",
+    "related": [
+      "comment-apprendre-anglais-seul"
+    ],
+    "takeaways": [
+      "Apprends chaque faux ami par paire : actually = en fait, currently = actuellement.",
+      "Attention aux faux amis partiels comme chance, control ou issue.",
+      "Se tester et réviser à intervalles croissants fixe mieux que relire une liste."
+    ]
   }
 ]

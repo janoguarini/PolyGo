@@ -7,16 +7,27 @@ import { join } from 'node:path';
 const esc = (s) =>
   String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
+const MONTHS_BY_LANG = {
+  'pt-BR': ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'],
+  it: ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'],
+  fr: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
+};
 const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 function longDate(iso, lang) {
   const [y, m, d] = iso.split('-').map(Number);
-  return lang === 'en' ? `${MONTHS_EN[m - 1]} ${d}, ${y}` : `${d} de ${MONTHS[m - 1]} de ${y}`;
+  if (lang === 'en') return `${MONTHS_EN[m - 1]} ${d}, ${y}`;
+  if (lang === 'pt-BR') return `${d} de ${MONTHS_BY_LANG['pt-BR'][m - 1]} de ${y}`;
+  if (lang === 'it' || lang === 'fr') return `${d} ${MONTHS_BY_LANG[lang][m - 1]} ${y}`;
+  return `${d} de ${MONTHS[m - 1]} de ${y}`;
 }
 
 const UI = {
   es: { home: 'Inicio', blog: 'Blog', updated: 'Actualizado el', read: 'min de lectura', related: 'Sigue leyendo', cta: 'Prueba PolyGo gratis', ctaBody: 'Lecciones de 5 minutos, repaso inteligente y partidas 1 contra 1 de 60 segundos. En iPhone y Android.', faq: 'Preguntas frecuentes' },
-  en: { home: 'Home', blog: 'Blog', updated: 'Updated', read: 'min read', related: 'Keep reading', cta: 'Try PolyGo for free', ctaBody: 'Five-minute lessons, smart review and 60-second 1v1 matches. On iPhone and Android.', faq: 'FAQ' },
+  en: { home: 'Home', blog: 'Blog', updated: 'Updated', read: 'min read', related: 'Keep reading', cta: 'Try PolyGo for free', ctaBody: 'Five-minute lessons, smart review and 60-second 1v1 matches. On iPhone and Android.', faq: 'FAQ', tldr: 'IN 30 SECONDS', homePath: '/en/' },
+  'pt-BR': { home: 'Início', blog: 'Blog', updated: 'Atualizado em', read: 'min de leitura', related: 'Continue lendo', cta: 'Experimente o PolyGo grátis', ctaBody: 'Inglês explicado em português: lições de 5 minutos, revisão inteligente e duelos 1 contra 1 de 60 segundos. No iPhone e no Android.', faq: 'Perguntas frequentes', tldr: 'EM 30 SEGUNDOS', homePath: '/pt/' },
+  it: { home: 'Home', blog: 'Blog', updated: 'Aggiornato il', read: 'min di lettura', related: 'Continua a leggere', cta: 'Prova PolyGo gratis', ctaBody: 'Inglese spiegato in italiano: lezioni da 5 minuti, ripasso intelligente e duelli 1 contro 1 da 60 secondi. Su iPhone e Android.', faq: 'Domande frequenti', tldr: 'IN 30 SECONDI', homePath: '/it/' },
+  fr: { home: 'Accueil', blog: 'Blog', updated: 'Mis à jour le', read: 'min de lecture', related: 'Continuer la lecture', cta: 'Essaie PolyGo gratuitement', ctaBody: 'L’anglais expliqué en français : leçons de 5 minutes, révision intelligente et duels 1 contre 1 de 60 secondes. Sur iPhone et Android.', faq: 'Questions fréquentes', tldr: 'EN 30 SECONDES', homePath: '/fr/' },
 };
 
 export function loadPosts(src) {
@@ -64,7 +75,7 @@ export function postSource(p, posts) {
           <div class="aurora soft" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span></div>
           <div class="wrap post-hero-grid">
             <div>
-              <nav class="crumbs" aria-label="Migas de pan"><a href="/">${t.home}</a><span>›</span><a href="/blog/">${t.blog}</a><span>›</span><span>${esc(p.category)}</span></nav>
+              <nav class="crumbs" aria-label="Migas de pan"><a href="${t.homePath || '/'}">${t.home}</a><span>›</span><a href="/blog/">${t.blog}</a><span>›</span><span>${esc(p.category)}</span></nav>
               <h1>${esc(p.h1)}</h1>
               <p class="lead">${esc(p.excerpt)}</p>
               <p class="post-meta">${t.updated} ${longDate(p.updated || p.date, p.lang)} · ${p.minutes} ${t.read}</p>
@@ -74,7 +85,7 @@ export function postSource(p, posts) {
         </header>
         <div class="wrap post-layout">
           <div class="prose">
-${p.takeaways ? `            <div class="tldr"><span class="tldr-t">⚡ ${p.lang === 'en' ? 'IN 30 SECONDS' : 'EN 30 SEGUNDOS'}</span><ul>${p.takeaways.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>\n` : ''}${p.body}
+${p.takeaways ? `            <div class="tldr"><span class="tldr-t">⚡ ${t.tldr || 'EN 30 SEGUNDOS'}</span><ul>${p.takeaways.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>\n` : ''}${p.body}
           </div>
           <aside class="post-cta">
             <img src="/assets/img/icon-192.png" alt="" width="72" height="72" />
@@ -226,7 +237,22 @@ Datos clave:
 
 ## Guías del blog
 
-${posts.map((p) => `- [${p.h1}](${siteUrl}/blog/${p.slug}): ${p.description}`).join('\n')}
+${posts
+  .filter((p) => p.lang === 'es' || p.lang === 'en')
+  .map((p) => `- [${p.h1}](${siteUrl}/blog/${p.slug}): ${p.description}`)
+  .join('\n')}
+
+## Inglés para quienes hablan portugués, italiano o francés
+
+PolyGo también tiene un curso de inglés (A1 a B2, 55 unidades, 570 lecciones) explicado en portugués, italiano y francés, con su propia web y guías en cada idioma.
+
+- [PolyGo em português](${siteUrl}/pt/): curso de inglês do A1 ao B2 explicado em português.
+- [PolyGo in italiano](${siteUrl}/it/): corso di inglese dall’A1 al B2 spiegato in italiano.
+- [PolyGo en français](${siteUrl}/fr/): cours d’anglais de A1 à B2 expliqué en français.
+${posts
+  .filter((p) => !['es', 'en'].includes(p.lang))
+  .map((p) => `- [${p.h1}](${siteUrl}/blog/${p.slug}) (${p.lang}): ${p.description}`)
+  .join('\n')}
 
 ## Páginas
 

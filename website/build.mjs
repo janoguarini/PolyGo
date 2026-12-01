@@ -115,7 +115,7 @@ for (const locale of LOCALES.slice(1)) {
   }
 }
 
-// Blog (sólo en español): índice y un artículo por entrada de src/blog/posts.json.
+// Blog: índice (en español) y un artículo por entrada de src/blog/posts.json, cada uno en su idioma.
 const POSTS = loadPosts(src);
 PAGES.push({
   out: 'blog/index.html',
@@ -139,6 +139,8 @@ for (const post of POSTS) {
     priority: '0.7',
     lastmod: post.updated || post.date,
     base: '/',
+    // Menú, pie y lista de espera en el idioma del artículo (si el sitio lo tiene).
+    locale: LOCALES.find((l) => l.lang === post.lang) ?? ES,
     headExtra: `${HEAD_EXTRA}\n    <meta name="keywords" content="${post.keywords.join(', ')}" />\n    <meta property="article:published_time" content="${post.date}" />`,
     post,
   });

@@ -51,7 +51,10 @@ const localeOf = (file) => LOCALES.find((l) => l.dir && file.startsWith(`${l.dir
 
 for (const [file, html] of pages) {
   const path = urlPath(file);
-  const locale = localeOf(file);
+  // Los artículos del blog viven en /blog/ pero cada uno está en su idioma (<html lang>).
+  const locale = file.startsWith('blog/')
+    ? (LOCALES.find((l) => l.lang === html.match(/<html lang="([^"]+)"/)?.[1]) ?? LOCALES[0])
+    : localeOf(file);
   const is404 = file === '404.html';
   const isBlog = file.startsWith('blog/');
 
