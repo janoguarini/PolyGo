@@ -275,7 +275,7 @@ function MilestoneCard({
   const headline: { icon: ReactNode; label: string } = top
     ? {
         icon: crown,
-        label: plusDays > 0 ? s.legendaryPlus(plusDays) : s.legendarySkinFrame,
+        label: frame ? s.legendarySkinFrame : s.legendarySkin,
       }
     : items.length > 0
       ? { icon: <Shirt color={colors.primarySoft} size={15} />, label: s.exclusiveSkin }
@@ -283,14 +283,12 @@ function MilestoneCard({
         ? { icon: crown, label: s.plusDays(plusDays) }
         : { icon: <PolyCoin size={15} />, label: s.polys(milestone.polys) };
   const polysInHeadline = !top && items.length === 0 && plusDays === 0;
+  const plusInHeadline = !top && items.length === 0 && plusDays > 0;
+  // Una línea corta: lo que no dice el título. La skin se ve en la imagen y Plus ya incluye la energía.
   const details = [
-    ...(plusDays > 0 ? [s.unlimitedEnergy(plusDays)] : []),
+    ...(plusDays > 0 && !plusInHeadline ? [s.plusDays(plusDays)] : []),
     ...(milestone.polys > 0 && !polysInHeadline ? [s.polys(milestone.polys)] : []),
     s.badgeDetail(badge.name),
-    ...items.map((item) =>
-      s.itemDetail(item.kind === 'frame' ? 'frame' : 'skin', item.name, item.available),
-    ),
-    ...(top ? [s.goldenAura] : []),
   ];
   return (
     <Animated.View style={{ transform: [{ scale }] }}>
@@ -362,7 +360,7 @@ function MilestoneCard({
             </Text>
           </View>
           <Text variant="caption" color="text" numberOfLines={2}>
-            {details.join(', ')}.
+            {details.join(' · ')}
           </Text>
         </View>
       </BrandCard>
