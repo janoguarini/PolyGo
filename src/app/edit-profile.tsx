@@ -60,6 +60,7 @@ import {
   setTitleChoice,
   useTitleChoice,
 } from '@/features/xp/titles';
+import { saveTitleChoiceRemote } from '@/features/xp/titleSync';
 import { xpStrings } from '@/features/xp/strings';
 import { useStrings } from '@/i18n';
 import { editProfileStrings } from '@/i18n/screens/editProfile';
@@ -244,7 +245,11 @@ function EditProfileForm({
   const [boughtCount, setBoughtCount] = useState(0);
   const save = useMutation({
     mutationFn: async () => {
-      if (titleChanged && userId) setTitleChoice(userId, titleChoice);
+      if (titleChanged && userId) {
+        setTitleChoice(userId, titleChoice);
+        // También en el servidor: los demás ven el título elegido en tu perfil.
+        void saveTitleChoiceRemote(titleChoice).catch(() => undefined);
+      }
       // Primero se compra lo que se está probando (la skin antes que marco y fondo: la base valida
       // que combinen con el avatar). Comprar ya lo deja puesto si combina.
       const bought = new Set<string>();

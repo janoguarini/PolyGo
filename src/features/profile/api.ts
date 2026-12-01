@@ -277,6 +277,8 @@ export interface PublicProfile {
    */
   blocked?: boolean;
   blocked_by_me?: boolean;
+  /** Título elegido (20270211120000); null = el de su nivel. Ausente con un servidor anterior. */
+  title_choice?: string | null;
   display_name: string | null;
   avatar_id: string;
   avatar_path?: string | null;

@@ -121,8 +121,8 @@ export default function PlayerScreen() {
         rating={headerRating}
         readonly
         showRank={false}
-        // Igual que el perfil propio: Nombre y debajo el título (el de su nivel), sin @usuario repetido.
-        subtitle={xp ? <PlayerTitle xp={xp} /> : null}
+        // Igual que el perfil propio: Nombre y debajo su título elegido, sin @usuario repetido.
+        subtitle={xp ? <PlayerTitle xp={xp} choice={p.title_choice} /> : null}
         footer={xp ? <PlayerXpPanel xp={xp} /> : null}
       />
       {/* Igual que el perfil propio: rango, y debajo partidas, victorias y % de victorias. */}

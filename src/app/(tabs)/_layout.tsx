@@ -23,6 +23,7 @@ import { useWelcomeAutoOpen } from '@/features/welcomeRewards/useWelcomeAutoOpen
 import { useStreakAlertSync } from '@/features/widgets/useStreakAlertSync';
 import { useStreakWidgetSync } from '@/features/widgets/useStreakWidgetSync';
 import { useWidgetSync } from '@/features/widgets/useWidgetSync';
+import { useSyncTitleChoice } from '@/features/xp/titleSync';
 import { useStrings } from '@/i18n';
 import { tabsStrings } from '@/i18n/screens/tabs';
 
@@ -64,6 +65,8 @@ export default function TabsLayout() {
   usePushOpen();
   // Valorar la app: tras 5 lecciones o 5 Ranked (lo primero), una sola vez; nunca sobre el tutorial.
   useStoreReviewPrompt(!tourPending);
+  // El título elegido (antes sólo en el teléfono) se sube una vez: así lo ven los demás.
+  useSyncTitleChoice(userId);
   // Solicitudes de amistad sin responder + invitaciones: globito en la pestaña Amigos.
   const pendingRequests =
     (useFriends().data?.filter((f) => f.state === 'incoming').length ?? 0) + invites.length;
