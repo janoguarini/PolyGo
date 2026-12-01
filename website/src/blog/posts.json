@@ -174,9 +174,9 @@
     "minutes": 7,
     "fox": "wave",
     "related": [
-      "aprender-idiomas-compitiendo",
-      "repeticion-espaciada",
-      "aprender-idiomas-con-juegos"
+      "spanish-phrases-for-beginners",
+      "ser-vs-estar",
+      "how-long-to-learn-spanish"
     ],
     "takeaways": [
       "Spanish is written as it sounds: learn the rules once.",
@@ -535,6 +535,161 @@
       "Apprends chaque faux ami par paire : actually = en fait, currently = actuellement.",
       "Attention aux faux amis partiels comme chance, control ou issue.",
       "Se tester et réviser à intervalles croissants fixe mieux que relire une liste."
+    ]
+  },
+  {
+    "slug": "spanish-phrases-for-beginners",
+    "section": "In English",
+    "category": "Spanish",
+    "lang": "en",
+    "title": "50 Essential Spanish Phrases for Beginners (with Examples) · PolyGo",
+    "h1": "50 essential Spanish phrases for beginners",
+    "description": "The Spanish phrases beginners need first: greetings, introductions, polite words, what to say when you don’t understand, eating out, getting around, and when to use tú or usted.",
+    "excerpt": "Greetings, introductions, ordering food and the phrases that rescue you when you don’t understand.",
+    "keywords": [
+      "Spanish phrases",
+      "basic Spanish phrases",
+      "Spanish for beginners",
+      "common Spanish phrases",
+      "Spanish greetings",
+      "tú vs usted"
+    ],
+    "date": "2026-12-01",
+    "minutes": 6,
+    "fox": "wave",
+    "related": [
+      "ser-vs-estar",
+      "spanish-false-friends",
+      "learn-spanish"
+    ],
+    "takeaways": [
+      "Learn phrases as whole chunks first; grammar makes sense later.",
+      "«No entiendo» and «más despacio, por favor» keep conversations alive.",
+      "Use usted with strangers and tú with friends; when in doubt, usted."
+    ]
+  },
+  {
+    "slug": "ser-vs-estar",
+    "section": "In English",
+    "category": "Grammar",
+    "lang": "en",
+    "title": "Ser vs. Estar: The Simple Rule (with Examples and a Quiz) · PolyGo",
+    "h1": "Ser vs. estar: the simple rule, with examples",
+    "description": "When to use ser and when to use estar in Spanish: the core idea, present-tense conjugation, the DOCTOR and PLACE tricks, adjectives that change meaning and a quick self-test.",
+    "excerpt": "One question solves most cases: are you saying what something is, or how and where it is?",
+    "keywords": [
+      "ser vs estar",
+      "ser and estar",
+      "difference between ser and estar",
+      "Spanish to be",
+      "ser estar rules",
+      "Spanish grammar"
+    ],
+    "date": "2026-12-01",
+    "minutes": 6,
+    "fox": "thinking",
+    "related": [
+      "spanish-phrases-for-beginners",
+      "spanish-false-friends",
+      "learn-spanish"
+    ],
+    "takeaways": [
+      "Ser = what something is; estar = how or where it is.",
+      "Location of things uses estar; where an event happens uses ser.",
+      "Some adjectives change meaning: es listo (clever) vs. está listo (ready)."
+    ]
+  },
+  {
+    "slug": "spanish-false-friends",
+    "section": "In English",
+    "category": "Vocabulary",
+    "lang": "en",
+    "title": "Spanish False Friends: 25 Words That Fool English Speakers · PolyGo",
+    "h1": "Spanish false friends: 25 words that fool English speakers",
+    "description": "The Spanish false friends English speakers confuse most: embarazada, éxito, librería, actualmente, realizar and more, with the right translation and tips to stop falling for them.",
+    "excerpt": "Embarazada doesn’t mean embarrassed. Here are the look-alikes worth learning before they trip you up.",
+    "keywords": [
+      "Spanish false friends",
+      "false cognates Spanish",
+      "falsos amigos",
+      "embarazada meaning",
+      "Spanish vocabulary",
+      "Spanish cognates"
+    ],
+    "date": "2026-12-01",
+    "minutes": 6,
+    "fox": "point-up",
+    "related": [
+      "ser-vs-estar",
+      "spanish-phrases-for-beginners",
+      "learn-spanish-with-games"
+    ],
+    "takeaways": [
+      "Most look-alike words are reliable; false friends are the exception.",
+      "Embarazada = pregnant, éxito = success, librería = bookstore.",
+      "Learn words in sentences and test them fast, when false friends slip through."
+    ]
+  },
+  {
+    "slug": "how-long-to-learn-spanish",
+    "section": "In English",
+    "category": "Study tips",
+    "lang": "en",
+    "title": "How Long Does It Take to Learn Spanish? Realistic Hours by Level · PolyGo",
+    "h1": "How long does it take to learn Spanish?",
+    "description": "Realistic estimates for English speakers: the FSI figure, approximate hours for A1, A2, B1 and B2, what that means at 15, 30 or 60 minutes a day, and what speeds you up.",
+    "excerpt": "Realistic numbers by level, and what they mean in minutes per day.",
+    "keywords": [
+      "how long to learn Spanish",
+      "how long does it take to learn Spanish",
+      "learn Spanish fast",
+      "Spanish levels",
+      "CEFR Spanish",
+      "FSI Spanish"
+    ],
+    "date": "2026-12-01",
+    "minutes": 6,
+    "fox": "challenge",
+    "related": [
+      "learn-spanish",
+      "learn-spanish-with-games",
+      "spanish-phrases-for-beginners"
+    ],
+    "takeaways": [
+      "FSI: about 600–750 class hours to professional proficiency.",
+      "A basic conversational level (A2) is roughly 180–200 hours.",
+      "Daily, active practice with spaced repetition is the biggest accelerator."
+    ]
+  },
+  {
+    "slug": "learn-spanish-with-games",
+    "section": "In English",
+    "category": "Study tips",
+    "lang": "en",
+    "title": "Learn Spanish with Games: What Works (and What Doesn’t) · PolyGo",
+    "h1": "Learn Spanish with games: what works and what doesn’t",
+    "description": "Can you learn Spanish by playing? Why games help, which ones actually teach, why competing against real players works, and a simple daily routine with lessons, review and quick matches.",
+    "excerpt": "Games keep you coming back. Here’s how to pick ones that actually teach you Spanish.",
+    "keywords": [
+      "learn Spanish with games",
+      "Spanish games",
+      "Spanish learning app",
+      "learn Spanish by playing",
+      "Spanish vocabulary games",
+      "competitive language learning"
+    ],
+    "date": "2026-12-01",
+    "minutes": 5,
+    "fox": "ranked",
+    "related": [
+      "how-long-to-learn-spanish",
+      "spanish-false-friends",
+      "learn-spanish"
+    ],
+    "takeaways": [
+      "Good games make you recall words, not just recognize them.",
+      "Play after a lesson to consolidate it, not instead of it.",
+      "Matches against players at your level teach the most."
     ]
   }
 ]

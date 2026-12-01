@@ -129,6 +129,22 @@ PAGES.push({
   headExtra: HEAD_EXTRA,
   blogIndex: true,
 });
+// Índice en inglés (/en/blog/): sólo los artículos para angloparlantes que aprenden español.
+const EN = LOCALES.find((l) => l.code === 'en');
+const EN_POSTS = POSTS.filter((p) => p.lang === 'en');
+PAGES.push({
+  out: 'en/blog/index.html',
+  source: indexSource(EN_POSTS, 'en'),
+  path: '/en/blog/',
+  title: 'PolyGo Blog · Guides to Learn Spanish',
+  description:
+    'Practical guides for English speakers learning Spanish: essential phrases, ser vs. estar, false friends, how long it takes and study methods that work.',
+  priority: '0.8',
+  base: '/',
+  headExtra: HEAD_EXTRA,
+  blogIndex: 'en',
+  locale: EN,
+});
 for (const post of POSTS) {
   PAGES.push({
     out: `blog/${post.slug}.html`,
@@ -276,6 +292,7 @@ function jsonLd(page) {
       .map((d) => `<script type="application/ld+json">${JSON.stringify(d)}</script>`)
       .join('\n    ');
   if (page.post) return scripts(postJsonLd(page.post, config.siteUrl));
+  if (page.blogIndex === 'en') return scripts(indexJsonLd(EN_POSTS, config.siteUrl, 'en'));
   if (page.blogIndex) return scripts(indexJsonLd(POSTS, config.siteUrl));
   if (page.key !== 'home') return '';
   const faq = [
@@ -421,7 +438,11 @@ cpSync(join(src, 'assets'), join(out, 'assets'), { recursive: true });
 
 mkdirSync(join(out, 'blog'), { recursive: true });
 for (const locale of LOCALES) if (locale.dir) mkdirSync(join(out, locale.dir), { recursive: true });
-for (const page of PAGES) writeFileSync(join(out, page.out ?? page.file), render(page));
+for (const page of PAGES) {
+  const file = join(out, page.out ?? page.file);
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, render(page));
+}
 if (existsSync(join(src, '404.html'))) {
   writeFileSync(
     join(out, '404.html'),

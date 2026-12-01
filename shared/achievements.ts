@@ -60,7 +60,7 @@ export const ACHIEVEMENT_FAMILIES: readonly AchievementFamilyDef[] = [
     tiers: tiers(
       'goal',
       [1, 5, 15, 30, 60, 100, 200],
-      (n) => `Cumplí tu objetivo diario ${n} ${plural(n, 'día', 'días')}.`,
+      (n) => `Cumple tu objetivo diario ${n} ${plural(n, 'día', 'días')}.`,
     ),
   },
   {

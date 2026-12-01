@@ -24,7 +24,7 @@ function longDate(iso, lang) {
 
 const UI = {
   es: { home: 'Inicio', blog: 'Blog', updated: 'Actualizado el', read: 'min de lectura', related: 'Sigue leyendo', cta: 'Prueba PolyGo gratis', ctaBody: 'Lecciones de 5 minutos, repaso inteligente y partidas 1 contra 1 de 60 segundos. En iPhone y Android.', faq: 'Preguntas frecuentes' },
-  en: { home: 'Home', blog: 'Blog', updated: 'Updated', read: 'min read', related: 'Keep reading', cta: 'Try PolyGo for free', ctaBody: 'Five-minute lessons, smart review and 60-second 1v1 matches. On iPhone and Android.', faq: 'FAQ', tldr: 'IN 30 SECONDS', homePath: '/en/' },
+  en: { home: 'Home', blog: 'Blog', updated: 'Updated', read: 'min read', related: 'Keep reading', cta: 'Try PolyGo for free', ctaBody: 'Five-minute lessons, smart review and 60-second 1v1 matches. On iPhone and Android.', faq: 'FAQ', tldr: 'IN 30 SECONDS', homePath: '/en/', blogPath: '/en/blog/' },
   'pt-BR': { home: 'Início', blog: 'Blog', updated: 'Atualizado em', read: 'min de leitura', related: 'Continue lendo', cta: 'Experimente o PolyGo grátis', ctaBody: 'Inglês explicado em português: lições de 5 minutos, revisão inteligente e duelos 1 contra 1 de 60 segundos. No iPhone e no Android.', faq: 'Perguntas frequentes', tldr: 'EM 30 SEGUNDOS', homePath: '/pt/' },
   it: { home: 'Home', blog: 'Blog', updated: 'Aggiornato il', read: 'min di lettura', related: 'Continua a leggere', cta: 'Prova PolyGo gratis', ctaBody: 'Inglese spiegato in italiano: lezioni da 5 minuti, ripasso intelligente e duelli 1 contro 1 da 60 secondi. Su iPhone e Android.', faq: 'Domande frequenti', tldr: 'IN 30 SECONDI', homePath: '/it/' },
   fr: { home: 'Accueil', blog: 'Blog', updated: 'Mis à jour le', read: 'min de lecture', related: 'Continuer la lecture', cta: 'Essaie PolyGo gratuitement', ctaBody: 'L’anglais expliqué en français : leçons de 5 minutes, révision intelligente et duels 1 contre 1 de 60 secondes. Sur iPhone et Android.', faq: 'Questions fréquentes', tldr: 'EN 30 SECONDES', homePath: '/fr/' },
@@ -75,7 +75,7 @@ export function postSource(p, posts) {
           <div class="aurora soft" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span></div>
           <div class="wrap post-hero-grid">
             <div>
-              <nav class="crumbs" aria-label="Migas de pan"><a href="${t.homePath || '/'}">${t.home}</a><span>›</span><a href="/blog/">${t.blog}</a><span>›</span><span>${esc(p.category)}</span></nav>
+              <nav class="crumbs" aria-label="Migas de pan"><a href="${t.homePath || '/'}">${t.home}</a><span>›</span><a href="${t.blogPath || '/blog/'}">${t.blog}</a><span>›</span><span>${esc(p.category)}</span></nav>
               <h1>${esc(p.h1)}</h1>
               <p class="lead">${esc(p.excerpt)}</p>
               <p class="post-meta">${t.updated} ${longDate(p.updated || p.date, p.lang)} · ${p.minutes} ${t.read}</p>
@@ -113,15 +113,23 @@ ${p.takeaways ? `            <div class="tldr"><span class="tldr-t">⚡ ${t.tldr
 }
 
 /** Índice del blog, agrupado por sección. */
-export function indexSource(posts) {
+const INDEX_UI = {
+  es: { kicker: 'BLOG DE POLYGO', h1: 'Aprender idiomas, <span class="grad">sin vueltas</span>', lead: 'Guías para aprender inglés, italiano, portugués, francés y chino mandarín: vocabulario, pronunciación, frases clave y métodos que funcionan de verdad.' },
+  en: { kicker: 'POLYGO BLOG', h1: 'Learn Spanish, <span class="grad">the smart way</span>', lead: 'Practical guides for English speakers learning Spanish: essential phrases, the grammar that trips up beginners, false friends and study methods that actually work.' },
+};
+
+export function indexSource(posts, lang = 'es') {
+  const ui = INDEX_UI[lang] || INDEX_UI.es;
   const groups = [];
   for (const p of posts) {
-    let g = groups.find((x) => x.name === p.section);
-    if (!g) groups.push((g = { name: p.section, posts: [] }));
+    // En inglés, una sola sección: las de posts.json están pensadas para el índice en español.
+    const name = lang === 'en' ? 'Guides for English speakers' : p.section;
+    let g = groups.find((x) => x.name === name);
+    if (!g) groups.push((g = { name, posts: [] }));
     g.posts.push(p);
   }
   return `<!doctype html>
-<html lang="es">
+<html lang="${lang}">
   <head>
 {{> head}}
   </head>
@@ -132,9 +140,9 @@ export function indexSource(posts) {
         <div class="aurora soft" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span></div>
         <div class="wrap post-hero-grid">
           <div>
-            <p class="kicker">BLOG DE POLYGO</p>
-            <h1>Aprender idiomas, <span class="grad">sin vueltas</span></h1>
-            <p class="lead">Guías para aprender inglés, italiano, portugués, francés y chino mandarín: vocabulario, pronunciación, frases clave y métodos que funcionan de verdad.</p>
+            <p class="kicker">${ui.kicker}</p>
+            <h1>${ui.h1}</h1>
+            <p class="lead">${esc(ui.lead)}</p>
           </div>
           <img class="post-fox" src="/assets/img/fox/wave.webp" alt="" width="220" height="255" />
         </div>
@@ -196,14 +204,14 @@ export function postJsonLd(p, siteUrl) {
   return docs;
 }
 
-export function indexJsonLd(posts, siteUrl) {
+export function indexJsonLd(posts, siteUrl, lang = 'es') {
   return [
     {
       '@context': 'https://schema.org',
       '@type': 'Blog',
-      name: 'Blog de PolyGo',
-      url: `${siteUrl}/blog/`,
-      inLanguage: 'es',
+      name: lang === 'en' ? 'PolyGo Blog' : 'Blog de PolyGo',
+      url: lang === 'en' ? `${siteUrl}/en/blog/` : `${siteUrl}/blog/`,
+      inLanguage: lang,
       blogPost: posts.map((p) => ({
         '@type': 'BlogPosting',
         headline: p.h1,
@@ -259,6 +267,7 @@ ${posts
 - [Inicio](${siteUrl}/): qué es PolyGo y cómo funciona.
 - [PolyGo in English](${siteUrl}/en/): for English speakers learning Spanish (A1 to B1, explained in English).
 - [Blog](${siteUrl}/blog/): todas las guías.
+- [PolyGo Blog in English](${siteUrl}/en/blog/): guides for English speakers learning Spanish.
 - [Resumen completo para IAs](${siteUrl}/llms-full.txt): estos datos más las preguntas frecuentes.
 - [Privacidad](${siteUrl}/privacidad)
 - [Términos y condiciones](${siteUrl}/terminos)

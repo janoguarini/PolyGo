@@ -56,7 +56,8 @@ for (const [file, html] of pages) {
     ? (LOCALES.find((l) => l.lang === html.match(/<html lang="([^"]+)"/)?.[1]) ?? LOCALES[0])
     : localeOf(file);
   const is404 = file === '404.html';
-  const isBlog = file.startsWith('blog/');
+  // Blog: /blog/ y los índices por idioma (/en/blog/) no tienen versiones en otros idiomas.
+  const isBlog = file.startsWith('blog/') || /^[a-z]{2}(-[A-Z]{2})?\/blog\//.test(file);
 
   // Idioma y canonical.
   const lang = html.match(/<html lang="([^"]+)"/)?.[1];
