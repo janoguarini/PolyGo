@@ -101,8 +101,8 @@ const MAX_FONT_SCALE = 1.25;
 type FeatureKey = 'lessons' | 'progress' | 'ranked' | 'coach' | 'energy' | 'topic' | 'ads';
 
 /**
- * Gratis vs. Plus (lo mismo que docs/PLUS.md), en el orden que vende: primero el Coach, la estrella de
- * Plus (prueba vs. ilimitado, destacado), después lo que ya tenés gratis y al final lo que sólo da Plus.
+ * Gratis vs. Plus (lo mismo que docs/PLUS.md), en el orden que vende: primero lo que ya tenés gratis,
+ * después los diferenciales de Plus, empezando por el Coach (prueba vs. ilimitado, destacado).
  * Ranked nunca es una ventaja. free: true = incluido, false = no, 'trial' = sesiones de prueba.
  * plus: '∞' = ilimitado.
  */
@@ -113,10 +113,10 @@ const FEATURES: {
   plus?: '∞';
   star?: boolean;
 }[] = [
-  { key: 'coach', emoji: '🤖', free: 'trial', plus: '∞', star: true },
   { key: 'lessons', emoji: '📚', free: true },
   { key: 'progress', emoji: '📈', free: true },
   { key: 'ranked', emoji: '🏆', free: true },
+  { key: 'coach', emoji: '🤖', free: 'trial', plus: '∞', star: true },
   { key: 'energy', emoji: '⚡', free: false, plus: '∞' },
   { key: 'topic', emoji: '🎯', free: false },
   { key: 'ads', emoji: '🚫', free: false },
