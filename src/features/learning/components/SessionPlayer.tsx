@@ -177,7 +177,7 @@ export function SessionPlayer({
     if (state.phase === 'finished' && !finishedReported.current) {
       finishedReported.current = true;
       stopSpeaking();
-      playSound('complete');
+      // El festejo sonoro va en la pantalla de resultados (SessionResults), con las estrellas.
       onFinished(state);
     }
   }, [state, onFinished]);

@@ -9,6 +9,9 @@ const SOURCES = {
   streak2: require('../../assets/sounds/streak2.wav') as number,
   streak3: require('../../assets/sounds/streak3.wav') as number,
   streakLost: require('../../assets/sounds/streakLost.wav') as number,
+  star1: require('../../assets/sounds/star1.wav') as number,
+  star2: require('../../assets/sounds/star2.wav') as number,
+  star3: require('../../assets/sounds/star3.wav') as number,
 };
 
 export type SoundEffect = keyof typeof SOURCES;

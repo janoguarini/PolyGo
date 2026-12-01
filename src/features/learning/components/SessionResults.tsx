@@ -21,6 +21,7 @@ import { Confetti } from '@/features/battle/components/Confetti';
 import { TierBadge } from '@/features/profile/components/AchievementBadge';
 import { useStrings } from '@/i18n';
 import { toUserMessage } from '@/lib/errors';
+import { playSound } from '@/lib/sounds';
 
 import type { WordRow } from '../api';
 import type { SessionStats } from '../player';
@@ -90,17 +91,26 @@ export function SessionResults(props: Props) {
   const shownCorrect = useCountUp(stats.firstTryCorrect, { delay: 650, duration: 700 });
   const shownSeconds = useCountUp(props.durationSeconds, { delay: 800, duration: 700 });
 
-  // Una vibración por estrella, al ritmo en que aparecen.
+  // Una vibración y un «ding» por estrella, al ritmo en que aparecen; la última, con acorde. Sin
+  // estrellas, el arpegio de sesión terminada. Con movimiento reducido, un solo sonido al aparecer.
   useEffect(() => {
-    if (reduceMotion || stars === 0) return;
+    if (stars === 0) {
+      playSound('complete');
+      return;
+    }
+    if (reduceMotion) {
+      playSound('star3');
+      return;
+    }
     const timers = Array.from({ length: stars }, (_, i) =>
       setTimeout(
-        () =>
+        () => {
+          const last = i === stars - 1;
+          playSound(last ? 'star3' : i === 0 ? 'star1' : 'star2');
           void Haptics.impactAsync(
-            i === stars - 1
-              ? Haptics.ImpactFeedbackStyle.Heavy
-              : Haptics.ImpactFeedbackStyle.Medium,
-          ),
+            last ? Haptics.ImpactFeedbackStyle.Heavy : Haptics.ImpactFeedbackStyle.Medium,
+          );
+        },
         STAR_START_MS + i * STAR_STEP_MS,
       ),
     );

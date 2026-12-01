@@ -101,6 +101,22 @@ const sounds: Record<string, Note[]> = {
     { freq: 523.3, start: 0.1, duration: 0.18, gain: 0.22, harmonics: [0.3, 0.1] },
     { freq: 392, start: 0.22, duration: 0.3, gain: 0.22, harmonics: [0.3, 0.1] },
   ],
+  // Pantalla de resultados: un «ding» por estrella, cada uno más agudo (Mi6, Sol6) y la última
+  // estrella con acorde y brillo (Do7 + Mi7 + Sol7). Suenan al ritmo en que aparecen las estrellas.
+  star1: [
+    { freq: 1318.5, start: 0, duration: 0.35, gain: 0.3 },
+    { freq: 2637, start: 0, duration: 0.2, gain: 0.08 },
+  ],
+  star2: [
+    { freq: 1568, start: 0, duration: 0.38, gain: 0.3 },
+    { freq: 3136, start: 0, duration: 0.2, gain: 0.08 },
+  ],
+  star3: [
+    { freq: 2093, start: 0, duration: 0.9, gain: 0.24 },
+    { freq: 2637, start: 0.04, duration: 0.85, gain: 0.16 },
+    { freq: 3136, start: 0.08, duration: 0.8, gain: 0.12 },
+    { freq: 1046.5, start: 0, duration: 0.9, gain: 0.14 },
+  ],
   // Arpegio Do-Mi-Sol-Do al terminar una sesión.
   complete: [
     { freq: 523.3, start: 0, duration: 0.2, gain: 0.22 },
