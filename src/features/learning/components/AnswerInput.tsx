@@ -1,4 +1,4 @@
-import { type ReactNode, useMemo, useState } from 'react';
+import { type ReactNode, useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import type { Exercise, UserAnswer } from '@shared/exercises';
@@ -17,7 +17,7 @@ import { useStrings } from '@/i18n';
 
 import { shuffle, shuffleDifferent } from '../random';
 import { TargetText, useSessionLanguage } from '../readings';
-import { speak } from '../speech';
+import { prefetchSpeech, speak } from '../speech';
 import { answerInputStrings } from '../strings';
 
 interface Props {
@@ -244,6 +244,25 @@ function Token({
   );
 }
 
+/** Lo que va entre paréntesis (p. ej. «dado (give)»): en unir parejas suele delatar la respuesta. */
+const PARENS = /\s*[(（][^()（）]*[)）]/g;
+
+/**
+ * Significados tal como se muestran en «Une cada palabra»: sin lo que va entre paréntesis. Si al
+ * sacarlo uno queda vacío o igual a otro del mismo ejercicio, ese conserva el texto completo.
+ */
+export function matchMeaningLabels(meanings: readonly string[]): Record<string, string> {
+  const stripped = meanings.map((m) => m.replace(PARENS, '').replace(/\s+/g, ' ').trim());
+  const count = new Map<string, number>();
+  for (const s of stripped) count.set(s.toLowerCase(), (count.get(s.toLowerCase()) ?? 0) + 1);
+  return Object.fromEntries(
+    meanings.map((m, i) => {
+      const s = stripped[i]!;
+      return [m, s && count.get(s.toLowerCase()) === 1 ? s : m];
+    }),
+  );
+}
+
 function MatchInput({
   exercise,
   seed,
@@ -273,6 +292,11 @@ function MatchInput({
       ),
     [pairs, seed, exercise.id],
   );
+  const labels = useMemo(() => matchMeaningLabels(meanings), [meanings]);
+  // Las palabras suenan al tocarlas: se bajan sus audios apenas aparece el ejercicio.
+  useEffect(() => {
+    for (const target of targets) prefetchSpeech(target);
+  }, [targets]);
   // Se puede empezar por cualquiera de las dos columnas.
   const [active, setActive] = useState<{ side: 'target' | 'meaning'; value: string } | null>(null);
   /** palabra → significado */
@@ -334,7 +358,9 @@ function MatchInput({
               <Pressable
                 key={meaning}
                 accessibilityRole="button"
-                accessibilityLabel={linked ? t.matchedWith(meaning, linked) : meaning}
+                accessibilityLabel={
+                  linked ? t.matchedWith(labels[meaning]!, linked) : labels[meaning]
+                }
                 accessibilityState={{ selected: isActive('meaning', meaning), disabled }}
                 disabled={disabled}
                 onPress={() => pressMeaning(meaning)}
@@ -346,7 +372,7 @@ function MatchInput({
                 ]}
               >
                 <Text variant="bodyStrong" align="center">
-                  {meaning}
+                  {labels[meaning]}
                 </Text>
                 {linked ? (
                   <TargetText variant="caption" align="center" color="primarySoft">

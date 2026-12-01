@@ -3,10 +3,13 @@ import { fireEvent, render, screen, within } from '@testing-library/react-native
 import { checkAnswer } from '@shared/answers';
 import type { Exercise, ExercisePayload, UserAnswer } from '@shared/exercises';
 
-import { AnswerInput } from '../components/AnswerInput';
+import { AnswerInput, matchMeaningLabels } from '../components/AnswerInput';
 
 const mockSpeak = jest.fn();
-jest.mock('../speech', () => ({ speak: (text: string) => mockSpeak(text) }));
+jest.mock('../speech', () => ({
+  speak: (text: string) => mockSpeak(text),
+  prefetchSpeech: jest.fn(),
+}));
 
 function exercise(payload: ExercisePayload, answer = ''): Exercise {
   return {
@@ -134,5 +137,23 @@ describe('AnswerInput', () => {
     await fireEvent.changeText(screen.getByLabelText('Tu respuesta en inglés'), 'Hello');
     await fireEvent.press(check());
     expect(onSubmit).toHaveBeenCalledWith({ kind: 'text', value: 'Hello' });
+  });
+});
+
+describe('matchMeaningLabels', () => {
+  it('saca lo que va entre paréntesis (no delata la respuesta)', () => {
+    expect(matchMeaningLabels(['dado (give)', 'hablado (speak)', '¿hola? (al teléfono)'])).toEqual({
+      'dado (give)': 'dado',
+      'hablado (speak)': 'hablado',
+      '¿hola? (al teléfono)': '¿hola?',
+    });
+  });
+
+  it('si quedarían dos iguales o vacío, deja el texto completo', () => {
+    expect(matchMeaningLabels(['además', 'además (formal)', '(salir)'])).toEqual({
+      además: 'además',
+      'además (formal)': 'además (formal)',
+      '(salir)': '(salir)',
+    });
   });
 });
