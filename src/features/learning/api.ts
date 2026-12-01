@@ -4,6 +4,7 @@ import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 
 import type { Tables } from '@/lib/database.generated';
+import { isUnauthorizedFunctionError, recoverSession } from '@/lib/sessionGuard';
 import { requireSupabase } from '@/lib/supabase';
 
 import { orderByRoute, type LessonProgress, type UnitSummary } from './curriculum';
@@ -306,7 +307,6 @@ export class LearningSessionHttpError extends Error {
   }
 }
 
-
 /** Qué build habla con la Edge Function (sólo para medir; nunca cambia una corrección). */
 export function learningClient() {
   const version = Constants.expoConfig?.version;
@@ -324,11 +324,18 @@ async function invokeLearningSession<T>(
   body: Record<string, unknown>,
   timeout: number,
 ): Promise<T> {
-  const { data, error } = await requireSupabase().functions.invoke('learning-session', {
-    // Contrato con la Edge Function (fase 5): la función registra qué build usa cada ruta.
-    body: { ...body, client: learningClient() },
-    timeout,
-  });
+  const call = () =>
+    requireSupabase().functions.invoke('learning-session', {
+      // Contrato con la Edge Function (fase 5): la función registra qué build usa cada ruta.
+      body: { ...body, client: learningClient() },
+      timeout,
+    });
+  let { data, error } = await call();
+  // 401: la sesión del teléfono ya no vale en el servidor. Se renueva y se reintenta una vez; si no
+  // se puede, recoverSession la cierra y la app vuelve al inicio de sesión (src/lib/sessionGuard.ts).
+  if (error && isUnauthorizedFunctionError(error) && (await recoverSession())) {
+    ({ data, error } = await call());
+  }
   if (error) {
     const context = (error as { context?: { json?: () => Promise<unknown> } }).context;
     const payload = (await context?.json?.().catch(() => null)) as { error?: unknown } | null;

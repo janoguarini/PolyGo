@@ -34,6 +34,7 @@ import {
 } from '@/i18n';
 import { rootStrings } from '@/i18n/screens/root';
 import { queryClient } from '@/lib/queryClient';
+import { installSessionGuard } from '@/lib/sessionGuard';
 import { configureAudio, preloadSounds } from '@/lib/sounds';
 
 export default function RootLayout() {
@@ -41,6 +42,8 @@ export default function RootLayout() {
     void configureAudio();
     preloadSounds();
     configureNotifications();
+    // Sesión cerrada en otro lado o revocada: se detecta y se vuelve al inicio de sesión (no queda trabada).
+    installSessionGuard();
     void hydrateInterfaceLanguage();
   }, []);
   return (
