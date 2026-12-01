@@ -165,12 +165,12 @@ export async function metaFirstLesson(userId: string, lessonId: string): Promise
   }
 }
 
-/** Compra confirmada por la tienda (Plus mensual / anual o Sin publicidad). */
+/** Compra confirmada por la tienda (Plus mensual / anual, Sin publicidad o un pack de Polys). */
 export function metaPurchase(purchase: {
   price: number;
   currency: string;
   productId: string;
-  kind: 'plus' | 'ad_free';
+  kind: 'plus' | 'ad_free' | 'polys';
 }): void {
   const m = ready();
   if (!m || !(purchase.price > 0) || !purchase.currency) return;

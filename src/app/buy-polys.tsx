@@ -41,6 +41,7 @@ import {
 import { buyPolysStrings } from '@/features/polys/buyPolysStrings';
 import { LegendaryChest } from '@/features/welcomeRewards/LegendaryChest';
 import { useInterfaceLanguage, useStrings } from '@/i18n';
+import { metaPurchase } from '@/lib/metaEvents';
 import { playSound } from '@/lib/sounds';
 
 /** Paleta propia de la tienda (como el cofre legendario: el arte es igual en ambos temas). */
@@ -117,6 +118,14 @@ export default function BuyPolysScreen() {
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     const outcome = await buyPolyPack(pack.productId, polys.data?.balance ?? null);
     setBuying(null);
+    if ((outcome.status === 'success' || outcome.status === 'confirming') && pack.price !== null) {
+      metaPurchase({
+        price: pack.price,
+        currency: pack.currencyCode ?? '',
+        productId: pack.productId,
+        kind: 'polys',
+      });
+    }
     handleOutcome(outcome);
   };
 

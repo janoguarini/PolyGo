@@ -22,6 +22,9 @@ export interface PolyPackOffer extends PolyPack {
   productId: PolyProductId;
   /** Precio localizado de la tienda («US$ 4.99», «$ 5.299,00»…). null = no disponible en la tienda. */
   priceString: string | null;
+  /** Precio numérico y moneda de la tienda: sólo para el evento de compra de Meta. */
+  price: number | null;
+  currencyCode: string | null;
 }
 
 export type PolyPacksState =
@@ -32,7 +35,8 @@ export type PolyPacksState =
 
 const products = new Map<string, PurchasesStoreProduct>();
 
-const withoutPrices = (): PolyPackOffer[] => POLY_PACKS.map((p) => ({ ...p, priceString: null }));
+const withoutPrices = (): PolyPackOffer[] =>
+  POLY_PACKS.map((p) => ({ ...p, priceString: null, price: null, currencyCode: null }));
 
 /** Los 5 packs con el precio real de la tienda (en el país y la moneda del usuario). */
 export async function loadPolyPacks(): Promise<PolyPacksState> {
@@ -47,6 +51,8 @@ export async function loadPolyPacks(): Promise<PolyPacksState> {
     const packs = POLY_PACKS.map((p) => ({
       ...p,
       priceString: products.get(p.productId)?.priceString ?? null,
+      price: products.get(p.productId)?.price ?? null,
+      currencyCode: products.get(p.productId)?.currencyCode ?? null,
     }));
     if (packs.every((p) => p.priceString === null)) return { status: 'unavailable', packs };
     return { status: 'available', packs };
