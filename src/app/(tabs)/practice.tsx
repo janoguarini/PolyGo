@@ -106,12 +106,7 @@ export default function PracticeScreen() {
               <SpeakButton text={wordOfDay.data.text} />
             </View>
           </View>
-          {/* El emoji va arriba, en su propia línea: así la palabra queda centrada de verdad. */}
-          {wordOfDay.data.emoji ? (
-            <Text style={styles.wordEmoji} accessible={false}>
-              {wordOfDay.data.emoji}
-            </Text>
-          ) : null}
+          {/* Sólo la palabra, sin emoji: centrada y protagonista. */}
           <Text style={styles.word} numberOfLines={2} adjustsFontSizeToFit>
             {capitalize(wordOfDay.data.text)}
           </Text>
@@ -342,7 +337,6 @@ const useStyles = themedStyles(() =>
       borderWidth: 1,
       borderColor: 'rgba(245,197,66,0.5)',
     },
-    wordEmoji: { fontSize: 40, lineHeight: 48, textAlign: 'center' },
     word: {
       alignSelf: 'stretch',
       color: colors.gold,
