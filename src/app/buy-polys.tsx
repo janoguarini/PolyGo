@@ -65,7 +65,6 @@ const C = {
 const CELEBRATE = mascotCelebrate;
 
 /** Qué se consigue con Polys (mismo orden que buyPolysStrings.uses): emojis a color, grandes. */
-const USE_EMOJIS = ['🖼️', '🌄', '🦊', '🛡️'] as const;
 
 /**
  * Comprar Polys con dinero real (App Store / Google Play vía RevenueCat). Los precios son los de la
@@ -239,19 +238,6 @@ export default function BuyPolysScreen() {
           </View>
         ) : null}
 
-        <View style={styles.divider}>
-          <View style={styles.line} />
-          <Text style={styles.dividerText}>{t.whatFor}</Text>
-          <View style={styles.line} />
-        </View>
-        <View style={styles.uses}>
-          {t.uses.map((label, i) => (
-            <View key={label} style={styles.use}>
-              <Text style={styles.useEmoji}>{USE_EMOJIS[i]}</Text>
-              <Text style={styles.useText}>{label}</Text>
-            </View>
-          ))}
-        </View>
         <Text style={styles.legal}>{t.legal}</Text>
       </ScrollView>
 
@@ -267,6 +253,19 @@ export default function BuyPolysScreen() {
 }
 
 /** Zorro festejando, montón de gemas y destellos, sobre rayos de luz violeta. */
+/** Monedas de la pila del encabezado: [left, top, tamaño], de atrás hacia adelante. */
+const HERO_COINS: readonly (readonly [number, number, number])[] = [
+  [74, 0, 42],
+  [32, 12, 38],
+  [116, 10, 40],
+  [156, 30, 34],
+  [0, 40, 36],
+  [90, 30, 46],
+  [40, 40, 42],
+  [132, 50, 38],
+  [70, 62, 32],
+];
+
 function Hero({ subtitle }: { subtitle: string }) {
   const reduced = useReducedMotion();
   const shine = useSharedValue(1);
@@ -295,18 +294,12 @@ function Hero({ subtitle }: { subtitle: string }) {
         <Animated.View style={[styles.pile, shineStyle]}>
           <Sparkles color={C.gold} size={22} style={styles.sparkA} />
           <Sparkles color={C.gold} size={18} style={styles.sparkB} />
-          <View style={[styles.gem, { left: 46, top: 6 }]}>
-            <PolyCoin size={58} />
-          </View>
-          <View style={[styles.gem, { left: 8, top: 44 }]}>
-            <PolyCoin size={50} />
-          </View>
-          <View style={[styles.gem, { left: 84, top: 50 }]}>
-            <PolyCoin size={46} />
-          </View>
-          <View style={[styles.gem, { left: 50, top: 78 }]}>
-            <PolyCoin size={36} />
-          </View>
+          {/* Una montaña de monedas: las de atrás primero, las de adelante al final. */}
+          {HERO_COINS.map(([left, top, size], k) => (
+            <View key={k} style={[styles.gem, { left, top }]}>
+              <PolyCoin size={size} />
+            </View>
+          ))}
         </Animated.View>
       </View>
     </View>
@@ -316,7 +309,7 @@ function Hero({ subtitle }: { subtitle: string }) {
 /** Gemas del pack: más gemas cuanto más grande; el último es el cofre. */
 function PackArt({ pack }: { pack: PolyPackOffer }) {
   if ('chest' in pack && pack.chest) {
-    return <LegendaryChest size={66} open={false} celebrate={false} />;
+    return <LegendaryChest size={54} open={false} celebrate={false} />;
   }
   const index = [
     'polygo_polys_200',
@@ -407,26 +400,31 @@ function PackCard({
       >
         <PackArt pack={pack} />
         <View style={styles.cardBody}>
-          {/* El título se lee entero (sin «…»); el bonus va en píldora dorada debajo si no entra. */}
-          <View style={styles.cardTitleRow}>
-            <Text style={styles.cardTitle}>{title}</Text>
-            {bonus ? (
-              <View style={styles.bonus}>
-                <Text style={styles.bonusText}>{bonus}</Text>
-              </View>
-            ) : null}
-          </View>
-          <Text style={styles.cardDesc} numberOfLines={2}>
-            {description}
+          {/* Dos líneas para que la pantalla entre sin scrollear: el título y, debajo, el bonus en
+              píldora dorada (o la descripción si el pack no tiene bonus). */}
+          <Text style={styles.cardTitle} numberOfLines={1} adjustsFontSizeToFit>
+            {title}
           </Text>
-        </View>
-        <View style={styles.buyCol}>
-          {popular ? (
-            <View style={styles.badge}>
-              <Star color="#5A2A00" fill="#5A2A00" size={12} />
-              <Text style={styles.badgeText}>{popularLabel}</Text>
+          {bonus ? (
+            <View style={styles.bonus}>
+              <Text style={styles.bonusText}>{bonus}</Text>
             </View>
-          ) : null}
+          ) : (
+            <Text style={styles.cardDesc} numberOfLines={1}>
+              {description}
+            </Text>
+          )}
+        </View>
+        {/* «Más elegido»: cinta sobre el borde de arriba de la tarjeta. */}
+        {popular ? (
+          <View style={styles.badge}>
+            <Star color="#5A2A00" fill="#5A2A00" size={12} />
+            <Text style={styles.badgeText} numberOfLines={1}>
+              {popularLabel}
+            </Text>
+          </View>
+        ) : null}
+        <View style={styles.buyCol}>
           <LinearGradient
             colors={popular ? ['#C27BFF', '#8B3DFF'] : ['#A45CFF', '#7A35F0']}
             start={{ x: 0, y: 0 }}
@@ -489,7 +487,7 @@ function SuccessModal({
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: C.night },
-  content: { paddingHorizontal: 16, gap: 14 },
+  content: { paddingHorizontal: 16, gap: 10 },
   header: { flexDirection: 'row', alignItems: 'center' },
   back: {
     width: 46,
@@ -522,7 +520,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   title: { color: C.white, fontSize: 24, fontWeight: '900', flexShrink: 1 },
-  hero: { minHeight: 236, justifyContent: 'flex-end' },
+  hero: { minHeight: 164, justifyContent: 'flex-end' },
   rays: { ...StyleSheet.absoluteFill, alignItems: 'flex-end' },
   raysGlow: { width: '70%', height: '100%', borderRadius: 200 },
   subtitle: {
@@ -531,8 +529,8 @@ const styles = StyleSheet.create({
     right: 0,
     width: '58%',
     color: C.white,
-    fontSize: 16,
-    lineHeight: 22,
+    fontSize: 13,
+    lineHeight: 17,
     textAlign: 'center',
     fontWeight: '800',
     textShadowColor: 'rgba(0, 0, 0, 0.45)',
@@ -540,19 +538,19 @@ const styles = StyleSheet.create({
     textShadowRadius: 6,
   },
   heroArt: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' },
-  mascot: { width: 166, height: 192 },
-  pile: { width: 150, height: 130, marginBottom: 8, marginRight: 6 },
+  mascot: { width: 118, height: 137 },
+  pile: { width: 194, height: 96, marginBottom: 0, marginRight: 0 },
   gem: { position: 'absolute' },
   sparkA: { position: 'absolute', left: 0, top: 10 },
   sparkB: { position: 'absolute', right: 0, top: 26 },
-  packs: { gap: 12 },
+  packs: { gap: 6 },
   loader: { marginVertical: 40 },
   card: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    minHeight: 92,
-    paddingVertical: 14,
+    minHeight: 62,
+    paddingVertical: 7,
     paddingHorizontal: 14,
     borderRadius: 22,
     backgroundColor: C.card,
@@ -564,7 +562,7 @@ const styles = StyleSheet.create({
     borderColor: '#D3A6FF',
     backgroundColor: 'rgba(110, 60, 220, 0.42)',
   },
-  popularWrap: { marginTop: 10 },
+  popularWrap: { marginTop: 12 },
   popularGlow: {
     ...StyleSheet.absoluteFill,
     borderRadius: 24,
@@ -576,17 +574,17 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(177,108,255,0.08)',
   },
   dim: { opacity: 0.55 },
-  packArt: { width: 62, height: 60 },
-  cardBody: { flex: 1, gap: 4 },
-  cardTitleRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 6 },
-  cardTitle: { color: C.white, fontSize: 21, lineHeight: 25, fontWeight: '900' },
+  packArt: { width: 62, height: 60, transform: [{ scale: 0.82 }], marginHorizontal: -5 },
+  cardBody: { flex: 1, gap: 4, alignItems: 'flex-start' },
+  cardTitle: { color: C.white, fontSize: 19, lineHeight: 23, fontWeight: '900' },
   bonus: { backgroundColor: C.gold, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 3 },
   bonusText: { color: '#4A2300', fontSize: 12, fontWeight: '900' },
-  cardDesc: { color: C.soft, fontSize: 14, fontWeight: '600' },
+  cardDesc: { color: C.soft, fontSize: 13, fontWeight: '600' },
   buyCol: { alignItems: 'center', gap: 6 },
   badge: {
     position: 'absolute',
-    top: -30,
+    top: -15,
+    right: 18,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
@@ -599,8 +597,8 @@ const styles = StyleSheet.create({
   price: {
     minWidth: 96,
     maxWidth: 112,
-    minHeight: 48,
-    paddingHorizontal: 14,
+    minHeight: 42,
+    paddingHorizontal: 12,
     borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
@@ -618,23 +616,6 @@ const styles = StyleSheet.create({
   },
   noticeText: { color: C.white, fontSize: 14, textAlign: 'center' },
   retry: { color: C.gold, fontSize: 14, fontWeight: '800' },
-  divider: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 8 },
-  line: { flex: 1, height: 1, backgroundColor: C.cardBorder },
-  dividerText: { color: C.white, fontSize: 16, fontWeight: '800', textAlign: 'center' },
-  uses: { flexDirection: 'row', gap: 8 },
-  use: {
-    flex: 1,
-    alignItems: 'center',
-    gap: 8,
-    paddingVertical: 14,
-    paddingHorizontal: 4,
-    borderRadius: 18,
-    backgroundColor: C.card,
-    borderWidth: 1,
-    borderColor: C.cardBorder,
-  },
-  useEmoji: { fontSize: 34, lineHeight: 42 },
-  useText: { color: C.white, fontSize: 12, fontWeight: '800', textAlign: 'center' },
   legal: { color: 'rgba(217,204,255,0.6)', fontSize: 11, textAlign: 'center', marginTop: 4 },
   modalBackdrop: {
     flex: 1,

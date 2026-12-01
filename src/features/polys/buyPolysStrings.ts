@@ -20,8 +20,6 @@ export const buyPolysStrings = defineStrings({
       polygo_polys_2400: 'Para artículos especiales.',
       polygo_polys_5000: 'La mejor cantidad y valor.',
     } satisfies PackTexts,
-    whatFor: '¿Qué puedes conseguir con Polys?',
-    uses: ['Marcos de perfil', 'Fondos exclusivos', 'Skins del zorro', 'Protectores y más'],
     buyA11y: (polys: string, price: string) => `Comprar ${polys} Polys por ${price}`,
     unavailablePrice: 'No disponible',
     successTitle: '¡Compra exitosa! 🎉',
@@ -35,7 +33,8 @@ export const buyPolysStrings = defineStrings({
     loadError: 'No pudimos cargar los precios de la tienda.',
     error: 'No se pudo completar la compra. No se te cobró nada sin confirmar.',
     retry: 'Reintentar',
-    legal: 'Los precios los fija la tienda de tu país. Los Polys no se reembolsan ni se pueden cambiar por dinero.',
+    legal:
+      'Los precios los fija la tienda de tu país. Los Polys no se reembolsan ni se pueden cambiar por dinero.',
   },
   en: {
     title: 'Buy Polys',
@@ -51,8 +50,6 @@ export const buyPolysStrings = defineStrings({
       polygo_polys_2400: 'For special items.',
       polygo_polys_5000: 'The best amount and value.',
     },
-    whatFor: 'What can you get with Polys?',
-    uses: ['Profile frames', 'Exclusive backgrounds', 'Fox skins', 'Streak freezes & more'],
     buyA11y: (polys: string, price: string) => `Buy ${polys} Polys for ${price}`,
     unavailablePrice: 'Unavailable',
     successTitle: 'Purchase complete! 🎉',
@@ -66,7 +63,8 @@ export const buyPolysStrings = defineStrings({
     loadError: 'We couldn’t load the store prices.',
     error: 'The purchase couldn’t be completed. You haven’t been charged for anything unconfirmed.',
     retry: 'Try again',
-    legal: 'Prices are set by your country’s store. Polys are non-refundable and can’t be exchanged for money.',
+    legal:
+      'Prices are set by your country’s store. Polys are non-refundable and can’t be exchanged for money.',
   },
   'pt-BR': {
     title: 'Comprar Polys',
@@ -82,14 +80,13 @@ export const buyPolysStrings = defineStrings({
       polygo_polys_2400: 'Para itens especiais.',
       polygo_polys_5000: 'A melhor quantidade e valor.',
     },
-    whatFor: 'O que você pode conseguir com Polys?',
-    uses: ['Molduras de perfil', 'Fundos exclusivos', 'Skins da raposa', 'Protetores e mais'],
     buyA11y: (polys: string, price: string) => `Comprar ${polys} Polys por ${price}`,
     unavailablePrice: 'Indisponível',
     successTitle: 'Compra concluída! 🎉',
     successBody: (n: string) => `${n} Polys foram creditados na sua conta.`,
     great: 'Ótimo!',
-    confirming: 'Pagamento recebido. Estamos creditando seus Polys: eles aparecem em alguns segundos.',
+    confirming:
+      'Pagamento recebido. Estamos creditando seus Polys: eles aparecem em alguns segundos.',
     pending: 'Seu pagamento está pendente. Creditamos os Polys assim que for confirmado.',
     offline: 'Sem conexão com a loja. Verifique sua internet e tente de novo.',
     notAllowed: 'Este dispositivo ou conta não permite compras.',
@@ -97,7 +94,8 @@ export const buyPolysStrings = defineStrings({
     loadError: 'Não conseguimos carregar os preços da loja.',
     error: 'Não foi possível concluir a compra. Nada foi cobrado sem confirmação.',
     retry: 'Tentar de novo',
-    legal: 'Os preços são definidos pela loja do seu país. Polys não são reembolsáveis nem trocáveis por dinheiro.',
+    legal:
+      'Os preços são definidos pela loja do seu país. Polys não são reembolsáveis nem trocáveis por dinheiro.',
   },
   it: {
     title: 'Compra Polys',
@@ -113,26 +111,28 @@ export const buyPolysStrings = defineStrings({
       polygo_polys_2400: 'Per oggetti speciali.',
       polygo_polys_5000: 'La quantità e il valore migliori.',
     },
-    whatFor: 'Cosa puoi ottenere con i Polys?',
-    uses: ['Cornici del profilo', 'Sfondi esclusivi', 'Skin della volpe', 'Protezioni e altro'],
     buyA11y: (polys: string, price: string) => `Compra ${polys} Polys a ${price}`,
     unavailablePrice: 'Non disponibile',
     successTitle: 'Acquisto completato! 🎉',
     successBody: (n: string) => `${n} Polys sono stati accreditati sul tuo account.`,
     great: 'Fantastico!',
     confirming: 'Pagamento ricevuto. Stiamo accreditando i tuoi Polys: arrivano tra pochi secondi.',
-    pending: 'Il pagamento è in attesa di approvazione. Accreditiamo i Polys appena viene confermato.',
+    pending:
+      'Il pagamento è in attesa di approvazione. Accreditiamo i Polys appena viene confermato.',
     offline: 'Nessuna connessione con lo store. Controlla internet e riprova.',
     notAllowed: 'Questo dispositivo o account non consente acquisti.',
     unavailable: 'Lo store non è disponibile su questo dispositivo.',
     loadError: 'Non siamo riusciti a caricare i prezzi dello store.',
-    error: 'Non è stato possibile completare l’acquisto. Non ti è stato addebitato nulla senza conferma.',
+    error:
+      'Non è stato possibile completare l’acquisto. Non ti è stato addebitato nulla senza conferma.',
     retry: 'Riprova',
-    legal: 'I prezzi sono fissati dallo store del tuo paese. I Polys non sono rimborsabili né convertibili in denaro.',
+    legal:
+      'I prezzi sono fissati dallo store del tuo paese. I Polys non sono rimborsabili né convertibili in denaro.',
   },
   fr: {
     title: 'Acheter des Polys',
-    subtitle: 'Obtiens des Polys pour personnaliser ton profil, débloquer des articles exclusifs et plus.',
+    subtitle:
+      'Obtiens des Polys pour personnaliser ton profil, débloquer des articles exclusifs et plus.',
     back: 'Retour',
     polys: (n: string) => `${n} Polys`,
     bonus: (pct: number) => `+${pct} % en plus`,
@@ -144,8 +144,6 @@ export const buyPolysStrings = defineStrings({
       polygo_polys_2400: 'Pour les articles spéciaux.',
       polygo_polys_5000: 'La meilleure quantité et le meilleur prix.',
     },
-    whatFor: 'Que peux-tu obtenir avec des Polys ?',
-    uses: ['Cadres de profil', 'Fonds exclusifs', 'Skins du renard', 'Protections et plus'],
     buyA11y: (polys: string, price: string) => `Acheter ${polys} Polys pour ${price}`,
     unavailablePrice: 'Indisponible',
     successTitle: 'Achat réussi ! 🎉',
@@ -159,6 +157,7 @@ export const buyPolysStrings = defineStrings({
     loadError: 'Impossible de charger les prix de la boutique.',
     error: 'L’achat n’a pas pu aboutir. Rien n’a été débité sans confirmation.',
     retry: 'Réessayer',
-    legal: 'Les prix sont fixés par la boutique de ton pays. Les Polys ne sont ni remboursables ni échangeables contre de l’argent.',
+    legal:
+      'Les prix sont fixés par la boutique de ton pays. Les Polys ne sont ni remboursables ni échangeables contre de l’argent.',
   },
 });
