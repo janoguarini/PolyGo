@@ -10,6 +10,8 @@ import {
   WIDGET_LINKS,
   buildQuiz,
   buildWordTimeline,
+  planHourlyTimeline,
+  type HourlyPlan,
   withSchedule,
   type WordCadence,
   emptyWordCard,
@@ -69,6 +71,9 @@ export interface WidgetSyncInput {
   content?: WidgetContent;
   /** Cada cuánto cambia la palabra: gratis una por día, PolyGo Plus una por hora (por defecto, diario). */
   cadence?: WordCadence;
+  /** Plus: el plan por hora guardado (sin repetidas en el día) y dónde guardar el nuevo. */
+  hourlyPlan?: HourlyPlan | null;
+  onHourlyPlan?: (plan: HourlyPlan) => void;
 }
 
 /** Ronda vacía en español. */
@@ -103,7 +108,23 @@ export function syncWidgets(input: WidgetSyncInput): boolean {
     now.getTime(),
     input.content,
   );
-  const timeline = buildWordTimeline(ranked, now, input.cadence ?? 'daily');
+  let timeline;
+  if (input.cadence === 'hourly') {
+    // Plus: si lo elegido no alcanza para el día, se completa con el resto (Variado = todas sus
+    // palabras y las del curso), sin repetir ninguna en el mismo día.
+    const fallback = rankWidgetWords(
+      input.myWords,
+      input.pool,
+      input.wordOfDay,
+      now.getTime(),
+      'mixed',
+    );
+    const planned = planHourlyTimeline(ranked, fallback, now, input.hourlyPlan ?? null);
+    timeline = planned.timeline;
+    input.onHourlyPlan?.(planned.plan);
+  } else {
+    timeline = buildWordTimeline(ranked, now, input.cadence ?? 'daily');
+  }
   if (Platform.OS === 'ios') {
     widgets.word.updateTimeline(timeline);
   } else {

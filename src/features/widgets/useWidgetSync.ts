@@ -6,6 +6,7 @@ import { useMyWords, useWordOfTheDay, useWordPool } from '@/features/learning/ho
 import { usePlus } from '@/features/plus/api';
 import { useInterfaceLanguage } from '@/i18n';
 
+import { getHourlyPlan, saveHourlyPlan, useHourlyPlanLoaded } from './hourlyPlan';
 import { useWidgetContentPref } from './preferences';
 
 import { syncWidgets, widgetsSupported } from './sync';
@@ -29,6 +30,8 @@ function useWidgetSyncNative(): void {
   const content = plus && pref ? pref : 'mixed';
   // Los textos del widget viajan en sus props: al cambiar el idioma se vuelven a publicar.
   const language = useInterfaceLanguage();
+  // Plus: el plan por hora guardado se lee antes de sincronizar (si no, la agenda arrancaría de cero).
+  const planLoaded = useHourlyPlanLoaded();
 
   useEffect(() => {
     if (!widgetsSupported) return;
@@ -39,7 +42,8 @@ function useWidgetSyncNative(): void {
   }, []);
 
   useEffect(() => {
-    if (!widgetsSupported || !myWords.data || !pool.data || wordOfDay.isPending) return;
+    if (!widgetsSupported || !myWords.data || !pool.data || wordOfDay.isPending || !planLoaded)
+      return;
     try {
       syncWidgets({
         myWords: myWords.data,
@@ -50,6 +54,8 @@ function useWidgetSyncNative(): void {
         content,
         // Gratis: una palabra nueva por día. PolyGo Plus: una por hora.
         cadence: plus ? 'hourly' : 'daily',
+        hourlyPlan: getHourlyPlan(),
+        onHourlyPlan: saveHourlyPlan,
       });
     } catch {
       // Un widget que no se pudo actualizar nunca debe romper la app; queda el contenido anterior.
@@ -63,5 +69,6 @@ function useWidgetSyncNative(): void {
     content,
     plus,
     language,
+    planLoaded,
   ]);
 }

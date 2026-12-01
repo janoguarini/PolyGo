@@ -226,6 +226,86 @@ export function buildWordTimeline(
   return entries;
 }
 
+export type RankedWord = { word: WordRow; kind: WordCardKind };
+
+/**
+ * Plan de PolyGo Plus (una palabra por hora): por día local (YYYY-MM-DD), el id de la palabra de cada
+ * hora (índice 0–23; '' = sin asignar). Se guarda en el teléfono para que volver a abrir la app no
+ * reinicie la agenda: lo ya mostrado queda fijo y nunca se repite en el mismo día.
+ */
+export type HourlyPlan = Record<string, string[]>;
+
+/** Fecha local YYYY-MM-DD. */
+export function dayKey(date: Date): string {
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())}`;
+}
+
+/**
+ * Agenda de 24 h de Plus sin palabras repetidas en un mismo día.
+ * - `preferred`: lo que eligió mostrar (Variado, Para repasar, …), en orden.
+ * - `fallback`: el resto de sus palabras y del curso; completa cuando `preferred` no alcanza para el
+ *   día (p. ej. «Para repasar» con 5 palabras).
+ * - `previous`: el plan guardado. Las horas de hoy que ya pasaron (y la actual) se conservan; las que
+ *   faltan sólo usan palabras que hoy todavía no salieron. Mañana arranca donde terminó hoy.
+ * Sólo si el curso entero tiene menos de 24 palabras puede repetirse alguna.
+ */
+export function planHourlyTimeline(
+  preferred: readonly RankedWord[],
+  fallback: readonly RankedWord[],
+  now: Date,
+  previous: HourlyPlan | null,
+): { timeline: { date: Date; props: WordCardProps }[]; plan: HourlyPlan } {
+  const seen = new Set<string>();
+  const candidates = [...preferred, ...fallback].filter((c) =>
+    seen.has(c.word.id) ? false : (seen.add(c.word.id), true),
+  );
+  if (candidates.length === 0) {
+    return { timeline: [{ date: now, props: emptyWordCard() }], plan: previous ?? {} };
+  }
+  const byId = new Map(candidates.map((c) => [c.word.id, c]));
+  const today = dayKey(now);
+  const tomorrow = dayKey(nextLocalDay(now));
+  const hour = now.getHours();
+
+  let cursor = 0;
+  const pick = (used: Set<string>): string => {
+    for (let n = 0; n < candidates.length; n++) {
+      const c = candidates[(cursor + n) % candidates.length]!;
+      if (!used.has(c.word.id)) {
+        cursor = (cursor + n + 1) % candidates.length;
+        used.add(c.word.id);
+        return c.word.id;
+      }
+    }
+    // Menos palabras que horas en todo el curso: inevitable repetir.
+    const c = candidates[cursor]!;
+    cursor = (cursor + 1) % candidates.length;
+    return c.word.id;
+  };
+
+  const before = previous?.[today] ?? [];
+  const todayPlan = Array.from({ length: 24 }, (_, h) => (h < hour ? (before[h] ?? '') : ''));
+  // La hora actual ya se está mostrando: se queda (si la palabra sigue existiendo).
+  if (before[hour] && byId.has(before[hour])) todayPlan[hour] = before[hour];
+  const usedToday = new Set(todayPlan.filter(Boolean));
+  for (let h = hour; h < 24; h++) if (!todayPlan[h]) todayPlan[h] = pick(usedToday);
+
+  const usedTomorrow = new Set<string>();
+  const tomorrowPlan = Array.from({ length: 24 }, (_, h) => (h < hour ? pick(usedTomorrow) : ''));
+
+  const timeline: { date: Date; props: WordCardProps }[] = [];
+  let at = now;
+  for (let i = 0; i < WORD_TIMELINE_HOURS; i++) {
+    const plan = dayKey(at) === today ? todayPlan : tomorrowPlan;
+    // (Cambio de horario: una hora que no quedó planeada muestra la primera.)
+    const item = byId.get(plan[at.getHours()] ?? '') ?? candidates[0]!;
+    timeline.push({ date: at, props: toWordCard(item.word, item.kind) });
+    at = nextHour(at);
+  }
+  return { timeline, plan: { [today]: todayPlan, [tomorrow]: tomorrowPlan } };
+}
+
 /** Una tarjeta de la agenda de Android: desde cuándo vale (ms) y qué muestra. */
 export interface ScheduledCard<P> {
   at: number;
