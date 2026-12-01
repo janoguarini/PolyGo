@@ -26,6 +26,7 @@ import { playSound } from '@/lib/sounds';
 
 import { battleStrings } from '../strings';
 import { Confetti } from './Confetti';
+import { RankFrameUnlock } from './RankFrameUnlock';
 
 /** Qué se celebra: entrar al ranking, subir de división o llegar a un rango nuevo. */
 export type RankUpKind = 'placed' | 'division' | 'tier';
@@ -142,7 +143,7 @@ export function RankUpCelebration({
           />
         </Animated.View>
 
-        <View style={styles.stage}>
+        <View style={[styles.stage, kind !== 'division' && styles.stageCompact]}>
           {revealed && !reduceMotion ? <Rays color={tier.light} /> : null}
           {revealed ? <Glow color={tier.light} /> : null}
           {!revealed ? <OldEmblem rank={before} placed={kind !== 'placed'} /> : null}
@@ -178,6 +179,20 @@ export function RankUpCelebration({
               </Animated.Text>
             ) : null}
           </View>
+        ) : null}
+
+        {/* Rango nuevo (o entrar al ranking): el marco de rango cambia de arte, se avisa acá. */}
+        {revealed && kind !== 'division' ? (
+          <Animated.View
+            entering={reduceMotion ? undefined : FadeIn.delay(800).duration(400)}
+            style={styles.frame}
+          >
+            <RankFrameUnlock
+              rating={ratingAfter}
+              tierLabel={ranks.tier(after.tier.id)}
+              accent={tier.accent}
+            />
+          </Animated.View>
         ) : null}
 
         {canClose ? (
@@ -359,6 +374,8 @@ function Spark({ index, color }: { index: number; color: string }) {
 const styles = StyleSheet.create({
   root: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 28, padding: 24 },
   stage: { width: 260, height: 260, alignItems: 'center', justifyContent: 'center' },
+  // Con el aviso del marco: un poco menos de aire, así entra todo en un iPhone SE.
+  stageCompact: { height: 210 },
   emblem: { position: 'absolute' },
   rays: {
     position: 'absolute',
@@ -383,6 +400,7 @@ const styles = StyleSheet.create({
   },
   spark: { position: 'absolute', width: 9, height: 9, borderRadius: 4.5 },
   texts: { alignItems: 'center', gap: 6 },
+  frame: { alignSelf: 'stretch', alignItems: 'center' },
   overline: { fontSize: 15, fontWeight: '900', letterSpacing: 3, textAlign: 'center' },
   rank: {
     color: '#FFFFFF',

@@ -18,6 +18,13 @@ jest.mock('expo-haptics', () => ({
   NotificationFeedbackType: { Success: 'success', Error: 'error', Warning: 'warning' },
 }));
 jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
+// El aviso del marco de rango lee tu perfil y equipa con el servidor.
+const mockProfile: { frame_id: string | null; avatar_id: string } = { frame_id: null, avatar_id: 'skin-classic' };
+const mockEquip = jest.fn();
+jest.mock('@/features/profile/hooks', () => ({ useMyProfile: () => ({ data: { profile: mockProfile } }) }));
+jest.mock('@/features/cosmetics/api', () => ({
+  useEquipCosmetic: () => ({ mutate: mockEquip, isPending: false, isError: false }),
+}));
 // Con «reducir movimiento» (como el mock global): el rango nuevo se ve enseguida, sin partículas.
 jest.mock('react-native-reanimated', () => {
   const { View, Text, ScrollView } = jest.requireActual('react-native');
@@ -139,6 +146,50 @@ describe('celebración en el resultado', () => {
     );
     expect(screen.getByText('¡NUEVO RANGO!')).toBeTruthy();
     expect(screen.getByText('Dejaste atrás Bronce I')).toBeTruthy();
+  });
+
+  it('rango nuevo: avisa el marco desbloqueado y «Ponérmelo» lo equipa ahí mismo', async () => {
+    mockProfile.frame_id = null;
+    mockEquip.mockReset();
+    await render(
+      <BattleResult
+        result={finish({ ratingBefore: 390, ratingAfter: 410 })}
+        onPlayAgain={jest.fn()}
+        onExit={jest.fn()}
+      />,
+    );
+    expect(screen.getByText('¡Desbloqueaste el marco de Plata!')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Ponérmelo' }));
+    expect(mockEquip).toHaveBeenCalledWith({ kind: 'frame', itemId: 'frame_rank' }, expect.anything());
+  });
+
+  it('al entrar al ranking también avisa (Bronce); si ya lo tenías puesto, sólo que cambió', async () => {
+    mockProfile.frame_id = null;
+    const view = await render(
+      <BattleResult
+        result={finish({ ratingBefore: 100, ratingAfter: 116, placedBefore: false })}
+        onPlayAgain={jest.fn()}
+        onExit={jest.fn()}
+      />,
+    );
+    expect(screen.getByText('¡Desbloqueaste el marco de Bronce!')).toBeTruthy();
+    await view.unmount();
+    mockProfile.frame_id = 'frame_rank';
+    await render(
+      <BattleResult
+        result={finish({ ratingBefore: 390, ratingAfter: 410 })}
+        onPlayAgain={jest.fn()}
+        onExit={jest.fn()}
+      />,
+    );
+    expect(screen.getByText('Tu marco de rango ahora es de Plata')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Ponérmelo' })).toBeNull();
+  });
+
+  it('subir de división no muestra el aviso del marco (el arte no cambia)', async () => {
+    mockProfile.frame_id = null;
+    await render(<BattleResult result={finish({})} onPlayAgain={jest.fn()} onExit={jest.fn()} />);
+    expect(screen.queryByText(/marco/)).toBeNull();
   });
 
   it('sin subir de escalón, sin ELO o en un amistoso no hay celebración', async () => {
