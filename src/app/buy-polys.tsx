@@ -281,9 +281,8 @@ const HERO_COINS: readonly (readonly [number, number, number])[] = (() => {
 })();
 /** Monedas sueltas que «saltan» de la pila. */
 const LOOSE_COINS: readonly (readonly [number, number, number])[] = [
-  [-6, 12, 24],
-  [176, 4, 26],
-  [146, -6, 20],
+  [-6, 14, 24],
+  [172, 10, 24],
 ];
 
 function Hero({ subtitle }: { subtitle: string }) {
@@ -540,7 +539,8 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   title: { color: C.white, fontSize: 24, fontWeight: '900', flexShrink: 1 },
-  hero: { minHeight: 172, justifyContent: 'flex-end' },
+  // Alto suficiente para que la pila (y su brillo animado) quede siempre debajo del texto.
+  hero: { minHeight: 186, justifyContent: 'flex-end' },
   rays: { ...StyleSheet.absoluteFill, alignItems: 'flex-end' },
   raysGlow: { width: '70%', height: '100%', borderRadius: 200 },
   subtitle: {
@@ -560,7 +560,7 @@ const styles = StyleSheet.create({
   heroArt: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' },
   // Proporción del archivo (480×510): con otra, la imagen se recortaba a los costados (el puño).
   mascot: { width: 130, height: 138 },
-  pile: { width: 194, height: 104, marginBottom: 0, marginRight: 0 },
+  pile: { width: 194, height: 104, marginBottom: 0, marginRight: 12 },
   gem: { position: 'absolute' },
   sparkA: { position: 'absolute', left: 0, top: 10 },
   sparkB: { position: 'absolute', right: 0, top: 26 },
