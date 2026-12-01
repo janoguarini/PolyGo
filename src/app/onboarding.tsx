@@ -218,6 +218,8 @@ export default function OnboardingScreen() {
   return (
     <Screen
       edges={['top', 'bottom']}
+      // Bienvenida: todo entra sin scroll y el zorro queda centrado en el alto disponible.
+      contentStyle={isWelcome ? styles.welcomeContent : undefined}
       footer={
         <>
           {complete.isError ? (
@@ -233,28 +235,34 @@ export default function OnboardingScreen() {
         </>
       }
     >
-      <View style={[styles.topBar, isWelcome && styles.hidden]}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t.back}
-          disabled={isWelcome}
-          onPress={() => setStepIndex((i) => Math.max(0, i - 1))}
-          style={styles.back}
-          hitSlop={12}
-        >
-          <ChevronLeft color={colors.text} size={26} />
-        </Pressable>
-        <View style={styles.progress}>
-          <ProgressBar value={progress} accessibilityLabel={t.progressA11y} />
+      {isWelcome ? null : (
+        <View style={styles.topBar}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t.back}
+            disabled={isWelcome}
+            onPress={() => setStepIndex((i) => Math.max(0, i - 1))}
+            style={styles.back}
+            hitSlop={12}
+          >
+            <ChevronLeft color={colors.text} size={26} />
+          </Pressable>
+          <View style={styles.progress}>
+            <ProgressBar value={progress} accessibilityLabel={t.progressA11y} />
+          </View>
+          <Text variant="caption" color="textMuted">
+            {stepIndex}/{STEPS.length - 1}
+          </Text>
         </View>
-        <Text variant="caption" color="textMuted">
-          {stepIndex}/{STEPS.length - 1}
-        </Text>
-      </View>
+      )}
 
       {/* Las poses quedan cargadas desde el primer paso: cambiar de pantalla es inmediato. */}
       <MascotWarmup />
-      <Animated.View key={step} entering={calmEnter()} style={styles.body}>
+      <Animated.View
+        key={step}
+        entering={calmEnter()}
+        style={[styles.body, isWelcome && styles.welcomeBody]}
+      >
         {bubble ? <MascotBubble {...bubble} /> : <WelcomeHero />}
 
         {isWelcome && (
@@ -277,7 +285,13 @@ export default function OnboardingScreen() {
                   style={[styles.uiChip, ui === id && styles.uiChipSelected]}
                 >
                   <RNText style={styles.uiFlag}>{INTERFACE_LANGUAGE_FLAGS[id]}</RNText>
-                  <Text variant="caption" color="textStrong">
+                  <Text
+                    variant="caption"
+                    color={ui === id ? 'textStrong' : 'textMuted'}
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    minimumFontScale={0.8}
+                  >
                     {INTERFACE_LANGUAGE_LABELS[id]}
                   </Text>
                 </Pressable>
@@ -434,7 +448,8 @@ const useStyles = themedStyles(() =>
   StyleSheet.create({
     topBar: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
     back: { width: 32, height: 44, justifyContent: 'center' },
-    hidden: { opacity: 0 },
+    welcomeContent: { flexGrow: 1 },
+    welcomeBody: { flexGrow: 1, justifyContent: 'center', gap: spacing.xl },
     progress: { flex: 1 },
     body: { gap: spacing.md },
     grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
@@ -462,19 +477,23 @@ const useStyles = themedStyles(() =>
     goalEmoji: { fontSize: 44, lineHeight: 54 },
     flames: { fontSize: 14, lineHeight: 18, marginTop: spacing.xs },
     uiLanguages: { gap: spacing.sm },
-    uiChips: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: spacing.sm },
+    // Los 5 idiomas en una sola fila: bandera grande y el nombre debajo.
+    uiChips: { flexDirection: 'row', justifyContent: 'center', gap: spacing.xs },
     uiChip: {
-      flexDirection: 'row',
+      flex: 1,
+      maxWidth: 76,
       alignItems: 'center',
-      gap: spacing.xs,
-      minHeight: 44,
-      paddingHorizontal: spacing.md,
-      borderRadius: radii.pill,
+      gap: 2,
+      minHeight: 60,
+      justifyContent: 'center',
+      paddingHorizontal: 2,
+      paddingVertical: spacing.xs,
+      borderRadius: radii.lg,
       borderWidth: 1.5,
       borderColor: colors.brandBorder,
       backgroundColor: colors.surfaceRaised,
     },
     uiChipSelected: { borderColor: colors.primaryBright, backgroundColor: colors.surfaceHighlight },
-    uiFlag: { fontSize: 18, lineHeight: 22 },
+    uiFlag: { fontSize: 26, lineHeight: 32 },
   }),
 );
