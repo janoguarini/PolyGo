@@ -10,11 +10,12 @@ import {
   Trophy,
   X,
 } from 'lucide-react-native';
-import { useContext, useEffect, useState, type ReactNode } from 'react';
+import { useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   ActivityIndicator,
   Image,
   Modal,
+  type GestureResponderEvent,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -23,6 +24,8 @@ import {
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import Animated, {
   Easing,
+  SlideInLeft,
+  SlideInRight,
   cancelAnimation,
   useAnimatedStyle,
   useReducedMotion,
@@ -84,6 +87,9 @@ export function StreakCalendar({
   const [month, setMonth] = useState({ year: now.getFullYear(), month: now.getMonth() });
   const { from, to } = monthRange(month.year, month.month);
   const isCurrentMonth = month.year === now.getFullYear() && month.month === now.getMonth();
+  // El mes anterior, precargado mientras está abierto: deslizar hacia atrás no muestra la ruedita.
+  const prev = monthRange(month.year, month.month - 1);
+  useActivityDays(prev.from, prev.to, visible);
   // El mes actual se pide apenas se monta Inicio (cerrado): al tocar el fuego ya está, sin ruedita.
   const activity = useActivityDays(from, to, visible || isCurrentMonth);
   // Un solo formateador para las 42 casillas (toLocaleDateString arma uno nuevo por llamada).
@@ -102,15 +108,40 @@ export function StreakCalendar({
     year: 'numeric',
   });
 
+  const [slideFrom, setSlideFrom] = useState<'left' | 'right' | null>(null);
+  const entering =
+    reduceMotion || !slideFrom
+      ? undefined
+      : (slideFrom === 'right' ? SlideInRight : SlideInLeft).duration(200);
+
   const shift = (delta: number) => {
     void Haptics.selectionAsync();
+    setSlideFrom(delta > 0 ? 'right' : 'left');
     setMonth((m) => {
       const d = new Date(m.year, m.month + delta, 1);
       return { year: d.getFullYear(), month: d.getMonth() };
     });
   };
 
+  // Deslizar la grilla de costado cambia de mes (izquierda → siguiente, derecha → anterior). Sólo
+  // cuenta un gesto claramente horizontal; nunca pasa del mes actual (igual que la flecha).
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const onGridTouchStart = (e: GestureResponderEvent) => {
+    touchStart.current = { x: e.nativeEvent.pageX, y: e.nativeEvent.pageY };
+  };
+  const onGridTouchEnd = (e: GestureResponderEvent) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start) return;
+    const dx = e.nativeEvent.pageX - start.x;
+    const dy = e.nativeEvent.pageY - start.y;
+    if (Math.abs(dx) < SWIPE_MIN || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (dx > 0) shift(-1);
+    else if (!isCurrentMonth) shift(1);
+  };
+
   const close = () => {
+    setSlideFrom(null);
     onClose();
     // La próxima vez abre en el mes actual.
     setMonth({ year: now.getFullYear(), month: now.getMonth() });
@@ -292,7 +323,13 @@ export function StreakCalendar({
                 ))}
               </View>
 
-              <View style={styles.grid}>
+              <View
+                testID="streak-calendar-grid"
+                style={styles.grid}
+                onTouchStart={onGridTouchStart}
+                onTouchEnd={onGridTouchEnd}
+                onTouchCancel={() => (touchStart.current = null)}
+              >
                 {activity.isError ? (
                   <View style={styles.state}>
                     <Text variant="caption" align="center">
@@ -309,32 +346,38 @@ export function StreakCalendar({
                     </Pressable>
                   </View>
                 ) : (
-                  weeks.map((week, w) => {
-                    const perfect = week.every((d) => d && (d.studied || d.frozen));
-                    return (
-                      <View key={w} style={styles.week}>
-                        {week.map((day, i) => {
-                          if (!day) return <View key={`empty-${w}-${i}`} style={styles.cell} />;
-                          const linked = (d: CalendarDay | null | undefined) =>
-                            Boolean(d && (d.studied || d.frozen));
-                          const inChain = linked(day);
-                          return (
-                            <DayCell
-                              key={day.key}
-                              day={day}
-                              perfect={perfect}
-                              linkLeft={inChain && linked(week[i - 1])}
-                              linkRight={inChain && linked(week[i + 1])}
-                              label={t.dayA11y(
-                                dayFormat.format(new Date(month.year, month.month, day.day)),
-                                day.studied ? 'studied' : day.frozen ? 'frozen' : 'none',
-                              )}
-                            />
-                          );
-                        })}
-                      </View>
-                    );
-                  })
+                  <Animated.View
+                    key={`${month.year}-${month.month}`}
+                    entering={entering}
+                    style={styles.weeks}
+                  >
+                    {weeks.map((week, w) => {
+                      const perfect = week.every((d) => d && (d.studied || d.frozen));
+                      return (
+                        <View key={w} style={styles.week}>
+                          {week.map((day, i) => {
+                            if (!day) return <View key={`empty-${w}-${i}`} style={styles.cell} />;
+                            const linked = (d: CalendarDay | null | undefined) =>
+                              Boolean(d && (d.studied || d.frozen));
+                            const inChain = linked(day);
+                            return (
+                              <DayCell
+                                key={day.key}
+                                day={day}
+                                perfect={perfect}
+                                linkLeft={inChain && linked(week[i - 1])}
+                                linkRight={inChain && linked(week[i + 1])}
+                                label={t.dayA11y(
+                                  dayFormat.format(new Date(month.year, month.month, day.day)),
+                                  day.studied ? 'studied' : day.frozen ? 'frozen' : 'none',
+                                )}
+                              />
+                            );
+                          })}
+                        </View>
+                      );
+                    })}
+                  </Animated.View>
                 )}
                 {activity.isPending && visible ? (
                   <View style={styles.loading} pointerEvents="none">
@@ -506,6 +549,8 @@ function Legend({ swatch, children }: { swatch: ReactNode; children: string }) {
 }
 
 const DOT = 30;
+/** Desplazamiento horizontal mínimo (px) para cambiar de mes al deslizar. */
+const SWIPE_MIN = 50;
 
 const useStyles = themedStyles(() =>
   StyleSheet.create({
@@ -605,7 +650,8 @@ const useStyles = themedStyles(() =>
     },
     navDisabled: { opacity: 0.35 },
     week: { flexDirection: 'row' },
-    grid: { gap: 2, minHeight: 6 * DOT },
+    grid: { gap: 2, minHeight: 6 * DOT, overflow: 'hidden' },
+    weeks: { gap: 2 },
     cell: { flex: 1, alignItems: 'center', justifyContent: 'center', minHeight: DOT },
     band: {
       position: 'absolute',

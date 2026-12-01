@@ -38,6 +38,27 @@ describe('StreakCalendar', () => {
     expect(mockUseActivityDays).toHaveBeenLastCalledWith('2026-10-01', '2026-10-31', true);
   });
 
+  it('deslizar la grilla cambia de mes: a la derecha el anterior, a la izquierda el siguiente', async () => {
+    await render(<StreakCalendar visible onClose={jest.fn()} streak={4} activeToday />);
+    const swipe = async (dx: number, dy = 0) => {
+      const grid = screen.getByTestId('streak-calendar-grid');
+      await fireEvent(grid, 'touchStart', { nativeEvent: { pageX: 200, pageY: 300 } });
+      await fireEvent(grid, 'touchEnd', { nativeEvent: { pageX: 200 + dx, pageY: 300 + dy } });
+    };
+    // Hacia la izquierda en el mes actual: no hay mes siguiente, queda en noviembre.
+    await swipe(-120);
+    expect(screen.getByText('Noviembre de 2026')).toBeTruthy();
+    // Hacia la derecha: octubre.
+    await swipe(120);
+    expect(screen.getByText('Octubre de 2026')).toBeTruthy();
+    // Un gesto vertical (scroll) no cambia de mes.
+    await swipe(60, 200);
+    expect(screen.getByText('Octubre de 2026')).toBeTruthy();
+    // Hacia la izquierda: vuelve a noviembre.
+    await swipe(-120);
+    expect(screen.getByText('Noviembre de 2026')).toBeTruthy();
+  });
+
   it('cerrado precarga el mes actual (abre sin espera), y cierra con el botón', async () => {
     const onClose = jest.fn();
     const { rerender } = await render(
