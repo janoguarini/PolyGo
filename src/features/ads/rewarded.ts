@@ -32,17 +32,19 @@ export function createRewardedService(deps: {
   canServe: FullscreenSlotDeps['canServe'];
   /** Datos SSV del pedido (usuario y lugar). Sin ellos el video no puede dar premio en el servidor. */
   ssv?: () => SsvOptions | null;
+  onLoadError?: FullscreenSlotDeps['onLoadError'];
 }) {
   const slot = createFullscreenSlot({
     adUnitId: deps.adUnitId,
     create: (adUnitId) => deps.createRewarded(adUnitId, deps.ssv?.() ?? undefined),
     canServe: deps.canServe,
+    onLoadError: deps.onLoadError,
   });
   return {
     placement: deps.placement,
     preload: slot.preload,
-    async show(): Promise<RewardedShowResult> {
-      const result = await slot.show();
+    async show(options?: { waitMs?: number }): Promise<RewardedShowResult> {
+      const result = await slot.show(options);
       if (result.outcome !== 'closed') return result;
       return result.earned
         ? { outcome: 'watched', clientReward: result.earned }
@@ -55,6 +57,7 @@ export function createRewardedService(deps: {
     get lastError() {
       return slot.lastError;
     },
+    diagnostics: slot.diagnostics,
   };
 }
 

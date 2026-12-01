@@ -7,6 +7,8 @@
  */
 import { useStore } from 'zustand';
 
+import { track } from '@/lib/analytics';
+
 import { ENERGY_CUSTOM_DATA } from '@shared/admobSsv';
 
 import { ADS_MODE, AD_UNITS } from './config';
@@ -37,6 +39,8 @@ export const rewardedEnergyAd = createRewardedService({
   createRewarded: nativeAds.createRewarded,
   canServe,
   ssv: () => (rewardedUserId ? { userId: rewardedUserId, customData: ENERGY_CUSTOM_DATA } : null),
+  // Sin datos personales: sólo el lugar y el código de Google (p. ej. googleMobileAds/no-fill).
+  onLoadError: (code) => track('ad_load_failed', { placement: 'energy', code }),
 });
 
 /** Cambia la cuenta del pedido; un video ya cargado de otra cuenta se descarta. */
@@ -51,6 +55,7 @@ export const rewardedSkinAd = createRewardedService({
   adUnitId: AD_UNITS?.rewardedSkin ?? null,
   createRewarded: nativeAds.createRewarded,
   canServe,
+  onLoadError: (code) => track('ad_load_failed', { placement: 'skin', code }),
 });
 
 export const adsController = createAdsController({
@@ -63,6 +68,9 @@ export const adsController = createAdsController({
     rewardedSkinAd.discard();
   },
 });
+
+/** Ad Inspector de Google (panel Superadmin). Falla si el teléfono no es de prueba en AdMob. */
+export const openAdInspector = (): Promise<void> => nativeAds.openAdInspector();
 
 /** Estado de disponibilidad para la UI. */
 export function useAdsState<T>(selector: (state: AdsState) => T): T {

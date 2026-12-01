@@ -55,7 +55,7 @@ test('un video suma 1 de energía; la misma transacción no suma dos veces', asy
   assert.equal(await energy(user), 3);
   assert.equal((await grant(user, tx)).status, 'duplicate');
   assert.equal(await energy(user), 3);
-  assert.deepEqual(await status(user), { limit: 3, used: 1, remaining: 2 });
+  assert.deepEqual(await status(user), { limit: 1000, used: 1, remaining: 999 });
 });
 
 test('con la energía llena no suma (y no gasta un video del día)', async () => {
@@ -63,17 +63,18 @@ test('con la energía llena no suma (y no gasta un video del día)', async () =>
   const r = await grant(user);
   assert.equal(r.status, 'full');
   assert.equal(await energy(user), 5);
-  assert.deepEqual(await status(user), { limit: 3, used: 0, remaining: 3 });
+  assert.deepEqual(await status(user), { limit: 1000, used: 0, remaining: 1000 });
 });
 
-test('máximo 3 videos con premio por día', async () => {
+test('sin límite diario práctico: todos los videos dan premio mientras falte energía', async () => {
   const user = await newUser('limit');
   await setEnergy(user, 0);
-  for (let i = 0; i < 3; i++) assert.equal((await grant(user)).status, 'granted');
-  assert.equal(await energy(user), 3);
-  assert.equal((await grant(user)).status, 'daily_limit');
-  assert.equal(await energy(user), 3);
-  assert.deepEqual(await status(user), { limit: 3, used: 3, remaining: 0 });
+  for (let i = 0; i < 5; i++) assert.equal((await grant(user)).status, 'granted');
+  assert.equal(await energy(user), 5);
+  assert.equal((await grant(user)).status, 'full');
+  await setEnergy(user, 0);
+  assert.equal((await grant(user)).status, 'granted');
+  assert.deepEqual(await status(user), { limit: 1000, used: 6, remaining: 994 });
 });
 
 test('Plus y «Sin publicidad» no reciben energía por video', async () => {

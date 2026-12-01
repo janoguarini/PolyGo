@@ -127,6 +127,6 @@ describe('verificación SSV de AdMob', () => {
   });
 
   it('las reglas de energía por video son las decididas (3 por día, +1)', () => {
-    expect(AD_ENERGY).toEqual({ dailyLimit: 3, units: 1 });
+    expect(AD_ENERGY).toEqual({ dailyLimit: 1000, units: 1 });
   });
 });

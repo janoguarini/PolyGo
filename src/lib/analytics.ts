@@ -42,7 +42,10 @@ export type AnalyticsEvent =
   | 'purchase_failed'
   | 'widget_prompt_shown'
   | 'widget_prompt_add'
-  | 'widget_prompt_dismissed';
+  | 'widget_prompt_dismissed'
+  // Anuncios (src/features/ads): por qué Google no dio un video y qué pasó al tocar «Ver video».
+  | 'ad_load_failed'
+  | 'ad_show_result';
 
 type Props = Record<string, string | number | boolean | null | undefined>;
 

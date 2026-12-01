@@ -16,14 +16,33 @@ export interface FullscreenSlotDeps {
   create: (adUnitId: string) => FullscreenAdHandle;
   /** Consulta la disponibilidad global (consentimiento + SDK + elegibilidad). */
   canServe: () => boolean;
+  /** Avisa cada carga fallida (código corto del SDK, p. ej. googleMobileAds/no-fill). */
+  onLoadError?: (code: string) => void;
+}
+
+/** Lo que pasó con las cargas de este lugar desde que se abrió la app (panel de diagnóstico). */
+export interface SlotDiagnostics {
+  requests: number;
+  loaded: number;
+  failed: number;
+  loading: boolean;
+  ready: boolean;
+  lastError: string | null;
+  lastErrorAt: number | null;
+  lastLoadedAt: number | null;
 }
 
 /**
  * Un «lugar» de anuncio a pantalla completa: mantiene a lo sumo un anuncio precargado, lo muestra
  * cuando se pide y precarga el siguiente al cerrarse. No reintenta solo después de un error de
- * carga (evita bucles): la próxima llamada a preload() lo vuelve a intentar.
+ * carga (evita bucles): la próxima llamada a preload() o show({ waitMs }) lo vuelve a intentar.
  */
-export function createFullscreenSlot({ adUnitId, create, canServe }: FullscreenSlotDeps) {
+export function createFullscreenSlot({
+  adUnitId,
+  create,
+  canServe,
+  onLoadError,
+}: FullscreenSlotDeps) {
   let handle: FullscreenAdHandle | null = null;
   let unsubscribe: (() => void)[] = [];
   let loading = false;
@@ -34,13 +53,37 @@ export function createFullscreenSlot({ adUnitId, create, canServe }: FullscreenS
   // Para el anuncio que se está mostrando.
   let earned: AdReward | null = null;
   let onClose: (() => void) | null = null;
+  // Quienes esperan que termine la carga en curso (show con waitMs).
+  let loadWaiters: ((ok: boolean) => void)[] = [];
+  const stats = { requests: 0, loaded: 0, failed: 0 };
+  let lastErrorAt: number | null = null;
+  let lastLoadedAt: number | null = null;
+
+  function settleWaiters(ok: boolean): void {
+    const waiters = loadWaiters;
+    loadWaiters = [];
+    for (const w of waiters) w(ok);
+  }
+
+  function loadFailed(error: unknown): void {
+    loading = false;
+    lastError = errorCode(error);
+    lastErrorAt = Date.now();
+    stats.failed += 1;
+    try {
+      onLoadError?.(lastError);
+    } catch {
+      // El diagnóstico nunca rompe el anuncio.
+    }
+    settleWaiters(false);
+  }
 
   function ensureHandle(): FullscreenAdHandle | null {
     if (handle || !adUnitId) return handle;
     try {
       handle = create(adUnitId);
     } catch (error) {
-      lastError = errorCode(error);
+      loadFailed(error);
       return null;
     }
     const h = handle;
@@ -48,12 +91,18 @@ export function createFullscreenSlot({ adUnitId, create, canServe }: FullscreenS
       h.onLoaded(() => {
         loading = false;
         lastError = null;
+        lastLoadedAt = Date.now();
+        stats.loaded += 1;
+        settleWaiters(true);
       }),
       h.onError((error) => {
-        loading = false;
-        lastError = errorCode(error);
-        // Un error mientras se muestra también termina la presentación.
-        if (showing) onClose?.();
+        // Un error mientras se muestra termina la presentación (no es una carga fallida).
+        if (showing) {
+          lastError = errorCode(error);
+          onClose?.();
+          return;
+        }
+        loadFailed(error);
       }),
       h.onEarned((reward) => {
         if (showing) earned = reward;
@@ -68,22 +117,47 @@ export function createFullscreenSlot({ adUnitId, create, canServe }: FullscreenS
     const h = ensureHandle();
     if (!h || h.loaded || loading) return;
     loading = true;
+    stats.requests += 1;
     try {
       h.load();
     } catch (error) {
-      loading = false;
-      lastError = errorCode(error);
+      loadFailed(error);
     }
   }
 
-  async function show(): Promise<ShowResult> {
+  /** Carga (si hace falta) y espera hasta `waitMs`: true si quedó un anuncio listo. */
+  function waitUntilLoaded(waitMs: number): Promise<boolean> {
+    preload();
+    if (handle?.loaded) return Promise.resolve(true);
+    if (!loading) return Promise.resolve(false);
+    return new Promise<boolean>((resolve) => {
+      let done = false;
+      const finish = (ok: boolean) => {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        loadWaiters = loadWaiters.filter((w) => w !== finish);
+        resolve(ok);
+      };
+      const timer = setTimeout(() => finish(false), waitMs);
+      loadWaiters.push(finish);
+    });
+  }
+
+  /**
+   * `waitMs`: si todavía no hay anuncio, lo pide y espera hasta ese tiempo (el usuario tocó el botón
+   * y ve «Cargando el video…»). Sin `waitMs` no espera: devuelve not_ready enseguida.
+   */
+  async function show(options?: { waitMs?: number }): Promise<ShowResult> {
     if (!canServe()) return { outcome: 'blocked' };
     if (showing) return { outcome: 'not_ready' };
-    const h = handle;
-    if (!h || !h.loaded) {
-      preload();
-      return { outcome: 'not_ready' };
+    const waitMs = options?.waitMs ?? 0;
+    if (!handle?.loaded) {
+      const ok = waitMs > 0 ? await waitUntilLoaded(waitMs) : (preload(), false);
+      if (!ok || !canServe() || showing) return { outcome: 'not_ready' };
     }
+    const h = handle;
+    if (!h || !h.loaded) return { outcome: 'not_ready' };
     showing = true;
     earned = null;
     const closed = new Promise<void>((resolve) => {
@@ -122,6 +196,7 @@ export function createFullscreenSlot({ adUnitId, create, canServe }: FullscreenS
     }
     handle = null;
     loading = false;
+    settleWaiters(false);
   }
 
   /**
@@ -145,6 +220,16 @@ export function createFullscreenSlot({ adUnitId, create, canServe }: FullscreenS
     },
     get lastError() {
       return lastError;
+    },
+    diagnostics(): SlotDiagnostics {
+      return {
+        ...stats,
+        loading,
+        ready: Boolean(handle?.loaded),
+        lastError,
+        lastErrorAt,
+        lastLoadedAt,
+      };
     },
   };
 }

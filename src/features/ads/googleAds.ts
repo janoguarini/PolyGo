@@ -100,6 +100,7 @@ export const googleAds: AdsNativeAdapter = {
   async initialize() {
     await mobileAds().initialize();
   },
+  openAdInspector: () => mobileAds().openAdInspector(),
   createInterstitial(adUnitId) {
     assertAdUnitAllowed(adUnitId);
     return wrapInterstitial(InterstitialAd.createForAdRequest(adUnitId, REQUEST_OPTIONS));

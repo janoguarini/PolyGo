@@ -20,8 +20,8 @@
 
 /** Espejo de public.ad_energy_config() (un test compara ambos). */
 export const AD_ENERGY = {
-  /** Videos que dan energía por día UTC. */
-  dailyLimit: 3,
+  /** Tope de seguridad por día UTC: en la práctica no hay límite (migración 20270202120000). */
+  dailyLimit: 1000,
   /** Unidades de energía por video. */
   units: 1,
 } as const;

@@ -15,4 +15,5 @@ export const nativeAds: AdsNativeAdapter = {
   createRewarded: () => {
     throw new Error('ads_unsupported_platform');
   },
+  openAdInspector: unsupported,
 };

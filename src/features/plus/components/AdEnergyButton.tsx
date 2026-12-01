@@ -8,8 +8,8 @@ import type { EnergyView } from '@shared/energy';
 import { Text, colors, radii, spacing, themedStyles } from '@/design-system';
 import { adsEnabled, rewardedEnergyAd, useAdsState, adsCanServe } from '@/features/ads';
 import { useStrings } from '@/i18n';
+import { track } from '@/lib/analytics';
 
-import { useAdEnergyStatus } from '../api';
 import { energyStrings } from '../strings';
 
 type Phase = 'idle' | 'loading' | 'crediting' | 'late' | 'not_ready';
@@ -17,11 +17,13 @@ type Phase = 'idle' | 'loading' | 'crediting' | 'late' | 'not_ready';
 /** Cada cuánto y cuántas veces se vuelve a leer la energía después del video (la suma el servidor). */
 const POLL_MS = 2_000;
 const POLL_TRIES = 8;
+/** Si al tocar todavía no hay video, se lo espera hasta esto mostrando «Cargando el video…». */
+const WAIT_FOR_AD_MS = 10_000;
 
 /**
  * «Ver video · +1 de energía» (AdMob recompensado). Sólo aparece si hay anuncios, no es Plus, la
- * energía no está llena y quedan videos hoy (get_ad_energy_status, 3 por día). La app NUNCA suma la
- * energía: Google avisa al servidor (admob-ssv) y la base la acredita; acá sólo se vuelve a leer la
+ * energía no está llena. Sin límite de videos por día (migración 20270202120000). La app NUNCA suma
+ * la energía: Google avisa al servidor (admob-ssv) y la base la acredita; acá sólo se vuelve a leer la
  * energía hasta que llega.
  */
 export function AdEnergyButton({ view }: { view: EnergyView }) {
@@ -30,7 +32,6 @@ export function AdEnergyButton({ view }: { view: EnergyView }) {
   const qc = useQueryClient();
   const canServe = useAdsState(adsCanServe);
   const offer = adsEnabled && canServe && !view.plus && view.energy < view.max;
-  const status = useAdEnergyStatus(offer);
   const [phase, setPhase] = useState<Phase>('idle');
   const [energyAtStart, setEnergyAtStart] = useState(view.energy);
 
@@ -42,9 +43,6 @@ export function AdEnergyButton({ view }: { view: EnergyView }) {
   // Después del video: se relee la energía hasta que el servidor la suma (o se avisa que tarda).
   const credited = phase === 'crediting' && view.energy > energyAtStart;
   useEffect(() => {
-    if (credited) void qc.invalidateQueries({ queryKey: ['learning', 'ad-energy'] });
-  }, [credited, qc]);
-  useEffect(() => {
     if (phase !== 'crediting' || credited) return;
     let tries = 0;
     const timer = setInterval(() => {
@@ -53,13 +51,11 @@ export function AdEnergyButton({ view }: { view: EnergyView }) {
       if (tries >= POLL_TRIES) {
         clearInterval(timer);
         setPhase('late');
-        void qc.invalidateQueries({ queryKey: ['learning', 'ad-energy'] });
       }
     }, POLL_MS);
     return () => clearInterval(timer);
   }, [phase, credited, qc]);
 
-  const remaining = status.data?.remaining ?? 0;
   if (credited || phase === 'late') {
     return (
       <Text variant="caption" color={credited ? 'info' : 'textMuted'} align="center">
@@ -67,26 +63,31 @@ export function AdEnergyButton({ view }: { view: EnergyView }) {
       </Text>
     );
   }
-  if (!offer || !status.data || remaining <= 0) return null;
+  if (!offer) return null;
 
   const busy = phase === 'loading' || phase === 'crediting';
   const watch = async () => {
     if (busy) return;
     setPhase('loading');
     setEnergyAtStart(view.energy);
-    const result = await rewardedEnergyAd.show();
+    const startedAt = Date.now();
+    const result = await rewardedEnergyAd.show({ waitMs: WAIT_FOR_AD_MS });
+    track('ad_show_result', {
+      placement: 'energy',
+      outcome: result.outcome,
+      waited_ms: Date.now() - startedAt,
+      code: result.outcome === 'error' ? result.error : (rewardedEnergyAd.lastError ?? undefined),
+    });
     if (result.outcome === 'watched') setPhase('crediting');
-    else if (result.outcome === 'not_ready') {
-      rewardedEnergyAd.preload();
-      setPhase('not_ready');
-    } else setPhase('idle');
+    else if (result.outcome === 'not_ready') setPhase('not_ready');
+    else setPhase('idle');
   };
 
   return (
     <View style={{ gap: spacing.xxs }}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`${t.adWatch}. ${t.adLeft(remaining)}`}
+        accessibilityLabel={t.adWatch}
         accessibilityState={{ busy, disabled: busy }}
         disabled={busy}
         onPress={() => void watch()}
@@ -101,7 +102,6 @@ export function AdEnergyButton({ view }: { view: EnergyView }) {
           <Text variant="bodyStrong" color="textStrong">
             {phase === 'loading' ? t.adLoading : phase === 'crediting' ? t.adCrediting : t.adWatch}
           </Text>
-          <Text variant="caption">{t.adLeft(remaining)}</Text>
         </View>
       </Pressable>
       {phase === 'not_ready' ? (

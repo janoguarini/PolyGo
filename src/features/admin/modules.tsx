@@ -3,6 +3,7 @@ import { useState } from 'react';
 
 import { Text, TextField } from '@/design-system';
 
+import { AdsDiagnostics } from './AdsDiagnostics';
 import { useAdmin, usePeriodArgs, type Json } from './api';
 import { AlertList, SERIES } from './charts';
 import {
@@ -46,7 +47,7 @@ export const MODULES = [
   { id: 'monetization', label: 'Monetización', hint: 'Plus, renovaciones y conversión' },
   { id: 'marketing', label: 'Marketing', hint: 'Ranking de referidores' },
   { id: 'notifications', label: 'Notificaciones', hint: 'Tokens y avisos' },
-  { id: 'health', label: 'Salud técnica', hint: 'Partidas trabadas, versiones y base' },
+  { id: 'health', label: 'Salud técnica', hint: 'Anuncios, partidas trabadas, versiones y base' },
   { id: 'content', label: 'Contenido', hint: 'Catálogo y finalización por unidad' },
   { id: 'admin', label: 'Administración', hint: 'Auditoría y eventos de seguridad' },
 ] as const;
@@ -1002,78 +1003,82 @@ function Notifications() {
 function Health() {
   const q = useAdmin('admin_health', {});
   return (
-    <AdminAsync query={q}>
-      {(d) => (
-        <>
-          <KpiGrid>
-            <Kpi label="Partidas trabadas" value={d.battles.stuck.length} />
-            <Kpi label="Abandono 7 días" value={d.battles.forfeit_rate_7d} format={fmtPct} />
-            <Kpi label="Canceladas 7 días" value={d.battles.cancelled_7d} />
-            <Kpi label="Cola activa" value={d.queue.active} />
-            <Kpi label="Cola sin señal" value={d.queue.stale} />
-            <Kpi label="Recálculos pendientes" value={d.learning_jobs.recompute_pending} />
-            <Kpi label="Recálculos con error" value={d.learning_jobs.recompute_with_errors} />
-            <Kpi label="Tamaño de la base" value={d.database.size_bytes} format={fmtBytes} />
-            <Kpi label="Crashes" value={null} unavailable={d.unavailable.crashes} />
-          </KpiGrid>
-          <Section title="Versiones de la app (30 días)">
-            <Rows
-              empty="Sin sesiones con datos de cliente."
-              rows={(d.app_versions_30d as Json[]).map((r, i) => ({
-                key: String(i),
-                label: `${platformName(r.platform)} ${r.app_version}`,
-                sub: `contrato ${r.contract ?? '—'} · ${fmtInt(r.users)} usuarios`,
-                value: fmtInt(r.sessions),
-              }))}
-            />
-          </Section>
-          <Section title="Partidas trabadas">
-            <Rows
-              empty="Ninguna. ✓"
-              rows={(d.battles.stuck as Json[]).map((r) => ({
-                key: r.battle_id,
-                label: `${r.status} · ${langName(r.language)}`,
-                sub: fmtDateTime(r.created_at),
-                value: r.vs_bot ? 'bot' : '',
-              }))}
-            />
-          </Section>
-          <Section title="Trabajos de aprendizaje">
-            <Rows
-              empty="Sin corridas."
-              rows={(d.learning_jobs.recent_runs as Json[]).map((r, i) => ({
-                key: String(i),
-                label: `${r.job} · ${r.status}`,
-                sub: `${fmtDateTime(r.started_at)}${r.error ? ` · ${r.error}` : ''}`,
-                value: `${fmtInt(r.processed)}/${fmtInt(r.failed)}`,
-              }))}
-            />
-          </Section>
-          <Section title="Consultas más lentas" hint="pg_stat_statements, promedio por llamada">
-            <Rows
-              empty="Sin datos."
-              rows={((d.database.slow_queries ?? []) as Json[]).slice(0, 10).map((r, i) => ({
-                key: String(i),
-                label: String(r.query).slice(0, 90),
-                sub: `${fmtInt(r.calls)} llamadas`,
-                value: `${fmtDec(r.mean_ms)} ms`,
-              }))}
-            />
-          </Section>
-          <Section title="Tablas más grandes">
-            <Rows
-              rows={(d.database.largest_tables as Json[]).map((r) => ({
-                key: r.table,
-                label: r.table,
-                sub: `${fmtInt(r.rows_estimate)} filas (est.)`,
-                value: fmtBytes(r.bytes),
-              }))}
-            />
-          </Section>
-          <Unavailable items={d.unavailable} />
-        </>
-      )}
-    </AdminAsync>
+    <>
+      {/* Fuera de AdminAsync: es del teléfono y se ve aunque la consulta falle. */}
+      <AdsDiagnostics />
+      <AdminAsync query={q}>
+        {(d) => (
+          <>
+            <KpiGrid>
+              <Kpi label="Partidas trabadas" value={d.battles.stuck.length} />
+              <Kpi label="Abandono 7 días" value={d.battles.forfeit_rate_7d} format={fmtPct} />
+              <Kpi label="Canceladas 7 días" value={d.battles.cancelled_7d} />
+              <Kpi label="Cola activa" value={d.queue.active} />
+              <Kpi label="Cola sin señal" value={d.queue.stale} />
+              <Kpi label="Recálculos pendientes" value={d.learning_jobs.recompute_pending} />
+              <Kpi label="Recálculos con error" value={d.learning_jobs.recompute_with_errors} />
+              <Kpi label="Tamaño de la base" value={d.database.size_bytes} format={fmtBytes} />
+              <Kpi label="Crashes" value={null} unavailable={d.unavailable.crashes} />
+            </KpiGrid>
+            <Section title="Versiones de la app (30 días)">
+              <Rows
+                empty="Sin sesiones con datos de cliente."
+                rows={(d.app_versions_30d as Json[]).map((r, i) => ({
+                  key: String(i),
+                  label: `${platformName(r.platform)} ${r.app_version}`,
+                  sub: `contrato ${r.contract ?? '—'} · ${fmtInt(r.users)} usuarios`,
+                  value: fmtInt(r.sessions),
+                }))}
+              />
+            </Section>
+            <Section title="Partidas trabadas">
+              <Rows
+                empty="Ninguna. ✓"
+                rows={(d.battles.stuck as Json[]).map((r) => ({
+                  key: r.battle_id,
+                  label: `${r.status} · ${langName(r.language)}`,
+                  sub: fmtDateTime(r.created_at),
+                  value: r.vs_bot ? 'bot' : '',
+                }))}
+              />
+            </Section>
+            <Section title="Trabajos de aprendizaje">
+              <Rows
+                empty="Sin corridas."
+                rows={(d.learning_jobs.recent_runs as Json[]).map((r, i) => ({
+                  key: String(i),
+                  label: `${r.job} · ${r.status}`,
+                  sub: `${fmtDateTime(r.started_at)}${r.error ? ` · ${r.error}` : ''}`,
+                  value: `${fmtInt(r.processed)}/${fmtInt(r.failed)}`,
+                }))}
+              />
+            </Section>
+            <Section title="Consultas más lentas" hint="pg_stat_statements, promedio por llamada">
+              <Rows
+                empty="Sin datos."
+                rows={((d.database.slow_queries ?? []) as Json[]).slice(0, 10).map((r, i) => ({
+                  key: String(i),
+                  label: String(r.query).slice(0, 90),
+                  sub: `${fmtInt(r.calls)} llamadas`,
+                  value: `${fmtDec(r.mean_ms)} ms`,
+                }))}
+              />
+            </Section>
+            <Section title="Tablas más grandes">
+              <Rows
+                rows={(d.database.largest_tables as Json[]).map((r) => ({
+                  key: r.table,
+                  label: r.table,
+                  sub: `${fmtInt(r.rows_estimate)} filas (est.)`,
+                  value: fmtBytes(r.bytes),
+                }))}
+              />
+            </Section>
+            <Unavailable items={d.unavailable} />
+          </>
+        )}
+      </AdminAsync>
+    </>
   );
 }
 

@@ -191,6 +191,7 @@ function fakeAdapter(consent: Partial<ConsentState> = {}, opts: { failConsent?: 
       ads.push(ad);
       return ad;
     },
+    openAdInspector: async () => undefined,
   };
   return { adapter, calls, ads };
 }
@@ -393,5 +394,64 @@ describe('servicios de interstitial y rewarded', () => {
     expect(ads[0]!.loads).toBe(1);
     service.preload();
     expect(ads[0]!.loads).toBe(2);
+  });
+
+  const rewardedWith = (onLoadError?: (code: string) => void) => {
+    const { adapter, ads } = fakeAdapter();
+    const service = createRewardedService({
+      placement: 'energy',
+      adUnitId: unit,
+      createRewarded: adapter.createRewarded,
+      canServe: () => true,
+      onLoadError,
+    });
+    return { service, ads };
+  };
+
+  it('con waitMs: si el video llega durante la espera, se muestra', async () => {
+    const { service, ads } = rewardedWith();
+    const shown = service.show({ waitMs: 10_000 });
+    expect(ads[0]!.loads).toBe(1);
+    ads[0]!.finishLoad();
+    await new Promise((r) => setTimeout(r, 0));
+    ads[0]!.emit('earned', { type: 'energy', amount: 1 });
+    ads[0]!.emit('closed');
+    expect(await shown).toEqual({
+      outcome: 'watched',
+      clientReward: { type: 'energy', amount: 1 },
+    });
+    expect(service.diagnostics()).toMatchObject({ requests: 2, loaded: 1, failed: 0 });
+  });
+
+  it('con waitMs: un error de carga corta la espera, se avisa el código y queda en el diagnóstico', async () => {
+    const errors: string[] = [];
+    const { service, ads } = rewardedWith((code) => errors.push(code));
+    const shown = service.show({ waitMs: 10_000 });
+    ads[0]!.emit('error', { code: 'googleMobileAds/no-fill' });
+    expect(await shown).toEqual({ outcome: 'not_ready' });
+    expect(errors).toEqual(['googleMobileAds/no-fill']);
+    expect(service.diagnostics()).toMatchObject({
+      requests: 1,
+      loaded: 0,
+      failed: 1,
+      loading: false,
+      ready: false,
+      lastError: 'googleMobileAds/no-fill',
+    });
+  });
+
+  it('con waitMs: si no llega a tiempo, not_ready y la carga sigue para la próxima', async () => {
+    jest.useFakeTimers();
+    try {
+      const { service, ads } = rewardedWith();
+      const shown = service.show({ waitMs: 10_000 });
+      jest.advanceTimersByTime(10_000);
+      expect(await shown).toEqual({ outcome: 'not_ready' });
+      expect(service.diagnostics().loading).toBe(true);
+      ads[0]!.finishLoad();
+      expect(service.isReady).toBe(true);
+    } finally {
+      jest.useRealTimers();
+    }
   });
 });
