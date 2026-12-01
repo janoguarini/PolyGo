@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { Text, colors, radii, spacing, themedStyles } from '@/design-system';
 
-/** Píldora dorada «👑 Plus»: marca una función de PolyGo Plus (Repaso inteligente). */
+/** Píldora dorada «👑 Plus»: marca una función de PolyGo Plus (Repaso por tema, Coach). */
 export function PlusCrownPill({ label, a11y }: { label: string; a11y: string }) {
   const styles = useStyles();
   return (

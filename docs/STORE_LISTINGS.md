@@ -57,7 +57,7 @@ MOTIVAÇÃO TODO DIA
 • Widgets na tela inicial com uma palavra ou uma pergunta rápida
 
 POLYGO PLUS (OPCIONAL)
-Lições ilimitadas, sem anúncios, revisão inteligente, revisão por tema e o Coach com sessões personalizadas. No PolyGo Plus você nunca ganha vantagem no Ranked: lá, só conta o que você sabe.
+O Coach pessoal, que encontra seus erros e monta sessões curtas para corrigi-los (experimente 2 grátis), mais energia ilimitada, sem anúncios e revisão por tema. No PolyGo Plus você nunca ganha vantagem no Ranked: lá, só conta o que você sabe.
 
 Comece grátis e jogue seu primeiro duelo hoje.
 ```
@@ -120,7 +120,7 @@ MOTIVAZIONE OGNI GIORNO
 • Widget nella schermata Home con una parola o una domanda veloce
 
 POLYGO PLUS (FACOLTATIVO)
-Lezioni illimitate, niente pubblicità, ripasso intelligente, ripasso per argomento e il Coach con sessioni personalizzate. Con PolyGo Plus non hai nessun vantaggio nel Ranked: lì conta solo quello che sai.
+Il Coach personale, che trova i tuoi errori e prepara sessioni brevi per correggerli (provane 2 gratis), più energia illimitata, niente pubblicità e ripasso per argomento. Con PolyGo Plus non hai nessun vantaggio nel Ranked: lì conta solo quello che sai.
 
 Inizia gratis e gioca il tuo primo duello oggi.
 ```
@@ -183,7 +183,7 @@ DE LA MOTIVATION CHAQUE JOUR
 • Des widgets sur l'écran d'accueil avec un mot ou une question rapide
 
 POLYGO PLUS (FACULTATIF)
-Leçons illimitées, zéro pub, révision intelligente, révision par thème et le Coach avec des séances personnalisées. Avec PolyGo Plus, aucun avantage en Ranked : là-bas, seul ton niveau compte.
+Le Coach personnel, qui repère tes erreurs et prépare des séances courtes pour les corriger (essaie-en 2 gratuitement), plus énergie illimitée, zéro pub et révision par thème. Avec PolyGo Plus, aucun avantage en Ranked : là-bas, seul ton niveau compte.
 
 Commence gratuitement et joue ton premier duel dès aujourd'hui.
 ```

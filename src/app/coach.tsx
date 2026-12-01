@@ -2,7 +2,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import {
   BookOpen,
-  Brain,
+  Layers,
   CalendarClock,
   ChevronLeft,
   ChevronRight,
@@ -417,7 +417,7 @@ export default function CoachScreen() {
             {t.alsoInPlus}
           </Text>
           <View style={styles.tilesRow}>
-            <MiniTile icon={<Brain color={colors.gold} size={22} />} label={t.perkSmart} />
+            <MiniTile icon={<Layers color={colors.gold} size={22} />} label={t.perkTopic} />
             <MiniTile icon={<Zap color={colors.gold} size={22} />} label={t.perkEnergy} />
             <MiniTile icon={<ImageOff color={colors.gold} size={22} />} label={t.perkAds} />
           </View>

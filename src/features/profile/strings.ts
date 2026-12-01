@@ -447,7 +447,7 @@ export const sectionsStrings = defineStrings({
     plusLearnA11y: 'Conocer PolyGo Plus',
     plusUntil: (date: string) => `Activo hasta el ${date}.`,
     plusActive: 'Tu suscripción está activa.',
-    plusPitch: 'Energía ilimitada, repaso inteligente, widgets personalizados y más.',
+    plusPitch: 'Coach personal ilimitado, energía ilimitada, sin anuncios y más.',
   },
   en: {
     streak: 'Streak',
@@ -489,7 +489,7 @@ export const sectionsStrings = defineStrings({
     plusLearnA11y: 'Learn about PolyGo Plus',
     plusUntil: (date: string) => `Active until ${date}.`,
     plusActive: 'Your subscription is active.',
-    plusPitch: 'Unlimited energy, smart review, custom widgets and more.',
+    plusPitch: 'Unlimited personal Coach, unlimited energy, no ads and more.',
   },
   'pt-BR': {
     streak: 'Sequência',
@@ -531,7 +531,7 @@ export const sectionsStrings = defineStrings({
     plusLearnA11y: 'Conhecer o PolyGo Plus',
     plusUntil: (date: string) => `Ativo até ${date}.`,
     plusActive: 'Sua assinatura está ativa.',
-    plusPitch: 'Energia ilimitada, revisão inteligente, widgets personalizados e mais.',
+    plusPitch: 'Coach pessoal ilimitado, energia ilimitada, sem anúncios e mais.',
   },
   it: {
     streak: 'Serie',
@@ -573,7 +573,7 @@ export const sectionsStrings = defineStrings({
     plusLearnA11y: 'Scopri PolyGo Plus',
     plusUntil: (date: string) => `Attivo. Scadenza: ${date}.`,
     plusActive: 'Il tuo abbonamento è attivo.',
-    plusPitch: 'Energia illimitata, ripasso intelligente, widget personalizzati e altro.',
+    plusPitch: 'Coach personale illimitato, energia illimitata, niente pubblicità e altro.',
   },
   fr: {
     streak: 'Série',
@@ -615,7 +615,7 @@ export const sectionsStrings = defineStrings({
     plusLearnA11y: 'Découvrir PolyGo Plus',
     plusUntil: (date: string) => `Actif jusqu’au ${date}.`,
     plusActive: 'Ton abonnement est actif.',
-    plusPitch: 'Énergie illimitée, révision intelligente, widgets personnalisés et plus encore.',
+    plusPitch: 'Coach personnel illimité, énergie illimitée, zéro pub et plus encore.',
   },
 });
 

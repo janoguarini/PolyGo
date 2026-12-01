@@ -16,11 +16,11 @@ export const reviewStrings = defineStrings({
     } as Record<ReviewMode, string>,
     plusTitle: (title: string) => `${title} es de PolyGo Plus`,
     topicUpsell:
-      'Repasa sólo las palabras de la unidad que elijas. El repaso espaciado, la práctica libre y tus puntos débiles siguen siendo gratis.',
+      'Repasa sólo las palabras de la unidad que elijas. El repaso espaciado y la práctica libre siguen siendo gratis.',
     smartUpsell:
-      'Arma cada sesión con tus errores frecuentes, las palabras que te cuestan y las que estás por olvidar. El repaso espaciado, la práctica libre y tus puntos débiles siguen siendo gratis.',
+      'Arma cada sesión con tus errores frecuentes, las palabras que te cuestan y las que estás por olvidar. El repaso espaciado y la práctica libre siguen siendo gratis.',
     coachUpsell:
-      'Ya usaste tus sesiones de prueba del Coach. Con Plus entrenas tus puntos débiles sin límite. Tu diagnóstico, el repaso espaciado y tus puntos débiles siguen siendo gratis.',
+      'Ya usaste tus sesiones de prueba del Coach. Con Plus entrenas tus puntos débiles sin límite. Tu diagnóstico, el repaso espaciado y la práctica libre siguen siendo gratis.',
     coachEmpty: 'Esos temas ya no tienen palabras para reforzar. ¡Bien!',
     discoverPlus: 'Descubre PolyGo Plus',
     back: 'Volver',
@@ -72,11 +72,11 @@ export const reviewStrings = defineStrings({
     } as Record<ReviewMode, string>,
     plusTitle: (title: string) => `${title} is part of PolyGo Plus`,
     topicUpsell:
-      'Review only the words from the unit you choose. Spaced review, free practice and your weak spots stay free.',
+      'Review only the words from the unit you choose. Spaced review and free practice stay free.',
     smartUpsell:
-      'Build each session from your frequent mistakes, the words you find hard and the ones you’re about to forget. Spaced review, free practice and your weak spots stay free.',
+      'Build each session from your frequent mistakes, the words you find hard and the ones you’re about to forget. Spaced review and free practice stay free.',
     coachUpsell:
-      'You’ve used your free Coach sessions. With Plus you can train your weak spots without limits. Your diagnosis, spaced review and weak spots stay free.',
+      'You’ve used your free Coach sessions. With Plus you can train your weak spots without limits. Your diagnosis, spaced review and free practice stay free.',
     coachEmpty: 'Those topics have nothing left to reinforce. Nice!',
     discoverPlus: 'Discover PolyGo Plus',
     back: 'Back',
@@ -128,11 +128,11 @@ export const reviewStrings = defineStrings({
     } as Record<ReviewMode, string>,
     plusTitle: (title: string) => `${title} faz parte do PolyGo Plus`,
     topicUpsell:
-      'Revise só as palavras da unidade que você escolher. A revisão espaçada, a prática livre e seus pontos fracos continuam grátis.',
+      'Revise só as palavras da unidade que você escolher. A revisão espaçada e a prática livre continuam grátis.',
     smartUpsell:
-      'Monta cada sessão com seus erros frequentes, as palavras que você acha difíceis e as que está quase esquecendo. A revisão espaçada, a prática livre e seus pontos fracos continuam grátis.',
+      'Monta cada sessão com seus erros frequentes, as palavras que você acha difíceis e as que está quase esquecendo. A revisão espaçada e a prática livre continuam grátis.',
     coachUpsell:
-      'Você já usou suas sessões de teste do Coach. Com o Plus, você treina seus pontos fracos sem limite. Seu diagnóstico, a revisão espaçada e seus pontos fracos continuam grátis.',
+      'Você já usou suas sessões de teste do Coach. Com o Plus, você treina seus pontos fracos sem limite. Seu diagnóstico, a revisão espaçada e a prática livre continuam grátis.',
     coachEmpty: 'Esses temas não têm mais palavras para reforçar. Mandou bem!',
     discoverPlus: 'Conheça o PolyGo Plus',
     back: 'Voltar',
@@ -183,11 +183,11 @@ export const reviewStrings = defineStrings({
     } as Record<ReviewMode, string>,
     plusTitle: (title: string) => `${title} fa parte di PolyGo Plus`,
     topicUpsell:
-      'Ripassa solo le parole dell’unità che scegli. Il ripasso a intervalli, la pratica libera e i tuoi punti deboli restano gratis.',
+      'Ripassa solo le parole dell’unità che scegli. Il ripasso a intervalli e la pratica libera restano gratis.',
     smartUpsell:
-      'Crea ogni sessione con i tuoi errori frequenti, le parole che trovi difficili e quelle che stai per dimenticare. Il ripasso a intervalli, la pratica libera e i tuoi punti deboli restano gratis.',
+      'Crea ogni sessione con i tuoi errori frequenti, le parole che trovi difficili e quelle che stai per dimenticare. Il ripasso a intervalli e la pratica libera restano gratis.',
     coachUpsell:
-      'Hai già usato le sessioni di prova del Coach. Con Plus alleni i tuoi punti deboli senza limiti. La tua diagnosi, il ripasso a intervalli e i tuoi punti deboli restano gratis.',
+      'Hai già usato le sessioni di prova del Coach. Con Plus alleni i tuoi punti deboli senza limiti. La tua diagnosi, il ripasso a intervalli e la pratica libera restano gratis.',
     coachEmpty: 'Questi argomenti non hanno più parole da rinforzare. Ottimo!',
     discoverPlus: 'Scopri PolyGo Plus',
     back: 'Indietro',
@@ -240,11 +240,11 @@ export const reviewStrings = defineStrings({
     } as Record<ReviewMode, string>,
     plusTitle: (title: string) => `${title} fait partie de PolyGo Plus`,
     topicUpsell:
-      'Révise seulement les mots de l’unité que tu choisis. La révision espacée, l’entraînement libre et tes points faibles restent gratuits.',
+      'Révise seulement les mots de l’unité que tu choisis. La révision espacée et l’entraînement libre restent gratuits.',
     smartUpsell:
-      'Chaque session se construit avec tes erreurs fréquentes, les mots qui te posent problème et ceux que tu es sur le point d’oublier. La révision espacée, l’entraînement libre et tes points faibles restent gratuits.',
+      'Chaque session se construit avec tes erreurs fréquentes, les mots qui te posent problème et ceux que tu es sur le point d’oublier. La révision espacée et l’entraînement libre restent gratuits.',
     coachUpsell:
-      'Tu as déjà utilisé tes sessions d’essai du Coach. Avec Plus, tu travailles tes points faibles sans limite. Ton diagnostic, la révision espacée et tes points faibles restent gratuits.',
+      'Tu as déjà utilisé tes sessions d’essai du Coach. Avec Plus, tu travailles tes points faibles sans limite. Ton diagnostic, la révision espacée et l’entraînement libre restent gratuits.',
     coachEmpty: 'Ces thèmes n’ont plus de mots à renforcer. Bravo !',
     discoverPlus: 'Découvre PolyGo Plus',
     back: 'Retour',

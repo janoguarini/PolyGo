@@ -43,17 +43,16 @@ Los valores están en `shared/energy.ts` y la base los replica en `energy_config
 | ------------------------------------------------ | ---------------------------------------- | ---------------------------------------------- |
 | Ranked, amistosos, Amigos                        | ✔ ilimitado                              | ✔ igual (sin ventajas)                         |
 | Lecciones                                        | 5 de energía, 1 cada 3 h                 | ilimitadas                                     |
-| Repaso espaciado, práctica libre, puntos débiles | ✔ ilimitado, sin energía                 | ✔                                              |
-| Repaso inteligente                               | —                                        | ✔ ilimitado                                    |
+| Repaso espaciado y práctica libre (unidad actual) | ✔ ilimitado, sin energía                 | ✔                                              |
 | Coach: diagnóstico e historial                   | ✔                                        | ✔                                              |
 | Coach: sesiones personalizadas (~3 min)          | 2 de prueba por cuenta                   | ✔ sin límite                                   |
 | Repaso por tema (elegir una unidad)              | —                                        | ✔                                              |
 | Widgets «Palabra» y «Pregunta rápida»            | ✔ (contenido «Variado»)                  | ✔ + elegir contenido de «Palabra»              |
 | Publicidad                                       | moderada (AdMob, aún sólo en desarrollo) | nunca (también «Sin publicidad», compra única) |
 
-**Repaso inteligente** (`src/features/plus/smartReview.ts`): son reglas fijas sobre `user_word_progress`, sin IA ni modelo adaptativo. Toma, en este orden, palabras vencidas, con 2 o más errores, difíciles (≥ ⅓ de errores o que siguen en etapa 0 después de 3 vistas) y por olvidar (vencen en 24 h), hasta 15. Se guarda como repaso. Un acierto antes de tiempo no adelanta la palabra (regla de `apply_word_result`) y un error la trae de vuelta.
+**Repaso inteligente y Puntos débiles: retirados (2026-12-01).** Eran casi lo mismo que el Coach y confundían: quedan dentro del Coach, que es la estrella de Plus (2 sesiones de prueba gratis). Práctica libre pasó a ser de la unidad que estudia el usuario (o la anterior si recién empieza una; `src/features/learning/practiceScope.ts`). El servidor sigue aceptando el foco `smart` para builds viejas.
 
-**Repaso por tema** (`src/features/plus/topicReview.ts`, pantalla `/review-topics`): elegís una unidad con palabras estudiadas y se arma una sesión de hasta 15 de esas palabras (vencidas, después las de más errores, después las de etapa más baja). Se guarda como repaso y no usa energía. El acceso, igual que el inteligente, se controla en la app.
+**Repaso por tema** (`src/features/plus/topicReview.ts`, pantalla `/review-topics`): elegís una unidad con palabras estudiadas y se arma una sesión de hasta 15 de esas palabras (vencidas, después las de más errores, después las de etapa más baja). Se guarda como repaso y no usa energía. El acceso se controla en la app.
 
 **Widget personalizado:** las opciones son Variado, Para repasar, Tus errores y Palabras nuevas. Se guarda en el dispositivo (`polygo.widget-content`) y solo se aplica si el servidor dice que hay Plus. Vale para todos los widgets «Palabra» del teléfono, porque expo-widgets no permite configurar cada widget por separado. El idioma es inglés, el único del currículo.
 

@@ -98,25 +98,27 @@ const MAX_WIDTH = 480;
 /** Tope del agrandado de letra por accesibilidad en la tabla y los planes (después se desplaza). */
 const MAX_FONT_SCALE = 1.25;
 
-type FeatureKey = 'lessons' | 'progress' | 'ranked' | 'coach' | 'energy' | 'smart' | 'ads';
+type FeatureKey = 'lessons' | 'progress' | 'ranked' | 'coach' | 'energy' | 'topic' | 'ads';
 
 /**
- * Gratis vs. Plus (lo mismo que docs/PLUS.md), en el orden que vende: primero lo que ya tenés gratis,
- * después el Coach (prueba vs. ilimitado) y al final lo que sólo da Plus. Ranked nunca es una ventaja.
- * free: true = incluido, false = no, 'trial' = sesiones de prueba. plus: '∞' = ilimitado.
+ * Gratis vs. Plus (lo mismo que docs/PLUS.md), en el orden que vende: primero el Coach, la estrella de
+ * Plus (prueba vs. ilimitado, destacado), después lo que ya tenés gratis y al final lo que sólo da Plus.
+ * Ranked nunca es una ventaja. free: true = incluido, false = no, 'trial' = sesiones de prueba.
+ * plus: '∞' = ilimitado.
  */
 const FEATURES: {
   key: FeatureKey;
   emoji: string;
   free: boolean | 'trial';
   plus?: '∞';
+  star?: boolean;
 }[] = [
+  { key: 'coach', emoji: '🤖', free: 'trial', plus: '∞', star: true },
   { key: 'lessons', emoji: '📚', free: true },
   { key: 'progress', emoji: '📈', free: true },
   { key: 'ranked', emoji: '🏆', free: true },
-  { key: 'coach', emoji: '🤖', free: 'trial', plus: '∞' },
   { key: 'energy', emoji: '⚡', free: false, plus: '∞' },
-  { key: 'smart', emoji: '🧠', free: false },
+  { key: 'topic', emoji: '🎯', free: false },
   { key: 'ads', emoji: '🚫', free: false },
 ];
 
@@ -556,7 +558,7 @@ function Comparison({ layout }: { layout: PlusLayout }) {
                 <Text style={styles.featureEmoji}>{f.emoji}</Text>
                 <Text
                   color="textStrong"
-                  style={styles.featureText}
+                  style={[styles.featureText, f.star && styles.featureStar]}
                   numberOfLines={1}
                   adjustsFontSizeToFit
                   minimumFontScale={0.75}
@@ -795,6 +797,7 @@ const useStyles = themedStyles(() =>
       paddingRight: spacing.xxs,
     },
     featureText: { flex: 1, fontSize: 14, lineHeight: 17, fontWeight: '700' },
+    featureStar: { color: colors.gold, fontWeight: '900' },
     featureEmoji: { fontSize: 17, lineHeight: 21, width: 22, textAlign: 'center' },
     rowLine: { borderTopWidth: 1, borderTopColor: colors.brandBorder },
     rowLinePlus: { borderTopWidth: 1, borderTopColor: 'rgba(255,255,255,0.10)' },

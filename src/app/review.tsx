@@ -32,6 +32,7 @@ import {
 import { SessionResults } from '@/features/learning/components/SessionResults';
 import {
   useAnswerServerReview,
+  useCurriculum,
   useMyWords,
   useServerReview,
   useStudyCourse,
@@ -68,6 +69,7 @@ import {
 } from '@/features/learning/reviewWarmup';
 import { parseCoachUnits } from '@shared/coach';
 import { CoachResultCard } from '@/features/coach/CoachResultCard';
+import { practiceWords } from '@/features/learning/practiceScope';
 import { shuffle, uuid } from '@/features/learning/random';
 import { buildReviewExercises } from '@/features/learning/review';
 import { pickSpeakingExercises } from '@/features/learning/speaking';
@@ -584,6 +586,8 @@ function LegacyReviewScreen({ mode }: { mode: 'practice' | 'mistakes' }) {
   const t = useStrings(reviewStrings);
   const myWords = useMyWords();
   const pool = useWordPool();
+  // Práctica libre es de la unidad que está estudiando (o la anterior si recién empieza una).
+  const curriculum = useCurriculum();
   const language = useStudyLanguage();
   const [sessionId] = useState(uuid);
   const [startedAt] = useState(() => new Date());
@@ -591,10 +595,14 @@ function LegacyReviewScreen({ mode }: { mode: 'practice' | 'mistakes' }) {
   const [review, setReview] = useState<ReviewSession | null>(null);
   const [finished, setFinished] = useState<{ state: PlayerState; endedAt: Date } | null>(null);
 
-  if (!review && myWords.data && pool.data) {
+  const scopeReady = mode !== 'practice' || curriculum.data !== undefined || curriculum.isError;
+  if (!review && myWords.data && pool.data && scopeReady) {
     const due = (
       mode === 'practice'
-        ? shuffle(myWords.data, sessionId)
+        ? shuffle(
+            curriculum.data ? practiceWords(myWords.data, curriculum.data.units) : myWords.data,
+            sessionId,
+          )
         : myWords.data.filter((w) => w.incorrectCount > 0)
     )
       .sort((a, b) => (mode === 'practice' ? 0 : b.incorrectCount - a.incorrectCount))

@@ -4,7 +4,7 @@ import Svg, { Circle } from 'react-native-svg';
 
 import { colors } from '@/design-system';
 
-/** Anillo de progreso (0–100) con contenido centrado. Lo usan el Coach y el repaso inteligente. */
+/** Anillo de progreso (0–100) con contenido centrado. Lo usa el Coach. */
 export function ProgressRing(props: {
   percent: number;
   size: number;

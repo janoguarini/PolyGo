@@ -12,7 +12,7 @@ import {
   Zap,
 } from 'lucide-react-native';
 import { useRef, useState, type ReactNode } from 'react';
-import { Pressable, StyleSheet, View, type ScrollViewInstance } from 'react-native';
+import { StyleSheet, View, type ScrollViewInstance } from 'react-native';
 
 import {
   BrandCard,
@@ -29,6 +29,7 @@ import {
 } from '@/design-system';
 import { TourTarget } from '@/features/onboarding/tourTargets';
 import { SpeakButton } from '@/features/learning/components/SpeakButton';
+import { useCoachStatus } from '@/features/coach/api';
 import { useMyWords, useWordOfTheDay } from '@/features/learning/hooks';
 import { usePlus } from '@/features/plus/api';
 import { PlusCrownPill } from '@/features/plus/components/PlusCrownPill';
@@ -38,8 +39,9 @@ import { practiceStrings } from '@/i18n/screens/practice';
 import { useTabPressScroll } from '@/lib/useTabPressScroll';
 
 /**
- * Repaso: palabra del día, los repasos que tocan hoy y los cuatro entrenamientos. Repaso
- * inteligente abre su presentación (/smart-review), que muestra qué va a trabajar la sesión.
+ * Repaso: palabra del día, los repasos que tocan hoy y el entrenamiento: Práctica libre (gratis, la
+ * unidad que estudia), Repaso por tema (Plus) y el Coach (Plus, con sesiones de prueba), que es la
+ * estrella. Menos es más: el repaso inteligente y los puntos débiles quedaron dentro del Coach.
  */
 export default function PracticeScreen() {
   const styles = useStyles();
@@ -47,6 +49,7 @@ export default function PracticeScreen() {
   const words = useMyWords();
   const wordOfDay = useWordOfTheDay();
   const plus = usePlus();
+  const coach = useCoachStatus();
   const scrollRef = useRef<ScrollViewInstance>(null);
   useTabPressScroll(scrollRef);
   // Referencia temporal fija por montaje de la pantalla (se actualiza al refrescar).
@@ -57,8 +60,14 @@ export default function PracticeScreen() {
 
   const entries = words.data;
   const due = entries.filter((e) => e.nextReviewAt && new Date(e.nextReviewAt).getTime() <= now);
-  const mistakes = entries.filter((e) => e.incorrectCount > 0);
   const empty = entries.length === 0;
+  // Sin Plus: cuántas sesiones de prueba del Coach le quedan (lo dice el servidor).
+  const coachTrial =
+    plus === true || !coach.data || coach.data.plus
+      ? null
+      : coach.data.trialRemaining > 0
+        ? t.coachTrial(coach.data.trialRemaining)
+        : null;
 
   return (
     <Screen
@@ -175,13 +184,6 @@ export default function PracticeScreen() {
           onPress={() => router.push({ pathname: '/review', params: { mode: 'practice' } })}
         />
         <TrainingTile
-          icon={<Target color={colors.primarySoft} size={30} />}
-          title={t.weakSpots}
-          subtitle={t.weakSpotsSub}
-          disabled={mistakes.length === 0}
-          onPress={() => router.push({ pathname: '/review', params: { mode: 'mistakes' } })}
-        />
-        <TrainingTile
           icon={<Layers color={colors.primarySoft} size={30} />}
           title={t.topicReview}
           subtitle={t.topicReviewSub}
@@ -190,37 +192,37 @@ export default function PracticeScreen() {
           // Lo ven todos: sin Plus, la pantalla muestra sus temas con candado y lleva a Plus.
           onPress={() => router.push('/review-topics')}
         />
-        <TrainingTile
-          icon={<Brain color={colors.primarySoft} size={30} />}
-          title={t.smartReview}
-          subtitle={t.smartReviewSub}
-          highlight
-          badge={<PlusCrownPill label={t.plus} a11y={t.plusA11y} />}
-          disabled={empty}
-          onPress={() => router.push('/smart-review')}
-        />
       </View>
 
-      {/* Coach: el diagnóstico es gratis; las sesiones personalizadas, Plus o 2 de prueba. */}
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={`${t.coach}. ${t.coachSub}`}
+      {/* Coach, la estrella: el diagnóstico es gratis; las sesiones, Plus o las de prueba. */}
+      <BrandCard
+        highlight
+        glow
         onPress={() => router.push('/coach')}
-        style={({ pressed }) => [pressed && styles.pressedCard]}
+        accessibilityLabel={`${t.coach}. ${t.coachSub}${coachTrial ? `. ${coachTrial}` : ''}`}
+        contentStyle={styles.coachCard}
       >
-        <BrandCard contentStyle={styles.coachCard}>
-          <Sparkles color={colors.primarySoft} size={30} />
-          <View style={styles.flexOne}>
-            <Text variant="bodyStrong" color="textStrong">
+        <View style={styles.coachIcon}>
+          <Sparkles color={colors.gold} size={30} />
+        </View>
+        <View style={styles.flexOne}>
+          <View style={styles.coachTitleRow}>
+            <Text variant="heading" color="textStrong">
               {t.coach}
             </Text>
-            <Text variant="caption" color="text">
-              {t.coachSub}
-            </Text>
+            {plus === true ? null : <PlusCrownPill label={t.plus} a11y={t.plusA11y} />}
           </View>
-          <PlusCrownPill label={t.plus} a11y={t.plusA11y} />
-        </BrandCard>
-      </Pressable>
+          <Text variant="caption" color="text">
+            {t.coachSub}
+          </Text>
+          {coachTrial ? (
+            <Text variant="caption" style={styles.coachTrial}>
+              {coachTrial}
+            </Text>
+          ) : null}
+        </View>
+        <ChevronRight color={colors.textMuted} size={22} />
+      </BrandCard>
 
       <WidgetsCard />
     </Screen>
@@ -397,7 +399,21 @@ const useStyles = themedStyles(() =>
     tileTitle: { fontSize: 17, lineHeight: 21 },
     disabled: { opacity: 0.55 },
     coachCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.lg },
+    coachIcon: {
+      width: 52,
+      height: 52,
+      borderRadius: 26,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: 'rgba(245,197,66,0.14)',
+    },
+    coachTitleRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.sm,
+      flexWrap: 'wrap',
+    },
+    coachTrial: { color: colors.gold, marginTop: 2 },
     flexOne: { flex: 1, gap: spacing.xxs },
-    pressedCard: { opacity: 0.85 },
   }),
 );
