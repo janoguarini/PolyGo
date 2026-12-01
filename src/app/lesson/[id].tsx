@@ -65,7 +65,7 @@ function LessonScreen() {
   const userId = useAuth().session?.user.id;
   const [sessionId] = useState(() => takeWarmSession(qc, id) ?? uuid());
   const [startedAt] = useState(() => new Date());
-  // Fase 2: el servidor registra qué se presenta y corrige. Si no responde, la ruta vieja.
+  // Fase 2: el servidor registra qué se presenta y corrige. Si no responde, se ofrece reintentar.
   const presentation = useLessonPresentation(sessionId, id);
   const [finished, setFinished] = useState<{
     state: PlayerState;
@@ -80,7 +80,7 @@ function LessonScreen() {
   if (xpBefore === undefined && xp.data !== undefined && !finished) setXpBefore(xp.data);
 
   // Sólo se usa si cubre exactamente los ejercicios cargados y con la misma versión: si el contenido
-  // cambió entre la lectura y el registro, se juega por la ruta vieja (nada se corrige con otra versión).
+  // cambió entre la lectura y el registro, se pide reintentar (nada se corrige con otra versión).
   const presented = useMemo(
     () => matchPresentations(presentation.data, content.data),
     [presentation.data, content.data],
@@ -144,10 +144,18 @@ function LessonScreen() {
     return <LoadingState label={t.loading} />;
   }
   if (!canPlay && energy.view) return <NoEnergyState view={energy.view} />;
-  if (content.isError || !content.data) {
+  // Sin presentación registrada (el servidor no respondió o el contenido cambió entre la lectura y el
+  // registro) no se juega: la lección sólo se guarda con la corrección del servidor.
+  if (content.isError || !content.data || presentation.isError || !presented) {
     return (
       <Screen edges={['top', 'bottom']} scroll={false}>
-        <ErrorState message={t.loadError} onRetry={() => void content.refetch()} />
+        <ErrorState
+          message={t.loadError}
+          onRetry={() => {
+            void content.refetch();
+            void presentation.refetch();
+          }}
+        />
       </Screen>
     );
   }

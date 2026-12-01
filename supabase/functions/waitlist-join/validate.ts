@@ -145,10 +145,15 @@ export function safeReturnPath(raw: unknown): string {
   return /^\/(?!\/)[\w\-./]{0,200}$/.test(raw) && !raw.includes('..') ? raw : '/';
 }
 
-/** Primera IP de X-Forwarded-For (la del cliente), o X-Real-IP; null si no hay. */
+/**
+ * IP del cliente para el límite por IP. X-Forwarded-For NO sirve: en Supabase llega tal como la manda el
+ * cliente (comprobado 2026-12-01 con un valor falso), así que cambiándola se evadía el límite. Se usa la
+ * que pone Cloudflare (CF-Connecting-IP) o el gateway (X-Real-IP), que el cliente no puede fijar.
+ * null si no hay ninguna.
+ */
 export function clientIp(get: (name: string) => string | null): string | null {
-  const forwarded = get('x-forwarded-for')?.split(',')[0]?.trim();
-  if (forwarded) return forwarded;
+  const cf = get('cf-connecting-ip')?.trim();
+  if (cf) return cf;
   const real = get('x-real-ip')?.trim();
   return real || null;
 }

@@ -219,39 +219,36 @@ export async function submitLearningSession(input: {
   lessonId: string | null;
   startedAt: Date;
   attempts: AttemptInput[];
-  /** Con presentaciones registradas: el servidor corrige (fase 2). Sin ellas, la ruta vieja. */
+  /** Presentaciones registradas: el servidor corrige (fase 2). Obligatorias en lecciones. */
   graded?: GradedAttemptInput[];
 }): Promise<SessionResult> {
-  if (input.graded && input.kind === 'lesson' && input.lessonId) {
-    try {
-      return await invokeLearningSession<SessionResult>(
-        {
-          action: 'submit',
-          session_id: input.sessionId,
-          lesson_id: input.lessonId,
-          started_at: input.startedAt.toISOString(),
-          time_zone: userTimeZone(),
-          attempts: input.graded.map((a) => ({
-            presentation_id: a.presentationId,
-            answer: a.answer,
-            client_verdict: a.clientVerdict,
-            response_ms: Math.round(a.responseMs),
-            assists: a.assists ?? {},
-          })),
-        },
-        SUBMIT_TIMEOUT_MS,
-      );
-    } catch (err) {
-      // Respaldo: si la ruta nueva falla por algo que no es una regla de la lección (red, tiempo,
-      // función caída o un rechazo del corrector), se guarda por la ruta vieja con el mismo
-      // session_id. Si el envío corregido sí llegó a guardarse, la RPC vieja devuelve duplicate.
-      if (!canFallBack(err)) throw err;
-    }
+  if (input.kind === 'lesson') {
+    // Las lecciones sólo se guardan con la corrección del servidor: la ruta vieja (veredicto de la
+    // app) está cerrada para lecciones (20270206120000_security_hardening). Sin presentaciones no
+    // hay envío posible; un fallo de red queda en la bandeja (lessonOutbox) y se reenvía por acá.
+    if (!input.graded || !input.lessonId) throw new LearningSessionHttpError('lesson_not_graded');
+    return invokeLearningSession<SessionResult>(
+      {
+        action: 'submit',
+        session_id: input.sessionId,
+        lesson_id: input.lessonId,
+        started_at: input.startedAt.toISOString(),
+        time_zone: userTimeZone(),
+        attempts: input.graded.map((a) => ({
+          presentation_id: a.presentationId,
+          answer: a.answer,
+          client_verdict: a.clientVerdict,
+          response_ms: Math.round(a.responseMs),
+          assists: a.assists ?? {},
+        })),
+      },
+      SUBMIT_TIMEOUT_MS,
+    );
   }
   return submitLegacy(input);
 }
 
-/** Ruta vieja: submit_learning_session con el veredicto local (repasos, y respaldo de lecciones). */
+/** Ruta vieja: submit_learning_session con el veredicto local (sólo repasos de la app vieja). */
 async function submitLegacy(input: {
   sessionId: string;
   kind: 'lesson' | 'review';
@@ -309,25 +306,6 @@ export class LearningSessionHttpError extends Error {
   }
 }
 
-/**
- * Reglas de la lección o de la cuenta: la ruta vieja daría el mismo rechazo (o no debe intentarse),
- * así que no hay respaldo. Cualquier otro error de la función sí lo tiene.
- */
-const NO_FALLBACK = new Set([
-  // Fase 5: la función ya no acepta este contrato; la ruta vieja tampoco es la salida.
-  'client_outdated',
-  'no_energy',
-  'not_authenticated',
-  'unauthorized',
-  'lesson_locked',
-  'lesson_not_found',
-  'session_conflict',
-  'incomplete_lesson',
-  'invalid_started_at',
-]);
-
-export const canFallBack = (err: unknown) =>
-  !(err instanceof LearningSessionHttpError && NO_FALLBACK.has(err.code));
 
 /** Qué build habla con la Edge Function (sólo para medir; nunca cambia una corrección). */
 export function learningClient() {

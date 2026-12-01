@@ -158,9 +158,18 @@ describe('lista de espera: validación', () => {
     }
   });
 
-  it('IP del cliente: la primera de X-Forwarded-For, si no X-Real-IP', () => {
+  it('IP del cliente: CF-Connecting-IP o X-Real-IP; X-Forwarded-For (falsificable) se ignora', () => {
     const h = (map: Record<string, string>) => (name: string) => map[name] ?? null;
-    expect(clientIp(h({ 'x-forwarded-for': '203.0.113.9, 10.0.0.1' }))).toBe('203.0.113.9');
+    expect(
+      clientIp(
+        h({
+          'x-forwarded-for': '203.0.113.9',
+          'cf-connecting-ip': '198.51.100.7',
+          'x-real-ip': '198.51.100.7',
+        }),
+      ),
+    ).toBe('198.51.100.7');
+    expect(clientIp(h({ 'x-forwarded-for': '203.0.113.9, 10.0.0.1' }))).toBeNull();
     expect(clientIp(h({ 'x-real-ip': ' 198.51.100.2 ' }))).toBe('198.51.100.2');
     expect(clientIp(h({}))).toBeNull();
   });

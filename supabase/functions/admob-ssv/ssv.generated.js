@@ -1,8 +1,8 @@
 // GENERADO por scripts/build-functions.ts desde shared/ (npm run functions:build). No editar.
 // shared/admobSsv.ts
 var AD_ENERGY = {
-  /** Videos que dan energía por día UTC. */
-  dailyLimit: 3,
+  /** Tope de seguridad por día UTC: en la práctica no hay límite (migración 20270202120000). */
+  dailyLimit: 1e3,
   /** Unidades de energía por video. */
   units: 1
 };
@@ -11,12 +11,8 @@ var ENERGY_CUSTOM_DATA = "energy";
 var ENERGY_AD_UNITS = [
   "ca-app-pub-6557649928705174/4446039596",
   // polygo_ios_rewarded_energy
-  "ca-app-pub-6557649928705174/1141007378",
+  "ca-app-pub-6557649928705174/1141007378"
   // polygo_android_rewarded_energy
-  "ca-app-pub-3940256099942544/1712485313",
-  // prueba de Google (iOS)
-  "ca-app-pub-3940256099942544/5224354917"
-  // prueba de Google (Android)
 ];
 function parseSsvQuery(rawQuery) {
   const query = rawQuery.startsWith("?") ? rawQuery.slice(1) : rawQuery;

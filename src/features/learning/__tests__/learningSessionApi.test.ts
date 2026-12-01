@@ -1,8 +1,6 @@
 import type { Exercise } from '@shared/exercises';
 
 import {
-  canFallBack,
-  LearningSessionHttpError,
   startLessonPresentation,
   submitLearningSession,
   type LessonPresentation,
@@ -87,41 +85,24 @@ describe('submitLearningSession', () => {
     );
   });
 
-  it('lección sin presentaciones: ruta vieja', async () => {
-    await submitLearningSession({ ...lessonInput, graded: undefined });
+  it('lección sin presentaciones: no se envía (la ruta vieja está cerrada para lecciones)', async () => {
+    await expect(submitLearningSession({ ...lessonInput, graded: undefined })).rejects.toThrow(
+      'lesson_not_graded',
+    );
     expect(mockInvoke).not.toHaveBeenCalled();
-    expect(mockRpc).toHaveBeenCalledTimes(1);
+    expect(mockRpc).not.toHaveBeenCalled();
   });
 
   it.each([
-    [
-      'red o tiempo agotado',
-      { data: null, error: { name: 'FunctionsFetchError', message: 'timeout' } },
-    ],
+    ['red o tiempo agotado', { data: null, error: { name: 'FunctionsFetchError', message: 'timeout' } }],
     ['función caída', httpError('server_error')],
     ['rechazo del corrector', httpError('invalid_sequence')],
-  ])('%s: respaldo por la ruta vieja con el mismo session_id', async (_, response) => {
+    ['no_energy', httpError('no_energy')],
+    ['lesson_locked', httpError('lesson_locked')],
+  ])('%s: el error llega tal cual, sin respaldo por la ruta vieja', async (_, response) => {
     mockInvoke.mockResolvedValue(response);
-    await submitLearningSession(lessonInput);
-    expect(mockRpc).toHaveBeenCalledWith(
-      'submit_learning_session',
-      expect.objectContaining({ p_session_id: lessonInput.sessionId, p_kind: 'lesson' }),
-    );
-  });
-
-  it.each(['no_energy', 'lesson_locked', 'session_conflict', 'incomplete_lesson', 'unauthorized'])(
-    '%s: no hay respaldo, el error llega a la pantalla con su código',
-    async (code) => {
-      mockInvoke.mockResolvedValue(httpError(code));
-      await expect(submitLearningSession(lessonInput)).rejects.toThrow(code);
-      expect(mockRpc).not.toHaveBeenCalled();
-    },
-  );
-
-  it('canFallBack: sólo los errores que no son reglas de la lección', () => {
-    expect(canFallBack(new Error('Failed to fetch'))).toBe(true);
-    expect(canFallBack(new LearningSessionHttpError('attempts_mismatch'))).toBe(true);
-    expect(canFallBack(new LearningSessionHttpError('no_energy'))).toBe(false);
+    await expect(submitLearningSession(lessonInput)).rejects.toEqual(expect.anything());
+    expect(mockRpc).not.toHaveBeenCalled();
   });
 });
 

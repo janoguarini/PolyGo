@@ -33,14 +33,13 @@ export const ADMOB_VERIFIER_KEYS_URL = 'https://www.gstatic.com/admob/reward/ver
 export const ENERGY_CUSTOM_DATA = 'energy';
 
 /**
- * Bloques recompensados de energía que se aceptan (los reales de la cuenta de PolyGo y los de prueba
- * oficiales de Google). Un callback de otro bloque (p. ej. el de marcos) no da energía.
+ * Bloques recompensados de energía que se aceptan: sólo los reales de la cuenta de PolyGo. Los de
+ * prueba de Google no dan energía (auditoría 2026-12-01: cualquiera con una build de desarrollo podía
+ * sumarse energía con anuncios de prueba). Un callback de otro bloque (p. ej. el de marcos) tampoco.
  */
 export const ENERGY_AD_UNITS: readonly string[] = [
   'ca-app-pub-6557649928705174/4446039596', // polygo_ios_rewarded_energy
   'ca-app-pub-6557649928705174/1141007378', // polygo_android_rewarded_energy
-  'ca-app-pub-3940256099942544/1712485313', // prueba de Google (iOS)
-  'ca-app-pub-3940256099942544/5224354917', // prueba de Google (Android)
 ];
 
 export interface SsvCallback {

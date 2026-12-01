@@ -7151,6 +7151,13 @@ export type Database = {
       };
       get_poly_daily: { Args: { p_time_zone: string }; Returns: Json };
       get_profile_flair: { Args: { p_user_id: string }; Returns: Json };
+      get_profile_frames: {
+        Args: { p_ids: string[] };
+        Returns: {
+          frame_id: string;
+          id: string;
+        }[];
+      };
       get_public_profile: { Args: { p_user_id: string }; Returns: Json };
       get_public_stars: {
         Args: { p_user_ids: string[] };
