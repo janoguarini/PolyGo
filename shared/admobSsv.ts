@@ -170,9 +170,18 @@ export type EnergyRewardCheck =
   | { ok: true; userId: string; transactionId: string; adUnit: string }
   | { ok: false; reason: 'ad_unit' | 'custom_data' | 'user_id' | 'stale' };
 
+/**
+ * ¿Es uno de nuestros bloques de energía? Google manda en el callback sólo el número del bloque
+ * («1141007378»), no el id completo («ca-app-pub-…/1141007378»): se aceptan las dos formas.
+ * (Hasta 2026-12-01 sólo se aceptaba el id completo y ningún video daba energía.)
+ */
+export function isEnergyAdUnit(adUnit: string): boolean {
+  return ENERGY_AD_UNITS.some((id) => id === adUnit || id.endsWith(`/${adUnit}`));
+}
+
 /** Reglas de un callback ya firmado para dar energía (bloque, custom_data, usuario y antigüedad). */
 export function checkEnergyReward(callback: SsvCallback, now: number): EnergyRewardCheck {
-  if (!ENERGY_AD_UNITS.includes(callback.adUnit)) return { ok: false, reason: 'ad_unit' };
+  if (!callback.adUnit || !isEnergyAdUnit(callback.adUnit)) return { ok: false, reason: 'ad_unit' };
   if (callback.customData !== ENERGY_CUSTOM_DATA) return { ok: false, reason: 'custom_data' };
   if (!UUID.test(callback.userId)) return { ok: false, reason: 'user_id' };
   if (Math.abs(now - callback.timestamp) > SSV_MAX_AGE_MS) return { ok: false, reason: 'stale' };

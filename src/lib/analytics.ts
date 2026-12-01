@@ -45,7 +45,8 @@ export type AnalyticsEvent =
   | 'widget_prompt_dismissed'
   // Anuncios (src/features/ads): por qué Google no dio un video y qué pasó al tocar «Ver video».
   | 'ad_load_failed'
-  | 'ad_show_result';
+  | 'ad_show_result'
+  | 'ad_energy_claim';
 
 type Props = Record<string, string | number | boolean | null | undefined>;
 

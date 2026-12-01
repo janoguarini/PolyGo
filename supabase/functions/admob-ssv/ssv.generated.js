@@ -103,8 +103,11 @@ async function verifySsvSignature(callback, keys) {
 }
 var SSV_MAX_AGE_MS = 24 * 60 * 60 * 1e3;
 var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+function isEnergyAdUnit(adUnit) {
+  return ENERGY_AD_UNITS.some((id) => id === adUnit || id.endsWith(`/${adUnit}`));
+}
 function checkEnergyReward(callback, now) {
-  if (!ENERGY_AD_UNITS.includes(callback.adUnit)) return { ok: false, reason: "ad_unit" };
+  if (!callback.adUnit || !isEnergyAdUnit(callback.adUnit)) return { ok: false, reason: "ad_unit" };
   if (callback.customData !== ENERGY_CUSTOM_DATA) return { ok: false, reason: "custom_data" };
   if (!UUID.test(callback.userId)) return { ok: false, reason: "user_id" };
   if (Math.abs(now - callback.timestamp) > SSV_MAX_AGE_MS) return { ok: false, reason: "stale" };
@@ -123,6 +126,7 @@ export {
   SSV_MAX_AGE_MS,
   checkEnergyReward,
   derToRawSignature,
+  isEnergyAdUnit,
   parseSsvQuery,
   verifySsvSignature
 };

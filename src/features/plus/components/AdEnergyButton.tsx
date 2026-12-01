@@ -1,4 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query';
+import * as Haptics from 'expo-haptics';
 import { PlayCircle } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
@@ -10,9 +11,11 @@ import { adsEnabled, rewardedEnergyAd, useAdsState, adsCanServe } from '@/featur
 import { useStrings } from '@/i18n';
 import { track } from '@/lib/analytics';
 
+import { CLAIM_RETRY_MS, claimAdEnergy, startAdWatch } from '../adEnergy';
+
 import { energyStrings } from '../strings';
 
-type Phase = 'idle' | 'loading' | 'crediting' | 'late' | 'not_ready';
+type Phase = 'idle' | 'loading' | 'crediting' | 'done' | 'late' | 'not_ready';
 
 /** Cada cuánto y cuántas veces se vuelve a leer la energía después del video (la suma el servidor). */
 const POLL_MS = 2_000;
@@ -22,9 +25,12 @@ const WAIT_FOR_AD_MS = 10_000;
 
 /**
  * «Ver video · +1 de energía» (AdMob recompensado). Sólo aparece si hay anuncios, no es Plus, la
- * energía no está llena. Sin límite de videos por día (migración 20270202120000). La app NUNCA suma
- * la energía: Google avisa al servidor (admob-ssv) y la base la acredita; acá sólo se vuelve a leer la
- * energía hasta que llega.
+ * energía no está llena. Sin límite de videos por día (migración 20270202120000).
+ *
+ * Al instante: al tocar se pide un ticket al servidor y, cuando el SDK avisa que el video se vio
+ * COMPLETO, se canjea (claim_ad_energy, adEnergy.ts) y la energía se suma ya. Si se cierra o se sale
+ * antes de terminar, el SDK no da premio y no hay canje. Si el canje no se puede (sin red, cuenta en
+ * revisión), la energía llega por el aviso de Google (admob-ssv) y acá se relee hasta que aparece.
  */
 export function AdEnergyButton({ view }: { view: EnergyView }) {
   const styles = useStyles();
@@ -56,21 +62,39 @@ export function AdEnergyButton({ view }: { view: EnergyView }) {
     return () => clearInterval(timer);
   }, [phase, credited, qc]);
 
-  if (credited || phase === 'late') {
+  if (credited || phase === 'done' || phase === 'late') {
+    const ok = credited || phase === 'done';
     return (
-      <Text variant="caption" color={credited ? 'info' : 'textMuted'} align="center">
-        {credited ? t.adDone : t.adLate}
+      <Text variant="caption" color={ok ? 'info' : 'textMuted'} align="center">
+        {ok ? t.adDone : t.adLate}
       </Text>
     );
   }
   if (!offer) return null;
 
   const busy = phase === 'loading' || phase === 'crediting';
+  /** Canjea el ticket; true si la energía ya se sumó. Un video muy corto se reintenta una vez. */
+  const claimNow = async (ticket: string | null): Promise<boolean> => {
+    if (!ticket) return false;
+    try {
+      let status = await claimAdEnergy(ticket);
+      if (status === 'too_soon') {
+        await new Promise((resolve) => setTimeout(resolve, CLAIM_RETRY_MS));
+        status = await claimAdEnergy(ticket);
+      }
+      track('ad_energy_claim', { status });
+      return status === 'granted';
+    } catch {
+      return false;
+    }
+  };
   const watch = async () => {
     if (busy) return;
     setPhase('loading');
     setEnergyAtStart(view.energy);
     const startedAt = Date.now();
+    // El ticket se pide en paralelo: no demora el video.
+    const ticket = startAdWatch().catch(() => null);
     const result = await rewardedEnergyAd.show({ waitMs: WAIT_FOR_AD_MS });
     track('ad_show_result', {
       placement: 'energy',
@@ -78,8 +102,14 @@ export function AdEnergyButton({ view }: { view: EnergyView }) {
       waited_ms: Date.now() - startedAt,
       code: result.outcome === 'error' ? result.error : (rewardedEnergyAd.lastError ?? undefined),
     });
-    if (result.outcome === 'watched') setPhase('crediting');
-    else if (result.outcome === 'not_ready') setPhase('not_ready');
+    if (result.outcome === 'watched') {
+      setPhase('crediting');
+      if (await claimNow(await ticket)) {
+        void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+        setPhase('done');
+      }
+      void qc.invalidateQueries({ queryKey: ['learning', 'energy'] });
+    } else if (result.outcome === 'not_ready') setPhase('not_ready');
     else setPhase('idle');
   };
 

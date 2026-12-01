@@ -112,6 +112,11 @@ describe('verificación SSV de AdMob', () => {
     });
     const skin = parseSsvQuery(callback({ ad_unit: 'ca-app-pub-6557649928705174/3224245233' }))!;
     expect(checkEnergyReward(skin, NOW)).toEqual({ ok: false, reason: 'ad_unit' });
+    // Lo que manda Google de verdad: sólo el número del bloque.
+    const real = parseSsvQuery(callback({ ad_unit: '1141007378' }))!;
+    expect(checkEnergyReward(real, NOW)).toMatchObject({ ok: true, adUnit: '1141007378' });
+    const otherNumber = parseSsvQuery(callback({ ad_unit: '3224245233' }))!;
+    expect(checkEnergyReward(otherNumber, NOW)).toEqual({ ok: false, reason: 'ad_unit' });
     expect(checkEnergyReward(parseSsvQuery(callback({ custom_data: 'skin' }))!, NOW)).toEqual({
       ok: false,
       reason: 'custom_data',
