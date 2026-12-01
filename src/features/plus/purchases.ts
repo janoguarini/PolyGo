@@ -68,6 +68,22 @@ export function identifyPurchaser(userId: string): Promise<void> {
   return configuring;
 }
 
+/**
+ * País de la cuenta de App Store / Google Play (alfa-3 en iOS, alfa-2 en Android), o null si no se
+ * puede saber (web, Expo Go, sin claves, SDK sin configurar o sin cuenta de tienda). Nunca lanza.
+ */
+export async function storeCountry(): Promise<string | null> {
+  if (!storeSupported()) return null;
+  try {
+    await configuring;
+    if (configuredFor === null) return null;
+    const storefront = await Purchases.getStorefront();
+    return storefront?.countryCode ?? null;
+  } catch {
+    return null;
+  }
+}
+
 /** Al cerrar sesión: el teléfono deja de estar asociado a la cuenta. */
 export async function forgetPurchaser(): Promise<void> {
   if (configuredFor === null) return;

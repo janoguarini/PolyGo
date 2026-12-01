@@ -17,6 +17,7 @@ import { useSpeechLanguage } from '@/features/learning/speech';
 import { AppTour } from '@/features/onboarding/AppTour';
 import { useFinishTour, useTourPending } from '@/features/onboarding/tour';
 import { useMyProfile } from '@/features/profile/hooks';
+import { useDetectedCountry } from '@/features/profile/useDetectedCountry';
 import { useAskPushPermissionOnce, usePushOpen, useReminderSync } from '@/features/reminders/hooks';
 import { useStoreReviewPrompt } from '@/features/storeReview/useStoreReviewPrompt';
 import { useWelcomeAutoOpen } from '@/features/welcomeRewards/useWelcomeAutoOpen';
@@ -67,6 +68,8 @@ export default function TabsLayout() {
   useStoreReviewPrompt(!tourPending);
   // El título elegido (antes sólo en el teléfono) se sube una vez: así lo ven los demás.
   useSyncTitleChoice(userId);
+  // País detectado (cuenta de la tienda; si no, región del teléfono). Visible por defecto; sólo se oculta.
+  useDetectedCountry();
   // Solicitudes de amistad sin responder + invitaciones: globito en la pestaña Amigos.
   const pendingRequests =
     (useFriends().data?.filter((f) => f.state === 'incoming').length ?? 0) + invites.length;

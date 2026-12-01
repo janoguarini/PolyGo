@@ -5,7 +5,8 @@ import { Check, ChevronRight } from 'lucide-react-native';
 import { Fragment, useState, type ReactNode } from 'react';
 import { Platform, Pressable, StyleSheet, Switch, View } from 'react-native';
 
-import { COUNTRIES, flagEmoji } from '@shared/profile';
+import { countryNameIn, type CountryLanguage } from '@shared/countries';
+import { flagEmoji } from '@shared/profile';
 
 import {
   ErrorState,
@@ -27,7 +28,7 @@ import { useChangeInterfaceLanguage } from '@/features/courses/hooks';
 import { useEnablePush, usePushPermission } from '@/features/friends/components/PushPromptCard';
 import { useReplayTour } from '@/features/onboarding/tour';
 import { useSetSoundEffects, useSoundEffectsPref } from '@/features/preferences/soundEffects';
-import { useMyProfile, useUpdateProfile, useUpdateSettings } from '@/features/profile/hooks';
+import { useMyProfile, useUpdateSettings } from '@/features/profile/hooks';
 import { ReminderSettings } from '@/features/reminders/ReminderSettings';
 import {
   INTERFACE_LANGUAGE_FLAGS,
@@ -35,8 +36,8 @@ import {
   INTERFACE_LANGUAGES,
   useInterfaceLanguage,
   useStrings,
+  type InterfaceLanguage,
 } from '@/i18n';
-import { editProfileStrings } from '@/i18n/screens/editProfile';
 import { settingsStrings } from '@/i18n/screens/settings';
 import { analyticsAvailable, analyticsEnabled, setAnalyticsEnabled } from '@/lib/analytics';
 import { setMetaEnabled } from '@/lib/metaEvents';
@@ -151,13 +152,11 @@ export default function SettingsScreen() {
             emoji="🌎"
             label={t.showCountry}
             a11y={t.showCountryA11y}
-            hint={profile.region ? undefined : t.showCountryNone}
+            hint={detectedCountryLabel(profile.region, interfaceLanguage) ?? t.showCountryNone}
             value={settings?.show_region ?? true}
             disabled={updateSettings.isPending || !profile.region}
             onChange={(show) => updateSettings.mutate({ show_region: show })}
           />
-          <Divider />
-          <CountryPicker region={profile.region} />
           <Divider />
           <SwitchRow
             emoji="🟢"
@@ -375,66 +374,21 @@ function LinkRow({
 }
 
 /**
- * País del perfil (bandera en el perfil y en la tarjeta del rival en Ranked). Una fila con la bandera
- * elegida; al tocarla se despliegan los países y elegir uno lo guarda al instante.
+ * País detectado (cuenta de la tienda o región del teléfono; src/features/profile/useDetectedCountry.ts):
+ * se muestra, no se elige. null si todavía no se detectó.
  */
-function CountryPicker({ region }: { region: string | null }) {
-  useTheme();
-  const t = useStrings(editProfileStrings);
-  const update = useUpdateProfile();
-  const [open, setOpen] = useState(false);
-  const current = COUNTRIES.find((c) => c.code === region);
-  const nameOf = (c: { code: string; name: string }) => t.countryName(c.code, c.name);
-  return (
-    <>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityState={{ expanded: open }}
-        accessibilityLabel={`${t.countryA11y}: ${current ? nameOf(current) : t.noCountry}`}
-        onPress={() => setOpen((o) => !o)}
-        style={({ pressed }) => [styles.row, pressed && styles.pressed]}
-      >
-        <Text style={styles.emoji}>{current ? flagEmoji(current.code) : '🏳️'}</Text>
-        <Text variant="bodyStrong" color="textStrong" style={styles.flex}>
-          {current ? nameOf(current) : t.noCountry}
-        </Text>
-        <ChevronRight
-          color={colors.textMuted}
-          size={18}
-          style={{ transform: [{ rotate: open ? '90deg' : '0deg' }] }}
-        />
-      </Pressable>
-      {open ? (
-        <View style={styles.countries} accessibilityRole="radiogroup">
-          {COUNTRIES.map((c) => {
-            const selected = region === c.code;
-            return (
-              <Pressable
-                key={c.code}
-                accessibilityRole="radio"
-                accessibilityLabel={nameOf(c)}
-                accessibilityState={{ selected, disabled: update.isPending }}
-                disabled={update.isPending}
-                onPress={() => {
-                  if (!selected) update.mutate({ region: c.code });
-                  setOpen(false);
-                }}
-                style={[styles.country, selected && styles.countryOn]}
-              >
-                <Text variant="caption" color={selected ? 'textStrong' : 'text'}>
-                  {`${flagEmoji(c.code)} ${nameOf(c)}`}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </View>
-      ) : null}
-      {update.isError ? (
-        <FormMessage tone="error" message={toUserMessage(update.error)} />
-      ) : null}
-    </>
-  );
+function detectedCountryLabel(region: string | null, ui: InterfaceLanguage): string | null {
+  const name = region ? countryNameIn(COUNTRY_LANG[ui], region) : undefined;
+  return name ? `${flagEmoji(region)} ${name}` : null;
 }
+
+const COUNTRY_LANG: Record<InterfaceLanguage, CountryLanguage> = {
+  es: 'es',
+  en: 'en',
+  'pt-BR': 'pt',
+  it: 'it',
+  fr: 'fr',
+};
 
 /** Avisos de desafíos: la preferencia vive en la cuenta; el permiso, en el teléfono. */
 function ChallengePushSetting({
@@ -513,22 +467,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: '#7C3AED',
   },
-  countries: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: spacing.xs,
-    paddingHorizontal: spacing.md,
-    paddingBottom: spacing.md,
-  },
-  country: {
-    paddingHorizontal: spacing.md,
-    minHeight: 34,
-    justifyContent: 'center',
-    borderRadius: radii.pill,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.14)',
-  },
-  countryOn: { borderColor: '#A78BFA', backgroundColor: 'rgba(124, 58, 237, 0.35)' },
   inlineAction: { fontWeight: '800', marginTop: 2 },
   links: {
     flexDirection: 'row',

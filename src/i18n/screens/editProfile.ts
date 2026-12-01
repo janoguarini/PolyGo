@@ -1,40 +1,13 @@
 import type { CosmeticRarity } from '@shared/cosmetics';
+import { countryNameIn } from '@shared/countries';
 import type { AvatarId } from '@shared/profile';
 
 import { defineStrings } from '..';
 
 /**
- * Países y avatares: shared/profile.ts guarda los nombres en español (la base replica los ids). Para
- * la interfaz en inglés se traducen por código de país / id de avatar.
+ * Avatares: shared/profile.ts guarda los nombres en español (la base replica los ids). Para la
+ * interfaz en inglés se traducen por id. Los países salen de shared/countries.ts (todos, por idioma).
  */
-const COUNTRIES_EN: Record<string, string> = {
-  AR: 'Argentina',
-  BO: 'Bolivia',
-  CL: 'Chile',
-  CO: 'Colombia',
-  CR: 'Costa Rica',
-  CU: 'Cuba',
-  EC: 'Ecuador',
-  SV: 'El Salvador',
-  ES: 'Spain',
-  GT: 'Guatemala',
-  HN: 'Honduras',
-  MX: 'Mexico',
-  NI: 'Nicaragua',
-  PA: 'Panama',
-  PY: 'Paraguay',
-  PE: 'Peru',
-  PR: 'Puerto Rico',
-  DO: 'Dominican Republic',
-  UY: 'Uruguay',
-  VE: 'Venezuela',
-  BR: 'Brazil',
-  US: 'United States',
-  GB: 'United Kingdom',
-  IT: 'Italy',
-  FR: 'France',
-  DE: 'Germany',
-};
 
 const ANIMALS_EN: Record<string, string> = {
   fox: 'Fox',
@@ -55,63 +28,7 @@ function avatarNameEn(id: AvatarId, fallback: string): string {
   return a && c ? `${c} ${a.toLowerCase()}` : fallback;
 }
 
-const COUNTRIES_PT: Record<string, string> = {
-  AR: 'Argentina',
-  BO: 'Bolívia',
-  CL: 'Chile',
-  CO: 'Colômbia',
-  CR: 'Costa Rica',
-  CU: 'Cuba',
-  EC: 'Equador',
-  SV: 'El Salvador',
-  ES: 'Espanha',
-  GT: 'Guatemala',
-  HN: 'Honduras',
-  MX: 'México',
-  NI: 'Nicarágua',
-  PA: 'Panamá',
-  PY: 'Paraguai',
-  PE: 'Peru',
-  PR: 'Porto Rico',
-  DO: 'República Dominicana',
-  UY: 'Uruguai',
-  VE: 'Venezuela',
-  BR: 'Brasil',
-  US: 'Estados Unidos',
-  GB: 'Reino Unido',
-  IT: 'Itália',
-  FR: 'França',
-  DE: 'Alemanha',
-};
 
-const COUNTRIES_IT: Record<string, string> = {
-  AR: 'Argentina',
-  BO: 'Bolivia',
-  CL: 'Cile',
-  CO: 'Colombia',
-  CR: 'Costa Rica',
-  CU: 'Cuba',
-  EC: 'Ecuador',
-  SV: 'El Salvador',
-  ES: 'Spagna',
-  GT: 'Guatemala',
-  HN: 'Honduras',
-  MX: 'Messico',
-  NI: 'Nicaragua',
-  PA: 'Panamá',
-  PY: 'Paraguay',
-  PE: 'Perù',
-  PR: 'Porto Rico',
-  DO: 'Repubblica Dominicana',
-  UY: 'Uruguay',
-  VE: 'Venezuela',
-  BR: 'Brasile',
-  US: 'Stati Uniti',
-  GB: 'Regno Unito',
-  IT: 'Italia',
-  FR: 'Francia',
-  DE: 'Germania',
-};
 
 /** Animal (con género gramatical) y color (masculino / femenino) para pt-BR e it. */
 type Gendered = { name: string; feminine: boolean };
@@ -152,34 +69,6 @@ const avatarNameIn =
 const avatarNamePt = avatarNameIn(ANIMALS_PT, COLORS_PT);
 const avatarNameIt = avatarNameIn(ANIMALS_IT, COLORS_IT);
 
-const COUNTRIES_FR: Record<string, string> = {
-  AR: 'Argentine',
-  BO: 'Bolivie',
-  CL: 'Chili',
-  CO: 'Colombie',
-  CR: 'Costa Rica',
-  CU: 'Cuba',
-  EC: 'Équateur',
-  SV: 'Salvador',
-  ES: 'Espagne',
-  GT: 'Guatemala',
-  HN: 'Honduras',
-  MX: 'Mexique',
-  NI: 'Nicaragua',
-  PA: 'Panama',
-  PY: 'Paraguay',
-  PE: 'Pérou',
-  PR: 'Porto Rico',
-  DO: 'République dominicaine',
-  UY: 'Uruguay',
-  VE: 'Venezuela',
-  BR: 'Brésil',
-  US: 'États-Unis',
-  GB: 'Royaume-Uni',
-  IT: 'Italie',
-  FR: 'France',
-  DE: 'Allemagne',
-};
 const ANIMALS_FR: Record<string, Gendered> = {
   fox: { name: 'Renard', feminine: false },
   panda: { name: 'Panda', feminine: false },
@@ -242,7 +131,7 @@ export const editProfileStrings = defineStrings({
       'Aparece junto a tu nombre. En tu perfil público sólo se ve si lo activas en Ajustes.',
     countryA11y: 'País',
     noCountry: 'Sin país',
-    countryName: (_code: string, fallback: string) => fallback,
+    countryName: (code: string, fallback: string) => countryNameIn('es', code) ?? fallback,
     groups: { cosmetic: 'COSMÉTICOS', exclusive: 'EXCLUSIVOS', competitive: 'COMPETITIVO' },
     compatPrefix: (kind: 'frame' | 'background') =>
       `${kind === 'frame' ? 'Marcos' : 'Fondos'} que combinan con `,
@@ -310,7 +199,7 @@ export const editProfileStrings = defineStrings({
       'It shows next to your name. On your public profile it only appears if you turn it on in Settings.',
     countryA11y: 'Country',
     noCountry: 'No country',
-    countryName: (code: string, fallback: string) => COUNTRIES_EN[code] ?? fallback,
+    countryName: (code: string, fallback: string) => countryNameIn('en', code) ?? fallback,
     groups: { cosmetic: 'COSMETIC', exclusive: 'EXCLUSIVE', competitive: 'COMPETITIVE' },
     compatPrefix: (kind: 'frame' | 'background') =>
       `${kind === 'frame' ? 'Frames' : 'Backgrounds'} that go with `,
@@ -378,7 +267,7 @@ export const editProfileStrings = defineStrings({
       'Aparece ao lado do seu nome. No seu perfil público, só aparece se você ativar em Configurações.',
     countryA11y: 'País',
     noCountry: 'Sem país',
-    countryName: (code: string, fallback: string) => COUNTRIES_PT[code] ?? fallback,
+    countryName: (code: string, fallback: string) => countryNameIn('pt', code) ?? fallback,
     groups: { cosmetic: 'COSMÉTICOS', exclusive: 'EXCLUSIVOS', competitive: 'COMPETITIVO' },
     compatPrefix: (kind: 'frame' | 'background') =>
       `${kind === 'frame' ? 'Molduras' : 'Fundos'} que combinam com `,
@@ -446,7 +335,7 @@ export const editProfileStrings = defineStrings({
       'Appare accanto al tuo nome. Nel profilo pubblico si vede solo se lo attivi nelle Impostazioni.',
     countryA11y: 'Paese',
     noCountry: 'Nessun paese',
-    countryName: (code: string, fallback: string) => COUNTRIES_IT[code] ?? fallback,
+    countryName: (code: string, fallback: string) => countryNameIn('it', code) ?? fallback,
     groups: { cosmetic: 'COSMETICI', exclusive: 'ESCLUSIVI', competitive: 'COMPETITIVO' },
     compatPrefix: (kind: 'frame' | 'background') =>
       `${kind === 'frame' ? 'Cornici' : 'Sfondi'} che si abbinano a `,
@@ -516,7 +405,7 @@ export const editProfileStrings = defineStrings({
       'Il s’affiche à côté de ton nom. Sur ton profil public, il n’apparaît que si tu l’actives dans Réglages.',
     countryA11y: 'Pays',
     noCountry: 'Aucun pays',
-    countryName: (code: string, fallback: string) => COUNTRIES_FR[code] ?? fallback,
+    countryName: (code: string, fallback: string) => countryNameIn('fr', code) ?? fallback,
     groups: { cosmetic: 'COSMÉTIQUES', exclusive: 'EXCLUSIFS', competitive: 'COMPÉTITIF' },
     compatPrefix: (kind: 'frame' | 'background') =>
       `${kind === 'frame' ? 'Cadres' : 'Fonds'} qui vont avec `,

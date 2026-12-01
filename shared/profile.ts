@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { COUNTRY_ORDER, countryNameIn, type CountryCode } from './countries';
+
 /** Reglas de perfil compartidas entre formularios y backend (el SQL replica estas reglas). */
 
 export const USERNAME_REGEX = /^[a-z0-9_]{3,20}$/;
@@ -47,35 +49,11 @@ export function suggestUsernames(raw: string, random: () => number = Math.random
 export const DAILY_GOALS = [5, 10, 15, 20] as const;
 export type DailyGoalMinutes = (typeof DAILY_GOALS)[number];
 
-/** Países seleccionables (profiles.region, ISO 3166-1 alfa-2). Primero los hispanohablantes. */
-export const COUNTRIES = [
-  { code: 'AR', name: 'Argentina' },
-  { code: 'BO', name: 'Bolivia' },
-  { code: 'CL', name: 'Chile' },
-  { code: 'CO', name: 'Colombia' },
-  { code: 'CR', name: 'Costa Rica' },
-  { code: 'CU', name: 'Cuba' },
-  { code: 'EC', name: 'Ecuador' },
-  { code: 'SV', name: 'El Salvador' },
-  { code: 'ES', name: 'España' },
-  { code: 'GT', name: 'Guatemala' },
-  { code: 'HN', name: 'Honduras' },
-  { code: 'MX', name: 'México' },
-  { code: 'NI', name: 'Nicaragua' },
-  { code: 'PA', name: 'Panamá' },
-  { code: 'PY', name: 'Paraguay' },
-  { code: 'PE', name: 'Perú' },
-  { code: 'PR', name: 'Puerto Rico' },
-  { code: 'DO', name: 'República Dominicana' },
-  { code: 'UY', name: 'Uruguay' },
-  { code: 'VE', name: 'Venezuela' },
-  { code: 'BR', name: 'Brasil' },
-  { code: 'US', name: 'Estados Unidos' },
-  { code: 'GB', name: 'Reino Unido' },
-  { code: 'IT', name: 'Italia' },
-  { code: 'FR', name: 'Francia' },
-  { code: 'DE', name: 'Alemania' },
-] as const;
+/** Países seleccionables (profiles.region, ISO 3166-1 alfa-2): todos, con el nombre en español. */
+export const COUNTRIES: readonly { code: CountryCode; name: string }[] = COUNTRY_ORDER.es.map((code) => ({
+  code,
+  name: countryNameIn('es', code)!,
+}));
 
 /** Bandera emoji de un código de país de dos letras (indicadores regionales Unicode). */
 export function flagEmoji(code: string | null | undefined): string | null {
