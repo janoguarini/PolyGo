@@ -1,0 +1,55 @@
+# Qué NO sube EAS Build. Con este archivo EAS deja de leer .gitignore: la primera parte lo repite entero.
+# https://expo.fyi/eas-build-archive
+
+# ── Copia de .gitignore ─────────────────────────────────────────────
+node_modules/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+.metro-health-check*
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+.DS_Store
+*.pem
+.env*.local
+*.tsbuildinfo
+/ios
+/android
+.env
+server/.env
+server/dist/
+coverage/
+website/dist/
+.netlify
+/build/
+supabase/.temp/
+
+# ── Fuera del build de la app (no los importa src/ ni shared/) ───────
+# Ojo: content/ y supabase/functions/ SÍ se importan desde la app; no agregarlos acá.
+.git/
+.claude/
+.github/
+admin/
+server/
+batch/
+ops/
+tools/
+docs/
+website/
+supabase/migrations/
+supabase/recovery-review/
+supabase/pending/
+supabase/tests/
+supabase/rollback/
+# Arte original suelto en la raíz (la app usa las versiones de assets/).
+/*.png
+PROJECT_AUDIT.md
