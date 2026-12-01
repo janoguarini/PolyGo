@@ -85,6 +85,9 @@ export function ProfileHeader({
   const styles = useStyles();
   const t = useStrings(headerStrings);
   const flag = flagEmoji(profile.region);
+  const showHandle =
+    Boolean(profile.display_name?.trim()) &&
+    profile.display_name!.trim().toLowerCase() !== (profile.username ?? '').toLowerCase();
   const flair = useProfileFlair(profile.id);
   const badges = flair.data?.badges ?? [];
   // Aura dorada: recompensa máxima de invitaciones (10 amigos válidos).
@@ -150,7 +153,8 @@ export function ProfileHeader({
               ) : null}
             </View>
             {subtitle !== undefined ? subtitle : null}
-            {subtitle === undefined ? (
+            {/* El @usuario sólo si agrega algo: con un nombre visible distinto (si no, repetiría el nombre). */}
+            {subtitle === undefined && showHandle ? (
               // Pastilla oscura detrás: se lee sobre cualquier fondo ilustrado (cielos y montañas claros).
               <View style={styles.handle}>
                 <Text style={styles.handleText} numberOfLines={1}>

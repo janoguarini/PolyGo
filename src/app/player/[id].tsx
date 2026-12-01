@@ -29,6 +29,7 @@ import { familyLevels } from '@/features/profile/families';
 import { usePublicProfile } from '@/features/profile/hooks';
 import { useLocale, useStrings } from '@/i18n';
 import { playerStrings } from '@/i18n/screens/player';
+import { PlayerTitle } from '@/features/xp/PlayerTitle';
 import { PlayerXpPanel } from '@/features/xp/PlayerXpPanel';
 import { STARTING_XP } from '@/features/xp/startingXp';
 
@@ -120,6 +121,8 @@ export default function PlayerScreen() {
         rating={headerRating}
         readonly
         showRank={false}
+        // Igual que el perfil propio: Nombre y debajo el título (el de su nivel), sin @usuario repetido.
+        subtitle={xp ? <PlayerTitle xp={xp} /> : null}
         footer={xp ? <PlayerXpPanel xp={xp} /> : null}
       />
       {/* Igual que el perfil propio: rango, y debajo partidas, victorias y % de victorias. */}
