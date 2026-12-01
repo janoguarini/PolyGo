@@ -1,6 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import { Swords, UserPlus } from 'lucide-react-native';
+import { ChevronRight, Gift, Swords } from 'lucide-react-native';
 import { Image, Pressable, StyleSheet, View } from 'react-native';
 
 import {
@@ -171,12 +171,33 @@ export function ChallengeFriendsCard({ friends }: { friends: FriendEntry[] }) {
           onPress={() => router.push('/challenge-friend')}
           style={styles.glowButton}
         />
-        <Button
-          label={t.addFriends}
-          variant="ghost"
-          icon={<UserPlus color={colors.textMuted} size={18} />}
+        {/* Invitar tiene premios (Plus, skins): caja dorada a la vista, no un botón escondido. */}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`${t.addFriends}. ${t.inviteRewards}`}
           onPress={() => router.push('/invite-friends')}
-        />
+          style={({ pressed }) => [pressed && styles.invitePressed]}
+        >
+          <LinearGradient
+            colors={['rgba(245, 197, 66, 0.24)', 'rgba(245, 197, 66, 0.07)']}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={styles.invite}
+          >
+            <View style={styles.inviteIcon}>
+              <Gift color={colors.brandSolid} size={22} strokeWidth={2.4} />
+            </View>
+            <View style={styles.inviteText}>
+              <Text variant="bodyStrong" color="textStrong">
+                {t.addFriends}
+              </Text>
+              <Text variant="caption" color="gold" numberOfLines={1}>
+                {t.inviteRewards}
+              </Text>
+            </View>
+            <ChevronRight color={colors.gold} size={22} />
+          </LinearGradient>
+        </Pressable>
       </LinearGradient>
     </View>
   );
@@ -231,5 +252,25 @@ const useStyles = themedStyles(() =>
     },
     pillHighlight: { backgroundColor: colors.successDeep },
     pressed: { opacity: 0.75 },
+    invite: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.md,
+      paddingVertical: spacing.md,
+      paddingHorizontal: spacing.md,
+      borderRadius: radii.lg,
+      borderWidth: 1.5,
+      borderColor: colors.gold,
+    },
+    inviteIcon: {
+      width: 42,
+      height: 42,
+      borderRadius: 21,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: colors.gold,
+    },
+    inviteText: { flex: 1, gap: 2 },
+    invitePressed: { opacity: 0.85, transform: [{ scale: 0.98 }] },
   }),
 );
