@@ -652,7 +652,7 @@ function classifyPairs(input) {
   const done = /* @__PURE__ */ new Set();
   for (const p of wrong) {
     if (done.has(p.left)) continue;
-    const other = wrong.find((q7) => q7.left !== p.left && correct.get(q7.left) === p.right);
+    const other = wrong.find((q8) => q8.left !== p.left && correct.get(q8.left) === p.right);
     if (other && correct.get(p.left) === other.right) {
       tags.push({
         pattern: "confusion",
@@ -3849,19 +3849,19 @@ function orderMove(ctx) {
   if (gk.join("|") === ek.join("|")) return null;
   for (const b of blocksOf(e)) {
     const bk = ek.slice(b.start, b.start + b.len);
-    for (let q7 = 0; q7 + b.len <= g.length; q7++) {
-      if (q7 === b.start || !bk.every((k, i) => gk[q7 + i] === k)) continue;
-      const gRest = g.map((_, i) => i).filter((i) => i < q7 || i >= q7 + b.len);
+    for (let q8 = 0; q8 + b.len <= g.length; q8++) {
+      if (q8 === b.start || !bk.every((k, i) => gk[q8 + i] === k)) continue;
+      const gRest = g.map((_, i) => i).filter((i) => i < q8 || i >= q8 + b.len);
       const eRest = e.map((_, i) => i).filter((i) => i < b.start || i >= b.start + b.len);
       if (!gRest.every((gi, n) => gk[gi] === ek[eRest[n]])) continue;
       const pairs = [
-        ...bk.map((_, i) => ({ g: g[q7 + i], e: e[b.start + i], at: b.start + i })),
+        ...bk.map((_, i) => ({ g: g[q8 + i], e: e[b.start + i], at: b.start + i })),
         ...gRest.map((gi, n) => ({ g: g[gi], e: e[eRest[n]], at: eRest[n] }))
       ].filter((p) => toneOnly(p.g, p.e));
-      const later = q7 > b.start;
+      const later = q8 > b.start;
       let error;
       if (b.kind === "time") {
-        error = later && q7 > 0 && !subjectOnly(g.slice(0, q7)) && !(b.start === 0 && q7 <= 3);
+        error = later && q8 > 0 && !subjectOnly(g.slice(0, q8)) && !(b.start === 0 && q8 <= 3);
       } else if (b.kind === "place") {
         error = later;
       } else {
@@ -4210,6 +4210,101 @@ function retag5(t) {
 }
 registerRulePack("zh", "es", { classify: classify6, wholeAnswer: wholeAnswer5, ignore: ignore4, retag: retag5, possiblyValid: possiblyValid4 });
 
+// shared/errorPatternsEnIt.ts
+var FALSE_FRIENDS2 = {
+  actually: { right: ["currently", "now", "nowadays"], word: "attualmente" },
+  library: { right: ["bookstore", "bookshop"], word: "libreria" },
+  camera: { right: ["room", "bedroom"], word: "camera" },
+  argument: { right: ["topic", "subject"], word: "argomento" },
+  eventually: { right: ["possibly", "maybe"], word: "eventualmente" },
+  sensible: { right: ["sensitive"], word: "sensibile" },
+  parents: { right: ["relatives"], word: "parenti" },
+  morbid: { right: ["soft"], word: "morbido" },
+  factory: { right: ["farm"], word: "fattoria" },
+  fabric: { right: ["factory"], word: "fabbrica" },
+  educated: { right: ["polite"], word: "educato" },
+  annoyed: { right: ["bored"], word: "annoiato" },
+  lecture: { right: ["reading"], word: "lettura" },
+  magazine: { right: ["warehouse", "storeroom"], word: "magazzino" },
+  romance: { right: ["novel"], word: "romanzo" },
+  sympathetic: { right: ["friendly", "nice"], word: "simpatico" },
+  notice: { right: ["news"], word: "notizia" },
+  convenient: { right: ["cheap"], word: "conveniente" },
+  delusion: { right: ["disappointment"], word: "delusione" },
+  crude: { right: ["raw"], word: "crudo" },
+  rumor: { right: ["noise"], word: "rumore" },
+  rumour: { right: ["noise"], word: "rumore" },
+  pretend: { right: ["expect"], word: "pretendere" },
+  assist: { right: ["attend", "watch"], word: "assistere" }
+};
+var ITALIAN_ONLY = /* @__PURE__ */ new Set([
+  "il",
+  "gli",
+  "della",
+  "dello",
+  "delle",
+  "nel",
+  "nella",
+  "alla",
+  "sono",
+  "è",
+  "con",
+  "molto",
+  "di",
+  "che",
+  "non",
+  "mio",
+  "miei",
+  "mie",
+  "tuo",
+  "tua",
+  "suo",
+  "sua",
+  "nostro",
+  "nostra",
+  "io",
+  "lui",
+  "lei",
+  "noi",
+  "voi",
+  "loro",
+  "ho",
+  "hai",
+  "abbiamo",
+  "hanno",
+  "sei",
+  "siamo",
+  "sta",
+  "sto",
+  "ciao",
+  "grazie",
+  "anche",
+  "perché",
+  "perche",
+  "quando",
+  "dove",
+  "questo",
+  "questa",
+  "quello",
+  "quella",
+  "bene",
+  "buongiorno",
+  "sì",
+  "più",
+  "oggi",
+  "ieri",
+  "domani",
+  "sempre",
+  "mai",
+  "ancora",
+  "tutto",
+  "cosa",
+  "una",
+  "uno"
+]);
+registerRulePack("en", "it", englishRulePack({ falseFriends: FALSE_FRIENDS2, leak: ITALIAN_ONLY }));
+var falseFriendSourceIt = (word) => FALSE_FRIENDS2[word]?.word ?? null;
+
 // shared/coachKits.ts
 var courseKey = (c) => `${c.target}<${c.source}`;
 var duel = (sentence, answer, wrong, help) => ({
@@ -4235,17 +4330,17 @@ var guillemets = (w) => `«${w}»`;
 var curly = (w) => `“${w}”`;
 var NNBSP = " ";
 var frQuote = (w) => `«${NNBSP}${w}${NNBSP}»`;
-function genericCopies(q7, t) {
+function genericCopies(q8, t) {
   return {
     confusion: (s) => {
       const [a, b] = s.pair ?? pairOf(s);
-      return { title: t.confusion(q7(a), q7(b)), explain: t.confusionExplain };
+      return { title: t.confusion(q8(a), q8(b)), explain: t.confusionExplain };
     },
     sound_alike: (s) => {
       const [g, e] = pairOf(s);
       const phrase = g.includes(" ") || e.includes(" ");
       return {
-        title: t.soundAlike(q7(e), q7(g)),
+        title: t.soundAlike(q8(e), q8(g)),
         explain: phrase ? t.soundAlikePhraseExplain : t.soundAlikeExplain
       };
     },
@@ -4253,17 +4348,17 @@ function genericCopies(q7, t) {
       const [word, chosen] = s.pair ?? ["", ""];
       const right = s.examples[0]?.expected ?? "";
       return {
-        title: t.meaningTitle(q7(word), q7(chosen)),
-        explain: t.meaningExplain(q7(word), q7(right))
+        title: t.meaningTitle(q8(word), q8(chosen)),
+        explain: t.meaningExplain(q8(word), q8(right))
       };
     },
     spelling: (s) => {
       const [g, e] = pairOf(s);
-      return { title: t.spelling(q7(g), q7(e)), explain: t.spellingExplain };
+      return { title: t.spelling(q8(g), q8(e)), explain: t.spellingExplain };
     },
     missing_word: (s) => {
       const [, e] = pairOf(s);
-      return { title: t.missing(q7(e)), explain: t.missingExplain };
+      return { title: t.missing(q8(e)), explain: t.missingExplain };
     },
     word_order: () => ({ title: t.orderTitle, explain: t.orderExplain })
   };
@@ -7267,6 +7362,503 @@ var PROBES6 = {
 };
 registerCoachKit("zh", "es", { catalog: CATALOG6, short: SHORT6, drills: DRILLS6, probes: PROBES6 });
 
+// shared/coachKitEnIt.ts
+var { q: q7 } = coachText("it");
+var CATALOG7 = {
+  "en.perfect_participle": (s) => {
+    const [g, e] = pairOf(s);
+    const varied4 = new Set(s.examples.map((x) => x.expected)).size > 1;
+    return {
+      title: varied4 ? "Con have/has non usi il participio" : g ? `Con have/has usi ${q7(g)} invece di ${q7(e)}` : "Ti manca il have/has del present perfect",
+      explain: "Dopo have, has o had va il participio: «has gone», «have taken», «have written». Non il passato («went») né la forma in -ing."
+    };
+  },
+  "en.perfect_time": (s) => {
+    const [g] = pairOf(s);
+    const verb = /^(have|has|had)\b/.test(g);
+    return {
+      title: g && !verb ? `Usi ${q7(g)} con il present perfect` : "Mescoli il present perfect con un tempo concluso",
+      explain: "In italiano «sono andato ieri» va bene, in inglese no: con «ago», «yesterday» o «last year» si usa il past simple («I went… two years ago»), non «I have gone»."
+    };
+  },
+  "en.past_tense": (s) => {
+    const [g, e] = pairOf(s);
+    return {
+      title: `Resti al presente: ${q7(g)} invece di ${q7(e)}`,
+      explain: "Se in italiano dici «ho scritto», «sono andato», «ho preso», in inglese il verbo va al passato: wrote, went, took."
+    };
+  },
+  "en.verb_form": (s) => {
+    const [g, e] = pairOf(s);
+    return {
+      title: `Cambi la forma del verbo: ${q7(g)} invece di ${q7(e)}`,
+      explain: "È il verbo giusto, ma non nella forma che chiede la frase. Guarda cosa c’è prima (he/she, have, to…)."
+    };
+  },
+  "en.was_were": (s) => {
+    const [g, e] = pairOf(s);
+    return {
+      title: `Confondi ${q7(g)} con ${q7(e)}`,
+      explain: "I/he/she/it → was. You/we/they → were. «She was happy», «They were happy»."
+    };
+  },
+  "en.be_agreement": (s) => {
+    const [g, e] = pairOf(s);
+    return {
+      title: `Confondi ${q7(g)} con ${q7(e)}`,
+      explain: "I → am. He/she/it → is. You/we/they → are."
+    };
+  },
+  "en.third_person_s": (s) => {
+    const [g, e] = pairOf(s);
+    return {
+      title: `Ti sfugge la -s: ${q7(g)} invece di ${q7(e)}`,
+      explain: "Con he, she o it il verbo al presente prende la -s: «she plays», «he works», «it rains»."
+    };
+  },
+  "en.false_friend": (s) => {
+    const [g, e] = pairOf(s);
+    const italian = falseFriendSourceIt(g);
+    return {
+      // «camera» se escribe igual en inglés y en italiano: «camera non è camera» no se entiende.
+      title: italian === g ? `Falso amico: in inglese ${q7(g)} è un’altra cosa` : `Falso amico: ${q7(g)} non è ${italian ? q7(italian) : "quello che sembra"}`,
+      explain: italian === g ? `In inglese ${q7(g)} non ha il significato italiano. Quello che cercavi è ${q7(e)}.` : `${q7(g)} somiglia all’italiano, ma vuol dire un’altra cosa. Quello che cercavi è ${q7(e)}.`
+    };
+  },
+  "en.l1_leak": (s) => {
+    const [g, e] = pairOf(s);
+    return {
+      title: e ? `Ti scappa l’italiano: ${q7(g)} invece di ${q7(e)}` : `Ti scappa l’italiano: ${q7(g)}`,
+      explain: "Succede quando scrivi in fretta pensando in italiano. Rileggi la frase a bassa voce prima di inviarla."
+    };
+  },
+  "en.twice": () => ({
+    title: "Traduci «due volte» parola per parola",
+    explain: "In inglese si dice «once» (una volta) e «twice» (due volte). Da tre in poi: «three times»."
+  }),
+  "en.article": (s) => {
+    const [g, e] = pairOf(s);
+    return {
+      title: e ? `Ti manca l’articolo ${q7(e)}` : `Metti l’articolo ${q7(g)} di troppo`,
+      explain: "L’articolo inglese non coincide sempre con l’italiano: «I am a teacher» (con «a», anche se dici «sono insegnante»), ma «I like music» (senza «the», anche se dici «mi piace la musica»)."
+    };
+  },
+  "en.a_an": (s) => {
+    const [g, e] = pairOf(s);
+    return {
+      title: `Usi ${q7(g)} invece di ${q7(e)}`,
+      explain: "«An» va prima di un suono vocalico: «an apple», «an hour». Altrimenti «a»: «a car», «a university»."
+    };
+  },
+  "en.too": () => ({
+    title: "Ti manca il «too» quando ricambi un saluto",
+    explain: "Per ricambiare si aggiunge «too» alla fine: «Nice to meet you too», «You too»."
+  }),
+  word_order: () => ({
+    title: "L’ordine delle parole",
+    explain: "In inglese l’ordine base è chi + verbo + il resto: «I play the guitar every day». L’aggettivo va prima del nome: «a red car»."
+  })
+};
+var SHORT7 = {
+  "en.perfect_participle": "have + participio",
+  "en.perfect_time": "Present perfect",
+  "en.past_tense": "Passato",
+  "en.verb_form": "Forma del verbo",
+  "en.was_were": "was / were",
+  "en.be_agreement": "am / is / are",
+  "en.third_person_s": "La -s di he/she",
+  "en.false_friend": "Falso amico",
+  "en.l1_leak": "Niente italiano",
+  "en.twice": "once / twice",
+  "en.article": "Articoli",
+  "en.a_an": "a / an",
+  "en.too": "too"
+};
+var DRILLS7 = {
+  "en.perfect_participle": {
+    duels: [
+      duel("She has ___ to the supermarket.", "gone", ["went", "go"], "È andata al supermercato."),
+      duel(
+        "I have ___ three emails today.",
+        "written",
+        ["wrote", "write"],
+        "Oggi ho scritto tre email."
+      ),
+      duel(
+        "We have ___ a lot of photos.",
+        "taken",
+        ["took", "taking"],
+        "Abbiamo fatto tante foto."
+      ),
+      duel(
+        "Have you ever ___ to a famous person?",
+        "spoken",
+        ["spoke", "speak"],
+        "Hai mai parlato con una persona famosa?"
+      ),
+      duel(
+        "He has ___ his keys again.",
+        "lost",
+        ["lose", "losing"],
+        "Ha perso di nuovo le chiavi."
+      ),
+      duel(
+        "They have ___ that movie twice.",
+        "seen",
+        ["saw", "see"],
+        "Hanno visto quel film due volte."
+      ),
+      duel("I have never ___ sushi.", "eaten", ["ate", "eat"], "Non ho mai mangiato sushi."),
+      duel("She has ___ the book already.", "read", ["reading", "reads"], "Ha già letto il libro.")
+    ],
+    builds: [
+      { sentence: "She has gone to work.", help: "È andata al lavoro." },
+      { sentence: "I have written a long email.", help: "Ho scritto un’email lunga." },
+      { sentence: "We have never seen snow.", help: "Non abbiamo mai visto la neve." }
+    ]
+  },
+  "en.perfect_time": {
+    duels: [
+      duel(
+        "I ___ to Paris two years ago.",
+        "went",
+        ["have gone"],
+        "Sono andato a Parigi due anni fa."
+      ),
+      duel(
+        "I have visited five countries ___.",
+        "so far",
+        ["ago", "yesterday"],
+        "Finora ho visitato cinque paesi."
+      ),
+      duel("She ___ me yesterday.", "called", ["has called"], "Mi ha chiamato ieri."),
+      duel("We have lived here ___ 2020.", "since", ["ago", "last year"], "Viviamo qui dal 2020."),
+      duel(
+        "They ___ the house last year.",
+        "bought",
+        ["have bought"],
+        "Hanno comprato la casa l’anno scorso."
+      ),
+      duel("Have you finished ___?", "yet", ["yesterday", "ago"], "Hai già finito?")
+    ],
+    builds: [
+      { sentence: "I saw her two days ago.", help: "L’ho vista due giorni fa." },
+      { sentence: "We have been here since Monday.", help: "Siamo qui da lunedì." }
+    ]
+  },
+  "en.past_tense": {
+    duels: [
+      duel("Yesterday I ___ a long email.", "wrote", ["write"], "Ieri ho scritto un’email lunga."),
+      duel(
+        "Last week we ___ to the beach.",
+        "went",
+        ["go"],
+        "La settimana scorsa siamo andati al mare."
+      ),
+      duel(
+        "She ___ a new phone on Monday.",
+        "bought",
+        ["buys", "buy"],
+        "Lunedì si è comprata un telefono nuovo."
+      ),
+      duel("I ___ the train this morning.", "took", ["take"], "Stamattina ho preso il treno."),
+      duel(
+        "He ___ me the truth last night.",
+        "told",
+        ["tells", "tell"],
+        "Ieri sera mi ha detto la verità."
+      ),
+      duel(
+        "We ___ pizza for dinner yesterday.",
+        "ate",
+        ["eat"],
+        "Ieri a cena abbiamo mangiato la pizza."
+      )
+    ],
+    builds: [
+      { sentence: "I wrote a letter yesterday.", help: "Ieri ho scritto una lettera." },
+      { sentence: "We went to the cinema last night.", help: "Ieri sera siamo andati al cinema." }
+    ]
+  },
+  "en.was_were": {
+    duels: [
+      duel("She ___ very happy.", "was", ["were"], "Era molto felice."),
+      duel("They ___ at home last night.", "were", ["was"], "Ieri sera erano a casa."),
+      duel("I ___ tired after work.", "was", ["were"], "Ero stanco dopo il lavoro."),
+      duel("You ___ right!", "were", ["was"], "Avevi ragione!"),
+      duel("The children ___ in the garden.", "were", ["was"], "I bambini erano in giardino."),
+      duel(
+        "My brother ___ a student last year.",
+        "was",
+        ["were"],
+        "L’anno scorso mio fratello era studente."
+      ),
+      duel("We ___ late for the class.", "were", ["was"], "Eravamo in ritardo per la lezione.")
+    ],
+    builds: [
+      { sentence: "They were very happy.", help: "Erano molto felici." },
+      { sentence: "I was a student last year.", help: "L’anno scorso ero studente." }
+    ]
+  },
+  "en.be_agreement": {
+    duels: [
+      duel("I ___ a teacher.", "am", ["is", "are"], "Sono insegnante."),
+      duel("They ___ tired.", "are", ["is", "am"], "Sono stanchi."),
+      duel("She ___ my sister.", "is", ["are", "am"], "Lei è mia sorella."),
+      duel("We ___ from Italy.", "are", ["is", "am"], "Siamo italiani."),
+      duel("It ___ cold today.", "is", ["are", "am"], "Oggi fa freddo."),
+      duel("You ___ very kind.", "are", ["is", "am"], "Sei molto gentile.")
+    ],
+    builds: [
+      { sentence: "We are from Italy.", help: "Siamo italiani." },
+      { sentence: "She is my best friend.", help: "Lei è la mia migliore amica." }
+    ]
+  },
+  "en.third_person_s": {
+    duels: [
+      duel("She ___ tennis on Sundays.", "plays", ["play"], "La domenica gioca a tennis."),
+      duel("He ___ in a bank.", "works", ["work"], "Lavora in banca."),
+      duel(
+        "My mother ___ coffee every morning.",
+        "drinks",
+        ["drink"],
+        "Mia madre beve il caffè ogni mattina."
+      ),
+      duel("It ___ a lot in April.", "rains", ["rain"], "Ad aprile piove molto."),
+      duel("They ___ English at school.", "study", ["studies"], "Studiano inglese a scuola."),
+      duel(
+        "Tom ___ to music every day.",
+        "listens",
+        ["listen"],
+        "Tom ascolta musica tutti i giorni."
+      ),
+      duel("She ___ TV at night.", "watches", ["watch"], "La sera guarda la TV.")
+    ],
+    builds: [
+      { sentence: "He plays the guitar every day.", help: "Suona la chitarra tutti i giorni." },
+      { sentence: "She lives in London.", help: "Abita a Londra." }
+    ]
+  },
+  "en.false_friend": {
+    duels: [
+      duel("I ___ live in Rome.", "currently", ["actually"], "Attualmente vivo a Roma."),
+      duel(
+        "I bought a novel at the ___.",
+        "bookstore",
+        ["library"],
+        "Ho comprato un romanzo in libreria."
+      ),
+      duel("My ___ has a big window.", "room", ["camera"], "La mia camera ha una finestra grande."),
+      duel(
+        "Football is my favorite ___ of conversation.",
+        "topic",
+        ["argument"],
+        "Il calcio è il mio argomento di conversazione preferito."
+      ),
+      duel(
+        "He is very ___: he cries at every movie.",
+        "sensitive",
+        ["sensible"],
+        "È molto sensibile: piange a ogni film."
+      ),
+      duel(
+        "My cousins and uncles are my ___.",
+        "relatives",
+        ["parents"],
+        "I miei cugini e i miei zii sono i miei parenti."
+      ),
+      duel("This bed is very ___.", "soft", ["morbid"], "Questo letto è molto morbido."),
+      duel(
+        "The ___ is full of boxes.",
+        "warehouse",
+        ["magazine"],
+        "Il magazzino è pieno di scatole."
+      )
+    ],
+    builds: [
+      { sentence: "I currently work from home.", help: "Attualmente lavoro da casa." },
+      { sentence: "My room is very small.", help: "La mia camera è molto piccola." }
+    ]
+  },
+  "en.l1_leak": {
+    duels: [
+      duel("___ name is Marco.", "My", ["Mio"], "Mi chiamo Marco."),
+      duel("Coffee ___ milk, please.", "with", ["con"], "Un caffè con latte, per favore."),
+      duel("I am ___ tired.", "very", ["molto"], "Sono molto stanco."),
+      duel("This is ___ brother.", "my", ["mio"], "Questo è mio fratello."),
+      duel("I do ___ eat meat.", "not", ["non"], "Non mangio carne."),
+      duel("___ live in Milan.", "We", ["Noi"], "Noi abitiamo a Milano.")
+    ],
+    builds: [
+      { sentence: "My name is Marco.", help: "Mi chiamo Marco." },
+      { sentence: "I like coffee with milk.", help: "Mi piace il caffè con il latte." }
+    ]
+  },
+  "en.twice": {
+    duels: [
+      duel(
+        "I have been to England ___.",
+        "twice",
+        ["two times"],
+        "Sono stato in Inghilterra due volte."
+      ),
+      duel(
+        "I go to the gym ___ a week.",
+        "twice",
+        ["two times"],
+        "Vado in palestra due volte a settimana."
+      ),
+      duel("I only saw him ___.", "once", ["one time"], "L’ho visto solo una volta."),
+      duel("We meet ___ a month.", "once", ["one time"], "Ci vediamo una volta al mese.")
+    ],
+    builds: [
+      { sentence: "I have been there twice.", help: "Ci sono stato due volte." },
+      { sentence: "We eat out once a week.", help: "Mangiamo fuori una volta a settimana." }
+    ]
+  },
+  "en.article": {
+    duels: [
+      duel("I am ___ teacher.", "a", ["(niente)"], "Sono insegnante."),
+      duel("I like ___ music.", "(niente)", ["the"], "Mi piace la musica."),
+      duel("She is ___ engineer.", "an", ["(niente)"], "Fa l’ingegnere."),
+      duel("___ life is beautiful.", "(niente)", ["The"], "La vita è bella."),
+      duel("He has ___ car.", "a", ["(niente)"], "Ha la macchina."),
+      duel("I play ___ guitar.", "the", ["(niente)"], "Suono la chitarra.")
+    ],
+    builds: [
+      { sentence: "I am a doctor.", help: "Sono medico." },
+      { sentence: "I love music.", help: "Amo la musica." }
+    ]
+  },
+  "en.a_an": {
+    duels: [
+      duel("I eat ___ apple every day.", "an", ["a"], "Mangio una mela tutti i giorni."),
+      duel("She has ___ car.", "a", ["an"], "Ha una macchina."),
+      duel("It takes ___ hour.", "an", ["a"], "Ci vuole un’ora."),
+      duel("He goes to ___ university in Spain.", "a", ["an"], "Va in un’università in Spagna."),
+      duel("I need ___ umbrella.", "an", ["a"], "Mi serve un ombrello."),
+      duel("This is ___ easy question.", "an", ["a"], "Questa è una domanda facile.")
+    ],
+    builds: [
+      { sentence: "I have an orange and a banana.", help: "Ho un’arancia e una banana." },
+      { sentence: "She is an English teacher.", help: "È un’insegnante di inglese." }
+    ]
+  },
+  "en.too": {
+    duels: [
+      duel(
+        "— Nice to meet you. — Nice to meet you ___.",
+        "too",
+        ["also"],
+        "— Piacere. — Piacere mio."
+      ),
+      duel("— Have a nice day! — You ___!", "too", ["also"], "— Buona giornata! — Anche a te!"),
+      duel("— I love you. — I love you ___.", "too", ["also"], "— Ti amo. — Anch’io ti amo."),
+      duel("— I am hungry. — Me ___!", "too", ["also"], "— Ho fame. — Anch’io!")
+    ],
+    builds: [
+      { sentence: "Nice to meet you too.", help: "Piacere mio." },
+      { sentence: "I love you too.", help: "Anch’io ti amo." }
+    ]
+  }
+};
+var PROBES7 = {
+  // A1: lo primero que se le escapa a quien habla italiano.
+  basic: [
+    {
+      kind: "choice",
+      pattern: "en.be_agreement",
+      sentence: "They ___ tired.",
+      answer: "are",
+      wrong: ["is"],
+      help: "Sono stanchi."
+    },
+    {
+      kind: "choice",
+      pattern: "en.third_person_s",
+      sentence: "She ___ tennis on Sundays.",
+      answer: "plays",
+      wrong: ["play"],
+      help: "La domenica gioca a tennis."
+    },
+    {
+      kind: "choice",
+      pattern: "en.a_an",
+      sentence: "I eat ___ apple every day.",
+      answer: "an",
+      wrong: ["a"],
+      help: "Mangio una mela tutti i giorni."
+    },
+    {
+      kind: "choice",
+      pattern: "en.false_friend",
+      sentence: "My ___ has a big window.",
+      answer: "room",
+      wrong: ["camera"],
+      help: "La mia camera ha una finestra grande."
+    },
+    {
+      kind: "choice",
+      pattern: "en.too",
+      sentence: "— Nice to meet you. — Nice to meet you ___.",
+      answer: "too",
+      wrong: ["also"],
+      help: "— Piacere. — Piacere mio."
+    },
+    { kind: "write", source: "Mio fratello è alto.", answer: "My brother is tall.", accepted: [] }
+  ],
+  // A2 en adelante: tiempos verbales y calcos.
+  intermediate: [
+    {
+      kind: "choice",
+      pattern: "en.was_were",
+      sentence: "They ___ at home last night.",
+      answer: "were",
+      wrong: ["was"],
+      help: "Ieri sera erano a casa."
+    },
+    {
+      kind: "choice",
+      pattern: "en.perfect_participle",
+      sentence: "She has ___ to the supermarket.",
+      answer: "gone",
+      wrong: ["went", "go"],
+      help: "È andata al supermercato."
+    },
+    {
+      kind: "choice",
+      pattern: "en.perfect_time",
+      sentence: "I ___ to Paris two years ago.",
+      answer: "went",
+      wrong: ["have gone"],
+      help: "Sono andato a Parigi due anni fa."
+    },
+    {
+      kind: "choice",
+      pattern: "en.twice",
+      sentence: "I have been to England ___.",
+      answer: "twice",
+      wrong: ["two times"],
+      help: "Sono stato in Inghilterra due volte."
+    },
+    {
+      kind: "choice",
+      pattern: "en.false_friend",
+      sentence: "I ___ live in Rome.",
+      answer: "currently",
+      wrong: ["actually"],
+      help: "Attualmente vivo a Roma."
+    },
+    {
+      kind: "write",
+      source: "Ieri ho scritto un’email lunga.",
+      answer: "Yesterday I wrote a long email.",
+      accepted: ["I wrote a long email yesterday."]
+    }
+  ]
+};
+registerCoachKit("en", "it", { catalog: CATALOG7, short: SHORT7, drills: DRILLS7, probes: PROBES7 });
+
 // shared/errorPatternCatalog.ts
 function describePattern(s, course) {
   const copy = coachKit(course)?.catalog[s.pattern] ?? coachText(course.source).generic[s.pattern];
@@ -7307,7 +7899,7 @@ var STIMULUS_VISUAL_LIMITS = {
 };
 
 // shared/coachPatterns.ts
-var CLASSIFIER_VERSION = "patterns.1.4.0";
+var CLASSIFIER_VERSION = "patterns.1.5.0";
 var isType = (t) => typeof t === "string" && EXERCISE_TYPES.includes(t);
 function parseAnswer(raw) {
   if (!raw || typeof raw !== "object") return null;
