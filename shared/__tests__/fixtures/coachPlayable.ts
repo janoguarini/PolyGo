@@ -4,6 +4,30 @@
  */
 import { coachCheckAnswer as checkAnswer } from '../../coachSession';
 import type { Exercise, UserAnswer } from '../../exercises';
+import { HAN } from '../../languages';
+
+const PUNCTUATION = /[.,!?。？！，、]/g;
+
+/**
+ * Las fichas en el orden de la respuesta. En chino la respuesta va sin espacios («我明天去北京。»):
+ * se reconstruye emparejando las fichas contra la frase.
+ */
+function orderedTokens(tokens: readonly string[], answer: string): string[] | null {
+  if (!HAN.test(answer)) return answer.replace(PUNCTUATION, '').split(/\s+/);
+  const text = answer.replace(PUNCTUATION, '').replace(/\s+/g, '');
+  const go = (at: number, left: readonly string[]): string[] | null => {
+    if (at === text.length) return left.length === 0 ? [] : null;
+    for (const t of new Set(left)) {
+      if (!text.startsWith(t, at)) continue;
+      const rest = [...left];
+      rest.splice(rest.indexOf(t), 1);
+      const tail = go(at + t.length, rest);
+      if (tail) return [t, ...tail];
+    }
+    return null;
+  };
+  return go(0, tokens);
+}
 
 /** Respuesta correcta de un ejercicio armado por el Coach. */
 export function rightAnswer(e: Exercise): UserAnswer {
@@ -12,7 +36,7 @@ export function rightAnswer(e: Exercise): UserAnswer {
     case 'translation_choice':
       return { kind: 'option', value: e.answer };
     case 'order_words':
-      return { kind: 'tokens', value: e.answer.replace(/[.,!?]/g, '').split(/\s+/) };
+      return { kind: 'tokens', value: orderedTokens(e.payload.tokens, e.answer) ?? [] };
     default:
       return { kind: 'text', value: e.answer };
   }
@@ -40,11 +64,10 @@ export function expectPlayable(e: Exercise) {
     expect(new Set(p.options).size).toBe(p.options.length);
   }
   if (p.type === 'order_words') {
-    expect([...p.tokens].sort()).toEqual(
-      e.answer
-        .replace(/[.,!?]/g, '')
-        .split(/\s+/)
-        .sort(),
-    );
+    // Las fichas son exactamente las palabras de la respuesta (en chino, la frase sin espacios).
+    const ordered = orderedTokens(p.tokens, e.answer);
+    expect(ordered).not.toBeNull();
+    expect([...p.tokens].sort()).toEqual([...ordered!].sort());
+    expect(p.tokens.filter((t) => /[.,!?。？！，、]/.test(t))).toEqual([]);
   }
 }

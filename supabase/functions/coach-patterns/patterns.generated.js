@@ -181,6 +181,7 @@ var CONFUSABLE_PAIRS = [
   ["since", "science"]
 ];
 var CONFUSABLE = new Set(CONFUSABLE_PAIRS.flatMap(([a, b]) => [`${a}|${b}`, `${b}|${a}`]));
+var confusable = (a, b) => CONFUSABLE.has(`${a}|${b}`);
 
 // shared/answers.ts
 var CONTRACTIONS = {
@@ -222,6 +223,7 @@ var CONTRACTIONS = {
   "we've": "we have",
   "they've": "they have"
 };
+var TYPO_MIN_LENGTH = 8;
 function normalizeAnswer(raw) {
   return raw.normalize("NFC").toLowerCase().replace(/[’‘`´]/g, "'").replace(/[¿¡]/g, "").replace(/[,;:，、；：]/g, " ").replace(/[.!?]+(\s|$)/g, " ").replace(/[。！？]+/g, " ").replace(/\s+/g, " ").trim().replace(HAN_SPACES, "$1");
 }
@@ -277,14 +279,245 @@ function editDistance(a, b) {
   }
   return prev[b.length];
 }
+var apostropheOnly = (a, b) => a !== b && a.replace(/'/g, "") === b.replace(/'/g, "");
+var TEXT_RULES_V1 = { apostropheTypo: false };
+var TEXT_RULES = { apostropheTypo: true, flexible: true, wordTypos: true };
+var SWAPPABLE = [
+  /* @__PURE__ */ new Set(["his", "her", "their"]),
+  /* @__PURE__ */ new Set(["him", "her"]),
+  /* @__PURE__ */ new Set(["himself", "herself"])
+];
+var swappable = (a, b) => SWAPPABLE.some((g) => g.has(a) && g.has(b));
+function sameUpToPronouns(a, b) {
+  return a.length === b.length && a.every((w, i) => w === b[i] || swappable(w, b[i]));
+}
+function containsRun(hay, needle) {
+  if (needle.length === 0 || needle.length > hay.length) return false;
+  for (let i = 0; i + needle.length <= hay.length; i++) {
+    if (sameUpToPronouns(hay.slice(i, i + needle.length), needle)) return true;
+  }
+  return false;
+}
 var BARE_CONTRACTIONS = Object.fromEntries(
   Object.keys(CONTRACTIONS).map((c) => [c.replace(/'/g, ""), c]).filter(([bare]) => !["its", "were", "well", "ill", "hell", "shell"].includes(bare))
 );
+function repairContractions(given) {
+  let repaired = false;
+  const text = normalizeAnswer(given).split(" ").map((w) => {
+    const fixed = BARE_CONTRACTIONS[w];
+    if (!fixed) return w;
+    repaired = true;
+    return fixed;
+  }).join(" ");
+  return { text, repaired };
+}
+var looseForm = (raw) => normalizeAnswer(raw).replace(/'/g, "");
+var PINYIN_TONES = /[āēīōūǖǎěǐǒǔǚ]/;
+var withoutAccents = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").normalize("NFC");
+var typoAllowance = (length) => length >= 14 ? 2 : length >= 6 ? 1 : 0;
+var stemOf = (w) => w.replace(/(ing|ed|es|s|d)$/, "");
+function typoDistance(a, b) {
+  const d = Array.from(
+    { length: a.length + 1 },
+    (_, i) => Array.from({ length: b.length + 1 }, (_2, j) => i === 0 ? j : j === 0 ? i : 0)
+  );
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      }
+    }
+  }
+  return d[a.length][b.length];
+}
+var doubledLetter = (a, b) => a.replace(/(.)\1+/g, "$1") === b.replace(/(.)\1+/g, "$1");
+var wordAllowance = (length) => length >= 14 ? 2 : length >= 4 ? 1 : 0;
+function wordTypo(target, given) {
+  if (HAN.test(target) || HAN.test(given)) return false;
+  if (sameVerb(target, given) || confusable(target, given)) return false;
+  if (stemOf(target) === stemOf(given)) return false;
+  if (doubledLetter(target, given)) return true;
+  const allowance = wordAllowance(Math.min(target.length, given.length));
+  return allowance > 0 && typoDistance(target, given) <= allowance;
+}
+var MAX_WORD_TYPOS = 2;
+function typoByWord(target, given) {
+  if (Math.min(target.length, given.length) < 6) return false;
+  const tw = target.split(" ");
+  const gw = given.split(" ");
+  if (tw.length !== gw.length) return target.replace(/[ -]/g, "") === given.replace(/[ -]/g, "");
+  let typos = 0;
+  for (let i = 0; i < tw.length; i++) {
+    const t = tw[i];
+    const g = gw[i];
+    if (t === g || swappable(t, g)) continue;
+    if (!wordTypo(t, g)) return false;
+    typos++;
+  }
+  return typos > 0 && typos <= MAX_WORD_TYPOS;
+}
+function flexibleVerdict(given, expected, allowTypo, options, rules) {
+  const fixed = allowTypo ? repairContractions(given) : { text: given, repaired: false };
+  const ok = fixed.repaired ? "typo" : "correct";
+  const words2 = canonicalForm(fixed.text).split(" ");
+  const candidates = expected.map((e) => canonicalForm(e).split(" "));
+  if (candidates.some((c) => sameUpToPronouns(words2, c))) return ok;
+  const open = (w, c) => containsRun(w, c) || w.length >= 3 && w.length < c.length && sameUpToPronouns(c.slice(0, w.length), w);
+  if (options.open && candidates.some((c) => open(words2, c))) return ok;
+  if (!allowTypo) return null;
+  const loose = looseForm(given);
+  const looseWords = loose.split(" ");
+  for (const e of expected) {
+    const target = looseForm(e);
+    if (target === loose) return "typo";
+    if (!PINYIN_TONES.test(target) && withoutAccents(target) === withoutAccents(loose))
+      return "typo";
+    if (options.open && open(looseWords, target.split(" "))) return "typo";
+    if (rules.wordTypos) {
+      if (typoByWord(target, loose)) return "typo";
+    } else {
+      const allowance = typoAllowance(Math.min(target.length, loose.length));
+      if (allowance > 0 && editDistance(target, loose) <= allowance) return "typo";
+    }
+    const tw = target.split(" ");
+    if (tw.length === looseWords.length && tw.every((w, i) => w === looseWords[i] || swappable(w, looseWords[i]))) {
+      return "typo";
+    }
+  }
+  return null;
+}
+function verdictForText(given, expected, allowTypo, rules = TEXT_RULES_V1, options = {}) {
+  const canonical = canonicalForm(given);
+  const display2 = expected[0] ?? "";
+  if (canonical.length === 0) return { correct: false, expected: display2 };
+  const candidates = expected.map(canonicalForm);
+  if (candidates.includes(canonical)) return { correct: true, typo: false, expected: display2 };
+  if (rules.flexible) {
+    const flexible = flexibleVerdict(given, expected, allowTypo, options, rules);
+    if (flexible) return { correct: true, typo: flexible === "typo", expected: display2 };
+  }
+  if (allowTypo && !rules.wordTypos) {
+    const close = candidates.some(
+      (c) => c.length >= TYPO_MIN_LENGTH && editDistance(c, canonical) === 1 && (rules.apostropheTypo || !apostropheOnly(c, canonical))
+    );
+    if (close) return { correct: true, typo: true, expected: display2 };
+  }
+  return { correct: false, expected: display2 };
+}
+
+// shared/pinyinSyllables.ts
+var FINALS_BY_INITIAL = {
+  "": "a ai an ang ao e ei en eng er o ou",
+  b: "a ai an ang ao ei en eng i ian iao ie in ing o u",
+  p: "a ai an ang ao ei en eng i ian iao ie in ing o ou u",
+  m: "a ai an ang ao e ei en eng i ian iao ie in ing iu o ou u",
+  f: "a an ang ei en eng o ou u",
+  d: "a ai an ang ao e ei en eng i ia ian iao ie ing iu ong ou u uan ui un uo",
+  t: "a ai an ang ao e eng i ian iao ie ing ong ou u uan ui un uo",
+  n: "a ai an ang ao e ei en eng i ian iang iao ie in ing iu ong ou u uan uo ü üe",
+  l: "a ai an ang ao e ei eng i ia ian iang iao ie in ing iu o ong ou u uan un uo ü üe",
+  g: "a ai an ang ao e ei en eng ong ou u ua uai uan uang ui un uo",
+  k: "a ai an ang ao e ei en eng ong ou u ua uai uan uang ui un uo",
+  h: "a ai an ang ao e ei en eng ong ou u ua uai uan uang ui un uo",
+  j: "i ia ian iang iao ie in ing iong iu u uan ue un",
+  q: "i ia ian iang iao ie in ing iong iu u uan ue un",
+  x: "i ia ian iang iao ie in ing iong iu u uan ue un",
+  zh: "a ai an ang ao e ei en eng i ong ou u ua uai uan uang ui un uo",
+  ch: "a ai an ang ao e en eng i ong ou u ua uai uan uang ui un uo",
+  sh: "a ai an ang ao e ei en eng i ou u ua uai uan uang ui un uo",
+  r: "an ang ao e en eng i ong ou u ua uan ui un uo",
+  z: "a ai an ang ao e ei en eng i ong ou u uan ui un uo",
+  c: "a ai an ang ao e en eng i ong ou u uan ui un uo",
+  s: "a ai an ang ao e en eng i ong ou u uan ui un uo",
+  y: "a an ang ao e i in ing o ong ou u uan ue un",
+  w: "a ai an ang ei en eng o u"
+};
+var PINYIN_SYLLABLES = new Set(
+  Object.entries(FINALS_BY_INITIAL).flatMap(
+    ([initial, finals]) => finals.split(" ").map((f) => initial + f)
+  )
+);
+var plainChar = (ch) => /[ǖǘǚǜü]/.test(ch) ? "ü" : ch.normalize("NFD").replace(/\p{M}/gu, "");
+var toneless = (s) => [...s.normalize("NFC").toLowerCase()].map(plainChar).join("");
+var TONE_OF_MARK = { "̄": 1, "́": 2, "̌": 3, "̀": 4 };
+function toneOf(syllable) {
+  for (const ch of syllable.normalize("NFD")) {
+    const t = TONE_OF_MARK[ch];
+    if (t) return t;
+  }
+  return 0;
+}
+var hasToneMark = (s) => [...s].some((ch) => toneOf(ch) > 0);
+function splitPlain(plain, marked) {
+  const n = plain.length;
+  const best = Array.from({ length: n + 1 }, () => Infinity);
+  const cut = Array.from({ length: n + 1 }, () => 0);
+  best[n] = 0;
+  for (let i = n - 1; i >= 0; i--) {
+    for (let len = Math.min(7, n - i); len >= 1; len--) {
+      const piece = plain.slice(i, i + len);
+      if (i > 0 && /^[aoe]/.test(piece)) continue;
+      const atEnd = i + len === n;
+      const erhua = atEnd && piece.length > 1 && piece.endsWith("r") && PINYIN_SYLLABLES.has(piece.slice(0, -1)) && marked(i, i + len - 1);
+      if (!PINYIN_SYLLABLES.has(piece) && !erhua) continue;
+      const total = 1 + best[i + len];
+      if (total < best[i]) {
+        best[i] = total;
+        cut[i] = len;
+      }
+    }
+  }
+  if (!Number.isFinite(best[0])) return null;
+  const lengths = [];
+  for (let i = 0; i < n; i += cut[i]) lengths.push(cut[i]);
+  return lengths;
+}
+function splitPinyin(word) {
+  const text = word.normalize("NFC").toLowerCase();
+  if (!text || !/^[\p{L}']+$/u.test(text)) return null;
+  const out = [];
+  for (const part of text.split("'")) {
+    if (!part) continue;
+    const plain = [...part].map(plainChar).join("");
+    if (plain.length !== part.length || !/^[a-zü]+$/.test(plain)) return null;
+    const marked = (from, to) => hasToneMark(part.slice(from, to));
+    const lengths = splitPlain(plain, marked);
+    if (!lengths) return null;
+    let at = 0;
+    for (const len of lengths) {
+      out.push(part.slice(at, at + len));
+      at += len;
+    }
+  }
+  return out.length > 0 ? out : null;
+}
+var isPinyin = (word) => splitPinyin(word) !== null;
+function zhUnits(token) {
+  const out = [];
+  let run = "";
+  const flush = () => {
+    if (run) out.push(...splitPinyin(run) ?? [run]);
+    run = "";
+  };
+  for (const ch of token) {
+    if (HAN.test(ch)) {
+      flush();
+      out.push(ch);
+    } else {
+      run += ch;
+    }
+  }
+  flush();
+  return out;
+}
 
 // shared/errorPatterns.ts
 function words(raw, target) {
   const text = canonicalForm(raw);
   if (!text) return [];
+  if (target === "zh") return text.split(" ").flatMap(zhUnits);
   const ws = text.split(" ").flatMap((w) => (NO_APOSTROPHE[w] ?? w).split(" "));
   if (target === "it" || target === "fr") {
     return ws.flatMap((w) => {
@@ -319,6 +552,7 @@ var NO_APOSTROPHE = {
 };
 function looksLikeTypo(given, expected) {
   if (given === expected) return false;
+  if (HAN.test(given) || HAN.test(expected)) return false;
   const limit = expected.length <= 4 ? 1 : expected.length <= 8 ? 2 : 3;
   return editDistance(given, expected) <= limit;
 }
@@ -364,12 +598,12 @@ function align(given, expected) {
   return ops.reverse();
 }
 var opCost = (ops) => ops.filter((o) => o.op !== "eq").length;
-function closestExpected(given, candidates) {
-  const g = words(given);
+function closestExpected(given, candidates, target) {
+  const g = words(given, target);
   let best = candidates[0] ?? "";
   let bestCost = Infinity;
   for (const c of candidates) {
-    const cost = opCost(align(g, words(c)));
+    const cost = opCost(align(g, words(c, target)));
     if (cost < bestCost) {
       best = c;
       bestCost = cost;
@@ -395,7 +629,10 @@ function sentences(input) {
     };
   }
   if (r.kind === "option") return { given: answer, expected: input.expected };
-  return { given: answer, expected: closestExpected(answer, [input.expected, ...input.accepted]) };
+  return {
+    given: answer,
+    expected: closestExpected(answer, [input.expected, ...input.accepted], input.target)
+  };
 }
 function properNounsOf(expectedText) {
   const raw = expectedText.replace(/[.,!?¿¡;:«»"]/g, " ").split(/\s+/).filter(Boolean);
@@ -415,7 +652,7 @@ function classifyPairs(input) {
   const done = /* @__PURE__ */ new Set();
   for (const p of wrong) {
     if (done.has(p.left)) continue;
-    const other = wrong.find((q6) => q6.left !== p.left && correct.get(q6.left) === p.right);
+    const other = wrong.find((q7) => q7.left !== p.left && correct.get(q7.left) === p.right);
     if (other && correct.get(p.left) === other.right) {
       tags.push({
         pattern: "confusion",
@@ -539,7 +776,7 @@ function genericTags(ctx, used) {
   const tags = [];
   const pending = ctx.ops.filter((o) => o.op !== "eq" && !used.has(o));
   const choice = ctx.input.response.kind === "option";
-  if (ctx.input.response.kind === "tokens" && ctx.given.length === ctx.expected.length && [...ctx.given].sort().join(" ") === [...ctx.expected].sort().join(" ")) {
+  if (pending.length > 0 && ctx.input.response.kind === "tokens" && ctx.given.length === ctx.expected.length && [...ctx.given].sort().join(" ") === [...ctx.expected].sort().join(" ")) {
     return [
       {
         pattern: "word_order",
@@ -1644,7 +1881,7 @@ function findExpression(ws, fuzzy) {
   });
   return best;
 }
-var withoutAccents = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").normalize("NFC");
+var withoutAccents2 = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").normalize("NFC");
 function spanishSounds(g, e) {
   let out = g.replace(/ñ/g, "gn");
   if (editDistance(out.replace(/ua/g, "oi"), e) < editDistance(out, e))
@@ -1808,7 +2045,7 @@ function classify3(ctx) {
         tag(o, { pattern: "fr.gender", given: g, expected: e, pair, confidence: "high" });
         continue;
       }
-      if (withoutAccents(g) === withoutAccents(e)) {
+      if (withoutAccents2(g) === withoutAccents2(e)) {
         tag(o, { pattern: "fr.accent", given: g, expected: e, pair, confidence: "high" });
         continue;
       }
@@ -1890,7 +2127,7 @@ function retag2(t) {
 registerRulePack("fr", "es", { classify: classify3, wholeAnswer: wholeAnswer2, ignore, retag: retag2 });
 
 // shared/errorPatternsEsEn.ts
-var withoutAccents2 = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").normalize("NFC");
+var withoutAccents3 = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").normalize("NFC");
 var PERSONS3 = ["yo", "tú", "él/ella", "nosotros", "ellos/ellas"];
 var ES_CONJUGATIONS = {
   "ser present": ["soy", "eres", "es", "somos", "son"],
@@ -2186,8 +2423,8 @@ function sameVerb2(g, e) {
   return [...verbs(g)].some((v) => ve.has(v));
 }
 function genderSwap3(g, e) {
-  const a = withoutAccents2(g);
-  const b = withoutAccents2(e);
+  const a = withoutAccents3(g);
+  const b = withoutAccents3(e);
   if (a === b || a.length < 3 || b.length < 3) return false;
   const swap = (x, y) => x.endsWith("o") && `${x.slice(0, -1)}a` === y || x.endsWith("os") && `${x.slice(0, -2)}as` === y || x.endsWith("es") && `${x.slice(0, -2)}as` === y || /[lnrsz]$/.test(x) && `${x}a` === y;
   return swap(a, b) || swap(b, a);
@@ -2448,7 +2685,7 @@ function findExpression2(ws, fuzzy) {
       const chunk = ws.slice(i, i + expr.length).join(" ");
       const target = expr.join(" ");
       const exact = chunk === target;
-      if (!exact && !(fuzzy && withoutAccents2(chunk) === withoutAccents2(target))) {
+      if (!exact && !(fuzzy && withoutAccents3(chunk) === withoutAccents3(target))) {
         if (!(fuzzy && target.length >= 5 && looksLikeTypo(chunk, target))) continue;
       }
       const d = exact ? 0 : editDistance(chunk, target);
@@ -2468,8 +2705,8 @@ function spanishSpelling(g) {
 function englishSpelling(g, e) {
   const fixed = spanishSpelling(g);
   if (fixed === g) return null;
-  const a = withoutAccents2(fixed);
-  const b = withoutAccents2(e);
+  const a = withoutAccents3(fixed);
+  const b = withoutAccents3(e);
   if (a === b) return "high";
   if (`${a}e` === b) return "medium";
   return null;
@@ -2538,7 +2775,7 @@ function classify4(ctx) {
       const { given: g, expected: e } = o;
       const pair = [g, e];
       const before = expected[o.at - 1];
-      if (withoutAccents2(g) === withoutAccents2(e)) {
+      if (withoutAccents3(g) === withoutAccents3(e)) {
         tag(
           o,
           choice ? { pattern: "es.accent", given: g, expected: e, pair, confidence: "high" } : null
@@ -2701,7 +2938,7 @@ function esConjugationOf(...forms) {
 }
 
 // shared/errorPatternsPtEs.ts
-var withoutAccents3 = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").normalize("NFC");
+var withoutAccents4 = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").normalize("NFC");
 var PERSONS4 = ["eu", "você/ele/ela", "nós", "vocês/eles/elas"];
 var PT_CONJUGATIONS = {
   "ser present": ["sou", "é", "somos", "são"],
@@ -2867,8 +3104,8 @@ var PT_GENDER_ES = {
 };
 var ADJECTIVE_CONTEXT2 = /* @__PURE__ */ new Set([...SER_ESTAR, "muito", "muita", "tão", "mais", "menos"]);
 function genderSwap4(g, e) {
-  const a = withoutAccents3(g);
-  const b = withoutAccents3(e);
+  const a = withoutAccents4(g);
+  const b = withoutAccents4(e);
   if (a === b || a.length < 3 || b.length < 3) return false;
   const swap = (x, y) => x.endsWith("o") && `${x.slice(0, -1)}a` === y || x.endsWith("os") && `${x.slice(0, -2)}as` === y || x.endsWith("ao") && `${x.slice(0, -2)}a` === y || x.endsWith("es") && `${x.slice(0, -2)}esa` === y || /[lr]$/.test(x) && `${x}a` === y;
   return swap(a, b) || swap(b, a);
@@ -3108,7 +3345,7 @@ function findExpression3(ws, fuzzy) {
       const chunk = ws.slice(i, i + expr.length).join(" ");
       const target = expr.join(" ");
       const exact = chunk === target;
-      const close = fuzzy && (withoutAccents3(chunk) === withoutAccents3(target) || target.length >= 5 && looksLikeTypo(chunk, target));
+      const close = fuzzy && (withoutAccents4(chunk) === withoutAccents4(target) || target.length >= 5 && looksLikeTypo(chunk, target));
       if (!exact && !close) continue;
       const d = exact ? 0 : editDistance(chunk, target);
       if (!best || expr.length > best.len || expr.length === best.len && d < best.d) {
@@ -3138,7 +3375,7 @@ var SPANISH_TO_PT = [
   [/ie/g, "e"]
 ];
 function spanishSpelling2(g, e) {
-  const dist = (x) => editDistance(withoutAccents3(x), withoutAccents3(e));
+  const dist = (x) => editDistance(withoutAccents4(x), withoutAccents4(e));
   let out = g;
   for (const [re, to] of SPANISH_TO_PT) {
     const next = out.replace(re, to);
@@ -3229,7 +3466,7 @@ function classify5(ctx) {
       const pair = [g, e];
       const before = expected[o.at - 1];
       const after = expected[o.at + 1];
-      if (withoutAccents3(g) === withoutAccents3(e)) {
+      if (withoutAccents4(g) === withoutAccents4(e)) {
         tag(
           o,
           choice ? { pattern: "pt.accent", given: g, expected: e, pair, confidence: "high" } : null
@@ -3288,7 +3525,7 @@ function wholeAnswer4(ctx) {
   const wrote = findExpression3(ctx.given, true);
   if (!wanted || !wrote || wanted.expr === wrote.expr) return null;
   if (containsExpression2(ctx.expected, wrote.expr)) return null;
-  if (withoutAccents3(wrote.expr).replace(/a$/, "o") === withoutAccents3(wanted.expr).replace(/a$/, "o"))
+  if (withoutAccents4(wrote.expr).replace(/a$/, "o") === withoutAccents4(wanted.expr).replace(/a$/, "o"))
     return null;
   const exact = ctx.given.slice(wrote.start, wrote.start + wrote.len).join(" ") === wrote.expr;
   return [
@@ -3350,7 +3587,7 @@ function retag4(t) {
   if (t.pattern === "vocab_meaning" && t.pair) {
     const [word, chosen] = t.pair.map((x) => x.toLowerCase().trim());
     const ff = falseFriendOf2(word);
-    if (ff && withoutAccents3(chosen) === withoutAccents3(ff.looksLike.replace(/\(.*\)/, ""))) {
+    if (ff && withoutAccents4(chosen) === withoutAccents4(ff.looksLike.replace(/\(.*\)/, ""))) {
       return { ...t, pattern: "pt.false_friend", pair: [ff.word, ff.looksLike] };
     }
     if (tablesOf2(word).length > 0) return { ...t, pattern: "pt.verb_person" };
@@ -3361,6 +3598,617 @@ function retag4(t) {
   return t;
 }
 registerRulePack("pt", "es", { classify: classify5, wholeAnswer: wholeAnswer4, ignore: ignore3, retag: retag4, possiblyValid: possiblyValid3 });
+
+// shared/errorPatternsZhEs.ts
+var PY = Object.fromEntries(
+  `个 gè ge|本 běn|只 zhī zhǐ|杯 bēi|张 zhāng|件 jiàn|条 tiáo|位 wèi|口 kǒu|块 kuài|瓶 píng|碗 wǎn|双 shuāng|辆 liàng|家 jiā|节 jié|次 cì|份 fèn|把 bǎ|支 zhī|一 yī yí yì|二 èr|三 sān|四 sì|五 wǔ|六 liù|七 qī|八 bā|九 jiǔ|十 shí|两 liǎng|几 jǐ|这 zhè zhèi zhèr|那 nà nèi nàr|哪 nǎ něi nǎr|每 měi|是 shì|很 hěn|太 tài|非 fēi|常 cháng|真 zhēn|特 tè|别 bié|高 gāo|好 hǎo|忙 máng|累 lèi|大 dà|小 xiǎo|贵 guì|漂 piào|亮 liàng liang|冷 lěng|热 rè|饿 è|渴 kě|兴 xìng|便 pián|宜 yi|多 duō|少 shǎo shao|远 yuǎn|近 jìn|新 xīn|难 nán|的 de|得 de|地 de dì|了 le|过 guò guo|不 bù bú bu|没 méi|吗 ma|呢 ne|我 wǒ|你 nǐ|他 tā|她 tā|它 tā|您 nín|们 men|爸 bà ba|妈 mā ma|哥 gē ge|姐 jiě jie|弟 dì di|妹 mèi mei|朋 péng|友 yǒu you|老 lǎo|儿 ér er|女 nǚ|丈 zhàng|妻 qī|先 xiān|学 xué|公 gōng|国 guó|同 tóng|男 nán|奶 nǎi nai|爷 yé ye|什 shén|么 me|谁 shéi shuí|怎 zěn|为 wèi|今 jīn|明 míng|昨 zuó|天 tiān|后 hòu|前 qián|现 xiàn|在 zài|早 zǎo|上 shàng shang|午 wǔ|中 zhōng|下 xià|晚 wǎn|周 zhōu|末 mò|年 nián|去 qù|以 yǐ|刚 gāng|才 cái|星 xīng|期 qī|日 rì|点 diǎn|半 bàn|也 yě|都 dōu|还 hái|经 jīng|起 qǐ qi|就 jiù|再 zài|谢 xiè xie|客 kè|气 qì qi|见 jiàn|对 duì|关 guān|系 xì xi|安 ān|意 yì|思 sī si`.split("|").map((entry) => {
+    const [han, ...forms] = entry.split(" ");
+    return [han, forms];
+  })
+);
+var isHan = (u) => u !== void 0 && HAN.test(u);
+var isPinyinUnit = (u) => u !== void 0 && !isHan(u) && isPinyin(u);
+var keyOf = (u) => isHan(u) ? u : toneless(u);
+function isChar(u, ch) {
+  if (u === void 0) return false;
+  if (u === ch) return true;
+  if (isHan(u)) return false;
+  const k = toneless(u);
+  const t = toneOf(u);
+  return (PY[ch] ?? []).some((f) => toneless(f) === k && (t === 0 || toneOf(f) === t));
+}
+function keyIs(u, ch) {
+  if (u === void 0) return false;
+  if (u === ch) return true;
+  if (isHan(u)) return false;
+  const k = toneless(u);
+  return (PY[ch] ?? []).some((f) => toneless(f) === k);
+}
+var anyOf = (u, chars) => [...chars].some((ch) => isChar(u, ch));
+function wordAt(units, i, word, match = isChar) {
+  return [...word].every((ch, k) => match(units[i + k], ch));
+}
+var join = (units) => {
+  const us = units.filter((u) => Boolean(u));
+  return us.some(isHan) ? us.join("") : us.join(" ");
+};
+var HAN_SPACES2 = new RegExp(`\\s*(${HAN.source})\\s*`, "gu");
+var display = (s) => s.trim().replace(HAN_SPACES2, "$1").replace(/[。？！.!?]+$/u, "");
+var NUMBERS = "一二三四五六七八九十两几";
+var DEMONSTRATIVES = "这那哪每";
+var MEASURES = "个本只杯张件条位口块瓶碗双辆家节次份把支";
+var DEGREE = ["很", "太", "非常", "真", "特别"];
+var ADJECTIVES = [
+  "高兴",
+  "漂亮",
+  "便宜",
+  "高",
+  "好",
+  "忙",
+  "累",
+  "大",
+  "小",
+  "贵",
+  "冷",
+  "热",
+  "饿",
+  "渴",
+  "多",
+  "少",
+  "远",
+  "近",
+  "新",
+  "难"
+];
+var PRONOUNS = "我你他她它您";
+var KIN = "爸妈哥姐弟妹家朋老儿女丈妻先太学公国同男奶爷";
+var QUESTION_WORDS = ["什么", "哪", "谁", "几", "多少", "怎么"];
+var TIME_WORDS = [
+  "今天",
+  "明天",
+  "昨天",
+  "后天",
+  "前天",
+  "现在",
+  "早上",
+  "上午",
+  "中午",
+  "下午",
+  "晚上",
+  "每天",
+  "周末",
+  "今年",
+  "明年",
+  "去年",
+  "以前",
+  "以后",
+  "刚才"
+];
+var ADVERBS = ["常常", "经常", "一起", "也", "都", "还", "只", "就", "再"];
+var SIMILAR = [
+  "在再",
+  "的得",
+  "的地",
+  "得地",
+  "做作",
+  "做坐",
+  "买卖",
+  "那哪",
+  "大太",
+  "人入",
+  "己已",
+  "未末",
+  "午牛",
+  "土士",
+  "天夫",
+  "白百"
+];
+var similar = (a, b) => SIMILAR.some((p) => p === a + b || p === b + a);
+var ZH_SPANISH_WORDS = /* @__PURE__ */ new Set([
+  "y",
+  "el",
+  "él",
+  "los",
+  "las",
+  "es",
+  "soy",
+  "eres",
+  "son",
+  "estoy",
+  "con",
+  "muy",
+  "pero",
+  "una",
+  "un",
+  "no",
+  "del",
+  "al",
+  "por",
+  "para",
+  "hay",
+  "tengo",
+  "quiero",
+  "hola",
+  "gracias",
+  "ella",
+  "ellos",
+  "nosotros",
+  "también",
+  "bien",
+  "hoy",
+  "libro",
+  "perro",
+  "gato",
+  "madre",
+  "padre"
+]);
+var ZH_EXPRESSIONS = [
+  { han: "你好", pinyin: "nǐ hǎo", meaning: "hola" },
+  { han: "您好", pinyin: "nín hǎo", meaning: "hola (formal)" },
+  { han: "谢谢", pinyin: "xièxie", meaning: "gracias" },
+  { han: "不客气", pinyin: "bú kèqi", meaning: "de nada" },
+  { han: "再见", pinyin: "zàijiàn", meaning: "adiós" },
+  { han: "对不起", pinyin: "duìbuqǐ", meaning: "perdón" },
+  { han: "没关系", pinyin: "méi guānxi", meaning: "no pasa nada" },
+  { han: "早上好", pinyin: "zǎoshang hǎo", meaning: "buenos días" },
+  { han: "晚上好", pinyin: "wǎnshang hǎo", meaning: "buenas noches (al saludar)" },
+  { han: "你呢", pinyin: "nǐ ne", meaning: "¿y tú?" }
+];
+var isMeasure = (u) => anyOf(u, MEASURES);
+var isNumberOrDemonstrative = (u) => anyOf(u, NUMBERS + DEMONSTRATIVES);
+var isPronoun = (u) => anyOf(u, PRONOUNS);
+var isKin = (u) => anyOf(u, KIN);
+var isDe = (u) => isChar(u, "的");
+var pronounBefore = (units, i) => isPronoun(units[i - 1]) || isChar(units[i - 1], "们") && isPronoun(units[i - 2]);
+var hasQuestionWord = (units) => units.some((_, i) => QUESTION_WORDS.some((w) => wordAt(units, i, w)));
+function adjectivePhrase(units, i) {
+  for (const d of DEGREE) {
+    if (!wordAt(units, i, d)) continue;
+    const adj2 = ADJECTIVES.find((a) => wordAt(units, i + d.length, a));
+    return d.length + (adj2?.length ?? 0);
+  }
+  const adj = ADJECTIVES.find((a) => wordAt(units, i, a));
+  return adj?.length ?? 0;
+}
+var toneOnly = (g, e) => g !== e && isPinyinUnit(g) && isPinyinUnit(e) && toneless(g) === toneless(e);
+function harmlessTone({ g, e }) {
+  const k = toneless(e);
+  if (k === "yi" || k === "bu" || k === "ge") return true;
+  return toneOf(e) === 0 && toneOf(g) > 0;
+}
+function appForgives(ctx, pairs) {
+  if (ctx.input.response.kind !== "text" || pairs.length === 0) return false;
+  const tokens = canonicalForm(ctx.expectedText).split(" ").map(zhUnits);
+  if (tokens.flat().length !== ctx.expected.length) return false;
+  const swap = new Map(pairs.map((p) => [p.at, p.g]));
+  let k = 0;
+  const candidate = tokens.map(
+    (us) => us.map((u) => {
+      const out = swap.get(k) ?? u;
+      k++;
+      return out;
+    }).join("")
+  ).join(" ");
+  return verdictForText(candidate, [ctx.input.expected, ...ctx.input.accepted], true, TEXT_RULES, {
+    open: ctx.input.type === "short_answer"
+  }).correct;
+}
+function countedTones(ctx, pairs) {
+  const counted = pairs.filter((p) => !harmlessTone(p));
+  return appForgives(ctx, counted) ? [] : counted;
+}
+function toneTag(ctx, counted) {
+  if (counted.length === 0) return [];
+  const pinyin = ctx.given.filter(isPinyinUnit);
+  const bare = pinyin.length >= 2 && pinyin.every((u) => toneOf(u) === 0);
+  const given = bare ? display(ctx.givenText) : counted.map((p) => p.g).join(" ");
+  const expected = bare ? display(ctx.expectedText) : counted.map((p) => p.e).join(" ");
+  return [{ pattern: "zh.tone", given, expected, pair: [given, expected], confidence: "high" }];
+}
+function timeAt(units, i) {
+  const word = TIME_WORDS.find((w) => wordAt(units, i, w, keyIs));
+  if (word) return word.length;
+  if (wordAt(units, i, "星期", keyIs) && anyOf(units[i + 2], "一二三四五六天日")) return 3;
+  if (keyIs(units[i], "周") && anyOf(units[i + 1], "一二三四五六日")) return 2;
+  let n = 0;
+  while (anyOf(units[i + n], NUMBERS)) n++;
+  if (n > 0 && keyIs(units[i + n], "点")) return n + 1 + (keyIs(units[i + n + 1], "半") ? 1 : 0);
+  return 0;
+}
+function blocksOf(units) {
+  const out = [];
+  const inTime = /* @__PURE__ */ new Set();
+  for (let i = 0; i < units.length; ) {
+    let len = 0;
+    for (let step = timeAt(units, i); step > 0; step = timeAt(units, i + len)) len += step;
+    if (len > 0) {
+      out.push({ kind: "time", start: i, len });
+      for (let k = i; k < i + len; k++) inTime.add(k);
+      i += len;
+    } else i++;
+  }
+  units.forEach((u, i) => {
+    if (inTime.has(i) || !keyIs(u, "在")) return;
+    for (let len = Math.min(6, units.length - i); len >= 2; len--) {
+      out.push({ kind: "place", start: i, len });
+    }
+  });
+  units.forEach((_, i) => {
+    const adv = ADVERBS.find((a) => wordAt(units, i, a) && (a !== "再" || isHan(units[i])));
+    if (adv) out.push({ kind: "adverb", start: i, len: adv.length });
+  });
+  return out;
+}
+var subjectOnly = (units) => units.length > 0 && units.length <= 3 && units.every((u, i) => isPronoun(u) || i > 0 && isChar(u, "们"));
+function orderMove(ctx) {
+  const g = ctx.given;
+  const e = ctx.expected;
+  if (g.length !== e.length || g.length < 2) return null;
+  const gk = g.map(keyOf);
+  const ek = e.map(keyOf);
+  if (gk.join("|") === ek.join("|")) return null;
+  for (const b of blocksOf(e)) {
+    const bk = ek.slice(b.start, b.start + b.len);
+    for (let q7 = 0; q7 + b.len <= g.length; q7++) {
+      if (q7 === b.start || !bk.every((k, i) => gk[q7 + i] === k)) continue;
+      const gRest = g.map((_, i) => i).filter((i) => i < q7 || i >= q7 + b.len);
+      const eRest = e.map((_, i) => i).filter((i) => i < b.start || i >= b.start + b.len);
+      if (!gRest.every((gi, n) => gk[gi] === ek[eRest[n]])) continue;
+      const pairs = [
+        ...bk.map((_, i) => ({ g: g[q7 + i], e: e[b.start + i], at: b.start + i })),
+        ...gRest.map((gi, n) => ({ g: g[gi], e: e[eRest[n]], at: eRest[n] }))
+      ].filter((p) => toneOnly(p.g, p.e));
+      const later = q7 > b.start;
+      let error;
+      if (b.kind === "time") {
+        error = later && q7 > 0 && !subjectOnly(g.slice(0, q7)) && !(b.start === 0 && q7 <= 3);
+      } else if (b.kind === "place") {
+        error = later;
+      } else {
+        error = true;
+      }
+      return { kind: b.kind, error, tones: pairs };
+    }
+  }
+  return null;
+}
+function genderSignal(input) {
+  const s = (input.stimulus ?? "").toLowerCase();
+  const f = /(?<!\p{L})ellas?(?!\p{L})/u.test(s);
+  const m = /(?<!\p{L})(él|ellos)(?!\p{L})/u.test(s);
+  if (f && !m) return "她";
+  if (m && !f) return "他";
+  return null;
+}
+var heShe = (g, e) => g === "他" && e === "她" || g === "她" && e === "他";
+function givenIndex(ops) {
+  const out = /* @__PURE__ */ new Map();
+  let gi = 0;
+  for (const o of ops) {
+    if (o.op === "del") continue;
+    out.set(o, gi++);
+  }
+  return out;
+}
+var optionalDe = (units, i) => pronounBefore(units, i) && isKin(units[i + 1]);
+function classify6(ctx) {
+  const tags = [];
+  const used = /* @__PURE__ */ new Set();
+  const tag = (o, t) => {
+    if (t) tags.push(t);
+    used.add(o);
+  };
+  const { given, expected, ops } = ctx;
+  const gi = givenIndex(ops);
+  const tones = [];
+  const signal = genderSignal(ctx.input);
+  for (const o of ops) {
+    if (o.op === "eq") continue;
+    const j = o.at;
+    const prev = expected[j - 1];
+    if (o.op === "sub") {
+      const { given: g, expected: e } = o;
+      const next = expected[j + 1];
+      if (toneOnly(g, e)) {
+        tones.push({ g, e, at: j });
+        used.add(o);
+        continue;
+      }
+      if (ZH_SPANISH_WORDS.has(g)) {
+        tag(o, {
+          pattern: "zh.spanish_leak",
+          given: g,
+          expected: e,
+          pair: [g, e],
+          confidence: "high"
+        });
+        continue;
+      }
+      if (isChar(g, "二") && isChar(e, "两") || isChar(g, "两") && isChar(e, "二")) {
+        const pair = [join([g, next]), join([e, next])];
+        tag(o, {
+          pattern: "zh.er_liang",
+          given: pair[0],
+          expected: pair[1],
+          pair,
+          confidence: "high"
+        });
+        continue;
+      }
+      if (isChar(g, "不") && isChar(e, "没") || isChar(g, "没") && isChar(e, "不")) {
+        const pair = [join([g, next]), join([e, next])];
+        tag(o, {
+          pattern: "zh.bu_mei",
+          given: pair[0],
+          expected: pair[1],
+          pair,
+          confidence: "high"
+        });
+        continue;
+      }
+      if (isChar(g, "了") && isChar(e, "过") || isChar(g, "过") && isChar(e, "了")) {
+        const pair = [join([prev, g]), join([prev, e])];
+        tag(o, {
+          pattern: "zh.le_guo",
+          given: pair[0],
+          expected: pair[1],
+          pair,
+          confidence: "high"
+        });
+        continue;
+      }
+      if (isMeasure(e) && isNumberOrDemonstrative(prev) && isMeasure(g)) {
+        tag(o, {
+          pattern: "zh.measure_word",
+          given: g,
+          expected: e,
+          pair: [g, e],
+          confidence: "high"
+        });
+        continue;
+      }
+      if (isChar(g, "是") && adjectivePhrase(expected, j) > 0) {
+        const adj = expected.slice(j + 1, j + adjectivePhrase(expected, j));
+        const pair = [join([g, ...adj]), join([e, ...adj])];
+        tag(o, {
+          pattern: "zh.shi_adjective",
+          given: pair[0],
+          expected: pair[1],
+          pair,
+          confidence: "high"
+        });
+        continue;
+      }
+      if (heShe(g, e)) {
+        tag(
+          o,
+          signal === e ? {
+            pattern: "zh.similar_char",
+            given: g,
+            expected: e,
+            pair: [g, e],
+            confidence: "high"
+          } : null
+        );
+        continue;
+      }
+      if (isHan(g) && isHan(e) && similar(g, e)) {
+        const confidence = ctx.input.response.kind === "option" ? "high" : "medium";
+        tag(o, { pattern: "zh.similar_char", given: g, expected: e, pair: [g, e], confidence });
+        continue;
+      }
+    } else if (o.op === "del") {
+      const e = o.expected;
+      const next = expected[j + 1];
+      if (isMeasure(e) && isNumberOrDemonstrative(prev)) {
+        tag(o, {
+          pattern: "zh.measure_word",
+          given: "",
+          expected: join([prev, e]),
+          pair: [join([prev, next]), join([prev, e, next])],
+          confidence: "high"
+        });
+        continue;
+      }
+      if (isDe(e)) {
+        if (optionalDe(expected, j)) {
+          tag(o, null);
+          continue;
+        }
+        if (isHan(e) ? e === "的" : pronounBefore(expected, j)) {
+          const pair = [join([prev, next]), join([prev, e, next])];
+          tag(o, { pattern: "zh.de", given: pair[0], expected: pair[1], pair, confidence: "high" });
+          continue;
+        }
+      }
+      if (isChar(e, "了")) {
+        const pair = [join([prev]), join([prev, e])];
+        tag(o, {
+          pattern: "zh.le_guo",
+          given: pair[0],
+          expected: pair[1],
+          pair,
+          confidence: "high"
+        });
+        continue;
+      }
+      if (isChar(e, "吗") && j === expected.length - 1 && !hasQuestionWord(expected)) {
+        const pair = [display(ctx.givenText), display(ctx.expectedText)];
+        tag(o, {
+          pattern: "zh.ma_question",
+          given: pair[0],
+          expected: pair[1],
+          pair,
+          confidence: "high"
+        });
+        continue;
+      }
+    } else {
+      const u = o.given;
+      const k = gi.get(o);
+      const gPrev = given[k - 1];
+      const gNext = given[k + 1];
+      if (ZH_SPANISH_WORDS.has(u)) {
+        tag(o, { pattern: "zh.spanish_leak", given: u, expected: "", confidence: "high" });
+        continue;
+      }
+      if (isChar(u, "是") && adjectivePhrase(expected, j) > 0) {
+        const adj = expected.slice(j, j + adjectivePhrase(expected, j));
+        const pair = [join([u, ...adj]), join(adj)];
+        tag(o, {
+          pattern: "zh.shi_adjective",
+          given: pair[0],
+          expected: pair[1],
+          pair,
+          confidence: "high"
+        });
+        continue;
+      }
+      if (isDe(u) && (isHan(u) ? u === "的" : pronounBefore(given, k))) {
+        if (optionalDe(given, k)) {
+          tag(o, null);
+          continue;
+        }
+        const pair = [join([gPrev, u, gNext]), join([gPrev, gNext])];
+        tag(o, { pattern: "zh.de", given: pair[0], expected: pair[1], pair, confidence: "medium" });
+        continue;
+      }
+      if (isChar(u, "了")) {
+        const pair = [join([gPrev, u]), join([gPrev])];
+        tag(o, {
+          pattern: "zh.le_guo",
+          given: pair[0],
+          expected: pair[1],
+          pair,
+          confidence: "medium"
+        });
+        continue;
+      }
+      if (isChar(u, "吗") && hasQuestionWord(expected)) {
+        const pair = [display(ctx.givenText), display(ctx.expectedText)];
+        tag(o, {
+          pattern: "zh.ma_question",
+          given: pair[0],
+          expected: pair[1],
+          pair,
+          confidence: "high"
+        });
+        continue;
+      }
+    }
+  }
+  tags.push(...toneTag(ctx, countedTones(ctx, tones)));
+  return { tags, used };
+}
+function findExpression4(units) {
+  let best = null;
+  for (const x of ZH_EXPRESSIONS) {
+    const len = [...x.han].length;
+    if (best && len <= [...best.han].length) continue;
+    if (units.some((_, i) => wordAt(units, i, x.han, keyIs))) best = x;
+  }
+  return best;
+}
+var sameGreeting = (a, b) => [a, b].every((x) => x === "你好" || x === "您好");
+function wholeAnswer5(ctx) {
+  const { given: g, expected: e } = ctx;
+  if (ctx.input.type === "listen_choice" && g.length === e.length && g.some((u, i) => toneOnly(u, e[i])) && g.every((u, i) => u === e[i] || toneOnly(u, e[i]))) {
+    const pair = [display(ctx.givenText), display(ctx.expectedText)];
+    return [{ pattern: "zh.tone", given: pair[0], expected: pair[1], pair, confidence: "high" }];
+  }
+  if (ctx.input.response.kind === "text") {
+    const wanted = findExpression4(ctx.expected);
+    const wrote = findExpression4(ctx.given);
+    if (wanted && wrote && wanted.han !== wrote.han && !sameGreeting(wanted.han, wrote.han) && !ctx.expected.some((_, i) => wordAt(ctx.expected, i, wrote.han, keyIs))) {
+      return [
+        {
+          pattern: "confusion",
+          given: wrote.han,
+          expected: wanted.han,
+          pair: [wrote.han, wanted.han],
+          confidence: "high"
+        }
+      ];
+    }
+  }
+  const move = orderMove(ctx);
+  if (!move) {
+    const sorted = (us) => [...us].sort().join("|");
+    if (ctx.input.response.kind === "tokens" && sorted(g) === sorted(e) && g.join() !== e.join()) {
+      const pair = [display(ctx.givenText), display(ctx.expectedText)];
+      return [{ pattern: "word_order", given: pair[0], expected: pair[1], confidence: "high" }];
+    }
+    return null;
+  }
+  if (!move.error) {
+    const tones = toneTag(ctx, countedTones(ctx, move.tones));
+    return tones.length > 0 ? tones : null;
+  }
+  const given = display(ctx.givenText);
+  const expected = display(ctx.expectedText);
+  return [
+    {
+      pattern: move.kind === "adverb" ? "zh.adverb_order" : "zh.time_place",
+      given,
+      expected,
+      pair: [given, expected],
+      confidence: "high"
+    },
+    ...toneTag(ctx, countedTones(ctx, move.tones))
+  ];
+}
+function ignore4(ctx) {
+  if (ctx.input.response.kind !== "text") return null;
+  const tokens = canonicalForm(ctx.givenText).split(" ").filter(Boolean);
+  const spanish = tokens.filter(
+    (t) => !HAN.test(t) && /^\p{L}+$/u.test(t) && (ZH_SPANISH_WORDS.has(t) || !isPinyin(t))
+  ).length;
+  if (tokens.length >= 2 && spanish * 2 > tokens.length) return "off_target";
+  const wanted = findExpression4(ctx.expected);
+  if (!wanted || [...wanted.han].length !== ctx.expected.length) return null;
+  return findExpression4(ctx.given) ? null : "off_target";
+}
+function possiblyValid4(ctx) {
+  const move = orderMove(ctx);
+  if (move) return !move.error && countedTones(ctx, move.tones).length === 0;
+  if (ctx.input.response.kind === "text") {
+    const wanted = findExpression4(ctx.expected);
+    const wrote = findExpression4(ctx.given);
+    if (wanted && wrote && sameGreeting(wanted.han, wrote.han) && wanted.han !== wrote.han) {
+      return ctx.expected.length === [...wanted.han].length;
+    }
+  }
+  const nonEq = ctx.ops.filter((o) => o.op !== "eq");
+  if (nonEq.length === 0) return false;
+  const gi = givenIndex(ctx.ops);
+  const signal = genderSignal(ctx.input);
+  const tones = [];
+  const harmless = nonEq.every((o) => {
+    if (o.op === "sub") {
+      if (toneOnly(o.given, o.expected)) {
+        tones.push({ g: o.given, e: o.expected, at: o.at });
+        return true;
+      }
+      return heShe(o.given, o.expected) && signal !== o.expected;
+    }
+    if (o.op === "del") return isDe(o.expected) && optionalDe(ctx.expected, o.at);
+    return isDe(o.given) && optionalDe(ctx.given, gi.get(o));
+  });
+  return harmless && countedTones(ctx, tones).length === 0;
+}
+function retag5(t) {
+  if ((t.pattern === "sound_alike" || t.pattern === "confusion") && t.pair) {
+    const [a, b] = t.pair.map((x) => words(x, "zh"));
+    if (a && b && a.length === b.length && a.some((u, i) => toneOnly(u, b[i]))) {
+      if (a.every((u, i) => u === b[i] || toneOnly(u, b[i]))) return { ...t, pattern: "zh.tone" };
+    }
+    if (t.pattern === "confusion" && isHan(t.pair[0]) && similar(t.pair[0], t.pair[1])) {
+      return { ...t, pattern: "zh.similar_char" };
+    }
+  }
+  return t;
+}
+registerRulePack("zh", "es", { classify: classify6, wholeAnswer: wholeAnswer5, ignore: ignore4, retag: retag5, possiblyValid: possiblyValid4 });
 
 // shared/coachKits.ts
 var courseKey = (c) => `${c.target}<${c.source}`;
@@ -3387,17 +4235,17 @@ var guillemets = (w) => `«${w}»`;
 var curly = (w) => `“${w}”`;
 var NNBSP = " ";
 var frQuote = (w) => `«${NNBSP}${w}${NNBSP}»`;
-function genericCopies(q6, t) {
+function genericCopies(q7, t) {
   return {
     confusion: (s) => {
       const [a, b] = s.pair ?? pairOf(s);
-      return { title: t.confusion(q6(a), q6(b)), explain: t.confusionExplain };
+      return { title: t.confusion(q7(a), q7(b)), explain: t.confusionExplain };
     },
     sound_alike: (s) => {
       const [g, e] = pairOf(s);
       const phrase = g.includes(" ") || e.includes(" ");
       return {
-        title: t.soundAlike(q6(e), q6(g)),
+        title: t.soundAlike(q7(e), q7(g)),
         explain: phrase ? t.soundAlikePhraseExplain : t.soundAlikeExplain
       };
     },
@@ -3405,17 +4253,17 @@ function genericCopies(q6, t) {
       const [word, chosen] = s.pair ?? ["", ""];
       const right = s.examples[0]?.expected ?? "";
       return {
-        title: t.meaningTitle(q6(word), q6(chosen)),
-        explain: t.meaningExplain(q6(word), q6(right))
+        title: t.meaningTitle(q7(word), q7(chosen)),
+        explain: t.meaningExplain(q7(word), q7(right))
       };
     },
     spelling: (s) => {
       const [g, e] = pairOf(s);
-      return { title: t.spelling(q6(g), q6(e)), explain: t.spellingExplain };
+      return { title: t.spelling(q7(g), q7(e)), explain: t.spellingExplain };
     },
     missing_word: (s) => {
       const [, e] = pairOf(s);
-      return { title: t.missing(q6(e)), explain: t.missingExplain };
+      return { title: t.missing(q7(e)), explain: t.missingExplain };
     },
     word_order: () => ({ title: t.orderTitle, explain: t.orderExplain })
   };
@@ -3649,9 +4497,9 @@ var { q } = coachText("es");
 var CATALOG = {
   "en.perfect_participle": (s) => {
     const [g, e] = pairOf(s);
-    const varied3 = new Set(s.examples.map((x) => x.expected)).size > 1;
+    const varied4 = new Set(s.examples.map((x) => x.expected)).size > 1;
     return {
-      title: varied3 ? "Con have/has no usas el participio" : g ? `Con have/has usas ${q(g)} en lugar de ${q(e)}` : "Te falta el have/has del present perfect",
+      title: varied4 ? "Con have/has no usas el participio" : g ? `Con have/has usas ${q(g)} en lugar de ${q(e)}` : "Te falta el have/has del present perfect",
       explain: "Después de have, has o had va el participio: «has gone», «have taken», «have written». No el pasado («went») ni la forma con -ing."
     };
   },
@@ -4189,9 +5037,9 @@ var CATALOG2 = {
   ),
   "it.participle": (s) => {
     const [g, e] = pairOf(s);
-    const varied3 = new Set(s.examples.map((x) => x.expected)).size > 1;
+    const varied4 = new Set(s.examples.map((x) => x.expected)).size > 1;
     return {
-      title: varied3 ? "Con ho/ha no usas el participio" : `Con ho/ha usas ${q2(g)} en lugar de ${q2(e)}`,
+      title: varied4 ? "Con ho/ha no usas el participio" : `Con ho/ha usas ${q2(g)} en lugar de ${q2(e)}`,
       explain: "Después de ho, hai, ha… va el participio: ho fatto, ho preso, ho parlato. No el presente (faccio, prendo, parlo)."
     };
   },
@@ -4722,9 +5570,9 @@ var CATALOG3 = {
   ),
   "fr.participle": (s) => {
     const [g, e] = pairOf(s);
-    const varied3 = new Set(s.examples.map((x) => x.expected)).size > 1;
+    const varied4 = new Set(s.examples.map((x) => x.expected)).size > 1;
     return {
-      title: varied3 ? "Con avoir no usas el participio" : `Con avoir usas ${q3(g)} en lugar de ${q3(e)}`,
+      title: varied4 ? "Con avoir no usas el participio" : `Con avoir usas ${q3(g)} en lugar de ${q3(e)}`,
       explain: "Después de ai, as, a… va el participio: j’ai fait, j’ai pris, j’ai parlé. No el presente (je fais, je prends)."
     };
   },
@@ -5996,6 +6844,429 @@ var PROBES5 = {
 };
 registerCoachKit("pt", "es", { catalog: CATALOG5, short: SHORT5, drills: DRILLS5, probes: PROBES5 });
 
+// shared/coachKitZhEs.ts
+var { q: q6 } = coachText("es");
+var expression = (han) => ZH_EXPRESSIONS.find((x) => x.han === han);
+var fullExpected = (s, fallback) => {
+  const t = (s.examples[0]?.expectedText ?? "").trim().replace(/s*([㐀-鿿])s*/gu, "$1").replace(/[。？！.!?]+$/u, "");
+  return t || fallback;
+};
+var varied3 = (s) => new Set(s.examples.map((x) => x.expected)).size > 1;
+var SIMILAR_INFO = {
+  在: "在 (zài) es «estar en»",
+  再: "再 (zài) es «otra vez»",
+  的: "的 (de) une al dueño con lo que tiene",
+  得: "得 (de) va después de un verbo, antes de cómo se hace",
+  买: "买 (mǎi) es «comprar»",
+  卖: "卖 (mài) es «vender»",
+  那: "那 (nà) es «ese, eso»",
+  哪: "哪 (nǎ) es «¿cuál?»",
+  大: "大 (dà) es «grande»",
+  太: "太 (tài) es «demasiado»",
+  他: "他 (tā) es «él»",
+  她: "她 (tā) es «ella»"
+};
+var CATALOG6 = {
+  // Dos expresiones del curso: qué significa cada una (si no, el texto genérico).
+  confusion: (s, target) => {
+    const [a, b] = s.pair ?? pairOf(s);
+    const xa = expression(a);
+    const xb = expression(b);
+    if (xa && xb) {
+      return {
+        title: `Confundes ${q6(`${xa.han} (${xa.pinyin})`)} con ${q6(`${xb.han} (${xb.pinyin})`)}`,
+        explain: `${q6(xa.han)} es ${q6(xa.meaning)}; ${q6(xb.han)} es ${q6(xb.meaning)}.`
+      };
+    }
+    return coachText("es").generic.confusion(s, target);
+  },
+  "zh.measure_word": (s) => {
+    const [g, e] = pairOf(s);
+    const explain = "Entre un número (o 这, 那) y el sustantivo va un clasificador: 两本书 (liǎng běn shū), 一杯茶 (yì bēi chá), 一件衣服 (yí jiàn yīfu). 个 (gè) es el más general, pero los libros van con 本 (běn), las bebidas con 杯 (bēi) y la ropa con 件 (jiàn).";
+    if (varied3(s)) return { title: "Te equivocas de clasificador", explain };
+    if (!g) return { title: `Te falta el clasificador: ${q6(e)}`, explain };
+    return { title: `Clasificador: ${q6(g)} en lugar de ${q6(e)}`, explain };
+  },
+  "zh.shi_adjective": (s) => {
+    const [g, e] = pairOf(s);
+    return {
+      title: `Con un adjetivo no va 是: ${q6(e)}, no ${q6(g)}`,
+      explain: "En chino el adjetivo funciona como un verbo: «soy alto» es 我很高 (wǒ hěn gāo), sin 是 (shì). En lugar de 是 se pone 很 (hěn), que aquí casi no significa «muy». 是 va con sustantivos: 我是学生 (wǒ shì xuésheng)."
+    };
+  },
+  "zh.de": (s) => {
+    const [g, e] = pairOf(s);
+    return {
+      title: e.length > g.length ? `Te falta 的: ${q6(e)}, no ${q6(g)}` : `Sobra 的: ${q6(e)}, no ${q6(g)}`,
+      explain: "的 (de) une al dueño con lo que tiene: 我的书 (wǒ de shū), 老师的手机 (lǎoshī de shǒujī). Con la familia y lo cercano se suele quitar: 我妈妈 (wǒ māma), 我家 (wǒ jiā), 我朋友 (wǒ péngyou)."
+    };
+  },
+  "zh.le_guo": (s) => {
+    const [g, e] = pairOf(s);
+    const le = (x) => /了|(^|\s)le(\s|$)/.test(x);
+    const guo = (x) => /过|(^|\s)gu[oò](\s|$)/.test(x);
+    const title = le(g) && guo(e) || guo(g) && le(e) ? `${q6(g)} en lugar de ${q6(e)}` : le(e) && !le(g) ? `Te falta 了: ${q6(e)}` : `Sobra 了: ${q6(g)}`;
+    return {
+      title,
+      explain: "了 (le) después del verbo dice que la acción ya pasó: 我买了一本书 (wǒ mǎi le yì běn shū). 过 (guo) cuenta una experiencia, algo que hiciste alguna vez: 我去过中国 (wǒ qù guo Zhōngguó). Con 没 (méi) no va 了: 我没去 (wǒ méi qù), 我没去过 (wǒ méi qù guo)."
+    };
+  },
+  "zh.bu_mei": (s) => {
+    const [g, e] = pairOf(s);
+    return {
+      title: `不 y 没: ${q6(e)}, no ${q6(g)}`,
+      explain: "不 (bù) niega el presente, el futuro y los gustos: 我不喝咖啡 (wǒ bù hē kāfēi). 没 (méi) niega lo que pasó, y 有 (yǒu) se niega siempre con 没: 我没去 (wǒ méi qù), 我没有钱 (wǒ méiyǒu qián). Nunca «不有»."
+    };
+  },
+  "zh.ma_question": (s) => {
+    const [g, e] = pairOf(s);
+    const extra = /吗|(^|\s)ma(\s|$)/.test(g) && !/吗|(^|\s)ma(\s|$)/.test(e);
+    return {
+      title: extra ? `Sobra 吗: ${q6(fullExpected(s, e))}` : `Te falta 吗: ${q6(fullExpected(s, e))}`,
+      explain: "吗 (ma) al final convierte una afirmación en una pregunta de sí o no: 你是学生吗？ (nǐ shì xuésheng ma?). Si la pregunta ya tiene 什么 (shénme), 哪儿 (nǎr), 谁 (shéi), 几 (jǐ) o 多少 (duōshao), no lleva 吗."
+    };
+  },
+  "zh.er_liang": (s) => {
+    const [g, e] = pairOf(s);
+    return {
+      title: `二 y 两: ${q6(e)}, no ${q6(g)}`,
+      explain: "二 (èr) es el 2 al contar y dentro de los números: 十二 (shí'èr), 二十 (èrshí). Delante de un clasificador va 两 (liǎng): 两个 (liǎng ge), 两本书 (liǎng běn shū), 两点 (liǎng diǎn)."
+    };
+  },
+  "zh.similar_char": (s) => {
+    const [g, e] = pairOf(s);
+    const info = [SIMILAR_INFO[e], SIMILAR_INFO[g]].filter(Boolean);
+    if (varied3(s)) {
+      return {
+        title: "Confundes caracteres parecidos",
+        explain: "Se parecen o suenan igual, pero son caracteres distintos: mira bien cuál eliges."
+      };
+    }
+    return {
+      title: `${q6(g)} en lugar de ${q6(e)}`,
+      explain: info.length === 2 ? `${info[0]}; ${info[1]}. Se parecen, pero no significan lo mismo.` : "Se parecen o suenan igual, pero son caracteres distintos: mira bien cuál eliges."
+    };
+  },
+  "zh.time_place": (s) => {
+    const [, e] = pairOf(s);
+    return {
+      title: `El cuándo y el dónde van antes del verbo: ${q6(fullExpected(s, e))}`,
+      explain: "En chino el cuándo y el dónde van antes del verbo, nunca al final: 我明天去北京 (wǒ míngtiān qù Běijīng), 我在家吃饭 (wǒ zài jiā chīfàn). El cuándo también puede ir al principio: 明天我去北京."
+    };
+  },
+  "zh.adverb_order": (s) => {
+    const [, e] = pairOf(s);
+    return {
+      title: `也, 都 y 一起 van antes del verbo: ${q6(fullExpected(s, e))}`,
+      explain: "也 (yě), 都 (dōu), 还 (hái), 常常 (chángcháng) y 一起 (yìqǐ) van después del sujeto y antes del verbo: 我也是学生 (wǒ yě shì xuésheng), 我们一起去 (wǒmen yìqǐ qù). Nunca al principio ni al final."
+    };
+  },
+  "zh.tone": (s) => {
+    const [g, e] = pairOf(s);
+    const explain = "En chino el tono cambia la palabra: mā (妈, mamá), mǎ (马, caballo), mà (骂, regañar). Escribe la marca (ā á ǎ à) o el número después de la sílaba: ma3.";
+    if (g.includes(" ") && !hasToneMark(g) && hasToneMark(e)) {
+      return { title: "Escribes el pinyin sin tonos", explain };
+    }
+    if (varied3(s)) return { title: "Te equivocas de tono", explain };
+    return { title: `El tono: ${q6(g)} en lugar de ${q6(e)}`, explain };
+  },
+  "zh.spanish_leak": (s) => {
+    const [g, e] = pairOf(s);
+    return {
+      title: e ? `Se te cuela el español: ${q6(g)} en lugar de ${q6(e)}` : `Se te cuela el español: ${q6(g)}`,
+      explain: "Pasa cuando escribes rápido pensando en español: «y» es 和 (hé), «muy» es 很 (hěn), «pero» es 但是 (dànshì), «con» es 跟 (gēn) y «es» es 是 (shì)."
+    };
+  }
+};
+var SHORT6 = {
+  "zh.measure_word": "Clasificadores",
+  "zh.shi_adjective": "是 con adjetivos",
+  "zh.de": "的",
+  "zh.le_guo": "了 y 过",
+  "zh.bu_mei": "不 o 没",
+  "zh.ma_question": "Preguntas con 吗",
+  "zh.er_liang": "二 o 两",
+  "zh.similar_char": "Caracteres parecidos",
+  "zh.time_place": "Cuándo y dónde",
+  "zh.adverb_order": "也, 都, 一起",
+  "zh.tone": "Tonos",
+  "zh.spanish_leak": "Sin español"
+};
+var DRILLS6 = {
+  "zh.measure_word": {
+    duels: [
+      duel("我有两___书。", "本", ["个"], "Tengo dos libros."),
+      duel("我想喝一___茶。", "杯", ["个"], "Quiero tomar una taza de té."),
+      duel("那___衣服很贵。", "件", ["本"], "Esa ropa es cara."),
+      duel("我要一___咖啡。", "杯", ["本"], "Quiero un café."),
+      duel("他买了三___书。", "本", ["件"], "Él compró tres libros."),
+      duel("妈妈吃了一___米饭。", "碗", ["本"], "Mamá comió un plato de arroz.")
+    ],
+    builds: [
+      { sentence: "我 有 两 本 书。", help: "Tengo dos libros." },
+      { sentence: "我 想 喝 一 杯 茶。", help: "Quiero tomar una taza de té." }
+    ]
+  },
+  "zh.shi_adjective": {
+    duels: [
+      duel("我___高。", "很", ["是"], "Soy alto."),
+      duel("今天___冷。", "很", ["是"], "Hoy hace frío."),
+      duel("这本书___贵。", "很", ["是很"], "Este libro es caro."),
+      duel("她___漂亮。", "很", ["是"], "Ella es bonita."),
+      duel("我们___累。", "很", ["是"], "Estamos cansados."),
+      duel("爸爸___忙。", "很", ["是"], "Papá está ocupado.")
+    ],
+    builds: [
+      { sentence: "今天 很 热。", help: "Hoy hace calor." },
+      { sentence: "我 妈妈 很 忙。", help: "Mi mamá está ocupada." }
+    ]
+  },
+  "zh.de": {
+    duels: [
+      duel("这是___书。", "我的", ["我"], "Este es mi libro."),
+      duel("那是___手机。", "他的", ["他"], "Ese es su celular."),
+      duel("这是老师___书。", "的", ["是"], "Este es el libro del maestro."),
+      duel("我___猫很小。", "的", ["是"], "Mi gato es pequeño."),
+      duel("这是谁___咖啡？", "的", ["是"], "¿De quién es este café?")
+    ],
+    builds: [
+      { sentence: "这 是 我 的 书。", help: "Este es mi libro." },
+      { sentence: "他 的 手机 很 贵。", help: "Su celular es caro." }
+    ]
+  },
+  "zh.le_guo": {
+    duels: [
+      duel("我没去___中国。", "过", ["了"], "Nunca he ido a China."),
+      duel("太贵___！", "了", ["过"], "¡Es demasiado caro!"),
+      duel("我没吃___饺子。", "过", ["了"], "Nunca he comido jiaozi."),
+      duel("太好___！", "了", ["过"], "¡Qué bien!"),
+      duel("他们没来___我家。", "过", ["了"], "Nunca han venido a mi casa.")
+    ],
+    builds: [
+      { sentence: "我 没 去 过 北京。", help: "Nunca he ido a Pekín." },
+      { sentence: "我 买 了 一 本 书。", help: "Compré un libro." }
+    ]
+  },
+  "zh.bu_mei": {
+    duels: [
+      duel("我___有钱。", "没", ["不"], "No tengo dinero."),
+      duel("我___是老师。", "不", ["没"], "No soy maestro."),
+      duel("昨天我___去学校。", "没", ["不"], "Ayer no fui a la escuela."),
+      duel("我___喜欢咖啡。", "不", ["没"], "No me gusta el café."),
+      duel("她___有手机。", "没", ["不"], "Ella no tiene celular.")
+    ],
+    builds: [
+      { sentence: "我 没有 钱。", help: "No tengo dinero." },
+      { sentence: "我 不 是 学生。", help: "No soy estudiante." }
+    ]
+  },
+  "zh.ma_question": {
+    duels: [
+      duel("你叫___？", "什么名字", ["什么名字吗"], "¿Cómo te llamas?"),
+      duel("他是___？", "谁", ["谁吗"], "¿Quién es él?"),
+      duel("你去___？", "哪儿", ["哪儿吗"], "¿Adónde vas?"),
+      duel("这本书___？", "多少钱", ["多少钱吗"], "¿Cuánto cuesta este libro?"),
+      duel("现在___？", "几点", ["几点吗"], "¿Qué hora es?")
+    ],
+    builds: [
+      { sentence: "你 叫 什么 名字？", help: "¿Cómo te llamas?" },
+      { sentence: "你 是 老师 吗？", help: "¿Eres maestro?" }
+    ]
+  },
+  "zh.er_liang": {
+    duels: [
+      duel("我有___个哥哥。", "两", ["二"], "Tengo dos hermanos mayores."),
+      duel("我买了___本书。", "两", ["二"], "Compré dos libros."),
+      duel("我们有___十个学生。", "二", ["两"], "Tenemos veinte estudiantes."),
+      duel("今天是十___号。", "二", ["两"], "Hoy es el doce."),
+      duel("现在___点。", "两", ["二"], "Son las dos.")
+    ],
+    builds: [
+      { sentence: "我 有 两 个 妹妹。", help: "Tengo dos hermanas menores." },
+      { sentence: "现在 两 点。", help: "Son las dos." }
+    ]
+  },
+  "zh.similar_char": {
+    duels: [
+      duel("我___家。", "在", ["再"], "Estoy en casa."),
+      duel("明天___见！", "再", ["在"], "¡Hasta mañana!"),
+      duel("我去商店___水。", "买", ["卖"], "Voy a la tienda a comprar agua."),
+      duel("你是___国人？", "哪", ["那"], "¿De qué país eres?"),
+      duel("这个___贵了！", "太", ["大"], "¡Esto es demasiado caro!"),
+      duel("他是我___朋友。", "的", ["得"], "Él es mi amigo.")
+    ],
+    builds: [
+      { sentence: "我 在 学校 学习。", help: "Estudio en la escuela." },
+      { sentence: "你 是 哪 国 人？", help: "¿De qué país eres?" }
+    ]
+  },
+  "zh.time_place": {
+    duels: [
+      duel("我___。", "明天去北京", ["去北京明天"], "Mañana voy a Pekín."),
+      duel("他___。", "在家吃饭", ["吃饭在家"], "Él come en casa."),
+      duel("我们___。", "晚上看电视", ["看电视晚上"], "En la noche vemos la tele."),
+      duel("妈妈___。", "在医院工作", ["工作在医院"], "Mamá trabaja en el hospital."),
+      duel("你___？", "几点去学校", ["去学校几点"], "¿A qué hora vas a la escuela?")
+    ],
+    builds: [
+      {
+        sentence: "我 明天 去 北京。",
+        help: "Mañana voy a Pekín.",
+        accepted: ["明天我去北京。"]
+      },
+      { sentence: "他 在 家 吃饭。", help: "Él come en casa." }
+    ]
+  },
+  "zh.adverb_order": {
+    duels: [
+      duel("___是学生。", "我也", ["也我"], "Yo también soy estudiante."),
+      duel("我们___。", "一起去公园", ["去公园一起"], "Vamos juntos al parque."),
+      duel("___喜欢咖啡。", "他们都", ["都他们"], "A todos ellos les gusta el café."),
+      duel("他___。", "常常看书", ["看书常常"], "Él lee a menudo."),
+      duel("妈妈___。", "也很忙", ["很忙也"], "Mamá también está ocupada.")
+    ],
+    builds: [
+      { sentence: "我 也 是 学生。", help: "Yo también soy estudiante." },
+      { sentence: "我们 一起 去 公园。", help: "Vamos juntos al parque." }
+    ]
+  },
+  // Opciones en pinyin y el carácter que se pregunta fuera de la frase (su pinyin lo delataría).
+  "zh.tone": {
+    duels: [
+      duel("我想___一本书。", "mǎi", ["mài"], "Quiero comprar un libro."),
+      duel("我___中国人。", "shì", ["shí"], "Soy chino."),
+      duel("他___茶。", "hē", ["hé"], "Él bebe té."),
+      duel("这是我___。", "māma", ["mǎma"], "Esta es mi mamá."),
+      duel("我们明天___北京。", "qù", ["qū"], "Mañana vamos a Pekín."),
+      duel("___好！", "nǐ", ["ní"], "¡Hola!")
+    ],
+    builds: [
+      { sentence: "我 想 买 水。", help: "Quiero comprar agua." },
+      { sentence: "他 喝 茶。", help: "Él bebe té." }
+    ]
+  },
+  "zh.spanish_leak": {
+    duels: [
+      duel("我___你都是学生。", "和", ["y"], "Tú y yo somos estudiantes."),
+      duel("我___喜欢茶。", "很", ["muy"], "Me gusta mucho el té."),
+      duel("我喜欢茶，___不喜欢咖啡。", "但是", ["pero"], "Me gusta el té, pero no el café."),
+      duel("我___妈妈去商店。", "跟", ["con"], "Voy a la tienda con mi mamá."),
+      duel("他___老师。", "是", ["es"], "Él es maestro.")
+    ],
+    builds: [
+      { sentence: "我 和 你 是 朋友。", help: "Tú y yo somos amigos." },
+      { sentence: "我 很 喜欢 茶。", help: "Me gusta mucho el té." }
+    ]
+  }
+};
+var PROBES6 = {
+  // A1: los primeros tropiezos de un hispanohablante.
+  basic: [
+    {
+      kind: "choice",
+      pattern: "zh.measure_word",
+      sentence: "我有三___书。",
+      answer: "本",
+      wrong: ["个"],
+      help: "Tengo tres libros."
+    },
+    {
+      kind: "choice",
+      pattern: "zh.shi_adjective",
+      sentence: "他___忙。",
+      answer: "很",
+      wrong: ["是"],
+      help: "Él está ocupado."
+    },
+    {
+      kind: "choice",
+      pattern: "zh.bu_mei",
+      sentence: "我___有猫。",
+      answer: "没",
+      wrong: ["不"],
+      help: "No tengo gato."
+    },
+    {
+      kind: "choice",
+      pattern: "zh.ma_question",
+      sentence: "你住___？",
+      answer: "哪儿",
+      wrong: ["哪儿吗"],
+      help: "¿Dónde vives?"
+    },
+    {
+      kind: "choice",
+      pattern: "zh.tone",
+      sentence: "我们___水。",
+      answer: "hē",
+      wrong: ["hè"],
+      help: "Bebemos agua."
+    },
+    {
+      kind: "write",
+      source: "Tengo dos libros.",
+      answer: "wǒ yǒu liǎng běn shū",
+      accepted: ["我有两本书", "wǒyǒuliǎngběnshū"]
+    }
+  ],
+  // A2 en adelante: 了/过, el orden, 二/两 y los caracteres parecidos.
+  intermediate: [
+    {
+      kind: "choice",
+      pattern: "zh.le_guo",
+      sentence: "我没去___上海。",
+      answer: "过",
+      wrong: ["了"],
+      help: "Nunca he ido a Shanghái."
+    },
+    {
+      kind: "choice",
+      pattern: "zh.time_place",
+      sentence: "王明___。",
+      answer: "明天去学校",
+      wrong: ["去学校明天"],
+      help: "Wang Ming va a la escuela mañana."
+    },
+    {
+      kind: "choice",
+      pattern: "zh.adverb_order",
+      sentence: "___是老师。",
+      answer: "他也",
+      wrong: ["也他"],
+      help: "Él también es maestro."
+    },
+    {
+      kind: "choice",
+      pattern: "zh.er_liang",
+      sentence: "我买了___个苹果。",
+      answer: "两",
+      wrong: ["二"],
+      help: "Compré dos manzanas."
+    },
+    {
+      kind: "choice",
+      pattern: "zh.similar_char",
+      sentence: "我想___一个手机。",
+      answer: "买",
+      wrong: ["卖"],
+      help: "Quiero comprar un celular."
+    },
+    {
+      kind: "write",
+      source: "Ayer no fui a la escuela.",
+      answer: "wǒ zuótiān méi qù xuéxiào",
+      accepted: [
+        "我昨天没去学校",
+        "wǒzuótiānméiqùxuéxiào",
+        "zuótiān wǒ méi qù xuéxiào",
+        "昨天我没去学校",
+        "zuótiānwǒméiqùxuéxiào"
+      ]
+    }
+  ]
+};
+registerCoachKit("zh", "es", { catalog: CATALOG6, short: SHORT6, drills: DRILLS6, probes: PROBES6 });
+
 // shared/errorPatternCatalog.ts
 function describePattern(s, course) {
   const copy = coachKit(course)?.catalog[s.pattern] ?? coachText(course.source).generic[s.pattern];
@@ -6036,7 +7307,7 @@ var STIMULUS_VISUAL_LIMITS = {
 };
 
 // shared/coachPatterns.ts
-var CLASSIFIER_VERSION = "patterns.1.3.0";
+var CLASSIFIER_VERSION = "patterns.1.4.0";
 var isType = (t) => typeof t === "string" && EXERCISE_TYPES.includes(t);
 function parseAnswer(raw) {
   if (!raw || typeof raw !== "object") return null;

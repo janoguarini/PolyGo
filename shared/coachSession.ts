@@ -21,6 +21,7 @@ import type { CoachPattern } from './coachPatterns';
 import { coachKit, type Build, type CoachCourse, type CoachKit, type Duel } from './coachKits';
 import { coachText, type CoachText } from './coachText';
 import type { Exercise, UserAnswer } from './exercises';
+import { HAN } from './languages';
 import { shuffleOrderV1 } from './shuffle';
 
 /** Ejercicios por sesión (igual que las sesiones de Coach del servidor: shared/coach.ts). */
@@ -206,8 +207,9 @@ function buildExercise(
   seed: string,
   text: CoachText,
 ): Built {
+  // También la puntuación china (。？！，、): «书。» no puede ser una ficha.
   const tokens = build.sentence
-    .replace(/[.,!?]/g, '')
+    .replace(/[.,!?。？！，、]/g, '')
     .split(/\s+/)
     .filter(Boolean);
   return {
@@ -222,9 +224,18 @@ function buildExercise(
         tokens: shuffled(tokens, `${seed}:${id}`),
         translation: build.help,
       },
-      answer: build.sentence,
+      // Chino: la frase se escribe con espacios entre fichas y la respuesta va sin ellos.
+      answer: joinHan(build.sentence),
+      acceptedAnswers: (build.accepted ?? []).map(joinHan),
     },
   };
+}
+
+/** Quita los espacios junto a caracteres chinos («我 明天 去 北京。» → «我明天去北京。»). */
+function joinHan(sentence: string): string {
+  return sentence.replace(/\s+/g, (space, at: number, all: string) =>
+    HAN.test(all[at - 1] ?? '') || HAN.test(all[at + space.length] ?? '') ? '' : space,
+  );
 }
 
 /** Escapar una palabra para buscarla entera en una frase. */
@@ -240,9 +251,16 @@ function personalExercises(p: CoachPattern, id: string, seed: string, text: Coac
   if ((p.pattern === 'confusion' || p.pattern === 'sound_alike') && ex.given && ex.expected) {
     // Su propia frase con un hueco donde iba la palabra: ¿la correcta o la que eligió?
     // Palabra entera, también con tildes (\b sólo conoce letras sin tilde).
-    const re = new RegExp(`(?<!\\p{L})${escape(ex.expected)}(?!\\p{L})`, 'iu');
+    // En chino no hay espacios: el carácter se busca tal cual dentro de la frase.
+    const han = HAN.test(ex.expected);
+    const re = han
+      ? new RegExp(escape(ex.expected), 'u')
+      : new RegExp(`(?<!\\p{L})${escape(ex.expected)}(?!\\p{L})`, 'iu');
     const match = ex.expectedText.match(re);
-    if (match && wordCount(ex.expectedText) >= 2) {
+    const long = han
+      ? [...ex.expectedText].filter((c) => HAN.test(c)).length >= 2
+      : wordCount(ex.expectedText) >= 2;
+    if (match && long) {
       return [
         duelExercise(
           {

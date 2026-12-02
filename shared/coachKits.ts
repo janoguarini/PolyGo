@@ -36,6 +36,8 @@ export interface Duel {
 export interface Build {
   sentence: string;
   help: string;
+  /** Otros órdenes válidos (chino: «明天我去北京» además de «我明天去北京»). */
+  accepted?: readonly string[];
 }
 
 export interface DrillSet {

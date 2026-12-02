@@ -120,7 +120,7 @@ describe('respuesta del Coach', () => {
   });
 
   it('los cursos con reglas y kit muestran patrones', () => {
-    expect(PATTERN_COURSES).toEqual(['en<es', 'it<es', 'fr<es', 'es<en', 'pt<es']);
+    expect(PATTERN_COURSES).toEqual(['en<es', 'it<es', 'fr<es', 'es<en', 'pt<es', 'zh<es']);
   });
 
   it('un curso sin reglas propias no muestra patrones (se guardan igual)', () => {
@@ -130,9 +130,9 @@ describe('respuesta del Coach', () => {
       rows: saved(2),
     });
     expect(res).toMatchObject({ supported: false, errors: 2, patterns: [] });
-    // Chino para hispanohablantes: tampoco, hasta que tenga reglas propias.
+    // Inglés para quien habla italiano: tampoco, hasta que tenga reglas propias.
     expect(
-      buildCoachPatterns({ target_language: 'zh', source_language: 'es', rows: saved(2) }),
+      buildCoachPatterns({ target_language: 'en', source_language: 'it', rows: saved(2) }),
     ).toMatchObject({ supported: false, patterns: [] });
   });
 

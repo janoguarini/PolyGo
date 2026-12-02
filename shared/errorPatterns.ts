@@ -17,6 +17,8 @@
  */
 import { canonicalForm, editDistance } from './answers';
 import type { ExerciseType, UserAnswer } from './exercises';
+import { HAN } from './languages';
+import { zhUnits } from './pinyinSyllables';
 
 /** Un error para clasificar (una respuesta incorrecta en primer intento). */
 export interface ErrorInput {
@@ -94,6 +96,9 @@ export type AlignOp =
 export function words(raw: string, target?: string): string[] {
   const text = canonicalForm(raw);
   if (!text) return [];
+  // Chino: un carácter por unidad y el pinyin en sílabas («shǒujī» = «shǒu jī» = «shou3ji1»). Sin
+  // esto «我是很高» sería UNA palabra (el corrector quita los espacios junto a los caracteres).
+  if (target === 'zh') return text.split(' ').flatMap(zhUnits);
   const ws = text.split(' ').flatMap((w) => (NO_APOSTROPHE[w] ?? w).split(' '));
   // Italiano y francés: el artículo o pronombre elidido es otra palabra («l'amico» → «l'» «amico»),
   // así «il amico» frente a «l'amico» se ve como un artículo cambiado y no como dos palabras raras.
@@ -133,6 +138,8 @@ const NO_APOSTROPHE: Record<string, string> = {
 /** ¿Dos palabras son la misma con un error de tipeo? (tolerancia según el largo) */
 export function looksLikeTypo(given: string, expected: string): boolean {
   if (given === expected) return false;
+  // En chino un carácter distinto es otra palabra («我» / «你»), nunca un tipeo.
+  if (HAN.test(given) || HAN.test(expected)) return false;
   const limit = expected.length <= 4 ? 1 : expected.length <= 8 ? 2 : 3;
   return editDistance(given, expected) <= limit;
 }
@@ -187,12 +194,16 @@ export function align(given: readonly string[], expected: readonly string[]): Al
 const opCost = (ops: readonly AlignOp[]) => ops.filter((o) => o.op !== 'eq').length;
 
 /** De la respuesta canónica y las aceptadas, la más cercana a lo que respondió. */
-export function closestExpected(given: string, candidates: readonly string[]): string {
-  const g = words(given);
+export function closestExpected(
+  given: string,
+  candidates: readonly string[],
+  target?: string,
+): string {
+  const g = words(given, target);
   let best = candidates[0] ?? '';
   let bestCost = Infinity;
   for (const c of candidates) {
-    const cost = opCost(align(g, words(c)));
+    const cost = opCost(align(g, words(c, target)));
     if (cost < bestCost) {
       best = c;
       bestCost = cost;
@@ -268,7 +279,10 @@ function sentences(input: ErrorInput): { given: string; expected: string } | nul
     };
   }
   if (r.kind === 'option') return { given: answer, expected: input.expected };
-  return { given: answer, expected: closestExpected(answer, [input.expected, ...input.accepted]) };
+  return {
+    given: answer,
+    expected: closestExpected(answer, [input.expected, ...input.accepted], input.target),
+  };
 }
 
 /** Nombres propios del esperado: palabras con mayúscula que no van al principio. */
@@ -458,8 +472,9 @@ function genericTags(ctx: RuleContext, used: ReadonlySet<AlignOp>): ErrorTag[] {
   const pending = ctx.ops.filter((o) => o.op !== 'eq' && !used.has(o));
   const choice = ctx.input.response.kind === 'option';
 
-  // Mismas palabras, otro orden (armar la frase): orden.
+  // Mismas palabras, otro orden (armar la frase): orden. Sólo si el curso no lo explicó ya.
   if (
+    pending.length > 0 &&
     ctx.input.response.kind === 'tokens' &&
     ctx.given.length === ctx.expected.length &&
     [...ctx.given].sort().join(' ') === [...ctx.expected].sort().join(' ')
