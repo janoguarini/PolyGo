@@ -282,10 +282,17 @@ var BARE_CONTRACTIONS = Object.fromEntries(
 );
 
 // shared/errorPatterns.ts
-function words(raw) {
+function words(raw, target) {
   const text = canonicalForm(raw);
   if (!text) return [];
-  return text.split(" ").flatMap((w) => (NO_APOSTROPHE[w] ?? w).split(" "));
+  const ws = text.split(" ").flatMap((w) => (NO_APOSTROPHE[w] ?? w).split(" "));
+  if (target === "it" || target === "fr") {
+    return ws.flatMap((w) => {
+      const m = /^(\p{L}{1,5}')(\p{L}.*)$/u.exec(w);
+      return m ? [m[1], m[2]] : [w];
+    });
+  }
+  return ws;
 }
 var NO_APOSTROPHE = {
   im: "i am",
@@ -396,6 +403,10 @@ function properNounsOf(expectedText) {
     raw.slice(1).filter((w) => /^\p{Lu}/u.test(w) && w !== "I").map((w) => w.toLowerCase())
   );
 }
+function retagged(tags, input) {
+  const pack = RULE_PACKS[`${input.target}<${input.source}`];
+  return pack?.retag ? tags.map((t) => pack.retag(t, input)) : tags;
+}
 function classifyPairs(input) {
   const correct = new Map((input.pairs ?? []).map((p) => [p.left, p.right]));
   const chosen = input.response.kind === "pairs" ? input.response.value : [];
@@ -404,7 +415,7 @@ function classifyPairs(input) {
   const done = /* @__PURE__ */ new Set();
   for (const p of wrong) {
     if (done.has(p.left)) continue;
-    const other = wrong.find((q2) => q2.left !== p.left && correct.get(q2.left) === p.right);
+    const other = wrong.find((q3) => q3.left !== p.left && correct.get(q3.left) === p.right);
     if (other && correct.get(p.left) === other.right) {
       tags.push({
         pattern: "confusion",
@@ -425,20 +436,23 @@ function classifyPairs(input) {
     }
     done.add(p.left);
   }
-  return { tags: tags.slice(0, MAX_TAGS), givenText: "", expectedText: "" };
+  return { tags: retagged(tags, input).slice(0, MAX_TAGS), givenText: "", expectedText: "" };
 }
 function classifyMeaning(input, chosen) {
   const word = input.stimulus ?? "";
   return {
-    tags: [
-      {
-        pattern: "vocab_meaning",
-        given: chosen,
-        expected: input.expected,
-        pair: [word, chosen],
-        confidence: "high"
-      }
-    ],
+    tags: retagged(
+      [
+        {
+          pattern: "vocab_meaning",
+          given: chosen,
+          expected: input.expected,
+          pair: [word, chosen],
+          confidence: "high"
+        }
+      ],
+      input
+    ),
     givenText: chosen,
     expectedText: input.expected
   };
@@ -455,8 +469,8 @@ function classifyError(input) {
   }
   const texts = sentences(input);
   if (!texts) return { tags: [], ignored: "not_an_answer", givenText: "", expectedText: "" };
-  const given = words(texts.given);
-  const expected = words(texts.expected);
+  const given = words(texts.given, input.target);
+  const expected = words(texts.expected, input.target);
   const base = {
     givenText: texts.given,
     expectedText: texts.expected,
@@ -482,6 +496,8 @@ function classifyError(input) {
   };
   const pack = RULE_PACKS[`${input.target}<${input.source}`];
   if (pack?.possiblyValid?.(ctx)) return { tags: [], ignored: "possibly_valid", ...base };
+  const whole = pack?.wholeAnswer?.(ctx);
+  if (whole && whole.length > 0) return { tags: whole.slice(0, MAX_TAGS), ...base };
   if (input.response.kind !== "option") {
     const near = ops.filter(
       (o) => o.op === "eq" || o.op === "sub" && looksLikeTypo(o.given, o.expected)
@@ -489,10 +505,32 @@ function classifyError(input) {
     if (near < Math.ceil(expected.length * 0.4)) {
       return { tags: [], ignored: "off_target", ...base };
     }
+    const missing = ops.filter((o) => o.op === "del").length;
+    if (expected.length >= 3 && missing * 2 >= expected.length) {
+      return { tags: [], ignored: "off_target", ...base };
+    }
+    const last = ops.filter((o) => o.op !== "ins").at(-1);
+    if (last?.op === "sub" && last.at === expected.length - 1 && last.given.length * 2 <= last.expected.length && last.expected.startsWith(last.given)) {
+      return { tags: [], ignored: "not_an_answer", ...base };
+    }
+  }
+  if (input.type === "listen_choice" && input.response.kind === "option" && expected.length > 1) {
+    return {
+      tags: [
+        {
+          pattern: "sound_alike",
+          given: texts.given,
+          expected: texts.expected,
+          pair: [texts.given, texts.expected],
+          confidence: "high"
+        }
+      ],
+      ...base
+    };
   }
   const fromPack = pack?.classify(ctx) ?? { tags: [], used: /* @__PURE__ */ new Set() };
   const tags = [...fromPack.tags];
-  tags.push(...genericTags(ctx, fromPack.used));
+  tags.push(...retagged(genericTags(ctx, fromPack.used), input));
   return { tags: dedupe(tags).slice(0, MAX_TAGS), ...base };
 }
 function genericTags(ctx, used) {
@@ -842,6 +880,562 @@ var SPANISH_ONLY = /* @__PURE__ */ new Set([
 registerRulePack("en", "es", englishRulePack({ falseFriends: FALSE_FRIENDS, leak: SPANISH_ONLY }));
 var falseFriendSource = (word) => FALSE_FRIENDS[word]?.word ?? null;
 
+// shared/errorPatternsItEs.ts
+var IT_CONJUGATIONS = {
+  essere: ["sono", "sei", "è", "siamo", "siete", "sono"],
+  avere: ["ho", "hai", "ha", "abbiamo", "avete", "hanno"],
+  fare: ["faccio", "fai", "fa", "facciamo", "fate", "fanno"],
+  andare: ["vado", "vai", "va", "andiamo", "andate", "vanno"],
+  stare: ["sto", "stai", "sta", "stiamo", "state", "stanno"],
+  venire: ["vengo", "vieni", "viene", "veniamo", "venite", "vengono"],
+  potere: ["posso", "puoi", "può", "possiamo", "potete", "possono"],
+  volere: ["voglio", "vuoi", "vuole", "vogliamo", "volete", "vogliono"],
+  dovere: ["devo", "devi", "deve", "dobbiamo", "dovete", "devono"],
+  sapere: ["so", "sai", "sa", "sappiamo", "sapete", "sanno"],
+  dire: ["dico", "dici", "dice", "diciamo", "dite", "dicono"],
+  uscire: ["esco", "esci", "esce", "usciamo", "uscite", "escono"],
+  bere: ["bevo", "bevi", "beve", "beviamo", "bevete", "bevono"],
+  dare: ["do", "dai", "dà", "diamo", "date", "danno"]
+};
+var PERSONS = ["io", "tu", "lui/lei", "noi", "voi", "loro"];
+var lemmasOf = (w) => Object.entries(IT_CONJUGATIONS).filter(([, forms]) => forms.includes(w)).map(([lemma]) => lemma);
+function conjugationOf(...forms) {
+  for (const f of forms) {
+    const [lemma] = lemmasOf(f.toLowerCase());
+    if (lemma) return IT_CONJUGATIONS[lemma].map((x, i) => `${PERSONS[i]} ${x}`).join(" · ");
+  }
+  return null;
+}
+var ESSERE = new Set(IT_CONJUGATIONS.essere);
+var AVERE = new Set(IT_CONJUGATIONS.avere);
+var AUX = /* @__PURE__ */ new Set([...ESSERE, ...AVERE]);
+var IRREGULAR_PARTICIPLES2 = {
+  fatto: "fare",
+  preso: "prendere",
+  visto: "vedere",
+  letto: "leggere",
+  scritto: "scrivere",
+  detto: "dire",
+  messo: "mettere",
+  stato: "essere",
+  venuto: "venire",
+  aperto: "aprire",
+  chiuso: "chiudere",
+  bevuto: "bere",
+  nato: "nascere",
+  morto: "morire",
+  rimasto: "rimanere",
+  chiesto: "chiedere",
+  risposto: "rispondere",
+  perso: "perdere",
+  scelto: "scegliere",
+  vinto: "vincere",
+  corso: "correre",
+  speso: "spendere",
+  offerto: "offrire",
+  deciso: "decidere",
+  conosciuto: "conoscere",
+  vissuto: "vivere",
+  piaciuto: "piacere",
+  sceso: "scendere",
+  acceso: "accendere",
+  tradotto: "tradurre"
+};
+var IRREGULAR_STEMS = {
+  fare: IT_CONJUGATIONS.fare,
+  bere: IT_CONJUGATIONS.bere,
+  dire: IT_CONJUGATIONS.dire,
+  venire: IT_CONJUGATIONS.venire,
+  essere: IT_CONJUGATIONS.essere,
+  prendere: ["prendo", "prendi", "prende", "prendiamo", "prendete", "prendono"],
+  vedere: ["vedo", "vedi", "vede", "vediamo", "vedete", "vedono"],
+  leggere: ["leggo", "leggi", "legge", "leggiamo", "leggete", "leggono"],
+  scrivere: ["scrivo", "scrivi", "scrive", "scriviamo", "scrivete", "scrivono"],
+  mettere: ["metto", "metti", "mette", "mettiamo", "mettete", "mettono"],
+  aprire: ["apro", "apri", "apre", "apriamo", "aprite", "aprono"],
+  chiudere: ["chiudo", "chiudi", "chiude", "chiudiamo", "chiudete", "chiudono"],
+  nascere: ["nasco", "nasci", "nasce", "nasciamo", "nascete", "nascono"],
+  rimanere: ["rimango", "rimani", "rimane", "rimaniamo", "rimanete", "rimangono"],
+  chiedere: ["chiedo", "chiedi", "chiede", "chiediamo", "chiedete", "chiedono"],
+  rispondere: ["rispondo", "rispondi", "risponde", "rispondiamo", "rispondete", "rispondono"],
+  perdere: ["perdo", "perdi", "perde", "perdiamo", "perdete", "perdono"],
+  scegliere: ["scelgo", "scegli", "sceglie", "scegliamo", "scegliete", "scelgono"],
+  vincere: ["vinco", "vinci", "vince", "vinciamo", "vincete", "vincono"],
+  correre: ["corro", "corri", "corre", "corriamo", "correte", "corrono"],
+  spendere: ["spendo", "spendi", "spende", "spendiamo", "spendete", "spendono"],
+  decidere: ["decido", "decidi", "decide", "decidiamo", "decidete", "decidono"],
+  conoscere: ["conosco", "conosci", "conosce", "conosciamo", "conoscete", "conoscono"],
+  vivere: ["vivo", "vivi", "vive", "viviamo", "vivete", "vivono"]
+};
+var participleBase = (w) => /[oaie]$/.test(w) ? `${w.slice(0, -1)}o` : w;
+function participleLemma(w) {
+  const base = participleBase(w);
+  if (IRREGULAR_PARTICIPLES2[base]) return IRREGULAR_PARTICIPLES2[base];
+  const m = /^(\p{L}{2,})(at|ut|it)o$/u.exec(base);
+  if (!m || base.length < 5) return null;
+  return `${m[1]}${m[2] === "at" ? "are" : m[2] === "ut" ? "ere" : "ire"}`;
+}
+var isParticiple2 = (w) => participleLemma(w) !== null;
+function sameVerbAsParticiple(g, e) {
+  const lemma = participleLemma(e);
+  if (!lemma) return false;
+  if (IRREGULAR_STEMS[lemma]?.includes(g)) return true;
+  if (lemma === participleLemma(g)) return true;
+  const stem = lemma.slice(0, -3);
+  return stem.length >= 3 && g.startsWith(stem) && g !== e;
+}
+var REGULAR_ENDINGS = [
+  ["o", "i", "a", "iamo", "ate", "ano"],
+  ["o", "i", "e", "iamo", "ete", "ono"],
+  ["o", "i", "e", "iamo", "ite", "ono"]
+];
+function regularPersons(g, e) {
+  for (const ends of REGULAR_ENDINGS) {
+    for (const a of ends) {
+      for (const b of ends) {
+        if (a === b || !g.endsWith(a) || !e.endsWith(b)) continue;
+        const stem = g.slice(0, -a.length);
+        if (stem.length >= 3 && stem === e.slice(0, -b.length)) return true;
+      }
+    }
+  }
+  return false;
+}
+var SUBJECTS = /* @__PURE__ */ new Set(["io", "tu", "lui", "lei", "noi", "voi", "loro"]);
+function otherPerson(g, e, before) {
+  const lemmas2 = lemmasOf(e);
+  if (lemmas2.some((l) => IT_CONJUGATIONS[l].includes(g))) return true;
+  return before !== void 0 && SUBJECTS.has(before) && regularPersons(g, e);
+}
+var SPANISH_ONLY2 = /* @__PURE__ */ new Set([
+  "y",
+  "vos",
+  "usted",
+  "yo",
+  "él",
+  "ella",
+  "ellos",
+  "nosotros",
+  "muy",
+  "bueno",
+  "buena",
+  "buenos",
+  "buenas",
+  "gracias",
+  "hola",
+  "adiós",
+  "el",
+  "los",
+  "las",
+  "es",
+  "soy",
+  "eres",
+  "estoy",
+  "está",
+  "están",
+  "que",
+  "qué",
+  "por",
+  "pero",
+  "también",
+  "cuando",
+  "donde",
+  "dónde",
+  "cómo",
+  "como",
+  "hasta",
+  "mucho",
+  "muchas",
+  "señor",
+  "señora",
+  "hermano",
+  "hermana",
+  "ayer",
+  "hoy",
+  "mañana",
+  "noches",
+  "días",
+  "tengo",
+  "tiene",
+  "nada",
+  "de",
+  "mis",
+  "tus"
+]);
+var EXPRESSIONS = [
+  "ciao",
+  "buongiorno",
+  "buonasera",
+  "buonanotte",
+  "arrivederci",
+  "a presto",
+  "a dopo",
+  "a domani",
+  "prego",
+  "grazie",
+  "piacere",
+  "scusa",
+  "scusi",
+  "per favore",
+  "salve"
+];
+var EXPRESSION_WORDS = EXPRESSIONS.map((e) => e.split(" "));
+function expressionOf(ws) {
+  const joined = ws.join(" ");
+  let best = null;
+  let bestDistance = Infinity;
+  for (const expr of EXPRESSION_WORDS) {
+    const e = expr.join(" ");
+    if (joined === e) return e;
+    if (looksLikeTypo(joined.replace(/ /g, ""), e.replace(/ /g, ""))) {
+      const d = editDistance(joined, e);
+      if (d < bestDistance) {
+        best = e;
+        bestDistance = d;
+      }
+    }
+  }
+  return best;
+}
+var IT_FALSE_FRIENDS = {
+  salire: { means: "subir", looksLike: "salir", right: ["uscire"] },
+  salgo: { means: "subo", looksLike: "salgo", right: ["esco"] },
+  sale: { means: "sube", looksLike: "sale", right: ["esce"] },
+  guardare: { means: "mirar", looksLike: "guardar", right: ["tenere", "conservare", "mettere"] },
+  burro: { means: "mantequilla", looksLike: "burro", right: ["asino"] },
+  caldo: { means: "calor, caliente", looksLike: "caldo", right: ["brodo"] },
+  camera: { means: "habitación", looksLike: "cámara", right: ["macchina fotografica"] },
+  largo: { means: "ancho", looksLike: "largo", right: ["lungo", "lunga"] },
+  subito: { means: "enseguida", looksLike: "súbito" },
+  aceto: { means: "vinagre", looksLike: "aceite", right: ["olio"] },
+  gamba: { means: "pierna", looksLike: "gamba" },
+  topo: { means: "ratón", looksLike: "topo", right: ["talpa"] },
+  imbarazzata: { means: "avergonzada", looksLike: "embarazada", right: ["incinta"] },
+  brutto: { means: "feo", looksLike: "bruto" },
+  tasca: { means: "bolsillo", looksLike: "tasca" },
+  esposto: { means: "expuesto", looksLike: "esposo", right: ["marito"] },
+  lampo: { means: "relámpago", looksLike: "lámpara", right: ["lampada"] }
+};
+function doubled(g, e) {
+  let out = g;
+  for (let i = 0; i < out.length; i++) {
+    const c = out[i];
+    if (!/[bcdfglmnpqrstvz]/.test(c) || out[i + 1] === c) continue;
+    const candidate = `${out.slice(0, i + 1)}${c}${out.slice(i + 1)}`;
+    if (editDistance(candidate, e) < editDistance(out, e)) out = candidate;
+  }
+  return out;
+}
+function bv(g, e) {
+  let out = g;
+  for (let i = 0; i < out.length; i++) {
+    const c = out[i];
+    if (c !== "b" && c !== "v") continue;
+    const candidate = `${out.slice(0, i)}${c === "b" ? "v" : "b"}${out.slice(i + 1)}`;
+    if (editDistance(candidate, e) < editDistance(out, e)) out = candidate;
+  }
+  return out;
+}
+var HABITS = [
+  // Diptongo del español: bueno → buono, nuevo → nuovo.
+  { pattern: "it.spanish_leak", fix: (g) => g.replace(/ue/g, "uo") },
+  // «chi/che» del español por «ci/ce» (arrivederchi), y «que/qui/ke/ki» por «che/chi» (perqué).
+  {
+    pattern: "it.spelling_c",
+    fix: (g, e) => {
+      const soft = g.replace(/ch([ie])/g, "c$1");
+      const hard = g.replace(/(?:qu|k)([ieéè])/g, "ch$1");
+      return editDistance(soft, e) <= editDistance(hard, e) ? soft : hard;
+    }
+  },
+  { pattern: "it.spelling_bv", fix: bv },
+  { pattern: "it.double_consonant", fix: doubled },
+  // ñ y «ni» por «gn» (spañolo), «li»/«ll» por «gli» (familia, fillo).
+  {
+    pattern: "it.spelling_gn_gli",
+    fix: (g) => g.replace(/ñ/g, "gn").replace(/(?<!g)ni(?=[aeiou])/g, "gn").replace(/(?<!g)l{1,2}i?(?=[aeiou])/g, (m) => m === "l" ? m : "gli")
+  }
+];
+function spellingHabits(g, e) {
+  let current = g;
+  const patterns = [];
+  for (const h of HABITS) {
+    const next = h.fix(current, e);
+    if (next !== current && editDistance(next, e) < editDistance(current, e)) {
+      patterns.push(h.pattern);
+      current = next;
+    }
+  }
+  if (patterns.length === 0) return null;
+  const left = editDistance(current, e);
+  return left <= (e.length >= 8 ? 2 : 1) ? { patterns, exact: left === 0 } : null;
+}
+var GENDER_ARTICLES = /* @__PURE__ */ new Set([
+  "il|la",
+  "lo|la",
+  "un|una",
+  "uno|una",
+  "i|le",
+  "gli|le",
+  "del|della",
+  "al|alla",
+  "nel|nella",
+  "dal|dalla",
+  "sul|sulla",
+  "l'|la",
+  "un'|un",
+  "un'|uno"
+]);
+var FORM_ARTICLES = /* @__PURE__ */ new Set([
+  "il|lo",
+  "il|l'",
+  "lo|l'",
+  "la|l'",
+  "i|gli",
+  "un|uno",
+  "una|un'",
+  "del|dello",
+  "dei|degli",
+  "al|allo",
+  "ai|agli",
+  "nel|nello",
+  "nei|negli"
+]);
+var pairIn = (set, a, b) => set.has(`${a}|${b}`) || set.has(`${b}|${a}`);
+var DETERMINERS = /* @__PURE__ */ new Set([
+  "il",
+  "lo",
+  "la",
+  "l'",
+  "i",
+  "gli",
+  "le",
+  "un",
+  "uno",
+  "una",
+  "un'",
+  "questo",
+  "questa",
+  "quel",
+  "quella",
+  "molto",
+  "molta",
+  "tanto",
+  "tanta"
+]);
+function genderSwap(g, e) {
+  if (g.length < 3 || e.length < 3) return false;
+  const swap = { o: "a", a: "o", i: "e", e: "i" };
+  if (g.slice(0, -1) === e.slice(0, -1) && swap[g.at(-1)] === e.at(-1)) return true;
+  return e === `${g.slice(0, -1)}essa` || g === `${e.slice(0, -1)}essa`;
+}
+var POSSESSIVES = /* @__PURE__ */ new Set([
+  "mio",
+  "mia",
+  "miei",
+  "mie",
+  "tuo",
+  "tua",
+  "tuoi",
+  "tue",
+  "suo",
+  "sua",
+  "suoi",
+  "sue",
+  "nostro",
+  "nostra",
+  "nostri",
+  "nostre",
+  "vostro",
+  "vostra",
+  "vostri",
+  "vostre"
+]);
+var FAMILY = /* @__PURE__ */ new Set([
+  "madre",
+  "padre",
+  "sorella",
+  "fratello",
+  "figlio",
+  "figlia",
+  "marito",
+  "moglie",
+  "nonno",
+  "nonna",
+  "zio",
+  "zia",
+  "cugino",
+  "cugina"
+]);
+var ARTICLES2 = /* @__PURE__ */ new Set(["il", "lo", "la", "l'", "i", "gli", "le"]);
+var PASSATO = /^(ho|hai|ha|abbiamo|avete|hanno|sono|sei|è|siamo|siete)\s+(\p{L}+)$/u;
+function classify2(ctx) {
+  const tags = [];
+  const used = /* @__PURE__ */ new Set();
+  const tag = (op, t) => {
+    tags.push(t);
+    used.add(op);
+  };
+  const choice = ctx.input.response.kind === "option";
+  const { expected, given, ops } = ctx;
+  const r = ctx.input.response;
+  if (r.kind === "option") {
+    const want = words(ctx.input.expected).join(" ");
+    const chose = words(r.value).join(" ");
+    if (PASSATO.test(want) && !PASSATO.test(chose)) {
+      for (const o of ops) if (o.op !== "eq") used.add(o);
+      return {
+        tags: [
+          {
+            pattern: "it.passato",
+            given: chose,
+            expected: want,
+            pair: [chose, want],
+            confidence: "high"
+          }
+        ],
+        used
+      };
+    }
+  }
+  for (const [k, o] of ops.entries()) {
+    if (used.has(o)) continue;
+    if (o.op === "sub") {
+      const { given: g, expected: e } = o;
+      const pair = [g, e];
+      const before = expected[o.at - 1];
+      const after = expected[o.at + 1];
+      if (g === "lui" && e === "lei" || g === "lei" && e === "lui") {
+        tag(o, { pattern: "it.lui_lei", given: g, expected: e, pair, confidence: "high" });
+        continue;
+      }
+      if (otherPerson(g, e, before)) {
+        tag(o, { pattern: "it.verb_person", given: g, expected: e, pair, confidence: "high" });
+        continue;
+      }
+      if ((ESSERE.has(g) && AVERE.has(e) || AVERE.has(g) && ESSERE.has(e)) && after !== void 0 && isParticiple2(after)) {
+        tag(o, { pattern: "it.aux_choice", given: g, expected: e, pair, confidence: "high" });
+        continue;
+      }
+      const auxBefore = ops.slice(Math.max(0, k - 2), k).some((p) => p.op === "eq" && AUX.has(p.expected));
+      if (auxBefore && isParticiple2(e) && !isParticiple2(g) && sameVerbAsParticiple(g, e)) {
+        tag(o, { pattern: "it.participle", given: g, expected: e, pair, confidence: "high" });
+        continue;
+      }
+      const ff = IT_FALSE_FRIENDS[g];
+      if (ff?.right?.includes(e)) {
+        tag(o, {
+          pattern: "it.false_friend",
+          given: g,
+          expected: e,
+          pair: [g, ff.looksLike],
+          confidence: "high"
+        });
+        continue;
+      }
+      if (SPANISH_ONLY2.has(g)) {
+        tag(o, { pattern: "it.spanish_leak", given: g, expected: e, pair, confidence: "high" });
+        continue;
+      }
+      if (pairIn(FORM_ARTICLES, g, e)) {
+        tag(o, { pattern: "it.article_form", given: g, expected: e, pair, confidence: "high" });
+        continue;
+      }
+      if (pairIn(GENDER_ARTICLES, g, e) || genderSwap(g, e) && before !== void 0 && (DETERMINERS.has(before) || ESSERE.has(before) || POSSESSIVES.has(before))) {
+        tag(o, { pattern: "it.gender", given: g, expected: e, pair, confidence: "high" });
+        continue;
+      }
+      if (!choice) {
+        const habits = spellingHabits(g, e);
+        if (habits) {
+          for (const pattern of habits.patterns) {
+            tags.push({
+              pattern,
+              given: g,
+              expected: e,
+              pair,
+              confidence: habits.exact ? "high" : "medium"
+            });
+          }
+          used.add(o);
+          continue;
+        }
+      }
+    } else if (o.op === "del") {
+      const next = ops[k + 1];
+      if (AUX.has(o.expected) && next?.op === "eq" && isParticiple2(next.expected)) {
+        tag(o, { pattern: "it.aux_missing", given: "", expected: o.expected, confidence: "high" });
+        continue;
+      }
+      const following = expected[o.at + 1];
+      const noun = expected[o.at + 2];
+      if (ARTICLES2.has(o.expected) && following !== void 0 && POSSESSIVES.has(following) && !(noun !== void 0 && FAMILY.has(noun))) {
+        tag(o, {
+          pattern: "it.possessive_article",
+          given: "",
+          expected: o.expected,
+          confidence: "high"
+        });
+        continue;
+      }
+    } else if (o.op === "ins") {
+      if (SPANISH_ONLY2.has(o.given)) {
+        tag(o, { pattern: "it.spanish_leak", given: o.given, expected: "", confidence: "high" });
+        continue;
+      }
+      const i = given.indexOf(o.given);
+      if (ARTICLES2.has(o.given) && POSSESSIVES.has(given[i + 1] ?? "") && FAMILY.has(given[i + 2] ?? "")) {
+        tag(o, {
+          pattern: "it.possessive_article",
+          given: o.given,
+          expected: "",
+          confidence: "high"
+        });
+      }
+    }
+  }
+  return { tags, used };
+}
+function wholeAnswer(ctx) {
+  if (ctx.input.response.kind !== "text") return null;
+  const wrote = expressionOf(ctx.given);
+  const wanted = expressionOf(ctx.expected);
+  if (!wrote || !wanted || wrote === wanted) return null;
+  return [
+    {
+      pattern: "confusion",
+      given: wrote,
+      expected: wanted,
+      pair: [wrote, wanted],
+      confidence: ctx.given.join(" ") === wrote ? "high" : "medium"
+    }
+  ];
+}
+function retag(t) {
+  if (t.pattern === "vocab_meaning" && t.pair) {
+    const word = t.pair[0].toLowerCase().trim();
+    const chosen = t.pair[1];
+    if (word === "lei" && /^él$/i.test(chosen) || word === "lui" && /^ella$/i.test(chosen)) {
+      return { ...t, pattern: "it.lui_lei" };
+    }
+    if (PASSATO.test(word)) return { ...t, pattern: "it.passato" };
+    if (lemmasOf(word).length > 0) return { ...t, pattern: "it.verb_person" };
+    const ff = IT_FALSE_FRIENDS[word];
+    if (ff && words(chosen).join(" ") === words(ff.looksLike).join(" ")) {
+      return { ...t, pattern: "it.false_friend" };
+    }
+  }
+  if (t.pattern === "confusion" && t.pair) {
+    const [a, b] = t.pair;
+    if (a === "lui" && b === "lei" || a === "lei" && b === "lui") {
+      return { ...t, pattern: "it.lui_lei" };
+    }
+    if (otherPerson(a, b)) return { ...t, pattern: "it.verb_person" };
+  }
+  return t;
+}
+registerRulePack("it", "es", { classify: classify2, wholeAnswer, retag });
+
 // shared/coachKits.ts
 var courseKey = (c) => `${c.target}<${c.source}`;
 var duel = (sentence, answer, wrong, help) => ({
@@ -867,31 +1461,35 @@ var guillemets = (w) => `«${w}»`;
 var curly = (w) => `“${w}”`;
 var NNBSP = " ";
 var frQuote = (w) => `«${NNBSP}${w}${NNBSP}»`;
-function genericCopies(q2, t) {
+function genericCopies(q3, t) {
   return {
     confusion: (s) => {
       const [a, b] = s.pair ?? pairOf(s);
-      return { title: t.confusion(q2(a), q2(b)), explain: t.confusionExplain };
+      return { title: t.confusion(q3(a), q3(b)), explain: t.confusionExplain };
     },
     sound_alike: (s) => {
       const [g, e] = pairOf(s);
-      return { title: t.soundAlike(q2(e), q2(g)), explain: t.soundAlikeExplain };
+      const phrase = g.includes(" ") || e.includes(" ");
+      return {
+        title: t.soundAlike(q3(e), q3(g)),
+        explain: phrase ? t.soundAlikePhraseExplain : t.soundAlikeExplain
+      };
     },
     vocab_meaning: (s) => {
       const [word, chosen] = s.pair ?? ["", ""];
       const right = s.examples[0]?.expected ?? "";
       return {
-        title: t.meaningTitle(q2(word), q2(chosen)),
-        explain: t.meaningExplain(q2(word), q2(right))
+        title: t.meaningTitle(q3(word), q3(chosen)),
+        explain: t.meaningExplain(q3(word), q3(right))
       };
     },
     spelling: (s) => {
       const [g, e] = pairOf(s);
-      return { title: t.spelling(q2(g), q2(e)), explain: t.spellingExplain };
+      return { title: t.spelling(q3(g), q3(e)), explain: t.spellingExplain };
     },
     missing_word: (s) => {
       const [, e] = pairOf(s);
-      return { title: t.missing(q2(e)), explain: t.missingExplain };
+      return { title: t.missing(q3(e)), explain: t.missingExplain };
     },
     word_order: () => ({ title: t.orderTitle, explain: t.orderExplain })
   };
@@ -926,6 +1524,7 @@ var ES = {
     confusionExplain: "Son parecidas, pero no significan lo mismo. Vamos a practicarlas una al lado de la otra.",
     soundAlike: (e, g) => `Al escuchar confundes ${e} con ${g}`,
     soundAlikeExplain: "Suenan parecido. Fíjate en la sílaba fuerte y en cómo termina cada una.",
+    soundAlikePhraseExplain: "Escucha la frase entera antes de elegir: quién es el sujeto y cómo termina el verbo cambian todo.",
     meaningTitle: (w, c) => `${w} no es ${c}`,
     meaningExplain: (w, r) => `${w} significa ${r}.`,
     spelling: (g, e) => `Escribes ${g} en lugar de ${e}`,
@@ -968,6 +1567,7 @@ var EN = {
     confusionExplain: "They look alike but don’t mean the same. Let’s practice them side by side.",
     soundAlike: (e, g) => `When listening, you mix up ${e} and ${g}`,
     soundAlikeExplain: "They sound alike. Listen for the stressed syllable and how each one ends.",
+    soundAlikePhraseExplain: "Listen to the whole phrase before choosing: who the subject is and how the verb ends change everything.",
     meaningTitle: (w, c) => `${w} isn’t ${c}`,
     meaningExplain: (w, r) => `${w} means ${r}.`,
     spelling: (g, e) => `You write ${g} instead of ${e}`,
@@ -1010,6 +1610,7 @@ var IT = {
     confusionExplain: "Si somigliano, ma non vogliono dire la stessa cosa. Le esercitiamo una accanto all’altra.",
     soundAlike: (e, g) => `Ascoltando confondi ${e} con ${g}`,
     soundAlikeExplain: "Suonano simili. Fai attenzione alla sillaba accentata e a come finisce ciascuna.",
+    soundAlikePhraseExplain: "Ascolta tutta la frase prima di scegliere: chi è il soggetto e come finisce il verbo cambiano tutto.",
     meaningTitle: (w, c) => `${w} non è ${c}`,
     meaningExplain: (w, r) => `${w} significa ${r}.`,
     spelling: (g, e) => `Scrivi ${g} invece di ${e}`,
@@ -1052,6 +1653,7 @@ var FR = {
     confusionExplain: "Ils se ressemblent, mais ne veulent pas dire la même chose. On les travaille côte à côte.",
     soundAlike: (e, g) => `À l’écoute, tu confonds ${e} et ${g}`,
     soundAlikeExplain: "Ils se ressemblent à l’oreille. Repère la syllabe accentuée et la fin de chaque mot.",
+    soundAlikePhraseExplain: "Écoute toute la phrase avant de choisir : le sujet et la fin du verbe changent tout.",
     meaningTitle: (w, c) => `${w} ne veut pas dire ${c}`,
     meaningExplain: (w, r) => `${w} veut dire ${r}.`,
     spelling: (g, e) => `Tu écris ${g} au lieu de ${e}`,
@@ -1094,6 +1696,7 @@ var PT = {
     confusionExplain: "São parecidas, mas não significam a mesma coisa. Vamos praticar uma ao lado da outra.",
     soundAlike: (e, g) => `Ao ouvir, você confunde ${e} com ${g}`,
     soundAlikeExplain: "Elas soam parecido. Repare na sílaba tônica e em como cada uma termina.",
+    soundAlikePhraseExplain: "Ouça a frase inteira antes de escolher: quem é o sujeito e como o verbo termina mudam tudo.",
     meaningTitle: (w, c) => `${w} não é ${c}`,
     meaningExplain: (w, r) => `${w} significa ${r}.`,
     spelling: (g, e) => `Você escreve ${g} em vez de ${e}`,
@@ -1610,6 +2213,538 @@ var PROBES = {
 };
 registerCoachKit("en", "es", { catalog: CATALOG, short: SHORT, drills: DRILLS, probes: PROBES });
 
+// shared/coachKitItEs.ts
+var { q: q2 } = coachText("es");
+var PASSATO2 = /^(ho|hai|ha|abbiamo|avete|hanno|sono|sei|è|siamo|siete)\s+\S+$/i;
+var EXPRESSION_MEANING = {
+  ciao: "hola o adiós, entre amigos",
+  buongiorno: "buenos días",
+  buonasera: "buenas tardes o buenas noches, al saludar",
+  buonanotte: "buenas noches, al irse a dormir",
+  arrivederci: "adiós",
+  "a presto": "hasta pronto",
+  "a dopo": "hasta luego",
+  "a domani": "hasta mañana",
+  prego: "de nada (o «adelante», al ofrecer algo)",
+  grazie: "gracias",
+  piacere: "mucho gusto",
+  scusa: "perdón (a un amigo)",
+  scusi: "perdón (de usted)",
+  "per favore": "por favor",
+  salve: "hola, más formal"
+};
+var same = (title, explain) => {
+  return (s) => {
+    const [g, e] = pairOf(s);
+    return { title: title(g, e), explain };
+  };
+};
+var CATALOG2 = {
+  // Dos expresiones del curso: qué significa cada una (si no, el texto genérico).
+  confusion: (s, target) => {
+    const [a, b] = s.pair ?? pairOf(s);
+    const ma = EXPRESSION_MEANING[a];
+    const mb = EXPRESSION_MEANING[b];
+    if (ma && mb) {
+      return {
+        title: `Confundes ${q2(a)} con ${q2(b)}`,
+        explain: `${q2(a)} es ${ma}; ${q2(b)} es ${mb}.`
+      };
+    }
+    return coachText("es").generic.confusion(s, target);
+  },
+  "it.aux_choice": same(
+    (g, e) => `Usas ${q2(g)} en lugar de ${q2(e)} en el pasado`,
+    "La mayoría de los verbos forman el passato prossimo con «avere»: ho dormito, ho mangiato. Con «essere» van los de movimiento o cambio (sono andato, è nata) y los reflexivos (mi sono alzato)."
+  ),
+  "it.aux_missing": same(
+    (_, e) => `Te falta ${q2(e)} antes del participio`,
+    "En español el pasado es una sola palabra (hablé). En italiano el passato prossimo lleva dos: ho parlato, sono andato."
+  ),
+  "it.participle": (s) => {
+    const [g, e] = pairOf(s);
+    const varied = new Set(s.examples.map((x) => x.expected)).size > 1;
+    return {
+      title: varied ? "Con ho/ha no usas el participio" : `Con ho/ha usas ${q2(g)} en lugar de ${q2(e)}`,
+      explain: "Después de ho, hai, ha… va el participio: ho fatto, ho preso, ho parlato. No el presente (faccio, prendo, parlo)."
+    };
+  },
+  "it.passato": (s) => {
+    const [g, e] = pairOf(s);
+    const word = s.pair?.[0] ?? "";
+    const explain = "«Ho + participio» es el pasado que más se usa en italiano: «ho letto» es «leí» y «ho visto» es «vi». Con ieri, sabato o la settimana scorsa va este pasado.";
+    if (PASSATO2.test(word)) return { title: `${q2(word)} es pasado: ${q2(e)}`, explain };
+    return { title: `Te quedas en presente: ${q2(g)} en lugar de ${q2(e)}`, explain };
+  },
+  "it.verb_person": (s) => {
+    const [g, e] = pairOf(s);
+    const word = s.pair?.[0] ?? "";
+    const table = conjugationOf(g, e, word);
+    const explain = table ? `Cada persona tiene su forma: ${table}.` : "Cada persona tiene su forma: io parlo, tu parli, lui/lei parla, noi parliamo, voi parlate, loro parlano.";
+    if (new Set(s.examples.map((x) => x.expected)).size > 1) {
+      return { title: "Mezclas las personas del verbo", explain };
+    }
+    if (conjugationOf(word) && !conjugationOf(g)) {
+      return { title: `${q2(word)} es ${q2(e)}, no ${q2(g)}`, explain };
+    }
+    return { title: `Cambias la persona del verbo: ${q2(g)} en lugar de ${q2(e)}`, explain };
+  },
+  "it.lui_lei": () => ({
+    title: "Confundes «lui» y «lei»",
+    explain: "Parece al revés, pero «lui» es él y «lei» es ella. «Lei» con mayúscula también es «usted»."
+  }),
+  "it.spanish_leak": (s) => {
+    const [g, e] = pairOf(s);
+    return {
+      title: e ? `Se te cuela el español: ${q2(g)} en lugar de ${q2(e)}` : `Se te cuela el español: ${q2(g)}`,
+      explain: "Pasa cuando escribes rápido pensando en español: «y» es «e», «que» es «che», «bueno» es «buono». Lee la frase en voz baja antes de enviarla."
+    };
+  },
+  "it.spelling_c": same(
+    (g, e) => `Escribes ${q2(g)} en lugar de ${q2(e)}`,
+    "En italiano «ci» y «ce» suenan como «chi» y «che» del español: arrivederci, cena. Con h, «chi» y «che» suenan como «qui» y «que»: chiave, perché."
+  ),
+  "it.spelling_bv": same(
+    (g, e) => `Escribes ${q2(g)} en lugar de ${q2(e)}`,
+    "En español la b y la v suenan igual; en italiano no, y cada palabra lleva la suya: arrivederci, bevuto, vino, bambino."
+  ),
+  "it.double_consonant": same(
+    (g, e) => `Te falta la doble: ${q2(g)} en lugar de ${q2(e)}`,
+    "En italiano las consonantes dobles se escriben y se pronuncian más largas: mamma, tutto, bella, notte. Cambian el significado: «nono» es noveno y «nonno», abuelo."
+  ),
+  "it.spelling_gn_gli": same(
+    (g, e) => `Escribes ${q2(g)} en lugar de ${q2(e)}`,
+    "La ñ del español se escribe «gn» en italiano (spagnolo, montagna). Y donde el español tiene «li» o «j» suele ir «gli»: familia → famiglia, hijo → figlio."
+  ),
+  "it.gender": same(
+    (g, e) => `Cambias el género: ${q2(g)} en lugar de ${q2(e)}`,
+    "La palabra tiene que coincidir con la persona o la cosa: un ragazzo simpatico, una ragazza simpatica. Fíjate en el artículo (il/la, un/una)."
+  ),
+  "it.article_form": same(
+    (g, e) => `Usas ${q2(g)} en lugar de ${q2(e)}`,
+    "Antes de s + consonante, z, ps y gn va «lo» (lo studente, lo zaino) y en plural «gli». Antes de vocal va «l’» (l’amico), y en plural también «gli» (gli amici)."
+  ),
+  "it.possessive_article": (s) => {
+    const [g, e] = pairOf(s);
+    return {
+      title: e ? `Te falta ${q2(e)} antes del posesivo` : `Sobra ${q2(g)} con un familiar`,
+      explain: "En italiano el posesivo lleva artículo: la mia casa, il tuo libro, i miei amici. Sin artículo sólo con un familiar en singular: mia sorella, tuo padre."
+    };
+  },
+  "it.false_friend": (s) => {
+    const [word, looks] = s.pair ?? pairOf(s);
+    const ff = IT_FALSE_FRIENDS[word];
+    if (!ff) {
+      return {
+        title: `Falso amigo: ${q2(word)}`,
+        explain: `${q2(word)} se parece al español, pero significa otra cosa.`
+      };
+    }
+    const right = ff.right?.[0];
+    return {
+      title: `Falso amigo: ${q2(word)} significa ${q2(ff.means)}`,
+      explain: `Se parece a ${q2(looks || ff.looksLike)}, pero no es lo mismo.${right ? ` Para decir ${q2(ff.looksLike)}: ${q2(right)}.` : ""}`
+    };
+  }
+};
+var SHORT2 = {
+  "it.aux_choice": "avere / essere",
+  "it.aux_missing": "ho + participio",
+  "it.participle": "Participio",
+  "it.passato": "Passato prossimo",
+  "it.verb_person": "Persona del verbo",
+  "it.lui_lei": "lui / lei",
+  "it.spanish_leak": "Sin español",
+  "it.spelling_c": "ci / chi",
+  "it.spelling_bv": "b / v",
+  "it.double_consonant": "Dobles",
+  "it.spelling_gn_gli": "gn / gli",
+  "it.gender": "Género",
+  "it.article_form": "il / lo / gli",
+  "it.possessive_article": "la mia / mia",
+  "it.false_friend": "Falso amigo"
+};
+var DRILLS2 = {
+  "it.aux_choice": {
+    duels: [
+      duel("Ieri ___ andata al mare.", "sono", ["ho"], "Ayer fui a la playa."),
+      duel("Sabato ___ dormito fino a tardi.", "ho", ["sono"], "El sábado dormí hasta tarde."),
+      duel("Marco ___ arrivato alle nove.", "è", ["ha"], "Marco llegó a las nueve."),
+      duel("Noi ___ mangiato una pizza.", "abbiamo", ["siamo"], "Comimos una pizza."),
+      duel("Le amiche ___ uscite insieme.", "sono", ["hanno"], "Las amigas salieron juntas."),
+      duel("Mi ___ alzato presto.", "sono", ["ho"], "Me levanté temprano.")
+    ],
+    builds: [
+      { sentence: "Sono andata al cinema.", help: "Fui al cine." },
+      { sentence: "Ho dormito molto bene.", help: "Dormí muy bien." },
+      { sentence: "Marco è tornato a casa.", help: "Marco volvió a casa." }
+    ]
+  },
+  "it.aux_missing": {
+    duels: [
+      duel("Ieri ___ con mia sorella.", "ho parlato", ["parlato"], "Ayer hablé con mi hermana."),
+      duel(
+        "La settimana scorsa ___ a Roma.",
+        "sono andato",
+        ["andato"],
+        "La semana pasada fui a Roma."
+      ),
+      duel("Stamattina ___ un caffè.", "ho bevuto", ["bevuto"], "Esta mañana tomé un café."),
+      duel(
+        "Ieri sera ___ un bel film.",
+        "abbiamo visto",
+        ["visto"],
+        "Anoche vimos una buena película."
+      ),
+      duel("Domenica ___ la spesa.", "ho fatto", ["fatto"], "El domingo hice las compras.")
+    ],
+    builds: [
+      { sentence: "Ho parlato con Luca.", help: "Hablé con Luca." },
+      { sentence: "Abbiamo mangiato molto.", help: "Comimos mucho." }
+    ]
+  },
+  "it.participle": {
+    duels: [
+      duel(
+        "Ho ___ la spesa al supermercato.",
+        "fatto",
+        ["faccio", "fare"],
+        "Hice las compras en el supermercado."
+      ),
+      duel("Hai ___ il libro?", "letto", ["leggi", "leggere"], "¿Leíste el libro?"),
+      duel(
+        "Abbiamo ___ il treno delle otto.",
+        "preso",
+        ["prendiamo", "prendere"],
+        "Tomamos el tren de las ocho."
+      ),
+      duel(
+        "Ho ___ una lettera a mia nonna.",
+        "scritto",
+        ["scrivo", "scrivere"],
+        "Le escribí una carta a mi abuela."
+      ),
+      duel("Che cosa hai ___?", "detto", ["dici", "dire"], "¿Qué dijiste?"),
+      duel("Ho ___ la porta.", "aperto", ["apro", "aprire"], "Abrí la puerta.")
+    ],
+    builds: [
+      { sentence: "Ho fatto colazione.", help: "Desayuné." },
+      { sentence: "Hai visto Marco?", help: "¿Viste a Marco?" }
+    ]
+  },
+  "it.passato": {
+    duels: [
+      duel("Ieri ___ un libro.", "ho letto", ["leggo"], "Ayer leí un libro."),
+      duel("Sabato ___ un bel film.", "ho visto", ["vedo"], "El sábado vi una buena película."),
+      duel(
+        "La settimana scorsa ___ a Milano.",
+        "siamo andati",
+        ["andiamo"],
+        "La semana pasada fuimos a Milán."
+      ),
+      duel("Ieri sera ___ la pizza.", "abbiamo mangiato", ["mangiamo"], "Anoche comimos pizza."),
+      duel(
+        "L’anno scorso ___ in Italia.",
+        "ho lavorato",
+        ["lavoro"],
+        "El año pasado trabajé en Italia."
+      )
+    ],
+    builds: [
+      { sentence: "Ho visto un bel film.", help: "Vi una buena película." },
+      { sentence: "Abbiamo mangiato la pizza.", help: "Comimos la pizza." }
+    ]
+  },
+  "it.verb_person": {
+    duels: [
+      duel("Tu ___ di Roma?", "sei", ["sono", "è"], "¿Eres de Roma?"),
+      duel(
+        "I miei amici ___ una casa al mare.",
+        "hanno",
+        ["ha", "abbiamo"],
+        "Mis amigos tienen una casa en la playa."
+      ),
+      duel("Noi ___ italiano.", "parliamo", ["parlano", "parla"], "Hablamos italiano."),
+      duel("Voi ___ stanchi?", "siete", ["siamo", "sono"], "¿Están cansados?"),
+      duel("Lei ___ al cinema stasera.", "va", ["vado", "vai"], "Ella va al cine esta noche."),
+      duel("Io ___ un caffè, grazie.", "prendo", ["prende", "prendi"], "Yo tomo un café, gracias.")
+    ],
+    builds: [
+      { sentence: "Loro sono di Milano.", help: "Ellos son de Milán." },
+      { sentence: "Tu hai un fratello?", help: "¿Tienes un hermano?" }
+    ]
+  },
+  "it.lui_lei": {
+    duels: [
+      duel("Questa è Giulia. ___ è italiana.", "Lei", ["Lui"], "Esta es Giulia. Ella es italiana."),
+      duel(
+        "Questo è Marco. ___ è mio fratello.",
+        "Lui",
+        ["Lei"],
+        "Este es Marco. Él es mi hermano."
+      ),
+      duel(
+        "Conosci Anna? ___ lavora in banca.",
+        "Lei",
+        ["Lui"],
+        "¿Conoces a Anna? Ella trabaja en un banco."
+      ),
+      duel(
+        "Paolo non c’è. ___ è al lavoro.",
+        "Lui",
+        ["Lei"],
+        "Paolo no está. Él está en el trabajo."
+      ),
+      duel(
+        "Mia madre si chiama Rosa. ___ è molto simpatica.",
+        "Lei",
+        ["Lui"],
+        "Mi madre se llama Rosa. Ella es muy simpática."
+      )
+    ],
+    builds: [
+      { sentence: "Lei è mia sorella.", help: "Ella es mi hermana." },
+      { sentence: "Lui è il mio amico.", help: "Él es mi amigo." }
+    ]
+  },
+  "it.spanish_leak": {
+    duels: [
+      duel("Molto bene, ___ tu?", "e", ["y"], "Muy bien, ¿y tú?"),
+      duel("Penso ___ hai ragione.", "che", ["que"], "Creo que tienes razón."),
+      duel("Il caffè è molto ___.", "buono", ["bueno"], "El café es muy bueno."),
+      duel("Ho una bicicletta ___.", "nuova", ["nueva"], "Tengo una bicicleta nueva."),
+      duel("___ notte!", "Buona", ["Buena"], "¡Buenas noches!"),
+      duel("Grazie ___!", "mille", ["mil"], "¡Mil gracias!")
+    ],
+    builds: [
+      { sentence: "Marco e Anna sono qui.", help: "Marco y Anna están aquí." },
+      { sentence: "Il gelato è buono.", help: "El helado es bueno." }
+    ]
+  },
+  "it.spelling_c": {
+    duels: [
+      duel("___, a domani!", "Arrivederci", ["Arrivederchi"], "¡Adiós, hasta mañana!"),
+      duel("La ___ è alle otto.", "cena", ["chena"], "La cena es a las ocho."),
+      duel("___ non vieni?", "Perché", ["Perqué"], "¿Por qué no vienes?"),
+      duel("Ho perso le ___.", "chiavi", ["ciavi"], "Perdí las llaves."),
+      duel("Mi piace la ___ italiana.", "cucina", ["cuchina"], "Me gusta la cocina italiana."),
+      duel("___ è quel ragazzo?", "Chi", ["Ci"], "¿Quién es ese chico?")
+    ],
+    builds: [
+      { sentence: "Ciao, ci vediamo domani.", help: "Hola, nos vemos mañana." },
+      { sentence: "Chi viene a cena?", help: "¿Quién viene a cenar?" }
+    ]
+  },
+  "it.spelling_bv": {
+    duels: [
+      duel("___, a presto!", "Arrivederci", ["Arribederci"], "¡Adiós, hasta pronto!"),
+      duel("Ho ___ un caffè.", "bevuto", ["bebuto"], "Tomé un café."),
+      duel("Un bicchiere di ___ rosso.", "vino", ["bino"], "Una copa de vino tinto."),
+      duel("Il ___ dorme.", "bambino", ["vambino"], "El niño duerme."),
+      duel("Vado in ___ ad agosto.", "vacanza", ["bacanza"], "Me voy de vacaciones en agosto."),
+      duel("Che ___ giornata!", "bella", ["vella"], "¡Qué día tan bonito!")
+    ],
+    builds: [
+      { sentence: "Il vino è buono.", help: "El vino es bueno." },
+      { sentence: "Vado in vacanza.", help: "Me voy de vacaciones." }
+    ]
+  },
+  "it.double_consonant": {
+    duels: [
+      duel("Mia ___ si chiama Rosa.", "mamma", ["mama"], "Mi mamá se llama Rosa."),
+      duel("Ho capito ___.", "tutto", ["tuto"], "Entendí todo."),
+      duel("Mio ___ ha ottanta anni.", "nonno", ["nono"], "Mi abuelo tiene ochenta años."),
+      duel("Roma è una città ___.", "bella", ["bela"], "Roma es una ciudad hermosa."),
+      duel("Buona ___!", "notte", ["note"], "¡Buenas noches!"),
+      duel("Un ___, per favore.", "cappuccino", ["capuccino"], "Un capuchino, por favor.")
+    ],
+    builds: [
+      { sentence: "La mamma è bella.", help: "La mamá es hermosa." },
+      { sentence: "Mio nonno è simpatico.", help: "Mi abuelo es simpático." }
+    ]
+  },
+  "it.spelling_gn_gli": {
+    duels: [
+      duel("La mia ___ è grande.", "famiglia", ["familia"], "Mi familia es grande."),
+      duel("Parlo ___ e italiano.", "spagnolo", ["spañolo"], "Hablo español e italiano."),
+      duel("Il ___ è a destra.", "bagno", ["baño"], "El baño está a la derecha."),
+      duel("Mio ___ ha dieci anni.", "figlio", ["filio"], "Mi hijo tiene diez años."),
+      duel("A ___ andiamo al mare.", "luglio", ["lulio"], "En julio vamos a la playa."),
+      duel("Andiamo in ___.", "montagna", ["montaña"], "Vamos a la montaña.")
+    ],
+    builds: [
+      { sentence: "Mia figlia parla spagnolo.", help: "Mi hija habla español." },
+      { sentence: "La famiglia è in montagna.", help: "La familia está en la montaña." }
+    ]
+  },
+  "it.gender": {
+    duels: [
+      duel("Maria è ___.", "simpatica", ["simpatico"], "María es simpática."),
+      duel("Ho una ___ italiana.", "amica", ["amico"], "Tengo una amiga italiana."),
+      duel("___ casa è grande.", "La", ["Il"], "La casa es grande."),
+      duel("Il ragazzo è ___.", "alto", ["alta"], "El chico es alto."),
+      duel("Le ragazze sono ___.", "stanche", ["stanchi"], "Las chicas están cansadas."),
+      duel("Ho comprato ___ macchina.", "una", ["un"], "Compré un auto.")
+    ],
+    builds: [
+      { sentence: "Anna è una ragazza simpatica.", help: "Anna es una chica simpática." },
+      { sentence: "Il libro è nuovo.", help: "El libro es nuevo." }
+    ]
+  },
+  "it.article_form": {
+    duels: [
+      duel("___ studente è in classe.", "Lo", ["Il"], "El estudiante está en clase."),
+      duel("Ho visto ___ amici di Marco.", "gli", ["i"], "Vi a los amigos de Marco."),
+      duel("Dov’è ___ zaino?", "lo", ["il"], "¿Dónde está la mochila?"),
+      duel("___ zii arrivano domani.", "Gli", ["I"], "Los tíos llegan mañana."),
+      duel("Ho ___ zio a Napoli.", "uno", ["un"], "Tengo un tío en Nápoles."),
+      duel("Dove sono ___ spaghetti?", "gli", ["i"], "¿Dónde están los espaguetis?")
+    ],
+    builds: [
+      { sentence: "Lo studente è bravo.", help: "El estudiante es bueno." },
+      { sentence: "Gli amici sono qui.", help: "Los amigos están aquí." }
+    ]
+  },
+  "it.possessive_article": {
+    duels: [
+      duel(
+        "___ casa è vicino alla stazione.",
+        "La mia",
+        ["Mia"],
+        "Mi casa está cerca de la estación."
+      ),
+      duel("___ sorella si chiama Laura.", "Mia", ["La mia"], "Mi hermana se llama Laura."),
+      duel("___ amici sono simpatici.", "I miei", ["Miei"], "Mis amigos son simpáticos."),
+      duel("Questo è ___ libro.", "il mio", ["mio"], "Este es mi libro."),
+      duel("___ padre lavora a Milano.", "Mio", ["Il mio"], "Mi padre trabaja en Milán."),
+      duel("Dov’è ___ telefono?", "il tuo", ["tuo"], "¿Dónde está tu teléfono?")
+    ],
+    builds: [
+      { sentence: "La mia casa è piccola.", help: "Mi casa es pequeña." },
+      { sentence: "Mio fratello è alto.", help: "Mi hermano es alto." }
+    ]
+  },
+  "it.false_friend": {
+    duels: [
+      duel("___ di casa alle otto.", "Esco", ["Salgo"], "Salgo de casa a las ocho."),
+      duel("L’___ mangia l’erba.", "asino", ["burro"], "El burro come hierba."),
+      duel("Questa strada è molto ___.", "lunga", ["larga"], "Esta calle es muy larga."),
+      duel(
+        "Prendiamo l’ascensore e ___ al quinto piano.",
+        "saliamo",
+        ["usciamo"],
+        "Tomamos el ascensor y subimos al quinto piso."
+      ),
+      duel("Metti l’___ nell’insalata?", "olio", ["aceto"], "¿Le pones aceite a la ensalada?")
+    ],
+    builds: [
+      { sentence: "Esco con gli amici.", help: "Salgo con los amigos." },
+      { sentence: "Saliamo al secondo piano.", help: "Subimos al segundo piso." }
+    ]
+  }
+};
+var PROBES2 = {
+  // A1: los primeros tropiezos de un hispanohablante.
+  basic: [
+    {
+      kind: "choice",
+      pattern: "it.verb_person",
+      sentence: "Tu ___ di Napoli?",
+      answer: "sei",
+      wrong: ["sono"],
+      help: "¿Eres de Nápoles?"
+    },
+    {
+      kind: "choice",
+      pattern: "it.lui_lei",
+      sentence: "Questa è Chiara. ___ è di Firenze.",
+      answer: "Lei",
+      wrong: ["Lui"],
+      help: "Esta es Chiara. Ella es de Florencia."
+    },
+    {
+      kind: "choice",
+      pattern: "it.gender",
+      sentence: "Sofia è molto ___.",
+      answer: "alta",
+      wrong: ["alto"],
+      help: "Sofía es muy alta."
+    },
+    {
+      kind: "choice",
+      pattern: "it.article_form",
+      sentence: "___ zaino è sulla sedia.",
+      answer: "Lo",
+      wrong: ["Il"],
+      help: "La mochila está en la silla."
+    },
+    {
+      kind: "choice",
+      pattern: "it.spanish_leak",
+      sentence: "Io ___ Luca siamo amici.",
+      answer: "e",
+      wrong: ["y"],
+      help: "Luca y yo somos amigos."
+    },
+    {
+      kind: "write",
+      source: "Mi familia es grande.",
+      answer: "La mia famiglia è grande.",
+      accepted: []
+    }
+  ],
+  // A2 en adelante: el passato prossimo, los artículos y los falsos amigos.
+  intermediate: [
+    {
+      kind: "choice",
+      pattern: "it.aux_choice",
+      sentence: "Ieri Giulia ___ partita per Roma.",
+      answer: "è",
+      wrong: ["ha"],
+      help: "Ayer Giulia se fue a Roma."
+    },
+    {
+      kind: "choice",
+      pattern: "it.passato",
+      sentence: "La settimana scorsa ___ una mostra.",
+      answer: "ho visitato",
+      wrong: ["visito"],
+      help: "La semana pasada visité una exposición."
+    },
+    {
+      kind: "choice",
+      pattern: "it.article_form",
+      sentence: "Ho invitato ___ studenti a cena.",
+      answer: "gli",
+      wrong: ["i"],
+      help: "Invité a los estudiantes a cenar."
+    },
+    {
+      kind: "choice",
+      pattern: "it.possessive_article",
+      sentence: "___ macchina è nel garage.",
+      answer: "La mia",
+      wrong: ["Mia"],
+      help: "Mi auto está en el garaje."
+    },
+    {
+      kind: "choice",
+      pattern: "it.false_friend",
+      sentence: "Ogni mattina ___ di casa alle sette.",
+      answer: "esco",
+      wrong: ["salgo"],
+      help: "Todas las mañanas salgo de casa a las siete."
+    },
+    {
+      kind: "write",
+      source: "Ayer comí con mis amigos.",
+      answer: "Ieri ho mangiato con i miei amici.",
+      accepted: ["Ho mangiato con i miei amici ieri."]
+    }
+  ]
+};
+registerCoachKit("it", "es", { catalog: CATALOG2, short: SHORT2, drills: DRILLS2, probes: PROBES2 });
+
 // shared/errorPatternCatalog.ts
 function describePattern(s, course) {
   const copy = coachKit(course)?.catalog[s.pattern] ?? coachText(course.source).generic[s.pattern];
@@ -1650,7 +2785,7 @@ var STIMULUS_VISUAL_LIMITS = {
 };
 
 // shared/coachPatterns.ts
-var CLASSIFIER_VERSION = "patterns.1.0.0";
+var CLASSIFIER_VERSION = "patterns.1.1.0";
 var isType = (t) => typeof t === "string" && EXERCISE_TYPES.includes(t);
 function parseAnswer(raw) {
   if (!raw || typeof raw !== "object") return null;

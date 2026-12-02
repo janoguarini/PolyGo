@@ -91,10 +91,19 @@ export type AlignOp =
  * puntuación, contracciones expandidas). Las contracciones sin apóstrofo («didnt», «im») también se
  * expanden: el apóstrofo es otro tema y no debe ocultar el patrón de fondo.
  */
-export function words(raw: string): string[] {
+export function words(raw: string, target?: string): string[] {
   const text = canonicalForm(raw);
   if (!text) return [];
-  return text.split(' ').flatMap((w) => (NO_APOSTROPHE[w] ?? w).split(' '));
+  const ws = text.split(' ').flatMap((w) => (NO_APOSTROPHE[w] ?? w).split(' '));
+  // Italiano y francés: el artículo o pronombre elidido es otra palabra («l'amico» → «l'» «amico»),
+  // así «il amico» frente a «l'amico» se ve como un artículo cambiado y no como dos palabras raras.
+  if (target === 'it' || target === 'fr') {
+    return ws.flatMap((w) => {
+      const m = /^(\p{L}{1,5}')(\p{L}.*)$/u.exec(w);
+      return m ? [m[1]!, m[2]!] : [w];
+    });
+  }
+  return ws;
 }
 
 const NO_APOSTROPHE: Record<string, string> = {
@@ -212,6 +221,16 @@ export interface RuleContext {
 export interface RulePack {
   /** Patrones propios del curso. Devuelve las etiquetas y qué operaciones ya explicó. */
   classify(ctx: RuleContext): { tags: ErrorTag[]; used: ReadonlySet<AlignOp> };
+  /**
+   * La respuesta entera reconocida antes de descartarla como «otra frase»: p. ej. una expresión del
+   * curso escrita en lugar de otra («prego» por «a presto»). null: sigue el camino normal.
+   */
+  wholeAnswer?(ctx: RuleContext): ErrorTag[] | null;
+  /**
+   * Afina una etiqueta genérica con lo que sabe el curso: la pareja «sei / sono» intercambiada es la
+   * persona del verbo, no una confusión cualquiera.
+   */
+  retag?(tag: ErrorTag, input: ErrorInput): ErrorTag;
   /** ¿Esta respuesta puede ser correcta? (p. ej. una expresión de tiempo al principio o al final) */
   possiblyValid?(ctx: RuleContext): boolean;
 }
@@ -265,6 +284,12 @@ function properNounsOf(expectedText: string): Set<string> {
 }
 
 /** Relacionar parejas: dos que se intercambiaron = confusión entre ellas; si no, significado. */
+/** Las etiquetas genéricas pasadas por el curso (retag). */
+function retagged(tags: ErrorTag[], input: ErrorInput): ErrorTag[] {
+  const pack = RULE_PACKS[`${input.target}<${input.source}`];
+  return pack?.retag ? tags.map((t) => pack.retag!(t, input)) : tags;
+}
+
 function classifyPairs(input: ErrorInput): Classification {
   const correct = new Map((input.pairs ?? []).map((p) => [p.left, p.right]));
   const chosen = input.response.kind === 'pairs' ? input.response.value : [];
@@ -295,22 +320,25 @@ function classifyPairs(input: ErrorInput): Classification {
     }
     done.add(p.left);
   }
-  return { tags: tags.slice(0, MAX_TAGS), givenText: '', expectedText: '' };
+  return { tags: retagged(tags, input).slice(0, MAX_TAGS), givenText: '', expectedText: '' };
 }
 
 /** Elegir el significado de una palabra («please» → «perdón»): significado, no forma. */
 function classifyMeaning(input: ErrorInput, chosen: string): Classification {
   const word = input.stimulus ?? '';
   return {
-    tags: [
-      {
-        pattern: 'vocab_meaning',
-        given: chosen,
-        expected: input.expected,
-        pair: [word, chosen],
-        confidence: 'high',
-      },
-    ],
+    tags: retagged(
+      [
+        {
+          pattern: 'vocab_meaning',
+          given: chosen,
+          expected: input.expected,
+          pair: [word, chosen],
+          confidence: 'high',
+        },
+      ],
+      input,
+    ),
     givenText: chosen,
     expectedText: input.expected,
   };
@@ -331,8 +359,8 @@ export function classifyError(input: ErrorInput): Classification {
 
   const texts = sentences(input);
   if (!texts) return { tags: [], ignored: 'not_an_answer', givenText: '', expectedText: '' };
-  const given = words(texts.given);
-  const expected = words(texts.expected);
+  const given = words(texts.given, input.target);
+  const expected = words(texts.expected, input.target);
   const base = {
     givenText: texts.given,
     expectedText: texts.expected,
@@ -365,6 +393,10 @@ export function classifyError(input: ErrorInput): Classification {
   // Mismas palabras en otro orden que el curso considera válido: no es error de la persona.
   if (pack?.possiblyValid?.(ctx)) return { tags: [], ignored: 'possibly_valid', ...base };
 
+  // Una respuesta que el curso reconoce entera (otra expresión del curso): antes de descartarla.
+  const whole = pack?.wholeAnswer?.(ctx);
+  if (whole && whole.length > 0) return { tags: whole.slice(0, MAX_TAGS), ...base };
+
   // Escrito y casi nada en común con lo esperado (contando las palabras mal escritas como
   // propias): otra frase. No se adivina qué falló, y ninguna regla se aplica por casualidad. Las
   // opciones no pasan por acá: las armamos nosotros y siempre son comparables.
@@ -375,11 +407,44 @@ export function classifyError(input: ErrorInput): Classification {
     if (near < Math.ceil(expected.length * 0.4)) {
       return { tags: [], ignored: 'off_target', ...base };
     }
+    // Falta la mitad de la frase o más («il trem» por «Ho preso il treno»): no la terminó, y lo
+    // que falta no es un patrón («te olvidas de ho» sería engañoso).
+    const missing = ops.filter((o) => o.op === 'del').length;
+    if (expected.length >= 3 && missing * 2 >= expected.length) {
+      return { tags: [], ignored: 'off_target', ...base };
+    }
+    // Cortada a mitad de palabra («come te ch» por «Come ti chiami?»): no la terminó.
+    const last = ops.filter((o) => o.op !== 'ins').at(-1);
+    if (
+      last?.op === 'sub' &&
+      last.at === expected.length - 1 &&
+      last.given.length * 2 <= last.expected.length &&
+      last.expected.startsWith(last.given)
+    ) {
+      return { tags: [], ignored: 'not_an_answer', ...base };
+    }
+  }
+
+  // Escuchar y elegir una frase por otra («tu sei» por «lui è»): es UNA confusión de lo que oyó,
+  // no un «suenan parecido» por cada palabra.
+  if (input.type === 'listen_choice' && input.response.kind === 'option' && expected.length > 1) {
+    return {
+      tags: [
+        {
+          pattern: 'sound_alike',
+          given: texts.given,
+          expected: texts.expected,
+          pair: [texts.given, texts.expected],
+          confidence: 'high',
+        },
+      ],
+      ...base,
+    };
   }
 
   const fromPack = pack?.classify(ctx) ?? { tags: [], used: new Set<AlignOp>() };
   const tags = [...fromPack.tags];
-  tags.push(...genericTags(ctx, fromPack.used));
+  tags.push(...retagged(genericTags(ctx, fromPack.used), input));
   return { tags: dedupe(tags).slice(0, MAX_TAGS), ...base };
 }
 

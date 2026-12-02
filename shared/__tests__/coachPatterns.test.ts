@@ -3,6 +3,7 @@ import {
   classificationFromRow,
   classificationRow,
   CLASSIFIER_VERSION,
+  PATTERN_COURSES,
   errorInputFromRow,
   type PendingErrorRow,
 } from '../coachPatterns';
@@ -118,6 +119,10 @@ describe('respuesta del Coach', () => {
     expect(res.patterns[0]!.examples[0]!.givenText).toContain('has went');
   });
 
+  it('los cursos con reglas y kit muestran patrones', () => {
+    expect(PATTERN_COURSES).toEqual(['en<es', 'it<es']);
+  });
+
   it('un curso sin reglas propias no muestra patrones (se guardan igual)', () => {
     const res = buildCoachPatterns({
       target_language: 'en',
@@ -125,9 +130,9 @@ describe('respuesta del Coach', () => {
       rows: saved(2),
     });
     expect(res).toMatchObject({ supported: false, errors: 2, patterns: [] });
-    // Italiano para hispanohablantes: tampoco, hasta que tenga reglas propias.
+    // Chino para hispanohablantes: tampoco, hasta que tenga reglas propias.
     expect(
-      buildCoachPatterns({ target_language: 'it', source_language: 'es', rows: saved(2) }),
+      buildCoachPatterns({ target_language: 'zh', source_language: 'es', rows: saved(2) }),
     ).toMatchObject({ supported: false, patterns: [] });
   });
 

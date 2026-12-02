@@ -72,6 +72,8 @@ function genericCopies(
     confusionExplain: string;
     soundAlike: (heard: string, chosen: string) => string;
     soundAlikeExplain: string;
+    /** Una frase entera oída como otra («tu sei» por «lui è»): no es «suenan parecido». */
+    soundAlikePhraseExplain: string;
     meaningTitle: (word: string, chosen: string) => string;
     meaningExplain: (word: string, right: string) => string;
     spelling: (given: string, expected: string) => string;
@@ -89,7 +91,11 @@ function genericCopies(
     },
     sound_alike: (s) => {
       const [g, e] = pairOf(s);
-      return { title: t.soundAlike(q(e), q(g)), explain: t.soundAlikeExplain };
+      const phrase = g.includes(' ') || e.includes(' ');
+      return {
+        title: t.soundAlike(q(e), q(g)),
+        explain: phrase ? t.soundAlikePhraseExplain : t.soundAlikeExplain,
+      };
     },
     vocab_meaning: (s) => {
       const [word, chosen] = s.pair ?? ['', ''];
@@ -143,6 +149,8 @@ const ES: CoachText = {
       'Son parecidas, pero no significan lo mismo. Vamos a practicarlas una al lado de la otra.',
     soundAlike: (e, g) => `Al escuchar confundes ${e} con ${g}`,
     soundAlikeExplain: 'Suenan parecido. Fíjate en la sílaba fuerte y en cómo termina cada una.',
+    soundAlikePhraseExplain:
+      'Escucha la frase entera antes de elegir: quién es el sujeto y cómo termina el verbo cambian todo.',
     meaningTitle: (w, c) => `${w} no es ${c}`,
     meaningExplain: (w, r) => `${w} significa ${r}.`,
     spelling: (g, e) => `Escribes ${g} en lugar de ${e}`,
@@ -188,6 +196,8 @@ const EN: CoachText = {
     confusionExplain: 'They look alike but don’t mean the same. Let’s practice them side by side.',
     soundAlike: (e, g) => `When listening, you mix up ${e} and ${g}`,
     soundAlikeExplain: 'They sound alike. Listen for the stressed syllable and how each one ends.',
+    soundAlikePhraseExplain:
+      'Listen to the whole phrase before choosing: who the subject is and how the verb ends change everything.',
     meaningTitle: (w, c) => `${w} isn’t ${c}`,
     meaningExplain: (w, r) => `${w} means ${r}.`,
     spelling: (g, e) => `You write ${g} instead of ${e}`,
@@ -234,6 +244,8 @@ const IT: CoachText = {
     soundAlike: (e, g) => `Ascoltando confondi ${e} con ${g}`,
     soundAlikeExplain:
       'Suonano simili. Fai attenzione alla sillaba accentata e a come finisce ciascuna.',
+    soundAlikePhraseExplain:
+      'Ascolta tutta la frase prima di scegliere: chi è il soggetto e come finisce il verbo cambiano tutto.',
     meaningTitle: (w, c) => `${w} non è ${c}`,
     meaningExplain: (w, r) => `${w} significa ${r}.`,
     spelling: (g, e) => `Scrivi ${g} invece di ${e}`,
@@ -281,6 +293,8 @@ const FR: CoachText = {
     soundAlike: (e, g) => `À l’écoute, tu confonds ${e} et ${g}`,
     soundAlikeExplain:
       'Ils se ressemblent à l’oreille. Repère la syllabe accentuée et la fin de chaque mot.',
+    soundAlikePhraseExplain:
+      'Écoute toute la phrase avant de choisir : le sujet et la fin du verbe changent tout.',
     meaningTitle: (w, c) => `${w} ne veut pas dire ${c}`,
     meaningExplain: (w, r) => `${w} veut dire ${r}.`,
     spelling: (g, e) => `Tu écris ${g} au lieu de ${e}`,
@@ -328,6 +342,8 @@ const PT: CoachText = {
       'São parecidas, mas não significam a mesma coisa. Vamos praticar uma ao lado da outra.',
     soundAlike: (e, g) => `Ao ouvir, você confunde ${e} com ${g}`,
     soundAlikeExplain: 'Elas soam parecido. Repare na sílaba tônica e em como cada uma termina.',
+    soundAlikePhraseExplain:
+      'Ouça a frase inteira antes de escolher: quem é o sujeito e como o verbo termina mudam tudo.',
     meaningTitle: (w, c) => `${w} não é ${c}`,
     meaningExplain: (w, r) => `${w} significa ${r}.`,
     spelling: (g, e) => `Você escreve ${g} em vez de ${e}`,
