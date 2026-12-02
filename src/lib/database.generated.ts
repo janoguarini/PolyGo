@@ -7579,6 +7579,10 @@ export type Database = {
         Returns: number;
       };
       reconcile_plus_cosmetics: { Args: { p_user: string }; Returns: Json };
+      record_battle_streak: {
+        Args: { p_battle_id: string; p_time_zone: string };
+        Returns: Json;
+      };
       record_learning_session: {
         Args: {
           p_client?: Json;

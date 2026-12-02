@@ -66,6 +66,8 @@ import { XpRewardCard } from '@/features/xp/XpRewardCard';
 import { useRankLabels } from '@/features/ranked/strings';
 import { getStrings, useStrings } from '@/i18n';
 import { recordPractice } from '@/features/reminders/practiceLog';
+import { battleCountsForStreak, useRecordBattleStreak } from '@/features/battle/battleStreak';
+import { useCelebrationGate } from '@/features/learning/useCelebrationGate';
 import { track } from '@/lib/analytics';
 import { battleScreenStrings } from '@/i18n/screens/battle';
 import { avatarPhotoUrl } from '@/lib/avatarPhoto';
@@ -247,9 +249,14 @@ function BattleView({
     track('battle_started', { mode: s.mode, friendly: Boolean(s.friendly) });
   }, [playingId]);
   const finish = state.result;
+  // Las partidas guardadas también suman a la racha; si la extienden, festejo antes de salir o jugar otra.
+  const streak = useRecordBattleStreak();
+  const celebration = useCelebrationGate(streak);
+  const recordStreak = streak.mutate;
   useEffect(() => {
     if (!finish) return;
     const me = finish.players.find((p) => p.slot === finish.yourSlot);
+    if (battleCountsForStreak(finish)) recordStreak(finish.battleId);
     void recordPractice();
     track('battle_finished', {
       mode: finish.mode,
@@ -260,7 +267,7 @@ function BattleView({
       correct: me?.correct,
       answered: me?.answered,
     });
-  }, [finish]);
+  }, [finish, recordStreak]);
 
   useEffect(() => {
     onStart(undefined, false);
@@ -301,6 +308,8 @@ function BattleView({
     });
     return () => sub.remove();
   }, [exit]);
+
+  if (celebration.screen) return celebration.screen;
 
   // Word Rush: desde el rival encontrado hasta el «¡Tiempo!», pantalla completa oscura (la misma
   // identidad que el juego, sin saltos de tema). La práctica sola entra directo a la cuenta regresiva.
@@ -369,7 +378,7 @@ function BattleView({
           label={state.phase === 'playing' ? t.forfeit : t.exit}
           variant="ghost"
           icon={<X color={colors.textMuted} size={18} />}
-          onPress={exit}
+          onPress={celebration.guard(exit)}
           accessibilityHint={
             state.phase === 'playing' && isRated(state) ? t.forfeitHint : t.exitHint
           }
@@ -380,8 +389,8 @@ function BattleView({
         now={now}
         onReady={session.ready}
         onAnswer={session.answer}
-        onRetry={() => onStart(state.mode, true)}
-        onExit={exit}
+        onRetry={celebration.guard(() => onStart(state.mode, true))}
+        onExit={celebration.guard(exit)}
         inviteeName={inviteeName}
         xpBefore={xpBefore}
       />
