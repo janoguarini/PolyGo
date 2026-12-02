@@ -9,8 +9,10 @@
  */
 import './errorPatternsEnEs';
 import './errorPatternsItEs';
+import './errorPatternsFrEs';
 import './coachKitEnEs';
 import './coachKitItEs';
+import './coachKitFrEs';
 
 import { kitCourses } from './coachKits';
 import { describePattern } from './errorPatternCatalog';

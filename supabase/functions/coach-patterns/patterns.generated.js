@@ -415,7 +415,7 @@ function classifyPairs(input) {
   const done = /* @__PURE__ */ new Set();
   for (const p of wrong) {
     if (done.has(p.left)) continue;
-    const other = wrong.find((q3) => q3.left !== p.left && correct.get(q3.left) === p.right);
+    const other = wrong.find((q4) => q4.left !== p.left && correct.get(q4.left) === p.right);
     if (other && correct.get(p.left) === other.right) {
       tags.push({
         pattern: "confusion",
@@ -498,6 +498,8 @@ function classifyError(input) {
   if (pack?.possiblyValid?.(ctx)) return { tags: [], ignored: "possibly_valid", ...base };
   const whole = pack?.wholeAnswer?.(ctx);
   if (whole && whole.length > 0) return { tags: whole.slice(0, MAX_TAGS), ...base };
+  const ignored = pack?.ignore?.(ctx);
+  if (ignored) return { tags: [], ignored, ...base };
   if (input.response.kind !== "option") {
     const near = ops.filter(
       (o) => o.op === "eq" || o.op === "sub" && looksLikeTypo(o.given, o.expected)
@@ -1436,6 +1438,457 @@ function retag(t) {
 }
 registerRulePack("it", "es", { classify: classify2, wholeAnswer, retag });
 
+// shared/errorPatternsFrEs.ts
+var FR_CONJUGATIONS = {
+  être: ["suis", "es", "est", "sommes", "êtes", "sont"],
+  avoir: ["ai", "as", "a", "avons", "avez", "ont"],
+  aller: ["vais", "vas", "va", "allons", "allez", "vont"],
+  faire: ["fais", "fais", "fait", "faisons", "faites", "font"],
+  pouvoir: ["peux", "peux", "peut", "pouvons", "pouvez", "peuvent"],
+  vouloir: ["veux", "veux", "veut", "voulons", "voulez", "veulent"],
+  prendre: ["prends", "prends", "prend", "prenons", "prenez", "prennent"],
+  venir: ["viens", "viens", "vient", "venons", "venez", "viennent"],
+  devoir: ["dois", "dois", "doit", "devons", "devez", "doivent"],
+  savoir: ["sais", "sais", "sait", "savons", "savez", "savent"],
+  dire: ["dis", "dis", "dit", "disons", "dites", "disent"],
+  lire: ["lis", "lis", "lit", "lisons", "lisez", "lisent"],
+  écrire: ["écris", "écris", "écrit", "écrivons", "écrivez", "écrivent"],
+  boire: ["bois", "bois", "boit", "buvons", "buvez", "boivent"],
+  voir: ["vois", "vois", "voit", "voyons", "voyez", "voient"],
+  sortir: ["sors", "sors", "sort", "sortons", "sortez", "sortent"],
+  partir: ["pars", "pars", "part", "partons", "partez", "partent"],
+  ouvrir: ["ouvre", "ouvres", "ouvre", "ouvrons", "ouvrez", "ouvrent"],
+  mettre: ["mets", "mets", "met", "mettons", "mettez", "mettent"]
+};
+var PERSONS2 = ["je", "tu", "il/elle", "nous", "vous", "ils/elles"];
+var lemmasOf2 = (w) => Object.entries(FR_CONJUGATIONS).filter(([, forms]) => forms.includes(w)).map(([lemma]) => lemma);
+function frConjugationOf(...forms) {
+  for (const f of forms) {
+    const [lemma] = lemmasOf2(f.toLowerCase());
+    if (lemma) {
+      return FR_CONJUGATIONS[lemma].map(
+        (x, i) => i === 0 && /^[aeiouéèêh]/.test(x) ? `j’${x}` : `${PERSONS2[i]} ${x}`
+      ).join(" · ");
+    }
+  }
+  return null;
+}
+var ETRE = new Set(FR_CONJUGATIONS["être"]);
+var AVOIR = new Set(FR_CONJUGATIONS.avoir);
+var AUX2 = /* @__PURE__ */ new Set([...ETRE, ...AVOIR]);
+var IRREGULAR_PARTICIPLES3 = {
+  été: "être",
+  eu: "avoir",
+  fait: "faire",
+  pris: "prendre",
+  appris: "apprendre",
+  compris: "comprendre",
+  mis: "mettre",
+  dit: "dire",
+  écrit: "écrire",
+  lu: "lire",
+  vu: "voir",
+  bu: "boire",
+  su: "savoir",
+  pu: "pouvoir",
+  voulu: "vouloir",
+  dû: "devoir",
+  venu: "venir",
+  né: "naître",
+  mort: "mourir",
+  ouvert: "ouvrir",
+  offert: "offrir",
+  reçu: "recevoir",
+  connu: "connaître",
+  vécu: "vivre",
+  tenu: "tenir",
+  sorti: "sortir",
+  parti: "partir",
+  dormi: "dormir",
+  fini: "finir",
+  choisi: "choisir"
+};
+var IRREGULAR_STEMS2 = {
+  ...FR_CONJUGATIONS,
+  ouvrir: [...FR_CONJUGATIONS.ouvrir, "ouvrir"],
+  dormir: ["dors", "dort", "dormons", "dormez", "dorment", "dormir"],
+  finir: ["finis", "finit", "finissons", "finissez", "finissent", "finir"],
+  choisir: ["choisis", "choisit", "choisissons", "choisissez", "choisissent", "choisir"]
+};
+var participleBase2 = (w) => w.replace(/(e?s|e)$/, "");
+function participleLemma2(w) {
+  for (const base of [w, participleBase2(w)]) {
+    if (IRREGULAR_PARTICIPLES3[base]) return IRREGULAR_PARTICIPLES3[base];
+    if (base.length >= 3 && base.endsWith("é")) return `${base.slice(0, -1)}er`;
+  }
+  return null;
+}
+var isParticiple3 = (w) => participleLemma2(w) !== null;
+function sameVerbAsParticiple2(g, e) {
+  const lemma = participleLemma2(e);
+  if (!lemma || g === e) return false;
+  if (g === lemma || IRREGULAR_STEMS2[lemma]?.includes(g)) return true;
+  const stem = lemma.slice(0, -2);
+  return stem.length >= 3 && g.startsWith(stem) && !isParticiple3(g);
+}
+var ER_ENDINGS = ["e", "es", "e", "ons", "ez", "ent"];
+var SUBJECTS2 = /* @__PURE__ */ new Set(["je", "j'", "tu", "il", "elle", "on", "nous", "vous", "ils", "elles"]);
+function regularPersons2(g, e) {
+  for (const a of ER_ENDINGS) {
+    for (const b of ER_ENDINGS) {
+      if (a === b || !g.endsWith(a) || !e.endsWith(b)) continue;
+      const stem = g.slice(0, -a.length);
+      if (stem.length >= 3 && stem === e.slice(0, -b.length)) return true;
+    }
+  }
+  return false;
+}
+function otherPerson2(g, e, before) {
+  if (lemmasOf2(e).some((l) => FR_CONJUGATIONS[l].includes(g) && g !== e)) return true;
+  return before !== void 0 && SUBJECTS2.has(before) && regularPersons2(g, e);
+}
+function eEr(g, e) {
+  const stem = (w) => /^(.{2,})(?:er|ée?s?|ez)$/.exec(w)?.[1] ?? null;
+  const sg = stem(g);
+  return sg !== null && sg === stem(e) && g !== e && (g.endsWith("er") || e.endsWith("er"));
+}
+var SPANISH_ONLY3 = /* @__PURE__ */ new Set([
+  "y",
+  "es",
+  "el",
+  "los",
+  "las",
+  "del",
+  "al",
+  "una",
+  "uno",
+  "muy",
+  "pero",
+  "con",
+  "por",
+  "para",
+  "yo",
+  "soy",
+  "eres",
+  "estoy",
+  "está",
+  "no",
+  "gracias",
+  "hola",
+  "señor",
+  "señora",
+  "buenos",
+  "buenas",
+  "días",
+  "noches",
+  "adiós",
+  "también",
+  "cuando",
+  "donde",
+  "porque",
+  "como",
+  "mucho",
+  "hasta",
+  "mi",
+  "mis"
+]);
+var FR_FALSE_FRIENDS = {
+  large: { means: "ancho", looksLike: "largo", right: ["long", "longue", "longs", "longues"] },
+  entendre: { means: "oír", looksLike: "entender", right: ["comprendre"] },
+  entends: { means: "oigo", looksLike: "entiendo", right: ["comprends"] },
+  entend: { means: "oye", looksLike: "entiende", right: ["comprend"] },
+  attendre: { means: "esperar", looksLike: "atender", right: ["servir"] },
+  quitter: { means: "dejar, irse de", looksLike: "quitar", right: ["enlever", "retirer"] },
+  quitte: { means: "dejo, me voy de", looksLike: "quito", right: ["enlève", "retire"] },
+  rester: { means: "quedarse", looksLike: "restar", right: ["soustraire"] },
+  embarrassée: { means: "avergonzada", looksLike: "embarazada", right: ["enceinte"] },
+  constipé: { means: "estreñido", looksLike: "constipado", right: ["enrhumé"] },
+  salir: { means: "ensuciar", looksLike: "salir", right: ["sortir"] },
+  salis: { means: "ensucio", looksLike: "salgo", right: ["sors"] },
+  molester: { means: "maltratar", looksLike: "molestar", right: ["déranger", "embêter"] },
+  tirer: { means: "jalar, disparar", looksLike: "tirar", right: ["jeter"] }
+};
+var FR_EXPRESSIONS = [
+  "bonjour",
+  "bonsoir",
+  "bonne nuit",
+  "salut",
+  "au revoir",
+  "à bientôt",
+  "à demain",
+  "à plus tard",
+  "merci",
+  "de rien",
+  "s'il vous plaît",
+  "s'il te plaît",
+  "pardon",
+  "excusez-moi",
+  "enchanté",
+  "enchantée",
+  "bienvenue"
+];
+var EXPRESSION_WORDS2 = FR_EXPRESSIONS.map((e) => words(e, "fr"));
+function findExpression(ws, fuzzy) {
+  let best = null;
+  EXPRESSION_WORDS2.forEach((expr, k) => {
+    for (let i = 0; i + expr.length <= ws.length; i++) {
+      const chunk = ws.slice(i, i + expr.length).join("");
+      const target = expr.join("");
+      const exact = chunk === target;
+      if (!exact && !(fuzzy && looksLikeTypo(chunk, target))) continue;
+      const d = exact ? 0 : editDistance(chunk, target);
+      if (!best || expr.length > best.len || expr.length === best.len && d < best.d) {
+        best = { expr: FR_EXPRESSIONS[k], start: i, len: expr.length, d };
+      }
+    }
+  });
+  return best;
+}
+var withoutAccents = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").normalize("NFC");
+function spanishSounds(g, e) {
+  let out = g.replace(/ñ/g, "gn");
+  if (editDistance(out.replace(/ua/g, "oi"), e) < editDistance(out, e))
+    out = out.replace(/ua/g, "oi");
+  for (let i = 0; i < out.length; i++) {
+    if (out[i] !== "u" || out[i - 1] === "o") continue;
+    const candidate = `${out.slice(0, i)}o${out.slice(i)}`;
+    if (editDistance(candidate, e) < editDistance(out, e)) out = candidate;
+  }
+  return out;
+}
+var GENDER_PAIRS = /* @__PURE__ */ new Set([
+  "le|la",
+  "un|une",
+  "mon|ma",
+  "ton|ta",
+  "son|sa",
+  "ce|cette",
+  "au|à la",
+  "du|de la"
+]);
+var pairIn2 = (set, a, b) => set.has(`${a}|${b}`) || set.has(`${b}|${a}`);
+var ELIDED = {
+  "l'": ["le", "la"],
+  "j'": ["je"],
+  "d'": ["de"],
+  "n'": ["ne"],
+  "qu'": ["que"],
+  "m'": ["me"],
+  "t'": ["te"],
+  "s'": ["se", "si"],
+  "c'": ["ce"]
+};
+var CONTRACTIONS2 = [
+  { parts: ["à", "le"], into: "au" },
+  { parts: ["a", "le"], into: "au" },
+  { parts: ["à", "les"], into: "aux" },
+  { parts: ["a", "les"], into: "aux" },
+  { parts: ["de", "le"], into: "du" },
+  { parts: ["de", "les"], into: "des" }
+];
+var DETERMINERS2 = /* @__PURE__ */ new Set([
+  "le",
+  "la",
+  "l'",
+  "un",
+  "une",
+  "mon",
+  "ma",
+  "ton",
+  "ta",
+  "son",
+  "sa",
+  "ce",
+  "cette",
+  "très"
+]);
+function genderSwap2(g, e) {
+  if (g.length < 3 || e.length < 3) return false;
+  const pairs = [
+    [/eux$/, "euse"],
+    [/ien$/, "ienne"],
+    [/er$/, "ère"],
+    [/f$/, "ve"],
+    [/on$/, "onne"]
+  ];
+  for (const [re, fem] of pairs) {
+    if (re.test(g) && g.replace(re, fem) === e) return true;
+    if (re.test(e) && e.replace(re, fem) === g) return true;
+  }
+  return `${g}e` === e || `${e}e` === g;
+}
+function classify3(ctx) {
+  const tags = [];
+  const used = /* @__PURE__ */ new Set();
+  const tag = (op, t) => {
+    tags.push(t);
+    for (const o of Array.isArray(op) ? op : [op]) used.add(o);
+  };
+  const choice = ctx.input.response.kind === "option";
+  const { expected, given, ops } = ctx;
+  const nonEq = ops.filter((o) => o.op !== "eq");
+  const touching = (ws) => nonEq.filter(
+    (o) => o.op !== "del" && ws.has(o.given) || o.op !== "ins" && ws.has(o.expected)
+  );
+  const givenText = ` ${given.join(" ")} `;
+  for (const c of CONTRACTIONS2) {
+    const parts = c.parts.join(" ");
+    if (givenText.includes(` ${parts} `) && expected.includes(c.into)) {
+      const ops_ = touching(/* @__PURE__ */ new Set([...c.parts, c.into]));
+      if (ops_.length > 0) {
+        tag(ops_, {
+          pattern: "fr.contraction",
+          given: parts,
+          expected: c.into,
+          pair: [parts, c.into],
+          confidence: "high"
+        });
+      }
+    }
+  }
+  const negated = expected.includes("pas") && (expected.includes("ne") || expected.includes("n'"));
+  if (negated && !given.includes("pas")) {
+    const missingPas = ops.find((o) => o.op === "del" && o.expected === "pas" && !used.has(o));
+    if (missingPas) {
+      tag(missingPas, { pattern: "fr.negation", given: "", expected: "pas", confidence: "high" });
+    }
+  }
+  for (const [k, o] of ops.entries()) {
+    if (used.has(o)) continue;
+    if (o.op === "sub") {
+      const { given: g, expected: e } = o;
+      const pair = [g, e];
+      const before = expected[o.at - 1];
+      const after = expected[o.at + 1];
+      const auxBefore = ops.slice(Math.max(0, k - 2), k).some((p) => p.op === "eq" && AUX2.has(p.expected));
+      if ((ETRE.has(g) && AVOIR.has(e) || AVOIR.has(g) && ETRE.has(e)) && after !== void 0 && isParticiple3(after)) {
+        const prev = ops[k - 1];
+        const subject = prev?.op === "sub" && pairIn2(/* @__PURE__ */ new Set(["j'|je"]), prev.given, prev.expected) ? [prev] : [];
+        tag([...subject, o], {
+          pattern: "fr.aux_choice",
+          given: g,
+          expected: e,
+          pair,
+          confidence: "high"
+        });
+        continue;
+      }
+      if (eEr(g, e)) {
+        tag(o, { pattern: "fr.e_er", given: g, expected: e, pair, confidence: "high" });
+        continue;
+      }
+      if (auxBefore && isParticiple3(e) && !isParticiple3(g) && sameVerbAsParticiple2(g, e)) {
+        tag(o, { pattern: "fr.participle", given: g, expected: e, pair, confidence: "high" });
+        continue;
+      }
+      if (otherPerson2(g, e, before)) {
+        tag(o, { pattern: "fr.verb_person", given: g, expected: e, pair, confidence: "high" });
+        continue;
+      }
+      if (ELIDED[e]?.includes(g)) {
+        tag(o, { pattern: "fr.elision", given: g, expected: e, pair, confidence: "high" });
+        continue;
+      }
+      const ff = FR_FALSE_FRIENDS[g];
+      if (ff?.right?.includes(e)) {
+        tag(o, {
+          pattern: "fr.false_friend",
+          given: g,
+          expected: e,
+          pair: [g, ff.looksLike],
+          confidence: "high"
+        });
+        continue;
+      }
+      if (SPANISH_ONLY3.has(g)) {
+        tag(o, { pattern: "fr.spanish_leak", given: g, expected: e, pair, confidence: "high" });
+        continue;
+      }
+      if (pairIn2(GENDER_PAIRS, g, e) || genderSwap2(g, e) && before !== void 0 && (DETERMINERS2.has(before) || ETRE.has(before))) {
+        tag(o, { pattern: "fr.gender", given: g, expected: e, pair, confidence: "high" });
+        continue;
+      }
+      if (withoutAccents(g) === withoutAccents(e)) {
+        tag(o, { pattern: "fr.accent", given: g, expected: e, pair, confidence: "high" });
+        continue;
+      }
+      if (!choice) {
+        const fixed = spanishSounds(g, e);
+        if (fixed !== g && editDistance(fixed, e) <= (e.length >= 8 ? 1 : 0)) {
+          tag(o, {
+            pattern: "fr.spelling_sounds",
+            given: g,
+            expected: e,
+            pair,
+            confidence: fixed === e ? "high" : "medium"
+          });
+          continue;
+        }
+      }
+    } else if (o.op === "del") {
+      const rest = ops.slice(k + 1);
+      const next = rest.find((p) => p.op !== "del");
+      if (AUX2.has(o.expected) && next?.op === "eq" && isParticiple3(next.expected)) {
+        const prev = ops[k - 1];
+        const withSubject = prev?.op === "del" && prev.expected === "j'" ? [prev, o] : [o];
+        tag(withSubject, {
+          pattern: "fr.aux_missing",
+          given: "",
+          expected: o.expected,
+          confidence: "high"
+        });
+      }
+    } else if (o.op === "ins") {
+      if (SPANISH_ONLY3.has(o.given)) {
+        tag(o, { pattern: "fr.spanish_leak", given: o.given, expected: "", confidence: "high" });
+      }
+    }
+  }
+  return { tags, used };
+}
+function wholeAnswer2(ctx) {
+  if (ctx.input.response.kind !== "text") return null;
+  const wanted = findExpression(ctx.expected, false);
+  const wrote = findExpression(ctx.given, true);
+  if (!wanted || !wrote || wanted.expr === wrote.expr) return null;
+  if (findExpressionIn(ctx.expected, wrote.expr)) return null;
+  const exact = ctx.given.slice(wrote.start, wrote.start + wrote.len).join(" ") === wrote.expr;
+  return [
+    {
+      pattern: "confusion",
+      given: wrote.expr,
+      expected: wanted.expr,
+      pair: [wrote.expr, wanted.expr],
+      confidence: exact ? "high" : "medium"
+    }
+  ];
+}
+var findExpressionIn = (ws, expr) => {
+  const target = words(expr, "fr").join(" ");
+  return ` ${ws.join(" ")} `.includes(` ${target} `);
+};
+function ignore(ctx) {
+  if (ctx.input.response.kind !== "text") return null;
+  const wanted = findExpression(ctx.expected, false);
+  if (!wanted || wanted.len !== ctx.expected.length) return null;
+  return findExpression(ctx.given, true) ? null : "off_target";
+}
+function retag2(t) {
+  if (t.pattern === "vocab_meaning" && t.pair) {
+    const word = t.pair[0].toLowerCase().trim();
+    if (lemmasOf2(word).length > 0) return { ...t, pattern: "fr.verb_person" };
+    const ff = FR_FALSE_FRIENDS[word];
+    if (ff && words(t.pair[1]).join(" ") === words(ff.looksLike).join(" ")) {
+      return { ...t, pattern: "fr.false_friend" };
+    }
+  }
+  if (t.pattern === "confusion" && t.pair && otherPerson2(t.pair[0], t.pair[1])) {
+    return { ...t, pattern: "fr.verb_person" };
+  }
+  return t;
+}
+registerRulePack("fr", "es", { classify: classify3, wholeAnswer: wholeAnswer2, ignore, retag: retag2 });
+
 // shared/coachKits.ts
 var courseKey = (c) => `${c.target}<${c.source}`;
 var duel = (sentence, answer, wrong, help) => ({
@@ -1461,17 +1914,17 @@ var guillemets = (w) => `«${w}»`;
 var curly = (w) => `“${w}”`;
 var NNBSP = " ";
 var frQuote = (w) => `«${NNBSP}${w}${NNBSP}»`;
-function genericCopies(q3, t) {
+function genericCopies(q4, t) {
   return {
     confusion: (s) => {
       const [a, b] = s.pair ?? pairOf(s);
-      return { title: t.confusion(q3(a), q3(b)), explain: t.confusionExplain };
+      return { title: t.confusion(q4(a), q4(b)), explain: t.confusionExplain };
     },
     sound_alike: (s) => {
       const [g, e] = pairOf(s);
       const phrase = g.includes(" ") || e.includes(" ");
       return {
-        title: t.soundAlike(q3(e), q3(g)),
+        title: t.soundAlike(q4(e), q4(g)),
         explain: phrase ? t.soundAlikePhraseExplain : t.soundAlikeExplain
       };
     },
@@ -1479,17 +1932,17 @@ function genericCopies(q3, t) {
       const [word, chosen] = s.pair ?? ["", ""];
       const right = s.examples[0]?.expected ?? "";
       return {
-        title: t.meaningTitle(q3(word), q3(chosen)),
-        explain: t.meaningExplain(q3(word), q3(right))
+        title: t.meaningTitle(q4(word), q4(chosen)),
+        explain: t.meaningExplain(q4(word), q4(right))
       };
     },
     spelling: (s) => {
       const [g, e] = pairOf(s);
-      return { title: t.spelling(q3(g), q3(e)), explain: t.spellingExplain };
+      return { title: t.spelling(q4(g), q4(e)), explain: t.spellingExplain };
     },
     missing_word: (s) => {
       const [, e] = pairOf(s);
-      return { title: t.missing(q3(e)), explain: t.missingExplain };
+      return { title: t.missing(q4(e)), explain: t.missingExplain };
     },
     word_order: () => ({ title: t.orderTitle, explain: t.orderExplain })
   };
@@ -2332,7 +2785,7 @@ var CATALOG2 = {
     };
   },
   "it.false_friend": (s) => {
-    const [word, looks] = s.pair ?? pairOf(s);
+    const [word] = s.pair ?? pairOf(s);
     const ff = IT_FALSE_FRIENDS[word];
     if (!ff) {
       return {
@@ -2343,7 +2796,7 @@ var CATALOG2 = {
     const right = ff.right?.[0];
     return {
       title: `Falso amigo: ${q2(word)} significa ${q2(ff.means)}`,
-      explain: `Se parece a ${q2(looks || ff.looksLike)}, pero no es lo mismo.${right ? ` Para decir ${q2(ff.looksLike)}: ${q2(right)}.` : ""}`
+      explain: `Se parece a ${q2(ff.looksLike)}, pero no es lo mismo.${right ? ` Para decir ${q2(ff.looksLike)}: ${q2(right)}.` : ""}`
     };
   }
 };
@@ -2744,6 +3197,454 @@ var PROBES2 = {
   ]
 };
 registerCoachKit("it", "es", { catalog: CATALOG2, short: SHORT2, drills: DRILLS2, probes: PROBES2 });
+
+// shared/coachKitFrEs.ts
+var { q: q3 } = coachText("es");
+var EXPRESSION_MEANING2 = {
+  bonjour: "buenos días o hola",
+  bonsoir: "buenas tardes o buenas noches, al saludar",
+  "bonne nuit": "buenas noches, al irse a dormir",
+  salut: "un hola o un adiós entre amigos",
+  "au revoir": "adiós",
+  "à bientôt": "hasta pronto",
+  "à demain": "hasta mañana",
+  "à plus tard": "hasta luego",
+  merci: "gracias",
+  "de rien": "de nada",
+  "s'il vous plaît": "por favor (de usted)",
+  "s'il te plaît": "por favor (de tú)",
+  pardon: "perdón",
+  "excusez-moi": "disculpe",
+  enchanté: "mucho gusto",
+  enchantée: "mucho gusto",
+  bienvenue: "bienvenido"
+};
+var same2 = (title, explain) => {
+  return (s) => {
+    const [g, e] = pairOf(s);
+    return { title: title(g, e), explain };
+  };
+};
+var CATALOG3 = {
+  // Dos expresiones del curso: qué significa cada una (si no, el texto genérico).
+  confusion: (s, target) => {
+    const [a, b] = s.pair ?? pairOf(s);
+    const ma = EXPRESSION_MEANING2[a];
+    const mb = EXPRESSION_MEANING2[b];
+    if (ma && mb) {
+      return {
+        title: `Confundes ${q3(a)} con ${q3(b)}`,
+        explain: `${q3(a)} es ${ma}; ${q3(b)} es ${mb}.`
+      };
+    }
+    return coachText("es").generic.confusion(s, target);
+  },
+  "fr.aux_choice": same2(
+    (g, e) => `Usas ${q3(g)} en lugar de ${q3(e)} en el pasado`,
+    "La mayoría de los verbos forman el passé composé con «avoir»: j’ai mangé, j’ai dormi. Con «être» van los de movimiento o cambio (je suis allé, elle est née) y los pronominales (je me suis levé)."
+  ),
+  "fr.aux_missing": same2(
+    (_, e) => `Te falta ${q3(e)} antes del participio`,
+    "En español el pasado es una sola palabra (hablé). En francés el passé composé lleva dos: j’ai parlé, je suis allé."
+  ),
+  "fr.participle": (s) => {
+    const [g, e] = pairOf(s);
+    const varied = new Set(s.examples.map((x) => x.expected)).size > 1;
+    return {
+      title: varied ? "Con avoir no usas el participio" : `Con avoir usas ${q3(g)} en lugar de ${q3(e)}`,
+      explain: "Después de ai, as, a… va el participio: j’ai fait, j’ai pris, j’ai parlé. No el presente (je fais, je prends)."
+    };
+  },
+  "fr.e_er": same2(
+    (g, e) => `Confundes ${q3(g)} con ${q3(e)}`,
+    "Suenan igual, pero no son lo mismo: después de avoir o être va el participio (j’ai mangé); después de otro verbo o de una preposición, el infinitivo (je vais manger, pour manger). Truco: si ahí cabe «vendre», va -er; si cabe «vendu», va -é."
+  ),
+  "fr.verb_person": (s) => {
+    const [g, e] = pairOf(s);
+    const word = s.pair?.[0] ?? "";
+    const table = frConjugationOf(g, e, word);
+    const explain = table ? `Cada persona tiene su forma: ${table}.` : "Cada persona tiene su forma: je parle, tu parles, il/elle parle, nous parlons, vous parlez, ils/elles parlent. Muchas terminaciones no se pronuncian, pero se escriben.";
+    if (new Set(s.examples.map((x) => x.expected)).size > 1) {
+      return { title: "Mezclas las personas del verbo", explain };
+    }
+    if (frConjugationOf(word) && !frConjugationOf(g)) {
+      return { title: `${q3(word)} es ${q3(e)}, no ${q3(g)}`, explain };
+    }
+    return { title: `Cambias la persona del verbo: ${q3(g)} en lugar de ${q3(e)}`, explain };
+  },
+  "fr.gender": same2(
+    (g, e) => `Cambias el género: ${q3(g)} en lugar de ${q3(e)}`,
+    "La palabra tiene que coincidir con la persona o la cosa: un ami français, une amie française. Fíjate en el artículo (le/la, un/une) y en la -e del femenino."
+  ),
+  "fr.elision": same2(
+    (g, e) => `Falta el apóstrofo: ${q3(g)} en lugar de ${q3(e)}`,
+    "Antes de vocal o de h muda, le, la, je, de, ne y que pierden la vocal: l’ami, j’aime, d’accord, je n’ai pas."
+  ),
+  "fr.contraction": same2(
+    (g, e) => `${q3(g)} se dice ${q3(e)}`,
+    "à + le = au, à + les = aux, de + le = du, de + les = des: je vais au cinéma, le livre du professeur. Con la y con l’ no cambia: à la plage, de l’école."
+  ),
+  "fr.negation": () => ({
+    title: "Te falta el «pas» de la negación",
+    explain: "En francés la negación tiene dos partes alrededor del verbo: je ne parle pas, il n’est pas là."
+  }),
+  "fr.spanish_leak": (s) => {
+    const [g, e] = pairOf(s);
+    return {
+      title: e ? `Se te cuela el español: ${q3(g)} en lugar de ${q3(e)}` : `Se te cuela el español: ${q3(g)}`,
+      explain: "Pasa cuando escribes rápido pensando en español: «y» es «et», «muy» es «très», «pero» es «mais» y «no» es «ne… pas». Lee la frase en voz baja antes de enviarla."
+    };
+  },
+  "fr.spelling_sounds": same2(
+    (g, e) => `Escribes ${q3(g)} en lugar de ${q3(e)}`,
+    "Escribes el sonido como en español. En francés el sonido «u» se escribe «ou» (vous, pour), «ua» se escribe «oi» (moi, bonsoir) y la ñ, «gn» (Espagne, montagne)."
+  ),
+  "fr.accent": same2(
+    (g, e) => `El acento: ${q3(g)} en lugar de ${q3(e)}`,
+    "En francés el acento cambia el sonido o el significado: a (tiene) y à (a), ou (o) y où (dónde), é (como la e del español) y è (más abierta)."
+  ),
+  "fr.false_friend": (s) => {
+    const [word] = s.pair ?? pairOf(s);
+    const ff = FR_FALSE_FRIENDS[word];
+    if (!ff) {
+      return {
+        title: `Falso amigo: ${q3(word)}`,
+        explain: `${q3(word)} se parece al español, pero significa otra cosa.`
+      };
+    }
+    const right = ff.right?.[0];
+    return {
+      title: `Falso amigo: ${q3(word)} significa ${q3(ff.means)}`,
+      explain: `Se parece a ${q3(ff.looksLike)}, pero no es lo mismo.${right ? ` Para decir ${q3(ff.looksLike)}: ${q3(right)}.` : ""}`
+    };
+  }
+};
+var SHORT3 = {
+  "fr.aux_choice": "avoir / être",
+  "fr.aux_missing": "j’ai + participio",
+  "fr.participle": "Participio",
+  "fr.e_er": "-é / -er",
+  "fr.verb_person": "Persona del verbo",
+  "fr.gender": "Género",
+  "fr.elision": "l’ / j’",
+  "fr.contraction": "au / du",
+  "fr.negation": "ne… pas",
+  "fr.spanish_leak": "Sin español",
+  "fr.spelling_sounds": "Cómo se escribe",
+  "fr.accent": "Acentos",
+  "fr.false_friend": "Falso amigo"
+};
+var DRILLS3 = {
+  "fr.aux_choice": {
+    duels: [
+      duel("Hier, je ___ allé au cinéma.", "suis", ["ai"], "Ayer fui al cine."),
+      duel("Nous ___ mangé une pizza.", "avons", ["sommes"], "Comimos una pizza."),
+      duel("Elle ___ née à Lyon.", "est", ["a"], "Nació en Lyon."),
+      duel("Ils ___ arrivés en retard.", "sont", ["ont"], "Llegaron tarde."),
+      duel("Tu ___ dormi huit heures?", "as", ["es"], "¿Dormiste ocho horas?"),
+      duel("Ce matin, je me ___ levé tôt.", "suis", ["ai"], "Esta mañana me levanté temprano.")
+    ],
+    builds: [
+      { sentence: "Je suis allé au marché.", help: "Fui al mercado." },
+      { sentence: "Nous avons dormi à l'hôtel.", help: "Dormimos en el hotel." }
+    ]
+  },
+  "fr.aux_missing": {
+    duels: [
+      duel("Hier, ___ avec ma sœur.", "j'ai parlé", ["parlé"], "Ayer hablé con mi hermana."),
+      duel("Samedi, ___ à Paris.", "je suis allé", ["allé"], "El sábado fui a París."),
+      duel("Ce matin, ___ un café.", "j'ai bu", ["bu"], "Esta mañana tomé un café."),
+      duel("Hier soir, ___ un film.", "nous avons vu", ["vu"], "Anoche vimos una película."),
+      duel("Dimanche, ___ les courses.", "j'ai fait", ["fait"], "El domingo hice las compras.")
+    ],
+    builds: [
+      { sentence: "J'ai parlé avec Léa.", help: "Hablé con Léa." },
+      { sentence: "Nous avons mangé ensemble.", help: "Comimos juntos." }
+    ]
+  },
+  "fr.participle": {
+    duels: [
+      duel("J'ai ___ mes devoirs.", "fait", ["fais", "faire"], "Hice mis tareas."),
+      duel("Tu as ___ le livre?", "lu", ["lis", "lire"], "¿Leíste el libro?"),
+      duel(
+        "Nous avons ___ le train de huit heures.",
+        "pris",
+        ["prenons", "prendre"],
+        "Tomamos el tren de las ocho."
+      ),
+      duel(
+        "Il a ___ une lettre à sa mère.",
+        "écrit",
+        ["écrire", "écris"],
+        "Le escribió una carta a su madre."
+      ),
+      duel("Qu'est-ce que tu as ___?", "dit", ["dis", "dire"], "¿Qué dijiste?"),
+      duel("J'ai ___ la fenêtre.", "ouvert", ["ouvre", "ouvrir"], "Abrí la ventana.")
+    ],
+    builds: [
+      { sentence: "J'ai fait un gâteau.", help: "Hice un pastel." },
+      { sentence: "Tu as vu Marc?", help: "¿Viste a Marc?" }
+    ]
+  },
+  "fr.e_er": {
+    duels: [
+      duel("J'ai ___ une pomme.", "mangé", ["manger"], "Comí una manzana."),
+      duel("Je vais ___ avec Paul.", "parler", ["parlé"], "Voy a hablar con Paul."),
+      duel("Elle a ___ la porte.", "fermé", ["fermer"], "Cerró la puerta."),
+      duel("Tu veux ___ au cinéma?", "aller", ["allé"], "¿Quieres ir al cine?"),
+      duel(
+        "Nous avons ___ toute la journée.",
+        "travaillé",
+        ["travailler"],
+        "Trabajamos todo el día."
+      ),
+      duel("Il faut ___ le dîner.", "préparer", ["préparé"], "Hay que preparar la cena.")
+    ],
+    builds: [
+      { sentence: "J'ai mangé une pomme.", help: "Comí una manzana." },
+      { sentence: "Je vais parler français.", help: "Voy a hablar francés." }
+    ]
+  },
+  "fr.verb_person": {
+    duels: [
+      duel("Tu ___ de Paris?", "es", ["suis", "est"], "¿Eres de París?"),
+      duel(
+        "Mes amis ___ une maison à la mer.",
+        "ont",
+        ["a", "avons"],
+        "Mis amigos tienen una casa en la playa."
+      ),
+      duel("Nous ___ français.", "parlons", ["parlent", "parlez"], "Hablamos francés."),
+      duel("Vous ___ fatigués?", "êtes", ["sommes", "sont"], "¿Están cansados?"),
+      duel("Elle ___ au cinéma ce soir.", "va", ["vais", "vont"], "Ella va al cine esta noche."),
+      duel("Ils ___ du café.", "prennent", ["prend", "prenons"], "Ellos toman café.")
+    ],
+    builds: [
+      { sentence: "Ils sont de Lyon.", help: "Ellos son de Lyon." },
+      { sentence: "Tu as un frère?", help: "¿Tienes un hermano?" }
+    ]
+  },
+  "fr.gender": {
+    duels: [
+      duel("Marie est très ___.", "grande", ["grand"], "Marie es muy alta."),
+      duel("J'ai une amie ___.", "française", ["français"], "Tengo una amiga francesa."),
+      duel("___ maison est grande.", "La", ["Le"], "La casa es grande."),
+      duel("C'est ___ bonne idée.", "une", ["un"], "Es una buena idea."),
+      duel("Le garçon est ___.", "petit", ["petite"], "El chico es bajo."),
+      duel("Voici ___ sœur.", "ma", ["mon"], "Esta es mi hermana.")
+    ],
+    builds: [
+      { sentence: "Léa est une fille sympa.", help: "Léa es una chica simpática." },
+      { sentence: "Le livre est nouveau.", help: "El libro es nuevo." }
+    ]
+  },
+  "fr.elision": {
+    duels: [
+      duel("___ s'appelle Hugo.", "L'ami", ["Le ami"], "El amigo se llama Hugo."),
+      duel("___ le chocolat.", "J'aime", ["Je aime"], "Me gusta el chocolate."),
+      duel("Je ___ pas faim.", "n'ai", ["ne ai"], "No tengo hambre."),
+      duel("Elle va à ___.", "l'école", ["la école"], "Ella va a la escuela."),
+      duel("Un verre ___.", "d'eau", ["de eau"], "Un vaso de agua."),
+      duel("Il dit ___ est malade.", "qu'il", ["que il"], "Dice que está enfermo.")
+    ],
+    builds: [
+      { sentence: "J'habite à Paris.", help: "Vivo en París." },
+      { sentence: "L'hôtel est petit.", help: "El hotel es pequeño." }
+    ]
+  },
+  "fr.contraction": {
+    duels: [
+      duel("Je vais ___ cinéma.", "au", ["à le"], "Voy al cine."),
+      duel("C'est le livre ___ professeur.", "du", ["de le"], "Es el libro del profesor."),
+      duel("Il parle ___ enfants.", "aux", ["à les"], "Les habla a los niños."),
+      duel("Je reviens ___ marché.", "du", ["de le"], "Vuelvo del mercado."),
+      duel("On va ___ restaurant ce soir.", "au", ["à le"], "Esta noche vamos al restaurante."),
+      duel("Elle va ___ plage.", "à la", ["au"], "Ella va a la playa.")
+    ],
+    builds: [
+      { sentence: "Je vais au parc.", help: "Voy al parque." },
+      { sentence: "Le chat du voisin dort.", help: "El gato del vecino duerme." }
+    ]
+  },
+  "fr.negation": {
+    duels: [
+      duel("Je ne parle ___ anglais.", "pas", ["no"], "No hablo inglés."),
+      duel("Il ___ là.", "n'est pas", ["no est"], "No está."),
+      duel("Nous ___ ce film.", "n'aimons pas", ["no aimons"], "No nos gusta esta película."),
+      duel("Tu ne manges ___?", "pas", ["no"], "¿No comes?"),
+      duel("Elle ___ de voiture.", "n'a pas", ["no a"], "Ella no tiene auto.")
+    ],
+    builds: [
+      { sentence: "Je ne parle pas chinois.", help: "No hablo chino." },
+      { sentence: "Il ne travaille pas.", help: "No trabaja." }
+    ]
+  },
+  "fr.spanish_leak": {
+    duels: [
+      duel("Paul ___ Marie sont amis.", "et", ["y"], "Paul y Marie son amigos."),
+      duel("C'est ___ bon!", "très", ["muy"], "¡Es muy bueno!"),
+      duel("J'aime le café, ___ pas le thé.", "mais", ["pero"], "Me gusta el café, pero no el té."),
+      duel("Je vais au parc ___ mon chien.", "avec", ["con"], "Voy al parque con mi perro."),
+      duel("___ suis étudiant.", "Je", ["Yo"], "Soy estudiante."),
+      duel("Elle ___ médecin.", "est", ["es"], "Ella es médica.")
+    ],
+    builds: [
+      { sentence: "Paul et Léa sont là.", help: "Paul y Léa están aquí." },
+      { sentence: "C'est très beau.", help: "Es muy bonito." }
+    ]
+  },
+  "fr.spelling_sounds": {
+    duels: [
+      duel("___ êtes français?", "Vous", ["Vus"], "¿Es usted francés?"),
+      duel("C'est ___ toi.", "pour", ["pur"], "Es para ti."),
+      duel("Ça va? Oui, et ___?", "toi", ["tua"], "¿Cómo estás? Bien, ¿y tú?"),
+      duel("Je parle ___.", "espagnol", ["español"], "Hablo español."),
+      duel("Nous allons à la ___.", "montagne", ["montaña"], "Vamos a la montaña."),
+      duel("Où est la ___?", "douche", ["duche"], "¿Dónde está la ducha?")
+    ],
+    builds: [
+      { sentence: "Nous parlons espagnol.", help: "Hablamos español." },
+      { sentence: "Bonsoir, c'est pour vous.", help: "Buenas noches, es para usted." }
+    ]
+  },
+  "fr.accent": {
+    duels: [
+      duel("___ est la gare?", "Où", ["Ou"], "¿Dónde está la estación?"),
+      duel("Je vais ___ Paris.", "à", ["a"], "Voy a París."),
+      duel("Il ___ faim.", "a", ["à"], "Tiene hambre."),
+      duel("Mon ___ s'appelle Luc.", "frère", ["frére"], "Mi hermano se llama Luc."),
+      duel("C'est un ___ bon film.", "très", ["tres"], "Es una película muy buena.")
+    ],
+    builds: [
+      { sentence: "Où est mon frère?", help: "¿Dónde está mi hermano?" },
+      { sentence: "Je vais à la gare.", help: "Voy a la estación." }
+    ]
+  },
+  "fr.false_friend": {
+    duels: [
+      duel("Cette rue est très ___.", "longue", ["large"], "Esta calle es muy larga."),
+      duel("Le serveur va vous ___.", "servir", ["attendre"], "El mesero va a atenderlos."),
+      duel("Je ne ___ pas la question.", "comprends", ["entends"], "No entiendo la pregunta."),
+      duel("Tu ___ tes chaussures?", "enlèves", ["quittes"], "¿Te quitas los zapatos?"),
+      duel(
+        "Elle est ___ de huit mois.",
+        "enceinte",
+        ["embarrassée"],
+        "Está embarazada de ocho meses."
+      ),
+      duel("Je ___ de la maison à huit heures.", "sors", ["salis"], "Salgo de casa a las ocho.")
+    ],
+    builds: [
+      { sentence: "Je sors avec mes amis.", help: "Salgo con mis amigos." },
+      { sentence: "Je ne comprends pas.", help: "No entiendo." }
+    ]
+  }
+};
+var PROBES3 = {
+  // A1: los primeros tropiezos de un hispanohablante.
+  basic: [
+    {
+      kind: "choice",
+      pattern: "fr.verb_person",
+      sentence: "Vous ___ de Madrid?",
+      answer: "êtes",
+      wrong: ["sont"],
+      help: "¿Es usted de Madrid?"
+    },
+    {
+      kind: "choice",
+      pattern: "fr.gender",
+      sentence: "Ma sœur est ___.",
+      answer: "petite",
+      wrong: ["petit"],
+      help: "Mi hermana es baja."
+    },
+    {
+      kind: "choice",
+      pattern: "fr.elision",
+      sentence: "___ à Lyon.",
+      answer: "J'habite",
+      wrong: ["Je habite"],
+      help: "Vivo en Lyon."
+    },
+    {
+      kind: "choice",
+      pattern: "fr.contraction",
+      sentence: "On va ___ parc?",
+      answer: "au",
+      wrong: ["à le"],
+      help: "¿Vamos al parque?"
+    },
+    {
+      kind: "choice",
+      pattern: "fr.negation",
+      sentence: "Je ne mange ___ de viande.",
+      answer: "pas",
+      wrong: ["no"],
+      help: "No como carne."
+    },
+    {
+      kind: "write",
+      source: "Mi hermano no habla inglés.",
+      answer: "Mon frère ne parle pas anglais.",
+      accepted: []
+    }
+  ],
+  // A2 en adelante: el passé composé, las contracciones y los falsos amigos.
+  intermediate: [
+    {
+      kind: "choice",
+      pattern: "fr.aux_choice",
+      sentence: "Samedi, elle ___ partie à Rome.",
+      answer: "est",
+      wrong: ["a"],
+      help: "El sábado se fue a Roma."
+    },
+    {
+      kind: "choice",
+      pattern: "fr.e_er",
+      sentence: "Hier, j'ai ___ un bon livre.",
+      answer: "acheté",
+      wrong: ["acheter"],
+      help: "Ayer compré un buen libro."
+    },
+    {
+      kind: "choice",
+      pattern: "fr.participle",
+      sentence: "Nous avons ___ un taxi.",
+      answer: "pris",
+      wrong: ["prenons"],
+      help: "Tomamos un taxi."
+    },
+    {
+      kind: "choice",
+      pattern: "fr.contraction",
+      sentence: "C'est la voiture ___ voisin.",
+      answer: "du",
+      wrong: ["de le"],
+      help: "Es el auto del vecino."
+    },
+    {
+      kind: "choice",
+      pattern: "fr.false_friend",
+      sentence: "Pardon, je ne ___ pas cette phrase.",
+      answer: "comprends",
+      wrong: ["entends"],
+      help: "Perdón, no entiendo esta frase."
+    },
+    {
+      kind: "write",
+      source: "Ayer fui al cine con mis amigos.",
+      answer: "Hier, je suis allé au cinéma avec mes amis.",
+      accepted: [
+        "Hier, je suis allée au cinéma avec mes amis.",
+        "Je suis allé au cinéma avec mes amis hier.",
+        "Je suis allée au cinéma avec mes amis hier."
+      ]
+    }
+  ]
+};
+registerCoachKit("fr", "es", { catalog: CATALOG3, short: SHORT3, drills: DRILLS3, probes: PROBES3 });
 
 // shared/errorPatternCatalog.ts
 function describePattern(s, course) {

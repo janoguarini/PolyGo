@@ -120,7 +120,7 @@ describe('respuesta del Coach', () => {
   });
 
   it('los cursos con reglas y kit muestran patrones', () => {
-    expect(PATTERN_COURSES).toEqual(['en<es', 'it<es']);
+    expect(PATTERN_COURSES).toEqual(['en<es', 'it<es', 'fr<es']);
   });
 
   it('un curso sin reglas propias no muestra patrones (se guardan igual)', () => {

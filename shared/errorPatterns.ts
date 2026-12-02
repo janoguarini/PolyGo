@@ -226,6 +226,8 @@ export interface RulePack {
    * curso escrita en lugar de otra («prego» por «a presto»). null: sigue el camino normal.
    */
   wholeAnswer?(ctx: RuleContext): ErrorTag[] | null;
+  /** Un motivo propio del curso para descartar la respuesta (p. ej. no recordaba la expresión). */
+  ignore?(ctx: RuleContext): IgnoreReason | null;
   /**
    * Afina una etiqueta genérica con lo que sabe el curso: la pareja «sei / sono» intercambiada es la
    * persona del verbo, no una confusión cualquiera.
@@ -396,6 +398,8 @@ export function classifyError(input: ErrorInput): Classification {
   // Una respuesta que el curso reconoce entera (otra expresión del curso): antes de descartarla.
   const whole = pack?.wholeAnswer?.(ctx);
   if (whole && whole.length > 0) return { tags: whole.slice(0, MAX_TAGS), ...base };
+  const ignored = pack?.ignore?.(ctx);
+  if (ignored) return { tags: [], ignored, ...base };
 
   // Escrito y casi nada en común con lo esperado (contando las palabras mal escritas como
   // propias): otra frase. No se adivina qué falló, y ninguna regla se aplica por casualidad. Las

@@ -145,7 +145,7 @@ const CATALOG: Record<string, Copy> = {
     };
   },
   'it.false_friend': (s) => {
-    const [word, looks] = s.pair ?? pairOf(s);
+    const [word] = s.pair ?? pairOf(s);
     const ff = IT_FALSE_FRIENDS[word];
     if (!ff) {
       return {
@@ -156,7 +156,7 @@ const CATALOG: Record<string, Copy> = {
     const right = ff.right?.[0];
     return {
       title: `Falso amigo: ${q(word)} significa ${q(ff.means)}`,
-      explain: `Se parece a ${q(looks || ff.looksLike)}, pero no es lo mismo.${
+      explain: `Se parece a ${q(ff.looksLike)}, pero no es lo mismo.${
         right ? ` Para decir ${q(ff.looksLike)}: ${q(right)}.` : ''
       }`,
     };
