@@ -44,7 +44,7 @@ import {
 } from '@/design-system';
 import { useCoachStatus, useImprovedThisMonth, type CoachStatus } from '@/features/coach/api';
 import { PatternCard } from '@/features/coach/PatternCard';
-import { PATTERN_SESSION_UNIT, useCoachPatterns } from '@/features/coach/patterns';
+import { PATTERN_SESSION_UNIT, patternCourse, useCoachPatterns } from '@/features/coach/patterns';
 import { FramedAvatar } from '@/features/cosmetics/FramedAvatar';
 import { coachProgress, sessionAccuracy } from '@/features/coach/progress';
 import type { WordProgressEntry } from '@/features/learning/api';
@@ -148,7 +148,7 @@ export default function CoachScreen() {
   }
 
   const coach = status.data;
-  const patternMode = patterns.data?.supported === true;
+  const patternMode = patternCourse(patterns.data) !== null;
   const found = patternMode ? patterns.data!.patterns.slice(0, 3) : [];
   // Por unidades: una unidad completa. Por patrones: una lección.
   const unlocked = patternMode ? unitGate.started : unitGate.unlocked;

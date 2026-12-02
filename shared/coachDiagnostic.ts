@@ -1,141 +1,29 @@
 /**
  * Diagnóstico exprés del Coach (fase 3): para quien todavía no tiene errores guardados.
  *
- * Seis preguntas trampa, cada una apuntando a un error típico de hispanohablantes de su nivel. Lo
- * que responde mal se convierte en patrones con el mismo formato que coach-patterns
- * (CoachPattern), así la sesión sigue igual que con historial: «Caíste en was/were y en la -s de
- * he/she: vamos con eso». Las sesiones gratis impactan aunque no haya datos.
+ * Seis preguntas trampa por nivel, cada una apuntando a un error típico del público del curso (las
+ * escribe el kit: coachKit<Target><Source>.ts). Lo que responde mal se convierte en patrones con el
+ * mismo formato que coach-patterns (CoachPattern), así la sesión sigue igual que con historial:
+ * «Caíste en was/were y en la -s de he/she: vamos con eso». Las sesiones gratis impactan aunque no
+ * haya datos.
  *
  * Las preguntas de elegir declaran su patrón (más seguro que inferirlo de dos opciones); las de
  * escribir se clasifican con el detector (shared/errorPatterns.ts), que puede encontrar varios
  * patrones en una misma frase.
  */
+import { coachKit, type CoachCourse, type DiagnosticLevel, type Probe } from './coachKits';
 import {
   classifyError,
   describePattern,
   summarizePatterns,
   type CoachPattern,
 } from './coachPatterns';
+import { coachText } from './coachText';
 import type { Classification } from './errorPatterns';
 import type { Exercise, UserAnswer } from './exercises';
 import { shuffleOrderV1 } from './shuffle';
 
-export type DiagnosticLevel = 'basic' | 'intermediate';
-
-interface ChoiceProbe {
-  kind: 'choice';
-  pattern: string;
-  sentence: string;
-  answer: string;
-  wrong: string[];
-  es: string;
-}
-
-interface WriteProbe {
-  kind: 'write';
-  /** Frase en español para traducir. */
-  source: string;
-  answer: string;
-  accepted: string[];
-}
-
-type Probe = ChoiceProbe | WriteProbe;
-
-const PROBES: Record<DiagnosticLevel, Probe[]> = {
-  // A1: lo primero que se le escapa a un hispanohablante.
-  basic: [
-    {
-      kind: 'choice',
-      pattern: 'en.be_agreement',
-      sentence: 'They ___ tired.',
-      answer: 'are',
-      wrong: ['is'],
-      es: 'Están cansados.',
-    },
-    {
-      kind: 'choice',
-      pattern: 'en.third_person_s',
-      sentence: 'She ___ tennis on Sundays.',
-      answer: 'plays',
-      wrong: ['play'],
-      es: 'Ella juega al tenis los domingos.',
-    },
-    {
-      kind: 'choice',
-      pattern: 'en.a_an',
-      sentence: 'I eat ___ apple every day.',
-      answer: 'an',
-      wrong: ['a'],
-      es: 'Como una manzana todos los días.',
-    },
-    {
-      kind: 'choice',
-      pattern: 'en.false_friend',
-      sentence: 'I wrote a very ___ email.',
-      answer: 'long',
-      wrong: ['large'],
-      es: 'Escribí un correo muy largo.',
-    },
-    {
-      kind: 'choice',
-      pattern: 'en.too',
-      sentence: '— Nice to meet you. — Nice to meet you ___.',
-      answer: 'too',
-      wrong: ['also'],
-      es: '— Encantado. — Igualmente.',
-    },
-    { kind: 'write', source: 'Mi hermano es alto.', answer: 'My brother is tall.', accepted: [] },
-  ],
-  // A2 en adelante: tiempos verbales y calcos.
-  intermediate: [
-    {
-      kind: 'choice',
-      pattern: 'en.was_were',
-      sentence: 'They ___ at home last night.',
-      answer: 'were',
-      wrong: ['was'],
-      es: 'Anoche estaban en casa.',
-    },
-    {
-      kind: 'choice',
-      pattern: 'en.perfect_participle',
-      sentence: 'She has ___ to the supermarket.',
-      answer: 'gone',
-      wrong: ['went', 'go'],
-      es: 'Se fue al supermercado.',
-    },
-    {
-      kind: 'choice',
-      pattern: 'en.perfect_time',
-      sentence: 'I ___ to Paris two years ago.',
-      answer: 'went',
-      wrong: ['have gone'],
-      es: 'Fui a París hace dos años.',
-    },
-    {
-      kind: 'choice',
-      pattern: 'en.twice',
-      sentence: 'I have been to England ___.',
-      answer: 'twice',
-      wrong: ['two times'],
-      es: 'Estuve en Inglaterra dos veces.',
-    },
-    {
-      kind: 'choice',
-      pattern: 'en.false_friend',
-      sentence: 'I ___ live in Madrid.',
-      answer: 'currently',
-      wrong: ['actually'],
-      es: 'Actualmente vivo en Madrid.',
-    },
-    {
-      kind: 'write',
-      source: 'Ayer escribí un correo largo.',
-      answer: 'Yesterday I wrote a long email.',
-      accepted: ['I wrote a long email yesterday.'],
-    },
-  ],
-};
+export type { DiagnosticLevel } from './coachKits';
 
 /** A1 → básico; A2 en adelante → intermedio. */
 export const diagnosticLevel = (cefr: string | null | undefined): DiagnosticLevel =>
@@ -144,14 +32,26 @@ export const diagnosticLevel = (cefr: string | null | undefined): DiagnosticLeve
 const BLANK = /_{2,}/;
 
 export interface DiagnosticPlan {
+  course: CoachCourse;
   level: DiagnosticLevel;
   exercises: Exercise[];
   /** Frases usadas (para que la sesión que sigue no las repita). */
   sentences: string[];
 }
 
-export function buildDiagnostic(level: DiagnosticLevel, seed: string): DiagnosticPlan {
-  const exercises = PROBES[level].map((p, i): Exercise => {
+const probesOf = (course: CoachCourse, level: DiagnosticLevel): readonly Probe[] =>
+  coachKit(course)?.probes[level] ?? [];
+
+/** El diagnóstico del curso; null si el curso no tiene kit. */
+export function buildDiagnostic(
+  course: CoachCourse,
+  level: DiagnosticLevel,
+  seed: string,
+): DiagnosticPlan | null {
+  const probes = probesOf(course, level);
+  if (probes.length === 0) return null;
+  const text = coachText(course.source);
+  const exercises = probes.map((p, i): Exercise => {
     const common = {
       id: `coach-diag-${i}`,
       lessonId: null,
@@ -167,11 +67,11 @@ export function buildDiagnostic(level: DiagnosticLevel, seed: string): Diagnosti
         ...common,
         type: 'fill_blank',
         skill: 'grammar',
-        prompt: 'Elige la correcta',
+        prompt: text.pick,
         payload: {
           type: 'fill_blank',
           sentence: p.sentence,
-          translation: p.es,
+          translation: p.help,
           options: shuffleOrderV1(options.length, `${seed}:${i}`).map((k) => options[k]!),
         },
         answer: p.answer,
@@ -182,16 +82,17 @@ export function buildDiagnostic(level: DiagnosticLevel, seed: string): Diagnosti
       ...common,
       type: 'translate_write',
       skill: 'translation',
-      prompt: 'Escríbelo en inglés',
+      prompt: text.writeIn(course.target),
       payload: { type: 'translate_write', source: p.source },
       answer: p.answer,
       acceptedAnswers: p.accepted,
     };
   });
   return {
+    course,
     level,
     exercises,
-    sentences: PROBES[level].map((p) => (p.kind === 'choice' ? p.sentence : p.answer)),
+    sentences: probes.map((p) => (p.kind === 'choice' ? p.sentence : p.answer)),
   };
 }
 
@@ -208,7 +109,7 @@ export function diagnosticPatterns(
   answers: readonly DiagnosticAnswer[],
   limit = 3,
 ): CoachPattern[] {
-  const probes = PROBES[plan.level];
+  const probes = probesOf(plan.course, plan.level);
   const classifications: Classification[] = [];
   for (const a of answers) {
     if (a.correct) continue;
@@ -235,8 +136,8 @@ export function diagnosticPatterns(
     } else {
       classifications.push(
         classifyError({
-          target: 'en',
-          source: 'es',
+          target: plan.course.target,
+          source: plan.course.source,
           type: 'translate_write',
           stimulus: probe.source,
           expected: probe.answer,
@@ -249,7 +150,7 @@ export function diagnosticPatterns(
   return summarizePatterns(classifications)
     .slice(0, limit)
     .map((s) => {
-      const copy = describePattern(s);
+      const copy = describePattern(s, plan.course);
       return {
         key: s.key,
         pattern: s.pattern,

@@ -1,4 +1,3 @@
-import { DRILLS } from '../coachDrills';
 import { buildDiagnostic, diagnosticLevel, diagnosticPatterns } from '../coachDiagnostic';
 import {
   classifyError,
@@ -14,90 +13,23 @@ import {
   COACH_PATTERN_SESSION,
 } from '../coachSession';
 import { checkAnswer as lessonCheck } from '../answers';
-import type { Exercise, UserAnswer } from '../exercises';
+import type { UserAnswer } from '../exercises';
+import { expectPlayable, rightAnswer } from './fixtures/coachPlayable';
 import { REAL_EN_ERRORS } from './fixtures/errorPatternsReal';
+
+const EN_ES = { target: 'en', source: 'es' };
 
 /** Los patrones que daría coach-patterns con los errores reales de producción. */
 function realPatterns(): CoachPattern[] {
   return summarizePatterns(REAL_EN_ERRORS.map((r) => classifyError(r.input))).map((s) => {
-    const copy = describePattern(s);
+    const copy = describePattern(s, EN_ES);
     return { ...s, title: copy.title, explain: copy.explain, pair: s.pair ?? null };
   });
 }
 
-/** Respuesta correcta de un ejercicio armado por el Coach. */
-function rightAnswer(e: Exercise): UserAnswer {
-  switch (e.payload.type) {
-    case 'fill_blank':
-    case 'translation_choice':
-      return { kind: 'option', value: e.answer };
-    case 'order_words':
-      return { kind: 'tokens', value: e.answer.replace(/[.,!?]/g, '').split(/\s+/) };
-    default:
-      return { kind: 'text', value: e.answer };
-  }
-}
-
-/** Una respuesta equivocada (la otra opción, o lo que había escrito). */
-function wrongAnswer(e: Exercise): UserAnswer {
-  const p = e.payload;
-  if (p.type === 'fill_blank' || p.type === 'translation_choice') {
-    return { kind: 'option', value: p.options.find((o) => o !== e.answer)! };
-  }
-  if (p.type === 'order_words')
-    return { kind: 'tokens', value: [...(rightAnswer(e).value as string[])].reverse() };
-  if (p.type === 'translate_write') return { kind: 'text', value: p.source };
-  return { kind: 'text', value: 'zzzz' };
-}
-
-/** Cada ejercicio se puede responder bien y mal con el corrector de la app. */
-function expectPlayable(e: Exercise) {
-  expect(checkAnswer(e, rightAnswer(e)).correct).toBe(true);
-  expect(checkAnswer(e, wrongAnswer(e)).correct).toBe(false);
-  const p = e.payload;
-  if (p.type === 'fill_blank' || p.type === 'translation_choice') {
-    expect(p.options).toContain(e.answer);
-    expect(new Set(p.options).size).toBe(p.options.length);
-  }
-  if (p.type === 'order_words') {
-    expect([...p.tokens].sort()).toEqual(
-      e.answer
-        .replace(/[.,!?]/g, '')
-        .split(/\s+/)
-        .sort(),
-    );
-  }
-}
-
-describe('banco de ejercicios', () => {
-  const all = Object.entries(DRILLS);
-
-  it.each(all)(
-    '%s: cada duelo tiene hueco, la respuesta entre las opciones y nada repetido',
-    (_, set) => {
-      expect(set.duels.length).toBeGreaterThanOrEqual(4);
-      for (const duel of set.duels) {
-        expect(duel.sentence).toMatch(/_{3}/);
-        expect(duel.options).toContain(duel.answer);
-        expect(new Set(duel.options).size).toBe(duel.options.length);
-        expect(duel.options.length).toBeGreaterThanOrEqual(2);
-        expect(duel.es.length).toBeGreaterThan(0);
-      }
-      expect(new Set(set.duels.map((x) => x.sentence)).size).toBe(set.duels.length);
-    },
-  );
-
-  it('la ayuda en español es neutra (sin voseo ni regionalismos)', () => {
-    const text = all
-      .flatMap(([, s]) => [...s.duels.map((x) => x.es), ...s.builds.map((x) => x.es)])
-      .join(' ');
-    expect(text).not.toMatch(/\b(acá|vos|plata|chicos|tenés|querés)\b/i);
-  });
-});
-
 describe('sesión con los errores reales', () => {
   const patterns = realPatterns();
-  const plan = buildCoachSession(patterns, 'seed-1');
+  const plan = buildCoachSession(patterns, 'seed-1', { course: EN_ES });
 
   it('12 ejercicios de los 3 patrones principales, empezando por su error real', () => {
     expect(plan.exercises).toHaveLength(COACH_PATTERN_SESSION);
@@ -136,8 +68,10 @@ describe('sesión con los errores reales', () => {
   });
 
   it('es determinista por semilla', () => {
-    expect(buildCoachSession(patterns, 'seed-1')).toEqual(plan);
-    expect(buildCoachSession(patterns, 'seed-2').exercises.map((e) => e.id)).not.toEqual(
+    expect(buildCoachSession(patterns, 'seed-1', { course: EN_ES })).toEqual(plan);
+    expect(
+      buildCoachSession(patterns, 'seed-2', { course: EN_ES }).exercises.map((e) => e.id),
+    ).not.toEqual(
       plan.exercises.map((e) =>
         e.payload.type === 'fill_blank' ? e.payload.options.join() : e.id,
       ),
@@ -150,6 +84,7 @@ describe('sesión con los errores reales', () => {
         ['confusion', 'vocab_meaning', 'spelling', 'sound_alike'].includes(p.pattern),
       ),
       's',
+      { course: EN_ES },
     );
     expect(own.exercises.length).toBeGreaterThan(0);
     own.exercises.forEach(expectPlayable);
@@ -160,7 +95,7 @@ describe('sesión con los errores reales', () => {
   });
 
   it('sin patrones: sesión vacía (la app va al diagnóstico)', () => {
-    expect(buildCoachSession([], 's').exercises).toEqual([]);
+    expect(buildCoachSession([], 's', { course: EN_ES }).exercises).toEqual([]);
   });
 });
 
@@ -175,14 +110,14 @@ describe('diagnóstico exprés', () => {
   it.each(['basic', 'intermediate'] as const)(
     '%s: 6 preguntas que se pueden responder bien y mal',
     (level) => {
-      const plan = buildDiagnostic(level, 'seed');
+      const plan = buildDiagnostic(EN_ES, level, 'seed')!;
       expect(plan.exercises).toHaveLength(6);
       plan.exercises.forEach(expectPlayable);
     },
   );
 
   it('todo bien: ningún patrón', () => {
-    const plan = buildDiagnostic('intermediate', 'seed');
+    const plan = buildDiagnostic(EN_ES, 'intermediate', 'seed')!;
     const answers = plan.exercises.map((e) => ({
       exerciseId: e.id,
       correct: true,
@@ -192,7 +127,7 @@ describe('diagnóstico exprés', () => {
   });
 
   it('lo que falla se vuelve patrón y arma la sesión sin repetir las preguntas', () => {
-    const plan = buildDiagnostic('basic', 'seed');
+    const plan = buildDiagnostic(EN_ES, 'basic', 'seed')!;
     const answers = plan.exercises.map((e, i) => {
       if (i === 1)
         return {
@@ -209,12 +144,12 @@ describe('diagnóstico exprés', () => {
       return { exerciseId: e.id, correct: true, response: rightAnswer(e) };
     });
     const found = diagnosticPatterns(plan, answers);
-    expect(found.map((p) => p.pattern).sort()).toEqual(['en.spanish_leak', 'en.third_person_s']);
+    expect(found.map((p) => p.pattern).sort()).toEqual(['en.l1_leak', 'en.third_person_s']);
     expect(found.find((p) => p.pattern === 'en.third_person_s')!.title).toBe(
       'Se te escapa la -s: «play» en lugar de «plays»',
     );
 
-    const session = buildCoachSession(found, 'seed', { exclude: plan.sentences });
+    const session = buildCoachSession(found, 'seed', { course: EN_ES, exclude: plan.sentences });
     expect(session.exercises.length).toBe(COACH_PATTERN_SESSION);
     // La pregunta que falló vuelve UNA vez como «Tu error real»; los duelos del banco no la repiten.
     const sentences = session.exercises.map((e) =>
@@ -229,7 +164,7 @@ describe('diagnóstico exprés', () => {
   });
 
   it('el título de present perfect + «ago» tiene sentido si eligió el verbo', () => {
-    const plan = buildDiagnostic('intermediate', 'seed');
+    const plan = buildDiagnostic(EN_ES, 'intermediate', 'seed')!;
     const e = plan.exercises[2]!;
     const [p] = diagnosticPatterns(plan, [
       { exerciseId: e.id, correct: false, response: { kind: 'option', value: 'have gone' } },
@@ -240,7 +175,7 @@ describe('diagnóstico exprés', () => {
 
 describe('antes / después', () => {
   it('cuenta sólo el primer intento de cada patrón', () => {
-    const plan = buildCoachSession(realPatterns(), 'seed-1');
+    const plan = buildCoachSession(realPatterns(), 'seed-1', { course: EN_ES });
     const top = plan.patterns[0]!;
     const ids = plan.exercises.filter((e) => plan.patternOf[e.id] === top.key).map((e) => e.id);
     const attempts = [
@@ -260,14 +195,14 @@ describe('antes / después', () => {
 });
 
 describe('«Corrige tu error» con su contexto real', () => {
-  const plan = buildCoachSession(realPatterns(), 'seed-1', { size: 40 });
+  const plan = buildCoachSession(realPatterns(), 'seed-1', { course: EN_ES, size: 40 });
   const fixOf = (type: string) =>
     plan.exercises.find((e) => e.id.includes('-fix-') && e.type === type)!;
   const text = (value: string) => ({ kind: 'text', value }) as const;
 
   it('traducción: la frase en español original y lo que escribió en la etiqueta', () => {
-    const leak = realPatterns().filter((p) => p.pattern === 'en.spanish_leak');
-    const own = buildCoachSession(leak, 'seed-1');
+    const leak = realPatterns().filter((p) => p.pattern === 'en.l1_leak');
+    const own = buildCoachSession(leak, 'seed-1', { course: EN_ES });
     const fix = own.exercises.find((e) => e.id.includes('-fix-') && e.type === 'translate_write')!;
     expect(fix.payload).toEqual({ type: 'translate_write', source: 'Mi nombre es Ana.' });
     expect(fix.prompt).toBe('Escríbelo bien en inglés');
@@ -297,7 +232,7 @@ describe('«Corrige tu error» con su contexto real', () => {
       ...p,
       examples: p.examples.map(({ context: _context, ...rest }) => rest),
     }));
-    const session = buildCoachSession(bare, 's', { size: 40 });
+    const session = buildCoachSession(bare, 's', { course: EN_ES, size: 40 });
     expect(session.exercises.some((e) => e.id.includes('-fix-'))).toBe(false);
   });
 });
@@ -309,7 +244,7 @@ describe('sesión mínima', () => {
   it('un solo patrón con banco (2 o 3 errores) ya alcanza para una sesión completa', () => {
     const one = only('en.perfect_participle');
     expect(one).toHaveLength(1);
-    expect(buildCoachSession(one, 's').exercises.length).toBeGreaterThanOrEqual(
+    expect(buildCoachSession(one, 's', { course: EN_ES }).exercises.length).toBeGreaterThanOrEqual(
       COACH_MIN_PATTERN_SESSION,
     );
   });
@@ -317,6 +252,8 @@ describe('sesión mínima', () => {
   it('pocos errores sin banco (significado, ortografía) dan una sesión corta: va el diagnóstico', () => {
     const few = only('vocab_meaning', 'spelling');
     expect(few.length).toBeGreaterThan(0);
-    expect(buildCoachSession(few, 's').exercises.length).toBeLessThan(COACH_MIN_PATTERN_SESSION);
+    expect(buildCoachSession(few, 's', { course: EN_ES }).exercises.length).toBeLessThan(
+      COACH_MIN_PATTERN_SESSION,
+    );
   });
 });

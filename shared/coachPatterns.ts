@@ -1,17 +1,20 @@
 /**
- * Punto de entrada del detector de patrones del Coach: el clasificador, los paquetes de reglas de
- * cada curso (se registran al importarse) y el catálogo de textos. Importar siempre desde acá, así
- * nunca se clasifica un error sin las reglas de su curso.
+ * Punto de entrada del detector de patrones del Coach: el clasificador, los paquetes de reglas y los
+ * kits de cada curso (se registran al importarse) y el catálogo de textos. Importar siempre desde
+ * acá, así nunca se clasifica un error sin las reglas de su curso ni se muestra sin sus textos.
  *
  * También lo que usa la Edge Function coach-patterns (fase 2): pasar las filas de la base a errores
  * clasificables (`errorInputFromRow`), las clasificaciones a filas para guardar (`classificationRow`)
  * y lo guardado a la respuesta del Coach (`buildCoachPatterns`).
  */
 import './errorPatternsEnEs';
+import './coachKitEnEs';
 
+import { kitCourses } from './coachKits';
 import { describePattern } from './errorPatternCatalog';
 import {
   classifyError,
+  hasRulePack,
   summarizePatterns,
   type Classification,
   type ErrorInput,
@@ -31,6 +34,8 @@ export {
   type PatternSummary,
 } from './errorPatterns';
 export { describePattern, timesLabel, type PatternCopy } from './errorPatternCatalog';
+export { coachKit, courseKey, type CoachCourse } from './coachKits';
+export { coachText } from './coachText';
 
 /**
  * Versión del clasificador. Subirla cuando cambien las reglas: coach_pending_errors devuelve otra vez
@@ -202,12 +207,12 @@ export interface CoachPattern {
 }
 
 /**
- * Cursos («aprende<habla») cuyos patrones se muestran: los que tienen reglas propias y textos.
- * Los demás se clasifican y se guardan igual (con las reglas genéricas), así tienen historial cuando
- * se sumen; pero sin reglas propias salen patrones engañosos («confundes y con e» cuando en
- * realidad se coló el español), y no se muestran.
+ * Cursos («aprende<habla») cuyos patrones se muestran: los que tienen reglas propias Y kit (textos,
+ * banco, diagnóstico). Los demás se clasifican y se guardan igual (con las reglas genéricas), así
+ * tienen historial cuando se sumen; pero sin reglas propias salen patrones engañosos («confundes y
+ * con e» cuando en realidad se coló el español), y no se muestran.
  */
-export const PATTERN_COURSES: readonly string[] = ['en<es'];
+export const PATTERN_COURSES: readonly string[] = kitCourses().filter(hasRulePack);
 
 export interface CoachPatternsResponse {
   target_language: string;
@@ -227,11 +232,12 @@ export function buildCoachPatterns(
   limit = 5,
 ): CoachPatternsResponse {
   const classifications = recent.rows.map(classificationFromRow);
-  const supported = PATTERN_COURSES.includes(`${recent.target_language}<${recent.source_language}`);
+  const course = { target: recent.target_language, source: recent.source_language };
+  const supported = PATTERN_COURSES.includes(`${course.target}<${course.source}`);
   const patterns = (supported ? summarizePatterns(classifications) : [])
     .slice(0, limit)
     .map((s) => {
-      const copy = describePattern(s);
+      const copy = describePattern(s, course);
       return {
         key: s.key,
         pattern: s.pattern,

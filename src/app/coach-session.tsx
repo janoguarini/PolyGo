@@ -10,7 +10,7 @@ import {
   diagnosticPatterns,
   type DiagnosticPlan,
 } from '@shared/coachDiagnostic';
-import type { CoachPattern } from '@shared/coachPatterns';
+import type { CoachCourse, CoachPattern } from '@shared/coachPatterns';
 import {
   buildCoachSession,
   COACH_MIN_PATTERN_SESSION,
@@ -37,6 +37,7 @@ import { PatternCard } from '@/features/coach/PatternCard';
 import {
   claimCoachPatternSession,
   CoachPatternsError,
+  patternCourse,
   useCoachPatterns,
 } from '@/features/coach/patterns';
 import { useLanguageStartLevel } from '@/features/courses/hooks';
@@ -97,10 +98,16 @@ function CoachSessionScreen() {
   const [sessionId] = useState(uuid);
   const [phase, setPhase] = useState<Phase>({ kind: 'claiming' });
   const claimed = useRef(false);
+  const course = useMemo(() => patternCourse(patterns.data), [patterns.data]);
 
   // Con los patrones cargados: se cuenta la sesión y se decide si va el diagnóstico.
   const start = useCallback(async () => {
     if (!patterns.data) return;
+    // Curso sin Coach por patrones (o sin kit en esta versión): no se cuenta nada, vuelve al Coach.
+    if (!course) {
+      router.back();
+      return;
+    }
     setPhase({ kind: 'claiming' });
     try {
       await claimCoachPatternSession(sessionId);
@@ -120,17 +127,14 @@ function CoachSessionScreen() {
     // Con pocos errores la sesión quedaría corta: primero el diagnóstico exprés, y se suman.
     const enough =
       base.length > 0 &&
-      buildCoachSession(base, sessionId).exercises.length >= COACH_MIN_PATTERN_SESSION;
-    if (enough) {
-      setPhase({ kind: 'reveal', patterns: base, exclude: [] });
+      buildCoachSession(base, sessionId, { course }).exercises.length >= COACH_MIN_PATTERN_SESSION;
+    const diagnostic = enough ? null : buildDiagnostic(course, diagnosticLevel(level), sessionId);
+    if (diagnostic) {
+      setPhase({ kind: 'diag_intro', plan: diagnostic, base });
     } else {
-      setPhase({
-        kind: 'diag_intro',
-        plan: buildDiagnostic(diagnosticLevel(level), sessionId),
-        base,
-      });
+      setPhase({ kind: 'reveal', patterns: base, exclude: [] });
     }
-  }, [patterns.data, sessionId, level, qc]);
+  }, [patterns.data, course, sessionId, level, qc]);
 
   useEffect(() => {
     if (patterns.data && !claimed.current) {
@@ -237,13 +241,19 @@ function CoachSessionScreen() {
   }
 
   if (phase.kind === 'reveal') {
+    // El curso siempre está: sin curso, start() vuelve atrás antes de llegar acá.
+    if (!course) return null;
     return (
       <Reveal
         patterns={phase.patterns}
+        course={course}
         onGo={() =>
           setPhase({
             kind: 'session',
-            plan: buildCoachSession(phase.patterns, sessionId, { exclude: phase.exclude }),
+            plan: buildCoachSession(phase.patterns, sessionId, {
+              course,
+              exclude: phase.exclude,
+            }),
           })
         }
       />
@@ -274,7 +284,15 @@ function CoachSessionScreen() {
 }
 
 /** «Encontré esto en tus errores»: el momento que tiene que enganchar. */
-function Reveal({ patterns, onGo }: { patterns: CoachPattern[]; onGo: () => void }) {
+function Reveal({
+  patterns,
+  course,
+  onGo,
+}: {
+  patterns: CoachPattern[];
+  course: CoachCourse;
+  onGo: () => void;
+}) {
   const styles = useStyles();
   const t = useStrings(coachPatternStrings);
   useEffect(() => {
@@ -297,7 +315,7 @@ function Reveal({ patterns, onGo }: { patterns: CoachPattern[]; onGo: () => void
       </Screen>
     );
   }
-  const exercises = buildCoachSession(patterns, 'preview').exercises.length;
+  const exercises = buildCoachSession(patterns, 'preview', { course }).exercises.length;
   return (
     <Screen edges={['top', 'bottom']}>
       <View style={styles.revealHead}>

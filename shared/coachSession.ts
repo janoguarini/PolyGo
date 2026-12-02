@@ -6,17 +6,20 @@
  *
  * - «Corrige tu error» (translate_write): su frase equivocada REAL; tiene que escribirla bien.
  * - «¿A o B?» (fill_blank con 2–3 opciones): lo correcto contra el error típico, del banco
- *   (coachDrills.ts) o armado con su propia frase cuando el patrón es una confusión de palabras.
+ *   (el kit del curso: coachKit<Target><Source>.ts) o armado con su propia frase cuando el patrón es
+ *   una confusión de palabras.
  * - «Arma la frase» (order_words): una frase que usa la regla.
  * - «Escríbela bien» (complete_word): la palabra que escribe mal, sin tolerancia de tipeo.
  * - «¿Qué significa?» (translation_choice): la palabra cuyo significado confunde.
  *
- * Cada ejercicio lleva su patrón (para el antes/después) y una etiqueta arriba del enunciado.
+ * Cada ejercicio lleva su patrón (para el antes/después) y una etiqueta arriba del enunciado. Los
+ * enunciados y etiquetas van en el idioma de la persona (coachText.ts).
  * Todo es determinista por `seed`: la misma sesión se puede retomar.
  */
 import { checkAnswer, TEXT_RULES, verdictForText, type AnswerVerdict } from './answers';
 import type { CoachPattern } from './coachPatterns';
-import { DRILLS, type Build, type Duel } from './coachDrills';
+import { coachKit, type Build, type CoachCourse, type CoachKit, type Duel } from './coachKits';
+import { coachText, type CoachText } from './coachText';
 import type { Exercise, UserAnswer } from './exercises';
 import { shuffleOrderV1 } from './shuffle';
 
@@ -45,29 +48,11 @@ export interface CoachSessionPlan {
 }
 
 /** Nombre corto de cada patrón, para la etiqueta. */
-const SHORT: Record<string, string> = {
-  'en.perfect_participle': 'have + participio',
-  'en.perfect_time': 'Present perfect',
-  'en.past_tense': 'Pasado',
-  'en.verb_form': 'Forma del verbo',
-  'en.was_were': 'was / were',
-  'en.be_agreement': 'am / is / are',
-  'en.third_person_s': 'La -s de he/she',
-  'en.false_friend': 'Falso amigo',
-  'en.spanish_leak': 'Sin español',
-  'en.twice': 'once / twice',
-  'en.article': 'Artículos',
-  'en.a_an': 'a / an',
-  'en.too': 'too',
-  word_order: 'Orden',
-  missing_word: 'Frase completa',
-  spelling: 'Ortografía',
-};
-
-function shortLabel(p: CoachPattern): string {
-  if (SHORT[p.pattern]) return SHORT[p.pattern]!;
+function shortLabel(p: CoachPattern, kit: CoachKit | null, text: CoachText): string {
+  const short = kit?.short[p.pattern] ?? text.short[p.pattern as keyof CoachText['short']];
+  if (short) return short;
   if (p.pair) return `${p.pair[0]} / ${p.pair[1]}`;
-  return 'Tu patrón';
+  return text.yourPattern;
 }
 
 /** Mezcla determinista. */
@@ -111,7 +96,7 @@ const clip = (s: string, max = 32) => (s.length > max ? `${s.slice(0, max - 1)}�
  * frase en español o su frase con ___), mostrando lo que había respondido. Sin contexto (errores
  * guardados antes de 20270218120000) no se arma: una frase suelta no se entiende.
  */
-function fixExercise(p: CoachPattern, id: string): Built[] {
+function fixExercise(p: CoachPattern, id: string, target: string, text: CoachText): Built[] {
   if (['vocab_meaning', 'sound_alike'].includes(p.pattern)) return [];
   const out: Built[] = [];
   const seen = new Set<string>();
@@ -127,16 +112,16 @@ function fixExercise(p: CoachPattern, id: string): Built[] {
     if (ctx.exerciseType === 'short_answer') {
       built = {
         kind: 'error',
-        badge: '🎯 Tu error real',
+        badge: text.badgeError,
         exercise: {
           ...base(fixId, p.explain),
           type: 'short_answer',
           skill: 'grammar',
-          prompt: '¿Qué responderías en inglés?',
+          prompt: text.answerIn(target),
           payload: {
             type: 'short_answer',
             question: ctx.stimulus,
-            translation: `Antes respondiste: «${given}»`,
+            translation: text.youAnswered(given),
           },
           answer: expected,
           acceptedAnswers: accepted,
@@ -145,12 +130,12 @@ function fixExercise(p: CoachPattern, id: string): Built[] {
     } else if (ctx.exerciseType === 'translate_write') {
       built = {
         kind: 'error',
-        badge: `🎯 Antes: «${clip(given)}»`,
+        badge: text.badgeBefore(clip(given)),
         exercise: {
           ...base(fixId, p.explain),
           type: 'translate_write',
           skill: 'grammar',
-          prompt: 'Escríbelo bien en inglés',
+          prompt: text.writeFixIn(target),
           payload: { type: 'translate_write', source: ctx.stimulus },
           answer: expected,
           acceptedAnswers: accepted,
@@ -165,12 +150,12 @@ function fixExercise(p: CoachPattern, id: string): Built[] {
       // Su frase con el hueco: lo que eligió contra lo correcto.
       built = {
         kind: 'error',
-        badge: `🎯 Antes elegiste «${clip(ex.given, 20)}»`,
+        badge: text.badgeChose(clip(ex.given, 20)),
         exercise: {
           ...base(fixId, p.explain),
           type: 'fill_blank',
           skill: 'grammar',
-          prompt: 'Elige la correcta',
+          prompt: text.pick,
           payload: {
             type: 'fill_blank',
             sentence: ctx.stimulus,
@@ -189,18 +174,24 @@ function fixExercise(p: CoachPattern, id: string): Built[] {
   return out;
 }
 
-function duelExercise(duel: Duel, id: string, explain: string, seed: string): Built {
+function duelExercise(
+  duel: Duel,
+  id: string,
+  explain: string,
+  seed: string,
+  text: CoachText,
+): Built {
   return {
     kind: 'pattern',
     exercise: {
       ...base(id, explain),
       type: 'fill_blank',
       skill: 'grammar',
-      prompt: 'Elige la correcta',
+      prompt: text.pick,
       payload: {
         type: 'fill_blank',
         sentence: duel.sentence,
-        translation: duel.es,
+        translation: duel.help,
         options: shuffled(duel.options, `${seed}:${id}`),
       },
       answer: duel.answer,
@@ -208,7 +199,13 @@ function duelExercise(duel: Duel, id: string, explain: string, seed: string): Bu
   };
 }
 
-function buildExercise(build: Build, id: string, explain: string, seed: string): Built {
+function buildExercise(
+  build: Build,
+  id: string,
+  explain: string,
+  seed: string,
+  text: CoachText,
+): Built {
   const tokens = build.sentence
     .replace(/[.,!?]/g, '')
     .split(/\s+/)
@@ -219,11 +216,11 @@ function buildExercise(build: Build, id: string, explain: string, seed: string):
       ...base(id, explain),
       type: 'order_words',
       skill: 'sentence_building',
-      prompt: 'Arma la frase',
+      prompt: text.build,
       payload: {
         type: 'order_words',
         tokens: shuffled(tokens, `${seed}:${id}`),
-        translation: build.es,
+        translation: build.help,
       },
       answer: build.sentence,
     },
@@ -237,12 +234,13 @@ const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
  * Ejercicios armados con lo propio de la persona cuando el patrón no tiene banco (confusiones de
  * palabras, significado, ortografía).
  */
-function personalExercises(p: CoachPattern, id: string, seed: string): Built[] {
+function personalExercises(p: CoachPattern, id: string, seed: string, text: CoachText): Built[] {
   const ex = p.examples[0];
   if (!ex) return [];
   if ((p.pattern === 'confusion' || p.pattern === 'sound_alike') && ex.given && ex.expected) {
     // Su propia frase con un hueco donde iba la palabra: ¿la correcta o la que eligió?
-    const re = new RegExp(`\\b${escape(ex.expected)}\\b`, 'i');
+    // Palabra entera, también con tildes (\b sólo conoce letras sin tilde).
+    const re = new RegExp(`(?<!\\p{L})${escape(ex.expected)}(?!\\p{L})`, 'iu');
     const match = ex.expectedText.match(re);
     if (match && wordCount(ex.expectedText) >= 2) {
       return [
@@ -251,11 +249,12 @@ function personalExercises(p: CoachPattern, id: string, seed: string): Built[] {
             sentence: ex.expectedText.replace(re, '___'),
             answer: match[0],
             options: [match[0], ex.given],
-            es: '',
+            help: '',
           },
           `${id}-own`,
           p.explain,
           seed,
+          text,
         ),
       ];
     }
@@ -272,7 +271,7 @@ function personalExercises(p: CoachPattern, id: string, seed: string): Built[] {
           ...base(`${id}-meaning`, p.explain),
           type: 'translation_choice',
           skill: 'vocabulary',
-          prompt: `¿Qué significa «${word}»?`,
+          prompt: text.meaning(word),
           payload: {
             type: 'translation_choice',
             word,
@@ -283,7 +282,7 @@ function personalExercises(p: CoachPattern, id: string, seed: string): Built[] {
       },
     ];
   }
-  if (p.pattern === 'spelling' && ex.given && ex.expected && /^[a-z'-]+$/i.test(ex.expected)) {
+  if (p.pattern === 'spelling' && ex.given && ex.expected && /^[\p{L}'-]+$/u.test(ex.expected)) {
     // Se tapan las letras donde se equivocó (o las del medio si no se puede alinear).
     const w = ex.expected;
     const masked = w
@@ -297,8 +296,8 @@ function personalExercises(p: CoachPattern, id: string, seed: string): Built[] {
           ...base(`${id}-spell`, p.explain),
           type: 'complete_word',
           skill: 'vocabulary',
-          prompt: 'Escríbela bien',
-          payload: { type: 'complete_word', masked, hint: `escribiste «${ex.given}»` },
+          prompt: text.spell,
+          payload: { type: 'complete_word', masked, hint: text.spellHint(ex.given) },
           answer: w,
         },
       },
@@ -313,17 +312,20 @@ function candidates(
   index: number,
   seed: string,
   exclude: ReadonlySet<string>,
+  course: CoachCourse,
+  kit: CoachKit | null,
+  text: CoachText,
 ): Built[] {
   const id = `coach-${index}`;
-  const fix = fixExercise(p, id);
-  const own = personalExercises(p, id, seed);
-  const bank = DRILLS[p.pattern];
+  const fix = fixExercise(p, id, course.target, text);
+  const own = personalExercises(p, id, seed, text);
+  const bank = kit?.drills[p.pattern];
   const duels = shuffled(
     (bank?.duels ?? []).filter((x) => !exclude.has(norm(x.sentence))),
     `${seed}:${p.key}:duels`,
-  ).map((x, i) => duelExercise(x, `${id}-duel-${i}`, p.explain, seed));
+  ).map((x, i) => duelExercise(x, `${id}-duel-${i}`, p.explain, seed, text));
   const builds = shuffled(bank?.builds ?? [], `${seed}:${p.key}:builds`).map((x, i) =>
-    buildExercise(x, `${id}-build-${i}`, p.explain, seed),
+    buildExercise(x, `${id}-build-${i}`, p.explain, seed, text),
   );
   // Primero su error real, después el duelo y, al final de cada bloque, armar una frase.
   return [
@@ -343,12 +345,15 @@ function candidates(
 export function buildCoachSession(
   patterns: readonly CoachPattern[],
   seed: string,
-  options: { size?: number; exclude?: readonly string[] } = {},
+  options: { course: CoachCourse; size?: number; exclude?: readonly string[] },
 ): CoachSessionPlan {
+  const { course } = options;
+  const kit = coachKit(course);
+  const text = coachText(course.source);
   const size = options.size ?? COACH_PATTERN_SESSION;
   const exclude = new Set((options.exclude ?? []).map(norm));
   const pools = patterns
-    .map((p, i) => ({ pattern: p, items: candidates(p, i, seed, exclude) }))
+    .map((p, i) => ({ pattern: p, items: candidates(p, i, seed, exclude, course, kit, text) }))
     .filter((x) => x.items.length > 0)
     .slice(0, MAX_PATTERNS);
 
@@ -380,7 +385,7 @@ export function buildCoachSession(
       patternOf[exercise.id] = p.key;
       badges[exercise.id] = {
         kind,
-        label: badge ?? (kind === 'error' ? '🎯 Tu error real' : `⚔️ ${shortLabel(p)}`),
+        label: badge ?? (kind === 'error' ? text.badgeError : `⚔️ ${shortLabel(p, kit, text)}`),
       };
     }
   });

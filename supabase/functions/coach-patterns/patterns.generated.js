@@ -1,88 +1,4 @@
 // GENERADO por scripts/build-functions.ts desde shared/ (npm run functions:build). No editar.
-// shared/englishForms.ts
-var IRREGULAR = `
-be was/were been; become became become; begin began begun; break broke broken; bring brought brought;
-build built built; buy bought bought; catch caught caught; choose chose chosen; come came come;
-cost cost cost; cut cut cut; do did done; draw drew drawn; drink drank drunk; drive drove driven;
-eat ate eaten; fall fell fallen; feel felt felt; fight fought fought; find found found; fly flew flown;
-forget forgot forgotten; forgive forgave forgiven; get got got/gotten; give gave given; go went gone;
-grow grew grown; have had had; hear heard heard; hide hid hidden; hit hit hit; hold held held;
-hurt hurt hurt; keep kept kept; know knew known; learn learnt/learned learnt/learned; leave left left;
-lend lent lent; let let let; lose lost lost; make made made; mean meant meant; meet met met;
-pay paid paid; put put put; read read read; ride rode ridden; ring rang rung; rise rose risen;
-run ran run; say said said; see saw seen; sell sold sold; send sent sent; set set set; shake shook shaken;
-shut shut shut; sing sang sung; sit sat sat; sleep slept slept; speak spoke spoken; spend spent spent;
-stand stood stood; steal stole stolen; swim swam swum; take took taken; teach taught taught;
-tear tore torn; tell told told; think thought thought; throw threw thrown; understand understood understood;
-wake woke woken; wear wore worn; win won won; write wrote written
-`;
-var VERBS = IRREGULAR.split(";").map((v) => v.trim().split(/\s+/)).filter((p) => p.length === 3).map(([base, past, participle]) => ({
-  base,
-  past: past.split("/"),
-  participle: participle.split("/")
-}));
-var FORM_TO_BASE = /* @__PURE__ */ new Map();
-for (const v of VERBS) {
-  for (const form of [v.base, ...v.past, ...v.participle, `${v.base}s`, `${v.base}ing`]) {
-    if (!FORM_TO_BASE.has(form)) FORM_TO_BASE.set(form, v.base);
-  }
-  if (v.base.endsWith("e")) FORM_TO_BASE.set(`${v.base.slice(0, -1)}ing`, v.base);
-}
-var IRREGULAR_PARTICIPLES = new Set(VERBS.flatMap((v) => v.participle));
-var IRREGULAR_PASTS = new Set(VERBS.flatMap((v) => v.past));
-function lemmas(word) {
-  const out = /* @__PURE__ */ new Set([word]);
-  const irregular = FORM_TO_BASE.get(word);
-  if (irregular) out.add(irregular);
-  const strip = (suffix) => word.endsWith(suffix) ? word.slice(0, -suffix.length) : null;
-  for (const stem of [strip("ing"), strip("ed"), strip("es"), strip("s")]) {
-    if (!stem || stem.length < 2) continue;
-    out.add(stem);
-    out.add(`${stem}e`);
-    if (/(.)\1$/.test(stem)) out.add(stem.slice(0, -1));
-  }
-  const ies = strip("ies");
-  if (ies) out.add(`${ies}y`);
-  const ied = strip("ied");
-  if (ied) out.add(`${ied}y`);
-  return out;
-}
-function sameVerb(a, b) {
-  if (a === b) return false;
-  const la = lemmas(a);
-  for (const l of lemmas(b)) {
-    if (la.has(l) && (FORM_TO_BASE.has(l) || l === a || l === b)) return true;
-  }
-  return false;
-}
-var CONFUSABLE_PAIRS = [
-  ["than", "then"],
-  ["were", "where"],
-  ["were", "we"],
-  ["your", "you're"],
-  ["your", "youre"],
-  ["its", "it's"],
-  ["there", "their"],
-  ["there", "they're"],
-  ["their", "they're"],
-  ["to", "too"],
-  ["of", "off"],
-  ["quite", "quiet"],
-  ["lose", "loose"],
-  ["who", "how"],
-  ["want", "went"],
-  ["live", "life"],
-  ["form", "from"],
-  ["through", "though"],
-  ["bought", "brought"],
-  ["week", "weak"],
-  ["buy", "by"],
-  ["hear", "here"],
-  ["know", "now"],
-  ["since", "science"]
-];
-var CONFUSABLE = new Set(CONFUSABLE_PAIRS.flatMap(([a, b]) => [`${a}|${b}`, `${b}|${a}`]));
-
 // shared/languages.ts
 var LANGUAGES = [
   {
@@ -181,6 +97,90 @@ var LANGUAGES = [
 var DEFAULT_LANGUAGE = LANGUAGES[0];
 var VISIBLE_LANGUAGES = LANGUAGES.filter((l) => l.status !== "hidden");
 var HAN = /[㐀-䶿一-鿿]/;
+
+// shared/englishForms.ts
+var IRREGULAR = `
+be was/were been; become became become; begin began begun; break broke broken; bring brought brought;
+build built built; buy bought bought; catch caught caught; choose chose chosen; come came come;
+cost cost cost; cut cut cut; do did done; draw drew drawn; drink drank drunk; drive drove driven;
+eat ate eaten; fall fell fallen; feel felt felt; fight fought fought; find found found; fly flew flown;
+forget forgot forgotten; forgive forgave forgiven; get got got/gotten; give gave given; go went gone;
+grow grew grown; have had had; hear heard heard; hide hid hidden; hit hit hit; hold held held;
+hurt hurt hurt; keep kept kept; know knew known; learn learnt/learned learnt/learned; leave left left;
+lend lent lent; let let let; lose lost lost; make made made; mean meant meant; meet met met;
+pay paid paid; put put put; read read read; ride rode ridden; ring rang rung; rise rose risen;
+run ran run; say said said; see saw seen; sell sold sold; send sent sent; set set set; shake shook shaken;
+shut shut shut; sing sang sung; sit sat sat; sleep slept slept; speak spoke spoken; spend spent spent;
+stand stood stood; steal stole stolen; swim swam swum; take took taken; teach taught taught;
+tear tore torn; tell told told; think thought thought; throw threw thrown; understand understood understood;
+wake woke woken; wear wore worn; win won won; write wrote written
+`;
+var VERBS = IRREGULAR.split(";").map((v) => v.trim().split(/\s+/)).filter((p) => p.length === 3).map(([base, past, participle]) => ({
+  base,
+  past: past.split("/"),
+  participle: participle.split("/")
+}));
+var FORM_TO_BASE = /* @__PURE__ */ new Map();
+for (const v of VERBS) {
+  for (const form of [v.base, ...v.past, ...v.participle, `${v.base}s`, `${v.base}ing`]) {
+    if (!FORM_TO_BASE.has(form)) FORM_TO_BASE.set(form, v.base);
+  }
+  if (v.base.endsWith("e")) FORM_TO_BASE.set(`${v.base.slice(0, -1)}ing`, v.base);
+}
+var IRREGULAR_PARTICIPLES = new Set(VERBS.flatMap((v) => v.participle));
+var IRREGULAR_PASTS = new Set(VERBS.flatMap((v) => v.past));
+function lemmas(word) {
+  const out = /* @__PURE__ */ new Set([word]);
+  const irregular = FORM_TO_BASE.get(word);
+  if (irregular) out.add(irregular);
+  const strip = (suffix) => word.endsWith(suffix) ? word.slice(0, -suffix.length) : null;
+  for (const stem of [strip("ing"), strip("ed"), strip("es"), strip("s")]) {
+    if (!stem || stem.length < 2) continue;
+    out.add(stem);
+    out.add(`${stem}e`);
+    if (/(.)\1$/.test(stem)) out.add(stem.slice(0, -1));
+  }
+  const ies = strip("ies");
+  if (ies) out.add(`${ies}y`);
+  const ied = strip("ied");
+  if (ied) out.add(`${ied}y`);
+  return out;
+}
+function sameVerb(a, b) {
+  if (a === b) return false;
+  const la = lemmas(a);
+  for (const l of lemmas(b)) {
+    if (la.has(l) && (FORM_TO_BASE.has(l) || l === a || l === b)) return true;
+  }
+  return false;
+}
+var CONFUSABLE_PAIRS = [
+  ["than", "then"],
+  ["were", "where"],
+  ["were", "we"],
+  ["your", "you're"],
+  ["your", "youre"],
+  ["its", "it's"],
+  ["there", "their"],
+  ["there", "they're"],
+  ["their", "they're"],
+  ["to", "too"],
+  ["of", "off"],
+  ["quite", "quiet"],
+  ["lose", "loose"],
+  ["who", "how"],
+  ["want", "went"],
+  ["live", "life"],
+  ["form", "from"],
+  ["through", "though"],
+  ["bought", "brought"],
+  ["week", "weak"],
+  ["buy", "by"],
+  ["hear", "here"],
+  ["know", "now"],
+  ["since", "science"]
+];
+var CONFUSABLE = new Set(CONFUSABLE_PAIRS.flatMap(([a, b]) => [`${a}|${b}`, `${b}|${a}`]));
 
 // shared/answers.ts
 var CONTRACTIONS = {
@@ -374,6 +374,7 @@ var RULE_PACKS = {};
 function registerRulePack(target, source, pack) {
   RULE_PACKS[`${target}<${source}`] = pack;
 }
+var hasRulePack = (course) => course in RULE_PACKS;
 var BLANK = /_{2,}/;
 var MAX_TAGS = 3;
 function sentences(input) {
@@ -580,89 +581,12 @@ function summarizePatterns(errors) {
   return [...groups.values()].sort((a, b) => b.score - a.score || b.count - a.count);
 }
 
-// shared/errorPatternsEnEs.ts
+// shared/errorPatternsEnglish.ts
 var isParticiple = (w) => IRREGULAR_PARTICIPLES.has(w) || w.length > 4 && w.endsWith("ed");
 var isPast = (w) => IRREGULAR_PASTS.has(w) || w.length > 4 && w.endsWith("ed");
 var AUXILIARIES = /* @__PURE__ */ new Set(["have", "has", "had"]);
 var perfectAt = (expected, at) => expected.slice(Math.max(0, at - 3), at).some((w) => AUXILIARIES.has(w));
 var hasPerfect = (expected) => expected.some((w, i) => isParticiple(w) && perfectAt(expected, i));
-var FALSE_FRIENDS = {
-  large: { right: ["long"], spanish: "largo" },
-  actually: { right: ["currently", "now", "nowadays"], spanish: "actualmente" },
-  embarrassed: { right: ["pregnant"], spanish: "embarazada" },
-  assist: { right: ["attend", "go"], spanish: "asistir" },
-  realize: { right: ["carry", "do", "make"], spanish: "realizar" },
-  sensible: { right: ["sensitive"], spanish: "sensible" },
-  library: { right: ["bookstore", "bookshop"], spanish: "librería" },
-  carpet: { right: ["folder"], spanish: "carpeta" },
-  exit: { right: ["success"], spanish: "éxito" },
-  career: { right: ["degree", "race"], spanish: "carrera" },
-  lecture: { right: ["reading"], spanish: "lectura" },
-  constipated: { right: ["cold"], spanish: "constipado" },
-  introduce: { right: ["insert", "put"], spanish: "introducir" },
-  discussion: { right: ["argument", "fight"], spanish: "discusión" },
-  fabric: { right: ["factory"], spanish: "fábrica" },
-  parents: { right: ["relatives"], spanish: "parientes" },
-  eventually: { right: ["possibly", "maybe"], spanish: "eventualmente" },
-  compromise: { right: ["commitment"], spanish: "compromiso" },
-  notice: { right: ["news"], spanish: "noticia" },
-  attend: { right: ["help", "serve"], spanish: "atender" },
-  sympathetic: { right: ["friendly", "nice"], spanish: "simpático" },
-  receipt: { right: ["recipe"], spanish: "receta" },
-  remember: { right: ["remind"], spanish: "recordar" },
-  costume: { right: ["custom", "habit"], spanish: "costumbre" },
-  pretend: { right: ["intend", "plan"], spanish: "pretender" }
-};
-var SPANISH_ONLY = /* @__PURE__ */ new Set([
-  "mi",
-  "mis",
-  "tu",
-  "tus",
-  "su",
-  "sus",
-  "y",
-  "el",
-  "la",
-  "los",
-  "las",
-  "de",
-  "del",
-  "que",
-  "es",
-  "con",
-  "por",
-  "para",
-  "una",
-  "yo",
-  "muy",
-  "pero",
-  "como",
-  "esta",
-  "este",
-  "eso",
-  "esto",
-  "nosotros",
-  "ella",
-  "ellos",
-  "hola",
-  "gracias",
-  "bien",
-  "vos",
-  "usted",
-  "soy",
-  "eres",
-  "estoy",
-  "mas",
-  "más",
-  "también",
-  "tambien",
-  "porque",
-  "cuando",
-  "donde",
-  "dónde",
-  "qué",
-  "sí"
-]);
 var FINISHED_TIME = /* @__PURE__ */ new Set([
   "ago",
   "yesterday",
@@ -711,7 +635,7 @@ function withoutTime(ws) {
   }
   return null;
 }
-function classify(ctx) {
+function classify(l1, ctx) {
   const tags = [];
   const used = /* @__PURE__ */ new Set();
   const tag = (op, t) => {
@@ -788,12 +712,12 @@ function classify(ctx) {
         }
         continue;
       }
-      if (FALSE_FRIENDS[g]?.right.includes(e)) {
+      if (l1.falseFriends[g]?.right.includes(e)) {
         tag(o, { pattern: "en.false_friend", given: g, expected: e, pair, confidence: "high" });
         continue;
       }
-      if (SPANISH_ONLY.has(g)) {
-        tag(o, { pattern: "en.spanish_leak", given: g, expected: e, pair, confidence: "high" });
+      if (l1.leak.has(g)) {
+        tag(o, { pattern: "en.l1_leak", given: g, expected: e, pair, confidence: "high" });
         continue;
       }
       if (g === "a" && e === "an" || g === "an" && e === "a") {
@@ -801,8 +725,8 @@ function classify(ctx) {
         continue;
       }
     } else if (o.op === "ins") {
-      if (SPANISH_ONLY.has(o.given)) {
-        tag(o, { pattern: "en.spanish_leak", given: o.given, expected: "", confidence: "high" });
+      if (l1.leak.has(o.given)) {
+        tag(o, { pattern: "en.l1_leak", given: o.given, expected: "", confidence: "high" });
       } else if (ARTICLES.has(o.given) && ctx.input.response.kind !== "option") {
         tag(o, { pattern: "en.article", given: o.given, expected: "", confidence: "medium" });
       }
@@ -832,15 +756,367 @@ function possiblyValid(ctx) {
     g && e && g.at !== "middle" && e.at !== "middle" && g.rest.join(" ") === e.rest.join(" ")
   );
 }
-registerRulePack("en", "es", { classify, possiblyValid });
-var falseFriendSource = (word) => FALSE_FRIENDS[word]?.spanish ?? null;
+var englishRulePack = (l1) => ({
+  classify: (ctx) => classify(l1, ctx),
+  possiblyValid
+});
 
-// shared/errorPatternCatalog.ts
-var q = (w) => `«${w}»`;
+// shared/errorPatternsEnEs.ts
+var FALSE_FRIENDS = {
+  large: { right: ["long"], word: "largo" },
+  actually: { right: ["currently", "now", "nowadays"], word: "actualmente" },
+  embarrassed: { right: ["pregnant"], word: "embarazada" },
+  assist: { right: ["attend", "go"], word: "asistir" },
+  realize: { right: ["carry", "do", "make"], word: "realizar" },
+  sensible: { right: ["sensitive"], word: "sensible" },
+  library: { right: ["bookstore", "bookshop"], word: "librería" },
+  carpet: { right: ["folder"], word: "carpeta" },
+  exit: { right: ["success"], word: "éxito" },
+  career: { right: ["degree", "race"], word: "carrera" },
+  lecture: { right: ["reading"], word: "lectura" },
+  constipated: { right: ["cold"], word: "constipado" },
+  introduce: { right: ["insert", "put"], word: "introducir" },
+  discussion: { right: ["argument", "fight"], word: "discusión" },
+  fabric: { right: ["factory"], word: "fábrica" },
+  parents: { right: ["relatives"], word: "parientes" },
+  eventually: { right: ["possibly", "maybe"], word: "eventualmente" },
+  compromise: { right: ["commitment"], word: "compromiso" },
+  notice: { right: ["news"], word: "noticia" },
+  attend: { right: ["help", "serve"], word: "atender" },
+  sympathetic: { right: ["friendly", "nice"], word: "simpático" },
+  receipt: { right: ["recipe"], word: "receta" },
+  remember: { right: ["remind"], word: "recordar" },
+  costume: { right: ["custom", "habit"], word: "costumbre" },
+  pretend: { right: ["intend", "plan"], word: "pretender" }
+};
+var SPANISH_ONLY = /* @__PURE__ */ new Set([
+  "mi",
+  "mis",
+  "tu",
+  "tus",
+  "su",
+  "sus",
+  "y",
+  "el",
+  "la",
+  "los",
+  "las",
+  "de",
+  "del",
+  "que",
+  "es",
+  "con",
+  "por",
+  "para",
+  "una",
+  "yo",
+  "muy",
+  "pero",
+  "como",
+  "esta",
+  "este",
+  "eso",
+  "esto",
+  "nosotros",
+  "ella",
+  "ellos",
+  "hola",
+  "gracias",
+  "bien",
+  "vos",
+  "usted",
+  "soy",
+  "eres",
+  "estoy",
+  "mas",
+  "más",
+  "también",
+  "tambien",
+  "porque",
+  "cuando",
+  "donde",
+  "dónde",
+  "qué",
+  "sí"
+]);
+registerRulePack("en", "es", englishRulePack({ falseFriends: FALSE_FRIENDS, leak: SPANISH_ONLY }));
+var falseFriendSource = (word) => FALSE_FRIENDS[word]?.word ?? null;
+
+// shared/coachKits.ts
+var courseKey = (c) => `${c.target}<${c.source}`;
+var duel = (sentence, answer, wrong, help) => ({
+  sentence,
+  answer,
+  options: [answer, ...wrong],
+  help
+});
+var KITS = {};
+function registerCoachKit(target, source, kit) {
+  KITS[`${target}<${source}`] = kit;
+}
+var coachKit = (c) => KITS[courseKey(c)] ?? null;
+var kitCourses = () => Object.keys(KITS);
+
+// shared/coachText.ts
 var pairOf = (s) => {
   const ex = s.examples[0];
   return [ex?.given ?? s.pair?.[0] ?? "", ex?.expected ?? s.pair?.[1] ?? ""];
 };
+var named = (names) => (code) => names[code] ?? code;
+var guillemets = (w) => `«${w}»`;
+var curly = (w) => `“${w}”`;
+var NNBSP = " ";
+var frQuote = (w) => `«${NNBSP}${w}${NNBSP}»`;
+function genericCopies(q2, t) {
+  return {
+    confusion: (s) => {
+      const [a, b] = s.pair ?? pairOf(s);
+      return { title: t.confusion(q2(a), q2(b)), explain: t.confusionExplain };
+    },
+    sound_alike: (s) => {
+      const [g, e] = pairOf(s);
+      return { title: t.soundAlike(q2(e), q2(g)), explain: t.soundAlikeExplain };
+    },
+    vocab_meaning: (s) => {
+      const [word, chosen] = s.pair ?? ["", ""];
+      const right = s.examples[0]?.expected ?? "";
+      return {
+        title: t.meaningTitle(q2(word), q2(chosen)),
+        explain: t.meaningExplain(q2(word), q2(right))
+      };
+    },
+    spelling: (s) => {
+      const [g, e] = pairOf(s);
+      return { title: t.spelling(q2(g), q2(e)), explain: t.spellingExplain };
+    },
+    missing_word: (s) => {
+      const [, e] = pairOf(s);
+      return { title: t.missing(q2(e)), explain: t.missingExplain };
+    },
+    word_order: () => ({ title: t.orderTitle, explain: t.orderExplain })
+  };
+}
+var ES_NAMES = {
+  en: "inglés",
+  es: "español",
+  it: "italiano",
+  fr: "francés",
+  pt: "portugués",
+  zh: "chino"
+};
+var ES = {
+  q: guillemets,
+  lang: named(ES_NAMES),
+  pick: "Elige la correcta",
+  build: "Arma la frase",
+  spell: "Escríbela bien",
+  meaning: (w) => `¿Qué significa ${guillemets(w)}?`,
+  answerIn: (c) => `¿Qué responderías en ${named(ES_NAMES)(c)}?`,
+  writeFixIn: (c) => `Escríbelo bien en ${named(ES_NAMES)(c)}`,
+  writeIn: (c) => `Escríbelo en ${named(ES_NAMES)(c)}`,
+  youAnswered: (g) => `Antes respondiste: ${guillemets(g)}`,
+  badgeError: "🎯 Tu error real",
+  badgeBefore: (g) => `🎯 Antes: ${guillemets(g)}`,
+  badgeChose: (g) => `🎯 Antes elegiste ${guillemets(g)}`,
+  spellHint: (g) => `escribiste ${guillemets(g)}`,
+  yourPattern: "Tu patrón",
+  short: { word_order: "Orden", missing_word: "Frase completa", spelling: "Ortografía" },
+  generic: genericCopies(guillemets, {
+    confusion: (a, b) => `Confundes ${a} con ${b}`,
+    confusionExplain: "Son parecidas, pero no significan lo mismo. Vamos a practicarlas una al lado de la otra.",
+    soundAlike: (e, g) => `Al escuchar confundes ${e} con ${g}`,
+    soundAlikeExplain: "Suenan parecido. Fíjate en la sílaba fuerte y en cómo termina cada una.",
+    meaningTitle: (w, c) => `${w} no es ${c}`,
+    meaningExplain: (w, r) => `${w} significa ${r}.`,
+    spelling: (g, e) => `Escribes ${g} en lugar de ${e}`,
+    spellingExplain: "Es la palabra correcta con alguna letra cambiada. Vamos a escribirla un par de veces.",
+    missing: (e) => `Te olvidas de ${e}`,
+    missingExplain: "La frase necesita esa palabra para estar completa.",
+    orderTitle: "El orden de las palabras",
+    orderExplain: "Las palabras están bien, pero en otro orden. Vamos a armar frases parecidas."
+  }),
+  fallbackTitle: "Un error que se repite",
+  times: (n) => n === 1 ? "Te pasó 1 vez" : `Te pasó ${n} veces`
+};
+var EN_NAMES = {
+  en: "English",
+  es: "Spanish",
+  it: "Italian",
+  fr: "French",
+  pt: "Portuguese",
+  zh: "Chinese"
+};
+var EN = {
+  q: curly,
+  lang: named(EN_NAMES),
+  pick: "Choose the right one",
+  build: "Build the sentence",
+  spell: "Spell it right",
+  meaning: (w) => `What does ${curly(w)} mean?`,
+  answerIn: (c) => `What would you answer in ${named(EN_NAMES)(c)}?`,
+  writeFixIn: (c) => `Write it correctly in ${named(EN_NAMES)(c)}`,
+  writeIn: (c) => `Write it in ${named(EN_NAMES)(c)}`,
+  youAnswered: (g) => `Before, you answered: ${curly(g)}`,
+  badgeError: "🎯 Your real mistake",
+  badgeBefore: (g) => `🎯 Before: ${curly(g)}`,
+  badgeChose: (g) => `🎯 You chose ${curly(g)}`,
+  spellHint: (g) => `you wrote ${curly(g)}`,
+  yourPattern: "Your pattern",
+  short: { word_order: "Word order", missing_word: "Full sentence", spelling: "Spelling" },
+  generic: genericCopies(curly, {
+    confusion: (a, b) => `You mix up ${a} and ${b}`,
+    confusionExplain: "They look alike but don’t mean the same. Let’s practice them side by side.",
+    soundAlike: (e, g) => `When listening, you mix up ${e} and ${g}`,
+    soundAlikeExplain: "They sound alike. Listen for the stressed syllable and how each one ends.",
+    meaningTitle: (w, c) => `${w} isn’t ${c}`,
+    meaningExplain: (w, r) => `${w} means ${r}.`,
+    spelling: (g, e) => `You write ${g} instead of ${e}`,
+    spellingExplain: "It’s the right word with a letter off. Let’s write it a couple of times.",
+    missing: (e) => `You leave out ${e}`,
+    missingExplain: "The sentence needs that word to be complete.",
+    orderTitle: "Word order",
+    orderExplain: "The words are right, but in a different order. Let’s build similar sentences."
+  }),
+  fallbackTitle: "A mistake you repeat",
+  times: (n) => n === 1 ? "Happened once" : `Happened ${n} times`
+};
+var IT_NAMES = {
+  en: "inglese",
+  es: "spagnolo",
+  it: "italiano",
+  fr: "francese",
+  pt: "portoghese",
+  zh: "cinese"
+};
+var IT = {
+  q: guillemets,
+  lang: named(IT_NAMES),
+  pick: "Scegli quella giusta",
+  build: "Componi la frase",
+  spell: "Scrivila bene",
+  meaning: (w) => `Che cosa significa ${guillemets(w)}?`,
+  answerIn: (c) => `Che cosa risponderesti in ${named(IT_NAMES)(c)}?`,
+  writeFixIn: (c) => `Scrivilo bene in ${named(IT_NAMES)(c)}`,
+  writeIn: (c) => `Scrivilo in ${named(IT_NAMES)(c)}`,
+  youAnswered: (g) => `Prima avevi risposto: ${guillemets(g)}`,
+  badgeError: "🎯 Il tuo errore vero",
+  badgeBefore: (g) => `🎯 Prima: ${guillemets(g)}`,
+  badgeChose: (g) => `🎯 Prima hai scelto ${guillemets(g)}`,
+  spellHint: (g) => `hai scritto ${guillemets(g)}`,
+  yourPattern: "Il tuo schema",
+  short: { word_order: "Ordine", missing_word: "Frase completa", spelling: "Ortografia" },
+  generic: genericCopies(guillemets, {
+    confusion: (a, b) => `Confondi ${a} con ${b}`,
+    confusionExplain: "Si somigliano, ma non vogliono dire la stessa cosa. Le esercitiamo una accanto all’altra.",
+    soundAlike: (e, g) => `Ascoltando confondi ${e} con ${g}`,
+    soundAlikeExplain: "Suonano simili. Fai attenzione alla sillaba accentata e a come finisce ciascuna.",
+    meaningTitle: (w, c) => `${w} non è ${c}`,
+    meaningExplain: (w, r) => `${w} significa ${r}.`,
+    spelling: (g, e) => `Scrivi ${g} invece di ${e}`,
+    spellingExplain: "È la parola giusta con qualche lettera sbagliata. La scriviamo un paio di volte.",
+    missing: (e) => `Ti dimentichi ${e}`,
+    missingExplain: "La frase ha bisogno di quella parola per essere completa.",
+    orderTitle: "L’ordine delle parole",
+    orderExplain: "Le parole sono giuste, ma in un altro ordine. Costruiamo frasi simili."
+  }),
+  fallbackTitle: "Un errore che si ripete",
+  times: (n) => n === 1 ? "Ti è successo 1 volta" : `Ti è successo ${n} volte`
+};
+var FR_NAMES = {
+  en: "anglais",
+  es: "espagnol",
+  it: "italien",
+  fr: "français",
+  pt: "portugais",
+  zh: "chinois"
+};
+var FR = {
+  q: frQuote,
+  lang: named(FR_NAMES),
+  pick: "Choisis la bonne réponse",
+  build: "Construis la phrase",
+  spell: "Écris-le correctement",
+  meaning: (w) => `Que veut dire ${frQuote(w)}${NNBSP}?`,
+  answerIn: (c) => `Que répondrais-tu en ${named(FR_NAMES)(c)}${NNBSP}?`,
+  writeFixIn: (c) => `Écris-le correctement en ${named(FR_NAMES)(c)}`,
+  writeIn: (c) => `Écris-le en ${named(FR_NAMES)(c)}`,
+  youAnswered: (g) => `Tu avais répondu${NNBSP}: ${frQuote(g)}`,
+  badgeError: "🎯 Ta vraie erreur",
+  badgeBefore: (g) => `🎯 Avant${NNBSP}: ${frQuote(g)}`,
+  badgeChose: (g) => `🎯 Tu avais choisi ${frQuote(g)}`,
+  spellHint: (g) => `tu as écrit ${frQuote(g)}`,
+  yourPattern: "Ton point faible",
+  short: { word_order: "Ordre", missing_word: "Phrase complète", spelling: "Orthographe" },
+  generic: genericCopies(frQuote, {
+    confusion: (a, b) => `Tu confonds ${a} et ${b}`,
+    confusionExplain: "Ils se ressemblent, mais ne veulent pas dire la même chose. On les travaille côte à côte.",
+    soundAlike: (e, g) => `À l’écoute, tu confonds ${e} et ${g}`,
+    soundAlikeExplain: "Ils se ressemblent à l’oreille. Repère la syllabe accentuée et la fin de chaque mot.",
+    meaningTitle: (w, c) => `${w} ne veut pas dire ${c}`,
+    meaningExplain: (w, r) => `${w} veut dire ${r}.`,
+    spelling: (g, e) => `Tu écris ${g} au lieu de ${e}`,
+    spellingExplain: "C’est le bon mot, avec une lettre qui change. On va l’écrire deux ou trois fois.",
+    missing: (e) => `Tu oublies ${e}`,
+    missingExplain: "La phrase a besoin de ce mot pour être complète.",
+    orderTitle: "L’ordre des mots",
+    orderExplain: "Les mots sont bons, mais dans un autre ordre. On va construire des phrases semblables."
+  }),
+  fallbackTitle: "Une erreur qui revient",
+  times: (n) => n === 1 ? "C’est arrivé 1 fois" : `C’est arrivé ${n} fois`
+};
+var PT_NAMES = {
+  en: "inglês",
+  es: "espanhol",
+  it: "italiano",
+  fr: "francês",
+  pt: "português",
+  zh: "chinês"
+};
+var PT = {
+  q: curly,
+  lang: named(PT_NAMES),
+  pick: "Escolha a certa",
+  build: "Monte a frase",
+  spell: "Escreva certo",
+  meaning: (w) => `O que significa ${curly(w)}?`,
+  answerIn: (c) => `O que você responderia em ${named(PT_NAMES)(c)}?`,
+  writeFixIn: (c) => `Escreva certo em ${named(PT_NAMES)(c)}`,
+  writeIn: (c) => `Escreva em ${named(PT_NAMES)(c)}`,
+  youAnswered: (g) => `Antes você respondeu: ${curly(g)}`,
+  badgeError: "🎯 Seu erro real",
+  badgeBefore: (g) => `🎯 Antes: ${curly(g)}`,
+  badgeChose: (g) => `🎯 Antes você escolheu ${curly(g)}`,
+  spellHint: (g) => `você escreveu ${curly(g)}`,
+  yourPattern: "Seu padrão",
+  short: { word_order: "Ordem", missing_word: "Frase completa", spelling: "Ortografia" },
+  generic: genericCopies(curly, {
+    confusion: (a, b) => `Você confunde ${a} com ${b}`,
+    confusionExplain: "São parecidas, mas não significam a mesma coisa. Vamos praticar uma ao lado da outra.",
+    soundAlike: (e, g) => `Ao ouvir, você confunde ${e} com ${g}`,
+    soundAlikeExplain: "Elas soam parecido. Repare na sílaba tônica e em como cada uma termina.",
+    meaningTitle: (w, c) => `${w} não é ${c}`,
+    meaningExplain: (w, r) => `${w} significa ${r}.`,
+    spelling: (g, e) => `Você escreve ${g} em vez de ${e}`,
+    spellingExplain: "É a palavra certa com alguma letra trocada. Vamos escrevê-la algumas vezes.",
+    missing: (e) => `Você esquece ${e}`,
+    missingExplain: "A frase precisa dessa palavra para ficar completa.",
+    orderTitle: "A ordem das palavras",
+    orderExplain: "As palavras estão certas, mas em outra ordem. Vamos montar frases parecidas."
+  }),
+  fallbackTitle: "Um erro que se repete",
+  times: (n) => n === 1 ? "Aconteceu 1 vez" : `Aconteceu ${n} vezes`
+};
+var COACH_TEXT = {
+  es: ES,
+  en: EN,
+  it: IT,
+  fr: FR,
+  pt: PT
+};
+var coachText = (source) => COACH_TEXT[source] ?? ES;
+
+// shared/coachKitEnEs.ts
+var { q } = coachText("es");
 var CATALOG = {
   "en.perfect_participle": (s) => {
     const [g, e] = pairOf(s);
@@ -901,7 +1177,7 @@ var CATALOG = {
       explain: `${q(g)} se parece al español, pero significa otra cosa. Lo que buscabas es ${q(e)}.`
     };
   },
-  "en.spanish_leak": (s) => {
+  "en.l1_leak": (s) => {
     const [g, e] = pairOf(s);
     return {
       title: e ? `Se te cuela el español: ${q(g)} en lugar de ${q(e)}` : `Se te cuela el español: ${q(g)}`,
@@ -930,52 +1206,416 @@ var CATALOG = {
     title: "Te falta el «too» al devolver un saludo",
     explain: "Para devolver lo mismo se agrega «too»: «Nice to meet you too», «You too»."
   }),
-  confusion: (s) => {
-    const [a, b] = s.pair ?? pairOf(s);
-    return {
-      title: `Confundes ${q(a)} con ${q(b)}`,
-      explain: "Son parecidas, pero no significan lo mismo. Vamos a practicarlas una al lado de la otra."
-    };
-  },
-  sound_alike: (s) => {
-    const [g, e] = pairOf(s);
-    return {
-      title: `Al escuchar confundes ${q(e)} con ${q(g)}`,
-      explain: "Suenan parecido. Fíjate en la sílaba fuerte y en cómo termina cada una."
-    };
-  },
-  vocab_meaning: (s) => {
-    const [word, chosen] = s.pair ?? ["", ""];
-    const right = s.examples[0]?.expected ?? "";
-    return {
-      title: `${q(word)} no es ${q(chosen)}`,
-      explain: `${q(word)} significa ${q(right)}.`
-    };
-  },
-  spelling: (s) => {
-    const [g, e] = pairOf(s);
-    return {
-      title: `Escribes ${q(g)} en lugar de ${q(e)}`,
-      explain: "Es la palabra correcta con alguna letra cambiada. Vamos a escribirla un par de veces."
-    };
-  },
-  missing_word: (s) => {
-    const [, e] = pairOf(s);
-    return {
-      title: `Te olvidas de ${q(e)}`,
-      explain: "La frase necesita esa palabra para estar completa."
-    };
-  },
+  // El orden base del inglés (reemplaza al genérico).
   word_order: () => ({
     title: "El orden de las palabras",
     explain: "En inglés el orden base es quién + verbo + lo demás: «I play the guitar every day»."
   })
 };
-function describePattern(s) {
-  const copy = CATALOG[s.pattern];
-  return copy ? copy(s) : { title: "Un error que se repite", explain: "" };
+var SHORT = {
+  "en.perfect_participle": "have + participio",
+  "en.perfect_time": "Present perfect",
+  "en.past_tense": "Pasado",
+  "en.verb_form": "Forma del verbo",
+  "en.was_were": "was / were",
+  "en.be_agreement": "am / is / are",
+  "en.third_person_s": "La -s de he/she",
+  "en.false_friend": "Falso amigo",
+  "en.l1_leak": "Sin español",
+  "en.twice": "once / twice",
+  "en.article": "Artículos",
+  "en.a_an": "a / an",
+  "en.too": "too"
+};
+var DRILLS = {
+  "en.perfect_participle": {
+    duels: [
+      duel("She has ___ to the supermarket.", "gone", ["went", "go"], "Se fue al supermercado."),
+      duel(
+        "I have ___ three emails today.",
+        "written",
+        ["wrote", "write"],
+        "Escribí tres mails hoy."
+      ),
+      duel("We have ___ a lot of photos.", "taken", ["took", "taking"], "Sacamos muchas fotos."),
+      duel(
+        "Have you ever ___ to a famous person?",
+        "spoken",
+        ["spoke", "speak"],
+        "¿Alguna vez hablaste con alguien famoso?"
+      ),
+      duel("He has ___ his keys again.", "lost", ["lose", "losing"], "Perdió las llaves otra vez."),
+      duel(
+        "They have ___ that movie twice.",
+        "seen",
+        ["saw", "see"],
+        "Vieron esa película dos veces."
+      ),
+      duel("I have never ___ sushi.", "eaten", ["ate", "eat"], "Nunca comí sushi."),
+      duel("She has ___ the book already.", "read", ["reading", "reads"], "Ya leyó el libro.")
+    ],
+    builds: [
+      { sentence: "She has gone to work.", help: "Se fue a trabajar." },
+      { sentence: "I have written a long email.", help: "Escribí un mail largo." },
+      { sentence: "We have never seen snow.", help: "Nunca vimos nieve." }
+    ]
+  },
+  "en.perfect_time": {
+    duels: [
+      duel("I ___ to Paris two years ago.", "went", ["have gone"], "Fui a París hace dos años."),
+      duel(
+        "I have visited five countries ___.",
+        "so far",
+        ["ago", "yesterday"],
+        "Hasta ahora visité cinco países."
+      ),
+      duel("She ___ me yesterday.", "called", ["has called"], "Me llamó ayer."),
+      duel(
+        "We have lived here ___ 2020.",
+        "since",
+        ["ago", "last year"],
+        "Vivimos aquí desde 2020."
+      ),
+      duel(
+        "They ___ the house last year.",
+        "bought",
+        ["have bought"],
+        "Compraron la casa el año pasado."
+      ),
+      duel("Have you finished ___?", "yet", ["yesterday", "ago"], "¿Ya terminaste?")
+    ],
+    builds: [
+      { sentence: "I saw her two days ago.", help: "La vi hace dos días." },
+      { sentence: "We have been here since Monday.", help: "Estamos aquí desde el lunes." }
+    ]
+  },
+  "en.past_tense": {
+    duels: [
+      duel("Yesterday I ___ a long email.", "wrote", ["write"], "Ayer escribí un mail largo."),
+      duel("Last week we ___ to the beach.", "went", ["go"], "La semana pasada fuimos a la playa."),
+      duel(
+        "She ___ a new phone on Monday.",
+        "bought",
+        ["buys", "buy"],
+        "El lunes se compró un teléfono nuevo."
+      ),
+      duel("I ___ the train this morning.", "took", ["take"], "Esta mañana tomé el tren."),
+      duel(
+        "He ___ me the truth last night.",
+        "told",
+        ["tells", "tell"],
+        "Anoche me dijo la verdad."
+      ),
+      duel("We ___ pizza for dinner yesterday.", "ate", ["eat"], "Ayer cenamos pizza.")
+    ],
+    builds: [
+      { sentence: "I wrote a letter yesterday.", help: "Ayer escribí una carta." },
+      { sentence: "We went to the cinema last night.", help: "Anoche fuimos al cine." }
+    ]
+  },
+  "en.was_were": {
+    duels: [
+      duel("She ___ very happy.", "was", ["were"], "Ella estaba muy feliz."),
+      duel("They ___ at home last night.", "were", ["was"], "Anoche estaban en casa."),
+      duel("I ___ tired after work.", "was", ["were"], "Estaba cansado después del trabajo."),
+      duel("You ___ right!", "were", ["was"], "¡Tenías razón!"),
+      duel("The children ___ in the garden.", "were", ["was"], "Los niños estaban en el jardín."),
+      duel(
+        "My brother ___ a student last year.",
+        "was",
+        ["were"],
+        "Mi hermano era estudiante el año pasado."
+      ),
+      duel("We ___ late for the class.", "were", ["was"], "Llegamos tarde a la clase.")
+    ],
+    builds: [
+      { sentence: "They were very happy.", help: "Estaban muy felices." },
+      { sentence: "I was a student last year.", help: "El año pasado era estudiante." }
+    ]
+  },
+  "en.be_agreement": {
+    duels: [
+      duel("I ___ a teacher.", "am", ["is", "are"], "Soy profesor."),
+      duel("They ___ tired.", "are", ["is", "am"], "Están cansados."),
+      duel("She ___ my sister.", "is", ["are", "am"], "Ella es mi hermana."),
+      duel("We ___ from Mexico.", "are", ["is", "am"], "Somos de México."),
+      duel("It ___ cold today.", "is", ["are", "am"], "Hoy hace frío."),
+      duel("You ___ very kind.", "are", ["is", "am"], "Eres muy amable.")
+    ],
+    builds: [
+      { sentence: "We are from Argentina.", help: "Somos de Argentina." },
+      { sentence: "She is my best friend.", help: "Ella es mi mejor amiga." }
+    ]
+  },
+  "en.third_person_s": {
+    duels: [
+      duel("She ___ tennis on Sundays.", "plays", ["play"], "Ella juega al tenis los domingos."),
+      duel("He ___ in a bank.", "works", ["work"], "Él trabaja en un banco."),
+      duel(
+        "My mother ___ coffee every morning.",
+        "drinks",
+        ["drink"],
+        "Mi mamá toma café todas las mañanas."
+      ),
+      duel("It ___ a lot in April.", "rains", ["rain"], "Llueve mucho en abril."),
+      duel("They ___ English at school.", "study", ["studies"], "Estudian inglés en la escuela."),
+      duel(
+        "Tom ___ to music every day.",
+        "listens",
+        ["listen"],
+        "Tom escucha música todos los días."
+      ),
+      duel("She ___ TV at night.", "watches", ["watch"], "Ella mira televisión a la noche.")
+    ],
+    builds: [
+      { sentence: "He plays the guitar every day.", help: "Él toca la guitarra todos los días." },
+      { sentence: "She lives in London.", help: "Ella vive en Londres." }
+    ]
+  },
+  "en.false_friend": {
+    duels: [
+      duel("I wrote a very ___ email.", "long", ["large"], "Escribí un mail muy largo."),
+      duel("I ___ live in Madrid.", "currently", ["actually"], "Actualmente vivo en Madrid."),
+      duel(
+        "She is ___. The baby comes in May.",
+        "pregnant",
+        ["embarrassed"],
+        "Está embarazada. El bebé llega en mayo."
+      ),
+      duel(
+        "I need to ___ the meeting at nine.",
+        "attend",
+        ["assist"],
+        "Tengo que asistir a la reunión a las nueve."
+      ),
+      duel(
+        "He is very ___: he cries at every movie.",
+        "sensitive",
+        ["sensible"],
+        "Es muy sensible: llora en todas las películas."
+      ),
+      duel(
+        "I bought a novel at the ___.",
+        "bookstore",
+        ["library"],
+        "Compré una novela en la librería."
+      ),
+      duel(
+        "Put the papers in the blue ___.",
+        "folder",
+        ["carpet"],
+        "Pon los papeles en la carpeta azul."
+      ),
+      duel("The party was a great ___.", "success", ["exit"], "La fiesta fue un gran éxito."),
+      duel(
+        "They had an ___ about money.",
+        "argument",
+        ["discussion"],
+        "Tuvieron una discusión por dinero."
+      ),
+      duel(
+        "My cousins and uncles are my ___.",
+        "relatives",
+        ["parents"],
+        "Mis primos y tíos son mis parientes."
+      )
+    ],
+    builds: [
+      { sentence: "I wrote a long email.", help: "Escribí un mail largo." },
+      { sentence: "I currently work from home.", help: "Actualmente trabajo desde casa." }
+    ]
+  },
+  "en.l1_leak": {
+    duels: [
+      duel("___ name is Ana.", "My", ["Mi"], "Mi nombre es Ana."),
+      duel("Bread ___ milk, please.", "and", ["y"], "Pan y leche, por favor."),
+      duel("This is ___ brother.", "my", ["mi"], "Este es mi hermano."),
+      duel("I live ___ Buenos Aires.", "in", ["en"], "Vivo en Buenos Aires."),
+      duel("She is ___ friend.", "my", ["mi"], "Ella es mi amiga."),
+      duel("Coffee ___ tea?", "or", ["o"], "¿Café o té?")
+    ],
+    builds: [
+      { sentence: "My name is Ana.", help: "Mi nombre es Ana." },
+      { sentence: "I like bread and cheese.", help: "Me gusta el pan y el queso." }
+    ]
+  },
+  "en.twice": {
+    duels: [
+      duel(
+        "I have been to England ___.",
+        "twice",
+        ["two times"],
+        "Estuve en Inglaterra dos veces."
+      ),
+      duel(
+        "I go to the gym ___ a week.",
+        "twice",
+        ["two times"],
+        "Voy al gimnasio dos veces por semana."
+      ),
+      duel("I only saw him ___.", "once", ["one time"], "Lo vi una sola vez."),
+      duel("We meet ___ a month.", "once", ["one time"], "Nos vemos una vez por mes.")
+    ],
+    builds: [
+      { sentence: "I have been there twice.", help: "Estuve allí dos veces." },
+      { sentence: "We eat out once a week.", help: "Comemos afuera una vez por semana." }
+    ]
+  },
+  "en.article": {
+    duels: [
+      duel("I am ___ teacher.", "a", ["(nada)"], "Soy profesor."),
+      duel("I like ___ music.", "(nada)", ["the"], "Me gusta la música."),
+      duel("She is ___ engineer.", "an", ["(nada)"], "Ella es ingeniera."),
+      duel("___ life is beautiful.", "(nada)", ["The"], "La vida es hermosa."),
+      duel("He has ___ car.", "a", ["(nada)"], "Él tiene auto."),
+      duel("I play ___ guitar.", "the", ["(nada)"], "Toco la guitarra.")
+    ],
+    builds: [
+      { sentence: "I am a doctor.", help: "Soy médico." },
+      { sentence: "I love music.", help: "Me encanta la música." }
+    ]
+  },
+  "en.a_an": {
+    duels: [
+      duel("I eat ___ apple every day.", "an", ["a"], "Como una manzana todos los días."),
+      duel("She has ___ car.", "a", ["an"], "Ella tiene un auto."),
+      duel("It takes ___ hour.", "an", ["a"], "Lleva una hora."),
+      duel("He goes to ___ university in Spain.", "a", ["an"], "Va a una universidad en España."),
+      duel("I need ___ umbrella.", "an", ["a"], "Necesito un paraguas."),
+      duel("This is ___ easy question.", "an", ["a"], "Esta es una pregunta fácil.")
+    ],
+    builds: [
+      { sentence: "I have an orange and a banana.", help: "Tengo una naranja y una banana." }
+    ]
+  },
+  "en.too": {
+    duels: [
+      duel(
+        "— Nice to meet you. — Nice to meet you ___.",
+        "too",
+        ["also"],
+        "— Encantado. — Igualmente."
+      ),
+      duel(
+        "— Have a nice day! — You ___!",
+        "too",
+        ["also"],
+        "— ¡Que tengas un lindo día! — ¡Igualmente!"
+      ),
+      duel(
+        "— I love you. — I love you ___.",
+        "too",
+        ["also"],
+        "— Te quiero. — Yo también te quiero."
+      ),
+      duel("— I am hungry. — Me ___!", "too", ["also"], "— Tengo hambre. — ¡Yo también!")
+    ],
+    builds: [{ sentence: "Nice to meet you too.", help: "Encantado de conocerte también." }]
+  }
+};
+var PROBES = {
+  // A1: lo primero que se le escapa a un hispanohablante.
+  basic: [
+    {
+      kind: "choice",
+      pattern: "en.be_agreement",
+      sentence: "They ___ tired.",
+      answer: "are",
+      wrong: ["is"],
+      help: "Están cansados."
+    },
+    {
+      kind: "choice",
+      pattern: "en.third_person_s",
+      sentence: "She ___ tennis on Sundays.",
+      answer: "plays",
+      wrong: ["play"],
+      help: "Ella juega al tenis los domingos."
+    },
+    {
+      kind: "choice",
+      pattern: "en.a_an",
+      sentence: "I eat ___ apple every day.",
+      answer: "an",
+      wrong: ["a"],
+      help: "Como una manzana todos los días."
+    },
+    {
+      kind: "choice",
+      pattern: "en.false_friend",
+      sentence: "I wrote a very ___ email.",
+      answer: "long",
+      wrong: ["large"],
+      help: "Escribí un correo muy largo."
+    },
+    {
+      kind: "choice",
+      pattern: "en.too",
+      sentence: "— Nice to meet you. — Nice to meet you ___.",
+      answer: "too",
+      wrong: ["also"],
+      help: "— Encantado. — Igualmente."
+    },
+    { kind: "write", source: "Mi hermano es alto.", answer: "My brother is tall.", accepted: [] }
+  ],
+  // A2 en adelante: tiempos verbales y calcos.
+  intermediate: [
+    {
+      kind: "choice",
+      pattern: "en.was_were",
+      sentence: "They ___ at home last night.",
+      answer: "were",
+      wrong: ["was"],
+      help: "Anoche estaban en casa."
+    },
+    {
+      kind: "choice",
+      pattern: "en.perfect_participle",
+      sentence: "She has ___ to the supermarket.",
+      answer: "gone",
+      wrong: ["went", "go"],
+      help: "Se fue al supermercado."
+    },
+    {
+      kind: "choice",
+      pattern: "en.perfect_time",
+      sentence: "I ___ to Paris two years ago.",
+      answer: "went",
+      wrong: ["have gone"],
+      help: "Fui a París hace dos años."
+    },
+    {
+      kind: "choice",
+      pattern: "en.twice",
+      sentence: "I have been to England ___.",
+      answer: "twice",
+      wrong: ["two times"],
+      help: "Estuve en Inglaterra dos veces."
+    },
+    {
+      kind: "choice",
+      pattern: "en.false_friend",
+      sentence: "I ___ live in Madrid.",
+      answer: "currently",
+      wrong: ["actually"],
+      help: "Actualmente vivo en Madrid."
+    },
+    {
+      kind: "write",
+      source: "Ayer escribí un correo largo.",
+      answer: "Yesterday I wrote a long email.",
+      accepted: ["I wrote a long email yesterday."]
+    }
+  ]
+};
+registerCoachKit("en", "es", { catalog: CATALOG, short: SHORT, drills: DRILLS, probes: PROBES });
+
+// shared/errorPatternCatalog.ts
+function describePattern(s, course) {
+  const copy = coachKit(course)?.catalog[s.pattern] ?? coachText(course.source).generic[s.pattern];
+  return copy ? copy(s, course.target) : { title: coachText(course.source).fallbackTitle, explain: "" };
 }
-var timesLabel = (n) => n === 1 ? "Te pasó 1 vez" : `Te pasó ${n} veces`;
+var timesLabel = (n, source) => coachText(source).times(n);
 
 // shared/exercises.ts
 var EXERCISE_TYPES = [
@@ -1095,12 +1735,13 @@ function classificationFromRow(row) {
     } : {}
   };
 }
-var PATTERN_COURSES = ["en<es"];
+var PATTERN_COURSES = kitCourses().filter(hasRulePack);
 function buildCoachPatterns(recent, limit = 5) {
   const classifications = recent.rows.map(classificationFromRow);
-  const supported = PATTERN_COURSES.includes(`${recent.target_language}<${recent.source_language}`);
+  const course = { target: recent.target_language, source: recent.source_language };
+  const supported = PATTERN_COURSES.includes(`${course.target}<${course.source}`);
   const patterns = (supported ? summarizePatterns(classifications) : []).slice(0, limit).map((s) => {
-    const copy = describePattern(s);
+    const copy = describePattern(s, course);
     return {
       key: s.key,
       pattern: s.pattern,
@@ -1128,6 +1769,9 @@ export {
   classificationFromRow,
   classificationRow,
   classifyError,
+  coachKit,
+  coachText,
+  courseKey,
   describePattern,
   errorInputFromRow,
   summarizePatterns,

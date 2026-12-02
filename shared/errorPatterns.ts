@@ -8,7 +8,7 @@
  * Capas:
  * - Este archivo: lo común a cualquier idioma (alinear respuesta y esperado palabra por palabra,
  *   ortografía, palabras de más o de menos, orden, confusiones entre opciones, pares de vocabulario).
- * - Un paquete de reglas por curso (errorPatternsEnEs.ts: inglés para hispanohablantes) que reconoce
+ * - Un paquete de reglas por curso (errorPatternsEnEs.ts: inglés para hispanohablantes…) que reconoce
  *   los patrones propios de ese curso antes que los genéricos.
  * - summarizePatterns: agrupa los errores de una persona y ordena los patrones por peso.
  *
@@ -222,6 +222,9 @@ const RULE_PACKS: Record<string, RulePack> = {};
 export function registerRulePack(target: string, source: string, pack: RulePack): void {
   RULE_PACKS[`${target}<${source}`] = pack;
 }
+
+/** ¿El curso («en<es») tiene reglas propias? */
+export const hasRulePack = (course: string): boolean => course in RULE_PACKS;
 
 // ---------------------------------------------------------------------------------------------
 // Clasificar un error

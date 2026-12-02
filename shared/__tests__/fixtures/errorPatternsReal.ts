@@ -123,7 +123,7 @@ export const REAL_EN_ERRORS: {
       accepted: ["My name's Ana."],
       response: text('mi name is ama'),
     }),
-    expect: ['en.spanish_leak'],
+    expect: ['en.l1_leak'],
   },
   {
     name: 'messege → message (ortografía; didnt sin apóstrofo no cuenta)',

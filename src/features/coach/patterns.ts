@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 
-import type { CoachPatternsResponse } from '@shared/coachPatterns';
+import { coachKit, type CoachCourse, type CoachPatternsResponse } from '@shared/coachPatterns';
 
 import { useAuth } from '@/features/auth/AuthProvider';
 import { isUnauthorizedFunctionError, recoverSession } from '@/lib/sessionGuard';
@@ -75,3 +75,14 @@ export function useCoachPatterns() {
 
 /** Sesiones de patrones en el historial del Coach (coach_sessions con esta «unidad»). */
 export const PATTERN_SESSION_UNIT = 'coach-patterns';
+
+/**
+ * El curso, si el Coach por patrones está disponible: el servidor lo marca (`supported`) Y esta
+ * versión de la app tiene su kit (textos de la sesión, banco y diagnóstico). Así, sumar un curso en
+ * el servidor antes de la build no le muestra a nadie una sesión a medias: sigue el Coach por unidades.
+ */
+export function patternCourse(data: CoachPatternsResponse | undefined): CoachCourse | null {
+  if (!data?.supported) return null;
+  const course = { target: data.target_language, source: data.source_language };
+  return coachKit(course) ? course : null;
+}

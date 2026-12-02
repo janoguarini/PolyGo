@@ -1,7 +1,9 @@
 import { align, classifyError, summarizePatterns, words, type ErrorInput } from '../errorPatterns';
 import { sameVerb } from '../errorPatternsEnEs';
-import { describePattern } from '../errorPatternCatalog';
+import { describePattern } from '../coachPatterns';
 import { REAL_EN_ERRORS as REAL } from './fixtures/errorPatternsReal';
+
+const EN_ES = { target: 'en', source: 'es' };
 
 /** Error de inglés para hispanohablantes. */
 const en = (e: Omit<ErrorInput, 'target' | 'source' | 'accepted'> & { accepted?: string[] }) =>
@@ -25,7 +27,7 @@ describe('errores reales de inglés', () => {
   it('el resumen pone primero el patrón que más se repite (participio, 4 veces)', () => {
     const summary = summarizePatterns(REAL.map((r) => classifyError(r.input)));
     expect(summary[0]).toMatchObject({ pattern: 'en.perfect_participle', count: 4 });
-    expect(describePattern(summary[0]!).title).toBe('Con have/has no usas el participio');
+    expect(describePattern(summary[0]!, EN_ES).title).toBe('Con have/has no usas el participio');
     expect(summary[0]!.examples.map((e) => `${e.given}→${e.expected}`)).toEqual([
       'write→written',
       'taking→taken',
@@ -38,7 +40,7 @@ describe('errores reales de inglés', () => {
   it('cada patrón del resumen tiene título en el catálogo', () => {
     const summary = summarizePatterns(REAL.map((r) => classifyError(r.input)));
     for (const s of summary) {
-      const copy = describePattern(s);
+      const copy = describePattern(s, EN_ES);
       expect(copy.title).not.toBe('Un error que se repite');
       expect(copy.title).not.toMatch(/«»/);
     }
@@ -108,7 +110,7 @@ describe('reglas de inglés', () => {
           response: text('bread y milk'),
         }),
       ),
-    ).toEqual(['en.spanish_leak']);
+    ).toEqual(['en.l1_leak']);
   });
 
   it('falta el artículo', () => {
