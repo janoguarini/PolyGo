@@ -2,11 +2,12 @@ import { useEffect } from 'react';
 import { AppState } from 'react-native';
 
 import { useAuth } from '@/features/auth/AuthProvider';
+import { useLearningSummary } from '@/features/learning/hooks';
 import { useEntitlements } from '@/features/plus/entitlements';
 import { useMyProfile } from '@/features/profile/hooks';
 
 import { resolveAdsEligibility } from './eligibility';
-import { adsController, adsEnabled, setAdsUser } from './index';
+import { adsController, adsEnabled, setAdsLessonsCompleted, setAdsUser } from './index';
 
 /**
  * Conecta la elegibilidad del usuario con el ciclo de anuncios. No dibuja nada.
@@ -43,6 +44,13 @@ export function AdsBootstrap() {
   // La cuenta va en el pedido del video recompensado (verificación del servidor, admob-ssv).
   const userId = session?.user.id ?? null;
   useEffect(() => setAdsUser(userId), [userId]);
+
+  // Gracia del intersticial: sin anuncios hasta completar las primeras 4 lecciones (pacing.ts).
+  const lessonsCompleted = useLearningSummary().data?.lessons_completed;
+  useEffect(
+    () => setAdsLessonsCompleted(signedIn ? lessonsCompleted : undefined),
+    [signedIn, lessonsCompleted],
+  );
 
   // Si este componente deja de estar montado, nadie confirma la elegibilidad: no hay anuncios.
   useEffect(() => () => void adsController.setEligibility('unknown'), []);

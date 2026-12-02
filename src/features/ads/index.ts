@@ -15,7 +15,7 @@ import { ADS_MODE, AD_UNITS } from './config';
 import { createAdsController } from './controller';
 import { createInterstitialService } from './interstitial';
 import { nativeAds } from './native';
-import { createAdPacer, type AdActivity } from './pacing';
+import { createAdPacer, inAdGrace, type AdActivity } from './pacing';
 import { createRewardedService } from './rewarded';
 import { adsCanServe, createAdsStore, type AdsState } from './state';
 
@@ -35,7 +35,15 @@ export const interstitialAd = createInterstitialService({
  * Intersticial cada 2 lecciones, 3 Ranked o 2 repasos (lo primero que se cumpla), sólo al salir de
  * una pantalla de resultados. Ver pacing.ts.
  */
+/** Lecciones completadas de la cuenta (resumen del servidor), para la gracia de las primeras 4. */
+let lessonsCompleted: number | undefined;
+
+export function setAdsLessonsCompleted(n: number | undefined): void {
+  lessonsCompleted = n;
+}
+
 export const adPacer = createAdPacer({
+  inGrace: () => inAdGrace(lessonsCompleted),
   show: () => interstitialAd.show(),
   preload: () => interstitialAd.preload(),
   isExcluded: () => adsStore.getState().eligibility === 'excluded',

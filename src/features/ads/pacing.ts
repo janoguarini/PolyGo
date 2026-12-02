@@ -8,7 +8,18 @@ import { Platform } from 'react-native';
  * El anuncio sale SÓLO al salir de una pantalla de resultados (nunca durante una lección, un repaso,
  * el emparejamiento ni una partida). Si cuando toca no hay anuncio cargado, queda pendiente para la
  * próxima salida de resultados. Plus y Sin publicidad nunca ven anuncios (adsCanServe).
+ *
+ * Gracia: hasta completar las primeras 4 lecciones de la cuenta no hay intersticiales ni se cuenta
+ * nada (ni lecciones, ni Ranked, ni repasos). El video opcional de energía sí está desde el primer día.
  */
+
+/** Lecciones completadas (en total, según el servidor) antes de que pueda salir un intersticial. */
+export const AD_GRACE_LESSONS = 4;
+
+/** ¿Sigue en gracia? Sin dato del servidor todavía, se asume que sí (mejor no mostrar). */
+export function inAdGrace(lessonsCompleted: number | undefined): boolean {
+  return lessonsCompleted === undefined || lessonsCompleted < AD_GRACE_LESSONS;
+}
 
 export type AdActivity = 'lesson' | 'ranked' | 'review';
 
@@ -68,6 +79,8 @@ export function createAdPacer(deps: {
   preload: () => void;
   /** Plus, Sin publicidad o sin sesión: nunca va a ver anuncios. */
   isExcluded?: () => boolean;
+  /** Primeras lecciones de la cuenta: ni se cuenta ni se muestra. */
+  inGrace?: () => boolean;
   onShown?: (outcome: ShowOutcome) => void;
 }) {
   const storage = deps.storage ?? defaultStorage;
@@ -95,6 +108,7 @@ export function createAdPacer(deps: {
     async record(kind: AdActivity, key: string): Promise<void> {
       if (recorded.has(key)) return;
       recorded.add(key);
+      if (deps.inGrace?.()) return;
       const c = await load();
       c[kind] += 1;
       save();
@@ -107,6 +121,7 @@ export function createAdPacer(deps: {
      */
     async showIfDue(): Promise<void> {
       try {
+        if (deps.inGrace?.()) return;
         const c = await load();
         if (!adDue(c)) return;
         const { outcome } = await deps.show();

@@ -1,4 +1,4 @@
-import { adDue, createAdPacer, parseCounts, type ShowOutcome } from '../pacing';
+import { adDue, createAdPacer, inAdGrace, parseCounts, type ShowOutcome } from '../pacing';
 
 function setup(outcomes: ShowOutcome[] = ['closed'], excluded = false) {
   let stored: string | null = null;
@@ -79,5 +79,40 @@ describe('ritmo del intersticial', () => {
     expect(parseCounts(stored())).toEqual({ lesson: 0, ranked: 1, review: 0 });
     expect(parseCounts('{roto')).toEqual({ lesson: 0, ranked: 0, review: 0 });
     expect(parseCounts('{"lesson":-3,"ranked":"x"}')).toEqual({ lesson: 0, ranked: 0, review: 0 });
+  });
+});
+
+describe('gracia de las primeras 4 lecciones', () => {
+  it('sin dato o con menos de 4 lecciones, sigue en gracia', () => {
+    expect(inAdGrace(undefined)).toBe(true);
+    expect(inAdGrace(0)).toBe(true);
+    expect(inAdGrace(3)).toBe(true);
+    expect(inAdGrace(4)).toBe(false);
+  });
+
+  it('en gracia no cuenta ni muestra; después empieza de cero', async () => {
+    let lessons = 0;
+    const show = jest.fn(async () => ({ outcome: 'closed' as const }));
+    let stored: string | null = null;
+    const pacer = createAdPacer({
+      storage: { get: async () => stored, set: async (v) => void (stored = v) },
+      show,
+      preload: jest.fn(),
+      inGrace: () => inAdGrace(lessons),
+    });
+    for (let i = 1; i <= 4; i++) {
+      await pacer.record('lesson', `l${i}`); // la 4.ª se cuenta con el resumen todavía en 3
+      await pacer.record('ranked', `r${i}`);
+      await pacer.showIfDue();
+      lessons = i;
+    }
+    expect(show).not.toHaveBeenCalled();
+    expect(await pacer.peek()).toEqual({ lesson: 0, ranked: 0, review: 0 });
+    await pacer.record('lesson', 'l5');
+    await pacer.showIfDue();
+    expect(show).not.toHaveBeenCalled();
+    await pacer.record('lesson', 'l6');
+    await pacer.showIfDue();
+    expect(show).toHaveBeenCalledTimes(1);
   });
 });
