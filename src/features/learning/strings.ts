@@ -1082,10 +1082,10 @@ export const pathStrings = defineStrings({
     statusPending: 'Sin completar',
     statusDone: 'Completado',
     starsOf: (n: number) => `${n} de 3 estrellas`,
-    currentHint: 'Hazla sin errores para ganar las 3 estrellas y volverla dorada.',
-    perfectHint: '¡Perfecta, sin ningún error! Esta lección ya es dorada.',
+    currentHint: 'Llega al 90 % para ganar las 3 estrellas y volverla dorada.',
+    perfectHint: '¡3 estrellas! Esta lección ya es dorada.',
     bestHint: (percent: number) =>
-      `Mejor precisión: ${percent} %. Hazla sin errores para ganar las 3 estrellas y volverla dorada.`,
+      `Mejor precisión: ${percent} %. Llega al 90 % para ganar las 3 estrellas y volverla dorada.`,
     start: 'Empezar lección',
     redo: 'Repasar de nuevo',
     energyCost: (energy: number, max: number) => `Completarla usa 1 de energía (${energy}/${max})`,
@@ -1127,10 +1127,10 @@ export const pathStrings = defineStrings({
     statusPending: 'Not completed',
     statusDone: 'Completed',
     starsOf: (n: number) => `${n} of 3 stars`,
-    currentHint: 'Finish it with no mistakes to earn all 3 stars and turn it gold.',
-    perfectHint: 'Perfect, not a single mistake! This lesson is already gold.',
+    currentHint: 'Reach 90% to earn all 3 stars and turn it gold.',
+    perfectHint: '3 stars! This lesson is already gold.',
     bestHint: (percent: number) =>
-      `Best accuracy: ${percent}%. Finish it with no mistakes to earn all 3 stars and turn it gold.`,
+      `Best accuracy: ${percent}%. Reach 90% to earn all 3 stars and turn it gold.`,
     start: 'Start lesson',
     redo: 'Practice again',
     energyCost: (energy: number, max: number) => `Completing it uses 1 energy (${energy}/${max})`,
@@ -1173,10 +1173,10 @@ export const pathStrings = defineStrings({
     statusPending: 'Não concluído',
     statusDone: 'Concluído',
     starsOf: (n: number) => `${n} de 3 estrelas`,
-    currentHint: 'Faça sem erros para ganhar as 3 estrelas e deixá-la dourada.',
-    perfectHint: 'Perfeita, sem nenhum erro! Esta lição já está dourada.',
+    currentHint: 'Chegue a 90% para ganhar as 3 estrelas e deixá-la dourada.',
+    perfectHint: '3 estrelas! Esta lição já está dourada.',
     bestHint: (percent: number) =>
-      `Melhor precisão: ${percent}%. Faça sem erros para ganhar as 3 estrelas e deixá-la dourada.`,
+      `Melhor precisão: ${percent}%. Chegue a 90% para ganhar as 3 estrelas e deixá-la dourada.`,
     start: 'Começar lição',
     redo: 'Praticar de novo',
     energyCost: (energy: number, max: number) => `Concluí-la usa 1 de energia (${energy}/${max})`,
@@ -1219,10 +1219,10 @@ export const pathStrings = defineStrings({
     statusPending: 'Non completato',
     statusDone: 'Completato',
     starsOf: (n: number) => `${n} stelle su 3`,
-    currentHint: 'Completala senza errori per ottenere tutte e 3 le stelle e renderla dorata.',
-    perfectHint: 'Perfetta, senza nemmeno un errore! Questa lezione è già dorata.',
+    currentHint: 'Arriva al 90% per ottenere tutte e 3 le stelle e renderla dorata.',
+    perfectHint: '3 stelle! Questa lezione è già dorata.',
     bestHint: (percent: number) =>
-      `Precisione migliore: ${percent}%. Completala senza errori per ottenere tutte e 3 le stelle e renderla dorata.`,
+      `Precisione migliore: ${percent}%. Arriva al 90% per ottenere tutte e 3 le stelle e renderla dorata.`,
     start: 'Inizia la lezione',
     redo: 'Ripassa di nuovo',
     energyCost: (energy: number, max: number) =>
@@ -1267,10 +1267,10 @@ export const pathStrings = defineStrings({
     statusPending: 'Non terminé',
     statusDone: 'Terminé',
     starsOf: (n: number) => `${n} ${n <= 1 ? 'étoile' : 'étoiles'} sur 3`,
-    currentHint: 'Fais-la sans erreur pour gagner les 3 étoiles et la rendre dorée.',
-    perfectHint: 'Parfaite, sans aucune erreur ! Cette leçon est déjà dorée.',
+    currentHint: 'Atteins 90 % pour gagner les 3 étoiles et la rendre dorée.',
+    perfectHint: '3 étoiles ! Cette leçon est déjà dorée.',
     bestHint: (percent: number) =>
-      `Meilleure précision : ${percent} %. Fais-la sans erreur pour gagner les 3 étoiles et la rendre dorée.`,
+      `Meilleure précision : ${percent} %. Atteins 90 % pour gagner les 3 étoiles et la rendre dorée.`,
     start: 'Commencer la leçon',
     redo: 'Refaire la leçon',
     energyCost: (energy: number, max: number) => `La terminer coûte 1 énergie (${energy}/${max})`,
@@ -1371,7 +1371,7 @@ export const statsStrings = defineStrings({
     starsCaption: (golden: number) =>
       `estrellas · ${golden} ${golden === 1 ? 'lección dorada' : 'lecciones doradas'}`,
     starsExplain:
-      'Cada lección da hasta 3 estrellas: la tercera, sólo si la haces sin ningún error.',
+      'Cada lección da hasta 3 estrellas: la tercera, desde 90 % de aciertos.',
     starsTitle: 'TUS ESTRELLAS',
     goldenLabel: 'Doradas',
     completeLabel: 'Completado',
@@ -1386,7 +1386,7 @@ export const statsStrings = defineStrings({
       `${earned} of ${max} stars, ${golden} golden lessons`,
     starsCaption: (golden: number) =>
       `stars · ${golden} ${golden === 1 ? 'golden lesson' : 'golden lessons'}`,
-    starsExplain: 'Each lesson gives up to 3 stars. You get the third only with zero mistakes.',
+    starsExplain: 'Each lesson gives up to 3 stars. You get the third from 90% accuracy.',
     starsTitle: 'YOUR STARS',
     goldenLabel: 'Golden',
     completeLabel: 'Complete',
@@ -1401,7 +1401,7 @@ export const statsStrings = defineStrings({
       `${earned} de ${max} estrelas, ${golden} lições douradas`,
     starsCaption: (golden: number) =>
       `estrelas · ${golden} ${golden === 1 ? 'lição dourada' : 'lições douradas'}`,
-    starsExplain: 'Cada lição dá até 3 estrelas: a terceira, só se você fizer sem nenhum erro.',
+    starsExplain: 'Cada lição dá até 3 estrelas: a terceira, a partir de 90% de acertos.',
     starsTitle: 'SUAS ESTRELAS',
     goldenLabel: 'Douradas',
     completeLabel: 'Completo',
@@ -1416,7 +1416,7 @@ export const statsStrings = defineStrings({
       `${earned} stelle su ${max}, ${golden} lezioni dorate`,
     starsCaption: (golden: number) =>
       `stelle · ${golden} ${golden === 1 ? 'lezione dorata' : 'lezioni dorate'}`,
-    starsExplain: 'Ogni lezione dà fino a 3 stelle: la terza solo se la completi senza errori.',
+    starsExplain: 'Ogni lezione dà fino a 3 stelle: la terza dal 90% di risposte giuste.',
     starsTitle: 'LE TUE STELLE',
     goldenLabel: 'Dorate',
     completeLabel: 'Completato',
@@ -1432,7 +1432,7 @@ export const statsStrings = defineStrings({
     starsCaption: (golden: number) =>
       `étoiles · ${golden} ${golden <= 1 ? 'leçon dorée' : 'leçons dorées'}`,
     starsExplain:
-      'Chaque leçon donne jusqu’à 3 étoiles : la troisième, seulement si tu la fais sans aucune erreur.',
+      'Chaque leçon donne jusqu’à 3 étoiles : la troisième, à partir de 90 % de bonnes réponses.',
     starsTitle: 'TES ÉTOILES',
     goldenLabel: 'Dorées',
     completeLabel: 'Complété',

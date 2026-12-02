@@ -80,8 +80,10 @@ beforeEach(() => {
 });
 
 describe('estrellas de la sesión', () => {
-  it('3 perfecta, 2 desde 60 %, 1 por completarla (nunca 0)', () => {
+  it('3 desde 90 %, 2 desde 60 %, 1 por completarla (nunca 0)', () => {
     expect(sessionStars(1)).toBe(3);
+    expect(sessionStars(0.9)).toBe(3);
+    expect(sessionStars(17 / 19)).toBe(2); // 89 %
     expect(sessionStars(5 / 7)).toBe(2); // 71 %
     expect(sessionStars(0.6)).toBe(2);
     expect(sessionStars(0.59)).toBe(1);

@@ -71,15 +71,18 @@ describe('camino de lecciones', () => {
     expect(lessonStars(0.6)).toBe(2);
     expect(lessonStars(5 / 7)).toBe(2);
     expect(lessonStars(0.85)).toBe(2);
-    expect(lessonStars(0.96)).toBe(2);
+    expect(lessonStars(0.89)).toBe(2);
+    expect(lessonStars(0.9)).toBe(3);
+    expect(lessonStars(9 / 10)).toBe(3);
+    expect(lessonStars(0.96)).toBe(3);
     expect(lessonStars(1)).toBe(3);
   });
 
   it('suma estrellas y lecciones doradas', () => {
     const units = [
-      { lessons: [{ bestAccuracy: 1 }, { bestAccuracy: 0.5 }, { bestAccuracy: null }] },
+      { lessons: [{ bestAccuracy: 1 }, { bestAccuracy: 0.92 }, { bestAccuracy: 0.5 }, { bestAccuracy: null }] },
     ];
-    expect(starTotals(units)).toEqual({ earned: 4, max: 9, golden: 1 });
+    expect(starTotals(units)).toEqual({ earned: 7, max: 12, golden: 2 });
   });
 
   it('reconoce el tipo de lección por su id', () => {

@@ -69,7 +69,7 @@ function formatDuration(seconds: number) {
 
 /** Estrellas de la sesión: 3 perfecta, 2 desde 60 %, 1 por completarla. */
 export function sessionStars(accuracy: number): 0 | 1 | 2 | 3 {
-  // La misma regla que el mapa (lessonStars): completar ya vale 1, desde 60 % 2, sin errores 3.
+  // La misma regla que el mapa (lessonStars): completar ya vale 1, desde 60 % 2, desde 90 % 3.
   return lessonStars(accuracy) as 1 | 2 | 3;
 }
 

@@ -81,18 +81,19 @@ export function segmentPath(from: PathPoint, to: PathPoint): string {
 }
 
 /**
- * Precisión mínima (al primer intento) para 2 estrellas. La misma regla en el servidor
- * (lesson_star_totals, migración 20270209120000): cambiar las dos juntas.
+ * Precisión mínima (al primer intento) para 2 y 3 estrellas. La misma regla en el servidor
+ * (lesson_star_totals, migración 20270220120000): cambiar las dos juntas.
  */
 export const TWO_STARS_MIN_ACCURACY = 0.6;
+export const THREE_STARS_MIN_ACCURACY = 0.9;
 
 /**
  * Estrellas de una lección completada según su mejor precisión al primer intento:
- * 3 sólo sin ningún error (la lección se vuelve dorada), 2 desde 60 %, 1 por completarla.
+ * 3 desde 90 % (la lección se vuelve dorada), 2 desde 60 %, 1 por completarla.
  */
 export function lessonStars(bestAccuracy: number | null): 0 | 1 | 2 | 3 {
   if (bestAccuracy === null) return 0;
-  if (bestAccuracy >= 1) return 3;
+  if (bestAccuracy >= THREE_STARS_MIN_ACCURACY) return 3;
   if (bestAccuracy >= TWO_STARS_MIN_ACCURACY) return 2;
   return 1;
 }

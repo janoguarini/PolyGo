@@ -9,7 +9,7 @@ export const tourStrings = defineStrings({
     },
     lesson: {
       title: 'Tu próxima lección',
-      body: 'Tócala para empezar. Sin errores ganas 3 estrellas y el círculo queda dorado.',
+      body: 'Tócala para empezar. Con 90 % de aciertos ganas 3 estrellas y el círculo queda dorado.',
     },
     stats: {
       title: 'Energía, Polys y racha',
@@ -41,7 +41,7 @@ export const tourStrings = defineStrings({
     },
     lesson: {
       title: 'Your next lesson',
-      body: 'Tap it to start. No mistakes earns 3 stars and turns the circle gold.',
+      body: 'Tap it to start. Get 90% right to earn 3 stars and turn the circle gold.',
     },
     stats: {
       title: 'Energy, Polys and streak',
@@ -73,7 +73,7 @@ export const tourStrings = defineStrings({
     },
     lesson: {
       title: 'Sua próxima lição',
-      body: 'Toque nela para começar. Sem erros, você ganha 3 estrelas e o círculo fica dourado.',
+      body: 'Toque nela para começar. Com 90% de acertos, você ganha 3 estrelas e o círculo fica dourado.',
     },
     stats: {
       title: 'Energia, Polys e sequência',
@@ -105,7 +105,7 @@ export const tourStrings = defineStrings({
     },
     lesson: {
       title: 'La tua prossima lezione',
-      body: 'Toccala per iniziare. Senza errori ottieni 3 stelle e il cerchio diventa dorato.',
+      body: 'Toccala per iniziare. Con il 90% di risposte giuste ottieni 3 stelle e il cerchio diventa dorato.',
     },
     stats: {
       title: 'Energia, Polys e serie',
@@ -137,7 +137,7 @@ export const tourStrings = defineStrings({
     },
     lesson: {
       title: 'Ta prochaine leçon',
-      body: 'Touche-la pour commencer. Sans faute, tu gagnes 3 étoiles et le cercle devient doré.',
+      body: 'Touche-la pour commencer. Avec 90 % de bonnes réponses, tu gagnes 3 étoiles et le cercle devient doré.',
     },
     stats: {
       title: 'Énergie, Polys et série',
