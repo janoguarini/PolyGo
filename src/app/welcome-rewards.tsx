@@ -2,7 +2,7 @@ import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { Check, ChevronLeft, Gift, Lock } from 'lucide-react-native';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   Platform,
@@ -49,6 +49,7 @@ import {
   type WelcomeDay,
 } from '@/features/welcomeRewards/api';
 import { LEGEND, LegendaryChest } from '@/features/welcomeRewards/LegendaryChest';
+import { RewardUnlock } from '@/features/welcomeRewards/RewardUnlock';
 import { useStrings } from '@/i18n';
 import { welcomeRewardsStrings } from '@/i18n/screens/welcome-rewards';
 import { toUserMessage } from '@/lib/errors';
@@ -74,6 +75,8 @@ function shownReward(d: WelcomeDay): ShownReward {
  * y el premio. La celebración ya empezó al tocar (no espera la red).
  */
 const CLOSE_AFTER_CLAIM_MS = 1300;
+/** Con un cosmético nuevo: cuánto se ve el cofre abierto antes del desbloqueo a pantalla completa. */
+const UNLOCK_AFTER_CLAIM_MS = 700;
 
 /** Cierra y vuelve a donde estaba el usuario (o a Inicio si no hay historial). */
 const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
@@ -96,13 +99,20 @@ export default function WelcomeRewardsScreen() {
   // al servidor; si el cobro falla, se deshace y se muestra el error.
   const celebrating = claim.isPending || claim.isSuccess;
 
-  // Tras un cobro exitoso la pantalla se cierra sola y te deja donde estabas. Si salís antes, el
-  // temporizador se cancela.
+  // Premio cosmético nuevo (skin del día 5, marco del día 7): en vez de cerrarse sola, aparece el
+  // desbloqueo a pantalla completa con «Equipar ahora» / «Ahora no». Si ya lo tenías, vienen Polys.
+  const unlocked = claim.data?.item ? cosmeticById(claim.data.item) : undefined;
+  const [showUnlock, setShowUnlock] = useState(false);
+
+  // Tras un cobro exitoso la pantalla se cierra sola y te deja donde estabas (o, con un cosmético,
+  // se muestra el desbloqueo después de ver el cofre abrirse). Si salís antes, se cancela.
   useEffect(() => {
     if (!claim.isSuccess) return;
-    const id = setTimeout(close, CLOSE_AFTER_CLAIM_MS);
+    const id = unlocked
+      ? setTimeout(() => setShowUnlock(true), UNLOCK_AFTER_CLAIM_MS)
+      : setTimeout(close, CLOSE_AFTER_CLAIM_MS);
     return () => clearTimeout(id);
-  }, [claim.isSuccess]);
+  }, [claim.isSuccess, unlocked]);
 
   if (rewards.isPending) return <LoadingState />;
   if (rewards.isError || !rewards.data) {
@@ -182,7 +192,13 @@ export default function WelcomeRewardsScreen() {
       header={header}
       footer={footer}
       contentStyle={styles.content}
-      overlay={celebrating ? <Confetti /> : null}
+      overlay={
+        showUnlock && unlocked ? (
+          <RewardUnlock item={unlocked} onClose={close} />
+        ) : celebrating ? (
+          <Confetti />
+        ) : null
+      }
     >
       {/* A. El cofre: lo primero que se ve. */}
       <LinearGradient
