@@ -15,6 +15,7 @@ import './errorPatternsPtEs';
 import './errorPatternsZhEs';
 import './errorPatternsEnIt';
 import './errorPatternsEnFr';
+import './errorPatternsEnPt';
 import './coachKitEnEs';
 import './coachKitItEs';
 import './coachKitFrEs';
@@ -23,6 +24,7 @@ import './coachKitPtEs';
 import './coachKitZhEs';
 import './coachKitEnIt';
 import './coachKitEnFr';
+import './coachKitEnPt';
 
 import { kitCourses } from './coachKits';
 import { describePattern } from './errorPatternCatalog';

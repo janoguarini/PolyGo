@@ -129,6 +129,7 @@ describe('respuesta del Coach', () => {
       'zh<es',
       'en<it',
       'en<fr',
+      'en<pt',
     ]);
   });
 
