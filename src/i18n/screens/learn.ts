@@ -8,6 +8,7 @@ export const learnStrings = defineStrings({
     languagesHint: 'Muestra tus idiomas para cambiar de curso o agregar otro',
     switchTo: (name: string) => `Cambiar a ${name}`,
     addLanguage: 'Agregar un curso',
+    hideCourses: 'Cerrar tus cursos',
     streakA11y: (streak: number, activeToday: boolean, freezes: number) =>
       `Racha de ${streak} días${activeToday ? '' : ', todavía no estudiaste hoy'}${
         freezes ? `, ${freezes} ${freezes === 1 ? 'protector' : 'protectores'}` : ''
@@ -29,6 +30,7 @@ export const learnStrings = defineStrings({
     languagesHint: 'Shows your languages to switch courses or add another one',
     switchTo: (name: string) => `Switch to ${name}`,
     addLanguage: 'Add a course',
+    hideCourses: 'Close your courses',
     streakA11y: (streak: number, activeToday: boolean, freezes: number) =>
       `${streak}-day streak${activeToday ? '' : ', you haven’t studied today yet'}${
         freezes ? `, ${freezes} ${freezes === 1 ? 'streak freeze' : 'streak freezes'}` : ''
@@ -50,6 +52,7 @@ export const learnStrings = defineStrings({
     languagesHint: 'Mostra seus idiomas para trocar de curso ou adicionar outro',
     switchTo: (name: string) => `Mudar para ${name}`,
     addLanguage: 'Adicionar um curso',
+    hideCourses: 'Fechar seus cursos',
     streakA11y: (streak: number, activeToday: boolean, freezes: number) =>
       `Sequência de ${streak} dias${activeToday ? '' : ', você ainda não estudou hoje'}${
         freezes ? `, ${freezes} ${freezes === 1 ? 'protetor' : 'protetores'}` : ''
@@ -71,6 +74,7 @@ export const learnStrings = defineStrings({
     languagesHint: 'Mostra le tue lingue per cambiare corso o aggiungerne un’altra',
     switchTo: (name: string) => `Passa a ${name}`,
     addLanguage: 'Aggiungi un corso',
+    hideCourses: 'Chiudi i tuoi corsi',
     streakA11y: (streak: number, activeToday: boolean, freezes: number) =>
       `Serie di ${streak} giorni${activeToday ? '' : ', oggi non hai ancora studiato'}${
         freezes ? `, ${freezes} ${freezes === 1 ? 'protezione' : 'protezioni'}` : ''
@@ -92,6 +96,7 @@ export const learnStrings = defineStrings({
     languagesHint: 'Affiche tes langues pour changer de cours ou en ajouter une autre',
     switchTo: (name: string) => `Passer à ${name}`,
     addLanguage: 'Ajouter un cours',
+    hideCourses: 'Fermer tes cours',
     streakA11y: (streak: number, activeToday: boolean, freezes: number) =>
       `Série de ${streak} ${streak <= 1 ? 'jour' : 'jours'}${activeToday ? '' : ', tu n’as pas encore étudié aujourd’hui'}${
         freezes ? `, ${freezes} ${freezes === 1 ? 'protection' : 'protections'}` : ''

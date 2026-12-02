@@ -1,0 +1,110 @@
+import { ChevronDown } from 'lucide-react-native';
+import { useRef, useState, type ComponentRef } from 'react';
+import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import Animated, { FadeIn, useReducedMotion } from 'react-native-reanimated';
+
+import { Text, colors, radii, spacing, themedStyles } from '@/design-system';
+import { useStrings } from '@/i18n';
+import { useLanguageName } from '@/i18n/languages';
+import { learnStrings } from '@/i18n/screens/learn';
+import { popIn, useInstantPress } from '@/lib/motion';
+
+import { CourseSwitcher } from './CourseSwitcher';
+import { useCourseList } from './useCourseList';
+
+/**
+ * Idioma que estudias, arriba a la izquierda de Aprender. Al apoyar el dedo sale un globo con tus
+ * cursos (cambiar o «+» para agregar otro).
+ *
+ * Tiene su propio estado y el globo flota (Modal): abrirlo no redibuja Aprender ni empuja el mapa
+ * (antes la fila se insertaba en el encabezado, el camino se volvía a medir y saltaba el scroll).
+ */
+export function CourseMenu({
+  language,
+}: {
+  language: { code: string; flag: string; status?: string };
+}) {
+  const styles = useStyles();
+  const t = useStrings(learnStrings);
+  const languageName = useLanguageName();
+  const reduceMotion = useReducedMotion();
+  // La lista queda cargada aunque el globo esté cerrado: al abrirlo ya está.
+  useCourseList();
+  const anchor = useRef<ComponentRef<typeof View>>(null);
+  const [at, setAt] = useState<{ top: number; originX: number } | null>(null);
+
+  const close = () => setAt(null);
+  const toggle = () => {
+    if (at) return close();
+    anchor.current?.measureInWindow((x, y, _w, h) =>
+      // El globo sale de la bandera (≈ 14 px dentro del botón).
+      setAt({ top: y + h + spacing.sm, originX: x + 14 - spacing.lg }),
+    );
+  };
+  const press = useInstantPress(toggle);
+  const name = languageName(language.code);
+  const beta = language.status === 'beta';
+
+  return (
+    <>
+      <View ref={anchor} collapsable={false} style={styles.anchor}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t.studying(name, beta)}
+          accessibilityHint={t.languagesHint}
+          accessibilityState={{ expanded: at !== null }}
+          {...press}
+          hitSlop={8}
+          style={({ pressed }) => [styles.language, pressed && styles.pressed]}
+        >
+          <Text style={styles.flag}>{language.flag}</Text>
+          <Text variant="overline" color="primarySoft">
+            {name.toUpperCase()}
+            {beta ? ' · BETA' : ''}
+          </Text>
+          <ChevronDown
+            color={colors.primarySoft}
+            size={14}
+            style={at ? styles.chevronOpen : undefined}
+          />
+        </Pressable>
+      </View>
+      <Modal transparent visible={at !== null} animationType="none" onRequestClose={close}>
+        <Pressable style={StyleSheet.absoluteFill} onPress={close} accessibilityLabel={t.hideCourses} />
+        {at ? (
+          <Animated.View
+            entering={reduceMotion ? FadeIn.duration(80) : popIn}
+            style={[styles.popover, { top: at.top, transformOrigin: [at.originX, 0, 0] }]}
+          >
+            <CourseSwitcher open onClose={close} />
+          </Animated.View>
+        ) : null}
+      </Modal>
+    </>
+  );
+}
+
+const useStyles = themedStyles(() =>
+  StyleSheet.create({
+    anchor: { alignSelf: 'flex-start' },
+    language: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+    flag: { fontSize: 20, lineHeight: 24 },
+    chevronOpen: { transform: [{ rotate: '180deg' }] },
+    pressed: { opacity: 0.7 },
+    popover: {
+      position: 'absolute',
+      left: spacing.lg,
+      right: spacing.lg,
+      padding: spacing.md,
+      borderRadius: radii.lg,
+      backgroundColor: colors.surface,
+      borderWidth: 1,
+      borderColor: colors.borderStrong,
+      shadowColor: '#000',
+      shadowOpacity: 0.5,
+      shadowRadius: 20,
+      shadowOffset: { width: 0, height: 8 },
+      elevation: 16,
+    },
+  }),
+);

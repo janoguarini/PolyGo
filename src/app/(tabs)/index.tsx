@@ -2,7 +2,6 @@ import { router } from 'expo-router';
 import {
   ArrowDown,
   ArrowUp,
-  ChevronDown,
   ChevronRight,
   Flame,
   Snowflake,
@@ -52,12 +51,11 @@ import { useTabPressScroll } from '@/lib/useTabPressScroll';
 import { LevelCompleteShare } from '@/features/share/LevelCompleteShare';
 import { StreakWidgetPrompt } from '@/features/widgets/StreakWidgetPrompt';
 import { usePrefetchLanguagePaths } from '@/features/profile/components/LanguagesRow';
-import { CourseSwitcher } from '@/features/courses/CourseSwitcher';
+import { CourseMenu } from '@/features/courses/CourseMenu';
 import { TourTarget } from '@/features/onboarding/tourTargets';
 import { useLanguageStartLevel } from '@/features/courses/hooks';
 import { useMyProfile } from '@/features/profile/hooks';
 import { useStrings } from '@/i18n';
-import { useLanguageName } from '@/i18n/languages';
 import { learnStrings } from '@/i18n/screens/learn';
 
 /** Fracción del alto visible donde queda la lección actual al centrarla. */
@@ -72,7 +70,6 @@ export default function HomeScreen() {
   const styles = useStyles();
   const t = useStrings(learnStrings);
   const streakT = useStrings(streakStrings);
-  const languageName = useLanguageName();
   const me = useMyProfile();
   // Nivel del curso que estudia (modelo de cursos; sin él, profiles.start_level).
   const courseLevel = useLanguageStartLevel();
@@ -81,8 +78,6 @@ export default function HomeScreen() {
   const missions = useDailyMissions();
   const streakRepair = useStreakRepair();
   const energy = useEnergy();
-  // Línea de cursos bajo el idioma (cambiar de curso o «+» para abrir «Tus cursos»).
-  const [coursesOpen, setCoursesOpen] = useState(false);
   const [calendarOpen, setCalendarOpen] = useState(false);
   usePrefetchLanguagePaths(me.data?.profile.target_language);
   const scrollRef = useRef<ScrollViewInstance>(null);
@@ -167,27 +162,8 @@ export default function HomeScreen() {
     <View style={styles.header} onTouchStart={openLesson ? closeLesson : undefined}>
       <View style={styles.headerRow}>
         <View style={styles.flex}>
-          {/* Curso que estudias: tocándolo se despliega la línea de tus cursos (CourseSwitcher); su «+» abre «Tus cursos». */}
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t.studying(languageName(language.code), language.status === 'beta')}
-            accessibilityHint={t.languagesHint}
-            accessibilityState={{ expanded: coursesOpen }}
-            onPress={() => setCoursesOpen((o) => !o)}
-            hitSlop={8}
-            style={({ pressed }) => [styles.language, pressed && styles.pressed]}
-          >
-            <Text style={styles.languageFlag}>{language.flag}</Text>
-            <Text variant="overline" color="primarySoft">
-              {languageName(language.code).toUpperCase()}
-              {language.status === 'beta' ? ' · BETA' : ''}
-            </Text>
-            <ChevronDown
-              color={colors.primarySoft}
-              size={14}
-              style={coursesOpen ? styles.chevronOpen : undefined}
-            />
-          </Pressable>
+          {/* Curso que estudias: al tocarlo sale un globo con tus cursos; su «+» abre «Tus cursos». */}
+          <CourseMenu language={language} />
         </View>
         <TourTarget id="learn-stats" style={styles.stats}>
           <EnergyButton />
@@ -228,7 +204,6 @@ export default function HomeScreen() {
           </Pressable>
         </TourTarget>
       </View>
-      <CourseSwitcher open={coursesOpen} onClose={() => setCoursesOpen(false)} />
       <StreakCalendar
         visible={calendarOpen}
         onClose={() => setCalendarOpen(false)}
@@ -360,14 +335,6 @@ const useStyles = themedStyles(() =>
     },
     headerRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
     stats: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-    language: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: spacing.xs,
-      alignSelf: 'flex-start',
-    },
-    languageFlag: { fontSize: 20, lineHeight: 24 },
-    chevronOpen: { transform: [{ rotate: '180deg' }] },
     pressed: { opacity: 0.7 },
     flex: { flex: 1 },
     // Racha: apagada mientras no estudiaste hoy, encendida en naranja cuando ya cumpliste.

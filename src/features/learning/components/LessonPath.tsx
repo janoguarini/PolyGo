@@ -14,8 +14,8 @@ import {
 } from 'lucide-react-native';
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import { popIn, useInstantPress } from '@/lib/motion';
 import Animated, {
-  Easing,
   FadeIn,
   useAnimatedStyle,
   useReducedMotion,
@@ -555,7 +555,6 @@ function PathSection({
                 // Del lado izquierdo el texto se alinea hacia su nodo.
                 alignEnd={point.side === 'right'}
                 centerY={point.y}
-                onPress={() => onSelect(node.key)}
               />
             );
           })}
@@ -582,41 +581,32 @@ function PathSection({
 
 /**
  * Título de la lección al costado del nodo, con su estado («Completado» / «Sin completar» /
- * «Bloqueado»). Tocarlo abre la misma ficha que el nodo.
+ * «Bloqueado»). Sólo se lee: la lección se abre únicamente tocando el círculo, así un toque
+ * al pasar por el texto (al hacer scroll) no abre fichas sin querer.
  */
 function NodeLabel({
   node,
   box,
   alignEnd,
   centerY,
-  onPress,
 }: {
   node: PathNode;
   box: { left: number; right: number };
   alignEnd: boolean;
   centerY: number;
-  onPress: () => void;
 }) {
   const styles = useStyles();
   const t = useStrings(pathStrings);
   const locked = node.status === 'locked';
   const Icon = LABEL_ICON[node.kind];
-  const press = useInstantPress(onPress);
   return (
-    <Pressable
-      // El nodo ya es el elemento accesible; el texto sólo agranda la zona de toque.
+    <View
+      // El nodo ya es el elemento accesible; el texto no recibe toques.
+      pointerEvents="none"
       accessible={false}
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
-      {...press}
-      onTouchStart={(e) => e.stopPropagation()}
-      style={({ pressed }) => [
-        styles.label,
-        box,
-        { top: centerY - LABEL_HEIGHT / 2 },
-        alignEnd && styles.labelEnd,
-        pressed && styles.pressed,
-      ]}
+      style={[styles.label, box, { top: centerY - LABEL_HEIGHT / 2 }, alignEnd && styles.labelEnd]}
     >
       <View style={[styles.labelTitle, alignEnd && styles.labelTitleEnd]}>
         <Icon color={locked ? colors.textMuted : colors.text} size={18} />
@@ -670,7 +660,7 @@ function NodeLabel({
           ) : null}
         </View>
       )}
-    </Pressable>
+    </View>
   );
 }
 
@@ -864,45 +854,6 @@ function LessonPopover({
   );
 }
 
-/**
- * Abre al apoyar el dedo (onPressIn), no al soltarlo: el recuadro aparece en el mismo instante en
- * que el nodo se hunde. Si después arrastra, la pantalla lo cierra (onScrollBeginDrag). onPress queda
- * para los lectores de pantalla, que activan sin pressIn; tras un pressIn reciente no repite.
- */
-function useInstantPress(action: () => void) {
-  const pressedInAt = useRef(0);
-  return {
-    onPressIn: () => {
-      pressedInAt.current = Date.now();
-      action();
-    },
-    onPress: () => {
-      if (Date.now() - pressedInAt.current > 1500) action();
-    },
-  };
-}
-
-/** Cuánto dura la salida del recuadro. Arranca al apoyar el dedo, así que no demora nada. */
-const POP_MS = 220;
-/** Desde qué tamaño sale (0.5 = la mitad): cuanto más chico, más se nota que sale del círculo. */
-const POP_FROM = 0.5;
-
-/**
- * Recuadro de la lección: sale del círculo tocado (crece desde la flecha) con un mínimo sobrepaso al
- * final. Corre en el hilo de UI (animación de entrada de Reanimated): no frena la app.
- */
-function popIn() {
-  'worklet';
-  const ease = { duration: POP_MS, easing: Easing.out(Easing.back(1.3)) };
-  return {
-    initialValues: { opacity: 0, transform: [{ translateY: -14 }, { scale: POP_FROM }] },
-    animations: {
-      opacity: withTiming(1, { duration: 110 }),
-      transform: [{ translateY: withTiming(0, ease) }, { scale: withTiming(1, ease) }],
-    },
-  };
-}
-
 function PulseRing({ color }: { color: string }) {
   const styles = useStyles();
   const reduceMotion = useReducedMotion();
@@ -931,7 +882,6 @@ const useStyles = themedStyles(() =>
     raised: { zIndex: 2 },
     flex: { flex: 1 },
     tabular: { fontVariant: ['tabular-nums'] },
-    pressed: { opacity: 0.7 },
 
     // Tarjeta compacta: deja ver más lecciones del recorrido en la primera pantalla.
     banner: { gap: spacing.xs, paddingVertical: spacing.md, paddingHorizontal: spacing.lg },
