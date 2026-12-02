@@ -2,18 +2,16 @@
 -- de los dos lo estudie. Antes el desafío era siempre en el idioma del anfitrión y el amigo tenía que
 -- estudiar ese mismo idioma (language_mismatch, que la app mostraba como «no pudimos conectar»).
 --
--- * invite_friend_to_battle(p_user_id, p_language) y create_friend_challenge(p_language): sin idioma,
---   el que estudia el anfitrión (las builds de antes siguen funcionando igual). Ya no hace falta tener
---   rating en ese idioma: el amistoso no mueve el ELO.
+-- * invite_friend_to_battle(p_user_id, p_language) y create_friend_challenge(p_language), nuevas (sin
+--   DROP: las de antes quedan y llaman a estas con el idioma que estudia el anfitrión, así las builds
+--   de antes siguen igual). Ya no hace falta tener rating en ese idioma: el amistoso no mueve el ELO.
 -- * battle_server_challenge_join: sin language_mismatch (el servidor juega en el idioma del desafío
 --   y, para quien no tiene rating ahí, con el inicial; ver server/src/supabaseStore.ts getPlayer).
 -- * accept_friend_challenge (ruta vieja sin servidor de partidas) no cambia.
 --
--- Rollback: volver a crear las tres funciones como en 20261231150000_friendly_battles_on_server /
--- 20261217120000 (invite_friend_to_battle(uuid), create_friend_challenge()).
-
-drop function if exists public.invite_friend_to_battle(uuid);
-drop function if exists public.create_friend_challenge();
+-- Rollback: volver a crear invite_friend_to_battle(uuid), create_friend_challenge() y
+-- battle_server_challenge_join como estaban (20261231150000_friendly_battles_on_server y anteriores);
+-- las versiones con idioma pueden quedar (nadie las llama sin la build nueva).
 
 create or replace function public.friendly_language_or_default(p_language text, p_default text)
 returns text
@@ -35,7 +33,7 @@ $$;
 
 revoke all on function public.friendly_language_or_default(text, text) from public, anon, authenticated;
 
-create function public.create_friend_challenge(p_language text default null)
+create function public.create_friend_challenge(p_language text)
 returns jsonb
 language plpgsql
 security definer
@@ -71,7 +69,7 @@ begin
 end;
 $$;
 
-create function public.invite_friend_to_battle(p_user_id uuid, p_language text default null)
+create function public.invite_friend_to_battle(p_user_id uuid, p_language text)
 returns jsonb
 language plpgsql
 security definer
@@ -110,6 +108,21 @@ begin
     'expires_at', floor(extract(epoch from c.expires_at) * 1000)::bigint);
 end;
 $$;
+
+-- Las de antes (builds instaladas): mismo comportamiento con el idioma que estudia el anfitrión.
+create or replace function public.create_friend_challenge()
+returns jsonb
+language sql
+security definer
+set search_path = ''
+as $$ select public.create_friend_challenge(null::text) $$;
+
+create or replace function public.invite_friend_to_battle(p_user_id uuid)
+returns jsonb
+language sql
+security definer
+set search_path = ''
+as $$ select public.invite_friend_to_battle(p_user_id, null::text) $$;
 
 revoke all on function public.create_friend_challenge(text) from public, anon;
 revoke all on function public.invite_friend_to_battle(uuid, text) from public, anon;

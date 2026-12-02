@@ -8,6 +8,7 @@ import {
   lineLimit,
   minimumScaleFactor,
   monospacedDigit,
+  multilineTextAlignment,
   opacity,
   padding,
   resizable,
@@ -33,6 +34,9 @@ const StreakAlertActivity = (props: StreakAlertActivityProps, environment: LiveA
   const timer = { lower: new Date(props.from), upper: new Date(props.deadline) };
   const stale = environment.isStale === true;
   const glow = shadow({ radius: 4, x: 0, y: 1, color: '#2A0A7A' });
+  // Un cronómetro de iOS (Text con timerInterval) ocupa todo el ancho que le den y escribe desde la
+  // izquierda: sin multilineTextAlignment quedaba corrido a la izquierda de la cápsula. Ocupa el ancho
+  // de su lugar y se centra ahí.
   const timerText = (size: number) => (
     <Text
       timerInterval={timer}
@@ -41,6 +45,8 @@ const StreakAlertActivity = (props: StreakAlertActivityProps, environment: LiveA
         font({ size, weight: 'heavy', design: 'rounded' }),
         monospacedDigit(),
         foregroundStyle('#FFFFFF'),
+        multilineTextAlignment('center'),
+        frame({ maxWidth: Infinity }),
         lineLimit(1),
         minimumScaleFactor(0.6),
         glow,
@@ -79,6 +85,7 @@ const StreakAlertActivity = (props: StreakAlertActivityProps, environment: LiveA
               modifiers={[
                 font({ size: 14, weight: 'bold', design: 'rounded' }),
                 foregroundStyle('#FFE066'),
+                multilineTextAlignment('center'),
                 lineLimit(1),
                 minimumScaleFactor(0.6),
                 glow,

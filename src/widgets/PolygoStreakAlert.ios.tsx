@@ -5,6 +5,7 @@ import {
   lineLimit,
   minimumScaleFactor,
   monospacedDigit,
+  multilineTextAlignment,
   widgetURL,
 } from '@expo/ui/swift-ui/modifiers';
 import { createWidget, type WidgetEnvironment } from 'expo-widgets';
@@ -58,6 +59,9 @@ const PolygoStreakAlert = (props: StreakAlertProps, environment: WidgetEnvironme
             modifiers={[
               font({ size: 17, weight: 'bold', design: 'rounded' }),
               monospacedDigit(),
+              // El cronómetro ocupa todo el ancho libre y escribe desde la izquierda: pegado a la
+              // derecha, como los días a la izquierda.
+              multilineTextAlignment('trailing'),
               lineLimit(1),
             ]}
           />
