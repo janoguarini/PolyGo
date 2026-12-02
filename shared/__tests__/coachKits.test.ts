@@ -120,6 +120,27 @@ describe.each(courses)('$key', (course) => {
       expect(help).not.toMatch(VOSEO);
     });
   }
+
+  if (course.target === 'es') {
+    it('las frases en español son neutras (sin voseo ni regionalismos)', () => {
+      const spanish = [
+        ...drills.flatMap(([, s]) => [
+          ...s.duels.flatMap((x) => [x.sentence, ...x.options]),
+          ...s.builds.map((x) => x.sentence),
+        ]),
+        ...(['basic', 'intermediate'] as const).flatMap((l) =>
+          kit.probes[l].flatMap((p) =>
+            p.kind === 'choice' ? [p.sentence, p.answer, ...p.wrong] : [p.answer, ...p.accepted],
+          ),
+        ),
+      ].join(' ');
+      expect(spanish).not.toMatch(VOSEO);
+    });
+
+    it('las frases para armar no llevan ¿ ni ¡ (quedarían pegados a una ficha)', () => {
+      for (const [, s] of drills) for (const b of s.builds) expect(b.sentence).not.toMatch(/[¿¡]/);
+    });
+  }
 });
 
 describe('textos fijos por idioma', () => {

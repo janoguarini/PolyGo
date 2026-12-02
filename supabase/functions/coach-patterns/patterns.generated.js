@@ -415,7 +415,7 @@ function classifyPairs(input) {
   const done = /* @__PURE__ */ new Set();
   for (const p of wrong) {
     if (done.has(p.left)) continue;
-    const other = wrong.find((q4) => q4.left !== p.left && correct.get(q4.left) === p.right);
+    const other = wrong.find((q5) => q5.left !== p.left && correct.get(q5.left) === p.right);
     if (other && correct.get(p.left) === other.right) {
       tags.push({
         pattern: "confusion",
@@ -1889,6 +1889,785 @@ function retag2(t) {
 }
 registerRulePack("fr", "es", { classify: classify3, wholeAnswer: wholeAnswer2, ignore, retag: retag2 });
 
+// shared/errorPatternsEsEn.ts
+var withoutAccents2 = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").normalize("NFC");
+var PERSONS3 = ["yo", "tú", "él/ella", "nosotros", "ellos/ellas"];
+var ES_CONJUGATIONS = {
+  "ser present": ["soy", "eres", "es", "somos", "son"],
+  "estar present": ["estoy", "estás", "está", "estamos", "están"],
+  "tener present": ["tengo", "tienes", "tiene", "tenemos", "tienen"],
+  "ir present": ["voy", "vas", "va", "vamos", "van"],
+  "hacer present": ["hago", "haces", "hace", "hacemos", "hacen"],
+  "poder present": ["puedo", "puedes", "puede", "podemos", "pueden"],
+  "querer present": ["quiero", "quieres", "quiere", "queremos", "quieren"],
+  "venir present": ["vengo", "vienes", "viene", "venimos", "vienen"],
+  "decir present": ["digo", "dices", "dice", "decimos", "dicen"],
+  "saber present": ["sé", "sabes", "sabe", "sabemos", "saben"],
+  "salir present": ["salgo", "sales", "sale", "salimos", "salen"],
+  "poner present": ["pongo", "pones", "pone", "ponemos", "ponen"],
+  "conocer present": ["conozco", "conoces", "conoce", "conocemos", "conocen"],
+  "jugar present": ["juego", "juegas", "juega", "jugamos", "juegan"],
+  "dormir present": ["duermo", "duermes", "duerme", "dormimos", "duermen"],
+  "preferir present": ["prefiero", "prefieres", "prefiere", "preferimos", "prefieren"],
+  "pedir present": ["pido", "pides", "pide", "pedimos", "piden"],
+  "ser preterite": ["fui", "fuiste", "fue", "fuimos", "fueron"],
+  "tener preterite": ["tuve", "tuviste", "tuvo", "tuvimos", "tuvieron"],
+  "estar preterite": ["estuve", "estuviste", "estuvo", "estuvimos", "estuvieron"],
+  "hacer preterite": ["hice", "hiciste", "hizo", "hicimos", "hicieron"],
+  "poder preterite": ["pude", "pudiste", "pudo", "pudimos", "pudieron"],
+  "querer preterite": ["quise", "quisiste", "quiso", "quisimos", "quisieron"],
+  "venir preterite": ["vine", "viniste", "vino", "vinimos", "vinieron"],
+  "decir preterite": ["dije", "dijiste", "dijo", "dijimos", "dijeron"],
+  "ver preterite": ["vi", "viste", "vio", "vimos", "vieron"],
+  "ser imperfect": ["era", "eras", "era", "éramos", "eran"],
+  "ir imperfect": ["iba", "ibas", "iba", "íbamos", "iban"],
+  "ver imperfect": ["veía", "veías", "veía", "veíamos", "veían"]
+};
+var PRETERITE_ALSO = { "ser preterite": "ir" };
+function tablesOf(w, loose = false) {
+  const form = loose && /^est(a|as|an)$/.test(w) ? w.replace(/a(s|n)?$/, "á$1") : w;
+  return Object.entries(ES_CONJUGATIONS).filter(([, forms]) => forms.includes(form)).map(([key]) => key);
+}
+var lemmaOf = (table) => table.split(" ")[0];
+var tenseOf = (table) => table.split(" ")[1];
+var REGULAR = {
+  "ar present": ["o", "as", "a", "amos", "an"],
+  "er present": ["o", "es", "e", "emos", "en"],
+  "ir present": ["o", "es", "e", "imos", "en"],
+  "ar preterite": ["é", "aste", "ó", "amos", "aron"],
+  "erir preterite": ["í", "iste", "ió", "imos", "ieron"],
+  "ar imperfect": ["aba", "abas", "aba", "ábamos", "aban"],
+  "erir imperfect": ["ía", "ías", "ía", "íamos", "ían"]
+};
+function regularReadings(w) {
+  const out = [];
+  for (const [paradigm, endings] of Object.entries(REGULAR)) {
+    endings.forEach((ending, person) => {
+      if (!w.endsWith(ending)) return;
+      let stem = w.slice(0, -ending.length);
+      if (paradigm === "ar preterite" && ending === "é") {
+        stem = /qu$/.test(stem) ? stem.replace(/qu$/, "c") : stem.replace(/gu$/, "g").replace(/c$/, "z");
+      }
+      if (stem.length >= 3) out.push({ stem, paradigm, person });
+    });
+  }
+  return out;
+}
+var SUBJECTS3 = /* @__PURE__ */ new Set([
+  "yo",
+  "tú",
+  "él",
+  "ella",
+  "usted",
+  "nosotros",
+  "nosotras",
+  "ellos",
+  "ellas",
+  "ustedes"
+]);
+function subjectBefore(expected, at) {
+  const b = expected[at - 1];
+  if (b !== void 0 && SUBJECTS3.has(b)) return true;
+  return b === "no" && SUBJECTS3.has(expected[at - 2] ?? "");
+}
+function otherPerson3(g, e, withSubject) {
+  if (g === e) return false;
+  const te = new Set(tablesOf(e));
+  if (tablesOf(g, true).some((t) => te.has(t))) return true;
+  if (!withSubject) return false;
+  const re = regularReadings(e);
+  return regularReadings(g).some(
+    (a) => re.some((b) => a.stem === b.stem && a.paradigm === b.paradigm && a.person !== b.person)
+  );
+}
+function tensesOf(w) {
+  const key = (lemma) => `${lemma.slice(0, -2)}-${lemma.endsWith("ar") ? "ar" : "erir"}`;
+  const out = tablesOf(w).flatMap((t) => {
+    const main = { verb: key(lemmaOf(t)), tense: tenseOf(t) };
+    const also = PRETERITE_ALSO[t];
+    return also ? [main, { verb: key(also), tense: tenseOf(t) }] : [main];
+  });
+  for (const r of regularReadings(w)) {
+    out.push({ verb: `${r.stem}-${r.paradigm.split(" ")[0]}`, tense: r.paradigm.split(" ")[1] });
+  }
+  return out;
+}
+function aspectSwap(g, e) {
+  const tg = tensesOf(g);
+  for (const b of tensesOf(e)) {
+    if (b.tense !== "preterite" && b.tense !== "imperfect") continue;
+    const other = b.tense === "preterite" ? "imperfect" : "preterite";
+    if (tg.some((a) => a.tense === other && a.verb === b.verb)) {
+      if (!tg.some((a) => a.tense === b.tense && a.verb === b.verb)) {
+        return { tense: b.tense, verb: b.verb };
+      }
+    }
+  }
+  return null;
+}
+function aspectVerdict(g, e, expected) {
+  const swap = aspectSwap(g, e);
+  if (!swap) return null;
+  if (STATE_VERBS.has(swap.verb)) return "doubtful";
+  const text = expected.join(" ");
+  const wanted = swap.tense === "preterite" ? PRETERITE_MARKERS : IMPERFECT_MARKERS;
+  const other = swap.tense === "preterite" ? IMPERFECT_MARKERS : PRETERITE_MARKERS;
+  if (!hasMarker(text, wanted) || hasMarker(text, other)) return "doubtful";
+  if (swap.tense === "preterite" && /(^| )(cuando|mientras)( |$)/.test(text)) return "doubtful";
+  return "tag";
+}
+var STATE_VERBS = /* @__PURE__ */ new Set([
+  "s-erir",
+  "est-ar",
+  "ten-erir",
+  "quer-erir",
+  "pod-erir",
+  "sab-erir",
+  "conoc-erir",
+  "hab-erir",
+  "hac-erir",
+  "viv-erir",
+  "gust-ar"
+]);
+var PRETERITE_MARKERS = ["ayer", "anoche", "anteayer", "de repente"];
+var IMPERFECT_MARKERS = [
+  "todos los días",
+  "todas las semanas",
+  "todos los veranos",
+  "cada día",
+  "cada semana",
+  "cada verano",
+  "de niño",
+  "de niña",
+  "de pequeño",
+  "de pequeña",
+  "cuando era",
+  "normalmente",
+  "a menudo"
+];
+var hasMarker = (text, markers) => markers.some((m) => ` ${text} `.includes(` ${m}`));
+var IRREGULAR_SUBJUNCTIVE = {};
+for (const [verb, forms] of Object.entries({
+  ser: ["sea", "seas", "seamos", "sean"],
+  estar: ["esté", "estés", "estemos", "estén"],
+  tener: ["tenga", "tengas", "tengamos", "tengan"],
+  ir: ["vaya", "vayas", "vayamos", "vayan"],
+  hacer: ["haga", "hagas", "hagamos", "hagan"],
+  poder: ["pueda", "puedas", "podamos", "puedan"],
+  querer: ["quiera", "quieras", "queramos", "quieran"],
+  venir: ["venga", "vengas", "vengamos", "vengan"],
+  decir: ["diga", "digas", "digamos", "digan"],
+  saber: ["sepa", "sepas", "sepamos", "sepan"],
+  salir: ["salga", "salgas", "salgamos", "salgan"],
+  poner: ["ponga", "pongas", "pongamos", "pongan"],
+  conocer: ["conozca", "conozcas", "conozcamos", "conozcan"],
+  dormir: ["duerma", "duermas", "durmamos", "duerman"],
+  pedir: ["pida", "pidas", "pidamos", "pidan"],
+  jugar: ["juegue", "juegues", "juguemos", "jueguen"],
+  llegar: ["llegue", "llegues", "lleguemos", "lleguen"],
+  pagar: ["pague", "pagues", "paguemos", "paguen"],
+  buscar: ["busque", "busques", "busquemos", "busquen"],
+  ver: ["vea", "veas", "veamos", "vean"]
+})) {
+  for (const f of forms) IRREGULAR_SUBJUNCTIVE[f] = verb;
+}
+var indicativeOf = (verb) => [
+  verb,
+  ...Object.entries(ES_CONJUGATIONS).filter(([t]) => lemmaOf(t) === verb || PRETERITE_ALSO[t] === verb).flatMap(([, forms]) => forms),
+  ...verb === "llegar" ? ["llego", "llegas", "llega", "llegamos", "llegan"] : [],
+  ...verb === "pagar" ? ["pago", "pagas", "paga", "pagamos", "pagan"] : [],
+  ...verb === "buscar" ? ["busco", "buscas", "busca", "buscamos", "buscan"] : []
+];
+function indicativeForSubjunctive(g, e) {
+  const verb = IRREGULAR_SUBJUNCTIVE[e];
+  if (verb) return indicativeOf(verb).includes(g);
+  const subj = /^(.{3,}?)(e|es|emos|en|a|as|amos|an)$/.exec(e);
+  if (!subj) return false;
+  const [, stem, ending] = subj;
+  const ar = ending.startsWith("e");
+  const indicative = ar ? ["o", "as", "a", "amos", "an", "ar"] : ["o", "es", "e", "emos", "imos", "en", "er", "ir"];
+  return indicative.some((x) => g === `${stem}${x}`);
+}
+var SUBJUNCTIVE_TRIGGERS = /* @__PURE__ */ new Set([
+  "quiero",
+  "quieres",
+  "quiere",
+  "queremos",
+  "quieren",
+  "espero",
+  "esperas",
+  "espera",
+  "esperamos",
+  "esperan",
+  "necesito",
+  "necesitas",
+  "necesita",
+  "prefiero",
+  "prefieres",
+  "prefiere",
+  "pido",
+  "pide",
+  "importante",
+  "necesario",
+  "mejor",
+  "posible",
+  "para",
+  "ojalá"
+]);
+function subjunctiveSlot(expected, at) {
+  let i = at - 1;
+  if (SUBJECTS3.has(expected[i] ?? "") || expected[i] === "no") i--;
+  if (expected[i] === "ojalá") return true;
+  if (expected[i] !== "que") return false;
+  return SUBJUNCTIVE_TRIGGERS.has(expected[i - 1] ?? "");
+}
+var SER = /* @__PURE__ */ new Set([
+  ...ES_CONJUGATIONS["ser present"],
+  ...ES_CONJUGATIONS["ser imperfect"],
+  "ser",
+  "sido",
+  "siendo",
+  "sea",
+  "seas",
+  "sean",
+  "seamos"
+]);
+var ESTAR_LOOSE = /* @__PURE__ */ new Set(["esta", "estas", "estan"]);
+var ESTAR = /* @__PURE__ */ new Set([
+  ...ES_CONJUGATIONS["estar present"],
+  ...ES_CONJUGATIONS["estar preterite"],
+  "estaba",
+  "estabas",
+  "estábamos",
+  "estaban",
+  "estar",
+  "estado",
+  "estando",
+  "esté",
+  "estés",
+  "estén",
+  "estemos"
+]);
+var GENDER_PAIRS2 = /* @__PURE__ */ new Set([
+  "el|la",
+  "un|una",
+  "los|las",
+  "unos|unas",
+  "este|esta",
+  "ese|esa",
+  "estos|estas",
+  "esos|esas",
+  "aquel|aquella",
+  "nuestro|nuestra",
+  "nuestros|nuestras",
+  "mucho|mucha",
+  "muchos|muchas",
+  "otro|otra",
+  "otros|otras",
+  "todo|toda",
+  "todos|todas",
+  "ninguno|ninguna",
+  "ningún|ninguna",
+  "algún|alguna",
+  "buen|buena",
+  "primer|primera"
+]);
+var pairIn3 = (set, a, b) => set.has(`${a}|${b}`) || set.has(`${b}|${a}`);
+var ADJECTIVE_CONTEXT = /* @__PURE__ */ new Set(["muy", "tan", "más", "menos", ...SER, ...ESTAR, ...ESTAR_LOOSE]);
+function sameVerb2(g, e) {
+  if (g === e) return false;
+  const verbs = (w) => {
+    const out = new Set(tensesOf(w).map((t) => t.verb.replace(/-(ar|er|ir|erir)$/, "")));
+    const inf = /^(.{3,})(ar|er|ir)$/.exec(w);
+    if (inf) out.add(inf[1]);
+    return out;
+  };
+  const ve = verbs(e);
+  return [...verbs(g)].some((v) => ve.has(v));
+}
+function genderSwap3(g, e) {
+  const a = withoutAccents2(g);
+  const b = withoutAccents2(e);
+  if (a === b || a.length < 3 || b.length < 3) return false;
+  const swap = (x, y) => x.endsWith("o") && `${x.slice(0, -1)}a` === y || x.endsWith("os") && `${x.slice(0, -2)}as` === y || x.endsWith("es") && `${x.slice(0, -2)}as` === y || /[lnrsz]$/.test(x) && `${x}a` === y;
+  return swap(a, b) || swap(b, a);
+}
+var isVerbForm = (w) => tablesOf(w).length > 0 || w in IRREGULAR_SUBJUNCTIVE;
+var CLITICS = /* @__PURE__ */ new Set(["me", "te", "le", "nos", "les"]);
+var GUSTAR = /^(gust|encant)/;
+var ARTICLES3 = /* @__PURE__ */ new Set(["el", "la", "los", "las", "un", "una"]);
+var ENGLISH_ONLY = /* @__PURE__ */ new Set([
+  "and",
+  "the",
+  "is",
+  "are",
+  "am",
+  "was",
+  "were",
+  "very",
+  "but",
+  "with",
+  "of",
+  "to",
+  "in",
+  "on",
+  "at",
+  "for",
+  "from",
+  "i",
+  "you",
+  "my",
+  "your",
+  "his",
+  "her",
+  "our",
+  "it",
+  "this",
+  "that",
+  "yes",
+  "please",
+  "thanks",
+  "thank",
+  "hello",
+  "hi",
+  "what",
+  "where",
+  "how",
+  "because",
+  "have",
+  "has",
+  "too",
+  "also",
+  "not",
+  "do",
+  "does",
+  "we",
+  "they",
+  "she",
+  "or",
+  "so",
+  "good",
+  "friend",
+  "friends"
+]);
+var ES_FALSE_FRIENDS = [
+  {
+    word: "embarazada",
+    given: /^embarazad[oa]s?$/,
+    means: "pregnant",
+    looksLike: "embarrassed",
+    right: /^(avergonzad|apenad)[oa]s?$/,
+    rightShow: "avergonzado / avergonzada"
+  },
+  {
+    word: "actualmente",
+    given: /^actualmente$/,
+    means: "currently",
+    looksLike: "actually",
+    right: /^(realidad|realmente|hecho)$/,
+    rightShow: "en realidad"
+  },
+  {
+    word: "asistir",
+    given: /^asist/,
+    means: "to attend",
+    looksLike: "to assist",
+    right: /^ayud/,
+    rightShow: "ayudar"
+  },
+  {
+    word: "realizar",
+    given: /^reali[zc]/,
+    means: "to carry out",
+    looksLike: "to realize",
+    right: /^cuenta$/,
+    rightShow: "darse cuenta"
+  },
+  {
+    word: "librería",
+    given: /^librer[ií]as?$/,
+    means: "bookstore",
+    looksLike: "library",
+    right: /^bibliotecas?$/,
+    rightShow: "biblioteca"
+  },
+  {
+    word: "carpeta",
+    given: /^carpetas?$/,
+    means: "folder",
+    looksLike: "carpet",
+    right: /^alfombras?$/,
+    rightShow: "alfombra"
+  },
+  {
+    word: "éxito",
+    given: /^[eé]xitos?$/,
+    means: "success",
+    looksLike: "exit",
+    right: /^salidas?$/,
+    rightShow: "salida"
+  },
+  {
+    word: "sopa",
+    given: /^sopas?$/,
+    means: "soup",
+    looksLike: "soap",
+    right: /^jab[oó]n(es)?$/,
+    rightShow: "jabón"
+  },
+  {
+    word: "ropa",
+    given: /^ropas?$/,
+    means: "clothes",
+    looksLike: "rope",
+    right: /^cuerdas?$/,
+    rightShow: "cuerda"
+  },
+  {
+    word: "largo",
+    given: /^larg[oa]s?$/,
+    means: "long",
+    looksLike: "large",
+    right: /^grandes?$/,
+    rightShow: "grande"
+  },
+  {
+    word: "colegio",
+    given: /^colegios?$/,
+    means: "school",
+    looksLike: "college",
+    right: /^universidad(es)?$/,
+    rightShow: "universidad"
+  },
+  {
+    word: "lectura",
+    given: /^lecturas?$/,
+    means: "reading",
+    looksLike: "lecture",
+    right: /^(conferencias?|clases?)$/,
+    rightShow: "conferencia"
+  },
+  {
+    word: "recordar",
+    given: /^recuerd|^record/,
+    means: "to remember",
+    looksLike: "to record",
+    right: /^grab/,
+    rightShow: "grabar"
+  },
+  {
+    word: "sensible",
+    given: /^sensibles?$/,
+    means: "sensitive",
+    looksLike: "sensible",
+    right: /^sensat[oa]s?$/,
+    rightShow: "sensato"
+  },
+  {
+    word: "introducir",
+    given: /^introduc|^introduj/,
+    means: "to insert",
+    looksLike: "to introduce",
+    right: /^present/,
+    rightShow: "presentar"
+  },
+  {
+    word: "pariente",
+    given: /^parientes?$/,
+    means: "relative",
+    looksLike: "parent",
+    right: /^padres?$/,
+    rightShow: "padres"
+  },
+  {
+    word: "fábrica",
+    given: /^f[aá]bricas?$/,
+    means: "factory",
+    looksLike: "fabric",
+    right: /^telas?$/,
+    rightShow: "tela"
+  }
+];
+var falseFriendOf = (w) => ES_FALSE_FRIENDS.find((f) => f.given.test(w));
+var ES_EXPRESSIONS = [
+  "hola",
+  "adiós",
+  "buenos días",
+  "buenas tardes",
+  "buenas noches",
+  "gracias",
+  "muchas gracias",
+  "por favor",
+  "de nada",
+  "perdón",
+  "lo siento",
+  "con permiso",
+  "disculpe",
+  "mucho gusto",
+  "encantado",
+  "encantada",
+  "hasta luego",
+  "hasta mañana",
+  "hasta pronto",
+  "bienvenido",
+  "bienvenida"
+];
+var EXPRESSION_WORDS3 = ES_EXPRESSIONS.map((e) => words(e, "es"));
+function findExpression2(ws, fuzzy) {
+  let best = null;
+  EXPRESSION_WORDS3.forEach((expr, k) => {
+    for (let i = 0; i + expr.length <= ws.length; i++) {
+      const chunk = ws.slice(i, i + expr.length).join(" ");
+      const target = expr.join(" ");
+      const exact = chunk === target;
+      if (!exact && !(fuzzy && withoutAccents2(chunk) === withoutAccents2(target))) {
+        if (!(fuzzy && target.length >= 5 && looksLikeTypo(chunk, target))) continue;
+      }
+      const d = exact ? 0 : editDistance(chunk, target);
+      if (!best || expr.length > best.len || expr.length === best.len && d < best.d) {
+        best = { expr: ES_EXPRESSIONS[k], start: i, len: expr.length, d };
+      }
+    }
+  });
+  return best;
+}
+var containsExpression = (ws, expr) => ` ${ws.join(" ")} `.includes(` ${words(expr, "es").join(" ")} `);
+function spanishSpelling(g) {
+  let out = g.replace(/ph/g, "f").replace(/th/g, "t").replace(/tions$/, "ciones").replace(/tion$/, "ción").replace(/sion$/, "sión").replace(/([bdfgmpstz])\1/g, "$1");
+  if (/^s[bcdfgklmnpqtv]/.test(out)) out = `e${out}`;
+  return out;
+}
+function englishSpelling(g, e) {
+  const fixed = spanishSpelling(g);
+  if (fixed === g) return null;
+  const a = withoutAccents2(fixed);
+  const b = withoutAccents2(e);
+  if (a === b) return "high";
+  if (`${a}e` === b) return "medium";
+  return null;
+}
+function classify4(ctx) {
+  const tags = [];
+  const used = /* @__PURE__ */ new Set();
+  const tag = (op, t) => {
+    if (t) tags.push(t);
+    for (const o of Array.isArray(op) ? op : [op]) used.add(o);
+  };
+  const choice = ctx.input.response.kind === "option";
+  const { expected, given, ops } = ctx;
+  const nonEq = ops.filter((o) => o.op !== "eq");
+  const touching = (test) => nonEq.filter(
+    (o) => !used.has(o) && (o.op !== "del" && test(o.given) || o.op !== "ins" && test(o.expected))
+  );
+  const span = (list) => {
+    const idx = list.map((o) => ops.indexOf(o)).sort((a, b) => a - b);
+    return ops.slice(idx[0], idx.at(-1) + 1).filter((o) => o.op !== "eq" && !used.has(o));
+  };
+  for (let i = 0; i + 1 < expected.length; i++) {
+    const clitic = expected[i];
+    const verb = expected[i + 1];
+    if (!CLITICS.has(clitic) || !GUSTAR.test(verb)) continue;
+    const at = given.findIndex((w) => GUSTAR.test(w));
+    if (at < 0) break;
+    if (given[at - 1] === clitic && given[at] === verb) break;
+    const before = given[at - 1];
+    const phrase = before !== void 0 && (SUBJECTS3.has(before) || CLITICS.has(before) || before === "tu") ? `${before} ${given[at]}` : given[at];
+    const aMi = / a (mí|ti|él|ella|usted|nosotros|nosotras|ellos|ellas|ustedes) /.test(
+      ` ${expected.join(" ")} `
+    );
+    const ops_ = touching(
+      (w) => w === clitic || GUSTAR.test(w) || SUBJECTS3.has(w) || w === "tu" || w === "mí" || w === "ti" || aMi && w === "a"
+    );
+    if (ops_.length > 0) {
+      tag(span(ops_), {
+        pattern: "es.gustar",
+        given: phrase,
+        expected: `${clitic} ${verb}`,
+        pair: [phrase, `${clitic} ${verb}`],
+        confidence: "high"
+      });
+    }
+    break;
+  }
+  for (const w of given) {
+    const ff = falseFriendOf(w);
+    if (!ff || expected.includes(w) || !expected.some((x) => ff.right.test(x))) continue;
+    const rightWords = new Set(words(ff.rightShow, "es"));
+    const ops_ = touching((x) => x === w || ff.right.test(x) || rightWords.has(x));
+    if (ops_.length === 0) continue;
+    const right = expected.filter((x) => ff.right.test(x)).join(" ");
+    tag(span(ops_), {
+      pattern: "es.false_friend",
+      given: w,
+      expected: right,
+      pair: [ff.word, ff.looksLike],
+      confidence: "high"
+    });
+  }
+  for (const [k, o] of ops.entries()) {
+    if (used.has(o)) continue;
+    if (o.op === "sub") {
+      const { given: g, expected: e } = o;
+      const pair = [g, e];
+      const before = expected[o.at - 1];
+      if (withoutAccents2(g) === withoutAccents2(e)) {
+        tag(
+          o,
+          choice ? { pattern: "es.accent", given: g, expected: e, pair, confidence: "high" } : null
+        );
+        continue;
+      }
+      if (subjunctiveSlot(expected, o.at) && indicativeForSubjunctive(g, e)) {
+        tag(o, { pattern: "es.subjunctive", given: g, expected: e, pair, confidence: "high" });
+        continue;
+      }
+      if (SER.has(g) && ESTAR.has(e) || (ESTAR.has(g) || ESTAR_LOOSE.has(g)) && SER.has(e)) {
+        tag(o, { pattern: "es.ser_estar", given: g, expected: e, pair, confidence: "high" });
+        continue;
+      }
+      if (pairIn3(/* @__PURE__ */ new Set(["por|para"]), g, e)) {
+        tag(o, { pattern: "es.por_para", given: g, expected: e, pair, confidence: "high" });
+        continue;
+      }
+      const aspect = aspectVerdict(g, e, expected);
+      if (aspect) {
+        tag(
+          o,
+          aspect === "tag" ? { pattern: "es.past_aspect", given: g, expected: e, pair, confidence: "high" } : null
+        );
+        continue;
+      }
+      if (otherPerson3(g, e, subjectBefore(expected, o.at))) {
+        tag(o, { pattern: "es.verb_person", given: g, expected: e, pair, confidence: "high" });
+        continue;
+      }
+      if (pairIn3(GENDER_PAIRS2, g, e) || genderSwap3(g, e) && before !== void 0 && ADJECTIVE_CONTEXT.has(before) && !isVerbForm(g) && !isVerbForm(e)) {
+        tag(o, { pattern: "es.gender", given: g, expected: e, pair, confidence: "high" });
+        continue;
+      }
+      if (ENGLISH_ONLY.has(g)) {
+        tag(o, { pattern: "es.english_leak", given: g, expected: e, pair, confidence: "high" });
+        continue;
+      }
+      if (!choice && !ctx.properNouns.has(e)) {
+        const spelled = englishSpelling(g, e);
+        if (spelled) {
+          tag(o, {
+            pattern: "es.spelling_english",
+            given: g,
+            expected: e,
+            pair,
+            confidence: spelled
+          });
+          continue;
+        }
+      }
+      if (!choice && sameVerb2(g, e)) {
+        tag(o, { pattern: "confusion", given: g, expected: e, pair, confidence: "medium" });
+        continue;
+      }
+    } else if (o.op === "del") {
+      const next = ops.slice(k + 1).find((p) => p.op !== "ins");
+      if (!choice && ARTICLES3.has(o.expected) && next !== void 0 && (next.op === "eq" || next.op === "sub" && looksLikeTypo(next.given, next.expected))) {
+        tag(o, { pattern: "es.article", given: "", expected: o.expected, confidence: "medium" });
+      }
+    } else if (o.op === "ins") {
+      if (ENGLISH_ONLY.has(o.given)) {
+        tag(o, { pattern: "es.english_leak", given: o.given, expected: "", confidence: "high" });
+        continue;
+      }
+      const prev = ops[k - 1];
+      const next = ops[k + 1];
+      if ((o.given === "un" || o.given === "una") && prev?.op === "eq" && SER.has(prev.expected) && next?.op === "eq" && expected.length - next.at <= 2) {
+        tag(o, { pattern: "es.article", given: o.given, expected: "", confidence: "high" });
+      }
+    }
+  }
+  return { tags, used };
+}
+function wholeAnswer3(ctx) {
+  if (ctx.input.response.kind !== "text") return null;
+  const wanted = findExpression2(ctx.expected, false);
+  const wrote = findExpression2(ctx.given, true);
+  if (!wanted || !wrote || wanted.expr === wrote.expr) return null;
+  if (containsExpression(ctx.expected, wrote.expr)) return null;
+  const exact = ctx.given.slice(wrote.start, wrote.start + wrote.len).join(" ") === wrote.expr;
+  return [
+    {
+      pattern: "confusion",
+      given: wrote.expr,
+      expected: wanted.expr,
+      pair: [wrote.expr, wanted.expr],
+      confidence: exact ? "high" : "medium"
+    }
+  ];
+}
+function ignore2(ctx) {
+  if (ctx.input.response.kind !== "text") return null;
+  const english = ctx.given.filter((w) => ENGLISH_ONLY.has(w)).length;
+  if (ctx.given.length >= 3 && english * 2 >= ctx.given.length) return "off_target";
+  const wanted = findExpression2(ctx.expected, false);
+  if (!wanted || wanted.len !== ctx.expected.length) return null;
+  return findExpression2(ctx.given, true) ? null : "off_target";
+}
+var MOVABLE = /* @__PURE__ */ new Set([
+  "ayer",
+  "hoy",
+  "mañana",
+  "siempre",
+  "también",
+  "ahora",
+  "luego",
+  "después",
+  "anoche",
+  "normalmente",
+  "aquí",
+  "allí"
+]);
+function possiblyValid2(ctx) {
+  const nonEq = ctx.ops.filter((o) => o.op !== "eq");
+  if (nonEq.length === 0) return false;
+  if (nonEq.every(
+    (o) => o.op === "del" && SUBJECTS3.has(o.expected) || o.op === "ins" && SUBJECTS3.has(o.given) || // «Ayer tenía fiebre» por «Ayer tuve fiebre»: los dos tiempos valen.
+    o.op === "sub" && aspectVerdict(o.given, o.expected, ctx.expected) === "doubtful"
+  )) {
+    return true;
+  }
+  if (ctx.input.response.kind !== "text" || ctx.given.length !== ctx.expected.length) return false;
+  const sorted = (ws) => [...ws].sort().join(" ");
+  if (sorted(ctx.given) !== sorted(ctx.expected)) return false;
+  const rest = (ws) => ws.filter((w) => !MOVABLE.has(w)).join(" ");
+  return rest(ctx.given) === rest(ctx.expected);
+}
+function retag3(t) {
+  if (t.pattern === "vocab_meaning" && t.pair) {
+    const [word, chosen] = t.pair.map((x) => x.toLowerCase().trim());
+    const ff = falseFriendOf(word);
+    if (ff && words(chosen).join(" ") === words(ff.looksLike.replace(/^to /, "")).join(" ")) {
+      return { ...t, pattern: "es.false_friend", pair: [ff.word, ff.looksLike] };
+    }
+  }
+  if (t.pattern === "confusion" && t.pair) {
+    const [a, b] = t.pair;
+    if (SER.has(a) && ESTAR.has(b) || ESTAR.has(a) && SER.has(b)) {
+      return { ...t, pattern: "es.ser_estar" };
+    }
+    if (pairIn3(/* @__PURE__ */ new Set(["por|para"]), a, b)) return { ...t, pattern: "es.por_para" };
+    if (otherPerson3(a, b, false)) return { ...t, pattern: "es.verb_person" };
+  }
+  return t;
+}
+registerRulePack("es", "en", { classify: classify4, wholeAnswer: wholeAnswer3, ignore: ignore2, retag: retag3, possiblyValid: possiblyValid2 });
+function esConjugationOf(...forms) {
+  for (const f of forms) {
+    const [table] = tablesOf(f.toLowerCase());
+    if (table) {
+      return ES_CONJUGATIONS[table].map((x, i) => `${PERSONS3[i]} ${x}`).join(" · ");
+    }
+  }
+  return null;
+}
+
 // shared/coachKits.ts
 var courseKey = (c) => `${c.target}<${c.source}`;
 var duel = (sentence, answer, wrong, help) => ({
@@ -1914,17 +2693,17 @@ var guillemets = (w) => `«${w}»`;
 var curly = (w) => `“${w}”`;
 var NNBSP = " ";
 var frQuote = (w) => `«${NNBSP}${w}${NNBSP}»`;
-function genericCopies(q4, t) {
+function genericCopies(q5, t) {
   return {
     confusion: (s) => {
       const [a, b] = s.pair ?? pairOf(s);
-      return { title: t.confusion(q4(a), q4(b)), explain: t.confusionExplain };
+      return { title: t.confusion(q5(a), q5(b)), explain: t.confusionExplain };
     },
     sound_alike: (s) => {
       const [g, e] = pairOf(s);
       const phrase = g.includes(" ") || e.includes(" ");
       return {
-        title: t.soundAlike(q4(e), q4(g)),
+        title: t.soundAlike(q5(e), q5(g)),
         explain: phrase ? t.soundAlikePhraseExplain : t.soundAlikeExplain
       };
     },
@@ -1932,17 +2711,17 @@ function genericCopies(q4, t) {
       const [word, chosen] = s.pair ?? ["", ""];
       const right = s.examples[0]?.expected ?? "";
       return {
-        title: t.meaningTitle(q4(word), q4(chosen)),
-        explain: t.meaningExplain(q4(word), q4(right))
+        title: t.meaningTitle(q5(word), q5(chosen)),
+        explain: t.meaningExplain(q5(word), q5(right))
       };
     },
     spelling: (s) => {
       const [g, e] = pairOf(s);
-      return { title: t.spelling(q4(g), q4(e)), explain: t.spellingExplain };
+      return { title: t.spelling(q5(g), q5(e)), explain: t.spellingExplain };
     },
     missing_word: (s) => {
       const [, e] = pairOf(s);
-      return { title: t.missing(q4(e)), explain: t.missingExplain };
+      return { title: t.missing(q5(e)), explain: t.missingExplain };
     },
     word_order: () => ({ title: t.orderTitle, explain: t.orderExplain })
   };
@@ -2176,9 +2955,9 @@ var { q } = coachText("es");
 var CATALOG = {
   "en.perfect_participle": (s) => {
     const [g, e] = pairOf(s);
-    const varied = new Set(s.examples.map((x) => x.expected)).size > 1;
+    const varied2 = new Set(s.examples.map((x) => x.expected)).size > 1;
     return {
-      title: varied ? "Con have/has no usas el participio" : g ? `Con have/has usas ${q(g)} en lugar de ${q(e)}` : "Te falta el have/has del present perfect",
+      title: varied2 ? "Con have/has no usas el participio" : g ? `Con have/has usas ${q(g)} en lugar de ${q(e)}` : "Te falta el have/has del present perfect",
       explain: "Después de have, has o had va el participio: «has gone», «have taken», «have written». No el pasado («went») ni la forma con -ing."
     };
   },
@@ -2716,9 +3495,9 @@ var CATALOG2 = {
   ),
   "it.participle": (s) => {
     const [g, e] = pairOf(s);
-    const varied = new Set(s.examples.map((x) => x.expected)).size > 1;
+    const varied2 = new Set(s.examples.map((x) => x.expected)).size > 1;
     return {
-      title: varied ? "Con ho/ha no usas el participio" : `Con ho/ha usas ${q2(g)} en lugar de ${q2(e)}`,
+      title: varied2 ? "Con ho/ha no usas el participio" : `Con ho/ha usas ${q2(g)} en lugar de ${q2(e)}`,
       explain: "Después de ho, hai, ha… va el participio: ho fatto, ho preso, ho parlato. No el presente (faccio, prendo, parlo)."
     };
   },
@@ -3249,9 +4028,9 @@ var CATALOG3 = {
   ),
   "fr.participle": (s) => {
     const [g, e] = pairOf(s);
-    const varied = new Set(s.examples.map((x) => x.expected)).size > 1;
+    const varied2 = new Set(s.examples.map((x) => x.expected)).size > 1;
     return {
-      title: varied ? "Con avoir no usas el participio" : `Con avoir usas ${q3(g)} en lugar de ${q3(e)}`,
+      title: varied2 ? "Con avoir no usas el participio" : `Con avoir usas ${q3(g)} en lugar de ${q3(e)}`,
       explain: "Después de ai, as, a… va el participio: j’ai fait, j’ai pris, j’ai parlé. No el presente (je fais, je prends)."
     };
   },
@@ -3646,6 +4425,518 @@ var PROBES3 = {
 };
 registerCoachKit("fr", "es", { catalog: CATALOG3, short: SHORT3, drills: DRILLS3, probes: PROBES3 });
 
+// shared/coachKitEsEn.ts
+var { q: q4 } = coachText("en");
+var EXPRESSION_MEANING3 = {
+  hola: "hello",
+  adiós: "goodbye",
+  "buenos días": "good morning",
+  "buenas tardes": "good afternoon",
+  "buenas noches": "good evening or good night",
+  gracias: "thank you",
+  "muchas gracias": "thank you very much",
+  "por favor": "please",
+  "de nada": "you’re welcome",
+  perdón: "sorry or excuse me",
+  "lo siento": "I’m sorry",
+  "con permiso": "excuse me, to get past",
+  disculpe: "excuse me, to get someone’s attention",
+  "mucho gusto": "nice to meet you",
+  encantado: "nice to meet you",
+  encantada: "nice to meet you",
+  "hasta luego": "see you later",
+  "hasta mañana": "see you tomorrow",
+  "hasta pronto": "see you soon",
+  bienvenido: "welcome",
+  bienvenida: "welcome"
+};
+var same3 = (title, explain) => {
+  return (s) => {
+    const [g, e] = pairOf(s);
+    return { title: title(g, e), explain };
+  };
+};
+var varied = (s) => new Set(s.examples.map((x) => x.expected)).size > 1;
+var CATALOG4 = {
+  // Dos expresiones del curso: qué significa cada una (si no, el texto genérico).
+  confusion: (s, target) => {
+    const [a, b] = s.pair ?? pairOf(s);
+    const ma = EXPRESSION_MEANING3[a];
+    const mb = EXPRESSION_MEANING3[b];
+    if (ma && mb) {
+      return {
+        title: `You mix up ${q4(a)} and ${q4(b)}`,
+        explain: `${q4(a)} means ${ma}; ${q4(b)} means ${mb}.`
+      };
+    }
+    return coachText("en").generic.confusion(s, target);
+  },
+  "es.ser_estar": (s) => {
+    const [g, e] = pairOf(s);
+    return {
+      title: varied(s) ? "You mix up ser and estar" : `You use ${q4(g)} instead of ${q4(e)}`,
+      explain: "Both mean “to be”. Ser is for what something is: who you are, where you’re from, your job, what it’s like (soy de México, es alta). Estar is for where something is and how it is right now (estoy en casa, está cansada)."
+    };
+  },
+  "es.gender": same3(
+    (g, e) => `Gender: ${q4(g)} instead of ${q4(e)}`,
+    "Every Spanish noun is masculine or feminine, and the words around it agree: el libro rojo, la casa roja. Most nouns ending in -o are masculine and most ending in -a are feminine, but not all: el problema, la mano."
+  ),
+  "es.por_para": same3(
+    (g, e) => `You use ${q4(g)} instead of ${q4(e)}`,
+    "Para points to a goal, a person or a deadline: para ti, para aprender, para el lunes. Por is the reason, the way or the time of day: gracias por todo, por teléfono, por la mañana."
+  ),
+  "es.subjunctive": (s) => {
+    const [g, e] = pairOf(s);
+    return {
+      title: varied(s) ? "You skip the subjunctive" : `Subjunctive: ${q4(e)}, not ${q4(g)}`,
+      explain: "When you want, hope or need someone else to do something, the second verb goes in the subjunctive: quiero que vengas, espero que estés bien, ojalá haga sol. The vowel flips: habla → hable, come → coma."
+    };
+  },
+  "es.past_aspect": (s) => {
+    const [g, e] = pairOf(s);
+    return {
+      title: varied(s) ? "Preterite or imperfect" : `You use ${q4(g)} instead of ${q4(e)}`,
+      explain: "Both are past tenses. The preterite tells what happened once and is finished: ayer fui al cine, anoche comí pizza. The imperfect tells what used to happen: de niño iba al parque todos los días."
+    };
+  },
+  "es.verb_person": (s) => {
+    const [g, e] = pairOf(s);
+    const table = esConjugationOf(g, e);
+    const explain = table ? `Each person has its own form: ${table}.` : "Each person has its own ending: yo hablo, tú hablas, él/ella habla, nosotros hablamos, ellos/ellas hablan.";
+    return {
+      title: varied(s) ? "You mix up the verb forms" : `Wrong verb form: ${q4(g)} instead of ${q4(e)}`,
+      explain
+    };
+  },
+  "es.gustar": same3(
+    (g, e) => `“Gustar” works backwards: ${q4(e)}, not ${q4(g)}`,
+    "Gustar works like “to please”: the thing you like is the subject. Me gusta el café (coffee pleases me), me gustan los perros (dogs please me), ¿te gusta bailar? Never “yo gusto”."
+  ),
+  "es.article": (s) => {
+    const [g, e] = pairOf(s);
+    return {
+      title: g ? `No ${q4(g)} here` : `You leave out ${q4(e)}`,
+      explain: "Spanish uses “the” where English doesn’t: me gusta el café, el español es fácil, la señora López. But no “un/una” with a job after ser: soy profesor, es médica."
+    };
+  },
+  "es.false_friend": (s) => {
+    const [word] = s.pair ?? pairOf(s);
+    const ff = falseFriendOf(word);
+    if (!ff) {
+      return {
+        title: `False friend: ${q4(word)}`,
+        explain: `${q4(word)} looks like English, but it means something else.`
+      };
+    }
+    return {
+      title: `False friend: ${q4(ff.word)} means ${q4(ff.means)}`,
+      explain: `It looks like ${q4(ff.looksLike)}, but it isn’t. For ${q4(ff.looksLike)}, say ${q4(ff.rightShow)}.`
+    };
+  },
+  "es.english_leak": (s) => {
+    const [g, e] = pairOf(s);
+    return {
+      title: e ? `English slips in: ${q4(g)} instead of ${q4(e)}` : `English slips in: ${q4(g)}`,
+      explain: "It happens when you type fast and think in English: “and” is “y”, “very” is “muy”, “but” is “pero”, “the” is “el” or “la”. Read the sentence back before you send it."
+    };
+  },
+  "es.accent": same3(
+    (g, e) => `The accent: ${q4(g)} instead of ${q4(e)}`,
+    "In Spanish the written accent can change the word: si (if) and sí (yes), tu (your) and tú (you), el (the) and él (he), esta (this) and está (is), mi (my) and mí (me)."
+  ),
+  "es.spelling_english": same3(
+    (g, e) => `You write ${q4(g)} instead of ${q4(e)}`,
+    "You spell it the English way. Spanish writes f for ph (foto), t for th (teatro), rarely doubles a consonant (profesor, clase) and turns -tion into -ción (información)."
+  )
+};
+var SHORT4 = {
+  "es.ser_estar": "ser / estar",
+  "es.gender": "Gender",
+  "es.por_para": "por / para",
+  "es.subjunctive": "Subjunctive",
+  "es.past_aspect": "Preterite / imperfect",
+  "es.verb_person": "Verb forms",
+  "es.gustar": "gustar",
+  "es.article": "Articles",
+  "es.false_friend": "False friend",
+  "es.english_leak": "No English",
+  "es.accent": "Accents",
+  "es.spelling_english": "Spanish spelling"
+};
+var DRILLS4 = {
+  "es.ser_estar": {
+    duels: [
+      duel("Mi madre ___ médica.", "es", ["está"], "My mother is a doctor."),
+      duel("Hoy ___ muy cansado.", "estoy", ["soy"], "I’m very tired today."),
+      duel("Lima ___ en Perú.", "está", ["es"], "Lima is in Peru."),
+      duel("Nosotros ___ de Colombia.", "somos", ["estamos"], "We’re from Colombia."),
+      duel("¿Dónde ___ el baño?", "está", ["es"], "Where is the bathroom?"),
+      duel("Ana ___ alta y simpática.", "es", ["está"], "Ana is tall and nice.")
+    ],
+    builds: [
+      { sentence: "Mi hermano es profesor.", help: "My brother is a teacher." },
+      { sentence: "Estoy en casa con mi familia.", help: "I’m at home with my family." }
+    ]
+  },
+  "es.gender": {
+    duels: [
+      duel("___ casa es grande.", "La", ["El"], "The house is big."),
+      duel("Mi hermana es muy ___.", "alta", ["alto"], "My sister is very tall."),
+      duel("Tengo ___ perro negro.", "un", ["una"], "I have a black dog."),
+      duel("La sopa está ___.", "fría", ["frío"], "The soup is cold."),
+      duel("Es ___ problema difícil.", "un", ["una"], "It’s a hard problem."),
+      duel("Las flores son ___.", "bonitas", ["bonitos"], "The flowers are pretty.")
+    ],
+    builds: [
+      { sentence: "La casa es blanca.", help: "The house is white." },
+      { sentence: "Tengo una amiga mexicana.", help: "I have a Mexican friend." }
+    ]
+  },
+  "es.por_para": {
+    duels: [
+      duel("Este regalo es ___ ti.", "para", ["por"], "This present is for you."),
+      duel("Gracias ___ tu ayuda.", "por", ["para"], "Thanks for your help."),
+      duel("Estudio español ___ viajar.", "para", ["por"], "I study Spanish to travel."),
+      duel(
+        "Hablo con mi madre ___ teléfono.",
+        "por",
+        ["para"],
+        "I talk to my mother on the phone."
+      ),
+      duel("Trabajo ___ la mañana.", "por", ["para"], "I work in the morning."),
+      duel("Necesito el informe ___ el lunes.", "para", ["por"], "I need the report by Monday.")
+    ],
+    builds: [
+      { sentence: "Este café es para ti.", help: "This coffee is for you." },
+      { sentence: "Gracias por la invitación.", help: "Thanks for the invitation." }
+    ]
+  },
+  "es.subjunctive": {
+    duels: [
+      duel(
+        "Quiero que tú ___ a mi fiesta.",
+        "vengas",
+        ["vienes"],
+        "I want you to come to my party."
+      ),
+      duel("Espero que ___ bien.", "estés", ["estás"], "I hope you’re well."),
+      duel("Ojalá ___ sol mañana.", "haga", ["hace"], "I hope it’s sunny tomorrow."),
+      duel(
+        "Mi madre quiere que yo ___ más.",
+        "estudie",
+        ["estudio"],
+        "My mother wants me to study more."
+      ),
+      duel("Necesito que me ___.", "ayudes", ["ayudas"], "I need you to help me."),
+      duel(
+        "Te llamo para que ___ la noticia.",
+        "sepas",
+        ["sabes"],
+        "I’m calling so you know the news."
+      )
+    ],
+    builds: [
+      { sentence: "Quiero que vengas mañana.", help: "I want you to come tomorrow." },
+      { sentence: "Espero que tengas un buen día.", help: "I hope you have a good day." }
+    ]
+  },
+  "es.past_aspect": {
+    duels: [
+      duel("Ayer ___ al cine con Ana.", "fui", ["iba"], "Yesterday I went to the movies with Ana."),
+      duel(
+        "De niño, ___ al parque todos los días.",
+        "iba",
+        ["fui"],
+        "As a child, I went to the park every day."
+      ),
+      duel("Anoche ___ una pizza.", "comí", ["comía"], "Last night I ate a pizza."),
+      duel(
+        "De niña, ___ con mi abuela todos los domingos.",
+        "cocinaba",
+        ["cociné"],
+        "As a girl, I cooked with my grandmother every Sunday."
+      ),
+      duel("De repente, ___ el teléfono.", "sonó", ["sonaba"], "Suddenly, the phone rang."),
+      duel(
+        "Normalmente ___ a las siete.",
+        "desayunábamos",
+        ["desayunamos"],
+        "We usually had breakfast at seven."
+      )
+    ],
+    builds: [
+      { sentence: "Ayer compré un libro.", help: "Yesterday I bought a book." },
+      {
+        sentence: "De niño jugaba al fútbol todos los días.",
+        help: "As a child, I played soccer every day."
+      }
+    ]
+  },
+  "es.verb_person": {
+    duels: [
+      duel("Tú ___ de Chile, ¿verdad?", "eres", ["es", "soy"], "You’re from Chile, right?"),
+      duel("Nosotros ___ dos hijos.", "tenemos", ["tienen"], "We have two children."),
+      duel("Mis padres ___ en Bogotá.", "viven", ["vive"], "My parents live in Bogotá."),
+      duel(
+        "Yo ___ español en la universidad.",
+        "estudio",
+        ["estudia"],
+        "I study Spanish at college."
+      ),
+      duel(
+        "¿Ustedes ___ a la playa mañana?",
+        "van",
+        ["vamos"],
+        "Are you going to the beach tomorrow?"
+      ),
+      duel("Ella no ___ nadar.", "sabe", ["sé"], "She can’t swim.")
+    ],
+    builds: [
+      { sentence: "Nosotros vivimos en Quito.", help: "We live in Quito." },
+      { sentence: "Tú tienes un gato negro.", help: "You have a black cat." }
+    ]
+  },
+  "es.gustar": {
+    duels: [
+      duel("A Ana le ___ los perros.", "gustan", ["gusta"], "Ana likes dogs."),
+      duel("___ gusta el chocolate.", "Me", ["Yo"], "I like chocolate."),
+      duel("¿Te ___ bailar?", "gusta", ["gustas"], "Do you like dancing?"),
+      duel("A nosotros nos ___ la música.", "gusta", ["gustamos"], "We like music."),
+      duel("Me ___ las películas de terror.", "encantan", ["encanta"], "I love horror movies.")
+    ],
+    builds: [
+      { sentence: "Me gusta el café.", help: "I like coffee." },
+      { sentence: "A mi hermano le gustan los gatos.", help: "My brother likes cats." }
+    ]
+  },
+  "es.article": {
+    duels: [
+      duel("___ es fácil.", "El español", ["Español"], "Spanish is easy."),
+      duel("Me gusta ___.", "el café", ["café"], "I like coffee."),
+      duel("Mi padre es ___.", "profesor", ["un profesor"], "My father is a teacher."),
+      duel("Ana es ___.", "médica", ["una médica"], "Ana is a doctor."),
+      duel("___ vive aquí.", "La señora López", ["Señora López"], "Mrs. López lives here."),
+      duel("Odio ___.", "el frío", ["frío"], "I hate the cold.")
+    ],
+    builds: [
+      { sentence: "Me gusta el chocolate.", help: "I like chocolate." },
+      { sentence: "Mi madre es enfermera.", help: "My mother is a nurse." }
+    ]
+  },
+  "es.false_friend": {
+    duels: [
+      duel(
+        "Estoy muy ___, no sé qué decir.",
+        "avergonzado",
+        ["embarazado"],
+        "I’m so embarrassed, I don’t know what to say."
+      ),
+      duel(
+        "Pido libros prestados en la ___.",
+        "biblioteca",
+        ["librería"],
+        "I borrow books at the library."
+      ),
+      duel(
+        "¿Me puedes ___ con la tarea?",
+        "ayudar",
+        ["asistir"],
+        "Can you help me with my homework?"
+      ),
+      duel(
+        "¿Dónde está la ___? Me quiero ir.",
+        "salida",
+        ["éxito"],
+        "Where’s the exit? I want to leave."
+      ),
+      duel(
+        "Necesito ___ para lavarme las manos.",
+        "jabón",
+        ["sopa"],
+        "I need soap to wash my hands."
+      ),
+      duel(
+        "La casa es muy ___: tiene seis cuartos.",
+        "grande",
+        ["larga"],
+        "The house is very large: it has six rooms."
+      )
+    ],
+    builds: [
+      { sentence: "Estudio en la biblioteca.", help: "I study at the library." },
+      { sentence: "Quiero ayudar a mi amigo.", help: "I want to help my friend." }
+    ]
+  },
+  "es.english_leak": {
+    duels: [
+      duel("Ana ___ Luis son amigos.", "y", ["and"], "Ana and Luis are friends."),
+      duel("La casa es ___ grande.", "muy", ["very"], "The house is very big."),
+      duel("Quiero té, ___ no café.", "pero", ["but"], "I want tea, but not coffee."),
+      duel(
+        "Voy al cine ___ mis amigos.",
+        "con",
+        ["with"],
+        "I’m going to the movies with my friends."
+      ),
+      duel("___ libro es mío.", "El", ["The"], "The book is mine."),
+      duel("Mi hermano ___ alto.", "es", ["is"], "My brother is tall.")
+    ],
+    builds: [
+      { sentence: "Pedro y Ana son muy simpáticos.", help: "Pedro and Ana are very nice." },
+      { sentence: "Quiero agua con hielo.", help: "I want water with ice." }
+    ]
+  },
+  "es.accent": {
+    duels: [
+      duel("___ es mi amigo Pedro.", "Él", ["El"], "He’s my friend Pedro."),
+      duel("¿Dónde ___ tu hermano?", "está", ["esta"], "Where’s your brother?"),
+      duel("___ casa es mía.", "Esta", ["Está"], "This house is mine."),
+      duel("¿Quieres café? ___, gracias.", "Sí", ["Si"], "Do you want coffee? Yes, please."),
+      duel("___ eres mi mejor amiga.", "Tú", ["Tu"], "You’re my best friend."),
+      duel("Este regalo es para ___.", "mí", ["mi"], "This present is for me.")
+    ],
+    builds: [
+      { sentence: "Él está en su casa.", help: "He’s at his house." },
+      { sentence: "Tú tienes mi libro.", help: "You have my book." }
+    ]
+  },
+  "es.spelling_english": {
+    duels: [
+      duel("Me gusta la ___.", "fotografía", ["photografía"], "I like photography."),
+      duel(
+        "Mi ___ de español es muy bueno.",
+        "profesor",
+        ["professor"],
+        "My Spanish teacher is very good."
+      ),
+      duel("Necesito más ___.", "información", ["information"], "I need more information."),
+      duel(
+        "Vamos al ___ esta noche.",
+        "teatro",
+        ["theatro"],
+        "We’re going to the theater tonight."
+      ),
+      duel("Hoy es un día ___.", "especial", ["special"], "Today is a special day."),
+      duel("La ___ empieza a las ocho.", "clase", ["class"], "The class starts at eight.")
+    ],
+    builds: [
+      { sentence: "El profesor tiene una foto.", help: "The teacher has a photo." },
+      { sentence: "La información es importante.", help: "The information is important." }
+    ]
+  }
+};
+var PROBES4 = {
+  // A1: los primeros tropiezos de un angloparlante.
+  basic: [
+    {
+      kind: "choice",
+      pattern: "es.ser_estar",
+      sentence: "Hoy mi hermana ___ enferma.",
+      answer: "está",
+      wrong: ["es"],
+      help: "My sister is sick today."
+    },
+    {
+      kind: "choice",
+      pattern: "es.gender",
+      sentence: "Mi casa es muy ___.",
+      answer: "bonita",
+      wrong: ["bonito"],
+      help: "My house is very pretty."
+    },
+    {
+      kind: "choice",
+      pattern: "es.gustar",
+      sentence: "A mí me ___ los gatos.",
+      answer: "gustan",
+      wrong: ["gusta"],
+      help: "I like cats."
+    },
+    {
+      kind: "choice",
+      pattern: "es.verb_person",
+      sentence: "Nosotros ___ estudiantes.",
+      answer: "somos",
+      wrong: ["son"],
+      help: "We’re students."
+    },
+    {
+      kind: "choice",
+      pattern: "es.accent",
+      sentence: "¿Dónde ___ el baño?",
+      answer: "está",
+      wrong: ["esta"],
+      help: "Where’s the bathroom?"
+    },
+    {
+      kind: "write",
+      source: "My sister is a doctor and she is tired.",
+      answer: "Mi hermana es médica y está cansada.",
+      accepted: [
+        "Mi hermana es doctora y está cansada.",
+        "Mi hermana es médica y ella está cansada.",
+        "Mi hermana es doctora y ella está cansada."
+      ]
+    }
+  ],
+  // A2 en adelante: por / para, el subjuntivo, el pasado y los falsos amigos.
+  intermediate: [
+    {
+      kind: "choice",
+      pattern: "es.por_para",
+      sentence: "Estudio mucho ___ aprobar el examen.",
+      answer: "para",
+      wrong: ["por"],
+      help: "I study a lot to pass the exam."
+    },
+    {
+      kind: "choice",
+      pattern: "es.subjunctive",
+      sentence: "Espero que tú ___ a la fiesta.",
+      answer: "vengas",
+      wrong: ["vienes"],
+      help: "I hope you come to the party."
+    },
+    {
+      kind: "choice",
+      pattern: "es.past_aspect",
+      sentence: "De niño, ___ al fútbol todos los días.",
+      answer: "jugaba",
+      wrong: ["jugué"],
+      help: "As a child, I played soccer every day."
+    },
+    {
+      kind: "choice",
+      pattern: "es.false_friend",
+      sentence: "Me caí en la calle. ¡Qué ___!",
+      answer: "vergüenza",
+      wrong: ["embarazada"],
+      help: "I fell in the street. How embarrassing!"
+    },
+    {
+      kind: "choice",
+      pattern: "es.article",
+      sentence: "Me encanta ___.",
+      answer: "el chocolate",
+      wrong: ["chocolate"],
+      help: "I love chocolate."
+    },
+    {
+      kind: "write",
+      source: "Yesterday I went to the library with my friends.",
+      answer: "Ayer fui a la biblioteca con mis amigos.",
+      accepted: [
+        "Ayer fui a la biblioteca con mis amigas.",
+        "Fui a la biblioteca con mis amigos ayer.",
+        "Fui a la biblioteca con mis amigas ayer.",
+        "Ayer yo fui a la biblioteca con mis amigos."
+      ]
+    }
+  ]
+};
+registerCoachKit("es", "en", { catalog: CATALOG4, short: SHORT4, drills: DRILLS4, probes: PROBES4 });
+
 // shared/errorPatternCatalog.ts
 function describePattern(s, course) {
   const copy = coachKit(course)?.catalog[s.pattern] ?? coachText(course.source).generic[s.pattern];
@@ -3686,7 +4977,7 @@ var STIMULUS_VISUAL_LIMITS = {
 };
 
 // shared/coachPatterns.ts
-var CLASSIFIER_VERSION = "patterns.1.1.0";
+var CLASSIFIER_VERSION = "patterns.1.2.0";
 var isType = (t) => typeof t === "string" && EXERCISE_TYPES.includes(t);
 function parseAnswer(raw) {
   if (!raw || typeof raw !== "object") return null;
