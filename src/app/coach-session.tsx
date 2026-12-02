@@ -1,0 +1,391 @@
+import { useQueryClient } from '@tanstack/react-query';
+import { router } from 'expo-router';
+import { Play, Sparkles, TrendingUp } from 'lucide-react-native';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Alert, StyleSheet, View } from 'react-native';
+
+import {
+  buildDiagnostic,
+  diagnosticLevel,
+  diagnosticPatterns,
+  type DiagnosticPlan,
+} from '@shared/coachDiagnostic';
+import type { CoachPattern } from '@shared/coachPatterns';
+import {
+  buildCoachSession,
+  coachCheckAnswer,
+  coachProgress,
+  type CoachSessionPlan,
+  type PatternProgress,
+} from '@shared/coachSession';
+import type { Exercise, UserAnswer } from '@shared/exercises';
+
+import {
+  Button,
+  ErrorState,
+  LoadingState,
+  Mascot,
+  Screen,
+  Text,
+  colors,
+  radii,
+  spacing,
+  themedStyles,
+} from '@/design-system';
+import { PatternCard } from '@/features/coach/PatternCard';
+import {
+  claimCoachPatternSession,
+  CoachPatternsError,
+  useCoachPatterns,
+} from '@/features/coach/patterns';
+import { useLanguageStartLevel } from '@/features/courses/hooks';
+import { SessionPlayer, type RemoteGrader } from '@/features/learning/components/SessionPlayer';
+import type { PlayerState } from '@/features/learning/player';
+import { uuid } from '@/features/learning/random';
+import { SessionLanguageProvider } from '@/features/learning/SessionLanguageProvider';
+import { useStrings } from '@/i18n';
+import { coachPatternStrings } from '@/i18n/screens/coachPatterns';
+import { track } from '@/lib/analytics';
+
+/** Colores de las etiquetas sobre cada ejercicio: tu error real (rosa) y el patrón (dorado). */
+const BADGE_COLORS = { error: '#FB7185', pattern: colors.gold } as const;
+
+/**
+ * Sesión del Coach por patrones (fase 4, sin IA):
+ *   1. Se cuenta en el servidor (Plus o una prueba) ANTES de mostrar nada: si no quedan pruebas, a Plus.
+ *   2. Sin patrones guardados: diagnóstico exprés (6 preguntas trampa) → patrones.
+ *   3. «Encontré esto en tus errores»: los patrones con tu ejemplo real.
+ *   4. La sesión (shared/coachSession.ts) en el reproductor de siempre; «Corrige tu error» se corrige
+ *      estricto (coachCheckAnswer).
+ *   5. Antes / después por patrón.
+ * La sesión se arma en el teléfono y no se guarda como repaso: no cambia el SRS.
+ */
+export default function CoachSessionRoute() {
+  return (
+    <SessionLanguageProvider>
+      <CoachSessionScreen />
+    </SessionLanguageProvider>
+  );
+}
+
+type Phase =
+  | { kind: 'claiming' }
+  | { kind: 'claim_error' }
+  | { kind: 'diag_intro'; plan: DiagnosticPlan }
+  | { kind: 'diag'; plan: DiagnosticPlan }
+  | { kind: 'reveal'; patterns: CoachPattern[]; exclude: string[] }
+  | { kind: 'session'; plan: CoachSessionPlan }
+  | { kind: 'results'; progress: PatternProgress[] };
+
+/** Corrector del reproductor: inmediato, en el teléfono (la sesión no se registra en el servidor). */
+const grade: RemoteGrader = (exercise: Exercise, answer: UserAnswer, context) =>
+  Promise.resolve({
+    verdict: coachCheckAnswer(exercise, answer),
+    response: answer,
+    responseMs: context.responseMs,
+    explanation: exercise.explanation,
+  });
+
+function CoachSessionScreen() {
+  const styles = useStyles();
+  const t = useStrings(coachPatternStrings);
+  const qc = useQueryClient();
+  const patterns = useCoachPatterns();
+  const level = useLanguageStartLevel();
+  const [sessionId] = useState(uuid);
+  const [phase, setPhase] = useState<Phase>({ kind: 'claiming' });
+  const claimed = useRef(false);
+
+  // Con los patrones cargados: se cuenta la sesión y se decide si va el diagnóstico.
+  const start = useCallback(async () => {
+    if (!patterns.data) return;
+    setPhase({ kind: 'claiming' });
+    try {
+      await claimCoachPatternSession(sessionId);
+    } catch (e) {
+      if (e instanceof CoachPatternsError && e.code === 'coach_trial_exhausted') {
+        router.replace('/plus');
+        return;
+      }
+      setPhase({ kind: 'claim_error' });
+      return;
+    }
+    // Pruebas restantes y patrones: se vuelven a leer al volver al Coach.
+    void qc.invalidateQueries({ queryKey: ['learning', 'coach'] });
+    const found = patterns.data.patterns;
+    track('coach_session_started', { patterns: found.length, diagnostic: found.length === 0 });
+    if (found.length === 0) {
+      setPhase({ kind: 'diag_intro', plan: buildDiagnostic(diagnosticLevel(level), sessionId) });
+    } else {
+      setPhase({ kind: 'reveal', patterns: found.slice(0, 3), exclude: [] });
+    }
+  }, [patterns.data, sessionId, level, qc]);
+
+  useEffect(() => {
+    if (patterns.data && !claimed.current) {
+      claimed.current = true;
+      void start();
+    }
+  }, [patterns.data, start]);
+
+  const confirmExit = useCallback(
+    () =>
+      Alert.alert(t.exitTitle, t.exitBody, [
+        { text: t.stay, style: 'cancel' },
+        { text: t.leave, style: 'destructive', onPress: () => router.back() },
+      ]),
+    [t],
+  );
+
+  const finishDiagnostic = useCallback((plan: DiagnosticPlan, state: PlayerState) => {
+    const answers = state.attempts
+      .filter((a) => a.firstTry && a.response)
+      .map((a) => ({ exerciseId: a.exerciseId, correct: a.correct, response: a.response! }));
+    const found = diagnosticPatterns(plan, answers);
+    track('coach_diagnostic_completed', {
+      level: plan.level,
+      wrong: answers.filter((a) => !a.correct).length,
+      patterns: found.length,
+    });
+    setPhase({ kind: 'reveal', patterns: found, exclude: plan.sentences });
+  }, []);
+
+  const finishSession = useCallback((plan: CoachSessionPlan, state: PlayerState) => {
+    const progress = coachProgress(plan, state.attempts);
+    const right = progress.reduce((n, p) => n + p.right, 0);
+    const total = progress.reduce((n, p) => n + p.total, 0);
+    track('coach_session_completed', {
+      right,
+      total,
+      improved: progress.filter((p) => p.improved).length,
+    });
+    setPhase({ kind: 'results', progress });
+  }, []);
+
+  if (patterns.isError) {
+    return (
+      <Screen edges={['top', 'bottom']} scroll={false}>
+        <ErrorState message={t.claimError} onRetry={() => void patterns.refetch()} />
+        <Button label={t.leave} variant="secondary" onPress={() => router.back()} />
+      </Screen>
+    );
+  }
+  if (phase.kind === 'claiming' || !patterns.data) return <LoadingState label={t.loading} />;
+  if (phase.kind === 'claim_error') {
+    return (
+      <Screen edges={['top', 'bottom']} scroll={false}>
+        <ErrorState message={t.claimError} onRetry={() => void start()} />
+        <Button label={t.leave} variant="secondary" onPress={() => router.back()} />
+      </Screen>
+    );
+  }
+
+  if (phase.kind === 'diag_intro') {
+    return (
+      <Screen edges={['top', 'bottom']}>
+        <View style={styles.hero}>
+          <Mascot pose="thinking" height={150} />
+          <Text variant="title" align="center" accessibilityRole="header">
+            {t.diagTitle}
+          </Text>
+          <Text color="text" align="center">
+            {t.diagBody}
+          </Text>
+        </View>
+        <Button
+          label={t.diagGo}
+          size="lg"
+          icon={<Play color={colors.onPrimary} fill={colors.onPrimary} size={18} />}
+          onPress={() => setPhase({ kind: 'diag', plan: phase.plan })}
+        />
+      </Screen>
+    );
+  }
+
+  if (phase.kind === 'diag') {
+    return (
+      <SessionPlayer
+        key="diag"
+        exercises={phase.plan.exercises}
+        words={{}}
+        seed={`${sessionId}:diag`}
+        grade={grade}
+        maxRetries={0}
+        onClose={confirmExit}
+        onFinished={(state) => finishDiagnostic(phase.plan, state)}
+      />
+    );
+  }
+
+  if (phase.kind === 'reveal') {
+    return (
+      <Reveal
+        patterns={phase.patterns}
+        onGo={() =>
+          setPhase({
+            kind: 'session',
+            plan: buildCoachSession(phase.patterns, sessionId, { exclude: phase.exclude }),
+          })
+        }
+      />
+    );
+  }
+
+  if (phase.kind === 'session') {
+    return (
+      <SessionPlayer
+        key="session"
+        exercises={phase.plan.exercises}
+        words={{}}
+        seed={sessionId}
+        grade={grade}
+        badges={Object.fromEntries(
+          Object.entries(phase.plan.badges).map(([id, b]) => [
+            id,
+            { label: b.label, color: BADGE_COLORS[b.kind] },
+          ]),
+        )}
+        onClose={confirmExit}
+        onFinished={(state) => finishSession(phase.plan, state)}
+      />
+    );
+  }
+
+  return <Results progress={phase.progress} />;
+}
+
+/** «Encontré esto en tus errores»: el momento que tiene que enganchar. */
+function Reveal({ patterns, onGo }: { patterns: CoachPattern[]; onGo: () => void }) {
+  const styles = useStyles();
+  const t = useStrings(coachPatternStrings);
+  useEffect(() => {
+    track('coach_patterns_viewed', { patterns: patterns.length });
+  }, [patterns.length]);
+
+  if (patterns.length === 0) {
+    return (
+      <Screen edges={['top', 'bottom']}>
+        <View style={styles.hero}>
+          <Mascot pose="wave" height={150} />
+          <Text variant="title" align="center" accessibilityRole="header">
+            {t.cleanTitle}
+          </Text>
+          <Text color="text" align="center">
+            {t.cleanBody}
+          </Text>
+        </View>
+        <Button label={t.done} size="lg" onPress={() => router.back()} />
+      </Screen>
+    );
+  }
+  const exercises = buildCoachSession(patterns, 'preview').exercises.length;
+  return (
+    <Screen edges={['top', 'bottom']}>
+      <View style={styles.revealHead}>
+        <Sparkles color={colors.gold} size={28} />
+        <Text variant="title" accessibilityRole="header" style={styles.flex}>
+          {t.revealTitle}
+        </Text>
+      </View>
+      <View style={styles.list}>
+        {patterns.map((p, i) => (
+          <PatternCard key={p.key} pattern={p} index={i} />
+        ))}
+      </View>
+      <Button
+        label={t.revealGo}
+        size="lg"
+        icon={<Play color={colors.onPrimary} fill={colors.onPrimary} size={18} />}
+        onPress={onGo}
+      />
+      <Text variant="caption" color="textMuted" align="center">
+        {t.sessionSub(exercises)}
+      </Text>
+    </Screen>
+  );
+}
+
+/** Antes / después por patrón. */
+function Results({ progress }: { progress: PatternProgress[] }) {
+  const styles = useStyles();
+  const t = useStrings(coachPatternStrings);
+  const anyImproved = progress.some((p) => p.improved);
+  const rows = useMemo(() => progress.filter((p) => p.total > 0), [progress]);
+  return (
+    <Screen edges={['top', 'bottom']}>
+      <View style={styles.hero}>
+        <Mascot pose={anyImproved ? 'wave' : 'thinking'} height={130} />
+        <Text variant="title" align="center" accessibilityRole="header">
+          {t.resultTitle}
+        </Text>
+      </View>
+      <View style={styles.list}>
+        {rows.map((p) => (
+          <View key={p.key} style={styles.result}>
+            <Text variant="bodyStrong" color="textStrong">
+              {p.title}
+            </Text>
+            <View style={styles.resultRow}>
+              <Text variant="caption" color="textMuted">
+                {t.before(p.before)}
+              </Text>
+              <TrendingUp color={p.improved ? colors.success : colors.gold} size={16} />
+              <Text
+                variant="caption"
+                style={[styles.bold, { color: p.improved ? colors.success : colors.gold }]}
+              >
+                {t.today(p.right, p.total)}
+              </Text>
+            </View>
+            <View style={styles.track}>
+              <View
+                style={[
+                  styles.fill,
+                  {
+                    width: `${Math.max(4, p.accuracy)}%`,
+                    backgroundColor: p.improved ? colors.success : colors.gold,
+                  },
+                ]}
+              />
+            </View>
+            <Text variant="caption" color={p.improved ? 'success' : 'text'} style={styles.bold}>
+              {p.improved ? t.improved : t.keep}
+            </Text>
+          </View>
+        ))}
+      </View>
+      <Button label={t.done} size="lg" onPress={() => router.back()} />
+    </Screen>
+  );
+}
+
+const useStyles = themedStyles(() =>
+  StyleSheet.create({
+    flex: { flex: 1 },
+    bold: { fontWeight: '700' },
+    hero: { alignItems: 'center', gap: spacing.md, paddingTop: spacing.xl },
+    revealHead: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.sm,
+      paddingTop: spacing.md,
+    },
+    list: { gap: spacing.md },
+    result: {
+      gap: spacing.xs,
+      padding: spacing.md,
+      borderRadius: radii.lg,
+      backgroundColor: colors.surface,
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
+    resultRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flexWrap: 'wrap' },
+    track: {
+      height: 8,
+      borderRadius: radii.pill,
+      backgroundColor: colors.inset,
+      overflow: 'hidden',
+    },
+    fill: { height: 8, borderRadius: radii.pill },
+  }),
+);

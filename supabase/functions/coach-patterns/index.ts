@@ -9,6 +9,11 @@
 //        su título, explicación y los ejemplos reales (buildCoachPatterns).
 //   → CoachPatternsResponse (shared/coachPatterns.ts).
 //
+//   POST {action: 'claim', session_id}  (fase 4)
+//     → descuenta la sesión con coach_claim_session (Plus o una de las de prueba) antes de empezar
+//       una sesión de patrones, que se arma en la app. {claimed, session_id}; sin pruebas → 403
+//       coach_trial_exhausted.
+//
 // Separada de learning-session a propósito: si algo falla acá, sólo se ve afectado el Coach; las
 // lecciones y los repasos no pasan por esta función.
 //
@@ -38,6 +43,14 @@ function secretKey(): string {
   }
   return Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 }
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/**
+ * «Unidad» con la que se registra una sesión de patrones en coach_sessions (unit_ids exige 1–3
+ * elementos): así el historial del Coach la distingue de las sesiones por unidades.
+ */
+const PATTERN_SESSION_UNIT = 'coach-patterns';
 
 /** Cuántos errores pendientes se clasifican por llamada y cuántos recientes se resumen. */
 const PENDING_LIMIT = 300;
@@ -69,8 +82,41 @@ Deno.serve(async (req: Request) => {
   const { data: auth, error: authError } = authResult;
   if (authError || !auth.user) return json({ error: 'unauthorized' }, 401);
   const userId = auth.user.id;
+  const body = (await req.json().catch(() => null)) as Record<string, unknown> | null;
 
   try {
+    // Empezar una sesión de patrones: la cuenta el servidor como cualquier sesión del Coach (Plus o
+    // una de las de prueba; coach_claim_session serializa dos teléfonos a la vez). Idempotente por
+    // session_id: reintentar no gasta otra prueba.
+    if (body?.action === 'claim') {
+      const sessionId = body.session_id;
+      if (typeof sessionId !== 'string' || !UUID.test(sessionId)) {
+        return json({ error: 'invalid_request' }, 400);
+      }
+      const course = await admin.rpc('coach_recent_classifications', {
+        p_user: userId,
+        p_limit: 1,
+      });
+      if (course.error) {
+        console.error('coach-patterns: claim/curso:', course.error.message);
+        return json({ error: 'server_error' }, 500);
+      }
+      const claimed = await admin.rpc('coach_claim_session', {
+        p_user: userId,
+        p_session_id: sessionId,
+        p_lang: (course.data as { target_language?: string })?.target_language ?? 'en',
+        p_units: [PATTERN_SESSION_UNIT],
+      });
+      if (claimed.error) {
+        const code = claimed.error.message;
+        if (code === 'coach_trial_exhausted') return json({ error: code }, 403);
+        if (code === 'session_conflict') return json({ error: code }, 409);
+        console.error('coach-patterns: coach_claim_session:', code);
+        return json({ error: 'server_error' }, 500);
+      }
+      return json({ claimed: claimed.data === true, session_id: sessionId });
+    }
+
     // 1–3. Clasificar lo pendiente. Si falla, se sigue con lo que ya estaba clasificado: el Coach
     // muestra lo que puede, nunca un error por esto.
     const pending = await admin.rpc('coach_pending_errors', {

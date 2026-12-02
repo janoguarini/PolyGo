@@ -43,6 +43,8 @@ import {
   themedStyles,
 } from '@/design-system';
 import { useCoachStatus, useImprovedThisMonth, type CoachStatus } from '@/features/coach/api';
+import { PatternCard } from '@/features/coach/PatternCard';
+import { PATTERN_SESSION_UNIT, useCoachPatterns } from '@/features/coach/patterns';
 import { FramedAvatar } from '@/features/cosmetics/FramedAvatar';
 import { coachProgress, sessionAccuracy } from '@/features/coach/progress';
 import type { WordProgressEntry } from '@/features/learning/api';
@@ -51,6 +53,7 @@ import { useMyProfile } from '@/features/profile/hooks';
 import { GoldButton, PLUS_INK } from '@/features/plus/components/GoldButton';
 import { useInterfaceLanguage, useLocale, useStrings } from '@/i18n';
 import { coachStrings } from '@/i18n/screens/coach';
+import { coachPatternStrings } from '@/i18n/screens/coachPatterns';
 
 /** Palabras que se muestran como adelanto de la sesión. */
 const PREVIEW_WORDS = 8;
@@ -75,6 +78,10 @@ export default function CoachScreen() {
   const words = useMyWords();
   const curriculum = useCurriculum();
   const status = useCoachStatus();
+  // Coach por patrones (fase 4): en los cursos con reglas propias (por ahora, inglés para
+  // hispanohablantes) lo primero es lo que detectó en tus errores y la sesión se arma con eso.
+  const patterns = useCoachPatterns();
+  const tp = useStrings(coachPatternStrings);
 
   const units = useMemo<TopicUnit[]>(
     () =>
@@ -135,6 +142,8 @@ export default function CoachScreen() {
   }
 
   const coach = status.data;
+  const patternMode = patterns.data?.supported === true;
+  const found = patternMode ? patterns.data!.patterns.slice(0, 3) : [];
   const weak = diagnosis.status === 'ok' ? diagnosis.weak : [];
   const strong = diagnosis.status === 'insufficient_data' ? [] : diagnosis.strong;
   // Sesión sólo con la unidad completada y al menos COACH.minSession ejercicios: nunca de 1 o 2.
@@ -181,6 +190,56 @@ export default function CoachScreen() {
         </View>
         {coach ? <StatusPill coach={coach} /> : null}
       </View>
+
+      {/* Coach por patrones: lo primero, lo que detectó en TUS errores (con tu ejemplo real). */}
+      {patternMode ? (
+        <View style={styles.patterns}>
+          <Text style={styles.overline}>{tp.overline}</Text>
+          {found.length > 0 ? (
+            found.map((p, i) => <PatternCard key={p.key} pattern={p} index={i} />)
+          ) : (
+            <View style={styles.patternsEmpty}>
+              <Text variant="bodyStrong" color="textStrong">
+                {tp.emptyTitle}
+              </Text>
+              <Text variant="caption" color="text">
+                {tp.emptyBody}
+              </Text>
+            </View>
+          )}
+          {unitGate.unlocked && coach ? (
+            coach.canStart ? (
+              <GoldButton
+                label={found.length > 0 ? tp.startPatterns : tp.startDiagnostic}
+                sublabel={
+                  coach.plus
+                    ? t.startSubPlus
+                    : t.startSubTrial(coach.trialRemaining, coach.trialLimit)
+                }
+                icon={<Play color={PLUS_INK} fill={PLUS_INK} size={18} />}
+                onPress={() => router.push('/coach-session')}
+              />
+            ) : (
+              <View style={[styles.sessionCard, styles.locked]}>
+                <View style={styles.row}>
+                  <View style={styles.lockIcon}>
+                    <Lock color={PLUS_INK} size={16} />
+                  </View>
+                  <Text variant="heading" color="textStrong" style={styles.flex}>
+                    {t.lockedTitle}
+                  </Text>
+                </View>
+                <Text color="text">{t.lockedBody(coach.trialLimit)}</Text>
+                <GoldButton
+                  label={t.unlock}
+                  sublabel={t.unlockSub}
+                  onPress={() => router.push('/plus')}
+                />
+              </View>
+            )
+          ) : null}
+        </View>
+      ) : null}
 
       {/* Lo primero que ves: tu ruta para mejorar tus errores (por mejorar → en control → mejorados). */}
       <LinearGradient
@@ -291,7 +350,7 @@ export default function CoachScreen() {
           unitTitle={bestUnitTitle}
           onLearn={() => router.dismissTo('/')}
         />
-      ) : ready && coach ? (
+      ) : patternMode ? null : ready && coach ? (
         coach.canStart ? (
           <View style={styles.sessionCard}>
             <View style={styles.sessionTop}>
@@ -378,7 +437,7 @@ export default function CoachScreen() {
         />
       ) : null}
 
-      {weak.length > 0 ? (
+      {!patternMode && weak.length > 0 ? (
         <View style={styles.section}>
           <SectionTitle icon={<Target color={colors.streak} size={20} />} title={t.plan} />
           {weak.map((a, i) => (
@@ -616,7 +675,11 @@ function Progress({ coach, units }: { coach: CoachStatus; units: TopicUnit[] }) 
   const t = useStrings(coachStrings);
   const locale = useLocale();
   const progress = coachProgress(coach.sessions);
-  const titleOf = (id: string) => units.find((u) => u.id === id)?.title ?? id;
+  const tp = useStrings(coachPatternStrings);
+  const titleOf = (id: string) =>
+    id === PATTERN_SESSION_UNIT
+      ? tp.patternSessionLabel
+      : (units.find((u) => u.id === id)?.title ?? id);
   return (
     <View style={styles.section}>
       <SectionTitle icon={<TrendingUp color={colors.success} size={20} />} title={t.progress} />
@@ -676,7 +739,7 @@ function Progress({ coach, units }: { coach: CoachStatus; units: TopicUnit[] }) 
                   {acc}%
                 </Text>
               </View>
-            ) : (
+            ) : s.unitIds.includes(PATTERN_SESSION_UNIT) ? null : (
               <Text variant="caption" color="textMuted">
                 {t.notFinished}
               </Text>
@@ -690,6 +753,15 @@ function Progress({ coach, units }: { coach: CoachStatus; units: TopicUnit[] }) 
 
 const useStyles = themedStyles(() =>
   StyleSheet.create({
+    patterns: { gap: spacing.md },
+    patternsEmpty: {
+      gap: spacing.xs,
+      padding: spacing.md,
+      borderRadius: radii.lg,
+      backgroundColor: colors.surface,
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
     flex: { flex: 1 },
     bold: { fontWeight: '700' },
     pressed: { opacity: 0.75 },

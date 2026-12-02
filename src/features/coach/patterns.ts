@@ -1,0 +1,70 @@
+import { useQuery } from '@tanstack/react-query';
+
+import type { CoachPatternsResponse } from '@shared/coachPatterns';
+
+import { useAuth } from '@/features/auth/AuthProvider';
+import { isUnauthorizedFunctionError, recoverSession } from '@/lib/sessionGuard';
+import { requireSupabase } from '@/lib/supabase';
+
+/**
+ * Patrones de error del Coach (Edge Function coach-patterns, sin IA): lo que detectó en tus errores
+ * del curso activo, con el texto listo para mostrar y tus ejemplos reales.
+ */
+
+/** Error de coach-patterns con su código (`{error: código}`). */
+export class CoachPatternsError extends Error {
+  constructor(readonly code: string) {
+    super(code);
+  }
+}
+
+const TIMEOUT_MS = 15_000;
+
+async function invokeCoachPatterns<T>(body: Record<string, unknown>): Promise<T> {
+  const call = () =>
+    requireSupabase().functions.invoke('coach-patterns', { body, timeout: TIMEOUT_MS });
+  let { data, error } = await call();
+  // Sesión vencida en el servidor: se renueva y se reintenta una vez (igual que learning-session).
+  if (error && isUnauthorizedFunctionError(error) && (await recoverSession())) {
+    ({ data, error } = await call());
+  }
+  if (error) {
+    const context = (error as { context?: { json?: () => Promise<unknown> } }).context;
+    const payload = (await context?.json?.().catch(() => null)) as { error?: unknown } | null;
+    throw typeof payload?.error === 'string' ? new CoachPatternsError(payload.error) : error;
+  }
+  return data as T;
+}
+
+export async function fetchCoachPatterns(): Promise<CoachPatternsResponse> {
+  const data = await invokeCoachPatterns<CoachPatternsResponse>({});
+  if (!data || !Array.isArray(data.patterns)) throw new Error('invalid_coach_patterns');
+  return data;
+}
+
+/**
+ * Descuenta la sesión de patrones en el servidor (Plus o una de las de prueba). Idempotente por
+ * sessionId. Sin pruebas: CoachPatternsError('coach_trial_exhausted').
+ */
+export async function claimCoachPatternSession(sessionId: string): Promise<void> {
+  await invokeCoachPatterns<{ claimed: boolean }>({ action: 'claim', session_id: sessionId });
+}
+
+/** Dentro de ['learning']: terminar una lección o un repaso los vuelve a pedir. */
+export const coachPatternKeys = {
+  all: (userId: string) => ['learning', 'coach-patterns', userId] as const,
+};
+
+export function useCoachPatterns(enabled = true) {
+  const { session } = useAuth();
+  const userId = session?.user.id;
+  return useQuery({
+    queryKey: coachPatternKeys.all(userId ?? 'anonymous'),
+    queryFn: fetchCoachPatterns,
+    enabled: Boolean(userId) && enabled,
+    staleTime: 60_000,
+  });
+}
+
+/** Sesiones de patrones en el historial del Coach (coach_sessions con esta «unidad»). */
+export const PATTERN_SESSION_UNIT = 'coach-patterns';

@@ -46,7 +46,12 @@ export type AnalyticsEvent =
   // Anuncios (src/features/ads): por qué Google no dio un video y qué pasó al tocar «Ver video».
   | 'ad_load_failed'
   | 'ad_show_result'
-  | 'ad_energy_claim';
+  | 'ad_energy_claim'
+  // Coach por patrones (src/app/coach-session.tsx): si se percibe el valor y si se termina.
+  | 'coach_patterns_viewed'
+  | 'coach_session_started'
+  | 'coach_diagnostic_completed'
+  | 'coach_session_completed';
 
 type Props = Record<string, string | number | boolean | null | undefined>;
 

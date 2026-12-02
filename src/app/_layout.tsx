@@ -186,6 +186,11 @@ function RootNavigator() {
           <Stack.Screen name="invite-friends" options={{ animation: 'slide_from_bottom' }} />
           <Stack.Screen name="welcome-rewards" options={{ animation: 'slide_from_bottom' }} />
           <Stack.Screen name="coach" options={{ animation: 'slide_from_right' }} />
+          {/* Sesión de patrones del Coach: ya contada en el servidor; salir se confirma con la X. */}
+          <Stack.Screen
+            name="coach-session"
+            options={{ animation: 'slide_from_bottom', gestureEnabled: false }}
+          />
           {/* Panel de administración: sólo janitogap con MFA (lo valida la base). */}
           <Stack.Screen name="admin" options={{ animation: 'slide_from_right' }} />
         </Stack.Protected>
