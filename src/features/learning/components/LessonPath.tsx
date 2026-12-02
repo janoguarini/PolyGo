@@ -15,6 +15,7 @@ import {
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import Animated, {
+  Easing,
   FadeIn,
   useAnimatedStyle,
   useReducedMotion,
@@ -561,6 +562,8 @@ function PathSection({
 
           {open && openPoint ? (
             <LessonPopover
+              // Una instancia por lección: al pasar de una a otra se vuelve a abrir con su animación.
+              key={open.key}
               node={open}
               x={openPoint.x}
               top={
@@ -598,13 +601,14 @@ function NodeLabel({
   const t = useStrings(pathStrings);
   const locked = node.status === 'locked';
   const Icon = LABEL_ICON[node.kind];
+  const press = useInstantPress(onPress);
   return (
     <Pressable
       // El nodo ya es el elemento accesible; el texto sólo agranda la zona de toque.
       accessible={false}
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
-      onPress={onPress}
+      {...press}
       onTouchStart={(e) => e.stopPropagation()}
       style={({ pressed }) => [
         styles.label,
@@ -689,6 +693,7 @@ function LessonNode({
   const golden = node.stars === 3;
   // El tutorial ilumina la lección actual (sólo la vista del nodo actual usa esta ref).
   const tourRef = useTourTarget('learn-lesson');
+  const press = useInstantPress(onPress);
   const iconColor = locked ? colors.textMuted : golden ? colors.background : colors.onPrimary;
 
   if (current) {
@@ -725,7 +730,7 @@ function LessonNode({
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={node.label}
-          onPress={onPress}
+          {...press}
           onTouchStart={(e) => e.stopPropagation()}
           hitSlop={8}
           style={styles.currentRing}
@@ -753,7 +758,7 @@ function LessonNode({
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={node.label}
-        onPress={onPress}
+        {...press}
         // El nodo decide solo (abre el suyo o cierra si ya estaba abierto): que la pantalla no
         // cierre el recuadro antes y lo vuelva a abrir.
         onTouchStart={(e) => e.stopPropagation()}
@@ -797,13 +802,19 @@ function LessonPopover({
   const percent = Math.round((node.bestAccuracy ?? 0) * 100);
   const energy = useEnergy().view;
   const t = useStrings(pathStrings);
+  const reduceMotion = useReducedMotion();
 
   return (
     <Animated.View
-      entering={FadeIn.duration(150)}
+      entering={reduceMotion ? FadeIn.duration(80) : popIn}
       // Los toques dentro del recuadro no llegan a la pantalla, que lo cerraría.
       onTouchStart={(e) => e.stopPropagation()}
-      style={[styles.popover, { top }, !locked && { borderColor: accent.fill }]}
+      style={[
+        styles.popover,
+        // Crece desde la flechita, que apunta a la lección tocada.
+        { top, transformOrigin: [x, 0, 0] },
+        !locked && { borderColor: accent.fill },
+      ]}
     >
       <View
         style={[styles.arrow, { left: x - ARROW / 2 - 1 }, !locked && { borderColor: accent.fill }]}
@@ -851,6 +862,45 @@ function LessonPopover({
       )}
     </Animated.View>
   );
+}
+
+/**
+ * Abre al apoyar el dedo (onPressIn), no al soltarlo: el recuadro aparece en el mismo instante en
+ * que el nodo se hunde. Si después arrastra, la pantalla lo cierra (onScrollBeginDrag). onPress queda
+ * para los lectores de pantalla, que activan sin pressIn; tras un pressIn reciente no repite.
+ */
+function useInstantPress(action: () => void) {
+  const pressedInAt = useRef(0);
+  return {
+    onPressIn: () => {
+      pressedInAt.current = Date.now();
+      action();
+    },
+    onPress: () => {
+      if (Date.now() - pressedInAt.current > 1500) action();
+    },
+  };
+}
+
+/** Cuánto dura la salida del recuadro. Arranca al apoyar el dedo, así que no demora nada. */
+const POP_MS = 220;
+/** Desde qué tamaño sale (0.5 = la mitad): cuanto más chico, más se nota que sale del círculo. */
+const POP_FROM = 0.5;
+
+/**
+ * Recuadro de la lección: sale del círculo tocado (crece desde la flecha) con un mínimo sobrepaso al
+ * final. Corre en el hilo de UI (animación de entrada de Reanimated): no frena la app.
+ */
+function popIn() {
+  'worklet';
+  const ease = { duration: POP_MS, easing: Easing.out(Easing.back(1.3)) };
+  return {
+    initialValues: { opacity: 0, transform: [{ translateY: -14 }, { scale: POP_FROM }] },
+    animations: {
+      opacity: withTiming(1, { duration: 110 }),
+      transform: [{ translateY: withTiming(0, ease) }, { scale: withTiming(1, ease) }],
+    },
+  };
 }
 
 function PulseRing({ color }: { color: string }) {
