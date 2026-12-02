@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import type { ReactNode } from 'react';
 
 import type { ArcadeSnapshot } from '@shared/arcade';
@@ -435,6 +435,20 @@ describe('buscando rival (pantalla oscura de Word Rush)', () => {
     expect(allText()).not.toMatch(/arcade/i);
     await fireEvent.press(screen.getByRole('button', { name: 'Cancelar búsqueda' }));
     expect(onCancel).toHaveBeenCalledTimes(1);
+  });
+
+  it('el contador arranca al tocar Buscar, antes de que el servidor confirme la cola', async () => {
+    jest.useFakeTimers();
+    try {
+      await render(<ArcadeSearching waitedMs={0} onCancel={jest.fn()} />);
+      expect(screen.getByText('0:00')).toBeTruthy();
+      await act(async () => {
+        jest.advanceTimersByTime(2_100);
+      });
+      expect(screen.getByText('0:02')).toBeTruthy();
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   it('en inglés, igual de neutral', async () => {

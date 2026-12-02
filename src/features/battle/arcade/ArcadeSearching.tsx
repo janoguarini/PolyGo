@@ -1,6 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { Timer } from 'lucide-react-native';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, {
   Easing,
@@ -51,8 +51,19 @@ export function ArcadeSearching({
   const profile = data?.profile;
   const rating = data?.rating;
 
-  const mm = Math.floor(waitedMs / 60_000);
-  const ss = String(Math.floor(waitedMs / 1000) % 60).padStart(2, '0');
+  // El contador corre desde que tocaste «Buscar partida», no desde que el servidor te pone en la
+  // cola (eso tarda 2-3 s y el reloj se quedaba en 0:00). Cuando llega la espera del servidor, se
+  // toma la mayor de las dos para que el número nunca retroceda.
+  const [startedAt] = useState(() => Date.now());
+  const [now, setNow] = useState(startedAt);
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), 250);
+    return () => clearInterval(id);
+  }, []);
+  const shownMs = Math.max(waitedMs, now - startedAt);
+
+  const mm = Math.floor(shownMs / 60_000);
+  const ss = String(Math.floor(shownMs / 1000) % 60).padStart(2, '0');
   const seconds = Math.round(durationMs / 1000);
   const language = profile?.target_language ? languageName(profile.target_language, ui) : null;
 
