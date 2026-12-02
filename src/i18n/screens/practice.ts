@@ -22,7 +22,7 @@ export const practiceStrings = defineStrings({
     topicReview: 'Repaso por tema',
     topicReviewSub: 'Elige qué practicar',
     coach: 'Coach',
-    coachSub: 'Detecta tus errores y arma sesiones cortas para corregirlos',
+    coachSub: 'Detecta tus errores y arma sesiones personalizadas para corregirlos',
     coachTrial: (n: number) =>
       n === 1 ? 'Te queda 1 sesión gratis' : `Pruébalo: ${n} sesiones gratis`,
     plus: 'Plus',
@@ -56,7 +56,7 @@ export const practiceStrings = defineStrings({
     topicReview: 'Review by topic',
     topicReviewSub: 'Pick what to practice',
     coach: 'Coach',
-    coachSub: 'Finds your mistakes and builds short sessions to fix them',
+    coachSub: 'Finds your mistakes and builds personalized sessions to fix them',
     coachTrial: (n: number) => (n === 1 ? '1 free session left' : `Try it: ${n} free sessions`),
     plus: 'Plus',
     plusA11y: 'PolyGo Plus feature',
@@ -89,7 +89,7 @@ export const practiceStrings = defineStrings({
     topicReview: 'Revisão por tema',
     topicReviewSub: 'Escolha o que praticar',
     coach: 'Coach',
-    coachSub: 'Encontra seus erros e monta sessões curtas para corrigi-los',
+    coachSub: 'Encontra seus erros e monta sessões personalizadas para corrigi-los',
     coachTrial: (n: number) =>
       n === 1 ? 'Resta 1 sessão grátis' : `Experimente: ${n} sessões grátis`,
     plus: 'Plus',
@@ -123,7 +123,7 @@ export const practiceStrings = defineStrings({
     topicReview: 'Ripasso per argomento',
     topicReviewSub: 'Scegli cosa esercitare',
     coach: 'Coach',
-    coachSub: 'Trova i tuoi errori e prepara sessioni brevi per correggerli',
+    coachSub: 'Trova i tuoi errori e prepara sessioni personalizzate per correggerli',
     coachTrial: (n: number) =>
       n === 1 ? 'Ti resta 1 sessione gratis' : `Provalo: ${n} sessioni gratis`,
     plus: 'Plus',
@@ -157,7 +157,7 @@ export const practiceStrings = defineStrings({
     topicReview: 'Révision par thème',
     topicReviewSub: 'Choisis quoi pratiquer',
     coach: 'Coach',
-    coachSub: 'Repère tes erreurs et prépare des sessions courtes pour les corriger',
+    coachSub: 'Repère tes erreurs et prépare des sessions personnalisées pour les corriger',
     coachTrial: (n: number) =>
       n === 1 ? 'Il te reste 1 session gratuite' : `Essaie-le : ${n} sessions gratuites`,
     plus: 'Plus',

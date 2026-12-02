@@ -75,7 +75,8 @@ import { buildReviewExercises } from '@/features/learning/review';
 import { pickSpeakingExercises } from '@/features/learning/speaking';
 import { SessionLanguageProvider } from '@/features/learning/SessionLanguageProvider';
 import { useCelebrationGate } from '@/features/learning/useCelebrationGate';
-import { useEnergy } from '@/features/plus/api';
+import { consumePracticeEnergy, useEnergy } from '@/features/plus/api';
+import { NoEnergyState } from '@/features/plus/components/NoEnergyState';
 import { useXp, type XpState } from '@/features/xp/api';
 import { XpRewardCard } from '@/features/xp/XpRewardCard';
 import { useStrings } from '@/i18n';
@@ -100,7 +101,7 @@ const PRACTICE_SIZE = 10;
  * servidor, pero sólo el primer intento es evidencia.
  * practice / mistakes: práctica libre con palabras ya estudiadas; no se envía al servidor
  * para no adelantar los repasos.
- * Todo lo que no es smart ni topic es gratis. Ningún repaso usa energía.
+ * Todo lo que no es smart ni topic es gratis. La práctica libre gasta energía como una lección.
  */
 type ReviewMode = 'review' | 'practice' | 'mistakes' | 'smart' | 'topic' | 'coach';
 
@@ -578,8 +579,9 @@ function PersistentHelp({
 }
 
 /**
- * Práctica de la app: practice y mistakes. No se envía al servidor ni cambia los repasos. Desde el
- * cierre de la fase 5 el repaso básico ya no se juega acá: lo arma, corrige y guarda el servidor.
+ * Práctica de la app: practice y mistakes. No se envía al servidor ni cambia los repasos (practice sí
+ * cobra su energía al terminar). Desde el cierre de la fase 5 el repaso básico ya no se juega acá: lo
+ * arma, corrige y guarda el servidor.
  */
 function LegacyReviewScreen({ mode }: { mode: 'practice' | 'mistakes' }) {
   useTheme();
@@ -614,7 +616,18 @@ function LegacyReviewScreen({ mode }: { mode: 'practice' | 'mistakes' }) {
     });
   }
 
-  const legacyStarted = review !== null && review.exercises.length > 0;
+  // Práctica libre gasta energía como una lección: se decide al entrar (igual que lesson/[id]) y se
+  // cobra al terminar. Si no se pudo leer la energía, se juega igual y el servidor decide al cobrar.
+  const charges = mode === 'practice';
+  const energy = useEnergy();
+  const qc = useQueryClient();
+  const [canPlay, setCanPlay] = useState<boolean | null>(charges ? null : true);
+  if (canPlay !== true && (energy.view || energy.isError)) {
+    const next = energy.view ? energy.view.canStartLesson : true;
+    if (next !== canPlay) setCanPlay(next);
+  }
+
+  const legacyStarted = review !== null && review.exercises.length > 0 && canPlay === true;
   useEffect(() => {
     if (legacyStarted) track('review_started', { mode });
   }, [legacyStarted, mode]);
@@ -623,13 +636,25 @@ function LegacyReviewScreen({ mode }: { mode: 'practice' | 'mistakes' }) {
       void recordPractice();
       track('review_completed', { mode, accuracy: sessionStats(state).accuracy });
       setFinished({ state, endedAt: new Date() });
+      if (charges) {
+        // Sin red o sin energía (otro dispositivo la gastó) no se bloquea el resultado.
+        void consumePracticeEnergy(sessionId)
+          .catch(() => {})
+          .finally(() => void qc.invalidateQueries({ queryKey: ['learning', 'energy'] }));
+      }
     },
-    [mode],
+    [mode, charges, sessionId, qc],
   );
 
-  if (myWords.isPending || pool.isPending || (!review && !myWords.isError && !pool.isError)) {
+  if (
+    myWords.isPending ||
+    pool.isPending ||
+    canPlay === null ||
+    (!review && !myWords.isError && !pool.isError)
+  ) {
     return <LoadingState label={t.preparingPractice} />;
   }
+  if (!canPlay && energy.view) return <NoEnergyState view={energy.view} />;
   if (myWords.isError || pool.isError || !review) {
     return (
       <Screen edges={['top', 'bottom']} scroll={false}>

@@ -33,6 +33,17 @@ export async function fetchEnergy(): Promise<EnergyReading> {
   return { snapshot, offsetMs };
 }
 
+/**
+ * Cobra la energía de una Práctica libre terminada (lo mismo que una lección; con Plus no gasta).
+ * Idempotente por sesión: reintentar nunca cobra dos veces. Rechaza con `no_energy` si no alcanza.
+ */
+export async function consumePracticeEnergy(sessionId: string): Promise<void> {
+  const { error } = await requireSupabase().rpc('consume_practice_energy', {
+    p_session_id: sessionId,
+  });
+  if (error) throw error;
+}
+
 /** Re-render periódico para que la cuenta regresiva avance. */
 function useNow(intervalMs: number | null): number {
   const [now, setNow] = useState(() => Date.now());

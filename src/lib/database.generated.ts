@@ -6877,6 +6877,7 @@ export type Database = {
       };
       complete_tutorial: { Args: never; Returns: undefined };
       consume_lesson_energy: { Args: { p_user: string }; Returns: number };
+      consume_practice_energy: { Args: { p_session_id: string }; Returns: Json };
       content_prefix_allowed: {
         Args: { p_language: string; p_prefix: string };
         Returns: boolean;

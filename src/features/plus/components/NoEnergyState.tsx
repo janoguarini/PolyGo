@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Dumbbell, Swords, Zap } from 'lucide-react-native';
+import { Swords, Zap } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 
 import { ENERGY, type EnergyView } from '@shared/energy';
@@ -11,8 +11,8 @@ import { energyStrings, energyWait } from '../strings';
 import { EnergyPanel } from './Energy';
 
 /**
- * En lugar del reproductor cuando no queda energía. No es un muro: propone lo que sigue siendo
- * gratis (repaso, ranked) y deja Plus como una opción más, sin insistir.
+ * En lugar del reproductor (lección o Práctica libre) cuando no queda energía. No es un muro:
+ * propone lo que sigue siendo gratis (Ranked) y deja la recarga y Plus como opciones, sin insistir.
  */
 export function NoEnergyState({ view }: { view: EnergyView }) {
   useTheme();
@@ -32,15 +32,9 @@ export function NoEnergyState({ view }: { view: EnergyView }) {
       <EnergyPanel compact />
       <View style={styles.actions}>
         <Button
-          label={t.reviewFree}
-          size="lg"
-          icon={<Dumbbell color={colors.onPrimary} size={18} />}
-          onPress={() => router.dismissTo('/practice')}
-        />
-        <Button
           label={t.playRanked}
-          variant="secondary"
-          icon={<Swords color={colors.text} size={18} />}
+          size="lg"
+          icon={<Swords color={colors.onPrimary} size={18} />}
           onPress={() => router.dismissTo('/ranked')}
         />
         <Button label={t.backToPath} variant="ghost" onPress={() => router.back()} />

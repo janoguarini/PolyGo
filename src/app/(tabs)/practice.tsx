@@ -1,22 +1,10 @@
-import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import {
-  Brain,
-  CalendarDays,
-  ChevronRight,
-  CircleCheck,
-  Layers,
-  Play,
-  Sparkles,
-  Target,
-  Zap,
-} from 'lucide-react-native';
-import { useRef, useState, type ReactNode } from 'react';
+import { Brain, ChevronRight, Layers, Sparkles, Zap } from 'lucide-react-native';
+import { useRef, type ReactNode } from 'react';
 import { StyleSheet, View, type ScrollViewInstance } from 'react-native';
 
 import {
   BrandCard,
-  Button,
   ErrorState,
   LoadingState,
   Mascot,
@@ -39,9 +27,9 @@ import { practiceStrings } from '@/i18n/screens/practice';
 import { useTabPressScroll } from '@/lib/useTabPressScroll';
 
 /**
- * Repaso: palabra del día, los repasos que tocan hoy y el entrenamiento: Práctica libre (gratis, la
- * unidad que estudia), Repaso por tema (Plus) y el Coach (Plus, con sesiones de prueba), que es la
- * estrella. Menos es más: el repaso inteligente y los puntos débiles quedaron dentro del Coach.
+ * Repaso: palabra del día, el Coach (Plus, con sesiones de prueba), que es la estrella, y el
+ * entrenamiento: Práctica libre (gratis, la unidad que estudia) y Repaso por tema (Plus). Menos es
+ * más: la tarjeta de repasos pendientes, el repaso inteligente y los puntos débiles ya no están.
  */
 export default function PracticeScreen() {
   const styles = useStyles();
@@ -52,15 +40,11 @@ export default function PracticeScreen() {
   const coach = useCoachStatus();
   const scrollRef = useRef<ScrollViewInstance>(null);
   useTabPressScroll(scrollRef);
-  // Referencia temporal fija por montaje de la pantalla (se actualiza al refrescar).
-  const [now, setNow] = useState(() => Date.now());
-
   if (words.isPending) return <LoadingState />;
   if (words.isError || !words.data) return <ErrorState onRetry={() => void words.refetch()} />;
 
-  const entries = words.data;
-  const due = entries.filter((e) => e.nextReviewAt && new Date(e.nextReviewAt).getTime() <= now);
-  const empty = entries.length === 0;
+  // Sin palabras estudiadas todavía, la práctica y los temas quedan apagados.
+  const empty = words.data.length === 0;
   // Sin Plus: cuántas sesiones de prueba del Coach le quedan (lo dice el servidor).
   const coachTrial =
     plus === true || !coach.data || coach.data.plus
@@ -72,10 +56,7 @@ export default function PracticeScreen() {
   return (
     <Screen
       scrollRef={scrollRef}
-      onRefresh={() => {
-        setNow(Date.now());
-        void words.refetch();
-      }}
+      onRefresh={() => void words.refetch()}
       refreshing={words.isRefetching}
     >
       <View style={styles.header}>
@@ -125,76 +106,7 @@ export default function PracticeScreen() {
         </BrandCard>
       ) : null}
 
-      <TourTarget id="practice-today">
-        <BrandCard glow={due.length > 0} contentStyle={styles.todayCard}>
-          <View style={styles.todayTop}>
-            <View style={styles.chip}>
-              <CalendarDays color={colors.textStrong} size={16} />
-              <Text variant="bodyStrong" color="textStrong">
-                {t.forToday}
-              </Text>
-            </View>
-            {!empty ? (
-              <View style={[styles.chip, styles.chipAccent]}>
-                {due.length === 0 ? <CircleCheck color={colors.success} size={14} /> : null}
-                <Text variant="caption" color="primarySoft" style={styles.bold}>
-                  {t.pending(due.length)}
-                </Text>
-              </View>
-            ) : null}
-          </View>
-          <View style={styles.todayBody}>
-            <View style={styles.todayText}>
-              <Text variant="heading" color="textStrong">
-                {due.length > 0 ? t.haveReviews : empty ? t.nothingToReview : t.upToDate}
-              </Text>
-              <Text color="text">
-                {empty ? t.emptyCaption : due.length > 0 ? t.reviewCaption : t.upToDateCaption}
-              </Text>
-            </View>
-            <TargetArt />
-          </View>
-          {empty ? (
-            <Button label={t.firstLesson} onPress={() => router.navigate('/')} />
-          ) : (
-            <Button
-              label={t.reviewNow}
-              size="lg"
-              icon={<Play color={colors.onPrimary} fill={colors.onPrimary} size={18} />}
-              disabled={due.length === 0}
-              onPress={() => router.push('/review')}
-            />
-          )}
-        </BrandCard>
-      </TourTarget>
-
-      <View style={styles.sectionTitle}>
-        <Zap color={colors.primarySoft} size={22} />
-        <Text variant="heading" color="textStrong">
-          {t.training}
-        </Text>
-      </View>
-      <View style={styles.grid}>
-        {/* Primero lo gratis, después lo de Plus. */}
-        <TrainingTile
-          icon={<Zap color={colors.primarySoft} size={30} />}
-          title={t.freePractice}
-          subtitle={t.freePracticeSub}
-          disabled={empty}
-          onPress={() => router.push({ pathname: '/review', params: { mode: 'practice' } })}
-        />
-        <TrainingTile
-          icon={<Layers color={colors.primarySoft} size={30} />}
-          title={t.topicReview}
-          subtitle={t.topicReviewSub}
-          badge={plus === true ? undefined : <PlusCrownPill label={t.plus} a11y={t.plusA11y} />}
-          disabled={empty}
-          // Lo ven todos: sin Plus, la pantalla muestra sus temas con candado y lleva a Plus.
-          onPress={() => router.push('/review-topics')}
-        />
-      </View>
-
-      {/* Coach, la estrella: el diagnóstico es gratis; las sesiones, Plus o las de prueba. */}
+      {/* Coach, la estrella: justo debajo de la palabra del día, antes del entrenamiento. */}
       <BrandCard
         highlight
         glow
@@ -223,6 +135,35 @@ export default function PracticeScreen() {
         </View>
         <ChevronRight color={colors.textMuted} size={22} />
       </BrandCard>
+
+      <View style={styles.sectionTitle}>
+        <Zap color={colors.primarySoft} size={22} />
+        <Text variant="heading" color="textStrong">
+          {t.training}
+        </Text>
+      </View>
+      {/* El tour de bienvenida señala acá el paso «repasar lo que aprendiste». */}
+      <TourTarget id="practice-today">
+        <View style={styles.grid}>
+          {/* Primero lo gratis, después lo de Plus. */}
+          <TrainingTile
+            icon={<Zap color={colors.primarySoft} size={30} />}
+            title={t.freePractice}
+            subtitle={t.freePracticeSub}
+            disabled={empty}
+            onPress={() => router.push({ pathname: '/review', params: { mode: 'practice' } })}
+          />
+          <TrainingTile
+            icon={<Layers color={colors.primarySoft} size={30} />}
+            title={t.topicReview}
+            subtitle={t.topicReviewSub}
+            badge={plus === true ? undefined : <PlusCrownPill label={t.plus} a11y={t.plusA11y} />}
+            disabled={empty}
+            // Lo ven todos: sin Plus, la pantalla muestra sus temas con candado y lleva a Plus.
+            onPress={() => router.push('/review-topics')}
+          />
+        </View>
+      </TourTarget>
 
       <WidgetsCard />
     </Screen>
@@ -256,21 +197,6 @@ function HighlightedExample({ sentence, word }: { sentence: string; word: string
 /** Primera letra en mayúscula (la palabra del día se destaca como título). */
 function capitalize(text: string): string {
   return text ? text.charAt(0).toLocaleUpperCase() + text.slice(1) : text;
-}
-
-/** Diana con degradé violeta (el ícono del diseño, sin imagen). */
-function TargetArt() {
-  const styles = useStyles();
-  return (
-    <LinearGradient
-      colors={[colors.primaryBright, colors.primaryPressed]}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 1, y: 1 }}
-      style={styles.target}
-    >
-      <Target color={colors.onPrimary} size={52} strokeWidth={2.2} />
-    </LinearGradient>
-  );
 }
 
 function TrainingTile(props: {
@@ -356,35 +282,6 @@ const useStyles = themedStyles(() =>
     },
     example: { lineHeight: 24, textAlign: 'center' },
     highlight: { color: colors.gold, backgroundColor: 'rgba(245,197,66,0.18)' },
-    todayCard: { gap: spacing.md, padding: spacing.lg },
-    todayTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-    chip: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: spacing.xs,
-      paddingHorizontal: spacing.md,
-      paddingVertical: spacing.xs,
-      borderRadius: radii.pill,
-      backgroundColor: colors.inset,
-      borderWidth: 1,
-      borderColor: colors.brandBorder,
-    },
-    chipAccent: {
-      paddingVertical: spacing.xxs,
-      backgroundColor: 'rgba(139,92,246,0.18)',
-      borderColor: 'rgba(139,92,246,0.45)',
-    },
-    todayBody: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-    todayText: { flex: 1, gap: spacing.xs },
-    target: {
-      width: 88,
-      height: 88,
-      borderRadius: 44,
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderWidth: 2,
-      borderColor: 'rgba(255,255,255,0.18)',
-    },
     sectionTitle: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
     grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
     // Dos por fila: casi la mitad del ancho; flexGrow reparte el resto entre columnas.
