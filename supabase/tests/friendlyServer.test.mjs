@@ -168,3 +168,62 @@ test('sólo el servidor (service_role) puede usarlas', async () => {
     /permission denied/,
   );
 });
+
+test('idioma elegido: el desafío es en ese idioma aunque ninguno lo estudie, y el amigo entra igual', async () => {
+  const [host, guest] = await friends('fl');
+  // El anfitrión estudia inglés y el amigo italiano; desafía en portugués (ninguno lo estudia).
+  await db.query(`update public.profiles set target_language = 'en' where id = $1`, [host]);
+  await db.query(`update public.profiles set target_language = 'it' where id = $1`, [guest]);
+  const { code } = (
+    await rpc(host, `select public.invite_friend_to_battle($1, 'pt') as r`, [guest])
+  )[0].r;
+  assert.equal((await hostWait(code, host)).language_code, 'pt');
+  assert.deepEqual(await join(code, guest), { host_id: host, language_code: 'pt' });
+
+  const battleId = randomUUID();
+  await startFriendly(battleId, code, host, guest);
+  const battle = (await db.query('select * from public.battles where id = $1', [battleId])).rows[0];
+  assert.equal(battle.language_code, 'pt');
+  assert.equal(battle.is_ranked, false);
+  // Sin rating en portugués: los asientos quedan sin rating y no se crea ninguno.
+  const seats = (
+    await db.query(
+      'select user_id, rating_before from public.battle_players where battle_id = $1',
+      [battleId],
+    )
+  ).rows;
+  assert.equal(seats.length, 2);
+  assert.ok(seats.every((s) => s.rating_before === null));
+  const ptRatings = (
+    await db.query(
+      `select count(*)::int as n from public.player_ratings where language_code = 'pt' and user_id = any($1)`,
+      [[host, guest]],
+    )
+  ).rows[0].n;
+  assert.equal(ptRatings, 0);
+});
+
+test('idioma elegido: sin idioma, el que estudia el anfitrión; uno sin Ranked o inventado, no', async () => {
+  const [host, guest] = await friends('fd');
+  const target = (
+    await db.query('select target_language from public.profiles where id = $1', [host])
+  ).rows[0].target_language;
+  const { code } = await invite(host, guest);
+  assert.equal((await hostWait(code, host)).language_code, target);
+
+  await assert.rejects(
+    rpc(host, `select public.invite_friend_to_battle($1, 'xx')`, [guest]),
+    /language_unavailable/,
+  );
+  await db.query(`update public.languages set ranked_available = false where code = 'fr'`);
+  try {
+    await assert.rejects(
+      rpc(host, `select public.create_friend_challenge('fr')`),
+      /language_unavailable/,
+    );
+  } finally {
+    await db.query(`update public.languages set ranked_available = true where code = 'fr'`);
+  }
+  const own = (await rpc(host, `select public.create_friend_challenge('zh') as r`))[0].r;
+  assert.equal((await hostWait(own.code, host)).language_code, 'zh');
+});

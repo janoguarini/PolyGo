@@ -17,7 +17,10 @@ export const humanMatchApi: HumanMatchApi & {
   leave(): Promise<{ battle_id: string | null }>;
   get(battleId: string): Promise<HumanMatchSetup>;
   /** Con inviteeId, el desafío va dirigido a ese amigo (sólo él lo puede aceptar). */
-  createChallenge(inviteeId?: string): Promise<{ code: string; expires_at: number }>;
+  createChallenge(
+    inviteeId?: string,
+    language?: string,
+  ): Promise<{ code: string; expires_at: number }>;
   challengeStatus(code: string): Promise<ChallengeStatus>;
   acceptChallenge(code: string): Promise<{ status: 'matched'; battle_id: string }>;
   cancelChallenge(code: string): Promise<void>;
@@ -39,10 +42,12 @@ export const humanMatchApi: HumanMatchApi & {
     if (error) throw error;
     return data as unknown as HumanMatchSetup;
   },
-  async createChallenge(inviteeId) {
+  async createChallenge(inviteeId, language) {
+    // Sin idioma no se manda el parámetro: la base usa el que estudia el anfitrión.
+    const lang = language ? { p_language: language } : {};
     const { data, error } = inviteeId
-      ? await requireSupabase().rpc('invite_friend_to_battle', { p_user_id: inviteeId })
-      : await requireSupabase().rpc('create_friend_challenge');
+      ? await requireSupabase().rpc('invite_friend_to_battle', { p_user_id: inviteeId, ...lang })
+      : await requireSupabase().rpc('create_friend_challenge', lang);
     if (error) throw error;
     return data as unknown as { code: string; expires_at: number };
   },

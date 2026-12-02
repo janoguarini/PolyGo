@@ -60,6 +60,11 @@ export function connectErrorCode(error: Error): ErrorCode | 'connection' {
     : 'connection';
 }
 
+/** Si `code` es un código de error conocido (los que tienen mensaje propio), no uno de red. */
+export function isErrorCode(code: unknown): code is ErrorCode {
+  return typeof code === 'string' && code !== 'connection' && code in battleErrorStrings.es;
+}
+
 /** Mensaje para mostrar de un código de error, en el idioma de la interfaz (ver strings.ts). */
 export function battleErrorMessage(code: ErrorCode | 'connection'): string {
   return getStrings(battleErrorStrings)[code];

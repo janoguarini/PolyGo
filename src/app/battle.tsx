@@ -59,6 +59,7 @@ import { battleStrings, cancelStrings } from '@/features/battle/strings';
 import { useLocalBattleSession, type ChallengeRole } from '@/features/battle/useLocalBattleSession';
 import { FramedAvatar } from '@/features/cosmetics/FramedAvatar';
 import { SessionLanguageProvider } from '@/features/learning/SessionLanguageProvider';
+import { setSpeechLanguage } from '@/features/learning/speech';
 import { useMyProfile } from '@/features/profile/hooks';
 import { useXp, type XpState } from '@/features/xp/api';
 import { XpRewardCard } from '@/features/xp/XpRewardCard';
@@ -119,16 +120,20 @@ export default function BattleScreen() {
     friendName?: string;
     /** Modo elegido en /challenge-friend (hoy siempre word_rush). */
     game?: string;
+    /** Idioma elegido para el desafío en /challenge-friend (puede no ser el que estudia). */
+    language?: string;
   }>();
   const targetLanguage = useMyProfile().data?.profile.target_language;
-  // Idiomas sin banco de palabras suficiente: no hay partidas (tampoco desde un link o invitación).
-  if (targetLanguage && !languageConfig(targetLanguage).ranked) {
+  const isChallenge = params.challenge === 'host' || Boolean(params.code);
+  // Idiomas sin banco de palabras suficiente: no hay Ranked. Los desafíos van en el idioma elegido al
+  // crearlos (siempre uno con partidas; la base lo controla), no en el del perfil.
+  if (!isChallenge && targetLanguage && !languageConfig(targetLanguage).ranked) {
     return <RankedUnavailable language={targetLanguage} />;
   }
   if (params.challenge === 'host') {
     return (
       <ChallengeBattle
-        challenge={{ role: 'host', inviteeId: params.friend }}
+        challenge={{ role: 'host', inviteeId: params.friend, language: params.language }}
         inviteeName={params.friend ? params.friendName : undefined}
       />
     );
@@ -180,13 +185,17 @@ function ChallengeBattle({
   inviteeName?: string;
 }) {
   const session = useChallengeSession();
-  // Otra partida: a quien invitaste lo volvés a invitar; con código, un código nuevo.
-  const again: ChallengeRole = challenge.role === 'host' ? challenge : { role: 'host' };
+  // Otra partida: a quien invitaste lo volvés a invitar; con código, un código nuevo (en el mismo
+  // idioma de la partida que acaban de jugar).
+  const again = (): ChallengeRole =>
+    challenge.role === 'host'
+      ? challenge
+      : { role: 'host', language: useBattleStore.getState().languageCode ?? undefined };
   return (
     <BattleView
       session={session}
       inviteeName={inviteeName}
-      onStart={(_, isAgain) => session.start('ranked', isAgain ? again : challenge)}
+      onStart={(_, isAgain) => session.start('ranked', isAgain ? again() : challenge)}
     />
   );
 }
@@ -209,6 +218,14 @@ function BattleView({
   const state = useBattleStore();
   const now = useNow();
   const myProfile = useMyProfile().data?.profile;
+  // Amistoso en otro idioma: mientras dura, la voz habla ese idioma; al salir, vuelve al del perfil.
+  const battleLanguage = state.languageCode;
+  const profileLanguage = myProfile?.target_language;
+  useEffect(() => {
+    if (!battleLanguage || battleLanguage === profileLanguage) return;
+    setSpeechLanguage(battleLanguage);
+    return () => setSpeechLanguage(profileLanguage);
+  }, [battleLanguage, profileLanguage]);
   // XP de antes de cada partida (para mostrar cuánto se ganó en el resultado). Se toma mientras se
   // juega; el servidor la acredita al liquidar.
   const xp = useXp();
@@ -623,7 +640,10 @@ function ChallengeWaiting({
 }) {
   useTheme();
   const t = useStrings(battleScreenStrings);
-  const language = languageConfig(useMyProfile().data?.profile.target_language).code;
+  // El idioma del desafío (el elegido al crearlo) o, sin dato, el que estudia.
+  const chosen = useLocalSearchParams<{ language?: string }>().language;
+  const studied = useMyProfile().data?.profile.target_language;
+  const language = languageConfig(chosen ?? studied).code;
   const share = useCallback(() => {
     const link = Linking.createURL(`challenge/${code}`);
     void Share.share({

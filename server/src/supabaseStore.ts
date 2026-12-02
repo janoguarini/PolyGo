@@ -135,7 +135,7 @@ export function createSupabaseStore(
   logger: Logger = consoleLogger,
 ): BattleStore {
   return {
-    async getPlayer(userId) {
+    async getPlayer(userId, languageCode) {
       const { data: profile, error } = await db
         .from('profiles')
         .select(
@@ -145,6 +145,7 @@ export function createSupabaseStore(
         .maybeSingle();
       if (error) throw error;
       if (!profile?.username || !profile.onboarding_completed_at) return null;
+      const language = languageCode ?? profile.target_language;
 
       // País para el rival: el que eligió, salvo que lo oculte en Configuración (user_settings.show_region).
       // Si la consulta falla, se juega sin país: nunca impide entrar a la cola.
@@ -165,15 +166,17 @@ export function createSupabaseStore(
         .from('player_ratings')
         .select('rating, games_played, wins')
         .eq('user_id', userId)
-        .eq('language_code', profile.target_language)
+        .eq('language_code', language)
         .maybeSingle();
       if (ratingError) throw ratingError;
-      if (!rating) return null;
+      // Amistoso en otro idioma: sin rating ahí, juega con el inicial (y el contenido sale por rango).
+      if (!rating && !languageCode) return null;
+      const outsideLanguage = !rating;
 
       // Sólo para decidir si ofrecer un bot de calibración: la base lo vuelve a contar al empezar.
       const { data: used, error: usedError } = await db.rpc('bot_calibration_used', {
         p_user_id: userId,
-        p_language_code: profile.target_language,
+        p_language_code: language,
       });
       if (usedError) throw usedError;
 
@@ -184,7 +187,7 @@ export function createSupabaseStore(
         .from('battles')
         .select('ended_at, battle_players!inner(score, user_id)')
         .eq('battle_players.user_id', userId)
-        .eq('language_code', profile.target_language)
+        .eq('language_code', language)
         .eq('protocol_version', 3)
         .eq('status', 'completed')
         .order('ended_at', { ascending: false })
@@ -202,7 +205,7 @@ export function createSupabaseStore(
       let courseCode: string | null = null;
       const { data: course, error: courseError } = await (db as unknown as SupabaseClient).rpc(
         'user_course_for',
-        { p_user: userId, p_language: profile.target_language },
+        { p_user: userId, p_language: language },
       );
       if (courseError) {
         logger.warn('user_course_unavailable', { userId, err: courseError.message });
@@ -217,10 +220,11 @@ export function createSupabaseStore(
         avatarPath: profile.avatar_path,
         frameId: profile.frame_id,
         country,
-        languageCode: profile.target_language,
-        rating: rating.rating,
-        gamesPlayed: rating.games_played,
-        wins: rating.wins,
+        languageCode: language,
+        rating: rating?.rating ?? RATING_CONFIG.initialRating,
+        gamesPlayed: rating?.games_played ?? 0,
+        wins: rating?.wins ?? 0,
+        ...(outsideLanguage ? { outsideLanguage: true } : {}),
         botCalibrationLeft: Math.max(0, BOT_CALIBRATION.ratedGames - (used ?? 0)),
         recentScores,
         courseCode,

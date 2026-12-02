@@ -81,7 +81,7 @@ describe('desafío a un amigo por el servidor de partidas (= Ranked, sin ELO)', 
     await act(async () => result.current.start('ranked', { role: 'host', inviteeId: 'beto' }));
     await flush();
 
-    expect(mockCreate).toHaveBeenCalledWith('beto');
+    expect(mockCreate).toHaveBeenCalledWith('beto', undefined);
     expect(mockNotify).toHaveBeenCalledWith('ABC123');
     expect(mockSocket.emitted).toContainEqual({
       event: 'challenge:host',

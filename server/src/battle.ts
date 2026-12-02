@@ -347,6 +347,7 @@ export class Battle {
       mode: this.mode,
       status: this.status,
       yourSlot: seat?.slot ?? 1,
+      languageCode: this.languageCode,
       players: this.seats.map((s): PublicPlayer => ({
         slot: s.slot,
         username: s.info.username,

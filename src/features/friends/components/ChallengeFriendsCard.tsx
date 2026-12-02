@@ -15,7 +15,6 @@ import {
   gradients,
 } from '@/design-system';
 import { mascotChallenge } from '@/design-system/imageData.generated';
-import { DEFAULT_GAME_MODE, GAME_MODES } from '@/features/battle/gameModes';
 import { useStrings } from '@/i18n';
 
 import type { FriendEntry } from '../api';
@@ -33,22 +32,10 @@ const FOX_TUCK = 6;
 const HERO_HEIGHT = FOX_HEIGHT - spacing.lg - FOX_TUCK - spacing.xs;
 
 /**
- * Desafía al amigo. Con un solo modo de juego, de una (le llega la invitación y se espera a que acepte);
- * con más modos, primero la pantalla para elegirlo.
+ * Desafía al amigo: primero la pantalla para elegir el idioma (cualquiera con partidas, aunque ninguno
+ * de los dos lo estudie) y el modo; desde ahí sale la invitación.
  */
 export function challengeFriend(friend: Pick<FriendEntry, 'userId' | 'username'>) {
-  if (GAME_MODES.length === 1) {
-    router.push({
-      pathname: '/battle',
-      params: {
-        challenge: 'host',
-        friend: friend.userId,
-        friendName: friend.username,
-        game: DEFAULT_GAME_MODE,
-      },
-    });
-    return;
-  }
   router.push({
     pathname: '/challenge-friend',
     params: { friend: friend.userId, friendName: friend.username },

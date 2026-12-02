@@ -53,6 +53,11 @@ export interface BattleState {
   friendly: boolean;
   /** Quien desafía, mientras espera al amigo. */
   challenge: { code: string; expiresAt: number } | null;
+  /**
+   * Idioma de la partida (lo manda el servidor; en un amistoso, el que eligió quien desafía). null =
+   * todavía no llegó o servidor viejo: el del perfil.
+   */
+  languageCode: string | null;
   errorCode: ErrorCode | 'connection' | null;
   /** botCalibrationLeft: partidas contra bots con ELO que le quedan (sólo con servidor de partidas). */
   queue: { window: number; waitedMs: number; botCalibrationLeft?: number } | null;
@@ -120,6 +125,7 @@ export const initialBattleState: BattleState = {
   mode: 'ranked',
   friendly: false,
   challenge: null,
+  languageCode: null,
   errorCode: null,
   queue: null,
   battleId: null,
@@ -308,6 +314,7 @@ function applySnapshot(state: BattleState, s: BattleSnapshot, receivedAt: number
     friendly: state.friendly || s.mode === 'friendly',
     errorCode: null,
     battleId: s.battleId,
+    languageCode: s.languageCode ?? state.languageCode,
     rating: s.rating ?? null,
     calibration: s.calibration ?? null,
     yourSlot: s.yourSlot,

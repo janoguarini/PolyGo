@@ -29,6 +29,9 @@ export const challengeFriendStrings = defineStrings({
     noFriendsBody: 'Agrega amigos y desafíalos directo, sin código.',
     addFriends: 'Agregar amigos',
     friendlyShort: 'Amistoso · sin ELO',
+    pickLanguage: 'ELIGE EL IDIOMA',
+    languageNote: 'El que quieran, aunque ninguno de los dos lo estudie.',
+    youStudy: 'Lo estudias',
   },
   en: {
     sendChallenge: 'Send challenge',
@@ -57,6 +60,9 @@ export const challengeFriendStrings = defineStrings({
     noFriendsBody: 'Add friends and challenge them directly, no code needed.',
     addFriends: 'Add friends',
     friendlyShort: 'Friendly · no ELO',
+    pickLanguage: 'PICK A LANGUAGE',
+    languageNote: 'Any of them, even if neither of you is learning it.',
+    youStudy: 'You’re learning it',
   },
   'pt-BR': {
     sendChallenge: 'Enviar desafio',
@@ -84,6 +90,9 @@ export const challengeFriendStrings = defineStrings({
     noFriendsBody: 'Adicione amigos e desafie direto, sem código.',
     addFriends: 'Adicionar amigos',
     friendlyShort: 'Amistoso · sem ELO',
+    pickLanguage: 'ESCOLHA O IDIOMA',
+    languageNote: 'Qualquer um, mesmo que nenhum dos dois estude.',
+    youStudy: 'Você estuda',
   },
   it: {
     sendChallenge: 'Invia sfida',
@@ -112,6 +121,9 @@ export const challengeFriendStrings = defineStrings({
     noFriendsBody: 'Aggiungi amici e sfidali subito, senza codice.',
     addFriends: 'Aggiungi amici',
     friendlyShort: 'Amichevole · senza ELO',
+    pickLanguage: 'SCEGLI LA LINGUA',
+    languageNote: 'Quella che volete, anche se nessuno dei due la studia.',
+    youStudy: 'La studi',
   },
   fr: {
     sendChallenge: 'Envoyer le défi',
@@ -139,5 +151,8 @@ export const challengeFriendStrings = defineStrings({
     noFriendsBody: 'Ajoute des amis et défie-les directement, sans code.',
     addFriends: 'Ajouter des amis',
     friendlyShort: 'Amical · sans ELO',
+    pickLanguage: 'CHOISIS LA LANGUE',
+    languageNote: 'Celle que vous voulez, même si aucun de vous deux ne l’apprend.',
+    youStudy: 'Tu l’apprends',
   },
 });

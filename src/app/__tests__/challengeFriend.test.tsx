@@ -41,6 +41,10 @@ const friend = (over: Record<string, unknown>) => ({
   ...over,
 });
 let mockFriends: ReturnType<typeof friend>[] = [];
+let mockTarget = 'en';
+jest.mock('@/features/profile/hooks', () => ({
+  useMyProfile: () => ({ data: { profile: { target_language: mockTarget } } }),
+}));
 jest.mock('@/features/friends/api', () => ({
   useFriends: () => ({ data: mockFriends, isPending: false }),
 }));
@@ -50,6 +54,7 @@ beforeEach(() => {
   mockReplace.mockClear();
   mockParams = {};
   mockFriends = [];
+  mockTarget = 'en';
 });
 
 describe('Desafiar (centro de desafíos)', () => {
@@ -79,7 +84,17 @@ describe('Desafiar (centro de desafíos)', () => {
     await fireEvent.press(screen.getByRole('button', { name: /^Crear código/ }));
     expect(mockReplace).toHaveBeenCalledWith({
       pathname: '/battle',
-      params: { challenge: 'host', game: 'word_rush' },
+      params: { challenge: 'host', game: 'word_rush', language: 'en' },
+    });
+  });
+
+  it('«Crear código» en otro idioma: el código es en el idioma elegido', async () => {
+    await render(<ChallengeFriendScreen />);
+    await fireEvent.press(screen.getByRole('radio', { name: 'Francés' }));
+    await fireEvent.press(screen.getByRole('button', { name: /^Crear código/ }));
+    expect(mockReplace).toHaveBeenCalledWith({
+      pathname: '/battle',
+      params: { challenge: 'host', game: 'word_rush', language: 'fr' },
     });
   });
 
@@ -89,7 +104,7 @@ describe('Desafiar (centro de desafíos)', () => {
     expect(mockPush).toHaveBeenCalledWith('/invite-friends');
   });
 
-  it('con amigos: quien te desafió primero, y «Desafiar» le manda el desafío de una', async () => {
+  it('con amigos: quien te desafió primero, y «Desafiar» abre la elección de idioma', async () => {
     mockFriends = [
       friend({ userId: 'u1', username: 'zoe', online: true }),
       friend({ userId: 'u2', username: 'bruno', inviteCode: 'ABC234' }),
@@ -99,8 +114,8 @@ describe('Desafiar (centro de desafíos)', () => {
     expect(names).toEqual(['bruno', 'zoe']);
     await fireEvent.press(screen.getAllByRole('button', { name: /zoe/ }).at(-1)!);
     expect(mockPush).toHaveBeenCalledWith({
-      pathname: '/battle',
-      params: { challenge: 'host', friend: 'u1', friendName: 'zoe', game: 'word_rush' },
+      pathname: '/challenge-friend',
+      params: { friend: 'u1', friendName: 'zoe' },
     });
   });
 
@@ -108,10 +123,41 @@ describe('Desafiar (centro de desafíos)', () => {
     mockParams = { friend: 'u1', friendName: 'ana' };
     mockFriends = [friend({})];
     await render(<ChallengeFriendScreen />);
+    // Arranca en el idioma que estudia (marcado como tal).
+    expect(
+      screen.getByRole('radio', { name: 'Inglés, Lo estudias' }).props.accessibilityState,
+    ).toEqual({ selected: true });
     await fireEvent.press(screen.getByRole('button', { name: 'Enviar desafío' }));
     expect(mockReplace).toHaveBeenCalledWith({
       pathname: '/battle',
-      params: { challenge: 'host', friend: 'u1', friendName: 'ana', game: 'word_rush' },
+      params: {
+        challenge: 'host',
+        friend: 'u1',
+        friendName: 'ana',
+        game: 'word_rush',
+        language: 'en',
+      },
+    });
+  });
+
+  it('con un amigo elegido: puede desafiarlo en un idioma que ninguno estudia', async () => {
+    mockParams = { friend: 'u1', friendName: 'ana' };
+    mockFriends = [friend({})];
+    await render(<ChallengeFriendScreen />);
+    expect(
+      screen.getAllByRole('radio', { name: /^(Inglés|Italiano|Portugués|Chino|Francés|Español)/ }),
+    ).toHaveLength(6);
+    await fireEvent.press(screen.getByRole('radio', { name: 'Italiano' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Enviar desafío' }));
+    expect(mockReplace).toHaveBeenCalledWith({
+      pathname: '/battle',
+      params: {
+        challenge: 'host',
+        friend: 'u1',
+        friendName: 'ana',
+        game: 'word_rush',
+        language: 'it',
+      },
     });
   });
 });

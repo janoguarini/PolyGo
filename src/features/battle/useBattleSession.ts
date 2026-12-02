@@ -11,7 +11,7 @@ import { playSound } from '@/lib/sounds';
 import { answerSound } from './answerSound';
 import { currentChallenge, verdictSound } from './arcade/arcadeState';
 
-import { connectBattleSocket, connectErrorCode, type BattleSocket } from './client';
+import { connectBattleSocket, connectErrorCode, isErrorCode, type BattleSocket } from './client';
 import { humanMatchApi } from './humanMatchApi';
 import type { ChallengeRole } from './useLocalBattleSession';
 import { isInBattle } from './state';
@@ -216,7 +216,10 @@ export function useBattleSession() {
       }
       void (async () => {
         try {
-          const created = await humanMatchApi.createChallenge(challenge.inviteeId);
+          const created = await humanMatchApi.createChallenge(
+            challenge.inviteeId,
+            challenge.language,
+          );
           // Desafío dirigido: push al amigo (si falla, igual lo ve en la app abierta).
           if (challenge.inviteeId) notifyBattleInvite(created.code);
           hostingRef.current = created.code;
@@ -247,13 +250,12 @@ export function useBattleSession() {
           };
           declinePollRef.current = setTimeout(() => void poll(), DECLINE_POLL_MS);
         } catch (error) {
+          // Lo que dice la base (sin amistad, idioma sin partidas, límite…) se muestra tal cual; sólo
+          // lo desconocido es «no pudimos conectar».
           const code = (error as { message?: string } | null)?.message;
           dispatch({
             type: 'connection_error',
-            code:
-              code === 'match_rate_limited' || code === 'language_unavailable'
-                ? code
-                : 'connection',
+            code: isErrorCode(code) ? code : 'connection',
           });
         }
       })();

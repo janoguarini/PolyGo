@@ -32,7 +32,9 @@ import { FEEDBACK_MS } from './useBattleSession';
 const QUEUE_POLL_MS = 1_500;
 
 /** Desafío a un amigo: quien lo crea espera con un código; el amigo entra con ese código. */
-export type ChallengeRole = { role: 'host'; inviteeId?: string } | { role: 'guest'; code: string };
+/** Anfitrión: `language` = idioma elegido para el desafío (sin dato, el que estudia). */
+export type ChallengeRole =
+  { role: 'host'; inviteeId?: string; language?: string } | { role: 'guest'; code: string };
 
 /**
  * Misma interfaz que useBattleSession, pero sin servidor de partidas (MVP con Supabase):

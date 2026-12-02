@@ -29,15 +29,20 @@ import {
 import { useFriends, type FriendEntry } from '@/features/friends/api';
 import { ChallengeAction } from '@/features/friends/components/ChallengeFriendsCard';
 import { ChallengeCodeEntry } from '@/features/friends/components/ChallengeCodeEntry';
+import {
+  ChallengeLanguagePicker,
+  defaultChallengeLanguage,
+} from '@/features/friends/components/ChallengeLanguagePicker';
 import { StatusAvatar } from '@/features/friends/components/PlayerRow';
 import { presenceLabel } from '@/features/friends/format';
+import { useMyProfile } from '@/features/profile/hooks';
 import { useStrings } from '@/i18n';
 import { challengeFriendStrings } from '@/i18n/screens/challenge-friend';
 
 /**
  * Desafiar. Sin amigo elegido es el centro de desafíos: «Tengo un código» (casillas que entran solas),
- * «Crear código» y tus amigos con «Desafiar» a un toque. Con `friend` (id) y `friendName`, el desafío
- * dirigido a ese amigo con la elección de modo.
+ * «Crear código» (en el idioma elegido) y tus amigos con «Desafiar». Con `friend` (id) y `friendName`,
+ * el desafío dirigido a ese amigo: elige el idioma (cualquiera con partidas, lo estudien o no) y el modo.
  */
 export default function ChallengeFriendScreen() {
   const params = useLocalSearchParams<{ friend?: string; friendName?: string }>();
@@ -64,6 +69,9 @@ function ChallengeHub() {
   const friends = useFriends();
   const [joining, setJoining] = useState(false);
   const [now] = useState(() => Date.now());
+  const studied = useMyProfile().data?.profile.target_language;
+  const [picked, setLanguage] = useState<string | null>(null);
+  const language = picked ?? defaultChallengeLanguage(studied);
   const mode = GAME_MODES.find((m) => m.id === DEFAULT_GAME_MODE) ?? GAME_MODES[0]!;
   const list = rankFriends(friends.data ?? []);
 
@@ -73,7 +81,10 @@ function ChallengeHub() {
   };
   const createCode = () => {
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-    router.replace({ pathname: '/battle', params: { challenge: 'host', game: mode.id } });
+    router.replace({
+      pathname: '/battle',
+      params: { challenge: 'host', game: mode.id, language },
+    });
   };
   const join = (code: string) => router.replace({ pathname: '/battle', params: { code } });
 
@@ -114,6 +125,17 @@ function ChallengeHub() {
           onPress={createCode}
         />
       </View>
+
+      {/* El idioma del código que se crea (quien entra con un código juega en el de ese código). */}
+      <Text variant="overline" color="textStrong" style={styles.overline}>
+        {s.pickLanguage}
+      </Text>
+      <ChallengeLanguagePicker
+        value={language}
+        onChange={setLanguage}
+        studied={studied}
+        studiedLabel={s.youStudy}
+      />
 
       {joining ? (
         <Animated.View entering={FadeInDown.duration(220)}>
@@ -248,6 +270,9 @@ function DirectChallenge({ friendId, friendName }: { friendId: string; friendNam
   const friends = useFriends();
   const [mode, setMode] = useState<GameModeId>(DEFAULT_GAME_MODE);
   const [now] = useState(() => Date.now());
+  const studied = useMyProfile().data?.profile.target_language;
+  const [picked, setLanguage] = useState<string | null>(null);
+  const language = picked ?? defaultChallengeLanguage(studied);
 
   const friend = friends.data?.find((f) => f.userId === friendId && f.state === 'friends');
   const name = friend?.username ?? friendName;
@@ -255,7 +280,13 @@ function DirectChallenge({ friendId, friendName }: { friendId: string; friendNam
   const start = () => {
     router.replace({
       pathname: '/battle',
-      params: { challenge: 'host', friend: friendId, friendName: name ?? '', game: mode },
+      params: {
+        challenge: 'host',
+        friend: friendId,
+        friendName: name ?? '',
+        game: mode,
+        language,
+      },
     });
   };
 
@@ -297,6 +328,19 @@ function DirectChallenge({ friendId, friendName }: { friendId: string; friendNam
           </View>
         ) : null}
       </Card>
+
+      <Text variant="overline" color="textStrong" style={styles.overline}>
+        {s.pickLanguage}
+      </Text>
+      <ChallengeLanguagePicker
+        value={language}
+        onChange={setLanguage}
+        studied={studied}
+        studiedLabel={s.youStudy}
+      />
+      <Text variant="caption" style={styles.hint}>
+        {s.languageNote}
+      </Text>
 
       <Text variant="overline" color="textStrong" style={styles.overline}>
         {s.pickMode}

@@ -6894,7 +6894,7 @@ export type Database = {
         Args: { p_item_id: string; p_user: string };
         Returns: boolean;
       };
-      create_friend_challenge: { Args: never; Returns: Json };
+      create_friend_challenge: { Args: { p_language?: string }; Returns: Json };
       current_streak: { Args: { p_user: string }; Returns: number };
       curriculum_enable_route: { Args: { p_route_id: string }; Returns: Json };
       curriculum_exercise_visible: {
@@ -7176,7 +7176,10 @@ export type Database = {
       has_ad_free: { Args: { p_user: string }; Returns: boolean };
       has_plus: { Args: { p_user: string }; Returns: boolean };
       human_match_result: { Args: { p_battle_id: string }; Returns: Json };
-      invite_friend_to_battle: { Args: { p_user_id: string }; Returns: Json };
+      invite_friend_to_battle: {
+        Args: { p_language?: string; p_user_id: string };
+        Returns: Json;
+      };
       invite_is_live: {
         Args: { c: Database['public']['Tables']['friend_challenges']['Row'] };
         Returns: boolean;
