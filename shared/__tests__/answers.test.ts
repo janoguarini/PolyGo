@@ -86,9 +86,13 @@ describe('checkAnswer · escritura', () => {
   });
 
   it('acepta un error de tipeo en respuestas largas y lo marca', () => {
-    const v = checkAnswer(translate, text('The chiar is big'));
-    // "chiar" está a distancia 2 (transposición) → no se acepta
-    expect(v.correct).toBe(false);
+    // Corrección flexible (1.1.0): desde 14 letras se perdonan 2 errores («chiar»: transposición).
+    expect(checkAnswer(translate, text('The chiar is big'))).toEqual({
+      correct: true,
+      typo: true,
+      expected: 'The chair is big.',
+    });
+    expect(checkAnswer(translate, text('The chiar is bgi')).correct).toBe(false);
     const typo = checkAnswer(translate, text('The chair is bigg'));
     expect(typo).toEqual({ correct: true, typo: true, expected: 'The chair is big.' });
   });
@@ -122,7 +126,7 @@ describe('checkAnswer · escritura', () => {
     expect(checkAnswer(ex, text('I am Argentinian')).correct).toBe(true);
   });
 
-  it('un apóstrofo que falta no es un error de tipeo', () => {
+  it('un apóstrofo que falta: bien, pero con el aviso de ortografía', () => {
     const wasnt = exercise({
       payload: { type: 'translate_write', source: 'Ella no estaba ocupada.' },
       answer: "She wasn't busy.",
@@ -131,13 +135,20 @@ describe('checkAnswer · escritura', () => {
     // Teclado en español: la tilde aguda cuenta como apóstrofo.
     expect(checkAnswer(wasnt, text('She wasn´t busy')).correct).toBe(true);
     expect(checkAnswer(wasnt, text('She was not busy')).correct).toBe(true);
-    expect(checkAnswer(wasnt, text('She wasnt busy')).correct).toBe(false);
+    expect(checkAnswer(wasnt, text('She wasnt busy'))).toEqual({
+      correct: true,
+      typo: true,
+      expected: "She wasn't busy.",
+    });
 
     const clock = exercise({
       payload: { type: 'translate_write', source: 'Son las tres.' },
       answer: "It is three o'clock.",
     });
-    expect(checkAnswer(clock, text('It is three oclock')).correct).toBe(false);
+    expect(checkAnswer(clock, text('It is three oclock'))).toMatchObject({
+      correct: true,
+      typo: true,
+    });
     expect(checkAnswer(clock, text("It is thre o'clock")).correct).toBe(true);
   });
 });
@@ -235,10 +246,60 @@ describe('chino e idiomas con tildes', () => {
     expect(normalizeAnswer('你好！')).toBe('你好');
   });
 
-  it('las tildes de italiano y portugués cuentan, y el inglés no cambia', () => {
-    expect(checkAnswer(write('sì'), { kind: 'text', value: 'si' }).correct).toBe(false);
-    expect(checkAnswer(write('não'), { kind: 'text', value: 'nao' }).correct).toBe(false);
+  it('una tilde que falta: bien con aviso de ortografía (nunca «correcta» limpia); el inglés no cambia', () => {
+    expect(checkAnswer(write('sì'), { kind: 'text', value: 'si' })).toMatchObject({
+      correct: true,
+      typo: true,
+    });
+    expect(checkAnswer(write('não'), { kind: 'text', value: 'nao' })).toMatchObject({
+      correct: true,
+      typo: true,
+    });
     expect(canonicalForm("I'm 25")).toBe('i am 25');
     expect(canonicalForm('very good')).toBe('very good');
+  });
+});
+
+describe('corrección flexible (corrector 1.1.0): los casos del 2026-12-02', () => {
+  const howAreYou = exercise({
+    type: 'short_answer',
+    payload: { type: 'short_answer', question: 'How are you?', translation: '¿Cómo estás?' },
+    answer: "I'm fine, thank you.",
+    acceptedAnswers: ["I'm fine, thanks.", "I'm fine.", 'Fine, thank you.', 'Fine.', 'Good.'],
+  });
+  const tone = exercise({
+    payload: { type: 'translate_write', source: 'No me gustó su tono.' },
+    answer: "I didn't like his tone.",
+  });
+  const say = (ex: Exercise, value: string) => checkAnswer(ex, { kind: 'text', value });
+
+  it('pregunta abierta: sin apóstrofo vale con aviso; palabras de más valen', () => {
+    expect(say(howAreYou, 'im fine')).toMatchObject({ correct: true, typo: true });
+    expect(say(howAreYou, "I'm fine, and you?")).toMatchObject({ correct: true, typo: false });
+    expect(say(howAreYou, 'I am fine thank you very much')).toMatchObject({ correct: true });
+    expect(say(howAreYou, 'fine thanks and you')).toMatchObject({ correct: true });
+    // Lo que no responde la pregunta sigue mal.
+    expect(say(howAreYou, 'thank you').correct).toBe(false);
+    expect(say(howAreYou, 'I am hungry').correct).toBe(false);
+  });
+
+  it('«su»: his, her o their valen igual', () => {
+    expect(say(tone, "I didn't like her tone")).toMatchObject({ correct: true, typo: false });
+    expect(say(tone, 'I didnt like their tone')).toMatchObject({ correct: true, typo: true });
+    expect(say(tone, "I didn't like my tone").correct).toBe(false);
+  });
+
+  it('comas, puntos y mayúsculas no importan; contracciones sin apóstrofo, con aviso', () => {
+    expect(say(tone, 'i didnt like his tone')).toMatchObject({ correct: true, typo: true });
+    expect(say(tone, 'I did not like his tone')).toMatchObject({ correct: true, typo: false });
+    expect(say(tone, 'I DIDN’T LIKE HIS TONE!!')).toMatchObject({ correct: true, typo: false });
+  });
+
+  it('los ejercicios de ortografía siguen estrictos', () => {
+    const spelling = exercise({
+      payload: { type: 'complete_word', masked: 'b__utiful', hint: 'hermoso' },
+      answer: 'beautiful',
+    });
+    expect(say(spelling, 'beautifull').correct).toBe(false);
   });
 });

@@ -314,9 +314,14 @@ function MatchInput({
   const pressTarget = (target: string) => {
     // Escuchar la palabra cada vez que se toca: práctica de listening.
     speak(target);
-    if (matches[target]) setMatches(({ [target]: _removed, ...rest }) => rest);
-    if (active?.side === 'meaning') link(target, active.value);
-    else setActive({ side: 'target', value: target });
+    if (active?.side === 'meaning') {
+      link(target, active.value);
+      return;
+    }
+    // Ya unida: tocarla sólo la pronuncia (antes la desunía sin querer y se armaba mal otra pareja).
+    // Para cambiarla se toca el significado.
+    if (matches[target]) return;
+    setActive({ side: 'target', value: target });
   };
 
   const pressMeaning = (meaning: string) => {

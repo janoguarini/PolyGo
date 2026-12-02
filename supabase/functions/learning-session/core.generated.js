@@ -195,13 +195,77 @@ function editDistance(a, b) {
   return prev[b.length];
 }
 var apostropheOnly = (a, b) => a !== b && a.replace(/'/g, "") === b.replace(/'/g, "");
-var TEXT_RULES = { apostropheTypo: false };
-function verdictForText(given, expected, allowTypo, rules = TEXT_RULES) {
+var TEXT_RULES_V1 = { apostropheTypo: false };
+var TEXT_RULES = { apostropheTypo: true, flexible: true };
+var SWAPPABLE = [
+  /* @__PURE__ */ new Set(["his", "her", "their"]),
+  /* @__PURE__ */ new Set(["him", "her"]),
+  /* @__PURE__ */ new Set(["himself", "herself"])
+];
+var swappable = (a, b) => SWAPPABLE.some((g) => g.has(a) && g.has(b));
+function sameUpToPronouns(a, b) {
+  return a.length === b.length && a.every((w, i) => w === b[i] || swappable(w, b[i]));
+}
+function containsRun(hay, needle) {
+  if (needle.length === 0 || needle.length > hay.length) return false;
+  for (let i = 0; i + needle.length <= hay.length; i++) {
+    if (sameUpToPronouns(hay.slice(i, i + needle.length), needle)) return true;
+  }
+  return false;
+}
+var BARE_CONTRACTIONS = Object.fromEntries(
+  Object.keys(CONTRACTIONS).map((c) => [c.replace(/'/g, ""), c]).filter(([bare]) => !["its", "were", "well", "ill", "hell", "shell"].includes(bare))
+);
+function repairContractions(given) {
+  let repaired = false;
+  const text = normalizeAnswer(given).split(" ").map((w) => {
+    const fixed = BARE_CONTRACTIONS[w];
+    if (!fixed) return w;
+    repaired = true;
+    return fixed;
+  }).join(" ");
+  return { text, repaired };
+}
+var looseForm = (raw) => normalizeAnswer(raw).replace(/'/g, "");
+var PINYIN_TONES = /[āēīōūǖǎěǐǒǔǚ]/;
+var withoutAccents = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").normalize("NFC");
+var typoAllowance = (length) => length >= 14 ? 2 : length >= 6 ? 1 : 0;
+function flexibleVerdict(given, expected, allowTypo, options) {
+  const fixed = allowTypo ? repairContractions(given) : { text: given, repaired: false };
+  const ok = fixed.repaired ? "typo" : "correct";
+  const words = canonicalForm(fixed.text).split(" ");
+  const candidates = expected.map((e) => canonicalForm(e).split(" "));
+  if (candidates.some((c) => sameUpToPronouns(words, c))) return ok;
+  const open = (w, c) => containsRun(w, c) || w.length >= 3 && w.length < c.length && sameUpToPronouns(c.slice(0, w.length), w);
+  if (options.open && candidates.some((c) => open(words, c))) return ok;
+  if (!allowTypo) return null;
+  const loose = looseForm(given);
+  const looseWords = loose.split(" ");
+  for (const e of expected) {
+    const target = looseForm(e);
+    if (target === loose) return "typo";
+    if (!PINYIN_TONES.test(target) && withoutAccents(target) === withoutAccents(loose))
+      return "typo";
+    if (options.open && open(looseWords, target.split(" "))) return "typo";
+    const allowance = typoAllowance(Math.min(target.length, loose.length));
+    if (allowance > 0 && editDistance(target, loose) <= allowance) return "typo";
+    const tw = target.split(" ");
+    if (tw.length === looseWords.length && tw.every((w, i) => w === looseWords[i] || swappable(w, looseWords[i]))) {
+      return "typo";
+    }
+  }
+  return null;
+}
+function verdictForText(given, expected, allowTypo, rules = TEXT_RULES_V1, options = {}) {
   const canonical = canonicalForm(given);
   const display = expected[0] ?? "";
   if (canonical.length === 0) return { correct: false, expected: display };
   const candidates = expected.map(canonicalForm);
   if (candidates.includes(canonical)) return { correct: true, typo: false, expected: display };
+  if (rules.flexible) {
+    const flexible = flexibleVerdict(given, expected, allowTypo, options);
+    if (flexible) return { correct: true, typo: flexible === "typo", expected: display };
+  }
   if (allowTypo) {
     const close = candidates.some(
       (c) => c.length >= TYPO_MIN_LENGTH && editDistance(c, canonical) === 1 && (rules.apostropheTypo || !apostropheOnly(c, canonical))
@@ -334,11 +398,13 @@ function gradeWithSpec(spec, content, answer, rules) {
       return verdict(answer.kind === "option" && answer.value === content.answer);
     case "normalized_text": {
       const given = answer.kind === "tokens" ? answer.value.join(" ") : answer.kind === "text" ? answer.value : "";
+      const open = content.payload?.type === "short_answer";
       return verdictForText(
         given,
         [content.answer, ...content.accepted_answers],
         spec.typo_tolerance,
-        rules
+        rules ?? TEXT_RULES,
+        { open }
       );
     }
     case "pair_set": {
@@ -388,10 +454,12 @@ var choiceSeed = (sessionId, exerciseId) => `${sessionId}:${exerciseId}`;
 // shared/learningSession.ts
 var LEARNING_GRADER = {
   grader: "shared/grading.ts#gradeWithSpec",
-  grader_version: "1.0.0"
+  grader_version: "1.1.0"
 };
 var TEXT_RULES_BY_GRADER = {
-  "1.0.0": { apostropheTypo: true }
+  "1.0.0": { apostropheTypo: true },
+  // Corrección flexible (2026-12-02): la misma que la app (TEXT_RULES).
+  "1.1.0": { apostropheTypo: true, flexible: true }
 };
 var GRADER_RULES = TEXT_RULES_BY_GRADER[LEARNING_GRADER.grader_version];
 var MAX_ATTEMPTS_PER_PRESENTATION = 3;

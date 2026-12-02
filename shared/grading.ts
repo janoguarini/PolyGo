@@ -1,4 +1,4 @@
-import { verdictForText, type AnswerVerdict, type TextRules } from './answers';
+import { TEXT_RULES, verdictForText, type AnswerVerdict, type TextRules } from './answers';
 import type { ExerciseType, UserAnswer } from './exercises';
 
 /**
@@ -249,11 +249,14 @@ export function gradeWithSpec(
           : answer.kind === 'text'
             ? answer.value
             : '';
+      // Sin reglas: las de la app. Las preguntas abiertas (short_answer) se corrigen más flexibles.
+      const open = (content.payload as { type?: string } | null)?.type === 'short_answer';
       return verdictForText(
         given,
         [content.answer, ...content.accepted_answers],
         spec.typo_tolerance,
-        rules,
+        rules ?? TEXT_RULES,
+        { open },
       );
     }
 

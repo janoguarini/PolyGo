@@ -31,6 +31,16 @@ export function answerMatch(verdict: AnswerVerdict, answer: string | null): Answ
     : 'exact';
 }
 
+/** Parejas que armó el usuario (serializeAnswer: «left=right|left=right»): palabra → significado. */
+export function pairsFromAnswer(answer: string | null): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const part of (answer ?? '').split('|')) {
+    const at = part.indexOf('=');
+    if (at > 0) out.set(part.slice(0, at), part.slice(at + 1));
+  }
+  return out;
+}
+
 /**
  * Resumen de la respuesta, en el centro de la pantalla mientras se ve el feedback:
  * lo que respondió el usuario y, si no coincide, la forma correcta en grande.
@@ -41,20 +51,37 @@ export function AnswerRecap({ exercise, verdict, answer }: Props) {
   const { payload } = exercise;
 
   if (payload.type === 'match_pairs') {
+    // Si falló, se ve qué pareja armó mal (tachada) junto a la correcta; antes sólo la solución.
+    const mine = verdict.correct ? null : pairsFromAnswer(answer);
     return (
       <Animated.View entering={FadeIn.duration(260)} style={styles.card}>
         <Text variant="overline">{t.pairs}</Text>
-        {payload.pairs.map((p) => (
-          <View key={p.left} style={styles.pair}>
-            <TargetText variant="bodyStrong" color="textStrong" style={styles.flex}>
-              {p.left}
-            </TargetText>
-            <Text color="textMuted">=</Text>
-            <Text variant="bodyStrong" color="text" style={styles.flex} align="right">
-              {p.right}
-            </Text>
-          </View>
-        ))}
+        {payload.pairs.map((p) => {
+          const chosen = mine?.get(p.left);
+          const wrong = chosen !== undefined && chosen !== p.right;
+          return (
+            <View key={p.left} style={styles.pair}>
+              <TargetText
+                variant="bodyStrong"
+                color={wrong ? 'danger' : 'textStrong'}
+                style={styles.flex}
+              >
+                {p.left}
+              </TargetText>
+              <Text color="textMuted">=</Text>
+              <View style={styles.flex}>
+                {wrong ? (
+                  <Text variant="caption" color="danger" align="right" style={styles.struck}>
+                    {chosen}
+                  </Text>
+                ) : null}
+                <Text variant="bodyStrong" color={wrong ? 'success' : 'text'} align="right">
+                  {p.right}
+                </Text>
+              </View>
+            </View>
+          );
+        })}
       </Animated.View>
     );
   }

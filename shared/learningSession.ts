@@ -21,17 +21,20 @@ import { choiceSeed, shuffleOrderV1 } from './shuffle';
 /** Identifica el corrector en exercise_attempt_gradings. Cambiar la corrección exige subirla. */
 export const LEARNING_GRADER = {
   grader: 'shared/grading.ts#gradeWithSpec',
-  grader_version: '1.0.0',
+  grader_version: '1.1.0',
 } as const;
 
 /**
  * Reglas de texto de cada versión del corrector (shared/answers.ts, TextRules). El servidor corrige con
  * las de LEARNING_GRADER (gradeOne), no con las de la app: una regla nueva entra recién cuando se sube
  * la versión y se agrega acá, y la app corrige cada repaso con la versión que declara su clave
- * (gradeWithKey). 1.0.0 = la corrección de producción desde la fase 2.
+ * (gradeWithKey). 1.0.0 = la corrección de producción desde la fase 2; 1.1.0 = la flexible
+ * (shared/answers.ts flexibleVerdict).
  */
 export const TEXT_RULES_BY_GRADER: Readonly<Record<string, TextRules>> = {
   '1.0.0': { apostropheTypo: true },
+  // Corrección flexible (2026-12-02): la misma que la app (TEXT_RULES).
+  '1.1.0': { apostropheTypo: true, flexible: true },
 };
 
 const GRADER_RULES = TEXT_RULES_BY_GRADER[LEARNING_GRADER.grader_version]!;

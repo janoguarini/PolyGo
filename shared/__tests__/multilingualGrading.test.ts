@@ -30,21 +30,21 @@ describe('Unicode y NFC', () => {
   });
 });
 
-describe('acentos: cuentan (política estricta de v1)', () => {
-  it('italiano: «perche» no es «perché» (palabra corta: sin tipeo)', () => {
-    expect(grade('perché', 'perche')).toMatchObject({ correct: false });
+describe('acentos: una tilde que falta es tipeo (corrección flexible 1.1.0), nunca «correcta» limpia', () => {
+  it('italiano: «perche» por «perché» → bien, con el aviso de ortografía', () => {
+    expect(grade('perché', 'perche')).toMatchObject({ correct: true, typo: true });
   });
 
   it('portugués: un acento faltante en una frase larga es tipeo, nunca «correcta»', () => {
     expect(grade('você está bem', 'voce está bem')).toMatchObject({ correct: true, typo: true });
-    expect(grade('não', 'nao')).toMatchObject({ correct: false });
+    expect(grade('não', 'nao')).toMatchObject({ correct: true, typo: true });
   });
 
-  it('español y francés (sin contenido publicado): mismas reglas', () => {
-    expect(grade('mañana', 'manana')).toMatchObject({ correct: false });
-    expect(grade('¿Cómo estás?', 'como estas')).toMatchObject({ correct: false });
+  it('español y francés: mismas reglas', () => {
+    expect(grade('mañana', 'manana')).toMatchObject({ correct: true, typo: true });
+    expect(grade('¿Cómo estás?', 'como estas')).toMatchObject({ correct: true, typo: true });
     expect(grade('¿Cómo estás?', 'cómo estás')).toMatchObject({ correct: true, typo: false });
-    expect(grade('ça va', 'ca va')).toMatchObject({ correct: false });
+    expect(grade('ça va', 'ca va')).toMatchObject({ correct: true, typo: true });
   });
 });
 
