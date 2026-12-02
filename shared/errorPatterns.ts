@@ -56,12 +56,22 @@ export type IgnoreReason =
   /** Lo que respondió puede ser correcto (orden alternativo válido): no es error de la persona. */
   | 'possibly_valid';
 
+/** Lo que vio la persona en el ejercicio donde se equivocó (para «Corrige tu error» con contexto). */
+export interface ErrorContext {
+  exerciseType: string;
+  /** La pregunta, la frase en español a traducir o la frase con ___. */
+  stimulus: string | null;
+  /** Todas las respuestas válidas (la canónica primero). */
+  accepted: string[];
+}
+
 export interface Classification {
   tags: ErrorTag[];
   ignored?: IgnoreReason;
   /** La respuesta completa tal como quedó comparada (para «Corrige tu error»). */
   givenText: string;
   expectedText: string;
+  context?: ErrorContext;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -303,6 +313,13 @@ function classifyMeaning(input: ErrorInput, chosen: string): Classification {
   };
 }
 
+/** El contexto de un error (lo que vio y lo que valía). */
+export const contextOf = (input: ErrorInput): ErrorContext => ({
+  exerciseType: input.type,
+  stimulus: input.stimulus,
+  accepted: [input.expected, ...input.accepted].filter(Boolean),
+});
+
 export function classifyError(input: ErrorInput): Classification {
   if (input.type === 'match_pairs') return classifyPairs(input);
   if (input.type === 'translation_choice' && input.response.kind === 'option') {
@@ -313,7 +330,11 @@ export function classifyError(input: ErrorInput): Classification {
   if (!texts) return { tags: [], ignored: 'not_an_answer', givenText: '', expectedText: '' };
   const given = words(texts.given);
   const expected = words(texts.expected);
-  const base = { givenText: texts.given, expectedText: texts.expected };
+  const base = {
+    givenText: texts.given,
+    expectedText: texts.expected,
+    context: contextOf(input),
+  };
 
   // Completar la palabra: escribir sólo las letras que faltaban («oo» para «g__dbye») no es un
   // error de inglés sino de cómo se entendió el ejercicio.
@@ -438,7 +459,13 @@ export interface PatternSummary {
   count: number;
   score: number;
   /** Los ejemplos reales (lo que puso y lo que iba), del más reciente al más viejo. */
-  examples: { given: string; expected: string; givenText: string; expectedText: string }[];
+  examples: {
+    given: string;
+    expected: string;
+    givenText: string;
+    expectedText: string;
+    context?: ErrorContext;
+  }[];
   pair?: readonly [string, string];
 }
 
@@ -479,6 +506,7 @@ export function summarizePatterns(errors: readonly Classification[]): PatternSum
           expected: t.expected,
           givenText: c.givenText,
           expectedText: c.expectedText,
+          ...(c.context ? { context: c.context } : {}),
         });
       }
       groups.set(key, g);

@@ -815,6 +815,9 @@ export const promptStrings = defineStrings({
     image: 'Imagen del ejercicio',
     /** Idioma de apoyo del curso (el de la frase a traducir). */
     inSupport: (code: string) => `EN ${languageName(code, 'es').toUpperCase()}`,
+    /** Consigna de las preguntas abiertas (short_answer), en vez de «Responde en inglés». */
+    whatWouldYouAnswer: (code: string) =>
+      `¿Qué responderías en ${languageName(code, 'es').toLowerCase()}?`,
     maskedLabel: (masked: string) => `Palabra incompleta: ${masked.replace(/_/g, ' guion bajo ')}`,
     hint: (hint: string) => `Pista: ${hint}`,
     listenAgain: 'Toca para volver a escuchar · 🐢 más despacio',
@@ -822,6 +825,7 @@ export const promptStrings = defineStrings({
   en: {
     image: 'Exercise image',
     inSupport: (code: string) => `IN ${languageName(code, 'en').toUpperCase()}`,
+    whatWouldYouAnswer: (code: string) => `What would you answer in ${languageName(code, 'en')}?`,
     maskedLabel: (masked: string) => `Incomplete word: ${masked.replace(/_/g, ' blank ')}`,
     hint: (hint: string) => `Hint: ${hint}`,
     listenAgain: 'Tap to listen again · 🐢 slower',
@@ -829,6 +833,8 @@ export const promptStrings = defineStrings({
   'pt-BR': {
     image: 'Imagem do exercício',
     inSupport: (code: string) => `EM ${ptName(code).toUpperCase()}`,
+    whatWouldYouAnswer: (code: string) =>
+      `O que você responderia em ${ptName(code).toLowerCase()}?`,
     maskedLabel: (masked: string) => `Palavra incompleta: ${masked.replace(/_/g, ' lacuna ')}`,
     hint: (hint: string) => `Dica: ${hint}`,
     listenAgain: 'Toque para ouvir de novo · 🐢 mais devagar',
@@ -836,6 +842,7 @@ export const promptStrings = defineStrings({
   it: {
     image: 'Immagine dell’esercizio',
     inSupport: (code: string) => `IN ${itName(code).toUpperCase()}`,
+    whatWouldYouAnswer: (code: string) => `Cosa risponderesti in ${itName(code).toLowerCase()}?`,
     maskedLabel: (masked: string) => `Parola incompleta: ${masked.replace(/_/g, ' spazio vuoto ')}`,
     hint: (hint: string) => `Suggerimento: ${hint}`,
     listenAgain: 'Tocca per riascoltare · 🐢 più lentamente',
@@ -843,6 +850,7 @@ export const promptStrings = defineStrings({
   fr: {
     image: 'Image de l’exercice',
     inSupport: (code: string) => `EN ${frName(code).toUpperCase()}`,
+    whatWouldYouAnswer: (code: string) => `Que répondrais-tu en ${frName(code).toLowerCase()} ?`,
     maskedLabel: (masked: string) => `Mot incomplet : ${masked.replace(/_/g, ' blanc ')}`,
     hint: (hint: string) => `Indice : ${hint}`,
     listenAgain: 'Touche pour réécouter · 🐢 plus lentement',

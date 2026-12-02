@@ -17,6 +17,7 @@ import {
   type ErrorInput,
   type ErrorTag,
   type IgnoreReason,
+  type PatternSummary,
 } from './errorPatterns';
 import { EXERCISE_TYPES, type ExerciseType, type UserAnswer } from './exercises';
 
@@ -57,6 +58,14 @@ export interface ClassifiedRow {
   tags: unknown;
   given_text: string;
   expected_text: string;
+  /**
+   * Lo que vio en ese ejercicio (coach_recent_classifications lo trae de la versión presentada, desde
+   * 20270218120000): tipo, pregunta o frase, y las respuestas válidas. Sin esto no hay contexto y no
+   * se arma «Corrige tu error».
+   */
+  exercise_type?: string | null;
+  stimulus?: string | null;
+  accepted?: unknown;
 }
 
 const isType = (t: unknown): t is ExerciseType =>
@@ -167,6 +176,17 @@ export function classificationFromRow(row: ClassifiedRow): Classification {
       row.ignored && IGNORE_REASONS.has(row.ignored) ? (row.ignored as IgnoreReason) : undefined,
     givenText: row.given_text ?? '',
     expectedText: row.expected_text ?? '',
+    ...(typeof row.exercise_type === 'string'
+      ? {
+          context: {
+            exerciseType: row.exercise_type,
+            stimulus: typeof row.stimulus === 'string' ? row.stimulus : null,
+            accepted: Array.isArray(row.accepted)
+              ? row.accepted.filter((a): a is string => typeof a === 'string')
+              : [],
+          },
+        }
+      : {}),
   };
 }
 
@@ -178,7 +198,7 @@ export interface CoachPattern {
   title: string;
   explain: string;
   pair: readonly [string, string] | null;
-  examples: { given: string; expected: string; givenText: string; expectedText: string }[];
+  examples: PatternSummary['examples'];
 }
 
 /**

@@ -230,6 +230,7 @@ export function diagnosticPatterns(
         ],
         givenText: probe.sentence.replace(BLANK, chosen),
         expectedText: probe.sentence.replace(BLANK, probe.answer),
+        context: { exerciseType: 'fill_blank', stimulus: probe.sentence, accepted: [probe.answer] },
       });
     } else {
       classifications.push(

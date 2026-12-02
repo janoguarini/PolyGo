@@ -88,6 +88,13 @@ test('clasifica los errores de una lección, los guarda y arma los patrones', as
   assert.equal(first.response.supported, true);
   assert.equal(first.response.errors, wrong);
 
+  // Cada fila trae lo que vio la persona (20270218120000): tipo, pregunta o frase, y las válidas.
+  for (const r of first.recent.rows) {
+    assert.equal(typeof r.exercise_type, 'string', 'exercise_type');
+    assert.ok(Array.isArray(r.accepted) && r.accepted.length > 0, 'accepted');
+  }
+  assert.ok(first.recent.rows.some((r) => typeof r.stimulus === 'string' && r.stimulus.length > 0));
+
   // Segunda vez: nada pendiente, mismo resultado.
   const again = await coach(u);
   assert.equal(again.pending.length, 0);

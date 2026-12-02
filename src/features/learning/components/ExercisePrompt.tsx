@@ -8,6 +8,8 @@ import { useStrings } from '@/i18n';
 
 import { TargetText, useSessionLanguage } from '../readings';
 import { speak, spokenText } from '../speech';
+import { formatDialogue } from '@shared/dialogue';
+
 import { playerStrings, promptStrings, speakAnswerStrings } from '../strings';
 import { ContextStimulus } from './ContextStimulus';
 import { SpeakButton } from './SpeakButton';
@@ -53,7 +55,15 @@ export function ExercisePrompt({
 
   return (
     <View style={styles.wrapper}>
-      <Text variant="heading">{spoken ? speakT.sayIn(language.code) : exercise.prompt}</Text>
+      <Text variant="heading">
+        {spoken
+          ? speakT.sayIn(language.code)
+          : // Preguntas abiertas: «¿Qué responderías en inglés?» en vez de «Responde en inglés». En chino
+            // la consigna del contenido dice cómo responder («en pinyin») y queda.
+            p.type === 'short_answer' && language.code !== 'zh'
+            ? t.whatWouldYouAnswer(language.code)
+            : exercise.prompt}
+      </Text>
 
       {p.type === 'image_choice' ? (
         <View style={styles.center}>
@@ -76,7 +86,7 @@ export function ExercisePrompt({
             {t.inSupport(language.support?.code ?? 'es')}
           </Text>
           <Text variant="title" color="textStrong">
-            {p.source}
+            {formatDialogue(p.source)}
           </Text>
         </View>
       ) : null}
@@ -97,7 +107,7 @@ export function ExercisePrompt({
       {p.type === 'fill_blank' ? (
         <View style={styles.gap}>
           <Bubble text={p.sentence} />
-          <Text variant="caption">{p.translation}</Text>
+          <Text variant="caption">{formatDialogue(p.translation)}</Text>
         </View>
       ) : null}
 
@@ -142,7 +152,7 @@ export function ExercisePrompt({
               <Bubble text={p.question} />
             </View>
           </View>
-          <Text variant="caption">{p.translation}</Text>
+          <Text variant="caption">{formatDialogue(p.translation)}</Text>
         </View>
       ) : null}
     </View>
@@ -153,8 +163,9 @@ function Bubble({ text }: { text: string }) {
   const styles = useStyles();
   return (
     <View style={styles.bubble}>
+      {/* Diálogos con rayas («— Hi. — Hello.») en dos turnos: «A: Hi.» / «B: Hello.». */}
       <TargetText variant="bodyStrong" color="textStrong">
-        {text}
+        {formatDialogue(text)}
       </TargetText>
     </View>
   );

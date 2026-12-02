@@ -106,14 +106,17 @@ describe('sesión con los errores reales', () => {
       'en.too',
       'en.perfect_time',
     ]);
+    // Su error real, en el mismo ejercicio donde se equivocó: la frase con hueco y lo que eligió.
     const first = plan.exercises[0]!;
-    expect(first.prompt).toBe('Corrige tu frase');
+    expect(first.prompt).toBe('Elige la correcta');
     expect(first.payload).toEqual({
-      type: 'translate_write',
-      source: 'She has write three books.',
+      type: 'fill_blank',
+      sentence: 'She has ___ three books.',
+      translation: '',
+      options: ['written', 'write'],
     });
-    expect(first.answer).toBe('She has written three books.');
-    expect(plan.badges[first.id]).toEqual({ kind: 'error', label: '🎯 Tu error real' });
+    expect(first.answer).toBe('written');
+    expect(plan.badges[first.id]).toEqual({ kind: 'error', label: '🎯 Antes elegiste «write»' });
     expect(plan.exercises.map((e) => e.position)).toEqual(
       Array.from({ length: 12 }, (_, i) => i + 1),
     );
@@ -213,10 +216,15 @@ describe('diagnóstico exprés', () => {
 
     const session = buildCoachSession(found, 'seed', { exclude: plan.sentences });
     expect(session.exercises.length).toBe(COACH_PATTERN_SESSION);
+    // La pregunta que falló vuelve UNA vez como «Tu error real»; los duelos del banco no la repiten.
     const sentences = session.exercises.map((e) =>
       e.payload.type === 'fill_blank' ? e.payload.sentence : '',
     );
-    expect(sentences).not.toContain('She ___ tennis on Sundays.');
+    expect(sentences.filter((x) => x === 'She ___ tennis on Sundays.')).toHaveLength(1);
+    const again = session.exercises.find(
+      (e) => e.payload.type === 'fill_blank' && e.payload.sentence === 'She ___ tennis on Sundays.',
+    )!;
+    expect(session.badges[again.id]?.kind).toBe('error');
     session.exercises.forEach(expectPlayable);
   });
 
@@ -251,23 +259,46 @@ describe('antes / después', () => {
   });
 });
 
-describe('corrección de «Corrige tu error»', () => {
-  const plan = buildCoachSession(realPatterns(), 'seed-1');
-  const fix = plan.exercises[0]!;
+describe('«Corrige tu error» con su contexto real', () => {
+  const plan = buildCoachSession(realPatterns(), 'seed-1', { size: 40 });
+  const fixOf = (type: string) =>
+    plan.exercises.find((e) => e.id.includes('-fix-') && e.type === type)!;
+  const text = (value: string) => ({ kind: 'text', value }) as const;
 
-  it('nadie acepta la misma frase equivocada; el Coach tampoco perdona un tipeo al corregirla', () => {
-    const same = { kind: 'text', value: 'She has write three books.' } as const;
-    expect(lessonCheck(fix, same).correct).toBe(false);
-    expect(checkAnswer(fix, same).correct).toBe(false);
-    const typo = { kind: 'text', value: 'She has writen three books.' } as const;
-    expect(lessonCheck(fix, typo)).toMatchObject({ correct: true, typo: true });
-    expect(checkAnswer(fix, typo).correct).toBe(false);
+  it('traducción: la frase en español original y lo que escribió en la etiqueta', () => {
+    const leak = realPatterns().filter((p) => p.pattern === 'en.spanish_leak');
+    const own = buildCoachSession(leak, 'seed-1');
+    const fix = own.exercises.find((e) => e.id.includes('-fix-') && e.type === 'translate_write')!;
+    expect(fix.payload).toEqual({ type: 'translate_write', source: 'Mi nombre es Ana.' });
+    expect(fix.prompt).toBe('Escríbelo bien en inglés');
+    expect(own.badges[fix.id]?.label).toBe('🎯 Antes: «mi name is ama»');
+    expect(checkAnswer(fix, text('mi name is ama')).correct).toBe(false);
+    expect(checkAnswer(fix, text('my name is ana')).correct).toBe(true);
+    expect(checkAnswer(fix, text("My name's Ana.")).correct).toBe(true);
+    // Un tipeo: la lección lo perdona con aviso, el Coach no (es lo que se está corrigiendo).
+    expect(lessonCheck(fix, text('My nmae is Ana'))).toMatchObject({ correct: true, typo: true });
+    expect(checkAnswer(fix, text('My nmae is Ana')).correct).toBe(false);
   });
 
-  it('acepta la frase bien escrita aunque cambien mayúsculas, puntos o contracciones', () => {
-    expect(checkAnswer(fix, { kind: 'text', value: 'she has written three books' }).correct).toBe(
-      true,
-    );
+  it('pregunta abierta: la pregunta original y lo que respondió', () => {
+    const fix = fixOf('short_answer');
+    expect(fix.payload).toEqual({
+      type: 'short_answer',
+      question: 'Hi, I am Tom. Nice to meet you.',
+      translation: 'Antes respondiste: «nice to meet you»',
+    });
+    expect(checkAnswer(fix, text('nice to meet you')).correct).toBe(false);
+    expect(checkAnswer(fix, text('Nice to meet you too')).correct).toBe(true);
+    expect(checkAnswer(fix, text('You too!')).correct).toBe(true);
+  });
+
+  it('sin contexto (errores guardados antes) no se arma «Corrige tu error»', () => {
+    const bare = realPatterns().map((p) => ({
+      ...p,
+      examples: p.examples.map(({ context: _context, ...rest }) => rest),
+    }));
+    const session = buildCoachSession(bare, 's', { size: 40 });
+    expect(session.exercises.some((e) => e.id.includes('-fix-'))).toBe(false);
   });
 });
 

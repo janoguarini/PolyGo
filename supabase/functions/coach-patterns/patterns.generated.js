@@ -442,6 +442,11 @@ function classifyMeaning(input, chosen) {
     expectedText: input.expected
   };
 }
+var contextOf = (input) => ({
+  exerciseType: input.type,
+  stimulus: input.stimulus,
+  accepted: [input.expected, ...input.accepted].filter(Boolean)
+});
 function classifyError(input) {
   if (input.type === "match_pairs") return classifyPairs(input);
   if (input.type === "translation_choice" && input.response.kind === "option") {
@@ -451,7 +456,11 @@ function classifyError(input) {
   if (!texts) return { tags: [], ignored: "not_an_answer", givenText: "", expectedText: "" };
   const given = words(texts.given);
   const expected = words(texts.expected);
-  const base = { givenText: texts.given, expectedText: texts.expected };
+  const base = {
+    givenText: texts.given,
+    expectedText: texts.expected,
+    context: contextOf(input)
+  };
   if (input.type === "complete_word") {
     const g = given.join("");
     const e = expected.join("");
@@ -561,7 +570,8 @@ function summarizePatterns(errors) {
           given: t.given,
           expected: t.expected,
           givenText: c.givenText,
-          expectedText: c.expectedText
+          expectedText: c.expectedText,
+          ...c.context ? { context: c.context } : {}
         });
       }
       groups.set(key, g);
@@ -1075,7 +1085,14 @@ function classificationFromRow(row) {
     tags: parseTags(row.tags),
     ignored: row.ignored && IGNORE_REASONS.has(row.ignored) ? row.ignored : void 0,
     givenText: row.given_text ?? "",
-    expectedText: row.expected_text ?? ""
+    expectedText: row.expected_text ?? "",
+    ...typeof row.exercise_type === "string" ? {
+      context: {
+        exerciseType: row.exercise_type,
+        stimulus: typeof row.stimulus === "string" ? row.stimulus : null,
+        accepted: Array.isArray(row.accepted) ? row.accepted.filter((a) => typeof a === "string") : []
+      }
+    } : {}
   };
 }
 var PATTERN_COURSES = ["en<es"];

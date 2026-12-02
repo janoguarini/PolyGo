@@ -14,7 +14,7 @@
  * Cada ejercicio lleva su patrón (para el antes/después) y una etiqueta arriba del enunciado.
  * Todo es determinista por `seed`: la misma sesión se puede retomar.
  */
-import { checkAnswer, TEXT_RULES_V1, verdictForText, type AnswerVerdict } from './answers';
+import { checkAnswer, TEXT_RULES, verdictForText, type AnswerVerdict } from './answers';
 import type { CoachPattern } from './coachPatterns';
 import { DRILLS, type Build, type Duel } from './coachDrills';
 import type { Exercise, UserAnswer } from './exercises';
@@ -101,35 +101,89 @@ function base(
   };
 }
 
-type Built = { exercise: Exercise; kind: BadgeKind };
+type Built = { exercise: Exercise; kind: BadgeKind; badge?: string };
 
-/** «Corrige tu error» con su frase real (si hay una frase que corregir). */
+/** Recorta un texto para la etiqueta («🎯 Antes: mi name is ama»). */
+const clip = (s: string, max = 32) => (s.length > max ? `${s.slice(0, max - 1)}…` : s);
+
+/**
+ * «Corrige tu error» con el contexto real: el MISMO ejercicio donde se equivocó (su pregunta, su
+ * frase en español o su frase con ___), mostrando lo que había respondido. Sin contexto (errores
+ * guardados antes de 20270218120000) no se arma: una frase suelta no se entiende.
+ */
 function fixExercise(p: CoachPattern, id: string): Built[] {
   if (['vocab_meaning', 'sound_alike'].includes(p.pattern)) return [];
   const out: Built[] = [];
   const seen = new Set<string>();
   for (const ex of p.examples) {
+    const ctx = ex.context;
     const given = ex.givenText.trim();
     const expected = ex.expectedText.trim();
-    if (
-      wordCount(given) < 2 ||
-      !expected ||
-      norm(given) === norm(expected) ||
-      seen.has(norm(given))
-    )
-      continue;
-    seen.add(norm(given));
-    out.push({
-      kind: 'error',
-      exercise: {
-        ...base(`${id}-fix-${out.length}`, p.explain),
-        type: 'translate_write',
-        skill: 'grammar',
-        prompt: 'Corrige tu frase',
-        payload: { type: 'translate_write', source: given },
-        answer: expected,
-      },
-    });
+    if (!ctx?.stimulus || !given || !expected || norm(given) === norm(expected)) continue;
+    if (seen.has(norm(ctx.stimulus))) continue;
+    const accepted = ctx.accepted.filter((a) => a !== expected);
+    const fixId = `${id}-fix-${out.length}`;
+    let built: Built | null = null;
+    if (ctx.exerciseType === 'short_answer') {
+      built = {
+        kind: 'error',
+        badge: '🎯 Tu error real',
+        exercise: {
+          ...base(fixId, p.explain),
+          type: 'short_answer',
+          skill: 'grammar',
+          prompt: '¿Qué responderías en inglés?',
+          payload: {
+            type: 'short_answer',
+            question: ctx.stimulus,
+            translation: `Antes respondiste: «${given}»`,
+          },
+          answer: expected,
+          acceptedAnswers: accepted,
+        },
+      };
+    } else if (ctx.exerciseType === 'translate_write') {
+      built = {
+        kind: 'error',
+        badge: `🎯 Antes: «${clip(given)}»`,
+        exercise: {
+          ...base(fixId, p.explain),
+          type: 'translate_write',
+          skill: 'grammar',
+          prompt: 'Escríbelo bien en inglés',
+          payload: { type: 'translate_write', source: ctx.stimulus },
+          answer: expected,
+          acceptedAnswers: accepted,
+        },
+      };
+    } else if (
+      ctx.exerciseType === 'fill_blank' &&
+      ex.given &&
+      ex.expected &&
+      ex.given !== ex.expected
+    ) {
+      // Su frase con el hueco: lo que eligió contra lo correcto.
+      built = {
+        kind: 'error',
+        badge: `🎯 Antes elegiste «${clip(ex.given, 20)}»`,
+        exercise: {
+          ...base(fixId, p.explain),
+          type: 'fill_blank',
+          skill: 'grammar',
+          prompt: 'Elige la correcta',
+          payload: {
+            type: 'fill_blank',
+            sentence: ctx.stimulus,
+            translation: '',
+            options: [ex.expected, ex.given],
+          },
+          answer: ex.expected,
+        },
+      };
+    }
+    if (!built) continue;
+    seen.add(norm(ctx.stimulus));
+    out.push(built);
     if (out.length === 2) break;
   }
   return out;
@@ -320,13 +374,13 @@ export function buildCoachSession(
   const badges: CoachSessionPlan['badges'] = {};
   taken.forEach((list, i) => {
     const p = pools[i]!.pattern;
-    for (const { exercise, kind } of list) {
+    for (const { exercise, kind, badge } of list) {
       if (exercises.length >= size) break;
       exercises.push({ ...exercise, position: exercises.length + 1 });
       patternOf[exercise.id] = p.key;
       badges[exercise.id] = {
         kind,
-        label: kind === 'error' ? '🎯 Tu error real' : `⚔️ ${shortLabel(p)}`,
+        label: badge ?? (kind === 'error' ? '🎯 Tu error real' : `⚔️ ${shortLabel(p)}`),
       };
     }
   });
@@ -342,9 +396,9 @@ export const isFixExercise = (e: Exercise) => /-fix-\d+$/.test(e.id);
 
 /**
  * Corrector de la sesión del Coach (el reproductor lo recibe como `grade`). En «Corrige tu error»
- * la comparación es ESTRICTA: sin tolerancia de tipeo ni la corrección flexible, que perdona hasta 2
- * letras en la frase entera y aceptaría la misma frase equivocada («has write» por «has written»).
- * Mayúsculas, puntuación y contracciones siguen sin importar. El resto, como en las lecciones.
+ * valen todas las respuestas correctas del ejercicio original, pero SIN perdonar tipeos ni aceptar
+ * el comienzo de una respuesta («nice to meet you» por «Nice to meet you too»): es justo lo que se
+ * está corrigiendo. El resto, como en las lecciones.
  */
 export function coachCheckAnswer(exercise: Exercise, answer: UserAnswer): AnswerVerdict {
   if (isFixExercise(exercise) && answer.kind === 'text') {
@@ -352,7 +406,7 @@ export function coachCheckAnswer(exercise: Exercise, answer: UserAnswer): Answer
       answer.value,
       [exercise.answer, ...exercise.acceptedAnswers],
       false,
-      TEXT_RULES_V1,
+      TEXT_RULES,
     );
   }
   return checkAnswer(exercise, answer);
