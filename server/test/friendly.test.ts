@@ -128,6 +128,57 @@ test('amistoso: el anfitrión espera, el amigo entra con el código y juegan la 
   assert.equal(store.players.get('beto')!.rating, 900);
 });
 
+test('amistoso en un idioma que ninguno estudia: se juega en ese idioma, por rango y sin ELO', async () => {
+  // Los dos estudian inglés (player() = 'en'); el anfitrión eligió italiano.
+  const store = setup().addChallenge('ITA123', 'ana', 'beto', Date.now() + 120_000, 'it');
+  const url = await startServer(store);
+  const ana = await client(url, 'ana');
+  const beto = await client(url, 'beto');
+
+  assert.equal((await ana.emitWithAck('challenge:host', { code: 'ITA123' })).ok, true);
+  const foundAna = next(ana, 'match:found');
+  const foundBeto = next(beto, 'match:found');
+  assert.equal((await beto.emitWithAck('challenge:join', { code: 'ITA123' })).ok, true);
+  const [snapA, snapB] = await Promise.all([foundAna, foundBeto]);
+
+  // La partida es en italiano (la app pone la voz en ese idioma) y cada uno con el rating inicial.
+  assert.equal(snapA.languageCode, 'it');
+  assert.equal(snapB.languageCode, 'it');
+  assert.deepEqual(
+    snapA.players.map((p) => p.rating),
+    [100, 100],
+  );
+  // Sin unidades suyas en italiano que cruzar: el contenido sale por rango, no de rushUnits.
+  assert.deepEqual(store.rushUnitCalls, []);
+
+  const finishA = next(ana, 'battle:finish', 6_000);
+  await ana.emitWithAck('match:ready', { battleId: snapA.battleId });
+  await beto.emitWithAck('match:ready', { battleId: snapA.battleId });
+  const resA = await finishA;
+  assert.equal(resA.friendly, true);
+  assert.equal(resA.rating, 'unrated');
+  // Su rating de inglés no se tocó.
+  assert.equal(store.players.get('ana')!.rating, 1200);
+  assert.equal(store.players.get('beto')!.rating, 900);
+});
+
+test('amistoso en el idioma que estudian los dos: como siempre (unidades comunes)', async () => {
+  const store = setup().addChallenge('ENG123', 'ana', 'beto', Date.now() + 120_000, 'en');
+  const url = await startServer(store);
+  const ana = await client(url, 'ana');
+  const beto = await client(url, 'beto');
+  assert.equal((await ana.emitWithAck('challenge:host', { code: 'ENG123' })).ok, true);
+  const found = next(ana, 'match:found');
+  assert.equal((await beto.emitWithAck('challenge:join', { code: 'ENG123' })).ok, true);
+  const snap = await found;
+  assert.equal(snap.languageCode, 'en');
+  assert.deepEqual(
+    snap.players.map((p) => p.rating),
+    [1200, 900],
+  );
+  assert.deepEqual(store.rushUnitCalls, [['en', ['ana', 'beto']]]);
+});
+
 test('si el anfitrión no está esperando, el amigo recibe host_gone', async () => {
   const store = setup().addChallenge('NOHOST', 'ana');
   const url = await startServer(store);

@@ -5552,7 +5552,7 @@ export type Database = {
       };
       complete_tutorial: { Args: never; Returns: undefined };
       consume_lesson_energy: { Args: { p_user: string }; Returns: number };
-      create_friend_challenge: { Args: never; Returns: Json };
+      create_friend_challenge: { Args: { p_language?: string }; Returns: Json };
       current_streak: { Args: { p_user: string }; Returns: number };
       daily_missions_for: {
         Args: { p_day: string; p_user: string };
@@ -5771,7 +5771,10 @@ export type Database = {
       get_streak_repair: { Args: { p_time_zone: string }; Returns: Json };
       has_plus: { Args: { p_user: string }; Returns: boolean };
       human_match_result: { Args: { p_battle_id: string }; Returns: Json };
-      invite_friend_to_battle: { Args: { p_user_id: string }; Returns: Json };
+      invite_friend_to_battle: {
+        Args: { p_language?: string; p_user_id: string };
+        Returns: Json;
+      };
       invite_is_live: {
         Args: { c: Database['public']['Tables']['friend_challenges']['Row'] };
         Returns: boolean;

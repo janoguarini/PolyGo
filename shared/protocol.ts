@@ -206,6 +206,11 @@ export interface BattleSnapshot {
   mode: BattleMode;
   status: BattleStatus;
   yourSlot: 1 | 2;
+  /**
+   * Idioma de la partida. En un amistoso lo elige el anfitrión y puede no ser el que estudia el
+   * jugador: la app pone la voz en ese idioma mientras dura. Ausente (servidores viejos): el del perfil.
+   */
+  languageCode?: string;
   players: PublicPlayer[];
   serverNow: number;
   readyDeadline: number | null;

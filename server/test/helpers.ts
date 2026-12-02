@@ -106,9 +106,14 @@ export class FakeStore implements BattleStore {
    */
   capRatedBotBattles = false;
 
-  async getPlayer(userId: string) {
-    const info = this.players.get(userId);
-    if (!info) return null;
+  async getPlayer(userId: string, languageCode?: string) {
+    const stored = this.players.get(userId);
+    if (!stored) return null;
+    // Amistoso en otro idioma: como la base, sin rating ahí juega con el inicial.
+    const info =
+      languageCode && languageCode !== stored.languageCode
+        ? { ...stored, languageCode, rating: 100, gamesPlayed: 0, wins: 0, outsideLanguage: true }
+        : stored;
     const used = this.calibrationUsed.get(`${userId}:${info.languageCode}`) ?? 0;
     return {
       ...info,
@@ -264,8 +269,10 @@ export class FakeStore implements BattleStore {
     host: string,
     invitee: string | null = null,
     expiresAt = Date.now() + 120_000,
+    /** Idioma que eligió el anfitrión; sin dato, el que estudia (como antes). */
+    chosenLanguage?: string,
   ) {
-    const language = this.players.get(host)?.languageCode ?? 'en';
+    const language = chosenLanguage ?? this.players.get(host)?.languageCode ?? 'en';
     this.challenges.set(code, { host, invitee, expiresAt, battleId: null, language });
     return this;
   }
@@ -285,9 +292,6 @@ export class FakeStore implements BattleStore {
     if (c.host === guestId) throw new ChallengeError('own_challenge');
     if (c.invitee && c.invitee !== guestId) throw new ChallengeError('challenge_not_found');
     if (c.expiresAt < Date.now()) throw new ChallengeError('challenge_expired');
-    if ((this.players.get(guestId)?.languageCode ?? 'en') !== c.language) {
-      throw new ChallengeError('language_mismatch');
-    }
     return { hostId: c.host, languageCode: c.language };
   }
 

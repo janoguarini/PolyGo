@@ -39,6 +39,11 @@ export interface PlayerInfo {
    * el canónico.
    */
   courseCode?: string | null;
+  /**
+   * Amistoso en un idioma que no estudia (sin fila en player_ratings para ese idioma): juega con el
+   * rating inicial y el contenido sale por rango (no hay unidades suyas que cruzar).
+   */
+  outsideLanguage?: boolean;
 }
 
 /** Curso de public.courses (sólo lo que usa el servidor de partidas). */
@@ -158,8 +163,12 @@ export interface RankedBank {
 }
 
 export interface BattleStore {
-  /** null si el usuario no existe o no completó el onboarding. */
-  getPlayer(userId: string): Promise<PlayerInfo | null>;
+  /**
+   * null si el usuario no existe o no completó el onboarding. Sin `languageCode`, el idioma que estudia
+   * (y null si no tiene rating en él). Con `languageCode` (amistoso en el idioma que eligió el
+   * anfitrión): ese idioma; sin rating ahí, juega con RATING_CONFIG.initialRating y `outsideLanguage`.
+   */
+  getPlayer(userId: string, languageCode?: string): Promise<PlayerInfo | null>;
   /**
    * Ranked compartido: el catálogo de cursos (public.courses). Si falla, el servidor juega como antes
    * de los cursos por idioma (un solo curso por idioma, textos canónicos).

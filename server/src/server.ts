@@ -491,7 +491,9 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
     // de los modos (amistosos) sigue con las fases C.7/C.8: sólo las unidades que pueden usar TODOS los
     // humanos (public.rush_common_unit_ids; el bot no cuenta); si la base no da el conjunto, esto lanza
     // y la partida no se crea: nunca «todas las palabras».
-    const byRank = mode === 'ranked';
+    // Amistoso en un idioma que alguno no estudia: no hay unidades suyas que cruzar, va por rango
+    // (con el rating inicial para quien no tiene en ese idioma: Bronce, lo más básico).
+    const byRank = mode === 'ranked' || humans.some((p) => p.outsideLanguage);
     const units = byRank
       ? null
       : await store.rushUnits(
@@ -1029,9 +1031,10 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
       if (!code) return;
       void (async () => {
         try {
-          const profile = await store.getPlayer(userId);
-          if (!profile) return reply({ ok: false, code: 'onboarding_required' });
           const challenge = await store.challengeHost(code, userId);
+          // El idioma lo eligió el anfitrión al crear el desafío (puede no ser el que estudia).
+          const profile = await store.getPlayer(userId, challenge.languageCode);
+          if (!profile) return reply({ ok: false, code: 'onboarding_required' });
           if (sockets.get(userId) !== socket) return;
           dequeue(userId);
           stopHosting(userId);
@@ -1065,9 +1068,10 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
       if (!code) return;
       void (async () => {
         try {
-          const profile = await store.getPlayer(userId);
-          if (!profile) return reply({ ok: false, code: 'onboarding_required' });
           const challenge = await store.challengeJoin(code, userId);
+          // Se juega en el idioma del desafío, aunque el amigo estudie otro.
+          const profile = await store.getPlayer(userId, challenge.languageCode);
+          if (!profile) return reply({ ok: false, code: 'onboarding_required' });
           const host = hostsByCode.get(code);
           // El anfitrión tiene que estar esperando ahora mismo (si cerró la app, ya no hay duelo).
           if (
