@@ -22,6 +22,11 @@ import { shuffleOrderV1 } from './shuffle';
 
 /** Ejercicios por sesión (igual que las sesiones de Coach del servidor: shared/coach.ts). */
 export const COACH_PATTERN_SESSION = 12;
+/**
+ * Con menos ejercicios que esto (pocos errores, o patrones sin banco), la sesión se completa primero con
+ * el diagnóstico exprés: ninguna sesión del Coach es de 2 o 3 ejercicios.
+ */
+export const COACH_MIN_PATTERN_SESSION = 8;
 /** Patrones por sesión: con más, cada uno se practica demasiado poco. */
 const MAX_PATTERNS = 3;
 /** Cuántos ejercicios le tocan al 1.º, 2.º y 3.er patrón (el resto se completa en ronda). */

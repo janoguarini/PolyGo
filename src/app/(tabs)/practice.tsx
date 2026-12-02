@@ -1,6 +1,7 @@
-import { router } from 'expo-router';
+import { useQueryClient } from '@tanstack/react-query';
+import { router, useFocusEffect } from 'expo-router';
 import { Brain, ChevronRight, Layers, Sparkles, Zap } from 'lucide-react-native';
-import { useRef, type ReactNode } from 'react';
+import { useCallback, useRef, type ReactNode } from 'react';
 import { StyleSheet, View, type ScrollViewInstance } from 'react-native';
 
 import {
@@ -17,7 +18,9 @@ import {
 } from '@/design-system';
 import { TourTarget } from '@/features/onboarding/tourTargets';
 import { SpeakButton } from '@/features/learning/components/SpeakButton';
+import { useAuth } from '@/features/auth/AuthProvider';
 import { useCoachStatus } from '@/features/coach/api';
+import { coachPatternsQuery } from '@/features/coach/patterns';
 import { useMyWords, useWordOfTheDay } from '@/features/learning/hooks';
 import { usePlus } from '@/features/plus/api';
 import { PlusCrownPill } from '@/features/plus/components/PlusCrownPill';
@@ -40,6 +43,15 @@ export default function PracticeScreen() {
   const coach = useCoachStatus();
   const scrollRef = useRef<ScrollViewInstance>(null);
   useTabPressScroll(scrollRef);
+  // Al entrar a Repaso, los patrones del Coach se ponen al día (si terminaste una lección, ya tienen
+  // tus errores nuevos cuando tocas el Coach). Sólo pide si lo guardado está viejo.
+  const qc = useQueryClient();
+  const userId = useAuth().session?.user.id;
+  useFocusEffect(
+    useCallback(() => {
+      if (userId) void qc.prefetchQuery(coachPatternsQuery(userId));
+    }, [qc, userId]),
+  );
   if (words.isPending) return <LoadingState />;
   if (words.isError || !words.data) return <ErrorState onRetry={() => void words.refetch()} />;
 

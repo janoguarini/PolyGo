@@ -10,6 +10,7 @@ import {
   buildCoachSession,
   coachCheckAnswer as checkAnswer,
   coachProgress,
+  COACH_MIN_PATTERN_SESSION,
   COACH_PATTERN_SESSION,
 } from '../coachSession';
 import { checkAnswer as lessonCheck } from '../answers';
@@ -267,5 +268,24 @@ describe('corrección de «Corrige tu error»', () => {
     expect(checkAnswer(fix, { kind: 'text', value: 'she has written three books' }).correct).toBe(
       true,
     );
+  });
+});
+
+describe('sesión mínima', () => {
+  const patterns = realPatterns();
+  const only = (...names: string[]) => patterns.filter((p) => names.includes(p.pattern));
+
+  it('un solo patrón con banco (2 o 3 errores) ya alcanza para una sesión completa', () => {
+    const one = only('en.perfect_participle');
+    expect(one).toHaveLength(1);
+    expect(buildCoachSession(one, 's').exercises.length).toBeGreaterThanOrEqual(
+      COACH_MIN_PATTERN_SESSION,
+    );
+  });
+
+  it('pocos errores sin banco (significado, ortografía) dan una sesión corta: va el diagnóstico', () => {
+    const few = only('vocab_meaning', 'spelling');
+    expect(few.length).toBeGreaterThan(0);
+    expect(buildCoachSession(few, 's').exercises.length).toBeLessThan(COACH_MIN_PATTERN_SESSION);
   });
 });

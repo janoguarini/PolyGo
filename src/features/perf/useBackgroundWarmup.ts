@@ -12,6 +12,7 @@ import {
   RANK_FRAME_ART,
   SKIN_IMAGES,
 } from '@/features/cosmetics/assets';
+import { coachPatternsQuery } from '@/features/coach/patterns';
 import { ownedCosmeticsQuery } from '@/features/cosmetics/api';
 import { plusOfferQuery } from '@/features/plus/purchases';
 
@@ -35,7 +36,8 @@ export { prefetchImages } from './prefetchImages';
 
 /**
  * Precarga en segundo plano, cuando la primera pantalla ya terminó de dibujarse (no compite con
- * ella): las imágenes de perfil y tienda, y los precios de Plus (el paywall abre con todo listo).
+ * ella): las imágenes de perfil y tienda, los precios de Plus (el paywall abre con todo listo) y los
+ * patrones del Coach.
  */
 export function useBackgroundWarmup() {
   const qc = useQueryClient();
@@ -48,6 +50,8 @@ export function useBackgroundWarmup() {
       void qc.prefetchQuery(ownedCosmeticsQuery(userId));
       const offer = plusOfferQuery(userId);
       if (offer.enabled) void qc.prefetchQuery(offer);
+      // El Coach abre con tus patrones ya listos (la Edge Function clasifica y tarda 2–3 s).
+      void qc.prefetchQuery(coachPatternsQuery(userId));
     }, IDLE_DELAY_MS);
     return () => clearTimeout(timer);
   }, [qc, userId]);

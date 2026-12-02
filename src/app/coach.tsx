@@ -123,7 +123,13 @@ export default function CoachScreen() {
       .filter((u) => u.lessons.length > 0)
       .map((u) => ({ id: u.id, done: u.completedCount, total: u.lessons.length }));
     const best = [...scored].sort((a, b) => b.done / b.total - a.done / a.total)[0] ?? null;
-    return { unlocked: scored.some((u) => u.done >= u.total), best };
+    return {
+      unlocked: scored.some((u) => u.done >= u.total),
+      // Coach por patrones: alcanza con haber hecho una lección (con pocos o ningún error, la sesión
+      // se completa con el diagnóstico exprés).
+      started: scored.some((u) => u.done > 0),
+      best,
+    };
   }, [curriculum.data]);
 
   if (words.isPending || curriculum.isPending || status.isPending) return <LoadingState />;
@@ -144,6 +150,8 @@ export default function CoachScreen() {
   const coach = status.data;
   const patternMode = patterns.data?.supported === true;
   const found = patternMode ? patterns.data!.patterns.slice(0, 3) : [];
+  // Por unidades: una unidad completa. Por patrones: una lección.
+  const unlocked = patternMode ? unitGate.started : unitGate.unlocked;
   const weak = diagnosis.status === 'ok' ? diagnosis.weak : [];
   const strong = diagnosis.status === 'insufficient_data' ? [] : diagnosis.strong;
   // Sesión sólo con la unidad completada y al menos COACH.minSession ejercicios: nunca de 1 o 2.
@@ -153,8 +161,10 @@ export default function CoachScreen() {
   const bestUnitTitle = bestUnit ? (units.find((u) => u.id === bestUnit.id)?.title ?? '') : '';
   // El Coach te habla a vos: tu nombre y la palabra concreta que más te cuesta de esta sesión.
   const worst = sessionWords.find((e) => e.incorrectCount > 0 && e.stage <= 0);
-  const bubble = !unitGate.unlocked
-    ? t.bubbleLocked
+  const bubble = !unlocked
+    ? patternMode
+      ? tp.bubbleLocked
+      : t.bubbleLocked
     : diagnosis.status === 'insufficient_data'
       ? t.bubbleNew(diagnosis.studied, diagnosis.needed)
       : ready && worst && name
@@ -296,7 +306,7 @@ export default function CoachScreen() {
               </Text>
             </View>
           )}
-          {unitGate.unlocked && coach ? (
+          {unlocked && coach ? (
             coach.canStart ? (
               <GoldButton
                 label={found.length > 0 ? tp.startPatterns : tp.startDiagnostic}
@@ -344,12 +354,21 @@ export default function CoachScreen() {
         </View>
       </View>
 
-      {!unitGate.unlocked ? (
-        <UnitLock
-          progress={bestUnit}
-          unitTitle={bestUnitTitle}
-          onLearn={() => router.dismissTo('/')}
-        />
+      {!unlocked ? (
+        patternMode ? (
+          <Button
+            label={t.goLearn}
+            size="lg"
+            icon={<BookOpen color={colors.onPrimary} size={20} />}
+            onPress={() => router.dismissTo('/')}
+          />
+        ) : (
+          <UnitLock
+            progress={bestUnit}
+            unitTitle={bestUnitTitle}
+            onLearn={() => router.dismissTo('/')}
+          />
+        )
       ) : patternMode ? null : ready && coach ? (
         coach.canStart ? (
           <View style={styles.sessionCard}>

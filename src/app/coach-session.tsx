@@ -13,6 +13,7 @@ import {
 import type { CoachPattern } from '@shared/coachPatterns';
 import {
   buildCoachSession,
+  COACH_MIN_PATTERN_SESSION,
   coachCheckAnswer,
   coachProgress,
   type CoachSessionPlan,
@@ -71,8 +72,9 @@ export default function CoachSessionRoute() {
 type Phase =
   | { kind: 'claiming' }
   | { kind: 'claim_error' }
-  | { kind: 'diag_intro'; plan: DiagnosticPlan }
-  | { kind: 'diag'; plan: DiagnosticPlan }
+  /** base: los patrones que ya tenía (pocos): el diagnóstico los completa. */
+  | { kind: 'diag_intro'; plan: DiagnosticPlan; base: CoachPattern[] }
+  | { kind: 'diag'; plan: DiagnosticPlan; base: CoachPattern[] }
   | { kind: 'reveal'; patterns: CoachPattern[]; exclude: string[] }
   | { kind: 'session'; plan: CoachSessionPlan }
   | { kind: 'results'; progress: PatternProgress[] };
@@ -114,10 +116,19 @@ function CoachSessionScreen() {
     void qc.invalidateQueries({ queryKey: ['learning', 'coach'] });
     const found = patterns.data.patterns;
     track('coach_session_started', { patterns: found.length, diagnostic: found.length === 0 });
-    if (found.length === 0) {
-      setPhase({ kind: 'diag_intro', plan: buildDiagnostic(diagnosticLevel(level), sessionId) });
+    const base = found.slice(0, 3);
+    // Con pocos errores la sesión quedaría corta: primero el diagnóstico exprés, y se suman.
+    const enough =
+      base.length > 0 &&
+      buildCoachSession(base, sessionId).exercises.length >= COACH_MIN_PATTERN_SESSION;
+    if (enough) {
+      setPhase({ kind: 'reveal', patterns: base, exclude: [] });
     } else {
-      setPhase({ kind: 'reveal', patterns: found.slice(0, 3), exclude: [] });
+      setPhase({
+        kind: 'diag_intro',
+        plan: buildDiagnostic(diagnosticLevel(level), sessionId),
+        base,
+      });
     }
   }, [patterns.data, sessionId, level, qc]);
 
@@ -137,18 +148,26 @@ function CoachSessionScreen() {
     [t],
   );
 
-  const finishDiagnostic = useCallback((plan: DiagnosticPlan, state: PlayerState) => {
-    const answers = state.attempts
-      .filter((a) => a.firstTry && a.response)
-      .map((a) => ({ exerciseId: a.exerciseId, correct: a.correct, response: a.response! }));
-    const found = diagnosticPatterns(plan, answers);
-    track('coach_diagnostic_completed', {
-      level: plan.level,
-      wrong: answers.filter((a) => !a.correct).length,
-      patterns: found.length,
-    });
-    setPhase({ kind: 'reveal', patterns: found, exclude: plan.sentences });
-  }, []);
+  const finishDiagnostic = useCallback(
+    (plan: DiagnosticPlan, base: CoachPattern[], state: PlayerState) => {
+      const answers = state.attempts
+        .filter((a) => a.firstTry && a.response)
+        .map((a) => ({ exerciseId: a.exerciseId, correct: a.correct, response: a.response! }));
+      const found = diagnosticPatterns(plan, answers);
+      track('coach_diagnostic_completed', {
+        level: plan.level,
+        wrong: answers.filter((a) => !a.correct).length,
+        patterns: found.length,
+      });
+      // Primero lo que ya traía (sus errores reales), después lo que encontró el diagnóstico.
+      const merged = [...base, ...found.filter((f) => !base.some((b) => b.key === f.key))].slice(
+        0,
+        3,
+      );
+      setPhase({ kind: 'reveal', patterns: merged, exclude: plan.sentences });
+    },
+    [],
+  );
 
   const finishSession = useCallback((plan: CoachSessionPlan, state: PlayerState) => {
     const progress = coachProgress(plan, state.attempts);
@@ -189,14 +208,14 @@ function CoachSessionScreen() {
             {t.diagTitle}
           </Text>
           <Text color="text" align="center">
-            {t.diagBody}
+            {phase.base.length > 0 ? t.diagMoreBody : t.diagBody}
           </Text>
         </View>
         <Button
           label={t.diagGo}
           size="lg"
           icon={<Play color={colors.onPrimary} fill={colors.onPrimary} size={18} />}
-          onPress={() => setPhase({ kind: 'diag', plan: phase.plan })}
+          onPress={() => setPhase({ kind: 'diag', plan: phase.plan, base: phase.base })}
         />
       </Screen>
     );
@@ -212,7 +231,7 @@ function CoachSessionScreen() {
         grade={grade}
         maxRetries={0}
         onClose={confirmExit}
-        onFinished={(state) => finishDiagnostic(phase.plan, state)}
+        onFinished={(state) => finishDiagnostic(phase.plan, phase.base, state)}
       />
     );
   }

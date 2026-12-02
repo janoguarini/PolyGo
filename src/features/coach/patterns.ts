@@ -55,15 +55,22 @@ export const coachPatternKeys = {
   all: (userId: string) => ['learning', 'coach-patterns', userId] as const,
 };
 
-export function useCoachPatterns(enabled = true) {
+/**
+ * La consulta de patrones. Se precarga al abrir la app (useBackgroundWarmup) y al entrar a Repaso, así
+ * el Coach abre con «Lo que detecté en tus errores» ya en pantalla. Terminar una lección la marca
+ * vieja (está dentro de ['learning']): el Coach muestra lo guardado al instante y se actualiza solo.
+ */
+export const coachPatternsQuery = (userId: string | undefined) => ({
+  queryKey: coachPatternKeys.all(userId ?? 'anonymous'),
+  queryFn: fetchCoachPatterns,
+  enabled: Boolean(userId),
+  staleTime: 5 * 60_000,
+  gcTime: 24 * 60 * 60_000,
+});
+
+export function useCoachPatterns() {
   const { session } = useAuth();
-  const userId = session?.user.id;
-  return useQuery({
-    queryKey: coachPatternKeys.all(userId ?? 'anonymous'),
-    queryFn: fetchCoachPatterns,
-    enabled: Boolean(userId) && enabled,
-    staleTime: 60_000,
-  });
+  return useQuery(coachPatternsQuery(session?.user.id));
 }
 
 /** Sesiones de patrones en el historial del Coach (coach_sessions con esta «unidad»). */
