@@ -1,5 +1,6 @@
 import type { Exercise, UserAnswer } from './exercises';
 import { HAN } from './languages';
+import { confusable, sameVerb } from './englishForms';
 
 /**
  * Validación determinista de respuestas. Reglas (documentadas en docs/LEARNING_CURRICULUM.md):
@@ -161,13 +162,21 @@ export interface TextRules {
    * abiertas (short_answer) se aceptan palabras de más («I'm fine, and you?»).
    */
   flexible?: boolean;
+  /**
+   * Tipeo palabra por palabra (corrector 1.2.0). La 1.1.0 perdonaba hasta 2 letras sobre la FRASE
+   * entera, y así aceptaba errores de gramática como tipeo («She has write three books» por «written»,
+   * «have taking» por «taken», «I write» por «I wrote»). Con esta regla cada palabra tiene su propia
+   * tolerancia según su largo (1 letra desde 6, 2 desde 14) y nunca es tipeo cambiar la terminación
+   * de una palabra (-s, -es, -ed, -d, -ing: «watches» por «watched»).
+   */
+  wordTypos?: boolean;
 }
 
 /** polygo.answers.v1 tal cual (congelado): la regla por defecto de verdictForText. */
 export const TEXT_RULES_V1: TextRules = { apostropheTypo: false };
 
-/** Reglas de la app (Aprender, práctica, nivelación): la corrección flexible (= corrector 1.1.0). */
-export const TEXT_RULES: TextRules = { apostropheTypo: true, flexible: true };
+/** Reglas de la app (Aprender, práctica, nivelación): la corrección flexible (= corrector 1.2.0). */
+export const TEXT_RULES: TextRules = { apostropheTypo: true, flexible: true, wordTypos: true };
 
 /** Opciones del ejercicio que cambian la corrección flexible. */
 export interface TextOptions {
@@ -234,6 +243,72 @@ const withoutAccents = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').
 /** Errores de tipeo que se perdonan según el largo: 1 desde 6 letras, 2 desde 14. */
 const typoAllowance = (length: number) => (length >= 14 ? 2 : length >= 6 ? 1 : 0);
 
+/** Raíz sin terminación gramatical (-ing, -ed, -es, -s, -d), para no tomarla como tipeo. */
+const stemOf = (w: string) => w.replace(/(ing|ed|es|s|d)$/, '');
+
+/** Distancia con transposiciones como un solo error («chiar» por «chair» = 1). */
+function typoDistance(a: string, b: string): number {
+  const d: number[][] = Array.from({ length: a.length + 1 }, (_, i) =>
+    Array.from({ length: b.length + 1 }, (_, j) => (i === 0 ? j : j === 0 ? i : 0)),
+  );
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i]![j] = Math.min(d[i - 1]![j]! + 1, d[i]![j - 1]! + 1, d[i - 1]![j - 1]! + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        d[i]![j] = Math.min(d[i]![j]!, d[i - 2]![j - 2]! + 1);
+      }
+    }
+  }
+  return d[a.length]![b.length]!;
+}
+
+/** Una letra repetida de más o de menos («bigg», «realy»): tipeo aunque la palabra sea corta. */
+const doubledLetter = (a: string, b: string) =>
+  a.replace(/(.)\1+/g, '$1') === b.replace(/(.)\1+/g, '$1');
+
+/** Tipeos perdonados por palabra: 1 desde 4 letras, 2 desde 14 (como la 1.1.0). */
+const wordAllowance = (length: number) => (length >= 14 ? 2 : length >= 4 ? 1 : 0);
+
+/**
+ * ¿`given` es `target` mal tipeada (no otra palabra)? Nunca lo es si son otra forma del mismo verbo
+ * («write», «wrote», «written»), si sólo cambia la terminación («plays», «watched») o si son un par que
+ * se confunde de verdad («than» / «then»).
+ */
+function wordTypo(target: string, given: string): boolean {
+  // En chino un carácter distinto es otra palabra, nunca tipeo.
+  if (HAN.test(target) || HAN.test(given)) return false;
+  if (sameVerb(target, given) || confusable(target, given)) return false;
+  if (stemOf(target) === stemOf(given)) return false;
+  if (doubledLetter(target, given)) return true;
+  const allowance = wordAllowance(Math.min(target.length, given.length));
+  return allowance > 0 && typoDistance(target, given) <= allowance;
+}
+
+/** A lo sumo 2 palabras con tipeo por respuesta: más ya no es la frase bien escrita. */
+const MAX_WORD_TYPOS = 2;
+
+/**
+ * Tipeo del corrector 1.2.0: las mismas palabras, cada una mal tipeada a lo sumo (wordTypo); o la
+ * misma frase con espacios o guiones cambiados («goodmorning», «ice-cream»).
+ */
+function typoByWord(target: string, given: string): boolean {
+  // Respuestas cortas (menos de 6 letras, como en la 1.1.0): sin tolerancia («helo» no es «hello»).
+  if (Math.min(target.length, given.length) < 6) return false;
+  const tw = target.split(' ');
+  const gw = given.split(' ');
+  if (tw.length !== gw.length) return target.replace(/[ -]/g, '') === given.replace(/[ -]/g, '');
+  let typos = 0;
+  for (let i = 0; i < tw.length; i++) {
+    const t = tw[i]!;
+    const g = gw[i]!;
+    if (t === g || swappable(t, g)) continue;
+    if (!wordTypo(t, g)) return false;
+    typos++;
+  }
+  return typos > 0 && typos <= MAX_WORD_TYPOS;
+}
+
 /**
  * Corrección flexible (1.1.0), después de comparar las formas canónicas:
  * 1. Pronombres: «I didn't like her tone» vale por «his tone» (correcta, no tipeo).
@@ -248,6 +323,7 @@ function flexibleVerdict(
   expected: readonly string[],
   allowTypo: boolean,
   options: TextOptions,
+  rules: TextRules,
 ): 'correct' | 'typo' | null {
   // «im fine» se corrige como «i'm fine», pero avisa la ortografía (sólo donde se perdona el tipeo).
   const fixed = allowTypo ? repairContractions(given) : { text: given, repaired: false };
@@ -271,8 +347,13 @@ function flexibleVerdict(
     if (!PINYIN_TONES.test(target) && withoutAccents(target) === withoutAccents(loose))
       return 'typo';
     if (options.open && open(looseWords, target.split(' '))) return 'typo';
-    const allowance = typoAllowance(Math.min(target.length, loose.length));
-    if (allowance > 0 && editDistance(target, loose) <= allowance) return 'typo';
+    if (rules.wordTypos) {
+      if (typoByWord(target, loose)) return 'typo';
+    } else {
+      // 1.1.0 (congelada): la tolerancia se medía sobre la frase entera.
+      const allowance = typoAllowance(Math.min(target.length, loose.length));
+      if (allowance > 0 && editDistance(target, loose) <= allowance) return 'typo';
+    }
     // Pronombres + tipeo juntos («I didnt like her tone»).
     const tw = target.split(' ');
     if (
@@ -298,10 +379,13 @@ export function verdictForText(
   const candidates = expected.map(canonicalForm);
   if (candidates.includes(canonical)) return { correct: true, typo: false, expected: display };
   if (rules.flexible) {
-    const flexible = flexibleVerdict(given, expected, allowTypo, options);
+    const flexible = flexibleVerdict(given, expected, allowTypo, options, rules);
     if (flexible) return { correct: true, typo: flexible === 'typo', expected: display };
   }
-  if (allowTypo) {
+  // 1.0.0/1.1.0: 1 letra de diferencia en la frase entera es tipeo, aunque esa letra cambie la
+  // gramática («she play» por «she plays», «a apple», «mi name»). Con wordTypos (1.2.0) el tipeo
+  // ya lo resolvió flexibleVerdict palabra por palabra, y esta regla no corre.
+  if (allowTypo && !rules.wordTypos) {
     const close = candidates.some(
       (c) =>
         c.length >= TYPO_MIN_LENGTH &&

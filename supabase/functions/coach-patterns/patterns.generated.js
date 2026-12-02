@@ -1,4 +1,88 @@
 // GENERADO por scripts/build-functions.ts desde shared/ (npm run functions:build). No editar.
+// shared/englishForms.ts
+var IRREGULAR = `
+be was/were been; become became become; begin began begun; break broke broken; bring brought brought;
+build built built; buy bought bought; catch caught caught; choose chose chosen; come came come;
+cost cost cost; cut cut cut; do did done; draw drew drawn; drink drank drunk; drive drove driven;
+eat ate eaten; fall fell fallen; feel felt felt; fight fought fought; find found found; fly flew flown;
+forget forgot forgotten; forgive forgave forgiven; get got got/gotten; give gave given; go went gone;
+grow grew grown; have had had; hear heard heard; hide hid hidden; hit hit hit; hold held held;
+hurt hurt hurt; keep kept kept; know knew known; learn learnt/learned learnt/learned; leave left left;
+lend lent lent; let let let; lose lost lost; make made made; mean meant meant; meet met met;
+pay paid paid; put put put; read read read; ride rode ridden; ring rang rung; rise rose risen;
+run ran run; say said said; see saw seen; sell sold sold; send sent sent; set set set; shake shook shaken;
+shut shut shut; sing sang sung; sit sat sat; sleep slept slept; speak spoke spoken; spend spent spent;
+stand stood stood; steal stole stolen; swim swam swum; take took taken; teach taught taught;
+tear tore torn; tell told told; think thought thought; throw threw thrown; understand understood understood;
+wake woke woken; wear wore worn; win won won; write wrote written
+`;
+var VERBS = IRREGULAR.split(";").map((v) => v.trim().split(/\s+/)).filter((p) => p.length === 3).map(([base, past, participle]) => ({
+  base,
+  past: past.split("/"),
+  participle: participle.split("/")
+}));
+var FORM_TO_BASE = /* @__PURE__ */ new Map();
+for (const v of VERBS) {
+  for (const form of [v.base, ...v.past, ...v.participle, `${v.base}s`, `${v.base}ing`]) {
+    if (!FORM_TO_BASE.has(form)) FORM_TO_BASE.set(form, v.base);
+  }
+  if (v.base.endsWith("e")) FORM_TO_BASE.set(`${v.base.slice(0, -1)}ing`, v.base);
+}
+var IRREGULAR_PARTICIPLES = new Set(VERBS.flatMap((v) => v.participle));
+var IRREGULAR_PASTS = new Set(VERBS.flatMap((v) => v.past));
+function lemmas(word) {
+  const out = /* @__PURE__ */ new Set([word]);
+  const irregular = FORM_TO_BASE.get(word);
+  if (irregular) out.add(irregular);
+  const strip = (suffix) => word.endsWith(suffix) ? word.slice(0, -suffix.length) : null;
+  for (const stem of [strip("ing"), strip("ed"), strip("es"), strip("s")]) {
+    if (!stem || stem.length < 2) continue;
+    out.add(stem);
+    out.add(`${stem}e`);
+    if (/(.)\1$/.test(stem)) out.add(stem.slice(0, -1));
+  }
+  const ies = strip("ies");
+  if (ies) out.add(`${ies}y`);
+  const ied = strip("ied");
+  if (ied) out.add(`${ied}y`);
+  return out;
+}
+function sameVerb(a, b) {
+  if (a === b) return false;
+  const la = lemmas(a);
+  for (const l of lemmas(b)) {
+    if (la.has(l) && (FORM_TO_BASE.has(l) || l === a || l === b)) return true;
+  }
+  return false;
+}
+var CONFUSABLE_PAIRS = [
+  ["than", "then"],
+  ["were", "where"],
+  ["were", "we"],
+  ["your", "you're"],
+  ["your", "youre"],
+  ["its", "it's"],
+  ["there", "their"],
+  ["there", "they're"],
+  ["their", "they're"],
+  ["to", "too"],
+  ["of", "off"],
+  ["quite", "quiet"],
+  ["lose", "loose"],
+  ["who", "how"],
+  ["want", "went"],
+  ["live", "life"],
+  ["form", "from"],
+  ["through", "though"],
+  ["bought", "brought"],
+  ["week", "weak"],
+  ["buy", "by"],
+  ["hear", "here"],
+  ["know", "now"],
+  ["since", "science"]
+];
+var CONFUSABLE = new Set(CONFUSABLE_PAIRS.flatMap(([a, b]) => [`${a}|${b}`, `${b}|${a}`]));
+
 // shared/languages.ts
 var LANGUAGES = [
   {
@@ -487,61 +571,6 @@ function summarizePatterns(errors) {
 }
 
 // shared/errorPatternsEnEs.ts
-var IRREGULAR = `
-be was/were been; become became become; begin began begun; break broke broken; bring brought brought;
-build built built; buy bought bought; catch caught caught; choose chose chosen; come came come;
-cost cost cost; cut cut cut; do did done; draw drew drawn; drink drank drunk; drive drove driven;
-eat ate eaten; fall fell fallen; feel felt felt; fight fought fought; find found found; fly flew flown;
-forget forgot forgotten; forgive forgave forgiven; get got got/gotten; give gave given; go went gone;
-grow grew grown; have had had; hear heard heard; hide hid hidden; hit hit hit; hold held held;
-hurt hurt hurt; keep kept kept; know knew known; learn learnt/learned learnt/learned; leave left left;
-lend lent lent; let let let; lose lost lost; make made made; mean meant meant; meet met met;
-pay paid paid; put put put; read read read; ride rode ridden; ring rang rung; rise rose risen;
-run ran run; say said said; see saw seen; sell sold sold; send sent sent; set set set; shake shook shaken;
-shut shut shut; sing sang sung; sit sat sat; sleep slept slept; speak spoke spoken; spend spent spent;
-stand stood stood; steal stole stolen; swim swam swum; take took taken; teach taught taught;
-tear tore torn; tell told told; think thought thought; throw threw thrown; understand understood understood;
-wake woke woken; wear wore worn; win won won; write wrote written
-`;
-var VERBS = IRREGULAR.split(";").map((v) => v.trim().split(/\s+/)).filter((p) => p.length === 3).map(([base, past, participle]) => ({
-  base,
-  past: past.split("/"),
-  participle: participle.split("/")
-}));
-var FORM_TO_BASE = /* @__PURE__ */ new Map();
-for (const v of VERBS) {
-  for (const form of [v.base, ...v.past, ...v.participle, `${v.base}s`, `${v.base}ing`]) {
-    if (!FORM_TO_BASE.has(form)) FORM_TO_BASE.set(form, v.base);
-  }
-  if (v.base.endsWith("e")) FORM_TO_BASE.set(`${v.base.slice(0, -1)}ing`, v.base);
-}
-var IRREGULAR_PARTICIPLES = new Set(VERBS.flatMap((v) => v.participle));
-var IRREGULAR_PASTS = new Set(VERBS.flatMap((v) => v.past));
-function lemmas(word) {
-  const out = /* @__PURE__ */ new Set([word]);
-  const irregular = FORM_TO_BASE.get(word);
-  if (irregular) out.add(irregular);
-  const strip = (suffix) => word.endsWith(suffix) ? word.slice(0, -suffix.length) : null;
-  for (const stem of [strip("ing"), strip("ed"), strip("es"), strip("s")]) {
-    if (!stem || stem.length < 2) continue;
-    out.add(stem);
-    out.add(`${stem}e`);
-    if (/(.)\1$/.test(stem)) out.add(stem.slice(0, -1));
-  }
-  const ies = strip("ies");
-  if (ies) out.add(`${ies}y`);
-  const ied = strip("ied");
-  if (ied) out.add(`${ied}y`);
-  return out;
-}
-function sameVerb(a, b) {
-  if (a === b) return false;
-  const la = lemmas(a);
-  for (const l of lemmas(b)) {
-    if (la.has(l) && (FORM_TO_BASE.has(l) || l === a || l === b)) return true;
-  }
-  return false;
-}
 var isParticiple = (w) => IRREGULAR_PARTICIPLES.has(w) || w.length > 4 && w.endsWith("ed");
 var isPast = (w) => IRREGULAR_PASTS.has(w) || w.length > 4 && w.endsWith("ed");
 var AUXILIARIES = /* @__PURE__ */ new Set(["have", "has", "had"]);

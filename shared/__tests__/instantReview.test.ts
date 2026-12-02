@@ -147,7 +147,7 @@ describe('withGradingKeys (start_review)', () => {
       presentation_id: 1,
       prompt: 'a',
       grading_key: {
-        grader_version: '1.1.0',
+        grader_version: '1.2.0',
         grading_spec: choice.grading_spec,
         answer: 'hola',
         accepted_answers: [],
@@ -175,7 +175,7 @@ describe('withGradingKeys (start_review)', () => {
 });
 
 describe('versión del corrector (apóstrofos)', () => {
-  // Corrector 1.1.0 (flexible) = la app (TEXT_RULES). Un repaso con clave 1.0.0 (servidor viejo) se
+  // Corrector 1.2.0 (flexible con tipeo por palabra) = la app (TEXT_RULES). Un repaso con clave 1.0.0 (servidor viejo) se
   // sigue corrigiendo con las reglas de 1.0.0: la clave lleva la versión.
   const wasnt = review({
     ...write,
@@ -211,10 +211,12 @@ describe('versión del corrector (apóstrofos)', () => {
   ];
 
   it('el servidor corrige con las reglas de LEARNING_GRADER, no con las de la app', () => {
-    expect(LEARNING_GRADER.grader_version).toBe('1.1.0');
+    expect(LEARNING_GRADER.grader_version).toBe('1.2.0');
     expect(TEXT_RULES_BY_GRADER['1.0.0']).toEqual({ apostropheTypo: true });
-    expect(TEXT_RULES_BY_GRADER['1.1.0']).toEqual(TEXT_RULES);
-    expect(TEXT_RULES).toEqual({ apostropheTypo: true, flexible: true });
+    // 1.1.0 congelada (lo que corrigió la v8 se puede volver a corregir igual).
+    expect(TEXT_RULES_BY_GRADER['1.1.0']).toEqual({ apostropheTypo: true, flexible: true });
+    expect(TEXT_RULES_BY_GRADER['1.2.0']).toEqual(TEXT_RULES);
+    expect(TEXT_RULES).toEqual({ apostropheTypo: true, flexible: true, wordTypos: true });
     const server = gradeReviewAnswer(
       [wasnt],
       { presentation_id: 7, answer: CASES[0], response_ms: 1 },

@@ -4,6 +4,8 @@ import {
   editDistance,
   normalizeAnswer,
   serializeAnswer,
+  TEXT_RULES,
+  verdictForText,
 } from '../answers';
 import type { Exercise, ExercisePayload } from '../exercises';
 
@@ -301,5 +303,54 @@ describe('corrección flexible (corrector 1.1.0): los casos del 2026-12-02', () 
       answer: 'beautiful',
     });
     expect(say(spelling, 'beautifull').correct).toBe(false);
+  });
+});
+
+describe('corrector 1.2.0: el tipeo se mide por palabra (casos del 2026-12-02)', () => {
+  const rules112 = { apostropheTypo: true, flexible: true };
+  const verdict = (given: string, expected: string, rules = TEXT_RULES) =>
+    verdictForText(given, [expected], true, rules);
+
+  // Errores de gramática que la 1.1.0 (y la regla de 1 letra en la frase de la 1.0.0) aceptaban.
+  it.each([
+    ['She has write three books.', 'She has written three books.'],
+    ['I have taking a lot of photos on this trip.', 'I have taken a lot of photos on this trip.'],
+    ['I write a long mail', 'I wrote a long email.'],
+    ['She has went to the supermarket', 'She has gone to the supermarket.'],
+    ['she play tennis', 'She plays tennis.'],
+    ['I eat a apple', 'I eat an apple.'],
+    ['mi name is Ana', 'My name is Ana.'],
+    ['He is taller then me', 'He is taller than me.'],
+    ['She watched TV', 'She watches TV.'],
+    ['They is tired', 'They are tired.'],
+  ])('«%s» ya no es tipeo de «%s»', (given, expected) => {
+    expect(verdict(given, expected).correct).toBe(false);
+  });
+
+  it('la 1.1.0 queda igual (congelada): seguía aceptando «has write»', () => {
+    expect(
+      verdict('She has write three books.', 'She has written three books.', rules112),
+    ).toMatchObject({
+      correct: true,
+      typo: true,
+    });
+  });
+
+  // Tipeos de verdad: se siguen perdonando, con aviso.
+  it.each([
+    ['The chiar is big', 'The chair is big.'],
+    ['The chair is bigg', 'The chair is big.'],
+    ['i didnt like the tone of her messege', "I didn't like the tone of her message."],
+    ['I realy like it', 'I really like it.'],
+    ['The weather is beautifull today', 'The weather is beautiful today.'],
+    ['I am a teachr', 'I am a teacher.'],
+    ['I like ice cream', 'I like ice-cream.'],
+    ['Good morning', 'Goodmorning'],
+  ])('«%s» sigue siendo tipeo de «%s»', (given, expected) => {
+    expect(verdict(given, expected)).toMatchObject({ correct: true, typo: true });
+  });
+
+  it('más de 2 palabras con tipeo ya no es la frase bien escrita', () => {
+    expect(verdict('Teh chiar is beautifull', 'The chair is beautiful.').correct).toBe(false);
   });
 });

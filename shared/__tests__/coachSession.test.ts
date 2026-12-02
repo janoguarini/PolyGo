@@ -254,10 +254,13 @@ describe('corrección de «Corrige tu error»', () => {
   const plan = buildCoachSession(realPatterns(), 'seed-1');
   const fix = plan.exercises[0]!;
 
-  it('el corrector de las lecciones aceptaría la misma frase equivocada; el del Coach no', () => {
+  it('nadie acepta la misma frase equivocada; el Coach tampoco perdona un tipeo al corregirla', () => {
     const same = { kind: 'text', value: 'She has write three books.' } as const;
-    expect(lessonCheck(fix, same).correct).toBe(true);
+    expect(lessonCheck(fix, same).correct).toBe(false);
     expect(checkAnswer(fix, same).correct).toBe(false);
+    const typo = { kind: 'text', value: 'She has writen three books.' } as const;
+    expect(lessonCheck(fix, typo)).toMatchObject({ correct: true, typo: true });
+    expect(checkAnswer(fix, typo).correct).toBe(false);
   });
 
   it('acepta la frase bien escrita aunque cambien mayúsculas, puntos o contracciones', () => {

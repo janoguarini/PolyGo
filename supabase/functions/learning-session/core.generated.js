@@ -98,6 +98,91 @@ var DEFAULT_LANGUAGE = LANGUAGES[0];
 var VISIBLE_LANGUAGES = LANGUAGES.filter((l) => l.status !== "hidden");
 var HAN = /[㐀-䶿一-鿿]/;
 
+// shared/englishForms.ts
+var IRREGULAR = `
+be was/were been; become became become; begin began begun; break broke broken; bring brought brought;
+build built built; buy bought bought; catch caught caught; choose chose chosen; come came come;
+cost cost cost; cut cut cut; do did done; draw drew drawn; drink drank drunk; drive drove driven;
+eat ate eaten; fall fell fallen; feel felt felt; fight fought fought; find found found; fly flew flown;
+forget forgot forgotten; forgive forgave forgiven; get got got/gotten; give gave given; go went gone;
+grow grew grown; have had had; hear heard heard; hide hid hidden; hit hit hit; hold held held;
+hurt hurt hurt; keep kept kept; know knew known; learn learnt/learned learnt/learned; leave left left;
+lend lent lent; let let let; lose lost lost; make made made; mean meant meant; meet met met;
+pay paid paid; put put put; read read read; ride rode ridden; ring rang rung; rise rose risen;
+run ran run; say said said; see saw seen; sell sold sold; send sent sent; set set set; shake shook shaken;
+shut shut shut; sing sang sung; sit sat sat; sleep slept slept; speak spoke spoken; spend spent spent;
+stand stood stood; steal stole stolen; swim swam swum; take took taken; teach taught taught;
+tear tore torn; tell told told; think thought thought; throw threw thrown; understand understood understood;
+wake woke woken; wear wore worn; win won won; write wrote written
+`;
+var VERBS = IRREGULAR.split(";").map((v) => v.trim().split(/\s+/)).filter((p) => p.length === 3).map(([base, past, participle]) => ({
+  base,
+  past: past.split("/"),
+  participle: participle.split("/")
+}));
+var FORM_TO_BASE = /* @__PURE__ */ new Map();
+for (const v of VERBS) {
+  for (const form of [v.base, ...v.past, ...v.participle, `${v.base}s`, `${v.base}ing`]) {
+    if (!FORM_TO_BASE.has(form)) FORM_TO_BASE.set(form, v.base);
+  }
+  if (v.base.endsWith("e")) FORM_TO_BASE.set(`${v.base.slice(0, -1)}ing`, v.base);
+}
+var IRREGULAR_PARTICIPLES = new Set(VERBS.flatMap((v) => v.participle));
+var IRREGULAR_PASTS = new Set(VERBS.flatMap((v) => v.past));
+function lemmas(word) {
+  const out = /* @__PURE__ */ new Set([word]);
+  const irregular = FORM_TO_BASE.get(word);
+  if (irregular) out.add(irregular);
+  const strip = (suffix) => word.endsWith(suffix) ? word.slice(0, -suffix.length) : null;
+  for (const stem of [strip("ing"), strip("ed"), strip("es"), strip("s")]) {
+    if (!stem || stem.length < 2) continue;
+    out.add(stem);
+    out.add(`${stem}e`);
+    if (/(.)\1$/.test(stem)) out.add(stem.slice(0, -1));
+  }
+  const ies = strip("ies");
+  if (ies) out.add(`${ies}y`);
+  const ied = strip("ied");
+  if (ied) out.add(`${ied}y`);
+  return out;
+}
+function sameVerb(a, b) {
+  if (a === b) return false;
+  const la = lemmas(a);
+  for (const l of lemmas(b)) {
+    if (la.has(l) && (FORM_TO_BASE.has(l) || l === a || l === b)) return true;
+  }
+  return false;
+}
+var CONFUSABLE_PAIRS = [
+  ["than", "then"],
+  ["were", "where"],
+  ["were", "we"],
+  ["your", "you're"],
+  ["your", "youre"],
+  ["its", "it's"],
+  ["there", "their"],
+  ["there", "they're"],
+  ["their", "they're"],
+  ["to", "too"],
+  ["of", "off"],
+  ["quite", "quiet"],
+  ["lose", "loose"],
+  ["who", "how"],
+  ["want", "went"],
+  ["live", "life"],
+  ["form", "from"],
+  ["through", "though"],
+  ["bought", "brought"],
+  ["week", "weak"],
+  ["buy", "by"],
+  ["hear", "here"],
+  ["know", "now"],
+  ["since", "science"]
+];
+var CONFUSABLE = new Set(CONFUSABLE_PAIRS.flatMap(([a, b]) => [`${a}|${b}`, `${b}|${a}`]));
+var confusable = (a, b) => CONFUSABLE.has(`${a}|${b}`);
+
 // shared/answers.ts
 var CONTRACTIONS = {
   "i'm": "i am",
@@ -196,7 +281,7 @@ function editDistance(a, b) {
 }
 var apostropheOnly = (a, b) => a !== b && a.replace(/'/g, "") === b.replace(/'/g, "");
 var TEXT_RULES_V1 = { apostropheTypo: false };
-var TEXT_RULES = { apostropheTypo: true, flexible: true };
+var TEXT_RULES = { apostropheTypo: true, flexible: true, wordTypos: true };
 var SWAPPABLE = [
   /* @__PURE__ */ new Set(["his", "her", "their"]),
   /* @__PURE__ */ new Set(["him", "her"]),
@@ -230,7 +315,50 @@ var looseForm = (raw) => normalizeAnswer(raw).replace(/'/g, "");
 var PINYIN_TONES = /[āēīōūǖǎěǐǒǔǚ]/;
 var withoutAccents = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").normalize("NFC");
 var typoAllowance = (length) => length >= 14 ? 2 : length >= 6 ? 1 : 0;
-function flexibleVerdict(given, expected, allowTypo, options) {
+var stemOf = (w) => w.replace(/(ing|ed|es|s|d)$/, "");
+function typoDistance(a, b) {
+  const d = Array.from(
+    { length: a.length + 1 },
+    (_, i) => Array.from({ length: b.length + 1 }, (_2, j) => i === 0 ? j : j === 0 ? i : 0)
+  );
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      }
+    }
+  }
+  return d[a.length][b.length];
+}
+var doubledLetter = (a, b) => a.replace(/(.)\1+/g, "$1") === b.replace(/(.)\1+/g, "$1");
+var wordAllowance = (length) => length >= 14 ? 2 : length >= 4 ? 1 : 0;
+function wordTypo(target, given) {
+  if (HAN.test(target) || HAN.test(given)) return false;
+  if (sameVerb(target, given) || confusable(target, given)) return false;
+  if (stemOf(target) === stemOf(given)) return false;
+  if (doubledLetter(target, given)) return true;
+  const allowance = wordAllowance(Math.min(target.length, given.length));
+  return allowance > 0 && typoDistance(target, given) <= allowance;
+}
+var MAX_WORD_TYPOS = 2;
+function typoByWord(target, given) {
+  if (Math.min(target.length, given.length) < 6) return false;
+  const tw = target.split(" ");
+  const gw = given.split(" ");
+  if (tw.length !== gw.length) return target.replace(/[ -]/g, "") === given.replace(/[ -]/g, "");
+  let typos = 0;
+  for (let i = 0; i < tw.length; i++) {
+    const t = tw[i];
+    const g = gw[i];
+    if (t === g || swappable(t, g)) continue;
+    if (!wordTypo(t, g)) return false;
+    typos++;
+  }
+  return typos > 0 && typos <= MAX_WORD_TYPOS;
+}
+function flexibleVerdict(given, expected, allowTypo, options, rules) {
   const fixed = allowTypo ? repairContractions(given) : { text: given, repaired: false };
   const ok = fixed.repaired ? "typo" : "correct";
   const words = canonicalForm(fixed.text).split(" ");
@@ -247,8 +375,12 @@ function flexibleVerdict(given, expected, allowTypo, options) {
     if (!PINYIN_TONES.test(target) && withoutAccents(target) === withoutAccents(loose))
       return "typo";
     if (options.open && open(looseWords, target.split(" "))) return "typo";
-    const allowance = typoAllowance(Math.min(target.length, loose.length));
-    if (allowance > 0 && editDistance(target, loose) <= allowance) return "typo";
+    if (rules.wordTypos) {
+      if (typoByWord(target, loose)) return "typo";
+    } else {
+      const allowance = typoAllowance(Math.min(target.length, loose.length));
+      if (allowance > 0 && editDistance(target, loose) <= allowance) return "typo";
+    }
     const tw = target.split(" ");
     if (tw.length === looseWords.length && tw.every((w, i) => w === looseWords[i] || swappable(w, looseWords[i]))) {
       return "typo";
@@ -263,10 +395,10 @@ function verdictForText(given, expected, allowTypo, rules = TEXT_RULES_V1, optio
   const candidates = expected.map(canonicalForm);
   if (candidates.includes(canonical)) return { correct: true, typo: false, expected: display };
   if (rules.flexible) {
-    const flexible = flexibleVerdict(given, expected, allowTypo, options);
+    const flexible = flexibleVerdict(given, expected, allowTypo, options, rules);
     if (flexible) return { correct: true, typo: flexible === "typo", expected: display };
   }
-  if (allowTypo) {
+  if (allowTypo && !rules.wordTypos) {
     const close = candidates.some(
       (c) => c.length >= TYPO_MIN_LENGTH && editDistance(c, canonical) === 1 && (rules.apostropheTypo || !apostropheOnly(c, canonical))
     );
@@ -454,12 +586,14 @@ var choiceSeed = (sessionId, exerciseId) => `${sessionId}:${exerciseId}`;
 // shared/learningSession.ts
 var LEARNING_GRADER = {
   grader: "shared/grading.ts#gradeWithSpec",
-  grader_version: "1.1.0"
+  grader_version: "1.2.0"
 };
 var TEXT_RULES_BY_GRADER = {
   "1.0.0": { apostropheTypo: true },
-  // Corrección flexible (2026-12-02): la misma que la app (TEXT_RULES).
-  "1.1.0": { apostropheTypo: true, flexible: true }
+  // Corrección flexible (2026-12-02, v8): tipeo medido sobre la frase entera (congelada).
+  "1.1.0": { apostropheTypo: true, flexible: true },
+  // Tipeo por palabra (2026-12-02): «has write» ya no pasa por «has written». = TEXT_RULES.
+  "1.2.0": { apostropheTypo: true, flexible: true, wordTypos: true }
 };
 var GRADER_RULES = TEXT_RULES_BY_GRADER[LEARNING_GRADER.grader_version];
 var MAX_ATTEMPTS_PER_PRESENTATION = 3;
