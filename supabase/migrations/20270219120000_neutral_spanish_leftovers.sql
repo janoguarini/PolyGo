@@ -9,7 +9,7 @@
 -- guardados). El progreso y el repaso espaciado dependen de ids de lección, ubicación, palabra y
 -- concepto, que no cambian. Reaplicable: una segunda corrida no cambia nada.
 --
--- ESTADO: NO aplicada en producción.
+-- ESTADO: APLICADA en producción 2026-12-02 vía MCP (historial 20261202205651 neutral_spanish_leftovers).
 -- =====================================================================
 
 do $polygo_content$
