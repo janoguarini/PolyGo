@@ -92,8 +92,9 @@ export const REQUEST_OPTIONS = { requestNonPersonalizedAdsOnly: true } as const;
 
 /**
  * IDs REALES de la cuenta de AdMob de PolyGo, activos desde 2026-11-30 en preview y producción
- * (ADS_MODE 'live'). Los App IDs están también en app.json (config plugin). Hoy sólo se muestra el
- * video de energía (AdEnergyButton); intersticial y marco quedan sin usar fuera del panel de prueba.
+ * (ADS_MODE 'live'). Los App IDs están también en app.json (config plugin). Se muestran el video de
+ * energía (AdEnergyButton) y el intersticial (pacing.ts: cada 2 lecciones, 3 Ranked o 2 repasos); el
+ * marco queda sin usar fuera del panel de prueba.
  * Los bloques de energía también están en shared/admobSsv.ts (ENERGY_AD_UNITS) para el servidor.
  */
 export const LIVE_APP_IDS = {

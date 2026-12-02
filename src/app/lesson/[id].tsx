@@ -4,6 +4,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Alert } from 'react-native';
 
 import { ErrorState, LoadingState, Screen } from '@/design-system';
+import { withPacedAd } from '@/features/ads';
+import { AdActivityRecorder } from '@/features/ads/AdActivity';
 import { useAuth } from '@/features/auth/AuthProvider';
 import type { AttemptInput, GradedAttemptInput, LearningSummary } from '@/features/learning/api';
 import { SessionPlayer } from '@/features/learning/components/SessionPlayer';
@@ -193,6 +195,8 @@ function LessonScreen() {
     <>
       {/* «Siguiente lección» también abre al instante. */}
       {hasNext && next ? <WarmLesson lessonId={next.id} /> : null}
+      {/* Intersticial cada 2 lecciones (o 3 Ranked / 2 repasos), al salir de los resultados. */}
+      <AdActivityRecorder kind="lesson" sessionKey={sessionId} />
       <SessionResults
         title={content.data.lesson.title}
         takeaways={content.data.lesson.takeaways}
@@ -207,12 +211,14 @@ function LessonScreen() {
         extra={<WritingPracticeCard lessonId={id} />}
         reward={<XpRewardCard before={xpBefore} saved={submit.isSuccess} />}
         primaryLabel={hasNext ? t.nextLesson : t.backToPath}
-        onPrimary={celebration.guard(() =>
-          hasNext && next
-            ? router.replace({ pathname: '/lesson/[id]', params: { id: next.id } })
-            : router.dismissTo('/'),
+        onPrimary={withPacedAd(
+          celebration.guard(() =>
+            hasNext && next
+              ? router.replace({ pathname: '/lesson/[id]', params: { id: next.id } })
+              : router.dismissTo('/'),
+          ),
         )}
-        onExit={celebration.guard(() => router.back())}
+        onExit={withPacedAd(celebration.guard(() => router.back()))}
       />
     </>
   );

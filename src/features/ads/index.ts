@@ -2,7 +2,7 @@
  * Punto de entrada de anuncios (AdMob, Fase 1: sólo anuncios de prueba y sólo en __DEV__).
  *
  * Las pantallas importan de acá; nunca de react-native-google-mobile-ads directamente.
- * Lecciones y batallas no importan esto. La energía sólo usa el video recompensado (AdEnergyButton):
+ * Lecciones, repasos y Ranked sólo usan recordAdActivity/withPacedAd en sus resultados. La energía sólo usa el video recompensado (AdEnergyButton):
  * la app nunca la acredita, lo hace el servidor con la verificación de Google (admob-ssv).
  */
 import { useStore } from 'zustand';
@@ -15,6 +15,7 @@ import { ADS_MODE, AD_UNITS } from './config';
 import { createAdsController } from './controller';
 import { createInterstitialService } from './interstitial';
 import { nativeAds } from './native';
+import { createAdPacer, type AdActivity } from './pacing';
 import { createRewardedService } from './rewarded';
 import { adsCanServe, createAdsStore, type AdsState } from './state';
 
@@ -29,6 +30,30 @@ export const interstitialAd = createInterstitialService({
   createInterstitial: nativeAds.createInterstitial,
   canServe,
 });
+
+/**
+ * Intersticial cada 2 lecciones, 3 Ranked o 2 repasos (lo primero que se cumpla), sólo al salir de
+ * una pantalla de resultados. Ver pacing.ts.
+ */
+export const adPacer = createAdPacer({
+  show: () => interstitialAd.show(),
+  preload: () => interstitialAd.preload(),
+  isExcluded: () => adsStore.getState().eligibility === 'excluded',
+  onShown: (outcome) => track('ad_show_result', { placement: 'interstitial', outcome }),
+});
+
+/** Cuenta una sesión terminada (lección, repaso o Ranked). `key` único por sesión. */
+export function recordAdActivity(kind: AdActivity, key: string): void {
+  if (adsEnabled) void adPacer.record(kind, key);
+}
+
+/** Envuelve una salida de resultados: primero el intersticial si toca, después `fn`. */
+export function withPacedAd<A extends unknown[]>(fn: (...args: A) => void): (...args: A) => void {
+  if (!adsEnabled) return fn;
+  return (...args: A) => {
+    void adPacer.showIfDue().finally(() => fn(...args));
+  };
+}
 
 /** Cuenta con sesión: va en el pedido del video para que el servidor sepa a quién darle la energía. */
 let rewardedUserId: string | null = null;

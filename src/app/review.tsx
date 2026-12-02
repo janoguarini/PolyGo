@@ -29,6 +29,8 @@ import {
   type InstantGrader,
   type RemoteGrader,
 } from '@/features/learning/components/SessionPlayer';
+import { withPacedAd } from '@/features/ads';
+import { AdActivityRecorder } from '@/features/ads/AdActivity';
 import { SessionResults } from '@/features/learning/components/SessionResults';
 import {
   useAnswerServerReview,
@@ -515,37 +517,40 @@ function ServerReviewScreen({ mode, focus }: { mode: ReviewMode; focus?: ReviewF
   if (celebration.screen) return celebration.screen;
 
   return (
-    <SessionResults
-      title={t.titles[mode]}
-      stats={sessionStats(finished.state)}
-      durationSeconds={Math.max(
-        0,
-        Math.round((finished.endedAt.getTime() - Date.parse(open.startedAt)) / 1000),
-      )}
-      words={session.words}
-      saving={submit.isPending}
-      saveError={submit.error}
-      saved={submit.isSuccess}
-      achievements={submit.data?.achievements_unlocked ?? []}
-      onRetrySave={() => save(finished.state)}
-      extra={
-        <>
-          {/* Coach: cierre con el resultado real y qué sigue (otra sesión gratis, el plan o Plus). */}
-          {mode === 'coach' && submit.isSuccess ? (
-            <CoachResultCard
-              accuracy={sessionStats(finished.state).accuracy}
-              state={finished.state}
-              words={session.words}
-            />
-          ) : null}
-          <PersistentHelp units={data.persistent ?? []} words={session.words} />
-        </>
-      }
-      reward={<XpRewardCard before={xpBefore} saved={submit.isSuccess} />}
-      primaryLabel={t.done}
-      onPrimary={celebration.guard(() => router.back())}
-      onExit={celebration.guard(() => router.back())}
-    />
+    <>
+      <AdActivityRecorder kind="review" sessionKey={open.sessionId} />
+      <SessionResults
+        title={t.titles[mode]}
+        stats={sessionStats(finished.state)}
+        durationSeconds={Math.max(
+          0,
+          Math.round((finished.endedAt.getTime() - Date.parse(open.startedAt)) / 1000),
+        )}
+        words={session.words}
+        saving={submit.isPending}
+        saveError={submit.error}
+        saved={submit.isSuccess}
+        achievements={submit.data?.achievements_unlocked ?? []}
+        onRetrySave={() => save(finished.state)}
+        extra={
+          <>
+            {/* Coach: cierre con el resultado real y qué sigue (otra sesión gratis, el plan o Plus). */}
+            {mode === 'coach' && submit.isSuccess ? (
+              <CoachResultCard
+                accuracy={sessionStats(finished.state).accuracy}
+                state={finished.state}
+                words={session.words}
+              />
+            ) : null}
+            <PersistentHelp units={data.persistent ?? []} words={session.words} />
+          </>
+        }
+        reward={<XpRewardCard before={xpBefore} saved={submit.isSuccess} />}
+        primaryLabel={t.done}
+        onPrimary={withPacedAd(celebration.guard(() => router.back()))}
+        onExit={withPacedAd(celebration.guard(() => router.back()))}
+      />
+    </>
   );
 }
 
@@ -702,21 +707,24 @@ function LegacyReviewScreen({ mode }: { mode: 'practice' | 'mistakes' }) {
   }
 
   return (
-    <SessionResults
-      title={t.titles[mode]}
-      stats={sessionStats(finished.state)}
-      durationSeconds={Math.round((finished.endedAt.getTime() - startedAt.getTime()) / 1000)}
-      words={review.words}
-      saving={false}
-      saveError={null}
-      saved
-      achievements={[]}
-      mistakesHint={t.practiceMistakesHint}
-      onRetrySave={() => {}}
-      primaryLabel={t.done}
-      onPrimary={() => router.back()}
-      onExit={() => router.back()}
-    />
+    <>
+      <AdActivityRecorder kind="review" sessionKey={sessionId} />
+      <SessionResults
+        title={t.titles[mode]}
+        stats={sessionStats(finished.state)}
+        durationSeconds={Math.round((finished.endedAt.getTime() - startedAt.getTime()) / 1000)}
+        words={review.words}
+        saving={false}
+        saveError={null}
+        saved
+        achievements={[]}
+        mistakesHint={t.practiceMistakesHint}
+        onRetrySave={() => {}}
+        primaryLabel={t.done}
+        onPrimary={withPacedAd(() => router.back())}
+        onExit={withPacedAd(() => router.back())}
+      />
+    </>
   );
 }
 

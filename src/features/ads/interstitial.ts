@@ -4,10 +4,8 @@ import type { FullscreenAdHandle } from './types';
 /**
  * Servicio de interstitial (Fase 1: unidad de prueba de Google).
  *
- * Sólo prepara y muestra. NO decide cuándo: la política (salir de los resultados de una lección o
- * de un repaso, cooldown, tope por sesión, nunca en la primera sesión, nunca en lecciones,
- * ejercicios, matchmaking ni batallas, tampoco después de una batalla) llega en la Fase 2. Hasta
- * entonces ninguna pantalla de la app lo llama; sólo el panel de prueba de Ajustes (__DEV__).
+ * Sólo prepara y muestra. Cuándo lo decide pacing.ts (cada 2 lecciones, 3 Ranked o 2 repasos, al
+ * salir de los resultados).
  */
 export function createInterstitialService(deps: {
   adUnitId: string | null;

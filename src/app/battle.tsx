@@ -44,6 +44,8 @@ import { usesArcadeShell } from '@/features/battle/format';
 import { playerLook } from '@/features/battle/rivalLook';
 import { BattleHud } from '@/features/battle/components/BattleHud';
 import { BattleResult } from '@/features/battle/components/BattleResult';
+import { withPacedAd } from '@/features/ads';
+import { AdActivityRecorder } from '@/features/ads/AdActivity';
 import { QuestionCard } from '@/features/battle/components/QuestionCard';
 import {
   isRated,
@@ -602,21 +604,27 @@ function Body({
 
     case 'finished':
       return state.result ? (
-        <BattleResult
-          result={state.result}
-          onPlayAgain={() => onRetry()}
-          onExit={onExit}
-          reward={
-            // Sólo las ranked con ELO dan XP (ganar o perder); el resultado ya llega liquidado.
-            battleGivesXp(state.result) ? (
-              <XpRewardCard
-                before={xpBefore?.battleId === state.result.battleId ? xpBefore.xp : undefined}
-                saved
-                compact
-              />
-            ) : null
-          }
-        />
+        <>
+          {/* Ranked (no amistosos ni práctica) cuenta para el intersticial: cada 3, al salir. */}
+          {state.result.mode === 'ranked' && !state.result.friendly ? (
+            <AdActivityRecorder kind="ranked" sessionKey={state.result.battleId} />
+          ) : null}
+          <BattleResult
+            result={state.result}
+            onPlayAgain={withPacedAd(() => onRetry())}
+            onExit={withPacedAd(onExit)}
+            reward={
+              // Sólo las ranked con ELO dan XP (ganar o perder); el resultado ya llega liquidado.
+              battleGivesXp(state.result) ? (
+                <XpRewardCard
+                  before={xpBefore?.battleId === state.result.battleId ? xpBefore.xp : undefined}
+                  saved
+                  compact
+                />
+              ) : null
+            }
+          />
+        </>
       ) : null;
 
     case 'cancelled':
