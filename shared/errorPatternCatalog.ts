@@ -41,8 +41,13 @@ const CATALOG: Record<string, Copy> = {
   },
   'en.perfect_time': (s) => {
     const [g] = pairOf(s);
+    // Eligió la expresión de tiempo («ago») o el verbo en present perfect («have gone… ago»).
+    const verb = /^(have|has|had)\b/.test(g);
     return {
-      title: `Usas ${q(g)} con el present perfect`,
+      title:
+        g && !verb
+          ? `Usas ${q(g)} con el present perfect`
+          : 'Mezclas el present perfect con un tiempo terminado',
       explain:
         'El present perfect («I have visited») habla de algo sin un momento terminado. Con «ago», «yesterday» o «last year» va el pasado simple: «I visited… two years ago».',
     };

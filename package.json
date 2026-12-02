@@ -137,7 +137,8 @@
       "<rootDir>/admin/",
       "/batch/",
       "/supabase/",
-      "/ops/"
+      "/ops/",
+      "/__tests__/fixtures/"
     ],
     "moduleNameMapper": {
       "^@/(.*)$": "<rootDir>/src/$1",
