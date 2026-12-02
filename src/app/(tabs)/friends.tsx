@@ -1,12 +1,11 @@
 import { router, useFocusEffect } from 'expo-router';
-import { ChevronRight, Flame, Plus, Target, UserPlus, Users } from 'lucide-react-native';
+import { ChevronRight, Plus, Target, UserPlus, Users } from 'lucide-react-native';
 import { useCallback, useRef, useState, type ReactNode } from 'react';
 import {
   AppState,
   Pressable,
   StyleSheet,
   View,
-  useWindowDimensions,
   type ScrollViewInstance,
 } from 'react-native';
 
@@ -42,8 +41,6 @@ import { useTabPressScroll } from '@/lib/useTabPressScroll';
 const REFRESH_MS = 30_000;
 /** Amigos visibles antes de tocar "Ver todos". */
 const FRIENDS_PREVIEW = 5;
-/** Por debajo de este ancho el ELO pasa a la línea de estado (no entra al lado del botón). */
-const NARROW_WIDTH = 380;
 
 export default function FriendsScreen() {
   const styles = useStyles();
@@ -208,17 +205,13 @@ function SectionTitle({ icon, children }: { icon: ReactNode; children: ReactNode
   );
 }
 
-/** Tarjeta de "Mis amigos": estado, ELO y desafiar si está conectado (si no, su racha). */
+/** Tarjeta de "Mis amigos": estado y ELO debajo del nombre, y siempre el botón de desafiar. */
 function FriendCard({ friend, now }: { friend: FriendEntry; now: number }) {
   const styles = useStyles();
   const s = useStrings(friendsScreenStrings);
-  const narrow = useWindowDimensions().width < NARROW_WIDTH;
-  const streak = friend.streak > 0;
   const rating = friend.placed ? friend.rating : null;
   const elo = rating !== null ? `${rating} ELO` : null;
   const presence = presenceLabel(friend, now);
-  const action = friend.online || Boolean(friend.inviteCode);
-  const eloInline = narrow || action;
   return (
     <Card style={styles.friendCard}>
       <Pressable
@@ -241,29 +234,19 @@ function FriendCard({ friend, now }: { friend: FriendEntry; now: number }) {
               style={styles.shrink}
             >
               {presence}
-              {eloInline && elo ? ` · ${elo}` : ''}
             </Text>
           </View>
+          {rating !== null ? (
+            <View style={styles.elo}>
+              <RankEmblemForRating rating={rating} size={16} />
+              <Text variant="caption" color="text" numberOfLines={1}>
+                {elo}
+              </Text>
+            </View>
+          ) : null}
         </View>
-        {!eloInline && rating !== null ? (
-          <View style={styles.elo}>
-            <RankEmblemForRating rating={rating} size={22} />
-            <Text variant="body" color="text">
-              {elo}
-            </Text>
-          </View>
-        ) : null}
       </Pressable>
-      {action ? (
-        <ChallengeAction friend={friend} outline />
-      ) : (
-        <View style={styles.streak} accessible accessibilityLabel={s.streakA11y(friend.streak)}>
-          <Flame color={streak ? colors.streak : colors.textSubtle} size={18} />
-          <Text variant="bodyStrong" color={streak ? 'streak' : 'textSubtle'}>
-            {friend.streak}
-          </Text>
-        </View>
-      )}
+      <ChallengeAction friend={friend} outline />
     </Card>
   );
 }
@@ -333,7 +316,6 @@ const useStyles = themedStyles(() =>
     presence: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
     onlineDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.success },
     shrink: { flexShrink: 1 },
-    elo: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-    streak: { flexDirection: 'row', alignItems: 'center', gap: spacing.xxs },
+    elo: { flexDirection: 'row', alignItems: 'center', gap: spacing.xxs },
   }),
 );

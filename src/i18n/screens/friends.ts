@@ -19,7 +19,6 @@ export const friendsScreenStrings = defineStrings({
     recentActivity: 'ACTIVIDAD RECIENTE',
     friendA11y: (username: string, presence: string, elo: string | null) =>
       `${username}, ${presence}${elo ? `, ${elo}` : ''}. Ver perfil`,
-    streakA11y: (n: number) => `Racha de ${n} ${n === 1 ? 'día' : 'días'}`,
   },
   en: {
     title: 'Friends',
@@ -38,7 +37,6 @@ export const friendsScreenStrings = defineStrings({
     recentActivity: 'RECENT ACTIVITY',
     friendA11y: (username: string, presence: string, elo: string | null) =>
       `${username}, ${presence}${elo ? `, ${elo}` : ''}. View profile`,
-    streakA11y: (n: number) => (n === 1 ? '1-day streak' : `${n}-day streak`),
   },
   'pt-BR': {
     title: 'Amigos',
@@ -57,7 +55,6 @@ export const friendsScreenStrings = defineStrings({
     recentActivity: 'ATIVIDADE RECENTE',
     friendA11y: (username: string, presence: string, elo: string | null) =>
       `${username}, ${presence}${elo ? `, ${elo}` : ''}. Ver perfil`,
-    streakA11y: (n: number) => `Sequência de ${n} ${n === 1 ? 'dia' : 'dias'}`,
   },
   it: {
     title: 'Amici',
@@ -76,7 +73,6 @@ export const friendsScreenStrings = defineStrings({
     recentActivity: 'ATTIVITÀ RECENTE',
     friendA11y: (username: string, presence: string, elo: string | null) =>
       `${username}, ${presence}${elo ? `, ${elo}` : ''}. Vedi profilo`,
-    streakA11y: (n: number) => `Serie di ${n} ${n === 1 ? 'giorno' : 'giorni'}`,
   },
   fr: {
     title: 'Amis',
@@ -95,6 +91,5 @@ export const friendsScreenStrings = defineStrings({
     recentActivity: 'ACTIVITÉ RÉCENTE',
     friendA11y: (username: string, presence: string, elo: string | null) =>
       `${username}, ${presence}${elo ? `, ${elo}` : ''}. Voir le profil`,
-    streakA11y: (n: number) => `Série de ${n} ${n === 1 ? 'jour' : 'jours'}`,
   },
 });
