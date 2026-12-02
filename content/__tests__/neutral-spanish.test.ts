@@ -52,7 +52,8 @@ describe('español neutro en el contenido de los cursos', () => {
     const problems: Hit[] = [];
     let texts = 0;
     for (const [tranche, doc] of Object.entries(snap)) {
-      if (tranche === 'es') continue;
+      // El curso de español enseña español (A1–B1): sus «salí», «conseguí» o «acá» son contenido.
+      if (tranche === 'es' || tranche === 'es-b1') continue;
       for (const u of doc.units) {
         texts++;
         scan(

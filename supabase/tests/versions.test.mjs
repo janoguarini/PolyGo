@@ -28,7 +28,12 @@ import { PLANNED_OBJECTIVES } from '../../content/planned-objectives.ts';
 import { catalogPayload, FULL_CATALOG_SQL, PLACEMENTS_SQL } from '../../scripts/catalog-sql.ts';
 import { VERSIONS_SQL } from '../../scripts/versions-sql.ts';
 import { GRADING_MODES, gradingSpecFor } from '../../shared/grading.ts';
-import { NEUTRAL_ITEMS, neutralAddedVersions, withNeutralSpanish } from './neutralHistory.mjs';
+import {
+  NEUTRAL_ITEMS,
+  neutralAddedVersions,
+  NEUTRAL_MIGRATIONS,
+  withNeutralSpanish,
+} from './neutralHistory.mjs';
 
 let db;
 let alice;
@@ -273,8 +278,9 @@ test('ref_grading_modes: los esquemas de shared/grading.ts, inmutables', async (
 test('versiones cargadas: 4.198, una vigente por ítem, iguales a content/ y con el hash recalculable', async () => {
   // La vigente de cada ítem es la de content/. Los ítems que corrigió el español neutro
   // (20270104120000) tienen además su versión 1 de antes: son exactamente las que agregó la corrección.
-  const loaded = await all(`select v.item_id, v.version, v.content_hash, ${CONTENT_COLUMNS
-    .split(',')
+  const loaded = await all(`select v.item_id, v.version, v.content_hash, ${CONTENT_COLUMNS.split(
+    ',',
+  )
     .map((c) => `v.${c.trim()}`)
     .join(', ')}, v.grading_spec, v.generator, v.generator_version, v.grading_mode_id
     from public.exercise_items i join public.exercise_item_versions v on v.id = i.current_version_id
@@ -428,7 +434,10 @@ test('las migraciones de ubicaciones y versiones son idempotentes', async () => 
   // histórica tal cual fallaría a propósito (su copia de exercises ya no coincide con la versión vigente).
   for (const f of VERSION_FILES) await db.exec(withNeutralSpanish(migration(f)));
   for (const f of VERSION_FILES) await db.exec(withNeutralSpanish(migration(f)));
-  await db.exec(migration('20270104120000_neutral_spanish_content.sql'));
+  // La corrección vigente reaplicada no escribe nada. (Reaplicar una corrección anterior sí vuelve sus
+  // filas al texto de entonces, y la siguiente las corrige otra vez: cambia `updated_at`. En la base
+  // real cada una corre una sola vez, en orden.)
+  await db.exec(migration(NEUTRAL_MIGRATIONS.at(-1)));
   assert.deepEqual(await snapshot(), before);
 });
 

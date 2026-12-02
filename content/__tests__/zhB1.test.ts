@@ -1,3 +1,4 @@
+import { withNeutralSpanish } from '../../scripts/neutral-patch';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -209,8 +210,11 @@ describe('chino B1', () => {
   it('la carga y la publicación son las salidas exactas del generador y sólo tocan el B1', () => {
     const a = zhB1Sql();
     expect(zhB1Sql().sql).toBe(a.sql);
+    // La carga histórica más la corrección de español neutro (scripts/neutral-patch.ts).
     expect(
-      readFileSync(join(__dirname, '../../supabase/migrations/20270130120000_zh_b1.sql'), 'utf8'),
+      withNeutralSpanish(
+        readFileSync(join(__dirname, '../../supabase/migrations/20270130120000_zh_b1.sql'), 'utf8'),
+      ),
     ).toBe(a.sql);
     expect(a.document.units.map((u) => u.id)).toEqual(ZH_B1_PATH.map((p) => key(p.unit.position)));
     expect(a.document.lessons).toHaveLength(120);

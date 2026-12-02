@@ -213,10 +213,16 @@ export const IT_A2_U08: ItUnitDef = {
           acceptedTranslations: ['toma', 'tomá'],
         },
       ),
-      w('it-bevi', 'bevi', 'bebé (de beber)', 'Bevi tanta acqua.', 'Toma mucha agua.', [
-        'health',
-        'imperative',
-      ]),
+      w(
+        'it-bevi',
+        'bevi',
+        'bebe (de beber)',
+        'Bevi tanta acqua.',
+        'Toma mucha agua.',
+        ['health', 'imperative'],
+        // La forma con voseo sigue aceptada (docs/NEUTRAL_SPANISH.md).
+        { acceptedTranslations: ['bebé (de beber)', 'bebé'] },
+      ),
       w(
         'it-riposati',
         'riposati',
@@ -587,7 +593,7 @@ export const IT_A2_U08: ItUnitDef = {
           ex.matchPairs(
             [
               ['prendi', 'toma'],
-              ['bevi', 'bebé (de beber)'],
+              ['bevi', 'bebe (de beber)'],
               ['riposati', 'descansa'],
               ['non mangiare', 'no comas'],
             ],

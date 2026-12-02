@@ -28,7 +28,12 @@ import { catalogPayload, FULL_CATALOG_SQL } from '../../scripts/catalog-sql.ts';
 import { OPTION_SETS_SQL } from '../../scripts/option-sets-sql.ts';
 import { EXERCISE_TYPES } from '../../shared/exercises.ts';
 import { SHUFFLE_V1, choiceSeed, shuffleOrderV1 } from '../../shared/shuffle.ts';
-import { NEUTRAL_ITEMS, neutralAddedVersions, withNeutralSpanish } from './neutralHistory.mjs';
+import {
+  NEUTRAL_ITEMS,
+  neutralAddedVersions,
+  NEUTRAL_MIGRATIONS,
+  withNeutralSpanish,
+} from './neutralHistory.mjs';
 import { shuffle as appShuffle } from '../../src/features/learning/random.ts';
 
 let db;
@@ -341,7 +346,8 @@ test('esquema: tablas, FK compuestas, unique e índices de §5', async () => {
 });
 
 test('backfill: 2.652 conjuntos, uno en cada una de las 3.139 ubicaciones de elección, iguales a content/', async () => {
-  const n = await one(`select (select count(distinct option_set_id)::int from public.exercises) sets,
+  const n =
+    await one(`select (select count(distinct option_set_id)::int from public.exercises) sets,
       (select count(*)::int from public.exercises where option_set_id is not null) placed,
       (select count(distinct exercise_id)::int from public.exercise_option_set_assignments) assigned,
       (select count(*)::int from public.exercises
@@ -862,8 +868,9 @@ test('regenerar el catálogo y reaplicar las migraciones no sobrescribe ni destr
     await db.exec(migration('20261108130000_learning_option_sets.sql'));
     // Las cargas históricas con la corrección de español neutro aplicada a su documento (tal cual,
     // fallan a propósito: su copia de exercises ya no coincide con la versión vigente) y la corrección.
-    for (const f of [...VERSION_FILES, ...SET_FILES]) await db.exec(withNeutralSpanish(migration(f)));
-    await db.exec(migration('20270104120000_neutral_spanish_content.sql'));
+    for (const f of [...VERSION_FILES, ...SET_FILES])
+      await db.exec(withNeutralSpanish(migration(f)));
+    for (const f of NEUTRAL_MIGRATIONS) await db.exec(migration(f));
     await db.exec(docSql(FULL_CATALOG_SQL(), catalogPayload(catalog, versions, optionSets)));
     await db.exec('set constraints all immediate');
     assert.deepEqual(await digest(), before);

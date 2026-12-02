@@ -27,15 +27,15 @@ import { A2_EXPANSION_PATH } from '../content/a2-expansion';
 import { B1_PATH } from '../content/b1';
 import { B2_PATH } from '../content/b2';
 import { COMPREHENSION_OBJECTIVES, COMPREHENSION_PATH } from '../content/comprehension';
-import { ES_PATH } from '../content/es-course';
-import { FR_PATH } from '../content/fr-course';
-import { IT_PATH } from '../content/it-course';
+import { ES_B1_PATH, ES_PATH } from '../content/es-course';
+import { FR_B1_PATH, FR_PATH } from '../content/fr-course';
+import { IT_B1_PATH, IT_PATH } from '../content/it-course';
 import type { ObjectiveDef } from '../content/objectives';
 import { PLANNED_PATH } from '../content/planned';
 import { PLANNED_OBJECTIVES } from '../content/planned-objectives';
-import { PT_PATH } from '../content/pt-course';
+import { PT_B1_PATH, PT_PATH } from '../content/pt-course';
 import { SUPPLEMENT_PATH } from '../content/supplement';
-import { ZH_PATH } from '../content/zh-course';
+import { ZH_B1_PATH, ZH_PATH } from '../content/zh-course';
 import { optionSetsOf, optionSetsPayload, versionsOf, versionsPayload } from './catalog-sql';
 import { contentDocument, type ContentDocument } from './content-document';
 import { assertNoDelimiters } from './content-sql';
@@ -59,6 +59,12 @@ export const TRANCHES: Record<
   zh: { path: ZH_PATH, objectives: [] },
   fr: { path: FR_PATH, objectives: [] },
   es: { path: ES_PATH, objectives: [] },
+  // B1 de cada curso (publicados después de la primera pasada, 2026-11-27…30).
+  'pt-b1': { path: PT_B1_PATH, objectives: [] },
+  'it-b1': { path: IT_B1_PATH, objectives: [] },
+  'zh-b1': { path: ZH_B1_PATH, objectives: [] },
+  'fr-b1': { path: FR_B1_PATH, objectives: [] },
+  'es-b1': { path: ES_B1_PATH, objectives: [] },
 };
 
 export type Snapshot = Record<string, ContentDocument>;

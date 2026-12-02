@@ -1,9 +1,13 @@
 // Lo que la corrección de español neutro (20270104120000_neutral_spanish_content.sql) agrega a una base
 // con todas las migraciones: para las pruebas del backfill de versiones y conjuntos, que describen el
 // estado «una versión por ítem» de antes de cualquier corrección de texto.
-import { neutralPatch, withNeutralSpanish } from '../../scripts/neutral-patch.ts';
+import {
+  NEUTRAL_MIGRATIONS,
+  neutralPatch,
+  withNeutralSpanish,
+} from '../../scripts/neutral-patch.ts';
 
-export { withNeutralSpanish };
+export { NEUTRAL_MIGRATIONS, withNeutralSpanish };
 
 const patch = neutralPatch();
 

@@ -5,11 +5,19 @@
  * histórica + esa corrección: `withNeutralSpanish(sql)` aplica el parche al documento jsonb de la
  * carga y lo vuelve a escribir igual que el generador. Así la prueba sigue siendo exacta (byte a
  * byte) y además verifica que la corrección deja la base igual al contenido actual.
+ *
+ * Las correcciones se aplican en orden (NEUTRAL_MIGRATIONS): la de 2026-12-01 y las que la completan
+ * (20270219120000: lo que quedaba en italiano A2 y en los B1, que no estaban en la primera).
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const NEUTRAL_MIGRATION = '20270104120000_neutral_spanish_content.sql';
+/** Todas las correcciones de texto, en el orden en que se aplican. */
+export const NEUTRAL_MIGRATIONS = [
+  NEUTRAL_MIGRATION,
+  '20270219120000_neutral_spanish_leftovers.sql',
+] as const;
 
 type Row = { id: string } & Record<string, unknown>;
 type Version = { item_id: string; content_hash: string } & Record<string, unknown>;
@@ -33,13 +41,40 @@ interface Patch {
 
 const PAYLOAD = /\$content\$([\s\S]*?)\$content\$/;
 
-let cached: Patch | undefined;
-export function neutralPatch(): Patch {
+let cached: Patch[] | undefined;
+/** Cada corrección, en orden. */
+export function neutralPatches(): Patch[] {
   if (!cached) {
-    const file = join(__dirname, '..', 'supabase', 'migrations', NEUTRAL_MIGRATION);
-    cached = JSON.parse(PAYLOAD.exec(readFileSync(file, 'utf8'))![1]!) as Patch;
+    cached = NEUTRAL_MIGRATIONS.map((name) => {
+      const file = join(__dirname, '..', 'supabase', 'migrations', name);
+      const doc = JSON.parse(PAYLOAD.exec(readFileSync(file, 'utf8'))![1]!) as Patch;
+      return { ...doc, catalog: { ...doc.catalog } };
+    });
   }
   return cached;
+}
+
+/**
+ * Todas las correcciones juntas (filas y versiones de todas): para contar lo que agregan a una base
+ * con todas las migraciones (supabase/tests/neutralHistory.mjs). Para corregir un documento se usa
+ * applyNeutralPatch, que las aplica en orden.
+ */
+export function neutralPatch(): Patch {
+  const all = neutralPatches();
+  return {
+    units: all.flatMap((p) => p.units),
+    lessons: all.flatMap((p) => p.lessons),
+    words: all.flatMap((p) => p.words),
+    exercises: all.flatMap((p) => p.exercises),
+    objectives: all.flatMap((p) => p.objectives),
+    catalog: {
+      versions: all.flatMap((p) => p.catalog.versions),
+      current_versions: all.flatMap((p) => p.catalog.current_versions),
+      placement_versions: all.flatMap((p) => p.catalog.placement_versions),
+      option_sets: all.flatMap((p) => p.catalog.option_sets ?? []),
+      placement_option_sets: all.flatMap((p) => p.catalog.placement_option_sets ?? []),
+    },
+  };
 }
 
 const byId = <T extends { id: string }>(rows: readonly T[]) => new Map(rows.map((r) => [r.id, r]));
@@ -84,11 +119,12 @@ function replaceBy<T>(rows: unknown, patch: readonly T[], key: (r: T) => string)
   return (rows as T[]).map((r) => p.get(key(r)) ?? r);
 }
 
-/** El documento de una carga de contenido después de la corrección de español neutro. */
-export function applyNeutralPatch<T extends Record<string, unknown>>(
-  doc: T,
-  patch = neutralPatch(),
-): T {
+/** El documento de una carga de contenido después de las correcciones de español neutro, en orden. */
+export function applyNeutralPatch<T extends Record<string, unknown>>(doc: T, patch?: Patch): T {
+  return (patch ? [patch] : neutralPatches()).reduce((d, p) => applyOne(d, p), doc);
+}
+
+function applyOne<T extends Record<string, unknown>>(doc: T, patch: Patch): T {
   const out: Record<string, unknown> = { ...doc };
   for (const t of ['units', 'lessons', 'words', 'exercises'] as const)
     if (t in out) out[t] = replaceRows(out[t], patch[t]);
