@@ -191,56 +191,6 @@ export default function CoachScreen() {
         {coach ? <StatusPill coach={coach} /> : null}
       </View>
 
-      {/* Coach por patrones: lo primero, lo que detectó en TUS errores (con tu ejemplo real). */}
-      {patternMode ? (
-        <View style={styles.patterns}>
-          <Text style={styles.overline}>{tp.overline}</Text>
-          {found.length > 0 ? (
-            found.map((p, i) => <PatternCard key={p.key} pattern={p} index={i} />)
-          ) : (
-            <View style={styles.patternsEmpty}>
-              <Text variant="bodyStrong" color="textStrong">
-                {tp.emptyTitle}
-              </Text>
-              <Text variant="caption" color="text">
-                {tp.emptyBody}
-              </Text>
-            </View>
-          )}
-          {unitGate.unlocked && coach ? (
-            coach.canStart ? (
-              <GoldButton
-                label={found.length > 0 ? tp.startPatterns : tp.startDiagnostic}
-                sublabel={
-                  coach.plus
-                    ? t.startSubPlus
-                    : t.startSubTrial(coach.trialRemaining, coach.trialLimit)
-                }
-                icon={<Play color={PLUS_INK} fill={PLUS_INK} size={18} />}
-                onPress={() => router.push('/coach-session')}
-              />
-            ) : (
-              <View style={[styles.sessionCard, styles.locked]}>
-                <View style={styles.row}>
-                  <View style={styles.lockIcon}>
-                    <Lock color={PLUS_INK} size={16} />
-                  </View>
-                  <Text variant="heading" color="textStrong" style={styles.flex}>
-                    {t.lockedTitle}
-                  </Text>
-                </View>
-                <Text color="text">{t.lockedBody(coach.trialLimit)}</Text>
-                <GoldButton
-                  label={t.unlock}
-                  sublabel={t.unlockSub}
-                  onPress={() => router.push('/plus')}
-                />
-              </View>
-            )
-          ) : null}
-        </View>
-      ) : null}
-
       {/* Lo primero que ves: tu ruta para mejorar tus errores (por mejorar → en control → mejorados). */}
       <LinearGradient
         colors={['#7A1F4E', '#4A1A8A', '#241258']}
@@ -329,6 +279,56 @@ export default function CoachScreen() {
           </View>
         )}
       </LinearGradient>
+
+      {/* Coach por patrones: debajo de tu ruta, lo que detectó en TUS errores (con tu ejemplo real). */}
+      {patternMode ? (
+        <View style={styles.patterns}>
+          <Text style={styles.overline}>{tp.overline}</Text>
+          {found.length > 0 ? (
+            found.map((p, i) => <PatternCard key={p.key} pattern={p} index={i} compact />)
+          ) : (
+            <View style={styles.patternsEmpty}>
+              <Text variant="bodyStrong" color="textStrong">
+                {tp.emptyTitle}
+              </Text>
+              <Text variant="caption" color="text">
+                {tp.emptyBody}
+              </Text>
+            </View>
+          )}
+          {unitGate.unlocked && coach ? (
+            coach.canStart ? (
+              <GoldButton
+                label={found.length > 0 ? tp.startPatterns : tp.startDiagnostic}
+                sublabel={
+                  coach.plus
+                    ? t.startSubPlus
+                    : t.startSubTrial(coach.trialRemaining, coach.trialLimit)
+                }
+                icon={<Play color={PLUS_INK} fill={PLUS_INK} size={18} />}
+                onPress={() => router.push('/coach-session')}
+              />
+            ) : (
+              <View style={[styles.sessionCard, styles.locked]}>
+                <View style={styles.row}>
+                  <View style={styles.lockIcon}>
+                    <Lock color={PLUS_INK} size={16} />
+                  </View>
+                  <Text variant="heading" color="textStrong" style={styles.flex}>
+                    {t.lockedTitle}
+                  </Text>
+                </View>
+                <Text color="text">{t.lockedBody(coach.trialLimit)}</Text>
+                <GoldButton
+                  label={t.unlock}
+                  sublabel={t.unlockSub}
+                  onPress={() => router.push('/plus')}
+                />
+              </View>
+            )
+          ) : null}
+        </View>
+      ) : null}
 
       {/* El Coach te habla: diagnóstico corto y honesto. */}
       <View style={styles.bubbleRow}>
@@ -753,7 +753,7 @@ function Progress({ coach, units }: { coach: CoachStatus; units: TopicUnit[] }) 
 
 const useStyles = themedStyles(() =>
   StyleSheet.create({
-    patterns: { gap: spacing.md },
+    patterns: { gap: spacing.sm },
     patternsEmpty: {
       gap: spacing.xs,
       padding: spacing.md,
