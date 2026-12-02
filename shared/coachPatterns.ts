@@ -11,10 +11,12 @@ import './errorPatternsEnEs';
 import './errorPatternsItEs';
 import './errorPatternsFrEs';
 import './errorPatternsEsEn';
+import './errorPatternsPtEs';
 import './coachKitEnEs';
 import './coachKitItEs';
 import './coachKitFrEs';
 import './coachKitEsEn';
+import './coachKitPtEs';
 
 import { kitCourses } from './coachKits';
 import { describePattern } from './errorPatternCatalog';
@@ -47,7 +49,7 @@ export { coachText } from './coachText';
  * Versión del clasificador. Subirla cuando cambien las reglas: coach_pending_errors devuelve otra vez
  * lo clasificado con otra versión y se reclasifica solo.
  */
-export const CLASSIFIER_VERSION = 'patterns.1.2.0';
+export const CLASSIFIER_VERSION = 'patterns.1.3.0';
 
 /** Una fila de coach_pending_errors. */
 export interface PendingErrorRow {

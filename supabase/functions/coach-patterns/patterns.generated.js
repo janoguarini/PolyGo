@@ -415,7 +415,7 @@ function classifyPairs(input) {
   const done = /* @__PURE__ */ new Set();
   for (const p of wrong) {
     if (done.has(p.left)) continue;
-    const other = wrong.find((q5) => q5.left !== p.left && correct.get(q5.left) === p.right);
+    const other = wrong.find((q6) => q6.left !== p.left && correct.get(q6.left) === p.right);
     if (other && correct.get(p.left) === other.right) {
       tags.push({
         pattern: "confusion",
@@ -2193,6 +2193,34 @@ function genderSwap3(g, e) {
   return swap(a, b) || swap(b, a);
 }
 var isVerbForm = (w) => tablesOf(w).length > 0 || w in IRREGULAR_SUBJUNCTIVE;
+var THIRD_PERSON = /* @__PURE__ */ new Set([
+  "es",
+  "está",
+  "son",
+  "están",
+  "era",
+  "eran",
+  "fue",
+  "fueron",
+  "estaba",
+  "estaban",
+  "estuvo",
+  "estuvieron"
+]);
+var SECOND_PERSON = /* @__PURE__ */ new Set(["tú", "usted", "ustedes"]);
+var SPEAKER_WORDS = /^encantad[oa]s?$|^bienvenid[oa]s?$/;
+function genderUnknown(g, e, expected, at) {
+  if (!genderSwap3(g, e)) return false;
+  if (SPEAKER_WORDS.test(e)) return true;
+  if (!ADJECTIVE_CONTEXT.has(expected[at - 1] ?? "")) return false;
+  for (let i = at - 1; i >= Math.max(0, at - 3); i--) {
+    const w = expected[i];
+    if (SER_OR_ESTAR.has(w))
+      return !THIRD_PERSON.has(w) || expected.some((x) => SECOND_PERSON.has(x));
+  }
+  return true;
+}
+var SER_OR_ESTAR = /* @__PURE__ */ new Set([...SER, ...ESTAR, ...ESTAR_LOOSE]);
 var CLITICS = /* @__PURE__ */ new Set(["me", "te", "le", "nos", "les"]);
 var GUSTAR = /^(gust|encant)/;
 var ARTICLES3 = /* @__PURE__ */ new Set(["el", "la", "los", "las", "un", "una"]);
@@ -2541,6 +2569,10 @@ function classify4(ctx) {
         tag(o, { pattern: "es.verb_person", given: g, expected: e, pair, confidence: "high" });
         continue;
       }
+      if (genderUnknown(g, e, expected, o.at)) {
+        tag(o, null);
+        continue;
+      }
       if (pairIn3(GENDER_PAIRS2, g, e) || genderSwap3(g, e) && before !== void 0 && ADJECTIVE_CONTEXT.has(before) && !isVerbForm(g) && !isVerbForm(e)) {
         tag(o, { pattern: "es.gender", given: g, expected: e, pair, confidence: "high" });
         continue;
@@ -2628,7 +2660,7 @@ function possiblyValid2(ctx) {
   const nonEq = ctx.ops.filter((o) => o.op !== "eq");
   if (nonEq.length === 0) return false;
   if (nonEq.every(
-    (o) => o.op === "del" && SUBJECTS3.has(o.expected) || o.op === "ins" && SUBJECTS3.has(o.given) || // «Ayer tenía fiebre» por «Ayer tuve fiebre»: los dos tiempos valen.
+    (o) => o.op === "del" && SUBJECTS3.has(o.expected) || o.op === "ins" && SUBJECTS3.has(o.given) || o.op === "sub" && genderUnknown(o.given, o.expected, ctx.expected, o.at) || // «Ayer tenía fiebre» por «Ayer tuve fiebre»: los dos tiempos valen.
     o.op === "sub" && aspectVerdict(o.given, o.expected, ctx.expected) === "doubtful"
   )) {
     return true;
@@ -2668,6 +2700,668 @@ function esConjugationOf(...forms) {
   return null;
 }
 
+// shared/errorPatternsPtEs.ts
+var withoutAccents3 = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").normalize("NFC");
+var PERSONS4 = ["eu", "você/ele/ela", "nós", "vocês/eles/elas"];
+var PT_CONJUGATIONS = {
+  "ser present": ["sou", "é", "somos", "são"],
+  "estar present": ["estou", "está", "estamos", "estão"],
+  "ter present": ["tenho", "tem", "temos", "têm"],
+  "ir present": ["vou", "vai", "vamos", "vão"],
+  "fazer present": ["faço", "faz", "fazemos", "fazem"],
+  "poder present": ["posso", "pode", "podemos", "podem"],
+  "querer present": ["quero", "quer", "queremos", "querem"],
+  "saber present": ["sei", "sabe", "sabemos", "sabem"],
+  "dizer present": ["digo", "diz", "dizemos", "dizem"],
+  "vir present": ["venho", "vem", "vimos", "vêm"],
+  "dar present": ["dou", "dá", "damos", "dão"],
+  "ver present": ["vejo", "vê", "vemos", "veem"],
+  "ser preterite": ["fui", "foi", "fomos", "foram"],
+  "ter preterite": ["tive", "teve", "tivemos", "tiveram"],
+  "estar preterite": ["estive", "esteve", "estivemos", "estiveram"],
+  "fazer preterite": ["fiz", "fez", "fizemos", "fizeram"]
+};
+var tablesOf2 = (w) => Object.entries(PT_CONJUGATIONS).filter(([, forms]) => forms.includes(w)).map(([key]) => key);
+var REGULAR2 = {
+  "ar present": ["o", "a", "amos", "am"],
+  "er present": ["o", "e", "emos", "em"],
+  "ir present": ["o", "e", "imos", "em"],
+  "ar preterite": ["ei", "ou", "amos", "aram"],
+  "er preterite": ["i", "eu", "emos", "eram"],
+  "ir preterite": ["i", "iu", "imos", "iram"]
+};
+function regularReadings2(w) {
+  const out = [];
+  for (const [paradigm, endings] of Object.entries(REGULAR2)) {
+    endings.forEach((ending, person) => {
+      if (!w.endsWith(ending)) return;
+      const stem = w.slice(0, -ending.length);
+      if (stem.length >= 3) out.push({ stem, paradigm, person });
+    });
+  }
+  return out;
+}
+var SUBJECTS4 = /* @__PURE__ */ new Set(["eu", "você", "ele", "ela", "nós", "vocês", "eles", "elas", "tu"]);
+function subjectBefore2(expected, at) {
+  const b = expected[at - 1];
+  if (b !== void 0 && SUBJECTS4.has(b)) return true;
+  return b === "não" && SUBJECTS4.has(expected[at - 2] ?? "");
+}
+function otherPerson4(g, e, withSubject) {
+  if (g === e) return false;
+  const te = new Set(tablesOf2(e));
+  if (tablesOf2(g).some((t) => te.has(t))) return true;
+  if (!withSubject) return false;
+  const re = regularReadings2(e);
+  return regularReadings2(g).some(
+    (a) => re.some((b) => a.stem === b.stem && a.paradigm === b.paradigm && a.person !== b.person)
+  );
+}
+function ptConjugationOf(...forms) {
+  for (const f of forms) {
+    const [table] = tablesOf2(f.toLowerCase());
+    if (table) return PT_CONJUGATIONS[table].map((x, i) => `${PERSONS4[i]} ${x}`).join(" · ");
+  }
+  return null;
+}
+var SER_ESTAR = /* @__PURE__ */ new Set([
+  ...PT_CONJUGATIONS["ser present"],
+  ...PT_CONJUGATIONS["estar present"],
+  ...PT_CONJUGATIONS["ser preterite"],
+  ...PT_CONJUGATIONS["estar preterite"],
+  "era",
+  "eram",
+  "estava",
+  "estavam",
+  "ficou",
+  "fica"
+]);
+var GOSTAR = /^gost/;
+var DE_FORMS = /* @__PURE__ */ new Set([
+  "de",
+  "do",
+  "da",
+  "dos",
+  "das",
+  "dele",
+  "dela",
+  "deles",
+  "delas",
+  "disso"
+]);
+var GUSTA = /^gust/;
+var CONTRACTIONS3 = [
+  ...["em", "en"].flatMap((p) => [
+    { parts: [p, "o"], into: "no" },
+    { parts: [p, "a"], into: "na" },
+    { parts: [p, "os"], into: "nos" },
+    { parts: [p, "as"], into: "nas" },
+    { parts: [p, "el"], into: "no" },
+    { parts: [p, "la"], into: "na" },
+    { parts: [p, "este"], into: "neste" },
+    { parts: [p, "esta"], into: "nesta" }
+  ]),
+  { parts: ["de", "o"], into: "do" },
+  { parts: ["de", "a"], into: "da" },
+  { parts: ["de", "os"], into: "dos" },
+  { parts: ["de", "as"], into: "das" },
+  { parts: ["de", "ele"], into: "dele" },
+  { parts: ["de", "ela"], into: "dela" },
+  { parts: ["de", "este"], into: "deste" },
+  { parts: ["de", "esta"], into: "desta" },
+  { parts: ["a", "o"], into: "ao" },
+  { parts: ["a", "os"], into: "aos" },
+  { parts: ["a", "a"], into: "à" },
+  { parts: ["a", "as"], into: "às" },
+  { parts: ["por", "o"], into: "pelo" },
+  { parts: ["por", "a"], into: "pela" },
+  { parts: ["por", "os"], into: "pelos" },
+  { parts: ["por", "as"], into: "pelas" }
+];
+var GENDER_PAIRS3 = /* @__PURE__ */ new Set([
+  "o|a",
+  "os|as",
+  "um|uma",
+  "uns|umas",
+  "meu|minha",
+  "meus|minhas",
+  "teu|tua",
+  "seu|sua",
+  "seus|suas",
+  "nosso|nossa",
+  "este|esta",
+  "esse|essa",
+  "aquele|aquela",
+  "do|da",
+  "dos|das",
+  "no|na",
+  "nos|nas",
+  "ao|à",
+  "pelo|pela",
+  "muito|muita",
+  "todo|toda",
+  "outro|outra"
+]);
+var pairIn4 = (set, a, b) => set.has(`${a}|${b}`) || set.has(`${b}|${a}`);
+var PT_GENDER_ES = {
+  leite: "m",
+  sangue: "m",
+  nariz: "m",
+  mel: "m",
+  costume: "m",
+  legume: "m",
+  viagem: "f",
+  árvore: "f",
+  ponte: "f",
+  dor: "f",
+  cor: "f",
+  mensagem: "f",
+  garagem: "f",
+  paisagem: "f",
+  origem: "f",
+  ordem: "f",
+  equipe: "f",
+  análise: "f",
+  bagagem: "f",
+  passagem: "f"
+};
+var ADJECTIVE_CONTEXT2 = /* @__PURE__ */ new Set([...SER_ESTAR, "muito", "muita", "tão", "mais", "menos"]);
+function genderSwap4(g, e) {
+  const a = withoutAccents3(g);
+  const b = withoutAccents3(e);
+  if (a === b || a.length < 3 || b.length < 3) return false;
+  const swap = (x, y) => x.endsWith("o") && `${x.slice(0, -1)}a` === y || x.endsWith("os") && `${x.slice(0, -2)}as` === y || x.endsWith("ao") && `${x.slice(0, -2)}a` === y || x.endsWith("es") && `${x.slice(0, -2)}esa` === y || /[lr]$/.test(x) && `${x}a` === y;
+  return swap(a, b) || swap(b, a);
+}
+var isVerbForm2 = (w) => tablesOf2(w).length > 0;
+var THIRD_PERSON2 = /* @__PURE__ */ new Set([
+  "é",
+  "está",
+  "são",
+  "estão",
+  "era",
+  "eram",
+  "foi",
+  "foram",
+  "estava",
+  "estavam",
+  "fica",
+  "ficou",
+  "ficam"
+]);
+var SECOND_PERSON2 = /* @__PURE__ */ new Set(["você", "vocês", "tu"]);
+var SPEAKER_WORDS2 = /^obrigad[oa]s?$|^bem-vind[oa]s?$/;
+function genderUnknown2(g, e, expected, at) {
+  if (!genderSwap4(g, e)) return false;
+  if (SPEAKER_WORDS2.test(e)) return true;
+  if (!ADJECTIVE_CONTEXT2.has(expected[at - 1] ?? "")) return false;
+  for (let i = at - 1; i >= Math.max(0, at - 3); i--) {
+    const w = expected[i];
+    if (SER_ESTAR.has(w)) return !THIRD_PERSON2.has(w) || expected.some((x) => SECOND_PERSON2.has(x));
+  }
+  return true;
+}
+function sameVerb3(g, e) {
+  if (g === e) return false;
+  const te = new Set(tablesOf2(e).map((t) => t.split(" ")[0]));
+  if (tablesOf2(g).some((t) => te.has(t.split(" ")[0]))) return true;
+  const stems = (w) => {
+    const out = new Set(regularReadings2(w).map((r) => r.stem));
+    const inf = /^(.{3,})(ar|er|ir)$/.exec(w);
+    if (inf) out.add(inf[1]);
+    return out;
+  };
+  const se = stems(e);
+  return [...stems(g)].some((x) => se.has(x));
+}
+var SPANISH_ONLY4 = /* @__PURE__ */ new Set([
+  "y",
+  "el",
+  "los",
+  "las",
+  "la",
+  "lo",
+  "le",
+  "del",
+  "al",
+  "muy",
+  "pero",
+  "con",
+  "yo",
+  "soy",
+  "eres",
+  "es",
+  "son",
+  "estoy",
+  "una",
+  "un",
+  "hay",
+  "también",
+  "hola",
+  "gracias",
+  "bueno",
+  "buena",
+  "mucho",
+  "mucha",
+  "hoy",
+  "ahora",
+  "donde",
+  "dónde",
+  "cuando",
+  "entonces",
+  "usted",
+  "ustedes",
+  "nosotros",
+  "ellos",
+  "ellas",
+  "ella",
+  "él",
+  "mi",
+  "mis",
+  "su",
+  "sus",
+  "tengo",
+  "tiene",
+  "quiero",
+  "puedo",
+  "en",
+  "llamo",
+  "llama"
+]);
+var PT_FALSE_FRIENDS = [
+  {
+    word: "apelido",
+    given: /^apelidos?$/,
+    means: "apodo",
+    looksLike: "apellido",
+    right: /^sobrenomes?$/,
+    rightShow: "sobrenome"
+  },
+  {
+    word: "oficina",
+    given: /^oficinas?$/,
+    means: "taller mecánico",
+    looksLike: "oficina",
+    right: /^escrit[oó]rios?$/,
+    rightShow: "escritório"
+  },
+  {
+    word: "cena",
+    given: /^cenas?$/,
+    means: "escena",
+    looksLike: "cena",
+    right: /^jantar(es)?$/,
+    rightShow: "jantar"
+  },
+  {
+    word: "vaso",
+    given: /^vasos?$/,
+    means: "maceta o inodoro",
+    looksLike: "vaso",
+    right: /^copos?$/,
+    rightShow: "copo"
+  },
+  {
+    word: "largo",
+    given: /^larg[oa]s?$/,
+    means: "ancho",
+    looksLike: "largo",
+    right: /^(comprid|long)[oa]s?$/,
+    rightShow: "comprido"
+  },
+  {
+    word: "esquisito",
+    given: /^esquisit[oa]s?$/,
+    means: "raro",
+    looksLike: "exquisito",
+    right: /^(delicios|gostos)[oa]s?$/,
+    rightShow: "delicioso / gostoso"
+  },
+  {
+    word: "borracha",
+    given: /^borrachas?$/,
+    means: "goma de borrar",
+    looksLike: "borracha",
+    right: /^b[eê]bad[oa]s?$/,
+    rightShow: "bêbada"
+  },
+  {
+    word: "propina",
+    given: /^propinas?$/,
+    means: "soborno",
+    looksLike: "propina",
+    right: /^gorjetas?$/,
+    rightShow: "gorjeta"
+  },
+  {
+    word: "acordar",
+    given: /^acord/,
+    means: "despertar",
+    looksLike: "acordar(se)",
+    right: /^lembr/,
+    rightShow: "lembrar"
+  },
+  {
+    word: "brincar",
+    given: /^brinc/,
+    means: "jugar (los niños)",
+    looksLike: "brincar",
+    right: /^pul/,
+    rightShow: "pular"
+  },
+  {
+    word: "rato",
+    given: /^ratos?$/,
+    means: "ratón",
+    looksLike: "rato",
+    right: /^(momentos?|pouco)$/,
+    rightShow: "momento"
+  },
+  {
+    word: "logo",
+    given: /^logo$/,
+    means: "enseguida",
+    looksLike: "luego",
+    right: /^depois$/,
+    rightShow: "depois"
+  },
+  {
+    word: "polvo",
+    given: /^polvos?$/,
+    means: "pulpo",
+    looksLike: "polvo",
+    right: /^p[oó]$/,
+    rightShow: "pó"
+  }
+];
+var falseFriendOf2 = (w) => PT_FALSE_FRIENDS.find((f) => f.given.test(w));
+var PT_EXPRESSIONS = [
+  "oi",
+  "olá",
+  "tchau",
+  "bom dia",
+  "boa tarde",
+  "boa noite",
+  "obrigado",
+  "obrigada",
+  "muito obrigado",
+  "muito obrigada",
+  "por favor",
+  "de nada",
+  "desculpa",
+  "desculpe",
+  "com licença",
+  "prazer",
+  "muito prazer",
+  "até logo",
+  "até amanhã",
+  "até mais",
+  "tudo bem",
+  "bem-vindo",
+  "bem-vinda"
+];
+var EXPRESSION_WORDS4 = PT_EXPRESSIONS.map((e) => words(e, "pt"));
+function findExpression3(ws, fuzzy) {
+  let best = null;
+  EXPRESSION_WORDS4.forEach((expr, k) => {
+    for (let i = 0; i + expr.length <= ws.length; i++) {
+      const chunk = ws.slice(i, i + expr.length).join(" ");
+      const target = expr.join(" ");
+      const exact = chunk === target;
+      const close = fuzzy && (withoutAccents3(chunk) === withoutAccents3(target) || target.length >= 5 && looksLikeTypo(chunk, target));
+      if (!exact && !close) continue;
+      const d = exact ? 0 : editDistance(chunk, target);
+      if (!best || expr.length > best.len || expr.length === best.len && d < best.d) {
+        best = { expr: PT_EXPRESSIONS[k], start: i, len: expr.length, d };
+      }
+    }
+  });
+  return best;
+}
+var containsExpression2 = (ws, expr) => ` ${ws.join(" ")} `.includes(` ${words(expr, "pt").join(" ")} `);
+var SPANISH_TO_PT = [
+  [/ñ/g, "nh"],
+  [/ll/g, "lh"],
+  [/ciones$/, "ções"],
+  [/ción$|cion$/, "ção"],
+  [/siones$/, "sões"],
+  [/sión$|sion$/, "são"],
+  [/dad$/, "dade"],
+  [/iud/, "id"],
+  [/j/g, "lh"],
+  [/bles$/, "veis"],
+  [/ble$/, "vel"],
+  [/ón$|on$/, "ão"],
+  [/an$/, "am"],
+  [/z/g, "ç"],
+  [/ue/g, "o"],
+  [/ie/g, "e"]
+];
+function spanishSpelling2(g, e) {
+  const dist = (x) => editDistance(withoutAccents3(x), withoutAccents3(e));
+  let out = g;
+  for (const [re, to] of SPANISH_TO_PT) {
+    const next = out.replace(re, to);
+    if (next !== out && dist(next) < dist(out)) out = next;
+  }
+  if (out === g) return null;
+  if (dist(out) === 0) return "high";
+  return e.length >= 8 && dist(out) <= 1 ? "medium" : null;
+}
+function classify5(ctx) {
+  const tags = [];
+  const used = /* @__PURE__ */ new Set();
+  const tag = (op, t) => {
+    if (t) tags.push(t);
+    for (const o of Array.isArray(op) ? op : [op]) used.add(o);
+  };
+  const choice = ctx.input.response.kind === "option";
+  const { expected, given, ops } = ctx;
+  const nonEq = ops.filter((o) => o.op !== "eq");
+  const touching = (test) => nonEq.filter(
+    (o) => !used.has(o) && (o.op !== "del" && test(o.given) || o.op !== "ins" && test(o.expected))
+  );
+  const span = (list) => {
+    const idx = list.map((o) => ops.indexOf(o)).sort((a, b) => a - b);
+    return ops.slice(idx[0], idx.at(-1) + 1).filter((o) => o.op !== "eq" && !used.has(o));
+  };
+  const gi = expected.findIndex((w) => GOSTAR.test(w));
+  const di = [gi + 1, gi + 2].find((i) => gi >= 0 && DE_FORMS.has(expected[i] ?? ""));
+  if (gi >= 0 && di !== void 0) {
+    const de = expected[di];
+    const at = given.findIndex((w) => GOSTAR.test(w) || GUSTA.test(w));
+    const wroteDe = DE_FORMS.has(given[at + 1] ?? "") || DE_FORMS.has(given[at + 2] ?? "");
+    if (at >= 0 && !wroteDe) {
+      const spanishWay = GUSTA.test(given[at]) || given[at - 1] === "me";
+      const near = nonEq.filter(
+        (o) => !used.has(o) && (o.op === "del" && (o.at === di || o.at === gi - 1) || o.op === "sub" && (o.at === di || o.at === gi || o.at === gi - 1) || o.op === "ins" && (o.at === gi || o.at === gi + 1) && ["me", "o", "a", "os", "as"].includes(o.given))
+      );
+      const missingDe = near.some((o) => (o.op === "del" || o.op === "sub") && o.expected === de);
+      if (near.length > 0 && (missingDe || spanishWay)) {
+        const phrase = [
+          ...given[at - 1] === "me" ? ["me"] : [],
+          given[at],
+          ...ARTICLES4.has(given[at + 1] ?? "") ? [given[at + 1]] : []
+        ];
+        tag(span(near), {
+          pattern: "pt.gostar_de",
+          given: phrase.join(" "),
+          expected: `${expected[gi]} ${de}`,
+          pair: [phrase.join(" "), `${expected[gi]} ${de}`],
+          confidence: "high"
+        });
+      }
+    }
+  }
+  const givenText = ` ${given.join(" ")} `;
+  for (const c of CONTRACTIONS3) {
+    const parts = c.parts.join(" ");
+    if (givenText.includes(` ${parts} `) && expected.includes(c.into)) {
+      const ops_ = touching((w) => c.parts.includes(w) || w === c.into);
+      if (ops_.length > 0) {
+        tag(span(ops_), {
+          pattern: "pt.contraction",
+          given: parts,
+          expected: c.into,
+          pair: [parts, c.into],
+          confidence: "high"
+        });
+      }
+    }
+  }
+  for (const w of given) {
+    const ff = falseFriendOf2(w);
+    if (!ff || expected.includes(w) || !expected.some((x) => ff.right.test(x))) continue;
+    const ops_ = touching((x) => x === w || ff.right.test(x));
+    if (ops_.length === 0) continue;
+    tag(span(ops_), {
+      pattern: "pt.false_friend",
+      given: w,
+      expected: expected.filter((x) => ff.right.test(x)).join(" "),
+      pair: [ff.word, ff.looksLike],
+      confidence: "high"
+    });
+  }
+  for (const o of ops) {
+    if (used.has(o)) continue;
+    if (o.op === "sub") {
+      const { given: g, expected: e } = o;
+      const pair = [g, e];
+      const before = expected[o.at - 1];
+      const after = expected[o.at + 1];
+      if (withoutAccents3(g) === withoutAccents3(e)) {
+        tag(
+          o,
+          choice ? { pattern: "pt.accent", given: g, expected: e, pair, confidence: "high" } : null
+        );
+        continue;
+      }
+      if (otherPerson4(g, e, subjectBefore2(expected, o.at))) {
+        tag(o, { pattern: "pt.verb_person", given: g, expected: e, pair, confidence: "high" });
+        continue;
+      }
+      if (genderUnknown2(g, e, expected, o.at)) {
+        tag(o, null);
+        continue;
+      }
+      if (pairIn4(GENDER_PAIRS3, g, e)) {
+        const differs = after !== void 0 && PT_GENDER_ES[after] !== void 0;
+        tag(o, {
+          pattern: differs ? "pt.gender_es" : "pt.gender",
+          given: differs ? `${g} ${after}` : g,
+          expected: differs ? `${e} ${after}` : e,
+          pair: differs ? [`${g} ${after}`, `${e} ${after}`] : pair,
+          confidence: "high"
+        });
+        continue;
+      }
+      if (genderSwap4(g, e) && before !== void 0 && ADJECTIVE_CONTEXT2.has(before) && !isVerbForm2(g) && !isVerbForm2(e)) {
+        tag(o, { pattern: "pt.gender", given: g, expected: e, pair, confidence: "high" });
+        continue;
+      }
+      if (SPANISH_ONLY4.has(g) || g === "no" && e === "não") {
+        tag(o, { pattern: "pt.spanish_leak", given: g, expected: e, pair, confidence: "high" });
+        continue;
+      }
+      if (!choice) {
+        const spelled = spanishSpelling2(g, e);
+        if (spelled && (spelled === "high" || !ctx.properNouns.has(e))) {
+          tag(o, { pattern: "pt.spelling_es", given: g, expected: e, pair, confidence: spelled });
+          continue;
+        }
+      }
+      if (!choice && (sameVerb3(g, e) || genderSwap4(g, e))) {
+        tag(o, { pattern: "confusion", given: g, expected: e, pair, confidence: "medium" });
+        continue;
+      }
+    } else if (o.op === "ins") {
+      if (SPANISH_ONLY4.has(o.given)) {
+        tag(o, { pattern: "pt.spanish_leak", given: o.given, expected: "", confidence: "high" });
+      }
+    }
+  }
+  return { tags, used };
+}
+function wholeAnswer4(ctx) {
+  if (ctx.input.response.kind !== "text") return null;
+  const wanted = findExpression3(ctx.expected, false);
+  const wrote = findExpression3(ctx.given, true);
+  if (!wanted || !wrote || wanted.expr === wrote.expr) return null;
+  if (containsExpression2(ctx.expected, wrote.expr)) return null;
+  if (withoutAccents3(wrote.expr).replace(/a$/, "o") === withoutAccents3(wanted.expr).replace(/a$/, "o"))
+    return null;
+  const exact = ctx.given.slice(wrote.start, wrote.start + wrote.len).join(" ") === wrote.expr;
+  return [
+    {
+      pattern: "confusion",
+      given: wrote.expr,
+      expected: wanted.expr,
+      pair: [wrote.expr, wanted.expr],
+      confidence: exact ? "high" : "medium"
+    }
+  ];
+}
+function ignore3(ctx) {
+  if (ctx.input.response.kind !== "text") return null;
+  const spanish = ctx.given.filter((w) => SPANISH_ONLY4.has(w)).length;
+  if (ctx.given.length >= 3 && spanish * 2 > ctx.given.length) return "off_target";
+  const wanted = findExpression3(ctx.expected, false);
+  if (!wanted || wanted.len !== ctx.expected.length) return null;
+  return findExpression3(ctx.given, true) ? null : "off_target";
+}
+var POSSESSIVES2 = /* @__PURE__ */ new Set([
+  "meu",
+  "minha",
+  "meus",
+  "minhas",
+  "seu",
+  "sua",
+  "seus",
+  "suas",
+  "nosso",
+  "nossa",
+  "nossos",
+  "nossas",
+  "teu",
+  "tua"
+]);
+var ARTICLES4 = /* @__PURE__ */ new Set(["o", "a", "os", "as"]);
+function possiblyValid3(ctx) {
+  const nonEq = ctx.ops.filter((o) => o.op !== "eq");
+  if (nonEq.length === 0) return false;
+  return nonEq.every((o) => {
+    const k = ctx.ops.indexOf(o);
+    const next = ctx.ops[k + 1];
+    const nextWord = next ? next.op === "del" ? next.expected : next.given : void 0;
+    if (o.op === "del") {
+      if (SUBJECTS4.has(o.expected)) return true;
+      const word = ctx.expected[o.at + 1] ?? "";
+      return ARTICLES4.has(o.expected) && (POSSESSIVES2.has(word) || ctx.properNouns.has(word));
+    }
+    if (o.op === "sub") return genderUnknown2(o.given, o.expected, ctx.expected, o.at);
+    if (o.op === "ins") {
+      if (SUBJECTS4.has(o.given)) return true;
+      return ARTICLES4.has(o.given) && nextWord !== void 0 && (POSSESSIVES2.has(nextWord) || ctx.properNouns.has(nextWord));
+    }
+    return false;
+  });
+}
+function retag4(t) {
+  if (t.pattern === "vocab_meaning" && t.pair) {
+    const [word, chosen] = t.pair.map((x) => x.toLowerCase().trim());
+    const ff = falseFriendOf2(word);
+    if (ff && withoutAccents3(chosen) === withoutAccents3(ff.looksLike.replace(/\(.*\)/, ""))) {
+      return { ...t, pattern: "pt.false_friend", pair: [ff.word, ff.looksLike] };
+    }
+    if (tablesOf2(word).length > 0) return { ...t, pattern: "pt.verb_person" };
+  }
+  if (t.pattern === "confusion" && t.pair && otherPerson4(t.pair[0], t.pair[1], false)) {
+    return { ...t, pattern: "pt.verb_person" };
+  }
+  return t;
+}
+registerRulePack("pt", "es", { classify: classify5, wholeAnswer: wholeAnswer4, ignore: ignore3, retag: retag4, possiblyValid: possiblyValid3 });
+
 // shared/coachKits.ts
 var courseKey = (c) => `${c.target}<${c.source}`;
 var duel = (sentence, answer, wrong, help) => ({
@@ -2693,17 +3387,17 @@ var guillemets = (w) => `«${w}»`;
 var curly = (w) => `“${w}”`;
 var NNBSP = " ";
 var frQuote = (w) => `«${NNBSP}${w}${NNBSP}»`;
-function genericCopies(q5, t) {
+function genericCopies(q6, t) {
   return {
     confusion: (s) => {
       const [a, b] = s.pair ?? pairOf(s);
-      return { title: t.confusion(q5(a), q5(b)), explain: t.confusionExplain };
+      return { title: t.confusion(q6(a), q6(b)), explain: t.confusionExplain };
     },
     sound_alike: (s) => {
       const [g, e] = pairOf(s);
       const phrase = g.includes(" ") || e.includes(" ");
       return {
-        title: t.soundAlike(q5(e), q5(g)),
+        title: t.soundAlike(q6(e), q6(g)),
         explain: phrase ? t.soundAlikePhraseExplain : t.soundAlikeExplain
       };
     },
@@ -2711,17 +3405,17 @@ function genericCopies(q5, t) {
       const [word, chosen] = s.pair ?? ["", ""];
       const right = s.examples[0]?.expected ?? "";
       return {
-        title: t.meaningTitle(q5(word), q5(chosen)),
-        explain: t.meaningExplain(q5(word), q5(right))
+        title: t.meaningTitle(q6(word), q6(chosen)),
+        explain: t.meaningExplain(q6(word), q6(right))
       };
     },
     spelling: (s) => {
       const [g, e] = pairOf(s);
-      return { title: t.spelling(q5(g), q5(e)), explain: t.spellingExplain };
+      return { title: t.spelling(q6(g), q6(e)), explain: t.spellingExplain };
     },
     missing_word: (s) => {
       const [, e] = pairOf(s);
-      return { title: t.missing(q5(e)), explain: t.missingExplain };
+      return { title: t.missing(q6(e)), explain: t.missingExplain };
     },
     word_order: () => ({ title: t.orderTitle, explain: t.orderExplain })
   };
@@ -2955,9 +3649,9 @@ var { q } = coachText("es");
 var CATALOG = {
   "en.perfect_participle": (s) => {
     const [g, e] = pairOf(s);
-    const varied2 = new Set(s.examples.map((x) => x.expected)).size > 1;
+    const varied3 = new Set(s.examples.map((x) => x.expected)).size > 1;
     return {
-      title: varied2 ? "Con have/has no usas el participio" : g ? `Con have/has usas ${q(g)} en lugar de ${q(e)}` : "Te falta el have/has del present perfect",
+      title: varied3 ? "Con have/has no usas el participio" : g ? `Con have/has usas ${q(g)} en lugar de ${q(e)}` : "Te falta el have/has del present perfect",
       explain: "Después de have, has o had va el participio: «has gone», «have taken», «have written». No el pasado («went») ni la forma con -ing."
     };
   },
@@ -3495,9 +4189,9 @@ var CATALOG2 = {
   ),
   "it.participle": (s) => {
     const [g, e] = pairOf(s);
-    const varied2 = new Set(s.examples.map((x) => x.expected)).size > 1;
+    const varied3 = new Set(s.examples.map((x) => x.expected)).size > 1;
     return {
-      title: varied2 ? "Con ho/ha no usas el participio" : `Con ho/ha usas ${q2(g)} en lugar de ${q2(e)}`,
+      title: varied3 ? "Con ho/ha no usas el participio" : `Con ho/ha usas ${q2(g)} en lugar de ${q2(e)}`,
       explain: "Después de ho, hai, ha… va el participio: ho fatto, ho preso, ho parlato. No el presente (faccio, prendo, parlo)."
     };
   },
@@ -4028,9 +4722,9 @@ var CATALOG3 = {
   ),
   "fr.participle": (s) => {
     const [g, e] = pairOf(s);
-    const varied2 = new Set(s.examples.map((x) => x.expected)).size > 1;
+    const varied3 = new Set(s.examples.map((x) => x.expected)).size > 1;
     return {
-      title: varied2 ? "Con avoir no usas el participio" : `Con avoir usas ${q3(g)} en lugar de ${q3(e)}`,
+      title: varied3 ? "Con avoir no usas el participio" : `Con avoir usas ${q3(g)} en lugar de ${q3(e)}`,
       explain: "Después de ai, as, a… va el participio: j’ai fait, j’ai pris, j’ai parlé. No el presente (je fais, je prends)."
     };
   },
@@ -4937,6 +5631,371 @@ var PROBES4 = {
 };
 registerCoachKit("es", "en", { catalog: CATALOG4, short: SHORT4, drills: DRILLS4, probes: PROBES4 });
 
+// shared/coachKitPtEs.ts
+var { q: q5 } = coachText("es");
+var EXPRESSION_MEANING4 = {
+  oi: "hola",
+  olá: "hola",
+  tchau: "adiós",
+  "bom dia": "buenos días",
+  "boa tarde": "buenas tardes",
+  "boa noite": "buenas noches",
+  obrigado: "gracias",
+  obrigada: "gracias",
+  "muito obrigado": "muchas gracias",
+  "muito obrigada": "muchas gracias",
+  "por favor": "por favor",
+  "de nada": "de nada",
+  desculpa: "perdón",
+  desculpe: "disculpe",
+  "com licença": "con permiso",
+  prazer: "mucho gusto",
+  "muito prazer": "mucho gusto",
+  "até logo": "hasta luego",
+  "até amanhã": "hasta mañana",
+  "até mais": "hasta luego",
+  "tudo bem": "¿todo bien?, ¿cómo estás?",
+  "bem-vindo": "bienvenido",
+  "bem-vinda": "bienvenida"
+};
+var same4 = (title, explain) => {
+  return (s) => {
+    const [g, e] = pairOf(s);
+    return { title: title(g, e), explain };
+  };
+};
+var varied2 = (s) => new Set(s.examples.map((x) => x.expected)).size > 1;
+var CATALOG5 = {
+  // Dos expresiones del curso: qué significa cada una (si no, el texto genérico).
+  confusion: (s, target) => {
+    const [a, b] = s.pair ?? pairOf(s);
+    const ma = EXPRESSION_MEANING4[a];
+    const mb = EXPRESSION_MEANING4[b];
+    if (ma && mb) {
+      return {
+        title: `Confundes ${q5(a)} con ${q5(b)}`,
+        explain: `${q5(a)} es ${q5(ma)}; ${q5(b)} es ${q5(mb)}.`
+      };
+    }
+    return coachText("es").generic.confusion(s, target);
+  },
+  "pt.verb_person": (s) => {
+    const [g, e] = pairOf(s);
+    const word = s.pair?.[0] ?? "";
+    const table = ptConjugationOf(g, e, word);
+    const explain = table ? `Cada persona tiene su forma: ${table}. Con «você» el verbo va como con «ele»: você é, você tem.` : "Cada persona tiene su forma: eu falo, você/ele/ela fala, nós falamos, vocês/eles/elas falam. Con «você» el verbo va como con «ele».";
+    if (varied2(s)) return { title: "Mezclas las personas del verbo", explain };
+    if (ptConjugationOf(word) && !ptConjugationOf(g)) {
+      return { title: `${q5(word)} es ${q5(e)}, no ${q5(g)}`, explain };
+    }
+    return { title: `Cambias la persona del verbo: ${q5(g)} en lugar de ${q5(e)}`, explain };
+  },
+  "pt.gostar_de": same4(
+    (g, e) => `Con gostar va «de»: ${q5(e)}, no ${q5(g)}`,
+    "Gostar funciona al revés que «gustar»: la persona es el sujeto y lo que gusta va con «de». Eu gosto de chocolate, ela gosta do Brasil, você gosta de dançar? Nunca «me gosta»."
+  ),
+  "pt.contraction": same4(
+    (g, e) => `${q5(g)} se dice ${q5(e)}`,
+    "En portugués em, de, a y por se juntan con el artículo: em + o = no, em + a = na, de + o = do, de + a = da, a + a = à, por + o = pelo. Eu moro no Brasil, a casa da Ana, vou à praia."
+  ),
+  "pt.gender_es": same4(
+    (g, e) => `En portugués es ${q5(e)}, no ${q5(g)}`,
+    "Algunas palabras cambian de género respecto del español: o leite, o sangue, o nariz, o mel; a viagem, a árvore, a ponte, a dor, a cor, a mensagem. Casi todas las que terminan en -agem son femeninas."
+  ),
+  "pt.gender": same4(
+    (g, e) => `Cambias el género: ${q5(g)} en lugar de ${q5(e)}`,
+    "Como en español, el artículo y el adjetivo concuerdan con la palabra: o livro novo, a casa nova, ela é brasileira. Ojo con meu/minha y um/uma: minha mãe, uma amiga."
+  ),
+  "pt.spanish_leak": (s) => {
+    const [g, e] = pairOf(s);
+    return {
+      title: e ? `Se te cuela el español: ${q5(g)} en lugar de ${q5(e)}` : `Se te cuela el español: ${q5(g)}`,
+      explain: "Pasa cuando escribes rápido pensando en español: «y» es «e», «muy» es «muito», «pero» es «mas», «con» es «com» y «hay» es «tem». Lee la frase en voz baja antes de enviarla."
+    };
+  },
+  "pt.spelling_es": same4(
+    (g, e) => `Escribes ${q5(g)} en lugar de ${q5(e)}`,
+    "Escribes la palabra como en español. En portugués la ñ es «nh» (amanhã), la ll es «lh» (mulher), -ción es -ção (canção), -dad es -dade (cidade), -ble es -vel (possível) y el plural de los verbos termina en -m (eles falam)."
+  ),
+  "pt.accent": same4(
+    (g, e) => `La tilde: ${q5(g)} en lugar de ${q5(e)}`,
+    "En portugués la tilde cambia la palabra: e (y) y é (es), esta (esta) y está (está), nao no existe: es «não». La ~ marca el sonido nasal: mão, irmã, pão."
+  ),
+  "pt.false_friend": (s) => {
+    const [word] = s.pair ?? pairOf(s);
+    const ff = falseFriendOf2(word);
+    if (!ff) {
+      return {
+        title: `Falso amigo: ${q5(word)}`,
+        explain: `${q5(word)} se parece al español, pero significa otra cosa.`
+      };
+    }
+    return {
+      title: `Falso amigo: ${q5(ff.word)} significa ${q5(ff.means)}`,
+      explain: `Se parece a ${q5(ff.looksLike)}, pero no es lo mismo. Para decir ${q5(ff.looksLike)}: ${q5(ff.rightShow)}.`
+    };
+  }
+};
+var SHORT5 = {
+  "pt.verb_person": "Persona del verbo",
+  "pt.gostar_de": "gostar de",
+  "pt.contraction": "no / da / à",
+  "pt.gender_es": "Género distinto",
+  "pt.gender": "Género",
+  "pt.spanish_leak": "Sin español",
+  "pt.spelling_es": "Cómo se escribe",
+  "pt.accent": "Tildes",
+  "pt.false_friend": "Falso amigo"
+};
+var DRILLS5 = {
+  "pt.verb_person": {
+    duels: [
+      duel("Você ___ brasileiro?", "é", ["sou", "são"], "¿Eres brasileño?"),
+      duel("Nós ___ dois filhos.", "temos", ["tem", "têm"], "Tenemos dos hijos."),
+      duel("Meus pais ___ em Recife.", "moram", ["mora"], "Mis padres viven en Recife."),
+      duel("Eu ___ português.", "falo", ["fala"], "Hablo portugués."),
+      duel("Vocês ___ à praia amanhã?", "vão", ["vai", "vamos"], "¿Van a la playa mañana?"),
+      duel("Ela não ___ nadar.", "sabe", ["sei"], "Ella no sabe nadar.")
+    ],
+    builds: [
+      { sentence: "Nós moramos em Salvador.", help: "Vivimos en Salvador." },
+      { sentence: "Você tem um gato preto.", help: "Tienes un gato negro." }
+    ]
+  },
+  "pt.gostar_de": {
+    duels: [
+      duel("Eu ___ chocolate.", "gosto de", ["gosto"], "Me gusta el chocolate."),
+      duel("Ela ___ futebol.", "gosta de", ["gosta o"], "Le gusta el fútbol."),
+      duel("Você ___ dançar?", "gosta de", ["gosta"], "¿Te gusta bailar?"),
+      duel(
+        "Nós ___ música brasileira.",
+        "gostamos de",
+        ["nos gosta"],
+        "Nos gusta la música brasileña."
+      ),
+      duel("Eu gosto ___ Brasil.", "do", ["o"], "Me gusta Brasil.")
+    ],
+    builds: [
+      { sentence: "Eu gosto de café.", help: "Me gusta el café." },
+      { sentence: "Meu irmão gosta de gatos.", help: "A mi hermano le gustan los gatos." }
+    ]
+  },
+  "pt.contraction": {
+    duels: [
+      duel("Eu moro ___ Brasil.", "no", ["em o"], "Vivo en Brasil."),
+      duel("A casa ___ Ana é grande.", "da", ["de a"], "La casa de Ana es grande."),
+      duel("Vamos ___ praia?", "à", ["a a"], "¿Vamos a la playa?"),
+      duel("O livro está ___ mesa.", "na", ["em a"], "El libro está en la mesa."),
+      duel("Eu vou ___ cinema.", "ao", ["a o"], "Voy al cine."),
+      duel("Passamos ___ parque.", "pelo", ["por o"], "Pasamos por el parque.")
+    ],
+    builds: [
+      { sentence: "A Júlia mora no Rio.", help: "Júlia vive en Río." },
+      { sentence: "Eu vou à escola de ônibus.", help: "Voy a la escuela en autobús." }
+    ]
+  },
+  "pt.gender_es": {
+    duels: [
+      duel("___ leite está frio.", "O", ["A"], "La leche está fría."),
+      duel("___ viagem foi ótima.", "A", ["O"], "El viaje fue excelente."),
+      duel("Gosto muito ___ cor azul.", "da", ["do"], "Me gusta mucho el color azul."),
+      duel("Recebi ___ mensagem do Lucas.", "a", ["o"], "Recibí el mensaje de Lucas."),
+      duel("Tem ___ árvore grande no jardim.", "uma", ["um"], "Hay un árbol grande en el jardín."),
+      duel("Estou com ___ dor de cabeça.", "uma", ["um"], "Tengo dolor de cabeza.")
+    ],
+    builds: [
+      { sentence: "A viagem foi longa.", help: "El viaje fue largo." },
+      { sentence: "O leite está na geladeira.", help: "La leche está en el refrigerador." }
+    ]
+  },
+  "pt.gender": {
+    duels: [
+      duel("___ casa é nova.", "A", ["O"], "La casa es nueva."),
+      duel("A Júlia é ___.", "brasileira", ["brasileiro"], "Júlia es brasileña."),
+      duel("Esta é ___ irmã.", "minha", ["meu"], "Esta es mi hermana."),
+      duel("Tenho ___ amiga em Lisboa.", "uma", ["um"], "Tengo una amiga en Lisboa."),
+      duel("O quarto é muito ___.", "pequeno", ["pequena"], "El cuarto es muy pequeño."),
+      duel("Ela é ___.", "espanhola", ["espanhol"], "Ella es española.")
+    ],
+    builds: [
+      { sentence: "Minha mãe é professora.", help: "Mi madre es profesora." },
+      { sentence: "O carro novo é vermelho.", help: "El auto nuevo es rojo." }
+    ]
+  },
+  "pt.spanish_leak": {
+    duels: [
+      duel("O Pedro ___ a Ana são amigos.", "e", ["y"], "Pedro y Ana son amigos."),
+      duel("A casa é ___ grande.", "muito", ["muy"], "La casa es muy grande."),
+      duel("Quero chá, ___ não café.", "mas", ["pero"], "Quiero té, pero no café."),
+      duel("Vou ao cinema ___ meus amigos.", "com", ["con"], "Voy al cine con mis amigos."),
+      duel("___ um banco aqui perto?", "Tem", ["Hay"], "¿Hay un banco cerca de aquí?"),
+      duel("___ sou de Lima.", "Eu", ["Yo"], "Soy de Lima.")
+    ],
+    builds: [
+      { sentence: "Eu e minha irmã somos altas.", help: "Mi hermana y yo somos altas." },
+      { sentence: "Tem muita gente na rua.", help: "Hay mucha gente en la calle." }
+    ]
+  },
+  "pt.spelling_es": {
+    duels: [
+      duel("Eu gosto desta ___.", "canção", ["canción"], "Me gusta esta canción."),
+      duel("São Paulo é uma ___ enorme.", "cidade", ["ciudad"], "São Paulo es una ciudad enorme."),
+      duel("Até ___!", "amanhã", ["mañana"], "¡Hasta mañana!"),
+      duel("A ___ do Pedro é médica.", "mulher", ["mujer"], "La esposa de Pedro es médica."),
+      duel("Eles ___ português.", "falam", ["falan"], "Ellos hablan portugués."),
+      duel("Não é ___.", "possível", ["posible"], "No es posible.")
+    ],
+    builds: [
+      { sentence: "A cidade tem uma estação nova.", help: "La ciudad tiene una estación nueva." },
+      { sentence: "Eles falam espanhol.", help: "Ellos hablan español." }
+    ]
+  },
+  "pt.accent": {
+    duels: [
+      duel("Ela ___ brasileira.", "é", ["e"], "Ella es brasileña."),
+      duel("Eu ___ falo alemão.", "não", ["nao"], "No hablo alemán."),
+      duel("Onde ___ o banheiro?", "está", ["esta"], "¿Dónde está el baño?"),
+      duel("O Lucas ___ a Ana são irmãos.", "e", ["é"], "Lucas y Ana son hermanos."),
+      duel("Minha ___ mora em Belém.", "irmã", ["irma"], "Mi hermana vive en Belém."),
+      duel("Quero um ___ com queijo.", "pão", ["pao"], "Quiero un pan con queso.")
+    ],
+    builds: [
+      { sentence: "A Ana não é médica.", help: "Ana no es médica." },
+      { sentence: "Minha irmã está em casa.", help: "Mi hermana está en casa." }
+    ]
+  },
+  "pt.false_friend": {
+    duels: [
+      duel("Qual é o seu ___? Silva.", "sobrenome", ["apelido"], "¿Cuál es tu apellido? Silva."),
+      duel(
+        "Eu trabalho num ___ no centro.",
+        "escritório",
+        ["oficina"],
+        "Trabajo en una oficina en el centro."
+      ),
+      duel("Vamos ___ às oito?", "jantar", ["cena"], "¿Cenamos a las ocho?"),
+      duel("Quero um ___ de água.", "copo", ["vaso"], "Quiero un vaso de agua."),
+      duel("Este bolo está ___!", "delicioso", ["esquisito"], "¡Este pastel está exquisito!"),
+      duel(
+        "Deixei uma ___ para o garçom.",
+        "gorjeta",
+        ["propina"],
+        "Le dejé una propina al mesero."
+      )
+    ],
+    builds: [
+      { sentence: "Meu sobrenome é Costa.", help: "Mi apellido es Costa." },
+      { sentence: "Ela trabalha num escritório.", help: "Ella trabaja en una oficina." }
+    ]
+  }
+};
+var PROBES5 = {
+  // A1: los primeros tropiezos de un hispanohablante.
+  basic: [
+    {
+      kind: "choice",
+      pattern: "pt.verb_person",
+      sentence: "Nós ___ estudantes.",
+      answer: "somos",
+      wrong: ["são"],
+      help: "Somos estudiantes."
+    },
+    {
+      kind: "choice",
+      pattern: "pt.gostar_de",
+      sentence: "Eu ___ futebol.",
+      answer: "gosto de",
+      wrong: ["gosto"],
+      help: "Me gusta el fútbol."
+    },
+    {
+      kind: "choice",
+      pattern: "pt.contraction",
+      sentence: "Eu moro ___ Argentina.",
+      answer: "na",
+      wrong: ["em a"],
+      help: "Vivo en Argentina."
+    },
+    {
+      kind: "choice",
+      pattern: "pt.spanish_leak",
+      sentence: "Eu falo espanhol ___ português.",
+      answer: "e",
+      wrong: ["y"],
+      help: "Hablo español y portugués."
+    },
+    {
+      kind: "choice",
+      pattern: "pt.accent",
+      sentence: "O Lucas ___ meu amigo.",
+      answer: "é",
+      wrong: ["e"],
+      help: "Lucas es mi amigo."
+    },
+    {
+      kind: "write",
+      source: "A mi madre le gusta el té.",
+      answer: "Minha mãe gosta de chá.",
+      accepted: ["A minha mãe gosta de chá."]
+    }
+  ],
+  // A2 en adelante: el género distinto, los falsos amigos y cómo se escribe.
+  intermediate: [
+    {
+      kind: "choice",
+      pattern: "pt.gender_es",
+      sentence: "___ viagem foi muito boa.",
+      answer: "A",
+      wrong: ["O"],
+      help: "El viaje fue muy bueno."
+    },
+    {
+      kind: "choice",
+      pattern: "pt.false_friend",
+      sentence: "Meu ___ é Oliveira.",
+      answer: "sobrenome",
+      wrong: ["apelido"],
+      help: "Mi apellido es Oliveira."
+    },
+    {
+      kind: "choice",
+      pattern: "pt.spelling_es",
+      sentence: "Moro numa ___ pequena.",
+      answer: "cidade",
+      wrong: ["ciudad"],
+      help: "Vivo en una ciudad pequeña."
+    },
+    {
+      kind: "choice",
+      pattern: "pt.contraction",
+      sentence: "Ontem eu fui ___ praia.",
+      answer: "à",
+      wrong: ["a a"],
+      help: "Ayer fui a la playa."
+    },
+    {
+      kind: "choice",
+      pattern: "pt.gostar_de",
+      sentence: "Meus filhos ___ sorvete.",
+      answer: "gostam de",
+      wrong: ["les gosta"],
+      help: "A mis hijos les gusta el helado."
+    },
+    {
+      kind: "write",
+      source: "Ayer fui a la playa con mis amigos.",
+      answer: "Ontem eu fui à praia com meus amigos.",
+      accepted: [
+        "Ontem fui à praia com meus amigos.",
+        "Ontem eu fui à praia com os meus amigos.",
+        "Ontem fui à praia com os meus amigos.",
+        "Eu fui à praia com meus amigos ontem."
+      ]
+    }
+  ]
+};
+registerCoachKit("pt", "es", { catalog: CATALOG5, short: SHORT5, drills: DRILLS5, probes: PROBES5 });
+
 // shared/errorPatternCatalog.ts
 function describePattern(s, course) {
   const copy = coachKit(course)?.catalog[s.pattern] ?? coachText(course.source).generic[s.pattern];
@@ -4977,7 +6036,7 @@ var STIMULUS_VISUAL_LIMITS = {
 };
 
 // shared/coachPatterns.ts
-var CLASSIFIER_VERSION = "patterns.1.2.0";
+var CLASSIFIER_VERSION = "patterns.1.3.0";
 var isType = (t) => typeof t === "string" && EXERCISE_TYPES.includes(t);
 function parseAnswer(raw) {
   if (!raw || typeof raw !== "object") return null;

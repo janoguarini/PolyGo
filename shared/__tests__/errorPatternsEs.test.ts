@@ -73,6 +73,10 @@ describe('reglas de español (casos típicos de angloparlantes)', () => {
     expect(patterns('La sopa está fría.', 'la sopa está frío')).toEqual(['es.gender']);
     expect(patterns('Mi hermana es muy alta.', 'mi hermana es muy alto')).toEqual(['es.gender']);
     expect(patterns('Ella es inglesa.', 'ella es inglés')).toEqual(['es.gender']);
+    // Con yo / tú / usted el género depende de quién habla o escucha: las dos valen.
+    expect(write('Estoy cansado.', 'estoy cansada').ignored).toBe('possibly_valid');
+    expect(write('¿Usted es mexicano?', 'usted es mexicana').ignored).toBe('possibly_valid');
+    expect(write('Encantado.', 'encantada').ignored).toBe('possibly_valid');
     expect(pick('Es ___ problema difícil.', 'un', 'una')).toEqual(['es.gender']);
   });
 

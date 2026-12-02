@@ -442,6 +442,43 @@ function genderSwap(g: string, e: string): boolean {
 
 const isVerbForm = (w: string) => tablesOf(w).length > 0 || w in IRREGULAR_SUBJUNCTIVE;
 
+/** Verbos en tercera persona: ahí el sujeto (ella, la casa, Lucas) dice el género del adjetivo. */
+const THIRD_PERSON = new Set([
+  'es',
+  'está',
+  'son',
+  'están',
+  'era',
+  'eran',
+  'fue',
+  'fueron',
+  'estaba',
+  'estaban',
+  'estuvo',
+  'estuvieron',
+]);
+const SECOND_PERSON = new Set(['tú', 'usted', 'ustedes']);
+/** Palabras que concuerdan con quien habla o con quien escucha («encantado» / «encantada», «bienvenido» / «bienvenida»). */
+const SPEAKER_WORDS = /^encantad[oa]s?$|^bienvenid[oa]s?$/;
+
+/**
+ * ¿El género de este adjetivo depende de quién habla o a quién se habla? Entonces las dos formas
+ * pueden valer y no se afirma nada. Sólo con un sujeto en tercera persona se sabe el género.
+ */
+function genderUnknown(g: string, e: string, expected: readonly string[], at: number): boolean {
+  if (!genderSwap(g, e)) return false;
+  if (SPEAKER_WORDS.test(e)) return true;
+  if (!ADJECTIVE_CONTEXT.has(expected[at - 1] ?? '')) return false;
+  // El ser/estar más cercano hacia atrás («ela é muito alta»).
+  for (let i = at - 1; i >= Math.max(0, at - 3); i--) {
+    const w = expected[i]!;
+    if (SER_OR_ESTAR.has(w))
+      return !THIRD_PERSON.has(w) || expected.some((x) => SECOND_PERSON.has(x));
+  }
+  return true;
+}
+const SER_OR_ESTAR = new Set([...SER, ...ESTAR, ...ESTAR_LOOSE]);
+
 // ---------------------------------------------------------------------------------------------
 // gustar
 // ---------------------------------------------------------------------------------------------
@@ -877,6 +914,11 @@ function classify(ctx: RuleContext): { tags: ErrorTag[]; used: Set<AlignOp> } {
         tag(o, { pattern: 'es.verb_person', given: g, expected: e, pair, confidence: 'high' });
         continue;
       }
+      // «Estoy cansada», «você é brasileira?»: el género depende de quién habla; las dos valen.
+      if (genderUnknown(g, e, expected, o.at)) {
+        tag(o, null);
+        continue;
+      }
       if (
         pairIn(GENDER_PAIRS, g, e) ||
         (genderSwap(g, e) &&
@@ -1003,6 +1045,7 @@ function possiblyValid(ctx: RuleContext): boolean {
       (o) =>
         (o.op === 'del' && SUBJECTS.has(o.expected)) ||
         (o.op === 'ins' && SUBJECTS.has(o.given)) ||
+        (o.op === 'sub' && genderUnknown(o.given, o.expected, ctx.expected, o.at)) ||
         // «Ayer tenía fiebre» por «Ayer tuve fiebre»: los dos tiempos valen.
         (o.op === 'sub' && aspectVerdict(o.given, o.expected, ctx.expected) === 'doubtful'),
     )
