@@ -36,6 +36,7 @@ import { playerStrings } from '../strings';
 import { AnswerInput } from './AnswerInput';
 import { AnswerRecap } from './AnswerRecap';
 import { ExercisePrompt } from './ExercisePrompt';
+import { FOX_CHEER_SOUND_DELAY_MS, FoxCheer, useFoxCheerPlayer } from './FoxCheer';
 import { FeedbackPanel } from './FeedbackPanel';
 import { SpeakAnswer } from './SpeakAnswer';
 
@@ -116,6 +117,13 @@ interface Props {
    * veces» o «Control»): que se note que la sesión está hecha con TUS errores.
    */
   badges?: Record<string, { label: string; color: string }>;
+  /**
+   * Ejercicios con «Palabra nueva» (lecciones A1, newWordHints.ts): la palabra se puede tocar para ver
+   * qué significa. Tocarla queda registrado como ayuda (`hints_revealed`).
+   */
+  newWordHints?: ReadonlySet<string>;
+  /** Festejo del zorro (con «¡wujuu!») cada N respuestas correctas. Sólo lecciones. */
+  cheerEvery?: number;
 }
 
 export function SessionPlayer({
@@ -132,6 +140,8 @@ export function SessionPlayer({
   speakingIds,
   allowCantListen = false,
   badges,
+  newWordHints,
+  cheerEvery,
 }: Props) {
   const styles = useStyles();
   const t = useStrings(playerStrings);
@@ -160,6 +170,8 @@ export function SessionPlayer({
   // Escuchar: pausado por «Ahora no puedo escuchar» (sólo donde se ofrece).
   const listeningPaused = useListeningPaused() && allowCantListen;
   const [keyboardFor, setKeyboardFor] = useState<ReadonlySet<string>>(() => new Set());
+  // Ejercicios en los que se tocó la palabra nueva para ver su significado.
+  const [hintsRevealed, setHintsRevealed] = useState<ReadonlySet<string>>(() => new Set());
 
   useEffect(() => {
     if (state.phase === 'answering') shownAt.current = nowMs();
@@ -184,6 +196,32 @@ export function SessionPlayer({
 
   useEffect(() => stopSpeaking, []);
 
+  // Festejo del zorro cada `cheerEvery` correctas: en el feedback de la que llega al múltiplo, hasta
+  // que se va solo (o se toca). Las respuestas retomadas de una sesión anterior no festejan.
+  const correctCount = state.attempts.filter((a) => a.correct).length;
+  const [initialCorrect] = useState(correctCount);
+  const [cheerDone, setCheerDone] = useState(0);
+  // El video se carga al entrar en la lección: cuando llega el festejo arranca al instante.
+  const cheerPlayer = useFoxCheerPlayer(Boolean(cheerEvery));
+  const cheer =
+    cheerEvery &&
+    state.phase === 'feedback' &&
+    state.lastVerdict?.correct &&
+    correctCount > initialCorrect &&
+    correctCount % cheerEvery === 0 &&
+    cheerDone !== correctCount
+      ? correctCount
+      : null;
+  useEffect(() => {
+    if (cheer === null) return;
+    // Cuando el zorro salta en el video (y después del «correcto»: que no se pisen).
+    const sound = setTimeout(() => {
+      playSound('cheer');
+      if (Platform.OS !== 'web') void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
+    }, FOX_CHEER_SOUND_DELAY_MS);
+    return () => clearTimeout(sound);
+  }, [cheer]);
+
   if (!exercise || state.phase === 'finished') return null;
 
   // ¿Este ejercicio se resuelve escuchando? («Escucha y elige» o un audio de comprensión.)
@@ -191,11 +229,17 @@ export function SessionPlayer({
     exercise.payload.type === 'listen_choice' ||
     (exercise.payload.type === 'context_choice' && exercise.payload.stimulus.kind === 'listening');
   const noAudio = listeningPaused && needsAudio;
+  // «Palabra nueva»: sólo en el primer intento (en la repetición de un error ya vio la respuesta).
+  const triesSoFar = state.attempts.filter((a) => a.exerciseId === exercise.id).length;
+  const newWord =
+    Boolean(newWordHints?.has(exercise.id)) && triesSoFar <= (state.phase === 'feedback' ? 1 : 0);
+  const hintRevealed = newWord && hintsRevealed.has(exercise.id);
   const assistsNow: Record<string, number | boolean> | undefined =
-    readings || noAudio
+    readings || noAudio || hintRevealed
       ? {
           ...(readings ? { reading_visible: showReadings } : {}),
           ...(noAudio ? { cant_listen: true } : {}),
+          ...(hintRevealed ? { hints_revealed: 1 } : {}),
         }
       : undefined;
 
@@ -374,6 +418,15 @@ export function SessionPlayer({
             answered={state.phase === 'feedback'}
             spoken={speaking}
             noAudio={listeningPaused}
+            newWord={
+              newWord
+                ? {
+                    meaning: exercise.answer,
+                    revealed: hintRevealed,
+                    onReveal: () => setHintsRevealed((prev) => new Set(prev).add(exercise.id)),
+                  }
+                : undefined
+            }
           />
           {allowCantListen && needsAudio && !listeningPaused && state.phase === 'answering' ? (
             <Pressable
@@ -450,6 +503,14 @@ export function SessionPlayer({
           )}
         </ScrollView>
       </KeyboardAvoidingView>
+      {cheer !== null ? (
+        <FoxCheer
+          key={cheer}
+          count={cheer}
+          player={cheerPlayer}
+          onDone={() => setCheerDone(cheer)}
+        />
+      ) : null}
     </SafeAreaView>
   );
 }

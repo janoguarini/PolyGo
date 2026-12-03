@@ -821,6 +821,10 @@ export const promptStrings = defineStrings({
     maskedLabel: (masked: string) => `Palabra incompleta: ${masked.replace(/_/g, ' guion bajo ')}`,
     hint: (hint: string) => `Pista: ${hint}`,
     listenAgain: 'Toca para volver a escuchar · 🐢 más despacio',
+    /** «Palabra nueva» (A1): la palabra se toca para ver qué significa. */
+    newWord: 'NUEVA',
+    tapToSeeMeaning: '👆 Palabra nueva: tócala para ver qué significa',
+    newWordLabel: (word: string) => `Palabra nueva: ${word}. Toca para ver qué significa`,
   },
   en: {
     image: 'Exercise image',
@@ -829,6 +833,9 @@ export const promptStrings = defineStrings({
     maskedLabel: (masked: string) => `Incomplete word: ${masked.replace(/_/g, ' blank ')}`,
     hint: (hint: string) => `Hint: ${hint}`,
     listenAgain: 'Tap to listen again · 🐢 slower',
+    newWord: 'NEW',
+    tapToSeeMeaning: '👆 New word: tap it to see what it means',
+    newWordLabel: (word: string) => `New word: ${word}. Tap to see what it means`,
   },
   'pt-BR': {
     image: 'Imagem do exercício',
@@ -838,6 +845,9 @@ export const promptStrings = defineStrings({
     maskedLabel: (masked: string) => `Palavra incompleta: ${masked.replace(/_/g, ' lacuna ')}`,
     hint: (hint: string) => `Dica: ${hint}`,
     listenAgain: 'Toque para ouvir de novo · 🐢 mais devagar',
+    newWord: 'NOVA',
+    tapToSeeMeaning: '👆 Palavra nova: toque nela para ver o que significa',
+    newWordLabel: (word: string) => `Palavra nova: ${word}. Toque para ver o que significa`,
   },
   it: {
     image: 'Immagine dell’esercizio',
@@ -846,6 +856,9 @@ export const promptStrings = defineStrings({
     maskedLabel: (masked: string) => `Parola incompleta: ${masked.replace(/_/g, ' spazio vuoto ')}`,
     hint: (hint: string) => `Suggerimento: ${hint}`,
     listenAgain: 'Tocca per riascoltare · 🐢 più lentamente',
+    newWord: 'NUOVA',
+    tapToSeeMeaning: '👆 Parola nuova: toccala per vedere cosa significa',
+    newWordLabel: (word: string) => `Parola nuova: ${word}. Tocca per vedere cosa significa`,
   },
   fr: {
     image: 'Image de l’exercice',
@@ -854,6 +867,9 @@ export const promptStrings = defineStrings({
     maskedLabel: (masked: string) => `Mot incomplet : ${masked.replace(/_/g, ' blanc ')}`,
     hint: (hint: string) => `Indice : ${hint}`,
     listenAgain: 'Touche pour réécouter · 🐢 plus lentement',
+    newWord: 'NOUVEAU',
+    tapToSeeMeaning: '👆 Mot nouveau : touche-le pour voir ce qu’il veut dire',
+    newWordLabel: (word: string) => `Mot nouveau : ${word}. Touche pour voir ce qu’il veut dire`,
   },
 });
 
@@ -1557,5 +1573,29 @@ export const speakAnswerStrings = defineStrings({
     unavailable: 'La reconnaissance vocale n’est pas disponible pour le moment. Réponds par écrit.',
     micA11y: 'Parler',
     stopA11y: 'Arrêter de parler',
+  },
+});
+
+/** Festejo del zorro cada 5 correctas de la lección (FoxCheer). */
+export const cheerStrings = defineStrings({
+  es: {
+    title: (n: number) => `¡${n} correctas! 🎉`,
+    lines: ['¡Vas volando! 🔥', '¡Imparable! 💪', '¡Qué crack! ⭐', '¡Sigue así! 🚀'],
+  },
+  en: {
+    title: (n: number) => `${n} correct! 🎉`,
+    lines: ['You’re on fire! 🔥', 'Unstoppable! 💪', 'Amazing! ⭐', 'Keep it up! 🚀'],
+  },
+  'pt-BR': {
+    title: (n: number) => `${n} certas! 🎉`,
+    lines: ['Você está voando! 🔥', 'Imparável! 💪', 'Que craque! ⭐', 'Continue assim! 🚀'],
+  },
+  it: {
+    title: (n: number) => `${n} giuste! 🎉`,
+    lines: ['Stai volando! 🔥', 'Inarrestabile! 💪', 'Che campione! ⭐', 'Continua così! 🚀'],
+  },
+  fr: {
+    title: (n: number) => `${n} bonnes réponses ! 🎉`,
+    lines: ['Tu es en feu ! 🔥', 'Inarrêtable ! 💪', 'Quel champion ! ⭐', 'Continue comme ça ! 🚀'],
   },
 });

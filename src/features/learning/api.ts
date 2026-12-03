@@ -419,6 +419,19 @@ export async function fetchWordOfTheDay(languageCode: string): Promise<WordRow |
   return data;
 }
 
+/** De estas palabras, las que el usuario ya vio en alguna sesión (ayuda «Palabra nueva», A1). */
+export async function fetchSeenWordIds(userId: string, wordIds: string[]): Promise<string[]> {
+  if (wordIds.length === 0) return [];
+  const { data, error } = await requireSupabase()
+    .from('user_word_progress')
+    .select('word_id')
+    .eq('user_id', userId)
+    .gt('seen_count', 0)
+    .in('word_id', wordIds);
+  if (error) throw error;
+  return data.map((row) => row.word_id);
+}
+
 /** Tus palabras del idioma que estudiás (el progreso de los otros idiomas queda guardado aparte). */
 export async function fetchMyWords(
   userId: string,

@@ -17,7 +17,12 @@ import { useStrings } from '@/i18n';
 
 import { TargetText } from '../readings';
 import { stopSpeaking } from '../speech';
-import { bestTranscript, speechModule } from '../speechRecognition';
+import {
+  bestTranscript,
+  RECOGNITION_AUDIO_SESSION,
+  restorePlaybackAudio,
+  speechModule,
+} from '../speechRecognition';
 import { PAUSE_MINUTES } from '../speakingPause';
 import { speakAnswerStrings } from '../strings';
 
@@ -111,6 +116,8 @@ export function SpeakAnswer({
         } else setPhase({ kind: 'notHeard' });
       }),
       m.addListener('end', () => {
+        // Que lo que suena después (corrección, siguiente ejercicio) no quede bajísimo.
+        restorePlaybackAudio();
         level.value = withSpring(0);
         setPhase((p) => (p.kind === 'listening' ? { kind: 'notHeard' } : p));
       }),
@@ -126,6 +133,7 @@ export function SpeakAnswer({
       } catch {
         // Ya estaba detenido.
       }
+      restorePlaybackAudio();
     };
     // El ejercicio no cambia mientras el componente vive (SessionPlayer le pone key por intento).
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -152,6 +160,7 @@ export function SpeakAnswer({
         // Ayuda al reconocedor con las palabras esperadas (no cambia la corrección).
         contextualStrings: accepted.slice(0, 5),
         iosTaskHint: 'confirmation',
+        iosCategory: RECOGNITION_AUDIO_SESSION,
         volumeChangeEventOptions: { enabled: !reduceMotion, intervalMillis: 120 },
       });
     } catch {

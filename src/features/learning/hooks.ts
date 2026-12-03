@@ -12,6 +12,7 @@ import {
   fetchLessonContent,
   fetchLessonProgress,
   fetchMyWords,
+  fetchSeenWordIds,
   fetchWordOfTheDay,
   fetchWordPool,
   localDateString,
@@ -110,6 +111,21 @@ export function useCurriculum() {
 
 export function useLessonContent(lessonId: string) {
   return useQuery(lessonContentQuery(lessonId));
+}
+
+/**
+ * Palabras de la lección que el usuario ya vio (ayuda «Palabra nueva» de A1). Se lee una vez al
+ * entrar: lo que la lección misma registra al terminar no apaga la ayuda a mitad de camino.
+ */
+export function useSeenWordIds(lessonId: string, wordIds: string[] | undefined, enabled: boolean) {
+  const { userId } = useIdentity();
+  return useQuery({
+    queryKey: ['learning', 'seen-words', userId ?? 'anonymous', lessonId] as const,
+    queryFn: async () => new Set(await fetchSeenWordIds(userId!, wordIds!)),
+    enabled: enabled && Boolean(userId) && Boolean(wordIds),
+    staleTime: Infinity,
+    gcTime: 0,
+  });
 }
 
 export function useLearningSummary() {

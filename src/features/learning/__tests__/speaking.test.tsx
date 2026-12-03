@@ -24,7 +24,10 @@ jest.mock('react-native-safe-area-context', () => {
     useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
   };
 });
-jest.mock('@/lib/sounds', () => ({ playSound: jest.fn() }));
+jest.mock('@/lib/sounds', () => ({
+  playSound: jest.fn(),
+  reapplyAudioMode: jest.fn(() => Promise.resolve()),
+}));
 jest.mock('@/features/learning/speech', () => ({ speak: jest.fn(), stopSpeaking: jest.fn() }));
 jest.mock('expo-secure-store', () => ({
   getItemAsync: jest.fn(async () => null),

@@ -1,6 +1,6 @@
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 
-/** Efectos generados con scripts/generate-sounds.ts. */
+/** Efectos generados con scripts/generate-sounds.ts (cheer: «¡wujuu!» del zorro, ElevenLabs SFX). */
 const SOURCES = {
   correct: require('../../assets/sounds/correct.wav') as number,
   incorrect: require('../../assets/sounds/incorrect.wav') as number,
@@ -12,6 +12,7 @@ const SOURCES = {
   star1: require('../../assets/sounds/star1.wav') as number,
   star2: require('../../assets/sounds/star2.wav') as number,
   star3: require('../../assets/sounds/star3.wav') as number,
+  cheer: require('../../assets/sounds/cheer.mp3') as number,
 };
 
 export type SoundEffect = keyof typeof SOURCES;
@@ -38,6 +39,15 @@ export function configureAudio(): Promise<void> {
     audioMode = null;
   });
   return audioMode;
+}
+
+/**
+ * Vuelve a aplicar la sesión de audio de reproducción aunque ya se haya configurado: después de usar
+ * el micrófono, el reconocedor de voz la deja en «grabar y reproducir» y todo suena bajísimo.
+ */
+export function reapplyAudioMode(): Promise<void> {
+  audioMode = null;
+  return configureAudio();
 }
 
 function player(name: SoundEffect): AudioPlayer {

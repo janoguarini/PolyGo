@@ -1,12 +1,14 @@
-import { useEffect } from 'react';
-import { StyleSheet, View } from 'react-native';
+import * as Haptics from 'expo-haptics';
+import { useEffect, useState } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import type { Exercise } from '@shared/exercises';
 
-import { Text, colors, radii, spacing, themedStyles } from '@/design-system';
+import { MIN_TOUCH, Text, colors, radii, spacing, themedStyles } from '@/design-system';
 import { useStrings } from '@/i18n';
 
 import { TargetText, useSessionLanguage } from '../readings';
+import { markNewWordTipDone, useShowNewWordTip } from '../newWordTip';
 import { speak, spokenText } from '../speech';
 import { formatDialogue } from '@shared/dialogue';
 
@@ -23,6 +25,7 @@ export function ExercisePrompt({
   answered = false,
   spoken = false,
   noAudio = false,
+  newWord,
 }: {
   exercise: Exercise;
   answered?: boolean;
@@ -30,6 +33,11 @@ export function ExercisePrompt({
   spoken?: boolean;
   /** «Ahora no puedo escuchar»: nada suena solo y lo que había que escuchar se muestra escrito. */
   noAudio?: boolean;
+  /**
+   * «Palabra nueva» (lecciones A1): la palabra se toca para ver qué significa. `meaning`: la
+   * traducción; `revealed`: ya se tocó.
+   */
+  newWord?: { meaning: string; revealed: boolean; onReveal: () => void };
 }) {
   const styles = useStyles();
   const t = useStrings(promptStrings);
@@ -53,6 +61,18 @@ export function ExercisePrompt({
     if (autoplay) speak(autoplay);
   }, [exercise.id, autoplay]);
 
+  // «Tócala para ver qué significa»: sólo la primera palabra nueva de todas; después alcanza con el
+  // chip y el subrayado.
+  const tipAvailable = useShowNewWordTip();
+  const [tipExercise, setTipExercise] = useState<string | null>(null);
+  if (newWord && !newWord.revealed && tipAvailable && tipExercise === null) {
+    setTipExercise(exercise.id);
+  }
+  useEffect(() => {
+    if (tipExercise) markNewWordTipDone();
+  }, [tipExercise]);
+  const showTip = Boolean(newWord) && tipExercise === exercise.id;
+
   return (
     <View style={styles.wrapper}>
       <Text variant="heading">
@@ -73,7 +93,46 @@ export function ExercisePrompt({
         </View>
       ) : null}
 
-      {p.type === 'translation_choice' ? (
+      {p.type === 'translation_choice' && newWord ? (
+        <View style={styles.gap}>
+          <View style={styles.row}>
+            <SpeakButton text={p.word} />
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={t.newWordLabel(p.word)}
+              accessibilityState={{ expanded: newWord.revealed }}
+              onPress={() => {
+                if (newWord.revealed) return;
+                void Haptics.selectionAsync().catch(() => {});
+                newWord.onReveal();
+              }}
+              hitSlop={10}
+              style={styles.newWord}
+            >
+              <View style={styles.newBadge}>
+                <Text variant="overline" color="onPrimary">
+                  {t.newWord}
+                </Text>
+              </View>
+              <View style={styles.dotted}>
+                <TargetText variant="title">{p.word}</TargetText>
+              </View>
+            </Pressable>
+          </View>
+          {/* Alineado con la palabra (no con el parlante). */}
+          {newWord.revealed ? (
+            <View style={[styles.underWord, styles.meaning]}>
+              <Text variant="bodyStrong" color="textStrong">
+                {p.word} = {newWord.meaning}
+              </Text>
+            </View>
+          ) : showTip ? (
+            <Text variant="caption" color="primarySoft" style={styles.underWord}>
+              {t.tapToSeeMeaning}
+            </Text>
+          ) : null}
+        </View>
+      ) : p.type === 'translation_choice' ? (
         <View style={styles.row}>
           <SpeakButton text={p.word} />
           <TargetText variant="title">{p.word}</TargetText>
@@ -180,6 +239,27 @@ const useStyles = themedStyles(() =>
     gap: { gap: spacing.sm },
     emoji: { fontSize: 96, lineHeight: 116 },
     masked: { letterSpacing: 4 },
+    newWord: { flexShrink: 1, gap: spacing.xs, alignItems: 'flex-start' },
+    newBadge: {
+      paddingHorizontal: spacing.sm,
+      paddingVertical: 2,
+      borderRadius: radii.pill,
+      backgroundColor: colors.primary,
+    },
+    dotted: {
+      borderBottomWidth: 2,
+      borderColor: colors.primarySoft,
+    },
+    underWord: { marginLeft: MIN_TOUCH + spacing.md },
+    meaning: {
+      alignSelf: 'flex-start',
+      paddingHorizontal: spacing.lg,
+      paddingVertical: spacing.md,
+      borderRadius: radii.lg,
+      backgroundColor: colors.surfaceRaised,
+      borderWidth: 1,
+      borderColor: colors.primarySoft,
+    },
     sourceCard: {
       gap: spacing.sm,
       paddingHorizontal: spacing.xl,

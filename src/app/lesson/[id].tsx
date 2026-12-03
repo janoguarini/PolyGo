@@ -16,8 +16,10 @@ import {
   useCurriculum,
   useLessonContent,
   useLessonPresentation,
+  useSeenWordIds,
   useSubmitSession,
 } from '@/features/learning/hooks';
+import { pickNewWordHints } from '@/features/learning/newWordHints';
 import { sessionStats, type PlayerState } from '@/features/learning/player';
 import { pickSpeakingExercises } from '@/features/learning/speaking';
 import { loadListeningPause } from '@/features/learning/listeningPause';
@@ -91,6 +93,22 @@ function LessonScreen() {
   const speakingIds = useMemo(
     () => (content.data ? pickSpeakingExercises(content.data.exercises, sessionId) : undefined),
     [content.data, sessionId],
+  );
+  // «Palabra nueva: tócala para ver qué significa»: sólo en A1, para quien arranca sin saber nada.
+  const lessonLevel = curriculum.data?.units.find((u) => u.lessons.some((l) => l.id === id))?.level;
+  const isA1 = lessonLevel === 'A1';
+  const lessonWordIds = useMemo(
+    () =>
+      content.data ? [...new Set(content.data.exercises.flatMap((e) => e.wordIds))] : undefined,
+    [content.data],
+  );
+  const seenWords = useSeenWordIds(id, lessonWordIds, isA1);
+  const newWordHints = useMemo(
+    () =>
+      isA1 && content.data
+        ? pickNewWordHints(content.data.exercises, seenWords.data ?? null)
+        : undefined,
+    [isA1, content.data, seenWords.data],
   );
   useEffect(() => {
     void loadSpeakingPause();
@@ -171,6 +189,8 @@ function LessonScreen() {
         shownOptions={presented?.shownOptions}
         speakingIds={speakingIds}
         allowCantListen
+        newWordHints={newWordHints}
+        cheerEvery={5}
         onClose={confirmExit}
         onFinished={handleFinished}
       />
@@ -182,7 +202,7 @@ function LessonScreen() {
   // La siguiente lección es la que toca en el mismo nivel que la que terminaste. Se sabe sin esperar
   // al guardado: si la que toca es otra (repetiste una vieja), esa; si era ésta, la que sigue en el
   // camino (al guardarse pasa a ser la que toca).
-  const level = curriculum.data?.units.find((u) => u.lessons.some((l) => l.id === id))?.level;
+  const level = lessonLevel;
   const current = level ? curriculum.data?.currentByLevel[level] : undefined;
   const ordered = (curriculum.data?.units ?? [])
     .filter((u) => u.level === level)
