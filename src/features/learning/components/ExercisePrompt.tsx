@@ -14,6 +14,8 @@ import { formatDialogue } from '@shared/dialogue';
 
 import { playerStrings, promptStrings, speakAnswerStrings } from '../strings';
 import { ContextStimulus } from './ContextStimulus';
+import { ExerciseTag } from './ExerciseTag';
+import { FoxBubble } from './FoxBubble';
 import { SpeakButton } from './SpeakButton';
 
 /**
@@ -26,6 +28,8 @@ export function ExercisePrompt({
   spoken = false,
   noAudio = false,
   newWord,
+  picture,
+  emojis,
 }: {
   exercise: Exercise;
   answered?: boolean;
@@ -38,6 +42,13 @@ export function ExercisePrompt({
    * traducción; `revealed`: ya se tocó.
    */
   newWord?: { meaning: string; revealed: boolean; onReveal: () => void };
+  /**
+   * Emoji de la palabra de «Elige la traducción» (sólo si es inequívoco: pictureEmojis de
+   * shared/wordRush.ts). Va arriba de la palabra; sin emoji se ve como siempre.
+   */
+  picture?: string | null;
+  /** Emojis de las palabras de la frase (completar, ordenar, diálogo): adornan el globo del zorro. */
+  emojis?: readonly string[];
 }) {
   const styles = useStyles();
   const t = useStrings(promptStrings);
@@ -72,70 +83,91 @@ export function ExercisePrompt({
     if (tipExercise) markNewWordTipDone();
   }, [tipExercise]);
   const showTip = Boolean(newWord) && tipExercise === exercise.id;
+  // Ejercicios de elegir u ordenar: el estímulo ocupa la mitad de arriba (centrado), así no queda un
+  // hueco vacío entre la consigna y las respuestas.
+  const grows = GROWING_TYPES.has(p.type);
 
   return (
-    <View style={styles.wrapper}>
-      <Text variant="heading">
-        {spoken
-          ? speakT.sayIn(language.code)
-          : // Preguntas abiertas: «¿Qué responderías en inglés?» en vez de «Responde en inglés». En chino
-            // la consigna del contenido dice cómo responder («en pinyin») y queda.
-            p.type === 'short_answer' && language.code !== 'zh'
-            ? t.whatWouldYouAnswer(language.code)
-            : exercise.prompt}
-      </Text>
+    <View style={[styles.wrapper, grows && styles.grow]}>
+      <View style={styles.headingBlock}>
+        <ExerciseTag exercise={exercise} spoken={spoken} />
+        <Text variant="heading">
+          {spoken
+            ? speakT.sayIn(language.code)
+            : // Preguntas abiertas: «¿Qué responderías en inglés?» en vez de «Responde en inglés». En chino
+              // la consigna del contenido dice cómo responder («en pinyin») y queda.
+              p.type === 'short_answer' && language.code !== 'zh'
+              ? t.whatWouldYouAnswer(language.code)
+              : exercise.prompt}
+        </Text>
+      </View>
 
       {p.type === 'image_choice' ? (
-        <View style={styles.center}>
-          <Text style={styles.emoji} accessibilityLabel={t.image}>
-            {p.emoji}
-          </Text>
+        <View style={styles.stage}>
+          <View style={[styles.halo, styles.haloLarge]}>
+            <Text style={styles.emoji} accessibilityLabel={t.image}>
+              {p.emoji}
+            </Text>
+          </View>
         </View>
       ) : null}
 
-      {p.type === 'translation_choice' && newWord ? (
-        <View style={styles.gap}>
-          <View style={styles.row}>
-            <SpeakButton text={p.word} />
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t.newWordLabel(p.word)}
-              accessibilityState={{ expanded: newWord.revealed }}
-              onPress={() => {
-                if (newWord.revealed) return;
-                void Haptics.selectionAsync().catch(() => {});
-                newWord.onReveal();
-              }}
-              hitSlop={10}
-              style={styles.newWord}
-            >
-              <View style={styles.newBadge}>
-                <Text variant="overline" color="onPrimary">
-                  {t.newWord}
+      {p.type === 'translation_choice' ? (
+        <View style={styles.stage}>
+          <View style={styles.wordCard}>
+            {picture ? (
+              <View style={styles.halo}>
+                <Text style={styles.wordEmoji} accessible={false}>
+                  {picture}
                 </Text>
               </View>
-              <View style={styles.dotted}>
-                <TargetText variant="title">{p.word}</TargetText>
-              </View>
-            </Pressable>
-          </View>
-          {/* Alineado con la palabra (no con el parlante). */}
-          {newWord.revealed ? (
-            <View style={[styles.underWord, styles.meaning]}>
-              <Text variant="bodyStrong" color="textStrong">
-                {p.word} = {newWord.meaning}
-              </Text>
+            ) : null}
+            <View style={styles.wordRow}>
+              <SpeakButton text={p.word} />
+              {newWord ? (
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={t.newWordLabel(p.word)}
+                  accessibilityState={{ expanded: newWord.revealed }}
+                  onPress={() => {
+                    if (newWord.revealed) return;
+                    void Haptics.selectionAsync().catch(() => {});
+                    newWord.onReveal();
+                  }}
+                  hitSlop={10}
+                  style={styles.newWord}
+                >
+                  <View style={styles.newBadge}>
+                    <Text variant="overline" color="onPrimary">
+                      {t.newWord}
+                    </Text>
+                  </View>
+                  <View style={styles.dotted}>
+                    <TargetText variant="display" color="textStrong">
+                      {p.word}
+                    </TargetText>
+                  </View>
+                </Pressable>
+              ) : (
+                <View style={styles.newWord}>
+                  <TargetText variant="display" color="textStrong">
+                    {p.word}
+                  </TargetText>
+                </View>
+              )}
             </View>
-          ) : showTip ? (
-            <Text variant="caption" color="primarySoft" style={styles.underWord}>
-              {t.tapToSeeMeaning}
-            </Text>
-          ) : null}
-        </View>
-      ) : p.type === 'translation_choice' ? (
-        <View style={styles.row}>
-          <SpeakButton text={p.word} />
-          <TargetText variant="title">{p.word}</TargetText>
+            {newWord?.revealed ? (
+              <View style={styles.meaning}>
+                <Text variant="bodyStrong" color="textStrong" align="center">
+                  {p.word} = {newWord.meaning}
+                </Text>
+              </View>
+            ) : showTip ? (
+              <Text variant="caption" color="primarySoft" align="center">
+                {t.tapToSeeMeaning}
+              </Text>
+            ) : null}
+          </View>
         </View>
       ) : null}
 
@@ -164,21 +196,31 @@ export function ExercisePrompt({
       ) : null}
 
       {p.type === 'fill_blank' ? (
-        <View style={styles.gap}>
-          <Bubble text={p.sentence} />
-          <Text variant="caption">{formatDialogue(p.translation)}</Text>
+        <View style={styles.stage}>
+          <FoxBubble pose="thinking" large emojis={emojis}>
+            <BubbleText text={p.sentence} />
+            <Text variant="caption">{formatDialogue(p.translation)}</Text>
+          </FoxBubble>
         </View>
       ) : null}
 
-      {p.type === 'order_words' ? <Bubble text={p.translation} /> : null}
+      {p.type === 'order_words' ? (
+        <View style={styles.stage}>
+          <FoxBubble pose="pointDown" large emojis={emojis}>
+            <BubbleText text={p.translation} />
+          </FoxBubble>
+        </View>
+      ) : null}
 
       {p.type === 'listen_choice' && noAudio ? (
         <View style={styles.gap}>
-          <Bubble text={p.audioText} />
+          <FoxBubble pose="wave">
+            <BubbleText text={p.audioText} />
+          </FoxBubble>
           <Text variant="caption">{playerT.noAudioText}</Text>
         </View>
       ) : p.type === 'listen_choice' ? (
-        <View style={styles.center}>
+        <View style={[styles.center, styles.stage]}>
           <View style={styles.row}>
             <SpeakButton text={p.audioText} size="lg" />
             <SpeakButton text={p.audioText} slow />
@@ -198,46 +240,84 @@ export function ExercisePrompt({
       ) : null}
 
       {p.type === 'short_answer' ? (
-        <View style={styles.gap}>
-          <View style={styles.row}>
-            {/* Una escena sólo con emojis (PW) no tiene nada para escuchar. */}
-            {spokenText(p.question) ? (
-              <View style={styles.gap}>
-                <SpeakButton text={p.question} />
-                <SpeakButton text={p.question} slow />
-              </View>
-            ) : null}
-            <View style={styles.flex}>
-              <Bubble text={p.question} />
-            </View>
-          </View>
+        <FoxBubble pose="wave" emojis={emojis}>
+          <BubbleText text={p.question} />
           <Text variant="caption">{formatDialogue(p.translation)}</Text>
-        </View>
+          {/* Una escena sólo con emojis (PW) no tiene nada para escuchar. */}
+          {spokenText(p.question) ? (
+            <View style={styles.row}>
+              <SpeakButton text={p.question} />
+              <SpeakButton text={p.question} slow />
+            </View>
+          ) : null}
+        </FoxBubble>
       ) : null}
     </View>
   );
 }
 
-function Bubble({ text }: { text: string }) {
+const GROWING_TYPES = new Set<string>([
+  'translation_choice',
+  'image_choice',
+  'fill_blank',
+  'order_words',
+  'listen_choice',
+]);
+
+/** Lo que dice el zorro en el globo. */
+function BubbleText({ text }: { text: string }) {
   const styles = useStyles();
   return (
-    <View style={styles.bubble}>
-      {/* Diálogos con rayas («— Hi. — Hello.») en dos turnos: «A: Hi.» / «B: Hello.». */}
-      <TargetText variant="bodyStrong" color="textStrong">
-        {formatDialogue(text)}
-      </TargetText>
-    </View>
+    // Diálogos con rayas («— Hi. — Hello.») en dos turnos: «A: Hi.» / «B: Hello.».
+    <TargetText variant="bodyStrong" color="textStrong" style={styles.bubbleText}>
+      {formatDialogue(text)}
+    </TargetText>
   );
 }
 
 const useStyles = themedStyles(() =>
   StyleSheet.create({
     wrapper: { gap: spacing.lg },
+    headingBlock: { gap: spacing.sm },
+    grow: { flexGrow: 1 },
+    // El estímulo, centrado en el espacio que queda debajo de la consigna.
+    stage: { flexGrow: 1, justifyContent: 'center' },
+    wordCard: {
+      alignItems: 'center',
+      gap: spacing.md,
+      paddingHorizontal: spacing.xl,
+      paddingVertical: spacing.xl,
+      borderRadius: radii.xl,
+      backgroundColor: colors.surface,
+      borderWidth: 1.5,
+      borderColor: colors.brandBorder,
+    },
+    halo: {
+      width: 124,
+      height: 124,
+      borderRadius: 62,
+      alignSelf: 'center',
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: colors.surfaceHighlight,
+      borderWidth: 2,
+      borderColor: colors.brandBorder,
+    },
+    haloLarge: { width: 172, height: 172, borderRadius: 86 },
+    // El emoji llena ~70 % del círculo: los anchos y bajos (🚲, 🚗) no quedan perdidos adentro.
+    wordEmoji: { fontSize: 84, lineHeight: 100 },
+    wordRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: spacing.md,
+      // Compensa el parlante: la palabra queda centrada en la tarjeta.
+      paddingRight: MIN_TOUCH / 2,
+    },
     center: { alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.md },
     row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-    flex: { flex: 1 },
     gap: { gap: spacing.sm },
-    emoji: { fontSize: 96, lineHeight: 116 },
+    emoji: { fontSize: 120, lineHeight: 142 },
     masked: { letterSpacing: 4 },
     newWord: { flexShrink: 1, gap: spacing.xs, alignItems: 'flex-start' },
     newBadge: {
@@ -250,9 +330,7 @@ const useStyles = themedStyles(() =>
       borderBottomWidth: 2,
       borderColor: colors.primarySoft,
     },
-    underWord: { marginLeft: MIN_TOUCH + spacing.md },
     meaning: {
-      alignSelf: 'flex-start',
       paddingHorizontal: spacing.lg,
       paddingVertical: spacing.md,
       borderRadius: radii.lg,
@@ -269,12 +347,6 @@ const useStyles = themedStyles(() =>
       borderWidth: 1,
       borderColor: colors.border,
     },
-    bubble: {
-      padding: spacing.lg,
-      borderRadius: radii.lg,
-      backgroundColor: colors.surfaceRaised,
-      borderWidth: 1,
-      borderColor: colors.border,
-    },
+    bubbleText: { fontSize: 20, lineHeight: 28 },
   }),
 );

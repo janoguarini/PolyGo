@@ -1,6 +1,6 @@
 import * as Haptics from 'expo-haptics';
 import { X } from 'lucide-react-native';
-import { useEffect, useReducer, useRef, useState } from 'react';
+import { useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -13,6 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { checkAnswer, serializeAnswer, type AnswerVerdict } from '@shared/answers';
 import type { Exercise, UserAnswer } from '@shared/exercises';
+import { pictureEmojis } from '@shared/wordRush';
 
 import { Button, ProgressBar, Text, colors, radii, spacing, themedStyles } from '@/design-system';
 import { useStrings } from '@/i18n';
@@ -165,6 +166,19 @@ export function SessionPlayer({
   // Intentos ya corregidos en el dispositivo (bloqueo síncrono contra el doble toque).
   const answeredLocally = useRef(new Set<string>());
   const { language, readings, showReadings, setShowReadings } = useSessionLanguage();
+  // Emojis inequívocos de las palabras de la sesión (mismo criterio que las imágenes de Ranked).
+  const pictures = useMemo(
+    () =>
+      pictureEmojis(
+        Object.values(words).map((w) => ({
+          id: w.id,
+          text: w.text,
+          translationEs: w.translation_es,
+          emoji: w.emoji,
+        })),
+      ),
+    [words],
+  );
   // Hablar: pausado por «Ahora no puedo hablar», o pasado al teclado en un ejercicio.
   const speakingPaused = useSpeakingPaused();
   // Escuchar: pausado por «Ahora no puedo escuchar» (sólo donde se ofrece).
@@ -357,6 +371,8 @@ export function SessionPlayer({
   const attemptNumber = state.attempts.filter((a) => a.exerciseId === exercise.id).length;
   const isRetry = attemptNumber > 0 && state.phase === 'answering';
   const word = exercise.wordIds.map((id) => words[id]).find(Boolean) ?? null;
+  const picture = translationPicture(exercise, words, pictures);
+  const emojis = sentenceEmojis(exercise, pictures);
   const badge = badges?.[exercise.id];
 
   return (
@@ -418,6 +434,8 @@ export function SessionPlayer({
             answered={state.phase === 'feedback'}
             spoken={speaking}
             noAudio={listeningPaused}
+            picture={picture}
+            emojis={emojis}
             newWord={
               newWord
                 ? {
@@ -513,6 +531,31 @@ export function SessionPlayer({
       ) : null}
     </SafeAreaView>
   );
+}
+
+/** Emoji de la palabra de «Elige la traducción», si la palabra del ejercicio lo tiene inequívoco. */
+function translationPicture(
+  exercise: Exercise,
+  words: Record<string, WordRow>,
+  pictures: ReadonlyMap<string, string>,
+): string | null {
+  const p = exercise.payload;
+  if (p.type !== 'translation_choice') return null;
+  const target = p.word.trim().toLowerCase();
+  const id = exercise.wordIds.find((w) => words[w]?.text.trim().toLowerCase() === target);
+  return (id && pictures.get(id)) ?? null;
+}
+
+/**
+ * Emojis de las palabras de una frase (completar, ordenar, diálogo) para adornar el globo del zorro.
+ * La traducción ya está a la vista, así que no regalan nada.
+ */
+function sentenceEmojis(exercise: Exercise, pictures: ReadonlyMap<string, string>): string[] {
+  const t = exercise.payload.type;
+  if (t !== 'fill_blank' && t !== 'order_words' && t !== 'short_answer') return [];
+  return [
+    ...new Set(exercise.wordIds.map((id) => pictures.get(id)).filter((e): e is string => !!e)),
+  ];
 }
 
 const useStyles = themedStyles(() =>

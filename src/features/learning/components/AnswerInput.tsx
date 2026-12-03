@@ -54,6 +54,22 @@ export function AnswerInput(props: Props) {
   }
 }
 
+/** Hasta este largo, una opción entra cómoda en media fila (grilla 2×2). */
+const GRID_MAX_CHARS = 18;
+
+/**
+ * Palabras sueltas (elige la traducción o la imagen) en tarjetas 2×2 en vez de lista, si son 4 y
+ * todas cortas. Las opciones van sin emoji: la consigna ya lo muestra y emparejar dibujos regalaría
+ * la respuesta.
+ */
+function isWordGrid(exercise: Exercise, options: readonly string[]): boolean {
+  return (
+    (exercise.type === 'translation_choice' || exercise.type === 'image_choice') &&
+    options.length === 4 &&
+    options.every((o) => o.length <= GRID_MAX_CHARS)
+  );
+}
+
 /** Respuestas centradas en el espacio libre (o pegadas al enunciado) y "Comprobar" fijo abajo. */
 function AnswerLayout({
   children,
@@ -88,6 +104,7 @@ function ChoiceInput({
     [shownOptions, options, seed, exercise.id],
   );
   const [selected, setSelected] = useState<string | null>(null);
+  const grid = isWordGrid(exercise, shuffled);
 
   return (
     <AnswerLayout
@@ -100,7 +117,7 @@ function ChoiceInput({
         />
       }
     >
-      <View style={styles.options}>
+      <View style={grid ? styles.grid : styles.options}>
         {shuffled.map((option) => (
           <Pressable
             key={option}
@@ -110,12 +127,13 @@ function ChoiceInput({
             onPress={() => setSelected(option)}
             style={({ pressed }) => [
               styles.option,
+              grid && styles.gridCard,
               selected === option && styles.optionSelected,
               pressed && styles.pressed,
             ]}
           >
             <TargetText
-              variant="bodyStrong"
+              variant={grid ? 'heading' : 'bodyStrong'}
               color={selected === option ? 'textStrong' : 'text'}
               align="center"
             >
@@ -425,8 +443,10 @@ function MatchInput({
 
 const useStyles = themedStyles(() =>
   StyleSheet.create({
-    layout: { flex: 1, gap: spacing.xl },
-    body: { flex: 1, justifyContent: 'center', gap: spacing.lg },
+    // Crecen desde su contenido (no desde 0): si el enunciado también crece, las respuestas nunca
+    // quedan más chicas que lo que necesitan (no se pisan con «Comprobar»).
+    layout: { flexGrow: 1, gap: spacing.xl },
+    body: { flexGrow: 1, justifyContent: 'center', gap: spacing.lg },
     bodyTop: { justifyContent: 'flex-start' },
     footer: { gap: spacing.md },
     textArea: {
@@ -448,6 +468,16 @@ const useStyles = themedStyles(() =>
       borderWidth: 1.5,
       borderColor: colors.border,
       backgroundColor: colors.surface,
+    },
+    grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
+    // Dos por fila: cada tarjeta ocupa la mitad menos el hueco del medio.
+    gridCard: {
+      flexBasis: '40%',
+      flexGrow: 1,
+      minHeight: 96,
+      alignItems: 'center',
+      borderWidth: 2,
+      borderBottomWidth: 4,
     },
     optionSelected: { borderColor: colors.primaryBright, backgroundColor: colors.surfaceHighlight },
     pressed: { opacity: 0.85 },

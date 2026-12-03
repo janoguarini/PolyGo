@@ -873,6 +873,75 @@ export const promptStrings = defineStrings({
   },
 });
 
+/** Etiqueta de color arriba de la consigna: qué tipo de ejercicio es (ExerciseTag). */
+export const exerciseTagStrings = defineStrings({
+  es: {
+    vocab: 'Vocabulario',
+    image: 'Imagen',
+    write: 'Escribir',
+    speak: 'Hablar',
+    spell: 'Deletrear',
+    complete: 'Completar',
+    order: 'Ordenar',
+    listen: 'Escuchar',
+    match: 'Unir',
+    dialogue: 'Diálogo',
+    read: 'Leer',
+  },
+  en: {
+    vocab: 'Vocabulary',
+    image: 'Picture',
+    write: 'Write',
+    speak: 'Speak',
+    spell: 'Spell',
+    complete: 'Fill in',
+    order: 'Arrange',
+    listen: 'Listen',
+    match: 'Match',
+    dialogue: 'Dialogue',
+    read: 'Read',
+  },
+  'pt-BR': {
+    vocab: 'Vocabulário',
+    image: 'Imagem',
+    write: 'Escrever',
+    speak: 'Falar',
+    spell: 'Soletrar',
+    complete: 'Completar',
+    order: 'Ordenar',
+    listen: 'Ouvir',
+    match: 'Ligar',
+    dialogue: 'Diálogo',
+    read: 'Ler',
+  },
+  it: {
+    vocab: 'Vocabolario',
+    image: 'Immagine',
+    write: 'Scrivere',
+    speak: 'Parlare',
+    spell: 'Compitare',
+    complete: 'Completare',
+    order: 'Ordinare',
+    listen: 'Ascoltare',
+    match: 'Abbinare',
+    dialogue: 'Dialogo',
+    read: 'Leggere',
+  },
+  fr: {
+    vocab: 'Vocabulaire',
+    image: 'Image',
+    write: 'Écrire',
+    speak: 'Parler',
+    spell: 'Épeler',
+    complete: 'Compléter',
+    order: 'Remettre en ordre',
+    listen: 'Écouter',
+    match: 'Associer',
+    dialogue: 'Dialogue',
+    read: 'Lire',
+  },
+});
+
 /** Reproductor de la sesión (SessionPlayer). */
 export const playerStrings = defineStrings({
   es: {
@@ -1386,8 +1455,7 @@ export const statsStrings = defineStrings({
       `${earned} de ${max} estrellas, ${golden} lecciones doradas`,
     starsCaption: (golden: number) =>
       `estrellas · ${golden} ${golden === 1 ? 'lección dorada' : 'lecciones doradas'}`,
-    starsExplain:
-      'Cada lección da hasta 3 estrellas: la tercera, desde 90 % de aciertos.',
+    starsExplain: 'Cada lección da hasta 3 estrellas: la tercera, desde 90 % de aciertos.',
     starsTitle: 'TUS ESTRELLAS',
     goldenLabel: 'Doradas',
     completeLabel: 'Completado',
@@ -1596,6 +1664,11 @@ export const cheerStrings = defineStrings({
   },
   fr: {
     title: (n: number) => `${n} bonnes réponses ! 🎉`,
-    lines: ['Tu es en feu ! 🔥', 'Inarrêtable ! 💪', 'Quel champion ! ⭐', 'Continue comme ça ! 🚀'],
+    lines: [
+      'Tu es en feu ! 🔥',
+      'Inarrêtable ! 💪',
+      'Quel champion ! ⭐',
+      'Continue comme ça ! 🚀',
+    ],
   },
 });
