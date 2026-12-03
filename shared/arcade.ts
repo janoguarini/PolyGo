@@ -38,6 +38,8 @@ export interface ArcadeRules {
   sentenceTokens: { min: number; max: number };
   minSentences: number;
   minWords: number;
+  /** Mínimo de objetos con imagen para incluir «Imagen» (con menos, se repetirían enseguida). */
+  minPictures: number;
   audioReplays: number;
 }
 
@@ -68,11 +70,16 @@ export const ARCADE: Readonly<ArcadeRules> = {
   /** Mínimo de frases y palabras para incluir un microjuego en la rotación de un curso. */
   minSentences: 6,
   minWords: 8,
+  minPictures: 12,
   /** Repeticiones del audio permitidas además de la primera reproducción (sólo en el cliente). */
   audioReplays: 2,
 };
 
-export const CHALLENGE_KINDS = ['swipe', 'connect', 'sentence', 'audio'] as const;
+/**
+ * Microjuegos. 'picture' (se ve un emoji y se elige cómo se dice) va al final y sólo entra si todos los
+ * jugadores humanos pueden verlo (ChallengeStreamOptions.pictures): sin él, la rotación es la de siempre.
+ */
+export const CHALLENGE_KINDS = ['swipe', 'connect', 'sentence', 'audio', 'picture'] as const;
 export type ChallengeKind = (typeof CHALLENGE_KINDS)[number];
 
 /**
@@ -91,6 +98,8 @@ export const KIND_RULES: Record<
   connect: { base: 50, speedWindowMs: 2_500, minMs: 0 },
   sentence: { base: 200, speedWindowMs: 8_000, minMs: 0 },
   audio: { base: 100, speedWindowMs: 4_000, minMs: 0 },
+  // Ver la imagen es instantáneo; leer cuatro opciones, no: entre Swipe y Audio.
+  picture: { base: 80, speedWindowMs: 3_000, minMs: 0 },
 };
 
 /** El bonus de velocidad es como mucho un 25 % de la base: rápido suma, pero no desproporciona. */
@@ -463,6 +472,19 @@ export type ArcadeChallenge =
       answers: string[];
       /** Ranked compartido: la consigna por curso. */
       localized?: Record<string, { translation: string }>;
+    }
+  | {
+      index: number;
+      kind: 'picture';
+      wordId: string;
+      /** La imagen (emoji) del objeto. */
+      emoji: string;
+      /**
+       * Nombres de objetos en el idioma que se aprende: no hay textos de apoyo, así que es igual para
+       * todos los asientos (sin `localized`).
+       */
+      options: string[];
+      correctOption: number;
     };
 
 /** Lo que el cliente ve de un desafío: nunca la respuesta. */
@@ -477,14 +499,16 @@ export type ChallengeView =
       /** Parejas ya resueltas por este jugador [izquierda, derecha] (para retomar tras reconectar). */
       solved: [number, number][];
     }
-  | { index: number; kind: 'sentence'; tokens: string[]; translation: string };
+  | { index: number; kind: 'sentence'; tokens: string[]; translation: string }
+  | { index: number; kind: 'picture'; emoji: string; options: string[] };
 
 /** Lo que manda el cliente. Cualquier otro campo se ignora. */
 export type ArcadeAnswer =
   | { kind: 'swipe'; accept: boolean }
   | { kind: 'audio'; option: number }
   | { kind: 'connect'; left: number; right: number }
-  | { kind: 'sentence'; order: number[] };
+  | { kind: 'sentence'; order: number[] }
+  | { kind: 'picture'; option: number };
 
 export interface ArcadeAnswerResult {
   challengeIndex: number;
@@ -536,10 +560,12 @@ export interface ArcadeStats {
  * No hay rondas fijas: después de ver tres formatos no se puede deducir el cuarto.
  */
 export const KIND_ROTATION = {
-  weights: { swipe: 0.3, audio: 0.25, connect: 0.23, sentence: 0.22 } as Readonly<
+  // Los pesos se normalizan sobre los formatos disponibles: sin «Imagen», la proporción entre los otros
+  // cuatro es exactamente la de antes.
+  weights: { swipe: 0.3, audio: 0.25, connect: 0.23, sentence: 0.22, picture: 0.22 } as Readonly<
     Record<ChallengeKind, number>
   >,
-  maxRun: { swipe: 2, audio: 2, connect: 1, sentence: 1 } as Readonly<
+  maxRun: { swipe: 2, audio: 2, connect: 1, sentence: 1, picture: 1 } as Readonly<
     Record<ChallengeKind, number>
   >,
   maxGap: 6,
@@ -629,6 +655,7 @@ export function availableKinds(
   words: readonly RushWord[],
   sentences: readonly ArcadeSentence[],
   rules: ArcadeRules = ARCADE,
+  options: { pictures?: boolean } = {},
 ): ChallengeKind[] {
   const usable = usableWords(words);
   // Audio necesita la palabra y tres distractores que no se confundan entre sí.
@@ -642,7 +669,27 @@ export function availableKinds(
     kinds.push('connect');
   }
   if (sentences.length >= rules.minSentences) kinds.push('sentence');
+  // Imagen: sólo si todos pueden verla y hay objetos de sobra (cada uno con su opción y tres más).
+  if (options.pictures) {
+    const pictures = pictureWords(usable);
+    if (
+      pictures.length >= rules.minPictures &&
+      unambiguousSet(pictures, rules.audioOptions).length === rules.audioOptions
+    ) {
+      kinds.push('picture');
+    }
+  }
   return kinds;
+}
+
+/**
+ * Objetos que pueden salir en «Imagen»: con imagen curada (`picture`, nunca el emoji de las lecciones)
+ * y sin compartirla con otro objeto del mazo (dos respuestas para la misma imagen).
+ */
+export function pictureWords(words: readonly RushWord[]): RushWord[] {
+  const uses = new Map<string, number>();
+  for (const w of words) if (w.picture) uses.set(w.picture, (uses.get(w.picture) ?? 0) + 1);
+  return words.filter((w) => w.picture && uses.get(w.picture) === 1);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -662,7 +709,7 @@ export function contentIds(challenges: readonly ArcadeChallenge[]): {
   const words: string[] = [];
   const sentences: string[] = [];
   for (const c of challenges) {
-    if (c.kind === 'swipe' || c.kind === 'audio') words.push(c.wordId);
+    if (c.kind === 'swipe' || c.kind === 'audio' || c.kind === 'picture') words.push(c.wordId);
     else if (c.kind === 'connect') words.push(...c.wordIds);
     else sentences.push(c.sentenceId);
   }
@@ -773,6 +820,12 @@ export interface ChallengeStreamOptions {
   levelMix?: ReadonlyMap<string, number>;
   /** Desde Oro: «mentiras» y distractores del mismo nivel y unidad que la respuesta (closeDistractors). */
   closeDistractors?: boolean;
+  /**
+   * Si entra el microjuego «Imagen»: sólo cuando todos los jugadores humanos lo pueden mostrar (build
+   * nueva en un sistema con los emojis de la lista, HandshakeAuth.pictures). Sin esto, todo igual que
+   * antes.
+   */
+  pictures?: boolean;
 }
 
 /**
@@ -788,11 +841,22 @@ export function createChallengeStream(
   options: ChallengeStreamOptions = {},
 ): ChallengeStream {
   const usable = usableWords(words);
-  const kinds = availableKinds(usable, sentences, rules);
+  const kinds = availableKinds(usable, sentences, rules, { pictures: options.pictures });
   if (kinds.length === 0) {
     throw new Error(`arcade: hacen falta al menos ${rules.audioOptions} palabras distintas`);
   }
   const rotation = createKindRotation(kinds, random, options.rotation);
+  // Mazo propio de «Imagen» (con la mezcla de niveles del rango y la memoria de lo visto). Crearlo no
+  // consume `random`: sin «Imagen» la secuencia es exactamente la de antes.
+  const pictures = kinds.includes('picture') ? pictureWords(usable) : [];
+  const pictureDeck = leveledDeck(
+    pictures,
+    (w) => w.level,
+    options.levelMix,
+    random,
+    (w) => w.id,
+    options.recent?.words,
+  );
   const wordDeck = leveledDeck(
     usable,
     (w) => w.level,
@@ -937,6 +1001,31 @@ export function createChallengeStream(
           })),
         };
       }
+      case 'picture': {
+        // Como Audio, pero las opciones son nombres de otros objetos con imagen en el idioma que se
+        // aprende (nunca una palabra abstracta que se descarta sola). Desde Oro, del mismo nivel.
+        let word = pictureDeck.next();
+        let distractors = unambiguousSet(
+          byCloseness(word, shuffle(distinctFrom(pictures, [word]), random)),
+          distractorCount,
+        );
+        for (let i = 0; distractors.length < distractorCount && i < pictures.length; i++) {
+          word = pictureDeck.next();
+          distractors = unambiguousSet(
+            byCloseness(word, shuffle(distinctFrom(pictures, [word]), random)),
+            distractorCount,
+          );
+        }
+        const optionWords = shuffle([word, ...distractors], random);
+        return {
+          index,
+          kind,
+          wordId: word.id,
+          emoji: word.picture!,
+          options: optionWords.map((w) => w.text),
+          correctOption: optionWords.indexOf(word),
+        };
+      }
     }
   };
 
@@ -1007,6 +1096,9 @@ export function localizeChallenge(
       const l = challenge.localized?.[course];
       return l ? { ...challenge, translation: l.translation } : challenge;
     }
+    case 'picture':
+      // Imagen y opciones en el idioma que se aprende: lo mismo para todos los cursos.
+      return challenge;
   }
 }
 
@@ -1044,6 +1136,13 @@ export function toChallengeView(
         kind: 'sentence',
         tokens: [...challenge.tokens],
         translation: challenge.translation,
+      };
+    case 'picture':
+      return {
+        index: challenge.index,
+        kind: 'picture',
+        emoji: challenge.emoji,
+        options: [...challenge.options],
       };
   }
 }
@@ -1128,6 +1227,17 @@ export function gradeArcade(
         solution: challenge.answers[0],
       };
     }
+    case 'picture': {
+      const option = answer.option;
+      if (!isIndex(option, challenge.options.length)) return { valid: false };
+      return {
+        valid: true,
+        correct: option === challenge.correctOption,
+        done: true,
+        correctOption: challenge.correctOption,
+        solution: challenge.options[challenge.correctOption],
+      };
+    }
   }
 }
 
@@ -1143,6 +1253,7 @@ export const BOT_KIND_FACTOR: Record<ChallengeKind, number> = {
   connect: 0.5,
   audio: 0.9,
   sentence: 2.2,
+  picture: 0.7,
 };
 
 /** Qué hace el bot con el desafío (o la pareja) actual: si acierta y cuánto tarda. */

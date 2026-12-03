@@ -192,6 +192,7 @@ describe('puntuación', () => {
       connect: 1_250,
       audio: 2_500,
       sentence: 5_000,
+      picture: 2_000,
     };
     for (const kind of CHALLENGE_KINDS) {
       const perSecond = (KIND_RULES[kind].base * 1_000) / typicalMs[kind];
@@ -258,7 +259,7 @@ describe('rotación de microjuegos', () => {
     for (let seed = 1; seed <= 300; seed++) {
       const seq = kindSequence(CHALLENGE_KINDS, 120, mulberry(seed));
       expect(seq).toHaveLength(120);
-      expect(new Set(seq.slice(0, 10)).size).toBe(4);
+      expect(new Set(seq.slice(0, 10)).size).toBe(CHALLENGE_KINDS.length);
       const { maxRun, maxGap } = runsAndGaps(seq, CHALLENGE_KINDS);
       for (const kind of CHALLENGE_KINDS) {
         expect(maxRun[kind] ?? 0).toBeLessThanOrEqual(KIND_ROTATION.maxRun[kind]);
@@ -276,17 +277,23 @@ describe('rotación de microjuegos', () => {
   });
 
   it('distribución estadística: cada formato a ±2 puntos de su proporción (4.000 partidas de 60)', () => {
-    const counts = new Map<ChallengeKind, number>();
-    const N = 4_000;
-    for (let seed = 1; seed <= N; seed++) {
-      for (const k of kindSequence(CHALLENGE_KINDS, 60, mulberry(seed * 7_919))) {
-        counts.set(k, (counts.get(k) ?? 0) + 1);
+    // Los cuatro de siempre (pesos tal cual, suman 1) y con «Imagen» (pesos normalizados).
+    const classic = CHALLENGE_KINDS.filter((k) => k !== 'picture');
+    for (const available of [classic, CHALLENGE_KINDS]) {
+      const total = available.reduce((sum, k) => sum + KIND_ROTATION.weights[k], 0);
+      const counts = new Map<ChallengeKind, number>();
+      const N = 4_000;
+      for (let seed = 1; seed <= N; seed++) {
+        for (const k of kindSequence(available, 60, mulberry(seed * 7_919))) {
+          counts.set(k, (counts.get(k) ?? 0) + 1);
+        }
+      }
+      for (const kind of available) {
+        const share = counts.get(kind)! / (N * 60);
+        expect(Math.abs(share - KIND_ROTATION.weights[kind] / total)).toBeLessThanOrEqual(0.02);
       }
     }
-    for (const kind of CHALLENGE_KINDS) {
-      const share = counts.get(kind)! / (N * 60);
-      expect(Math.abs(share - KIND_ROTATION.weights[kind])).toBeLessThanOrEqual(0.02);
-    }
+    expect(classic.reduce((sum, k) => sum + KIND_ROTATION.weights[k], 0)).toBeCloseTo(1, 9);
   });
 
   it('equilibrio dentro de una partida típica: en los primeros 25 hay al menos 3 de cada formato', () => {
@@ -626,10 +633,10 @@ describe('flujo continuo de desafíos', () => {
     expect(stream.challenges.length).toBeGreaterThanOrEqual(answers + ARCADE.lookahead);
     const { maxRun, maxGap } = runsAndGaps(
       stream.challenges.map((c) => c.kind),
-      CHALLENGE_KINDS,
+      stream.kinds,
     );
     expect(maxGap).toBeLessThanOrEqual(KIND_ROTATION.maxGap);
-    for (const kind of CHALLENGE_KINDS) {
+    for (const kind of stream.kinds) {
       expect(maxRun[kind] ?? 0).toBeLessThanOrEqual(KIND_ROTATION.maxRun[kind]);
     }
   });
@@ -913,5 +920,109 @@ describe('bots', () => {
       return hits / 2_000;
     };
     expect(rate(1_600)).toBeGreaterThan(rate(100));
+  });
+});
+
+describe('Imagen (objetos con emoji)', () => {
+  const PICTURES: [string, string, string][] = [
+    ['🍎', 'apple', 'manzana'],
+    ['🐶', 'dog', 'perro'],
+    ['🐱', 'cat', 'gato'],
+    ['🏠', 'house', 'casa'],
+    ['📕', 'book', 'libro'],
+    ['☀️', 'sun', 'sol'],
+    ['🍞', 'bread', 'pan'],
+    ['🥛', 'milk', 'leche'],
+    ['🚗', 'car', 'carro / auto'],
+    ['🐴', 'horse', 'caballo'],
+    ['🐟', 'fish', 'pez'],
+    ['⭐', 'star', 'estrella'],
+    ['🌳', 'tree', 'árbol'],
+    ['🔑', 'key', 'llave'],
+  ];
+  const withPictures: RushWord[] = [
+    ...PICTURES.map(([picture, text, es]) => ({ ...word(text, text, es), picture })),
+    word('water', 'water', 'agua'),
+    word('hello', 'hello', 'hola'),
+  ];
+  const SENTENCES: ArcadeSentence[] = Array.from({ length: 8 }, (_, i) => ({
+    id: `s${i}`,
+    tokens: ['I', 'have', `${i}`, 'apples'],
+    answer: `I have ${i} apples.`,
+    acceptedAnswers: [],
+    translation: `Tengo ${i} manzanas.`,
+    unitId: 'a1-u01',
+  }));
+
+  it('sólo entra si todos pueden verla y hay objetos de sobra', () => {
+    expect(availableKinds(withPictures, SENTENCES)).not.toContain('picture');
+    expect(availableKinds(withPictures, SENTENCES, ARCADE, { pictures: true })).toContain(
+      'picture',
+    );
+    // Con pocos objetos se repetirían: no entra.
+    const few = withPictures.map((w, i) => (i < 6 ? w : { ...w, picture: undefined }));
+    expect(availableKinds(few, SENTENCES, ARCADE, { pictures: true })).not.toContain('picture');
+  });
+
+  it('el emoji de las lecciones nunca cuenta: sólo la imagen curada', () => {
+    const lessons = withPictures.map(({ picture, ...w }) => ({ ...w, emoji: picture }));
+    expect(availableKinds(lessons, SENTENCES, ARCADE, { pictures: true })).not.toContain('picture');
+  });
+
+  it('sin «Imagen», la secuencia es exactamente la de antes', () => {
+    const plain = withPictures.map(({ picture: _p, ...w }) => w);
+    const before = generateChallenges(plain, SENTENCES, mulberry(7), ARCADE, 80);
+    const after = generateChallenges(withPictures, SENTENCES, mulberry(7), ARCADE, 80);
+    expect(after).toEqual(before);
+  });
+
+  it('desafío: la imagen y cuatro nombres de objetos; la vista no trae la respuesta', () => {
+    const challenges = generateChallenges(withPictures, SENTENCES, mulberry(3), ARCADE, 120, {
+      pictures: true,
+    });
+    const pictures = challenges.filter(
+      (c): c is Extract<ArcadeChallenge, { kind: 'picture' }> => c.kind === 'picture',
+    );
+    expect(pictures.length).toBeGreaterThan(10);
+    const byText = new Map(withPictures.map((w) => [w.text, w]));
+    for (const c of pictures) {
+      expect(c.options).toHaveLength(ARCADE.audioOptions);
+      expect(new Set(c.options).size).toBe(c.options.length);
+      // Todas las opciones son objetos con imagen (nunca «hello» o «water»).
+      for (const option of c.options) expect(byText.get(option)?.picture).toBeTruthy();
+      expect(byText.get(c.options[c.correctOption]!)!.picture).toBe(c.emoji);
+      const view = toChallengeView(c);
+      expect(view).toEqual({ index: c.index, kind: 'picture', emoji: c.emoji, options: c.options });
+      expect(gradeArcade(c, { kind: 'picture', option: c.correctOption })).toMatchObject({
+        valid: true,
+        correct: true,
+        correctOption: c.correctOption,
+        solution: c.options[c.correctOption],
+      });
+      const wrong = (c.correctOption + 1) % c.options.length;
+      expect(gradeArcade(c, { kind: 'picture', option: wrong })).toMatchObject({ correct: false });
+      expect(gradeArcade(c, { kind: 'picture', option: 9 })).toEqual({ valid: false });
+      expect(gradeArcade(c, { kind: 'audio', option: 0 })).toEqual({ valid: false });
+    }
+    // Nunca dos «Imagen» seguidas: varía.
+    for (let i = 1; i < challenges.length; i++) {
+      expect(challenges[i - 1]!.kind === 'picture' && challenges[i]!.kind === 'picture').toBe(
+        false,
+      );
+    }
+    // Cuenta para la memoria de lo visto (no se repite en la próxima partida).
+    expect(contentIds(pictures).words).toEqual(pictures.map((c) => c.wordId));
+  });
+
+  it('dos imágenes iguales en el mazo se descartan (dos respuestas posibles)', () => {
+    const twin = [
+      ...withPictures,
+      { ...word('cup', 'cup', 'taza'), picture: '☕' },
+      { ...word('coffee', 'coffee', 'café'), picture: '☕' },
+    ];
+    const challenges = generateChallenges(twin, SENTENCES, mulberry(5), ARCADE, 150, {
+      pictures: true,
+    });
+    for (const c of challenges) if (c.kind === 'picture') expect(c.emoji).not.toBe('☕');
   });
 });

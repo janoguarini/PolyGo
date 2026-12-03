@@ -392,12 +392,22 @@ export function createSupabaseStore(
     async loadRankedBank(languageCode) {
       // Tablas nuevas (20270118120000): todavía no están en los tipos generados.
       const untyped = db as unknown as SupabaseClient;
+      // La columna emoji llega con 20270221120000_ranked_pictures: si todavía no está (42703), se lee
+      // el banco sin imágenes en vez de perderlo entero.
+      const bankWords = async () => {
+        const query = (columns: string) =>
+          untyped
+            .from('ranked_bank_words')
+            .select(columns)
+            .eq('language_code', languageCode)
+            .eq('is_published', true);
+        const withEmoji = await query('id, level, text, translations, emoji');
+        return withEmoji.error?.code === '42703'
+          ? await query('id, level, text, translations')
+          : withEmoji;
+      };
       const [words, sentences] = await Promise.all([
-        untyped
-          .from('ranked_bank_words')
-          .select('id, level, text, translations')
-          .eq('language_code', languageCode)
-          .eq('is_published', true),
+        bankWords(),
         untyped
           .from('ranked_bank_sentences')
           .select('id, level, tokens, answer, accepted_answers, translations')
@@ -417,7 +427,7 @@ export function createSupabaseStore(
       const isStrings = (v: unknown): v is string[] =>
         Array.isArray(v) && v.every((x) => typeof x === 'string');
       return {
-        words: ((words.data ?? []) as Record<string, unknown>[]).flatMap((r) =>
+        words: ((words.data ?? []) as unknown as Record<string, unknown>[]).flatMap((r) =>
           typeof r.id === 'string' && typeof r.level === 'string' && typeof r.text === 'string'
             ? [
                 {
@@ -425,6 +435,7 @@ export function createSupabaseStore(
                   level: r.level,
                   text: r.text,
                   translations: translationsOf(r.translations),
+                  ...(typeof r.emoji === 'string' && r.emoji.trim() ? { emoji: r.emoji } : {}),
                 },
               ]
             : [],

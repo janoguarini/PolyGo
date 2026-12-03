@@ -104,6 +104,8 @@ interface SocketData {
   protocolVersion: number;
   /** Fase C.8: nivel curricular declarado en el handshake (0 si el cliente no lo declara). */
   curriculumApi: number;
+  /** Microjuego «Imagen» (HandshakeAuth.pictures; false si no lo declara). */
+  pictures: boolean;
 }
 
 type IoSocket = Socket<ClientToServerEvents, ServerToClientEvents, object, SocketData>;
@@ -561,17 +563,28 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
             );
             return entries.length ? { support: Object.fromEntries(entries) } : {};
           };
-          const known = new Set(words.map((w) => w.text.trim().toLowerCase()));
+          const key = (text: string) => text.trim().toLowerCase();
+          const known = new Set(words.map((w) => key(w.text)));
+          // Objetos con imagen (microjuego «Imagen»): si la palabra ya está en el curso («apple»), esa
+          // misma palabra lleva la imagen; si no, entra la del banco. La imagen pregunta por el texto en
+          // el idioma que se aprende, que es el mismo en los dos casos.
+          const pictureOf = new Map(
+            bank.words.filter((w) => w.emoji).map((w) => [key(w.text), w.emoji!] as const),
+          );
           words = [
-            ...words,
+            ...words.map((w) => {
+              const picture = pictureOf.get(key(w.text));
+              return picture ? { ...w, picture } : w;
+            }),
             ...bank.words
-              .filter((w) => w.translations[source] && !known.has(w.text.trim().toLowerCase()))
+              .filter((w) => w.translations[source] && !known.has(key(w.text)))
               .map((w): RushWord => ({
                 id: w.id,
                 text: w.text,
                 translationEs: w.translations[source]!,
                 level: w.level,
                 unitId: null,
+                ...(w.emoji ? { picture: w.emoji } : {}),
                 ...supportOf(w.translations),
               })),
           ];
@@ -602,6 +615,8 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
         // Mezcla de niveles del rango (con los que este idioma tiene) y distractores parecidos desde Oro.
         levelMix: levelMixFor(pool, (w) => w.level, RUSH_MIN_LEVEL_ITEMS.words, rating),
         closeDistractors: closeDistractors(rating),
+        // «Imagen» sólo si todos los humanos pueden verla (el bot no cuenta).
+        pictures: humans.length > 0 && humans.every((p) => p.pictures === true),
       });
       battle = new ArcadeBattle(
         randomUUID(),
@@ -870,6 +885,8 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
         socket.data.userId = userId;
         socket.data.protocolVersion = version;
         socket.data.curriculumApi = parseCurriculumApi(auth.curriculumApi);
+        // Microjuego «Imagen»: sólo si el cliente lo pide explícitamente (builds nuevas, sistema apto).
+        socket.data.pictures = auth.pictures === true;
         next();
       })
       .catch((err: unknown) => {
@@ -947,7 +964,11 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
         .then(async (profile) => {
           if (!profile) return reply({ ok: false, code: 'onboarding_required' });
           // El nivel curricular es el de la conexión que entra a la cola (fase C.8).
-          const info: PlayerInfo = { ...profile, curriculumApi: socket.data.curriculumApi };
+          const info: PlayerInfo = {
+            ...profile,
+            curriculumApi: socket.data.curriculumApi,
+            pictures: socket.data.pictures,
+          };
           // Pudo haber empezado (o estar armándose) una partida mientras se leía el perfil.
           if (battleByUser.has(userId)) return reply({ ok: false, code: 'already_in_battle' });
           if (sockets.get(userId) !== socket) return;
@@ -1040,7 +1061,11 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
           stopHosting(userId);
           const waiting: WaitingHost = {
             code,
-            info: { ...profile, curriculumApi: socket.data.curriculumApi },
+            info: {
+              ...profile,
+              curriculumApi: socket.data.curriculumApi,
+              pictures: socket.data.pictures,
+            },
             protocol: protocolVersion,
             timer: null,
           };
@@ -1086,7 +1111,11 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
           stopHosting(host.info.userId);
           dequeue(userId);
           reply({ ok: true, data: { code } });
-          const guest: PlayerInfo = { ...profile, curriculumApi: socket.data.curriculumApi };
+          const guest: PlayerInfo = {
+            ...profile,
+            curriculumApi: socket.data.curriculumApi,
+            pictures: socket.data.pictures,
+          };
           const members: PendingPlayer[] = [
             {
               mode: 'friendly',

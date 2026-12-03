@@ -338,6 +338,12 @@ export interface HandshakeAuth {
    * respaldo); nunca cambia la ruta ni desbloquea nada (eso lo decide la base).
    */
   curriculumApi?: number;
+  /**
+   * El cliente puede mostrar el microjuego «Imagen» (shared/arcade.ts, kind 'picture'): build que lo
+   * tiene y sistema con los emojis de la lista. Opcional y sin subir PROTOCOL_VERSION: las builds
+   * anteriores no lo mandan y nunca lo reciben. Sólo entra si todos los humanos de la partida lo tienen.
+   */
+  pictures?: boolean;
 }
 
 /**

@@ -343,6 +343,8 @@ function challengeTexts(c: ChallengeView): string[] {
       return [...c.left, ...c.right];
     case 'sentence':
       return [...c.tokens, c.translation];
+    case 'picture':
+      return [...c.options];
   }
 }
 
@@ -362,6 +364,8 @@ function anyAnswer(c: ChallengeView) {
       return { kind: 'swipe' as const, accept: true };
     case 'audio':
       return { kind: 'audio' as const, option: 0 };
+    case 'picture':
+      return { kind: 'picture' as const, option: 0 };
     case 'connect':
       return { kind: 'connect' as const, left: 0, right: 0 };
     case 'sentence':

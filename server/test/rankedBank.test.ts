@@ -108,8 +108,8 @@ async function rankedChallenges(store: FakeStore): Promise<ChallengeView[]> {
     const answer =
       c.kind === 'swipe'
         ? { kind: 'swipe' as const, accept: true }
-        : c.kind === 'audio'
-          ? { kind: 'audio' as const, option: 0 }
+        : c.kind === 'audio' || c.kind === 'picture'
+          ? { kind: c.kind, option: 0 }
           : c.kind === 'connect'
             ? { kind: 'connect' as const, left: 0, right: 0 }
             : { kind: 'sentence' as const, order: c.tokens.map((_, k) => k) };

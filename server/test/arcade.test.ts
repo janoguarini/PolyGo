@@ -53,8 +53,9 @@ function answerFor(
     case 'swipe':
       return { kind: 'swipe', accept: right ? c.truthful : !c.truthful };
     case 'audio':
+    case 'picture':
       return {
-        kind: 'audio',
+        kind: c.kind,
         option: right ? c.correctOption : (c.correctOption + 1) % c.options.length,
       };
     case 'connect': {
@@ -514,8 +515,8 @@ test('servidor: partida arcade completa entre dos clientes v3', async () => {
   const answer: ArcadeAnswer =
     view.kind === 'swipe'
       ? { kind: 'swipe', accept: true }
-      : view.kind === 'audio'
-        ? { kind: 'audio', option: 0 }
+      : view.kind === 'audio' || view.kind === 'picture'
+        ? { kind: view.kind, option: 0 }
         : view.kind === 'connect'
           ? { kind: 'connect', left: 0, right: 0 }
           : { kind: 'sentence', order: view.tokens.map((_, i) => i) };

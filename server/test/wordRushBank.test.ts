@@ -555,8 +555,8 @@ test('servidor: partida v3 con el banco — misma secuencia para los dos y sin u
       const answer =
         view.kind === 'swipe'
           ? { kind: 'swipe' as const, accept: true }
-          : view.kind === 'audio'
-            ? { kind: 'audio' as const, option: 0 }
+          : view.kind === 'audio' || view.kind === 'picture'
+            ? { kind: view.kind, option: 0 }
             : view.kind === 'connect'
               ? { kind: 'connect' as const, left: 0, right: 0 }
               : { kind: 'sentence' as const, order: view.tokens.map((_, k) => k) };

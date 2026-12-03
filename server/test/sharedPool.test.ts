@@ -186,7 +186,8 @@ function answersOf(c: ArcadeChallenge): ArcadeAnswer[] {
         { kind: 'swipe', accept: false },
       ];
     case 'audio':
-      return c.options.map((_, option) => ({ kind: 'audio', option }));
+    case 'picture':
+      return c.options.map((_, option) => ({ kind: c.kind, option }));
     case 'connect':
       return c.left.flatMap((_, left) =>
         c.right.map((__, right) => ({ kind: 'connect', left, right })),
@@ -382,8 +383,8 @@ async function playMatch(store: FakeStore, a: string, b: string, logger: Logger 
       const answer: ArcadeAnswer =
         view.kind === 'swipe'
           ? { kind: 'swipe', accept: true }
-          : view.kind === 'audio'
-            ? { kind: 'audio', option: 1 }
+          : view.kind === 'audio' || view.kind === 'picture'
+            ? { kind: view.kind, option: 1 }
             : view.kind === 'connect'
               ? { kind: 'connect', left: 0, right: 0 }
               : { kind: 'sentence', order: view.tokens.map((_, k) => k) };
