@@ -1,4 +1,11 @@
-import { ArrowLeftRight, Link2, TextQuote, Volume2, type LucideIcon } from 'lucide-react-native';
+import {
+  ArrowLeftRight,
+  Image as ImageIcon,
+  Link2,
+  TextQuote,
+  Volume2,
+  type LucideIcon,
+} from 'lucide-react-native';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { CHALLENGE_KINDS, type ChallengeKind } from '@shared/arcade';
@@ -13,6 +20,7 @@ const ICONS: Record<ChallengeKind, LucideIcon> = {
   connect: Link2,
   sentence: TextQuote,
   audio: Volume2,
+  picture: ImageIcon,
 };
 
 const TITLES = {
@@ -20,10 +28,11 @@ const TITLES = {
   connect: 'connectTitle',
   sentence: 'sentenceTitle',
   audio: 'audioTitle',
+  picture: 'pictureTitle',
 } as const satisfies Record<ChallengeKind, keyof (typeof arcadeStrings)['es']>;
 
 /** Orden de presentación (no es el orden de juego: la rotación la decide el servidor). */
-const SHOWN: readonly ChallengeKind[] = ['swipe', 'connect', 'sentence', 'audio'];
+const SHOWN: readonly ChallengeKind[] = ['swipe', 'connect', 'sentence', 'audio', 'picture'];
 
 export interface FormatStripColors {
   chip: string;

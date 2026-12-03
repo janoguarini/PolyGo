@@ -33,6 +33,11 @@ export interface PlayerInfo {
    */
   curriculumApi?: number;
   /**
+   * El cliente puede mostrar el microjuego «Imagen» (HandshakeAuth.pictures). Sólo en memoria; ausente =
+   * no (builds anteriores).
+   */
+  pictures?: boolean;
+  /**
    * Ranked compartido (docs/RANKED_SHARED_POOL.md): curso con el que estudia este idioma
    * (public.user_course_for), p. ej. 'en-from-pt'. Decide en qué idioma ve los textos de apoyo; el
    * contenido en el idioma que se aprende es el del curso canónico para todos. Ausente o desconocido:
@@ -145,6 +150,8 @@ export interface RankedBankWordItem {
   level: string;
   text: string;
   translations: Readonly<Record<string, string>>;
+  /** Objetos con imagen (content/ranked-bank/pictures.ts): el emoji del microjuego «Imagen». */
+  emoji?: string | null;
 }
 
 /** Frase del banco de Ranked avanzado. */

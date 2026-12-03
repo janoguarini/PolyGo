@@ -184,7 +184,10 @@ describe.each(WORD_RUSH_LANGUAGES.map((l) => [l]))('%s', (language) => {
     it('los cuatro formatos tienen contenido y una partida de 60 desafíos no repite frases', () => {
       const words$ = rushPool(words, BAND_RATING[band]);
       const sentences = pool(language, band);
-      expect([...availableKinds(words$, sentences)].sort()).toEqual([...CHALLENGE_KINDS].sort());
+      expect([...availableKinds(words$, sentences)].sort()).toEqual(
+        // Las lecciones no traen imágenes curadas: «Imagen» sale del banco de Ranked (rankedPictures).
+        CHALLENGE_KINDS.filter((k) => k !== 'picture').sort(),
+      );
       let seed = 7;
       const random = () => {
         seed = (seed * 16_807) % 2_147_483_647;

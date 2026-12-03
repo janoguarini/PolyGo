@@ -112,7 +112,10 @@ describe.each(RANKED.map((c) => [c]))('%s', (language) => {
     const labelOf = (id: string) => rushLabel(byId.get(id)!.translationEs);
 
     it('los cuatro microjuegos tienen contenido del nivel', () => {
-      expect([...availableKinds(words, sentences)].sort()).toEqual([...CHALLENGE_KINDS].sort());
+      expect([...availableKinds(words, sentences)].sort()).toEqual(
+        // Las lecciones no traen imágenes curadas: «Imagen» sale del banco de Ranked (rankedPictures).
+        CHALLENGE_KINDS.filter((k) => k !== 'picture').sort(),
+      );
       expect(words.every((w) => w.level && (levels as readonly string[]).includes(w.level))).toBe(
         true,
       );

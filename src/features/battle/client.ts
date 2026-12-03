@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import { io, type Socket } from 'socket.io-client';
 
 import {
@@ -30,6 +31,14 @@ const KNOWN_CODES: readonly ErrorCode[] = [
   'server_error',
 ];
 
+/**
+ * Si este teléfono muestra todos los emojis del microjuego «Imagen» (Emoji 11.0, content/ranked-bank/
+ * pictures.ts): iOS 12+ (la app pide mucho más) y Android 9+ (API 28). En Android 7–8 faltan algunos y
+ * se verían como un cuadrito: ahí no se pide y la partida juega los otros cuatro formatos.
+ */
+export const picturesSupported =
+  Platform.OS !== 'android' || (typeof Platform.Version === 'number' && Platform.Version >= 28);
+
 /** Conexión al servidor de partidas. El token se pide en cada (re)conexión: así viaja siempre vigente. */
 export function connectBattleSocket(): BattleSocket {
   if (!env?.battleServerUrl) throw new Error('EXPO_PUBLIC_BATTLE_SERVER_URL no está configurada');
@@ -46,6 +55,8 @@ export function connectBattleSocket(): BattleSocket {
           protocolVersion: PROTOCOL_VERSION,
           // Fase C.8: el nivel curricular de esta build (el servidor lo usa como 0 si falta).
           curriculumApi: CURRICULUM_API,
+          // Microjuego «Imagen»: sin esto (builds anteriores) el servidor no lo manda.
+          pictures: picturesSupported,
         };
         cb(auth);
       })();

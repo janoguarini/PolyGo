@@ -1,5 +1,6 @@
 // Migraciones pendientes 20270118120000_ranked_bank (tablas) y 20270118120100_ranked_bank_data (filas,
-// generadas por scripts/build-ranked-bank-sql.ts). Ensayo local (PGlite): no toca Supabase.
+// generadas por scripts/build-ranked-bank-sql.ts). Ensayo local (PGlite): no toca Supabase. Ese archivo
+// carga el vocabulario avanzado (advancedWords); los objetos con imagen van aparte (rankedPictures).
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -8,7 +9,7 @@ import { createDb, as } from './harness.mjs';
 import {
   RANKED_BANK_LANGUAGES,
   rankedBankSentences,
-  rankedBankWords,
+  advancedWords as rankedBankWords,
 } from '../../content/ranked-bank/index.ts';
 
 const ROOT = new URL('..', import.meta.url);

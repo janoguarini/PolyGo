@@ -125,7 +125,8 @@ export function rankedBankProblems(language: RankedBankLanguage): string[] {
     const key = norm(w.text);
     if (texts.has(key)) problems.push(`${where}: repetida (también ${texts.get(key)})`);
     texts.set(key, w.id);
-    if (course.has(key)) problems.push(`${where}: ya está en los cursos`);
+    // Los objetos con imagen sí pueden ser palabras de los cursos (manzana, perro): es la idea.
+    if (course.has(key) && !w.emoji) problems.push(`${where}: ya está en los cursos`);
     if (wordCount(w.text) > MAX_WORD_WORDS)
       problems.push(`${where}: más de ${MAX_WORD_WORDS} palabras`);
     if (/[.!?。！？]$/.test(w.text.trim())) problems.push(`${where}: sin puntuación final`);

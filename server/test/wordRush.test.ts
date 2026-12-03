@@ -475,7 +475,8 @@ function rightAnswer(c: ArcadeChallenge, solved: ReadonlySet<number>): ArcadeAns
     case 'swipe':
       return { kind: 'swipe', accept: c.truthful };
     case 'audio':
-      return { kind: 'audio', option: c.correctOption };
+    case 'picture':
+      return { kind: c.kind, option: c.correctOption };
     case 'connect': {
       const left = c.left.findIndex((_, i) => !solved.has(i));
       return { kind: 'connect', left, right: c.solution[left]! };
@@ -655,6 +656,8 @@ function contentOf(c: ChallengeView): string[] {
       return [...c.left];
     case 'sentence':
       return [c.translation];
+    case 'picture':
+      return [c.emoji];
   }
 }
 
@@ -668,6 +671,8 @@ function anyTexts(c: ChallengeView): string[] {
       return [...c.left, ...c.right];
     case 'sentence':
       return [...c.tokens, c.translation];
+    case 'picture':
+      return [...c.options];
   }
 }
 
@@ -703,7 +708,7 @@ async function practice(h: Harness, userId: string, count: number) {
       const right = tries % c.right.length;
       answer = { kind: 'connect', left, right };
     } else if (c.kind === 'swipe') answer = { kind: 'swipe', accept: true };
-    else if (c.kind === 'audio') answer = { kind: 'audio', option: 0 };
+    else if (c.kind === 'audio' || c.kind === 'picture') answer = { kind: c.kind, option: 0 };
     else answer = { kind: 'sentence', order: c.tokens.map((_, i) => i) };
     h.clock.advance(300);
     const res = await s.emitWithAck('arcade:answer', {

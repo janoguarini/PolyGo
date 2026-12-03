@@ -6,9 +6,11 @@
  */
 import {
   RANKED_BANK_LANGUAGES,
+  advancedWords,
   rankedBankSentences,
   rankedBankWords,
   type RankedBankLanguage,
+  type RankedBankWord,
 } from './index';
 
 const lit = (s: string) => `'${s.replace(/'/g, "''")}'`;
@@ -16,15 +18,23 @@ const textArray = (items: readonly string[]) =>
   items.length === 0 ? `'{}'::text[]` : `array[${items.map(lit).join(', ')}]::text[]`;
 const json = (value: unknown) => `${lit(JSON.stringify(value))}::jsonb`;
 
-function wordsSql(language: RankedBankLanguage): string {
-  const rows = rankedBankWords(language).map(
+const emojiLit = (w: RankedBankWord) => (w.emoji ? lit(w.emoji) : 'null');
+
+/** Upsert de palabras (con su emoji, si es un objeto con imagen). */
+function upsertWordsSql(language: RankedBankLanguage, words: readonly RankedBankWord[]): string {
+  const rows = words.map(
     (w) =>
-      `  (${lit(w.id)}, ${lit(language)}, ${lit(w.level)}, ${lit(w.text)}, ${json(w.translations)}, true)`,
+      `  (${lit(w.id)}, ${lit(language)}, ${lit(w.level)}, ${lit(w.text)}, ${json(w.translations)}, ${emojiLit(w)}, true)`,
   );
-  return `insert into public.ranked_bank_words (id, language_code, level, text, translations, is_published) values
+  return `insert into public.ranked_bank_words (id, language_code, level, text, translations, emoji, is_published) values
 ${rows.join(',\n')}
 on conflict (id) do update set level = excluded.level, text = excluded.text,
-  translations = excluded.translations, is_published = true;
+  translations = excluded.translations, emoji = excluded.emoji, is_published = true;
+`;
+}
+
+function wordsSql(language: RankedBankLanguage): string {
+  return `${upsertWordsSql(language, rankedBankWords(language))}
 
 update public.ranked_bank_words set is_published = false
 where language_code = ${lit(language)} and id <> all (${textArray(rankedBankWords(language).map((w) => w.id))});
@@ -70,5 +80,66 @@ export function rankedBankSql(
   return [
     header,
     ...languages.flatMap((l) => [wordsSql(l), sentencesSql(l), postcheckSql(l)]),
+  ].join('\n');
+}
+
+/** Objetos con imagen de un idioma tal como quedan en el banco (con las filas fusionadas). */
+const picturesOf = (language: RankedBankLanguage) =>
+  rankedBankWords(language).filter((w) => w.emoji);
+
+/** Filas del vocabulario avanzado que pasan a ser objetos con imagen (mismo id). */
+const mergedOf = (language: RankedBankLanguage) => {
+  const ids = new Set(picturesOf(language).map((w) => w.id));
+  return advancedWords(language).filter((w) => ids.has(w.id));
+};
+
+/**
+ * Carga de los objetos con imagen (pictures.ts) sobre el banco ya cargado: upsert de esas filas, sin
+ * tocar el resto. Va después de 20270221120000_ranked_pictures.sql (columna emoji y niveles A1/A2).
+ * Postcheck: cada idioma queda con todo su banco publicado y con sus objetos con emoji.
+ */
+export function rankedPicturesSql(
+  languages: readonly RankedBankLanguage[] = RANKED_BANK_LANGUAGES,
+): string {
+  const header = `-- Generado por scripts/build-ranked-bank-sql.ts --pictures desde content/ranked-bank/ — no editar a mano.
+-- Objetos con imagen de Ranked (microjuego «Imagen»). Idiomas: ${languages.join(', ')}.
+-- Reversión: supabase/rollback/20270221120100_ranked_pictures_data.down.sql.
+`;
+  return [
+    header,
+    ...languages.flatMap((l) => [
+      upsertWordsSql(l, picturesOf(l)),
+      `do $$
+begin
+  if (select count(*) from public.ranked_bank_words where language_code = ${lit(l)} and is_published and emoji is not null) <> ${picturesOf(l).length}
+     or (select count(*) from public.ranked_bank_words where language_code = ${lit(l)} and is_published) <> ${rankedBankWords(l).length} then
+    raise exception 'ranked_pictures (${l}): cantidades inesperadas';
+  end if;
+end
+$$;
+`,
+    ]),
+  ].join('\n');
+}
+
+/**
+ * Reversión de rankedPicturesSql: borra los objetos nuevos y devuelve las filas fusionadas a su versión
+ * del vocabulario avanzado (sin emoji).
+ */
+export function rankedPicturesRollbackSql(
+  languages: readonly RankedBankLanguage[] = RANKED_BANK_LANGUAGES,
+): string {
+  const header = `-- Generado por scripts/build-ranked-bank-sql.ts --pictures desde content/ranked-bank/ — no editar a mano.
+-- Reversión de 20270221120100_ranked_pictures_data.sql: borra los objetos nuevos y devuelve las filas
+-- fusionadas a su versión del vocabulario avanzado (sin emoji).
+`;
+  return [
+    header,
+    `delete from public.ranked_bank_words where id like '%.rb.pic.%';
+`,
+    ...languages.flatMap((l) => {
+      const merged = mergedOf(l);
+      return merged.length ? [upsertWordsSql(l, merged)] : [];
+    }),
   ].join('\n');
 }

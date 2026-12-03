@@ -50,6 +50,10 @@ export const arcadeStrings = defineStrings({
     replay: (left: number) => `Repetir (${left})`,
     replayA11y: 'Escuchar otra vez',
     noAudio: 'Sin audio: lee la palabra',
+    // Imagen
+    pictureTitle: 'Imagen',
+    pictureHint: '¿Cómo se dice?',
+    pictureA11y: 'Imagen del objeto',
     // Veredicto
     tooFast: '¡Muy rápido!',
     waiting: 'Cargando…',
@@ -102,6 +106,10 @@ export const arcadeStrings = defineStrings({
     replay: (left: number) => `Replay (${left})`,
     replayA11y: 'Listen again',
     noAudio: 'No audio: read the word',
+    // Imagen
+    pictureTitle: 'Picture',
+    pictureHint: 'What is it called?',
+    pictureA11y: 'Picture of the object',
     tooFast: 'Too fast!',
     waiting: 'Loading…',
     bestCombo: 'Best combo',
@@ -152,6 +160,10 @@ export const arcadeStrings = defineStrings({
     replay: (left: number) => `Repetir (${left})`,
     replayA11y: 'Ouvir de novo',
     noAudio: 'Sem áudio: leia a palavra',
+    // Imagen
+    pictureTitle: 'Imagem',
+    pictureHint: 'Como se diz?',
+    pictureA11y: 'Imagem do objeto',
     tooFast: 'Rápido demais!',
     waiting: 'Carregando…',
     bestCombo: 'Melhor combo',
@@ -202,6 +214,10 @@ export const arcadeStrings = defineStrings({
     replay: (left: number) => `Riascolta (${left})`,
     replayA11y: 'Ascolta di nuovo',
     noAudio: 'Niente audio: leggi la parola',
+    // Imagen
+    pictureTitle: 'Immagine',
+    pictureHint: 'Come si dice?',
+    pictureA11y: 'Immagine dell’oggetto',
     tooFast: 'Troppo veloce!',
     waiting: 'Caricamento…',
     bestCombo: 'Combo migliore',
@@ -252,6 +268,10 @@ export const arcadeStrings = defineStrings({
     replay: (left: number) => `Réécouter (${left})`,
     replayA11y: 'Réécouter',
     noAudio: 'Pas de son : lis le mot',
+    // Imagen
+    pictureTitle: 'Image',
+    pictureHint: 'Comment ça se dit ?',
+    pictureA11y: 'Image de l’objet',
     tooFast: 'Trop rapide !',
     waiting: 'Chargement…',
     bestCombo: 'Meilleur combo',

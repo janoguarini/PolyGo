@@ -12,6 +12,11 @@ export interface RushWord {
   text: string;
   translationEs: string;
   emoji?: string | null;
+  /**
+   * Imagen curada para el microjuego «Imagen» de Ranked (shared/arcade.ts): sólo la traen los objetos
+   * del banco de Ranked (content/ranked-bank/pictures.ts). `emoji` (de las lecciones) no se usa ahí.
+   */
+  picture?: string | null;
   /** Nivel del currículo (A1, A2); ver wordLevel. */
   level?: string | null;
   /**

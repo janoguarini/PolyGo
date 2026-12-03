@@ -10,9 +10,10 @@
 
 /**
  * Niveles del banco. B1/B2 son para idiomas cuyos cursos todavía no llegan ahí (español no tiene B2);
- * C1 y los dichos (IDIOM) no están en ningún curso.
+ * C1 y los dichos (IDIOM) no están en ningún curso. A1–B2 también los usan los objetos con imagen
+ * (pictures.ts), que sí pueden repetir palabras de los cursos.
  */
-export type RankedBankLevel = 'B1' | 'B2' | 'C1' | 'IDIOM';
+export type RankedBankLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'IDIOM';
 
 /** Idiomas de apoyo del curso de español (sólo es-from-en). */
 export const ES_BANK_SOURCES = ['en'] as const;

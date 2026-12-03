@@ -54,9 +54,9 @@ export interface ArcadeBotConfig {
  */
 export const ARCADE_BOT: Readonly<ArcadeBotConfig> = {
   /** Ajuste de dificultad por formato, en logit, sobre la precisión base (≈ 0 en promedio). */
-  kindLogit: { swipe: 0.3, audio: 0.05, connect: -0.12, sentence: -0.6 },
-  /** Piso de azar por formato: Swipe es verdadero/falso; Audio, una de cuatro. */
-  chance: { swipe: 0.5, audio: 0.25, connect: 0, sentence: 0 },
+  kindLogit: { swipe: 0.3, audio: 0.05, connect: -0.12, sentence: -0.6, picture: 0.15 },
+  /** Piso de azar por formato: Swipe es verdadero/falso; Audio e Imagen, una de cuatro. */
+  chance: { swipe: 0.5, audio: 0.25, connect: 0, sentence: 0, picture: 0.25 },
   /** Forma del día: desvío de la precisión (logit) y del ritmo (log) por partida. */
   formLogitSigma: 0.3,
   formLogitMax: 0.6,
@@ -227,12 +227,13 @@ export function botArcadeAnswer(
         kind: 'swipe',
         accept: wantCorrect ? challenge.truthful : !challenge.truthful,
       });
-    case 'audio': {
+    case 'audio':
+    case 'picture': {
       const wrong = challenge.options.map((_, i) => i).filter((i) => i !== challenge.correctOption);
       const option = wantCorrect
         ? challenge.correctOption
         : (pick(wrong) ?? challenge.correctOption);
-      return check({ kind: 'audio', option });
+      return check({ kind: challenge.kind, option });
     }
     case 'connect': {
       // Una persona no siempre va de arriba hacia abajo.

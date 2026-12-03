@@ -2,12 +2,14 @@
  * Banco de Ranked avanzado (ver types.ts): arma las filas con id estable y traducciones por idioma de
  * apoyo. Lo cargan scripts/build-ranked-bank-sql.ts (SQL) y los controles de checks.ts.
  */
+import { translationsOverlap } from '../../shared/arcade';
 import { joinHan, tokensOf } from '../builders';
 import { EN_C1_NOUNS } from './en/c1-words-nouns';
 import { EN_C1_VERBS_ADJECTIVES } from './en/c1-words-verbs-adjectives';
 import { EN_IDIOMS } from './en/idioms';
 import { EN_C1_SENTENCES, EN_IDIOM_SENTENCES } from './en/sentences';
 import { ES_B2_WORDS } from './es/b2-words';
+import { PICTURE_OBJECTS, type PictureRow } from './pictures';
 import { ES_C1_WORDS } from './es/c1-words';
 import { ES_IDIOMS } from './es/idioms';
 import { ES_B1_SENTENCES, ES_B2_SENTENCES } from './es/sentences-b';
@@ -85,6 +87,8 @@ export interface RankedBankWord {
   text: string;
   /** Por idioma de apoyo (es, pt, it, fr…). */
   translations: Record<string, string>;
+  /** Sólo los objetos con imagen (pictures.ts): el emoji del microjuego «Imagen». */
+  emoji?: string;
 }
 
 export interface RankedBankSentence {
@@ -128,7 +132,50 @@ function translationsOf(
   );
 }
 
-const LEVEL_KEY: Record<RankedBankLevel, string> = { B1: 'b1', B2: 'b2', C1: 'c1', IDIOM: 'idiom' };
+const LEVEL_KEY: Record<RankedBankLevel, string> = {
+  A1: 'a1',
+  A2: 'a2',
+  B1: 'b1',
+  B2: 'b2',
+  C1: 'c1',
+  IDIOM: 'idiom',
+};
+
+/** Columna de cada idioma en una fila de pictures.ts. */
+const PICTURE_COLUMN: Record<RankedBankLanguage, 2 | 3 | 4 | 5 | 6 | 7> = {
+  en: 2,
+  es: 3,
+  pt: 4,
+  it: 5,
+  fr: 6,
+  zh: 7,
+};
+
+/** Primera alternativa de «a / b»: el nombre que se muestra cuando ese idioma es el que se aprende. */
+const firstName = (value: string) => value.split(' / ')[0]!.trim();
+
+/**
+ * Objetos con imagen de un idioma (pictures.ts). Id estable por el inglés: `<idioma>.rb.pic.<slug>`
+ * (mismo objeto, mismo slug en todos los idiomas). Las traducciones de apoyo, de las columnas de los
+ * idiomas de apoyo de ese idioma (con sus alternativas).
+ */
+export function pictureWords(language: RankedBankLanguage): RankedBankWord[] {
+  const sources = RANKED_BANK_SOURCES[language];
+  return PICTURE_OBJECTS.map((row: PictureRow) => {
+    const [emoji, level, en] = row;
+    return {
+      id: `${language}.rb.pic.${bankSlug(en)}`,
+      language,
+      level,
+      text: firstName(row[PICTURE_COLUMN[language]]),
+      translations: translationsOf(
+        sources,
+        sources.map((s) => row[PICTURE_COLUMN[s as RankedBankLanguage]]),
+      ),
+      emoji,
+    };
+  });
+}
 
 /** Fila de palabra: [texto, traducción por cada idioma de apoyo, en el orden de RANKED_BANK_SOURCES]. */
 type WordRow = readonly string[];
@@ -197,7 +244,32 @@ const FROM_ES = {
 } as const;
 const FROM_ES_LEVELS: readonly RankedBankLevel[] = ['B1', 'B2', 'C1', 'IDIOM'];
 
+/**
+ * Todo el banco de palabras de un idioma: el vocabulario avanzado y los objetos con imagen. Un objeto
+ * cuyo texto ya está en el vocabulario avanzado no se repite (el texto es único por idioma):
+ *   - mismo significado (las traducciones se superponen): esa fila pasa a ser el objeto (nivel,
+ *     traducciones y emoji del objeto) y conserva su id;
+ *   - otro significado (fr «avocat» = abogado): el objeto no entra en ese idioma.
+ */
 export function rankedBankWords(language: RankedBankLanguage): RankedBankWord[] {
+  const source = RANKED_BANK_SOURCES[language][0]!;
+  const pictures = new Map(pictureWords(language).map((p) => [p.text.trim().toLowerCase(), p]));
+  const words = advancedWords(language).map((w) => {
+    const key = w.text.trim().toLowerCase();
+    const picture = pictures.get(key);
+    if (!picture) return w;
+    pictures.delete(key);
+    const same = translationsOverlap(
+      w.translations[source] ?? '',
+      picture.translations[source] ?? '',
+    );
+    return same ? { ...picture, id: w.id } : w;
+  });
+  return [...words, ...pictures.values()];
+}
+
+/** Vocabulario avanzado (B1–C1 y dichos) que no está en los cursos. */
+export function advancedWords(language: RankedBankLanguage): RankedBankWord[] {
   switch (language) {
     case 'fr':
     case 'it':

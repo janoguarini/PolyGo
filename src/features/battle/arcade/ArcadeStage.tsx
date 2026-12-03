@@ -26,6 +26,7 @@ import { ArcadeHud } from './ArcadeHud';
 import { currentChallenge, frenzyActive, type ArcadeVerdict } from './arcadeState';
 import { AudioBlitz } from './AudioBlitz';
 import { ConnectBattle } from './ConnectBattle';
+import { PictureBlitz } from './PictureBlitz';
 import { SentenceRush } from './SentenceRush';
 import { arcadeStrings } from './strings';
 import { SwipeBattle } from './SwipeBattle';
@@ -34,12 +35,13 @@ import { myLine, opponentLine, opponentPlayer, remainingMs, type BattleState } f
 
 const TITLES: Record<
   ChallengeKind,
-  'swipeTitle' | 'connectTitle' | 'sentenceTitle' | 'audioTitle'
+  'swipeTitle' | 'connectTitle' | 'sentenceTitle' | 'audioTitle' | 'pictureTitle'
 > = {
   swipe: 'swipeTitle',
   connect: 'connectTitle',
   sentence: 'sentenceTitle',
   audio: 'audioTitle',
+  picture: 'pictureTitle',
 };
 
 /**
@@ -122,6 +124,8 @@ export function ArcadeStage({
                 />
               ) : view.kind === 'sentence' ? (
                 <SentenceRush view={view} onAnswer={onAnswer} />
+              ) : view.kind === 'picture' ? (
+                <PictureBlitz view={view} onAnswer={onAnswer} />
               ) : (
                 <AudioBlitz view={view} onAnswer={onAnswer} />
               )}
