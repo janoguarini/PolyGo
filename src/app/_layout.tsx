@@ -20,6 +20,7 @@ import { UpdateRequired } from '@/features/compat/UpdateRequired';
 import { RewardToast } from '@/features/cosmetics/RewardToast';
 import { PolysToast } from '@/features/polys/PolysToast';
 import { useApplySoundEffectsPref } from '@/features/preferences/soundEffects';
+import { useQueryDiskCache } from '@/features/learning/useQueryDiskCache';
 import { useMyProfile } from '@/features/profile/hooks';
 import { ReferralBootstrap } from '@/features/referrals/ReferralBootstrap';
 import { avatarPhotoUrl } from '@/lib/avatarPhoto';
@@ -104,6 +105,9 @@ function RootNavigator() {
   const { session, initializing, recoveringPassword } = useAuth();
   const t = useStrings(rootStrings);
   const languageReady = useInterfaceLanguageHydrated();
+  // Antes que cualquier consulta: perfil, camino y banco de palabras desde el disco. Con eso la app abre
+  // al instante con lo último conocido (sin «Preparando PolyGo…») y lo refresca en segundo plano.
+  useQueryDiskCache();
   const profile = useMyProfile();
   useApplySoundEffectsPref();
   // El idioma de la interfaz guardado en el perfil (si lo eligió) manda sobre el del dispositivo.

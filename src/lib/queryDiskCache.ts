@@ -5,8 +5,10 @@ import { Platform } from 'react-native';
  * Caché en disco del CONTENIDO del curso (camino y banco de palabras), para no volver a bajarlo en cada
  * arranque en frío: el banco de inglés son ~2,2 MB de JSON y el camino ~570 lecciones.
  *
- * - Sólo ['learning', 'curriculum' | 'pool', …]: contenido que depende del curso y de la ruta asignada,
- *   nunca del progreso (invalidate.ts). El progreso, las misiones, la energía, etc. siempre van a la red.
+ * - Sólo ['learning', 'curriculum' | 'pool' | 'progress', …] y el perfil propio ['profile', 'me', …]:
+ *   lo que hace falta para abrir la app y dibujar el camino. Con eso guardado la app abre AL INSTANTE (sin
+ *   «Preparando PolyGo…» ni «Cargando tu camino…») con lo último conocido y lo actualiza por detrás. Las
+ *   misiones, la energía, etc. siempre van a la red.
  * - Un archivo POR USUARIO: el camino depende de la ruta asignada a cada cuenta; al cambiar de cuenta no
  *   se ve el camino de otra.
  * - Stale-while-revalidate: lo leído del disco entra con su fecha real (`updatedAt`), así React Query
@@ -18,7 +20,7 @@ import { Platform } from 'react-native';
 
 export const CACHE_VERSION = 1;
 export const MAX_AGE_MS = 7 * 24 * 3600_000;
-const PERSISTED = new Set<unknown>(['curriculum', 'pool']);
+const PERSISTED = new Set<unknown>(['curriculum', 'pool', 'progress']);
 const WRITE_DEBOUNCE_MS = 2_000;
 
 export interface DiskStore {
@@ -34,7 +36,8 @@ interface Snapshot {
   entries: { key: QueryKey; data: unknown; updatedAt: number }[];
 }
 
-export const isPersistedKey = (key: QueryKey) => key[0] === 'learning' && PERSISTED.has(key[1]);
+export const isPersistedKey = (key: QueryKey) =>
+  (key[0] === 'learning' && PERSISTED.has(key[1])) || (key[0] === 'profile' && key[1] === 'me');
 
 const fileName = (userId: string) => `query-cache-v${CACHE_VERSION}-${userId}.json`;
 

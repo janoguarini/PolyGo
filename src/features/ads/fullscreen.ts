@@ -32,6 +32,22 @@ export interface SlotDiagnostics {
   lastLoadedAt: number | null;
 }
 
+/** Hasta cuándo se espera que el anuncio se abra después de show(). */
+export const OPEN_TIMEOUT_MS = 2_500;
+/** Tope de un anuncio abierto (un video con recompensa dura 30 s; esto es sólo una red de seguridad). */
+export const CLOSE_TIMEOUT_MS = 120_000;
+
+/** true si la promesa se resolvió antes de `ms` milisegundos. */
+function settlesWithin(promise: Promise<unknown>, ms: number): Promise<boolean> {
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => resolve(false), ms);
+    void promise.then(() => {
+      clearTimeout(timer);
+      resolve(true);
+    });
+  });
+}
+
 /**
  * Un «lugar» de anuncio a pantalla completa: mantiene a lo sumo un anuncio precargado, lo muestra
  * cuando se pide y precarga el siguiente al cerrarse. No reintenta solo después de un error de
@@ -53,6 +69,7 @@ export function createFullscreenSlot({
   // Para el anuncio que se está mostrando.
   let earned: AdReward | null = null;
   let onClose: (() => void) | null = null;
+  let onOpen: (() => void) | null = null;
   // Quienes esperan que termine la carga en curso (show con waitMs).
   let loadWaiters: ((ok: boolean) => void)[] = [];
   const stats = { requests: 0, loaded: 0, failed: 0 };
@@ -107,6 +124,7 @@ export function createFullscreenSlot({
       h.onEarned((reward) => {
         if (showing) earned = reward;
       }),
+      h.onOpened(() => onOpen?.()),
       h.onClosed(() => onClose?.()),
     ];
     return h;
@@ -163,9 +181,20 @@ export function createFullscreenSlot({
     const closed = new Promise<void>((resolve) => {
       onClose = resolve;
     });
+    const opened = new Promise<void>((resolve) => {
+      onOpen = resolve;
+    });
     try {
       await h.show();
-      await closed;
+      // Quien espera esto (p. ej. «Siguiente lección») queda frenado hasta que el anuncio se cierre:
+      // si el SDK nunca llega a abrirlo (anuncio vencido, otra pantalla encima), nunca avisaría el
+      // cierre y el botón quedaba muerto. Sin «abierto» a tiempo se sigue de largo.
+      if (!(await settlesWithin(Promise.race([opened, closed]), OPEN_TIMEOUT_MS))) {
+        lastError = 'not_opened';
+        return { outcome: 'error', error: lastError };
+      }
+      // Tope por si nunca llega el «cerrado»: la app no puede quedar trabada detrás de un anuncio.
+      await settlesWithin(closed, CLOSE_TIMEOUT_MS);
       return { outcome: 'closed', earned };
     } catch (error) {
       lastError = errorCode(error);
@@ -173,6 +202,7 @@ export function createFullscreenSlot({
     } finally {
       showing = false;
       onClose = null;
+      onOpen = null;
       earned = null;
       if (discardPending) {
         discardPending = false;

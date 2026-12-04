@@ -1,3 +1,4 @@
+import { OPEN_TIMEOUT_MS } from '../fullscreen';
 import { readFileSync } from 'fs';
 import { join } from 'path';
 
@@ -334,6 +335,31 @@ describe('servicios de interstitial y rewarded', () => {
     ads[0]!.emit('closed');
     expect(await shown).toEqual({ outcome: 'closed' });
     expect(ads[0]!.loads).toBe(2);
+  });
+
+  it('un anuncio que nunca se abre no deja trabado a quien espera (p. ej. «Siguiente lección»)', async () => {
+    jest.useFakeTimers();
+    try {
+      const { adapter, ads } = fakeAdapter();
+      const service = createInterstitialService({
+        adUnitId: unit,
+        createInterstitial: adapter.createInterstitial,
+        canServe: () => true,
+      });
+      service.preload();
+      ads[0]!.finishLoad();
+      // El SDK acepta show() pero nunca avisa «abierto» ni «cerrado».
+      ads[0]!.show = async () => {
+        ads[0]!.loaded = false;
+      };
+      const shown = service.show();
+      await jest.advanceTimersByTimeAsync(OPEN_TIMEOUT_MS + 1);
+      expect(await shown).toEqual({ outcome: 'error', error: 'not_opened' });
+      // Y se puede volver a mostrar otro después.
+      expect(ads[0]!.loads).toBe(2);
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   it('rewarded: «watched» sólo informa al cliente; cerrar antes es «dismissed»', async () => {

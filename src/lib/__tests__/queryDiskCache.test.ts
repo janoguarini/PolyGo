@@ -28,15 +28,20 @@ const snapshot = (userId: string, entries: unknown[], version = CACHE_VERSION) =
   JSON.stringify({ version, userId, savedAt: NOW, entries });
 
 describe('qué se guarda', () => {
-  it('sólo contenido: camino y banco de palabras', () => {
-    expect(isPersistedKey(POOL)).toBe(true);
-    expect(isPersistedKey(CURR)).toBe(true);
+  it('lo necesario para abrir al instante: perfil, camino, progreso y banco de palabras', () => {
     for (const k of [
+      POOL,
+      CURR,
       ['learning', 'progress', 'u1'],
+      ['profile', 'me', 'u1'],
+    ])
+      expect(isPersistedKey(k)).toBe(true);
+    // El resumen (racha) no: el festejo de racha compara el de antes de la lección con el de después.
+    for (const k of [
       ['learning', 'summary', 'u1'],
       ['learning', 'words', 'u1', 'en-es'],
       ['learning', 'lesson', 'l1'],
-      ['profile', 'me', 'u1'],
+      ['profile', 'matches', 'u1'],
       ['pool'],
     ])
       expect(isPersistedKey(k)).toBe(false);
@@ -67,10 +72,10 @@ describe('hydrateFromDisk', () => {
     expect(hydrateFromDisk(qc, 'u1', store, NOW)).toBe(0);
     files.set(
       `query-cache-v${CACHE_VERSION}-u1.json`,
-      snapshot('u1', [{ key: ['learning', 'progress', 'u1'], data: [1], updatedAt: NOW }]),
+      snapshot('u1', [{ key: ['learning', 'lesson', 'l1'], data: [1], updatedAt: NOW }]),
     );
     expect(hydrateFromDisk(qc, 'u1', store, NOW)).toBe(0);
-    expect(qc.getQueryData(['learning', 'progress', 'u1'])).toBeUndefined();
+    expect(qc.getQueryData(['learning', 'lesson', 'l1'])).toBeUndefined();
   });
 
   it('ignora versiones viejas, entradas vencidas, JSON roto y no pisa lo que ya está en memoria', () => {
@@ -113,7 +118,7 @@ describe('persistToDisk', () => {
     const stop = persistToDisk(qc, 'u1', store, 1_000);
     await qc.fetchQuery({ queryKey: POOL, queryFn: async () => [{ id: 'w1' }] });
     await qc.fetchQuery({ queryKey: CURR, queryFn: async () => [{ id: 'u01' }] });
-    await qc.fetchQuery({ queryKey: ['learning', 'progress', 'u1'], queryFn: async () => ['p'] });
+    await qc.fetchQuery({ queryKey: ['learning', 'lesson', 'l1'], queryFn: async () => ['l'] });
     expect(files.size).toBe(0);
     jest.advanceTimersByTime(1_001);
     await Promise.resolve();
