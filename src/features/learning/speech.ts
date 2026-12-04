@@ -132,6 +132,11 @@ export function speechInput(text: string, slow = false) {
  */
 export interface SpeakOptions {
   slow?: boolean;
+  /**
+   * Velocidad de la voz neural (1 = normal; sin cambiar el tono). Ranked usa 0,9 en «Escuchá»: las
+   * voces dicen las palabras sueltas muy rápido (sobre todo la francesa). `slow` tiene prioridad.
+   */
+  rate?: number;
   /** Empezó a sonar (Ranked Arcade lo usa para saber que el audio llegó). */
   onStart?: () => void;
   /** El motor falló: quien escucha muestra el texto en su lugar. */
@@ -148,7 +153,7 @@ export function speak(text: string, options: SpeakOptions = {}) {
   dialogueToken++;
   void configureAudio();
   const neural = playNeural(currentLanguage, 'a', text, {
-    rate: options.slow ? NEURAL_SLOW_RATE : 1,
+    rate: options.slow ? NEURAL_SLOW_RATE : (options.rate ?? 1),
     ...(options.onStart ? { onStart: options.onStart } : {}),
     // Si el audio no se pudo bajar ni reproducir, la voz del teléfono.
     onError: () => speakWithDevice(text, options),

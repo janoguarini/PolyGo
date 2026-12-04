@@ -411,8 +411,12 @@ export class Battle {
     this.endsAt = this.startsAt + this.rules.durationMs;
     for (const seat of this.seats)
       this.hooks.send(seat.info.userId, 'battle:start', this.snapshot(seat.info.userId));
+    this.onCountdown();
     this.schedule(this.rules.countdownMs, () => this.play());
   }
+
+  /** Arranca la cuenta regresiva (los modos que necesitan preparar algo lo usan). */
+  protected onCountdown(): void {}
 
   private play(): void {
     if (this.status !== 'ready') return;

@@ -11,8 +11,8 @@ import type { SoundEffect } from '@/lib/sounds';
  * Estado arcade de la pantalla (protocolo 3). Es un reflejo del servidor con UNA licencia: al
  * responder Swipe, Audio o Sentence la app pasa al desafío siguiente sin esperar la confirmación (ya
  * lo tiene por adelantado), así no hay espera entre tarjetas. El veredicto, el combo y los puntos
- * llegan con la confirmación del servidor, que es el único que los decide. Connect sí espera cada
- * pareja: la app no sabe cuál es la correcta.
+ * llegan con la confirmación del servidor, que es el único que los decide. Connect no sabe cuál es
+ * la pareja correcta: cada una espera su veredicto, pero se pueden mandar varias seguidas (cola).
  */
 export interface ArcadeVerdict {
   /** Crece con cada veredicto: dispara las animaciones aunque se repita el resultado. */
@@ -47,8 +47,8 @@ export interface ArcadeClientState {
   durationMs: number;
   /** Connect: parejas confirmadas del tablero actual [izquierda, derecha]. */
   solved: [number, number][];
-  /** Connect: pareja enviada esperando veredicto. */
-  connectPending: [number, number] | null;
+  /** Connect: parejas enviadas esperando veredicto, en el orden en que se mandaron. */
+  connectPending: [number, number][];
   /** Connect: última pareja equivocada (para sacudirla). */
   connectWrong: { pair: [number, number]; id: number } | null;
   verdict: ArcadeVerdict | null;
@@ -58,7 +58,23 @@ export type ArcadeAction =
   | { type: 'arcade_challenge'; challenge: ChallengeView }
   | { type: 'arcade_submit'; challengeIndex: number; pair?: [number, number] }
   | { type: 'arcade_result'; result: ArcadeAnswerResult }
-  | { type: 'arcade_rejected'; challengeIndex: number; kind: ChallengeKind };
+  | {
+      type: 'arcade_rejected';
+      challengeIndex: number;
+      kind: ChallengeKind;
+      /** Connect: la pareja rechazada (sin ella se descartan todas las pendientes). */
+      pair?: [number, number];
+    };
+
+const samePair = (a: readonly [number, number], b: readonly [number, number]) =>
+  a[0] === b[0] && a[1] === b[1];
+
+/** Saca la primera aparición de una pareja de la cola. */
+function withoutPair(queue: [number, number][], pair: readonly [number, number] | undefined) {
+  if (!pair) return [];
+  const at = queue.findIndex((p) => samePair(p, pair));
+  return at < 0 ? queue : [...queue.slice(0, at), ...queue.slice(at + 1)];
+}
 
 export function arcadeFromSnapshot(
   previous: ArcadeClientState | null,
@@ -77,7 +93,7 @@ export function arcadeFromSnapshot(
     frenzyAt: s.frenzyAt,
     durationMs: s.durationMs,
     solved: currentView?.kind === 'connect' ? currentView.solved.map(([l, r]) => [l, r]) : [],
-    connectPending: null,
+    connectPending: [],
     connectWrong: null,
     verdict: previous?.verdict ?? null,
   };
@@ -108,7 +124,9 @@ export function arcadeReducer(state: ArcadeClientState, action: ArcadeAction): A
       if (action.challengeIndex !== state.current) return state;
       const view = state.challenges[state.current];
       if (view?.kind === 'connect') {
-        return { ...state, connectPending: action.pair ?? null };
+        return action.pair
+          ? { ...state, connectPending: [...state.connectPending, action.pair] }
+          : state;
       }
       const current = state.current + 1;
       return {
@@ -147,21 +165,21 @@ export function arcadeReducer(state: ArcadeClientState, action: ArcadeAction): A
         return { ...base, pending: Math.max(0, state.pending - 1) };
       }
       // Connect: la app avanza recién con la confirmación.
-      if (r.challengeIndex !== state.current) return { ...base, connectPending: null };
+      if (r.challengeIndex !== state.current) return { ...base, connectPending: [] };
       if (r.done) {
         const current = state.current + 1;
         return {
           ...base,
           current,
           solved: [],
-          connectPending: null,
+          connectPending: [],
           connectWrong: null,
           challenges: prune(state.challenges, current),
         };
       }
       return {
         ...base,
-        connectPending: null,
+        connectPending: withoutPair(state.connectPending, r.pair),
         solved: r.correct && r.pair ? [...state.solved, r.pair] : state.solved,
         connectWrong:
           !r.correct && r.pair
@@ -171,7 +189,9 @@ export function arcadeReducer(state: ArcadeClientState, action: ArcadeAction): A
     }
 
     case 'arcade_rejected':
-      if (action.kind === 'connect') return { ...state, connectPending: null };
+      if (action.kind === 'connect') {
+        return { ...state, connectPending: withoutPair(state.connectPending, action.pair) };
+      }
       return { ...state, pending: Math.max(0, state.pending - 1) };
   }
 }

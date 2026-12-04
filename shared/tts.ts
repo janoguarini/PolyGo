@@ -52,35 +52,37 @@ export function ttsSpeechText(text: string): string {
  */
 export const TTS_VOICES: Record<string, TtsVoiceConfig> = {
   // Tanda 2 (2026-12-03): palabras cortas que habían salido mudas, pistas entre paréntesis y pinyin.
+  // Tanda 3 (2026-12-04): los mismos audios pulidos (scripts/tts-polish.ts): sin el medio segundo de
+  // silencio inicial y con el mismo volumen en todos los idiomas (el inglés sonaba ~10 dB más bajo).
   en: {
     googleLocale: 'en-US',
     voices: { a: 'en-US-Chirp3-HD-Leda', b: 'en-US-Chirp3-HD-Orus' },
-    revision: 2,
+    revision: 3,
   },
   it: {
     googleLocale: 'it-IT',
     voices: { a: 'it-IT-Chirp3-HD-Kore', b: 'it-IT-Chirp3-HD-Puck' },
-    revision: 2,
+    revision: 3,
   },
   pt: {
     googleLocale: 'pt-BR',
     voices: { a: 'pt-BR-Chirp3-HD-Kore', b: 'pt-BR-Chirp3-HD-Puck' },
-    revision: 2,
+    revision: 3,
   },
   zh: {
     googleLocale: 'cmn-CN',
     voices: { a: 'cmn-CN-Chirp3-HD-Kore', b: 'cmn-CN-Chirp3-HD-Puck' },
-    revision: 2,
+    revision: 3,
   },
   fr: {
     googleLocale: 'fr-FR',
     voices: { a: 'fr-FR-Chirp3-HD-Kore', b: 'fr-FR-Chirp3-HD-Puck' },
-    revision: 2,
+    revision: 3,
   },
   es: {
     googleLocale: 'es-US',
     voices: { a: 'es-US-Chirp3-HD-Zephyr', b: 'es-US-Chirp3-HD-Orus' },
-    revision: 2,
+    revision: 3,
   },
 };
 

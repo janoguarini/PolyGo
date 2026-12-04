@@ -37,6 +37,12 @@ async function setup(ex: Exercise) {
 
 const check = () => screen.getByRole('button', { name: 'Comprobar' });
 
+/** Toca un botón: las casillas de unir parejas se activan como con un lector de pantalla. */
+const tap = (el: ReturnType<typeof screen.getByRole>) =>
+  el.props.onAccessibilityAction
+    ? fireEvent(el, 'accessibilityAction', { nativeEvent: { actionName: 'activate' } })
+    : fireEvent.press(el);
+
 describe('AnswerInput', () => {
   it('opciones registradas por el servidor: se muestran en ese orden, sin volver a mezclar', async () => {
     const ex = exercise(
@@ -102,10 +108,10 @@ describe('AnswerInput', () => {
     });
     const onSubmit = await setup(ex);
     // Se puede empezar por cualquiera de las dos columnas.
-    await fireEvent.press(screen.getByRole('button', { name: 'one' }));
-    await fireEvent.press(screen.getByRole('button', { name: 'uno' }));
-    await fireEvent.press(screen.getByRole('button', { name: 'dos' }));
-    await fireEvent.press(screen.getByRole('button', { name: 'two' }));
+    await tap(screen.getByRole('button', { name: 'one' }));
+    await tap(screen.getByRole('button', { name: 'uno' }));
+    await tap(screen.getByRole('button', { name: 'dos' }));
+    await tap(screen.getByRole('button', { name: 'two' }));
     await fireEvent.press(check());
     const answer = onSubmit.mock.calls[0]![0];
     expect(checkAnswer(ex, answer).correct).toBe(true);
@@ -125,9 +131,9 @@ describe('AnswerInput', () => {
     const order = screen.getAllByRole('button').map((b) => b.props.accessibilityLabel);
     expect(order.indexOf('uno')).toBeLessThan(order.indexOf('one'));
     expect(order.indexOf('dos')).toBeLessThan(order.indexOf('two'));
-    await fireEvent.press(screen.getByRole('button', { name: 'two' }));
+    await tap(screen.getByRole('button', { name: 'two' }));
     expect(mockSpeak).toHaveBeenCalledWith('two');
-    await fireEvent.press(screen.getByRole('button', { name: 'uno' }));
+    await tap(screen.getByRole('button', { name: 'uno' }));
     expect(mockSpeak).toHaveBeenCalledTimes(1);
   });
 

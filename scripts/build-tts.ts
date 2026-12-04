@@ -5,10 +5,13 @@
  *   npm run tts -- --dry-run            cuenta textos y caracteres (no llama a nadie)
  *   npm run tts -- --generate           genera los MP3 que falten en build/tts/ (GOOGLE_TTS_API_KEY)
  *   npm run tts -- --upload             sube build/tts/ a Supabase (SUPABASE_SERVICE_ROLE_KEY)
+ *   npm run tts -- --polish             pasa la tanda anterior a la actual pulida (sin llamar a Google)
  *   Opciones: --lang=en,it  sólo esos idiomas · --limit=20  como mucho N audios nuevos por idioma
  *
  * Es incremental: nunca vuelve a generar un audio que ya está en build/tts/ ni a subir uno que ya
  * está en el bucket. El manifest de cada idioma lista sólo lo que de verdad se generó.
+ * Todo audio que se guarda pasa por scripts/tts-polish.ts (sin silencio inicial, volumen parejo):
+ * hace falta ffmpeg (variable FFMPEG) sólo para medir; los MP3 no se vuelven a codificar.
  * Las claves se leen de .env (el script npm lo carga con --env-file); nunca van en la app.
  */
 import { execFile } from 'node:child_process';
@@ -58,6 +61,8 @@ import {
   type TtsSlot,
 } from '../shared/tts';
 
+import { polishFile } from './tts-polish';
+
 const OUT = join(process.cwd(), 'build', 'tts');
 const args = process.argv.slice(2);
 const flag = (name: string) => args.includes(`--${name}`);
@@ -70,7 +75,7 @@ const limit = option('limit') ? Number(option('limit')) : Infinity;
  * Todo el contenido de los cursos (cada tramo se publicó con su propio generador de SQL). Un texto que
  * esté en varios tramos se genera una sola vez.
  */
-const ALL_PATHS: readonly PathUnit[] = [
+export const ALL_PATHS: readonly PathUnit[] = [
   ...CURRICULUM_PATH,
   ...A2_EXPANSION_PATH,
   ...COMPREHENSION_PATH,
@@ -412,14 +417,16 @@ async function generate(clips: Clip[]) {
     mkdirSync(dirname(path), { recursive: true });
     const before = previousPath(c);
     // El audio de la tanda anterior sirve si se pidió el mismo texto y mide bien.
+    // Desde la tanda 3 la anterior ya pidió el mismo texto (la 2 cambió paréntesis y pinyin).
+    const sameRequest = c.speech === c.text || (TTS_VOICES[c.language]!.revision ?? 1) >= 3;
     if (
       before &&
       existsSync(before) &&
-      c.speech === c.text &&
+      sameRequest &&
       !redo.has(id) &&
       (await checkClip(before, c.speech)).ok
     ) {
-      copyFileSync(before, path);
+      await saveClip(before, path);
       reused++;
     } else {
       let why = '';
@@ -429,7 +436,7 @@ async function generate(clips: Clip[]) {
         writeFileSync(tmp, mp3);
         const check = await checkClip(tmp, c.speech);
         if (check.ok) {
-          writeFileSync(path, mp3);
+          await saveClip(tmp, path);
           made++;
           why = '';
           break;
@@ -447,6 +454,42 @@ async function generate(clips: Clip[]) {
     writeFileSync(join(OUT, 'failed.json'), JSON.stringify(failed, null, 1));
     for (const f of failed.slice(0, 30)) console.log(`  ✗ ${f.id} «${f.text}»: ${f.why}`);
   }
+  writeManifests(clips);
+}
+
+/** Guarda un audio pulido; si el pulido no se verifica, tal cual (nunca se pierde un audio). */
+let polishFallbacks = 0;
+async function saveClip(src: string, dest: string) {
+  const outcome = await polishFile(src, dest).catch((err: unknown) => ({
+    ok: false as const,
+    why: err instanceof Error ? err.message.split('\n')[0]! : String(err),
+  }));
+  if (!outcome.ok) {
+    copyFileSync(src, dest);
+    polishFallbacks++;
+    if (polishFallbacks <= 20) console.log(`  sin pulir ${relative(OUT, dest)}: ${outcome.why}`);
+  }
+}
+
+/** Pasa los audios de la tanda anterior a la actual, pulidos. No llama a Google. */
+async function polish(clips: Clip[]) {
+  const pending = clips.filter((c) => {
+    const before = previousPath(c);
+    return before && existsSync(before) && !existsSync(localPath(c));
+  });
+  console.log(`Por pulir: ${pending.length} audios…`);
+  let done = 0;
+  await pool(pending, 8, async (c) => {
+    const path = localPath(c);
+    mkdirSync(dirname(path), { recursive: true });
+    await saveClip(previousPath(c)!, path);
+    if (++done % 1000 === 0) console.log(`  ${done}/${pending.length}`);
+  });
+  const missing = clips.filter((c) => !existsSync(localPath(c))).length;
+  console.log(
+    `Pulidos ${pending.length - polishFallbacks}, sin pulir (copiados tal cual) ${polishFallbacks}; ` +
+      `sin audio en la tanda anterior: ${missing} (los genera --generate).`,
+  );
   writeManifests(clips);
 }
 
@@ -517,9 +560,10 @@ async function upload() {
 
 async function main() {
   const clips = collectClips();
+  if (flag('polish')) await polish(clips);
   if (flag('generate')) await generate(clips);
   if (flag('upload')) await upload();
-  if (!flag('generate') && !flag('upload')) report(clips);
+  if (!flag('generate') && !flag('upload') && !flag('polish')) report(clips);
 }
 
 if (process.argv[1] && /build-tts/.test(process.argv[1])) {

@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useMemo, useState } from 'react';
+import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import type { Exercise, UserAnswer } from '@shared/exercises';
@@ -14,6 +14,7 @@ import {
   themedStyles,
 } from '@/design-system';
 import { useStrings } from '@/i18n';
+import { useTapBoard } from '@/lib/useTapBoard';
 
 import { shuffle, shuffleDifferent } from '../random';
 import { TargetText, useSessionLanguage } from '../readings';
@@ -304,38 +305,68 @@ function MatchInput({
     for (const target of targets) prefetchSpeech(target);
   }, [targets]);
   // Se puede empezar por cualquiera de las dos columnas.
-  const [active, setActive] = useState<{ side: 'target' | 'meaning'; value: string } | null>(null);
+  const [active, setActiveState] = useState<{ side: 'target' | 'meaning'; value: string } | null>(
+    null,
+  );
   /** palabra → significado */
-  const [matches, setMatches] = useState<Record<string, string>>({});
+  const [matches, setMatchesState] = useState<Record<string, string>>({});
+  // Lo último que se eligió, sin esperar al render: con toques muy seguidos el segundo tiene que ver
+  // la selección del primero (si no, en vez de unir la pareja, empezaba otra y se perdía un toque).
+  const latest = useRef({ active, matches });
+  const setActive = (next: typeof active) => {
+    latest.current.active = next;
+    setActiveState(next);
+  };
+  const setMatches = (next: Record<string, string>) => {
+    latest.current.matches = next;
+    setMatchesState(next);
+  };
   const targetOf = Object.fromEntries(Object.entries(matches).map(([tg, mn]) => [mn, tg]));
 
   const link = (target: string, meaning: string) => {
-    setMatches((m) => {
-      const next = Object.fromEntries(Object.entries(m).filter(([, mn]) => mn !== meaning));
-      return { ...next, [target]: meaning };
-    });
+    const next = Object.fromEntries(
+      Object.entries(latest.current.matches).filter(([, mn]) => mn !== meaning),
+    );
+    setMatches({ ...next, [target]: meaning });
     setActive(null);
   };
 
   const pressTarget = (target: string) => {
     // Escuchar la palabra cada vez que se toca: práctica de listening.
     speak(target);
-    if (active?.side === 'meaning') {
-      link(target, active.value);
+    const current = latest.current.active;
+    if (current?.side === 'meaning') {
+      link(target, current.value);
       return;
     }
     // Ya unida: tocarla sólo la pronuncia (antes la desunía sin querer y se armaba mal otra pareja).
     // Para cambiarla se toca el significado.
-    if (matches[target]) return;
+    if (latest.current.matches[target]) return;
     setActive({ side: 'target', value: target });
   };
 
   const pressMeaning = (meaning: string) => {
-    const linked = targetOf[meaning];
-    if (linked) setMatches(({ [linked]: _removed, ...rest }) => rest);
-    if (active?.side === 'target') link(active.value, meaning);
+    const current = latest.current.active;
+    const linked = Object.entries(latest.current.matches).find(([, mn]) => mn === meaning)?.[0];
+    if (linked) {
+      const { [linked]: _removed, ...rest } = latest.current.matches;
+      setMatches(rest);
+    }
+    if (current?.side === 'target') link(current.value, meaning);
     else setActive({ side: 'meaning', value: meaning });
   };
+
+  // Toques crudos por dedo: con dos dedos rápidos ninguno se pierde (src/lib/useTapBoard.ts).
+  // En lecciones cuenta al levantar el dedo: la pantalla puede desplazarse.
+  const board = useTapBoard<string>(
+    (key) => {
+      if (disabled) return;
+      const value = key.slice(2);
+      if (key.startsWith('m:')) pressMeaning(value);
+      else pressTarget(value);
+    },
+    { fireOn: 'up' },
+  );
 
   const isActive = (side: 'target' | 'meaning', value: string) =>
     active?.side === side && active.value === value;
@@ -361,25 +392,24 @@ function MatchInput({
         </>
       }
     >
-      <View style={styles.match}>
+      <View style={styles.match} {...board.boardProps}>
         <View style={styles.column}>
           {meanings.map((meaning) => {
             const linked = targetOf[meaning];
             return (
-              <Pressable
+              <View
                 key={meaning}
+                {...board.cellProps(`m:${meaning}`)}
                 accessibilityRole="button"
                 accessibilityLabel={
                   linked ? t.matchedWith(labels[meaning]!, linked) : labels[meaning]
                 }
                 accessibilityState={{ selected: isActive('meaning', meaning), disabled }}
-                disabled={disabled}
-                onPress={() => pressMeaning(meaning)}
-                style={({ pressed }) => [
+                style={[
                   styles.matchItem,
                   linked && styles.matched,
                   isActive('meaning', meaning) && styles.optionSelected,
-                  pressed && styles.pressed,
+                  board.pressed === `m:${meaning}` && styles.pressed,
                 ]}
               >
                 <Text variant="bodyStrong" align="center">
@@ -390,7 +420,7 @@ function MatchInput({
                     {linked}
                   </TargetText>
                 ) : null}
-              </Pressable>
+              </View>
             );
           })}
         </View>
@@ -398,19 +428,18 @@ function MatchInput({
           {targets.map((target) => {
             const used = Boolean(matches[target]);
             return (
-              <Pressable
+              <View
                 key={target}
+                {...board.cellProps(`t:${target}`)}
                 accessibilityRole="button"
                 accessibilityLabel={target}
                 accessibilityHint={t.tapToHear}
                 accessibilityState={{ selected: isActive('target', target), disabled }}
-                disabled={disabled}
-                onPress={() => pressTarget(target)}
-                style={({ pressed }) => [
+                style={[
                   styles.matchItem,
                   used && styles.tokenUsed,
                   isActive('target', target) && styles.optionSelected,
-                  pressed && styles.pressed,
+                  board.pressed === `t:${target}` && styles.pressed,
                 ]}
               >
                 <TargetText
@@ -420,7 +449,7 @@ function MatchInput({
                 >
                   {target}
                 </TargetText>
-              </Pressable>
+              </View>
             );
           })}
         </View>

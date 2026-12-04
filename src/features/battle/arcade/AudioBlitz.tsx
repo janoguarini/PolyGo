@@ -16,6 +16,8 @@ type View_ = Extract<ChallengeView, { kind: 'audio' }>;
 
 /** Si la voz no empezó en este tiempo, se muestra la palabra: el audio nunca frena la partida. */
 export const AUDIO_FALLBACK_MS = 1_500;
+/** Un poco más lenta que lo normal: la palabra suelta se entiende mejor (cuesta ~60 ms). */
+const LISTEN_RATE = 0.9;
 
 /**
  * Audio Blitz: se escucha la palabra (voz del dispositivo en el idioma del curso) y se elige qué
@@ -42,6 +44,7 @@ export function AudioBlitz({
       if (alive) setFallback(true);
     };
     speak(view.prompt, {
+      rate: LISTEN_RATE,
       onStart: () => {
         started.current = true;
       },
@@ -60,7 +63,7 @@ export function AudioBlitz({
   const replay = () => {
     if (replays <= 0) return;
     setReplays(replays - 1);
-    speak(view.prompt, { onError: () => setFallback(true) });
+    speak(view.prompt, { rate: LISTEN_RATE, onError: () => setFallback(true) });
   };
 
   const choose = (option: number) => {

@@ -72,7 +72,7 @@ describe('estado arcade del cliente', () => {
     let s = arcadeFromSnapshot(null, snapshot({ challenges: [connect(0), swipe(1)] }));
     s = arcadeReducer(s, { type: 'arcade_submit', challengeIndex: 0, pair: [0, 2] });
     expect(s.current).toBe(0);
-    expect(s.connectPending).toEqual([0, 2]);
+    expect(s.connectPending).toEqual([[0, 2]]);
     s = arcadeReducer(s, {
       type: 'arcade_result',
       result: result({
@@ -84,7 +84,7 @@ describe('estado arcade del cliente', () => {
         pair: [0, 2],
       }),
     });
-    expect(s.connectPending).toBeNull();
+    expect(s.connectPending).toEqual([]);
     expect(s.connectWrong?.pair).toEqual([0, 2]);
     for (let i = 0; i < 4; i++) {
       s = arcadeReducer(s, { type: 'arcade_submit', challengeIndex: 0, pair: [i, i] });
@@ -95,6 +95,41 @@ describe('estado arcade del cliente', () => {
     }
     expect(s.current).toBe(1);
     expect(s.solved).toEqual([]);
+  });
+
+  it('Connect: varias parejas seguidas sin esperar; cada veredicto saca la suya de la cola', () => {
+    let s = arcadeFromSnapshot(null, snapshot({ challenges: [connect(0), swipe(1)] }));
+    s = arcadeReducer(s, { type: 'arcade_submit', challengeIndex: 0, pair: [0, 0] });
+    s = arcadeReducer(s, { type: 'arcade_submit', challengeIndex: 0, pair: [1, 1] });
+    s = arcadeReducer(s, { type: 'arcade_submit', challengeIndex: 0, pair: [2, 3] });
+    expect(s.connectPending).toEqual([
+      [0, 0],
+      [1, 1],
+      [2, 3],
+    ]);
+    s = arcadeReducer(s, {
+      type: 'arcade_result',
+      result: result({ kind: 'connect', combo: 1, done: false, pair: [0, 0] }),
+    });
+    expect(s.connectPending).toEqual([
+      [1, 1],
+      [2, 3],
+    ]);
+    expect(s.solved).toEqual([[0, 0]]);
+    // Rechazada (p. ej. desfasada): sale sólo esa.
+    s = arcadeReducer(s, {
+      type: 'arcade_rejected',
+      challengeIndex: 0,
+      kind: 'connect',
+      pair: [2, 3],
+    });
+    expect(s.connectPending).toEqual([[1, 1]]);
+    s = arcadeReducer(s, {
+      type: 'arcade_result',
+      result: result({ kind: 'connect', correct: false, combo: 0, done: false, pair: [1, 1] }),
+    });
+    expect(s.connectPending).toEqual([]);
+    expect(s.connectWrong?.pair).toEqual([1, 1]);
   });
 
   it('combo: sube de multiplicador y detecta la ruptura', () => {

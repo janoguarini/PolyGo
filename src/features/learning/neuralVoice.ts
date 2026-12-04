@@ -23,6 +23,8 @@ import { env } from '@/lib/env';
  *   teléfono para usarlo sin conexión.
  * - Cada MP3 se guarda en la caché del teléfono la primera vez que suena.
  * - Un solo reproductor para todas las voces: una frase nueva corta la anterior.
+ * - Lo que se precarga (prefetchNeural) además queda abierto en el reproductor nativo (preload de
+ *   expo-audio): al pedirlo suena sin la demora de abrir el archivo.
  */
 
 const base = env ? `${env.supabaseUrl}/storage/v1/object/public/${TTS_BUCKET}` : null;
@@ -130,8 +132,35 @@ let token = 0;
 
 function player(): AudioPlayer {
   // keepAudioSessionActive: igual que los efectos (lib/sounds.ts), para no cortar otra voz.
-  shared ??= audio().createAudioPlayer(null, { keepAudioSessionActive: true });
+  // updateInterval: el aviso de «empezó» y «terminó» llega a los 100 ms y no a los 500 (por defecto).
+  shared ??= audio().createAudioPlayer(null, { keepAudioSessionActive: true, updateInterval: 100 });
   return shared;
+}
+
+/** Audios abiertos de antemano en el reproductor nativo (los más recientes). */
+const PRELOAD_LIMIT = 8;
+const preloaded: string[] = [];
+/** El audio cargado en el reproductor: nunca se libera mientras está ahí. */
+let loadedUri: string | null = null;
+
+/** Deja el audio abierto para que `replace` + `play` suene al instante. Nunca falla. */
+function warm(uri: string): void {
+  if (preloaded.includes(uri)) return;
+  try {
+    const { preload, clearPreloadedSource } = audio();
+    if (typeof preload !== 'function') return;
+    void preload({ uri }, { preferredForwardBufferDuration: 5 }).catch(() => undefined);
+    preloaded.push(uri);
+    // En Android quedan abiertos hasta liberarlos: se sueltan los más viejos.
+    while (preloaded.length > PRELOAD_LIMIT) {
+      const at = preloaded.findIndex((u) => u !== loadedUri);
+      if (at < 0) break;
+      const [old] = preloaded.splice(at, 1);
+      void clearPreloadedSource({ uri: old! }).catch(() => undefined);
+    }
+  } catch {
+    // Sin preload (versión nativa vieja): suena igual, con la demora de siempre.
+  }
 }
 
 /** Descargas en curso por URL: precargar y reproducir el mismo audio comparten una sola bajada. */
@@ -173,7 +202,9 @@ async function downloadClip(
 export function prefetchNeural(language: string, slot: TtsSlot, text: string): void {
   if (!base || !hasNeuralClip(language, slot, text)) return;
   const voice = indexes.get(language)!.voices[slot];
-  void localUri(language, voice, ttsKey(text)).catch(() => undefined);
+  void localUri(language, voice, ttsKey(text))
+    .then(warm)
+    .catch(() => undefined);
 }
 
 export interface NeuralPlayback {
@@ -205,6 +236,7 @@ export function playNeural(
       const p = player();
       p.pause();
       p.replace({ uri });
+      loadedUri = uri;
       p.setPlaybackRate(options.rate ?? 1, 'high');
       let started = false;
       const sub = p.addListener('playbackStatusUpdate', (status) => {

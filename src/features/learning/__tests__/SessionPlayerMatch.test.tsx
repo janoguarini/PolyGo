@@ -77,7 +77,12 @@ async function setup(exercises: Exercise[]) {
   return onFinished;
 }
 
-const press = (name: string) => fireEvent.press(screen.getByRole('button', { name }));
+/** Toca un botón: las casillas de unir parejas se activan como con un lector de pantalla. */
+const tap = (el: ReturnType<typeof screen.getByRole>) =>
+  el.props.onAccessibilityAction
+    ? fireEvent(el, 'accessibilityAction', { nativeEvent: { actionName: 'activate' } })
+    : fireEvent.press(el);
+const press = (name: string) => tap(screen.getByRole('button', { name }));
 
 describe('SessionPlayer: unir parejas después de un error', () => {
   it('respuesta breve errada → Continuar → parejas bien unidas = ¡Correcto!', async () => {

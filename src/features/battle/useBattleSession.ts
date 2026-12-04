@@ -6,6 +6,7 @@ import type { ArcadeAnswer } from '@shared/arcade';
 import type { BattleFinish, BattleMode } from '@shared/protocol';
 
 import { notifyBattleInvite } from '@/features/friends/push';
+import { prefetchSpeech } from '@/features/learning/speech';
 import { playSound } from '@/lib/sounds';
 
 import { answerSound } from './answerSound';
@@ -166,6 +167,11 @@ export function useBattleSession() {
     );
     socket.on('battle:question', (question) => dispatch({ type: 'question', question }));
     socket.on('arcade:challenge', (challenge) => dispatch({ type: 'arcade_challenge', challenge }));
+    // Cuenta regresiva: se bajan ya los audios de los primeros desafíos (el primero suena al instante).
+    socket.on('arcade:preload', (p) => {
+      if (!Array.isArray(p?.audio)) return;
+      for (const text of p.audio.slice(0, 8)) if (typeof text === 'string') prefetchSpeech(text);
+    });
     socket.on('battle:score', ({ scores }) => dispatch({ type: 'scores', scores }));
     socket.on('battle:opponent_status', (p) => dispatch({ type: 'opponent_status', ...p }));
     socket.on('battle:finish', (result) => {
@@ -337,7 +343,8 @@ export function useBattleSession() {
 
   /**
    * Arcade: qué hizo el jugador en su desafío actual. La pantalla avanza enseguida (Swipe, Audio,
-   * Sentence) o espera la pareja (Connect); el veredicto, el combo y los puntos los decide el servidor.
+   * Sentence) o deja la pareja en cola (Connect: se pueden mandar varias seguidas, el servidor las
+   * corrige en orden); el veredicto, el combo y los puntos los decide el servidor.
    */
   const arcadeAnswer = useCallback(
     (answer: ArcadeAnswer) => {
@@ -347,21 +354,34 @@ export function useBattleSession() {
       if (!socket || !state.battleId || !arcade || state.phase !== 'playing') return;
       const view = currentChallenge(arcade);
       if (!view || view.kind !== answer.kind) return;
-      if (answer.kind === 'connect' && arcade.connectPending) return;
+      const pair: [number, number] | undefined =
+        answer.kind === 'connect' ? [answer.left, answer.right] : undefined;
+      // Una casilla ya resuelta o con una pareja en camino no se vuelve a mandar.
+      if (
+        pair &&
+        [...arcade.solved, ...arcade.connectPending].some(
+          ([l, r]) => l === pair[0] || r === pair[1],
+        )
+      ) {
+        return;
+      }
       const challengeIndex = view.index;
       dispatch({
         type: 'arcade_submit',
         challengeIndex,
-        ...(answer.kind === 'connect'
-          ? { pair: [answer.left, answer.right] as [number, number] }
-          : {}),
+        ...(pair ? { pair } : {}),
       });
       socket
         .timeout(ACK_TIMEOUT_MS)
         .emitWithAck('arcade:answer', { battleId: state.battleId, challengeIndex, answer })
         .then((res) => {
           if (!res.ok) {
-            dispatch({ type: 'arcade_rejected', challengeIndex, kind: answer.kind });
+            dispatch({
+              type: 'arcade_rejected',
+              challengeIndex,
+              kind: answer.kind,
+              ...(pair ? { pair } : {}),
+            });
             // Desfasado (p. ej. tras una reconexión): la foto del servidor manda.
             if (res.code === 'stale_question' || res.code === 'invalid_payload') resync();
             return;
@@ -381,7 +401,12 @@ export function useBattleSession() {
           }
         })
         .catch(() => {
-          dispatch({ type: 'arcade_rejected', challengeIndex, kind: answer.kind });
+          dispatch({
+            type: 'arcade_rejected',
+            challengeIndex,
+            kind: answer.kind,
+            ...(pair ? { pair } : {}),
+          });
           resync();
         });
     },

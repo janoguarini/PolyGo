@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
 import Animated, {
   useAnimatedStyle,
   useReducedMotion,
@@ -12,6 +12,7 @@ import type { ArcadeAnswer, ChallengeView } from '@shared/arcade';
 
 import { TargetText } from '@/features/learning/readings';
 import { useStrings } from '@/i18n';
+import { type TapCellProps, useTapBoard } from '@/lib/useTapBoard';
 
 import { arcadeStrings } from './strings';
 import { ARCADE_TOUCH, arcade, arcadeRadii, arcadeText } from './theme';
@@ -23,6 +24,11 @@ type Side = 'left' | 'right';
  * Connect Battle: cuatro palabras y cuatro traducciones. Se toca una de cada lado (en cualquier
  * orden); tocar otra del mismo lado cambia la selección. Cada pareja la confirma el servidor: las
  * correctas se apagan, las equivocadas tiemblan en rojo. Al limpiar el tablero pasa solo.
+ *
+ * Sin esperas: mientras el servidor confirma una pareja se puede seguir armando la siguiente (las
+ * parejas van en cola, en orden). El toque cuenta al apoyar el dedo y nunca se pierde aunque el
+ * otro dedo siga apoyado (useTapBoard). La selección vive en un ref: dos toques en el mismo cuadro
+ * ven la selección del primero, no la del render anterior.
  */
 export function ConnectBattle({
   view,
@@ -33,41 +39,60 @@ export function ConnectBattle({
 }: {
   view: View_;
   solved: readonly [number, number][];
-  pending: [number, number] | null;
+  /** Parejas enviadas esperando veredicto (en orden). */
+  pending: readonly [number, number][];
   wrong: { pair: [number, number]; id: number } | null;
   onAnswer: (answer: ArcadeAnswer) => void;
 }) {
   const t = useStrings(arcadeStrings);
   const [selected, setSelected] = useState<{ side: Side; index: number } | null>(null);
+  const selectedRef = useRef(selected);
   const doneLeft = new Set(solved.map(([l]) => l));
   const doneRight = new Set(solved.map(([, r]) => r));
+  const busyLeft = new Set(pending.map(([l]) => l));
+  const busyRight = new Set(pending.map(([, r]) => r));
 
-  const tap = (side: Side, index: number) => {
-    if (pending) return;
-    if (!selected || selected.side === side) {
-      setSelected(selected?.side === side && selected.index === index ? null : { side, index });
+  const select = (next: { side: Side; index: number } | null) => {
+    selectedRef.current = next;
+    setSelected(next);
+  };
+
+  const tap = (key: string) => {
+    const side: Side = key[0] === 'l' ? 'left' : 'right';
+    const index = Number(key.slice(1));
+    const taken =
+      side === 'left'
+        ? doneLeft.has(index) || busyLeft.has(index)
+        : doneRight.has(index) || busyRight.has(index);
+    if (taken) return;
+    const current = selectedRef.current;
+    if (!current || current.side === side) {
+      select(current?.side === side && current.index === index ? null : { side, index });
       return;
     }
-    const left = side === 'left' ? index : selected.index;
-    const right = side === 'right' ? index : selected.index;
-    setSelected(null);
+    const left = side === 'left' ? index : current.index;
+    const right = side === 'right' ? index : current.index;
+    select(null);
     onAnswer({ kind: 'connect', left, right });
   };
 
+  const tapBoard = useTapBoard<string>(tap, { fireOn: 'down' });
+
   const cell = (side: Side, index: number, label: string) => {
+    const key = `${side === 'left' ? 'l' : 'r'}${index}`;
     const done = side === 'left' ? doneLeft.has(index) : doneRight.has(index);
     const isSelected = selected?.side === side && selected.index === index;
-    const isPending = pending !== null && pending[side === 'left' ? 0 : 1] === index;
+    const isPending = side === 'left' ? busyLeft.has(index) : busyRight.has(index);
     const isWrong = wrong !== null && wrong.pair[side === 'left' ? 0 : 1] === index;
     return (
       <Cell
-        key={`${side}-${index}`}
+        key={key}
         label={label}
         target={side === 'left'}
         done={done}
         active={isSelected || isPending}
         wrongId={isWrong ? wrong!.id : null}
-        onPress={() => tap(side, index)}
+        cellProps={tapBoard.cellProps(key)}
       />
     );
   };
@@ -75,7 +100,7 @@ export function ConnectBattle({
   return (
     <View style={styles.wrap}>
       <Text style={arcadeText.label}>{t.connectHint}</Text>
-      <View style={styles.board}>
+      <View style={styles.board} {...tapBoard.boardProps}>
         <View style={styles.column}>{view.left.map((w, i) => cell('left', i, w))}</View>
         <View style={styles.column}>{view.right.map((w, i) => cell('right', i, w))}</View>
       </View>
@@ -89,7 +114,7 @@ function Cell({
   done,
   active,
   wrongId,
-  onPress,
+  cellProps,
 }: {
   label: string;
   /** Palabra en el idioma que se aprende (pinyin en chino). */
@@ -97,7 +122,7 @@ function Cell({
   done: boolean;
   active: boolean;
   wrongId: number | null;
-  onPress: () => void;
+  cellProps: TapCellProps;
 }) {
   const reduceMotion = useReducedMotion();
   const shake = useSharedValue(0);
@@ -120,19 +145,12 @@ function Cell({
   const shakeStyle = useAnimatedStyle(() => ({ transform: [{ translateX: shake.value }] }));
   return (
     <Animated.View style={[shakeStyle, done && styles.doneWrap]}>
-      <Pressable
+      <View
+        {...cellProps}
         accessibilityRole="button"
         accessibilityLabel={label}
         accessibilityState={{ disabled: done, selected: active }}
-        disabled={done}
-        onPress={onPress}
-        style={({ pressed }) => [
-          styles.cell,
-          active && styles.active,
-          flash && styles.wrong,
-          done && styles.done,
-          pressed && styles.pressed,
-        ]}
+        style={[styles.cell, active && styles.active, flash && styles.wrong, done && styles.done]}
       >
         {target ? (
           <TargetText style={styles.cellText} numberOfLines={2}>
@@ -143,7 +161,7 @@ function Cell({
             {label}
           </Text>
         )}
-      </Pressable>
+      </View>
     </Animated.View>
   );
 }
@@ -168,5 +186,4 @@ const styles = StyleSheet.create({
   wrong: { borderColor: arcade.danger, backgroundColor: '#3A1020' },
   done: { borderColor: arcade.success, backgroundColor: '#0E2A22' },
   doneWrap: { opacity: 0.35 },
-  pressed: { transform: [{ scale: 0.96 }] },
 });
