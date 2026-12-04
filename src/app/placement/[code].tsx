@@ -6,7 +6,6 @@ import {
   KeyboardAvoidingView,
   Platform,
   Pressable,
-  ScrollView,
   StyleSheet,
   View,
 } from 'react-native';
@@ -36,6 +35,7 @@ import {
   spacing,
   themedStyles,
 } from '@/design-system';
+import { DragScrollView } from '@/features/learning/components/WordOrderBoard';
 import { SessionLanguageContext } from '@/features/learning/readings';
 import { stopSpeaking, useSpeechLanguage } from '@/features/learning/speech';
 import { PlacementQuestion } from '@/features/placement/components/PlacementQuestion';
@@ -223,9 +223,9 @@ function PlacementTest({ course, bank }: { course: CourseDef; bank: PlacementBan
               )}
             </View>
           </View>
-          <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+          <DragScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
             {body}
-          </ScrollView>
+          </DragScrollView>
         </KeyboardAvoidingView>
       </SafeAreaView>
     </SessionLanguageContext.Provider>

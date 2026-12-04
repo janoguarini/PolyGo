@@ -5,7 +5,6 @@ import {
   KeyboardAvoidingView,
   Platform,
   Pressable,
-  ScrollView,
   StyleSheet,
   View,
 } from 'react-native';
@@ -35,6 +34,7 @@ import { speechRecognitionAvailable } from '../speechRecognition';
 import { stopSpeaking } from '../speech';
 import { playerStrings } from '../strings';
 import { AnswerInput } from './AnswerInput';
+import { DragScrollView } from './WordOrderBoard';
 import { AnswerRecap } from './AnswerRecap';
 import { ExercisePrompt } from './ExercisePrompt';
 import { FOX_CHEER_SOUND_DELAY_MS, FoxCheer, useFoxCheerPlayer } from './FoxCheer';
@@ -411,7 +411,7 @@ export function SessionPlayer({
           {cheerEvery ? <LessonStreak count={trailingCorrect(state.attempts)} /> : null}
         </View>
 
-        <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+        <DragScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           {badge ? (
             <View style={[styles.badge, { borderColor: badge.color }]}>
               <View style={[styles.badgeDot, { backgroundColor: badge.color }]} />
@@ -540,7 +540,7 @@ export function SessionPlayer({
               ) : null}
             </>
           )}
-        </ScrollView>
+        </DragScrollView>
       </KeyboardAvoidingView>
       {/* Montado toda la lección (invisible): el zorro aparece al instante y siempre se ve. */}
       {cheerEvery ? (

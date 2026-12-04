@@ -63,7 +63,7 @@ export const answerInputStrings = defineStrings({
     pinyinPlaceholder: 'Ej.: ni3 hao3',
     placeholder: 'Escribe aquí…',
     yourSentence: 'Tu oración',
-    tapInOrder: 'Toca las palabras en orden',
+    tapInOrder: 'Toca o arrastra las palabras',
     matchHint: (lang: LanguageConfig) =>
       `Une cada significado con su palabra ${lang.inName}. Toca la palabra para escucharla.`,
     matchedWith: (left: string, right: string) => `${left}, unido con ${right}`,
@@ -77,7 +77,7 @@ export const answerInputStrings = defineStrings({
     pinyinPlaceholder: 'E.g. ni3 hao3',
     placeholder: 'Type here…',
     yourSentence: 'Your sentence',
-    tapInOrder: 'Tap the words in order',
+    tapInOrder: 'Tap or drag the words',
     matchHint: (lang: LanguageConfig) =>
       `Match each meaning with its word in ${enName(lang)}. Tap the word to hear it.`,
     matchedWith: (left: string, right: string) => `${left}, matched with ${right}`,
@@ -91,7 +91,7 @@ export const answerInputStrings = defineStrings({
     pinyinPlaceholder: 'Ex.: ni3 hao3',
     placeholder: 'Escreva aqui…',
     yourSentence: 'Sua frase',
-    tapInOrder: 'Toque nas palavras na ordem certa',
+    tapInOrder: 'Toque ou arraste as palavras',
     matchHint: (lang: LanguageConfig) =>
       `Ligue cada significado à palavra em ${ptName(lang.code)}. Toque na palavra para ouvir.`,
     matchedWith: (left: string, right: string) => `${left}, ligado a ${right}`,
@@ -105,7 +105,7 @@ export const answerInputStrings = defineStrings({
     pinyinPlaceholder: 'Es.: ni3 hao3',
     placeholder: 'Scrivi qui…',
     yourSentence: 'La tua frase',
-    tapInOrder: 'Tocca le parole nell’ordine giusto',
+    tapInOrder: 'Tocca o trascina le parole',
     matchHint: (lang: LanguageConfig) =>
       `Abbina ogni significato alla sua parola in ${itName(lang.code)}. Tocca la parola per ascoltarla.`,
     matchedWith: (left: string, right: string) => `${left}, abbinato a ${right}`,
@@ -119,7 +119,7 @@ export const answerInputStrings = defineStrings({
     pinyinPlaceholder: 'Ex. : ni3 hao3',
     placeholder: 'Écris ici…',
     yourSentence: 'Ta phrase',
-    tapInOrder: 'Touche les mots dans le bon ordre',
+    tapInOrder: 'Touche ou fais glisser les mots',
     matchHint: (lang: LanguageConfig) =>
       `Associe chaque sens à son mot en ${frName(lang.code)}. Touche le mot pour l’écouter.`,
     matchedWith: (left: string, right: string) => `${left}, associé à ${right}`,

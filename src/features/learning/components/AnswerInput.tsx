@@ -19,6 +19,7 @@ import { shuffle, shuffleDifferent } from '../random';
 import { TargetText, useSessionLanguage } from '../readings';
 import { prefetchSpeech, speak } from '../speech';
 import { answerInputStrings } from '../strings';
+import { WordOrderBoard } from './WordOrderBoard';
 
 interface Props {
   exercise: Exercise;
@@ -191,12 +192,12 @@ function OrderInput({ exercise, seed, disabled, onSubmit, tokens }: Props & { to
   const styles = useStyles();
   const t = useStrings(answerInputStrings);
   // Cada ficha se identifica por índice: puede haber palabras repetidas.
-  const bank = useMemo(
+  const bankOrder = useMemo(
     () =>
       shuffleDifferent(
         tokens.map((text, index) => ({ text, index })),
         `${seed}:${exercise.id}`,
-      ),
+      ).map((t) => t.index),
     [tokens, seed, exercise.id],
   );
   const [chosen, setChosen] = useState<number[]>([]);
@@ -212,59 +213,40 @@ function OrderInput({ exercise, seed, disabled, onSubmit, tokens }: Props & { to
         />
       }
     >
-      <View
-        style={[styles.sentence, chosen.length === 0 && styles.sentenceEmpty]}
-        accessibilityLabel={t.yourSentence}
-      >
-        {chosen.length === 0 ? <Text variant="caption">{t.tapInOrder}</Text> : null}
-        {chosen.map((index) => (
-          <Token
-            key={index}
-            label={tokens[index]!}
-            disabled={disabled}
-            onPress={() => setChosen((c) => c.filter((i) => i !== index))}
-          />
-        ))}
-      </View>
-      <View style={styles.bank}>
-        {bank.map(({ text, index }) => (
-          <Token
-            key={index}
-            label={text}
-            used={chosen.includes(index)}
-            disabled={disabled || chosen.includes(index)}
-            onPress={() => setChosen((c) => [...c, index])}
-          />
-        ))}
-      </View>
+      {/* Tocar pone o saca; mantener apretado (o arrastrar) mueve la ficha a cualquier hueco. */}
+      <WordOrderBoard
+        tokens={tokens}
+        bankOrder={bankOrder}
+        chosen={chosen}
+        onChange={setChosen}
+        disabled={disabled}
+        style={styles.board}
+        answerStyle={[styles.sentence, chosen.length === 0 && styles.sentenceEmpty]}
+        answerActiveStyle={styles.sentenceActive}
+        bankStyle={styles.bank}
+        answerLabel={t.yourSentence}
+        emptyAnswer={<Text variant="caption">{t.tapInOrder}</Text>}
+        caretStyle={styles.caret}
+        gap={spacing.sm}
+        renderToken={(label, variant, pressed) => (
+          <View
+            style={[
+              styles.token,
+              (variant === 'used' || variant === 'dragSource') && styles.tokenUsed,
+              variant === 'lifted' && styles.tokenLifted,
+              pressed && styles.pressed,
+            ]}
+          >
+            <TargetText
+              variant="bodyStrong"
+              color={variant === 'used' ? 'textSubtle' : 'textStrong'}
+            >
+              {label}
+            </TargetText>
+          </View>
+        )}
+      />
     </AnswerLayout>
-  );
-}
-
-function Token({
-  label,
-  onPress,
-  disabled,
-  used,
-}: {
-  label: string;
-  onPress: () => void;
-  disabled?: boolean;
-  used?: boolean;
-}) {
-  const styles = useStyles();
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      disabled={disabled}
-      onPress={onPress}
-      style={({ pressed }) => [styles.token, used && styles.tokenUsed, pressed && styles.pressed]}
-    >
-      <TargetText variant="bodyStrong" color={used ? 'textSubtle' : 'textStrong'}>
-        {label}
-      </TargetText>
-    </Pressable>
   );
 }
 
@@ -500,6 +482,17 @@ const useStyles = themedStyles(() =>
       backgroundColor: colors.surface,
     },
     sentenceEmpty: { justifyContent: 'center', borderStyle: 'dashed' },
+    sentenceActive: { borderColor: colors.primaryBright },
+    board: { gap: spacing.lg },
+    caret: { backgroundColor: colors.primaryBright },
+    tokenLifted: {
+      borderColor: colors.primaryBright,
+      backgroundColor: colors.surfaceHighlight,
+      shadowColor: '#000',
+      shadowOpacity: 0.35,
+      shadowRadius: 10,
+      shadowOffset: { width: 0, height: 6 },
+    },
     bank: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, justifyContent: 'center' },
     token: {
       minHeight: MIN_TOUCH + 4,

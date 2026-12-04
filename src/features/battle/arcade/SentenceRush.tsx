@@ -1,10 +1,9 @@
-import { Undo2 } from 'lucide-react-native';
 import { useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import Animated, { FadeIn, useReducedMotion, ZoomIn } from 'react-native-reanimated';
 
 import type { ArcadeAnswer, ChallengeView } from '@shared/arcade';
 
+import { WordOrderBoard } from '@/features/learning/components/WordOrderBoard';
 import { TargetText } from '@/features/learning/readings';
 import { useStrings } from '@/i18n';
 
@@ -13,9 +12,15 @@ import { ARCADE_TOUCH, arcade, arcadeRadii, arcadeText } from './theme';
 
 type View_ = Extract<ChallengeView, { kind: 'sentence' }>;
 
+const GAP = 8;
+/** Los bloques de abajo, en el orden en que llegan (el servidor ya los mezcla). */
+const identity = (n: number) => Array.from({ length: n }, (_, i) => i);
+
 /**
- * Sentence Rush: la consigna en el idioma de apoyo y los bloques mezclados. Se tocan en orden; los
- * elegidos suben a la frase. «Deshacer» saca el último. Al usar todos se envía solo (una vez).
+ * Sentence Rush: la consigna en el idioma de apoyo y los bloques mezclados. Igual que en las
+ * lecciones: tocar pone o saca una palabra, y mantenerla apretada (o arrastrarla) la mueve a
+ * cualquier hueco de la frase o la devuelve abajo. Con todas puestas se envía con «Listo» (así se
+ * puede corregir el orden antes).
  */
 export function SentenceRush({
   view,
@@ -25,21 +30,15 @@ export function SentenceRush({
   onAnswer: (answer: ArcadeAnswer) => void;
 }) {
   const t = useStrings(arcadeStrings);
-  const reduceMotion = useReducedMotion();
   const [order, setOrder] = useState<number[]>([]);
+  const [bankOrder] = useState(() => identity(view.tokens.length));
   const sent = useRef(false);
+  const complete = order.length === view.tokens.length;
 
-  const pick = (i: number) => {
-    if (sent.current || order.includes(i)) return;
-    const next = [...order, i];
-    setOrder(next);
-    if (next.length === view.tokens.length) {
-      sent.current = true;
-      onAnswer({ kind: 'sentence', order: next });
-    }
-  };
-  const undo = () => {
-    if (!sent.current) setOrder(order.slice(0, -1));
+  const send = () => {
+    if (sent.current || !complete) return;
+    sent.current = true;
+    onAnswer({ kind: 'sentence', order });
   };
 
   return (
@@ -47,55 +46,54 @@ export function SentenceRush({
       <Text style={arcadeText.label}>{t.sentenceHint}</Text>
       <Text style={styles.translation}>{view.translation}</Text>
 
-      <View style={styles.built} accessibilityLiveRegion="polite">
-        {order.map((i) => (
-          <Animated.View
-            key={i}
-            entering={reduceMotion ? undefined : ZoomIn.duration(140)}
-            style={[styles.block, styles.blockPlaced]}
+      <WordOrderBoard
+        tokens={view.tokens}
+        bankOrder={bankOrder}
+        chosen={order}
+        onChange={(next) => !sent.current && setOrder(next)}
+        answerStyle={styles.built}
+        answerActiveStyle={styles.builtActive}
+        bankStyle={styles.pool}
+        emptyAnswer={<View style={styles.placeholder} />}
+        caretStyle={styles.caret}
+        gap={GAP}
+        renderToken={(label, variant, pressed) => (
+          <View
+            style={[
+              styles.block,
+              variant === 'placed' && styles.blockPlaced,
+              variant === 'lifted' && styles.blockLifted,
+              (variant === 'used' || variant === 'dragSource') && styles.blockGhost,
+              pressed && styles.pressed,
+            ]}
           >
-            <TargetText style={styles.blockText}>{view.tokens[i]!}</TargetText>
-          </Animated.View>
-        ))}
-        {order.length === 0 ? <View style={styles.placeholder} /> : null}
-      </View>
-
-      <View style={styles.pool}>
-        {view.tokens.map((token, i) =>
-          order.includes(i) ? (
-            <View key={i} style={[styles.block, styles.blockGhost]}>
-              <TargetText style={[styles.blockText, styles.ghostText]}>{token}</TargetText>
-            </View>
-          ) : (
-            <Animated.View key={i} entering={reduceMotion ? undefined : FadeIn.duration(120)}>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={token}
-                onPress={() => pick(i)}
-                style={({ pressed }) => [styles.block, pressed && styles.pressed]}
-              >
-                <TargetText style={styles.blockText}>{token}</TargetText>
-              </Pressable>
-            </Animated.View>
-          ),
+            <TargetText
+              style={[
+                styles.blockText,
+                variant === 'used' && styles.ghostText,
+                variant === 'dragSource' && styles.dragSourceText,
+              ]}
+            >
+              {label}
+            </TargetText>
+          </View>
         )}
-      </View>
+      />
 
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={t.undo}
-        accessibilityState={{ disabled: order.length === 0 }}
-        disabled={order.length === 0}
-        onPress={undo}
+        accessibilityLabel={t.sentenceSend}
+        accessibilityState={{ disabled: !complete }}
+        disabled={!complete}
+        onPress={send}
         hitSlop={8}
         style={({ pressed }) => [
-          styles.undo,
-          order.length === 0 && styles.disabled,
+          styles.send,
+          !complete && styles.disabled,
           pressed && styles.pressed,
         ]}
       >
-        <Undo2 color={arcade.muted} size={18} />
-        <Text style={styles.undoText}>{t.undo}</Text>
+        <Text style={styles.sendText}>{t.sentenceSend}</Text>
       </Pressable>
     </View>
   );
@@ -110,7 +108,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     alignContent: 'center',
     justifyContent: 'center',
-    gap: 8,
+    gap: GAP,
     padding: 12,
     borderRadius: arcadeRadii.card,
     borderWidth: 2,
@@ -118,8 +116,10 @@ const styles = StyleSheet.create({
     borderColor: arcade.violet,
     backgroundColor: arcade.bgDeep,
   },
+  builtActive: { borderColor: arcade.violetGlow, borderStyle: 'solid' },
   placeholder: { height: ARCADE_TOUCH },
   pool: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 10 },
+  caret: { backgroundColor: arcade.violetGlow },
   block: {
     minHeight: ARCADE_TOUCH,
     minWidth: ARCADE_TOUCH,
@@ -133,20 +133,29 @@ const styles = StyleSheet.create({
     borderBottomWidth: 4,
   },
   blockPlaced: { borderColor: arcade.violetGlow, backgroundColor: arcade.violet },
+  blockLifted: {
+    borderColor: arcade.violetGlow,
+    backgroundColor: arcade.violet,
+    shadowColor: '#000',
+    shadowOpacity: 0.45,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 8 },
+  },
   blockGhost: { backgroundColor: 'transparent', borderStyle: 'dashed' },
   blockText: { ...arcadeText.option },
   ghostText: { opacity: 0 },
-  undo: {
-    alignSelf: 'center',
-    flexDirection: 'row',
+  dragSourceText: { opacity: 0.35 },
+  send: {
+    alignSelf: 'stretch',
     alignItems: 'center',
-    gap: 6,
-    minHeight: 44,
-    paddingHorizontal: 16,
+    justifyContent: 'center',
+    minHeight: ARCADE_TOUCH,
     borderRadius: arcadeRadii.pill,
-    backgroundColor: arcade.card,
+    backgroundColor: arcade.violet,
+    borderWidth: 2,
+    borderColor: arcade.violetGlow,
   },
-  undoText: { color: arcade.muted, fontSize: 14, fontWeight: '700' },
-  disabled: { opacity: 0.4 },
+  sendText: { color: '#FFFFFF', fontSize: 17, fontWeight: '800' },
+  disabled: { opacity: 0.35 },
   pressed: { transform: [{ scale: 0.95 }] },
 });
