@@ -13,6 +13,7 @@ import { speak, spokenText } from '../speech';
 import { formatDialogue } from '@shared/dialogue';
 
 import { playerStrings, promptStrings, speakAnswerStrings } from '../strings';
+import { BlankSentence, type BlankFill } from './BlankSentence';
 import { ContextStimulus } from './ContextStimulus';
 import { ExerciseTag } from './ExerciseTag';
 import { FoxBubble } from './FoxBubble';
@@ -30,6 +31,7 @@ export function ExercisePrompt({
   newWord,
   picture,
   emojis,
+  blankFill,
 }: {
   exercise: Exercise;
   answered?: boolean;
@@ -49,6 +51,8 @@ export function ExercisePrompt({
   picture?: string | null;
   /** Emojis de las palabras de la frase (completar, ordenar, diálogo): adornan el globo del zorro. */
   emojis?: readonly string[];
+  /** «Completar»: lo que va dentro del hueco (la opción elegida o, ya corregida, la respuesta). */
+  blankFill?: BlankFill | null;
 }) {
   const styles = useStyles();
   const t = useStrings(promptStrings);
@@ -198,7 +202,7 @@ export function ExercisePrompt({
       {p.type === 'fill_blank' ? (
         <View style={styles.stage}>
           <FoxBubble pose="thinking" large emojis={emojis}>
-            <BubbleText text={p.sentence} />
+            <BlankSentence text={p.sentence} fill={blankFill ?? null} />
             <Text variant="caption">{formatDialogue(p.translation)}</Text>
           </FoxBubble>
         </View>

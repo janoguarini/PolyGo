@@ -156,7 +156,7 @@ describe('escucha en contexto', () => {
     expect(new Set(lines.map((l: { voice: string }) => l.voice))).toEqual(new Set(['a', 'b']));
     expect(lines.map((l: { text: string }) => l.text)).toEqual(p.stimulus.lines.map((l) => l.text));
     // La transcripción no se muestra antes de responder.
-    expect(screen.queryByText('TRANSCRIPCIÓN')).toBeNull();
+    expect(screen.queryByLabelText('Transcripción del audio')).toBeNull();
     for (const l of p.stimulus.lines)
       expect(screen.queryByText(new RegExp(escape(l.text)))).toBeNull();
     expect(screen.getByText(/voz sintetizada/)).toBeTruthy();
@@ -174,17 +174,18 @@ describe('escucha en contexto', () => {
     // Después de responder: transcripción para revisar.
     await choose(first!.answer);
     await check();
-    expect(await screen.findByText('TRANSCRIPCIÓN')).toBeTruthy();
-    for (const l of p.stimulus.lines)
-      expect(
-        screen.getByText(new RegExp(`${escape(l.speaker)}:\\s+${escape(l.text)}`)),
-      ).toBeTruthy();
+    // Ahora en forma de chat: cada burbuja con lo que dijo cada uno.
+    expect(await screen.findByLabelText('Transcripción del audio')).toBeTruthy();
+    for (const l of p.stimulus.lines) {
+      expect(screen.getAllByText(l.text).length).toBeGreaterThan(0);
+      expect(screen.getAllByText(l.speaker).length).toBeGreaterThan(0);
+    }
 
     // La segunda pregunta del mismo audio no lo vuelve a reproducir sola.
     await next();
     expect(screen.getByText(payload(second!).question)).toBeTruthy();
     expect(dialogue).toHaveBeenCalledTimes(3);
-    expect(screen.queryByText('TRANSCRIPCIÓN')).toBeNull();
+    expect(screen.queryByLabelText('Transcripción del audio')).toBeNull();
   });
 
   it('muestra el progreso mientras suena y se puede detener', async () => {

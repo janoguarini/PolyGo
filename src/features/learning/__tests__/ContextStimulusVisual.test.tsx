@@ -204,7 +204,7 @@ describe('fallback', () => {
     await screen.findByText('¡Correcto!');
     expect(screen.queryByText('PLANO')).toBeNull();
     expect(screen.queryByTestId(/stimulus-image-/)).toBeNull();
-    expect(screen.getByText('TRANSCRIPCIÓN')).toBeTruthy();
+    expect(screen.getByLabelText('Transcripción del audio')).toBeTruthy();
   });
 
   it('con otra versión del recurso (otro sha256): no muestra una imagen que no corresponde', async () => {

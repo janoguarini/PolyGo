@@ -1,8 +1,8 @@
 import { useEventListener } from 'expo';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useVideoPlayer, VideoView, type VideoPlayer } from 'expo-video';
-import { useEffect, useRef } from 'react';
-import { Pressable, StyleSheet, useWindowDimensions } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { Image, Pressable, StyleSheet, useWindowDimensions } from 'react-native';
 import Animated, {
   Easing,
   runOnJS,
@@ -25,6 +25,8 @@ import { cheerStrings } from '../strings';
  * pantalla. Su fondo es un color liso: la pantalla usa el mismo y el borde de arriba se difumina.
  */
 const FOX_CHEER_VIDEO = require('../../../../assets/videos/fox-cheer.mp4') as number;
+/** Primer cuadro del video, como foto: se ve aunque el video no llegue a dibujarse. */
+const FOX_CHEER_POSTER = require('../../../../assets/videos/fox-cheer-poster.jpg') as number;
 /** Color de fondo del video (muestreado de sus cuadros). */
 export const FOX_CHEER_BG = '#090918';
 /**
@@ -55,13 +57,20 @@ export function useFoxCheerPlayer(enabled: boolean): VideoPlayer {
 /**
  * Festejo del zorro cada 5 respuestas correctas de la lección: una pantalla propia (tapa la lección)
  * con el video del zorro y «¡5 correctas!». Se va sola cuando termina el video; tocarla la cierra antes.
+ *
+ * Está montado (invisible) durante TODA la lección, no sólo en el festejo: así el video ya está
+ * conectado a su vista y con el primer cuadro dibujado cuando llegan las 5 correctas. Montarlo recién
+ * ahí hacía que en el iPhone el video tardara en aparecer y, como el festejo dura 1,2 s, a veces se
+ * oía el «¡wujuu!» sin ver al zorro. Además, debajo del video está la foto fija del zorro (su primer
+ * cuadro, incluida en la app): si el video no llega a dibujarse, el zorro se ve igual. Siempre.
+ * `count` null = escondido.
  */
 export function FoxCheer({
   count,
   player,
   onDone,
 }: {
-  count: number;
+  count: number | null;
   player: VideoPlayer;
   onDone: () => void;
 }) {
@@ -73,30 +82,51 @@ export function FoxCheer({
   const opacity = useSharedValue(0);
   // 0 = abajo, fuera de la pantalla; 1 = en su lugar.
   const rise = useSharedValue(0);
-  const closing = useRef(false);
+  const closing = useRef(true);
+  // El video ya dibujó su primer cuadro: desde ahí tapa la foto (que queda abajo por las dudas).
+  const [videoReady, setVideoReady] = useState(false);
+  // El festejo a la vista: se fija al llegar un número nuevo y se borra al terminar de irse.
+  const [shown, setShown] = useState<number | null>(null);
+  const [lastCount, setLastCount] = useState<number | null>(null);
+  if (count !== lastCount) {
+    setLastCount(count);
+    if (count !== null) setShown(count);
+  }
 
+  const finish = () => {
+    setShown(null);
+    onDone();
+  };
   const close = () => {
     if (closing.current) return;
     closing.current = true;
+    player.pause();
     rise.value = withTiming(0, { duration: EXIT_MS, easing: Easing.in(Easing.cubic) });
     opacity.value = withTiming(0, { duration: EXIT_MS }, (done) => {
-      if (done) runOnJS(onDone)();
+      if (done) runOnJS(finish)();
     });
   };
 
   useEffect(() => {
+    if (count === null) {
+      // La lección siguió sin esperar al festejo: se va (si estaba a la vista).
+      close();
+      return;
+    }
+    closing.current = false;
     opacity.value = withTiming(1, { duration: 120 });
     rise.value = withTiming(1, { duration: ENTER_MS, easing: Easing.out(Easing.back(1.6)) });
     // Desde el principio (el mismo reproductor sirve para todos los festejos de la lección).
-    player.replay();
+    try {
+      player.replay();
+    } catch {
+      // Sin video igual se ve la foto del zorro.
+    }
     const cap = setTimeout(close, CLOSE_AT_MS);
-    return () => {
-      clearTimeout(cap);
-      player.pause();
-    };
-    // Una vez por festejo (el componente se monta con key = número de correctas).
+    return () => clearTimeout(cap);
+    // Una vez por festejo (cambia `count`: 5, 10, 15…).
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [count]);
   useEventListener(player, 'playToEnd', close);
 
   const style = useAnimatedStyle(() => ({ opacity: opacity.value }));
@@ -106,40 +136,61 @@ export function FoxCheer({
   const titleStyle = useAnimatedStyle(() => ({
     transform: [{ scale: 0.7 + rise.value * 0.3 }],
   }));
+  const visible = shown !== null;
   // Una frase distinta cada vez (5, 10, 15…), siempre la misma para el mismo número.
-  const line = t.lines[(Math.floor(count / 5) - 1) % t.lines.length]!;
+  const line = visible ? t.lines[(Math.floor(shown / 5) - 1) % t.lines.length]! : '';
 
   return (
-    <Animated.View style={[StyleSheet.absoluteFill, styles.screen, style]}>
+    <Animated.View
+      style={[StyleSheet.absoluteFill, styles.screen, style]}
+      pointerEvents={visible ? 'auto' : 'none'}
+      accessibilityElementsHidden={!visible}
+      importantForAccessibility={visible ? 'auto' : 'no-hide-descendants'}
+    >
       <Pressable
         style={styles.fill}
         onPress={close}
+        disabled={!visible}
         accessibilityRole="button"
-        accessibilityLabel={`${t.title(count)} ${line}`}
+        accessibilityLabel={visible ? `${t.title(shown)} ${line}` : undefined}
         accessibilityLiveRegion="polite"
       >
         <Animated.View style={[styles.titles, titleStyle]}>
-          <Text variant="display" color="textStrong" align="center">
-            {t.title(count)}
-          </Text>
-          <Text variant="title" color="gold" align="center">
-            {line}
-          </Text>
+          {visible ? (
+            <>
+              <Text variant="display" color="textStrong" align="center">
+                {t.title(shown)}
+              </Text>
+              <Text variant="title" color="gold" align="center">
+                {line}
+              </Text>
+            </>
+          ) : null}
         </Animated.View>
         <Animated.View
           style={[{ width: videoWidth, height: videoHeight }, foxStyle]}
           pointerEvents="none"
         >
+          <Image
+            source={FOX_CHEER_POSTER}
+            style={[StyleSheet.absoluteFill, { width: videoWidth, height: videoHeight }]}
+            resizeMode="contain"
+            fadeDuration={0}
+          />
           <VideoView
             player={player}
-            style={{ width: videoWidth, height: videoHeight }}
+            style={{ width: videoWidth, height: videoHeight, opacity: videoReady ? 1 : 0 }}
             contentFit="contain"
             nativeControls={false}
             allowsPictureInPicture={false}
+            // Android: la vista se anima (opacidad y desplazamiento); SurfaceView no lo respeta.
+            surfaceType="textureView"
+            useExoShutter={false}
+            onFirstFrameRender={() => setVideoReady(true)}
           />
           <LinearGradient colors={[FOX_CHEER_BG, `${FOX_CHEER_BG}00`]} style={styles.fadeTop} />
         </Animated.View>
-        <Confetti pieces={20} />
+        {visible ? <Confetti key={shown} pieces={20} /> : null}
       </Pressable>
     </Animated.View>
   );

@@ -9,7 +9,7 @@ import type {
   StimulusVisual,
 } from '@shared/exercises';
 
-import { MIN_TOUCH, Text, colors, radii, spacing, themedStyles } from '@/design-system';
+import { Avatar, MIN_TOUCH, Text, colors, radii, spacing, themedStyles } from '@/design-system';
 import { useStrings } from '@/i18n';
 
 import { TargetText, useSessionLanguage } from '../readings';
@@ -168,6 +168,11 @@ function ListeningCard({
         {stimulus.speakers.length > 1 ? t.conversation : t.voiceMessage}
       </Text>
       <StimulusVisualSlot visual={stimulus.visual} answered={answered} at="with_stimulus" />
+      <ChatDialogue
+        stimulus={stimulus}
+        revealed={answered || noAudio}
+        playingLine={playing ? audio.line : null}
+      />
       <View style={styles.controls}>
         <Pressable
           accessibilityRole="button"
@@ -215,20 +220,79 @@ function ListeningCard({
           {t.oneVoice(language)}
         </Text>
       ) : null}
-      {answered || noAudio ? (
-        <View style={styles.transcript} accessibilityLabel={t.transcriptLabel}>
-          <Text variant="overline">{t.transcript}</Text>
-          {stimulus.lines.map((l, i) => (
-            <Text key={i} variant="body" color="textStrong">
-              <Text variant="bodyStrong" color="primarySoft">
-                {l.speaker}:{' '}
-              </Text>
-              {l.text}
-            </Text>
-          ))}
-        </View>
-      ) : null}
       <StimulusVisualSlot visual={stimulus.visual} answered={answered} at="after_answer" />
+    </View>
+  );
+}
+
+/**
+ * Avatares de los dos personajes del diálogo: el zorro clásico a la izquierda y el zorro estudiante
+ * (skin Académico) a la derecha. Los avatares viejos (panda, gato) no se usan acá.
+ */
+const SPEAKER_AVATARS = ['skin-classic', 'skin-academic'] as const;
+
+/**
+ * El diálogo como un chat: cada personaje con su avatar, uno a la izquierda y otro a la derecha, y la
+ * línea que suena resaltada. Antes de responder las burbujas van tapadas («• • •»): leer la
+ * transcripción invalidaría la escucha. Después (o sin audio) muestran el texto.
+ */
+function ChatDialogue({
+  stimulus,
+  revealed,
+  playingLine,
+}: {
+  stimulus: ListeningStimulus;
+  revealed: boolean;
+  playingLine: number | null;
+}) {
+  const styles = useStyles();
+  const t = useStrings(stimulusStrings);
+  const sideOf = new Map(stimulus.speakers.map((s, i) => [s.name, i % 2]));
+  return (
+    <View style={styles.chat} accessibilityLabel={revealed ? t.transcriptLabel : undefined}>
+      {stimulus.lines.map((line, i) => {
+        const side = sideOf.get(line.speaker) ?? 0;
+        const right = side === 1;
+        const active = playingLine === i;
+        // Primera línea de una tanda del mismo personaje: lleva avatar y nombre.
+        const first = i === 0 || stimulus.lines[i - 1]!.speaker !== line.speaker;
+        return (
+          <View key={i} style={[styles.chatRow, right && styles.chatRowRight]}>
+            <View style={styles.chatAvatar}>
+              {first ? <Avatar avatarId={SPEAKER_AVATARS[side]} size={40} /> : null}
+            </View>
+            <View style={[styles.chatColumn, right && styles.chatColumnRight]}>
+              {first ? (
+                <Text variant="caption" color="textMuted">
+                  {line.speaker}
+                </Text>
+              ) : null}
+              <View
+                style={[
+                  styles.chatBubble,
+                  right ? styles.chatBubbleRight : styles.chatBubbleLeft,
+                  active && styles.chatBubbleActive,
+                ]}
+              >
+                {revealed ? (
+                  <TargetText variant="body" color="textStrong">
+                    {line.text}
+                  </TargetText>
+                ) : (
+                  <Text
+                    variant="bodyStrong"
+                    color={active ? 'info' : 'textMuted'}
+                    accessibilityElementsHidden
+                    importantForAccessibility="no"
+                  >
+                    {active ? '🔊  • • •' : '• • •'}
+                  </Text>
+                )}
+              </View>
+            </View>
+          </View>
+        );
+      })}
     </View>
   );
 }
@@ -304,6 +368,30 @@ const useStyles = themedStyles(() =>
       borderTopWidth: 1,
       borderTopColor: colors.border,
     },
+    chat: { gap: spacing.sm, paddingVertical: spacing.xs },
+    chatRow: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.sm },
+    chatRowRight: { flexDirection: 'row-reverse' },
+    chatAvatar: { width: 40 },
+    chatColumn: { flexShrink: 1, maxWidth: '80%', gap: 2, alignItems: 'flex-start' },
+    chatColumnRight: { alignItems: 'flex-end' },
+    chatBubble: {
+      paddingHorizontal: spacing.md,
+      paddingVertical: spacing.sm,
+      borderRadius: radii.lg,
+      borderWidth: 1.5,
+    },
+    chatBubbleLeft: {
+      borderBottomLeftRadius: 4,
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+    },
+    chatBubbleRight: {
+      borderBottomRightRadius: 4,
+      backgroundColor: colors.surfaceHighlight,
+      borderColor: colors.brandBorder,
+    },
+    // La línea que está sonando.
+    chatBubbleActive: { borderColor: colors.info, transform: [{ scale: 1.03 }] },
     controls: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
     play: {
       width: 72,

@@ -31,6 +31,8 @@ interface Props {
    * tal cual, sin volver a mezclar: lo mostrado es exactamente lo registrado.
    */
   shownOptions?: readonly string[] | null;
+  /** Opción elegida (antes de comprobar): «Completar» la muestra dentro del hueco de la frase. */
+  onSelect?: (value: string | null) => void;
 }
 
 /** Zona de respuesta según el tipo de ejercicio. Siempre termina con "Comprobar". */
@@ -96,6 +98,7 @@ function ChoiceInput({
   onSubmit,
   options,
   shownOptions,
+  onSelect,
 }: Props & { options: string[] }) {
   const styles = useStyles();
   const t = useStrings(answerInputStrings);
@@ -124,7 +127,10 @@ function ChoiceInput({
             accessibilityRole="radio"
             accessibilityState={{ selected: selected === option, disabled }}
             disabled={disabled}
-            onPress={() => setSelected(option)}
+            onPress={() => {
+              setSelected(option);
+              onSelect?.(option);
+            }}
             style={({ pressed }) => [
               styles.option,
               grid && styles.gridCard,

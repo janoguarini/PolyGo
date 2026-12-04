@@ -956,6 +956,8 @@ export const playerStrings = defineStrings({
     checkFailed: 'No pudimos comprobar tu respuesta. Revisa tu conexión.',
     checking: 'Comprobando…',
     retry: 'Reintentar',
+    streak: (n: number) => `${n} seguidas`,
+    streakLabel: (n: number) => `${n} respuestas correctas seguidas`,
   },
   en: {
     exit: 'Exit session',
@@ -970,6 +972,8 @@ export const playerStrings = defineStrings({
     checkFailed: 'We couldn’t check your answer. Check your connection.',
     checking: 'Checking…',
     retry: 'Try again',
+    streak: (n: number) => `${n} in a row`,
+    streakLabel: (n: number) => `${n} correct answers in a row`,
   },
   'pt-BR': {
     exit: 'Sair da sessão',
@@ -983,6 +987,8 @@ export const playerStrings = defineStrings({
     checkFailed: 'Não conseguimos verificar sua resposta. Confira sua conexão.',
     checking: 'Verificando…',
     retry: 'Tentar de novo',
+    streak: (n: number) => `${n} seguidas`,
+    streakLabel: (n: number) => `${n} respostas certas seguidas`,
   },
   it: {
     exit: 'Esci dalla sessione',
@@ -996,6 +1002,8 @@ export const playerStrings = defineStrings({
     checkFailed: 'Non siamo riusciti a controllare la tua risposta. Controlla la connessione.',
     checking: 'Controllo in corso…',
     retry: 'Riprova',
+    streak: (n: number) => `${n} di fila`,
+    streakLabel: (n: number) => `${n} risposte giuste di fila`,
   },
   fr: {
     exit: 'Quitter la session',
@@ -1010,6 +1018,8 @@ export const playerStrings = defineStrings({
     checkFailed: 'Impossible de vérifier ta réponse. Vérifie ta connexion.',
     checking: 'Vérification…',
     retry: 'Réessayer',
+    streak: (n: number) => `${n} d’affilée`,
+    streakLabel: (n: number) => `${n} bonnes réponses d’affilée`,
   },
 });
 

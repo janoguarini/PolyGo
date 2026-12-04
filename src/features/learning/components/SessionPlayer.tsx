@@ -39,6 +39,8 @@ import { AnswerRecap } from './AnswerRecap';
 import { ExercisePrompt } from './ExercisePrompt';
 import { FOX_CHEER_SOUND_DELAY_MS, FoxCheer, useFoxCheerPlayer } from './FoxCheer';
 import { FeedbackPanel } from './FeedbackPanel';
+import type { BlankFill } from './BlankSentence';
+import { LessonStreak, trailingCorrect } from './LessonStreak';
 import { SpeakAnswer } from './SpeakAnswer';
 
 /** Reloj de pared para medir tiempos de respuesta (sólo en efectos y manejadores de eventos). */
@@ -186,6 +188,8 @@ export function SessionPlayer({
   const [keyboardFor, setKeyboardFor] = useState<ReadonlySet<string>>(() => new Set());
   // Ejercicios en los que se tocó la palabra nueva para ver su significado.
   const [hintsRevealed, setHintsRevealed] = useState<ReadonlySet<string>>(() => new Set());
+  // «Completar»: la opción tocada (por intento), para mostrarla dentro del hueco de la frase.
+  const [picked, setPicked] = useState<{ key: string; value: string } | null>(null);
 
   useEffect(() => {
     if (state.phase === 'answering') shownAt.current = nowMs();
@@ -374,6 +378,15 @@ export function SessionPlayer({
   const picture = translationPicture(exercise, words, pictures);
   const emojis = sentenceEmojis(exercise, pictures);
   const badge = badges?.[exercise.id];
+  const pickKey = `${exercise.id}-${attemptNumber}`;
+  const blankFill: BlankFill | null =
+    exercise.type !== 'fill_blank'
+      ? null
+      : state.phase === 'feedback' && state.lastVerdict && state.lastAnswer !== null
+        ? { value: state.lastAnswer, status: state.lastVerdict.correct ? 'correct' : 'wrong' }
+        : picked?.key === pickKey
+          ? { value: picked.value, status: 'picked' }
+          : null;
 
   return (
     <SafeAreaView style={styles.fill} edges={['top', 'bottom']}>
@@ -394,6 +407,8 @@ export function SessionPlayer({
           <View style={styles.flex}>
             <ProgressBar value={progress(state)} height={10} accessibilityLabel={t.progress} />
           </View>
+          {/* Racha dentro de la lección («🔥 3 seguidas»): va con el festejo del zorro. */}
+          {cheerEvery ? <LessonStreak count={trailingCorrect(state.attempts)} /> : null}
         </View>
 
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
@@ -436,6 +451,7 @@ export function SessionPlayer({
             noAudio={listeningPaused}
             picture={picture}
             emojis={emojis}
+            blankFill={blankFill}
             newWord={
               newWord
                 ? {
@@ -501,6 +517,11 @@ export function SessionPlayer({
                   shownOptions={shownOptions?.[exercise.id]}
                   disabled={state.phase !== 'answering' || pending !== null}
                   onSubmit={handleSubmit}
+                  onSelect={
+                    exercise.type === 'fill_blank'
+                      ? (value) => setPicked(value === null ? null : { key: pickKey, value })
+                      : undefined
+                  }
                 />
               )}
               {pending ? (
@@ -521,12 +542,12 @@ export function SessionPlayer({
           )}
         </ScrollView>
       </KeyboardAvoidingView>
-      {cheer !== null ? (
+      {/* Montado toda la lección (invisible): el zorro aparece al instante y siempre se ve. */}
+      {cheerEvery ? (
         <FoxCheer
-          key={cheer}
           count={cheer}
           player={cheerPlayer}
-          onDone={() => setCheerDone(cheer)}
+          onDone={() => setCheerDone(correctCount)}
         />
       ) : null}
     </SafeAreaView>
