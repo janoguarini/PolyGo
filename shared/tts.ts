@@ -23,6 +23,27 @@ export interface TtsVoiceConfig {
   googleLocale: string;
   /** Nombre completo de la voz en Google, por hablante. */
   voices: Record<TtsSlot, string>;
+  /**
+   * Tanda de audios publicada. Subirla manda todos los audios del idioma a carpetas nuevas
+   * (`<voz>-r<n>`): el teléfono guarda cada audio por su ruta, así que es la única forma de que
+   * deje de usar uno viejo que salió mal. La app no cambia: arma la ruta con lo que dice el manifest.
+   */
+  revision?: number;
+}
+
+/** Carpeta del bucket de un hablante (lo que el manifest publica como «voz»). */
+export function ttsVoiceFolder(config: TtsVoiceConfig, slot: TtsSlot): string {
+  const voice = config.voices[slot];
+  return config.revision && config.revision > 1 ? `${voice}-r${config.revision}` : voice;
+}
+
+/**
+ * Lo que de verdad se le pide al sintetizador para un texto: sin las pistas entre paréntesis (van en
+ * el idioma de apoyo, p. ej. «How did you feel? (muy avergonzado)», y la voz del curso las leía en voz
+ * alta). La clave sigue siendo la del texto completo, que es lo que la app pide.
+ */
+export function ttsSpeechText(text: string): string {
+  return spokenText(text.replace(/\s*[(（][^()（）]*[)）]/g, ' '));
 }
 
 /**
@@ -30,15 +51,37 @@ export interface TtsVoiceConfig {
  * se distingan. Inglés y español las eligió el equipo de oído (2026-11-27); el resto, Kore y Puck. El script verifica con voices.list que existan antes de generar nada.
  */
 export const TTS_VOICES: Record<string, TtsVoiceConfig> = {
-  en: { googleLocale: 'en-US', voices: { a: 'en-US-Chirp3-HD-Leda', b: 'en-US-Chirp3-HD-Orus' } },
-  it: { googleLocale: 'it-IT', voices: { a: 'it-IT-Chirp3-HD-Kore', b: 'it-IT-Chirp3-HD-Puck' } },
-  pt: { googleLocale: 'pt-BR', voices: { a: 'pt-BR-Chirp3-HD-Kore', b: 'pt-BR-Chirp3-HD-Puck' } },
+  // Tanda 2 (2026-12-03): palabras cortas que habían salido mudas, pistas entre paréntesis y pinyin.
+  en: {
+    googleLocale: 'en-US',
+    voices: { a: 'en-US-Chirp3-HD-Leda', b: 'en-US-Chirp3-HD-Orus' },
+    revision: 2,
+  },
+  it: {
+    googleLocale: 'it-IT',
+    voices: { a: 'it-IT-Chirp3-HD-Kore', b: 'it-IT-Chirp3-HD-Puck' },
+    revision: 2,
+  },
+  pt: {
+    googleLocale: 'pt-BR',
+    voices: { a: 'pt-BR-Chirp3-HD-Kore', b: 'pt-BR-Chirp3-HD-Puck' },
+    revision: 2,
+  },
   zh: {
     googleLocale: 'cmn-CN',
     voices: { a: 'cmn-CN-Chirp3-HD-Kore', b: 'cmn-CN-Chirp3-HD-Puck' },
+    revision: 2,
   },
-  fr: { googleLocale: 'fr-FR', voices: { a: 'fr-FR-Chirp3-HD-Kore', b: 'fr-FR-Chirp3-HD-Puck' } },
-  es: { googleLocale: 'es-US', voices: { a: 'es-US-Chirp3-HD-Zephyr', b: 'es-US-Chirp3-HD-Orus' } },
+  fr: {
+    googleLocale: 'fr-FR',
+    voices: { a: 'fr-FR-Chirp3-HD-Kore', b: 'fr-FR-Chirp3-HD-Puck' },
+    revision: 2,
+  },
+  es: {
+    googleLocale: 'es-US',
+    voices: { a: 'es-US-Chirp3-HD-Zephyr', b: 'es-US-Chirp3-HD-Orus' },
+    revision: 2,
+  },
 };
 
 /** Índice de un idioma: qué claves hay generadas por hablante. */

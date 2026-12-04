@@ -11,7 +11,17 @@
  * está en el bucket. El manifest de cada idioma lista sólo lo que de verdad se generó.
  * Las claves se leen de .env (el script npm lo carga con --env-file); nunca van en la app.
  */
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { execFile } from 'node:child_process';
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 
 import { CURRICULUM_PATH, type PathUnit } from '../content';
@@ -19,9 +29,20 @@ import { A2_EXPANSION_PATH } from '../content/a2-expansion';
 import { B1_PATH } from '../content/b1';
 import { B2_PATH } from '../content/b2';
 import { COMPREHENSION_PATH, ITEM_REGISTRY_PATH } from '../content/comprehension';
+import { enSrcCourse } from '../content/en-src/course';
+import { EN_SOURCES } from '../content/en-src/localize';
 import { ES_B1_PATH, ES_PATH } from '../content/es-course';
-import { FR_PATH } from '../content/fr-course';
-import { IT_PATH } from '../content/it-course';
+import { FR_B1_PATH, FR_PATH } from '../content/fr-course';
+import { IT_B1_PATH, IT_PATH } from '../content/it-course';
+import { PT_B1_PATH, PT_PATH } from '../content/pt-course';
+import {
+  RANKED_BANK_LANGUAGES,
+  advancedWords,
+  pictureWords,
+  rankedBankWords,
+} from '../content/ranked-bank';
+import { ZH_B1_PATH, ZH_PATH } from '../content/zh-course';
+import { syllables } from '../content/zh-pinyin';
 import {
   TTS_BUCKET,
   TTS_MANIFEST_VERSION,
@@ -31,6 +52,8 @@ import {
   ttsInput,
   ttsKey,
   ttsManifestPath,
+  ttsSpeechText,
+  ttsVoiceFolder,
   type TtsManifest,
   type TtsSlot,
 } from '../shared/tts';
@@ -53,29 +76,60 @@ const ALL_PATHS: readonly PathUnit[] = [
   ...COMPREHENSION_PATH,
   ...ITEM_REGISTRY_PATH,
   ...IT_PATH,
+  ...IT_B1_PATH,
   ...FR_PATH,
+  ...FR_B1_PATH,
+  ...PT_PATH,
+  ...PT_B1_PATH,
+  ...ZH_PATH,
+  ...ZH_B1_PATH,
   ...ES_PATH,
   ...ES_B1_PATH,
   ...B1_PATH,
   ...B2_PATH,
+  // Inglés para hablantes de portugués, italiano y francés: mismo inglés, pistas en otro idioma.
+  ...EN_SOURCES.flatMap((source) =>
+    enSrcCourse(source).path.map((u) => ({ ...u, language: 'en' })),
+  ),
 ];
 
 interface Clip {
   language: string;
   slot: TtsSlot;
   key: string;
+  /** Lo que la app pide (de acá sale la clave). */
   text: string;
+  /** Lo que se sintetiza: sin pistas entre paréntesis y, en chino, el hanzi de un pinyin. */
+  speech: string;
 }
+
+const HAN = /\p{Script=Han}/u;
+const hanCount = (s: string) => [...s].filter((c) => HAN.test(c)).length;
 
 /** Todo lo que la app pronuncia, por idioma y hablante (sin repetir). */
 export function collectClips(): Clip[] {
   const clips = new Map<string, Clip>();
-  const add = (language: string, slot: TtsSlot, raw: string | null | undefined) => {
+  /** `hanzi`: en chino, las formas en caracteres del mismo ejercicio (para decir un pinyin). */
+  const add = (
+    language: string,
+    slot: TtsSlot,
+    raw: string | null | undefined,
+    hanzi: readonly string[] = [],
+  ) => {
     if (!raw || !TTS_VOICES[language]) return;
     const text = spokenText(raw);
     if (!text) return;
+    let speech = ttsSpeechText(raw);
+    // La voz china lee mal el pinyin («wǒ wǎnshang kàn diànshì»): se dice la misma frase en
+    // caracteres, la del ejercicio con tantos caracteres como sílabas. Sin pareja, no lleva audio.
+    if (language === 'zh' && speech && !HAN.test(speech)) {
+      const count = syllables(speech)?.length;
+      speech = (count && hanzi.find((h) => hanCount(h) === count)) || '';
+    }
+    if (!speech) return;
     const key = ttsKey(text);
-    clips.set(`${language}/${slot}/${key}`, { language, slot, key, text });
+    const id = `${language}/${slot}/${key}`;
+    if (!clips.has(id)) clips.set(id, { language, slot, key, text, speech });
   };
 
   for (const { language, unit, lessons } of ALL_PATHS) {
@@ -96,17 +150,33 @@ export function collectClips(): Clip[] {
         }
         // La respuesta correcta se puede escuchar en el resumen (salvo si está en español).
         if (e.type !== 'translation_choice' && e.type !== 'context_choice') {
-          add(language, 'a', e.answer);
-          for (const alt of e.acceptedAnswers ?? []) add(language, 'a', alt);
+          const answers = [e.answer, ...(e.acceptedAnswers ?? [])];
+          const hanzi = answers.filter((a) => HAN.test(a));
+          for (const a of answers) add(language, 'a', a, hanzi);
         }
       }
+    }
+  }
+  // Banco de Ranked (palabras avanzadas y las del microjuego «Imagen»): preguntas de audio.
+  for (const language of RANKED_BANK_LANGUAGES) {
+    for (const words of [rankedBankWords, advancedWords, pictureWords]) {
+      for (const w of words(language)) add(language, 'a', w.text);
     }
   }
   return [...clips.values()].filter((c) => !onlyLangs || onlyLangs.includes(c.language));
 }
 
-const localPath = (c: Clip) =>
-  join(OUT, ttsClipPath(c.language, TTS_VOICES[c.language]!.voices[c.slot], c.key));
+const folderOf = (c: Clip) => ttsVoiceFolder(TTS_VOICES[c.language]!, c.slot);
+const localPath = (c: Clip) => join(OUT, ttsClipPath(c.language, folderOf(c), c.key));
+
+/** El mismo audio en la tanda anterior (para reusarlo si estaba bien y no cambió el texto). */
+function previousPath(c: Clip): string | null {
+  const cfg = TTS_VOICES[c.language]!;
+  const rev = cfg.revision ?? 1;
+  if (rev <= 1) return null;
+  const folder = rev === 2 ? cfg.voices[c.slot] : `${cfg.voices[c.slot]}-r${rev - 1}`;
+  return join(OUT, ttsClipPath(c.language, folder, c.key));
+}
 
 function report(clips: Clip[]) {
   const byLang = new Map<string, { a: number; b: number; chars: number; pending: number }>();
@@ -116,7 +186,7 @@ function report(clips: Clip[]) {
     const exists = existsSync(localPath(c));
     if (!exists) {
       r.pending++;
-      r.chars += ttsInput(c.text).length;
+      r.chars += ttsInput(c.speech).length;
     }
     byLang.set(c.language, r);
   }
@@ -152,21 +222,126 @@ async function checkVoices(key: string, languages: string[]) {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-async function synthesize(key: string, c: Clip): Promise<Buffer> {
+// ---------- Control de cada audio ----------
+//
+// Chirp 3 HD a veces devuelve silencio (o un soplido) para una palabra suelta: «Sì», «sim», «qui»…
+// Pasa al azar, así que cada audio se mide con ffmpeg y, si no tiene voz de verdad, se pide de nuevo
+// con otra forma de escribir lo mismo. ffmpeg: la variable FFMPEG o el que esté en el PATH.
+
+const FFMPEG = process.env.FFMPEG?.trim() || 'ffmpeg';
+
+export interface ClipCheck {
+  ok: boolean;
+  /** Segundos con voz (sin los silencios). */
+  speech: number;
+  /** Pico de volumen en dB (un audio mudo queda por debajo de −30). */
+  peak: number;
+  why?: string;
+}
+
+/** Mide un MP3: cuánto tiene de voz y qué tan fuerte. */
+export async function checkClip(file: string, speech: string): Promise<ClipCheck> {
+  const log = await new Promise<string>((resolve, reject) =>
+    execFile(
+      FFMPEG,
+      [
+        '-hide_banner',
+        '-i',
+        file,
+        '-af',
+        'silencedetect=n=-45dB:d=0.15,volumedetect',
+        '-f',
+        'null',
+        '-',
+      ],
+      { encoding: 'utf8', maxBuffer: 1e7 },
+      (error, _out, stderr) =>
+        error && !stderr
+          ? reject(new Error(`No se pudo correr ffmpeg (${FFMPEG}): ${error.message}`))
+          : resolve(stderr),
+    ),
+  );
+  const d = /Duration: (\d+):(\d+):([\d.]+)/.exec(log);
+  const duration = d ? Number(d[1]) * 3600 + Number(d[2]) * 60 + Number(d[3]) : 0;
+  const peak = Number(/max_volume: (-?[\d.]+) dB/.exec(log)?.[1] ?? -99);
+  let silence = 0;
+  for (const m of log.matchAll(/silence_duration: ([\d.]+)/g)) silence += Number(m[1]);
+  const starts = [...log.matchAll(/silence_start: (-?[\d.]+)/g)].map((m) => Number(m[1]));
+  const ends = log.match(/silence_end/g)?.length ?? 0;
+  if (starts.length > ends) silence += duration - starts[starts.length - 1]!;
+  const voiced = Math.max(0, duration - silence);
+  // Tope generoso para atrapar audios que se van de largo (la voz inventa o repite).
+  const units = hanCount(speech) * 2.5 + speech.replace(HAN, '').length;
+  const longest = 2 + units * 0.2;
+  const why =
+    peak < -20
+      ? `mudo (pico ${peak} dB)`
+      : voiced < 0.18
+        ? `sin voz (${voiced.toFixed(2)} s)`
+        : voiced > longest
+          ? `demasiado largo (${voiced.toFixed(1)} s)`
+          : undefined;
+  return { ok: !why, speech: voiced, peak, why };
+}
+
+/** Formas de pedir lo mismo, en orden: la de siempre primero. */
+function attempts(speech: string): { text?: string; markup?: string }[] {
+  const bare = speech.replace(/[.!?。！？…]+$/u, '');
+  const lower = bare.toLocaleLowerCase();
+  const forms = [
+    { text: ttsInput(speech) },
+    { text: bare },
+    { text: `${bare}!` },
+    { markup: `[pause short] ${bare}.` },
+    { text: `${lower}.` },
+    { text: lower },
+    { markup: `[pause short] ${lower}.` },
+  ];
+  // Cada forma dos veces: la falla es al azar.
+  const seen = new Set<string>();
+  const unique = forms.filter((f) => {
+    const id = JSON.stringify(f);
+    if (seen.has(id)) return false;
+    seen.add(id);
+    return true;
+  });
+  return [...unique, ...unique];
+}
+
+/** Pedidos a Google a la vez (el cupo por minuto de Chirp 3 HD es bajo). */
+let inFlight = 0;
+const waiting: (() => void)[] = [];
+async function withSlot<T>(run: () => Promise<T>): Promise<T> {
+  while (inFlight >= 3) await new Promise<void>((resolve) => waiting.push(resolve));
+  inFlight++;
+  try {
+    return await run();
+  } finally {
+    inFlight--;
+    waiting.shift()?.();
+  }
+}
+
+async function synthesize(
+  key: string,
+  c: Clip,
+  input: { text?: string; markup?: string } = { text: ttsInput(c.speech) },
+): Promise<Buffer> {
   const cfg = TTS_VOICES[c.language]!;
   for (let attempt = 1; ; attempt++) {
     const res = await fetch(`${GOOGLE}/text:synthesize?key=${key}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        input: { text: ttsInput(c.text) },
+        input,
         voice: { languageCode: cfg.googleLocale, name: cfg.voices[c.slot] },
         audioConfig: { audioEncoding: 'MP3', sampleRateHertz: 24000 },
       }),
     });
     if (res.ok) return Buffer.from((await res.json()).audioContent, 'base64');
-    if ((res.status === 429 || res.status >= 500) && attempt < 5) {
-      await sleep(1000 * 2 ** attempt);
+    // 429: cupo por minuto de Google; se espera y se sigue (hasta ~8 minutos en total).
+    if ((res.status === 429 || res.status >= 500) && attempt < 10) {
+      await sleep(Math.min(60_000, 1000 * 2 ** attempt));
       continue;
     }
     throw new Error(
@@ -192,7 +367,8 @@ function writeManifests(clips: Clip[]) {
     const manifest: TtsManifest = {
       version: TTS_MANIFEST_VERSION,
       language,
-      voices: cfg.voices,
+      // La app arma la ruta con esto: la carpeta de la tanda, no el nombre de Google.
+      voices: { a: ttsVoiceFolder(cfg, 'a'), b: ttsVoiceFolder(cfg, 'b') },
       keys: {
         a: generated
           .filter((c) => c.slot === 'a')
@@ -218,18 +394,59 @@ async function generate(clips: Clip[]) {
   if (!key) throw new Error('Falta GOOGLE_TTS_API_KEY en .env');
   const languages = [...new Set(clips.map((c) => c.language))];
   await checkVoices(key, languages);
+  // --redo=archivo.json: ["it/a/<clave>", …] audios que hay que volver a pedir aunque midan bien
+  // (p. ej. los que el reconocimiento de voz marcó porque dicen otra cosa).
+  const redoFile = option('redo');
+  const redo = new Set<string>(redoFile ? JSON.parse(readFileSync(redoFile, 'utf8')) : []);
   const pending = languages.flatMap((lang) =>
     clips.filter((c) => c.language === lang && !existsSync(localPath(c))).slice(0, limit),
   );
-  console.log(`Generando ${pending.length} audios…`);
+  console.log(`Por preparar: ${pending.length} audios…`);
   let done = 0;
-  await pool(pending, 4, async (c) => {
-    const mp3 = await synthesize(key, c);
+  let reused = 0;
+  let made = 0;
+  const failed: { id: string; text: string; speech: string; why: string }[] = [];
+  await pool(pending, 6, async (c) => {
+    const id = `${c.language}/${c.slot}/${c.key}`;
     const path = localPath(c);
     mkdirSync(dirname(path), { recursive: true });
-    writeFileSync(path, mp3);
-    if (++done % 100 === 0) console.log(`  ${done}/${pending.length}`);
+    const before = previousPath(c);
+    // El audio de la tanda anterior sirve si se pidió el mismo texto y mide bien.
+    if (
+      before &&
+      existsSync(before) &&
+      c.speech === c.text &&
+      !redo.has(id) &&
+      (await checkClip(before, c.speech)).ok
+    ) {
+      copyFileSync(before, path);
+      reused++;
+    } else {
+      let why = '';
+      for (const input of attempts(c.speech)) {
+        const mp3 = await withSlot(() => synthesize(key, c, input));
+        const tmp = `${path}.tmp.mp3`;
+        writeFileSync(tmp, mp3);
+        const check = await checkClip(tmp, c.speech);
+        if (check.ok) {
+          writeFileSync(path, mp3);
+          made++;
+          why = '';
+          break;
+        }
+        why = check.why ?? 'falló';
+      }
+      rmSync(`${path}.tmp.mp3`, { force: true });
+      // Sin audio bueno, ese texto queda fuera del índice y la app usa la voz del teléfono.
+      if (why) failed.push({ id, text: c.text, speech: c.speech, why });
+    }
+    if (++done % 500 === 0) console.log(`  ${done}/${pending.length}`);
   });
+  console.log(`Reusados ${reused}, generados ${made}, sin audio bueno ${failed.length}.`);
+  if (failed.length > 0) {
+    writeFileSync(join(OUT, 'failed.json'), JSON.stringify(failed, null, 1));
+    for (const f of failed.slice(0, 30)) console.log(`  ✗ ${f.id} «${f.text}»: ${f.why}`);
+  }
   writeManifests(clips);
 }
 

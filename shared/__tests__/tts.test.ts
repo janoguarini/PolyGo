@@ -1,4 +1,12 @@
-import { TTS_VOICES, spokenText, ttsClipPath, ttsInput, ttsKey } from '../tts';
+import {
+  TTS_VOICES,
+  spokenText,
+  ttsClipPath,
+  ttsInput,
+  ttsKey,
+  ttsSpeechText,
+  ttsVoiceFolder,
+} from '../tts';
 
 describe('voces neurales: contrato entre el script y la app', () => {
   it('la clave no depende de emojis, espacios ni forma Unicode', () => {
@@ -27,5 +35,20 @@ describe('voces neurales: contrato entre el script y la app', () => {
       expect(ttsClipPath(lang, cfg.voices.a, 'abc')).toBe(`${lang}/${cfg.voices.a}/abc.mp3`);
     }
     expect(Object.keys(TTS_VOICES).sort()).toEqual(['en', 'es', 'fr', 'it', 'pt', 'zh']);
+  });
+
+  it('las pistas entre paréntesis no se leen, pero la clave es la del texto completo', () => {
+    expect(ttsSpeechText('How did you feel? (muy avergonzado)')).toBe('How did you feel?');
+    expect(ttsSpeechText('Aonde você vai no sábado? (🎬)')).toBe('Aonde você vai no sábado?');
+    expect(ttsSpeechText('你好（nǐ hǎo）')).toBe('你好');
+    expect(ttsSpeechText('Sì.')).toBe('Sì.');
+    expect(ttsKey('How did you feel? (muy avergonzado)')).not.toBe(ttsKey('How did you feel?'));
+  });
+
+  it('cada tanda va en su carpeta (la app la lee del manifest)', () => {
+    const cfg = { googleLocale: 'it-IT', voices: { a: 'it-IT-Chirp3-HD-Kore', b: 'x' } };
+    expect(ttsVoiceFolder(cfg, 'a')).toBe('it-IT-Chirp3-HD-Kore');
+    expect(ttsVoiceFolder({ ...cfg, revision: 1 }, 'a')).toBe('it-IT-Chirp3-HD-Kore');
+    expect(ttsVoiceFolder({ ...cfg, revision: 2 }, 'a')).toBe('it-IT-Chirp3-HD-Kore-r2');
   });
 });

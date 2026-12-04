@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { Platform } from 'react-native';
 
 import { HAN, languageConfig } from '@shared/languages';
-import { spokenText } from '@shared/tts';
+import { spokenText, ttsSpeechText } from '@shared/tts';
 
 import { configureAudio } from '@/lib/sounds';
 
@@ -116,7 +116,8 @@ export const SPEECH_RATES = {
 export { spokenText };
 
 export function speechInput(text: string, slow = false) {
-  const trimmed = spokenText(text);
+  // Sin las pistas entre paréntesis (van en el idioma de apoyo), igual que los audios neurales.
+  const trimmed = ttsSpeechText(text) || spokenText(text);
   // En chino no hay espacios: es «palabra» si tiene hasta dos caracteres.
   const isWord = HAN.test(trimmed) ? trimmed.length <= 2 : !/\s/.test(trimmed);
   return {
