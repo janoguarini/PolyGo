@@ -25,7 +25,7 @@ export const plusStrings = defineStrings({
     },
     rowA11y: (feature: string, free: boolean | string, plus: boolean) =>
       `${feature}: gratis ${typeof free === 'string' ? free : free ? 'sí' : 'no'}, Plus ${plus ? 'sí' : 'no'}`,
-    trialCell: (n: number) => `${n} pruebas`,
+    trialCell: (n: number) => `${n} gratis`,
     cta: 'Desbloquear Plus',
     ctaSub: 'Cancela cuando quieras',
     saveBadge: (p: number) => `AHORRA ${p}%`,
@@ -111,7 +111,7 @@ export const plusStrings = defineStrings({
     },
     rowA11y: (feature: string, free: boolean | string, plus: boolean) =>
       `${feature}: free ${typeof free === 'string' ? free : free ? 'yes' : 'no'}, Plus ${plus ? 'yes' : 'no'}`,
-    trialCell: (n: number) => `${n} trials`,
+    trialCell: (n: number) => `${n} free`,
     cta: 'Unlock Plus',
     ctaSub: 'Cancel anytime',
     saveBadge: (p: number) => `SAVE ${p}%`,
@@ -196,7 +196,7 @@ export const plusStrings = defineStrings({
     },
     rowA11y: (feature: string, free: boolean | string, plus: boolean) =>
       `${feature}: grátis ${typeof free === 'string' ? free : free ? 'sim' : 'não'}, Plus ${plus ? 'sim' : 'não'}`,
-    trialCell: (n: number) => `${n} testes`,
+    trialCell: (n: number) => `${n} grátis`,
     cta: 'Desbloquear Plus',
     ctaSub: 'Cancele quando quiser',
     saveBadge: (p: number) => `ECONOMIZE ${p}%`,
@@ -281,7 +281,7 @@ export const plusStrings = defineStrings({
     },
     rowA11y: (feature: string, free: boolean | string, plus: boolean) =>
       `${feature}: gratis ${typeof free === 'string' ? free : free ? 'sì' : 'no'}, Plus ${plus ? 'sì' : 'no'}`,
-    trialCell: (n: number) => `${n} prove`,
+    trialCell: (n: number) => `${n} gratis`,
     cta: 'Sblocca Plus',
     ctaSub: 'Disdici quando vuoi',
     saveBadge: (p: number) => `RISPARMIA IL ${p}%`,
@@ -367,7 +367,7 @@ export const plusStrings = defineStrings({
     },
     rowA11y: (feature: string, free: boolean | string, plus: boolean) =>
       `${feature} : gratuit ${typeof free === 'string' ? free : free ? 'oui' : 'non'}, Plus ${plus ? 'oui' : 'non'}`,
-    trialCell: (n: number) => `${n} essais`,
+    trialCell: (n: number) => `${n} gratuites`,
     cta: 'Débloquer Plus',
     ctaSub: 'Résiliable à tout moment',
     saveBadge: (p: number) => `ÉCONOMISE ${p} %`,
