@@ -19,9 +19,14 @@ jest.mock('expo-haptics', () => ({
 }));
 jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
 // El aviso del marco de rango lee tu perfil y equipa con el servidor.
-const mockProfile: { frame_id: string | null; avatar_id: string } = { frame_id: null, avatar_id: 'skin-classic' };
+const mockProfile: { frame_id: string | null; avatar_id: string } = {
+  frame_id: null,
+  avatar_id: 'skin-classic',
+};
 const mockEquip = jest.fn();
-jest.mock('@/features/profile/hooks', () => ({ useMyProfile: () => ({ data: { profile: mockProfile } }) }));
+jest.mock('@/features/profile/hooks', () => ({
+  useMyProfile: () => ({ data: { profile: mockProfile } }),
+}));
 jest.mock('@/features/cosmetics/api', () => ({
   useEquipCosmetic: () => ({ mutate: mockEquip, isPending: false, isError: false }),
 }));
@@ -160,7 +165,10 @@ describe('celebración en el resultado', () => {
     );
     expect(screen.getByText('¡Desbloqueaste el marco de Plata!')).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Ponérmelo' }));
-    expect(mockEquip).toHaveBeenCalledWith({ kind: 'frame', itemId: 'frame_rank' }, expect.anything());
+    expect(mockEquip).toHaveBeenCalledWith(
+      { kind: 'frame', itemId: 'frame_rank' },
+      expect.anything(),
+    );
   });
 
   it('al entrar al ranking también avisa (Bronce); si ya lo tenías puesto, sólo que cambió', async () => {

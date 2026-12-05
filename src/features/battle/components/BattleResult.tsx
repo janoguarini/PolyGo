@@ -22,7 +22,7 @@ import { TierBadge } from '@/features/profile/components/AchievementBadge';
 import { useRankLabels } from '@/features/ranked/strings';
 import { useStrings } from '@/i18n';
 
-import { BattleAnalysisButton } from '../analysis/BattleAnalysis';
+import { BattleAnalysisCard } from '../analysis/BattleAnalysis';
 import { Confetti } from './Confetti';
 import { RankUpCelebration, rankUpKind } from './RankUpCelebration';
 import { ResultHero } from './ResultHero';
@@ -117,14 +117,18 @@ export function BattleResult({ result, onPlayAgain, onExit, reward }: Props) {
 
       {reward}
 
-      <Card style={styles.gap}>
-        <Line label={t.you} player={me} highlight />
-        {opponent ? <Line label={opponent.username} player={opponent} /> : null}
-      </Card>
-
       {result.mistakeCount ? (
-        <BattleAnalysisButton battleId={result.battleId} count={result.mistakeCount} />
-      ) : null}
+        // Con errores: el marcador y «Analiza tus N errores» (la puerta a Plus) en una sola tarjeta.
+        <BattleAnalysisCard battleId={result.battleId} count={result.mistakeCount}>
+          <Line label={t.you} player={me} highlight />
+          {opponent ? <Line label={opponent.username} player={opponent} /> : null}
+        </BattleAnalysisCard>
+      ) : (
+        <Card style={styles.gap}>
+          <Line label={t.you} player={me} highlight />
+          {opponent ? <Line label={opponent.username} player={opponent} /> : null}
+        </Card>
+      )}
 
       {!heroOutcome &&
       !practice &&

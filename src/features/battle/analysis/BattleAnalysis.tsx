@@ -1,7 +1,8 @@
-import { router } from 'expo-router';
-import { Check, Crown, Lock, Search, Volume2, X } from 'lucide-react-native';
 import { useQueryClient } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
+import { LinearGradient } from 'expo-linear-gradient';
+import { router } from 'expo-router';
+import { Check, ChevronRight, Crown, Gem, Lock, Search, Volume2, X } from 'lucide-react-native';
+import { useEffect, useState, type ReactNode } from 'react';
 import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, SlideInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -10,6 +11,7 @@ import type { ChallengeKind } from '@shared/arcade';
 
 import { Button, Card, Text, colors, radii, spacing, themedStyles } from '@/design-system';
 import { speak } from '@/features/learning/speech';
+import { usePlus } from '@/features/plus/api';
 import { useStrings } from '@/i18n';
 
 import { arcadeStrings } from '../arcade/strings';
@@ -20,15 +22,23 @@ interface Props {
   battleId: string;
   /** Errores guardados de la partida (BattleFinish.mistakeCount). */
   count: number;
+  /** El marcador (cuánto hizo cada uno), arriba del botón, en la misma tarjeta. */
+  children?: ReactNode;
 }
 
+/** Degradado de PolyGo Plus (el mismo de la insignia y el marco Plus). */
+const PLUS_GRADIENT = ['#8B5CF6', '#6366F1', '#38BDF8'] as const;
+
 /**
- * «Ver tus N errores» bajo el marcador: abre una hoja con los errores de la partida. Qué se ve lo
- * decide la base (get_battle_analysis): Plus, todo; gratis, el primer análisis del día completo y los
- * siguientes con el primer error a la vista y el resto bloqueado.
+ * Marcador + «Analiza tus N errores» en una sola tarjeta: el botón lleva el degradado de Plus porque
+ * es la puerta a Plus (1 análisis completo gratis por día; ilimitado con Plus). Abre una hoja con los
+ * errores de la partida. Qué se ve lo decide la base (get_battle_analysis): Plus, todo; gratis, el
+ * primer análisis del día completo y los siguientes con el primer error a la vista y el resto bloqueado.
  */
-export function BattleAnalysisButton({ battleId, count }: Props) {
+export function BattleAnalysisCard({ battleId, count, children }: Props) {
+  const styles = useStyles();
   const t = useStrings(analysisStrings);
+  const plus = usePlus();
   const [open, setOpen] = useState(false);
   const qc = useQueryClient();
   // Errores nuevos: el aviso de la pestaña Ranked («N errores sin entrenar») se vuelve a pedir.
@@ -36,17 +46,42 @@ export function BattleAnalysisButton({ battleId, count }: Props) {
     void qc.invalidateQueries({ queryKey: ['learning', 'ranked-pending'] });
   }, [qc, battleId]);
   return (
-    <>
-      <Button
-        label={t.seeMistakes(count)}
-        variant="secondary"
-        icon={<Search color={colors.primaryBright} size={20} />}
+    <Card style={styles.analysisCard}>
+      {children}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={t.seeMistakes(count)}
         accessibilityHint={t.seeMistakesHint}
         onPress={() => setOpen(true)}
+        style={({ pressed }) => [styles.ctaShadow, pressed && styles.pressed]}
         testID="battle-analysis-open"
-      />
+      >
+        <LinearGradient
+          colors={PLUS_GRADIENT}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={styles.cta}
+        >
+          <View style={styles.ctaIcon}>
+            <Search color="#FFFFFF" size={22} strokeWidth={2.6} />
+            <View style={styles.countBubble}>
+              <Text style={styles.countText}>{count}</Text>
+            </View>
+          </View>
+          <View style={styles.flex}>
+            <Text style={styles.ctaTitle}>{t.seeMistakes(count)}</Text>
+            <View style={styles.ctaHintRow}>
+              <Gem color="#FFFFFF" size={12} />
+              <Text style={styles.ctaHint} numberOfLines={1}>
+                {plus === true ? t.plusHint : t.freeHint}
+              </Text>
+            </View>
+          </View>
+          <ChevronRight color="#FFFFFF" size={24} strokeWidth={2.6} />
+        </LinearGradient>
+      </Pressable>
       {open ? <AnalysisSheet battleId={battleId} onClose={() => setOpen(false)} /> : null}
-    </>
+    </Card>
   );
 }
 
@@ -245,6 +280,59 @@ function LockedCard({ kind }: { kind: ChallengeKind }) {
 
 const useStyles = themedStyles(() =>
   StyleSheet.create({
+    analysisCard: { gap: spacing.md },
+    ctaShadow: {
+      borderRadius: radii.lg,
+      shadowColor: '#7C3AED',
+      shadowOpacity: 0.55,
+      shadowRadius: 14,
+      shadowOffset: { width: 0, height: 4 },
+      elevation: 8,
+    },
+    pressed: { opacity: 0.88, transform: [{ scale: 0.99 }] },
+    cta: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.md,
+      minHeight: 72,
+      paddingHorizontal: spacing.lg,
+      paddingVertical: spacing.md,
+      borderRadius: radii.lg,
+      borderWidth: 1,
+      borderColor: 'rgba(255,255,255,0.28)',
+    },
+    ctaIcon: {
+      width: 46,
+      height: 46,
+      borderRadius: 23,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: 'rgba(255,255,255,0.18)',
+    },
+    countBubble: {
+      position: 'absolute',
+      top: -4,
+      right: -6,
+      minWidth: 22,
+      height: 22,
+      paddingHorizontal: 5,
+      borderRadius: 11,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: '#F43F5E',
+      borderWidth: 2,
+      borderColor: '#FFFFFF',
+    },
+    countText: { color: '#FFFFFF', fontSize: 12, lineHeight: 15, fontWeight: '900' },
+    ctaTitle: { color: '#FFFFFF', fontSize: 18, lineHeight: 23, fontWeight: '900' },
+    ctaHintRow: { flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 2 },
+    ctaHint: {
+      flexShrink: 1,
+      color: 'rgba(255,255,255,0.9)',
+      fontSize: 13,
+      lineHeight: 17,
+      fontWeight: '700',
+    },
     backdrop: { ...StyleSheet.absoluteFill, backgroundColor: colors.overlay },
     sheet: {
       position: 'absolute',

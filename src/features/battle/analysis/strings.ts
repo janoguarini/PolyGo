@@ -3,7 +3,9 @@ import { defineStrings } from '@/i18n';
 /** Textos del análisis post-partida de Ranked (errores de la partida). */
 export const analysisStrings = defineStrings({
   es: {
-    seeMistakes: (n: number) => (n === 1 ? 'Ver tu error' : `Ver tus ${n} errores`),
+    seeMistakes: (n: number) => (n === 1 ? 'Analiza tu error' : `Analiza tus ${n} errores`),
+    freeHint: '1 análisis completo gratis por día',
+    plusHint: 'Análisis ilimitado con PolyGo Plus',
     seeMistakesHint: 'Abre el análisis de la partida',
     title: 'Análisis de la partida',
     subtitle: (opponent: string | null) => (opponent ? `Contra ${opponent}` : 'Tus errores'),
@@ -25,7 +27,9 @@ export const analysisStrings = defineStrings({
     lockedA11y: 'Error bloqueado',
   },
   en: {
-    seeMistakes: (n: number) => (n === 1 ? 'See your mistake' : `See your ${n} mistakes`),
+    seeMistakes: (n: number) => (n === 1 ? 'Review your mistake' : `Review your ${n} mistakes`),
+    freeHint: '1 full analysis free per day',
+    plusHint: 'Unlimited analysis with PolyGo Plus',
     seeMistakesHint: 'Opens the match analysis',
     title: 'Match analysis',
     subtitle: (opponent: string | null) => (opponent ? `Against ${opponent}` : 'Your mistakes'),
@@ -47,7 +51,9 @@ export const analysisStrings = defineStrings({
     lockedA11y: 'Locked mistake',
   },
   'pt-BR': {
-    seeMistakes: (n: number) => (n === 1 ? 'Ver seu erro' : `Ver seus ${n} erros`),
+    seeMistakes: (n: number) => (n === 1 ? 'Analise seu erro' : `Analise seus ${n} erros`),
+    freeHint: '1 análise completa grátis por dia',
+    plusHint: 'Análise ilimitada com PolyGo Plus',
     seeMistakesHint: 'Abre a análise da partida',
     title: 'Análise da partida',
     subtitle: (opponent: string | null) => (opponent ? `Contra ${opponent}` : 'Seus erros'),
@@ -69,7 +75,10 @@ export const analysisStrings = defineStrings({
     lockedA11y: 'Erro bloqueado',
   },
   it: {
-    seeMistakes: (n: number) => (n === 1 ? 'Vedi il tuo errore' : `Vedi i tuoi ${n} errori`),
+    seeMistakes: (n: number) =>
+      n === 1 ? 'Analizza il tuo errore' : `Analizza i tuoi ${n} errori`,
+    freeHint: '1 analisi completa gratis al giorno',
+    plusHint: 'Analisi illimitate con PolyGo Plus',
     seeMistakesHint: "Apre l'analisi della partita",
     title: 'Analisi della partita',
     subtitle: (opponent: string | null) => (opponent ? `Contro ${opponent}` : 'I tuoi errori'),
@@ -92,7 +101,9 @@ export const analysisStrings = defineStrings({
     lockedA11y: 'Errore bloccato',
   },
   fr: {
-    seeMistakes: (n: number) => (n === 1 ? 'Voir ton erreur' : `Voir tes ${n} erreurs`),
+    seeMistakes: (n: number) => (n === 1 ? 'Analyse ton erreur' : `Analyse tes ${n} erreurs`),
+    freeHint: '1 analyse complète gratuite par jour',
+    plusHint: 'Analyses illimitées avec PolyGo Plus',
     seeMistakesHint: "Ouvre l'analyse de la partie",
     title: 'Analyse de la partie',
     subtitle: (opponent: string | null) => (opponent ? `Contre ${opponent}` : 'Tes erreurs'),
