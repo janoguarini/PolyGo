@@ -5,7 +5,7 @@ import { ES_PATH } from '../es-course';
 import { FR_PATH } from '../fr-course';
 import { CURRICULUM_PATH, idPrefix, type PathUnit } from '../index';
 import { IT_PATH } from '../it-course';
-import { lessonExerciseIndex, pathExerciseId } from '../path';
+import { lessonExerciseId } from '../path';
 import { PT_PATH } from '../pt-course';
 import { ZH_PATH } from '../zh-course';
 import { EN_WORD_RUSH } from './en';
@@ -70,7 +70,7 @@ export function lessonSentences(language: WordRushLanguage): LessonSentence[] {
         if (!Array.isArray(p.tokens) || !p.tokens.every((t) => typeof t === 'string')) return;
         if (typeof p.translation !== 'string') return;
         out.push({
-          id: pathExerciseId(lesson.id, lessonExerciseIndex(lesson, i)),
+          id: lessonExerciseId(lesson, i),
           lessonId: lesson.id,
           tokens: p.tokens as string[],
           answer: e.answer,

@@ -4,7 +4,7 @@ import { buildOptionSets } from '../content/option-sets';
 import { buildVersions } from '../content/versions';
 import type { ObjectiveDef } from '../content/objectives';
 import type { PersonaDef } from '../content/personas';
-import { lessonExerciseIndex, pathExerciseId } from '../content/path';
+import { lessonExerciseId, lessonExerciseIndex } from '../content/path';
 
 /** Definiciones del catálogo que no salen del camino: por defecto, las de content/. */
 export interface CatalogDefs {
@@ -71,7 +71,7 @@ export function contentRows(path: readonly PathUnit[] = CURRICULUM_PATH, defs: C
     exercises: path.flatMap(({ lessons }) =>
       lessons.flatMap((l) =>
         l.exercises.map((e, ei) => ({
-          id: pathExerciseId(l.id, lessonExerciseIndex(l, ei)),
+          id: lessonExerciseId(l, ei),
           lesson_id: l.id,
           position: lessonExerciseIndex(l, ei) + 1,
           type: e.type,

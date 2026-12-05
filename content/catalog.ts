@@ -11,7 +11,7 @@ import {
   type ObjectiveScope,
   type ObjectiveStatus,
 } from './objectives';
-import { lessonExerciseIndex, pathExerciseId } from './path';
+import { lessonExerciseId } from './path';
 import { CONTENT_PERSONAS, personaProblems, type PersonaDef } from './personas';
 import type { ExerciseDef, Level, WordDef } from './types';
 
@@ -451,7 +451,7 @@ export function buildCatalog(
     for (const l of lessons) {
       if (!isAuthoredLesson(l.kind)) continue;
       l.exercises.forEach((e, i) => {
-        const location = pathExerciseId(l.id, lessonExerciseIndex(l, i));
+        const location = lessonExerciseId(l, i);
         const itemId = authoredItemId(e, language, location);
         const other = authoredAt.get(itemId);
         if (other) throw new Error(`Id de ítem duplicado: ${itemId} en ${other} y en ${location}`);
@@ -463,7 +463,7 @@ export function buildCatalog(
     }
     for (const l of lessons) {
       l.exercises.forEach((e, i) => {
-        const exerciseId = pathExerciseId(l.id, lessonExerciseIndex(l, i));
+        const exerciseId = lessonExerciseId(l, i);
         const authoredId = isAuthoredLesson(l.kind)
           ? authoredItemId(e, language, exerciseId)
           : authored.get(contentKey(e));

@@ -28,6 +28,11 @@ export interface PathLesson extends LessonDef {
    * (a1-u04-l04-e10 después de los 9 cargados). Sin el campo, 0: el camino de siempre.
    */
   exerciseOffset?: number;
+  /**
+   * Lección cuyos ids de ejercicio usa esta (lecciones cortas, `splitLesson`): la parte 2 de b1-u01-l01
+   * es b1-u01-l01-p2, pero sus ejercicios siguen siendo b1-u01-l01-e06… Sin el campo, el id propio.
+   */
+  exerciseBase?: string;
 }
 
 /** Ejercicios por lección generada (el contenido escrito usa 6–10). */
@@ -315,6 +320,82 @@ export interface UnitPathOptions {
   unitWordsOnly?: boolean;
 }
 
+/** Ejercicios mínimos por parte: una parte más chica no vale una lección. */
+const MIN_PART_SIZE = 3;
+
+/**
+ * Parte una lección escrita en lecciones cortas consecutivas.
+ *
+ * - Nunca separa ejercicios seguidos sobre el mismo texto o audio (`payload.stimulus.id`): la historia
+ *   y sus preguntas van juntas.
+ * - Reparte en partes parejas en cantidad; a igualdad, la que deja la parte más larga más corta en
+ *   tiempo estimado (`recommendedSeconds`).
+ * - Cada ejercicio conserva su id en la base (`exerciseBase` + `exerciseOffset`): lo usan Ranked, el
+ *   historial de intentos y el catálogo. La parte 1 conserva el id de la lección (y su progreso); las
+ *   siguientes son `<lección>-p2`, `<lección>-p3`.
+ * - La introducción (explicación de gramática) va sólo en la parte 1; el cierre, en todas.
+ */
+export function splitLesson(
+  lesson: Omit<PathLesson, 'position'>,
+  parts: number,
+): Omit<PathLesson, 'position'>[] {
+  const groups: ExerciseDef[][] = [];
+  let lastStimulus: string | undefined;
+  for (const e of lesson.exercises) {
+    const stimulus = (e.payload as { stimulus?: { id?: string } }).stimulus?.id;
+    const last = groups[groups.length - 1];
+    if (last && stimulus && stimulus === lastStimulus) last.push(e);
+    else groups.push([e]);
+    lastStimulus = stimulus;
+  }
+  const cost = (e: ExerciseDef) => e.recommendedSeconds ?? 20;
+  // Todos los cortes posibles entre grupos (una lección tiene ≤ 10 ejercicios: son pocos). Gana el
+  // de más partes (hasta `parts`) con al menos MIN_PART_SIZE ejercicios cada una; entre esos, el de
+  // la parte más grande más chica (partes parejas en cantidad); a igualdad, el de la parte más larga
+  // más corta en tiempo; a igualdad, el primero (determinístico).
+  let chunks: ExerciseDef[][] | null = null;
+  for (let n = Math.min(parts, groups.length); n >= 2 && !chunks; n--) {
+    let best: { chunks: ExerciseDef[][]; score: [number, number] } | null = null;
+    const visit = (from: number, left: number, acc: ExerciseDef[][]) => {
+      if (left === 1) {
+        const all = [...acc, groups.slice(from).flat()];
+        if (all.some((c) => c.length < MIN_PART_SIZE)) return;
+        const secs = all.map((c) => c.reduce((s, e) => s + cost(e), 0));
+        const sizes = all.map((c) => c.length);
+        const score: [number, number] = [Math.max(...sizes), Math.max(...secs)];
+        if (
+          !best ||
+          score[0] < best.score[0] ||
+          (score[0] === best.score[0] && score[1] < best.score[1])
+        )
+          best = { chunks: all, score };
+        return;
+      }
+      for (let cut = from + 1; cut <= groups.length - (left - 1); cut++)
+        visit(cut, left - 1, [...acc, groups.slice(from, cut).flat()]);
+    };
+    visit(0, n, []);
+    chunks = (best as { chunks: ExerciseDef[][] } | null)?.chunks ?? null;
+  }
+  if (!chunks) return [lesson];
+
+  const base = lesson.exerciseBase ?? lesson.id;
+  let offset = lesson.exerciseOffset ?? 0;
+  return chunks.map((exercises, i) => {
+    const part: Omit<PathLesson, 'position'> = {
+      ...lesson,
+      id: i === 0 ? lesson.id : `${lesson.id}-p${i + 1}`,
+      title: `${lesson.title} · ${i + 1}/${chunks.length}`,
+      exercises,
+      exerciseBase: base,
+      exerciseOffset: offset,
+    };
+    if (i > 0) delete part.intro;
+    offset += exercises.length;
+    return part;
+  });
+}
+
 /**
  * `allWords`: las palabras que el alumno ya conoce al llegar a la unidad (su nivel y los anteriores),
  * para descartar traducciones ambiguas. `key`: id de la unidad (a1-u01), prefijo de sus lecciones.
@@ -447,6 +528,20 @@ export function unitPath(
 }
 
 /**
+ * Lecciones cortas (B1 y B2, scripts/build-short-lessons-sql.ts): el camino de una unidad con cada
+ * lección escrita partida en hasta `parts` lecciones seguidas («Título · 1/2», «Título · 2/2») y las
+ * posiciones renumeradas. Los textos de B1/B2 son largos y una lección de 9–10 ejercicios se hacía
+ * pesada: mejor más lecciones cortas. Los repasos y la consolidación no cambian (se armaron con la
+ * lección entera). Los caminos de content/ siguen siendo la carga tal como se aplicó; el corte lo
+ * aplica su propia migración.
+ */
+export function shortLessons(lessons: readonly PathLesson[], parts: number): PathLesson[] {
+  return lessons
+    .flatMap(({ position: _p, ...l }) => (l.kind === 'lesson' ? splitLesson(l, parts) : [l]))
+    .map((lesson, i) => ({ ...lesson, position: i + 1 }));
+}
+
+/**
  * Otras formas aceptadas de una respuesta en pinyin: sin espacios entre sílabas y en caracteres
  * (para quien tenga teclado chino). Los números de tono (ni3 hao3) los resuelve shared/answers.ts.
  */
@@ -457,6 +552,12 @@ export function pinyinVariants(pinyin: string, hanzi: string): string[] {
 
 export const pathExerciseId = (lessonId: string, index: number) =>
   `${lessonId}-e${String(index + 1).padStart(2, '0')}`;
+
+/** Id en la base del ejercicio `i` de `l.exercises` (respeta `exerciseBase` y `exerciseOffset`). */
+export const lessonExerciseId = (
+  l: { id: string; exerciseBase?: string; exerciseOffset?: number },
+  i: number,
+) => pathExerciseId(l.exerciseBase ?? l.id, lessonExerciseIndex(l, i));
 
 /** Índice (0-based) en la lección cargada del ejercicio `i` de `l.exercises` (`exerciseOffset`). */
 export const lessonExerciseIndex = (l: { exerciseOffset?: number }, i: number) =>

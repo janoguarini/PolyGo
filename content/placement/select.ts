@@ -19,7 +19,7 @@ import { CURRICULUM_PATH, type PathUnit } from '../index';
 import { IT_B1_PATH, IT_PATH } from '../it-course';
 import { PT_B1_PATH, PT_PATH } from '../pt-course';
 import { ZH_B1_PATH, ZH_PATH } from '../zh-course';
-import { lessonExerciseIndex, pathExerciseId } from '../path';
+import { lessonExerciseId } from '../path';
 import type { ExerciseDef, Level } from '../types';
 
 /**
@@ -143,7 +143,7 @@ function candidates(unit: PathUnit, declaredIdsPublished: boolean): Candidate[] 
     lesson.exercises.forEach((def, i) => {
       if (def.id && !declaredIdsPublished) return;
       out.push({
-        sourceId: def.id ?? pathExerciseId(lesson.id, lessonExerciseIndex(lesson, i)),
+        sourceId: def.id ?? lessonExerciseId(lesson, i),
         unit: unit.unit.position,
         def,
         stimulus: def.payload.type === 'context_choice' ? def.payload.stimulus.id : null,
