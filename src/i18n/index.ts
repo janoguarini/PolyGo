@@ -156,8 +156,11 @@ export async function hydrateInterfaceLanguage(): Promise<InterfaceLanguage> {
   let stored: string | null = null;
   let rawPending: string | null = null;
   try {
-    stored = await deviceStorage.getItem(STORAGE_KEY);
-    rawPending = await deviceStorage.getItem(PENDING_KEY);
+    // En paralelo: es lo primero que espera la app al abrir.
+    [stored, rawPending] = await Promise.all([
+      deviceStorage.getItem(STORAGE_KEY),
+      deviceStorage.getItem(PENDING_KEY),
+    ]);
   } catch {
     stored = null;
   }

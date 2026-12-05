@@ -5,7 +5,7 @@ import { clearStreakAlert } from '@/features/widgets/streakAlertSync';
 import { clearWidgets } from '@/features/widgets/sync';
 import { queryClient } from '@/lib/queryClient';
 import { clearDiskCache } from '@/lib/queryDiskCache';
-import { supabase } from '@/lib/supabase';
+import { readStoredSession, supabase } from '@/lib/supabase';
 
 interface AuthState {
   session: Session | null;
@@ -26,19 +26,37 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!supabase) return;
     let mounted = true;
+    // Apertura instantánea: la sesión guardada en el teléfono entra ya, sin esperar a que la librería
+    // renueve el token por red (src/lib/supabase.ts, readStoredSession). Si la cuenta de verdad dejó de
+    // valer, la librería emite SIGNED_OUT y se vuelve al inicio de sesión como siempre.
+    let optimistic = false;
+    let settled = false;
+    void readStoredSession().then((stored) => {
+      if (!mounted || settled || !stored) return;
+      optimistic = true;
+      setSession(stored);
+      setInitializing(false);
+    });
 
     supabase.auth
       .getSession()
-      .then(({ data }) => {
-        if (mounted) setSession(data.session);
+      .then(({ data, error }) => {
+        settled = true;
+        if (!mounted) return;
+        // Sin red con el token vencido la librería devuelve null CON error: no es un cierre de sesión,
+        // se sigue con la guardada (antes mandaba al inicio de sesión estando sin señal).
+        if (data.session || !error || !optimistic) setSession(data.session);
       })
       .finally(() => {
+        settled = true;
         if (mounted) setInitializing(false);
       });
 
     // Para saber de quién era la sesión al cerrarla (SIGNED_OUT llega con next = null).
     let lastUserId: string | null = null;
     const { data } = supabase.auth.onAuthStateChange((event, next) => {
+      // Mismo caso que arriba: el aviso inicial sin sesión por falta de red no pisa la guardada.
+      if (event === 'INITIAL_SESSION' && !next && optimistic) return;
       setSession(next);
       if (next?.user.id) lastUserId = next.user.id;
       if (event === 'PASSWORD_RECOVERY') setRecoveringPassword(true);
