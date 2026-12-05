@@ -12,6 +12,7 @@
 -- ranked_training_mistakes: ver abajo (el entrenamiento, después de contar la sesión).
 --
 -- Rollback: supabase/rollback/20270226120000_ranked_mistakes_trace.down.sql
+-- ESTADO: APLICADA en producción 2026-12-05 (apply_migration ranked_mistakes_trace, historial 228).
 
 create or replace function public.ranked_mistakes_trace(p_language_code text)
 returns jsonb
