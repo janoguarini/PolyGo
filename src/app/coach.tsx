@@ -355,20 +355,31 @@ export default function CoachScreen() {
       </View>
 
       {!unlocked ? (
-        patternMode ? (
-          <Button
-            label={t.goLearn}
-            size="lg"
-            icon={<BookOpen color={colors.onPrimary} size={20} />}
-            onPress={() => router.dismissTo('/')}
-          />
-        ) : (
-          <UnitLock
-            progress={bestUnit}
-            unitTitle={bestUnitTitle}
-            onLearn={() => router.dismissTo('/')}
-          />
-        )
+        <>
+          {patternMode ? (
+            <Button
+              label={t.goLearn}
+              size="lg"
+              icon={<BookOpen color={colors.onPrimary} size={20} />}
+              onPress={() => router.dismissTo('/')}
+            />
+          ) : (
+            <UnitLock
+              progress={bestUnit}
+              unitTitle={bestUnitTitle}
+              onLearn={() => router.dismissTo('/')}
+            />
+          )}
+          {/* Sin Plus: el CTA dorado también mientras el Coach espera la primera unidad. */}
+          {coach && !coach.plus ? (
+            <GoldButton
+              label={t.unlock}
+              sublabel={t.unlockSub}
+              icon={<Crown color={PLUS_INK} fill={PLUS_INK} size={18} />}
+              onPress={() => router.push('/plus')}
+            />
+          ) : null}
+        </>
       ) : patternMode ? null : ready && coach ? (
         coach.canStart ? (
           <View style={styles.sessionCard}>
