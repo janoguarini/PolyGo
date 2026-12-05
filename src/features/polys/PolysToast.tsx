@@ -18,6 +18,14 @@ const announced = new Set<string>();
 
 const VISIBLE_MS = 2800;
 
+/** Pantallas que acreditan Polys por su cuenta (p. ej. reclamar una misión de Amigos). */
+const listeners = new Set<(grants: PolyGrant[]) => void>();
+
+/** Muestra el aviso de arriba con Polys que no llegan por sync_polys. */
+export function announcePolys(grants: PolyGrant[]) {
+  for (const l of listeners) l(grants);
+}
+
 /** Resume varias ganancias en una línea: "Misión completada ×3" o "Recompensas". */
 export function grantSummary(grants: PolyGrant[]): { total: number; label: string } {
   const t = getStrings(polysStrings);
@@ -49,6 +57,21 @@ export function PolysToast() {
   const counter = useRef(0);
   /** Presupuestos del día de la sincronización anterior (economía v2). */
   const lastDaily = useRef<PolyDailyBuckets | undefined>(undefined);
+
+  useEffect(() => {
+    const show = (grants: PolyGrant[]) => {
+      const fresh = grants.filter((g) => g.amount > 0 && !announced.has(`${g.reason}:${g.ref}`));
+      if (fresh.length === 0) return;
+      for (const g of fresh) announced.add(`${g.reason}:${g.ref}`);
+      counter.current += 1;
+      setShown({ id: counter.current, ...grantSummary(fresh), note: null });
+      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+    };
+    listeners.add(show);
+    return () => {
+      listeners.delete(show);
+    };
+  }, []);
 
   const data = polys.data;
   useEffect(() => {

@@ -1,6 +1,5 @@
-import * as Haptics from 'expo-haptics';
 import { BookOpen, CheckCircle2, Clock, Swords, Users } from 'lucide-react-native';
-import { Fragment, useEffect, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, type ReactNode } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
 import { friendChallengeById, type FriendMissionId } from '@shared/friendChallenges';
@@ -20,6 +19,7 @@ import {
   themedStyles,
 } from '@/design-system';
 import { FormMessage } from '@/features/auth/FormMessage';
+import { announcePolys } from '@/features/polys/PolysToast';
 import { useStrings } from '@/i18n';
 import { avatarPhotoUrl } from '@/lib/avatarPhoto';
 import { toUserMessage } from '@/lib/errors';
@@ -42,13 +42,6 @@ export function DailyMissionsCard({ now }: { now: number }) {
   const t = useStrings(friendsStrings);
   const missions = useFriendDailyMissions();
   const claim = useClaimFriendMission();
-  /** Polys recién cobrados: se anuncian un momento en la tarjeta. */
-  const [earned, setEarned] = useState<{ polys: number; at: number } | null>(null);
-  useEffect(() => {
-    if (!earned) return;
-    const timer = setTimeout(() => setEarned(null), 2800);
-    return () => clearTimeout(timer);
-  }, [earned]);
 
   // Pasada la medianoche, las de ayer ya no valen: se vuelven a pedir.
   const stale = missions.data ? now >= missions.data.ends_at : false;
@@ -81,24 +74,20 @@ export function DailyMissionsCard({ now }: { now: number }) {
             claiming={claim.isPending && claim.variables === c.id}
             onClaim={() =>
               claim.mutate(c.id, {
-                onSuccess: (r) => {
-                  if (r.polys <= 0) return;
-                  setEarned({ polys: r.polys, at: Date.now() });
-                  void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-                },
+                // Mismo aviso de arriba que el regalo de bienvenida.
+                onSuccess: (r) =>
+                  announcePolys([
+                    {
+                      reason: 'friend_challenge',
+                      ref: `${c.id}:${missions.data?.date}`,
+                      amount: r.polys,
+                    },
+                  ]),
               })
             }
           />
         </Fragment>
       ))}
-      {earned ? (
-        <View key={earned.at} style={styles.earned} accessible accessibilityLiveRegion="polite">
-          <PolyCoin size={18} />
-          <Text variant="bodyStrong" color="gold">
-            {t.claimedToast(earned.polys)}
-          </Text>
-        </View>
-      ) : null}
       {claim.isError ? <FormMessage tone="error" message={toUserMessage(claim.error)} /> : null}
       <View style={styles.footer}>
         <Clock color={colors.textMuted} size={14} />
@@ -224,11 +213,7 @@ function Reward({
       accessible
       accessibilityLabel={mission.claimed ? t.rewardClaimed : t.rewardA11y(mission.reward)}
     >
-      {mission.claimed ? (
-        <CheckCircle2 color={colors.success} size={14} />
-      ) : (
-        <PolyCoin size={14} />
-      )}
+      {mission.claimed ? <CheckCircle2 color={colors.success} size={14} /> : <PolyCoin size={14} />}
       <Text variant="caption" color={mission.claimed ? 'textMuted' : 'gold'} style={styles.bold}>
         +{mission.reward}
       </Text>
@@ -295,15 +280,6 @@ const useStyles = themedStyles(() =>
     claimText: { color: colors.backgroundDeep, fontWeight: '800' },
     claimInner: { alignItems: 'center' },
     amount: { flexDirection: 'row', alignItems: 'center', gap: spacing.xxs },
-    earned: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: spacing.xs,
-      paddingVertical: spacing.xs,
-      borderRadius: radii.pill,
-      backgroundColor: colors.surfaceHighlight,
-    },
     bold: { fontWeight: '700' },
     pressed: { opacity: 0.75 },
     friends: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
