@@ -1,4 +1,4 @@
-import { flameTier, streakGoal } from '../streakLevels';
+import { flameTier, goalPolys, nextFlameTier, streakGoal } from '../streakLevels';
 
 describe('flameTier', () => {
   it('evoluciona a los 7, 30, 100 y 365 días', () => {
@@ -37,8 +37,23 @@ describe('streakGoal', () => {
     expect(g.from).toBeCloseTo(0.75);
   });
 
-  it('después de 365: de a 100 días', () => {
-    expect(streakGoal(370)).toMatchObject({ reached: false, goal: 400, left: 30 });
-    expect(streakGoal(400)).toMatchObject({ reached: true, goal: 400, next: 500 });
+  it('después de 365: 500, 1000 y luego de a 500 (los mismos hitos del calendario)', () => {
+    expect(streakGoal(370)).toMatchObject({ reached: false, goal: 500, left: 130 });
+    expect(streakGoal(500)).toMatchObject({ reached: true, goal: 500, next: 1000 });
+    expect(streakGoal(1200)).toMatchObject({ reached: false, goal: 1500 });
+  });
+});
+
+describe('goalPolys y nextFlameTier', () => {
+  it('las metas pagan lo de POLYS.streakMilestones', () => {
+    expect(goalPolys(3)).toBeNull();
+    expect(goalPolys(7)).toBe(25);
+    expect(goalPolys(365)).toBe(500);
+  });
+
+  it('cuánto falta para el próximo nivel de la llama', () => {
+    expect(nextFlameTier(1)).toMatchObject({ tier: { key: 'fire' }, left: 6 });
+    expect(nextFlameTier(45)).toMatchObject({ tier: { key: 'violet' }, left: 55 });
+    expect(nextFlameTier(400)).toBeNull();
   });
 });

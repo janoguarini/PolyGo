@@ -35,7 +35,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
-import { Card, Text, colors, spacing, themedStyles } from '@/design-system';
+import { Card, Text, colors, radii, spacing, themedStyles } from '@/design-system';
 import { useLocale, useStrings } from '@/i18n';
 
 import { useActivityDays } from '../hooks';
@@ -47,6 +47,7 @@ import {
   nextMilestone,
   type CalendarDay,
 } from '../streak';
+import { FLAME_GRADIENTS, flameTier, nextFlameTier, streakGameStrings } from '../streakLevels';
 import { streakStrings } from '../strings';
 
 interface Props {
@@ -103,6 +104,9 @@ export function StreakCalendar({
   );
   const stats = monthStats(weeks);
   const milestone = nextMilestone(streak);
+  const tg = useStrings(streakGameStrings);
+  const tier = flameTier(Math.max(1, streak));
+  const nextTier = nextFlameTier(Math.max(1, streak));
   const title = new Date(month.year, month.month, 1).toLocaleDateString(locale, {
     month: 'long',
     year: 'numeric',
@@ -177,7 +181,7 @@ export function StreakCalendar({
           <ScrollView bounces={false} showsVerticalScrollIndicator={false}>
             <Card style={styles.sheet}>
               <LinearGradient
-                colors={activeToday ? FIRE : EMBER}
+                colors={activeToday ? FLAME_GRADIENTS[tier.key] : EMBER}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 1 }}
                 style={styles.hero}
@@ -211,6 +215,24 @@ export function StreakCalendar({
                       {t.streakCount(streak)}
                     </Text>
                   </View>
+                </View>
+
+                {/* Nivel de la llama (estilo videojuego) y cuánto falta para el siguiente. */}
+                <View style={styles.tierRow}>
+                  <View style={styles.tierChip}>
+                    <Text variant="bodyStrong" style={styles.onFire}>
+                      🔥 {tg.tiers[tier.key]}
+                    </Text>
+                  </View>
+                  <Text
+                    variant="caption"
+                    style={[styles.onFireSoft, styles.flex]}
+                    numberOfLines={2}
+                  >
+                    {nextTier
+                      ? tg.nextLevel(tg.tiers[nextTier.tier.key], nextTier.left)
+                      : tg.maxLevel}
+                  </Text>
                 </View>
 
                 <View style={styles.milestone}>
@@ -597,6 +619,15 @@ const useStyles = themedStyles(() =>
     },
     flameArt: { width: 48, height: 48 },
     milestone: { gap: 6 },
+    tierRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+    tierChip: {
+      paddingHorizontal: spacing.md,
+      paddingVertical: spacing.xxs,
+      borderRadius: radii.pill,
+      backgroundColor: 'rgba(0,0,0,0.22)',
+      borderWidth: 1,
+      borderColor: 'rgba(255,255,255,0.35)',
+    },
     milestoneRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
     track: {
       height: 10,

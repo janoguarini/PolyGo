@@ -27,6 +27,8 @@ import type { PlayerRatingRow } from '@/lib/database.types';
 import { useSwitchCourse } from '@/features/courses/hooks';
 
 import { useMyAchievements } from '../hooks';
+import { flameTier } from '@/features/learning/streakLevels';
+
 import { levelColor } from '../levelColor';
 import { useLanguageRows, type LanguageProgressRow } from '../languageProgress';
 import { sectionsStrings } from '../strings';
@@ -45,6 +47,8 @@ export function ProfileTopBar() {
   const streak = summary.data?.streak_days;
   // Igual que en Aprender: el fuego se prende sólo si hoy ya practicó (si no, la racha está en riesgo).
   const lit = Boolean(summary.data?.active_today);
+  // Color del nivel de la llama (Chispa, Fuego, azul, violeta, dorada), como en Aprender.
+  const flame = flameTier(streak ?? 0).color;
   const showWordmark = width >= 360;
   return (
     <View style={styles.topBar}>
@@ -62,11 +66,15 @@ export function ProfileTopBar() {
         accessibilityLabel={streak === undefined ? t.streak : t.streakA11y(streak)}
       >
         <Flame
-          color={lit ? colors.streak : colors.textSubtle}
-          fill={lit ? colors.streak : 'transparent'}
+          color={lit ? flame : colors.textSubtle}
+          fill={lit ? flame : 'transparent'}
           size={18}
         />
-        <Text variant="bodyStrong" color={lit ? 'streak' : 'textMuted'} style={styles.tabular}>
+        <Text
+          variant="bodyStrong"
+          color="textMuted"
+          style={[styles.tabular, lit && { color: flame }]}
+        >
           {streak ?? '–'}
         </Text>
       </View>

@@ -1,8 +1,12 @@
+import { POLYS } from '@shared/polys';
+
 import { defineStrings } from '@/i18n';
+
+import { STREAK_MILESTONES } from './streak';
 
 /**
  * Niveles de la llama de la racha (estilo videojuego): la llama cambia de color y de nombre a medida
- * que la racha crece. Sólo visual: no toca el servidor ni la economía.
+ * que la racha crece. Los niveles son sólo visuales; las metas son los hitos que ya pagan Polys.
  */
 export type FlameTierKey = 'spark' | 'fire' | 'blue' | 'violet' | 'gold';
 
@@ -31,25 +35,48 @@ export function flameTierIndex(days: number): number {
   return FLAME_TIERS.indexOf(flameTier(days));
 }
 
-/** Metas de racha: la primera llega rápido (3 días) para enganchar; después, los hitos de siempre. */
-const GOALS = [3, 7, 14, 30, 50, 100, 150, 200, 250, 300, 365] as const;
+/**
+ * Metas de racha: las mismas del calendario (STREAK_MILESTONES), que en 7, 14, 30, 50, 100 y 365 días
+ * pagan Polys (POLYS.streakMilestones, las paga el servidor). Después de 1000, de a 500.
+ */
+const GOALS: readonly number[] = STREAK_MILESTONES;
+const LAST = GOALS[GOALS.length - 1]!;
+const STEP_AFTER = 500;
 
 function isGoal(days: number) {
-  return (GOALS as readonly number[]).includes(days) || (days > 365 && days % 100 === 0);
+  return GOALS.includes(days) || (days > LAST && days % STEP_AFTER === 0);
 }
 
 function goalAfter(days: number): number {
-  const g = GOALS.find((x) => x > days);
-  return g ?? (Math.floor(days / 100) + 1) * 100;
+  return GOALS.find((x) => x > days) ?? (Math.floor(days / STEP_AFTER) + 1) * STEP_AFTER;
 }
 
 function goalBefore(days: number): number {
   let prev = 0;
   for (const g of GOALS) if (g < days) prev = g;
-  if (days > 365) prev = Math.max(365, Math.floor((days - 1) / 100) * 100);
+  if (days > LAST) prev = Math.max(LAST, Math.floor((days - 1) / STEP_AFTER) * STEP_AFTER);
   return prev;
 }
 
+/** Polys que paga llegar a esa meta (null si no paga). */
+export function goalPolys(days: number): number | null {
+  return POLYS.streakMilestones.find((m) => m.days === days)?.polys ?? null;
+}
+
+/** El nivel siguiente de la llama y cuántos días faltan (null en el último). */
+export function nextFlameTier(days: number): { tier: FlameTier; left: number } | null {
+  const next = FLAME_TIERS[flameTierIndex(days) + 1];
+  return next ? { tier: next, left: next.min - days } : null;
+}
+
+/** Degradé del calendario de racha según el nivel (claro → intenso → oscuro). */
+export const FLAME_GRADIENTS: Record<FlameTierKey, readonly [string, string, string]> = {
+  spark: ['#FDBA74', '#F97316', '#DC2626'],
+  fire: ['#FCA5A5', '#EF4444', '#991B1B'],
+  blue: ['#7DD3FC', '#0EA5E9', '#1E40AF'],
+  violet: ['#E9D5FF', '#A855F7', '#5B21B6'],
+  gold: ['#FDE68A', '#F59E0B', '#B45309'],
+};
 export interface StreakGoal {
   /** true: hoy se cumplió la meta `goal`. */
   reached: boolean;
@@ -93,6 +120,9 @@ export const streakGameStrings = defineStrings({
     reached: (n: number) => `¡Meta de ${n} días cumplida!`,
     nextAfter: (n: number) => `Siguiente meta: ${n} días`,
     evolved: '¡Tu llama evolucionó!',
+    nextLevel: (name: string, n: number) =>
+      `Siguiente nivel: ${name} en ${n} ${n === 1 ? 'día' : 'días'}`,
+    maxLevel: '¡Nivel máximo!',
   },
   en: {
     tiers: {
@@ -108,6 +138,9 @@ export const streakGameStrings = defineStrings({
     reached: (n: number) => `${n}-day goal reached!`,
     nextAfter: (n: number) => `Next goal: ${n} days`,
     evolved: 'Your flame evolved!',
+    nextLevel: (name: string, n: number) =>
+      `Next level: ${name} in ${n} ${n === 1 ? 'day' : 'days'}`,
+    maxLevel: 'Max level!',
   },
   'pt-BR': {
     tiers: {
@@ -123,6 +156,9 @@ export const streakGameStrings = defineStrings({
     reached: (n: number) => `Meta de ${n} dias cumprida!`,
     nextAfter: (n: number) => `Próxima meta: ${n} dias`,
     evolved: 'Sua chama evoluiu!',
+    nextLevel: (name: string, n: number) =>
+      `Próximo nível: ${name} em ${n} ${n === 1 ? 'dia' : 'dias'}`,
+    maxLevel: 'Nível máximo!',
   },
   it: {
     tiers: {
@@ -138,6 +174,9 @@ export const streakGameStrings = defineStrings({
     reached: (n: number) => `Obiettivo di ${n} giorni raggiunto!`,
     nextAfter: (n: number) => `Prossimo obiettivo: ${n} giorni`,
     evolved: 'La tua fiamma si è evoluta!',
+    nextLevel: (name: string, n: number) =>
+      `Prossimo livello: ${name} tra ${n} ${n === 1 ? 'giorno' : 'giorni'}`,
+    maxLevel: 'Livello massimo!',
   },
   fr: {
     tiers: {
@@ -153,5 +192,8 @@ export const streakGameStrings = defineStrings({
     reached: (n: number) => `Objectif de ${n} jours atteint !`,
     nextAfter: (n: number) => `Prochain objectif : ${n} jours`,
     evolved: 'Ta flamme a évolué !',
+    nextLevel: (name: string, n: number) =>
+      `Niveau suivant : ${name} dans ${n} ${n === 1 ? 'jour' : 'jours'}`,
+    maxLevel: 'Niveau maximum !',
   },
 });

@@ -1,11 +1,5 @@
 import { router } from 'expo-router';
-import {
-  ArrowDown,
-  ArrowUp,
-  ChevronRight,
-  Flame,
-  Snowflake,
-} from 'lucide-react-native';
+import { ArrowDown, ArrowUp, ChevronRight, Flame, Snowflake } from 'lucide-react-native';
 import { useRef, useState } from 'react';
 import {
   Pressable,
@@ -41,6 +35,7 @@ import { StreakCalendar } from '@/features/learning/components/StreakCalendar';
 import { useCurriculum, useLearningSummary } from '@/features/learning/hooks';
 import { WarmLesson } from '@/features/learning/lessonWarmup';
 import { daysLabel } from '@/features/learning/streak';
+import { flameTier } from '@/features/learning/streakLevels';
 import { streakStrings } from '@/features/learning/strings';
 import { useDailyMissions } from '@/features/missions/api';
 import { EnergyButton, EnergyPanel } from '@/features/plus/components/Energy';
@@ -155,6 +150,8 @@ export default function HomeScreen() {
   const streak = summary.data?.streak_days ?? 0;
   const activeToday = Boolean(summary.data?.active_today);
   const freezes = summary.data?.streak_freezes ?? 0;
+  // La llama lleva el color de su nivel (Chispa, Fuego, azul, violeta, dorada) cuando hoy ya practicó.
+  const flame = flameTier(streak).color;
   const claimable = Boolean(missions.data?.all_done && !missions.data.claimed);
   const outOfEnergy = Boolean(energy.view && !energy.view.plus && energy.view.energy === 0);
 
@@ -177,19 +174,19 @@ export default function HomeScreen() {
             hitSlop={6}
             style={({ pressed }) => [
               styles.streak,
-              activeToday && styles.streakActive,
+              activeToday && { backgroundColor: `${flame}24`, borderColor: flame },
               pressed && styles.pressed,
             ]}
           >
             <Flame
-              color={activeToday ? colors.streak : colors.textSubtle}
-              fill={activeToday ? colors.streak : 'transparent'}
+              color={activeToday ? flame : colors.textSubtle}
+              fill={activeToday ? flame : 'transparent'}
               size={22}
             />
             <Text
               variant="heading"
-              color={activeToday ? 'streak' : 'textMuted'}
-              style={styles.tabular}
+              color="textMuted"
+              style={[styles.tabular, activeToday && { color: flame }]}
             >
               {streak}
             </Text>
@@ -349,7 +346,6 @@ const useStyles = themedStyles(() =>
       borderWidth: 1,
       borderColor: colors.border,
     },
-    streakActive: { backgroundColor: 'rgba(251,146,60,0.14)', borderColor: colors.streak },
     tabular: { fontVariant: ['tabular-nums'] },
     banner: {
       flexDirection: 'row',

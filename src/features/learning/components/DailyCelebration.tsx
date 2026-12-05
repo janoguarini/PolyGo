@@ -40,7 +40,13 @@ import { playSound } from '@/lib/sounds';
 
 import { useLearningSummary } from '../hooks';
 import { daysLabel, streakWeek, type Celebration } from '../streak';
-import { flameTier, flameTierIndex, streakGameStrings, streakGoal } from '../streakLevels';
+import {
+  flameTier,
+  flameTierIndex,
+  goalPolys,
+  streakGameStrings,
+  streakGoal,
+} from '../streakLevels';
 import { streakStrings } from '../strings';
 
 type Strings = (typeof streakStrings)['es'];
@@ -433,6 +439,8 @@ function NextGoal({ days }: { days: number }) {
   const goal = streakGoal(days);
   const nextTier = flameTier(goal.reached ? goal.next : goal.goal);
   const evolvesAtGoal = !goal.reached && nextTier.key !== flameTier(days).key;
+  // Premio de la meta que viene (el servidor lo paga una sola vez por meta, según tu mejor racha).
+  const reward = goalPolys(goal.reached ? goal.next : goal.goal);
   const fill = useSharedValue(reduceMotion ? goal.to : goal.from);
   useEffect(() => {
     if (reduceMotion) return;
@@ -459,11 +467,13 @@ function NextGoal({ days }: { days: number }) {
           <Animated.View style={[styles.goalFill, { backgroundColor: color }, barStyle]} />
         </View>
         <Text variant="caption">
-          {goal.reached
-            ? tg.nextAfter(goal.next)
-            : evolvesAtGoal
-              ? `${tg.left(goal.left)} · ${tg.evolves(tg.tiers[nextTier.key])}`
-              : tg.left(goal.left)}
+          {[
+            goal.reached ? tg.nextAfter(goal.next) : tg.left(goal.left),
+            reward ? `+${reward} Polys` : null,
+            evolvesAtGoal ? tg.evolves(tg.tiers[nextTier.key]) : null,
+          ]
+            .filter(Boolean)
+            .join(' · ')}
         </Text>
       </Card>
     </Animated.View>
