@@ -365,6 +365,22 @@ export async function fetchMyRatings(userId: string): Promise<Record<string, num
   return Object.fromEntries(data.map((r) => [r.language_code, r.rating]));
 }
 
+/** Pico de ELO por idioma, sólo donde estás posicionado (alguna victoria): de ahí sale el marco de rango. */
+export interface RatingPeak {
+  language: string;
+  peak: number;
+}
+
+export async function fetchMyRatingPeaks(userId: string): Promise<RatingPeak[]> {
+  const { data, error } = await requireSupabase()
+    .from('player_ratings')
+    .select('language_code, peak_rating, wins')
+    .eq('user_id', userId)
+    .gt('wins', 0);
+  if (error) throw error;
+  return data.map((r) => ({ language: r.language_code, peak: r.peak_rating }));
+}
+
 export type ReportReason = 'sexual' | 'violent' | 'hateful' | 'impersonation' | 'other';
 
 /** Reporta la foto de perfil actual de un jugador (idempotente por foto y reportante). */

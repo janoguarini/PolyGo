@@ -6,6 +6,7 @@ import { Text } from '@/design-system';
 import { __setInterfaceLanguageForTests } from '@/i18n';
 
 import { BattleResult } from '../components/BattleResult';
+import { rankFrameAlreadyUnlocked } from '../components/RankFrameUnlock';
 import { rankUpKind } from '../components/RankUpCelebration';
 import { resultFoxSize } from '../components/ResultHero';
 
@@ -19,13 +20,17 @@ jest.mock('expo-haptics', () => ({
 }));
 jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
 // El aviso del marco de rango lee tu perfil y equipa con el servidor.
-const mockProfile: { frame_id: string | null; avatar_id: string } = {
+const mockProfile: { frame_id: string | null; avatar_id: string; target_language: string } = {
   frame_id: null,
   avatar_id: 'skin-classic',
+  target_language: 'zh',
 };
+// Picos de ELO por idioma donde estás posicionado (de ahí sale qué marcos ya desbloqueaste).
+let mockPeaks: { language: string; peak: number }[] = [];
 const mockEquip = jest.fn();
 jest.mock('@/features/profile/hooks', () => ({
   useMyProfile: () => ({ data: { profile: mockProfile } }),
+  useMyRatingPeaks: () => ({ data: mockPeaks, isPending: false }),
 }));
 jest.mock('@/features/cosmetics/api', () => ({
   useEquipCosmetic: () => ({ mutate: mockEquip, isPending: false, isError: false }),
@@ -71,7 +76,10 @@ jest.mock('react-native-reanimated', () => {
   };
 });
 
-beforeEach(() => __setInterfaceLanguageForTests('es'));
+beforeEach(() => {
+  __setInterfaceLanguageForTests('es');
+  mockPeaks = [];
+});
 
 describe('cuándo se celebra un ascenso', () => {
   it('subir de división (Bronce III → Bronce II), de rango (Bronce → Plata) o entrar al ranking', () => {
@@ -192,6 +200,45 @@ describe('celebración en el resultado', () => {
     );
     expect(screen.getByText('Tu marco de rango ahora es de Plata')).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Ponérmelo' })).toBeNull();
+  });
+
+  it('el marco que ya desbloqueaste en otro idioma no se vuelve a ofrecer', async () => {
+    mockProfile.frame_id = null;
+    // Bronce en francés (pico 300): entrar al ranking en chino no desbloquea nada nuevo.
+    mockPeaks = [
+      { language: 'fr', peak: 300 },
+      { language: 'zh', peak: 116 },
+    ];
+    const view = await render(
+      <BattleResult
+        result={finish({ ratingBefore: 100, ratingAfter: 116, placedBefore: false })}
+        onPlayAgain={jest.fn()}
+        onExit={jest.fn()}
+      />,
+    );
+    expect(screen.getByText('¡ENTRASTE AL RANKING!')).toBeTruthy();
+    expect(screen.queryByText(/marco/)).toBeNull();
+    await view.unmount();
+    // Plata sí es nuevo: en francés sólo llegaste a Bronce.
+    mockPeaks = [
+      { language: 'fr', peak: 300 },
+      { language: 'zh', peak: 410 },
+    ];
+    await render(
+      <BattleResult
+        result={finish({ ratingBefore: 390, ratingAfter: 410 })}
+        onPlayAgain={jest.fn()}
+        onExit={jest.fn()}
+      />,
+    );
+    expect(screen.getByText('¡Desbloqueaste el marco de Plata!')).toBeTruthy();
+  });
+
+  it('en el mismo idioma cuenta un pico más alto (volver a subir no lo desbloquea de nuevo)', () => {
+    expect(rankFrameAlreadyUnlocked([{ language: 'zh', peak: 410 }], 'zh', 410)).toBe(false);
+    expect(rankFrameAlreadyUnlocked([{ language: 'zh', peak: 900 }], 'zh', 410)).toBe(true);
+    expect(rankFrameAlreadyUnlocked([{ language: 'fr', peak: 410 }], 'zh', 410)).toBe(true);
+    expect(rankFrameAlreadyUnlocked([{ language: 'fr', peak: 300 }], 'zh', 410)).toBe(false);
   });
 
   it('subir de división no muestra el aviso del marco (el arte no cambia)', async () => {

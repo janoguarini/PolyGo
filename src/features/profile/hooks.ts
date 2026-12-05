@@ -11,6 +11,7 @@ import {
   fetchMatchHistory,
   fetchMyAchievements,
   fetchMyProfile,
+  fetchMyRatingPeaks,
   fetchMyRatings,
   fetchPublicProfile,
   fetchRatingHistory,
@@ -35,6 +36,7 @@ export const profileKeys = {
   competitive: (userId: string, days: number | null) =>
     ['profile', 'competitive', userId, days] as const,
   ratings: (userId: string) => ['profile', 'ratings', userId] as const,
+  ratingPeaks: (userId: string) => ['profile', 'rating-peaks', userId] as const,
   contentTester: (userId: string) => ['profile', 'content-tester', userId] as const,
 };
 
@@ -217,6 +219,18 @@ export function useMyRatings() {
     queryKey: profileKeys.ratings(userId ?? 'anonymous'),
     queryFn: () => fetchMyRatings(userId!),
     enabled: Boolean(userId),
+  });
+}
+
+/** Picos de ELO por idioma (posicionado). Siempre fresco: se consulta justo después de una partida. */
+export function useMyRatingPeaks() {
+  const { session } = useAuth();
+  const userId = session?.user.id;
+  return useQuery({
+    queryKey: profileKeys.ratingPeaks(userId ?? 'anonymous'),
+    queryFn: () => fetchMyRatingPeaks(userId!),
+    enabled: Boolean(userId),
+    staleTime: 0,
   });
 }
 
