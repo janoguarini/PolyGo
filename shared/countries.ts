@@ -33,19 +33,18 @@ export function toCountryCode(raw: string | null | undefined): CountryCode | nul
 }
 
 /**
- * País del jugador (profiles.region): no se elige a mano. Primero el de la cuenta de App Store /
- * Google Play (atado a su medio de pago: lo más difícil de falsear), si no la región del teléfono
- * (Ajustes → Idioma y región). Sólo países reales de la lista (no «419», «001», etc.).
+ * País del jugador (profiles.region): no se elige a mano. Primero la región del teléfono (Ajustes →
+ * Idioma y región) y, si no hay, la cuenta de App Store / Google Play. La tienda va segunda porque
+ * suele equivocarse: TestFlight/Sandbox siempre dicen «USA» y mucha gente en Latinoamérica usa una
+ * cuenta de EE. UU. Sólo países reales de la lista (no «419», «001», etc.).
  */
 export function detectCountry(
   storeCountry: string | null | undefined,
   deviceRegions: readonly (string | null | undefined)[],
 ): CountryCode | null {
-  const fromStore = toCountryCode(storeCountry);
-  if (fromStore) return fromStore;
   for (const raw of deviceRegions) {
     const code = toCountryCode(raw);
     if (code) return code;
   }
-  return null;
+  return toCountryCode(storeCountry);
 }

@@ -17,8 +17,8 @@ function deviceRegions(): (string | null)[] {
 }
 
 /**
- * País del jugador, detectado (no se elige a mano): el de la cuenta de la tienda y, si no se puede
- * saber, la región del teléfono. Se revisa una vez por sesión y se guarda si cambió (también pisa
+ * País del jugador, detectado (no se elige a mano): la región del teléfono y, si no se puede
+ * saber, la cuenta de la tienda. Se revisa una vez por sesión y se guarda si cambió (también pisa
  * un país elegido a mano antes). Se muestra por defecto (user_settings.show_region = true); el
  * jugador sólo puede ocultarlo en Configuración.
  */

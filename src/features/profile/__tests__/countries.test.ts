@@ -25,11 +25,13 @@ describe('países', () => {
     expect(toCountryCode('gbr')).toBe('GB');
     expect(toCountryCode('MX')).toBe('MX');
     expect(toCountryCode('XXX')).toBeNull();
-    // La tienda manda aunque el teléfono diga otra cosa.
-    expect(detectCountry('ARG', ['TV'])).toBe('AR');
-    expect(detectCountry('US', ['AR'])).toBe('US');
-    // Sin tienda (web, Expo Go, sin cuenta): la región del teléfono.
+    // El teléfono manda aunque la tienda diga otra cosa (TestFlight/Sandbox = USA, cuentas de EE. UU.).
+    expect(detectCountry('USA', ['AR'])).toBe('AR');
+    expect(detectCountry('US', ['ar'])).toBe('AR');
     expect(detectCountry(null, ['ar'])).toBe('AR');
+    // Sin región del teléfono: la tienda.
+    expect(detectCountry('ARG', [])).toBe('AR');
+    expect(detectCountry('USA', ['001'])).toBe('US');
     // es-419 (Latinoamérica) no es un país: se sigue buscando.
     expect(detectCountry(null, ['419', 'CL'])).toBe('CL');
     expect(detectCountry(null, ['001'])).toBeNull();
