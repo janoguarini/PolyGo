@@ -18,6 +18,7 @@ import {
   coachProgress,
   type CoachSessionPlan,
   type PatternProgress,
+  type RankedMistake,
 } from '@shared/coachSession';
 import type { Exercise, UserAnswer } from '@shared/exercises';
 
@@ -40,6 +41,7 @@ import {
   patternCourse,
   useCoachPatterns,
 } from '@/features/coach/patterns';
+import { fetchRankedMistakes, markRankedMistakesTrained } from '@/features/coach/rankedMistakes';
 import { useLanguageStartLevel } from '@/features/courses/hooks';
 import { SessionPlayer, type RemoteGrader } from '@/features/learning/components/SessionPlayer';
 import type { PlayerState } from '@/features/learning/player';
@@ -49,15 +51,23 @@ import { useStrings } from '@/i18n';
 import { coachPatternStrings } from '@/i18n/screens/coachPatterns';
 import { track } from '@/lib/analytics';
 
-/** Colores de las etiquetas sobre cada ejercicio: tu error real (rosa) y el patrón (dorado). */
-const BADGE_COLORS = { error: '#FB7185', pattern: colors.gold } as const;
+/**
+ * Colores de las etiquetas sobre cada ejercicio: tu error real (rosa), el patrón (dorado) y un error
+ * de Ranked (violeta, el color de las partidas).
+ */
+const BADGE_COLORS = {
+  error: '#FB7185',
+  pattern: colors.gold,
+  ranked: colors.primarySoft,
+} as const;
 
 /**
  * Sesión del Coach por patrones (fase 4, sin IA):
  *   1. Se cuenta en el servidor (Plus o una prueba) ANTES de mostrar nada: si no quedan pruebas, a Plus.
  *   2. Sin patrones guardados: diagnóstico exprés (6 preguntas trampa) → patrones.
  *   3. «Encontré esto en tus errores»: los patrones con tu ejemplo real.
- *   4. La sesión (shared/coachSession.ts) en el reproductor de siempre; «Corrige tu error» se corrige
+ *   4. La sesión (shared/coachSession.ts), con tus errores de Ranked pendientes primero (hasta 4,
+ *      «⚔️ Fallada en Ranked vs. X»; al terminar, los que practicaste quedan entrenados) en el reproductor de siempre; «Corrige tu error» se corrige
  *      estricto (coachCheckAnswer).
  *   5. Antes / después por patrón.
  * La sesión se arma en el teléfono y no se guarda como repaso: no cambia el SRS.
@@ -98,6 +108,8 @@ function CoachSessionScreen() {
   const [sessionId] = useState(uuid);
   const [phase, setPhase] = useState<Phase>({ kind: 'claiming' });
   const claimed = useRef(false);
+  /** Errores de Ranked pendientes (se leen después de contar la sesión). */
+  const ranked = useRef<RankedMistake[]>([]);
   const course = useMemo(() => patternCourse(patterns.data), [patterns.data]);
 
   // Con los patrones cargados: se cuenta la sesión y se decide si va el diagnóstico.
@@ -119,15 +131,22 @@ function CoachSessionScreen() {
       setPhase({ kind: 'claim_error' });
       return;
     }
+    // Con la sesión contada, los errores de Ranked pendientes (si falla, la sesión sigue sin ellos).
+    ranked.current = await fetchRankedMistakes(sessionId);
     // Pruebas restantes y patrones: se vuelven a leer al volver al Coach.
     void qc.invalidateQueries({ queryKey: ['learning', 'coach'] });
     const found = patterns.data.patterns;
-    track('coach_session_started', { patterns: found.length, diagnostic: found.length === 0 });
+    track('coach_session_started', {
+      patterns: found.length,
+      diagnostic: found.length === 0,
+      ranked: ranked.current.length,
+    });
     const base = found.slice(0, 3);
     // Con pocos errores la sesión quedaría corta: primero el diagnóstico exprés, y se suman.
     const enough =
       base.length > 0 &&
-      buildCoachSession(base, sessionId, { course }).exercises.length >= COACH_MIN_PATTERN_SESSION;
+      buildCoachSession(base, sessionId, { course, ranked: ranked.current }).exercises.length >=
+        COACH_MIN_PATTERN_SESSION;
     const diagnostic = enough ? null : buildDiagnostic(course, diagnosticLevel(level), sessionId);
     if (diagnostic) {
       setPhase({ kind: 'diag_intro', plan: diagnostic, base });
@@ -173,17 +192,31 @@ function CoachSessionScreen() {
     [],
   );
 
-  const finishSession = useCallback((plan: CoachSessionPlan, state: PlayerState) => {
-    const progress = coachProgress(plan, state.attempts);
-    const right = progress.reduce((n, p) => n + p.right, 0);
-    const total = progress.reduce((n, p) => n + p.total, 0);
-    track('coach_session_completed', {
-      right,
-      total,
-      improved: progress.filter((p) => p.improved).length,
-    });
-    setPhase({ kind: 'results', progress });
-  }, []);
+  const finishSession = useCallback(
+    (plan: CoachSessionPlan, state: PlayerState) => {
+      const progress = coachProgress(plan, state.attempts);
+      // Los errores de Ranked que resolvió bien (en algún intento) quedan entrenados.
+      const trained = [
+        ...new Set(
+          state.attempts
+            .filter((a) => a.correct && plan.rankedOf[a.exerciseId] !== undefined)
+            .map((a) => plan.rankedOf[a.exerciseId]!),
+        ),
+      ];
+      void markRankedMistakesTrained(trained).then(() =>
+        qc.invalidateQueries({ queryKey: ['learning', 'ranked-pending'] }),
+      );
+      const right = progress.reduce((n, p) => n + p.right, 0);
+      const total = progress.reduce((n, p) => n + p.total, 0);
+      track('coach_session_completed', {
+        right,
+        total,
+        improved: progress.filter((p) => p.improved).length,
+      });
+      setPhase({ kind: 'results', progress });
+    },
+    [qc],
+  );
 
   if (patterns.isError) {
     return (
@@ -253,6 +286,7 @@ function CoachSessionScreen() {
             plan: buildCoachSession(phase.patterns, sessionId, {
               course,
               exclude: phase.exclude,
+              ranked: ranked.current,
             }),
           })
         }

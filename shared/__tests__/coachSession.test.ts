@@ -11,7 +11,11 @@ import {
   coachProgress,
   COACH_MIN_PATTERN_SESSION,
   COACH_PATTERN_SESSION,
+  rankedExercises,
+  RANKED_IN_SESSION,
+  type RankedMistake,
 } from '../coachSession';
+import { coachText } from '../coachText';
 import { checkAnswer as lessonCheck } from '../answers';
 import type { UserAnswer } from '../exercises';
 import { expectPlayable, rightAnswer } from './fixtures/coachPlayable';
@@ -255,5 +259,93 @@ describe('sesión mínima', () => {
     expect(buildCoachSession(few, 's', { course: EN_ES }).exercises.length).toBeLessThan(
       COACH_MIN_PATTERN_SESSION,
     );
+  });
+});
+
+describe('errores de Ranked en la sesión', () => {
+  const ranked: RankedMistake[] = [
+    { id: 1, kind: 'swipe', prompt: 'house', expected: 'casa', given: 'perro', opponent: 'Fede' },
+    { id: 2, kind: 'audio', prompt: 'dog', expected: 'perro', given: 'gato', opponent: 'Fede' },
+    { id: 3, kind: 'picture', prompt: '🍎', expected: 'apple', given: 'pear', opponent: 'Kiko' },
+    {
+      id: 4,
+      kind: 'sentence',
+      prompt: 'Tengo hambre',
+      expected: 'I am hungry',
+      given: 'hungry I am',
+      opponent: null,
+    },
+    // Swipe rechazado: sin la propuesta, las opciones salen de las otras traducciones.
+    { id: 5, kind: 'connect', prompt: 'red', expected: 'rojo', given: null, opponent: 'Ana' },
+    { id: 6, kind: 'swipe', prompt: 'cat', expected: 'gato', given: null, opponent: 'Ana' },
+  ];
+
+  it('van primero (hasta 4), con su etiqueta, y la sesión sigue siendo de 12', () => {
+    const plan = buildCoachSession(realPatterns(), 'seed-r', { course: EN_ES, ranked });
+    expect(plan.exercises).toHaveLength(COACH_PATTERN_SESSION);
+    const first = plan.exercises.slice(0, RANKED_IN_SESSION);
+    expect(first.map((e) => plan.rankedOf[e.id])).toEqual([1, 2, 3, 4]);
+    expect(first.map((e) => e.type)).toEqual([
+      'translation_choice',
+      'listen_choice',
+      'image_choice',
+      'order_words',
+    ]);
+    expect(plan.badges[first[0]!.id]).toEqual({
+      kind: 'ranked',
+      label: '⚔️ Fallada en Ranked vs. Fede',
+    });
+    expect(plan.badges[first[3]!.id]!.label).toBe('⚔️ Fallada en Ranked');
+    expect(first[0]!.prompt).toBe('¿Qué significa «house»?');
+    expect(first[0]!.answer).toBe('casa');
+    // Lo que eligió en la partida es una de las opciones.
+    expect((first[0]!.payload as { options: string[] }).options).toContain('perro');
+    expect(first[3]!.payload).toMatchObject({ type: 'order_words', translation: 'Tengo hambre' });
+    expect(first[3]!.answer).toBe('I am hungry');
+    // Después, los patrones de siempre.
+    expect(plan.badges[plan.exercises[RANKED_IN_SESSION]!.id]!.kind).not.toBe('ranked');
+    expect(plan.exercises.map((e) => e.position)).toEqual(
+      Array.from({ length: 12 }, (_, i) => i + 1),
+    );
+    plan.exercises.forEach(expectPlayable);
+  });
+
+  it('un error sin dos opciones posibles no se arma', () => {
+    const solo = rankedExercises(
+      [{ id: 9, kind: 'swipe', prompt: 'cat', expected: 'gato', given: null, opponent: null }],
+      's',
+      coachText('es'),
+    );
+    expect(solo).toEqual([]);
+  });
+
+  it('resultados: una fila de Ranked primero, con el primer intento', () => {
+    const plan = buildCoachSession(realPatterns(), 'seed-r', { course: EN_ES, ranked });
+    const ids = plan.exercises.slice(0, 4).map((e) => e.id);
+    const progress = coachProgress(plan, [
+      { exerciseId: ids[0]!, correct: true, firstTry: true },
+      { exerciseId: ids[1]!, correct: false, firstTry: true },
+      { exerciseId: ids[1]!, correct: true, firstTry: false },
+      { exerciseId: ids[2]!, correct: true, firstTry: true },
+      { exerciseId: ids[3]!, correct: true, firstTry: true },
+    ]);
+    expect(progress[0]).toMatchObject({
+      key: 'ranked',
+      title: 'Tus errores de Ranked',
+      before: 4,
+      right: 3,
+      total: 4,
+      accuracy: 75,
+      improved: false,
+    });
+    expect(progress.slice(1).map((p) => p.key)).toEqual(plan.patterns.map((p) => p.key));
+  });
+
+  it('sin errores de Ranked, la sesión es la de siempre', () => {
+    const a = buildCoachSession(realPatterns(), 'seed-1', { course: EN_ES });
+    const b = buildCoachSession(realPatterns(), 'seed-1', { course: EN_ES, ranked: [] });
+    expect(b.exercises).toEqual(a.exercises);
+    expect(b.rankedOf).toEqual({});
+    expect(coachProgress(b, []).map((p) => p.key)).toEqual(b.patterns.map((p) => p.key));
   });
 });

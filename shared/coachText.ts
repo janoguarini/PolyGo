@@ -47,6 +47,14 @@ export interface CoachText {
   badgeError: string;
   badgeBefore: (given: string) => string;
   badgeChose: (given: string) => string;
+  /** Error de Ranked: «⚔️ Ranked vs. Fede». */
+  badgeRanked: (opponent: string | null) => string;
+  /** Escuchar y elegir el significado. */
+  hear: string;
+  /** Imagen → cómo se dice. */
+  sayIt: string;
+  /** Fila de resultados de los errores de Ranked. */
+  rankedTitle: string;
   spellHint: (given: string) => string;
   yourPattern: string;
   short: Record<GenericShort, string>;
@@ -140,6 +148,10 @@ const ES: CoachText = {
   badgeError: '🎯 Tu error real',
   badgeBefore: (g) => `🎯 Antes: ${guillemets(g)}`,
   badgeChose: (g) => `🎯 Antes elegiste ${guillemets(g)}`,
+  badgeRanked: (o) => (o ? `⚔️ Fallada en Ranked vs. ${o}` : '⚔️ Fallada en Ranked'),
+  hear: '¿Qué escuchaste?',
+  sayIt: '¿Cómo se dice?',
+  rankedTitle: 'Tus errores de Ranked',
   spellHint: (g) => `escribiste ${guillemets(g)}`,
   yourPattern: 'Tu patrón',
   short: { word_order: 'Orden', missing_word: 'Frase completa', spelling: 'Ortografía' },
@@ -188,6 +200,10 @@ const EN: CoachText = {
   badgeError: '🎯 Your real mistake',
   badgeBefore: (g) => `🎯 Before: ${curly(g)}`,
   badgeChose: (g) => `🎯 You chose ${curly(g)}`,
+  badgeRanked: (o) => (o ? `⚔️ Missed in Ranked vs. ${o}` : '⚔️ Missed in Ranked'),
+  hear: 'What did you hear?',
+  sayIt: 'How do you say it?',
+  rankedTitle: 'Your Ranked mistakes',
   spellHint: (g) => `you wrote ${curly(g)}`,
   yourPattern: 'Your pattern',
   short: { word_order: 'Word order', missing_word: 'Full sentence', spelling: 'Spelling' },
@@ -234,6 +250,10 @@ const IT: CoachText = {
   badgeError: '🎯 Il tuo errore vero',
   badgeBefore: (g) => `🎯 Prima: ${guillemets(g)}`,
   badgeChose: (g) => `🎯 Prima hai scelto ${guillemets(g)}`,
+  badgeRanked: (o) => (o ? `⚔️ Sbagliata in Ranked vs. ${o}` : '⚔️ Sbagliata in Ranked'),
+  hear: 'Che cosa hai sentito?',
+  sayIt: 'Come si dice?',
+  rankedTitle: 'I tuoi errori in Ranked',
   spellHint: (g) => `hai scritto ${guillemets(g)}`,
   yourPattern: 'Il tuo schema',
   short: { word_order: 'Ordine', missing_word: 'Frase completa', spelling: 'Ortografia' },
@@ -283,6 +303,10 @@ const FR: CoachText = {
   badgeError: '🎯 Ta vraie erreur',
   badgeBefore: (g) => `🎯 Avant${NNBSP}: ${frQuote(g)}`,
   badgeChose: (g) => `🎯 Tu avais choisi ${frQuote(g)}`,
+  badgeRanked: (o) => (o ? `⚔️ Ratée en Ranked contre ${o}` : '⚔️ Ratée en Ranked'),
+  hear: 'Qu’as-tu entendu ?',
+  sayIt: 'Comment dit-on ?',
+  rankedTitle: 'Tes erreurs en Ranked',
   spellHint: (g) => `tu as écrit ${frQuote(g)}`,
   yourPattern: 'Ton point faible',
   short: { word_order: 'Ordre', missing_word: 'Phrase complète', spelling: 'Orthographe' },
@@ -333,6 +357,10 @@ const PT: CoachText = {
   badgeError: '🎯 Seu erro real',
   badgeBefore: (g) => `🎯 Antes: ${curly(g)}`,
   badgeChose: (g) => `🎯 Antes você escolheu ${curly(g)}`,
+  badgeRanked: (o) => (o ? `⚔️ Errou no Ranked vs. ${o}` : '⚔️ Errou no Ranked'),
+  hear: 'O que você ouviu?',
+  sayIt: 'Como se diz?',
+  rankedTitle: 'Seus erros no Ranked',
   spellHint: (g) => `você escreveu ${curly(g)}`,
   yourPattern: 'Seu padrão',
   short: { word_order: 'Ordem', missing_word: 'Frase completa', spelling: 'Ortografia' },

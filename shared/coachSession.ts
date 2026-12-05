@@ -12,6 +12,9 @@
  * - «Escríbela bien» (complete_word): la palabra que escribe mal, sin tolerancia de tipeo.
  * - «¿Qué significa?» (translation_choice): la palabra cuyo significado confunde.
  *
+ * - Errores de Ranked (capa 3 del análisis post-partida): van PRIMERO (hasta RANKED_IN_SESSION), con
+ *   la etiqueta «⚔️ Fallada en Ranked vs. X», armados con los textos que vio en la partida.
+ *
  * Cada ejercicio lleva su patrón (para el antes/después) y una etiqueta arriba del enunciado. Los
  * enunciados y etiquetas van en el idioma de la persona (coachText.ts).
  * Todo es determinista por `seed`: la misma sesión se puede retomar.
@@ -36,7 +39,26 @@ const MAX_PATTERNS = 3;
 /** Cuántos ejercicios le tocan al 1.º, 2.º y 3.er patrón (el resto se completa en ronda). */
 const QUOTAS = [5, 4, 3];
 
-export type BadgeKind = 'error' | 'pattern';
+export type BadgeKind = 'error' | 'pattern' | 'ranked';
+
+/** Errores de Ranked al principio de cada sesión, como máximo (el resto, patrones). */
+export const RANKED_IN_SESSION = 4;
+/** Clave de «patrón» de los ejercicios de Ranked (patternOf y resultados). */
+export const RANKED_KEY = 'ranked';
+
+/**
+ * Un error de Ranked pendiente de entrenar (coach_ranked_mistakes). Los textos son los que vio en la
+ * partida (ver ArcadeMistake en arcade.ts): según el formato, el prompt es la palabra, lo que sonó, la
+ * consigna o el emoji, y expected / given, la respuesta correcta y la elegida.
+ */
+export interface RankedMistake {
+  id: number;
+  kind: 'swipe' | 'audio' | 'connect' | 'sentence' | 'picture';
+  prompt: string;
+  expected: string;
+  given: string | null;
+  opponent: string | null;
+}
 
 export interface CoachSessionPlan {
   /** Los patrones que se practican, en orden (para la pantalla de «Encontré esto»). */
@@ -46,6 +68,10 @@ export interface CoachSessionPlan {
   patternOf: Record<string, string>;
   /** Etiqueta sobre el enunciado de cada ejercicio. */
   badges: Record<string, { label: string; kind: BadgeKind }>;
+  /** Ejercicio → id del error de Ranked que entrena (para marcarlo entrenado al terminar). */
+  rankedOf: Record<string, number>;
+  /** Título de la fila de resultados de los errores de Ranked. */
+  rankedTitle: string;
 }
 
 /** Nombre corto de cada patrón, para la etiqueta. */
@@ -356,6 +382,101 @@ function candidates(
   ];
 }
 
+/** Respuestas del mismo «lado» que las de un formato: traducciones o nombres en el idioma que se aprende. */
+const answerSide = (kind: RankedMistake['kind']) =>
+  kind === 'picture' ? 'target' : kind === 'sentence' ? 'sentence' : 'support';
+
+/**
+ * Ejercicios de los errores de Ranked, en el orden en que llegan (el más reciente primero). Opciones:
+ * la correcta, la que eligió en la partida y otras respuestas de sus errores del mismo lado. Sin al
+ * menos dos opciones (p. ej. un único Swipe rechazado) ese error no se arma.
+ */
+export function rankedExercises(
+  mistakes: readonly RankedMistake[],
+  seed: string,
+  text: CoachText,
+  max: number = RANKED_IN_SESSION,
+): { exercise: Exercise; mistakeId: number; badge: string }[] {
+  const out: { exercise: Exercise; mistakeId: number; badge: string }[] = [];
+  const seen = new Set<string>();
+  for (const m of mistakes) {
+    if (out.length >= max) break;
+    const key = `${m.kind}:${norm(m.prompt)}`;
+    if (seen.has(key) || !m.prompt.trim() || !m.expected.trim()) continue;
+    const id = `coach-ranked-${out.length}`;
+    const badge = text.badgeRanked(m.opponent);
+    let exercise: Exercise | null = null;
+    if (m.kind === 'sentence') {
+      const tokens = m.expected
+        .replace(/[.,!?。？！，、]/g, '')
+        .split(/\s+/)
+        .filter(Boolean);
+      if (tokens.length >= 2) {
+        exercise = {
+          ...base(id, ''),
+          type: 'order_words',
+          skill: 'sentence_building',
+          prompt: text.build,
+          payload: {
+            type: 'order_words',
+            tokens: shuffled(tokens, `${seed}:${id}`),
+            translation: m.prompt,
+          },
+          answer: joinHan(m.expected),
+        };
+      }
+    } else {
+      const side = answerSide(m.kind);
+      const options: string[] = [];
+      const add = (o: string | null | undefined) => {
+        const v = o?.trim();
+        if (v && !options.some((x) => norm(x) === norm(v))) options.push(v);
+      };
+      add(m.expected);
+      add(m.given);
+      for (const other of shuffled(mistakes, `${seed}:${id}:others`)) {
+        if (options.length >= 4) break;
+        if (other !== m && answerSide(other.kind) === side) add(other.expected);
+      }
+      if (options.length >= 2) {
+        const shuffledOptions = shuffled(options, `${seed}:${id}:options`);
+        if (m.kind === 'picture') {
+          exercise = {
+            ...base(id, ''),
+            type: 'image_choice',
+            skill: 'vocabulary',
+            prompt: text.sayIt,
+            payload: { type: 'image_choice', emoji: m.prompt, options: shuffledOptions },
+            answer: m.expected.trim(),
+          };
+        } else if (m.kind === 'audio') {
+          exercise = {
+            ...base(id, ''),
+            type: 'listen_choice',
+            skill: 'listening',
+            prompt: text.hear,
+            payload: { type: 'listen_choice', audioText: m.prompt, options: shuffledOptions },
+            answer: m.expected.trim(),
+          };
+        } else {
+          exercise = {
+            ...base(id, ''),
+            type: 'translation_choice',
+            skill: 'vocabulary',
+            prompt: text.meaning(m.prompt),
+            payload: { type: 'translation_choice', word: m.prompt, options: shuffledOptions },
+            answer: m.expected.trim(),
+          };
+        }
+      }
+    }
+    if (!exercise) continue;
+    seen.add(key);
+    out.push({ exercise, mistakeId: m.id, badge });
+  }
+  return out;
+}
+
 /**
  * Arma la sesión con los patrones principales. `exclude`: frases ya vistas (p. ej. las del
  * diagnóstico) que no se repiten.
@@ -363,12 +484,20 @@ function candidates(
 export function buildCoachSession(
   patterns: readonly CoachPattern[],
   seed: string,
-  options: { course: CoachCourse; size?: number; exclude?: readonly string[] },
+  options: {
+    course: CoachCourse;
+    size?: number;
+    exclude?: readonly string[];
+    /** Errores de Ranked pendientes: van primero. */
+    ranked?: readonly RankedMistake[];
+  },
 ): CoachSessionPlan {
   const { course } = options;
   const kit = coachKit(course);
   const text = coachText(course.source);
-  const size = options.size ?? COACH_PATTERN_SESSION;
+  const total0 = options.size ?? COACH_PATTERN_SESSION;
+  const ranked = rankedExercises(options.ranked ?? [], seed, text);
+  const size = Math.max(0, total0 - ranked.length);
   const exclude = new Set((options.exclude ?? []).map(norm));
   const pools = patterns
     .map((p, i) => ({ pattern: p, items: candidates(p, i, seed, exclude, course, kit, text) }))
@@ -395,10 +524,18 @@ export function buildCoachSession(
   const exercises: Exercise[] = [];
   const patternOf: Record<string, string> = {};
   const badges: CoachSessionPlan['badges'] = {};
+  const rankedOf: Record<string, number> = {};
+  for (const r of ranked) {
+    exercises.push({ ...r.exercise, position: exercises.length + 1 });
+    patternOf[r.exercise.id] = RANKED_KEY;
+    rankedOf[r.exercise.id] = r.mistakeId;
+    badges[r.exercise.id] = { kind: 'ranked', label: r.badge };
+  }
+  const limit = exercises.length + size;
   taken.forEach((list, i) => {
     const p = pools[i]!.pattern;
     for (const { exercise, kind, badge } of list) {
-      if (exercises.length >= size) break;
+      if (exercises.length >= limit) break;
       exercises.push({ ...exercise, position: exercises.length + 1 });
       patternOf[exercise.id] = p.key;
       badges[exercise.id] = {
@@ -407,7 +544,14 @@ export function buildCoachSession(
       };
     }
   });
-  return { patterns: pools.map((x) => x.pattern), exercises, patternOf, badges };
+  return {
+    patterns: pools.map((x) => x.pattern),
+    exercises,
+    patternOf,
+    badges,
+    rankedOf,
+    rankedTitle: text.rankedTitle,
+  };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -465,20 +609,38 @@ export function coachProgress(
   plan: CoachSessionPlan,
   attempts: readonly SessionAttempt[],
 ): PatternProgress[] {
-  return plan.patterns.map((p) => {
-    const ids = new Set(Object.keys(plan.patternOf).filter((id) => plan.patternOf[id] === p.key));
-    const first = attempts.filter((a) => a.firstTry && ids.has(a.exerciseId));
+  const rows: PatternProgress[] = [];
+  const rankedIds = new Set(Object.keys(plan.rankedOf ?? {}));
+  if (rankedIds.size > 0) {
+    const first = attempts.filter((a) => a.firstTry && rankedIds.has(a.exerciseId));
     const right = first.filter((a) => a.correct).length;
-    const total = first.length;
-    const accuracy = total === 0 ? 0 : Math.round((right / total) * 100);
-    return {
-      key: p.key,
-      title: p.title,
-      before: p.count,
+    const accuracy = first.length === 0 ? 0 : Math.round((right / first.length) * 100);
+    rows.push({
+      key: RANKED_KEY,
+      title: plan.rankedTitle,
+      before: rankedIds.size,
       right,
-      total,
+      total: first.length,
       accuracy,
-      improved: total > 0 && accuracy >= 80,
-    };
-  });
+      improved: first.length > 0 && accuracy >= 80,
+    });
+  }
+  return rows.concat(
+    plan.patterns.map((p) => {
+      const ids = new Set(Object.keys(plan.patternOf).filter((id) => plan.patternOf[id] === p.key));
+      const first = attempts.filter((a) => a.firstTry && ids.has(a.exerciseId));
+      const right = first.filter((a) => a.correct).length;
+      const total = first.length;
+      const accuracy = total === 0 ? 0 : Math.round((right / total) * 100);
+      return {
+        key: p.key,
+        title: p.title,
+        before: p.count,
+        right,
+        total,
+        accuracy,
+        improved: total > 0 && accuracy >= 80,
+      };
+    }),
+  );
 }
