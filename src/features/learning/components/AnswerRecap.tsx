@@ -16,6 +16,8 @@ interface Props {
   verdict: AnswerVerdict;
   /** Respuesta del usuario tal como se registró (serializeAnswer). */
   answer: string | null;
+  /** Significado de la respuesta en el idioma del usuario («Escucha y elige»: qué quiere decir lo que oíste). */
+  meaning?: string | null;
 }
 
 /** Cómo coincidió la respuesta: exacta, otra forma aceptada, con error de tipeo o incorrecta. */
@@ -45,7 +47,7 @@ export function pairsFromAnswer(answer: string | null): Map<string, string> {
  * Resumen de la respuesta, en el centro de la pantalla mientras se ve el feedback:
  * lo que respondió el usuario y, si no coincide, la forma correcta en grande.
  */
-export function AnswerRecap({ exercise, verdict, answer }: Props) {
+export function AnswerRecap({ exercise, verdict, answer, meaning }: Props) {
   const styles = useStyles();
   const t = useStrings(answerRecapStrings);
   const { payload } = exercise;
@@ -119,6 +121,11 @@ export function AnswerRecap({ exercise, verdict, answer }: Props) {
             <TargetText variant="title" color="textStrong">
               {verdict.expected}
             </TargetText>
+            {meaning ? (
+              <Text variant="bodyStrong" color="textMuted">
+                {meaning}
+              </Text>
+            ) : null}
           </View>
           {/* En translation_choice y context_choice la respuesta está en español: no se pronuncia. */}
           {exercise.type !== 'translation_choice' && exercise.type !== 'context_choice' ? (

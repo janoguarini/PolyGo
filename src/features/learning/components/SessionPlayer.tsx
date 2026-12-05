@@ -486,6 +486,7 @@ export function SessionPlayer({
                   exercise={shown}
                   verdict={state.lastVerdict}
                   answer={state.lastAnswer}
+                  meaning={listenMeaning(exercise, words, state.lastVerdict.expected)}
                 />
               </View>
               <FeedbackPanel
@@ -552,6 +553,23 @@ export function SessionPlayer({
       ) : null}
     </SafeAreaView>
   );
+}
+
+/**
+ * «Escucha y elige»: el significado de lo que se oyó, para mostrarlo junto a la respuesta correcta
+ * (la respuesta es la palabra misma, así que el panel de feedback no la repite y se perdía la traducción).
+ */
+function listenMeaning(
+  exercise: Exercise,
+  words: Record<string, WordRow>,
+  expected: string,
+): string | null {
+  if (exercise.payload.type !== 'listen_choice') return null;
+  const target = expected.trim().toLowerCase();
+  const match = exercise.wordIds
+    .map((id) => words[id])
+    .find((w) => w && w.text.trim().toLowerCase() === target);
+  return match?.translation_es?.trim() || null;
 }
 
 /** Emoji de la palabra de «Elige la traducción», si la palabra del ejercicio lo tiene inequívoco. */
