@@ -374,18 +374,22 @@ function BattleView({
 
   return (
     <Screen edges={['top', 'bottom']}>
-      <View style={styles.topBar}>
-        <Text variant="overline">{matchLabel(state, t)}</Text>
-        <Button
-          label={state.phase === 'playing' ? t.forfeit : t.exit}
-          variant="ghost"
-          icon={<X color={colors.textMuted} size={18} />}
-          onPress={celebration.guard(exit)}
-          accessibilityHint={
-            state.phase === 'playing' && isRated(state) ? t.forfeitHint : t.exitHint
-          }
-        />
-      </View>
+      {/* En el resultado no va la barra (modo + Salir): así «Analiza tus N errores» se ve sin
+          desplazar; para salir está «Volver» abajo. */}
+      {state.phase === 'finished' && state.result ? null : (
+        <View style={styles.topBar}>
+          <Text variant="overline">{matchLabel(state, t)}</Text>
+          <Button
+            label={state.phase === 'playing' ? t.forfeit : t.exit}
+            variant="ghost"
+            icon={<X color={colors.textMuted} size={18} />}
+            onPress={celebration.guard(exit)}
+            accessibilityHint={
+              state.phase === 'playing' && isRated(state) ? t.forfeitHint : t.exitHint
+            }
+          />
+        </View>
+      )}
       <Body
         state={state}
         now={now}
