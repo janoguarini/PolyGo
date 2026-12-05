@@ -32,6 +32,12 @@ import { LearnHero } from '@/features/learning/components/LearnHero';
 import { LessonPath } from '@/features/learning/components/LessonPath';
 import { PathScenery } from '@/features/learning/components/PathScenery';
 import { StreakCalendar } from '@/features/learning/components/StreakCalendar';
+import {
+  DyingFlame,
+  StreakRiskBanner,
+  streakAtRisk,
+  useNow,
+} from '@/features/learning/components/StreakRiskBanner';
 import { useCurriculum, useLearningSummary } from '@/features/learning/hooks';
 import { WarmLesson } from '@/features/learning/lessonWarmup';
 import { daysLabel } from '@/features/learning/streak';
@@ -74,6 +80,7 @@ export default function HomeScreen() {
   const streakRepair = useStreakRepair();
   const energy = useEnergy();
   const [calendarOpen, setCalendarOpen] = useState(false);
+  const now = useNow();
   usePrefetchLanguagePaths(me.data?.profile.target_language);
   const scrollRef = useRef<ScrollViewInstance>(null);
   const { height } = useWindowDimensions();
@@ -152,6 +159,9 @@ export default function HomeScreen() {
   const freezes = summary.data?.streak_freezes ?? 0;
   // La llama lleva el color de su nivel (Chispa, Fuego, azul, violeta, dorada) cuando hoy ya practicó.
   const flame = flameTier(streak).color;
+  // De noche y sin practicar hoy: aviso «se apaga en…» y la llama del chip titila (no si ya la perdió).
+  const atRisk = streakAtRisk(streak, activeToday, now) && !streakRepair.data;
+  const currentLesson = curriculum.data.currentByLevel[level]?.id;
   const claimable = Boolean(missions.data?.all_done && !missions.data.claimed);
   const outOfEnergy = Boolean(energy.view && !energy.view.plus && energy.view.energy === 0);
 
@@ -178,11 +188,15 @@ export default function HomeScreen() {
               pressed && styles.pressed,
             ]}
           >
-            <Flame
-              color={activeToday ? flame : colors.textSubtle}
-              fill={activeToday ? flame : 'transparent'}
-              size={22}
-            />
+            {atRisk ? (
+              <DyingFlame color={flame} size={22} />
+            ) : (
+              <Flame
+                color={activeToday ? flame : colors.textSubtle}
+                fill={activeToday ? flame : 'transparent'}
+                size={22}
+              />
+            )}
             <Text
               variant="heading"
               color="textMuted"
@@ -208,6 +222,18 @@ export default function HomeScreen() {
         activeToday={activeToday}
         freezes={freezes}
       />
+      {atRisk ? (
+        <StreakRiskBanner
+          streak={streak}
+          freezes={freezes}
+          now={now}
+          onSave={() =>
+            currentLesson
+              ? router.push({ pathname: '/lesson/[id]', params: { id: currentLesson } })
+              : setCalendarOpen(true)
+          }
+        />
+      ) : null}
       {/* Sin energía, el panel queda a la vista; si no, se abre en un globo desde el chip. */}
       {outOfEnergy ? <EnergyPanel compact /> : null}
       {streakRepair.data ? (
