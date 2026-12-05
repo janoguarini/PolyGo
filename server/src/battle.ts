@@ -40,6 +40,8 @@ export interface BattleOptions {
   challengeCode?: string;
   /** Sala (party): el código de la sala (party_rooms). */
   partyCode?: string;
+  /** Rating que decide el contenido (sala con dificultad fija); sin dato, el humano de menor rating. */
+  contentRating?: number;
 }
 
 /** Línea final de un jugador (para decidir el resultado y liquidar). */

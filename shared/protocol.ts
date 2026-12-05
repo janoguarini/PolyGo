@@ -125,6 +125,41 @@ export const PARTY = {
   scoreEveryMs: 500,
 } as const;
 
+/**
+ * Dificultad de la sala: qué contenido sale (lo elige el anfitrión). 'auto' = según el jugador de menor
+ * rango en ese idioma (como antes). Las demás fijan el rango del contenido (PARTY_DIFFICULTY_RATING:
+ * la mezcla de niveles de ese rango en Ranked, shared/wordRush.ts RANKED_LEVEL_MIX).
+ */
+export type PartyDifficulty = 'auto' | 'a1' | 'a2' | 'b1' | 'b2' | 'c1';
+
+export const PARTY_DIFFICULTIES: readonly PartyDifficulty[] = [
+  'auto',
+  'a1',
+  'a2',
+  'b1',
+  'b2',
+  'c1',
+];
+
+/** Rating que decide el contenido de cada dificultad fija (Bronce, Plata, Oro, Platino, Esmeralda). */
+export const PARTY_DIFFICULTY_RATING: Readonly<Record<Exclude<PartyDifficulty, 'auto'>, number>> = {
+  a1: 0,
+  a2: 400,
+  b1: 750,
+  b2: 1150,
+  c1: 1600,
+};
+
+export function isPartyDifficulty(value: unknown): value is PartyDifficulty {
+  return typeof value === 'string' && (PARTY_DIFFICULTIES as readonly string[]).includes(value);
+}
+
+/** Lo que el anfitrión puede cambiar en la sala (party:settings). */
+export interface PartySettings {
+  languageCode?: string;
+  difficulty?: PartyDifficulty;
+}
+
 /** Un jugador en la sala de espera (party:lobby). */
 export interface PartyMember {
   username: string;
@@ -141,6 +176,7 @@ export interface PartyMember {
 export interface PartyLobby {
   code: string;
   languageCode: string;
+  difficulty: PartyDifficulty;
   isHost: boolean;
   hostName: string;
   maxPlayers: number;
@@ -400,7 +436,13 @@ export interface ClientToServerEvents {
    * cierra para todos). Errores: party_not_found, party_full, party_too_small, not_party_host,
    * plus_required.
    */
-  'party:host': (p: { code: string }, ack: Ack<PartyLobby>) => void;
+  /**
+   * Con languageCode/difficulty, el anfitrión que vuelve a abrir la sala tras un reinicio del servidor
+   * recupera lo que había elegido (si la sala sigue en memoria, se ignoran).
+   */
+  'party:host': (p: { code: string } & PartySettings, ack: Ack<PartyLobby>) => void;
+  /** Sólo el anfitrión y sin partida en curso: idioma (uno con Ranked) y dificultad. */
+  'party:settings': (p: PartySettings, ack: Ack<PartyLobby>) => void;
   'party:join': (p: { code: string }, ack: Ack<PartyLobby>) => void;
   'party:start': (ack: Ack<null>) => void;
   'party:leave': (ack: Ack<null>) => void;
