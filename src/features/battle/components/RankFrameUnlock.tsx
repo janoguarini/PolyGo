@@ -6,8 +6,8 @@ import { getRank, TIERS } from '@shared/ranking';
 
 import { useEquipCosmetic } from '@/features/cosmetics/api';
 import { FramedAvatar } from '@/features/cosmetics/FramedAvatar';
-import type { RatingPeak } from '@/features/profile/api';
-import { useMyProfile, useMyRatingPeaks } from '@/features/profile/hooks';
+import type { RankFrameEvidence } from '@/features/profile/api';
+import { useMyProfile, useRankFrameEvidence } from '@/features/profile/hooks';
 import { useStrings } from '@/i18n';
 
 import { battleStrings } from '../strings';
@@ -17,39 +17,60 @@ const RANK_FRAME = 'frame_rank';
 const tierIndex = (rating: number) => TIERS.findIndex((t) => t.id === getRank(rating).tier.id);
 
 /**
- * El marco de un rango se desbloquea una sola vez, para todos los idiomas: si en otro idioma ya
- * llegaste a ese rango (o a uno más alto), no hay nada nuevo. En el mismo idioma cuenta sólo un pico
- * de un rango más alto (el pico ya incluye esta partida, así que el rango de ahora no dice nada).
+ * El marco de un rango se desbloquea una sola vez y queda para siempre, en todos los idiomas: ya lo
+ * tenías si alguna vez, en cualquier idioma donde estás posicionado, llegaste a ese rango (o a uno
+ * más alto) en otra partida que la que se festeja. Bajar y volver a subir festeja, pero no regala de
+ * nuevo el marco. Al entrar al ranking, lo anterior de este idioma era sin posicionar: no cuenta.
  */
 export function rankFrameAlreadyUnlocked(
-  peaks: readonly RatingPeak[],
-  language: string | null | undefined,
-  rating: number,
+  evidence: RankFrameEvidence,
+  {
+    language,
+    rating,
+    battleId,
+    firstPlacement,
+  }: {
+    language: string | null | undefined;
+    rating: number;
+    battleId: string;
+    firstPlacement: boolean;
+  },
 ): boolean {
   const tier = tierIndex(rating);
-  return peaks.some((p) =>
-    p.language === language ? tierIndex(p.peak) > tier : tierIndex(p.peak) >= tier,
+  const placed = new Set(evidence.peaks.map((p) => p.language));
+  const counts = (lang: string) => placed.has(lang) && !(firstPlacement && lang === language);
+  return (
+    evidence.peaks.some((p) =>
+      // El pico de este idioma ya incluye esta partida: sólo dice algo si es de un rango más alto.
+      p.language === language ? tierIndex(p.peak) > tier : tierIndex(p.peak) >= tier,
+    ) || evidence.reached.some((r) => r.battleId !== battleId && counts(r.language))
   );
 }
 
 /**
  * Aviso del marco de rango dentro de la celebración (al entrar al ranking o al llegar a un rango
  * nuevo): tu avatar con el marco del rango nuevo y «Ponérmelo», que lo equipa ahí mismo. Si ya lo
- * tenés puesto, sólo avisa que cambió de color. Si ese marco ya lo desbloqueaste en otro idioma, no
- * aparece. El servidor lo deja equipar estando posicionado.
+ * tenés puesto, sólo avisa que cambió de color. Si ese marco ya lo desbloqueaste antes (en este
+ * idioma o en otro), no aparece. El servidor lo deja equipar estando posicionado.
  */
 export function RankFrameUnlock({
   rating,
   tierLabel,
   accent,
+  battleId,
+  firstPlacement,
 }: {
   rating: number;
   tierLabel: string;
   accent: string;
+  /** La partida que se festeja: su movimiento de ELO no cuenta como "ya lo tenías". */
+  battleId: string;
+  /** Entraste al ranking con esta partida. */
+  firstPlacement: boolean;
 }) {
   const t = useStrings(battleStrings);
   const profile = useMyProfile().data?.profile;
-  const peaks = useMyRatingPeaks();
+  const evidence = useRankFrameEvidence(TIERS[tierIndex(rating)]!.minRating);
   const equip = useEquipCosmetic();
   const [done, setDone] = useState(false);
   const wearing = profile?.frame_id === RANK_FRAME;
@@ -58,12 +79,17 @@ export function RankFrameUnlock({
   const upgradedOnly = wearing && !done;
 
   // Hasta saber si ya lo tenías, no se promete nada (si la consulta falla, se muestra como antes).
-  if (!upgradedOnly && !done && peaks.isPending) return null;
+  if (!upgradedOnly && !done && evidence.isPending) return null;
   if (
     !upgradedOnly &&
     !done &&
-    peaks.data &&
-    rankFrameAlreadyUnlocked(peaks.data, profile?.target_language, rating)
+    evidence.data &&
+    rankFrameAlreadyUnlocked(evidence.data, {
+      language: profile?.target_language,
+      rating,
+      battleId,
+      firstPlacement,
+    })
   ) {
     return null;
   }
@@ -92,7 +118,10 @@ export function RankFrameUnlock({
             accessibilityRole="button"
             disabled={equip.isPending || !profile}
             onPress={() =>
-              equip.mutate({ kind: 'frame', itemId: RANK_FRAME }, { onSuccess: () => setDone(true) })
+              equip.mutate(
+                { kind: 'frame', itemId: RANK_FRAME },
+                { onSuccess: () => setDone(true) },
+              )
             }
             style={({ pressed }) => [
               styles.equip,

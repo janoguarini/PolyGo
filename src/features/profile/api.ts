@@ -371,14 +371,47 @@ export interface RatingPeak {
   peak: number;
 }
 
-export async function fetchMyRatingPeaks(userId: string): Promise<RatingPeak[]> {
-  const { data, error } = await requireSupabase()
-    .from('player_ratings')
-    .select('language_code, peak_rating, wins')
-    .eq('user_id', userId)
-    .gt('wins', 0);
-  if (error) throw error;
-  return data.map((r) => ({ language: r.language_code, peak: r.peak_rating }));
+/** Una partida (u otro movimiento de ELO) que te dejó en `minRating` o más. */
+export interface RatingReached {
+  language: string;
+  battleId: string | null;
+}
+
+export interface RankFrameEvidence {
+  /** Picos por idioma donde estás posicionado. */
+  peaks: RatingPeak[];
+  /** Todas las veces que tu ELO quedó en `minRating` o más (cualquier idioma). */
+  reached: RatingReached[];
+}
+
+/**
+ * Lo necesario para saber si un marco de rango ya lo desbloqueaste: los picos por idioma y el
+ * historial de ELO desde el piso de ese rango (con la partida, para no contar la que se festeja).
+ */
+export async function fetchRankFrameEvidence(
+  userId: string,
+  minRating: number,
+): Promise<RankFrameEvidence> {
+  const db = requireSupabase();
+  const [peaks, reached] = await Promise.all([
+    db
+      .from('player_ratings')
+      .select('language_code, peak_rating, wins')
+      .eq('user_id', userId)
+      .gt('wins', 0),
+    db
+      .from('rating_history')
+      .select('language_code, battle_id')
+      .eq('user_id', userId)
+      .gte('rating_after', minRating)
+      .limit(20),
+  ]);
+  if (peaks.error) throw peaks.error;
+  if (reached.error) throw reached.error;
+  return {
+    peaks: peaks.data.map((r) => ({ language: r.language_code, peak: r.peak_rating })),
+    reached: reached.data.map((r) => ({ language: r.language_code, battleId: r.battle_id })),
+  };
 }
 
 export type ReportReason = 'sexual' | 'violent' | 'hateful' | 'impersonation' | 'other';

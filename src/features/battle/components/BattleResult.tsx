@@ -214,6 +214,7 @@ export function BattleResult({ result, onPlayAgain, onExit, reward, inviteCode =
           ratingBefore={me.ratingBefore}
           ratingAfter={me.ratingAfter}
           kind={rankUp}
+          battleId={result.battleId}
           onClose={() => setCelebrating(false)}
         />
       ) : null}

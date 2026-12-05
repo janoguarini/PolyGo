@@ -67,11 +67,13 @@ export function RankUpCelebration({
   ratingBefore,
   ratingAfter,
   kind,
+  battleId,
   onClose,
 }: {
   ratingBefore: number;
   ratingAfter: number;
   kind: RankUpKind;
+  battleId: string;
   onClose: () => void;
 }) {
   const t = useStrings(battleStrings);
@@ -191,6 +193,8 @@ export function RankUpCelebration({
               rating={ratingAfter}
               tierLabel={ranks.tier(after.tier.id)}
               accent={tier.accent}
+              battleId={battleId}
+              firstPlacement={kind === 'placed'}
             />
           </Animated.View>
         ) : null}

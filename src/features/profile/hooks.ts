@@ -11,7 +11,7 @@ import {
   fetchMatchHistory,
   fetchMyAchievements,
   fetchMyProfile,
-  fetchMyRatingPeaks,
+  fetchRankFrameEvidence,
   fetchMyRatings,
   fetchPublicProfile,
   fetchRatingHistory,
@@ -36,7 +36,8 @@ export const profileKeys = {
   competitive: (userId: string, days: number | null) =>
     ['profile', 'competitive', userId, days] as const,
   ratings: (userId: string) => ['profile', 'ratings', userId] as const,
-  ratingPeaks: (userId: string) => ['profile', 'rating-peaks', userId] as const,
+  rankFrameEvidence: (userId: string, minRating: number) =>
+    ['profile', 'rank-frame-evidence', userId, minRating] as const,
   contentTester: (userId: string) => ['profile', 'content-tester', userId] as const,
 };
 
@@ -222,13 +223,16 @@ export function useMyRatings() {
   });
 }
 
-/** Picos de ELO por idioma (posicionado). Siempre fresco: se consulta justo después de una partida. */
-export function useMyRatingPeaks() {
+/**
+ * Si ya desbloqueaste el marco del rango que empieza en `minRating` (picos e historial de ELO).
+ * Siempre fresco: se consulta justo después de una partida.
+ */
+export function useRankFrameEvidence(minRating: number) {
   const { session } = useAuth();
   const userId = session?.user.id;
   return useQuery({
-    queryKey: profileKeys.ratingPeaks(userId ?? 'anonymous'),
-    queryFn: () => fetchMyRatingPeaks(userId!),
+    queryKey: profileKeys.rankFrameEvidence(userId ?? 'anonymous', minRating),
+    queryFn: () => fetchRankFrameEvidence(userId!, minRating),
     enabled: Boolean(userId),
     staleTime: 0,
   });

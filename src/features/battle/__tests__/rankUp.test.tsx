@@ -25,12 +25,16 @@ const mockProfile: { frame_id: string | null; avatar_id: string; target_language
   avatar_id: 'skin-classic',
   target_language: 'zh',
 };
-// Picos de ELO por idioma donde estás posicionado (de ahí sale qué marcos ya desbloqueaste).
+// Picos por idioma posicionado e historial de ELO (de ahí sale qué marcos ya desbloqueaste).
 let mockPeaks: { language: string; peak: number }[] = [];
+let mockReached: { language: string; battleId: string | null }[] = [];
 const mockEquip = jest.fn();
 jest.mock('@/features/profile/hooks', () => ({
   useMyProfile: () => ({ data: { profile: mockProfile } }),
-  useMyRatingPeaks: () => ({ data: mockPeaks, isPending: false }),
+  useRankFrameEvidence: () => ({
+    data: { peaks: mockPeaks, reached: mockReached },
+    isPending: false,
+  }),
 }));
 jest.mock('@/features/cosmetics/api', () => ({
   useEquipCosmetic: () => ({ mutate: mockEquip, isPending: false, isError: false }),
@@ -79,6 +83,7 @@ jest.mock('react-native-reanimated', () => {
 beforeEach(() => {
   __setInterfaceLanguageForTests('es');
   mockPeaks = [];
+  mockReached = [];
 });
 
 describe('cuándo se celebra un ascenso', () => {
@@ -234,11 +239,54 @@ describe('celebración en el resultado', () => {
     expect(screen.getByText('¡Desbloqueaste el marco de Plata!')).toBeTruthy();
   });
 
-  it('en el mismo idioma cuenta un pico más alto (volver a subir no lo desbloquea de nuevo)', () => {
-    expect(rankFrameAlreadyUnlocked([{ language: 'zh', peak: 410 }], 'zh', 410)).toBe(false);
-    expect(rankFrameAlreadyUnlocked([{ language: 'zh', peak: 900 }], 'zh', 410)).toBe(true);
-    expect(rankFrameAlreadyUnlocked([{ language: 'fr', peak: 410 }], 'zh', 410)).toBe(true);
-    expect(rankFrameAlreadyUnlocked([{ language: 'fr', peak: 300 }], 'zh', 410)).toBe(false);
+  it('bajar y volver a subir en el mismo idioma festeja, pero el marco no se regala de nuevo', async () => {
+    mockProfile.frame_id = null;
+    // Llegaste a Plata (405) en otra partida, bajaste y ahora volvés: el pico es esta partida (420).
+    mockPeaks = [{ language: 'zh', peak: 420 }];
+    mockReached = [
+      { language: 'zh', battleId: 'vieja' },
+      { language: 'zh', battleId: 'b1' },
+    ];
+    await render(
+      <BattleResult
+        result={finish({ ratingBefore: 390, ratingAfter: 420 })}
+        onPlayAgain={jest.fn()}
+        onExit={jest.fn()}
+      />,
+    );
+    expect(screen.getByText('¡NUEVO RANGO!')).toBeTruthy();
+    expect(screen.queryByText(/marco/)).toBeNull();
+  });
+
+  it('qué cuenta como "ya lo tenías"', () => {
+    const ctx = { language: 'zh', rating: 410, battleId: 'b1', firstPlacement: false };
+    const ev = (
+      peaks: { language: string; peak: number }[],
+      reached: { language: string; battleId: string | null }[] = [],
+    ) => ({ peaks, reached });
+    // Sólo esta partida te llevó a Plata: es nuevo.
+    expect(
+      rankFrameAlreadyUnlocked(
+        ev([{ language: 'zh', peak: 410 }], [{ language: 'zh', battleId: 'b1' }]),
+        ctx,
+      ),
+    ).toBe(false);
+    // Un pico más alto en el mismo idioma, o Plata en otro idioma: ya lo tenías.
+    expect(rankFrameAlreadyUnlocked(ev([{ language: 'zh', peak: 900 }]), ctx)).toBe(true);
+    expect(rankFrameAlreadyUnlocked(ev([{ language: 'fr', peak: 410 }]), ctx)).toBe(true);
+    expect(rankFrameAlreadyUnlocked(ev([{ language: 'fr', peak: 300 }]), ctx)).toBe(false);
+    // Un idioma sin posicionar no cuenta, ni lo anterior a entrar al ranking en este idioma.
+    expect(rankFrameAlreadyUnlocked(ev([], [{ language: 'it', battleId: 'x' }]), ctx)).toBe(false);
+    expect(
+      rankFrameAlreadyUnlocked(
+        ev([{ language: 'zh', peak: 116 }], [{ language: 'zh', battleId: 'x' }]),
+        {
+          ...ctx,
+          rating: 116,
+          firstPlacement: true,
+        },
+      ),
+    ).toBe(false);
   });
 
   it('subir de división no muestra el aviso del marco (el arte no cambia)', async () => {
