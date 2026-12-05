@@ -1,5 +1,5 @@
 import * as Haptics from 'expo-haptics';
-import { Check, ChevronDown, Crown, Gauge, Share2, Users } from 'lucide-react-native';
+import { Check, ChevronDown, Crown, Gauge, Share2, UserPlus, Users } from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
 import {
   ActivityIndicator,
@@ -32,6 +32,7 @@ import { avatarPhotoUrl } from '@/lib/avatarPhoto';
 
 import { arcade, arcadeRadii, arcadeText, ARCADE_TOUCH } from '../arcade/theme';
 import { playerLook } from '../rivalLook';
+import { PartyInviteSheet } from './PartyInviteSheet';
 
 /**
  * Sala de espera: el código grande para dictar o compartir, quiénes entraron (en vivo) y, para el
@@ -60,6 +61,7 @@ export function PartyLobbyView({
   const editable = lobby.isHost && !lobby.playing && !starting;
   const [picker, setPicker] = useState<'language' | 'difficulty' | null>(null);
   const [saving, setSaving] = useState(false);
+  const [inviting, setInviting] = useState(false);
   const choose = async (settings: PartySettings) => {
     void Haptics.selectionAsync();
     setSaving(true);
@@ -104,14 +106,32 @@ export function PartyLobbyView({
               <Text style={styles.chipText}>{t.players(count, lobby.maxPlayers)}</Text>
             </View>
           </View>
-          <Pressable
-            accessibilityRole="button"
-            onPress={onShare}
-            style={({ pressed }) => [styles.share, pressed && styles.pressed]}
-          >
-            <Share2 color={arcade.bgDeep} size={18} />
-            <Text style={styles.shareText}>{t.share}</Text>
-          </Pressable>
+          <View style={styles.actions}>
+            {lobby.isHost ? (
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => setInviting(true)}
+                style={({ pressed }) => [styles.share, pressed && styles.pressed]}
+              >
+                <UserPlus color={arcade.bgDeep} size={18} />
+                <Text style={styles.shareText}>{t.inviteFriends}</Text>
+              </Pressable>
+            ) : null}
+            <Pressable
+              accessibilityRole="button"
+              onPress={onShare}
+              style={({ pressed }) => [
+                styles.share,
+                lobby.isHost && styles.shareSecondary,
+                pressed && styles.pressed,
+              ]}
+            >
+              <Share2 color={lobby.isHost ? arcade.text : arcade.bgDeep} size={18} />
+              <Text style={[styles.shareText, lobby.isHost && styles.shareTextSecondary]}>
+                {t.share}
+              </Text>
+            </Pressable>
+          </View>
         </Animated.View>
 
         <View style={styles.grid}>
@@ -177,6 +197,10 @@ export function PartyLobbyView({
           </Pressable>
         </Pressable>
       </Modal>
+
+      {lobby.isHost ? (
+        <PartyInviteSheet lobby={lobby} visible={inviting} onClose={() => setInviting(false)} />
+      ) : null}
 
       <View style={styles.footer}>
         {lobby.playing ? (
@@ -518,6 +542,18 @@ const styles = StyleSheet.create({
     backgroundColor: arcade.gold,
   },
   shareText: { color: arcade.bgDeep, fontSize: 16, fontWeight: '900' },
+  shareSecondary: {
+    backgroundColor: arcade.cardRaised,
+    borderWidth: 1,
+    borderColor: arcade.border,
+  },
+  shareTextSecondary: { color: arcade.text },
+  actions: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    gap: 10,
+  },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, justifyContent: 'center' },
   member: {
     width: 76,

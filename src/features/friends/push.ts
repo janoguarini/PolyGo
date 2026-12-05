@@ -86,11 +86,17 @@ interface InviteData {
   variant?: unknown;
 }
 
-function inviteCode(response: Notifications.NotificationResponse | null | undefined) {
+/** Desafío 1 a 1 o invitación a una sala, con su código (null si no es un aviso de invitación). */
+function invitePush(
+  response: Notifications.NotificationResponse | null | undefined,
+): { type: 'battle_invite' | 'party_invite'; code: string } | null {
   if (!response || response.actionIdentifier !== Notifications.DEFAULT_ACTION_IDENTIFIER)
     return null;
   const data = response.notification.request.content.data as InviteData | undefined;
-  return data?.type === 'battle_invite' && typeof data.code === 'string' ? data.code : null;
+  if (typeof data?.code !== 'string') return null;
+  if (data.type === 'battle_invite' || data.type === 'party_invite')
+    return { type: data.type, code: data.code };
+  return null;
 }
 
 /** Notificaciones ya abiertas en esta sesión (la última respuesta se repite al volver a montar). */
@@ -114,8 +120,8 @@ export function useBattleInvitePush() {
   }, [userId]);
 
   useEffect(() => {
-    const code = inviteCode(lastResponse);
-    if (!code || !lastResponse) return;
+    const invite = invitePush(lastResponse);
+    if (!invite || !lastResponse) return;
     const id = lastResponse.notification.request.identifier;
     if (handled.has(id)) return;
     handled.add(id);
@@ -123,17 +129,20 @@ export function useBattleInvitePush() {
       ?.variant;
     track('push_opened', {
       kind: 'challenge',
-      type: 'battle_invite',
+      type: invite.type,
       variant: typeof variant === 'string' ? variant : null,
     });
-    router.push({ pathname: '/battle', params: { code } });
+    router.push({
+      pathname: invite.type === 'party_invite' ? '/party' : '/battle',
+      params: { code: invite.code },
+    });
   }, [lastResponse]);
 
   useEffect(() => {
     if (!pushSupported) return;
     const sub = Notifications.addNotificationReceivedListener((notification) => {
       const data = notification.request.content.data as InviteData | undefined;
-      if (data?.type === 'battle_invite') {
+      if (data?.type === 'battle_invite' || data?.type === 'party_invite') {
         void qc.invalidateQueries({ queryKey: ['friends'] });
       }
     });

@@ -7,7 +7,7 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { useFriends } from '@/features/friends/api';
 import { BattleInviteBanner } from '@/features/friends/components/BattleInviteBanner';
 import { useBattleInvitePush } from '@/features/friends/push';
-import { usePresence } from '@/features/friends/social';
+import { usePresence, type PresenceInvites } from '@/features/friends/social';
 import { useSalesAlertChannel } from '@/features/admin/useSalesAlertChannel';
 import { useBackgroundWarmup } from '@/features/perf/useBackgroundWarmup';
 import { useWarmNextSteps } from '@/features/learning/reviewWarmup';
@@ -39,8 +39,8 @@ export default function TabsLayout() {
   useReminderSync();
   // Lecciones terminadas sin red que no llegaron a guardarse: se reenvían al abrir y al volver.
   useLessonOutboxReplay();
-  // Latido de "en línea"; trae las invitaciones a amistosos que te mandaron.
-  const invites = usePresence().data ?? [];
+  // Latido de "en línea"; trae las invitaciones a amistosos y a salas que te mandaron.
+  const invites = usePresence().data ?? NO_INVITES;
   // Push de desafíos: registra el token y abre la partida al tocar la notificación.
   useBattleInvitePush();
   // Tutorial guiado para cuentas recién creadas.
@@ -69,7 +69,9 @@ export default function TabsLayout() {
   useDetectedCountry();
   // Solicitudes de amistad sin responder + invitaciones: globito en la pestaña Amigos.
   const pendingRequests =
-    (useFriends().data?.filter((f) => f.state === 'incoming').length ?? 0) + invites.length;
+    (useFriends().data?.filter((f) => f.state === 'incoming').length ?? 0) +
+    invites.battle.length +
+    invites.party.length;
   // En la computadora, las pestañas van en una barra lateral.
   const { width } = useWindowDimensions();
   const sidebar = Platform.OS === 'web' && width >= 900;
@@ -150,6 +152,8 @@ export default function TabsLayout() {
     </View>
   );
 }
+
+const NO_INVITES: PresenceInvites = { battle: [], party: [] };
 
 const styles = StyleSheet.create({
   root: { flex: 1 },

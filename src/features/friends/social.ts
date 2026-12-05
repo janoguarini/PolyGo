@@ -30,20 +30,47 @@ interface RawInvite {
   created_at: number;
 }
 
-/** Latido: me marca en línea y trae las invitaciones a partidas que siguen en pie. */
-export async function pingPresence(): Promise<BattleInvite[]> {
+interface RawPartyInvite extends RawInvite {
+  language_code?: string | null;
+}
+
+/** Invitación de un amigo a su sala (party): mismo formato, más el idioma de la sala. */
+export interface PartyInvite extends BattleInvite {
+  languageCode: string | null;
+}
+
+export interface PresenceInvites {
+  battle: BattleInvite[];
+  party: PartyInvite[];
+}
+
+const toInvite = (i: RawInvite): BattleInvite => ({
+  code: i.code,
+  hostId: i.host_id,
+  username: i.username,
+  avatarId: i.avatar_id,
+  avatarPath: i.avatar_path,
+  frameId: i.frame_id,
+  createdAt: i.created_at,
+});
+
+/** Latido: me marca en línea y trae las invitaciones a partidas y a salas que siguen en pie. */
+export async function pingPresence(): Promise<PresenceInvites> {
   const { data, error } = await requireSupabase().rpc('ping_presence');
   if (error) throw error;
-  const invites = ((data as { invites?: RawInvite[] } | null)?.invites ?? []) as RawInvite[];
-  return invites.map((i) => ({
-    code: i.code,
-    hostId: i.host_id,
-    username: i.username,
-    avatarId: i.avatar_id,
-    avatarPath: i.avatar_path,
-    frameId: i.frame_id,
-    createdAt: i.created_at,
-  }));
+  const raw = data as { invites?: RawInvite[]; party_invites?: RawPartyInvite[] } | null;
+  return {
+    battle: (raw?.invites ?? []).map(toInvite),
+    party: (raw?.party_invites ?? []).map((i) => ({
+      ...toInvite(i),
+      languageCode: i.language_code ?? null,
+    })),
+  };
+}
+
+export async function declinePartyInvite(code: string) {
+  const { error } = await requireSupabase().rpc('decline_party_invite', { p_code: code });
+  if (error) throw error;
 }
 
 export async function declineBattleInvite(code: string) {
@@ -78,6 +105,14 @@ export function usePresence() {
     refetchIntervalInBackground: false,
     staleTime: 0,
     retry: false,
+  });
+}
+
+export function useDeclinePartyInvite() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: declinePartyInvite,
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['friends'] }),
   });
 }
 

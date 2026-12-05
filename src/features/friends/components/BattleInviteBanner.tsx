@@ -1,6 +1,6 @@
 import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
-import { Swords } from 'lucide-react-native';
+import { PartyPopper, Swords } from 'lucide-react-native';
 import { useEffect, useRef, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import Animated, { FadeOutUp } from 'react-native-reanimated';
@@ -9,22 +9,28 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { calmEnter, Button, Card, Text, colors, spacing, themedStyles } from '@/design-system';
 import { useStrings } from '@/i18n';
 
-import { useDeclineBattleInvite, type BattleInvite } from '../social';
+import { useDeclineBattleInvite, useDeclinePartyInvite, type PresenceInvites } from '../social';
 import { friendsStrings } from '../strings';
 import { StatusAvatar } from './PlayerRow';
 
 /**
- * Aviso arriba de las pestañas cuando un amigo te invita a un amistoso. Las invitaciones llegan
- * con el latido de presencia; sólo existen mientras quien desafía sigue esperando.
+ * Aviso arriba de las pestañas cuando un amigo te invita a un amistoso o a su sala. Las invitaciones
+ * llegan con el latido de presencia; sólo existen mientras quien invita sigue esperando.
  */
-export function BattleInviteBanner({ invites }: { invites: BattleInvite[] }) {
+export function BattleInviteBanner({ invites }: { invites: PresenceInvites }) {
   const styles = useStyles();
   const t = useStrings(friendsStrings);
   const insets = useSafeAreaInsets();
-  const decline = useDeclineBattleInvite();
+  const declineBattle = useDeclineBattleInvite();
+  const declineParty = useDeclinePartyInvite();
   // Las que ya respondiste en esta sesión no vuelven a aparecer aunque el próximo latido las traiga.
   const [handled, setHandled] = useState<Set<string>>(() => new Set());
-  const invite = invites.find((i) => !handled.has(i.code));
+  // Primero los desafíos 1 a 1 (esperan a una sola persona), después las salas.
+  const battle = invites.battle.find((i) => !handled.has(i.code));
+  const partyInvite = battle ? undefined : invites.party.find((i) => !handled.has(i.code));
+  const invite = battle ?? partyInvite;
+  const isParty = Boolean(partyInvite);
+  const decline = isParty ? declineParty : declineBattle;
 
   const lastBuzzed = useRef<string | null>(null);
   useEffect(() => {
@@ -51,11 +57,15 @@ export function BattleInviteBanner({ invites }: { invites: BattleInvite[] }) {
           <StatusAvatar player={invite} size={40} online />
           <View style={styles.flex}>
             <Text variant="bodyStrong" color="textStrong" numberOfLines={1}>
-              {t.challengedYou(invite.username)}
+              {isParty ? t.partyInvitedYou(invite.username) : t.challengedYou(invite.username)}
             </Text>
             <View style={styles.sub}>
-              <Swords color={colors.primarySoft} size={14} />
-              <Text variant="caption">{t.friendlyNoElo}</Text>
+              {isParty ? (
+                <PartyPopper color={colors.primarySoft} size={14} />
+              ) : (
+                <Swords color={colors.primarySoft} size={14} />
+              )}
+              <Text variant="caption">{isParty ? t.partyInviteSub : t.friendlyNoElo}</Text>
             </View>
           </View>
         </View>
@@ -71,11 +81,14 @@ export function BattleInviteBanner({ invites }: { invites: BattleInvite[] }) {
             }}
           />
           <Button
-            label={t.play}
+            label={isParty ? t.joinRoom : t.play}
             style={styles.flex}
             onPress={() => {
               markHandled();
-              router.push({ pathname: '/battle', params: { code: invite.code } });
+              router.push({
+                pathname: isParty ? '/party' : '/battle',
+                params: { code: invite.code },
+              });
             }}
           />
         </View>
