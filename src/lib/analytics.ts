@@ -40,6 +40,10 @@ export type AnalyticsEvent =
   | 'purchase_started'
   | 'purchase_completed'
   | 'purchase_failed'
+  // Oferta de 50 % antes de darse de baja (src/features/plus/components/RetentionOfferSheet.tsx).
+  | 'retention_offer_shown'
+  | 'retention_offer_accepted'
+  | 'retention_offer_declined'
   | 'widget_prompt_shown'
   | 'widget_prompt_add'
   | 'widget_prompt_dismissed'

@@ -32,12 +32,17 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { energyKeys, useEnergy } from '@/features/plus/api';
 import { entitlementKeys, useEntitlementsQuery } from '@/features/plus/entitlements';
 import {
+  acceptRetentionOffer,
+  getRetentionOffer,
   manageSubscription,
   plusOfferQuery,
   purchase,
   restore,
   storeSupported,
+  type RetentionOffer,
 } from '@/features/plus/purchases';
+import { RetentionOfferSheet } from '@/features/plus/components/RetentionOfferSheet';
+import { plusRetentionStrings } from '@/i18n/screens/plusRetention';
 import {
   annualSavings,
   formatPerMonth,
@@ -122,9 +127,11 @@ const FEATURES: {
   { key: 'ads', emoji: '🚫', free: false },
 ];
 
-type Busy = null | 'purchase' | 'restore';
+type Busy = null | 'purchase' | 'restore' | 'manage' | 'retention';
 type Notice =
-  { kind: 'purchase'; outcome: PurchaseOutcome } | { kind: 'restore'; outcome: RestoreOutcome };
+  | { kind: 'purchase'; outcome: PurchaseOutcome }
+  | { kind: 'restore'; outcome: RestoreOutcome }
+  | { kind: 'retention'; outcome: 'success' };
 
 /**
  * PolyGo Plus en una sola pantalla: qué tenés gratis, qué suma Plus, los dos planes y la compra.
@@ -145,6 +152,9 @@ export default function PlusScreen() {
   const [plan, setPlan] = useState<PlusPlanId>('annual');
   const [busy, setBusy] = useState<Busy>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
+  const tr = useStrings(plusRetentionStrings);
+  const [retention, setRetention] = useState<RetentionOffer | null>(null);
+  const [retentionError, setRetentionError] = useState(false);
   // Analítica: cuánta gente llega al paywall (y cuánta compra).
   useEffect(() => {
     track('plus_viewed');
@@ -239,10 +249,55 @@ export default function PlusScreen() {
       })
       .finally(() => setBusy(null));
   };
+  // «Gestionar suscripción»: antes de ir a la tienda (donde se da de baja), una única oferta de 50 %.
+  // Si no corresponde (ya la usó, Android, la tienda no la trae), abre la tienda como siempre.
+  const runManage = () => {
+    if (busy) return;
+    setBusy('manage');
+    setNotice(null);
+    void getRetentionOffer(detail?.productId ?? null)
+      .then((found) => {
+        if (found) {
+          track('retention_offer_shown', { product_id: found.productId });
+          setRetentionError(false);
+          setRetention(found);
+        } else {
+          void manageSubscription();
+        }
+      })
+      .finally(() => setBusy(null));
+  };
+  const declineRetention = () => {
+    if (busy) return;
+    track('retention_offer_declined', { product_id: retention?.productId });
+    setRetention(null);
+    void manageSubscription();
+  };
+  const acceptRetention = () => {
+    if (busy || !retention) return;
+    const productId = retention.productId;
+    setBusy('retention');
+    setRetentionError(false);
+    void acceptRetentionOffer()
+      .then((outcome) => {
+        if (outcome === 'cancelled') return;
+        if (outcome === 'success' || outcome === 'confirming') {
+          track('retention_offer_accepted', { product_id: productId });
+          setRetention(null);
+          setNotice({ kind: 'retention', outcome: 'success' });
+          refreshEntitlements();
+        } else {
+          setRetentionError(true);
+        }
+      })
+      .finally(() => setBusy(null));
+  };
   const noticeText = notice
     ? notice.kind === 'purchase'
       ? t.purchaseOutcome[notice.outcome]
-      : t.restoreOutcome[notice.outcome]
+      : notice.kind === 'restore'
+        ? t.restoreOutcome[notice.outcome]
+        : tr.done
     : null;
   const noticeIsGood =
     notice?.outcome === 'success' ||
@@ -358,9 +413,10 @@ export default function PlusScreen() {
             ) : null}
             {detail && (detail.source === 'app_store' || detail.source === 'play_store') ? (
               <Button
-                label={t.manageButton}
+                label={busy === 'manage' ? tr.checking : t.manageButton}
                 variant="secondary"
-                onPress={() => void manageSubscription()}
+                disabled={busy !== null}
+                onPress={runManage}
               />
             ) : (
               <Text variant="caption" color="text">
@@ -480,6 +536,14 @@ export default function PlusScreen() {
         )}
         <LegalLinks />
       </View>
+      <RetentionOfferSheet
+        offer={retention}
+        busy={busy === 'retention'}
+        error={retentionError}
+        onAccept={acceptRetention}
+        onDecline={declineRetention}
+        onClose={() => setRetention(null)}
+      />
     </Screen>
   );
 }

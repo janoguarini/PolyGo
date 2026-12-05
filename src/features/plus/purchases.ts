@@ -14,7 +14,11 @@
  */
 import Constants, { ExecutionEnvironment } from 'expo-constants';
 import { Linking, Platform } from 'react-native';
-import Purchases, { type PurchasesPackage } from 'react-native-purchases';
+import Purchases, {
+  type PurchasesPackage,
+  type PurchasesPromotionalOffer,
+  type PurchasesStoreProduct,
+} from 'react-native-purchases';
 
 import { requireSupabase } from '@/lib/supabase';
 
@@ -26,7 +30,12 @@ import {
   type RestoreOutcome,
   type StorePlan,
 } from './store';
-import { REMOVE_ADS_PACKAGE, REVENUECAT_PUBLIC_KEYS, STORE_PRODUCTS } from './storeConfig';
+import {
+  REMOVE_ADS_PACKAGE,
+  RETENTION_OFFERS,
+  REVENUECAT_PUBLIC_KEYS,
+  STORE_PRODUCTS,
+} from './storeConfig';
 
 function publicKey(): string | undefined {
   if (Platform.OS === 'ios') return REVENUECAT_PUBLIC_KEYS.ios;
@@ -219,6 +228,77 @@ export async function manageSubscription(): Promise<void> {
       ? 'https://apps.apple.com/account/subscriptions'
       : 'https://play.google.com/store/account/subscriptions',
   );
+}
+
+/** Oferta de retención lista para mostrar (precios de la tienda, en la moneda del usuario). */
+export interface RetentionOffer {
+  productId: string;
+  /** Precio con descuento por período («US$2.49»). */
+  priceString: string;
+  /** Precio normal por período («US$4.99»). */
+  regularPriceString: string;
+  /** Cuántos períodos dura el descuento (3 meses, 1 año). */
+  cycles: number;
+  period: 'month' | 'year';
+}
+
+let pendingRetention: {
+  product: PurchasesStoreProduct;
+  promo: PurchasesPromotionalOffer;
+} | null = null;
+
+/**
+ * Oferta de 50 % para quien está por darse de baja, o null si no corresponde: ya la usó (lo dice el
+ * servidor), la tienda no la trae o no la firma (Apple decide la elegibilidad), Android o sin
+ * tienda. Con null la app abre la tienda como siempre. Nunca lanza.
+ */
+export async function getRetentionOffer(productId: string | null): Promise<RetentionOffer | null> {
+  pendingRetention = null;
+  const offerId = productId ? RETENTION_OFFERS[productId] : undefined;
+  // Sólo App Store: Google Play no deja volver a comprar la misma suscripción activa con descuento.
+  if (!offerId || !productId || Platform.OS !== 'ios' || !(await purchaserReady())) return null;
+  try {
+    const { data, error } = await requireSupabase().rpc('get_plus_retention_offer');
+    if (error || (data as { eligible?: unknown } | null)?.eligible !== true) return null;
+    const [product] = await Purchases.getProducts([productId]);
+    const discount = product?.discounts?.find((d) => d.identifier === offerId);
+    if (!product || !discount) return null;
+    const promo = await Purchases.getPromotionalOffer(product, discount);
+    if (!promo) return null;
+    pendingRetention = { product, promo };
+    return {
+      productId,
+      priceString: discount.priceString,
+      regularPriceString: product.priceString,
+      cycles: discount.cycles,
+      period: discount.periodUnit === 'YEAR' ? 'year' : 'month',
+    };
+  } catch (e) {
+    if (__DEV__) console.warn('RevenueCat oferta de retención:', e);
+    return null;
+  }
+}
+
+/** Acepta la oferta que devolvió getRetentionOffer: la tienda cobra con descuento desde la renovación. */
+export async function acceptRetentionOffer(): Promise<PurchaseOutcome> {
+  const pending = pendingRetention;
+  if (!pending) return 'error';
+  try {
+    await Purchases.purchaseDiscountedProduct(pending.product, pending.promo);
+  } catch (e) {
+    return outcomeOfError(e);
+  }
+  pendingRetention = null;
+  // Gasta la oferta de la cuenta (una sola vez). Si falla la red, la tienda ya aplicó el descuento.
+  try {
+    await requireSupabase().rpc('claim_plus_retention_offer', {
+      p_product_id: pending.product.identifier,
+    });
+  } catch {
+    // Sin conexión: se pierde el registro, no el descuento.
+  }
+  const confirmed = await syncEntitlementsWithServer();
+  return confirmed?.plus ? 'success' : 'confirming';
 }
 
 /**

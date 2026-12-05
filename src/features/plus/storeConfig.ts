@@ -17,6 +17,18 @@ export const STORE_PRODUCTS = {
   removeAds: 'polygo_remove_ads',
 } as const;
 
+/**
+ * Ofertas de retención (50 %, una vez por cuenta) que se ofrecen antes de darse de baja.
+ * App Store Connect → cada suscripción → Ofertas promocionales, con ESTE identificador exacto:
+ *   mensual: 50 % «pago por uso» durante 3 meses · anual: 50 % «pago por uso» durante 1 año.
+ * RevenueCat necesita la clave de compras dentro de la app (.p8 «In-App Purchase») para firmarlas.
+ * Si la tienda no trae la oferta, la app no la muestra y va directo a la tienda.
+ */
+export const RETENTION_OFFERS: Record<string, string> = {
+  [STORE_PRODUCTS.monthly]: 'retention_50_3m',
+  [STORE_PRODUCTS.annual]: 'retention_50_1y',
+};
+
 /** Paquete de «Sin publicidad» en el offering de RevenueCat (el «Lifetime» estándar). */
 export const REMOVE_ADS_PACKAGE = '$rc_lifetime';
 

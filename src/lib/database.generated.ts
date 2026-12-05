@@ -6780,6 +6780,7 @@ export type Database = {
         Returns: Json;
       };
       claim_mission_reward: { Args: { p_time_zone: string }; Returns: Json };
+      claim_plus_retention_offer: { Args: { p_product_id: string }; Returns: Json };
       claim_referral: { Args: { p_code: string }; Returns: Json };
       claim_share_reward: {
         Args: { p_kind: string; p_ref: string };
@@ -7150,6 +7151,7 @@ export type Database = {
           total: number;
         }[];
       };
+      get_plus_retention_offer: { Args: never; Returns: Json };
       get_poly_daily: { Args: { p_time_zone: string }; Returns: Json };
       get_profile_flair: { Args: { p_user_id: string }; Returns: Json };
       get_profile_frames: {
