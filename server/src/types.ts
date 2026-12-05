@@ -1,6 +1,6 @@
 import type { AchievementUnlock, CalibrationInfo, ErrorCode } from '../../shared/protocol';
 import type { MatchOutcome } from '../../shared/ranking';
-import type { ArcadeSentence } from '../../shared/arcade';
+import type { ArcadeMistake, ArcadeSentence } from '../../shared/arcade';
 import type { RushWord } from '../../shared/wordRush';
 
 export interface PlayerInfo {
@@ -256,6 +256,20 @@ export interface BattleStore {
   ): Promise<SettleResponse>;
   cancelBattle(battleId: string): Promise<void>;
   cancelStaleBattles(olderThanSeconds: number): Promise<number>;
+  /**
+   * Guarda los errores de un jugador en la partida (record_battle_mistakes) para el análisis
+   * post-partida. Devuelve cuántos quedaron guardados. Si falla, la partida se informa igual, sin análisis.
+   */
+  recordMistakes(entry: MistakesEntry): Promise<number>;
+}
+
+export interface MistakesEntry {
+  userId: string;
+  battleId: string;
+  languageCode: string;
+  /** Nombre del rival tal como lo vio el jugador (persona o bot). */
+  opponentName: string | null;
+  mistakes: ArcadeMistake[];
 }
 
 /** Verifica el JWT de Supabase y devuelve el user id, o null si no es válido. */

@@ -289,12 +289,7 @@ export function sentencePool(
     return true;
   });
   // Niveles según la mezcla del rango, con los que este idioma tiene frases suficientes.
-  const mix = levelMixFor(
-    valid,
-    sentenceLevel,
-    RUSH_MIN_LEVEL_ITEMS.sentences,
-    rating,
-  );
+  const mix = levelMixFor(valid, sentenceLevel, RUSH_MIN_LEVEL_ITEMS.sentences, rating);
   return valid.filter((s) => mix.has(sentenceLevel(s) as RushLevel));
 }
 
@@ -1236,6 +1231,98 @@ export function gradeArcade(
         done: true,
         correctOption: challenge.correctOption,
         solution: challenge.options[challenge.correctOption],
+      };
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Errores de la partida (análisis post-partida)
+
+/**
+ * Un error de un jugador, como se guarda (battle_mistakes) y se muestra en el análisis. Los textos son
+ * los que vio ese jugador (con su idioma de apoyo).
+ *   - swipe:    prompt = palabra; expected = su traducción; given = la propuesta que aceptó (null si
+ *               rechazó la correcta).
+ *   - audio:    prompt = lo que sonó; expected / given = traducciones (correcta / elegida).
+ *   - connect:  prompt = palabra de la izquierda; expected / given = traducciones (correcta / unida).
+ *   - sentence: prompt = la consigna; expected = la frase; given = el orden que armó.
+ *   - picture:  prompt = el emoji; expected / given = nombres del objeto (correcto / elegido).
+ */
+export interface ArcadeMistake {
+  kind: ChallengeKind;
+  /** Palabra o frase (wordId / sentenceId): con el formato, identifica el error en la partida. */
+  itemId: string;
+  prompt: string;
+  expected: string;
+  given: string | null;
+}
+
+/** Tope de errores guardados por jugador y partida. */
+export const MAX_MISTAKES_PER_BATTLE = 30;
+
+/**
+ * El error de una respuesta incorrecta (ya corregida por gradeArcade como válida e incorrecta). null si
+ * la respuesta no tiene forma válida o el desafío está roto.
+ */
+export function describeMistake(challenge: ArcadeChallenge, raw: unknown): ArcadeMistake | null {
+  const answer = (raw ?? {}) as Record<string, unknown>;
+  if (answer.kind !== challenge.kind) return null;
+  switch (challenge.kind) {
+    case 'swipe':
+      return {
+        kind: 'swipe',
+        itemId: challenge.wordId,
+        prompt: challenge.prompt,
+        expected: challenge.translation,
+        given: answer.accept === true ? challenge.candidate : null,
+      };
+    case 'audio': {
+      const expected = challenge.options[challenge.correctOption];
+      if (expected === undefined || !isIndex(answer.option, challenge.options.length)) return null;
+      return {
+        kind: 'audio',
+        itemId: challenge.wordId,
+        prompt: challenge.prompt,
+        expected,
+        given: challenge.options[answer.option] ?? null,
+      };
+    }
+    case 'connect': {
+      const { left, right } = answer;
+      if (!isIndex(left, challenge.left.length) || !isIndex(right, challenge.right.length))
+        return null;
+      const itemId = challenge.wordIds[left];
+      const prompt = challenge.left[left];
+      const expected = challenge.right[challenge.solution[left] ?? -1];
+      if (itemId === undefined || prompt === undefined || expected === undefined) return null;
+      return { kind: 'connect', itemId, prompt, expected, given: challenge.right[right] ?? null };
+    }
+    case 'sentence': {
+      const order = answer.order;
+      const expected = challenge.answers[0];
+      if (!Array.isArray(order) || expected === undefined) return null;
+      const built = order
+        .map((i) => (isIndex(i, challenge.tokens.length) ? challenge.tokens[i] : undefined))
+        .filter((t): t is string => t !== undefined)
+        .join(' ');
+      return {
+        kind: 'sentence',
+        itemId: challenge.sentenceId,
+        prompt: challenge.translation,
+        expected,
+        given: built || null,
+      };
+    }
+    case 'picture': {
+      const expected = challenge.options[challenge.correctOption];
+      if (expected === undefined || !isIndex(answer.option, challenge.options.length)) return null;
+      return {
+        kind: 'picture',
+        itemId: challenge.wordId,
+        prompt: challenge.emoji,
+        expected,
+        given: challenge.options[answer.option] ?? null,
       };
     }
   }

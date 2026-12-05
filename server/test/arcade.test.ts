@@ -404,6 +404,41 @@ test('arcade: la liquidación conserva puntos/aciertos/respuestas y agrega estad
   assert.equal(store.protocolOf.get('a1'), ARCADE_PROTOCOL_VERSION);
 });
 
+test('arcade: anota los errores de cada persona (sin repetir, sin los «demasiado rápido», sin el bot)', async () => {
+  const s = setup({ withBot: true });
+  await startPlaying(s);
+  // Demasiado rápido: cuenta como fallo en el puntaje, pero no es un error de idioma.
+  const tooFast = s.play('alice', true, { delayMs: 0 });
+  if (tooFast.ok && tooFast.data.tooFast) {
+    assert.equal(s.battle.mistakesOf('alice').length, 0);
+    s.play('alice', true);
+  }
+  // Errores en los desafíos siguientes (en Connect, el mismo tablero puede fallar varias veces).
+  const failed: ArcadeChallenge[] = [];
+  for (let i = 0; i < 6; i++) {
+    const index = s.progress.get('alice')?.index ?? 0;
+    const res = s.play('alice', false);
+    if (res.ok && !res.data.correct) failed.push(s.stream.at(index));
+    // Connect se cierra acertando las parejas que faltan.
+    let guard = 0;
+    while ((s.progress.get('alice')?.index ?? 0) === index && guard++ < 6) s.play('alice', true);
+  }
+  const mistakes = s.battle.mistakesOf('alice');
+  assert.ok(mistakes.length > 0 && mistakes.length <= failed.length);
+  const keys = mistakes.map((m) => `${m.kind}:${m.itemId}`);
+  assert.equal(new Set(keys).size, keys.length, 'un error por formato y palabra/frase');
+  for (const m of mistakes) {
+    assert.ok(m.prompt && m.expected, 'con consigna y respuesta correcta');
+    assert.notEqual(m.given, m.expected, 'lo elegido no es la respuesta correcta');
+  }
+  assert.ok(
+    failed.some((c) => c.kind === mistakes[0]!.kind),
+    'el error es de un desafío que falló',
+  );
+  s.clock.advance(ARCADE.durationMs);
+  assert.deepEqual(s.battle.mistakesOf('bot:1'), [], 'el bot no tiene análisis');
+});
+
 // ---------------------------------------------------------------------------------------------
 // Servidor (Socket.IO)
 
@@ -560,6 +595,16 @@ test('servidor: partida arcade completa entre dos clientes v3', async () => {
   assert.equal(finish.players.length, 2);
   assert.ok(finish.players.every((p) => p.arcade !== undefined));
   assert.equal(store.protocolOf.get(found.battleId), ARCADE_PROTOCOL_VERSION);
+  // Análisis post-partida: si falló, su error quedó guardado antes del resultado y se informa la cuenta.
+  const saved = store.mistakes.get(`${found.battleId}:ana`);
+  if (res.ok && !res.data.correct && !res.data.tooFast) {
+    assert.equal(finish.mistakeCount, 1);
+    assert.equal(saved?.mistakes.length, 1);
+    assert.equal(saved?.opponentName, 'beto');
+  } else {
+    assert.equal(finish.mistakeCount, undefined);
+    assert.equal(saved, undefined);
+  }
   // Tarde: la partida ya no existe.
   const late = await a.emitWithAck('arcade:answer', {
     battleId: found.battleId,
