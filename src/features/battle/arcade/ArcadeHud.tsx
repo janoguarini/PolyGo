@@ -21,8 +21,20 @@ import { avatarPhotoUrl } from '@/lib/avatarPhoto';
 import { playerLook } from '../rivalLook';
 import { arcadeStrings } from './strings';
 import { arcade, arcadeRadii, arcadeText } from './theme';
+import { partyStrings } from '@/i18n/screens/party';
+
+/** Sala (party): tu puesto en vivo y quién va primero, en lugar del tira y afloja del duelo. */
+export interface PartyStanding {
+  rank: number;
+  total: number;
+  myScore: number;
+  leaderName: string;
+  leaderScore: number;
+}
 
 interface Props {
+  /** Sala: reemplaza el tira y afloja por el puesto. */
+  standing?: PartyStanding;
   remainingMs: number;
   durationMs: number;
   frenzy: boolean;
@@ -67,13 +79,44 @@ export function ArcadeHud(props: Props) {
           broken={props.comboBroken}
         />
       </View>
-      <TugOfWar
-        me={props.me}
-        opponent={props.opponent}
-        myScore={props.myScore}
-        opponentScore={props.opponentScore}
-        opponentConnected={props.opponentConnected}
-      />
+      {props.standing ? (
+        <Standing standing={props.standing} me={props.me} />
+      ) : (
+        <TugOfWar
+          me={props.me}
+          opponent={props.opponent}
+          myScore={props.myScore}
+          opponentScore={props.opponentScore}
+          opponentConnected={props.opponentConnected}
+        />
+      )}
+    </View>
+  );
+}
+
+function Standing({ standing, me }: { standing: PartyStanding; me: PublicPlayer | undefined }) {
+  const t = useStrings(partyStrings);
+  const first = standing.rank === 1;
+  return (
+    <View
+      style={styles.tug}
+      accessible
+      accessibilityLabel={`${t.standing(standing.rank, standing.total)}, ${standing.myScore}`}
+      accessibilityLiveRegion="polite"
+    >
+      <Side player={me} score={standing.myScore} align="left" label={t.you} />
+      <View style={styles.standingMid}>
+        <Animated.Text
+          key={standing.rank}
+          entering={ZoomIn.duration(180)}
+          style={[styles.standingRank, first && styles.standingFirst]}
+        >
+          {t.standing(standing.rank, standing.total)}
+        </Animated.Text>
+        <Text style={styles.standingLeader} numberOfLines={1}>
+          {first ? t.youLead : t.leader(standing.leaderName, standing.leaderScore)}
+        </Text>
+      </View>
     </View>
   );
 }
@@ -289,6 +332,23 @@ const styles = StyleSheet.create({
     fontVariant: ['tabular-nums'],
   },
   tug: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  standingMid: {
+    flex: 1,
+    alignItems: 'center',
+    paddingVertical: 4,
+    borderRadius: arcadeRadii.block,
+    backgroundColor: arcade.card,
+    borderWidth: 1,
+    borderColor: arcade.border,
+  },
+  standingRank: {
+    color: arcade.text,
+    fontSize: 18,
+    fontWeight: '900',
+    fontVariant: ['tabular-nums'],
+  },
+  standingFirst: { color: arcade.gold },
+  standingLeader: { color: arcade.muted, fontSize: 11, fontWeight: '700' },
   tugBar: {
     flex: 1,
     height: 14,

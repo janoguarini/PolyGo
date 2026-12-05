@@ -1,7 +1,18 @@
 import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Check, KeyRound, Send, Sparkles, Timer, UserPlus, Users, Zap } from 'lucide-react-native';
+import {
+  Check,
+  Crown,
+  KeyRound,
+  PartyPopper,
+  Send,
+  Sparkles,
+  Timer,
+  UserPlus,
+  Users,
+  Zap,
+} from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
@@ -26,7 +37,9 @@ import {
   type GameMode,
   type GameModeId,
 } from '@/features/battle/gameModes';
+import { partyApi } from '@/features/battle/partyApi';
 import { useFriends, type FriendEntry } from '@/features/friends/api';
+import { usePlus } from '@/features/plus/api';
 import { ChallengeAction } from '@/features/friends/components/ChallengeFriendsCard';
 import { ChallengeCodeEntry } from '@/features/friends/components/ChallengeCodeEntry';
 import {
@@ -38,6 +51,7 @@ import { presenceLabel } from '@/features/friends/format';
 import { useMyProfile } from '@/features/profile/hooks';
 import { useStrings } from '@/i18n';
 import { challengeFriendStrings } from '@/i18n/screens/challenge-friend';
+import { partyStrings } from '@/i18n/screens/party';
 
 /**
  * Desafiar. Sin amigo elegido es el centro de desafíos: «Tengo un código» (casillas que entran solas),
@@ -86,7 +100,23 @@ function ChallengeHub() {
       params: { challenge: 'host', game: mode.id, language },
     });
   };
-  const join = (code: string) => router.replace({ pathname: '/battle', params: { code } });
+  // El mismo casillero sirve para un desafío o para una sala: la base dice de qué es el código.
+  const join = (code: string) => {
+    void partyApi
+      .lookup(code)
+      .catch(() => null)
+      .then((kind) =>
+        router.replace({ pathname: kind === 'party' ? '/party' : '/battle', params: { code } }),
+      );
+  };
+  // Sala tipo Kahoot: crearla es de Plus (unirse, gratis). Sin Plus, a la pantalla de Plus.
+  const plus = usePlus();
+  const p = useStrings(partyStrings);
+  const createRoom = () => {
+    void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    if (plus === false) return router.push('/plus');
+    router.replace({ pathname: '/party', params: { host: '1', language } });
+  };
 
   return (
     <Screen>
@@ -125,6 +155,39 @@ function ChallengeHub() {
           onPress={createCode}
         />
       </View>
+
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`${p.createRoom}. ${p.createRoomSub}`}
+        accessibilityHint={p.createRoomHint}
+        onPress={createRoom}
+        style={({ pressed }) => [styles.choiceWrap, pressed && styles.choicePressed]}
+      >
+        <LinearGradient
+          colors={['#7B2EFF', '#FF7A45']}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={styles.room}
+        >
+          <View style={[styles.choiceIcon, styles.choiceIconBrand]}>
+            <PartyPopper color={colors.onPrimary} size={26} />
+          </View>
+          <View style={styles.flex}>
+            <Text variant="bodyStrong" color="textStrong">
+              {p.createRoom}
+            </Text>
+            <Text variant="caption" color="text">
+              {p.createRoomSub}
+            </Text>
+          </View>
+          <View style={styles.plusBadge}>
+            <Crown color="#1A1033" size={12} fill="#1A1033" />
+            <Text variant="caption" style={styles.plusBadgeText}>
+              {p.plusBadge}
+            </Text>
+          </View>
+        </LinearGradient>
+      </Pressable>
 
       {/* El idioma del código que se crea (quien entra con un código juega en el de ese código). */}
       <Text variant="overline" color="textStrong" style={styles.overline}>
@@ -464,6 +527,24 @@ const useStyles = themedStyles(() =>
       borderColor: 'rgba(245, 197, 66, 0.4)',
     },
     choiceIconBrand: { backgroundColor: 'rgba(255, 255, 255, 0.16)' },
+    room: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.md,
+      padding: spacing.md,
+      borderRadius: radii.lg,
+      ...elevation.glow,
+    },
+    plusBadge: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 4,
+      paddingHorizontal: 8,
+      paddingVertical: 3,
+      borderRadius: 999,
+      backgroundColor: colors.gold,
+    },
+    plusBadgeText: { color: '#1A1033', fontWeight: '900' },
     codeCard: { gap: spacing.md, borderColor: colors.gold, borderWidth: 1.5 },
     sectionHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
     hint: { marginTop: -spacing.sm },

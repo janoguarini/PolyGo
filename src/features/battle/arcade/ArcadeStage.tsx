@@ -22,7 +22,7 @@ import { prefetchSpeech } from '@/features/learning/speech';
 import { useStrings } from '@/i18n';
 import { playSound } from '@/lib/sounds';
 
-import { ArcadeHud } from './ArcadeHud';
+import { ArcadeHud, type PartyStanding } from './ArcadeHud';
 import { currentChallenge, frenzyActive, type ArcadeVerdict } from './arcadeState';
 import { AudioBlitz } from './AudioBlitz';
 import { ConnectBattle } from './ConnectBattle';
@@ -32,6 +32,20 @@ import { arcadeStrings } from './strings';
 import { SwipeBattle } from './SwipeBattle';
 import { arcade, arcadeRadii, arcadeText } from './theme';
 import { myLine, opponentLine, opponentPlayer, remainingMs, type BattleState } from '../state';
+
+/** Sala: tu puesto con el marcador que llegó (empates comparten puesto, como en el ranking final). */
+function partyStanding(state: BattleState): PartyStanding | undefined {
+  const mine = myLine(state);
+  if (!mine || state.scores.length === 0) return undefined;
+  const leader = state.scores.reduce((a, b) => (b.score > a.score ? b : a));
+  return {
+    rank: 1 + state.scores.filter((l) => l.score > mine.score).length,
+    total: state.scores.length,
+    myScore: mine.score,
+    leaderName: state.players.find((p) => p.slot === leader.slot)?.username ?? '…',
+    leaderScore: leader.score,
+  };
+}
 
 const TITLES: Record<
   ChallengeKind,
@@ -65,6 +79,7 @@ export function ArcadeStage({
   const view = currentChallenge(a);
   const me = state.players.find((p) => p.slot === state.yourSlot);
   const opponent = opponentPlayer(state);
+  const standing = state.mode === 'party' ? partyStanding(state) : undefined;
 
   return (
     <SessionLanguageProvider>
@@ -72,6 +87,7 @@ export function ArcadeStage({
       <View style={styles.stage}>
         <FrenzyBorder active={frenzy} />
         <ArcadeHud
+          standing={standing}
           remainingMs={left}
           durationMs={a.durationMs}
           frenzy={frenzy}

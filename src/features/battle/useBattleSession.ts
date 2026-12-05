@@ -3,7 +3,7 @@ import * as Haptics from 'expo-haptics';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import type { ArcadeAnswer } from '@shared/arcade';
-import type { BattleFinish, BattleMode } from '@shared/protocol';
+import type { BattleFinish, BattleMode, ErrorCode } from '@shared/protocol';
 
 import { notifyBattleInvite } from '@/features/friends/push';
 import { prefetchSpeech } from '@/features/learning/speech';
@@ -14,6 +14,7 @@ import { currentChallenge, verdictSound } from './arcade/arcadeState';
 
 import { connectBattleSocket, connectErrorCode, isErrorCode, type BattleSocket } from './client';
 import { humanMatchApi } from './humanMatchApi';
+import { partyApi } from './partyApi';
 import type { ChallengeRole } from './useLocalBattleSession';
 import { isInBattle } from './state';
 import { useBattleStore } from './store';
@@ -25,6 +26,15 @@ const WRITE_FEEDBACK_MS = 1_500;
 const ACK_TIMEOUT_MS = 5_000;
 /** Mientras el anfitrión espera: cada cuánto se mira si el amigo rechazó el desafío. */
 const DECLINE_POLL_MS = 3_000;
+/**
+ * Al reconectar, quien estaba en una sala vuelve a entrar. Si el servidor se reinició (deploy), la sala
+ * no existe hasta que el anfitrión la vuelve a abrir: se reintenta un rato.
+ */
+const PARTY_REJOIN_TRIES = 6;
+const PARTY_REJOIN_MS = 1_500;
+
+/** Entrar a una sala: el anfitrión la crea (requiere Plus) y los demás entran con el código. */
+export type PartyRole = { role: 'host'; language?: string } | { role: 'guest'; code: string };
 
 /**
  * Conecta la pantalla de batalla con el servidor. Un socket por pantalla: al salir se cierra
@@ -60,6 +70,40 @@ export function useBattleSession() {
   /** Desafío propio mientras se espera al amigo (para reanunciarlo al reconectar y anularlo al salir). */
   const hostingRef = useRef<string | null>(null);
   const declinePollRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /** Sala en la que se está (para volver a entrar al reconectar y salir al cerrar la pantalla). */
+  const partyRef = useRef<{ role: 'host' | 'guest'; code: string } | null>(null);
+
+  /** Entra (o vuelve a entrar) a la sala. */
+  const enterParty = useCallback(
+    (socket: BattleSocket, rejoin = false) => {
+      const party = partyRef.current;
+      if (!party) return;
+      const attempt = (n: number) =>
+        socket
+          .timeout(ACK_TIMEOUT_MS)
+          .emitWithAck(party.role === 'host' ? 'party:host' : 'party:join', { code: party.code })
+          .then((res) => {
+            if (partyRef.current !== party) return;
+            if (res.ok) return dispatch({ type: 'party_lobby', lobby: res.data });
+            if (rejoin && res.code === 'party_not_found' && n < PARTY_REJOIN_TRIES) {
+              setTimeout(() => void attempt(n + 1), PARTY_REJOIN_MS);
+              return;
+            }
+            // Ya está jugando (reconexión en plena partida): sigue la partida, no la sala.
+            if (res.code === 'already_in_battle') return;
+            partyRef.current = null;
+            if (rejoin && res.code === 'party_not_found') {
+              return dispatch({ type: 'party_closed', reason: 'host_left' });
+            }
+            dispatch({ type: 'connection_error', code: res.code });
+          })
+          .catch(() => {
+            if (!rejoin) dispatch({ type: 'connection_error', code: 'connection' });
+          });
+      void attempt(0);
+    },
+    [dispatch],
+  );
 
   const stopDeclinePoll = useCallback(() => {
     if (declinePollRef.current) clearTimeout(declinePollRef.current);
@@ -122,9 +166,11 @@ export function useBattleSession() {
     socket.on('connect', () => {
       dispatch({ type: 'socket_status', online: true });
       const state = useBattleStore.getState();
+      // Sala: al volver se entra de nuevo (si estaba jugando, sigue la partida: battle:sync abajo).
+      if (partyRef.current && !isInBattle(state)) enterParty(socket, true);
       // El servidor saca de la cola (o de la espera del desafío) a quien se desconecta: al volver, se
       // reingresa.
-      if (state.phase === 'searching') {
+      else if (state.phase === 'searching') {
         if (hostingRef.current) host(socket, hostingRef.current);
         else if (!state.challenge) join(socket, 'ranked');
       }
@@ -178,6 +224,14 @@ export function useBattleSession() {
       applyFinish(result);
     });
     socket.on('battle:cancel', ({ reason }) => dispatch({ type: 'cancelled', reason }));
+    socket.on('party:lobby', (lobby) => {
+      if (partyRef.current) dispatch({ type: 'party_lobby', lobby });
+    });
+    socket.on('party:closed', ({ code, reason }) => {
+      if (partyRef.current?.code !== code) return;
+      partyRef.current = null;
+      dispatch({ type: 'party_closed', reason });
+    });
     socket.on('server:error', ({ code }) => {
       if (code === 'challenge_expired' || code === 'host_gone') {
         hostingRef.current = null;
@@ -186,7 +240,7 @@ export function useBattleSession() {
       dispatch({ type: 'connection_error', code });
     });
     return socket;
-  }, [dispatch, join, host, applyFinish, stopDeclinePoll]);
+  }, [dispatch, join, host, applyFinish, stopDeclinePoll, enterParty]);
 
   /** Corre `action` con el socket conectado (conecta si hace falta). */
   const withSocket = useCallback(
@@ -268,6 +322,44 @@ export function useBattleSession() {
     },
     [dispatch, host, join, joinChallenge, stopDeclinePoll, withSocket],
   );
+
+  /** Sala (party): el anfitrión la crea en la base (requiere Plus) y la abre; los demás entran. */
+  const startParty = useCallback(
+    (role: PartyRole) => {
+      partyRef.current = null;
+      dispatch({ type: 'connecting', mode: 'party' });
+      if (role.role === 'guest') {
+        partyRef.current = { role: 'guest', code: role.code.trim().toUpperCase() };
+        return withSocket((socket) => enterParty(socket));
+      }
+      void (async () => {
+        try {
+          const created = await partyApi.create(role.language);
+          partyRef.current = { role: 'host', code: created.code };
+          withSocket((socket) => enterParty(socket));
+        } catch (error) {
+          const code = (error as { message?: string } | null)?.message;
+          dispatch({ type: 'connection_error', code: isErrorCode(code) ? code : 'connection' });
+        }
+      })();
+    },
+    [dispatch, enterParty, withSocket],
+  );
+
+  /** El anfitrión arranca la partida de la sala. Devuelve el error (o null) para mostrarlo ahí. */
+  const startPartyGame = useCallback(async (): Promise<ErrorCode | 'connection' | null> => {
+    const socket = socketRef.current;
+    if (!socket?.connected) return 'connection';
+    try {
+      const res = await socket.timeout(ACK_TIMEOUT_MS).emitWithAck('party:start');
+      return res.ok ? null : res.code;
+    } catch {
+      return 'connection';
+    }
+  }, []);
+
+  /** Del resultado, de vuelta a la sala (para jugar otra). */
+  const partyBack = useCallback(() => dispatch({ type: 'party_back' }), [dispatch]);
 
   const ready = useCallback(() => {
     const { battleId } = useBattleStore.getState();
@@ -417,6 +509,14 @@ export function useBattleSession() {
   const leave = useCallback(() => {
     const socket = socketRef.current;
     const state = useBattleStore.getState();
+    // Sala: party:leave sale de la sala y, si está jugando, de la partida (los demás siguen).
+    const party = partyRef.current;
+    partyRef.current = null;
+    if (party) {
+      if (party.role === 'host') void partyApi.close(party.code).catch(() => {});
+      if (socket) void socket.emitWithAck('party:leave').catch(() => {});
+      return;
+    }
     // Esperando al amigo: se anula el desafío (ya no puede entrar).
     const hosting = hostingRef.current;
     hostingRef.current = null;
@@ -433,6 +533,10 @@ export function useBattleSession() {
       if (hostingRef.current)
         void humanMatchApi.cancelChallenge(hostingRef.current).catch(() => {});
       hostingRef.current = null;
+      const party = partyRef.current;
+      partyRef.current = null;
+      if (party?.role === 'host') void partyApi.close(party.code).catch(() => {});
+      if (party) socketRef.current?.emit('party:leave', () => {});
       socketRef.current?.disconnect();
       socketRef.current = null;
       dispatch({ type: 'reset' });
@@ -440,7 +544,7 @@ export function useBattleSession() {
     [dispatch, stopDeclinePoll],
   );
 
-  return { start, ready, answer, arcadeAnswer, leave };
+  return { start, ready, answer, arcadeAnswer, leave, startParty, startPartyGame, partyBack };
 }
 
 /** Reloj local que se actualiza cada `intervalMs` (para cuentas regresivas). */

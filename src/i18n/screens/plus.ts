@@ -18,6 +18,7 @@ export const plusStrings = defineStrings({
     features: {
       lessons: 'Todas las lecciones',
       ranked: 'Ranked y amigos',
+      party: 'Salas de hasta 50',
       coach: 'Coach personal ilimitado',
       energy: 'Energía ilimitada',
       topic: 'Repaso por tema',
@@ -104,6 +105,7 @@ export const plusStrings = defineStrings({
     features: {
       lessons: 'All lessons',
       ranked: 'Ranked and friends',
+      party: 'Rooms of up to 50',
       coach: 'Unlimited personal Coach',
       energy: 'Unlimited energy',
       topic: 'Review by topic',
@@ -189,6 +191,7 @@ export const plusStrings = defineStrings({
     features: {
       lessons: 'Todas as lições',
       ranked: 'Ranked e amigos',
+      party: 'Salas de até 50',
       coach: 'Coach pessoal ilimitado',
       energy: 'Energia ilimitada',
       topic: 'Revisão por tema',
@@ -274,6 +277,7 @@ export const plusStrings = defineStrings({
     features: {
       lessons: 'Tutte le lezioni',
       ranked: 'Ranked e amici',
+      party: 'Stanze fino a 50',
       coach: 'Coach personale illimitato',
       energy: 'Energia illimitata',
       topic: 'Ripasso per argomento',
@@ -360,6 +364,7 @@ export const plusStrings = defineStrings({
     features: {
       lessons: 'Toutes les leçons',
       ranked: 'Ranked et amis',
+      party: 'Salons jusqu’à 50',
       coach: 'Coach personnel illimité',
       energy: 'Énergie illimitée',
       topic: 'Révision par thème',

@@ -6725,6 +6725,13 @@ export type Database = {
         Args: { p_code: string; p_guest: string };
         Returns: Json;
       };
+      battle_server_party_host: {
+        Args: { p_code: string; p_host: string };
+        Returns: Json;
+      };
+      close_party_room: { Args: { p_code: string }; Returns: undefined };
+      create_party_room: { Args: { p_language?: string }; Returns: Json };
+      lookup_game_code: { Args: { p_code: string }; Returns: string | null };
       battle_settlement_context: {
         Args: { p_battle_id: string; p_window_hours: number };
         Returns: {

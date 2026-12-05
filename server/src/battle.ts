@@ -1,5 +1,6 @@
 import {
   MAX_WRITTEN_ANSWER_LENGTH,
+  PARTY,
   WORD_RUSH,
   WORD_RUSH_PROTOCOL_VERSION,
   canTransition,
@@ -37,10 +38,12 @@ export interface BattleOptions {
   protocolVersion?: number;
   /** Amistoso: el código del desafío (friend_challenges) al que se ata la partida al guardarla. */
   challengeCode?: string;
+  /** Sala (party): el código de la sala (party_rooms). */
+  partyCode?: string;
 }
 
 /** Línea final de un jugador (para decidir el resultado y liquidar). */
-export type BattleLine = FinalLine & { slot: 1 | 2; info: PlayerInfo; arcade?: ArcadeStats };
+export type BattleLine = FinalLine & { slot: number; info: PlayerInfo; arcade?: ArcadeStats };
 
 /** Lo que manda el cliente al responder: la opción o, en las preguntas para escribir, el texto. */
 export interface AnswerChoice {
@@ -73,7 +76,7 @@ export interface BattleHooks {
 }
 
 export interface Seat {
-  slot: 1 | 2;
+  slot: number;
   info: PlayerInfo;
   connected: boolean;
   ready: boolean;
@@ -130,10 +133,18 @@ export class Battle {
     this.calibration = options.calibration ?? null;
     this.protocolVersion = options.protocolVersion ?? WORD_RUSH_PROTOCOL_VERSION;
     this.challengeCode = options.challengeCode ?? null;
-    const expected = mode === 'practice' ? 1 : 2;
-    if (players.length !== expected) throw new Error(`${mode} necesita ${expected} jugador(es)`);
+    // Práctica: 1. Duelos: 2. Sala (party): de PARTY.minPlayers a PARTY.maxPlayers.
+    const [min, max] =
+      mode === 'practice'
+        ? [1, 1]
+        : mode === 'party'
+          ? [PARTY.minPlayers, PARTY.maxPlayers]
+          : [2, 2];
+    if (players.length < min || players.length > max) {
+      throw new Error(`${mode} necesita de ${min} a ${max} jugador(es)`);
+    }
     this.seats = players.map((info, i) => ({
-      slot: (i + 1) as 1 | 2,
+      slot: i + 1,
       info,
       connected: true,
       ready: false,
@@ -517,7 +528,7 @@ export class Battle {
     return handle;
   }
 
-  private unschedule(handle: unknown): void {
+  protected unschedule(handle: unknown): void {
     this.clock.clearTimeout(handle);
     this.timers.delete(handle);
   }

@@ -39,16 +39,17 @@ Los valores están en `shared/energy.ts` y la base los replica en `energy_config
 
 ## Gratis vs. Plus
 
-|                                                  | Gratis                                   | Plus                                           |
-| ------------------------------------------------ | ---------------------------------------- | ---------------------------------------------- |
-| Ranked, amistosos, Amigos                        | ✔ ilimitado                              | ✔ igual (sin ventajas)                         |
-| Lecciones                                        | 5 de energía, 1 cada 3 h                 | ilimitadas                                     |
+|                                                   | Gratis                                   | Plus                                           |
+| ------------------------------------------------- | ---------------------------------------- | ---------------------------------------------- |
+| Ranked, amistosos, Amigos                         | ✔ ilimitado                              | ✔ igual (sin ventajas)                         |
+| Lecciones                                         | 5 de energía, 1 cada 3 h                 | ilimitadas                                     |
 | Repaso espaciado y práctica libre (unidad actual) | ✔ ilimitado, sin energía                 | ✔                                              |
-| Coach: diagnóstico e historial                   | ✔                                        | ✔                                              |
-| Coach: sesiones personalizadas (~3 min)          | 2 de prueba por cuenta                   | ✔ sin límite                                   |
-| Repaso por tema (elegir una unidad)              | —                                        | ✔                                              |
-| Widgets «Palabra» y «Pregunta rápida»            | ✔ (contenido «Variado»)                  | ✔ + elegir contenido de «Palabra»              |
-| Publicidad                                       | moderada (AdMob, aún sólo en desarrollo) | nunca (también «Sin publicidad», compra única) |
+| Coach: diagnóstico e historial                    | ✔                                        | ✔                                              |
+| Coach: sesiones personalizadas (~3 min)           | 2 de prueba por cuenta                   | ✔ sin límite                                   |
+| Repaso por tema (elegir una unidad)               | —                                        | ✔                                              |
+| Salas tipo Kahoot (hasta 50)                      | unirse ✔ (con el código)                 | ✔ crear salas                                  |
+| Widgets «Palabra» y «Pregunta rápida»             | ✔ (contenido «Variado»)                  | ✔ + elegir contenido de «Palabra»              |
+| Publicidad                                        | moderada (AdMob, aún sólo en desarrollo) | nunca (también «Sin publicidad», compra única) |
 
 **Repaso inteligente y Puntos débiles: retirados (2026-12-01).** Eran casi lo mismo que el Coach y confundían: quedan dentro del Coach, que es la estrella de Plus (2 sesiones de prueba gratis). Práctica libre pasó a ser de la unidad que estudia el usuario (o la anterior si recién empieza una; `src/features/learning/practiceScope.ts`). El servidor sigue aceptando el foco `smart` para builds viejas.
 

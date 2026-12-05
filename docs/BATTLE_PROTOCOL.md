@@ -336,6 +336,31 @@ partidas). Usa el formato clásico de 75 s y no mueve el ELO. Word Rush unificad
 - **Link:** `polygo://challenge/<código>` → `src/app/challenge/[code].tsx` → `/battle?code=...`. Sin
   sesión iniciada, el link lleva al login y el código se pierde (hay que escribirlo a mano).
 
+## Salas (party, tipo Kahoot)
+
+Quien tiene PolyGo Plus crea una sala (`create_party_room`, migración 20270301120000: plus_required
+sin Plus) con un código de 6 caracteres y la abre en el servidor con `party:host` (el servidor vuelve a
+mirar Plus con `battle_server_party_host`). Se une cualquiera, gratis, con `party:join` (hasta
+`PARTY.maxPlayers` = 50). Cada cambio de la lista llega a todos como `party:lobby`; el anfitrión
+arranca con `party:start` (mínimo 2).
+
+La partida es `PartyBattle` (server/src/partyBattle.ts): la misma de Ranked (Arcade, 60 s, el mismo
+flujo de desafíos para todos), sin bots ni ELO y **sin guardar nada en `battles`** (el chequeo
+`slot in (1, 2)` de `battle_players` sigue valiendo sólo para los duelos). Diferencias de ciclo de vida:
+
+- No hay `match:ready`: la sala ya es la espera, la cuenta regresiva arranca sola.
+- Irse o desconectarse no corta la partida de los demás: queda en el ranking con lo que llevaba
+  (`left`); si vuelve antes del final, sigue. Sólo termina antes si se fueron todos.
+- `battle:score` se manda como mucho cada `PARTY.scoreEveryMs` (500 ms).
+- El contenido va por rango (el rating más bajo de los presentes), como Ranked.
+
+Al final, `battle:finish` trae `party`: el ranking completo (empates de puntaje y aciertos comparten
+puesto) y tu puesto; después todos vuelven a la sala para jugar otra. Si sale el anfitrión
+(`party:leave`, o desconectado más de `PARTY.hostGraceMs`), la sala se cierra para todos
+(`party:closed`). La sala vive en memoria: tras un deploy, el anfitrión la vuelve a abrir con el mismo
+código y los demás reintentan entrar unos segundos. «Tengo un código» distingue sala de desafío con
+`lookup_game_code`. Link: `polygo://room/<código>`.
+
 ## Limitaciones conocidas
 
 - **Un único proceso:** la cola, las partidas y la memoria de contenido reciente viven en memoria.

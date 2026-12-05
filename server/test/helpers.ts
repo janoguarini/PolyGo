@@ -286,6 +286,28 @@ export class FakeStore implements BattleStore {
     return { languageCode: c.language, inviteeId: c.invitee, expiresAt: c.expiresAt };
   }
 
+  /** Salas (party), como party_rooms + battle_server_party_host. */
+  parties = new Map<string, { host: string; expiresAt: number; language: string; plus: boolean }>();
+
+  withParty(code: string, host: string, options: { language?: string; plus?: boolean } = {}) {
+    this.parties.set(code, {
+      host,
+      expiresAt: Date.now() + 2 * 60 * 60_000,
+      language: options.language ?? this.players.get(host)?.languageCode ?? 'en',
+      plus: options.plus ?? true,
+    });
+    return this;
+  }
+
+  async partyHost(code: string, hostId: string) {
+    const p = this.parties.get(code);
+    if (!p || p.host !== hostId || p.expiresAt < Date.now()) {
+      throw new ChallengeError('party_not_found');
+    }
+    if (!p.plus) throw new ChallengeError('plus_required');
+    return { languageCode: p.language, expiresAt: p.expiresAt };
+  }
+
   async challengeJoin(code: string, guestId: string) {
     const c = this.challenges.get(code);
     if (!c) throw new ChallengeError('challenge_not_found');

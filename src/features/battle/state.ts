@@ -7,6 +7,8 @@ import type {
   CancelReason,
   ErrorCode,
   MatchRating,
+  PartyClosedReason,
+  PartyLobby,
   PublicPlayer,
   QuestionView,
   ScoreLine,
@@ -65,7 +67,7 @@ export interface BattleState {
   /** Si la partida mueve el ELO (lo dice el servidor); null = flujo sin servidor (ranked de siempre). */
   rating: MatchRating | null;
   calibration: CalibrationInfo | null;
-  yourSlot: 1 | 2;
+  yourSlot: number;
   players: PublicPlayer[];
   /** serverNow − Date.now() al recibir la última foto: para mostrar relojes del servidor. */
   clockOffset: number;
@@ -94,6 +96,10 @@ export interface BattleState {
    * la partida sigue corriendo en el servidor y la pantalla lo avisa.
    */
   online: boolean;
+  /** Sala (party): quiénes están y si hay partida en curso. null fuera de una sala. */
+  party: PartyLobby | null;
+  /** La sala se cerró (el anfitrión se fue o venció). */
+  partyClosed: PartyClosedReason | null;
 }
 
 export type BattleAction =
@@ -118,6 +124,10 @@ export type BattleAction =
   | { type: 'reset' }
   /** La conexión con el servidor de partidas se cayó o volvió. */
   | { type: 'socket_status'; online: boolean }
+  /** Sala (party): la lista cambió, la sala se cerró, o se vuelve a la sala tras el resultado. */
+  | { type: 'party_lobby'; lobby: PartyLobby }
+  | { type: 'party_closed'; reason: PartyClosedReason }
+  | { type: 'party_back' }
   | ArcadeAction;
 
 export const initialBattleState: BattleState = {
@@ -149,6 +159,8 @@ export const initialBattleState: BattleState = {
   cancelReason: null,
   arcade: null,
   online: true,
+  party: null,
+  partyClosed: null,
 };
 
 export function battleReducer(state: BattleState, action: BattleAction): BattleState {
@@ -273,6 +285,36 @@ export function battleReducer(state: BattleState, action: BattleAction): BattleS
 
     case 'socket_status':
       return state.online === action.online ? state : { ...state, online: action.online };
+
+    case 'party_lobby': {
+      // En la sala (esperando) la fase es «searching»; jugando o mirando el resultado, no cambia.
+      const waiting =
+        state.phase === 'idle' || state.phase === 'connecting' || state.phase === 'searching';
+      return {
+        ...state,
+        mode: 'party',
+        party: action.lobby,
+        partyClosed: null,
+        languageCode: action.lobby.languageCode,
+        phase: waiting ? 'searching' : state.phase,
+        errorCode: waiting ? null : state.errorCode,
+      };
+    }
+
+    case 'party_closed':
+      return { ...state, party: null, partyClosed: action.reason };
+
+    case 'party_back':
+      return {
+        ...initialBattleState,
+        mode: 'party',
+        phase: 'searching',
+        party: state.party,
+        partyClosed: state.partyClosed,
+        languageCode: state.languageCode,
+        clockOffset: state.clockOffset,
+        online: state.online,
+      };
 
     case 'arcade_challenge':
     case 'arcade_submit':

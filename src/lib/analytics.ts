@@ -33,6 +33,9 @@ export type AnalyticsEvent =
   | 'review_completed'
   | 'battle_started'
   | 'battle_finished'
+  | 'party_created'
+  | 'party_joined'
+  | 'party_finished'
   // Economía de Polys v2 (src/features/polys/analytics.ts).
   | 'polys_earned'
   | 'daily_cap_reached'

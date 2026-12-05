@@ -81,7 +81,8 @@ export async function settleBattle(
 
   // Práctica (sola o contra un bot): no se guarda nada. El amistoso sí (sin ELO: la base lo guardó
   // como no ranked y settle_battle sólo escribe el resultado).
-  if (battle.mode === 'practice' || battle.mode === 'bot_practice') {
+  // Sala (party): tampoco se guarda (el ranking lo arma server.ts con partyRanking).
+  if (battle.mode === 'practice' || battle.mode === 'bot_practice' || battle.mode === 'party') {
     const outcomes = lines.length === 2 ? decideOutcomes(lines[0]!, lines[1]!) : null;
     return {
       duplicate: false,
@@ -117,7 +118,7 @@ export async function settleBattle(
       }
       throw err;
     }
-    const bySlot = (slot: 1 | 2) => context.find((c) => c.slot === slot);
+    const bySlot = (slot: number) => context.find((c) => c.slot === slot);
     // La base manda: una partida contra bot fuera del cupo quedó guardada como no ranked.
     const rated = context.every((c) => c.isRanked) && battle.rating !== 'unrated';
 

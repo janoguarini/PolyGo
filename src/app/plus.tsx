@@ -104,7 +104,7 @@ const MAX_WIDTH = 480;
 /** Tope del agrandado de letra por accesibilidad en la tabla y los planes (después se desplaza). */
 const MAX_FONT_SCALE = 1.25;
 
-type FeatureKey = 'lessons' | 'ranked' | 'coach' | 'energy' | 'topic' | 'ads';
+type FeatureKey = 'lessons' | 'ranked' | 'party' | 'coach' | 'energy' | 'topic' | 'ads';
 
 /**
  * Gratis vs. Plus (lo mismo que docs/PLUS.md), en el orden que vende: primero lo que ya tenés gratis,
@@ -122,6 +122,8 @@ const FEATURES: {
   { key: 'lessons', emoji: '📚', free: true },
   { key: 'ranked', emoji: '🏆', free: true },
   { key: 'coach', emoji: '🤖', free: 'trial', plus: '∞', star: true },
+  // Crear salas tipo Kahoot (hasta 50); unirse es gratis.
+  { key: 'party', emoji: '🎉', free: false },
   { key: 'energy', emoji: '⚡', free: false, plus: '∞' },
   { key: 'topic', emoji: '🎯', free: false },
   { key: 'ads', emoji: '🚫', free: false },

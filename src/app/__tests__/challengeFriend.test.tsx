@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
 import ChallengeFriendScreen from '../challenge-friend';
 
@@ -48,6 +48,12 @@ jest.mock('@/features/profile/hooks', () => ({
 jest.mock('@/features/friends/api', () => ({
   useFriends: () => ({ data: mockFriends, isPending: false }),
 }));
+let mockPlus: boolean | undefined = true;
+jest.mock('@/features/plus/api', () => ({ usePlus: () => mockPlus }));
+let mockCodeKind: 'party' | 'challenge' | null = 'challenge';
+jest.mock('@/features/battle/partyApi', () => ({
+  partyApi: { lookup: () => Promise.resolve(mockCodeKind) },
+}));
 
 beforeEach(() => {
   mockPush.mockClear();
@@ -55,6 +61,8 @@ beforeEach(() => {
   mockParams = {};
   mockFriends = [];
   mockTarget = 'en';
+  mockPlus = true;
+  mockCodeKind = 'challenge';
 });
 
 describe('Desafiar (centro de desafíos)', () => {
@@ -66,7 +74,39 @@ describe('Desafiar (centro de desafíos)', () => {
     await fireEvent.changeText(input, 'hq4');
     expect(mockReplace).not.toHaveBeenCalled();
     await fireEvent.changeText(input, 'hq4rzt');
-    expect(mockReplace).toHaveBeenCalledWith({ pathname: '/battle', params: { code: 'HQ4RZT' } });
+    await waitFor(() =>
+      expect(mockReplace).toHaveBeenCalledWith({ pathname: '/battle', params: { code: 'HQ4RZT' } }),
+    );
+  });
+
+  it('«Tengo un código» de una sala: entra a la sala', async () => {
+    mockCodeKind = 'party';
+    await render(<ChallengeFriendScreen />);
+    await fireEvent.press(screen.getByRole('button', { name: /^Tengo un código/ }));
+    await fireEvent.changeText(
+      screen.getByLabelText('Código de desafío de 6 caracteres'),
+      'FST234',
+    );
+    await waitFor(() =>
+      expect(mockReplace).toHaveBeenCalledWith({ pathname: '/party', params: { code: 'FST234' } }),
+    );
+  });
+
+  it('«Crear sala» con Plus abre la sala como anfitrión en el idioma elegido', async () => {
+    await render(<ChallengeFriendScreen />);
+    await fireEvent.press(screen.getByRole('button', { name: /^Crear sala/ }));
+    expect(mockReplace).toHaveBeenCalledWith({
+      pathname: '/party',
+      params: { host: '1', language: 'en' },
+    });
+  });
+
+  it('«Crear sala» sin Plus lleva a PolyGo Plus', async () => {
+    mockPlus = false;
+    await render(<ChallengeFriendScreen />);
+    await fireEvent.press(screen.getByRole('button', { name: /^Crear sala/ }));
+    expect(mockPush).toHaveBeenCalledWith('/plus');
+    expect(mockReplace).not.toHaveBeenCalled();
   });
 
   it('pegar el mensaje entero que mandó el amigo también sirve', async () => {
@@ -76,7 +116,9 @@ describe('Desafiar (centro de desafíos)', () => {
       screen.getByLabelText('Código de desafío de 6 caracteres'),
       '¡Te desafío en PolyGo! Entra con el código XK7P2M (Amigos → ¡Desafiar! → Tengo un código)',
     );
-    expect(mockReplace).toHaveBeenCalledWith({ pathname: '/battle', params: { code: 'XK7P2M' } });
+    await waitFor(() =>
+      expect(mockReplace).toHaveBeenCalledWith({ pathname: '/battle', params: { code: 'XK7P2M' } }),
+    );
   });
 
   it('«Crear código» abre la partida como anfitrión', async () => {

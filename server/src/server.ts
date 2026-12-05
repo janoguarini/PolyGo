@@ -5,6 +5,7 @@ import { Server, type Socket } from 'socket.io';
 
 import {
   MATCHMAKING,
+  PARTY,
   ARCADE_PROTOCOL_VERSION,
   SUPPORTED_PROTOCOL_VERSIONS,
   parseCurriculumApi,
@@ -15,6 +16,9 @@ import {
   type BattleMode,
   type ClientToServerEvents,
   type ErrorCode,
+  type PartyClosedReason,
+  type PartyLobby,
+  type PlayerResult,
   type ServerToClientEvents,
 } from '../../shared/protocol';
 import { pickBotCountry, pickBotIdentity } from '../../shared/botIdentities';
@@ -49,6 +53,7 @@ import {
 } from './battle';
 import { systemClock, type Clock } from './clock';
 import { Matchmaker, type QueueEntry } from './matchmaking';
+import { PartyBattle } from './partyBattle';
 import { settleBattle } from './settlement';
 import { canonicalCourse, seatCourse, withSentenceSupport, withWordSupport } from './sharedPool';
 import {
@@ -130,6 +135,8 @@ export interface BattleServer {
     matching: number;
     /** Anfitriones de desafíos a amigos esperando. */
     challenges: number;
+    /** Salas (party) abiertas. */
+    parties: number;
   };
 }
 
@@ -139,6 +146,24 @@ interface WaitingHost {
   info: PlayerInfo;
   protocol: number;
   timer: unknown;
+}
+
+/**
+ * Sala (party) abierta en este servidor. Los miembros están en orden de llegada (el anfitrión primero).
+ * Vive en memoria: si el servidor se reinicia, el anfitrión la vuelve a abrir con el mismo código
+ * (party_rooms) y los demás vuelven a entrar.
+ */
+interface PartyRoom {
+  code: string;
+  hostId: string;
+  languageCode: string;
+  members: Map<string, PlayerInfo>;
+  battle: PartyBattle | null;
+  /** La partida se está armando (lecturas de la base). */
+  starting: boolean;
+  expiryTimer: unknown;
+  /** El anfitrión se desconectó en la sala: se cierra si no vuelve a tiempo. */
+  hostGraceTimer: unknown;
 }
 
 /** Código de desafío: 6 letras o números (new_challenge_code). */
@@ -197,6 +222,9 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
   /** Desafíos a amigos: código → anfitrión esperando, y anfitrión → su código. */
   const hostsByCode = new Map<string, WaitingHost>();
   const codeByHost = new Map<string, string>();
+  /** Salas (party): código → sala, y cada miembro → su sala. */
+  const parties = new Map<string, PartyRoom>();
+  const partyByUser = new Map<string, PartyRoom>();
 
   /** El anfitrión deja de esperar (salió, se desconectó, venció o empezó la partida). */
   const stopHosting = (userId: string) => {
@@ -216,6 +244,7 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
     battles: battles.size,
     matching: pending.size,
     challenges: hostsByCode.size,
+    parties: parties.size,
   });
   const contentKey = (userId: string, languageCode: string) => `${userId}:${languageCode}`;
 
@@ -293,6 +322,126 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
     }
   };
 
+  // ---------- salas (party) ----------
+
+  const lobbyFor = (room: PartyRoom, userId: string): PartyLobby => {
+    const host = room.members.get(room.hostId);
+    return {
+      code: room.code,
+      languageCode: room.languageCode,
+      isHost: userId === room.hostId,
+      hostName: host?.username ?? '',
+      maxPlayers: PARTY.maxPlayers,
+      playing: room.battle !== null || room.starting,
+      members: [...room.members.values()].map((p) => ({
+        username: p.username,
+        avatarId: p.avatarId,
+        avatarPath: p.avatarPath ?? null,
+        frameId: p.frameId ?? null,
+        country: p.country ?? null,
+        isHost: p.userId === room.hostId,
+        isYou: p.userId === userId,
+      })),
+    };
+  };
+
+  const broadcastLobby = (room: PartyRoom) => {
+    for (const userId of room.members.keys()) send(userId, 'party:lobby', lobbyFor(room, userId));
+  };
+
+  /** Cierra la sala para todos (una partida en curso sigue hasta el final). */
+  const closeParty = (room: PartyRoom, reason: PartyClosedReason) => {
+    if (parties.get(room.code) !== room) return;
+    clock.clearTimeout(room.expiryTimer);
+    if (room.hostGraceTimer !== null) clock.clearTimeout(room.hostGraceTimer);
+    parties.delete(room.code);
+    for (const userId of room.members.keys()) {
+      if (partyByUser.get(userId) === room) partyByUser.delete(userId);
+      if (reason !== 'host_left' || userId !== room.hostId) {
+        send(userId, 'party:closed', { code: room.code, reason });
+      }
+    }
+    logger.info('party_closed', { code: room.code, reason });
+  };
+
+  /** Sale de su sala (si es el anfitrión, la sala se cierra para todos). */
+  const leaveParty = (userId: string) => {
+    const room = partyByUser.get(userId);
+    if (!room) return;
+    if (userId === room.hostId) {
+      closeParty(room, 'host_left');
+      return;
+    }
+    room.members.delete(userId);
+    partyByUser.delete(userId);
+    broadcastLobby(room);
+  };
+
+  /** Terminó (o se canceló) la partida de la sala: todos vuelven a la sala para jugar otra. */
+  const partyBattleOver = (battle: PartyBattle) => {
+    const room = parties.get(battle.partyCode);
+    if (!room || room.battle !== battle) return;
+    room.battle = null;
+    // Quien terminó desconectado sale de la lista (al volver, la app entra de nuevo); si es el
+    // anfitrión, se lo espera como en la sala.
+    for (const userId of [...room.members.keys()]) {
+      if (sockets.has(userId)) continue;
+      if (userId !== room.hostId) {
+        room.members.delete(userId);
+        if (partyByUser.get(userId) === room) partyByUser.delete(userId);
+      } else if (room.hostGraceTimer === null) {
+        room.hostGraceTimer = clock.setTimeout(() => {
+          room.hostGraceTimer = null;
+          if (!sockets.has(room.hostId)) closeParty(room, 'host_left');
+        }, PARTY.hostGraceMs);
+      }
+    }
+    broadcastLobby(room);
+  };
+
+  /** Ranking final de la sala: a cada uno, su puesto (no se guarda nada en la base). */
+  const finalizeParty = (battle: PartyBattle, status: 'completed' | 'forfeited') => {
+    try {
+      const ranking = battle.ranking();
+      const players: PlayerResult[] = battle.finalLines().map((l) => ({
+        slot: l.slot,
+        username: l.info.username,
+        score: l.score,
+        correct: l.correct,
+        answered: l.answered,
+        outcome: null,
+        forfeited: l.forfeited,
+        ratingBefore: null,
+        ratingAfter: null,
+        ...(l.arcade ? { arcade: l.arcade } : {}),
+      }));
+      logger.info('party_finished', {
+        battleId: battle.id,
+        code: battle.partyCode,
+        players: players.length,
+      });
+      for (const line of ranking) {
+        const userId = battle.finalLines().find((l) => l.slot === line.slot)!.info.userId;
+        const result: BattleFinish = {
+          battleId: battle.id,
+          mode: 'party',
+          status,
+          yourSlot: line.slot,
+          players,
+          achievementsUnlocked: [],
+          rating: 'unrated',
+          calibration: null,
+          party: { code: battle.partyCode, rank: line.rank, total: ranking.length, ranking },
+        };
+        rememberFinish(userId, result);
+        send(userId, 'battle:finish', result);
+      }
+    } finally {
+      release(battle);
+      partyBattleOver(battle);
+    }
+  };
+
   const hooks: BattleHooks = {
     send,
     onStart: (battle) => {
@@ -329,10 +478,12 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
     },
     onFinish: (battle, status) => {
       rememberContent(battle);
+      if (battle instanceof PartyBattle) return finalizeParty(battle, status);
       void finalize(battle, status);
     },
     onCancel: (battle, reason) => {
       release(battle);
+      if (battle instanceof PartyBattle) partyBattleOver(battle);
       logger.info('battle_cancelled', { battleId: battle.id, reason });
       // Si el inicio llegó a guardarse (o se está guardando), la fila se cierra como cancelada.
       if ((battle.mode === 'ranked' || battle.mode === 'friendly') && battle.persistence) {
@@ -533,7 +684,8 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
     // y la partida no se crea: nunca «todas las palabras».
     // Amistoso en un idioma que alguno no estudia: no hay unidades suyas que cruzar, va por rango
     // (con el rating inicial para quien no tiene en ese idioma: Bronce, lo más básico).
-    const byRank = mode === 'ranked' || humans.some((p) => p.outsideLanguage);
+    // Sala (party): también por rango (con hasta 50 personas, las unidades en común serían casi nada).
+    const byRank = mode === 'ranked' || mode === 'party' || humans.some((p) => p.outsideLanguage);
     const units = byRank
       ? null
       : await store.rushUnits(
@@ -656,18 +808,32 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
         // «Imagen» sólo si todos los humanos pueden verla (el bot no cuenta).
         pictures: humans.length > 0 && humans.every((p) => p.pictures === true),
       });
-      battle = new ArcadeBattle(
-        randomUUID(),
-        mode,
-        languageCode,
-        players,
-        stream,
-        clock,
-        hooks,
-        random,
-        options,
-        arcadeRules,
-      );
+      battle =
+        mode === 'party'
+          ? new PartyBattle(
+              randomUUID(),
+              languageCode,
+              players,
+              stream,
+              clock,
+              hooks,
+              options.partyCode ?? '',
+              random,
+              options,
+              arcadeRules,
+            )
+          : new ArcadeBattle(
+              randomUUID(),
+              mode,
+              languageCode,
+              players,
+              stream,
+              clock,
+              hooks,
+              random,
+              options,
+              arcadeRules,
+            );
     } else {
       // Protocolo 2 (Word Rush clásico de 75 s): sólo para las builds anteriores, hasta el corte.
       if (aborted()) return null;
@@ -1177,6 +1343,171 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
       })();
     });
 
+    // ---------- salas (party): partida tipo Kahoot, la misma de Ranked para hasta 50 ----------
+
+    /** Validaciones comunes de las salas; devuelve el código o responde el error. */
+    const partyCodeOf = (
+      payload: { code?: unknown } | undefined,
+      reply: Ack<PartyLobby>,
+    ): string | null => {
+      const code = normalizeCode(payload?.code);
+      if (!CHALLENGE_CODE.test(code)) {
+        reply({ ok: false, code: 'invalid_payload' });
+        return null;
+      }
+      if (protocolVersion !== ARCADE_PROTOCOL_VERSION) {
+        reply({ ok: false, code: 'protocol_mismatch' });
+        return null;
+      }
+      if (battleByUser.has(userId) || pending.has(userId)) {
+        reply({ ok: false, code: 'already_in_battle' });
+        return null;
+      }
+      return code;
+    };
+
+    const withSocketData = (profile: PlayerInfo): PlayerInfo => ({
+      ...profile,
+      curriculumApi: socket.data.curriculumApi,
+      pictures: socket.data.pictures,
+    });
+
+    socket.on('party:host', (payload, ack) => {
+      const reply = safe(ack);
+      if (draining) return reply({ ok: false, code: 'server_error' });
+      const code = partyCodeOf(payload, reply);
+      if (!code) return;
+      void (async () => {
+        try {
+          const party = await store.partyHost(code, userId);
+          const profile = await store.getPlayer(userId, party.languageCode);
+          if (!profile) return reply({ ok: false, code: 'onboarding_required' });
+          if (sockets.get(userId) !== socket) return;
+          const current = partyByUser.get(userId);
+          if (current && current.code !== code) leaveParty(userId);
+          dequeue(userId);
+          stopHosting(userId);
+          let room = parties.get(code);
+          if (room && room.hostId !== userId) return reply({ ok: false, code: 'party_not_found' });
+          if (!room) {
+            const created: PartyRoom = {
+              code,
+              hostId: userId,
+              languageCode: party.languageCode,
+              members: new Map(),
+              battle: null,
+              starting: false,
+              expiryTimer: null,
+              hostGraceTimer: null,
+            };
+            created.expiryTimer = clock.setTimeout(
+              () => closeParty(created, 'expired'),
+              Math.max(0, party.expiresAt - clock.now()),
+            );
+            parties.set(code, created);
+            room = created;
+            logger.info('party_opened', { code, languageCode: party.languageCode });
+          }
+          // El anfitrión volvió (reconexión): ya no se cierra.
+          if (room.hostGraceTimer !== null) clock.clearTimeout(room.hostGraceTimer);
+          room.hostGraceTimer = null;
+          // El anfitrión siempre primero.
+          room.members = new Map([
+            [userId, withSocketData(profile)],
+            ...[...room.members].filter(([id]) => id !== userId),
+          ]);
+          partyByUser.set(userId, room);
+          reply({ ok: true, data: lobbyFor(room, userId) });
+          broadcastLobby(room);
+        } catch (err) {
+          if (err instanceof ChallengeError) return reply({ ok: false, code: err.code });
+          logger.error('party_host_failed', { userId, err: String(err) });
+          reply({ ok: false, code: 'server_error' });
+        }
+      })();
+    });
+
+    socket.on('party:join', (payload, ack) => {
+      const reply = safe(ack);
+      if (draining) return reply({ ok: false, code: 'server_error' });
+      const code = partyCodeOf(payload, reply);
+      if (!code) return;
+      const room = parties.get(code);
+      if (!room || room.hostId === userId) return reply({ ok: false, code: 'party_not_found' });
+      if (room.members.has(userId)) return reply({ ok: true, data: lobbyFor(room, userId) });
+      if (room.members.size >= PARTY.maxPlayers) return reply({ ok: false, code: 'party_full' });
+      void (async () => {
+        try {
+          // Se juega en el idioma de la sala, aunque estudie otro (con el rating inicial si no tiene).
+          const profile = await store.getPlayer(userId, room.languageCode);
+          if (!profile) return reply({ ok: false, code: 'onboarding_required' });
+          if (sockets.get(userId) !== socket) return;
+          if (parties.get(code) !== room) return reply({ ok: false, code: 'party_not_found' });
+          if (!room.members.has(userId) && room.members.size >= PARTY.maxPlayers) {
+            return reply({ ok: false, code: 'party_full' });
+          }
+          const current = partyByUser.get(userId);
+          if (current && current !== room) leaveParty(userId);
+          dequeue(userId);
+          stopHosting(userId);
+          room.members.set(userId, withSocketData(profile));
+          partyByUser.set(userId, room);
+          reply({ ok: true, data: lobbyFor(room, userId) });
+          broadcastLobby(room);
+        } catch (err) {
+          logger.error('party_join_failed', { userId, err: String(err) });
+          reply({ ok: false, code: 'server_error' });
+        }
+      })();
+    });
+
+    socket.on('party:start', (ack) => {
+      const reply = safe(ack);
+      if (draining) return reply({ ok: false, code: 'server_error' });
+      const room = partyByUser.get(userId);
+      if (!room) return reply({ ok: false, code: 'party_not_found' });
+      if (room.hostId !== userId) return reply({ ok: false, code: 'not_party_host' });
+      if (room.battle || room.starting) return reply({ ok: false, code: 'already_in_battle' });
+      // Juegan los que están conectados ahora (quien se desconectó en la sala ya salió de la lista).
+      const players = [...room.members.values()].filter(
+        (p) => sockets.has(p.userId) && !battleByUser.has(p.userId) && !pending.has(p.userId),
+      );
+      if (players.length < PARTY.minPlayers) {
+        return reply({ ok: false, code: 'party_too_small' });
+      }
+      room.starting = true;
+      reply({ ok: true, data: null });
+      broadcastLobby(room);
+      void createBattle(
+        'party',
+        players,
+        { rating: 'unrated', calibration: null, partyCode: room.code },
+        ARCADE_PROTOCOL_VERSION,
+        () => closed || parties.get(room.code) !== room,
+      )
+        .then((battle) => {
+          if (battle instanceof PartyBattle) room.battle = battle;
+        })
+        .catch((err: unknown) => {
+          logger.error('party_start_failed', { code: room.code, err: String(err) });
+          for (const p of players) send(p.userId, 'server:error', { code: 'server_error' });
+        })
+        .finally(() => {
+          room.starting = false;
+          if (parties.get(room.code) === room) broadcastLobby(room);
+        });
+    });
+
+    socket.on('party:leave', (ack) => {
+      const current = battleByUser.get(userId);
+      if (current instanceof PartyBattle) {
+        current.leave(userId);
+        if (battleByUser.get(userId) === current) battleByUser.delete(userId);
+      }
+      leaveParty(userId);
+      safe(ack)({ ok: true, data: null });
+    });
+
     socket.on('queue:leave', (ack) => {
       stopHosting(userId);
       dequeue(userId);
@@ -1221,6 +1552,10 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
       const current = battleByUser.get(userId);
       if (!current) return safe(ack)({ ok: false, code: 'not_in_battle' });
       current.leave(userId);
+      // Sala: los demás siguen jugando; quien se fue queda libre (vuelve a la sala o sale).
+      if (current instanceof PartyBattle && battleByUser.get(userId) === current) {
+        battleByUser.delete(userId);
+      }
       safe(ack)({ ok: true, data: null });
     });
 
@@ -1243,6 +1578,21 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
       stopHosting(userId);
       // Una partida que se está armando para este usuario no se crea si no vuelve antes (ver gone()).
       battleByUser.get(userId)?.disconnect(userId);
+      // Sala: quien se desconecta en la espera sale de la lista (al volver, la app entra de nuevo). Al
+      // anfitrión se lo espera PARTY.hostGraceMs antes de cerrarla. Jugando, sigue en la sala.
+      const room = partyByUser.get(userId);
+      if (room && !battleByUser.has(userId)) {
+        if (userId === room.hostId) {
+          if (room.hostGraceTimer === null) {
+            room.hostGraceTimer = clock.setTimeout(() => {
+              room.hostGraceTimer = null;
+              if (!sockets.has(room.hostId)) closeParty(room, 'host_left');
+            }, PARTY.hostGraceMs);
+          }
+        } else {
+          leaveParty(userId);
+        }
+      }
     });
   });
 
@@ -1273,6 +1623,12 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
       closed = true;
       if (tickHandle !== null) clock.clearTimeout(tickHandle);
       for (const userId of [...botTimers.keys()]) clearBotTimer(userId);
+      for (const room of parties.values()) {
+        clock.clearTimeout(room.expiryTimer);
+        if (room.hostGraceTimer !== null) clock.clearTimeout(room.hostGraceTimer);
+      }
+      parties.clear();
+      partyByUser.clear();
       await new Promise<void>((resolve) => {
         void io.close(() => resolve());
       });

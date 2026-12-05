@@ -63,6 +63,11 @@ export const battleErrorStrings = defineStrings<Record<ErrorKey, string>>({
     language_mismatch: 'Tu amigo está aprendiendo otro idioma, así que no pueden jugar juntos.',
     challenge_declined: 'Tu amigo no puede jugar ahora. Inténtalo más tarde.',
     not_friends: 'Sólo puedes invitar a jugadores de tu lista de amigos.',
+    plus_required: 'Crear salas es parte de PolyGo Plus. Unirse a una es gratis.',
+    party_not_found: 'No encontramos esa sala. Revisa el código o pídele al anfitrión que la abra.',
+    party_full: 'La sala está llena.',
+    party_too_small: 'Hacen falta al menos 2 jugadores para empezar.',
+    not_party_host: 'Sólo el anfitrión puede empezar la partida.',
   },
   en: {
     connection: 'We couldn’t reach the match server. Check your connection.',
@@ -86,6 +91,11 @@ export const battleErrorStrings = defineStrings<Record<ErrorKey, string>>({
     language_mismatch: 'Your friend is learning a different language, so you can’t play together.',
     challenge_declined: 'Your friend can’t play right now. Try again later.',
     not_friends: 'You can only invite players from your friends list.',
+    plus_required: 'Creating rooms is part of PolyGo Plus. Joining one is free.',
+    party_not_found: 'We couldn’t find that room. Check the code or ask the host to open it.',
+    party_full: 'The room is full.',
+    party_too_small: 'You need at least 2 players to start.',
+    not_party_host: 'Only the host can start the match.',
   },
   'pt-BR': {
     connection: 'Não conseguimos conectar ao servidor de partidas. Verifique sua conexão.',
@@ -109,6 +119,11 @@ export const battleErrorStrings = defineStrings<Record<ErrorKey, string>>({
       'Seu amigo está aprendendo outro idioma, então vocês não podem jogar juntos.',
     challenge_declined: 'Seu amigo não pode jogar agora. Tente mais tarde.',
     not_friends: 'Você só pode convidar jogadores da sua lista de amigos.',
+    plus_required: 'Criar salas faz parte do PolyGo Plus. Entrar em uma é grátis.',
+    party_not_found: 'Não encontramos essa sala. Confira o código ou peça para o anfitrião abri-la.',
+    party_full: 'A sala está cheia.',
+    party_too_small: 'São necessários pelo menos 2 jogadores para começar.',
+    not_party_host: 'Só o anfitrião pode começar a partida.',
   },
   it: {
     connection:
@@ -134,6 +149,11 @@ export const battleErrorStrings = defineStrings<Record<ErrorKey, string>>({
       'Il tuo amico sta imparando un’altra lingua, quindi non potete giocare insieme.',
     challenge_declined: 'Il tuo amico non può giocare ora. Riprova più tardi.',
     not_friends: 'Puoi invitare solo giocatori della tua lista di amici.',
+    plus_required: 'Creare stanze fa parte di PolyGo Plus. Entrare in una è gratis.',
+    party_not_found: 'Non abbiamo trovato quella stanza. Controlla il codice o chiedi all’host di aprirla.',
+    party_full: 'La stanza è piena.',
+    party_too_small: 'Servono almeno 2 giocatori per iniziare.',
+    not_party_host: 'Solo l’host può avviare la partita.',
   },
   fr: {
     connection: 'Impossible de joindre le serveur de matchs. Vérifie ta connexion.',
@@ -157,6 +177,11 @@ export const battleErrorStrings = defineStrings<Record<ErrorKey, string>>({
     language_mismatch: 'Ton ami apprend une autre langue, vous ne pouvez donc pas jouer ensemble.',
     challenge_declined: 'Ton ami ne peut pas jouer pour l’instant. Réessaie plus tard.',
     not_friends: 'Tu ne peux inviter que des joueurs de ta liste d’amis.',
+    plus_required: 'Créer des salons fait partie de PolyGo Plus. En rejoindre un est gratuit.',
+    party_not_found: 'Salon introuvable. Vérifie le code ou demande à l’hôte de l’ouvrir.',
+    party_full: 'Le salon est plein.',
+    party_too_small: 'Il faut au moins 2 joueurs pour commencer.',
+    not_party_host: 'Seul l’hôte peut lancer le match.',
   },
 });
 

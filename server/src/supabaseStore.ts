@@ -522,6 +522,16 @@ export function createSupabaseStore(
       return { hostId: res.host_id, languageCode: res.language_code };
     },
 
+    async partyHost(code, hostId) {
+      const { data, error } = await db.rpc('battle_server_party_host', {
+        p_code: code,
+        p_host: hostId,
+      });
+      if (error) throw challengeError(error);
+      const res = data as unknown as { language_code: string; expires_at: number };
+      return { languageCode: res.language_code, expiresAt: Number(res.expires_at) };
+    },
+
     async startFriendlyBattle(battleId, code, host, guest, protocolVersion) {
       const { error } = await db.rpc('start_friendly_battle', {
         p_battle_id: battleId,
@@ -541,7 +551,7 @@ export function createSupabaseStore(
       if (error) throw error;
       // Los tipos generados no marcan como nullable las columnas de un LEFT JOIN (cuenta borrada).
       return data.map((row): SettlementContextRow => ({
-        slot: row.slot as 1 | 2,
+        slot: row.slot as number,
         userId: row.user_id ?? null,
         rating: row.rating ?? null,
         gamesPlayed: row.games_played ?? null,

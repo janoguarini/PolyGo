@@ -75,7 +75,7 @@ export interface BotBattleStart {
 }
 
 export interface SettlementContextRow {
-  slot: 1 | 2;
+  slot: number;
   userId: string | null;
   rating: number | null;
   gamesPlayed: number | null;
@@ -87,7 +87,7 @@ export interface SettlementContextRow {
 }
 
 export interface SettlementPlayer {
-  slot: 1 | 2;
+  slot: number;
   score: number;
   correct: number;
   answered: number;
@@ -119,8 +119,17 @@ export interface ChallengeJoin {
   languageCode: string;
 }
 
+/** Lo que la base dice de una sala (party) al anfitrión que la abre. */
+export interface PartyHost {
+  languageCode: string;
+  /** Vence (ms). */
+  expiresAt: number;
+}
+
 /** Códigos con los que la base rechaza un desafío (se le reenvían al cliente tal cual). */
 export const CHALLENGE_ERRORS: readonly ErrorCode[] = [
+  'party_not_found',
+  'plus_required',
   'challenge_not_found',
   'challenge_expired',
   'challenge_taken',
@@ -239,6 +248,11 @@ export interface BattleStore {
    * a otro, vencido, idioma), sin crear la partida. Lanza ChallengeError si no puede.
    */
   challengeJoin(code: string, guestId: string): Promise<ChallengeJoin>;
+  /**
+   * Sala (party): el anfitrión confirma que el código es suyo, sigue abierto y que todavía tiene Plus.
+   * Lanza ChallengeError (party_not_found, plus_required) si no.
+   */
+  partyHost(code: string, hostId: string): Promise<PartyHost>;
   /** Guarda el amistoso (sin ELO) y lo ata al desafío (friend_challenges.battle_id). */
   startFriendlyBattle(
     battleId: string,
