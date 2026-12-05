@@ -11,6 +11,7 @@
 -- No toca el repaso espaciado (user_word_progress) ni ninguna función existente.
 --
 -- Rollback: supabase/rollback/20270224120000_ranked_mistakes_coach.down.sql
+-- ESTADO: APLICADA en producción 2026-12-05 (apply_migration ranked_mistakes_coach, historial 226).
 
 alter table public.battle_mistakes add column if not exists trained_at timestamptz;
 
