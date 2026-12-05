@@ -79,7 +79,7 @@ export function buildReviewExercises(
       ...base,
       type: 'translate_write',
       skill: 'translation',
-      prompt: pinyin ? t.writePinyin : t.writeIn(config),
+      prompt: t.writeIn(config),
       payload: { type: 'translate_write', source: word.translation_es },
       answer: pinyin ?? word.text,
       acceptedAnswers: pinyin

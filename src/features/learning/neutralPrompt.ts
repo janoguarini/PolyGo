@@ -30,3 +30,12 @@ export function neutralPrompt(text: string): string {
     return before + cased;
   });
 }
+
+/**
+ * Chino: el contenido publicado dice «Escribe en pinyin» / «Responde en pinyin». Desde la barra de
+ * caracteres (pinyinIme.ts) se responde en chino: se escribe el pinyin y se eligen los caracteres.
+ * Sólo cambia lo que se ve (las apps viejas, sin la barra, siguen mostrando «en pinyin»).
+ */
+export function chinesePrompt(text: string): string {
+  return text.replace(/\b(escribe|responde|escribí|respondé)\s+en\s+pinyin\b/giu, '$1 en chino');
+}

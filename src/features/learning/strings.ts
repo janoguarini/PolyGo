@@ -1561,31 +1561,26 @@ export const reviewBuilderStrings = defineStrings({
   es: {
     meaning: (word: string) => `¿Qué significa «${word}»?`,
     listen: 'Escucha y elige lo que oyes',
-    writePinyin: 'Escribe en pinyin',
     writeIn: (lang: LanguageConfig) => `Escribe ${lang.inName}`,
   },
   en: {
     meaning: (word: string) => `What does “${word}” mean?`,
     listen: 'Listen and choose what you hear',
-    writePinyin: 'Write it in pinyin',
     writeIn: (lang: LanguageConfig) => `Write it in ${enName(lang)}`,
   },
   'pt-BR': {
     meaning: (word: string) => `O que significa “${word}”?`,
     listen: 'Ouça e escolha o que você ouvir',
-    writePinyin: 'Escreva em pinyin',
     writeIn: (lang: LanguageConfig) => `Escreva em ${ptName(lang.code)}`,
   },
   it: {
     meaning: (word: string) => `Che cosa significa «${word}»?`,
     listen: 'Ascolta e scegli ciò che senti',
-    writePinyin: 'Scrivi in pinyin',
     writeIn: (lang: LanguageConfig) => `Scrivi in ${itName(lang.code)}`,
   },
   fr: {
     meaning: (word: string) => `Que signifie « ${word} » ?`,
     listen: 'Écoute et choisis ce que tu entends',
-    writePinyin: 'Écris en pinyin',
     writeIn: (lang: LanguageConfig) => `Écris en ${frName(lang.code)}`,
   },
 });

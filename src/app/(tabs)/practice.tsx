@@ -1,8 +1,10 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { router, useFocusEffect } from 'expo-router';
 import { Brain, ChevronRight, Layers, Sparkles, Zap } from 'lucide-react-native';
-import { useCallback, useRef, type ReactNode } from 'react';
+import { useCallback, useMemo, useRef, type ReactNode } from 'react';
 import { StyleSheet, View, type ScrollViewInstance } from 'react-native';
+
+import { readingDictionary, segmentReadings, type ReadingDictionary } from '@shared/readings';
 
 import {
   BrandCard,
@@ -21,7 +23,12 @@ import { SpeakButton } from '@/features/learning/components/SpeakButton';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { useCoachStatus } from '@/features/coach/api';
 import { coachPatternsQuery } from '@/features/coach/patterns';
-import { useMyWords, useWordOfTheDay } from '@/features/learning/hooks';
+import {
+  useMyWords,
+  useStudyLanguage,
+  useWordOfTheDay,
+  useWordPool,
+} from '@/features/learning/hooks';
 import { usePlus } from '@/features/plus/api';
 import { PlusCrownPill } from '@/features/plus/components/PlusCrownPill';
 import { WidgetsCard } from '@/features/widgets/WidgetsCard';
@@ -39,6 +46,14 @@ export default function PracticeScreen() {
   const t = useStrings(practiceStrings);
   const words = useMyWords();
   const wordOfDay = useWordOfTheDay();
+  // Chino: pinyin siempre visible en la palabra del día y su ejemplo (diccionario del curso).
+  const studyLanguage = useStudyLanguage();
+  const pool = useWordPool();
+  const readings = useMemo(() => {
+    if (studyLanguage.script !== 'han') return null;
+    const w = wordOfDay.data;
+    return readingDictionary([...(pool.data ?? []), ...(w ? [w] : [])]);
+  }, [studyLanguage.script, pool.data, wordOfDay.data]);
   const plus = usePlus();
   const coach = useCoachStatus();
   const scrollRef = useRef<ScrollViewInstance>(null);
@@ -103,6 +118,11 @@ export default function PracticeScreen() {
           <Text style={styles.word} numberOfLines={2} adjustsFontSizeToFit>
             {capitalize(wordOfDay.data.text)}
           </Text>
+          {readings && wordOfDay.data.romanization ? (
+            <Text variant="heading" color="primarySoft" align="center">
+              {wordOfDay.data.romanization}
+            </Text>
+          ) : null}
           <Text color="text" align="center">
             {wordOfDay.data.ipa ? `${wordOfDay.data.ipa} · ` : ''}
             <Text variant="bodyStrong" color="textStrong">
@@ -112,7 +132,18 @@ export default function PracticeScreen() {
           {wordOfDay.data.example_en ? (
             <>
               <View style={styles.divider} />
-              <HighlightedExample sentence={wordOfDay.data.example_en} word={wordOfDay.data.text} />
+              {readings ? (
+                <ChineseExample
+                  sentence={wordOfDay.data.example_en}
+                  word={wordOfDay.data.text}
+                  readings={readings}
+                />
+              ) : (
+                <HighlightedExample
+                  sentence={wordOfDay.data.example_en}
+                  word={wordOfDay.data.text}
+                />
+              )}
             </>
           ) : null}
         </BrandCard>
@@ -206,6 +237,50 @@ function HighlightedExample({ sentence, word }: { sentence: string; word: string
   );
 }
 
+/**
+ * Ejemplo en chino con el pinyin encima de cada palabra (siempre, aunque en las lecciones esté
+ * oculto) y la palabra del día resaltada en cada aparición («我一边吃饭一边看电视»: los dos 一边).
+ */
+function ChineseExample({
+  sentence,
+  word,
+  readings,
+}: {
+  sentence: string;
+  word: string;
+  readings: ReadingDictionary;
+}) {
+  const styles = useStyles();
+  const ranges: [number, number][] = [];
+  for (
+    let at = sentence.indexOf(word);
+    word && at >= 0;
+    at = sentence.indexOf(word, at + word.length)
+  )
+    ranges.push([at, at + word.length]);
+  const raw = segmentReadings(sentence, readings);
+  const starts = raw.map((_, i) => raw.slice(0, i).reduce((n, s) => n + s.text.length, 0));
+  const segments = raw.map((s, i) => {
+    const from = starts[i]!;
+    const to = from + s.text.length;
+    return { ...s, hit: ranges.some(([a, b]) => from < b && to > a) };
+  });
+  return (
+    <View style={styles.zhExample} accessible accessibilityLabel={sentence}>
+      {segments.map((s, i) => (
+        <View key={i} style={[styles.zhSegment, s.hit && styles.zhHit]}>
+          <Text variant="caption" color={s.hit ? 'gold' : 'primarySoft'} align="center">
+            {s.reading ?? ' '}
+          </Text>
+          <Text variant="bodyStrong" color="textStrong" style={s.hit && styles.goldText}>
+            {s.text}
+          </Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
 /** Primera letra en mayúscula (la palabra del día se destaca como título). */
 function capitalize(text: string): string {
   return text ? text.charAt(0).toLocaleUpperCase() + text.slice(1) : text;
@@ -293,6 +368,16 @@ const useStyles = themedStyles(() =>
       backgroundColor: colors.brandBorder,
     },
     example: { lineHeight: 24, textAlign: 'center' },
+    zhExample: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      justifyContent: 'center',
+      alignItems: 'flex-end',
+      columnGap: spacing.xxs,
+      rowGap: spacing.xs,
+    },
+    zhSegment: { alignItems: 'center', paddingHorizontal: 2, borderRadius: radii.sm },
+    zhHit: { backgroundColor: 'rgba(245,197,66,0.18)' },
     highlight: { color: colors.gold, backgroundColor: 'rgba(245,197,66,0.18)' },
     sectionTitle: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
     grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },

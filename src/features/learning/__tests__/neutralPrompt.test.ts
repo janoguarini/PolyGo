@@ -1,4 +1,4 @@
-import { neutralPrompt } from '../neutralPrompt';
+import { chinesePrompt, neutralPrompt } from '../neutralPrompt';
 
 describe('neutralPrompt', () => {
   it.each([
@@ -27,5 +27,15 @@ describe('neutralPrompt', () => {
     ]) {
       expect(neutralPrompt(s)).toBe(s);
     }
+  });
+});
+
+describe('chinesePrompt', () => {
+  it('«en pinyin» pasa a «en chino»: se responde eligiendo caracteres', () => {
+    expect(chinesePrompt('Escribe en pinyin')).toBe('Escribe en chino');
+    expect(chinesePrompt('Responde en pinyin')).toBe('Responde en chino');
+    expect(chinesePrompt(neutralPrompt('Respondé en pinyin'))).toBe('Responde en chino');
+    // Lo demás queda igual (los ejercicios de tonos hablan del pinyin a propósito).
+    expect(chinesePrompt('Elige el pinyin correcto')).toBe('Elige el pinyin correcto');
   });
 });

@@ -7,6 +7,7 @@ import type { Exercise } from '@shared/exercises';
 import { MIN_TOUCH, Text, colors, radii, spacing, themedStyles } from '@/design-system';
 import { useStrings } from '@/i18n';
 
+import { chinesePrompt } from '../neutralPrompt';
 import { TargetText, useSessionLanguage } from '../readings';
 import { markNewWordTipDone, useShowNewWordTip } from '../newWordTip';
 import { speak, spokenText } from '../speech';
@@ -99,10 +100,12 @@ export function ExercisePrompt({
           {spoken
             ? speakT.sayIn(language.code)
             : // Preguntas abiertas: «¿Qué responderías en inglés?» en vez de «Responde en inglés». En chino
-              // la consigna del contenido dice cómo responder («en pinyin») y queda.
+              // la consigna del contenido queda, «en pinyin» pasa a «en chino» (se eligen caracteres).
               p.type === 'short_answer' && language.code !== 'zh'
               ? t.whatWouldYouAnswer(language.code)
-              : exercise.prompt}
+              : language.script === 'han'
+                ? chinesePrompt(exercise.prompt)
+                : exercise.prompt}
         </Text>
       </View>
 
