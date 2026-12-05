@@ -101,7 +101,81 @@ export function isTerminalStatus(status: BattleStatus): boolean {
  * friendly: desafío a un amigo con un código (challenge:host / challenge:join): la MISMA partida que
  * Ranked (Arcade, 60 s, los mismos microjuegos), sin ELO; se guarda (historial y misiones de amigos).
  */
-export type BattleMode = 'ranked' | 'practice' | 'bot_practice' | 'friendly';
+export type BattleMode = 'ranked' | 'practice' | 'bot_practice' | 'friendly' | 'party';
+
+/**
+ * Asiento de un jugador en la partida (1, 2, … N). En los duelos es 1 o 2; en una sala (party) llega
+ * hasta PARTY.maxPlayers.
+ */
+export type Slot = number;
+
+/**
+ * Salas (party): partida tipo Kahoot. Quien tiene PolyGo Plus crea una sala con un código, se une
+ * cualquiera (gratis) hasta maxPlayers y el anfitrión la arranca. Es la MISMA partida que Ranked
+ * (Arcade, 60 s, los mismos microjuegos y las mismas preguntas para todos), sin ELO ni bots y sin
+ * guardar el resultado: al final, ranking con podio y el puesto de cada uno. La sala sigue abierta
+ * para jugar otra.
+ */
+export const PARTY = {
+  maxPlayers: 50,
+  minPlayers: 2,
+  /** Si el anfitrión se desconecta en la sala, cuánto se lo espera antes de cerrarla. */
+  hostGraceMs: 30_000,
+  /** Cada cuánto, como mucho, se manda el marcador a todos durante la partida. */
+  scoreEveryMs: 500,
+} as const;
+
+/** Un jugador en la sala de espera (party:lobby). */
+export interface PartyMember {
+  username: string;
+  avatarId: string;
+  avatarPath?: string | null;
+  frameId?: string | null;
+  country?: string | null;
+  isHost: boolean;
+  /** Es quien recibe el mensaje. */
+  isYou: boolean;
+}
+
+/** La sala como la ve cada jugador (se manda de nuevo con cada cambio). */
+export interface PartyLobby {
+  code: string;
+  languageCode: string;
+  isHost: boolean;
+  hostName: string;
+  maxPlayers: number;
+  /** Hay una partida en curso: quien entra ahora juega la siguiente. */
+  playing: boolean;
+  members: PartyMember[];
+}
+
+/** Una línea del ranking final de la sala. */
+export interface PartyRankLine {
+  /** 1 = primero. Empates (mismo puntaje y aciertos) comparten puesto. */
+  rank: number;
+  slot: Slot;
+  username: string;
+  avatarId: string;
+  avatarPath?: string | null;
+  frameId?: string | null;
+  country?: string | null;
+  score: number;
+  correct: number;
+  answered: number;
+  /** Se fue (o se desconectó) antes del final: queda con lo que llevaba. */
+  left: boolean;
+}
+
+export interface PartyResult {
+  code: string;
+  /** Tu puesto (1 = primero). */
+  rank: number;
+  total: number;
+  /** Todos, del primero al último. */
+  ranking: PartyRankLine[];
+}
+
+export type PartyClosedReason = 'host_left' | 'expired';
 
 /**
  * Si la partida mueve el ELO: competitive (contra una persona), calibration (una de las primeras
@@ -116,7 +190,7 @@ export interface CalibrationInfo {
 }
 
 export interface PublicPlayer {
-  slot: 1 | 2;
+  slot: Slot;
   username: string;
   avatarId: string;
   /** Foto propia (ruta en el bucket avatars) o null si usa un zorro. */
@@ -153,7 +227,7 @@ export interface QuestionView {
 }
 
 export interface ScoreLine {
-  slot: 1 | 2;
+  slot: Slot;
   score: number;
   correct: number;
   answered: number;
@@ -163,7 +237,7 @@ export interface ScoreLine {
 export type CancelReason = 'ready_timeout' | 'opponent_left' | 'server_error' | 'settlement_failed';
 
 export interface PlayerResult {
-  slot: 1 | 2;
+  slot: Slot;
   username: string;
   isBot?: boolean;
   score: number;
@@ -190,11 +264,13 @@ export interface BattleFinish {
   battleId: string;
   mode: BattleMode;
   status: 'completed' | 'forfeited';
-  yourSlot: 1 | 2;
+  yourSlot: Slot;
   players: PlayerResult[];
   achievementsUnlocked: AchievementUnlock[];
   /** Desafío a un amigo: no mueve el ELO. */
   friendly?: boolean;
+  /** Sala (party): ranking final y tu puesto. */
+  party?: PartyResult;
   /** Sin dato = como antes (ranked mueve el ELO). */
   rating?: MatchRating;
   calibration?: CalibrationInfo | null;
@@ -210,7 +286,7 @@ export interface BattleSnapshot {
   battleId: string;
   mode: BattleMode;
   status: BattleStatus;
-  yourSlot: 1 | 2;
+  yourSlot: Slot;
   /**
    * Idioma de la partida. En un amistoso lo elige el anfitrión y puede no ser el que estudia el
    * jugador: la app pone la voz en ese idioma mientras dura. Ausente (servidores viejos): el del perfil.
@@ -252,7 +328,13 @@ export type ErrorCode =
   | 'language_mismatch'
   /** Desafío dirigido a un amigo. */
   | 'challenge_declined'
-  | 'not_friends';
+  | 'not_friends'
+  /** Salas (party). */
+  | 'plus_required'
+  | 'party_not_found'
+  | 'party_full'
+  | 'party_too_small'
+  | 'not_party_host';
 
 export interface AnswerResult {
   questionIndex: number;
@@ -292,6 +374,10 @@ export interface ServerToClientEvents {
    */
   'arcade:preload': (p: { audio: string[] }) => void;
   'server:error': (p: { code: ErrorCode; message?: string }) => void;
+  /** Sala (party): quiénes están, cada vez que alguien entra o sale (y al terminar una partida). */
+  'party:lobby': (p: PartyLobby) => void;
+  /** La sala se cerró (el anfitrión se fue o venció). */
+  'party:closed': (p: { code: string; reason: PartyClosedReason }) => void;
 }
 
 export type Ack<T> = (response: { ok: true; data: T } | { ok: false; code: ErrorCode }) => void;
@@ -307,6 +393,17 @@ export interface ClientToServerEvents {
    */
   'challenge:host': (p: { code: string }, ack: Ack<{ code: string }>) => void;
   'challenge:join': (p: { code: string }, ack: Ack<{ code: string }>) => void;
+  /**
+   * Salas (party, sólo Arcade). El anfitrión abre la sala con el código que creó en la base
+   * (create_party_room, requiere Plus); los demás entran con el código; el anfitrión la arranca con
+   * party:start (mínimo PARTY.minPlayers). party:leave: salir de la sala (si sale el anfitrión, se
+   * cierra para todos). Errores: party_not_found, party_full, party_too_small, not_party_host,
+   * plus_required.
+   */
+  'party:host': (p: { code: string }, ack: Ack<PartyLobby>) => void;
+  'party:join': (p: { code: string }, ack: Ack<PartyLobby>) => void;
+  'party:start': (ack: Ack<null>) => void;
+  'party:leave': (ack: Ack<null>) => void;
   'match:ready': (p: { battleId: string }, ack: Ack<null>) => void;
   /** Opción elegida o, en las preguntas para escribir, el texto. El servidor corrige y puntúa. */
   'battle:answer': (
