@@ -19,6 +19,12 @@
     "en": "November 27, 2026"
   },
   "indexable": true,
+  "appLinks": {
+    "path": "/jugar",
+    "iosAppIds": ["XM57338W95.com.polygoidiomas.app"],
+    "androidPackage": "com.polygoidioma.app",
+    "androidSha256": []
+  },
   "launch": {
     "mode": "waitlist"
   },

@@ -316,9 +316,7 @@ function jsonLd(page) {
     image: `${config.siteUrl}/assets/img/og.png`,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     // Los enlaces a las tiendas sólo cuando la app ya está publicada (antes darían 404).
-    ...(showWaitlist
-      ? {}
-      : { sameAs: [config.appStoreUrl, config.playStoreUrl].filter(Boolean) }),
+    ...(showWaitlist ? {} : { sameAs: [config.appStoreUrl, config.playStoreUrl].filter(Boolean) }),
     publisher: { '@id': `${config.siteUrl}/#organization` },
   };
   const org = {
@@ -519,6 +517,62 @@ if (existsSync(join(src, 'app-ads.txt')))
 // OJO: publicar el sitio DURANTE un mantenimiento lo apaga (vuelve a este archivo).
 if (existsSync(join(src, 'status.json')))
   cpSync(join(src, 'status.json'), join(out, 'status.json'));
+// Enlaces de partida (https://polygoidiomas.com/jugar/?c=CÓDIGO, shared/gameLink.ts): la página para
+// quien no tiene la app (o si el enlace no la abrió) y los archivos que hacen que el teléfono abra la
+// app directo (Universal Links en iOS, App Links en Android). Cambiar la ruta exige un build nuevo.
+if (config.appLinks && existsSync(join(src, 'jugar', 'index.html'))) {
+  const links = config.appLinks;
+  const vars = {
+    siteUrl: config.siteUrl,
+    playStoreUrl: config.playStoreUrl ?? '',
+    appStoreUrl: config.appStoreUrl ?? '',
+    androidPackage: links.androidPackage,
+  };
+  const page = readFileSync(join(src, 'jugar', 'index.html'), 'utf8').replace(
+    /\{\{(\w+)\}\}/g,
+    (m, key) => {
+      if (!(key in vars)) throw new Error(`jugar/index.html: variable desconocida ${m}`);
+      return vars[key];
+    },
+  );
+  mkdirSync(join(out, links.path.slice(1)), { recursive: true });
+  writeFileSync(join(out, links.path.slice(1), 'index.html'), page);
+
+  mkdirSync(join(out, '.well-known'), { recursive: true });
+  // iOS 13+ lee appIDs/components; las versiones viejas, appID/paths.
+  const aasa = {
+    applinks: {
+      apps: [],
+      details: links.iosAppIds.map((id) => ({
+        appIDs: [id],
+        components: [
+          { '/': links.path, comment: 'Enlace de partida sin barra final' },
+          { '/': `${links.path}/*`, comment: 'Enlace de partida (?c=CÓDIGO)' },
+        ],
+        appID: id,
+        paths: [links.path, `${links.path}/*`],
+      })),
+    },
+  };
+  writeFileSync(join(out, '.well-known', 'apple-app-site-association'), JSON.stringify(aasa));
+  if (links.androidSha256.length > 0) {
+    writeFileSync(
+      join(out, '.well-known', 'assetlinks.json'),
+      JSON.stringify([
+        {
+          relation: ['delegate_permission/common.handle_all_urls'],
+          target: {
+            namespace: 'android_app',
+            package_name: links.androidPackage,
+            sha256_cert_fingerprints: links.androidSha256,
+          },
+        },
+      ]),
+    );
+  } else {
+    warnings.push('appLinks.androidSha256 vacío: sin assetlinks.json, Android abre la página web');
+  }
+}
 // GitHub Pages: no procesar con Jekyll.
 writeFileSync(join(out, '.nojekyll'), '');
 // GitHub Pages con dominio propio: el archivo CNAME dice cuál (no aplica a *.github.io ni a Netlify).

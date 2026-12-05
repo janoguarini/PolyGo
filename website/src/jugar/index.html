@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Te invitaron a jugar en PolyGo</title>
+    <meta name="description" content="Toca para entrar a la partida en la app PolyGo." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0B0618" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PolyGo" />
+    <meta property="og:title" content="🎉 ¡Te invitaron a jugar en PolyGo!" />
+    <meta property="og:description" content="Toca para entrar a la partida." />
+    <meta property="og:image" content="{{siteUrl}}/assets/img/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/img/icon-192.png" />
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; }
+      body {
+        display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 24px;
+        background: radial-gradient(circle at 50% 0%, #2a1260 0%, #0b0618 60%);
+        color: #fff; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      main { width: 100%; max-width: 420px; text-align: center; }
+      .logo { width: 88px; height: 88px; border-radius: 22px; }
+      h1 { font-size: 26px; line-height: 1.2; margin: 18px 0 6px; font-weight: 900; }
+      .lead { color: #b9a9e0; font-size: 16px; margin: 0 0 22px; font-weight: 600; }
+      .card {
+        background: #1a1033; border: 1px solid #3a2468; border-radius: 20px; padding: 18px; margin-bottom: 18px;
+      }
+      .label { color: #b9a9e0; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; }
+      .code { font-size: 40px; font-weight: 900; letter-spacing: 8px; margin: 6px 0 0; color: #ffc83d; }
+      .btn {
+        display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 54px;
+        border-radius: 999px; font-size: 17px; font-weight: 900; text-decoration: none; margin-top: 10px;
+      }
+      .primary { background: #ffc83d; color: #06030f; }
+      .secondary { background: #251646; color: #fff; border: 1px solid #3a2468; }
+      .hint { color: #b9a9e0; font-size: 14px; line-height: 1.45; margin: 18px 0 0; }
+      .hint b { color: #fff; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img class="logo" src="/assets/img/icon-192.png" alt="PolyGo" width="88" height="88" />
+      <h1 id="title">¡Te invitaron a jugar en PolyGo!</h1>
+      <p class="lead" id="lead">Entra a la partida con un toque.</p>
+      <div class="card" id="codeCard" hidden>
+        <div class="label" id="codeLabel">CÓDIGO</div>
+        <div class="code" id="code"></div>
+      </div>
+      <a class="btn primary" id="open" href="polygo://">Abrir en PolyGo</a>
+      <a class="btn secondary" id="play" href="{{playStoreUrl}}" hidden>Descargar en Google Play</a>
+      <a class="btn secondary" id="appstore" href="{{appStoreUrl}}" hidden>Descargar en App Store</a>
+      <p class="hint" id="hint"></p>
+    </main>
+    <script>
+      (function () {
+        var T = {
+          es: {
+            title: '¡Te invitaron a jugar en PolyGo!', lead: 'Entra a la partida con un toque.',
+            code: 'CÓDIGO', open: 'Abrir en PolyGo', play: 'Descargar en Google Play',
+            appstore: 'Descargar en App Store',
+            hint: '¿No se abrió? Abre PolyGo, ve a <b>Amigos → ¡Desafiar! → Tengo un código</b> y escribe el código.',
+            bad: 'Este enlace no trae un código válido. Pídele a tu amigo que te lo mande de nuevo.'
+          },
+          en: {
+            title: 'You’ve been invited to play on PolyGo!', lead: 'Join the match with one tap.',
+            code: 'CODE', open: 'Open in PolyGo', play: 'Get it on Google Play',
+            appstore: 'Download on the App Store',
+            hint: 'Didn’t open? Open PolyGo, go to <b>Friends → Challenge! → I have a code</b> and type the code.',
+            bad: 'This link doesn’t have a valid code. Ask your friend to send it again.'
+          },
+          pt: {
+            title: 'Você foi convidado para jogar no PolyGo!', lead: 'Entre na partida com um toque.',
+            code: 'CÓDIGO', open: 'Abrir no PolyGo', play: 'Baixar no Google Play',
+            appstore: 'Baixar na App Store',
+            hint: 'Não abriu? Abra o PolyGo, vá em <b>Amigos → Desafiar! → Tenho um código</b> e digite o código.',
+            bad: 'Este link não tem um código válido. Peça para seu amigo mandar de novo.'
+          },
+          it: {
+            title: 'Sei stato invitato a giocare su PolyGo!', lead: 'Entra nella partita con un tocco.',
+            code: 'CODICE', open: 'Apri in PolyGo', play: 'Scarica su Google Play',
+            appstore: 'Scarica su App Store',
+            hint: 'Non si è aperto? Apri PolyGo, vai su <b>Amici → Sfida! → Ho un codice</b> e scrivi il codice.',
+            bad: 'Questo link non ha un codice valido. Chiedi al tuo amico di rimandarlo.'
+          },
+          fr: {
+            title: 'Tu es invité à jouer sur PolyGo !', lead: 'Rejoins la partie en un toucher.',
+            code: 'CODE', open: 'Ouvrir dans PolyGo', play: 'Disponible sur Google Play',
+            appstore: 'Télécharger dans l’App Store',
+            hint: 'Ça ne s’est pas ouvert ? Ouvre PolyGo, va dans <b>Amis → Défier ! → J’ai un code</b> et tape le code.',
+            bad: 'Ce lien n’a pas de code valide. Demande à ton ami de le renvoyer.'
+          }
+        };
+        var lang = (navigator.language || 'es').slice(0, 2).toLowerCase();
+        var t = T[lang] || T.es;
+        document.documentElement.lang = T[lang] ? lang : 'es';
+        var $ = function (id) { return document.getElementById(id); };
+        $('title').textContent = t.title;
+        $('lead').textContent = t.lead;
+        $('codeLabel').textContent = t.code;
+        $('open').textContent = t.open;
+        $('play').textContent = t.play;
+        $('appstore').textContent = t.appstore;
+
+        var raw = new URLSearchParams(location.search).get('c') || '';
+        var code = raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        if (!/^[A-Z0-9]{6}$/.test(code)) {
+          $('lead').textContent = t.bad;
+          $('open').hidden = true;
+          return;
+        }
+        $('code').textContent = code;
+        $('codeCard').hidden = false;
+        $('hint').innerHTML = t.hint;
+
+        var ua = navigator.userAgent || '';
+        var android = /Android/i.test(ua);
+        var ios = /iPhone|iPad|iPod/i.test(ua);
+        var play = '{{playStoreUrl}}';
+        var appStore = '{{appStoreUrl}}';
+        var deep = 'polygo://jugar?c=' + code;
+        if (android) {
+          // Con la app: la abre en la partida. Sin la app: Google Play.
+          deep = 'intent://jugar?c=' + code + '#Intent;scheme=polygo;package={{androidPackage}};' +
+            (play ? 'S.browser_fallback_url=' + encodeURIComponent(play) + ';' : '') + 'end';
+        }
+        $('open').href = deep;
+        if (play && !ios) $('play').hidden = false;
+        if (appStore && !android) $('appstore').hidden = false;
+      })();
+    </script>
+  </body>
+</html>

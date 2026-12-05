@@ -1,4 +1,3 @@
-import * as Linking from 'expo-linking';
 import { router, useLocalSearchParams } from 'expo-router';
 import { X } from 'lucide-react-native';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
@@ -14,6 +13,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { gameLink } from '@shared/gameLink';
 import type { PartySettings } from '@shared/protocol';
 
 import { ArcadeStage } from '@/features/battle/arcade/ArcadeStage';
@@ -130,10 +130,9 @@ export default function PartyScreen() {
   const code = state.party?.code;
   const share = useCallback(() => {
     if (!code) return;
-    const link = Linking.createURL(`room/${code}`);
-    void Share.share({ message: getStrings(partyStrings).shareMessage(code, link) }).catch(
-      () => {},
-    );
+    void Share.share({
+      message: getStrings(partyStrings).shareMessage(code, gameLink(code)),
+    }).catch(() => {});
   }, [code]);
 
   const plusCta = useStrings(plusStrings).cta;

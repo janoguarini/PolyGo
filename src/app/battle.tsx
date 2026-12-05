@@ -1,5 +1,4 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import * as Linking from 'expo-linking';
 import { Search, Share2, Swords, UserPlus, X } from 'lucide-react-native';
 import { useCallback, useEffect, useState } from 'react';
 import {
@@ -16,6 +15,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import type { ArcadeAnswer } from '@shared/arcade';
 
+import { gameLink } from '@shared/gameLink';
 import { languageConfig } from '@shared/languages';
 import { WORD_RUSH, type BattleMode } from '@shared/protocol';
 import { isPlaced } from '@shared/ranking';
@@ -666,7 +666,7 @@ function ChallengeWaiting({
   const studied = useMyProfile().data?.profile.target_language;
   const language = languageConfig(chosen ?? studied).code;
   const share = useCallback(() => {
-    const link = Linking.createURL(`challenge/${code}`);
+    const link = gameLink(code);
     void Share.share({
       message: t.shareMessage(code, language, link),
     }).catch(() => {});

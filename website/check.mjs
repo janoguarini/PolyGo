@@ -22,7 +22,12 @@ const storePlaceholders = new Set();
 // Mismo criterio que build.mjs: «stores» sin ningún enlace de tienda sigue mostrando la lista.
 const waitlistMode =
   (process.env.LAUNCH_MODE || config.launch?.mode || 'waitlist') === 'waitlist' ||
-  !(process.env.APP_STORE_URL || config.appStoreUrl || process.env.PLAY_STORE_URL || config.playStoreUrl);
+  !(
+    process.env.APP_STORE_URL ||
+    config.appStoreUrl ||
+    process.env.PLAY_STORE_URL ||
+    config.playStoreUrl
+  );
 
 const walk = (dir) =>
   readdirSync(dir).flatMap((name) => {
@@ -47,6 +52,7 @@ function fileFor(path) {
 
 const pages = new Map(htmlFiles.map((f) => [f, readFileSync(join(dist, f), 'utf8')]));
 const idsOf = (html) => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+const UTILITY = new Set(['404.html', 'jugar/index.html']);
 const localeOf = (file) => LOCALES.find((l) => l.dir && file.startsWith(`${l.dir}/`)) ?? LOCALES[0];
 
 for (const [file, html] of pages) {
@@ -55,7 +61,8 @@ for (const [file, html] of pages) {
   const locale = file.startsWith('blog/')
     ? (LOCALES.find((l) => l.lang === html.match(/<html lang="([^"]+)"/)?.[1]) ?? LOCALES[0])
     : localeOf(file);
-  const is404 = file === '404.html';
+  // La 404 y la página de enlaces de partida (/jugar/, noindex) no son páginas del sitio para buscadores.
+  const is404 = UTILITY.has(file);
   // Blog: /blog/ y los índices por idioma (/en/blog/) no tienen versiones en otros idiomas.
   const isBlog = file.startsWith('blog/') || /^[a-z]{2}(-[A-Z]{2})?\/blog\//.test(file);
 
@@ -122,8 +129,16 @@ for (const [file, html] of pages) {
   // enlace a la sección de la política de su idioma, etiqueta del email, trampa para bots y estado
   // anunciado (aria-live). Las portadas de todos los idiomas lo tienen mientras launch.mode = "waitlist".
   const waitlistForms = html.match(/<form class="wl"[\s\S]*?<\/form>/g) ?? [];
-  if (waitlistMode && !isBlog && path === `/${locale.dir ? `${locale.dir}/` : ''}` && !waitlistForms.length)
-    fail(file, 'launch.mode = "waitlist" y la portada no tiene el formulario de la lista de espera');
+  if (
+    waitlistMode &&
+    !isBlog &&
+    path === `/${locale.dir ? `${locale.dir}/` : ''}` &&
+    !waitlistForms.length
+  )
+    fail(
+      file,
+      'launch.mode = "waitlist" y la portada no tiene el formulario de la lista de espera',
+    );
   const privacyFile = `${locale.dir ? `${locale.dir}/` : ''}${locale.slugs.privacy}.html`;
   for (const form of waitlistForms) {
     const consent = form.match(/<input [^>]*name="consent"[^>]*>/)?.[0] ?? '';
@@ -141,9 +156,13 @@ for (const [file, html] of pages) {
       return fileFor(resolved) === privacyFile;
     });
     if (!privacyLink) fail(file, `lista de espera: falta el enlace a ${privacyFile}`);
-    if (!/name="website"[^>]*tabindex="-1"/.test(form) || !/class="wl-hp" aria-hidden="true"/.test(form))
+    if (
+      !/name="website"[^>]*tabindex="-1"/.test(form) ||
+      !/class="wl-hp" aria-hidden="true"/.test(form)
+    )
       fail(file, 'lista de espera: falta la trampa para bots oculta');
-    if (!/role="status" aria-live="polite"/.test(form)) fail(file, 'lista de espera: falta aria-live');
+    if (!/role="status" aria-live="polite"/.test(form))
+      fail(file, 'lista de espera: falta aria-live');
     if (!form.includes(`name="locale" value="${locale.code}"`) && !isBlog)
       fail(file, `lista de espera: el idioma enviado no es ${locale.code}`);
   }
@@ -172,7 +191,7 @@ const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 for (const loc of locs)
   if (!fileFor(loc.slice(siteUrl.length))) fail('sitemap.xml', `${loc} no existe`);
 for (const file of htmlFiles) {
-  if (file === '404.html') continue;
+  if (UTILITY.has(file)) continue;
   if (!locs.includes(`${siteUrl}${urlPath(file)}`))
     fail('sitemap.xml', `falta ${siteUrl}${urlPath(file)}`);
 }

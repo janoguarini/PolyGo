@@ -20,6 +20,7 @@
       "supportsTablet": false,
       "bundleIdentifier": "com.polygoidiomas.app",
       "usesAppleSignIn": true,
+      "associatedDomains": ["applinks:polygoidiomas.com"],
       "config": {
         "usesNonExemptEncryption": false
       },
@@ -36,6 +37,14 @@
         "backgroundImage": "./assets/android-icon-background.png"
       },
       "predictiveBackGestureEnabled": false,
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [{ "scheme": "https", "host": "polygoidiomas.com", "pathPrefix": "/jugar" }],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ],
       "blockedPermissions": [
         "android.permission.SYSTEM_ALERT_WINDOW",
         "android.permission.READ_EXTERNAL_STORAGE",
