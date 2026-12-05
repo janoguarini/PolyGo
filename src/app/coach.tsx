@@ -2,20 +2,17 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import {
   BookOpen,
-  Layers,
   CalendarClock,
   ChevronLeft,
   ChevronRight,
   CircleCheck,
   Clock,
   Crown,
-  ImageOff,
   Lock,
   Play,
   Sparkles,
   Target,
   TrendingUp,
-  Zap,
 } from 'lucide-react-native';
 import { useMemo, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -29,6 +26,7 @@ import {
   type CoachArea,
 } from '@shared/coach';
 import type { TopicUnit } from '@shared/focusReview';
+import { LANGUAGES } from '@shared/languages';
 import { COACH } from '@shared/plus';
 
 import {
@@ -52,6 +50,7 @@ import { useCurriculum, useMyWords } from '@/features/learning/hooks';
 import { useMyProfile } from '@/features/profile/hooks';
 import { GoldButton, PLUS_INK } from '@/features/plus/components/GoldButton';
 import { useInterfaceLanguage, useLocale, useStrings } from '@/i18n';
+import { languageShortName } from '@/i18n/languages';
 import { coachStrings } from '@/i18n/screens/coach';
 import { coachPatternStrings } from '@/i18n/screens/coachPatterns';
 
@@ -499,19 +498,6 @@ export default function CoachScreen() {
       ) : null}
 
       {coach && coach.sessions.length > 0 ? <Progress coach={coach} units={units} /> : null}
-
-      {coach && !coach.plus ? (
-        <View style={styles.section}>
-          <Text variant="caption" color="text" style={styles.bold}>
-            {t.alsoInPlus}
-          </Text>
-          <View style={styles.tilesRow}>
-            <MiniTile icon={<Layers color={colors.gold} size={22} />} label={t.perkTopic} />
-            <MiniTile icon={<Zap color={colors.gold} size={22} />} label={t.perkEnergy} />
-            <MiniTile icon={<ImageOff color={colors.gold} size={22} />} label={t.perkAds} />
-          </View>
-        </View>
-      ) : null}
     </Screen>
   );
 }
@@ -637,28 +623,6 @@ function Meta({ icon, label }: { icon: ReactNode; label: string }) {
   );
 }
 
-function MiniTile({ icon, label }: { icon: ReactNode; label: string }) {
-  const styles = useStyles();
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      onPress={() => router.push('/plus')}
-      style={({ pressed }) => [styles.miniTile, pressed && styles.pressed]}
-    >
-      {icon}
-      <Text
-        style={styles.miniLabel}
-        color="textStrong"
-        numberOfLines={2}
-        maxFontSizeMultiplier={1.25}
-      >
-        {label}
-      </Text>
-    </Pressable>
-  );
-}
-
 function AreaCard({ area, index }: { area: CoachArea; index: number }) {
   const styles = useStyles();
   const t = useStrings(coachStrings);
@@ -706,10 +670,25 @@ function Progress({ coach, units }: { coach: CoachStatus; units: TopicUnit[] }) 
   const locale = useLocale();
   const progress = coachProgress(coach.sessions);
   const tp = useStrings(coachPatternStrings);
-  const titleOf = (id: string) =>
-    id === PATTERN_SESSION_UNIT
-      ? tp.patternSessionLabel
-      : (units.find((u) => u.id === id)?.title ?? id);
+  const ui = useInterfaceLanguage();
+  // Nombre e ícono de cada sesión: la unidad del curso actual con su emoji; si es de otro curso
+  // (p. ej. «it-a1-u01»), «Italiano A1 · Unidad 1» con la bandera; las de patrones, con 🧩.
+  const describe = (ids: string[]): { icon: string; title: string } => {
+    if (ids.includes(PATTERN_SESSION_UNIT)) return { icon: '🧩', title: tp.patternSessionLabel };
+    const names = ids.map((id) => {
+      const unit = units.find((u) => u.id === id);
+      if (unit) return { icon: unit.emoji, title: unit.title };
+      const m = /^(?:([a-z]{2})-)?(?:[a-z]{2}-)?(a1|a2|b1|b2)-u0*(\d+)/i.exec(id);
+      if (!m) return { icon: '📘', title: id };
+      const lang = m[1] ? LANGUAGES.find((l) => l.code === m[1]!.toLowerCase()) : undefined;
+      const rest = `${m[2]!.toUpperCase()} · ${t.unitN(Number(m[3]))}`;
+      return {
+        icon: lang?.flag ?? '📘',
+        title: lang ? `${languageShortName(lang.code, ui)} ${rest}` : rest,
+      };
+    });
+    return { icon: names[0]?.icon ?? '📘', title: names.map((n) => n.title).join(' · ') };
+  };
   return (
     <View style={styles.section}>
       <SectionTitle icon={<TrendingUp color={colors.success} size={20} />} title={t.progress} />
@@ -749,11 +728,15 @@ function Progress({ coach, units }: { coach: CoachStatus; units: TopicUnit[] }) 
       ) : null}
       {coach.sessions.slice(0, 5).map((s) => {
         const acc = sessionAccuracy(s);
+        const { icon, title } = describe(s.unitIds);
         return (
           <View key={s.sessionId} style={styles.historyRow}>
+            <View style={styles.historyIcon}>
+              <Text style={styles.historyEmoji}>{icon}</Text>
+            </View>
             <View style={styles.flex}>
               <Text variant="bodyStrong" color="textStrong" numberOfLines={1}>
-                {s.unitIds.map(titleOf).join(' · ')}
+                {title}
               </Text>
               <Text variant="caption" color="text">
                 {new Date(s.createdAt).toLocaleDateString(locale)}
@@ -1017,6 +1000,17 @@ const useStyles = themedStyles(() =>
       borderBottomWidth: 1,
       borderBottomColor: colors.brandBorder,
     },
+    historyIcon: {
+      width: 40,
+      height: 40,
+      borderRadius: 20,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: 'rgba(139,92,246,0.16)',
+      borderWidth: 1,
+      borderColor: colors.brandBorder,
+    },
+    historyEmoji: { fontSize: 20, lineHeight: 24 },
     historyAcc: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
     miniBar: {
       width: 56,
@@ -1026,19 +1020,5 @@ const useStyles = themedStyles(() =>
       overflow: 'hidden',
     },
     miniFill: { height: '100%', borderRadius: 3, backgroundColor: colors.success },
-    tilesRow: { flexDirection: 'row', gap: spacing.sm },
-    miniTile: {
-      flex: 1,
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: spacing.xs,
-      minHeight: 84,
-      padding: spacing.sm,
-      borderRadius: radii.lg,
-      backgroundColor: 'rgba(139,92,246,0.14)',
-      borderWidth: 1,
-      borderColor: colors.brandBorder,
-    },
-    miniLabel: { fontSize: 13, lineHeight: 16, fontWeight: '800', textAlign: 'center' },
   }),
 );
