@@ -1,5 +1,6 @@
+import * as Haptics from 'expo-haptics';
 import { BookOpen, CheckCircle2, Clock, Swords, Users } from 'lucide-react-native';
-import { Fragment, useEffect, type ReactNode } from 'react';
+import { Fragment, useEffect, useState, type ReactNode } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
 import { friendChallengeById, type FriendMissionId } from '@shared/friendChallenges';
@@ -41,6 +42,13 @@ export function DailyMissionsCard({ now }: { now: number }) {
   const t = useStrings(friendsStrings);
   const missions = useFriendDailyMissions();
   const claim = useClaimFriendMission();
+  /** Polys recién cobrados: se anuncian un momento en la tarjeta. */
+  const [earned, setEarned] = useState<{ polys: number; at: number } | null>(null);
+  useEffect(() => {
+    if (!earned) return;
+    const timer = setTimeout(() => setEarned(null), 2800);
+    return () => clearTimeout(timer);
+  }, [earned]);
 
   // Pasada la medianoche, las de ayer ya no valen: se vuelven a pedir.
   const stale = missions.data ? now >= missions.data.ends_at : false;
@@ -71,10 +79,26 @@ export function DailyMissionsCard({ now }: { now: number }) {
           <MissionRow
             mission={c}
             claiming={claim.isPending && claim.variables === c.id}
-            onClaim={() => claim.mutate(c.id)}
+            onClaim={() =>
+              claim.mutate(c.id, {
+                onSuccess: (r) => {
+                  if (r.polys <= 0) return;
+                  setEarned({ polys: r.polys, at: Date.now() });
+                  void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+                },
+              })
+            }
           />
         </Fragment>
       ))}
+      {earned ? (
+        <View key={earned.at} style={styles.earned} accessible accessibilityLiveRegion="polite">
+          <PolyCoin size={18} />
+          <Text variant="bodyStrong" color="gold">
+            {t.claimedToast(earned.polys)}
+          </Text>
+        </View>
+      ) : null}
       {claim.isError ? <FormMessage tone="error" message={toUserMessage(claim.error)} /> : null}
       <View style={styles.footer}>
         <Clock color={colors.textMuted} size={14} />
@@ -142,7 +166,7 @@ function MissionRow({
   );
 }
 
-/** Premio: pastilla con los Polys; si está lista para cobrar, se vuelve botón dorado. */
+/** Premio exacto de cada misión (+N Polys); lista para cobrar, se vuelve botón dorado «Reclamar». */
 function Reward({
   mission,
   claimable,
@@ -156,7 +180,7 @@ function Reward({
 }) {
   const styles = useStyles();
   const t = useStrings(friendsStrings);
-  // Economía v2: los retos de Amigos siguen como progreso social, sin Polys (reward 0).
+  // Pagan 10 / 10 / 15 (friend_daily_config); reward 0 sólo con una base sin la migración nueva.
   const paid = mission.reward > 0;
   if (claimable)
     return (
@@ -172,12 +196,17 @@ function Reward({
         {claiming ? (
           <ActivityIndicator color={colors.backgroundDeep} size="small" />
         ) : paid ? (
-          <>
-            <PolyCoin size={14} />
+          <View style={styles.claimInner}>
             <Text variant="caption" style={styles.claimText}>
-              +{mission.reward}
+              {t.claimLabel}
             </Text>
-          </>
+            <View style={styles.amount}>
+              <PolyCoin size={14} />
+              <Text variant="caption" style={styles.claimText}>
+                +{mission.reward}
+              </Text>
+            </View>
+          </View>
         ) : (
           <CheckCircle2 color={colors.backgroundDeep} size={18} />
         )}
@@ -195,9 +224,13 @@ function Reward({
       accessible
       accessibilityLabel={mission.claimed ? t.rewardClaimed : t.rewardA11y(mission.reward)}
     >
-      <PolyCoin size={14} />
+      {mission.claimed ? (
+        <CheckCircle2 color={colors.success} size={14} />
+      ) : (
+        <PolyCoin size={14} />
+      )}
       <Text variant="caption" color={mission.claimed ? 'textMuted' : 'gold'} style={styles.bold}>
-        {mission.reward}
+        +{mission.reward}
       </Text>
     </View>
   );
@@ -260,6 +293,17 @@ const useStyles = themedStyles(() =>
       borderColor: colors.goldStrong,
     },
     claimText: { color: colors.backgroundDeep, fontWeight: '800' },
+    claimInner: { alignItems: 'center' },
+    amount: { flexDirection: 'row', alignItems: 'center', gap: spacing.xxs },
+    earned: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: spacing.xs,
+      paddingVertical: spacing.xs,
+      borderRadius: radii.pill,
+      backgroundColor: colors.surfaceHighlight,
+    },
     bold: { fontWeight: '700' },
     pressed: { opacity: 0.75 },
     friends: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },

@@ -179,6 +179,8 @@ export const friendsStrings = defineStrings({
     missionProgressA11y: (title: string, progress: number, target: number) =>
       `${title}: ${progress} de ${target}`,
     claimA11y: (n: number) => `Reclamar ${n} Polys`,
+    claimLabel: 'Reclamar',
+    claimedToast: (n: number) => `¡+${n} Polys a tu saldo!`,
     rewardClaimed: 'Premio cobrado',
     rewardA11y: (n: number) => `Premio: ${n} Polys`,
     markDoneA11y: 'Marcar el reto como cumplido',
@@ -273,6 +275,8 @@ export const friendsStrings = defineStrings({
     missionProgressA11y: (title: string, progress: number, target: number) =>
       `${title}: ${progress} of ${target}`,
     claimA11y: (n: number) => `Claim ${n} Polys`,
+    claimLabel: 'Claim',
+    claimedToast: (n: number) => `+${n} Polys added to your balance!`,
     rewardClaimed: 'Reward claimed',
     rewardA11y: (n: number) => `Reward: ${n} Polys`,
     markDoneA11y: 'Mark the challenge as done',
@@ -361,6 +365,8 @@ export const friendsStrings = defineStrings({
     missionProgressA11y: (title: string, progress: number, target: number) =>
       `${title}: ${progress} de ${target}`,
     claimA11y: (n: number) => `Resgatar ${n} Polys`,
+    claimLabel: 'Resgatar',
+    claimedToast: (n: number) => `+${n} Polys no seu saldo!`,
     rewardClaimed: 'Prêmio resgatado',
     rewardA11y: (n: number) => `Prêmio: ${n} Polys`,
     markDoneA11y: 'Marcar o desafio como concluído',
@@ -449,6 +455,8 @@ export const friendsStrings = defineStrings({
     missionProgressA11y: (title: string, progress: number, target: number) =>
       `${title}: ${progress} su ${target}`,
     claimA11y: (n: number) => `Riscuoti ${n} Polys`,
+    claimLabel: 'Riscuoti',
+    claimedToast: (n: number) => `+${n} Polys sul tuo saldo!`,
     rewardClaimed: 'Premio riscosso',
     rewardA11y: (n: number) => `Premio: ${n} Polys`,
     markDoneA11y: 'Segna la sfida come completata',
@@ -537,6 +545,8 @@ export const friendsStrings = defineStrings({
     missionProgressA11y: (title: string, progress: number, target: number) =>
       `${title} : ${progress} sur ${target}`,
     claimA11y: (n: number) => `Récupérer ${n} Polys`,
+    claimLabel: 'Récupérer',
+    claimedToast: (n: number) => `+${n} Polys ajoutés à ton solde !`,
     rewardClaimed: 'Récompense récupérée',
     rewardA11y: (n: number) => `Récompense : ${n} Polys`,
     markDoneA11y: 'Marquer le défi comme réussi',

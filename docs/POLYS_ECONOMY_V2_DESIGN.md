@@ -141,7 +141,7 @@ Se acreditan solas en `sync_polys` al cumplirse (como hoy), `reason 'mission'`, 
 | `mission` (5 c/u) | Reemplazada por A/B/C (10/10/30). | Más Polys por misión, ahora con tope. |
 | `chest` | Sin cambios: 10–20 (5 %: 50), fuera de los presupuestos, no se muestra en el contador. | Ninguno. |
 | `weekly` | D2: 1 protector en vez de 50. | −50/semana en Polys. |
-| `friend_challenge` | D3: sin Polys. | −35/día para quien las hacía. |
+| `friend_challenge` | D3: sin Polys. **Revertido 2026-12-05** (migración `20270227120000_friend_missions_pay`, hist 229): vuelven a pagar 10 / 10 / 15 al reclamar, fuera de los presupuestos (como el cofre). | +35/día máx., fuera del 150. |
 | `lesson_perfect` (2) | Absorbida por «lección nueva» (10). Deja de acreditarse. | + para todos los que aprenden. |
 | `ranked_win` (3, máx. 5) | Reemplazada por `ranked_match`. | Sólo-Ranked pasa de ~15 a 50. |
 | `unit`, `rank`, `streak`, `achievement`, `share`, `referral`, `welcome`, `welcome_week` | Sin cambios, fuera del tope (D1). | Ninguno. |

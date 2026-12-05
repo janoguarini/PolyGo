@@ -395,16 +395,21 @@ test('seguridad: la app no puede acreditar ni escribir presupuestos; poly_credit
   );
 });
 
-test('misiones de Amigos: con v2 siguen, sin Polys', async () => {
+test('misiones de Amigos: pagan su premio al reclamarlas (fuera del tope diario)', async () => {
   const u = await player('fr');
   await sync(u);
   const state = await rpc(u, 'select public.get_friend_daily_missions($1) as r', [TZ]);
-  assert.ok(state.challenges.every((c) => c.reward === 0));
+  assert.deepEqual(
+    state.challenges.map((c) => [c.id, c.reward]),
+    [['play_3', 10], ['review_20', 10], ['friendly_1', 15]],
+  );
   for (let i = 0; i < 3; i++) await battle(u);
+  await sync(u);
   const b = await balance(u);
   const r = await rpc(u, `select public.claim_friend_daily_mission('play_3', $1) as r`, [TZ]);
-  assert.equal(r.polys, 0);
-  assert.equal(await balance(u), b);
+  assert.equal(r.polys, 10);
+  assert.equal(r.balance, b + 10);
+  assert.equal(await balance(u), b + 10);
   const again = await rpc(u, 'select public.get_friend_daily_missions($1) as r', [TZ]);
   assert.ok(again.challenges.find((c) => c.id === 'play_3').claimed);
   await assert.rejects(
