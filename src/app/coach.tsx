@@ -270,9 +270,6 @@ export default function CoachScreen() {
                 </Text>
               </View>
             ) : null}
-            <Text style={styles.errorsPromise} color="text">
-              {t.journeyExplain}
-            </Text>
           </>
         ) : (
           <View style={styles.errorsHead}>

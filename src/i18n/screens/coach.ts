@@ -25,8 +25,6 @@ export const coachStrings = defineStrings({
       n === 1 ? '1 control te espera hoy' : `${n} controles te esperan hoy`,
     nextCheckIn: (days: number, n: number): string =>
       `Próximo control ${days === 1 ? 'mañana' : `en ${days} días`}: ${n === 1 ? '1 palabra' : `${n} palabras`}`,
-    journeyExplain:
-      'Un error cuenta como mejorado cuando lo aciertas en 3 controles: al día siguiente, a los 3 y a los 7 días.',
     bubbleWord: (name: string, word: string, times: number): string =>
       times >= 2
         ? `${name}, «${word}» ya te costó ${times} veces. Hoy la atacamos primero.`
@@ -162,8 +160,6 @@ export const coachStrings = defineStrings({
       n === 1 ? '1 check is waiting today' : `${n} checks are waiting today`,
     nextCheckIn: (days: number, n: number): string =>
       `Next check ${days === 1 ? 'tomorrow' : `in ${days} days`}: ${n === 1 ? '1 word' : `${n} words`}`,
-    journeyExplain:
-      'A mistake counts as improved once you get it right in 3 checks: the next day, after 3 days and after 7.',
     bubbleWord: (name: string, word: string, times: number): string =>
       times >= 2
         ? `${name}, “${word}” has tripped you up ${times} times. Today we tackle it first.`
@@ -293,8 +289,6 @@ export const coachStrings = defineStrings({
       n === 1 ? '1 controle te espera hoje' : `${n} controles te esperam hoje`,
     nextCheckIn: (days: number, n: number): string =>
       `Próximo controle ${days === 1 ? 'amanhã' : `em ${days} dias`}: ${n === 1 ? '1 palavra' : `${n} palavras`}`,
-    journeyExplain:
-      'Um erro conta como melhorado quando você acerta em 3 controles: no dia seguinte, depois de 3 e de 7 dias.',
     bubbleWord: (name: string, word: string, times: number): string =>
       times >= 2
         ? `${name}, «${word}» já te custou ${times} vezes. Hoje a atacamos primeiro.`
@@ -423,8 +417,6 @@ export const coachStrings = defineStrings({
       n === 1 ? '1 verifica ti aspetta oggi' : `${n} verifiche ti aspettano oggi`,
     nextCheckIn: (days: number, n: number): string =>
       `Prossima verifica ${days === 1 ? 'domani' : `tra ${days} giorni`}: ${n === 1 ? '1 parola' : `${n} parole`}`,
-    journeyExplain:
-      'Un errore conta come migliorato quando lo indovini in 3 verifiche: il giorno dopo, dopo 3 e dopo 7 giorni.',
     bubbleWord: (name: string, word: string, times: number): string =>
       times >= 2
         ? `${name}, «${word}» ti è costata già ${times} volte. Oggi la affrontiamo per prima.`
@@ -556,8 +548,6 @@ export const coachStrings = defineStrings({
       n === 1 ? '1 contrôle t’attend aujourd’hui' : `${n} contrôles t’attendent aujourd’hui`,
     nextCheckIn: (days: number, n: number): string =>
       `Prochain contrôle ${days === 1 ? 'demain' : `dans ${days} jours`} : ${n === 1 ? '1 mot' : `${n} mots`}`,
-    journeyExplain:
-      'Une erreur compte comme améliorée quand tu la réussis à 3 contrôles : le lendemain, après 3 jours et après 7.',
     bubbleWord: (name: string, word: string, times: number): string =>
       times >= 2
         ? `${name}, « ${word} » t’a déjà coûté ${times} fois. Aujourd’hui, on l’attaque en premier.`
