@@ -90,7 +90,7 @@ function usePlusLayout(): PlusLayout {
   return {
     rowH: short ? 32 : tall ? 40 : 36,
     headH: short ? 34 : 40,
-    fox: short ? 86 : tall ? 138 : 116,
+    fox: short ? 77 : tall ? 124 : 104,
     titleSize: short || narrow ? 21 : 25,
     freeW: narrow ? 56 : 62,
     plusW: narrow ? 68 : 78,
@@ -104,7 +104,7 @@ const MAX_WIDTH = 480;
 /** Tope del agrandado de letra por accesibilidad en la tabla y los planes (después se desplaza). */
 const MAX_FONT_SCALE = 1.25;
 
-type FeatureKey = 'lessons' | 'progress' | 'ranked' | 'coach' | 'energy' | 'topic' | 'ads';
+type FeatureKey = 'lessons' | 'ranked' | 'coach' | 'energy' | 'topic' | 'ads';
 
 /**
  * Gratis vs. Plus (lo mismo que docs/PLUS.md), en el orden que vende: primero lo que ya tenés gratis,
@@ -120,7 +120,6 @@ const FEATURES: {
   star?: boolean;
 }[] = [
   { key: 'lessons', emoji: '📚', free: true },
-  { key: 'progress', emoji: '📈', free: true },
   { key: 'ranked', emoji: '🏆', free: true },
   { key: 'coach', emoji: '🤖', free: 'trial', plus: '∞', star: true },
   { key: 'energy', emoji: '⚡', free: false, plus: '∞' },
@@ -359,19 +358,30 @@ export default function PlusScreen() {
               >
                 {isPlus ? t.titleActive1 : t.title1}
               </Text>
-              <Text
-                style={[
-                  styles.title,
-                  { fontSize: layout.titleSize, lineHeight: layout.titleSize + 4 },
-                ]}
-                color="primarySoft"
-                numberOfLines={1}
-                adjustsFontSizeToFit
-                minimumFontScale={0.7}
-                maxFontSizeMultiplier={MAX_FONT_SCALE}
-              >
-                {isPlus ? t.titleActive2 : t.title2}
-              </Text>
+              {isPlus ? (
+                <Text
+                  style={[
+                    styles.title,
+                    { fontSize: layout.titleSize, lineHeight: layout.titleSize + 4 },
+                  ]}
+                  color="primarySoft"
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.7}
+                  maxFontSizeMultiplier={MAX_FONT_SCALE}
+                >
+                  {t.titleActive2}
+                </Text>
+              ) : (
+                <Text
+                  style={styles.subtitle}
+                  color="primarySoft"
+                  numberOfLines={2}
+                  maxFontSizeMultiplier={MAX_FONT_SCALE}
+                >
+                  {t.title2}
+                </Text>
+              )}
             </View>
           </View>
         </View>
@@ -854,6 +864,13 @@ const useStyles = themedStyles(() =>
       fontWeight: '900',
       fontStyle: 'italic',
       letterSpacing: -0.4,
+      textAlign: 'center',
+    },
+    subtitle: {
+      marginTop: 4,
+      fontSize: 15,
+      lineHeight: 20,
+      fontWeight: '700',
       textAlign: 'center',
     },
     table: { flexDirection: 'row', alignItems: 'flex-start' },
