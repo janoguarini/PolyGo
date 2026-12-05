@@ -68,6 +68,20 @@ export const coachStrings = defineStrings({
       `Te estoy conociendo: llevas ${studied} de ${needed} palabras. Con un poco más de práctica te armo tu plan.`,
     sessionFocus: 'Tu sesión personalizada',
     unitN: (n: number) => `Unidad ${n}`,
+    sourceLessons: '📚 Lecciones',
+    sourceRanked: '⚔️ Ranked',
+    rankedOverline: 'Tus errores de Ranked',
+    rankedFromBattle: (opponent: string) => `Repaso de tu partida contra ${opponent}`,
+    rankedFromMany: (n: number): string =>
+      n === 1 ? 'Te confundiste esta palabra en Ranked' : 'Te confundiste estas palabras en Ranked',
+    rankedRivals: (names: string[], more: number) =>
+      `Contra ${names.join(', ')}${more > 0 ? ` y ${more} más` : ''}`,
+    rankedMore: (n: number) => (n === 1 ? '+1 error más' : `+${n} errores más`),
+    rankedLocked: 'Texto bloqueado',
+    rankedCta: 'Entrenar mis errores de Ranked',
+    rankedCtaBattle: (opponent: string) => `Repasar mi partida contra ${opponent}`,
+    rankedCtaSub: (n: number) =>
+      n === 1 ? '1 error con de dónde salió' : `${n} errores con de dónde salieron`,
     // Estado
     unlimited: 'Ilimitado',
     freeLeft: (n: number) => `${n} gratis`,
@@ -203,6 +217,20 @@ export const coachStrings = defineStrings({
       `Getting to know you: ${studied} of ${needed} words so far. A bit more practice and I’ll build your plan.`,
     sessionFocus: 'Your personalized session',
     unitN: (n: number) => `Unit ${n}`,
+    sourceLessons: '📚 Lessons',
+    sourceRanked: '⚔️ Ranked',
+    rankedOverline: 'Your Ranked mistakes',
+    rankedFromBattle: (opponent: string) => `Review of your match against ${opponent}`,
+    rankedFromMany: (n: number) =>
+      n === 1 ? 'You mixed up this word in Ranked' : 'You mixed up these words in Ranked',
+    rankedRivals: (names: string[], more: number) =>
+      `Against ${names.join(', ')}${more > 0 ? ` and ${more} more` : ''}`,
+    rankedMore: (n: number) => (n === 1 ? '+1 more mistake' : `+${n} more mistakes`),
+    rankedLocked: 'Text locked',
+    rankedCta: 'Train my Ranked mistakes',
+    rankedCtaBattle: (opponent: string) => `Review my match against ${opponent}`,
+    rankedCtaSub: (n: number) =>
+      n === 1 ? '1 mistake and where it came from' : `${n} mistakes and where they came from`,
     unlimited: 'Unlimited',
     freeLeft: (n: number) => `${n} free`,
     unlimitedA11y: 'Unlimited sessions with PolyGo Plus',
@@ -332,6 +360,20 @@ export const coachStrings = defineStrings({
       `Estou te conhecendo: você já tem ${studied} de ${needed} palavras. Com um pouco mais de prática, eu monto seu plano.`,
     sessionFocus: 'Sua sessão personalizada',
     unitN: (n: number) => `Unidade ${n}`,
+    sourceLessons: '📚 Lições',
+    sourceRanked: '⚔️ Ranked',
+    rankedOverline: 'Seus erros do Ranked',
+    rankedFromBattle: (opponent: string) => `Revisão da sua partida contra ${opponent}`,
+    rankedFromMany: (n: number) =>
+      n === 1 ? 'Você confundiu esta palavra no Ranked' : 'Você confundiu estas palavras no Ranked',
+    rankedRivals: (names: string[], more: number) =>
+      `Contra ${names.join(', ')}${more > 0 ? ` e mais ${more}` : ''}`,
+    rankedMore: (n: number) => (n === 1 ? '+1 erro' : `+${n} erros`),
+    rankedLocked: 'Texto bloqueado',
+    rankedCta: 'Treinar meus erros do Ranked',
+    rankedCtaBattle: (opponent: string) => `Revisar minha partida contra ${opponent}`,
+    rankedCtaSub: (n: number) =>
+      n === 1 ? '1 erro e de onde ele veio' : `${n} erros e de onde vieram`,
     unlimited: 'Ilimitado',
     freeLeft: (n: number) => `${n} grátis`,
     unlimitedA11y: 'Sessões ilimitadas com o PolyGo Plus',
@@ -460,6 +502,20 @@ export const coachStrings = defineStrings({
       `Ti sto conoscendo: sei a ${studied} parole su ${needed}. Con un po’ più di pratica preparo il tuo piano.`,
     sessionFocus: 'La tua sessione personalizzata',
     unitN: (n: number) => `Unità ${n}`,
+    sourceLessons: '📚 Lezioni',
+    sourceRanked: '⚔️ Ranked',
+    rankedOverline: 'I tuoi errori in Ranked',
+    rankedFromBattle: (opponent: string) => `Ripasso della tua partita contro ${opponent}`,
+    rankedFromMany: (n: number) =>
+      n === 1 ? 'Hai confuso questa parola in Ranked' : 'Hai confuso queste parole in Ranked',
+    rankedRivals: (names: string[], more: number) =>
+      `Contro ${names.join(', ')}${more > 0 ? ` e altri ${more}` : ''}`,
+    rankedMore: (n: number) => (n === 1 ? '+1 altro errore' : `+${n} altri errori`),
+    rankedLocked: 'Testo bloccato',
+    rankedCta: 'Allena i miei errori di Ranked',
+    rankedCtaBattle: (opponent: string) => `Ripassa la mia partita contro ${opponent}`,
+    rankedCtaSub: (n: number) =>
+      n === 1 ? '1 errore e da dove viene' : `${n} errori e da dove vengono`,
     unlimited: 'Illimitato',
     freeLeft: (n: number) => `${n} gratis`,
     unlimitedA11y: 'Sessioni illimitate con PolyGo Plus',
@@ -591,6 +647,20 @@ export const coachStrings = defineStrings({
       `J’apprends à te connaître : tu en es à ${studied} mots sur ${needed}. Encore un peu de pratique et je te prépare ton plan.`,
     sessionFocus: 'Ta session personnalisée',
     unitN: (n: number) => `Unité ${n}`,
+    sourceLessons: '📚 Leçons',
+    sourceRanked: '⚔️ Ranked',
+    rankedOverline: 'Tes erreurs de Ranked',
+    rankedFromBattle: (opponent: string) => `Révision de ton match contre ${opponent}`,
+    rankedFromMany: (n: number) =>
+      n === 1 ? 'Tu as confondu ce mot en Ranked' : 'Tu as confondu ces mots en Ranked',
+    rankedRivals: (names: string[], more: number) =>
+      `Contre ${names.join(', ')}${more > 0 ? ` et ${more} autre${more > 1 ? 's' : ''}` : ''}`,
+    rankedMore: (n: number) => (n === 1 ? '+1 autre erreur' : `+${n} autres erreurs`),
+    rankedLocked: 'Texte bloqué',
+    rankedCta: 'Travailler mes erreurs de Ranked',
+    rankedCtaBattle: (opponent: string) => `Réviser mon match contre ${opponent}`,
+    rankedCtaSub: (n: number) =>
+      n === 1 ? '1 erreur et d’où elle vient' : `${n} erreurs et d’où elles viennent`,
     unlimited: 'Illimité',
     freeLeft: (n: number) => `${n} gratuites`,
     unlimitedA11y: 'Sessions illimitées avec PolyGo Plus',

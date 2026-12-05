@@ -116,10 +116,10 @@ describe('pestaña Ranked', () => {
     expect(screen.getByText('9 errores de Ranked sin entrenar')).toBeTruthy();
     await fireEvent.press(
       screen.getByRole('button', {
-        name: '9 errores de Ranked sin entrenar. Abre el entrenamiento',
+        name: '9 errores de Ranked sin entrenar. Abre el Coach',
       }),
     );
-    expect(mockPush).toHaveBeenLastCalledWith('/ranked-training');
+    expect(mockPush).toHaveBeenLastCalledWith('/coach');
   });
 
   it('sin errores pendientes no hay aviso', async () => {

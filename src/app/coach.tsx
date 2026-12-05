@@ -42,6 +42,7 @@ import {
 } from '@/design-system';
 import { useCoachStatus, useImprovedThisMonth, type CoachStatus } from '@/features/coach/api';
 import { PatternCard } from '@/features/coach/PatternCard';
+import { RankedCoachCard } from '@/features/coach/RankedCoachCard';
 import { PATTERN_SESSION_UNIT, patternCourse, useCoachPatterns } from '@/features/coach/patterns';
 import { FramedAvatar } from '@/features/cosmetics/FramedAvatar';
 import { coachProgress, sessionAccuracy } from '@/features/coach/progress';
@@ -207,7 +208,12 @@ export default function CoachScreen() {
         end={{ x: 1, y: 1 }}
         style={styles.hero}
       >
-        <Text style={styles.errorsOverline}>{t.journeyTitle}</Text>
+        <View style={styles.heroHead}>
+          <Text style={[styles.errorsOverline, styles.flex]}>{t.journeyTitle}</Text>
+          <View style={styles.sourceTag}>
+            <Text style={styles.sourceTagText}>{t.sourceLessons}</Text>
+          </View>
+        </View>
         {journey.total > 0 ? (
           <>
             <View style={styles.stages}>
@@ -285,6 +291,9 @@ export default function CoachScreen() {
           </View>
         )}
       </LinearGradient>
+
+      {/* Tus errores de Ranked, con de qué partida salen: todo se entrena desde el Coach. */}
+      <RankedCoachCard />
 
       {/* Coach por patrones: debajo de tu ruta, lo que detectó en TUS errores (con tu ejemplo real). */}
       {patternMode ? (
@@ -814,6 +823,16 @@ const useStyles = themedStyles(() =>
       shadowOffset: { width: 0, height: 0 },
       elevation: 10,
     },
+    heroHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+    sourceTag: {
+      paddingHorizontal: spacing.sm,
+      paddingVertical: 3,
+      borderRadius: radii.pill,
+      backgroundColor: 'rgba(253,164,175,0.14)',
+      borderWidth: 1,
+      borderColor: 'rgba(253,164,175,0.45)',
+    },
+    sourceTagText: { color: '#FDA4AF', fontSize: 12, fontWeight: '800' },
     errorsOverline: { color: '#FDA4AF', fontSize: 12, fontWeight: '900', letterSpacing: 1.5 },
     errorsHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
     errorChip: {

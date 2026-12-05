@@ -24,7 +24,7 @@ export const rankedScreenStrings = defineStrings({
     rankedMistakes: (n: number) =>
       n === 1 ? '1 error de Ranked sin entrenar' : `${n} errores de Ranked sin entrenar`,
     rankedMistakesCta: 'Mira de dónde salen y entrénalos para ganar más',
-    rankedMistakesA11y: (n: number) => `${n} errores de Ranked sin entrenar. Abre el entrenamiento`,
+    rankedMistakesA11y: (n: number) => `${n} errores de Ranked sin entrenar. Abre el Coach`,
     playWithFriend: 'JUGAR CON UN AMIGO',
     playWithFriendBody:
       'Mándale un código y juegan la misma partida en vivo. Amistoso: no mueve el ELO.',
@@ -56,7 +56,7 @@ export const rankedScreenStrings = defineStrings({
     rankedMistakes: (n: number) =>
       n === 1 ? '1 Ranked mistake to train' : `${n} Ranked mistakes to train`,
     rankedMistakesCta: 'See where they come from and train them to win more',
-    rankedMistakesA11y: (n: number) => `${n} Ranked mistakes to train. Opens training`,
+    rankedMistakesA11y: (n: number) => `${n} Ranked mistakes to train. Opens the Coach`,
     playWithFriend: 'PLAY WITH A FRIEND',
     playWithFriendBody:
       'Send them a code and play the same match live. Friendly: ELO doesn’t change.',
@@ -88,7 +88,7 @@ export const rankedScreenStrings = defineStrings({
     rankedMistakes: (n: number) =>
       n === 1 ? '1 erro do Ranked para treinar' : `${n} erros do Ranked para treinar`,
     rankedMistakesCta: 'Veja de onde vêm e treine para ganhar mais',
-    rankedMistakesA11y: (n: number) => `${n} erros do Ranked para treinar. Abre o treino`,
+    rankedMistakesA11y: (n: number) => `${n} erros do Ranked para treinar. Abre o Coach`,
     playWithFriend: 'JOGAR COM UM AMIGO',
     playWithFriendBody:
       'Mande um código e vocês jogam a mesma partida ao vivo. Amistoso: não mexe no ELO.',
@@ -120,7 +120,7 @@ export const rankedScreenStrings = defineStrings({
     rankedMistakes: (n: number) =>
       n === 1 ? '1 errore in Ranked da allenare' : `${n} errori in Ranked da allenare`,
     rankedMistakesCta: 'Guarda da dove vengono e allenali per vincere di più',
-    rankedMistakesA11y: (n: number) => `${n} errori in Ranked da allenare. Apre l'allenamento`,
+    rankedMistakesA11y: (n: number) => `${n} errori in Ranked da allenare. Apre il Coach`,
     playWithFriend: 'GIOCA CON UN AMICO',
     playWithFriendBody:
       'Mandagli un codice e giocate la stessa partita dal vivo. Amichevole: non cambia l’ELO.',
@@ -152,7 +152,7 @@ export const rankedScreenStrings = defineStrings({
     rankedMistakes: (n: number) =>
       n === 1 ? '1 erreur de Ranked à travailler' : `${n} erreurs de Ranked à travailler`,
     rankedMistakesCta: 'Vois d’où elles viennent et travaille-les pour gagner plus',
-    rankedMistakesA11y: (n: number) => `${n} erreurs de Ranked à travailler. Ouvre l’entraînement`,
+    rankedMistakesA11y: (n: number) => `${n} erreurs de Ranked à travailler. Ouvre le Coach`,
     playWithFriend: 'JOUER AVEC UN AMI',
     playWithFriendBody:
       'Envoie-lui un code et jouez le même match en direct. Match amical : l’ELO ne bouge pas.',
