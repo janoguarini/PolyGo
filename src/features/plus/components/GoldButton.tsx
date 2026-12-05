@@ -29,10 +29,12 @@ export function GoldButton(props: {
   sublabel?: string;
   disabled?: boolean;
   icon?: ReactNode;
+  /** Sin latido ni brillo (p. ej. el festejo de Plus, que va quieto). */
+  still?: boolean;
   onPress: () => void;
 }) {
   const disabled = props.disabled ?? false;
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotion() || props.still === true;
   const pulse = useSharedValue(0);
   const shine = useSharedValue(0);
   useEffect(() => {

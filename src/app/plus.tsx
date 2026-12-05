@@ -41,6 +41,7 @@ import {
   storeSupported,
   type RetentionOffer,
 } from '@/features/plus/purchases';
+import { PlusWelcomeCelebration } from '@/features/plus/components/PlusWelcomeCelebration';
 import { RetentionOfferSheet } from '@/features/plus/components/RetentionOfferSheet';
 import { plusRetentionStrings } from '@/i18n/screens/plusRetention';
 import {
@@ -155,6 +156,8 @@ export default function PlusScreen() {
   const tr = useStrings(plusRetentionStrings);
   const [retention, setRetention] = useState<RetentionOffer | null>(null);
   const [retentionError, setRetentionError] = useState(false);
+  // Festejo a pantalla completa al hacerse Plus (no un simple «Listo»).
+  const [celebrate, setCelebrate] = useState(false);
   // Analítica: cuánta gente llega al paywall (y cuánta compra).
   useEffect(() => {
     track('plus_viewed');
@@ -233,8 +236,10 @@ export default function PlusScreen() {
             kind: wants,
           });
         }
-        setNotice({ kind: 'purchase', outcome });
-        if (outcome === 'success' || outcome === 'confirming') refreshEntitlements();
+        const paid = outcome === 'success' || outcome === 'confirming';
+        if (paid && wants === 'plus') setCelebrate(true);
+        else setNotice({ kind: 'purchase', outcome });
+        if (paid) refreshEntitlements();
       })
       .finally(() => setBusy(null));
   };
@@ -544,6 +549,14 @@ export default function PlusScreen() {
         onDecline={declineRetention}
         onClose={() => setRetention(null)}
       />
+      {celebrate ? (
+        <PlusWelcomeCelebration
+          onClose={() => {
+            setCelebrate(false);
+            if (router.canGoBack()) router.back();
+          }}
+        />
+      ) : null}
     </Screen>
   );
 }
