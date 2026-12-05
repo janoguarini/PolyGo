@@ -41,7 +41,8 @@ export function SessionLanguageProvider({ children }: { children: ReactNode }) {
     },
   });
   const readings = useMemo(
-    () => (language.script === 'han' && pool.data ? readingDictionary(pool.data) : null),
+    // Chino: aunque el banco de palabras todavía no llegó, el pinyin de respaldo ya se ve.
+    () => (language.script === 'han' ? readingDictionary(pool.data ?? []) : null),
     [language.script, pool.data],
   );
   const value = useMemo(

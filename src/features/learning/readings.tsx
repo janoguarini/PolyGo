@@ -4,6 +4,8 @@ import { StyleSheet, View } from 'react-native';
 import { DEFAULT_LANGUAGE, type LanguageConfig } from '@shared/languages';
 import { hasHan, segmentReadings, type ReadingDictionary } from '@shared/readings';
 
+import { ZH_FALLBACK_DICTIONARY } from './zhFallbackReadings';
+
 import { Text, spacing } from '@/design-system';
 
 /**
@@ -46,7 +48,7 @@ export function TargetText({ children, ...props }: TargetTextProps) {
       accessible
       accessibilityLabel={children}
     >
-      {segmentReadings(children, readings).map((s, i) => (
+      {segmentReadings(children, readings, ZH_FALLBACK_DICTIONARY).map((s, i) => (
         <View key={i} style={styles.segment}>
           <Text variant="caption" color="primarySoft" align="center">
             {s.reading ?? ' '}

@@ -31,6 +31,7 @@ import {
 } from '@/features/learning/hooks';
 import { usePlus } from '@/features/plus/api';
 import { PlusCrownPill } from '@/features/plus/components/PlusCrownPill';
+import { ZH_FALLBACK_DICTIONARY } from '@/features/learning/zhFallbackReadings';
 import { WidgetsCard } from '@/features/widgets/WidgetsCard';
 import { useStrings } from '@/i18n';
 import { practiceStrings } from '@/i18n/screens/practice';
@@ -258,7 +259,7 @@ function ChineseExample({
     at = sentence.indexOf(word, at + word.length)
   )
     ranges.push([at, at + word.length]);
-  const raw = segmentReadings(sentence, readings);
+  const raw = segmentReadings(sentence, readings, ZH_FALLBACK_DICTIONARY);
   const starts = raw.map((_, i) => raw.slice(0, i).reduce((n, s) => n + s.text.length, 0));
   const segments = raw.map((s, i) => {
     const from = starts[i]!;

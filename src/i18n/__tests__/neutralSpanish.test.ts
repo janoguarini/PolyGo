@@ -110,7 +110,12 @@ describe('español neutro en la interfaz', () => {
   it('los textos fijos en español del código (pantallas, componentes, widgets)', () => {
     const files = walk(
       SRC,
-      (f) => /\.tsx?$/.test(f) && !/[\\/]i18n[\\/]/.test(f) && !/strings\.ts$|Strings\.ts$/.test(f),
+      // Sin el pinyin generado: «chuí» no es voseo.
+      (f) =>
+        /\.tsx?$/.test(f) &&
+        !/[\\/]i18n[\\/]/.test(f) &&
+        !/strings\.ts$|Strings\.ts$/.test(f) &&
+        !/zhFallbackReadings\.generated\.ts$/.test(f),
     );
     expect(problems(files.flatMap(literals))).toEqual([]);
   });

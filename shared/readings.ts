@@ -45,8 +45,27 @@ export function readingDictionary(
 
 export const hasHan = (text: string) => HAN.test(text);
 
-export function segmentReadings(text: string, dict: ReadingDictionary): ReadingSegment[] {
-  const longest = Math.max(1, ...[...dict.keys()].map((k) => k.length));
+const longestKeys = new WeakMap<ReadingDictionary, number>();
+const longestKey = (dict: ReadingDictionary) => {
+  let n = longestKeys.get(dict);
+  if (n === undefined) {
+    n = Math.max(1, ...[...dict.keys()].map((k) => k.length));
+    longestKeys.set(dict, n);
+  }
+  return n;
+};
+
+/**
+ * `fallback`: lecturas de respaldo (la app usa las de Ranked, src/features/learning/zhFallbackReadings):
+ * sólo se miran donde el diccionario no encuentra nada, así no cambia cómo se separa lo que ya se leía.
+ * El contenido y sus validaciones no lo pasan (tienen que tener todo en el diccionario).
+ */
+export function segmentReadings(
+  text: string,
+  dict: ReadingDictionary,
+  fallback?: ReadingDictionary,
+): ReadingSegment[] {
+  const longest = longestKey(dict);
   const out: ReadingSegment[] = [];
   const pushPlain = (s: string) => {
     const last = out.at(-1);
@@ -69,6 +88,18 @@ export function segmentReadings(text: string, dict: ReadingDictionary): ReadingS
         i += len;
         matched = true;
         break;
+      }
+    }
+    if (!matched && fallback) {
+      for (let len = Math.min(longestKey(fallback), text.length - i); len > 0; len--) {
+        const piece = text.slice(i, i + len);
+        const reading = fallback.get(piece);
+        if (reading) {
+          out.push({ text: piece, reading });
+          i += len;
+          matched = true;
+          break;
+        }
       }
     }
     if (!matched) {
