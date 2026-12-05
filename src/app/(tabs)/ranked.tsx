@@ -3,6 +3,7 @@ import { router, useFocusEffect } from 'expo-router';
 import {
   CalendarDays,
   ChevronRight,
+  Crosshair,
   Gamepad2,
   KeyRound,
   Swords,
@@ -35,6 +36,7 @@ import {
   themedStyles,
   gradients,
 } from '@/design-system';
+import { useRankedMistakesPending } from '@/features/coach/rankedMistakes';
 import { TourTarget } from '@/features/onboarding/tourTargets';
 import { rankedDisabled } from '@/features/battle/availability';
 import { warmBattleServer } from '@/features/battle/client';
@@ -158,7 +160,7 @@ export default function RankedScreen() {
             </Card>
           ) : (
             <TourTarget id="ranked-play">
-              <MatchModeCard />
+              <MatchModeCard languageCode={me.data.profile.target_language} />
             </TourTarget>
           )}
 
@@ -173,9 +175,11 @@ export default function RankedScreen() {
  * Word Rush, el único modo Ranked: el nombre del modo y los dos botones (buscar partida o practicar
  * sin ELO). Sin textos explicativos: los formatos se descubren jugando.
  */
-function MatchModeCard() {
+function MatchModeCard({ languageCode }: { languageCode: string }) {
   const styles = useStyles();
   const t = useStrings(rankedScreenStrings);
+  // Errores de Ranked que todavía no entrenó (análisis post-partida → Coach).
+  const pending = useRankedMistakesPending(languageCode).data ?? 0;
   return (
     <Card gradient={gradients.rankedPanel} style={[styles.matchCard, styles.glowCard]}>
       <SectionTitle icon={<Gamepad2 color={colors.primarySoft} size={18} />} centered>
@@ -198,6 +202,28 @@ function MatchModeCard() {
         accessibilityHint={t.practiceHint}
         onPress={() => router.push({ pathname: '/battle', params: { mode: 'practice' } })}
       />
+      {pending > 0 ? (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t.rankedMistakesA11y(pending)}
+          onPress={() => router.push('/coach')}
+          style={({ pressed }) => [styles.mistakes, pressed && styles.pressed]}
+          testID="ranked-mistakes-cta"
+        >
+          <View style={styles.mistakesIcon}>
+            <Crosshair color={colors.gold} size={20} />
+          </View>
+          <View style={styles.flex}>
+            <Text variant="bodyStrong" color="textStrong">
+              {t.rankedMistakes(pending)}
+            </Text>
+            <Text variant="caption" color="text">
+              {t.rankedMistakesCta}
+            </Text>
+          </View>
+          <ChevronRight color={colors.textMuted} size={20} />
+        </Pressable>
+      ) : null}
     </Card>
   );
 }
@@ -398,5 +424,25 @@ const useStyles = themedStyles(() =>
       ...elevation.glow,
     },
     pressed: { opacity: 0.75 },
+    flex: { flex: 1 },
+    mistakes: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.md,
+      minHeight: MIN_TOUCH,
+      padding: spacing.md,
+      borderRadius: radii.lg,
+      backgroundColor: colors.inset,
+      borderWidth: 1,
+      borderColor: colors.goldStrong,
+    },
+    mistakesIcon: {
+      width: 36,
+      height: 36,
+      borderRadius: 18,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: 'rgba(247, 215, 116, 0.14)',
+    },
   }),
 );

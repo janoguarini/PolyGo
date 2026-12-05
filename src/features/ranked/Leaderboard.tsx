@@ -29,7 +29,6 @@ const MEDALS = [
   { light: '#F6C29A', mid: '#D9905F', dark: '#7A4122', glow: 'rgba(217, 144, 95, 0.18)' },
 ] as const;
 
-
 function openPlayer(entry: LeaderboardEntry, isMe: boolean) {
   if (isMe) router.navigate('/profile');
   else router.push({ pathname: '/player/[id]', params: { id: entry.userId } });
@@ -123,6 +122,17 @@ function LeaderboardRowBase({
           >
             {entry.username}
           </Text>
+          {entry.plus ? (
+            <View
+              style={styles.plusTag}
+              accessible
+              accessibilityLabel={t.plusMember}
+              testID="leaderboard-plus"
+            >
+              <Crown color={colors.gold} fill={colors.gold} size={11} />
+              <Text style={styles.plusText}>PLUS</Text>
+            </View>
+          ) : null}
           {isMe ? (
             <View style={styles.youTag}>
               <Text style={styles.youText}>{t.you.toUpperCase()}</Text>
@@ -267,6 +277,18 @@ const useStyles = themedStyles(() =>
       backgroundColor: colors.primary,
     },
     youText: { fontSize: 10, lineHeight: 14, fontWeight: '900', color: colors.onPrimary },
+    plusTag: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 3,
+      paddingHorizontal: 5,
+      paddingVertical: 1,
+      borderRadius: radii.pill,
+      borderWidth: 1,
+      borderColor: colors.goldStrong,
+      backgroundColor: 'rgba(247, 215, 116, 0.12)',
+    },
+    plusText: { fontSize: 10, lineHeight: 14, fontWeight: '900', color: colors.gold },
     languageLine: { flexDirection: 'row', alignItems: 'center', gap: 4 },
     flag: { fontSize: 13, lineHeight: 16 },
     rank: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, maxWidth: '40%' },

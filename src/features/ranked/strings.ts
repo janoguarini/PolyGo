@@ -134,6 +134,7 @@ export const rankedStrings = defineStrings({
     ladderA11y: (names: string) => `Rangos: ${names}`,
     // Leaderboard
     you: 'Tú',
+    plusMember: 'Miembro de PolyGo Plus',
     openProfileHint: 'Abre el perfil del jugador',
     rowA11y: (
       place: number,
@@ -152,6 +153,7 @@ export const rankedStrings = defineStrings({
     eloToNextRank: (n: number) => `${n} ELO to the next rank`,
     ladderA11y: (names: string) => `Ranks: ${names}`,
     you: 'You',
+    plusMember: 'PolyGo Plus member',
     openProfileHint: 'Opens the player’s profile',
     rowA11y: (
       place: number,
@@ -170,6 +172,7 @@ export const rankedStrings = defineStrings({
     eloToNextRank: (n: number) => `${n} ELO para o próximo rank`,
     ladderA11y: (names: string) => `Ranks: ${names}`,
     you: 'Você',
+    plusMember: 'Membro do PolyGo Plus',
     openProfileHint: 'Abre o perfil do jogador',
     rowA11y: (
       place: number,
@@ -188,6 +191,7 @@ export const rankedStrings = defineStrings({
     eloToNextRank: (n: number) => `${n} ELO al rango successivo`,
     ladderA11y: (names: string) => `Ranghi: ${names}`,
     you: 'Tu',
+    plusMember: 'Membro di PolyGo Plus',
     openProfileHint: 'Apre il profilo del giocatore',
     rowA11y: (
       place: number,
@@ -206,6 +210,7 @@ export const rankedStrings = defineStrings({
     eloToNextRank: (n: number) => `${n} ELO avant le rang suivant`,
     ladderA11y: (names: string) => `Rangs : ${names}`,
     you: 'Toi',
+    plusMember: 'Membre PolyGo Plus',
     openProfileHint: 'Ouvre le profil du joueur',
     rowA11y: (
       place: number,

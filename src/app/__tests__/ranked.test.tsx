@@ -37,10 +37,22 @@ jest.mock('@/features/profile/hooks', () => ({
 jest.mock('@/features/ranked/api', () => ({
   useMyLeaderboardPosition: () => ({ data: null, refetch: jest.fn() }),
 }));
+// Errores de Ranked sin entrenar (aviso que lleva al Coach): cada test elige cuántos.
+let mockPending = 0;
+const mockPendingLanguage = jest.fn();
+jest.mock('@/features/coach/rankedMistakes', () => ({
+  useRankedMistakesPending: (language: string) => {
+    mockPendingLanguage(language);
+    return { data: mockPending };
+  },
+}));
 jest.mock('@/features/polys/PolysChip', () => ({ PolysChip: () => null }));
 jest.mock('@/lib/useTabPressScroll', () => ({ useTabPressScroll: () => {} }));
 
-beforeEach(() => mockPush.mockClear());
+beforeEach(() => {
+  mockPush.mockClear();
+  mockPending = 0;
+});
 
 describe('pestaña Ranked', () => {
   it('disponible: ofrece buscar partida y practicar, y no muestra el aviso', async () => {
@@ -94,4 +106,23 @@ describe('pestaña Ranked', () => {
       expect(screen.getByRole('button', { name: 'Tengo un código' })).toBeTruthy();
     },
   );
+
+  it('con errores de Ranked sin entrenar: aviso que lleva al Coach', async () => {
+    mockDisabled = false;
+    mockPending = 9;
+    await render(<RankedScreen />);
+
+    expect(mockPendingLanguage).toHaveBeenCalledWith('en');
+    expect(screen.getByText('9 errores de Ranked sin entrenar')).toBeTruthy();
+    await fireEvent.press(
+      screen.getByRole('button', { name: '9 errores de Ranked sin entrenar. Abre el Coach' }),
+    );
+    expect(mockPush).toHaveBeenLastCalledWith('/coach');
+  });
+
+  it('sin errores pendientes no hay aviso', async () => {
+    mockDisabled = false;
+    await render(<RankedScreen />);
+    expect(screen.queryByText(/sin entrenar/)).toBeNull();
+  });
 });

@@ -9,6 +9,8 @@ export interface LeaderboardEntry {
   avatarPath: string | null;
   /** Marco puesto (shared/cosmetics.ts) o null. */
   frameId: string | null;
+  /** Tiene PolyGo Plus activo (corona junto al nombre). */
+  plus?: boolean;
   region: string | null;
   /** Idioma del rating mostrado; en la global, el mejor idioma del jugador. */
   languageCode: string | null;
@@ -32,13 +34,15 @@ export async function fetchLeaderboard(
     p_limit: limit,
   });
   if (error) throw error;
-  const frames = await fetchFrames(data.map((row) => row.user_id));
+  const ids = data.map((row) => row.user_id);
+  const [frames, plus] = await Promise.all([fetchFrames(ids), fetchPlusMembers(ids)]);
   return data.map((row) => ({
     userId: row.user_id,
     username: row.username,
     avatarId: row.avatar_id,
     avatarPath: row.avatar_path,
     frameId: frames.get(row.user_id) ?? null,
+    plus: plus.has(row.user_id),
     region: row.region,
     languageCode: row.language_code,
     rating: row.rating,
@@ -57,6 +61,34 @@ async function fetchFrames(userIds: string[]): Promise<Map<string, string>> {
   const { data, error } = await requireSupabase().rpc('get_profile_frames', { p_ids: userIds });
   if (error) throw error;
   return new Map((data ?? []).flatMap((p) => (p.frame_id ? [[p.id, p.frame_id] as const] : [])));
+}
+
+/**
+ * Quiénes de esos jugadores tienen Plus (get_plus_members, 20270225120000). Si falla o la función
+ * todavía no está, la lista se muestra igual, sin coronas.
+ */
+async function fetchPlusMembers(userIds: string[]): Promise<Set<string>> {
+  if (userIds.length === 0) return new Set();
+  try {
+    const { data, error } = await requireSupabase().rpc(
+      'get_plus_members' as never,
+      { p_ids: userIds } as never,
+    );
+    if (error || !Array.isArray(data)) return new Set();
+    return new Set(
+      (data as unknown[]).flatMap((r) =>
+        typeof r === 'string'
+          ? [r]
+          : r &&
+              typeof r === 'object' &&
+              typeof (r as { get_plus_members?: unknown }).get_plus_members === 'string'
+            ? [(r as { get_plus_members: string }).get_plus_members]
+            : [],
+      ),
+    );
+  } catch {
+    return new Set();
+  }
 }
 
 export function useLeaderboard(languageCode: string | null) {

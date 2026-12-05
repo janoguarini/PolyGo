@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { Check, Crown, Lock, Search, Volume2, X } from 'lucide-react-native';
-import { useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
+import { useEffect, useState } from 'react';
 import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, SlideInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -29,6 +30,11 @@ interface Props {
 export function BattleAnalysisButton({ battleId, count }: Props) {
   const t = useStrings(analysisStrings);
   const [open, setOpen] = useState(false);
+  const qc = useQueryClient();
+  // Errores nuevos: el aviso de la pestaña Ranked («N errores sin entrenar») se vuelve a pedir.
+  useEffect(() => {
+    void qc.invalidateQueries({ queryKey: ['learning', 'ranked-pending'] });
+  }, [qc, battleId]);
   return (
     <>
       <Button
