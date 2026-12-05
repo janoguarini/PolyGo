@@ -1,6 +1,6 @@
 import { themedStyles } from '../theme';
 import { LinearGradient } from 'expo-linear-gradient';
-import type { ReactNode, Ref } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -61,6 +61,7 @@ export function Screen({
   onTouchStart,
 }: ScreenProps) {
   const styles = useStyles();
+  const pull = usePullOnlyRefresh(onRefresh, refreshing);
   const content = scroll ? (
     <ScrollView
       ref={scrollRef}
@@ -74,8 +75,8 @@ export function Screen({
       refreshControl={
         onRefresh ? (
           <RefreshControl
-            refreshing={refreshing}
-            onRefresh={onRefresh}
+            refreshing={pull.refreshing}
+            onRefresh={pull.onRefresh}
             tintColor={colors.primaryBright}
           />
         ) : undefined
@@ -122,6 +123,40 @@ export function Screen({
       </SafeAreaView>
     </LinearGradient>
   );
+}
+
+/**
+ * La ruedita sólo aparece cuando la persona tira hacia abajo. Las pantallas pasan
+ * `query.isRefetching`, que también se prende con las recargas en segundo plano (al
+ * volver a la pestaña, al abrir la app, por intervalo): mostrarla ahí baja todo el
+ * contenido y parece que la pantalla se recarga sola.
+ */
+function usePullOnlyRefresh(onRefresh: (() => void) | undefined, refreshing: boolean) {
+  const [pulled, setPulled] = useState(false);
+  const sawRefreshing = useRef(false);
+
+  useEffect(() => {
+    if (!pulled) return;
+    if (refreshing) {
+      sawRefreshing.current = true;
+      return;
+    }
+    if (sawRefreshing.current) {
+      setPulled(false);
+      return;
+    }
+    // La recarga no llegó a empezar (datos frescos, sin red, etc.): soltar igual.
+    const t = setTimeout(() => setPulled(false), 800);
+    return () => clearTimeout(t);
+  }, [pulled, refreshing]);
+
+  const handleRefresh = useCallback(() => {
+    sawRefreshing.current = false;
+    setPulled(true);
+    onRefresh?.();
+  }, [onRefresh]);
+
+  return { refreshing: pulled, onRefresh: handleRefresh };
 }
 
 const useStyles = themedStyles(() =>
