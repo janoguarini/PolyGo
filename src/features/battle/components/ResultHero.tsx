@@ -5,12 +5,14 @@ import { Image, StyleSheet, View, useWindowDimensions } from 'react-native';
 import Animated, {
   Easing,
   FadeIn,
+  FadeInDown,
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
   withDelay,
   withSequence,
   withTiming,
+  ZoomIn,
 } from 'react-native-reanimated';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 
@@ -78,15 +80,23 @@ export function ResultHero({ outcome, ratingBefore, ratingAfter, placedBefore, s
   // Sin proveedor (p. ej. en tests) las zonas seguras valen 0.
   const insets = useContext(SafeAreaInsetsContext) ?? { top: 0, bottom: 0 };
   const foxSize = resultFoxSize(height - insets.top - insets.bottom, rated);
+  const reduceMotion = useReducedMotion();
+  // Victoria: todo entra con rebote, uno detrás del otro. Derrota: la entrada tranquila de siempre.
+  const pop = (delayMs: number, damping = 10) =>
+    reduceMotion ? undefined : ZoomIn.delay(delayMs).springify().damping(damping);
+  const party = win && !reduceMotion;
 
   return (
     <View style={styles.wrap}>
       {win ? (
-        <Animated.View entering={calmEnter()} style={styles.crown}>
+        <Animated.View entering={pop(0, 8)} style={styles.crown}>
           <Crown color={colors.primaryBright} size={34} strokeWidth={2.2} />
         </Animated.View>
       ) : null}
-      <Animated.View entering={calmEnter()} style={[styles.titles, !win && styles.lossTitles]}>
+      <Animated.View
+        entering={party ? pop(120) : calmEnter()}
+        style={[styles.titles, !win && styles.lossTitles]}
+      >
         <Text variant="display" align="center" color="textStrong" style={styles.title}>
           {win ? t.victory : t.defeat}
         </Text>
@@ -105,7 +115,7 @@ export function ResultHero({ outcome, ratingBefore, ratingAfter, placedBefore, s
 
       {foxSize > 0 ? (
         <Animated.View
-          entering={FadeIn.delay(150).duration(500)}
+          entering={party ? pop(260, 9) : FadeIn.delay(150).duration(500)}
           style={[styles.foxWrap, { width: foxSize, height: foxSize }]}
         >
           <Image
@@ -130,7 +140,7 @@ export function ResultHero({ outcome, ratingBefore, ratingAfter, placedBefore, s
           </Card>
         </Animated.View>
       ) : rated ? (
-        <Animated.View entering={calmEnter(250)}>
+        <Animated.View entering={party ? FadeInDown.delay(450).duration(400) : calmEnter(250)}>
           <DivisionProgress before={ratingBefore} after={ratingAfter} placedBefore={placedBefore} />
         </Animated.View>
       ) : null}

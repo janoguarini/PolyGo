@@ -1,5 +1,6 @@
+import * as Haptics from 'expo-haptics';
 import { RotateCcw } from 'lucide-react-native';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
@@ -21,6 +22,7 @@ import {
 import { TierBadge } from '@/features/profile/components/AchievementBadge';
 import { useRankLabels } from '@/features/ranked/strings';
 import { useStrings } from '@/i18n';
+import { playSound } from '@/lib/sounds';
 
 import { BattleAnalysisCard } from '../analysis/BattleAnalysis';
 import { Confetti } from './Confetti';
@@ -72,6 +74,16 @@ export function BattleResult({ result, onPlayAgain, onExit, reward }: Props) {
       ? null
       : rankUpKind(me.ratingBefore, me.ratingAfter, me.placedBefore ?? true, victory);
   const [celebrating, setCelebrating] = useState(rankUp !== null);
+  // Ganaste: acorde y vibración cuando cae el zorro (subir de rango ya trae su propio festejo).
+  const cheer = victory && rankUp === null;
+  useEffect(() => {
+    if (!cheer) return;
+    const timer = setTimeout(() => {
+      playSound('star3');
+      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [cheer]);
   // Victorias y derrotas llevan al zorro; empates y prácticas, el encabezado simple.
   const heroOutcome = practice
     ? null
