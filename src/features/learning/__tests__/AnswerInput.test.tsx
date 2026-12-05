@@ -2,8 +2,11 @@ import { fireEvent, render, screen, within } from '@testing-library/react-native
 
 import { checkAnswer } from '@shared/answers';
 import type { Exercise, ExercisePayload, UserAnswer } from '@shared/exercises';
+import { languageConfig } from '@shared/languages';
+import { readingDictionary } from '@shared/readings';
 
 import { AnswerInput, matchMeaningLabels } from '../components/AnswerInput';
+import { SessionLanguageContext } from '../readings';
 
 const mockSpeak = jest.fn();
 jest.mock('../speech', () => ({
@@ -143,6 +146,32 @@ describe('AnswerInput', () => {
     await fireEvent.changeText(screen.getByLabelText('Tu respuesta en inglés'), 'Hello');
     await fireEvent.press(check());
     expect(onSubmit).toHaveBeenCalledWith({ kind: 'text', value: 'Hello' });
+  });
+
+  it('chino: se escribe el pinyin sin tonos y se elige el carácter en la barra', async () => {
+    const ex = exercise({ type: 'translate_write', source: 'Adiós' }, 'zàijiàn');
+    const onSubmit = jest.fn<void, [UserAnswer]>();
+    await render(
+      <SessionLanguageContext.Provider
+        value={{
+          language: languageConfig('zh'),
+          readings: readingDictionary([{ text: '再见', romanization: 'zàijiàn' }]),
+          showReadings: true,
+          setShowReadings: () => {},
+        }}
+      >
+        <AnswerInput exercise={ex} seed="test" disabled={false} onSubmit={onSubmit} />
+      </SessionLanguageContext.Provider>,
+    );
+    const field = screen.getByLabelText('Tu respuesta en chino');
+    expect(screen.getByText('Escribe el pinyin y toca los caracteres')).toBeTruthy();
+    await fireEvent.changeText(field, 'zaijian');
+    await fireEvent.press(screen.getByRole('button', { name: '再见, zàijiàn' }));
+    await fireEvent.press(check());
+    expect(onSubmit).toHaveBeenCalledWith({ kind: 'text', value: '再见' });
+    expect(
+      checkAnswer({ ...ex, acceptedAnswers: ['再见'] }, { kind: 'text', value: '再见' }),
+    ).toEqual(expect.objectContaining({ correct: true }));
   });
 });
 

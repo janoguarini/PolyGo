@@ -17,9 +17,11 @@ import { useStrings } from '@/i18n';
 import { useTapBoard } from '@/lib/useTapBoard';
 
 import { shuffle, shuffleDifferent } from '../random';
+import { applyCandidate, buildImeIndex, composition, imeCandidates } from '../pinyinIme';
 import { TargetText, useSessionLanguage } from '../readings';
 import { prefetchSpeech, speak } from '../speech';
 import { answerInputStrings } from '../strings';
+import { PinyinCandidateBar } from './PinyinCandidateBar';
 import { WordOrderBoard } from './WordOrderBoard';
 
 interface Props {
@@ -156,10 +158,20 @@ function ChoiceInput({
 
 function TextInputAnswer({ exercise, disabled, onSubmit }: Props) {
   const styles = useStyles();
-  const { language } = useSessionLanguage();
+  const { language, readings } = useSessionLanguage();
   const t = useStrings(answerInputStrings);
   const [value, setValue] = useState('');
-  // En chino se escribe el pinyin (con números de tono: ni3 hao3).
+  // En chino se escribe el pinyin sin tonos y se eligen los caracteres en la barra de abajo (como
+  // un teclado chino). El pinyin con números o marcas (ni3 hao3, nǐ hǎo) sigue valiendo.
+  const ime = useMemo(
+    () =>
+      language.script === 'han' && readings && exercise.type !== 'complete_word'
+        ? buildImeIndex(readings)
+        : null,
+    [language.script, readings, exercise.type],
+  );
+  const typing = ime ? composition(value).text : '';
+  const candidates = useMemo(() => (ime ? imeCandidates(ime, typing) : []), [ime, typing]);
   const submit = () => value.trim() && onSubmit({ kind: 'text', value });
   return (
     <AnswerLayout
@@ -170,7 +182,13 @@ function TextInputAnswer({ exercise, disabled, onSubmit }: Props) {
     >
       {/* Con el teclado abierto de entrada, el espacio libre lo ocupa el teclado. */}
       <TextField
-        label={exercise.type === 'complete_word' ? t.completeWord : t.yourAnswer(language)}
+        label={
+          exercise.type === 'complete_word'
+            ? t.completeWord
+            : ime
+              ? t.yourAnswerChinese
+              : t.yourAnswer(language)
+        }
         value={value}
         onChangeText={setValue}
         editable={!disabled}
@@ -182,9 +200,25 @@ function TextInputAnswer({ exercise, disabled, onSubmit }: Props) {
         spellCheck={false}
         returnKeyType="done"
         onSubmitEditing={submit}
-        placeholder={language.script === 'han' ? t.pinyinPlaceholder : t.placeholder}
-        style={exercise.type === 'complete_word' ? styles.wordField : styles.textArea}
+        placeholder={
+          ime ? t.imePlaceholder : language.script === 'han' ? t.pinyinPlaceholder : t.placeholder
+        }
+        style={
+          exercise.type === 'complete_word'
+            ? styles.wordField
+            : ime
+              ? styles.hanArea
+              : styles.textArea
+        }
       />
+      {ime ? (
+        <PinyinCandidateBar
+          candidates={candidates}
+          typing={typing.trim()}
+          disabled={disabled}
+          onPick={(c) => setValue((v) => applyCandidate(v, c))}
+        />
+      ) : null}
     </AnswerLayout>
   );
 }
@@ -472,6 +506,15 @@ const useStyles = themedStyles(() =>
       lineHeight: 28,
       paddingTop: spacing.lg,
       paddingBottom: spacing.lg,
+      textAlignVertical: 'top',
+    },
+    // Chino: más bajo, para que la barra de caracteres quede a la vista encima del teclado.
+    hanArea: {
+      minHeight: 64,
+      fontSize: 24,
+      lineHeight: 32,
+      paddingTop: spacing.md,
+      paddingBottom: spacing.md,
       textAlignVertical: 'top',
     },
     wordField: { fontSize: 22, lineHeight: 28, minHeight: 60, textAlign: 'center' },
