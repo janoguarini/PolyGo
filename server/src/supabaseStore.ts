@@ -578,6 +578,28 @@ export function createSupabaseStore(
       if (error) throw error;
       return data as number;
     },
+
+    async recordMistakes(entry) {
+      // La función es nueva (record_battle_mistakes): todavía no está en los tipos generados.
+      const { data, error } = await (db as unknown as SupabaseClient).rpc(
+        'record_battle_mistakes',
+        {
+          p_user_id: entry.userId,
+          p_battle_id: entry.battleId,
+          p_language_code: entry.languageCode,
+          p_opponent_name: entry.opponentName,
+          p_mistakes: entry.mistakes.map((m) => ({
+            kind: m.kind,
+            item_id: m.itemId,
+            prompt: m.prompt,
+            expected: m.expected,
+            given: m.given,
+          })),
+        },
+      );
+      if (error) throw error;
+      return typeof data === 'number' ? data : 0;
+    },
   };
 }
 

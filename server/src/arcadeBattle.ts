@@ -1,13 +1,16 @@
 import {
   ARCADE,
   arcadeScore,
+  describeMistake,
   gradeArcade,
   isFrenzy,
   localizeChallenge,
+  MAX_MISTAKES_PER_BATTLE,
   toChallengeView,
   type ArcadeAnswerResult,
   type ArcadeRules,
   type ArcadeChallenge,
+  type ArcadeMistake,
   type ChallengeStream,
   type ChallengeView,
   type GradeOutcome,
@@ -54,6 +57,8 @@ interface ArcadeSeat {
    * mismo para todos; sólo cambia lo que se le muestra (localizeChallenge).
    */
   course: string | null;
+  /** Sólo personas: errores de la partida (uno por formato y palabra/frase), para el análisis. */
+  mistakes: Map<string, ArcadeMistake>;
 }
 
 /**
@@ -111,6 +116,7 @@ export class ArcadeBattle extends Battle {
         shownUpTo: 0,
         brain: p.isBot ? new ArcadeBotBrain(p.rating, random) : null,
         course: p.isBot ? null : (p.courseCode ?? null),
+        mistakes: new Map(),
       });
     }
   }
@@ -153,8 +159,15 @@ export class ArcadeBattle extends Battle {
     const outcome = gradeArcade(challenge, answer, new Set(state.solved.keys()));
     if (!outcome.valid) return reply({ ok: false, code: 'invalid_payload' });
     const result = this.resolve(seat, state, challenge, outcome);
+    // Una respuesta descartada por demasiado rápida no es un error de idioma: no se anota.
+    if (!result.correct && !result.tooFast) this.noteMistake(state, challenge, answer);
     reply({ ok: true, data: result });
     this.afterAnswer(seat, state, result.done);
+  }
+
+  /** Errores de un jugador en esta partida, en el orden en que los cometió. */
+  mistakesOf(userId: string): ArcadeMistake[] {
+    return [...(this.arcade.get(userId)?.mistakes.values() ?? [])];
   }
 
   override snapshot(userId: string): BattleSnapshot {
@@ -242,6 +255,15 @@ export class ArcadeBattle extends Battle {
   /** El desafío `index` como lo ve este jugador (con los textos de apoyo de su curso). */
   private challengeFor(state: ArcadeSeat, index: number): ArcadeChallenge {
     return localizeChallenge(this.stream.at(index), state.course);
+  }
+
+  /** Anota el error (el primero de cada formato y palabra/frase; con tope por partida). */
+  private noteMistake(state: ArcadeSeat, challenge: ArcadeChallenge, answer: unknown): void {
+    if (state.mistakes.size >= MAX_MISTAKES_PER_BATTLE) return;
+    const mistake = describeMistake(challenge, answer);
+    if (!mistake) return;
+    const key = `${mistake.kind}:${mistake.itemId}`;
+    if (!state.mistakes.has(key)) state.mistakes.set(key, mistake);
   }
 
   /** Puntúa con el reloj del servidor y avanza el progreso del jugador. */

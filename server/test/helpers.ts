@@ -6,6 +6,7 @@ import {
   StaleRatingError,
   type BattleStore,
   type CourseInfo,
+  type MistakesEntry,
   type PlayerInfo,
   type RankedBank,
   type RushPlayer,
@@ -374,5 +375,15 @@ export class FakeStore implements BattleStore {
 
   async cancelStaleBattles() {
     return 0;
+  }
+
+  /** Errores guardados por partida:usuario (como battle_mistakes). */
+  mistakes = new Map<string, MistakesEntry>();
+  failMistakes = false;
+
+  async recordMistakes(entry: MistakesEntry) {
+    if (this.failMistakes) throw new Error('db down');
+    this.mistakes.set(`${entry.battleId}:${entry.userId}`, entry);
+    return entry.mistakes.length;
   }
 }

@@ -347,7 +347,12 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
 
   async function finalize(battle: Battle, status: 'completed' | 'forfeited') {
     try {
-      const settled = await settleBattle(store, battle, status);
+      // Los errores se guardan a la par de la liquidación: cuando llega battle:finish, el análisis ya
+      // se puede abrir.
+      const [settled, mistakeCounts] = await Promise.all([
+        settleBattle(store, battle, status),
+        recordMistakes(battle),
+      ]);
       logger.info('battle_settled', {
         battleId: battle.id,
         status,
@@ -368,6 +373,9 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
           rating: settled.rating,
           calibration: settled.calibration,
           ...(battle.mode === 'friendly' ? { friendly: true } : {}),
+          ...(mistakeCounts.get(player.userId)
+            ? { mistakeCount: mistakeCounts.get(player.userId) }
+            : {}),
         };
         // Por si está desconectado justo ahora: al volver, battle:sync se lo entrega.
         rememberFinish(player.userId, result);
@@ -382,6 +390,36 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
     } finally {
       release(battle);
     }
+  }
+
+  /**
+   * Guarda los errores de cada persona (record_battle_mistakes) y devuelve cuántos quedaron por usuario.
+   * Nunca falla: sin guardar, la partida se informa igual y sin análisis.
+   */
+  async function recordMistakes(battle: Battle): Promise<Map<string, number>> {
+    const counts = new Map<string, number>();
+    if (!(battle instanceof ArcadeBattle)) return counts;
+    await Promise.all(
+      battle.players.map(async (player) => {
+        if (player.isBot) return;
+        const mistakes = battle.mistakesOf(player.userId);
+        if (mistakes.length === 0) return;
+        const opponent = battle.players.find((p) => p.userId !== player.userId);
+        try {
+          const saved = await store.recordMistakes({
+            userId: player.userId,
+            battleId: battle.id,
+            languageCode: battle.languageCode,
+            opponentName: opponent?.username ?? null,
+            mistakes,
+          });
+          if (saved > 0) counts.set(player.userId, saved);
+        } catch (err) {
+          logger.warn('mistakes_not_saved', { battleId: battle.id, err: String(err) });
+        }
+      }),
+    );
+    return counts;
   }
 
   /** Sin curso (catálogo sin leer): como antes de los cursos por idioma, todo el idioma. */

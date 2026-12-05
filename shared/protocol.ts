@@ -198,6 +198,11 @@ export interface BattleFinish {
   /** Sin dato = como antes (ranked mueve el ELO). */
   rating?: MatchRating;
   calibration?: CalibrationInfo | null;
+  /**
+   * Errores tuyos guardados para el análisis post-partida (get_battle_analysis). 0 o ausente: no hay
+   * análisis (sin errores, servidor viejo o no se pudieron guardar).
+   */
+  mistakeCount?: number;
 }
 
 /** Foto completa para retomar la partida tras reconectar. */
