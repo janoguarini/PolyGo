@@ -109,6 +109,11 @@ const PolygoWord = (props: WordCardProps, environment: WidgetEnvironment) => {
           {`“${props.example}”`}
         </Text>
       ) : null}
+      {!small && props.example && props.examplePinyin ? (
+        <Text modifiers={[font({ size: 11 }), foregroundStyle(label), lineLimit(2)]}>
+          {props.examplePinyin}
+        </Text>
+      ) : null}
     </VStack>
   );
 };

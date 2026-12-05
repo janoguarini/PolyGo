@@ -45,6 +45,11 @@ const PolygoWord = (input: WordCardProps) => {
           {`“${props.example}”`}
         </Text>
       ) : null}
+      {props.example && props.examplePinyin ? (
+        <Text color="#DDD6FE" maxLines={2} style={{ fontSize: 11 }}>
+          {props.examplePinyin}
+        </Text>
+      ) : null}
     </Column>
   );
 };

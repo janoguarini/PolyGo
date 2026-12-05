@@ -11,6 +11,7 @@ import {
   buildQuiz,
   buildWordTimeline,
   planHourlyTimeline,
+  withExamplePinyin,
   type HourlyPlan,
   withSchedule,
   type WordCadence,
@@ -125,6 +126,7 @@ export function syncWidgets(input: WidgetSyncInput): boolean {
   } else {
     timeline = buildWordTimeline(ranked, now, input.cadence ?? 'daily');
   }
+  timeline = withExamplePinyin(timeline, input.pool);
   if (Platform.OS === 'ios') {
     widgets.word.updateTimeline(timeline);
   } else {

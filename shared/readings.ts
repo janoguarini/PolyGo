@@ -116,3 +116,16 @@ export function unreadHan(text: string, dict: ReadingDictionary): string[] {
     .filter((s) => s.reading === null && hasHan(s.text))
     .map((s) => s.text);
 }
+
+/**
+ * Sílabas (una por carácter) → lectura de una palabra, como las escribe el curso: «dá àn» → «dá'àn»
+ * (apóstrofo antes de a, o, e) y «chà diǎn r» → «chàdiǎnr» («r» = erhua, pegada a la anterior).
+ */
+export function joinSyllables(syllables: readonly string[]): string {
+  let out = '';
+  for (const s of syllables) {
+    if (s === 'r') out += 'r';
+    else out += (out && /^[aoeāáǎàōóǒòēéěè]/.test(s) ? "'" : '') + s;
+  }
+  return out;
+}

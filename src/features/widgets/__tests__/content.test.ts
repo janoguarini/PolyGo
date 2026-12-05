@@ -10,6 +10,8 @@ import {
   nextHour,
   rankWidgetWords,
   toWordCard,
+  pinyinLine,
+  withExamplePinyin,
 } from '../content';
 
 const word = (
@@ -195,5 +197,40 @@ describe('buildQuiz', () => {
 
   it('sin palabras suficientes devuelve null', () => {
     expect(buildQuiz([], POOL.slice(0, 2), 's')).toBeNull();
+  });
+});
+
+describe('chino en el widget', () => {
+  const yibian = word('yibian', '一边', 'mientras (a la vez)', {
+    ipa: null,
+    romanization: 'yìbiān',
+    example_en: '我一边吃饭一边看电视。',
+  });
+  const pool = [
+    yibian,
+    word('wo', '我', 'yo', { ipa: null, romanization: 'wǒ' }),
+    word('chifan', '吃饭', 'comer', { ipa: null, romanization: 'chīfàn' }),
+    word('kan', '看', 'mirar', { ipa: null, romanization: 'kàn' }),
+    word('dianshi', '电视', 'televisión', { ipa: null, romanization: 'diànshì' }),
+  ];
+
+  it('el pinyin de la palabra va en la línea de la pronunciación', () => {
+    expect(toWordCard(yibian, 'daily').ipa).toBe('yìbiān');
+  });
+
+  it('el ejemplo lleva su línea de pinyin', () => {
+    expect(
+      pinyinLine('我一边吃饭一边看电视。', new Map(pool.map((w) => [w.text, w.romanization!]))),
+    ).toBe('wǒ yìbiān chīfàn yìbiān kàn diànshì.');
+    const [first] = withExamplePinyin(
+      [{ date: new Date(0), props: toWordCard(yibian, 'daily') }],
+      pool,
+    );
+    expect(first!.props.examplePinyin).toBe('wǒ yìbiān chīfàn yìbiān kàn diànshì.');
+  });
+
+  it('en otros idiomas no cambia nada', () => {
+    const timeline = [{ date: new Date(0), props: toWordCard(POOL[0]!, 'daily') }];
+    expect(withExamplePinyin(timeline, POOL)).toBe(timeline);
   });
 });

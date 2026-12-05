@@ -1,6 +1,8 @@
+import { hasHan, readingDictionary, type ReadingDictionary } from '@shared/readings';
 import { generateQuestions, type RushWord } from '@shared/wordRush';
 
 import type { WordProgressEntry, WordRow } from '@/features/learning/api';
+import { zhDisplaySegments } from '@/features/learning/zhFallbackReadings';
 import { seededRandom } from '@/features/learning/random';
 import { getStrings } from '@/i18n';
 
@@ -34,6 +36,8 @@ export interface WordCardProps {
   ipa: string;
   emoji: string;
   example: string;
+  /** Chino: el ejemplo en pinyin, debajo del ejemplo (opcional: las props viejas no lo traen). */
+  examplePinyin?: string;
   url: string;
   /** Android: agenda de tarjetas (ver withSchedule). iOS usa la timeline del sistema. */
   schedule?: ScheduledCard<WordCardProps>[];
@@ -99,11 +103,45 @@ export function toWordCard(word: WordRow, kind: WordCardKind): WordCardProps {
     label: getStrings(widgetStrings).labels[kind],
     text: capitalize(word.text),
     translation: capitalize(word.translation_es),
-    ipa: word.ipa ?? '',
+    // En chino no hay IPA: va el pinyin de la palabra en la misma línea.
+    ipa: word.ipa ?? word.romanization ?? '',
     emoji: word.emoji ?? '',
     example: word.example_en ?? '',
     url: WIDGET_LINKS.word,
   };
+}
+
+/** Texto en chino → una línea de pinyin («我一边吃饭。» → «wǒ yìbiān chīfàn.»). */
+export function pinyinLine(text: string, dict: ReadingDictionary): string {
+  let out = '';
+  for (const s of zhDisplaySegments(text, dict)) {
+    if (s.reading) out += (out && !/\s$/.test(out) ? ' ' : '') + s.reading;
+    else
+      out += s.text
+        .replace(/[，、]/g, ', ')
+        .replace(/。/g, '. ')
+        .replace(/！/g, '! ')
+        .replace(/？/g, '? ')
+        .replace(/[：；]/g, ': ');
+  }
+  return out
+    .replace(/\s+([,.!?:])/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** Chino: agrega el pinyin del ejemplo a cada tarjeta (con el diccionario del curso). */
+export function withExamplePinyin(
+  timeline: { date: Date; props: WordCardProps }[],
+  pool: readonly WordRow[],
+): { date: Date; props: WordCardProps }[] {
+  if (!timeline.some((e) => hasHan(e.props.example))) return timeline;
+  const dict = readingDictionary(pool);
+  return timeline.map((e) =>
+    hasHan(e.props.example)
+      ? { ...e, props: { ...e.props, examplePinyin: pinyinLine(e.props.example, dict) } }
+      : e,
+  );
 }
 
 /**
