@@ -55,6 +55,7 @@ import {
   type ReferralInvite,
   type ReferralMilestoneState,
 } from '@/features/referrals/api';
+import { trackSmartLinkCreated } from '@/features/referrals/smartLinks';
 import { referralStrings } from '@/features/referrals/strings';
 import { useStrings } from '@/i18n';
 import { inviteFriendsStrings } from '@/i18n/screens/invite-friends';
@@ -91,8 +92,10 @@ export default function InviteScreen() {
     );
   }
   const data = status.data;
-  const share = () =>
+  const share = () => {
     void Share.share({ message: `${r.shareMessage}\n${inviteLink(data.code)}` }).catch(() => {});
+    trackSmartLinkCreated('invite', true);
+  };
   // El sistema muestra Copiar junto a las apps para compartir.
   const shareCode = () => void Share.share({ message: data.code }).catch(() => {});
   const next = nextMilestone(data.qualified);

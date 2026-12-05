@@ -517,26 +517,59 @@ if (existsSync(join(src, 'app-ads.txt')))
 // OJO: publicar el sitio DURANTE un mantenimiento lo apaga (vuelve a este archivo).
 if (existsSync(join(src, 'status.json')))
   cpSync(join(src, 'status.json'), join(out, 'status.json'));
-// Enlaces de partida (https://polygoidiomas.com/jugar/?c=CÓDIGO, shared/gameLink.ts): la página para
-// quien no tiene la app (o si el enlace no la abrió) y los archivos que hacen que el teléfono abra la
-// app directo (Universal Links en iOS, App Links en Android). Cambiar la ruta exige un build nuevo.
-if (config.appLinks && existsSync(join(src, 'jugar', 'index.html'))) {
+// Enlaces inteligentes (shared/smartLinks.ts): /invitar, /logro, /victoria y /jugar. Una página por
+// ruta (la misma plantilla, website/src/enlace) para quien no tiene la app (o si el enlace no la abrió)
+// y los archivos que hacen que el teléfono abra la app directo (Universal Links en iOS, App Links en
+// Android). Las rutas están también en app.config.ts (APP_LINK_PATHS): cambiarlas exige un build nuevo.
+if (config.appLinks && existsSync(join(src, 'enlace', 'index.html'))) {
   const links = config.appLinks;
-  const vars = {
-    siteUrl: config.siteUrl,
-    playStoreUrl: config.playStoreUrl ?? '',
-    appStoreUrl: config.appStoreUrl ?? '',
-    androidPackage: links.androidPackage,
+  // Las URLs de tienda se pueden completar sin tocar el código (variables de entorno al armar el
+  // sitio). Una URL con forma inválida se descarta: la página dice «muy pronto», nunca un enlace roto.
+  const storeUrl = (raw, pattern, name) => {
+    const value = (raw ?? '').trim();
+    if (!value) return '';
+    if (pattern.test(value)) return value;
+    warnings.push(`${name} inválida (se ignora): ${value}`);
+    return '';
   };
-  const page = readFileSync(join(src, 'jugar', 'index.html'), 'utf8').replace(
-    /\{\{(\w+)\}\}/g,
-    (m, key) => {
-      if (!(key in vars)) throw new Error(`jugar/index.html: variable desconocida ${m}`);
-      return vars[key];
-    },
+  const appStoreUrl = storeUrl(
+    process.env.EXPO_PUBLIC_IOS_APP_STORE_URL || config.appStoreUrl,
+    /^https:\/\/apps\.apple\.com\/([a-z]{2}\/)?app\/([^/?#\s]+\/)?id\d+(\?[^#\s]*)?$/i,
+    'URL de App Store',
   );
-  mkdirSync(join(out, links.path.slice(1)), { recursive: true });
-  writeFileSync(join(out, links.path.slice(1), 'index.html'), page);
+  const playStoreUrl = storeUrl(
+    process.env.EXPO_PUBLIC_ANDROID_PLAY_STORE_URL || config.playStoreUrl,
+    /^https:\/\/play\.google\.com\/store\/apps\/details\?id=[a-zA-Z0-9._]+(&[^#\s]*)?$/,
+    'URL de Google Play',
+  );
+  if (!appStoreUrl) warnings.push('Sin URL de App Store: los enlaces en iPhone muestran «muy pronto»');
+  const og = {
+    invite: ['🎉 ¡Te invitaron a PolyGo!', 'Aprende idiomas jugando con tus amigos.'],
+    achievement: ['🏆 ¡Mira este logro en PolyGo!', 'Súmate y aprende idiomas jugando.'],
+    victory: ['⚔️ ¡Te desafiaron en PolyGo!', '¿Crees que puedes ganar?'],
+    challenge: ['🎉 ¡Te invitaron a jugar en PolyGo!', 'Toca para entrar a la partida.'],
+  };
+  const template = readFileSync(join(src, 'enlace', 'index.html'), 'utf8');
+  const routes = Object.entries(links.paths);
+  for (const [path, kind] of routes) {
+    if (!og[kind]) throw new Error(`appLinks.paths: tipo desconocido ${kind}`);
+    const vars = {
+      siteUrl: config.siteUrl,
+      playStoreUrl,
+      appStoreUrl,
+      androidPackage: links.androidPackage,
+      kind,
+      path,
+      ogTitle: og[kind][0],
+      ogDescription: og[kind][1],
+    };
+    const page = template.replace(/\{\{(\w+)\}\}/g, (m, key) => {
+      if (!(key in vars)) throw new Error(`enlace/index.html: variable desconocida ${m}`);
+      return vars[key];
+    });
+    mkdirSync(join(out, path.slice(1)), { recursive: true });
+    writeFileSync(join(out, path.slice(1), 'index.html'), page);
+  }
 
   mkdirSync(join(out, '.well-known'), { recursive: true });
   // iOS 13+ lee appIDs/components; las versiones viejas, appID/paths.
@@ -545,12 +578,12 @@ if (config.appLinks && existsSync(join(src, 'jugar', 'index.html'))) {
       apps: [],
       details: links.iosAppIds.map((id) => ({
         appIDs: [id],
-        components: [
-          { '/': links.path, comment: 'Enlace de partida sin barra final' },
-          { '/': `${links.path}/*`, comment: 'Enlace de partida (?c=CÓDIGO)' },
-        ],
+        components: routes.flatMap(([path, kind]) => [
+          { '/': path, comment: `${kind} sin barra final` },
+          { '/': `${path}/*`, comment: kind },
+        ]),
         appID: id,
-        paths: [links.path, `${links.path}/*`],
+        paths: routes.flatMap(([path]) => [path, `${path}/*`]),
       })),
     },
   };

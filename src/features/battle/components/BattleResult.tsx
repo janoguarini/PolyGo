@@ -1,11 +1,12 @@
 import * as Haptics from 'expo-haptics';
-import { RotateCcw } from 'lucide-react-native';
+import { RotateCcw, Share2 } from 'lucide-react-native';
 import { useEffect, useState, type ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Share, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import type { BattleFinish, PlayerResult } from '@shared/protocol';
 import { getRank } from '@shared/ranking';
+import { generateVictoryLink } from '@shared/smartLinks';
 import { accuracy } from '@shared/wordRush';
 
 import {
@@ -21,7 +22,9 @@ import {
 } from '@/design-system';
 import { TierBadge } from '@/features/profile/components/AchievementBadge';
 import { useRankLabels } from '@/features/ranked/strings';
+import { trackSmartLinkCreated } from '@/features/referrals/smartLinks';
 import { useStrings } from '@/i18n';
+import { smartLinkStrings } from '@/i18n/screens/smartLink';
 import { playSound } from '@/lib/sounds';
 
 import { BattleAnalysisCard } from '../analysis/BattleAnalysis';
@@ -37,16 +40,22 @@ interface Props {
   onExit: () => void;
   /** Recompensa bajo el encabezado (la XP de la partida: XpRewardCard). */
   reward?: ReactNode;
+  /**
+   * Código de invitación de quien juega (profiles.public_code): «Compartir victoria» lo pone en el
+   * enlace, así quien se instale desde ahí queda atribuido. Sin él, el enlace sale sin código.
+   */
+  inviteCode?: string | null;
 }
 
 const TITLES = { win: 'victory', loss: 'defeat', draw: 'draw' } as const;
 /** Emoji grande del encabezado: sólido y a color, como los del resto de la app. */
 const EMOJIS = { win: '🏆', loss: '💪', draw: '🤝', practice: '🎯' } as const;
 
-export function BattleResult({ result, onPlayAgain, onExit, reward }: Props) {
+export function BattleResult({ result, onPlayAgain, onExit, reward, inviteCode = null }: Props) {
   const styles = useStyles();
   const t = useStrings(battleStrings);
   const achievementTitle = useAchievementTitle();
+  const ts = useStrings(smartLinkStrings);
   const me = result.players.find((p) => p.slot === result.yourSlot)!;
   const opponent = result.players.find((p) => p.slot !== result.yourSlot);
   const practice = result.mode === 'practice';
@@ -185,6 +194,19 @@ export function BattleResult({ result, onPlayAgain, onExit, reward }: Props) {
         icon={<RotateCcw color={colors.onPrimary} size={20} />}
         onPress={onPlayAgain}
       />
+      {victory ? (
+        <Button
+          label={ts.shareVictory}
+          variant="secondary"
+          icon={<Share2 color={colors.text} size={20} />}
+          onPress={() => {
+            void Share.share({ message: ts.victoryMessage(generateVictoryLink(inviteCode)) }).catch(
+              () => {},
+            );
+            trackSmartLinkCreated('victory', Boolean(inviteCode));
+          }}
+        />
+      ) : null}
       <Button label={t.back} variant="ghost" onPress={onExit} />
       {victory ? <Confetti /> : null}
       {rankUp && celebrating && me.ratingBefore != null && me.ratingAfter != null ? (

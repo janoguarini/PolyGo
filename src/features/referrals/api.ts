@@ -6,6 +6,7 @@ import type { ReferralBadgeId, ReferralMissingStep } from '@shared/referrals';
 
 import { useAuth } from '@/features/auth/AuthProvider';
 import { getStrings } from '@/i18n';
+import { track } from '@/lib/analytics';
 import { callPendingRpc, isMissingRpc } from '@/lib/pendingRpc';
 
 import { referralStrings } from './strings';
@@ -59,7 +60,12 @@ export const referralKeys = {
 /** null = la migración todavía no está aplicada (la pantalla muestra "muy pronto"). */
 export async function fetchReferralStatus(): Promise<ReferralStatus | null> {
   try {
-    return await callPendingRpc<ReferralStatus>('get_referral_status');
+    const status = await callPendingRpc<ReferralStatus>('get_referral_status');
+    // Hitos que el servidor acaba de entregar (la acreditación ya ocurrió allá; esto sólo mide).
+    for (const g of status?.just_granted ?? []) {
+      track('referral_reward_credited', { milestone: g.milestone });
+    }
+    return status;
   } catch (error) {
     if (isMissingRpc(error)) return null;
     throw error;
@@ -107,7 +113,9 @@ export function useClaimReferral() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: claimReferral,
-    onSuccess: async () => {
+    onSuccess: async (res) => {
+      // Código cargado a mano (el camino de iOS para quien instaló desde un enlace).
+      track('referral_validated', { kind: 'manual', source: 'manual', status: res?.status ?? null });
       await clearPendingInviteCode();
       await qc.invalidateQueries({ queryKey: ['referrals'] });
     },
@@ -117,23 +125,64 @@ export function useClaimReferral() {
 // ---------- código recibido por enlace, guardado hasta que la cuenta esté lista ----------
 const PENDING_KEY = 'polygo.pendingInviteCode';
 
-/** Guarda el código de un enlace de invitación (antes de tener cuenta o de terminar el registro). */
-export async function savePendingInviteCode(code: string): Promise<void> {
+/** De dónde vino el código guardado (para medir qué contenido trae más invitados). */
+export interface PendingReferral {
+  code: string;
+  /** Tipo de enlace: invite, achievement, victory, challenge (o 'legacy' para polygo://invite/…). */
+  kind: string;
+  /** link = se abrió un enlace con la app instalada; install_referrer = vino por Google Play. */
+  source: 'link' | 'install_referrer';
+  savedAt: string;
+}
+
+/**
+ * Guarda el código de un enlace (antes de tener cuenta o de terminar el registro). Sobrevive a que se
+ * cierre la app. Sólo es una sugerencia: el servidor (claim_referral) decide si vale y una atribución
+ * ya confirmada no se puede cambiar desde acá.
+ */
+export async function savePendingInviteCode(
+  code: string,
+  meta: Pick<PendingReferral, 'kind' | 'source'> = { kind: 'legacy', source: 'link' },
+): Promise<void> {
+  const value = JSON.stringify({ code, ...meta, savedAt: new Date().toISOString() });
   try {
-    if (Platform.OS === 'web') globalThis.localStorage?.setItem(PENDING_KEY, code);
-    else await SecureStore.setItemAsync(PENDING_KEY, code);
+    if (Platform.OS === 'web') globalThis.localStorage?.setItem(PENDING_KEY, value);
+    else await SecureStore.setItemAsync(PENDING_KEY, value);
   } catch {
     // Sin almacenamiento el usuario puede cargar el código a mano en Invitar amigos.
   }
 }
 
-export async function readPendingInviteCode(): Promise<string | null> {
+/** Lo guardado (acepta también el formato viejo: el código solo, sin JSON). */
+export async function readPendingReferral(): Promise<PendingReferral | null> {
+  let raw: string | null = null;
   try {
-    if (Platform.OS === 'web') return globalThis.localStorage?.getItem(PENDING_KEY) ?? null;
-    return await SecureStore.getItemAsync(PENDING_KEY);
+    raw =
+      Platform.OS === 'web'
+        ? (globalThis.localStorage?.getItem(PENDING_KEY) ?? null)
+        : await SecureStore.getItemAsync(PENDING_KEY);
   } catch {
     return null;
   }
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw) as Partial<PendingReferral>;
+    if (typeof parsed?.code === 'string') {
+      return {
+        code: parsed.code,
+        kind: typeof parsed.kind === 'string' ? parsed.kind : 'legacy',
+        source: parsed.source === 'install_referrer' ? 'install_referrer' : 'link',
+        savedAt: typeof parsed.savedAt === 'string' ? parsed.savedAt : '',
+      };
+    }
+  } catch {
+    // formato viejo: el código solo
+  }
+  return { code: raw, kind: 'legacy', source: 'link', savedAt: '' };
+}
+
+export async function readPendingInviteCode(): Promise<string | null> {
+  return (await readPendingReferral())?.code ?? null;
 }
 
 export async function clearPendingInviteCode(): Promise<void> {

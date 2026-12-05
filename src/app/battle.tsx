@@ -63,6 +63,7 @@ import { FramedAvatar } from '@/features/cosmetics/FramedAvatar';
 import { SessionLanguageProvider } from '@/features/learning/SessionLanguageProvider';
 import { setSpeechLanguage } from '@/features/learning/speech';
 import { useMyProfile } from '@/features/profile/hooks';
+import { trackSmartLinkCreated } from '@/features/referrals/smartLinks';
 import { useXp, type XpState } from '@/features/xp/api';
 import { XpRewardCard } from '@/features/xp/XpRewardCard';
 import { useRankLabels } from '@/features/ranked/strings';
@@ -437,7 +438,8 @@ function Body({
   const cancelMessages = useStrings(cancelStrings);
   const me = state.players.find((p) => p.slot === state.yourSlot);
   const opponent = opponentPlayer(state);
-  const myRating = useMyProfile().data?.rating;
+  const mine = useMyProfile().data;
+  const myRating = mine?.rating;
 
   switch (state.phase) {
     case 'idle':
@@ -617,6 +619,7 @@ function Body({
             result={state.result}
             onPlayAgain={withPacedAd(() => onRetry())}
             onExit={withPacedAd(onExit)}
+            inviteCode={mine?.profile.public_code ?? null}
             reward={
               // Sólo las ranked con ELO dan XP (ganar o perder); el resultado ya llega liquidado.
               battleGivesXp(state.result) ? (
@@ -663,14 +666,18 @@ function ChallengeWaiting({
   const t = useStrings(battleScreenStrings);
   // El idioma del desafío (el elegido al crearlo) o, sin dato, el que estudia.
   const chosen = useLocalSearchParams<{ language?: string }>().language;
-  const studied = useMyProfile().data?.profile.target_language;
+  const me = useMyProfile().data?.profile;
+  const studied = me?.target_language;
+  // Código de invitación de quien comparte: el enlace lo lleva para atribuir a quien se instale.
+  const myRef = me?.public_code ?? null;
   const language = languageConfig(chosen ?? studied).code;
   const share = useCallback(() => {
-    const link = gameLink(code);
+    const link = gameLink(code, myRef);
     void Share.share({
       message: t.shareMessage(code, language, link),
     }).catch(() => {});
-  }, [code, language, t]);
+    trackSmartLinkCreated('challenge', Boolean(myRef));
+  }, [code, language, t, myRef]);
   if (inviteeName) {
     return (
       <View style={styles.center}>

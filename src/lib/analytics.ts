@@ -60,7 +60,15 @@ export type AnalyticsEvent =
   | 'coach_diagnostic_completed'
   | 'coach_session_completed'
   | 'ranked_training_started'
-  | 'ranked_training_completed';
+  | 'ranked_training_completed'
+  // Enlaces inteligentes y referidos (shared/smartLinks.ts, src/features/referrals/smartLinks.ts).
+  // `kind` = invite | achievement | victory | challenge | party: qué contenido trae más invitados.
+  | 'smart_link_created'
+  | 'smart_link_app_opened'
+  | 'referral_code_captured'
+  | 'referral_validated'
+  | 'referral_rejected'
+  | 'referral_reward_credited';
 
 type Props = Record<string, string | number | boolean | null | undefined>;
 

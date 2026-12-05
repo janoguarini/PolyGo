@@ -30,6 +30,7 @@ import { useBattleStore } from '@/features/battle/store';
 import { useBattleSession, useNow } from '@/features/battle/useBattleSession';
 import { setSpeechLanguage } from '@/features/learning/speech';
 import { useMyProfile } from '@/features/profile/hooks';
+import { trackSmartLinkCreated } from '@/features/referrals/smartLinks';
 import { getStrings, useStrings } from '@/i18n';
 import { partyStrings } from '@/i18n/screens/party';
 import { plusStrings } from '@/i18n/screens/plus';
@@ -63,7 +64,10 @@ export default function PartyScreen() {
   }, []);
 
   // La sala puede ser en otro idioma: mientras dura, la voz habla ese idioma.
-  const profileLanguage = useMyProfile().data?.profile.target_language;
+  const myProfile = useMyProfile().data?.profile;
+  const profileLanguage = myProfile?.target_language;
+  // Código de invitación de quien comparte: el enlace lo lleva para atribuir a quien se instale.
+  const myRef = myProfile?.public_code ?? null;
   const roomLanguage = state.languageCode;
   useEffect(() => {
     if (!roomLanguage || roomLanguage === profileLanguage) return;
@@ -131,9 +135,10 @@ export default function PartyScreen() {
   const share = useCallback(() => {
     if (!code) return;
     void Share.share({
-      message: getStrings(partyStrings).shareMessage(code, gameLink(code)),
+      message: getStrings(partyStrings).shareMessage(code, gameLink(code, myRef)),
     }).catch(() => {});
-  }, [code]);
+    trackSmartLinkCreated('party', Boolean(myRef));
+  }, [code, myRef]);
 
   const plusCta = useStrings(plusStrings).cta;
 

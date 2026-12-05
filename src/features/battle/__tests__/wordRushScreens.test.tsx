@@ -17,6 +17,7 @@ jest.mock('@/lib/sounds', () => ({ playSound: jest.fn() }));
 jest.mock('expo-haptics', () => ({
   impactAsync: jest.fn(),
   notificationAsync: jest.fn(),
+  selectionAsync: jest.fn(),
   ImpactFeedbackStyle: { Light: 'light', Heavy: 'heavy' },
   NotificationFeedbackType: { Success: 'success', Error: 'error', Warning: 'warning' },
 }));
@@ -314,6 +315,36 @@ describe('resultado de Word Rush', () => {
     expect(screen.getByText('1000')).toBeTruthy();
     expect(screen.getByText('1012')).toBeTruthy();
     expect(screen.getByText(/\+12/)).toBeTruthy();
+  });
+
+  it('victoria: «Compartir victoria» manda el enlace con el código de invitación', async () => {
+    const { Share } = jest.requireActual<typeof import('react-native')>('react-native');
+    const spy = jest.spyOn(Share, 'share').mockResolvedValue({ action: 'sharedAction', activityType: undefined });
+    await render(
+      <BattleResult
+        result={finish({}, {})}
+        onPlayAgain={jest.fn()}
+        onExit={jest.fn()}
+        inviteCode="PG-ABC123"
+      />,
+    );
+    await fireEvent.press(screen.getByRole('button', { name: 'Compartir victoria' }));
+    expect(spy).toHaveBeenCalledWith({
+      message: expect.stringContaining('https://polygoidiomas.com/victoria/?ref=PG-ABC123'),
+    });
+    spy.mockRestore();
+  });
+
+  it('derrota: no ofrece compartir', async () => {
+    await render(
+      <BattleResult
+        result={finish({}, { outcome: 'loss' })}
+        onPlayAgain={jest.fn()}
+        onExit={jest.fn()}
+        inviteCode="PG-ABC123"
+      />,
+    );
+    expect(screen.queryByRole('button', { name: 'Compartir victoria' })).toBeNull();
   });
 });
 

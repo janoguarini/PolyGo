@@ -52,7 +52,11 @@ function fileFor(path) {
 
 const pages = new Map(htmlFiles.map((f) => [f, readFileSync(join(dist, f), 'utf8')]));
 const idsOf = (html) => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
-const UTILITY = new Set(['404.html', 'jugar/index.html']);
+// La 404 y las páginas de enlaces inteligentes (/invitar/, /logro/, /victoria/, /jugar/; noindex).
+const UTILITY = new Set([
+  '404.html',
+  ...Object.keys(config.appLinks?.paths ?? {}).map((p) => `${p.slice(1)}/index.html`),
+]);
 const localeOf = (file) => LOCALES.find((l) => l.dir && file.startsWith(`${l.dir}/`)) ?? LOCALES[0];
 
 for (const [file, html] of pages) {

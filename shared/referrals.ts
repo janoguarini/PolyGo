@@ -8,6 +8,7 @@
  */
 
 import type { SeasonBadgeId } from './cosmeticRewards';
+import { APP_URL, generateReferralLink } from './smartLinks';
 
 /** Insignias de invitaciones (las entrega refresh_referrals). */
 export type ReferralBadgeId = 'recruiter' | 'ambassador' | 'elite_inviter';
@@ -77,11 +78,13 @@ export function missingStepLabel(step: ReferralMissingStep | null | undefined): 
   }
 }
 
-/** Dominio público para los enlaces de invitación. */
-export const INVITE_BASE_URL = 'https://polygo.app/invite/';
-
+/**
+ * Enlace de invitación (https://polygoidiomas.com/invitar/?ref=PG-XXXXXX). Lo arma el generador
+ * central (shared/smartLinks.ts). Antes apuntaba a polygo.app/invite/…, un dominio que no es de
+ * PolyGo: esos enlaces viejos no se pueden recuperar.
+ */
 export function inviteLink(code: string): string {
-  return `${INVITE_BASE_URL}${code}`;
+  return generateReferralLink(code) ?? APP_URL;
 }
 
 /**

@@ -23,6 +23,7 @@ import { useApplySoundEffectsPref } from '@/features/preferences/soundEffects';
 import { useQueryDiskCache } from '@/features/learning/useQueryDiskCache';
 import { useMyProfile } from '@/features/profile/hooks';
 import { ReferralBootstrap } from '@/features/referrals/ReferralBootstrap';
+import { captureInstallReferrerOnce } from '@/features/referrals/smartLinks';
 import { avatarPhotoUrl } from '@/lib/avatarPhoto';
 import { envProblems } from '@/lib/env';
 import { configureNotifications } from '@/features/reminders/notifications';
@@ -46,6 +47,8 @@ export default function RootLayout() {
     // Sesión cerrada en otro lado o revocada: se detecta y se vuelve al inicio de sesión (no queda trabada).
     installSessionGuard();
     void hydrateInterfaceLanguage();
+    // Android instalado desde un enlace compartido: recupera el código de invitación (una vez).
+    void captureInstallReferrerOnce();
   }, []);
   return (
     <ThemeProvider>

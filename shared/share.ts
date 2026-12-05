@@ -39,3 +39,24 @@ export function shareRef(a: ShareAchievement): string {
       return `level:${a.language}:${a.level}`;
   }
 }
+
+/**
+ * El logro en el enlace compartido (?a=…, shared/smartLinks.ts): 'rank-gold', 'streak-30',
+ * 'level-a1-en'. Sólo describe qué se compartió (para la página y la analítica); nunca reemplaza al
+ * código de invitación ni paga nada.
+ */
+export function achievementLinkToken(a: ShareAchievement): string {
+  const slug = (v: string | number) =>
+    String(v)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
+  switch (a.kind) {
+    case 'rank':
+      return `rank-${slug(a.tier)}`;
+    case 'streak':
+      return `streak-${a.days}`;
+    case 'level':
+      return `level-${slug(a.level)}-${slug(a.language)}`;
+  }
+}

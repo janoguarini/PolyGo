@@ -25,10 +25,10 @@ export const shareStrings = defineStrings({
     notNow: 'Ahora no',
     shareError: 'No se pudo compartir. Inténtalo de nuevo.',
     shareDialogTitle: 'Compartir logro',
-    shareMessage: (code: string | null) =>
+    shareMessage: (code: string | null, link: string) =>
       code
-        ? `¡Mira mi logro en PolyGo! Súmate con mi código ${code} 👉 https://polygoidiomas.com`
-        : '¡Mira mi logro en PolyGo! 👉 https://polygoidiomas.com',
+        ? `¡Mira mi logro en PolyGo! Súmate con mi código ${code} 👉 ${link}`
+        : `¡Mira mi logro en PolyGo! 👉 ${link}`,
     cardA11y: (headline: string, sub: string) => `Tarjeta para compartir: ${headline} ${sub}`,
     // Festejos que abren la tarjeta
     shareAchievement: 'Compartir logro',
@@ -54,10 +54,10 @@ export const shareStrings = defineStrings({
     notNow: 'Not now',
     shareError: "Couldn't share. Try again.",
     shareDialogTitle: 'Share achievement',
-    shareMessage: (code: string | null) =>
+    shareMessage: (code: string | null, link: string) =>
       code
-        ? `Check out my achievement on PolyGo! Join with my code ${code} 👉 https://polygoidiomas.com`
-        : 'Check out my achievement on PolyGo! 👉 https://polygoidiomas.com',
+        ? `Check out my achievement on PolyGo! Join with my code ${code} 👉 ${link}`
+        : `Check out my achievement on PolyGo! 👉 ${link}`,
     cardA11y: (headline: string, sub: string) => `Share card: ${headline} ${sub}`,
     shareAchievement: 'Share achievement',
     levelDoneTitle: (level: string) => `You finished ${level}!`,
@@ -82,10 +82,10 @@ export const shareStrings = defineStrings({
     notNow: 'Agora não',
     shareError: 'Não foi possível compartilhar. Tente de novo.',
     shareDialogTitle: 'Compartilhar conquista',
-    shareMessage: (code: string | null) =>
+    shareMessage: (code: string | null, link: string) =>
       code
-        ? `Olha minha conquista no PolyGo! Entre com meu código ${code} 👉 https://polygoidiomas.com`
-        : 'Olha minha conquista no PolyGo! 👉 https://polygoidiomas.com',
+        ? `Olha minha conquista no PolyGo! Entre com meu código ${code} 👉 ${link}`
+        : `Olha minha conquista no PolyGo! 👉 ${link}`,
     cardA11y: (headline: string, sub: string) => `Cartão para compartilhar: ${headline} ${sub}`,
     shareAchievement: 'Compartilhar conquista',
     levelDoneTitle: (level: string) => `Você terminou o ${level}!`,
@@ -110,10 +110,10 @@ export const shareStrings = defineStrings({
     notNow: 'Non ora',
     shareError: 'Non è stato possibile condividere. Riprova.',
     shareDialogTitle: 'Condividi traguardo',
-    shareMessage: (code: string | null) =>
+    shareMessage: (code: string | null, link: string) =>
       code
-        ? `Guarda il mio traguardo su PolyGo! Unisciti con il mio codice ${code} 👉 https://polygoidiomas.com`
-        : 'Guarda il mio traguardo su PolyGo! 👉 https://polygoidiomas.com',
+        ? `Guarda il mio traguardo su PolyGo! Unisciti con il mio codice ${code} 👉 ${link}`
+        : `Guarda il mio traguardo su PolyGo! 👉 ${link}`,
     cardA11y: (headline: string, sub: string) => `Scheda da condividere: ${headline} ${sub}`,
     shareAchievement: 'Condividi traguardo',
     levelDoneTitle: (level: string) => `Hai finito ${level}!`,
@@ -138,10 +138,10 @@ export const shareStrings = defineStrings({
     notNow: 'Pas maintenant',
     shareError: 'Impossible de partager. Réessaie.',
     shareDialogTitle: 'Partager un succès',
-    shareMessage: (code: string | null) =>
+    shareMessage: (code: string | null, link: string) =>
       code
-        ? `Regarde mon succès sur PolyGo ! Rejoins-moi avec mon code ${code} 👉 https://polygoidiomas.com`
-        : 'Regarde mon succès sur PolyGo ! 👉 https://polygoidiomas.com',
+        ? `Regarde mon succès sur PolyGo ! Rejoins-moi avec mon code ${code} 👉 ${link}`
+        : `Regarde mon succès sur PolyGo ! 👉 ${link}`,
     cardA11y: (headline: string, sub: string) => `Carte à partager : ${headline} ${sub}`,
     shareAchievement: 'Partager le succès',
     levelDoneTitle: (level: string) => `Tu as terminé ${level} !`,

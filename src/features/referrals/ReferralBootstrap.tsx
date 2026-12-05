@@ -4,16 +4,12 @@ import { AppState } from 'react-native';
 
 import { syncCosmetics } from '@/features/cosmetics/api';
 
-import {
-  claimReferral,
-  clearPendingInviteCode,
-  readPendingInviteCode,
-  syncMyReferral,
-} from './api';
+import { syncMyReferral } from './api';
+import { processPendingReferral } from './smartLinks';
 
 /**
  * Montado con la sesión lista (registro terminado). Al abrir la app y al volver a primer plano:
- * - canjea el código de invitación guardado por un enlace (una vez; el servidor decide si vale),
+ * - canjea el código guardado por un enlace o por Google Play (una vez; el servidor decide si vale),
  * - reevalúa la propia invitación (para que el referente reciba su premio cuando cumplís),
  * - concilia los exclusivos de Plus (si venció, se pausan sin borrar nada).
  * Todo es idempotente en el servidor; los errores no interrumpen al usuario.
@@ -26,17 +22,7 @@ export function ReferralBootstrap() {
       if (running) return;
       running = true;
       try {
-        const code = await readPendingInviteCode();
-        if (code) {
-          try {
-            await claimReferral(code);
-            await clearPendingInviteCode();
-          } catch (error) {
-            // Un rechazo del servidor es definitivo (código inválido, cuenta vieja...): se descarta.
-            // Un error de red deja el código para el próximo intento.
-            if ((error as { code?: string } | null)?.code) await clearPendingInviteCode();
-          }
-        }
+        await processPendingReferral();
         await syncMyReferral().catch(() => null);
         const res = await syncCosmetics().catch(() => null);
         if (res && (res.suspended.length || res.restored.length)) {

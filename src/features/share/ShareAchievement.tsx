@@ -25,12 +25,14 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { SHARE_REWARD_POLYS, type ShareAchievement } from '@shared/share';
+import { SHARE_REWARD_POLYS, achievementLinkToken, type ShareAchievement } from '@shared/share';
+import { generateAchievementLink } from '@shared/smartLinks';
 
 import { calmEnter, PolyCoin } from '@/design-system';
 import { Confetti } from '@/features/battle/components/Confetti';
 import { useMyProfile } from '@/features/profile/hooks';
 import { useReferralStatus } from '@/features/referrals/api';
+import { trackSmartLinkCreated } from '@/features/referrals/smartLinks';
 import { useStrings } from '@/i18n';
 import { playSound } from '@/lib/sounds';
 
@@ -117,16 +119,19 @@ export function ShareAchievementView({
       const uri = await captureRef(cardRef, { format: 'png', quality: 1, result: 'tmpfile' });
       let shared: boolean;
       if (Platform.OS === 'ios') {
-        // iOS: imagen + texto con el enlace; avisa si se canceló.
-        const result = await Share.share({ url: uri, message: t.shareMessage(code) });
+        // iOS: imagen + texto con el enlace inteligente (lleva el código); avisa si se canceló.
+        const link = generateAchievementLink(achievementLinkToken(achievement), code);
+        const result = await Share.share({ url: uri, message: t.shareMessage(code, link) });
         shared = result.action === Share.sharedAction;
       } else {
-        // Android no confirma si se compartió: cerrar la hoja cuenta.
+        // Android no confirma si se compartió: cerrar la hoja cuenta. expo-sharing comparte sólo el
+        // archivo (sin texto): el enlace no viaja, pero la tarjeta muestra el código y el sitio.
         const Sharing = await import('expo-sharing');
         await Sharing.shareAsync(uri, { mimeType: 'image/png', dialogTitle: t.shareDialogTitle });
         shared = true;
       }
       if (shared) {
+        trackSmartLinkCreated('achievement', Boolean(code));
         await claim(achievement);
         setClaimed(true);
         onClose();

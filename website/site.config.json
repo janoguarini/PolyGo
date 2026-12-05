@@ -20,7 +20,12 @@
   },
   "indexable": true,
   "appLinks": {
-    "path": "/jugar",
+    "paths": {
+      "/invitar": "invite",
+      "/logro": "achievement",
+      "/victoria": "victory",
+      "/jugar": "challenge"
+    },
     "iosAppIds": ["XM57338W95.com.polygoidiomas.app"],
     "androidPackage": "com.polygoidioma.app",
     "androidSha256": []

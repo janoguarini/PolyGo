@@ -41,7 +41,12 @@
         {
           "action": "VIEW",
           "autoVerify": true,
-          "data": [{ "scheme": "https", "host": "polygoidiomas.com", "pathPrefix": "/jugar" }],
+          "data": [
+            { "scheme": "https", "host": "polygoidiomas.com", "pathPrefix": "/invitar" },
+            { "scheme": "https", "host": "polygoidiomas.com", "pathPrefix": "/logro" },
+            { "scheme": "https", "host": "polygoidiomas.com", "pathPrefix": "/victoria" },
+            { "scheme": "https", "host": "polygoidiomas.com", "pathPrefix": "/jugar" }
+          ],
           "category": ["BROWSABLE", "DEFAULT"]
         }
       ],
