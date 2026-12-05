@@ -3,7 +3,7 @@ import * as Haptics from 'expo-haptics';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import type { ArcadeAnswer } from '@shared/arcade';
-import type { BattleFinish, BattleMode, ErrorCode } from '@shared/protocol';
+import type { BattleFinish, BattleMode, ErrorCode, PartySettings } from '@shared/protocol';
 
 import { notifyBattleInvite } from '@/features/friends/push';
 import { prefetchSpeech } from '@/features/learning/speech';
@@ -71,7 +71,12 @@ export function useBattleSession() {
   const hostingRef = useRef<string | null>(null);
   const declinePollRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   /** Sala en la que se está (para volver a entrar al reconectar y salir al cerrar la pantalla). */
-  const partyRef = useRef<{ role: 'host' | 'guest'; code: string } | null>(null);
+  const partyRef = useRef<{
+    role: 'host' | 'guest';
+    code: string;
+    /** Lo último que eligió el anfitrión: si el servidor se reinicia, la reabre con eso. */
+    settings?: PartySettings;
+  } | null>(null);
 
   /** Entra (o vuelve a entrar) a la sala. */
   const enterParty = useCallback(
@@ -81,10 +86,19 @@ export function useBattleSession() {
       const attempt = (n: number) =>
         socket
           .timeout(ACK_TIMEOUT_MS)
-          .emitWithAck(party.role === 'host' ? 'party:host' : 'party:join', { code: party.code })
+          .emitWithAck(party.role === 'host' ? 'party:host' : 'party:join', {
+            code: party.code,
+            ...(party.role === 'host' ? party.settings : {}),
+          })
           .then((res) => {
             if (partyRef.current !== party) return;
-            if (res.ok) return dispatch({ type: 'party_lobby', lobby: res.data });
+            if (res.ok) {
+              party.settings = {
+                languageCode: res.data.languageCode,
+                difficulty: res.data.difficulty,
+              };
+              return dispatch({ type: 'party_lobby', lobby: res.data });
+            }
             if (rejoin && res.code === 'party_not_found' && n < PARTY_REJOIN_TRIES) {
               setTimeout(() => void attempt(n + 1), PARTY_REJOIN_MS);
               return;
@@ -358,6 +372,27 @@ export function useBattleSession() {
     }
   }, []);
 
+  /** El anfitrión cambia idioma o dificultad en la sala. Devuelve el error (o null). */
+  const partySettings = useCallback(
+    async (settings: PartySettings): Promise<ErrorCode | 'connection' | null> => {
+      const socket = socketRef.current;
+      if (!socket?.connected) return 'connection';
+      try {
+        const res = await socket.timeout(ACK_TIMEOUT_MS).emitWithAck('party:settings', settings);
+        if (!res.ok) return res.code;
+        const party = partyRef.current;
+        if (party) {
+          party.settings = { languageCode: res.data.languageCode, difficulty: res.data.difficulty };
+        }
+        dispatch({ type: 'party_lobby', lobby: res.data });
+        return null;
+      } catch {
+        return 'connection';
+      }
+    },
+    [dispatch],
+  );
+
   /** Del resultado, de vuelta a la sala (para jugar otra). */
   const partyBack = useCallback(() => dispatch({ type: 'party_back' }), [dispatch]);
 
@@ -544,7 +579,17 @@ export function useBattleSession() {
     [dispatch, stopDeclinePoll],
   );
 
-  return { start, ready, answer, arcadeAnswer, leave, startParty, startPartyGame, partyBack };
+  return {
+    start,
+    ready,
+    answer,
+    arcadeAnswer,
+    leave,
+    startParty,
+    startPartyGame,
+    partySettings,
+    partyBack,
+  };
 }
 
 /** Reloj local que se actualiza cada `intervalMs` (para cuentas regresivas). */

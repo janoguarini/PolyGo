@@ -253,3 +253,67 @@ test('ranking de la sala: puntos, después aciertos, después precisión; empate
     ],
   );
 });
+
+test('sala: el anfitrión cambia idioma y dificultad desde la sala; la partida sale con eso', async () => {
+  const store = setup().withParty('AJUSTE', 'ana');
+  const { url } = await startServer(store);
+  const ana = await client(url, 'ana');
+  const beto = await client(url, 'beto');
+  const opened = await ana.emitWithAck('party:host', { code: 'AJUSTE' });
+  assert.ok(opened.ok);
+  assert.equal(opened.data.difficulty, 'auto');
+  assert.equal(opened.data.languageCode, 'en');
+  assert.ok((await beto.emitWithAck('party:join', { code: 'AJUSTE' })).ok);
+
+  // Sólo el anfitrión, y sólo idiomas con Ranked y dificultades conocidas.
+  assert.deepEqual(await beto.emitWithAck('party:settings', { difficulty: 'b2' }), {
+    ok: false,
+    code: 'not_party_host',
+  });
+  assert.deepEqual(await ana.emitWithAck('party:settings', { languageCode: 'xx' }), {
+    ok: false,
+    code: 'language_unavailable',
+  });
+  assert.deepEqual(
+    // @ts-expect-error: dificultad inválida a propósito.
+    await ana.emitWithAck('party:settings', { difficulty: 'imposible' }),
+    { ok: false, code: 'invalid_payload' },
+  );
+
+  const seen = next(beto, 'party:lobby', 4_000, (l) => l.languageCode === 'it');
+  const changed = await ana.emitWithAck('party:settings', { languageCode: 'it', difficulty: 'b1' });
+  assert.ok(changed.ok);
+  assert.equal(changed.data.difficulty, 'b1');
+  const lobby = await seen;
+  assert.equal(lobby.difficulty, 'b1');
+  assert.equal(lobby.isHost, false);
+
+  const start = next(beto, 'battle:start');
+  assert.ok((await ana.emitWithAck('party:start')).ok);
+  const snap = await start;
+  // En italiano: cada uno con su rating en ese idioma (el inicial si no lo estudia).
+  assert.equal(snap.languageCode, 'it');
+  assert.deepEqual(
+    snap.players.map((p) => p.rating),
+    [100, 100],
+  );
+  // Durante la partida no se cambia nada.
+  assert.deepEqual(await ana.emitWithAck('party:settings', { difficulty: 'a1' }), {
+    ok: false,
+    code: 'already_in_battle',
+  });
+});
+
+test('sala: tras un reinicio, el anfitrión la reabre con el idioma y la dificultad que tenía', async () => {
+  const store = setup().withParty('REABRE', 'ana');
+  const { url } = await startServer(store);
+  const ana = await client(url, 'ana');
+  const res = await ana.emitWithAck('party:host', {
+    code: 'REABRE',
+    languageCode: 'fr',
+    difficulty: 'c1',
+  });
+  assert.ok(res.ok);
+  assert.equal(res.data.languageCode, 'fr');
+  assert.equal(res.data.difficulty, 'c1');
+});

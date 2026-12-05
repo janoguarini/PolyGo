@@ -14,6 +14,8 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import type { PartySettings } from '@shared/protocol';
+
 import { ArcadeStage } from '@/features/battle/arcade/ArcadeStage';
 import { arcade, arcadeText } from '@/features/battle/arcade/theme';
 import { battleErrorMessage, battleServerConfigured } from '@/features/battle/client';
@@ -116,6 +118,15 @@ export default function PartyScreen() {
     if (error) Alert.alert(battleErrorMessage(error));
   }, [session]);
 
+  const changeSettings = useCallback(
+    async (settings: PartySettings) => {
+      const error = await session.partySettings(settings);
+      if (error) Alert.alert(battleErrorMessage(error));
+      return error === null;
+    },
+    [session],
+  );
+
   const code = state.party?.code;
   const share = useCallback(() => {
     if (!code) return;
@@ -165,7 +176,13 @@ export default function PartyScreen() {
     );
   } else if (state.party) {
     body = (
-      <PartyLobbyView lobby={state.party} starting={starting} onStart={start} onShare={share} />
+      <PartyLobbyView
+        lobby={state.party}
+        starting={starting}
+        onStart={start}
+        onShare={share}
+        onSettings={changeSettings}
+      />
     );
   } else {
     body = (

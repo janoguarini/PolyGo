@@ -1,9 +1,28 @@
-import { Crown, Share2, Users } from 'lucide-react-native';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import * as Haptics from 'expo-haptics';
+import { Check, ChevronDown, Crown, Gauge, Share2, Users } from 'lucide-react-native';
+import { useState, type ReactNode } from 'react';
+import {
+  ActivityIndicator,
+  Modal,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import Animated, { FadeIn, FadeInDown, ZoomIn } from 'react-native-reanimated';
 
 import { languageConfig } from '@shared/languages';
-import type { PartyLobby, PartyRankLine, PartyResult } from '@shared/protocol';
+import {
+  PARTY_DIFFICULTIES,
+  type PartyDifficulty,
+  type PartyLobby,
+  type PartyRankLine,
+  type PartyResult,
+  type PartySettings,
+} from '@shared/protocol';
+
+import { CHALLENGE_LANGUAGES } from '@/features/friends/components/ChallengeLanguagePicker';
 
 import { FramedAvatar } from '@/features/cosmetics/FramedAvatar';
 import { useStrings } from '@/i18n';
@@ -23,17 +42,31 @@ export function PartyLobbyView({
   starting,
   onStart,
   onShare,
+  onSettings,
 }: {
   lobby: PartyLobby;
   starting: boolean;
   onStart: () => void;
   onShare: () => void;
+  /** Sólo el anfitrión: cambia idioma o dificultad (resuelve cuando el servidor confirmó). */
+  onSettings: (settings: PartySettings) => Promise<boolean>;
 }) {
   const t = useStrings(partyStrings);
   const languageName = useLanguageName();
   const language = languageConfig(lobby.languageCode);
   const count = lobby.members.length;
   const canStart = count >= 2 && !lobby.playing && !starting;
+  // El anfitrión puede cambiar idioma y dificultad mientras no haya partida.
+  const editable = lobby.isHost && !lobby.playing && !starting;
+  const [picker, setPicker] = useState<'language' | 'difficulty' | null>(null);
+  const [saving, setSaving] = useState(false);
+  const choose = async (settings: PartySettings) => {
+    void Haptics.selectionAsync();
+    setSaving(true);
+    const ok = await onSettings(settings);
+    setSaving(false);
+    if (ok) setPicker(null);
+  };
   return (
     <View style={styles.fill}>
       <ScrollView contentContainerStyle={styles.lobby} showsVerticalScrollIndicator={false}>
@@ -47,11 +80,25 @@ export function PartyLobbyView({
             {lobby.code}
           </Text>
           <View style={styles.chips}>
-            <View style={styles.chip}>
+            <SettingChip
+              editable={editable}
+              label={`${t.language}: ${languageName(lobby.languageCode)}`}
+              hint={t.tapToChange}
+              onPress={() => setPicker('language')}
+            >
               <Text style={styles.chipText}>
                 {language.flag} {languageName(lobby.languageCode)}
               </Text>
-            </View>
+            </SettingChip>
+            <SettingChip
+              editable={editable}
+              label={`${t.difficulty}: ${t.difficultyName[lobby.difficulty]}`}
+              hint={t.tapToChange}
+              onPress={() => setPicker('difficulty')}
+            >
+              <Gauge color={arcade.gold} size={14} />
+              <Text style={styles.chipText}>{t.difficultyName[lobby.difficulty]}</Text>
+            </SettingChip>
             <View style={styles.chip}>
               <Users color={arcade.muted} size={14} />
               <Text style={styles.chipText}>{t.players(count, lobby.maxPlayers)}</Text>
@@ -93,6 +140,44 @@ export function PartyLobbyView({
         </View>
       </ScrollView>
 
+      <Modal
+        visible={picker !== null && editable}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setPicker(null)}
+      >
+        <Pressable style={styles.backdrop} onPress={() => setPicker(null)}>
+          <Pressable style={styles.sheet} onPress={() => {}}>
+            <Text style={styles.sheetTitle}>
+              {picker === 'language' ? t.pickLanguage : t.pickDifficulty}
+            </Text>
+            <ScrollView contentContainerStyle={styles.options}>
+              {picker === 'language'
+                ? CHALLENGE_LANGUAGES.map((l) => (
+                    <Option
+                      key={l.code}
+                      selected={l.code === lobby.languageCode}
+                      disabled={saving}
+                      title={`${l.flag}  ${languageName(l.code)}`}
+                      onPress={() => void choose({ languageCode: l.code })}
+                    />
+                  ))
+                : PARTY_DIFFICULTIES.map((d: PartyDifficulty) => (
+                    <Option
+                      key={d}
+                      selected={d === lobby.difficulty}
+                      disabled={saving}
+                      title={t.difficultyName[d]}
+                      subtitle={t.difficultyHint[d]}
+                      onPress={() => void choose({ difficulty: d })}
+                    />
+                  ))}
+            </ScrollView>
+            {saving ? <ActivityIndicator color={arcade.violetGlow} /> : null}
+          </Pressable>
+        </Pressable>
+      </Modal>
+
       <View style={styles.footer}>
         {lobby.playing ? (
           <Text style={styles.note}>{t.playingNow}</Text>
@@ -125,6 +210,75 @@ export function PartyLobbyView({
         )}
       </View>
     </View>
+  );
+}
+
+/** Chip de la sala: para el anfitrión se toca y abre el selector; para los demás sólo informa. */
+function SettingChip({
+  editable,
+  label,
+  hint,
+  onPress,
+  children,
+}: {
+  editable: boolean;
+  label: string;
+  hint: string;
+  onPress: () => void;
+  children: ReactNode;
+}) {
+  if (!editable) {
+    return (
+      <View style={styles.chip} accessible accessibilityLabel={label}>
+        {children}
+      </View>
+    );
+  }
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityHint={hint}
+      onPress={onPress}
+      style={({ pressed }) => [styles.chip, styles.chipEditable, pressed && styles.pressed]}
+    >
+      {children}
+      <ChevronDown color={arcade.muted} size={14} />
+    </Pressable>
+  );
+}
+
+function Option({
+  title,
+  subtitle,
+  selected,
+  disabled,
+  onPress,
+}: {
+  title: string;
+  subtitle?: string;
+  selected: boolean;
+  disabled: boolean;
+  onPress: () => void;
+}) {
+  return (
+    <Pressable
+      accessibilityRole="radio"
+      accessibilityState={{ selected, disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.option,
+        selected && styles.optionOn,
+        pressed && styles.pressed,
+      ]}
+    >
+      <View style={styles.optionText}>
+        <Text style={styles.optionTitle}>{title}</Text>
+        {subtitle ? <Text style={styles.optionSub}>{subtitle}</Text> : null}
+      </View>
+      {selected ? <Check color={arcade.gold} size={18} /> : null}
+    </Pressable>
   );
 }
 
@@ -318,6 +472,41 @@ const styles = StyleSheet.create({
     backgroundColor: arcade.cardRaised,
   },
   chipText: { color: arcade.text, fontSize: 13, fontWeight: '700' },
+  chipEditable: { borderWidth: 1, borderColor: arcade.violetGlow },
+  backdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(6, 3, 15, 0.75)',
+    justifyContent: 'flex-end',
+  },
+  sheet: {
+    maxHeight: '75%',
+    gap: 12,
+    padding: 20,
+    paddingBottom: 36,
+    borderTopLeftRadius: arcadeRadii.card,
+    borderTopRightRadius: arcadeRadii.card,
+    backgroundColor: arcade.card,
+    borderWidth: 1,
+    borderColor: arcade.border,
+  },
+  sheetTitle: { color: arcade.text, fontSize: 18, fontWeight: '900', textAlign: 'center' },
+  options: { gap: 8 },
+  option: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    minHeight: 52,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: arcadeRadii.block,
+    backgroundColor: arcade.cardRaised,
+    borderWidth: 1.5,
+    borderColor: 'transparent',
+  },
+  optionOn: { borderColor: arcade.gold },
+  optionText: { flex: 1, gap: 2 },
+  optionTitle: { color: arcade.text, fontSize: 16, fontWeight: '800' },
+  optionSub: { color: arcade.muted, fontSize: 12, fontWeight: '600' },
   share: {
     flexDirection: 'row',
     alignItems: 'center',

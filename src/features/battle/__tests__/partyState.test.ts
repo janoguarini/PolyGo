@@ -5,6 +5,7 @@ import { battleReducer, initialBattleState, type BattleState } from '../state';
 const lobby = (over: Partial<PartyLobby> = {}): PartyLobby => ({
   code: 'FST234',
   languageCode: 'it',
+  difficulty: 'auto',
   isHost: false,
   hostName: 'ana',
   maxPlayers: 50,

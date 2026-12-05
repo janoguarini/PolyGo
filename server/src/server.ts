@@ -6,6 +6,8 @@ import { Server, type Socket } from 'socket.io';
 import {
   MATCHMAKING,
   PARTY,
+  PARTY_DIFFICULTY_RATING,
+  isPartyDifficulty,
   ARCADE_PROTOCOL_VERSION,
   SUPPORTED_PROTOCOL_VERSIONS,
   parseCurriculumApi,
@@ -17,11 +19,14 @@ import {
   type ClientToServerEvents,
   type ErrorCode,
   type PartyClosedReason,
+  type PartyDifficulty,
   type PartyLobby,
+  type PartySettings,
   type PlayerResult,
   type ServerToClientEvents,
 } from '../../shared/protocol';
 import { pickBotCountry, pickBotIdentity } from '../../shared/botIdentities';
+import { LANGUAGES } from '../../shared/languages';
 import { botTargetScore } from '../../shared/botPacing';
 import { BOT_CALIBRATION, BOT_CONFIG, BOT_ID_PREFIX, pickBot } from '../../shared/bots';
 import {
@@ -156,7 +161,9 @@ interface WaitingHost {
 interface PartyRoom {
   code: string;
   hostId: string;
+  /** Idioma y dificultad: los elige el anfitrión (al crearla y después, en la sala). */
   languageCode: string;
+  difficulty: PartyDifficulty;
   members: Map<string, PlayerInfo>;
   battle: PartyBattle | null;
   /** La partida se está armando (lecturas de la base). */
@@ -165,6 +172,11 @@ interface PartyRoom {
   /** El anfitrión se desconectó en la sala: se cierra si no vuelve a tiempo. */
   hostGraceTimer: unknown;
 }
+
+/** Idiomas que se pueden jugar en una sala: los que tienen Ranked (como los amistosos). */
+const partyLanguageOk = (code: unknown): code is string =>
+  typeof code === 'string' &&
+  LANGUAGES.some((l) => l.code === code && l.status === 'available' && l.ranked);
 
 /** Código de desafío: 6 letras o números (new_challenge_code). */
 const CHALLENGE_CODE = /^[A-Z0-9]{6}$/;
@@ -329,6 +341,7 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
     return {
       code: room.code,
       languageCode: room.languageCode,
+      difficulty: room.difficulty,
       isHost: userId === room.hostId,
       hostName: host?.username ?? '',
       maxPlayers: PARTY.maxPlayers,
@@ -676,7 +689,7 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
     // Contenido según el rango del jugador con menos rating (lo humano; el bot tiene el rating del
     // jugador ± 40). Mismas reglas que shared/wordRush.ts y shared/arcade.ts.
     const humans = players.filter((p) => !p.isBot);
-    const rating = Math.min(...humans.map((p) => p.rating));
+    const rating = options.contentRating ?? Math.min(...humans.map((p) => p.rating));
     // Ranked (fase 2 de la escalera): el contenido lo decide el RANGO, no lo desbloqueado en Aprender.
     // Un Oro ve A2/B1 aunque no haya llegado a esas unidades: así el rango mide cuánto sabés. El resto
     // de los modos (amistosos) sigue con las fases C.7/C.8: sólo las unidades que pueden usar TODOS los
@@ -1380,7 +1393,10 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
       void (async () => {
         try {
           const party = await store.partyHost(code, userId);
-          const profile = await store.getPlayer(userId, party.languageCode);
+          const language =
+            parties.get(code)?.languageCode ??
+            (partyLanguageOk(payload?.languageCode) ? payload.languageCode : party.languageCode);
+          const profile = await store.getPlayer(userId, language);
           if (!profile) return reply({ ok: false, code: 'onboarding_required' });
           if (sockets.get(userId) !== socket) return;
           const current = partyByUser.get(userId);
@@ -1390,10 +1406,14 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
           let room = parties.get(code);
           if (room && room.hostId !== userId) return reply({ ok: false, code: 'party_not_found' });
           if (!room) {
+            // Tras un reinicio del servidor, el anfitrión trae lo que había elegido en la sala.
             const created: PartyRoom = {
               code,
               hostId: userId,
-              languageCode: party.languageCode,
+              languageCode: partyLanguageOk(payload?.languageCode)
+                ? payload.languageCode
+                : party.languageCode,
+              difficulty: isPartyDifficulty(payload?.difficulty) ? payload.difficulty : 'auto',
               members: new Map(),
               battle: null,
               starting: false,
@@ -1461,6 +1481,27 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
       })();
     });
 
+    socket.on('party:settings', (payload: PartySettings | undefined, ack) => {
+      const reply = safe(ack);
+      const room = partyByUser.get(userId);
+      if (!room) return reply({ ok: false, code: 'party_not_found' });
+      if (room.hostId !== userId) return reply({ ok: false, code: 'not_party_host' });
+      if (room.battle || room.starting) return reply({ ok: false, code: 'already_in_battle' });
+      const language = payload?.languageCode;
+      const difficulty = payload?.difficulty;
+      if (language !== undefined && !partyLanguageOk(language)) {
+        return reply({ ok: false, code: 'language_unavailable' });
+      }
+      if (difficulty !== undefined && !isPartyDifficulty(difficulty)) {
+        return reply({ ok: false, code: 'invalid_payload' });
+      }
+      // Los perfiles de cada uno en el idioma nuevo se leen al empezar (party:start).
+      if (language !== undefined) room.languageCode = language;
+      if (difficulty !== undefined) room.difficulty = difficulty;
+      reply({ ok: true, data: lobbyFor(room, userId) });
+      broadcastLobby(room);
+    });
+
     socket.on('party:start', (ack) => {
       const reply = safe(ack);
       if (draining) return reply({ ok: false, code: 'server_error' });
@@ -1478,13 +1519,37 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
       room.starting = true;
       reply({ ok: true, data: null });
       broadcastLobby(room);
-      void createBattle(
-        'party',
-        players,
-        { rating: 'unrated', calibration: null, partyCode: room.code },
-        ARCADE_PROTOCOL_VERSION,
-        () => closed || parties.get(room.code) !== room,
-      )
+      const language = room.languageCode;
+      const difficulty = room.difficulty;
+      void (async () => {
+        // Si el anfitrión cambió el idioma, cada uno juega con su rating en ese idioma.
+        const ready = await Promise.all(
+          players.map(async (p) => {
+            if (p.languageCode === language) return p;
+            const profile = await store.getPlayer(p.userId, language);
+            if (!profile) return null;
+            const info = { ...profile, curriculumApi: p.curriculumApi, pictures: p.pictures };
+            if (room.members.has(p.userId)) room.members.set(p.userId, info);
+            return info;
+          }),
+        );
+        const playing = ready.filter((p): p is PlayerInfo => p !== null);
+        if (playing.length < PARTY.minPlayers) throw new Error('party_too_small_after_refresh');
+        return createBattle(
+          'party',
+          playing,
+          {
+            rating: 'unrated',
+            calibration: null,
+            partyCode: room.code,
+            ...(difficulty === 'auto'
+              ? {}
+              : { contentRating: PARTY_DIFFICULTY_RATING[difficulty] }),
+          },
+          ARCADE_PROTOCOL_VERSION,
+          () => closed || parties.get(room.code) !== room,
+        );
+      })()
         .then((battle) => {
           if (battle instanceof PartyBattle) room.battle = battle;
         })
