@@ -51,7 +51,9 @@ export type AnalyticsEvent =
   | 'coach_patterns_viewed'
   | 'coach_session_started'
   | 'coach_diagnostic_completed'
-  | 'coach_session_completed';
+  | 'coach_session_completed'
+  | 'ranked_training_started'
+  | 'ranked_training_completed';
 
 type Props = Record<string, string | number | boolean | null | undefined>;
 

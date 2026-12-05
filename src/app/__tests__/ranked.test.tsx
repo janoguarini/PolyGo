@@ -37,7 +37,7 @@ jest.mock('@/features/profile/hooks', () => ({
 jest.mock('@/features/ranked/api', () => ({
   useMyLeaderboardPosition: () => ({ data: null, refetch: jest.fn() }),
 }));
-// Errores de Ranked sin entrenar (aviso que lleva al Coach): cada test elige cuántos.
+// Errores de Ranked sin entrenar (aviso que lleva al entrenamiento): cada test elige cuántos.
 let mockPending = 0;
 const mockPendingLanguage = jest.fn();
 jest.mock('@/features/coach/rankedMistakes', () => ({
@@ -115,9 +115,11 @@ describe('pestaña Ranked', () => {
     expect(mockPendingLanguage).toHaveBeenCalledWith('en');
     expect(screen.getByText('9 errores de Ranked sin entrenar')).toBeTruthy();
     await fireEvent.press(
-      screen.getByRole('button', { name: '9 errores de Ranked sin entrenar. Abre el Coach' }),
+      screen.getByRole('button', {
+        name: '9 errores de Ranked sin entrenar. Abre el entrenamiento',
+      }),
     );
-    expect(mockPush).toHaveBeenLastCalledWith('/coach');
+    expect(mockPush).toHaveBeenLastCalledWith('/ranked-training');
   });
 
   it('sin errores pendientes no hay aviso', async () => {

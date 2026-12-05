@@ -1,0 +1,649 @@
+import { useQueryClient } from '@tanstack/react-query';
+import { LinearGradient } from 'expo-linear-gradient';
+import { router } from 'expo-router';
+import { Check, Lock, X } from 'lucide-react-native';
+import { useCallback, useState } from 'react';
+import { Alert, Pressable, StyleSheet, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+
+import type { ChallengeKind } from '@shared/arcade';
+import { coachCheckAnswer, rankedExercises, type RankedMistake } from '@shared/coachSession';
+import { coachText } from '@shared/coachText';
+import type { Exercise, UserAnswer } from '@shared/exercises';
+
+import {
+  Button,
+  Card,
+  ErrorState,
+  LoadingState,
+  Mascot,
+  Screen,
+  Text,
+  calmEnter,
+  colors,
+  radii,
+  spacing,
+  themedStyles,
+} from '@/design-system';
+import {
+  GradientCta,
+  KindHeader,
+  MistakeBody,
+  PLUS_GRADIENT,
+  PRACTICE_GRADIENT,
+  useKindLabel,
+} from '@/features/battle/analysis/AnalysisParts';
+import { analysisStrings } from '@/features/battle/analysis/strings';
+import { elapsed, useRankedTrace, type TraceItem } from '@/features/battle/analysis/trace';
+import { KIND_EMOJI, trainingStrings } from '@/features/battle/analysis/trainingStrings';
+import { claimCoachPatternSession, CoachPatternsError } from '@/features/coach/patterns';
+import {
+  fetchRankedTrainingMistakes,
+  markRankedMistakesTrained,
+} from '@/features/coach/rankedMistakes';
+import { SessionPlayer, type RemoteGrader } from '@/features/learning/components/SessionPlayer';
+import { useStudyCourse } from '@/features/learning/hooks';
+import type { PlayerState } from '@/features/learning/player';
+import { uuid } from '@/features/learning/random';
+import { SessionLanguageProvider } from '@/features/learning/SessionLanguageProvider';
+import { usePlus } from '@/features/plus/api';
+import { useStrings } from '@/i18n';
+import { coachPatternStrings } from '@/i18n/screens/coachPatterns';
+import { track } from '@/lib/analytics';
+
+/** Ejercicios por entrenamiento (lo que devuelve ranked_training_mistakes como mucho). */
+const TRAINING_MAX = 12;
+
+/**
+ * «Entrena tus errores de Ranked»: el Coach de Ranked en una pantalla aparte.
+ *   1. Trazabilidad (ranked_mistakes_trace): cada error pendiente con contra quién, cuándo, en qué
+ *      formato y cuántas veces lo falló. Lo que todavía no se le mostró llega bloqueado (Plus).
+ *   2. «Practicar mis errores»: se cuenta como una sesión del Coach (Plus o una prueba; sin pruebas, a
+ *      Plus) y se arma una lección con hasta 12 (rankedExercises), con el corrector del Coach.
+ *   3. Resultado: cuántos dominó; los que resolvió quedan entrenados (y salen de la lista).
+ * No toca el repaso espaciado.
+ */
+export default function RankedTrainingRoute() {
+  return (
+    <SessionLanguageProvider>
+      <RankedTrainingScreen />
+    </SessionLanguageProvider>
+  );
+}
+
+type Phase =
+  | { kind: 'trace' }
+  | { kind: 'claiming' }
+  | {
+      kind: 'session';
+      sessionId: string;
+      exercises: Exercise[];
+      /** Ejercicio → el error que entrena. */
+      mistakeOf: Record<string, RankedMistake>;
+      badges: Record<string, { label: string; color: string }>;
+      /** Todos los errores leídos (para marcar también las repeticiones del mismo ítem). */
+      all: RankedMistake[];
+    }
+  | { kind: 'results'; rows: { mistake: RankedMistake; right: boolean }[]; left: number };
+
+const grade: RemoteGrader = (exercise: Exercise, answer: UserAnswer, context) =>
+  Promise.resolve({
+    verdict: coachCheckAnswer(exercise, answer),
+    response: answer,
+    responseMs: context.responseMs,
+    explanation: exercise.explanation,
+  });
+
+const sameItem = (a: RankedMistake, b: RankedMistake) =>
+  a.kind === b.kind && a.prompt.trim().toLowerCase() === b.prompt.trim().toLowerCase();
+
+function RankedTrainingScreen() {
+  const tt = useStrings(trainingStrings);
+  const t = useStrings(analysisStrings);
+  const tc = useStrings(coachPatternStrings);
+  const qc = useQueryClient();
+  const course = useStudyCourse();
+  const trace = useRankedTrace(course?.target);
+  const [phase, setPhase] = useState<Phase>({ kind: 'trace' });
+
+  const start = useCallback(async () => {
+    if (!course) return;
+    const sessionId = uuid();
+    setPhase({ kind: 'claiming' });
+    try {
+      await claimCoachPatternSession(sessionId);
+    } catch (e) {
+      setPhase({ kind: 'trace' });
+      if (e instanceof CoachPatternsError && e.code === 'coach_trial_exhausted') {
+        router.push('/plus');
+      } else {
+        Alert.alert(t.error);
+      }
+      return;
+    }
+    void qc.invalidateQueries({ queryKey: ['learning', 'coach'] });
+    const all = await fetchRankedTrainingMistakes(sessionId, course.target);
+    const built = rankedExercises(all, sessionId, coachText(course.source), TRAINING_MAX);
+    track('ranked_training_started', { mistakes: all.length, exercises: built.length });
+    if (built.length === 0) {
+      setPhase({ kind: 'trace' });
+      void trace.refetch();
+      return;
+    }
+    const byId = new Map(all.map((m) => [m.id, m]));
+    setPhase({
+      kind: 'session',
+      sessionId,
+      exercises: built.map((b) => b.exercise),
+      mistakeOf: Object.fromEntries(
+        built.flatMap((b) => {
+          const m = byId.get(b.mistakeId);
+          return m ? [[b.exercise.id, m]] : [];
+        }),
+      ),
+      badges: Object.fromEntries(
+        built.map((b) => [b.exercise.id, { label: b.badge, color: colors.primarySoft }]),
+      ),
+      all,
+    });
+  }, [course, qc, t.error, trace]);
+
+  const finish = useCallback(
+    (session: Extract<Phase, { kind: 'session' }>, state: PlayerState) => {
+      const solved = new Set(
+        state.attempts.filter((a) => a.correct).map((a) => session.mistakeOf[a.exerciseId]),
+      );
+      const firstTry = new Set(
+        state.attempts
+          .filter((a) => a.firstTry && a.correct)
+          .map((a) => session.mistakeOf[a.exerciseId]),
+      );
+      // Lo resuelto queda entrenado, con sus repeticiones (el mismo ítem fallado en otras partidas).
+      const ids = session.all
+        .filter((m) => [...solved].some((s) => s && sameItem(s, m)))
+        .map((m) => m.id);
+      void markRankedMistakesTrained(ids).then(() =>
+        qc.invalidateQueries({ queryKey: ['learning'] }),
+      );
+      const rows = Object.values(session.mistakeOf).map((mistake) => ({
+        mistake,
+        right: firstTry.has(mistake),
+      }));
+      const left = Math.max(0, (trace.data?.pending ?? 0) - ids.length);
+      track('ranked_training_completed', {
+        exercises: rows.length,
+        first_try: rows.filter((r) => r.right).length,
+        trained: ids.length,
+      });
+      setPhase({ kind: 'results', rows, left });
+    },
+    [qc, trace.data?.pending],
+  );
+
+  const confirmExit = useCallback(
+    () =>
+      Alert.alert(tc.exitTitle, tc.exitBody, [
+        { text: tc.stay, style: 'cancel' },
+        { text: tc.leave, style: 'destructive', onPress: () => setPhase({ kind: 'trace' }) },
+      ]),
+    [tc],
+  );
+
+  if (phase.kind === 'claiming') return <LoadingState label={t.loading} />;
+  if (phase.kind === 'session') {
+    return (
+      <SessionPlayer
+        key={phase.sessionId}
+        exercises={phase.exercises}
+        words={{}}
+        seed={phase.sessionId}
+        grade={grade}
+        badges={phase.badges}
+        onClose={confirmExit}
+        onFinished={(state) => finish(phase, state)}
+      />
+    );
+  }
+  if (phase.kind === 'results') {
+    return (
+      <Results
+        rows={phase.rows}
+        left={phase.left}
+        onAgain={() => {
+          setPhase({ kind: 'trace' });
+          void trace.refetch();
+        }}
+      />
+    );
+  }
+
+  if (!course || trace.isPending) return <LoadingState label={t.loading} />;
+  if (trace.isError || !trace.data) {
+    return (
+      <Screen edges={['top', 'bottom']} scroll={false} header={<TopBar title={tt.trainingTitle} />}>
+        <ErrorState message={t.error} onRetry={() => void trace.refetch()} />
+      </Screen>
+    );
+  }
+  return <Trace data={trace.data} onStart={() => void start()} />;
+}
+
+function TopBar({ title }: { title: string }) {
+  const styles = useStyles();
+  const t = useStrings(analysisStrings);
+  return (
+    <View style={styles.topBar}>
+      <Pressable
+        onPress={() => router.back()}
+        hitSlop={12}
+        accessibilityRole="button"
+        accessibilityLabel={t.close}
+        style={styles.close}
+      >
+        <X color={colors.textMuted} size={24} />
+      </Pressable>
+      <Text variant="heading" color="textStrong" style={styles.flex} numberOfLines={1}>
+        {title}
+      </Text>
+    </View>
+  );
+}
+
+function Trace({
+  data,
+  onStart,
+}: {
+  data: NonNullable<ReturnType<typeof useRankedTrace>['data']>;
+  onStart: () => void;
+}) {
+  const styles = useStyles();
+  const tt = useStrings(trainingStrings);
+  const plus = usePlus() === true || data.plus;
+  const locked = data.items.filter((i) => i.locked).length;
+  const exercises = Math.min(TRAINING_MAX, data.itemsTotal);
+
+  if (data.items.length === 0) {
+    return (
+      <Screen edges={['top', 'bottom']} header={<TopBar title={tt.trainingTitle} />}>
+        <View style={styles.empty}>
+          <Mascot pose="wave" height={150} />
+          <Text variant="title" align="center" color="textStrong">
+            {tt.emptyTitle}
+          </Text>
+          <Text align="center">{tt.emptyBody}</Text>
+          {data.trained > 0 ? (
+            <Text variant="bodyStrong" color="success" align="center">
+              ✅ {data.trained} {tt.statTrained}
+            </Text>
+          ) : null}
+        </View>
+        <Button label={tt.playRanked} size="lg" onPress={() => router.navigate('/ranked')} />
+      </Screen>
+    );
+  }
+
+  const footer = (
+    <View style={styles.footer}>
+      <GradientCta
+        emoji="🎯"
+        title={tt.start}
+        sub={tt.startSub(exercises)}
+        gradient={PRACTICE_GRADIENT}
+        dark
+        onPress={onStart}
+        testID="ranked-training-start"
+      />
+      <Text variant="caption" color={plus ? 'primarySoft' : 'textMuted'} align="center">
+        💎 {plus ? tt.plusNote : tt.freeNote}
+      </Text>
+    </View>
+  );
+
+  return (
+    <Screen edges={['top', 'bottom']} header={<TopBar title={tt.trainingTitle} />} footer={footer}>
+      <Animated.View entering={calmEnter()} style={styles.section}>
+        <Text color="textMuted">{tt.trainingSub}</Text>
+        <View style={styles.stats}>
+          <Stat value={data.pending} label={tt.statPending} emoji="🎯" hot />
+          <Stat value={data.battles} label={tt.statBattles} emoji="⚔️" />
+          <Stat value={data.opponents} label={tt.statRivals} emoji="👥" />
+        </View>
+      </Animated.View>
+
+      <Animated.View entering={calmEnter(60)} style={styles.section}>
+        <Text variant="overline">{tt.whereMost}</Text>
+        <KindBars items={data.items} />
+      </Animated.View>
+
+      <Animated.View entering={calmEnter(120)} style={styles.section}>
+        <Text variant="overline">{tt.listTitle}</Text>
+        {data.items.map((item, i) => (
+          <TraceCard key={`${item.kind}-${i}`} item={item} />
+        ))}
+        {locked > 0 && !plus ? (
+          <Card style={styles.upsell}>
+            <View style={styles.row}>
+              <Lock color={colors.gold} size={18} />
+              <Text variant="bodyStrong" color="textStrong" style={styles.flex}>
+                {tt.lockedMore(locked)}
+              </Text>
+            </View>
+            <GradientCta
+              emoji="💎"
+              title={tt.seeAll}
+              gradient={PLUS_GRADIENT}
+              onPress={() => router.push('/plus')}
+              testID="ranked-training-plus"
+            />
+          </Card>
+        ) : null}
+      </Animated.View>
+    </Screen>
+  );
+}
+
+function Stat({
+  value,
+  label,
+  emoji,
+  hot = false,
+}: {
+  value: number;
+  label: string;
+  emoji: string;
+  hot?: boolean;
+}) {
+  const styles = useStyles();
+  return (
+    <View
+      style={[styles.stat, hot && styles.statHot]}
+      accessible
+      accessibilityLabel={`${value} ${label}`}
+    >
+      <Text style={styles.statEmoji}>{emoji}</Text>
+      <Text variant="stat" color={hot ? 'textStrong' : 'text'}>
+        {value}
+      </Text>
+      <Text variant="caption" numberOfLines={1}>
+        {label}
+      </Text>
+    </View>
+  );
+}
+
+/** Barras por formato (cuántas palabras/frases pendientes de cada uno), de mayor a menor. */
+function KindBars({ items }: { items: readonly TraceItem[] }) {
+  const styles = useStyles();
+  const kindLabel = useKindLabel();
+  const counts = new Map<ChallengeKind, number>();
+  for (const i of items) counts.set(i.kind, (counts.get(i.kind) ?? 0) + i.times);
+  const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+  const max = Math.max(1, ...sorted.map(([, n]) => n));
+  return (
+    <Card style={styles.bars}>
+      {sorted.map(([kind, n], i) => (
+        <View
+          key={kind}
+          style={styles.barRow}
+          accessible
+          accessibilityLabel={`${kindLabel(kind)}: ${n}`}
+        >
+          <Text style={styles.barEmoji}>{KIND_EMOJI[kind]}</Text>
+          <Text variant="caption" style={styles.barLabel} numberOfLines={1}>
+            {kindLabel(kind)}
+          </Text>
+          <View style={styles.track}>
+            <LinearGradient
+              colors={i === 0 ? ['#F43F5E', '#FB7185'] : ['#8B5CF6', '#A78BFA']}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 0 }}
+              style={[styles.fill, { width: `${Math.max(8, (n / max) * 100)}%` }]}
+            />
+          </View>
+          <Text variant="bodyStrong" color="textStrong" style={styles.barCount}>
+            {n}
+          </Text>
+        </View>
+      ))}
+    </Card>
+  );
+}
+
+/** Un error con su origen: contra quién, cuándo y cuántas veces. */
+function TraceCard({ item }: { item: TraceItem }) {
+  const styles = useStyles();
+  const tt = useStrings(trainingStrings);
+  const t = useStrings(analysisStrings);
+  const repeated = item.times > 1;
+  const origin = [tt.vs(item.opponent), tt.ago(elapsed(item.lastAt))].join(' · ');
+  const timesBadge = repeated ? (
+    <View style={styles.times}>
+      <Text style={styles.timesText}>🔥 ×{item.times}</Text>
+    </View>
+  ) : null;
+  return (
+    <Card style={[styles.card, repeated && styles.cardHot]}>
+      {item.locked || !item.prompt || !item.expected ? (
+        <View accessible accessibilityLabel={t.lockedA11y} style={styles.card}>
+          <KindHeader
+            kind={item.kind}
+            right={timesBadge ?? <Lock color={colors.gold} size={16} />}
+          />
+          <View style={[styles.lockBar, styles.lockWide]} />
+          <View style={[styles.lockBar, styles.lockMid]} />
+        </View>
+      ) : (
+        <>
+          <KindHeader
+            kind={item.kind}
+            right={timesBadge}
+            spoken={
+              item.kind === 'sentence' || item.kind === 'picture' ? item.expected : item.prompt
+            }
+          />
+          <MistakeBody
+            mistake={{
+              kind: item.kind,
+              prompt: item.prompt,
+              expected: item.expected,
+              given: item.given,
+            }}
+          />
+        </>
+      )}
+      <View style={styles.origin}>
+        <Text variant="caption" color="textMuted" style={styles.flex} numberOfLines={1}>
+          ⚔️ {origin}
+        </Text>
+        {repeated ? (
+          <Text variant="caption" color="danger" style={styles.bold}>
+            {tt.times(item.times)}
+            {item.battles > 1 ? ` ${tt.inBattles(item.battles)}` : ''}
+          </Text>
+        ) : item.locked ? (
+          <Text variant="caption" color="gold" style={styles.bold}>
+            {tt.lockedRow}
+          </Text>
+        ) : null}
+      </View>
+    </Card>
+  );
+}
+
+function Results({
+  rows,
+  left,
+  onAgain,
+}: {
+  rows: { mistake: RankedMistake; right: boolean }[];
+  left: number;
+  onAgain: () => void;
+}) {
+  const styles = useStyles();
+  const tt = useStrings(trainingStrings);
+  const right = rows.filter((r) => r.right).length;
+  const good = right * 2 >= rows.length;
+  return (
+    <Screen
+      edges={['top', 'bottom']}
+      footer={
+        <View style={styles.footer}>
+          {left > 0 ? (
+            <GradientCta
+              emoji="🎯"
+              title={tt.again}
+              sub={tt.leftPending(left)}
+              gradient={PRACTICE_GRADIENT}
+              dark
+              onPress={onAgain}
+            />
+          ) : null}
+          <Button
+            label={tt.done}
+            size="lg"
+            variant={left > 0 ? 'secondary' : 'primary'}
+            onPress={() => router.back()}
+          />
+        </View>
+      }
+    >
+      <Animated.View entering={calmEnter()} style={styles.empty}>
+        <Mascot pose={good ? 'wave' : 'thinking'} height={130} />
+        <Text variant="title" align="center" color="textStrong" accessibilityRole="header">
+          {tt.resultTitle}
+        </Text>
+        <LinearGradient
+          colors={['rgba(251,191,36,0.25)', 'rgba(249,115,22,0.18)']}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={styles.score}
+        >
+          <Text style={styles.scoreValue}>
+            {right}
+            <Text style={styles.scoreTotal}>/{rows.length}</Text>
+          </Text>
+          <Text variant="bodyStrong" color="gold">
+            🏆 {tt.mastered}
+          </Text>
+        </LinearGradient>
+        {left > 0 ? null : (
+          <Text variant="bodyStrong" color="success" align="center">
+            {tt.allDone}
+          </Text>
+        )}
+      </Animated.View>
+      <View style={styles.section}>
+        {rows.map(({ mistake, right: ok }) => (
+          <View key={mistake.id} style={styles.resultRow}>
+            <View style={[styles.dot, ok ? styles.dotOk : styles.dotBad]}>
+              {ok ? (
+                <Check color="#FFFFFF" size={14} strokeWidth={3} />
+              ) : (
+                <X color="#FFFFFF" size={14} strokeWidth={3} />
+              )}
+            </View>
+            <Text style={styles.resultEmoji}>{KIND_EMOJI[mistake.kind]}</Text>
+            <Text variant="body" color="textStrong" style={styles.flex} numberOfLines={1}>
+              {mistake.prompt} → {mistake.expected}
+            </Text>
+          </View>
+        ))}
+      </View>
+    </Screen>
+  );
+}
+
+const useStyles = themedStyles(() =>
+  StyleSheet.create({
+    flex: { flex: 1 },
+    bold: { fontWeight: '700' },
+    row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+    topBar: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.sm,
+      paddingHorizontal: spacing.lg,
+      paddingVertical: spacing.sm,
+    },
+    close: { padding: spacing.xs },
+    section: { gap: spacing.md },
+    footer: { gap: spacing.sm },
+    empty: { alignItems: 'center', gap: spacing.md, paddingTop: spacing.lg },
+    stats: { flexDirection: 'row', gap: spacing.sm },
+    stat: {
+      flex: 1,
+      alignItems: 'center',
+      gap: 2,
+      paddingVertical: spacing.md,
+      borderRadius: radii.lg,
+      backgroundColor: colors.surface,
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
+    statHot: { borderColor: '#F43F5E', backgroundColor: 'rgba(244,63,94,0.12)' },
+    statEmoji: { fontSize: 20, lineHeight: 26 },
+    bars: { gap: spacing.sm },
+    barRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+    barEmoji: { fontSize: 16, lineHeight: 20, width: 22 },
+    barLabel: { width: 96 },
+    track: {
+      flex: 1,
+      height: 10,
+      borderRadius: radii.pill,
+      backgroundColor: colors.inset,
+      overflow: 'hidden',
+    },
+    fill: { height: 10, borderRadius: radii.pill },
+    barCount: { width: 28, textAlign: 'right' },
+    card: { gap: spacing.sm },
+    cardHot: { borderColor: 'rgba(244,63,94,0.55)' },
+    times: {
+      paddingHorizontal: spacing.sm,
+      paddingVertical: 2,
+      borderRadius: radii.pill,
+      backgroundColor: 'rgba(244,63,94,0.18)',
+    },
+    timesText: { color: '#FB7185', fontSize: 12, lineHeight: 16, fontWeight: '900' },
+    lockBar: { height: 14, borderRadius: radii.pill, backgroundColor: colors.surfaceHighlight },
+    lockWide: { width: '65%', height: 20 },
+    lockMid: { width: '45%' },
+    origin: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.sm,
+      paddingTop: spacing.xs,
+      borderTopWidth: StyleSheet.hairlineWidth,
+      borderTopColor: colors.border,
+    },
+    upsell: { gap: spacing.md, borderColor: colors.goldStrong },
+    score: {
+      alignItems: 'center',
+      gap: spacing.xs,
+      paddingVertical: spacing.lg,
+      paddingHorizontal: spacing.xl,
+      borderRadius: radii.xl,
+      borderWidth: 1,
+      borderColor: 'rgba(251,191,36,0.5)',
+    },
+    scoreValue: { color: '#FBBF24', fontSize: 56, lineHeight: 62, fontWeight: '900' },
+    scoreTotal: { color: '#FBBF24', fontSize: 28, lineHeight: 62, fontWeight: '800', opacity: 0.7 },
+    resultRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.sm,
+      padding: spacing.sm,
+      borderRadius: radii.md,
+      backgroundColor: colors.surface,
+    },
+    dot: {
+      width: 24,
+      height: 24,
+      borderRadius: 12,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    dotOk: { backgroundColor: '#10B981' },
+    dotBad: { backgroundColor: '#F43F5E' },
+    resultEmoji: { fontSize: 16, lineHeight: 20 },
+  }),
+);

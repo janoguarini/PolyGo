@@ -206,7 +206,7 @@ function MatchModeCard({ languageCode }: { languageCode: string }) {
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t.rankedMistakesA11y(pending)}
-          onPress={() => router.push('/coach')}
+          onPress={() => router.push('/ranked-training')}
           style={({ pressed }) => [styles.mistakes, pressed && styles.pressed]}
           testID="ranked-mistakes-cta"
         >

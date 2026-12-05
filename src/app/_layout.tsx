@@ -195,6 +195,15 @@ function RootNavigator() {
             name="coach-session"
             options={{ animation: 'slide_from_bottom', gestureEnabled: false }}
           />
+          <Stack.Screen
+            name="ranked-analysis/[battleId]"
+            options={{ animation: 'slide_from_right' }}
+          />
+          {/* Entrenamiento de errores de Ranked: salir de la lección se confirma con la X. */}
+          <Stack.Screen
+            name="ranked-training"
+            options={{ animation: 'slide_from_right', gestureEnabled: false }}
+          />
           {/* Panel de administración: sólo janitogap con MFA (lo valida la base). */}
           <Stack.Screen name="admin" options={{ animation: 'slide_from_right' }} />
         </Stack.Protected>

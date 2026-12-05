@@ -1,0 +1,239 @@
+import { LinearGradient } from 'expo-linear-gradient';
+import { router, useLocalSearchParams } from 'expo-router';
+import { Crown, Lock, X } from 'lucide-react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+
+import {
+  Button,
+  Card,
+  ErrorState,
+  LoadingState,
+  Screen,
+  Text,
+  calmEnter,
+  colors,
+  radii,
+  spacing,
+  themedStyles,
+} from '@/design-system';
+import {
+  GradientCta,
+  KindChips,
+  LockedCard,
+  MistakeCard,
+  PLUS_GRADIENT,
+  PRACTICE_GRADIENT,
+} from '@/features/battle/analysis/AnalysisParts';
+import { useBattleAnalysis } from '@/features/battle/analysis/api';
+import { analysisStrings } from '@/features/battle/analysis/strings';
+import { trainingStrings } from '@/features/battle/analysis/trainingStrings';
+import { useRankedMistakesPending } from '@/features/coach/rankedMistakes';
+import { SessionLanguageProvider } from '@/features/learning/SessionLanguageProvider';
+import { useMyProfile } from '@/features/profile/hooks';
+import { useStrings } from '@/i18n';
+
+/**
+ * Análisis de una partida de Ranked (pantalla aparte desde el resultado). Qué se ve lo decide la base
+ * (get_battle_analysis): Plus, todo; gratis, el primer análisis del día completo y los siguientes con
+ * el primer error a la vista y el resto bloqueado. En chino, el pinyin encima (SessionLanguageProvider).
+ * Abajo, «Practicar mis errores» lleva al entrenamiento con todos los pendientes.
+ */
+export default function RankedAnalysisRoute() {
+  return (
+    <SessionLanguageProvider>
+      <RankedAnalysisScreen />
+    </SessionLanguageProvider>
+  );
+}
+
+function RankedAnalysisScreen() {
+  const styles = useStyles();
+  const t = useStrings(analysisStrings);
+  const tt = useStrings(trainingStrings);
+  const { battleId } = useLocalSearchParams<{ battleId: string }>();
+  const query = useBattleAnalysis(battleId ?? '', Boolean(battleId));
+  const analysis = query.data;
+  const language = useMyProfile().data?.profile.target_language;
+  const pending = useRankedMistakesPending(language).data ?? 0;
+
+  const close = (
+    <View style={styles.topBar}>
+      <Pressable
+        onPress={() => router.back()}
+        hitSlop={12}
+        accessibilityRole="button"
+        accessibilityLabel={t.close}
+        style={styles.close}
+      >
+        <X color={colors.textMuted} size={24} />
+      </Pressable>
+      <Text variant="heading" color="textStrong" style={styles.flex} numberOfLines={1}>
+        {t.title}
+      </Text>
+    </View>
+  );
+
+  if (query.isPending) return <LoadingState label={t.loading} />;
+  if (query.isError || !analysis) {
+    return (
+      <Screen edges={['top', 'bottom']} scroll={false} header={close}>
+        <ErrorState message={t.error} onRetry={() => void query.refetch()} />
+      </Screen>
+    );
+  }
+
+  const kinds = [...analysis.mistakes.map((m) => m.kind), ...analysis.locked];
+  const practice = (
+    <GradientCta
+      emoji="🎯"
+      title={tt.practiceCta}
+      sub={tt.practiceSub(Math.max(pending, analysis.total))}
+      gradient={PRACTICE_GRADIENT}
+      dark
+      onPress={() => router.push('/ranked-training')}
+      testID="ranked-analysis-practice"
+    />
+  );
+
+  return (
+    <Screen edges={['top', 'bottom']} header={close} footer={practice}>
+      <Animated.View entering={calmEnter()}>
+        <LinearGradient
+          colors={['rgba(244,63,94,0.22)', 'rgba(139,92,246,0.18)', 'rgba(56,189,248,0.10)']}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={styles.hero}
+        >
+          <View style={styles.countCircle}>
+            <Text style={styles.count}>{analysis.total}</Text>
+          </View>
+          <View style={styles.flex}>
+            <Text variant="title" color="textStrong">
+              {tt.mistakesWord(analysis.total)}
+            </Text>
+            <Text variant="bodyStrong" color="textMuted" numberOfLines={1}>
+              {tt.against(analysis.opponent)}
+            </Text>
+            <AccessChip access={analysis.access} />
+          </View>
+        </LinearGradient>
+      </Animated.View>
+
+      {kinds.length > 0 ? (
+        <Animated.View entering={calmEnter(60)} style={styles.section}>
+          <Text variant="overline">{tt.whereTitle}</Text>
+          <KindChips kinds={kinds} />
+        </Animated.View>
+      ) : null}
+
+      <Animated.View entering={calmEnter(120)} style={styles.list}>
+        {analysis.mistakes.length === 0 && analysis.locked.length === 0 ? (
+          <Text color="textMuted" align="center">
+            {t.empty}
+          </Text>
+        ) : null}
+        {analysis.mistakes.map((m, i) => (
+          <MistakeCard key={`${m.kind}-${i}`} mistake={m} index={i + 1} />
+        ))}
+        {analysis.locked.map((kind, i) => (
+          <LockedCard key={`locked-${i}`} kind={kind} />
+        ))}
+        {analysis.locked.length > 0 ? (
+          <Card style={styles.upsell}>
+            <View style={styles.row}>
+              <Lock color={colors.gold} size={18} />
+              <Text variant="bodyStrong" color="textStrong" style={styles.flex}>
+                {t.lockedTitle(analysis.locked.length)}
+              </Text>
+            </View>
+            <Text variant="caption">{t.lockedBody}</Text>
+            <Button
+              label={t.unlock}
+              icon={<Crown color={colors.onPrimary} size={18} />}
+              onPress={() => router.push('/plus')}
+              testID="battle-analysis-plus"
+            />
+          </Card>
+        ) : null}
+      </Animated.View>
+    </Screen>
+  );
+}
+
+function AccessChip({ access }: { access: 'plus' | 'free' | 'partial' | 'none' }) {
+  const styles = useStyles();
+  const t = useStrings(analysisStrings);
+  if (access === 'plus') {
+    return (
+      <LinearGradient
+        colors={PLUS_GRADIENT}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={styles.chip}
+      >
+        <Text style={styles.chipText}>💎 {t.plusBadge}</Text>
+      </LinearGradient>
+    );
+  }
+  if (access === 'free') {
+    return (
+      <View style={[styles.chip, styles.chipFree]}>
+        <Text style={styles.chipText}>🎁 {t.freeToday}</Text>
+      </View>
+    );
+  }
+  return null;
+}
+
+const useStyles = themedStyles(() =>
+  StyleSheet.create({
+    flex: { flex: 1 },
+    row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+    topBar: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.sm,
+      paddingHorizontal: spacing.lg,
+      paddingVertical: spacing.sm,
+    },
+    close: { padding: spacing.xs },
+    hero: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.lg,
+      padding: spacing.lg,
+      borderRadius: radii.xl,
+      borderWidth: 1,
+      borderColor: 'rgba(244,63,94,0.35)',
+    },
+    countCircle: {
+      width: 84,
+      height: 84,
+      borderRadius: 42,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: '#F43F5E',
+      borderWidth: 3,
+      borderColor: 'rgba(255,255,255,0.85)',
+      shadowColor: '#F43F5E',
+      shadowOpacity: 0.6,
+      shadowRadius: 16,
+      shadowOffset: { width: 0, height: 0 },
+      elevation: 8,
+    },
+    count: { color: '#FFFFFF', fontSize: 40, lineHeight: 46, fontWeight: '900' },
+    chip: {
+      alignSelf: 'flex-start',
+      marginTop: spacing.xs,
+      paddingHorizontal: spacing.sm,
+      paddingVertical: 3,
+      borderRadius: radii.pill,
+    },
+    chipFree: { backgroundColor: 'rgba(52,211,153,0.22)', borderWidth: 1, borderColor: '#34D399' },
+    chipText: { color: '#FFFFFF', fontSize: 12, lineHeight: 16, fontWeight: '800' },
+    section: { gap: spacing.sm },
+    list: { gap: spacing.md },
+    upsell: { gap: spacing.sm, borderColor: colors.goldStrong },
+  }),
+);
