@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--
+      Enlaces inteligentes (shared/smartLinks.ts). build.mjs arma esta página una vez por ruta
+      (/invitar, /logro, /victoria, /jugar) con achievement. Se ve sólo si el enlace no abrió la app:
+      - Android: un intento (una vez por visita) de abrir la app; sin la app, Google Play con el
+        código en el Install Referrer (la app lo recupera al instalarse).
+      - iPhone: nunca se redirige solo (en Instagram/Facebook los Universal Links no abren la app y
+        mandar a la App Store a quien ya la tiene sería un error). Botones + el código para copiar:
+        iOS no permite recuperar el código después de instalar sin un proveedor externo.
+      - Sin URL de tienda: se dice «muy pronto» y se ofrece el sitio. Nunca un enlace roto.
+    -->
+    <title>PolyGo</title>
+    <meta name="description" content="Aprende idiomas jugando con PolyGo." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0B0618" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PolyGo" />
+    <meta property="og:title" content="🏆 ¡Mira este logro en PolyGo!" />
+    <meta property="og:description" content="Súmate y aprende idiomas jugando." />
+    <meta property="og:image" content="https://polygoidiomas.com/assets/img/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/img/icon-192.png" />
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; }
+      body {
+        display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 24px;
+        background: radial-gradient(circle at 50% 0%, #2a1260 0%, #0b0618 60%);
+        color: #fff; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      main { width: 100%; max-width: 420px; text-align: center; }
+      .logo { width: 88px; height: 88px; border-radius: 22px; }
+      h1 { font-size: 26px; line-height: 1.2; margin: 18px 0 6px; font-weight: 900; }
+      .lead { color: #b9a9e0; font-size: 16px; margin: 0 0 22px; font-weight: 600; }
+      .card {
+        background: #1a1033; border: 1px solid #3a2468; border-radius: 20px; padding: 18px; margin-bottom: 18px;
+      }
+      .label { color: #b9a9e0; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; }
+      .code { font-size: 40px; font-weight: 900; letter-spacing: 8px; margin: 6px 0 0; color: #ffc83d; }
+      .ref { font-size: 26px; font-weight: 900; letter-spacing: 3px; margin: 6px 0 10px; color: #ffc83d; }
+      .copy {
+        background: transparent; color: #fff; border: 1px solid #3a2468; border-radius: 999px;
+        padding: 8px 16px; font-size: 14px; font-weight: 800; cursor: pointer;
+      }
+      .small { color: #b9a9e0; font-size: 13px; line-height: 1.45; margin: 10px 0 0; }
+      .btn {
+        display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 54px;
+        border-radius: 999px; font-size: 17px; font-weight: 900; text-decoration: none; margin-top: 10px;
+      }
+      .primary { background: #ffc83d; color: #06030f; }
+      .secondary { background: #251646; color: #fff; border: 1px solid #3a2468; }
+      .hint { color: #b9a9e0; font-size: 14px; line-height: 1.45; margin: 18px 0 0; }
+      .hint b { color: #fff; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img class="logo" src="/assets/img/icon-192.png" alt="PolyGo" width="88" height="88" />
+      <h1 id="title"></h1>
+      <p class="lead" id="lead"></p>
+      <div class="card" id="codeCard" hidden>
+        <div class="label" id="codeLabel"></div>
+        <div class="code" id="code"></div>
+      </div>
+      <a class="btn primary" id="open" href="polygo://" hidden></a>
+      <a class="btn secondary" id="store" href="https://polygoidiomas.com" hidden></a>
+      <p class="hint" id="soon" hidden></p>
+      <a class="btn secondary" id="site" href="https://polygoidiomas.com" hidden></a>
+      <div class="card" id="refCard" style="margin-top: 18px" hidden>
+        <div class="label" id="refLabel"></div>
+        <div class="ref" id="ref"></div>
+        <button class="copy" id="copy" type="button"></button>
+        <p class="small" id="refHint"></p>
+      </div>
+      <p class="hint" id="hint" hidden></p>
+    </main>
+    <script>
+      (function () {
+        var KIND = 'achievement';
+        var PATH = '/logro';
+        var PLAY = 'https://play.google.com/store/apps/details?id=com.polygoidioma.app';
+        var APP_STORE = '';
+        var PACKAGE = 'com.polygoidioma.app';
+        var T = {
+          es: {
+            invite: ['¡Te invitaron a PolyGo!', 'Aprende idiomas jugando con tus amigos.'],
+            achievement: ['¡Mira este logro en PolyGo!', 'Súmate y aprende idiomas jugando.'],
+            victory: ['¡Te desafiaron en PolyGo!', '¿Crees que puedes ganar? Descarga la app y juega.'],
+            challenge: ['¡Te invitaron a jugar en PolyGo!', 'Entra a la partida con un toque.'],
+            code: 'CÓDIGO DE PARTIDA', open: 'Abrir en PolyGo', play: 'Descargar en Google Play',
+            appstore: 'Descargar en App Store', site: 'Conocer PolyGo',
+            soon: 'PolyGo llega muy pronto a tu tienda de apps.',
+            refLabel: 'CÓDIGO DE INVITACIÓN', copy: 'Copiar código', copied: '¡Copiado!',
+            refHint: 'Si instalas PolyGo, ve a <b>Amigos → Agregar → ¿Te invitó alguien?</b> y escribe este código (en los primeros 7 días de tu cuenta).',
+            refHintAndroid: 'Si instalas desde este enlace, el código se carga solo. Si no, escríbelo en <b>Amigos → Agregar → ¿Te invitó alguien?</b>',
+            gameHint: '¿No se abrió? Abre PolyGo, ve a <b>Amigos → ¡Desafiar! → Tengo un código</b> y escribe el código.',
+            bad: 'Este enlace no trae un código de partida válido. Pídele a tu amigo que te lo mande de nuevo.'
+          },
+          en: {
+            invite: ['You’ve been invited to PolyGo!', 'Learn languages by playing with your friends.'],
+            achievement: ['Check out this achievement on PolyGo!', 'Join and learn languages by playing.'],
+            victory: ['You’ve been challenged on PolyGo!', 'Think you can win? Get the app and play.'],
+            challenge: ['You’ve been invited to play on PolyGo!', 'Join the match with one tap.'],
+            code: 'MATCH CODE', open: 'Open in PolyGo', play: 'Get it on Google Play',
+            appstore: 'Download on the App Store', site: 'Discover PolyGo',
+            soon: 'PolyGo is coming to your app store very soon.',
+            refLabel: 'INVITE CODE', copy: 'Copy code', copied: 'Copied!',
+            refHint: 'After installing PolyGo, go to <b>Friends → Add → Did someone invite you?</b> and type this code (within your account’s first 7 days).',
+            refHintAndroid: 'If you install from this link, the code is added automatically. If not, type it in <b>Friends → Add → Did someone invite you?</b>',
+            gameHint: 'Didn’t open? Open PolyGo, go to <b>Friends → Challenge! → I have a code</b> and type the code.',
+            bad: 'This link doesn’t have a valid match code. Ask your friend to send it again.'
+          },
+          pt: {
+            invite: ['Você foi convidado para o PolyGo!', 'Aprenda idiomas jogando com seus amigos.'],
+            achievement: ['Olha esta conquista no PolyGo!', 'Entre e aprenda idiomas jogando.'],
+            victory: ['Você foi desafiado no PolyGo!', 'Acha que consegue ganhar? Baixe o app e jogue.'],
+            challenge: ['Você foi convidado para jogar no PolyGo!', 'Entre na partida com um toque.'],
+            code: 'CÓDIGO DA PARTIDA', open: 'Abrir no PolyGo', play: 'Baixar no Google Play',
+            appstore: 'Baixar na App Store', site: 'Conhecer o PolyGo',
+            soon: 'O PolyGo chega muito em breve à sua loja de apps.',
+            refLabel: 'CÓDIGO DE CONVITE', copy: 'Copiar código', copied: 'Copiado!',
+            refHint: 'Depois de instalar o PolyGo, vá em <b>Amigos → Adicionar → Alguém te convidou?</b> e digite este código (nos primeiros 7 dias da sua conta).',
+            refHintAndroid: 'Se você instalar por este link, o código entra sozinho. Se não, digite em <b>Amigos → Adicionar → Alguém te convidou?</b>',
+            gameHint: 'Não abriu? Abra o PolyGo, vá em <b>Amigos → Desafiar! → Tenho um código</b> e digite o código.',
+            bad: 'Este link não tem um código de partida válido. Peça para seu amigo mandar de novo.'
+          },
+          it: {
+            invite: ['Sei stato invitato su PolyGo!', 'Impara le lingue giocando con i tuoi amici.'],
+            achievement: ['Guarda questo traguardo su PolyGo!', 'Unisciti e impara le lingue giocando.'],
+            victory: ['Ti hanno sfidato su PolyGo!', 'Pensi di poter vincere? Scarica l’app e gioca.'],
+            challenge: ['Sei stato invitato a giocare su PolyGo!', 'Entra nella partita con un tocco.'],
+            code: 'CODICE PARTITA', open: 'Apri in PolyGo', play: 'Scarica su Google Play',
+            appstore: 'Scarica su App Store', site: 'Scopri PolyGo',
+            soon: 'PolyGo arriva molto presto nel tuo store.',
+            refLabel: 'CODICE INVITO', copy: 'Copia codice', copied: 'Copiato!',
+            refHint: 'Dopo aver installato PolyGo, vai su <b>Amici → Aggiungi → Qualcuno ti ha invitato?</b> e scrivi questo codice (nei primi 7 giorni del tuo account).',
+            refHintAndroid: 'Se installi da questo link, il codice si inserisce da solo. Altrimenti scrivilo in <b>Amici → Aggiungi → Qualcuno ti ha invitato?</b>',
+            gameHint: 'Non si è aperto? Apri PolyGo, vai su <b>Amici → Sfida! → Ho un codice</b> e scrivi il codice.',
+            bad: 'Questo link non ha un codice partita valido. Chiedi al tuo amico di rimandarlo.'
+          },
+          fr: {
+            invite: ['Tu es invité sur PolyGo !', 'Apprends des langues en jouant avec tes amis.'],
+            achievement: ['Regarde ce succès sur PolyGo !', 'Rejoins-nous et apprends des langues en jouant.'],
+            victory: ['On te défie sur PolyGo !', 'Tu crois pouvoir gagner ? Télécharge l’app et joue.'],
+            challenge: ['Tu es invité à jouer sur PolyGo !', 'Rejoins la partie en un toucher.'],
+            code: 'CODE DE PARTIE', open: 'Ouvrir dans PolyGo', play: 'Disponible sur Google Play',
+            appstore: 'Télécharger dans l’App Store', site: 'Découvrir PolyGo',
+            soon: 'PolyGo arrive très bientôt sur ton store.',
+            refLabel: 'CODE D’INVITATION', copy: 'Copier le code', copied: 'Copié !',
+            refHint: 'Après avoir installé PolyGo, va dans <b>Amis → Ajouter → Quelqu’un t’a invité ?</b> et tape ce code (dans les 7 premiers jours de ton compte).',
+            refHintAndroid: 'Si tu installes depuis ce lien, le code s’ajoute tout seul. Sinon, tape-le dans <b>Amis → Ajouter → Quelqu’un t’a invité ?</b>',
+            gameHint: 'Ça ne s’est pas ouvert ? Ouvre PolyGo, va dans <b>Amis → Défier ! → J’ai un code</b> et tape le code.',
+            bad: 'Ce lien n’a pas de code de partie valide. Demande à ton ami de le renvoyer.'
+          }
+        };
+        var lang = (navigator.language || 'es').slice(0, 2).toLowerCase();
+        var t = T[lang] || T.es;
+        document.documentElement.lang = T[lang] ? lang : 'es';
+        var $ = function (id) { return document.getElementById(id); };
+
+        // Mismas reglas que shared/smartLinks.ts (el servidor decide si el código existe).
+        var q = {};
+        location.search.replace(/^\?/, '').split('&').forEach(function (part) {
+          if (!part) return;
+          var i = part.indexOf('=');
+          var k, v;
+          try {
+            k = decodeURIComponent(i < 0 ? part : part.slice(0, i));
+            v = i < 0 ? '' : decodeURIComponent(part.slice(i + 1).replace(/\+/g, ' '));
+          } catch (e) { return; }
+          if (!(k in q)) q[k] = v;
+        });
+        var refMatch = /^(?:PG-?)?([A-Z0-9]{6})$/.exec((q.ref || '').trim().toUpperCase());
+        var ref = refMatch ? 'PG-' + refMatch[1] : null;
+        var game = (q.c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+        game = /^[A-Z0-9]{6}$/.test(game) ? game : null;
+        var ach = (q.a || '').trim().toLowerCase();
+        ach = /^(rank|streak|level)-[a-z0-9-]{1,24}$/.test(ach) ? ach : null;
+
+        var texts = t[KIND] || t.invite;
+        $('title').textContent = texts[0];
+        $('lead').textContent = texts[1];
+        document.title = texts[0];
+
+        var ua = navigator.userAgent || '';
+        var android = /Android/i.test(ua);
+        var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+
+        // Lo que la app necesita: sólo valores validados (nunca se reenvía la query tal cual).
+        var params = [];
+        if (game) params.push('c=' + game);
+        if (ach) params.push('a=' + ach);
+        if (ref) params.push('ref=' + ref);
+        var query = params.join('&');
+        var appPath = PATH.replace(/^\//, '') + (query ? '?' + query : '');
+
+        // Google Play con el código en el Install Referrer (igual que installReferrerPayload).
+        var playUrl = '';
+        if (PLAY) {
+          var referrer = ['utm_source=polygo_share', 'utm_medium=smart_link', 'utm_campaign=' + KIND];
+          if (ref) referrer.push('ref=' + ref);
+          referrer.push('k=' + KIND);
+          if (game) referrer.push('c=' + game);
+          playUrl = PLAY + (PLAY.indexOf('?') < 0 ? '?' : '&') + 'referrer=' + encodeURIComponent(referrer.join('&'));
+        }
+
+        var badGame = KIND === 'challenge' && !game;
+        if (KIND === 'challenge' && game) {
+          $('codeLabel').textContent = t.code;
+          $('code').textContent = game;
+          $('codeCard').hidden = false;
+          $('hint').innerHTML = t.gameHint;
+          $('hint').hidden = false;
+        }
+        if (badGame) $('lead').textContent = t.bad;
+
+        // Abrir la app (si está instalada).
+        var deep = 'polygo://' + appPath;
+        if (android) {
+          deep = 'intent://' + appPath + '#Intent;scheme=polygo;package=' + PACKAGE + ';' +
+            (playUrl ? 'S.browser_fallback_url=' + encodeURIComponent(playUrl) + ';' : '') + 'end';
+        }
+        if (!badGame && (android || ios)) {
+          $('open').textContent = t.open;
+          $('open').href = deep;
+          $('open').hidden = false;
+        }
+
+        // Tienda: la del teléfono; en una computadora, la que haya.
+        var store = null;
+        if (android) store = playUrl ? { href: playUrl, label: t.play } : null;
+        else if (ios) store = APP_STORE ? { href: APP_STORE, label: t.appstore } : null;
+        else store = APP_STORE ? { href: APP_STORE, label: t.appstore } : playUrl ? { href: playUrl, label: t.play } : null;
+        if (store) {
+          $('store').href = store.href;
+          $('store').textContent = store.label;
+          $('store').hidden = false;
+          if (!$('open').hidden) $('open').className = 'btn secondary';
+          $('store').className = 'btn primary';
+          // Con la app, el botón «Abrir» va primero; sin certeza (no hay forma de saberlo) la tienda
+          // es la acción principal y «Abrir» queda como segunda opción.
+          $('store').parentNode.insertBefore($('store'), $('open'));
+        } else {
+          $('soon').textContent = t.soon;
+          $('soon').hidden = false;
+          $('site').textContent = t.site;
+          $('site').hidden = false;
+        }
+
+        if (ref) {
+          $('refLabel').textContent = t.refLabel;
+          $('ref').textContent = ref;
+          $('copy').textContent = t.copy;
+          $('refHint').innerHTML = android && playUrl ? t.refHintAndroid : t.refHint;
+          $('refCard').hidden = false;
+          $('copy').addEventListener('click', function () {
+            var done = function () { $('copy').textContent = t.copied; };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(ref).then(done, function () {});
+            }
+          });
+        }
+
+        // Android: un solo intento automático por visita (nunca en bucle: al volver atrás no se
+        // repite). Abre la app si está; si no, Chrome sigue a Google Play (browser_fallback_url).
+        if (android && !badGame && playUrl) {
+          var key = 'polygo.autoOpen:' + location.pathname + location.search;
+          var tried = false;
+          try { tried = sessionStorage.getItem(key) === '1'; sessionStorage.setItem(key, '1'); } catch (e) { tried = true; }
+          if (!tried) setTimeout(function () { location.href = deep; }, 900);
+        }
+      })();
+    </script>
+  </body>
+</html>
