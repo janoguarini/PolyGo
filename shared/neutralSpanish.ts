@@ -88,6 +88,8 @@ export interface VoseoHit {
 
 /** Pinyin (marcas de tono) y palabras de otros idiomas que terminan como el voseo. */
 const PINYIN = /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ].*[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]|[ǎǐǒǔāēīōūěǚǜ]/u;
+/** Pronombre unido con guion tras el verbo: forma portuguesa (salvá-la, guardá-los), no voseo. */
+const PT_HYPHEN_CLITIC = /^-(?:lo|la|los|las|lhe|lhes|me|te|se|nos|vos)(?![\p{L}])/iu;
 const FOREIGN = new Set(`terá falará será guaraná já lá olá você até café chá`.split(/\s+/));
 
 export interface VoseoOptions {
@@ -117,6 +119,8 @@ export function voseoIn(text: string, { instruction = true }: VoseoOptions = {})
     // Futuros (-rá) y pretéritos de yo en -é de verbos en -ar: no son voseo.
     if (/(?:ará|erá|irá|drá|brá)$/.test(w) && w.length > 5) continue;
     if (/é$/.test(w) && /(?:qué|gué|cé|é)$/.test(w) && !VOS_E.has(w)) continue;
+    // Pronombre con guion (salvá-la, guardá-lo): portugués; en español nunca lleva guion.
+    if (PT_HYPHEN_CLITIC.test(text.slice(m.index! + m[0].length))) continue;
     hits.push({ form: m[1]!, index: m.index! });
   }
   for (const m of text.matchAll(IMPERATIVE_I)) {

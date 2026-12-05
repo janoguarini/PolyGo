@@ -173,6 +173,7 @@ describe('el detector', () => {
     ['Tocala y listo', ['Tocala']],
     ['Fijate en el acento', ['Fijate']],
     ['Mantené apretado', ['Mantené']],
+    ['Tocá - y listo', ['Tocá']],
   ])('marca «%s»', (text, forms) => {
     expect(voseoIn(text).map((h) => h.form)).toEqual(forms);
   });
@@ -186,6 +187,8 @@ describe('el detector', () => {
     'Estás al día. Después lo verás.',
     'Olá! Perché non vieni?',
     'Aquí tienes tu racha.',
+    'Uma lição rapidinha basta para salvá-la.',
+    'É melhor guardá-los para uma emergência.',
   ])('no marca «%s»', (text) => {
     expect(voseoIn(text)).toEqual([]);
   });
