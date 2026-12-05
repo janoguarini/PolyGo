@@ -163,6 +163,25 @@ test('arcade: 60 s de juego tras la cuenta regresiva; llegan el desafío actual 
   }
 });
 
+test('arcade: en la cuenta regresiva llegan los textos de los primeros audios (y nada más)', async () => {
+  const s = setup();
+  s.battle.begin();
+  s.battle.markReady('alice');
+  s.battle.markReady('bob');
+  await flush();
+  const expected = s.stream.challenges
+    .slice(0, ARCADE.lookahead + 2)
+    .flatMap((c) => (c.kind === 'audio' ? [c.prompt] : []));
+  const preload = s.events('alice', 'arcade:preload') as { audio: string[] }[];
+  if (expected.length === 0) assert.equal(preload.length, 0);
+  else {
+    assert.deepEqual(preload, [{ audio: expected }]);
+    assert.deepEqual(s.events('bob', 'arcade:preload'), preload);
+  }
+  // Todavía no se juega: ningún desafío ni respuesta.
+  assert.equal(s.events('alice', 'arcade:challenge').length, 0);
+});
+
 test('arcade: al responder entra en la ventana el desafío siguiente', async () => {
   const s = setup();
   await startPlaying(s);

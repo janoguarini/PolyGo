@@ -280,6 +280,12 @@ export interface ServerToClientEvents {
   'battle:cancel': (p: { battleId: string; reason: CancelReason }) => void;
   /** Arcade: un desafío nuevo (siempre se tiene el actual y el siguiente por adelantado). */
   'arcade:challenge': (p: ChallengeView) => void;
+  /**
+   * Arcade, durante la cuenta regresiva: lo que van a decir los audios de los primeros desafíos, para
+   * que el teléfono los baje antes y el primero suene apenas arranca. No trae opciones ni respuestas.
+   * Opcional: un cliente que no lo conoce lo ignora.
+   */
+  'arcade:preload': (p: { audio: string[] }) => void;
   'server:error': (p: { code: ErrorCode; message?: string }) => void;
 }
 
