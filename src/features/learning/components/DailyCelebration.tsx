@@ -2,7 +2,18 @@ import * as Haptics from 'expo-haptics';
 import { Bell, Check, Flame, Snowflake, Target } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
-import Animated, { FadeIn } from 'react-native-reanimated';
+import Animated, {
+  Easing,
+  FadeInDown,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withDelay,
+  withRepeat,
+  withSequence,
+  withTiming,
+  ZoomIn,
+} from 'react-native-reanimated';
 
 import { isStreakShareMilestone, type ShareAchievement } from '@shared/share';
 
@@ -17,6 +28,7 @@ import {
   spacing,
   themedStyles,
 } from '@/design-system';
+import { Confetti } from '@/features/battle/components/Confetti';
 import { useMyProfile } from '@/features/profile/hooks';
 import { useReminderPrefs, useSetReminderPrefs } from '@/features/reminders/hooks';
 import { ShareAchievementModal, canShareImages } from '@/features/share/ShareAchievement';
@@ -24,9 +36,11 @@ import { shareStrings } from '@/features/share/strings';
 import { remindersSupported } from '@/features/reminders/notifications';
 import { DEFAULT_REMINDER, formatReminderTime } from '@/features/reminders/schedule';
 import { useStrings } from '@/i18n';
+import { playSound } from '@/lib/sounds';
 
 import { useLearningSummary } from '../hooks';
 import { daysLabel, streakWeek, type Celebration } from '../streak';
+import { flameTier, flameTierIndex, streakGameStrings, streakGoal } from '../streakLevels';
 import { streakStrings } from '../strings';
 
 type Strings = (typeof streakStrings)['es'];
@@ -65,11 +79,39 @@ export function DailyCelebration({
   const offerReminder =
     remindersSupported && celebration.streakExtended && reminder.data?.enabled === false;
 
+  const reduceMotion = useReducedMotion();
+  const tier = flameTier(celebration.streakDays);
+  const days = celebration.streakDays;
+  // Subió de nivel la llama hoy, o cumplió una meta: festejo grande (confeti y «¡wujuu!»).
+  const big =
+    celebration.streakExtended &&
+    (flameTierIndex(days) > flameTierIndex(days - 1) || streakGoal(days).reached);
+
+  // Sin racha nueva (sólo el objetivo): la vibración de siempre. Con racha: golpe cuando el número
+  // cambia, sonido según el nivel de la llama y, si es un festejo grande, el «¡wujuu!» después.
   useEffect(() => {
-    if (Platform.OS !== 'web') {
+    if (Platform.OS === 'web') return;
+    if (!celebration.streakExtended) {
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      return;
     }
-  }, []);
+    const level = flameTierIndex(days);
+    const timers = [
+      setTimeout(
+        () => {
+          playSound(level === 0 ? 'streak1' : level === 1 ? 'streak2' : 'streak3');
+          void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
+        },
+        reduceMotion ? 0 : FLIP_MS,
+      ),
+      setTimeout(
+        () => void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success),
+        reduceMotion ? 0 : TODAY_MS,
+      ),
+    ];
+    if (big) timers.push(setTimeout(() => playSound('cheer'), reduceMotion ? 300 : 1300));
+    return () => timers.forEach(clearTimeout);
+  }, [celebration.streakExtended, days, big, reduceMotion]);
 
   // Hito de racha (7, 14, 30, 50, 100…): se festeja aparte y se puede compartir como tarjeta.
   const ts = useStrings(shareStrings);
@@ -97,53 +139,68 @@ export function DailyCelebration({
       }
     >
       <ShareAchievementModal achievement={sharing} onClose={() => setSharing(null)} />
-      <Animated.View entering={calmEnter()} style={styles.hero}>
-        {celebration.streakExtended ? (
-          <View
-            style={styles.flame}
-            accessible
-            accessibilityLabel={t.streakLabel(daysLabel(celebration.streakDays))}
-          >
-            <Animated.View entering={calmEnter(150)}>
-              <Flame color={colors.streak} fill={colors.streak} size={96} />
-            </Animated.View>
-            <Text variant="display" color="streak">
-              {celebration.streakDays}
-            </Text>
-          </View>
-        ) : (
+      {celebration.streakExtended ? (
+        <StreakHero
+          days={celebration.streakDays}
+          title={milestone ? ts.streakMilestone(celebration.streakDays) : headline(celebration, t)}
+          subtitle={subtitle(celebration, t)}
+        />
+      ) : (
+        <Animated.View entering={calmEnter()} style={styles.hero}>
           <Target color={colors.success} size={96} />
-        )}
-        <Text variant="title" align="center">
-          {milestone ? ts.streakMilestone(celebration.streakDays) : headline(celebration, t)}
-        </Text>
-        <Text color="textMuted" align="center">
-          {subtitle(celebration, t)}
-        </Text>
-      </Animated.View>
+          <Text variant="title" align="center">
+            {headline(celebration, t)}
+          </Text>
+          <Text color="textMuted" align="center">
+            {subtitle(celebration, t)}
+          </Text>
+        </Animated.View>
+      )}
 
       {celebration.streakExtended ? (
-        <Animated.View entering={FadeIn.delay(250).duration(400)}>
+        <Animated.View entering={reduceMotion ? undefined : FadeInDown.delay(300).duration(400)}>
           <Card style={styles.week} accessibilityLabel={t.yourWeek}>
-            {week.map((d, i) => (
-              <View key={i} style={styles.day}>
-                <Text variant="caption" color={d.isToday ? 'streak' : 'textMuted'}>
-                  {d.label}
-                </Text>
-                <View
-                  style={[styles.dot, d.active && styles.dotActive, d.frozen && styles.dotFrozen]}
-                >
-                  {d.active ? (
-                    <Check color={colors.backgroundDeep} size={16} strokeWidth={3} />
-                  ) : d.frozen ? (
-                    <Snowflake color={colors.backgroundDeep} size={16} strokeWidth={3} />
-                  ) : null}
+            {week.map((d, i) => {
+              // Los días encendidos se prenden uno detrás del otro; hoy, último y con onda.
+              const order = week.slice(0, i).filter((w) => w.active).length;
+              const delay = d.isToday ? TODAY_MS : 450 + order * 110;
+              return (
+                <View key={i} style={styles.day}>
+                  <Text variant="caption" color={d.isToday ? 'streak' : 'textMuted'}>
+                    {d.label}
+                  </Text>
+                  <View style={styles.dot}>
+                    {d.isToday && d.active && !reduceMotion ? (
+                      <Ring color={tier.color} delayMs={TODAY_MS} />
+                    ) : null}
+                    {d.active || d.frozen ? (
+                      <Animated.View
+                        entering={
+                          reduceMotion ? undefined : ZoomIn.delay(delay).springify().damping(9)
+                        }
+                        style={[
+                          styles.dotFill,
+                          d.active
+                            ? { backgroundColor: d.isToday ? tier.color : colors.streak }
+                            : styles.dotFrozen,
+                        ]}
+                      >
+                        {d.active ? (
+                          <Check color={colors.backgroundDeep} size={16} strokeWidth={3} />
+                        ) : (
+                          <Snowflake color={colors.backgroundDeep} size={16} strokeWidth={3} />
+                        )}
+                      </Animated.View>
+                    ) : null}
+                  </View>
                 </View>
-              </View>
-            ))}
+              );
+            })}
           </Card>
         </Animated.View>
       ) : null}
+
+      {celebration.streakExtended ? <NextGoal days={celebration.streakDays} /> : null}
 
       {celebration.goalMet && celebration.streakExtended ? (
         <Card style={styles.goal}>
@@ -177,7 +234,239 @@ export function DailyCelebration({
           {t.reminderSet(formatReminderTime(DEFAULT_REMINDER))}
         </Text>
       ) : null}
+      {big ? (
+        <Confetti palette={[tier.color, colors.streak, '#FACC15', '#FFFFFF']} pieces={24} />
+      ) : null}
     </Screen>
+  );
+}
+
+/** El número cambia de ayer a hoy en este momento (con el golpe y el sonido). */
+const FLIP_MS = 750;
+/** El día de hoy se prende en la semana (con la onda). */
+const TODAY_MS = 1150;
+
+/** Llama grande que evoluciona por nivel, resplandor, chispas, el número que sube y el nivel. */
+function StreakHero({ days, title, subtitle }: { days: number; title: string; subtitle: string }) {
+  const styles = useStyles();
+  const t = useStrings(streakStrings);
+  const tg = useStrings(streakGameStrings);
+  const reduceMotion = useReducedMotion();
+  const tier = flameTier(days);
+  const evolved = flameTierIndex(days) > flameTierIndex(days - 1);
+  const [shown, setShown] = useState(reduceMotion ? days : days - 1);
+  const plus = useSharedValue(0);
+
+  useEffect(() => {
+    if (reduceMotion) return;
+    const timer = setTimeout(() => setShown(days), FLIP_MS);
+    plus.value = withDelay(
+      FLIP_MS,
+      withTiming(1, { duration: 900, easing: Easing.out(Easing.quad) }),
+    );
+    return () => clearTimeout(timer);
+  }, [days, reduceMotion, plus]);
+
+  const plusStyle = useAnimatedStyle(() => ({
+    opacity: plus.value === 0 ? 0 : 1 - plus.value,
+    transform: [{ translateY: -46 * plus.value }, { scale: 1 + 0.3 * plus.value }],
+  }));
+
+  return (
+    <View style={styles.hero}>
+      <View
+        style={styles.flameStage}
+        accessible
+        accessibilityLabel={t.streakLabel(daysLabel(days))}
+      >
+        {reduceMotion ? null : <Glow color={tier.color} />}
+        {reduceMotion ? null : <Embers color={tier.color} />}
+        <Animated.View entering={reduceMotion ? undefined : ZoomIn.springify().damping(7)}>
+          <Flame color={tier.color} fill={tier.color} size={112} />
+        </Animated.View>
+      </View>
+      <View style={styles.numberRow}>
+        <Animated.View
+          key={shown}
+          entering={reduceMotion || shown !== days ? undefined : ZoomIn.springify().damping(8)}
+        >
+          <Text style={[styles.number, { color: tier.color }]}>{shown}</Text>
+        </Animated.View>
+        {reduceMotion ? null : (
+          <Animated.View style={[styles.plus, plusStyle]} pointerEvents="none">
+            <Text style={[styles.plusText, { color: tier.color }]}>+1</Text>
+          </Animated.View>
+        )}
+      </View>
+      <Animated.View
+        entering={
+          reduceMotion
+            ? undefined
+            : ZoomIn.delay(FLIP_MS + 150)
+                .springify()
+                .damping(10)
+        }
+        style={[styles.tierChip, { borderColor: tier.color }]}
+      >
+        <Text variant="bodyStrong" style={{ color: tier.color }}>
+          🔥 {evolved ? tg.evolved : tg.tiers[tier.key]}
+        </Text>
+      </Animated.View>
+      <Animated.View
+        entering={reduceMotion ? undefined : FadeInDown.delay(200).duration(400)}
+        style={styles.titles}
+      >
+        <Text variant="title" align="center">
+          {title}
+        </Text>
+        <Text color="textMuted" align="center">
+          {subtitle}
+        </Text>
+      </Animated.View>
+    </View>
+  );
+}
+
+/** Resplandor del color de la llama que late unas veces detrás. */
+function Glow({ color }: { color: string }) {
+  const styles = useStyles();
+  const pulse = useSharedValue(0);
+  useEffect(() => {
+    // Late tres veces y se apaga hasta quedar un halo tenue (sin desenfoque en RN, un disco fuerte se ve duro).
+    pulse.value = withDelay(
+      150,
+      withSequence(
+        withRepeat(
+          withSequence(
+            withTiming(1, { duration: 800, easing: Easing.inOut(Easing.quad) }),
+            withTiming(0.35, { duration: 800, easing: Easing.inOut(Easing.quad) }),
+          ),
+          3,
+          false,
+        ),
+        withTiming(0, { duration: 900 }),
+      ),
+    );
+  }, [pulse]);
+  const style = useAnimatedStyle(() => ({
+    opacity: 0.08 + 0.18 * pulse.value,
+    transform: [{ scale: 0.75 + 0.35 * pulse.value }],
+  }));
+  return <Animated.View style={[styles.glow, { backgroundColor: color }, style]} />;
+}
+
+const EMBERS = 12;
+
+/** Chispas que suben desde la llama. */
+function Embers({ color }: { color: string }) {
+  return (
+    <View style={StyleSheet.absoluteFill} pointerEvents="none">
+      {Array.from({ length: EMBERS }, (_, i) => (
+        <Ember key={i} index={i} color={i % 3 === 0 ? '#FACC15' : color} />
+      ))}
+    </View>
+  );
+}
+
+function rand(i: number, salt: number) {
+  const x = Math.sin(i * 91.7 + salt * 271.3) * 43758.5453;
+  return x - Math.floor(x);
+}
+
+function Ember({ index, color }: { index: number; color: string }) {
+  const styles = useStyles();
+  const t = useSharedValue(0);
+  const x = (rand(index, 1) - 0.5) * 120;
+  const drift = (rand(index, 2) - 0.5) * 40;
+  const size = 4 + rand(index, 3) * 5;
+  const rise = 90 + rand(index, 4) * 70;
+  const delay = 250 + rand(index, 5) * 900;
+  const duration = 1100 + rand(index, 6) * 700;
+  useEffect(() => {
+    t.value = withDelay(
+      delay,
+      withRepeat(withTiming(1, { duration, easing: Easing.out(Easing.quad) }), 2, false),
+    );
+  }, [t, delay, duration]);
+  const style = useAnimatedStyle(() => ({
+    opacity: t.value === 0 ? 0 : 1 - t.value,
+    transform: [
+      { translateX: x + drift * t.value },
+      { translateY: -rise * t.value },
+      { scale: 1 - 0.5 * t.value },
+    ],
+  }));
+  return (
+    <Animated.View
+      style={[
+        styles.ember,
+        { width: size, height: size, borderRadius: size / 2, backgroundColor: color },
+        style,
+      ]}
+    />
+  );
+}
+
+/** Onda que se expande alrededor del día de hoy cuando se prende. */
+function Ring({ color, delayMs }: { color: string; delayMs: number }) {
+  const styles = useStyles();
+  const t = useSharedValue(0);
+  useEffect(() => {
+    t.value = withDelay(
+      delayMs,
+      withTiming(1, { duration: 700, easing: Easing.out(Easing.cubic) }),
+    );
+  }, [t, delayMs]);
+  const style = useAnimatedStyle(() => ({
+    opacity: t.value === 0 ? 0 : 1 - t.value,
+    transform: [{ scale: 1 + 1.4 * t.value }],
+  }));
+  return <Animated.View style={[styles.ring, { borderColor: color }, style]} />;
+}
+
+/** Próxima meta: la barra avanza de ayer a hoy; al cumplirla, se llena y anuncia la siguiente. */
+function NextGoal({ days }: { days: number }) {
+  const styles = useStyles();
+  const t = useStrings(streakStrings);
+  const tg = useStrings(streakGameStrings);
+  const reduceMotion = useReducedMotion();
+  const goal = streakGoal(days);
+  const nextTier = flameTier(goal.reached ? goal.next : goal.goal);
+  const evolvesAtGoal = !goal.reached && nextTier.key !== flameTier(days).key;
+  const fill = useSharedValue(reduceMotion ? goal.to : goal.from);
+  useEffect(() => {
+    if (reduceMotion) return;
+    fill.value = withDelay(
+      1500,
+      withTiming(goal.to, { duration: 800, easing: Easing.out(Easing.cubic) }),
+    );
+  }, [fill, goal.to, reduceMotion]);
+  const barStyle = useAnimatedStyle(() => ({ width: `${fill.value * 100}%` }));
+  const color = goal.reached ? colors.gold : flameTier(days).color;
+
+  return (
+    <Animated.View entering={reduceMotion ? undefined : FadeInDown.delay(1300).duration(400)}>
+      <Card style={[styles.goalCard, goal.reached && styles.goalReached]}>
+        <View style={styles.goalHead}>
+          <Text variant="overline" color={goal.reached ? 'gold' : 'textMuted'} style={styles.flex}>
+            {goal.reached ? tg.reached(goal.goal) : tg.nextGoal}
+          </Text>
+          <Text variant="bodyStrong" color="textStrong">
+            🏆 {t.days(goal.goal)}
+          </Text>
+        </View>
+        <View style={styles.goalTrack}>
+          <Animated.View style={[styles.goalFill, { backgroundColor: color }, barStyle]} />
+        </View>
+        <Text variant="caption">
+          {goal.reached
+            ? tg.nextAfter(goal.next)
+            : evolvesAtGoal
+              ? `${tg.left(goal.left)} · ${tg.evolves(tg.tiers[nextTier.key])}`
+              : tg.left(goal.left)}
+        </Text>
+      </Card>
+    </Animated.View>
   );
 }
 
@@ -185,7 +474,25 @@ const useStyles = themedStyles(() =>
   StyleSheet.create({
     hero: { alignItems: 'center', gap: spacing.sm, paddingTop: spacing.huge },
     footer: { gap: spacing.xs },
-    flame: { alignItems: 'center' },
+    titles: { alignItems: 'center', gap: spacing.xs, marginTop: spacing.xs },
+    flameStage: { width: 200, height: 150, alignItems: 'center', justifyContent: 'center' },
+    glow: { position: 'absolute', width: 170, height: 170, borderRadius: 85 },
+    ember: { position: 'absolute', bottom: 30, left: 100 },
+    numberRow: {
+      height: 70,
+      alignItems: 'center',
+      justifyContent: 'center',
+      marginTop: -spacing.sm,
+    },
+    number: { fontSize: 60, lineHeight: 70, fontWeight: '900', fontVariant: ['tabular-nums'] },
+    plus: { position: 'absolute', right: -44, top: 6 },
+    plusText: { fontSize: 24, lineHeight: 30, fontWeight: '900' },
+    tierChip: {
+      borderWidth: 1.5,
+      borderRadius: radii.pill,
+      paddingHorizontal: spacing.md,
+      paddingVertical: spacing.xxs,
+    },
     week: { flexDirection: 'row', justifyContent: 'space-between' },
     day: { alignItems: 'center', gap: spacing.xs },
     dot: {
@@ -196,8 +503,36 @@ const useStyles = themedStyles(() =>
       justifyContent: 'center',
       backgroundColor: colors.surfaceHighlight,
     },
-    dotActive: { backgroundColor: colors.streak },
+    dotFill: {
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      right: 0,
+      bottom: 0,
+      borderRadius: radii.pill,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
     dotFrozen: { backgroundColor: colors.info },
+    ring: {
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      right: 0,
+      bottom: 0,
+      borderRadius: radii.pill,
+      borderWidth: 2,
+    },
+    goalCard: { gap: spacing.sm },
+    goalReached: { borderColor: colors.goldStrong },
+    goalHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+    goalTrack: {
+      height: 12,
+      borderRadius: 6,
+      backgroundColor: colors.surfaceHighlight,
+      overflow: 'hidden',
+    },
+    goalFill: { height: '100%', borderRadius: 6 },
     goal: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
     flex: { flex: 1 },
     reminder: { gap: spacing.sm },
