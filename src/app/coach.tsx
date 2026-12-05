@@ -1,10 +1,7 @@
-import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import {
   BookOpen,
-  CalendarClock,
   ChevronLeft,
-  ChevronRight,
   CircleCheck,
   Clock,
   Crown,
@@ -41,13 +38,13 @@ import {
   themedStyles,
 } from '@/design-system';
 import { useCoachStatus, useImprovedThisMonth, type CoachStatus } from '@/features/coach/api';
-import { PatternCard } from '@/features/coach/PatternCard';
-import { RankedCoachCard } from '@/features/coach/RankedCoachCard';
+import { AllErrorsCard, type LessonErrorRow } from '@/features/coach/AllErrorsCard';
 import { PATTERN_SESSION_UNIT, patternCourse, useCoachPatterns } from '@/features/coach/patterns';
 import { FramedAvatar } from '@/features/cosmetics/FramedAvatar';
 import { coachProgress, sessionAccuracy } from '@/features/coach/progress';
+import { useRankedTrace } from '@/features/battle/analysis/trace';
 import type { WordProgressEntry } from '@/features/learning/api';
-import { useCurriculum, useMyWords } from '@/features/learning/hooks';
+import { useCurriculum, useMyWords, useStudyCourse } from '@/features/learning/hooks';
 import { useMyProfile } from '@/features/profile/hooks';
 import { GoldButton, PLUS_INK } from '@/features/plus/components/GoldButton';
 import { useInterfaceLanguage, useLocale, useStrings } from '@/i18n';
@@ -115,6 +112,7 @@ export default function CoachScreen() {
   );
   const me = useMyProfile().data?.profile;
   const name = me?.display_name?.trim() || me?.username || '';
+  const rankedTrace = useRankedTrace(useStudyCourse()?.target).data;
   const improvedMonth = useImprovedThisMonth(me?.target_language).data ?? null;
   // El Coach se desbloquea al completar una unidad: antes no hay errores suficientes para entrenar.
   const unitGate = useMemo(() => {
@@ -161,21 +159,46 @@ export default function CoachScreen() {
   const bestUnitTitle = bestUnit ? (units.find((u) => u.id === bestUnit.id)?.title ?? '') : '';
   // El Coach te habla a vos: tu nombre y la palabra concreta que más te cuesta de esta sesión.
   const worst = sessionWords.find((e) => e.incorrectCount > 0 && e.stage <= 0);
+  const rankedTop = rankedTrace?.items.find((i) => !i.locked && i.expected) ?? null;
   const bubble = !unlocked
     ? patternMode
       ? tp.bubbleLocked
       : t.bubbleLocked
-    : diagnosis.status === 'insufficient_data'
-      ? t.bubbleNew(diagnosis.studied, diagnosis.needed)
-      : ready && worst && name
-        ? t.bubbleWord(name, worst.word.text, worst.incorrectCount)
-        : ready && mix.checks > 0 && name
-          ? t.bubbleChecks(name, mix.checks)
-          : ready && plan.kind === 'focus'
-            ? t.bubbleFocus(weak.map((a) => a.unit.title))
-            : ready
-              ? t.bubbleTraining(mix.errors + mix.checks, plan.exercises)
-              : t.bubbleClean;
+    : rankedTop?.opponent && rankedTop.expected
+      ? t.bubbleRanked(name, rankedTop.opponent, rankedTop.expected)
+      : diagnosis.status === 'insufficient_data'
+        ? t.bubbleNew(diagnosis.studied, diagnosis.needed)
+        : ready && worst && name
+          ? t.bubbleWord(name, worst.word.text, worst.incorrectCount)
+          : ready && mix.checks > 0 && name
+            ? t.bubbleChecks(name, mix.checks)
+            : ready && plan.kind === 'focus'
+              ? t.bubbleFocus(weak.map((a) => a.unit.title))
+              : ready
+                ? t.bubbleTraining(mix.errors + mix.checks, plan.exercises)
+                : t.bubbleClean;
+  const lessonRows: LessonErrorRow[] =
+    found.length > 0
+      ? found.map((p) => {
+          const ex = p.examples.find(
+            (e) =>
+              e.givenText.trim() &&
+              e.expectedText.trim() &&
+              e.givenText.trim() !== e.expectedText.trim(),
+          );
+          return {
+            key: p.key,
+            title: p.title,
+            wrong: ex?.givenText,
+            right: ex?.expectedText,
+            times: p.count,
+          };
+        })
+      : journey.toFix.slice(0, 4).map((e) => ({
+          key: e.word.id,
+          title: e.word.text,
+          times: e.incorrectCount,
+        }));
   const start = () =>
     plan &&
     router.push({ pathname: '/review', params: { mode: 'coach', units: plan.unitIds.join(',') } });
@@ -201,120 +224,24 @@ export default function CoachScreen() {
         {coach ? <StatusPill coach={coach} /> : null}
       </View>
 
-      {/* Lo primero que ves: tu ruta para mejorar tus errores (por mejorar → en control → mejorados). */}
-      <LinearGradient
-        colors={['#7A1F4E', '#4A1A8A', '#241258']}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={styles.hero}
-      >
-        <View style={styles.heroHead}>
-          <Text style={[styles.errorsOverline, styles.flex]}>{t.journeyTitle}</Text>
-          <View style={styles.sourceTag}>
-            <Text style={styles.sourceTagText}>{t.sourceLessons}</Text>
-          </View>
-        </View>
-        {journey.total > 0 ? (
-          <>
-            <View style={styles.stages}>
-              <Stage color={STAGE_COLORS.toFix} value={journey.toFix.length} label={t.stageToFix} />
-              <ChevronRight color="rgba(255,255,255,0.45)" size={18} />
-              <Stage
-                color={STAGE_COLORS.inCheck}
-                value={journey.inCheck.length}
-                label={t.stageInCheck}
-              />
-              <ChevronRight color="rgba(255,255,255,0.45)" size={18} />
-              <Stage
-                color={STAGE_COLORS.eliminated}
-                value={journey.eliminated.length}
-                label={t.stageEliminated}
-              />
-            </View>
-            <View style={{ gap: spacing.xs }}>
-              <View style={styles.lockTrack}>
-                <View
-                  style={[
-                    styles.eliminatedFill,
-                    {
-                      width: `${Math.max(3, (journey.eliminated.length / journey.total) * 100)}%`,
-                    },
-                  ]}
-                />
-              </View>
-              <Text variant="caption" color="textStrong" style={styles.bold}>
-                🏆 {t.eliminatedProgress(journey.eliminated.length, journey.total)}
-                {improvedMonth ? ` · ${t.monthImproved(improvedMonth)}` : ''}
-              </Text>
-            </View>
-            {journey.toFix.length > 0 ? (
-              <View style={styles.chips}>
-                {journey.toFix.slice(0, 6).map((e) => (
-                  <View key={e.word.id} style={styles.errorChip}>
-                    <Text style={styles.chipText} color="textStrong">
-                      {e.word.text}
-                    </Text>
-                    <Text style={styles.errorTimes}>×{e.incorrectCount}</Text>
-                  </View>
-                ))}
-                {journey.toFix.length > 6 ? (
-                  <View style={styles.errorChip}>
-                    <Text style={styles.chipText} color="text">
-                      +{journey.toFix.length - 6}
-                    </Text>
-                  </View>
-                ) : null}
-              </View>
-            ) : null}
-            {journey.checksDue > 0 || journey.nextCheck ? (
-              <View style={styles.row}>
-                <CalendarClock color={STAGE_COLORS.inCheck} size={16} />
-                <Text variant="caption" color="textStrong" style={[styles.bold, styles.flex]}>
-                  {journey.checksDue > 0
-                    ? t.checksDueNow(journey.checksDue)
-                    : t.nextCheckIn(journey.nextCheck!.days, journey.nextCheck!.count)}
-                </Text>
-              </View>
-            ) : null}
-          </>
-        ) : (
-          <View style={styles.errorsHead}>
-            <CircleCheck color={colors.success} size={36} />
-            <View style={styles.flex}>
-              <Text variant="heading" color="textStrong">
-                {t.errorsNone}
-              </Text>
-              <Text style={styles.errorsPromise} color="text">
-                {t.errorsNoneBody}
-              </Text>
-            </View>
-          </View>
-        )}
-      </LinearGradient>
-
-      {/* Tus errores de Ranked, con de qué partida salen: todo se entrena desde el Coach. */}
-      <RankedCoachCard />
-
-      {/* Coach por patrones: debajo de tu ruta, lo que detectó en TUS errores (con tu ejemplo real). */}
-      {patternMode ? (
-        <View style={styles.patterns}>
-          <Text style={styles.overline}>{tp.overline}</Text>
-          {found.length > 0 ? (
-            found.map((p, i) => <PatternCard key={p.key} pattern={p} index={i} compact />)
-          ) : (
-            <View style={styles.patternsEmpty}>
-              <Text variant="bodyStrong" color="textStrong">
-                {tp.emptyTitle}
-              </Text>
-              <Text variant="caption" color="text">
-                {tp.emptyBody}
-              </Text>
-            </View>
-          )}
-          {unlocked && coach ? (
+      {/* Lo primero que ves: TODOS tus errores (lecciones + Ranked) y un solo botón para entrenarlos. */}
+      <AllErrorsCard
+        lessonPending={journey.toFix.length + journey.inCheck.length}
+        lessonImproved={journey.eliminated.length}
+        lessonRows={lessonRows}
+        checks={
+          journey.checksDue > 0
+            ? t.checksDueNow(journey.checksDue)
+            : journey.nextCheck
+              ? t.nextCheckIn(journey.nextCheck.days, journey.nextCheck.count)
+              : null
+        }
+        improvedMonth={improvedMonth}
+        cta={
+          patternMode && unlocked && coach ? (
             coach.canStart ? (
               <GoldButton
-                label={found.length > 0 ? tp.startPatterns : tp.startDiagnostic}
+                label={journey.total > 0 || found.length > 0 ? t.trainAll : tp.startDiagnostic}
                 sublabel={
                   coach.plus
                     ? t.startSubPlus
@@ -324,26 +251,16 @@ export default function CoachScreen() {
                 onPress={() => router.push('/coach-session')}
               />
             ) : (
-              <View style={[styles.sessionCard, styles.locked]}>
-                <View style={styles.row}>
-                  <View style={styles.lockIcon}>
-                    <Lock color={PLUS_INK} size={16} />
-                  </View>
-                  <Text variant="heading" color="textStrong" style={styles.flex}>
-                    {t.lockedTitle}
-                  </Text>
-                </View>
-                <Text color="text">{t.lockedBody(coach.trialLimit)}</Text>
-                <GoldButton
-                  label={t.unlock}
-                  sublabel={t.unlockSub}
-                  onPress={() => router.push('/plus')}
-                />
-              </View>
+              <GoldButton
+                label={t.unlock}
+                sublabel={t.lockedShort(coach.trialLimit)}
+                icon={<Crown color={PLUS_INK} fill={PLUS_INK} size={18} />}
+                onPress={() => router.push('/plus')}
+              />
             )
-          ) : null}
-        </View>
-      ) : null}
+          ) : null
+        }
+      />
 
       {/* El Coach te habla: diagnóstico corto y honesto. */}
       <View style={styles.bubbleRow}>
@@ -505,19 +422,6 @@ export default function CoachScreen() {
 
       {coach && coach.sessions.length > 0 ? <Progress coach={coach} units={units} /> : null}
     </Screen>
-  );
-}
-
-/** Una etapa del recorrido de errores: número grande con su color y el nombre debajo. */
-function Stage({ color, value, label }: { color: string; value: number; label: string }) {
-  const styles = useStyles();
-  return (
-    <View style={styles.stage} accessible accessibilityLabel={`${label}: ${value}`}>
-      <Text style={[styles.stageValue, { color }]}>{value}</Text>
-      <Text style={styles.stageLabel} color="textStrong" numberOfLines={1} adjustsFontSizeToFit>
-        {label}
-      </Text>
-    </View>
   );
 }
 
@@ -772,15 +676,6 @@ function Progress({ coach, units }: { coach: CoachStatus; units: TopicUnit[] }) 
 
 const useStyles = themedStyles(() =>
   StyleSheet.create({
-    patterns: { gap: spacing.sm },
-    patternsEmpty: {
-      gap: spacing.xs,
-      padding: spacing.md,
-      borderRadius: radii.lg,
-      backgroundColor: colors.surface,
-      borderWidth: 1,
-      borderColor: colors.border,
-    },
     flex: { flex: 1 },
     bold: { fontWeight: '700' },
     pressed: { opacity: 0.75 },
@@ -811,43 +706,6 @@ const useStyles = themedStyles(() =>
       backgroundColor: colors.gold,
     },
     pillGoldText: { color: PLUS_INK, fontWeight: '900', fontSize: 13 },
-    hero: {
-      gap: spacing.sm,
-      padding: spacing.lg,
-      borderRadius: radii.xl,
-      borderWidth: 1,
-      borderColor: 'rgba(251,113,133,0.45)',
-      shadowColor: '#F43F5E',
-      shadowOpacity: 0.55,
-      shadowRadius: 20,
-      shadowOffset: { width: 0, height: 0 },
-      elevation: 10,
-    },
-    heroHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-    sourceTag: {
-      paddingHorizontal: spacing.sm,
-      paddingVertical: 3,
-      borderRadius: radii.pill,
-      backgroundColor: 'rgba(253,164,175,0.14)',
-      borderWidth: 1,
-      borderColor: 'rgba(253,164,175,0.45)',
-    },
-    sourceTagText: { color: '#FDA4AF', fontSize: 12, fontWeight: '800' },
-    errorsOverline: { color: '#FDA4AF', fontSize: 12, fontWeight: '900', letterSpacing: 1.5 },
-    errorsHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-    errorChip: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 6,
-      paddingHorizontal: spacing.sm + 2,
-      paddingVertical: 6,
-      borderRadius: radii.pill,
-      backgroundColor: 'rgba(0,0,0,0.28)',
-      borderWidth: 1,
-      borderColor: 'rgba(251,113,133,0.4)',
-    },
-    errorTimes: { color: '#FB7185', fontSize: 13, fontWeight: '900' },
-    errorsPromise: { fontSize: 13, lineHeight: 18 },
     lockTrack: {
       height: 10,
       borderRadius: 5,
@@ -855,17 +713,6 @@ const useStyles = themedStyles(() =>
       backgroundColor: 'rgba(255,255,255,0.1)',
     },
     lockFill: { height: '100%', borderRadius: 5, backgroundColor: colors.gold },
-    eliminatedFill: { height: '100%', borderRadius: 5, backgroundColor: STAGE_COLORS.eliminated },
-    stages: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-    stage: {
-      flex: 1,
-      alignItems: 'center',
-      paddingVertical: spacing.sm,
-      borderRadius: radii.lg,
-      backgroundColor: 'rgba(0,0,0,0.25)',
-    },
-    stageValue: { fontSize: 30, lineHeight: 36, fontWeight: '900', fontVariant: ['tabular-nums'] },
-    stageLabel: { fontSize: 12, fontWeight: '800' },
     mixChip: {
       flexDirection: 'row',
       alignItems: 'center',
