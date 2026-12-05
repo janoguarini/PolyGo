@@ -513,6 +513,16 @@ async function upload() {
     // Sólo audios y manifest de los idiomas del curso (nada de pruebas ni páginas sueltas).
     .filter((p) => /^[a-z]{2}\/(manifest\.json|[A-Za-z0-9-]+\/[0-9a-f]{14}\.mp3)$/.test(p))
     .filter((p) => Boolean(TTS_VOICES[p.split('/')[0]!]))
+    // Sólo la tanda actual: las anteriores ya están en el bucket.
+    .filter((p) => {
+      const [lang, folder] = p.split('/');
+      const cfg = TTS_VOICES[lang!]!;
+      return (
+        folder === 'manifest.json' ||
+        folder === ttsVoiceFolder(cfg, 'a') ||
+        folder === ttsVoiceFolder(cfg, 'b')
+      );
+    })
     .filter((p) => !onlyLangs || onlyLangs.includes(p.split('/')[0]!));
   // Los audios primero; los manifest al final (así nunca listan un audio que todavía no está).
   const clips = all.filter((p) => p.endsWith('.mp3'));
