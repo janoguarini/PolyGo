@@ -284,8 +284,8 @@ describe('resultado de Word Rush', () => {
     expect(screen.queryByText('ELO anterior')).toBeNull();
     expect(screen.queryByText('ELO actual')).toBeNull();
     expect(screen.queryByLabelText(/^ELO /)).toBeNull();
-    // Las estadísticas de la partida sí se ven.
-    expect(screen.getByText('Mejor combo')).toBeTruthy();
+    // Sin tarjeta de estadísticas (combo, Frenesí, aciertos…).
+    expect(screen.queryByText('Mejor combo')).toBeNull();
     expect(screen.getByRole('button', { name: 'Jugar otra' })).toBeTruthy();
     expect(allText()).not.toMatch(/arcade/i);
   });

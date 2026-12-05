@@ -22,7 +22,6 @@ import { TierBadge } from '@/features/profile/components/AchievementBadge';
 import { useRankLabels } from '@/features/ranked/strings';
 import { useStrings } from '@/i18n';
 
-import { ArcadeResultStats } from '../arcade/ArcadeResultStats';
 import { Confetti } from './Confetti';
 import { RankUpCelebration, rankUpKind } from './RankUpCelebration';
 import { ResultHero } from './ResultHero';
@@ -121,8 +120,6 @@ export function BattleResult({ result, onPlayAgain, onExit, reward }: Props) {
         <Line label={t.you} player={me} highlight />
         {opponent ? <Line label={opponent.username} player={opponent} /> : null}
       </Card>
-
-      {me.arcade ? <ArcadeResultStats me={me} opponent={opponent} /> : null}
 
       {!heroOutcome &&
       !practice &&
