@@ -5,6 +5,7 @@
 -- ni fechas, ni plan, ni compras. Igual que get_profile_frames, sólo con sesión iniciada.
 --
 -- Rollback: supabase/rollback/20270225120000_plus_badges.down.sql
+-- ESTADO: APLICADA en producción 2026-12-05 (apply_migration plus_badges, historial 227).
 
 create or replace function public.get_plus_members(p_ids uuid[])
 returns setof uuid

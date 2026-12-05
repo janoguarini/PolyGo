@@ -16,6 +16,7 @@ import {
   themedStyles,
 } from '@/design-system';
 import { FramedAvatar } from '@/features/cosmetics/FramedAvatar';
+import { PlusSubscriberBadge } from '@/features/plus/components/PlusSubscriberBadge';
 import { useInterfaceLanguage, useStrings } from '@/i18n';
 import { avatarPhotoUrl } from '@/lib/avatarPhoto';
 
@@ -122,17 +123,7 @@ function LeaderboardRowBase({
           >
             {entry.username}
           </Text>
-          {entry.plus ? (
-            <View
-              style={styles.plusTag}
-              accessible
-              accessibilityLabel={t.plusMember}
-              testID="leaderboard-plus"
-            >
-              <Crown color={colors.gold} fill={colors.gold} size={11} />
-              <Text style={styles.plusText}>PLUS</Text>
-            </View>
-          ) : null}
+          {entry.plus ? <PlusSubscriberBadge label={t.plusMember} compact /> : null}
           {isMe ? (
             <View style={styles.youTag}>
               <Text style={styles.youText}>{t.you.toUpperCase()}</Text>
@@ -277,18 +268,6 @@ const useStyles = themedStyles(() =>
       backgroundColor: colors.primary,
     },
     youText: { fontSize: 10, lineHeight: 14, fontWeight: '900', color: colors.onPrimary },
-    plusTag: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 3,
-      paddingHorizontal: 5,
-      paddingVertical: 1,
-      borderRadius: radii.pill,
-      borderWidth: 1,
-      borderColor: colors.goldStrong,
-      backgroundColor: 'rgba(247, 215, 116, 0.12)',
-    },
-    plusText: { fontSize: 10, lineHeight: 14, fontWeight: '900', color: colors.gold },
     languageLine: { flexDirection: 'row', alignItems: 'center', gap: 4 },
     flag: { fontSize: 13, lineHeight: 16 },
     rank: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, maxWidth: '40%' },

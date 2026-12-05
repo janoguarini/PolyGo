@@ -1,6 +1,5 @@
-import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import { Gem, Info, Pencil } from 'lucide-react-native';
+import { Info, Pencil } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { Image, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 
@@ -23,6 +22,7 @@ import { useProfileFlair } from '@/features/cosmetics/api';
 import { BADGE_IMAGES } from '@/features/cosmetics/assets';
 import { FramedAvatar } from '@/features/cosmetics/FramedAvatar';
 import { ProfileBackdrop } from '@/features/cosmetics/ProfileBackdrop';
+import { PlusSubscriberBadge } from '@/features/plus/components/PlusSubscriberBadge';
 import { useRankLabels } from '@/features/ranked/rankNames';
 import { useStrings } from '@/i18n';
 import { avatarPhotoUrl } from '@/lib/avatarPhoto';
@@ -164,7 +164,7 @@ export function ProfileHeader({
             ) : null}
             {plus || badges.length > 0 ? (
               <View style={styles.badges}>
-                {plus ? <PlusBadge /> : null}
+                {plus ? <PlusSubscriberBadge label={t.plusSubscriber} /> : null}
                 {badges.map((b) => (
                   <View
                     key={b}
@@ -194,30 +194,6 @@ export function ProfileHeader({
       </ProfileBackdrop>
       {rating && showRank ? <RankSummaryCard rating={rating} interactive={!preview} /> : null}
     </View>
-  );
-}
-
-/**
- * Insignia de PolyGo Plus: diamante sobre el violeta-celeste del marco Plus. Identidad, no ventaja:
- * se muestra sólo si el servidor confirma Plus activo.
- */
-function PlusBadge() {
-  const styles = useStyles();
-  const t = useStrings(headerStrings);
-  return (
-    <LinearGradient
-      colors={['#8B5CF6', '#6366F1', '#38BDF8']}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 1, y: 1 }}
-      style={styles.plusBadge}
-      accessible
-      accessibilityLabel={t.plusSubscriber}
-    >
-      <Gem color="#FFFFFF" size={12} />
-      <Text variant="caption" color="onPrimary" style={styles.plusText}>
-        PLUS
-      </Text>
-    </LinearGradient>
   );
 }
 
@@ -361,15 +337,6 @@ const useStyles = themedStyles(() =>
       borderColor: 'rgba(196,181,253,0.5)',
     },
     badgeElite: { backgroundColor: 'rgba(250,204,21,0.16)', borderColor: 'rgba(250,204,21,0.7)' },
-    plusBadge: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 4,
-      paddingHorizontal: spacing.sm,
-      paddingVertical: 2,
-      borderRadius: 999,
-    },
-    plusText: { fontWeight: '800', letterSpacing: 1 },
     aura: {
       position: 'absolute',
       left: '10%',
