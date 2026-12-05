@@ -123,7 +123,7 @@ function LeaderboardRowBase({
           >
             {entry.username}
           </Text>
-          {entry.plus ? <PlusSubscriberBadge label={t.plusMember} compact /> : null}
+          {entry.plus ? <PlusSubscriberBadge label={t.plusMember} iconOnly /> : null}
           {isMe ? (
             <View style={styles.youTag}>
               <Text style={styles.youText}>{t.you.toUpperCase()}</Text>

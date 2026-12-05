@@ -7,26 +7,31 @@ import { Text, spacing } from '@/design-system';
 /**
  * Insignia de PolyGo Plus: diamante sobre el violeta-celeste del marco Plus. Identidad, no ventaja:
  * se muestra sólo si el servidor confirma Plus activo. La misma en el perfil y en el ranking.
- * `compact`: la versión chica de las filas de la tabla de posiciones.
+ * `iconOnly`: sólo el diamante en un círculo, para las filas de la tabla de posiciones (ahí el
+ * texto «PLUS» le quita lugar al nombre).
  */
-export function PlusSubscriberBadge({ label, compact = false }: { label: string; compact?: boolean }) {
+export function PlusSubscriberBadge({
+  label,
+  iconOnly = false,
+}: {
+  label: string;
+  iconOnly?: boolean;
+}) {
   return (
     <LinearGradient
       colors={['#8B5CF6', '#6366F1', '#38BDF8']}
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 1 }}
-      style={[styles.badge, compact && styles.compact]}
+      style={iconOnly ? styles.dot : styles.badge}
       accessible
       accessibilityLabel={label}
     >
-      <Gem color="#FFFFFF" size={compact ? 10 : 12} />
-      <Text
-        variant="caption"
-        color="onPrimary"
-        style={[styles.text, compact && styles.compactText]}
-      >
-        PLUS
-      </Text>
+      <Gem color="#FFFFFF" size={iconOnly ? 11 : 12} />
+      {iconOnly ? null : (
+        <Text variant="caption" color="onPrimary" style={styles.text}>
+          PLUS
+        </Text>
+      )}
     </LinearGradient>
   );
 }
@@ -41,6 +46,11 @@ const styles = StyleSheet.create({
     borderRadius: 999,
   },
   text: { fontWeight: '800', letterSpacing: 1 },
-  compact: { gap: 3, paddingHorizontal: 6, paddingVertical: 1 },
-  compactText: { fontSize: 10, lineHeight: 14 },
+  dot: {
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 });

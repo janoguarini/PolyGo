@@ -26,19 +26,20 @@ const entry = (over: Partial<LeaderboardEntry> = {}): LeaderboardEntry => ({
 
 beforeEach(() => __setInterfaceLanguageForTests('es'));
 
-describe('corona de Plus en la tabla de posiciones', () => {
-  it('con Plus: la corona junto al nombre', async () => {
+describe('diamante de Plus en la tabla de posiciones', () => {
+  it('con Plus: el diamante junto al nombre', async () => {
     await render(<LeaderboardRow entry={entry({ plus: true })} isMe={false} />);
     expect(screen.getByLabelText('Miembro de PolyGo Plus')).toBeTruthy();
-    expect(screen.getByText('PLUS')).toBeTruthy();
+    // Sólo el diamante: el texto «PLUS» le quitaría lugar al nombre.
+    expect(screen.queryByText('PLUS')).toBeNull();
   });
 
   it('sin Plus: nada', async () => {
     await render(<LeaderboardRow entry={entry()} isMe={false} />);
-    expect(screen.queryByText('PLUS')).toBeNull();
+    expect(screen.queryByLabelText('Miembro de PolyGo Plus')).toBeNull();
   });
 
-  it('marca a los que get_plus_members devuelve; si falla, la lista sale igual sin coronas', async () => {
+  it('marca a los que get_plus_members devuelve; si falla, la lista sale igual sin diamantes', async () => {
     const rows = ['a', 'b'].map((id, i) => ({
       user_id: id,
       username: id,
