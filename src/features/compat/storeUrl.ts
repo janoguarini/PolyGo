@@ -4,8 +4,8 @@
  *   2. el de la configuración de la app (app.json → ios.appStoreUrl / android.playStoreUrl);
  *   3. Android: la ficha de Play armada con el paquete (android.package);
  *   4. web: el sitio (tiene los enlaces a las dos tiendas).
- *   5. iOS sin enlace todavía (PolyGo aún no tiene id de App Store): abre la App Store, donde está
- *      «Actualizaciones». Cuando se publique, cargar ios.appStoreUrl en app.json o update_url.
+ *   5. iOS sin enlace: abre la App Store, donde está «Actualizaciones». Hoy app.json ya trae
+ *      ios.appStoreUrl (id 6835429486, cargado antes de publicar la app).
  */
 export interface StoreConfig {
   ios?: { appStoreUrl?: string } | null;

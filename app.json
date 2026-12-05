@@ -19,6 +19,7 @@
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.polygoidiomas.app",
+      "appStoreUrl": "https://apps.apple.com/app/id6835429486",
       "usesAppleSignIn": true,
       "associatedDomains": ["applinks:polygoidiomas.com"],
       "config": {
