@@ -36,6 +36,9 @@ interface Index {
 }
 const indexes = new Map<string, Index | null>();
 const loading = new Map<string, Promise<Index | null>>();
+/** Índices que no bajaron por la red: cuándo se puede volver a intentar. */
+const retryAfter = new Map<string, number>();
+const RETRY_MS = 5_000;
 
 const supported = () => Platform.OS === 'ios' || Platform.OS === 'android';
 
@@ -79,6 +82,7 @@ export function loadNeuralVoices(language: string): Promise<Index | null> {
   if (known !== undefined) return Promise.resolve(known);
   const pending = loading.get(language);
   if (pending) return pending;
+  if ((retryAfter.get(language) ?? 0) > Date.now()) return Promise.resolve(null);
 
   let saved: FileType | null = null;
   try {
@@ -86,6 +90,8 @@ export function loadNeuralVoices(language: string): Promise<Index | null> {
   } catch {
     saved = null;
   }
+  /** La respuesta del servidor es definitiva (hay índice, o el idioma no tiene audios). */
+  let settled = false;
   const task = (async () => {
     try {
       const res = await fetchWithTimeout(`${base}/${ttsManifestPath(language)}`);
@@ -93,6 +99,7 @@ export function loadNeuralVoices(language: string): Promise<Index | null> {
         const text = await res.text();
         const index = toIndex(JSON.parse(text), language);
         if (index) {
+          settled = true;
           try {
             cacheDir(language).create({ intermediates: true, idempotent: true });
             saved?.write(text);
@@ -103,9 +110,12 @@ export function loadNeuralVoices(language: string): Promise<Index | null> {
         }
       }
       // 404 (todavía no hay audios de este idioma) u otra respuesta: sin voces neurales.
-      if (res.status === 404) return null;
+      if (res.status === 404) {
+        settled = true;
+        return null;
+      }
     } catch {
-      // Sin conexión: se usa el índice guardado, si hay.
+      // Sin conexión o demorado: se usa el índice guardado, si hay.
     }
     try {
       return saved?.exists ? toIndex(JSON.parse(await saved.text()), language) : null;
@@ -113,8 +123,11 @@ export function loadNeuralVoices(language: string): Promise<Index | null> {
       return null;
     }
   })().then((index) => {
-    indexes.set(language, index);
     loading.delete(language);
+    // Un índice que no bajó por la red (demora, sin señal) no se da por definitivo: si no, ese idioma
+    // usaría la voz del teléfono toda la sesión. Se reintenta al pedir el próximo audio.
+    if (settled || index) indexes.set(language, index);
+    else retryAfter.set(language, Date.now() + RETRY_MS);
     return index;
   });
   loading.set(language, task);

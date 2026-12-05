@@ -16,8 +16,13 @@ type View_ = Extract<ChallengeView, { kind: 'audio' }>;
 
 /** Si la voz no empezó en este tiempo, se muestra la palabra: el audio nunca frena la partida. */
 export const AUDIO_FALLBACK_MS = 1_500;
-/** Un poco más lenta que lo normal: la palabra suelta se entiende mejor (cuesta ~60 ms). */
-const LISTEN_RATE = 0.9;
+/**
+ * Espera antes de decir la palabra cuando se viene de contestar otro desafío: la app pasa al siguiente
+ * apenas se toca, y el sonido de acierto o error (0,4–0,65 s) llega con la respuesta del servidor,
+ * justo encima del comienzo de la palabra. Los audios ya no traen silencio al principio que lo tape.
+ * El primer desafío de la partida suena al instante (no hay sonido de antes).
+ */
+export const AFTER_ANSWER_DELAY_MS = 600;
 
 /**
  * Audio Blitz: se escucha la palabra (voz del dispositivo en el idioma del curso) y se elige qué
@@ -43,18 +48,22 @@ export function AudioBlitz({
     const showText = () => {
       if (alive) setFallback(true);
     };
-    speak(view.prompt, {
-      rate: LISTEN_RATE,
-      onStart: () => {
-        started.current = true;
-      },
-      onError: showText,
-    });
+    // Velocidad normal: «más lento» en el teléfono es estirar el audio y suena metálico.
+    const say = () =>
+      speak(view.prompt, {
+        onStart: () => {
+          started.current = true;
+        },
+        onError: showText,
+      });
+    const delay = view.index > 0 ? AFTER_ANSWER_DELAY_MS : 0;
+    const voice = delay ? setTimeout(say, delay) : (say(), null);
     const timer = setTimeout(() => {
       if (!started.current) showText();
-    }, AUDIO_FALLBACK_MS);
+    }, delay + AUDIO_FALLBACK_MS);
     return () => {
       alive = false;
+      if (voice) clearTimeout(voice);
       clearTimeout(timer);
       stopSpeaking();
     };
@@ -63,7 +72,7 @@ export function AudioBlitz({
   const replay = () => {
     if (replays <= 0) return;
     setReplays(replays - 1);
-    speak(view.prompt, { rate: LISTEN_RATE, onError: () => setFallback(true) });
+    speak(view.prompt, { onError: () => setFallback(true) });
   };
 
   const choose = (option: number) => {

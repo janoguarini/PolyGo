@@ -133,8 +133,9 @@ export function speechInput(text: string, slow = false) {
 export interface SpeakOptions {
   slow?: boolean;
   /**
-   * Velocidad de la voz neural (1 = normal; sin cambiar el tono). Ranked usa 0,9 en «Escuchá»: las
-   * voces dicen las palabras sueltas muy rápido (sobre todo la francesa). `slow` tiene prioridad.
+   * Velocidad de la voz neural (1 = normal; sin cambiar el tono: el teléfono estira el audio y, por
+   * poco que sea, suena metálico; para palabras que salen rápidas, mejor generarlas más lentas con
+   * build-tts --rate). `slow` tiene prioridad.
    */
   rate?: number;
   /** Empezó a sonar (Ranked Arcade lo usa para saber que el audio llegó). */
@@ -145,11 +146,15 @@ export interface SpeakOptions {
 
 /** Deja bajado el audio neural de un texto para que `speak` suene al instante (si no tiene, nada). */
 export function prefetchSpeech(text: string) {
-  if (spokenText(text)) prefetchNeural(currentLanguage, 'a', text);
+  if (!spokenText(text)) return;
+  // Si el índice del idioma no bajó (red lenta), se reintenta; ya cargado, no hace nada.
+  void loadNeuralVoices(currentLanguage);
+  prefetchNeural(currentLanguage, 'a', text);
 }
 
 export function speak(text: string, options: SpeakOptions = {}) {
   if (!spokenText(text)) return;
+  void loadNeuralVoices(currentLanguage);
   dialogueToken++;
   void configureAudio();
   const neural = playNeural(currentLanguage, 'a', text, {

@@ -1,6 +1,6 @@
 import * as Speech from 'expo-speech';
 
-import { __setNeuralIndex } from '../neuralVoice';
+import { __setNeuralIndex, hasNeuralClip, loadNeuralVoices } from '../neuralVoice';
 import { setSpeechLanguage, speak, speakDialogue } from '../speech';
 
 import { ttsKey } from '@shared/tts';
@@ -94,5 +94,39 @@ describe('voz neural', () => {
     await flush();
     expect(onVoices).toHaveBeenCalledWith({ available: true, distinct: true });
     expect(mockPlayer.play).toHaveBeenCalled();
+  });
+});
+
+describe('índice de voces', () => {
+  const realFetch = global.fetch;
+  afterEach(() => {
+    global.fetch = realFetch;
+    jest.restoreAllMocks();
+  });
+
+  it('si el índice no baja por la red, se reintenta después (no queda la voz del teléfono)', async () => {
+    const manifest = {
+      version: 1,
+      language: 'fr',
+      voices: { a: 'fr-a', b: 'fr-b' },
+      keys: { a: [ttsKey('bonjour')], b: [] },
+    };
+    const fetchMock = jest
+      .fn()
+      .mockRejectedValueOnce(new Error('timeout'))
+      .mockResolvedValue({ ok: true, status: 200, text: async () => JSON.stringify(manifest) });
+    global.fetch = fetchMock as unknown as typeof fetch;
+    let now = 1_000_000;
+    jest.spyOn(Date, 'now').mockImplementation(() => now);
+
+    expect(await loadNeuralVoices('fr')).toBeNull();
+    expect(hasNeuralClip('fr', 'a', 'bonjour')).toBe(false);
+    // Enseguida no se vuelve a pedir (no se martilla la red)...
+    expect(await loadNeuralVoices('fr')).toBeNull();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    // ...pero al rato sí, y queda cargado.
+    now += 6_000;
+    expect(await loadNeuralVoices('fr')).not.toBeNull();
+    expect(hasNeuralClip('fr', 'a', 'bonjour')).toBe(true);
   });
 });

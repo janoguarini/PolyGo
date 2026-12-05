@@ -12,9 +12,16 @@
  * Formato que se acepta: MPEG-2 capa III mono (lo que devuelve Google a 24 kHz). Cualquier otra cosa
  * devuelve null y quien llama deja el archivo como está.
  *
- * Reservorio de bits: un cuadro puede usar bytes de los cuadros anteriores (`main_data_begin`). Si el
- * primero que queda apunta a cuadros sacados, se lo convierte en un cuadro mudo (sin datos), lo que es
- * seguro porque cae en el margen de silencio.
+ * Reservorio de bits: un cuadro puede usar bytes de los cuadros anteriores (`main_data_begin`), y el
+ * codificador de Google guarda justo antes de la voz hasta ~220 bytes (2–3 cuadros) para gastarlos en
+ * el arranque de la palabra. Los cuadros del margen tienen que alcanzar para eso: se dejan los que
+ * hagan falta delante y esos de más se silencian con global_gain = 0 (siguen en el flujo, con sus
+ * bytes, así que el primer cuadro con voz se decodifica idéntico).
+ *
+ * NO se «enmudecen» cuadros (main_data_begin y part2_3_length en 0): eso hacía la tanda 3 y el
+ * decodificador descarta el reservorio en un cuadro así, con lo que el primer cuadro de voz salía
+ * distorsionado (un chasquido al empezar la palabra, 2026-12-05). polishFile ahora compara muestra por
+ * muestra con el original antes de aceptar un audio.
  */
 
 /** Nivel de la voz (RMS de la parte con voz, dBFS). */
@@ -106,10 +113,7 @@ function writeBits(buf: Buffer, byte: number, bit: number, count: number, value:
 // Información lateral MPEG-2 mono (72 bits): main_data_begin 8 · private 1 · part2_3_length 12 ·
 // big_values 9 · global_gain 8 · scalefac_compress 9 · …
 const MAIN_DATA_BEGIN = { bit: 0, size: 8 };
-const PART2_3_LENGTH = { bit: 9, size: 12 };
-const BIG_VALUES = { bit: 21, size: 9 };
 const GLOBAL_GAIN = { bit: 30, size: 8 };
-const SCALEFAC_COMPRESS = { bit: 38, size: 9 };
 const SIDE_BYTES = 9;
 
 /** Cuántos pasos de 1,5 dB subir (o bajar) la voz. */
@@ -130,8 +134,11 @@ export interface PolishResult {
   cutEnd: number;
   /** Pasos de 1,5 dB aplicados. */
   steps: number;
-  /** Cuadros iniciales convertidos en silencio (reservorio de bits). */
-  muted: number;
+  /**
+   * Cuadros de margen silenciados (global_gain 0) delante del primero que suena como el original: están
+   * para que el reservorio de bits del arranque de la voz quede entero.
+   */
+  quiet: number;
 }
 
 /** Recorta silencios y nivela el volumen. null si el formato no es el esperado. */
@@ -146,22 +153,22 @@ export function polishMp3(buf: Buffer, m: ClipMeasure): PolishResult | null {
   const voiceEnd = Math.ceil((m.duration - m.tail) / frameSeconds);
   const last = Math.min(frames.length, voiceEnd + Math.ceil(TAIL_SECONDS / frameSeconds) + 1);
   const payload = (f: Frame) => f.length - SIDE - SIDE_BYTES;
-  /** Cuántos cuadros desde `start` piden bytes de antes de `start`. */
-  const needsMute = (start: number) => {
+  const mainDataBegin = (k: number) =>
+    readBits(buf, frames[k]!.offset + SIDE, MAIN_DATA_BEGIN.bit, MAIN_DATA_BEGIN.size);
+  /** Primer cuadro que tiene que sonar igual que el original (el margen antes de la voz). */
+  const first = Math.max(0, onset - LEAD_FRAMES);
+  /** ¿Conservando desde `start`, cada cuadro desde `first` encuentra todos sus bytes? */
+  const fits = (start: number) => {
     let available = 0;
-    let count = 0;
-    for (let k = start; k < Math.min(frames.length, start + 6); k++) {
-      const f = frames[k]!;
-      const begin = readBits(buf, f.offset + SIDE, MAIN_DATA_BEGIN.bit, MAIN_DATA_BEGIN.size);
-      if (begin > available) count = k - start + 1;
-      available += payload(f);
+    for (let k = start; k < Math.min(frames.length, first + 12); k++) {
+      if (k >= first && mainDataBegin(k) > available) return false;
+      available += payload(frames[k]!);
     }
-    return count;
+    return true;
   };
-  let start = Math.max(0, onset - LEAD_FRAMES);
-  // Los cuadros mudos tienen que caer antes de la voz: si no alcanza el margen, se deja más.
-  while (start > 0 && start + needsMute(start) > onset - 1) start--;
-  const muted = start > 0 ? needsMute(start) : 0;
+  let start = first;
+  while (start > 0 && !fits(start)) start--;
+  const quiet = first - start;
 
   const kept = frames.slice(start, Math.max(start + 1, last));
   const data = Buffer.concat(kept.map((f) => buf.subarray(f.offset, f.offset + f.length)));
@@ -170,20 +177,14 @@ export function polishMp3(buf: Buffer, m: ClipMeasure): PolishResult | null {
   let at = 0;
   kept.forEach((f, k) => {
     const side = at + SIDE;
-    if (k < muted) {
-      // Cuadro sin datos propios: el decodificador saca silencio y no busca bytes de antes.
-      writeBits(data, side, MAIN_DATA_BEGIN.bit, MAIN_DATA_BEGIN.size, 0);
-      writeBits(data, side, PART2_3_LENGTH.bit, PART2_3_LENGTH.size, 0);
-      writeBits(data, side, BIG_VALUES.bit, BIG_VALUES.size, 0);
-      writeBits(data, side, SCALEFAC_COMPRESS.bit, SCALEFAC_COMPRESS.size, 0);
-    } else if (steps !== 0) {
-      const gain = readBits(data, side, GLOBAL_GAIN.bit, GLOBAL_GAIN.size);
-      const next = Math.max(0, Math.min(255, gain + steps));
-      writeBits(data, side, GLOBAL_GAIN.bit, GLOBAL_GAIN.size, next);
-    }
+    // Los de reserva: sus bytes siguen ahí (los usa el arranque de la voz), pero suenan en silencio.
+    // Si alguno pide bytes de antes del corte, lo que saque el decodificador también queda en 0.
+    const gain = readBits(data, side, GLOBAL_GAIN.bit, GLOBAL_GAIN.size);
+    const next = k < quiet ? 0 : Math.max(0, Math.min(255, gain + steps));
+    if (next !== gain) writeBits(data, side, GLOBAL_GAIN.bit, GLOBAL_GAIN.size, next);
     at += f.length;
   });
-  return { data, cutStart: start, cutEnd: frames.length - (start + kept.length), steps, muted };
+  return { data, cutStart: start, cutEnd: frames.length - (start + kept.length), steps, quiet };
 }
 
 // ---------- Medición y verificación (ffmpeg sólo decodifica: sirve cualquier ffmpeg) ----------
@@ -236,14 +237,9 @@ export async function measureClip(file: string, gainDb = 0): Promise<MeasureRepo
   const first = events[0];
   const second = events[1];
   // Silencio desde el arranque: «start» en 0 (o sin número) seguido de su «end».
-  let lead = first?.kind === 'start' && first.at <= 0.01 && second?.kind === 'end' ? second.at : 0;
-  // Un clic suelto (menos de 40 ms de sonido) entre dos silencios no es el comienzo de la voz.
-  for (let k = 2; lead > 0 && k + 1 < events.length; k += 2) {
-    const blipStart = events[k]!;
-    const blipEnd = events[k + 1]!;
-    if (blipStart.kind !== 'start' || blipEnd.kind !== 'end' || blipStart.at - lead >= 0.04) break;
-    lead = blipEnd.at;
-  }
+  // Lo primero que suena es el comienzo de la voz, aunque dure poco: la explosión de una «b» o una «p»
+  // («bee», «preconceito») es un sonido corto seguido de silencio y antes se la tomaba por un clic.
+  const lead = first?.kind === 'start' && first.at <= 0.01 && second?.kind === 'end' ? second.at : 0;
   // Silencio hasta el final: el último «start» no tiene «end».
   const lastEvent = events[events.length - 1];
   const tail = lastEvent?.kind === 'start' ? Math.max(0, duration - lastEvent.at) : 0;
@@ -271,6 +267,63 @@ export type PolishOutcome =
  * Pule `src` y lo escribe en `dest` sólo si el resultado se verifica: decodifica limpio, conserva toda
  * la voz, arranca enseguida y no pasa el techo de volumen. Si no, `dest` queda sin escribir.
  */
+/** Decodifica un MP3 a muestras (mono, 24 kHz) con ffmpeg. */
+async function decodePcm(file: string): Promise<Float32Array> {
+  const { execFile } = await import('node:child_process');
+  const buf = await new Promise<Buffer>((resolve, reject) =>
+    execFile(
+      FFMPEG,
+      ['-v', 'error', '-i', file, '-ac', '1', '-ar', '24000', '-f', 'f32le', '-'],
+      { encoding: 'buffer', maxBuffer: 1e8 },
+      (error, out) => (error ? reject(error) : resolve(out)),
+    ),
+  );
+  return new Float32Array(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.length));
+}
+
+/** Diferencia máxima tolerada entre el pulido y el original (fracción del pico), fuera del margen. */
+export const FIDELITY_MAX = 0.02;
+
+/**
+ * Cuánto se aparta el audio pulido del original, muestra por muestra: el original desde el cuadro de
+ * corte, con la ganancia aplicada, contra el pulido. Se mide desde el primer cuadro que suena (los de
+ * reserva, en silencio, no cuentan). Fracción del pico del pulido: 0 = idéntico.
+ */
+export async function polishDeviation(
+  src: string,
+  polished: string,
+  result: Pick<PolishResult, 'cutStart' | 'steps' | 'quiet'>,
+): Promise<number> {
+  const [a, b] = await Promise.all([decodePcm(src), decodePcm(polished)]);
+  const gain = 2 ** (result.steps / 4);
+  const lag = result.cutStart * SAMPLES;
+  let peak = 0;
+  for (const v of b) peak = Math.max(peak, Math.abs(v));
+  if (peak === 0) return 1;
+  // Un cuadro más de gracia tras los de reserva: el solapamiento con el silencio de antes.
+  let worst = 0;
+  for (let j = (result.quiet + 1) * SAMPLES; j < b.length && j + lag < a.length; j++) {
+    worst = Math.max(worst, Math.abs(b[j]! - gain * a[j + lag]!));
+  }
+  return worst / peak;
+}
+
+/** Lo más fuerte que se puede descartar o silenciar delante de la voz (fracción del pico): −34 dB. */
+export const CUT_SILENCE_MAX = 0.02;
+
+/** El sonido más fuerte del original en lo que queda fuera o en silencio (antes del margen), / pico. */
+async function soundBeforeCut(
+  src: string,
+  result: Pick<PolishResult, 'cutStart' | 'quiet'>,
+  peakDb: number,
+): Promise<number> {
+  const a = await decodePcm(src);
+  const end = Math.min(a.length, (result.cutStart + result.quiet) * SAMPLES);
+  let loud = 0;
+  for (let j = 0; j < end; j++) loud = Math.max(loud, Math.abs(a[j]!));
+  return loud / 10 ** (peakDb / 20);
+}
+
 export async function polishFile(src: string, dest: string): Promise<PolishOutcome> {
   const { readFileSync, writeFileSync, rmSync } = await import('node:fs');
   const before = await measureClip(src);
@@ -292,6 +345,13 @@ export async function polishFile(src: string, dest: string): Promise<PolishOutco
             ? `pico ${after.peak} dB`
             : null;
     if (why) return { ok: false, why };
+    // Lo que se recorta adelante tiene que ser silencio de verdad (nada de la voz).
+    const cutAway = await soundBeforeCut(src, result, before.peak);
+    if (cutAway > CUT_SILENCE_MAX)
+      return { ok: false, why: `recortaría sonido (${cutAway.toFixed(3)} del pico)` };
+    // La voz tiene que ser la misma muestra por muestra (sólo cambian el volumen y los silencios).
+    const deviation = await polishDeviation(src, tmp, result);
+    if (deviation > FIDELITY_MAX) return { ok: false, why: `distinto del original (${deviation.toFixed(3)})` };
     writeFileSync(dest, result.data);
     return { ok: true, result, before, after };
   } finally {

@@ -5,7 +5,7 @@
  *   npm run tts -- --dry-run            cuenta textos y caracteres (no llama a nadie)
  *   npm run tts -- --generate           genera los MP3 que falten en build/tts/ (GOOGLE_TTS_API_KEY)
  *   npm run tts -- --upload             sube build/tts/ a Supabase (SUPABASE_SERVICE_ROLE_KEY)
- *   npm run tts -- --polish             pasa la tanda anterior a la actual pulida (sin llamar a Google)
+ *   npm run tts -- --polish             pule los crudos de Google (tanda 2) en la tanda actual (sin llamar a Google)
  *   Opciones: --lang=en,it  sólo esos idiomas · --limit=20  como mucho N audios nuevos por idioma
  *             --rate=0.85  velocidad de la voz al generar (palabras sueltas que salen muy rápidas)
  *
@@ -176,13 +176,25 @@ export function collectClips(): Clip[] {
 const folderOf = (c: Clip) => ttsVoiceFolder(TTS_VOICES[c.language]!, c.slot);
 const localPath = (c: Clip) => join(OUT, ttsClipPath(c.language, folderOf(c), c.key));
 
-/** El mismo audio en la tanda anterior (para reusarlo si estaba bien y no cambió el texto). */
+/**
+ * Tanda con los audios crudos de Google (sin pulir). El pulido parte SIEMPRE de acá, nunca de una
+ * tanda ya pulida: volver a pulir un pulido acumula los cambios (y la tanda 3 salió dañada).
+ * Cada audio que se pide a Google de nuevo también se guarda acá, crudo.
+ */
+const RAW_REVISION = 2;
+
+function rawPath(c: Clip): string {
+  const voice = TTS_VOICES[c.language]!.voices[c.slot];
+  return join(OUT, ttsClipPath(c.language, `${voice}-r${RAW_REVISION}`, c.key));
+}
+
+/** El mismo audio sin pulir (para reusarlo si estaba bien y no cambió el texto). */
 function previousPath(c: Clip): string | null {
   const cfg = TTS_VOICES[c.language]!;
   const rev = cfg.revision ?? 1;
   if (rev <= 1) return null;
-  const folder = rev === 2 ? cfg.voices[c.slot] : `${cfg.voices[c.slot]}-r${rev - 1}`;
-  return join(OUT, ttsClipPath(c.language, folder, c.key));
+  if (rev > RAW_REVISION) return rawPath(c);
+  return join(OUT, ttsClipPath(c.language, cfg.voices[c.slot], c.key));
 }
 
 function report(clips: Clip[]) {
@@ -442,6 +454,11 @@ async function generate(clips: Clip[]) {
         writeFileSync(tmp, mp3);
         const check = await checkClip(tmp, c.speech);
         if (check.ok) {
+          // El crudo queda guardado: si el pulido cambia, se vuelve a pulir sin pedirlo otra vez.
+          if ((TTS_VOICES[c.language]!.revision ?? 1) > RAW_REVISION) {
+            mkdirSync(dirname(rawPath(c)), { recursive: true });
+            copyFileSync(tmp, rawPath(c));
+          }
           await saveClip(tmp, path);
           made++;
           why = '';
@@ -477,7 +494,7 @@ async function saveClip(src: string, dest: string) {
   }
 }
 
-/** Pasa los audios de la tanda anterior a la actual, pulidos. No llama a Google. */
+/** Pasa los audios crudos (tanda 2) a la tanda actual, pulidos. No llama a Google. */
 async function polish(clips: Clip[]) {
   const pending = clips.filter((c) => {
     const before = previousPath(c);

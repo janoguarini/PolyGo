@@ -54,35 +54,37 @@ export const TTS_VOICES: Record<string, TtsVoiceConfig> = {
   // Tanda 2 (2026-12-03): palabras cortas que habían salido mudas, pistas entre paréntesis y pinyin.
   // Tanda 3 (2026-12-04): los mismos audios pulidos (scripts/tts-polish.ts): sin el medio segundo de
   // silencio inicial y con el mismo volumen en todos los idiomas (el inglés sonaba ~10 dB más bajo).
+  // Tanda 4 (2026-12-05): la 3 dañaba el arranque de la voz en ~1 de cada 3 audios (un chasquido al
+  // empezar la palabra; ver scripts/tts-polish.ts). Se vuelve a pulir desde los crudos de la tanda 2.
   en: {
     googleLocale: 'en-US',
     voices: { a: 'en-US-Chirp3-HD-Leda', b: 'en-US-Chirp3-HD-Orus' },
-    revision: 3,
+    revision: 4,
   },
   it: {
     googleLocale: 'it-IT',
     voices: { a: 'it-IT-Chirp3-HD-Kore', b: 'it-IT-Chirp3-HD-Puck' },
-    revision: 3,
+    revision: 4,
   },
   pt: {
     googleLocale: 'pt-BR',
     voices: { a: 'pt-BR-Chirp3-HD-Kore', b: 'pt-BR-Chirp3-HD-Puck' },
-    revision: 3,
+    revision: 4,
   },
   zh: {
     googleLocale: 'cmn-CN',
     voices: { a: 'cmn-CN-Chirp3-HD-Kore', b: 'cmn-CN-Chirp3-HD-Puck' },
-    revision: 3,
+    revision: 4,
   },
   fr: {
     googleLocale: 'fr-FR',
     voices: { a: 'fr-FR-Chirp3-HD-Kore', b: 'fr-FR-Chirp3-HD-Puck' },
-    revision: 3,
+    revision: 4,
   },
   es: {
     googleLocale: 'es-US',
     voices: { a: 'es-US-Chirp3-HD-Zephyr', b: 'es-US-Chirp3-HD-Orus' },
-    revision: 3,
+    revision: 4,
   },
 };
 
