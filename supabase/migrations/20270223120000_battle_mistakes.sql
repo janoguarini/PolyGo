@@ -12,6 +12,7 @@
 --   el límite diario no se puede saltear desde el teléfono.
 --
 -- Rollback: supabase/rollback/20270223120000_battle_mistakes.down.sql
+-- ESTADO: APLICADA en producción 2026-12-05 (apply_migration battle_mistakes, historial 225).
 
 create table if not exists public.battle_mistakes (
   id bigint generated always as identity primary key,
