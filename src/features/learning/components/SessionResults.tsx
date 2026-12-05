@@ -2,12 +2,11 @@ import * as Haptics from 'expo-haptics';
 import { CheckCircle2, CloudOff, RotateCcw, Star, Trophy } from 'lucide-react-native';
 import { useEffect, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, useReducedMotion } from 'react-native-reanimated';
+import Animated, { FadeInDown, useReducedMotion, ZoomIn } from 'react-native-reanimated';
 
 import type { Exercise } from '@shared/exercises';
 
 import {
-  calmEnter,
   Button,
   Card,
   Screen,
@@ -129,7 +128,7 @@ export function SessionResults(props: Props) {
     >
       <View style={styles.hero}>
         <Animated.View
-          entering={reduceMotion ? undefined : calmEnter()}
+          entering={reduceMotion ? undefined : ZoomIn.springify().damping(11)}
           style={[styles.trophy, stats.accuracy >= 0.8 && styles.trophyGlow]}
         >
           <Trophy color={stats.accuracy >= 0.8 ? colors.gold : colors.primaryBright} size={64} />
@@ -143,7 +142,9 @@ export function SessionResults(props: Props) {
                 entering={
                   reduceMotion || !earned
                     ? undefined
-                    : FadeIn.delay(STAR_START_MS + i * STAR_STEP_MS).duration(200)
+                    : ZoomIn.delay(STAR_START_MS + i * STAR_STEP_MS)
+                        .springify()
+                        .damping(8)
                 }
                 style={i === 1 && styles.starMiddle}
               >
@@ -157,7 +158,7 @@ export function SessionResults(props: Props) {
             );
           })}
         </View>
-        <Animated.View entering={reduceMotion ? undefined : calmEnter(250)}>
+        <Animated.View entering={reduceMotion ? undefined : FadeInDown.delay(250).duration(350)}>
           <Text variant="display" align="center">
             {headline(stats.accuracy, t)}
           </Text>
@@ -167,7 +168,10 @@ export function SessionResults(props: Props) {
         </Animated.View>
       </View>
 
-      <Animated.View entering={reduceMotion ? undefined : calmEnter(400)} style={styles.grid}>
+      <Animated.View
+        entering={reduceMotion ? undefined : FadeInDown.delay(400).duration(400)}
+        style={styles.grid}
+      >
         <StatTile label={t.accuracy} value={`${shownPct}%`} hint={t.firstTry} />
         <StatTile label={t.correct} value={`${shownCorrect}/${stats.total}`} />
         <StatTile label={t.time} value={formatDuration(shownSeconds)} />
@@ -176,17 +180,29 @@ export function SessionResults(props: Props) {
       {props.reward}
 
       {props.takeaways?.length ? (
-        <Card style={styles.gap} accessibilityLabel={t.learnedLabel}>
-          <Text variant="overline" color="primarySoft">
-            {t.learned}
-          </Text>
-          {props.takeaways.map((takeaway) => (
-            <View key={takeaway} style={styles.takeaway}>
-              <CheckCircle2 color={colors.success} size={18} />
-              <Text style={styles.flex}>{takeaway}</Text>
-            </View>
-          ))}
-        </Card>
+        <Animated.View entering={reduceMotion ? undefined : FadeInDown.delay(650).duration(400)}>
+          <Card style={styles.gap} accessibilityLabel={t.learnedLabel}>
+            <Text variant="overline" color="primarySoft">
+              {t.learned}
+            </Text>
+            {props.takeaways.map((takeaway, i) => (
+              <Animated.View
+                key={takeaway}
+                entering={
+                  reduceMotion
+                    ? undefined
+                    : ZoomIn.delay(900 + i * 160)
+                        .springify()
+                        .damping(12)
+                }
+                style={styles.takeaway}
+              >
+                <CheckCircle2 color={colors.success} size={18} />
+                <Text style={styles.flex}>{takeaway}</Text>
+              </Animated.View>
+            ))}
+          </Card>
+        </Animated.View>
       ) : null}
 
       {props.saving ? (
@@ -215,7 +231,9 @@ export function SessionResults(props: Props) {
       ) : null}
 
       {props.achievements.length > 0 ? (
-        <Animated.View entering={calmEnter(300)}>
+        <Animated.View
+          entering={reduceMotion ? undefined : ZoomIn.delay(1100).springify().damping(10)}
+        >
           <Card style={[styles.gap, styles.achievements]} accessibilityLabel={t.newAchievements}>
             <Text variant="overline" color="gold">
               {t.unlocked(props.achievements.length)}
