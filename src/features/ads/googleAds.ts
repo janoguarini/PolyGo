@@ -14,6 +14,7 @@ import mobileAds, {
   type AdsConsentInfo,
   type AdsConsentInfoOptions,
 } from 'react-native-google-mobile-ads';
+import { RevenueCatAdMob } from 'react-native-purchases-admob';
 
 import { CONSENT_DEBUG } from './consentDebug';
 import { REQUEST_OPTIONS, assertAdUnitAllowed } from './config';
@@ -43,13 +44,27 @@ function consentOptions(): AdsConsentInfoOptions {
   return options;
 }
 
-function wrapInterstitial(ad: InterstitialAd): FullscreenAdHandle {
+/**
+ * Seguimiento de anuncios de RevenueCat (cargado, mostrado, abierto, ingresos, error de carga): se
+ * engancha antes de load() y se muestra con showAndTrack. Sólo reporta con Purchases configurado
+ * (al iniciar sesión); si no, el anuncio funciona igual. Nunca debe romper un anuncio.
+ */
+function trackWithRevenueCat(ad: InterstitialAd | RewardedAd, placement: string | undefined): void {
+  try {
+    RevenueCatAdMob.trackAd(ad, { placement: placement ?? null });
+  } catch (e) {
+    if (__DEV__) console.warn('ads: RevenueCat no pudo seguir el anuncio', e);
+  }
+}
+
+function wrapInterstitial(ad: InterstitialAd, placement: string | undefined): FullscreenAdHandle {
+  trackWithRevenueCat(ad, placement);
   return {
     get loaded() {
       return ad.loaded;
     },
     load: () => ad.load(),
-    show: () => ad.show(),
+    show: () => RevenueCatAdMob.showAndTrack(ad),
     onLoaded: (listener) => ad.addAdEventListener(AdEventType.LOADED, () => listener()),
     onError: (listener) => ad.addAdEventListener(AdEventType.ERROR, (error) => listener(error)),
     onOpened: (listener) => ad.addAdEventListener(AdEventType.OPENED, () => listener()),
@@ -63,13 +78,14 @@ function wrapInterstitial(ad: InterstitialAd): FullscreenAdHandle {
   };
 }
 
-function wrapRewarded(ad: RewardedAd): FullscreenAdHandle {
+function wrapRewarded(ad: RewardedAd, placement: string | undefined): FullscreenAdHandle {
+  trackWithRevenueCat(ad, placement);
   return {
     get loaded() {
       return ad.loaded;
     },
     load: () => ad.load(),
-    show: () => ad.show(),
+    show: () => RevenueCatAdMob.showAndTrack(ad),
     onLoaded: (listener) => ad.addAdEventListener(RewardedAdEventType.LOADED, () => listener()),
     onError: (listener) => ad.addAdEventListener(AdEventType.ERROR, (error) => listener(error)),
     onOpened: (listener) => ad.addAdEventListener(AdEventType.OPENED, () => listener()),
@@ -101,17 +117,18 @@ export const googleAds: AdsNativeAdapter = {
     await mobileAds().initialize();
   },
   openAdInspector: () => mobileAds().openAdInspector(),
-  createInterstitial(adUnitId) {
+  createInterstitial(adUnitId, placement) {
     assertAdUnitAllowed(adUnitId);
-    return wrapInterstitial(InterstitialAd.createForAdRequest(adUnitId, REQUEST_OPTIONS));
+    return wrapInterstitial(InterstitialAd.createForAdRequest(adUnitId, REQUEST_OPTIONS), placement);
   },
-  createRewarded(adUnitId, ssv) {
+  createRewarded(adUnitId, ssv, placement) {
     assertAdUnitAllowed(adUnitId);
     return wrapRewarded(
       RewardedAd.createForAdRequest(adUnitId, {
         ...REQUEST_OPTIONS,
         ...(ssv ? { serverSideVerificationOptions: ssv } : {}),
       }),
+      placement,
     );
   },
 };

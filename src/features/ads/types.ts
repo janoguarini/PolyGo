@@ -42,9 +42,10 @@ export interface AdsNativeAdapter {
   showPrivacyOptionsForm(): Promise<ConsentState>;
   /** mobileAds().initialize(). */
   initialize(): Promise<void>;
-  createInterstitial(adUnitId: string): FullscreenAdHandle;
+  /** `placement`: lugar estable del anuncio para el seguimiento de RevenueCat (Ad Charts). */
+  createInterstitial(adUnitId: string, placement?: string): FullscreenAdHandle;
   /** `ssv`: datos que Google devuelve firmados al servidor (admob-ssv) cuando se termina el video. */
-  createRewarded(adUnitId: string, ssv?: SsvOptions): FullscreenAdHandle;
+  createRewarded(adUnitId: string, ssv?: SsvOptions, placement?: string): FullscreenAdHandle;
   /** Ad Inspector de Google (sólo abre en dispositivos de prueba registrados en AdMob). */
   openAdInspector(): Promise<void>;
 }

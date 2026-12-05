@@ -9,12 +9,13 @@ import type { FullscreenAdHandle } from './types';
  */
 export function createInterstitialService(deps: {
   adUnitId: string | null;
-  createInterstitial: (adUnitId: string) => FullscreenAdHandle;
+  createInterstitial: (adUnitId: string, placement?: string) => FullscreenAdHandle;
   canServe: FullscreenSlotDeps['canServe'];
 }) {
   const slot = createFullscreenSlot({
     adUnitId: deps.adUnitId,
-    create: deps.createInterstitial,
+    // Lugar fijo para RevenueCat: el intersticial sale siempre al dejar una pantalla de resultados.
+    create: (adUnitId) => deps.createInterstitial(adUnitId, 'interstitial_results'),
     canServe: deps.canServe,
   });
   return {

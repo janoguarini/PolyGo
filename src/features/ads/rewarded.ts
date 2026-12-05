@@ -28,7 +28,7 @@ export type RewardedShowResult =
 export function createRewardedService(deps: {
   placement: RewardedPlacement;
   adUnitId: string | null;
-  createRewarded: (adUnitId: string, ssv?: SsvOptions) => FullscreenAdHandle;
+  createRewarded: (adUnitId: string, ssv?: SsvOptions, placement?: string) => FullscreenAdHandle;
   canServe: FullscreenSlotDeps['canServe'];
   /** Datos SSV del pedido (usuario y lugar). Sin ellos el video no puede dar premio en el servidor. */
   ssv?: () => SsvOptions | null;
@@ -36,7 +36,8 @@ export function createRewardedService(deps: {
 }) {
   const slot = createFullscreenSlot({
     adUnitId: deps.adUnitId,
-    create: (adUnitId) => deps.createRewarded(adUnitId, deps.ssv?.() ?? undefined),
+    create: (adUnitId) =>
+      deps.createRewarded(adUnitId, deps.ssv?.() ?? undefined, `rewarded_${deps.placement}`),
     canServe: deps.canServe,
     onLoadError: deps.onLoadError,
   });
