@@ -236,8 +236,14 @@ export async function measureClip(file: string, gainDb = 0): Promise<MeasureRepo
   const first = events[0];
   const second = events[1];
   // Silencio desde el arranque: «start» en 0 (o sin número) seguido de su «end».
-  const lead =
-    first?.kind === 'start' && first.at <= 0.01 && second?.kind === 'end' ? second.at : 0;
+  let lead = first?.kind === 'start' && first.at <= 0.01 && second?.kind === 'end' ? second.at : 0;
+  // Un clic suelto (menos de 40 ms de sonido) entre dos silencios no es el comienzo de la voz.
+  for (let k = 2; lead > 0 && k + 1 < events.length; k += 2) {
+    const blipStart = events[k]!;
+    const blipEnd = events[k + 1]!;
+    if (blipStart.kind !== 'start' || blipEnd.kind !== 'end' || blipStart.at - lead >= 0.04) break;
+    lead = blipEnd.at;
+  }
   // Silencio hasta el final: el último «start» no tiene «end».
   const lastEvent = events[events.length - 1];
   const tail = lastEvent?.kind === 'start' ? Math.max(0, duration - lastEvent.at) : 0;

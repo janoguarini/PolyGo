@@ -7,6 +7,7 @@
  *   npm run tts -- --upload             sube build/tts/ a Supabase (SUPABASE_SERVICE_ROLE_KEY)
  *   npm run tts -- --polish             pasa la tanda anterior a la actual pulida (sin llamar a Google)
  *   Opciones: --lang=en,it  sólo esos idiomas · --limit=20  como mucho N audios nuevos por idioma
+ *             --rate=0.85  velocidad de la voz al generar (palabras sueltas que salen muy rápidas)
  *
  * Es incremental: nunca vuelve a generar un audio que ya está en build/tts/ ni a subir uno que ya
  * está en el bucket. El manifest de cada idioma lista sólo lo que de verdad se generó.
@@ -70,6 +71,7 @@ const option = (name: string) =>
   args.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
 const onlyLangs = option('lang')?.split(',').filter(Boolean);
 const limit = option('limit') ? Number(option('limit')) : Infinity;
+const speakingRate = option('rate') ? Number(option('rate')) : undefined;
 
 /**
  * Todo el contenido de los cursos (cada tramo se publicó con su propio generador de SQL). Un texto que
@@ -340,7 +342,11 @@ async function synthesize(
       body: JSON.stringify({
         input,
         voice: { languageCode: cfg.googleLocale, name: cfg.voices[c.slot] },
-        audioConfig: { audioEncoding: 'MP3', sampleRateHertz: 24000 },
+        audioConfig: {
+          audioEncoding: 'MP3',
+          sampleRateHertz: 24000,
+          ...(speakingRate ? { speakingRate } : {}),
+        },
       }),
     });
     if (res.ok) return Buffer.from((await res.json()).audioContent, 'base64');
