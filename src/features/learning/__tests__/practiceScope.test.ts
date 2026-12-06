@@ -37,22 +37,48 @@ describe('practiceUnitIds', () => {
     ).toEqual(['u2', 'u1']);
   });
 
-  it('sin lecciones hechas: nada', () => {
-    expect(practiceUnitIds([unit('u1', 0)], new Map())).toEqual([]);
+  it('sin lecciones hechas: la primera unidad del camino', () => {
+    expect(practiceUnitIds([unit('u1', 0), unit('u2', 0)], new Map())).toEqual(['u1']);
+  });
+
+  it('sin unidades: nada', () => {
+    expect(practiceUnitIds([], new Map())).toEqual([]);
   });
 });
+
+const poolWords = (unitId: string, n: number) =>
+  Array.from({ length: n }, (_, i) => ({ id: `${unitId}-${i}`, unit_id: unitId }));
 
 describe('practiceWords', () => {
   it('sólo las palabras de esas unidades', () => {
     const units = [unit('u1', 10), unit('u2', 2), unit('u3', 0)];
     const entries = [...words('u1', 20), ...words('u2', 10)];
-    const picked = practiceWords(entries, units);
+    const picked = practiceWords(entries, [], units, 10, 's');
     expect(picked).toHaveLength(10);
-    expect(picked.every((e) => e.word.unit_id === 'u2')).toBe(true);
+    expect(picked.every((w) => w.unit_id === 'u2')).toBe(true);
   });
 
-  it('si ninguna palabra cae en esas unidades, todas (como antes)', () => {
-    const entries = words('otra', 5);
-    expect(practiceWords(entries, [unit('u1', 1)])).toHaveLength(5);
+  it('sin lecciones hechas: palabras de la primera unidad, del banco', () => {
+    const units = [unit('u1', 0), unit('u2', 0)];
+    const pool = [...poolWords('u1', 15), ...poolWords('u2', 15)];
+    const picked = practiceWords([], pool, units, 10, 's');
+    expect(picked).toHaveLength(10);
+    expect(picked.every((w) => w.unit_id === 'u1')).toBe(true);
+  });
+
+  it('pocas aprendidas: primero esas y completa con el resto de la unidad', () => {
+    const picked = practiceWords(words('u1', 3), poolWords('u1', 12), [unit('u1', 1)], 10, 's');
+    expect(picked).toHaveLength(10);
+    expect(new Set(picked.map((w) => w.id)).size).toBe(10);
+    expect(
+      picked
+        .slice(0, 3)
+        .map((w) => w.id)
+        .sort(),
+    ).toEqual(['u1-0', 'u1-1', 'u1-2']);
+  });
+
+  it('si ninguna palabra cae en esas unidades, las aprendidas (como antes)', () => {
+    expect(practiceWords(words('otra', 5), [], [unit('u1', 1)], 10, 's')).toHaveLength(5);
   });
 });

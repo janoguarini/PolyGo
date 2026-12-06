@@ -71,8 +71,6 @@ export default function PracticeScreen() {
   if (words.isPending) return <LoadingState />;
   if (words.isError || !words.data) return <ErrorState onRetry={() => void words.refetch()} />;
 
-  // Sin palabras estudiadas todavía, la práctica y los temas quedan apagados.
-  const empty = words.data.length === 0;
   // Sin Plus: cuántas sesiones de prueba del Coach le quedan (lo dice el servidor).
   const coachTrial =
     plus === true || !coach.data || coach.data.plus
@@ -194,7 +192,7 @@ export default function PracticeScreen() {
             icon={<Zap color={colors.primarySoft} size={30} />}
             title={t.freePractice}
             subtitle={t.freePracticeSub}
-            disabled={empty}
+            // Siempre se puede: sin lecciones hechas, practica las palabras de la unidad en la que está.
             onPress={() => router.push({ pathname: '/review', params: { mode: 'practice' } })}
           />
           <TrainingTile
@@ -202,8 +200,7 @@ export default function PracticeScreen() {
             title={t.topicReview}
             subtitle={t.topicReviewSub}
             badge={plus === true ? undefined : <PlusCrownPill label={t.plus} a11y={t.plusA11y} />}
-            disabled={empty}
-            // Lo ven todos: sin Plus, la pantalla muestra sus temas con candado y lleva a Plus.
+            // Lo ven todos, aunque no hayan hecho nada: sin Plus, la pantalla muestra sus temas con candado y lleva a Plus.
             onPress={() => router.push('/review-topics')}
           />
         </View>

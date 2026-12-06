@@ -604,17 +604,18 @@ function LegacyReviewScreen({ mode }: { mode: 'practice' | 'mistakes' }) {
 
   const scopeReady = mode !== 'practice' || curriculum.data !== undefined || curriculum.isError;
   if (!review && myWords.data && pool.data && scopeReady) {
-    const due = (
+    const due =
       mode === 'practice'
-        ? shuffle(
-            curriculum.data ? practiceWords(myWords.data, curriculum.data.units) : myWords.data,
-            sessionId,
-          )
-        : myWords.data.filter((w) => w.incorrectCount > 0)
-    )
-      .sort((a, b) => (mode === 'practice' ? 0 : b.incorrectCount - a.incorrectCount))
-      .slice(0, PRACTICE_SIZE)
-      .map((w) => w.word);
+        ? curriculum.data
+          ? practiceWords(myWords.data, pool.data, curriculum.data.units, PRACTICE_SIZE, sessionId)
+          : shuffle(myWords.data, sessionId)
+              .slice(0, PRACTICE_SIZE)
+              .map((w) => w.word)
+        : myWords.data
+            .filter((w) => w.incorrectCount > 0)
+            .sort((a, b) => b.incorrectCount - a.incorrectCount)
+            .slice(0, PRACTICE_SIZE)
+            .map((w) => w.word);
     setReview({
       exercises: buildReviewExercises(due, pool.data, sessionId, language.code),
       words: Object.fromEntries(due.map((w) => [w.id, w])),
