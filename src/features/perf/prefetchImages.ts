@@ -13,7 +13,13 @@ const requested = new Set<string>();
 export function prefetchImages(sources: readonly (ImageSourcePropType | string)[]) {
   const uris: string[] = [];
   for (const source of sources) {
-    const uri = typeof source === 'string' ? source : Image.resolveAssetSource(source)?.uri;
+    // En la web no existe resolveAssetSource (react-native-web): ahí sólo se precargan URIs.
+    const uri =
+      typeof source === 'string'
+        ? source
+        : typeof Image.resolveAssetSource === 'function'
+          ? Image.resolveAssetSource(source)?.uri
+          : undefined;
     if (!uri || requested.has(uri)) continue;
     requested.add(uri);
     uris.push(uri);

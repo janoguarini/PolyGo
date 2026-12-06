@@ -134,6 +134,9 @@ function RootNavigator() {
 
   const signedIn = Boolean(session) && !recoveringPassword;
   const onboarded = Boolean(profile.data?.profile.onboarding_completed_at);
+  // A dónde va una pantalla protegida que no corresponde: explícito (sin esto expo-router elige otra
+  // pantalla libre, p. ej. /jugar, y con el registro sin terminar se armaba un bucle de redirecciones).
+  const home = onboarded ? '/(tabs)' : '/onboarding';
 
   return (
     <>
@@ -144,13 +147,19 @@ function RootNavigator() {
           animation: 'fade_from_bottom',
         }}
       >
-        <Stack.Protected guard={!session}>
+        <Stack.Protected guard={!session} redirectTo={signedIn ? home : undefined}>
           <Stack.Screen name="(auth)" />
         </Stack.Protected>
-        <Stack.Protected guard={signedIn && !onboarded}>
+        <Stack.Protected guard={signedIn && !onboarded} redirectTo={signedIn ? home : undefined}>
           <Stack.Screen name="onboarding" />
         </Stack.Protected>
-        <Stack.Protected guard={signedIn && onboarded}>
+        {/* Con sesión y el registro sin terminar, todo lo de la app manda al registro. Sin esto expo-router
+            elegía otra pantalla libre (/jugar, que manda a «Desafiar», protegida → /jugar…: bucle y
+            pantalla en blanco «Maximum update depth exceeded» al crear una cuenta, 2026-12-06). */}
+        <Stack.Protected
+          guard={signedIn && onboarded}
+          redirectTo={signedIn && !onboarded ? '/onboarding' : undefined}
+        >
           <Stack.Screen name="(tabs)" />
           <Stack.Screen
             name="lesson/[id]"
