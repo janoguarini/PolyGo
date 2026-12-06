@@ -278,10 +278,21 @@ export class FakeStore implements BattleStore {
     return this;
   }
 
+  /** Como la base: el código está «tomado» sólo mientras su última partida sigue en curso. */
+  challengeBusy(c: { battleId: string | null }) {
+    return c.battleId !== null && !this.settled.has(c.battleId) && !this.cancelled.has(c.battleId);
+  }
+
+  /** Como set_friend_challenge_language. */
+  setChallengeLanguage(code: string, language: string) {
+    this.challenges.get(code)!.language = language;
+    return this;
+  }
+
   async challengeHost(code: string, hostId: string) {
     const c = this.challenges.get(code);
     if (!c || c.host !== hostId) throw new ChallengeError('challenge_not_found');
-    if (c.battleId) throw new ChallengeError('challenge_taken');
+    if (this.challengeBusy(c)) throw new ChallengeError('challenge_taken');
     if (c.expiresAt < Date.now()) throw new ChallengeError('challenge_expired');
     return { languageCode: c.language, inviteeId: c.invitee, expiresAt: c.expiresAt };
   }
@@ -311,7 +322,7 @@ export class FakeStore implements BattleStore {
   async challengeJoin(code: string, guestId: string) {
     const c = this.challenges.get(code);
     if (!c) throw new ChallengeError('challenge_not_found');
-    if (c.battleId) throw new ChallengeError('challenge_taken');
+    if (this.challengeBusy(c)) throw new ChallengeError('challenge_taken');
     if (c.host === guestId) throw new ChallengeError('own_challenge');
     if (c.invitee && c.invitee !== guestId) throw new ChallengeError('challenge_not_found');
     if (c.expiresAt < Date.now()) throw new ChallengeError('challenge_expired');
@@ -328,7 +339,9 @@ export class FakeStore implements BattleStore {
     if (this.failStart) throw new Error('db down');
     const c = this.challenges.get(code);
     if (!c || c.host !== host) throw new ChallengeError('challenge_not_found');
-    if (c.battleId && c.battleId !== battleId) throw new ChallengeError('challenge_taken');
+    if (c.battleId && c.battleId !== battleId && this.challengeBusy(c)) {
+      throw new ChallengeError('challenge_taken');
+    }
     c.battleId = battleId;
     this.friendlyStarts.push({ battleId, code, host, guest, protocol });
     // Como start_friendly_battle: una partida sin ELO (is_ranked = false).

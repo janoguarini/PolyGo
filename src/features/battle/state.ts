@@ -5,6 +5,7 @@ import type {
   BattleSnapshot,
   CalibrationInfo,
   CancelReason,
+  ChallengeLobby,
   ErrorCode,
   MatchRating,
   PartyClosedReason,
@@ -107,6 +108,11 @@ export interface BattleState {
   online: boolean;
   /** Sala (party): quiénes están y si hay partida en curso. null fuera de una sala. */
   party: PartyLobby | null;
+  /**
+   * Sala 1 vs 1 con código: los dos, idioma, dificultad y si hay partida. Sigue durante la partida y el
+   * resultado (para volver a la sala). null fuera de una sala 1 vs 1 (o si se cerró).
+   */
+  room: ChallengeLobby | null;
   /** La sala se cerró (el anfitrión se fue o venció). */
   partyClosed: PartyClosedReason | null;
 }
@@ -143,6 +149,10 @@ export type BattleAction =
   | { type: 'party_lobby'; lobby: PartyLobby }
   | { type: 'party_closed'; reason: PartyClosedReason }
   | { type: 'party_back' }
+  /** Sala 1 vs 1: cambió (entró o salió el amigo, idioma, dificultad), se cerró, o se vuelve a ella. */
+  | { type: 'room_lobby'; lobby: ChallengeLobby }
+  | { type: 'room_closed' }
+  | { type: 'room_back' }
   | ArcadeAction;
 
 export const initialBattleState: BattleState = {
@@ -176,6 +186,7 @@ export const initialBattleState: BattleState = {
   online: true,
   party: null,
   partyClosed: null,
+  room: null,
 };
 
 export function battleReducer(state: BattleState, action: BattleAction): BattleState {
@@ -323,6 +334,60 @@ export function battleReducer(state: BattleState, action: BattleAction): BattleS
 
     case 'party_closed':
       return { ...state, party: null, partyClosed: action.reason };
+
+    case 'room_lobby': {
+      // En la sala (esperando) la fase es «searching»; jugando o mirando el resultado, no cambia.
+      const waiting =
+        state.phase === 'idle' || state.phase === 'connecting' || state.phase === 'searching';
+      const room = action.lobby;
+      return {
+        ...state,
+        room,
+        friendly: true,
+        ...(waiting
+          ? {
+              phase: 'searching' as const,
+              mode: 'friendly' as const,
+              errorCode: null,
+              languageCode: room.languageCode,
+              challenge: {
+                code: room.code,
+                expiresAt: state.challenge?.expiresAt ?? 0,
+                language: room.languageCode,
+                difficulty: room.difficulty,
+              },
+            }
+          : {}),
+      };
+    }
+
+    case 'room_closed': {
+      const waiting = state.phase === 'searching' && state.room !== null;
+      return waiting
+        ? { ...state, room: null, phase: 'error', errorCode: 'host_gone' }
+        : { ...state, room: null };
+    }
+
+    case 'room_back': {
+      const room = state.room;
+      if (!room) return state;
+      return {
+        ...initialBattleState,
+        phase: 'searching',
+        mode: 'friendly',
+        friendly: true,
+        room,
+        languageCode: room.languageCode,
+        challenge: {
+          code: room.code,
+          expiresAt: state.challenge?.expiresAt ?? 0,
+          language: room.languageCode,
+          difficulty: room.difficulty,
+        },
+        clockOffset: state.clockOffset,
+        online: state.online,
+      };
+    }
 
     case 'party_back':
       return {

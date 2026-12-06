@@ -2,6 +2,8 @@ import { act, renderHook } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 
+import type { ChallengeLobby } from '@shared/protocol';
+
 import { useBattleStore } from '../store';
 import { useBattleSession } from '../useBattleSession';
 
@@ -63,6 +65,21 @@ jest.mock('expo-haptics', () => ({
 }));
 jest.mock('@/lib/sounds', () => ({ playSound: jest.fn() }));
 
+/** Sala 1 vs 1 como la manda el servidor. */
+function lobby(over: Partial<ChallengeLobby> = {}): ChallengeLobby {
+  const host = { slot: 1, username: 'ana', avatarId: 'fox', rating: 1000, gamesPlayed: 3 };
+  return {
+    code: 'ABC123',
+    languageCode: 'en',
+    difficulty: 'auto',
+    isHost: true,
+    host,
+    guest: null,
+    playing: false,
+    ...over,
+  };
+}
+
 const wrapper = ({ children }: { children: ReactNode }) => (
   <QueryClientProvider client={new QueryClient()}>{children}</QueryClientProvider>
 );
@@ -98,30 +115,45 @@ describe('desafío a un amigo por el servidor de partidas (= Ranked, sin ELO)', 
     expect(mockSocket.emitted.some((e) => e.event === 'queue:join')).toBe(false);
   });
 
-  it('al reconectarse vuelve a anunciarse con su código (no a la cola de Ranked)', async () => {
+  it('al reconectarse vuelve a anunciarse con su código, como sala 1 vs 1 (no a la cola de Ranked)', async () => {
     const { result } = await renderHook(() => useBattleSession(), { wrapper });
     await act(async () => result.current.start('ranked', { role: 'host' }));
     await flush();
     mockSocket.emitted = [];
     await act(async () => mockSocket.fire('connect'));
     await flush();
-    expect(mockSocket.emitted).toEqual([{ event: 'challenge:host', payload: { code: 'ABC123' } }]);
+    expect(mockSocket.emitted).toEqual([
+      { event: 'challenge:host', payload: { code: 'ABC123', lobby: true } },
+    ]);
   });
 
-  it('en la espera con código: la dificultad se reanuncia con el mismo código', async () => {
+  it('el desafío dirigido a un amigo no es sala: arranca solo como siempre', async () => {
+    const { result } = await renderHook(() => useBattleSession(), { wrapper });
+    await act(async () => result.current.start('ranked', { role: 'host', inviteeId: 'beto' }));
+    await flush();
+    expect(mockSocket.emitted).toContainEqual({
+      event: 'challenge:host',
+      payload: { code: 'ABC123' },
+    });
+  });
+
+  it('en la sala: la dificultad va al servidor con el mismo código', async () => {
     const { result } = await renderHook(() => useBattleSession(), { wrapper });
     await act(async () => result.current.start('ranked', { role: 'host', language: 'en' }));
     await flush();
     mockSocket.emitted = [];
+    mockSocket.replies['challenge:settings'] = {
+      ok: true,
+      data: lobby({ difficulty: 'b1' }),
+    };
     await act(async () => result.current.updateChallenge({ difficulty: 'b1' }));
     await flush();
     expect(mockCreate).toHaveBeenCalledTimes(1);
     expect(mockSocket.emitted).toEqual([
-      { event: 'challenge:host', payload: { code: 'ABC123', difficulty: 'b1' } },
+      { event: 'challenge:settings', payload: { difficulty: 'b1' } },
     ]);
     expect(useBattleStore.getState().challenge).toMatchObject({
       code: 'ABC123',
-      language: 'en',
       difficulty: 'b1',
     });
     // Al reconectarse, también con la dificultad.
@@ -129,31 +161,119 @@ describe('desafío a un amigo por el servidor de partidas (= Ranked, sin ELO)', 
     await act(async () => mockSocket.fire('connect'));
     await flush();
     expect(mockSocket.emitted).toEqual([
-      { event: 'challenge:host', payload: { code: 'ABC123', difficulty: 'b1' } },
+      { event: 'challenge:host', payload: { code: 'ABC123', difficulty: 'b1', lobby: true } },
     ]);
   });
 
-  it('en la espera con código: cambiar el idioma mantiene el MISMO código', async () => {
+  it('en la sala: cambiar el idioma mantiene el MISMO código y se lo avisa al servidor', async () => {
     const { result } = await renderHook(() => useBattleSession(), { wrapper });
     await act(async () => result.current.start('ranked', { role: 'host', language: 'en' }));
     await flush();
-    await act(async () => result.current.updateChallenge({ difficulty: 'a2' }));
     mockSocket.emitted = [];
+    mockSocket.replies['challenge:settings'] = { ok: true, data: lobby({ languageCode: 'fr' }) };
     let ok = false;
     await act(async () => {
       ok = await result.current.updateChallenge({ language: 'fr' });
     });
+    await flush();
     expect(ok).toBe(true);
     expect(mockSetLanguage).toHaveBeenCalledWith('ABC123', 'fr');
     expect(mockCreate).toHaveBeenCalledTimes(1);
     expect(mockCancel).not.toHaveBeenCalled();
-    // La dificultad no cambió: no hace falta reanunciarse.
-    expect(mockSocket.emitted).toEqual([]);
-    expect(useBattleStore.getState().challenge).toMatchObject({
-      code: 'ABC123',
-      language: 'fr',
-      difficulty: 'a2',
+    expect(mockSocket.emitted).toEqual([{ event: 'challenge:settings', payload: {} }]);
+    expect(useBattleStore.getState().challenge).toMatchObject({ code: 'ABC123', language: 'fr' });
+  });
+
+  it('sala 1 vs 1: entra el amigo, el anfitrión empieza (sin «Listo») y al terminar vuelven a la sala', async () => {
+    const { result } = await renderHook(() => useBattleSession(), { wrapper });
+    await act(async () => result.current.start('ranked', { role: 'host', language: 'en' }));
+    await flush();
+    const guest = { slot: 2, username: 'beto', avatarId: 'fox', rating: 900, gamesPlayed: 1 };
+    await act(async () => mockSocket.fire('challenge:lobby', lobby({ guest })));
+    let state = useBattleStore.getState();
+    expect(state.phase).toBe('searching');
+    expect(state.room?.guest?.username).toBe('beto');
+
+    let err: unknown = 'x';
+    await act(async () => {
+      err = await result.current.startRoom();
     });
+    expect(err).toBeNull();
+    expect(mockSocket.emitted.some((e) => e.event === 'challenge:start')).toBe(true);
+
+    mockSocket.emitted = [];
+    await act(async () =>
+      mockSocket.fire('match:found', {
+        battleId: 'b1',
+        mode: 'friendly',
+        status: 'matched',
+        yourSlot: 1,
+        players: [],
+        serverNow: Date.now(),
+        readyDeadline: Date.now() + 10_000,
+        startsAt: null,
+        endsAt: null,
+        question: null,
+        scores: [],
+      }),
+    );
+    await flush();
+    // Ya eligieron empezar: se confirma solo.
+    expect(mockSocket.emitted).toContainEqual({
+      event: 'match:ready',
+      payload: { battleId: 'b1' },
+    });
+    expect(useBattleStore.getState().room).not.toBeNull();
+
+    // Terminó: el servidor manda la sala de nuevo, pero se sigue mirando el resultado.
+    await act(async () =>
+      mockSocket.fire('battle:finish', {
+        battleId: 'b1',
+        mode: 'friendly',
+        status: 'completed',
+        yourSlot: 1,
+        players: [],
+        achievementsUnlocked: [],
+        rating: 'unrated',
+        friendly: true,
+      }),
+    );
+    await act(async () => mockSocket.fire('challenge:lobby', lobby({ guest })));
+    expect(useBattleStore.getState().phase).toBe('finished');
+    await act(async () => result.current.roomBack());
+    state = useBattleStore.getState();
+    expect(state.phase).toBe('searching');
+    expect(state.challenge?.code).toBe('ABC123');
+    expect(state.room?.guest?.username).toBe('beto');
+    // El código no se anuló.
+    expect(mockCancel).not.toHaveBeenCalled();
+  });
+
+  it('sala 1 vs 1 (amigo): entra, espera y, si el anfitrión cierra, lo dice', async () => {
+    const { result } = await renderHook(() => useBattleSession(), { wrapper });
+    await act(async () => result.current.start('ranked', { role: 'guest', code: 'ABC123' }));
+    await flush();
+    const host = lobby({
+      isHost: false,
+      guest: { slot: 2, username: 'yo', avatarId: 'fox', rating: 1, gamesPlayed: 0 },
+    });
+    await act(async () => mockSocket.fire('challenge:lobby', host));
+    expect(useBattleStore.getState().phase).toBe('searching');
+    expect(useBattleStore.getState().room?.isHost).toBe(false);
+    await act(async () =>
+      mockSocket.fire('challenge:closed', { code: 'ABC123', reason: 'host_left' }),
+    );
+    expect(useBattleStore.getState().phase).toBe('error');
+    expect(useBattleStore.getState().errorCode).toBe('host_gone');
+  });
+
+  it('sala 1 vs 1 (amigo): salir avisa al servidor', async () => {
+    const { result } = await renderHook(() => useBattleSession(), { wrapper });
+    await act(async () => result.current.start('ranked', { role: 'guest', code: 'ABC123' }));
+    await flush();
+    await act(async () => mockSocket.fire('challenge:lobby', lobby({ isHost: false })));
+    await act(async () => result.current.leave());
+    expect(mockSocket.emitted.some((e) => e.event === 'challenge:leave')).toBe(true);
   });
 
   it('si la base no deja cambiar el idioma, queda el de antes', async () => {

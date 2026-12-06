@@ -37,6 +37,8 @@ import { useAchievementTitle } from '@/features/profile/strings';
 interface Props {
   result: BattleFinish;
   onPlayAgain: () => void;
+  /** Otro texto para el botón principal (sala 1 vs 1: «Volver a la sala»). */
+  playAgainLabel?: string;
   onExit: () => void;
   /** Recompensa bajo el encabezado (la XP de la partida: XpRewardCard). */
   reward?: ReactNode;
@@ -51,7 +53,14 @@ const TITLES = { win: 'victory', loss: 'defeat', draw: 'draw' } as const;
 /** Emoji grande del encabezado: sólido y a color, como los del resto de la app. */
 const EMOJIS = { win: '🏆', loss: '💪', draw: '🤝', practice: '🎯' } as const;
 
-export function BattleResult({ result, onPlayAgain, onExit, reward, inviteCode = null }: Props) {
+export function BattleResult({
+  result,
+  onPlayAgain,
+  playAgainLabel,
+  onExit,
+  reward,
+  inviteCode = null,
+}: Props) {
   const styles = useStyles();
   const t = useStrings(battleStrings);
   const achievementTitle = useAchievementTitle();
@@ -184,11 +193,12 @@ export function BattleResult({ result, onPlayAgain, onExit, reward, inviteCode =
 
       <Button
         label={
-          practice || result.mode === 'bot_practice'
+          playAgainLabel ??
+          (practice || result.mode === 'bot_practice'
             ? t.practiceAgain
             : result.friendly
               ? t.newChallenge
-              : t.playAgain
+              : t.playAgain)
         }
         size="lg"
         icon={<RotateCcw color={colors.onPrimary} size={20} />}

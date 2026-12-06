@@ -214,6 +214,24 @@ export interface PartyResult {
 export type PartyClosedReason = 'host_left' | 'expired';
 
 /**
+ * Sala 1 vs 1 con código (desafío con `lobby`): el amigo entra y quedan los dos en la sala; sólo el
+ * anfitrión cambia idioma (en la base, set_friend_challenge_language) y dificultad
+ * (challenge:settings) y la arranca (challenge:start). Al terminar cada partida vuelven a la sala, con
+ * el MISMO código. Cada partida es un amistoso (sin ELO, se guarda).
+ */
+export interface ChallengeLobby {
+  code: string;
+  languageCode: string;
+  difficulty: PartyDifficulty;
+  isHost: boolean;
+  host: PublicPlayer;
+  /** null: el amigo todavía no entró (o se fue). */
+  guest: PublicPlayer | null;
+  /** Hay una partida en curso (o se está armando). */
+  playing: boolean;
+}
+
+/**
  * Si la partida mueve el ELO: competitive (contra una persona), calibration (una de las primeras
  * partidas contra bots de ese idioma, ver BOT_CALIBRATION) o unrated (práctica).
  */
@@ -414,6 +432,10 @@ export interface ServerToClientEvents {
   'party:lobby': (p: PartyLobby) => void;
   /** La sala se cerró (el anfitrión se fue o venció). */
   'party:closed': (p: { code: string; reason: PartyClosedReason }) => void;
+  /** Sala 1 vs 1: quién está y qué se eligió (se manda de nuevo con cada cambio). */
+  'challenge:lobby': (p: ChallengeLobby) => void;
+  /** Sala 1 vs 1 cerrada (el anfitrión salió o venció): al amigo. */
+  'challenge:closed': (p: { code: string; reason: PartyClosedReason }) => void;
 }
 
 export type Ack<T> = (response: { ok: true; data: T } | { ok: false; code: ErrorCode }) => void;
@@ -430,10 +452,27 @@ export interface ClientToServerEvents {
    * siempre (las unidades en común de los dos).
    */
   'challenge:host': (
-    p: { code: string; difficulty?: PartyDifficulty },
+    p: {
+      code: string;
+      difficulty?: PartyDifficulty;
+      /**
+       * Sala 1 vs 1 (builds nuevas): el amigo entra y se espera a challenge:start en vez de arrancar
+       * sola. Sin dato (builds viejas): arranca apenas entra, como siempre.
+       */
+      lobby?: boolean;
+    },
     ack: Ack<{ code: string }>,
   ) => void;
   'challenge:join': (p: { code: string }, ack: Ack<{ code: string }>) => void;
+  /**
+   * Sala 1 vs 1, sólo el anfitrión y sin partida en curso: dificultad; el idioma se vuelve a leer de
+   * la base (la app lo cambia con set_friend_challenge_language antes de mandar esto).
+   */
+  'challenge:settings': (p: { difficulty?: PartyDifficulty }, ack: Ack<ChallengeLobby>) => void;
+  /** Sala 1 vs 1: el anfitrión arranca la partida (hace falta el amigo en la sala). */
+  'challenge:start': (ack: Ack<null>) => void;
+  /** Sala 1 vs 1: el amigo sale de la sala (el anfitrión sale con queue:leave y la cierra). */
+  'challenge:leave': (ack: Ack<null>) => void;
   /**
    * Salas (party, sólo Arcade). El anfitrión abre la sala con el código que creó en la base
    * (create_party_room, requiere Plus); los demás entran con el código; el anfitrión la arranca con

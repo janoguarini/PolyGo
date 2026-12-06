@@ -21,6 +21,7 @@ import {
   WORD_RUSH,
   isPartyDifficulty,
   type BattleMode,
+  type ErrorCode,
   type PartyDifficulty,
 } from '@shared/protocol';
 import { isPlaced } from '@shared/ranking';
@@ -79,12 +80,14 @@ import { trackSmartLinkCreated } from '@/features/referrals/smartLinks';
 import { useXp, type XpState } from '@/features/xp/api';
 import { XpRewardCard } from '@/features/xp/XpRewardCard';
 import { useRankLabels } from '@/features/ranked/strings';
-import { getStrings, useStrings } from '@/i18n';
+import { getStrings, useInterfaceLanguage, useStrings } from '@/i18n';
 import { recordPractice } from '@/features/reminders/practiceLog';
 import { battleCountsForStreak, useRecordBattleStreak } from '@/features/battle/battleStreak';
 import { useCelebrationGate } from '@/features/learning/useCelebrationGate';
 import { track } from '@/lib/analytics';
 import { battleScreenStrings } from '@/i18n/screens/battle';
+import { partyStrings } from '@/i18n/screens/party';
+import { languageShortName } from '@/i18n/languages';
 import { challengeFriendStrings } from '@/i18n/screens/challenge-friend';
 import { avatarPhotoUrl } from '@/lib/avatarPhoto';
 
@@ -178,9 +181,14 @@ interface Session {
   /** Word Rush (motor interno Arcade, sólo con el servidor de partidas). */
   arcadeAnswer?: (answer: ArcadeAnswer) => void;
   leave: () => void;
-  /** Esperando con un código: cambiar idioma (código nuevo) o dificultad. */
+  /** Esperando con un código: cambiar idioma o dificultad (siempre el mismo código). */
   updateChallenge?: ChallengeUpdate;
+  /** Sala 1 vs 1: el anfitrión la arranca; y del resultado, de vuelta a la sala. */
+  startRoom?: StartRoom;
+  roomBack?: () => void;
 }
+
+type StartRoom = () => Promise<ErrorCode | 'connection' | null>;
 
 /** Devuelve si se pudo (el idioma se guarda en la base: puede fallar). */
 type ChallengeUpdate = (settings: {
@@ -228,7 +236,12 @@ function ChallengeBattle({
     <BattleView
       session={session}
       inviteeName={inviteeName}
-      onStart={(_, isAgain) => session.start('ranked', isAgain ? again() : challenge)}
+      onStart={(_, isAgain) => {
+        // Sala 1 vs 1: «Volver a la sala» (mismo código, el anfitrión arranca otra).
+        const back = (session as Partial<Pick<Session, 'roomBack'>>).roomBack;
+        if (isAgain && useBattleStore.getState().room && back) return back();
+        session.start('ranked', isAgain ? again() : challenge);
+      }}
     />
   );
 }
@@ -429,6 +442,7 @@ function BattleView({
         inviteeName={inviteeName}
         xpBefore={xpBefore}
         onUpdateChallenge={session.updateChallenge}
+        onStartRoom={session.startRoom}
       />
     </Screen>
   );
@@ -451,6 +465,7 @@ interface BodyProps {
   /** XP de antes de la partida (de qué partida es: battleId). */
   xpBefore?: { battleId: string; xp: XpState | null } | null;
   onUpdateChallenge?: ChallengeUpdate;
+  onStartRoom?: StartRoom;
 }
 
 function Body({
@@ -463,6 +478,7 @@ function Body({
   inviteeName,
   xpBefore,
   onUpdateChallenge,
+  onStartRoom,
 }: BodyProps) {
   useTheme();
   const t = useStrings(battleScreenStrings);
@@ -511,9 +527,11 @@ function Body({
           <ChallengeWaiting
             code={state.challenge.code}
             challenge={state.challenge}
+            room={state.room}
             inviteeName={inviteeName}
             onExit={onExit}
             onUpdate={onUpdateChallenge}
+            onStartRoom={onStartRoom}
           />
         );
       const waited = state.queue?.waitedMs ?? 0;
@@ -655,6 +673,7 @@ function Body({
           <BattleResult
             result={state.result}
             onPlayAgain={withPacedAd(() => onRetry())}
+            playAgainLabel={state.room ? t.backToRoom : undefined}
             onExit={withPacedAd(onExit)}
             inviteCode={mine?.profile.public_code ?? null}
             reward={
@@ -693,20 +712,29 @@ function Body({
 function ChallengeWaiting({
   code,
   challenge,
+  room,
   inviteeName,
   onExit,
   onUpdate,
+  onStartRoom,
 }: {
   code: string;
   challenge: BattleState['challenge'];
+  /** Sala 1 vs 1 (con el servidor de partidas nuevo): quién está y qué se eligió. */
+  room: BattleState['room'];
   inviteeName?: string;
   onExit: () => void;
   /** Cambiar idioma o dificultad mientras se espera (sólo con el servidor de partidas). */
   onUpdate?: ChallengeUpdate;
+  onStartRoom?: StartRoom;
 }) {
   useTheme();
   const t = useStrings(battleScreenStrings);
   const cf = useStrings(challengeFriendStrings);
+  const p = useStrings(partyStrings);
+  const ui = useInterfaceLanguage();
+  const [starting, setStarting] = useState(false);
+  const [startError, setStartError] = useState<string | null>(null);
   // El idioma del desafío (el elegido al crearlo) o, sin dato, el que estudia.
   const chosen = useLocalSearchParams<{ language?: string }>().language;
   const profile = useMyProfile().data;
@@ -744,29 +772,44 @@ function ChallengeWaiting({
       </View>
     );
   }
-  // Esperando con un código: como «¡Rival encontrado!» de Ranked (tú arriba, VS, el lugar del rival
-  // vacío), y debajo idioma, dificultad y el código para compartir. Todo en una pantalla.
-  const difficulty = challenge?.difficulty ?? 'auto';
+  // Sala 1 vs 1 con código: como «¡Rival encontrado!» de Ranked (tú arriba, VS, el rival o su lugar
+  // vacío). El anfitrión elige idioma y dificultad y la arranca; el amigo ve lo elegido y espera.
+  const isHost = room ? room.isHost : true;
+  const difficulty = room?.difficulty ?? challenge?.difficulty ?? 'auto';
   // Idioma tocado que la base todavía no confirmó: se ve elegido, pero no se comparte hasta que quede.
-  const saving = pickedLanguage !== null && pickedLanguage !== language;
-  const shownLanguage = pickedLanguage ?? language;
+  const saving = isHost && pickedLanguage !== null && pickedLanguage !== language;
+  const shownLanguage = isHost ? (pickedLanguage ?? language) : (room?.languageCode ?? language);
   const rating = shownLanguage === studied ? myRating : undefined;
+  const mine = room ? (room.isHost ? room.host : room.guest) : null;
+  const other = room ? (room.isHost ? room.guest : room.host) : null;
+  const canStart = isHost && other !== null && !room?.playing && !starting && !saving;
+  const startNow = () => {
+    if (!onStartRoom) return;
+    setStarting(true);
+    setStartError(null);
+    void onStartRoom().then((err) => {
+      setStarting(false);
+      if (err) setStartError(battleErrorMessage(err));
+    });
+  };
   return (
     <View style={styles.hostLobby}>
       <View style={styles.versusStack}>
         <PlayerBanner
           compact
           name={me?.username ?? t.you}
-          player={{
-            slot: 1,
-            username: me?.username ?? t.you,
-            avatarId: me?.avatar_id ?? 'fox',
-            avatarPath: me?.avatar_path ?? null,
-            frameId: me?.frame_id ?? null,
-            rating: rating?.rating ?? 0,
-            gamesPlayed: rating?.games_played ?? 0,
-            country: me?.region ?? null,
-          }}
+          player={
+            mine ?? {
+              slot: 1,
+              username: me?.username ?? t.you,
+              avatarId: me?.avatar_id ?? 'fox',
+              avatarPath: me?.avatar_path ?? null,
+              frameId: me?.frame_id ?? null,
+              rating: rating?.rating ?? 0,
+              gamesPlayed: rating?.games_played ?? 0,
+              country: me?.region ?? null,
+            }
+          }
           override={{
             avatarId: me?.avatar_id,
             frameId: me?.frame_id,
@@ -774,10 +817,14 @@ function ChallengeWaiting({
           }}
         />
         <VersusDivider />
-        <WaitingBanner compact label={t.waitingRival} />
+        {other ? (
+          <PlayerBanner compact player={other} name={other.username} />
+        ) : (
+          <WaitingBanner compact label={t.waitingRival} />
+        )}
       </View>
 
-      {onUpdate ? (
+      {isHost && onUpdate ? (
         <>
           <View style={styles.pickRow}>
             <Text variant="overline" color="textStrong" style={styles.pickLabel}>
@@ -787,7 +834,7 @@ function ChallengeWaiting({
               compact
               value={shownLanguage}
               onChange={(code) => {
-                if (code === shownLanguage) return;
+                if (code === shownLanguage || room?.playing) return;
                 setPickedLanguage(code);
                 // Si no se pudo, vuelve al idioma que tiene el código.
                 void onUpdate({ language: code }).then((ok) => {
@@ -805,37 +852,76 @@ function ChallengeWaiting({
             <ChallengeDifficultyPicker
               compact
               value={difficulty}
-              onChange={(d) => void onUpdate({ difficulty: d })}
+              onChange={(d) => {
+                if (!room?.playing) void onUpdate({ difficulty: d });
+              }}
             />
           </View>
         </>
-      ) : null}
+      ) : (
+        <Card style={styles.roomSummary}>
+          <Text style={styles.roomFlag}>{languageConfig(shownLanguage).flag}</Text>
+          <View style={styles.flexOne}>
+            <Text variant="bodyStrong" color="textStrong">
+              {languageShortName(shownLanguage, ui)}
+            </Text>
+            <Text variant="caption">{p.difficultyName[difficulty]}</Text>
+          </View>
+        </Card>
+      )}
 
-      <Card style={styles.codeCard}>
-        <Text variant="overline" color="primarySoft" align="center">
-          {t.yourCode}
-        </Text>
-        <Text
-          variant="display"
-          align="center"
-          style={styles.code}
-          selectable
-          accessibilityLabel={t.codeA11y(code.split('').join(' '))}
-        >
-          {code}
-        </Text>
-        <Button
-          label={t.shareChallenge}
-          size="lg"
-          disabled={saving}
-          icon={<Share2 color={colors.onPrimary} size={20} />}
-          onPress={share}
-        />
-        <Text variant="caption" align="center">
-          {t.codeNote}
-        </Text>
-      </Card>
-      <Button label={t.cancelChallenge} variant="ghost" onPress={onExit} />
+      {isHost ? (
+        <>
+          {onStartRoom ? (
+            <Button
+              label={other ? t.startMatch : t.waitingFriend}
+              size="lg"
+              disabled={!canStart}
+              loading={starting || room?.playing === true}
+              icon={other ? <Swords color={colors.onPrimary} size={20} /> : undefined}
+              onPress={startNow}
+            />
+          ) : null}
+          {startError ? (
+            <Text variant="caption" color="danger" align="center">
+              {startError}
+            </Text>
+          ) : null}
+          <Card style={styles.codeCard}>
+            <Text variant="overline" color="primarySoft" align="center">
+              {t.yourCode}
+            </Text>
+            <Text
+              variant="display"
+              align="center"
+              style={styles.code}
+              selectable
+              accessibilityLabel={t.codeA11y(code.split('').join(' '))}
+            >
+              {code}
+            </Text>
+            <Button
+              label={t.shareChallenge}
+              size="lg"
+              variant={other ? 'secondary' : 'primary'}
+              disabled={saving}
+              icon={<Share2 color={other ? colors.textStrong : colors.onPrimary} size={20} />}
+              onPress={share}
+            />
+            <Text variant="caption" align="center">
+              {t.roomNote}
+            </Text>
+          </Card>
+        </>
+      ) : (
+        <View style={styles.guestWait}>
+          <ActivityIndicator color={colors.primaryBright} />
+          <Text variant="bodyStrong" align="center">
+            {t.waitingHostStart(other?.username ?? '')}
+          </Text>
+        </View>
+      )}
+      <Button label={isHost ? t.cancelChallenge : t.leaveRoom} variant="ghost" onPress={onExit} />
     </View>
   );
 }
@@ -897,6 +983,10 @@ const styles = StyleSheet.create({
   versusStack: { gap: spacing.xs },
   pickRow: { gap: spacing.xs },
   pickLabel: { letterSpacing: 2 },
+  roomSummary: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  roomFlag: { fontSize: 32, lineHeight: 40 },
+  flexOne: { flex: 1, gap: 2 },
+  guestWait: { alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.md },
   codeCard: { alignItems: 'stretch', gap: spacing.sm, paddingVertical: spacing.md },
   arcadeRoot: { flex: 1, backgroundColor: arcade.bg },
   arcadeSafe: {

@@ -16,6 +16,7 @@ import {
   type Ack,
   type BattleFinish,
   type BattleMode,
+  type ChallengeLobby,
   type ClientToServerEvents,
   type ErrorCode,
   type PartyClosedReason,
@@ -23,6 +24,7 @@ import {
   type PartyLobby,
   type PartySettings,
   type PlayerResult,
+  type PublicPlayer,
   type ServerToClientEvents,
 } from '../../shared/protocol';
 import { pickBotCountry, pickBotIdentity } from '../../shared/botIdentities';
@@ -153,6 +155,20 @@ interface WaitingHost {
   timer: unknown;
   /** Dificultad elegida por el anfitrión (como en las salas); 'auto' = como siempre. */
   difficulty: PartyDifficulty;
+  /**
+   * Sala 1 vs 1 (builds nuevas, challenge:host con lobby): el amigo entra y se espera a que el
+   * anfitrión la arranque; al terminar cada partida vuelven a la sala con el mismo código. false:
+   * como siempre (la partida arranca apenas entra el amigo).
+   */
+  lobby: boolean;
+  /** Idioma de la sala (el de la base: set_friend_challenge_language lo cambia). */
+  languageCode: string;
+  /** El amigo en la sala (sólo con lobby). */
+  guest: { info: PlayerInfo; protocol: number } | null;
+  /** Hay una partida de la sala en curso o armándose. */
+  playing: boolean;
+  /** Anfitrión desconectado con el amigo en la sala: se lo espera PARTY.hostGraceMs. */
+  graceTimer: unknown;
 }
 
 /**
@@ -240,16 +256,88 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
   const parties = new Map<string, PartyRoom>();
   const partyByUser = new Map<string, PartyRoom>();
 
-  /** El anfitrión deja de esperar (salió, se desconectó, venció o empezó la partida). */
-  const stopHosting = (userId: string) => {
+  /** Sala 1 vs 1: cada amigo → la sala en la que está. */
+  const guestRooms = new Map<string, WaitingHost>();
+
+  /**
+   * El anfitrión deja de esperar (salió, se desconectó, venció o empezó la partida). En una sala 1 vs 1,
+   * al amigo se le avisa que se cerró (`notify` = false al pasar a otra instancia: los dos se mudan).
+   */
+  const stopHosting = (userId: string, reason: PartyClosedReason = 'host_left', notify = true) => {
     const code = codeByHost.get(userId);
     if (code === undefined) return;
     codeByHost.delete(userId);
     const waiting = hostsByCode.get(code);
     if (waiting && waiting.info.userId === userId) {
       clock.clearTimeout(waiting.timer);
+      if (waiting.graceTimer !== null) clock.clearTimeout(waiting.graceTimer);
       hostsByCode.delete(code);
+      const guest = waiting.guest?.info.userId;
+      if (guest && guestRooms.get(guest) === waiting) {
+        guestRooms.delete(guest);
+        if (notify) send(guest, 'challenge:closed', { code, reason });
+      }
     }
+  };
+
+  const publicOf = (p: PlayerInfo, slot: number): PublicPlayer => ({
+    slot,
+    username: p.username,
+    avatarId: p.avatarId,
+    avatarPath: p.avatarPath ?? null,
+    frameId: p.frameId ?? null,
+    rating: p.rating,
+    gamesPlayed: p.gamesPlayed,
+    country: p.country ?? null,
+  });
+
+  const challengeLobbyFor = (w: WaitingHost, userId: string): ChallengeLobby => ({
+    code: w.code,
+    languageCode: w.languageCode,
+    difficulty: w.difficulty,
+    isHost: userId === w.info.userId,
+    host: publicOf(w.info, 1),
+    guest: w.guest ? publicOf(w.guest.info, 2) : null,
+    playing: w.playing,
+  });
+
+  const broadcastChallengeLobby = (w: WaitingHost) => {
+    if (hostsByCode.get(w.code) !== w) return;
+    send(w.info.userId, 'challenge:lobby', challengeLobbyFor(w, w.info.userId));
+    if (w.guest)
+      send(w.guest.info.userId, 'challenge:lobby', challengeLobbyFor(w, w.guest.info.userId));
+  };
+
+  /** El amigo sale de la sala 1 vs 1 (el anfitrión sigue esperando a otro). */
+  const leaveChallengeRoom = (userId: string) => {
+    const w = guestRooms.get(userId);
+    if (!w) return;
+    guestRooms.delete(userId);
+    if (w.guest?.info.userId === userId) w.guest = null;
+    broadcastChallengeLobby(w);
+  };
+
+  /** Anfitrión desconectado con el amigo en la sala: se lo espera antes de cerrarla. */
+  const startHostGrace = (w: WaitingHost) => {
+    if (w.graceTimer !== null) return;
+    w.graceTimer = clock.setTimeout(() => {
+      w.graceTimer = null;
+      if (hostsByCode.get(w.code) === w && !sockets.has(w.info.userId)) stopHosting(w.info.userId);
+    }, PARTY.hostGraceMs);
+  };
+
+  /** Terminó (o se canceló) la partida de una sala 1 vs 1: vuelven a la sala. */
+  const challengeBattleOver = (battle: Battle) => {
+    if (battle.mode !== 'friendly' || !battle.challengeCode) return;
+    const w = hostsByCode.get(battle.challengeCode);
+    if (!w || !w.lobby || !w.playing) return;
+    w.playing = false;
+    // Quien terminó desconectado: el amigo sale (al volver, la app entra de nuevo); al anfitrión se
+    // lo espera como en la sala.
+    const guest = w.guest?.info.userId;
+    if (guest && !sockets.has(guest)) leaveChallengeRoom(guest);
+    if (!sockets.has(w.info.userId)) startHostGrace(w);
+    broadcastChallengeLobby(w);
   };
 
   const stats = () => ({
@@ -499,6 +587,7 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
     onCancel: (battle, reason) => {
       release(battle);
       if (battle instanceof PartyBattle) partyBattleOver(battle);
+      challengeBattleOver(battle);
       logger.info('battle_cancelled', { battleId: battle.id, reason });
       // Si el inicio llegó a guardarse (o se está guardando), la fila se cierra como cancelada.
       if ((battle.mode === 'ranked' || battle.mode === 'friendly') && battle.persistence) {
@@ -555,6 +644,7 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
       }
     } finally {
       release(battle);
+      challengeBattleOver(battle);
     }
   }
 
@@ -1269,42 +1359,89 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
       reply({ ok: false, code: 'server_error' });
     };
 
+    /** Lo que se guarda de quien entra con este socket (perfil del idioma + capacidades del cliente). */
+    const withClient = (profile: PlayerInfo, from: PlayerInfo = profile): PlayerInfo => ({
+      ...profile,
+      curriculumApi: from.curriculumApi ?? socket.data.curriculumApi,
+      pictures: from.pictures ?? socket.data.pictures,
+    });
+
+    /** Vence el código (o, si la base lo extendió mientras la sala sigue abierta, se vuelve a armar). */
+    const armChallengeExpiry = (w: WaitingHost, expiresAt: number) => {
+      clock.clearTimeout(w.timer);
+      w.timer = clock.setTimeout(
+        () => {
+          if (hostsByCode.get(w.code) !== w) return;
+          // Jugando no se toca la base (está «tomado» hasta que termine): se mira de nuevo después.
+          if (w.playing) return armChallengeExpiry(w, clock.now() + 60_000);
+          if (!w.lobby) {
+            stopHosting(w.info.userId, 'expired');
+            send(w.info.userId, 'server:error', { code: 'challenge_expired' });
+            return;
+          }
+          void store
+            .challengeHost(w.code, w.info.userId)
+            .then((c) => {
+              if (hostsByCode.get(w.code) === w) armChallengeExpiry(w, c.expiresAt);
+            })
+            .catch(() => {
+              if (hostsByCode.get(w.code) !== w) return;
+              stopHosting(w.info.userId, 'expired');
+              send(w.info.userId, 'server:error', { code: 'challenge_expired' });
+            });
+        },
+        Math.max(0, expiresAt - clock.now()),
+      );
+    };
+
     socket.on('challenge:host', (payload, ack) => {
       const reply = safe(ack);
       if (draining) return reply({ ok: false, code: 'server_error' });
       const code = challengeCodeOf(payload, reply);
       if (!code) return;
+      const difficulty = isPartyDifficulty(payload?.difficulty) ? payload.difficulty : undefined;
       void (async () => {
         try {
           const challenge = await store.challengeHost(code, userId);
-          // El idioma lo eligió el anfitrión al crear el desafío (puede no ser el que estudia).
+          // El idioma lo eligió el anfitrión (puede no ser el que estudia).
           const profile = await store.getPlayer(userId, challenge.languageCode);
           if (!profile) return reply({ ok: false, code: 'onboarding_required' });
           if (sockets.get(userId) !== socket) return;
           dequeue(userId);
+          leaveChallengeRoom(userId);
+          const lobby = payload?.lobby === true && !challenge.inviteeId;
+          // Sala 1 vs 1 que ya estaba (reconexión del anfitrión): sigue con el amigo adentro.
+          const existing = hostsByCode.get(code);
+          if (lobby && existing && existing.info.userId === userId && existing.lobby) {
+            if (existing.graceTimer !== null) clock.clearTimeout(existing.graceTimer);
+            existing.graceTimer = null;
+            existing.info = withClient(profile);
+            existing.protocol = protocolVersion;
+            existing.languageCode = challenge.languageCode;
+            if (difficulty) existing.difficulty = difficulty;
+            armChallengeExpiry(existing, challenge.expiresAt);
+            reply({ ok: true, data: { code } });
+            broadcastChallengeLobby(existing);
+            return;
+          }
           stopHosting(userId);
           const waiting: WaitingHost = {
             code,
-            info: {
-              ...profile,
-              curriculumApi: socket.data.curriculumApi,
-              pictures: socket.data.pictures,
-            },
+            info: withClient(profile),
             protocol: protocolVersion,
             timer: null,
-            difficulty: isPartyDifficulty(payload?.difficulty) ? payload.difficulty : 'auto',
+            difficulty: difficulty ?? 'auto',
+            lobby,
+            languageCode: challenge.languageCode,
+            guest: null,
+            playing: false,
+            graceTimer: null,
           };
-          waiting.timer = clock.setTimeout(
-            () => {
-              if (hostsByCode.get(code) !== waiting) return;
-              stopHosting(userId);
-              send(userId, 'server:error', { code: 'challenge_expired' });
-            },
-            Math.max(0, challenge.expiresAt - clock.now()),
-          );
           hostsByCode.set(code, waiting);
           codeByHost.set(userId, code);
+          armChallengeExpiry(waiting, challenge.expiresAt);
           reply({ ok: true, data: { code } });
+          if (lobby) broadcastChallengeLobby(waiting);
         } catch (err) {
           challengeFailed(reply, err);
         }
@@ -1327,20 +1464,31 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
           if (
             !host ||
             host.info.userId !== challenge.hostId ||
-            !sockets.has(host.info.userId) ||
-            battleByUser.has(host.info.userId)
+            (!host.lobby && !sockets.has(host.info.userId)) ||
+            (!host.lobby && battleByUser.has(host.info.userId))
           ) {
             return reply({ ok: false, code: 'host_gone' });
           }
           if (sockets.get(userId) !== socket || battleByUser.has(userId)) return;
+          const guest: PlayerInfo = withClient(profile);
+          if (host.lobby) {
+            // Sala 1 vs 1: entra y espera a que el anfitrión la arranque.
+            if (host.guest && host.guest.info.userId !== userId) {
+              return reply({ ok: false, code: 'party_full' });
+            }
+            if (host.playing) return reply({ ok: false, code: 'already_in_battle' });
+            dequeue(userId);
+            stopHosting(userId);
+            if (guestRooms.get(userId) !== host) leaveChallengeRoom(userId);
+            host.guest = { info: guest, protocol: protocolVersion };
+            guestRooms.set(userId, host);
+            reply({ ok: true, data: { code } });
+            broadcastChallengeLobby(host);
+            return;
+          }
           stopHosting(host.info.userId);
           dequeue(userId);
           reply({ ok: true, data: { code } });
-          const guest: PlayerInfo = {
-            ...profile,
-            curriculumApi: socket.data.curriculumApi,
-            pictures: socket.data.pictures,
-          };
           const members: PendingPlayer[] = [
             {
               mode: 'friendly',
@@ -1369,6 +1517,123 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
           challengeFailed(reply, err);
         }
       })();
+    });
+
+    /** La sala 1 vs 1 de este anfitrión (o null). */
+    const hostedRoom = (): WaitingHost | null => {
+      const code = codeByHost.get(userId);
+      const w = code === undefined ? undefined : hostsByCode.get(code);
+      return w && w.lobby && w.info.userId === userId ? w : null;
+    };
+
+    /** Vuelve a leer el idioma de la base y, si cambió, el perfil de los dos en ese idioma. */
+    const refreshChallengeRoom = async (w: WaitingHost) => {
+      const challenge = await store.challengeHost(w.code, w.info.userId);
+      const language = challenge.languageCode;
+      armChallengeExpiry(w, challenge.expiresAt);
+      if (language === w.languageCode && w.info.languageCode === language) return;
+      const hostProfile = await store.getPlayer(w.info.userId, language);
+      if (!hostProfile) throw new ChallengeError('onboarding_required');
+      w.info = withClient(hostProfile, w.info);
+      const guest = w.guest;
+      if (guest) {
+        const guestProfile = await store.getPlayer(guest.info.userId, language);
+        if (guestProfile && w.guest === guest) {
+          w.guest = { ...guest, info: withClient(guestProfile, guest.info) };
+        }
+      }
+      w.languageCode = language;
+    };
+
+    socket.on('challenge:settings', (payload, ack) => {
+      const reply = safe(ack);
+      const w = hostedRoom();
+      if (!w) return reply({ ok: false, code: 'not_party_host' });
+      if (w.playing) return reply({ ok: false, code: 'already_in_battle' });
+      const difficulty = payload?.difficulty;
+      if (difficulty !== undefined && !isPartyDifficulty(difficulty)) {
+        return reply({ ok: false, code: 'invalid_payload' });
+      }
+      void (async () => {
+        try {
+          await refreshChallengeRoom(w);
+          if (hostsByCode.get(w.code) !== w) return reply({ ok: false, code: 'host_gone' });
+          if (difficulty !== undefined) w.difficulty = difficulty;
+          reply({ ok: true, data: challengeLobbyFor(w, userId) });
+          broadcastChallengeLobby(w);
+        } catch (err) {
+          if (err instanceof ChallengeError) return reply({ ok: false, code: err.code });
+          logger.error('challenge_settings_failed', { userId, err: String(err) });
+          reply({ ok: false, code: 'server_error' });
+        }
+      })();
+    });
+
+    socket.on('challenge:start', (ack) => {
+      const reply = safe(ack);
+      if (draining) return reply({ ok: false, code: 'server_error' });
+      const w = hostedRoom();
+      if (!w) return reply({ ok: false, code: 'not_party_host' });
+      if (w.playing || battleByUser.has(userId) || pending.has(userId)) {
+        return reply({ ok: false, code: 'already_in_battle' });
+      }
+      const guest = w.guest;
+      if (!guest || !sockets.has(guest.info.userId) || battleByUser.has(guest.info.userId)) {
+        return reply({ ok: false, code: 'party_too_small' });
+      }
+      w.playing = true;
+      reply({ ok: true, data: null });
+      broadcastChallengeLobby(w);
+      void (async () => {
+        try {
+          // La base manda el idioma (y valida que el código siga vigente); cada uno con su perfil ahí.
+          await refreshChallengeRoom(w);
+          const current = w.guest;
+          if (hostsByCode.get(w.code) !== w || !current) throw new Error('room_gone');
+          const members: PendingPlayer[] = [
+            { mode: 'friendly', info: w.info, entry: null, protocol: w.protocol, left: false },
+            {
+              mode: 'friendly',
+              info: current.info,
+              entry: null,
+              protocol: current.protocol,
+              left: false,
+            },
+          ];
+          await startPending(
+            members,
+            'friendly',
+            [w.info, current.info],
+            {
+              rating: 'unrated',
+              calibration: null,
+              challengeCode: w.code,
+              ...(w.difficulty === 'auto'
+                ? {}
+                : { contentRating: PARTY_DIFFICULTY_RATING[w.difficulty] }),
+            },
+            ARCADE_PROTOCOL_VERSION,
+          );
+          // No se armó (alguien se fue o falló): vuelven a la sala.
+          if (!battleByUser.has(w.info.userId) && w.playing) {
+            w.playing = false;
+            broadcastChallengeLobby(w);
+          }
+        } catch (err) {
+          logger.error('challenge_start_failed', { code: w.code, err: String(err) });
+          if (w.playing) {
+            w.playing = false;
+            broadcastChallengeLobby(w);
+          }
+          const code = err instanceof ChallengeError ? err.code : 'server_error';
+          send(w.info.userId, 'server:error', { code });
+        }
+      })();
+    });
+
+    socket.on('challenge:leave', (ack) => {
+      leaveChallengeRoom(userId);
+      safe(ack)({ ok: true, data: null });
     });
 
     // ---------- salas (party): partida tipo Kahoot, la misma de Ranked para hasta 50 ----------
@@ -1590,6 +1855,7 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
 
     socket.on('queue:leave', (ack) => {
       stopHosting(userId);
+      leaveChallengeRoom(userId);
       dequeue(userId);
       const waiting = pending.get(userId);
       if (waiting) waiting.left = true;
@@ -1655,7 +1921,20 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
       sockets.delete(userId);
       dequeue(userId);
       // El anfitrión que se desconecta deja de esperar; al reconectarse, la app vuelve a registrarse.
-      stopHosting(userId);
+      // En una sala 1 vs 1 con el amigo adentro (o jugando), se lo espera como en las salas.
+      const hosted = hostsByCode.get(codeByHost.get(userId) ?? '');
+      if (
+        hosted &&
+        hosted.lobby &&
+        hosted.info.userId === userId &&
+        (hosted.guest || hosted.playing)
+      ) {
+        if (!hosted.playing) startHostGrace(hosted);
+      } else {
+        stopHosting(userId);
+      }
+      // El amigo que se desconecta en la sala (no jugando) sale; al volver, la app entra de nuevo.
+      if (!battleByUser.has(userId)) leaveChallengeRoom(userId);
       // Una partida que se está armando para este usuario no se crea si no vuelve antes (ver gone()).
       battleByUser.get(userId)?.disconnect(userId);
       // Sala: quien se desconecta en la espera sale de la lista (al volver, la app entra de nuevo). Al
@@ -1690,7 +1969,9 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
       for (const [userId, socket] of sockets) {
         if (battleByUser.has(userId) || pending.has(userId)) continue;
         dequeue(userId);
-        stopHosting(userId);
+        // Los dos se mudan a la instancia nueva: al amigo no se le avisa que se cerró.
+        stopHosting(userId, 'host_left', false);
+        guestRooms.delete(userId);
         socket.conn.close();
       }
       const deadline = Date.now() + maxMs;

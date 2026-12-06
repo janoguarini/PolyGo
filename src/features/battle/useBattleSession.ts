@@ -38,6 +38,9 @@ const DECLINE_POLL_MS = 3_000;
  */
 const PARTY_REJOIN_TRIES = 6;
 const PARTY_REJOIN_MS = 1_500;
+/** Sala 1 vs 1: el amigo que se reconecta reintenta mientras el anfitrión vuelve a anunciarse. */
+const ROOM_REJOIN_TRIES = 6;
+const ROOM_REJOIN_MS = 1_500;
 
 /** Entrar a una sala: el anfitrión la crea (requiere Plus) y los demás entran con el código. */
 /** Desafío propio (anfitrión). */
@@ -86,6 +89,8 @@ export function useBattleSession() {
   const hostChallengeRef = useRef<HostChallenge | null>(null);
   /** Cada pedido de código nuevo: una respuesta vieja (idioma anterior) no pisa la nueva. */
   const hostSeqRef = useRef(0);
+  /** Código con que entró el amigo (sala 1 vs 1): para volver a entrar al reconectarse y para salir. */
+  const guestCodeRef = useRef<string | null>(null);
   const declinePollRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   /** Sala en la que se está (para volver a entrar al reconectar y salir al cerrar la pantalla). */
   const partyRef = useRef<{
@@ -144,33 +149,54 @@ export function useBattleSession() {
   /** El anfitrión se anuncia en el servidor con su código (también al reconectarse). */
   const host = useCallback(
     (socket: BattleSocket, code: string) => {
+      // Con código (no dirigido a un amigo): sala 1 vs 1, el amigo entra y se espera a «Empezar».
+      const lobby = hostChallengeRef.current !== null && !hostChallengeRef.current.inviteeId;
       socket
         .timeout(ACK_TIMEOUT_MS)
         .emitWithAck('challenge:host', {
           code,
           ...(hostDifficultyRef.current ? { difficulty: hostDifficultyRef.current } : {}),
+          ...(lobby ? { lobby: true } : {}),
         })
         .then((res) => {
-          if (!res.ok) {
-            hostingRef.current = null;
-            dispatch({ type: 'connection_error', code: res.code });
-          }
+          if (res.ok) return;
+          hostingRef.current = null;
+          // Mirando el resultado de la sala: no se pisa la pantalla, sólo ya no hay sala.
+          if (useBattleStore.getState().phase === 'finished')
+            return dispatch({ type: 'room_closed' });
+          dispatch({ type: 'connection_error', code: res.code });
         })
         .catch(() => dispatch({ type: 'connection_error', code: 'connection' }));
     },
     [dispatch],
   );
 
-  /** El amigo entra con el código: el servidor arma la partida (match:found). */
+  /**
+   * El amigo entra con el código. Con una sala 1 vs 1 queda en la sala (challenge:lobby) hasta que el
+   * anfitrión la arranca; con un desafío de antes, el servidor arma la partida (match:found).
+   * `rejoin`: al reconectarse (el anfitrión puede tardar un poco en volver a anunciarse).
+   */
   const joinChallenge = useCallback(
-    (socket: BattleSocket, code: string) => {
-      socket
-        .timeout(ACK_TIMEOUT_MS)
-        .emitWithAck('challenge:join', { code })
-        .then((res) => {
-          if (!res.ok) dispatch({ type: 'connection_error', code: res.code });
-        })
-        .catch(() => dispatch({ type: 'connection_error', code: 'connection' }));
+    (socket: BattleSocket, code: string, rejoin = false) => {
+      guestCodeRef.current = code;
+      const attempt = (n: number) =>
+        socket
+          .timeout(ACK_TIMEOUT_MS)
+          .emitWithAck('challenge:join', { code })
+          .then((res) => {
+            if (res.ok || guestCodeRef.current !== code) return;
+            if (rejoin && res.code === 'host_gone' && n < ROOM_REJOIN_TRIES) {
+              setTimeout(() => void attempt(n + 1), ROOM_REJOIN_MS);
+              return;
+            }
+            guestCodeRef.current = null;
+            if (rejoin) return dispatch({ type: 'room_closed' });
+            dispatch({ type: 'connection_error', code: res.code });
+          })
+          .catch(() => {
+            if (!rejoin) dispatch({ type: 'connection_error', code: 'connection' });
+          });
+      void attempt(0);
     },
     [dispatch],
   );
@@ -206,7 +232,13 @@ export function useBattleSession() {
       // reingresa.
       else if (state.phase === 'searching') {
         if (hostingRef.current) host(socket, hostingRef.current);
+        else if (guestCodeRef.current) joinChallenge(socket, guestCodeRef.current, true);
         else if (!state.challenge) join(socket, 'ranked');
+      }
+      // Sala 1 vs 1 mirando el resultado: se vuelve a entrar para poder volver a la sala.
+      else if (state.phase === 'finished' && state.room) {
+        if (hostingRef.current) host(socket, hostingRef.current);
+        else if (guestCodeRef.current) joinChallenge(socket, guestCodeRef.current, true);
       }
       // Si la partida terminó mientras no estábamos, el servidor ya no la tiene.
       if (isInBattle(state)) {
@@ -233,11 +265,33 @@ export function useBattleSession() {
     );
     socket.on('queue:status', (p) => dispatch({ type: 'queue_status', ...p }));
     socket.on('match:found', (snapshot) => {
-      // Llegó el amigo: ya no se espera ni se mira si rechazó.
-      hostingRef.current = null;
-      stopDeclinePoll();
+      const inRoom = useBattleStore.getState().room !== null;
+      // Desafío de antes: llegó el amigo, ya no se espera ni se mira si rechazó. En la sala 1 vs 1 el
+      // código sigue (al terminar vuelven a la sala).
+      if (!inRoom) {
+        hostingRef.current = null;
+        stopDeclinePoll();
+      }
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       dispatch({ type: 'snapshot', snapshot, receivedAt: Date.now() });
+      // En la sala ya eligieron empezar: no hace falta confirmar con «Listo».
+      if (inRoom && snapshot.status === 'matched') {
+        dispatch({ type: 'ready_sent' });
+        void socket
+          .timeout(ACK_TIMEOUT_MS)
+          .emitWithAck('match:ready', { battleId: snapshot.battleId })
+          .catch(() => {});
+      }
+    });
+    socket.on('challenge:lobby', (lobby) => {
+      if (hostingRef.current === lobby.code || guestCodeRef.current === lobby.code) {
+        dispatch({ type: 'room_lobby', lobby });
+      }
+    });
+    socket.on('challenge:closed', ({ code }) => {
+      if (guestCodeRef.current !== code) return;
+      guestCodeRef.current = null;
+      dispatch({ type: 'room_closed' });
     });
     socket.on('battle:start', (snapshot) =>
       dispatch({ type: 'snapshot', snapshot, receivedAt: Date.now() }),
@@ -274,7 +328,7 @@ export function useBattleSession() {
       dispatch({ type: 'connection_error', code });
     });
     return socket;
-  }, [dispatch, join, host, applyFinish, stopDeclinePoll, enterParty]);
+  }, [dispatch, join, joinChallenge, host, applyFinish, stopDeclinePoll, enterParty]);
 
   /** Corre `action` con el socket conectado (conecta si hace falta). */
   const withSocket = useCallback(
@@ -364,6 +418,7 @@ export function useBattleSession() {
       hostingRef.current = null;
       hostChallengeRef.current = null;
       hostSeqRef.current++;
+      guestCodeRef.current = null;
       dispatch({
         type: 'connecting',
         mode: challenge ? 'friendly' : mode,
@@ -401,7 +456,6 @@ export function useBattleSession() {
       const state = useBattleStore.getState();
       if (!state.challenge) return false;
       hostChallengeRef.current = next;
-      const difficultyChanged = next.difficulty !== current.difficulty;
       hostDifficultyRef.current = next.difficulty;
       dispatch({
         type: 'challenge_waiting',
@@ -410,11 +464,36 @@ export function useBattleSession() {
         language: next.language,
         difficulty: next.difficulty,
       });
-      if (difficultyChanged) withSocket((socket) => host(socket, code));
+      // El servidor vuelve a leer el idioma de la base y le avisa al amigo (challenge:lobby).
+      const socket = socketRef.current;
+      if (socket?.connected) {
+        void socket
+          .timeout(ACK_TIMEOUT_MS)
+          .emitWithAck('challenge:settings', next.difficulty ? { difficulty: next.difficulty } : {})
+          .then((res) => {
+            if (res.ok) dispatch({ type: 'room_lobby', lobby: res.data });
+          })
+          .catch(() => {});
+      }
       return true;
     },
-    [dispatch, host, withSocket],
+    [dispatch],
   );
+
+  /** Sala 1 vs 1: el anfitrión la arranca. Devuelve el error (o null) para mostrarlo ahí. */
+  const startRoom = useCallback(async (): Promise<ErrorCode | 'connection' | null> => {
+    const socket = socketRef.current;
+    if (!socket?.connected) return 'connection';
+    try {
+      const res = await socket.timeout(ACK_TIMEOUT_MS).emitWithAck('challenge:start');
+      return res.ok ? null : res.code;
+    } catch {
+      return 'connection';
+    }
+  }, []);
+
+  /** Del resultado, de vuelta a la sala 1 vs 1 (para jugar otra con el mismo código). */
+  const roomBack = useCallback(() => dispatch({ type: 'room_back' }), [dispatch]);
 
   /** Sala (party): el anfitrión la crea en la base (requiere Plus) y la abre; los demás entran. */
   const startParty = useCallback(
@@ -635,16 +714,22 @@ export function useBattleSession() {
       if (socket) void socket.emitWithAck('party:leave').catch(() => {});
       return;
     }
-    // Esperando al amigo: se anula el desafío (ya no puede entrar).
+    // Esperando al amigo: se anula el desafío (ya no puede entrar). En la sala 1 vs 1, se cierra.
     const hosting = hostingRef.current;
     hostingRef.current = null;
     hostChallengeRef.current = null;
     hostSeqRef.current++;
     stopDeclinePoll();
     if (hosting) void humanMatchApi.cancelChallenge(hosting).catch(() => {});
+    // El amigo sale de la sala (el anfitrión sigue esperando a otro).
+    const guestCode = guestCodeRef.current;
+    guestCodeRef.current = null;
     if (!socket) return;
-    if (state.phase === 'searching') void socket.emitWithAck('queue:leave').catch(() => {});
-    else if (isInBattle(state)) void socket.emitWithAck('battle:leave').catch(() => {});
+    if (isInBattle(state)) void socket.emitWithAck('battle:leave').catch(() => {});
+    if (guestCode) void socket.emitWithAck('challenge:leave').catch(() => {});
+    if (state.phase === 'searching' || (hosting && !isInBattle(state))) {
+      void socket.emitWithAck('queue:leave').catch(() => {});
+    }
   }, [stopDeclinePoll]);
 
   useEffect(
@@ -672,6 +757,8 @@ export function useBattleSession() {
     arcadeAnswer,
     leave,
     updateChallenge,
+    startRoom,
+    roomBack,
     startParty,
     startPartyGame,
     partySettings,
