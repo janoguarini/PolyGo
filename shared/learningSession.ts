@@ -259,10 +259,67 @@ const clipMs = (ms: unknown) =>
  * reintento después de acertar. Devuelve, en el mismo orden, las filas para submit_learning_session
  * (con el veredicto del servidor) y las correcciones.
  */
+/**
+ * Ayudas que acepta la base (public.ref_assists, comprobado por exercise_attempt_gradings_check). En el
+ * modo tolerante una ayuda desconocida se descarta en vez de hacer fallar el guardado en la base.
+ */
+export const KNOWN_ASSISTS: ReadonlySet<string> = new Set([
+  'audio_replays',
+  'slow_audio_plays',
+  'prompt_audio_plays',
+  'reading_visible',
+  'reading_toggles',
+  'hints_revealed',
+  'spoken',
+  'speech_attempts',
+  'cant_listen',
+]);
+
+/** Lo que el modo tolerante descartó o arregló de un envío (para registrarlo, nunca para rechazar). */
+export interface LessonGradeIssue {
+  code: string;
+  /** Posición del intento en el envío. */
+  index: number;
+  exercise_id: string | null;
+  detail?: string;
+}
+
+/** Ayudas válidas de un intento: lo mal formado o desconocido se descarta (modo tolerante). */
+function lenientAssists(raw: unknown, onDrop: (key: string) => void) {
+  const out: Record<string, number | boolean> = {};
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    if (raw !== undefined && raw !== null) onDrop('(no es un objeto)');
+    return out;
+  }
+  for (const [k, v] of Object.entries(raw)) {
+    const ok =
+      KNOWN_ASSISTS.has(k) &&
+      (typeof v === 'boolean' || (Number.isInteger(v) && (v as number) >= 0 && (v as number) < 10000));
+    if (ok) out[k] = v as number | boolean;
+    else onDrop(k);
+  }
+  return out;
+}
+
+/**
+ * Corrige una lección entera.
+ *
+ * Modo estricto (por defecto): rechaza (LearningSessionError) lo que no puede venir de una app honesta:
+ * presentaciones ajenas o inexistentes, respuestas mal formadas, más intentos de los permitidos o un
+ * reintento después de acertar.
+ *
+ * Modo tolerante (`lenient`, el que usa la Edge Function para las lecciones): un intento problemático
+ * NUNCA hace perder la lección entera. Se descarta ese intento (presentación ajena, respuesta mal
+ * formada, reintento después de acertar o de más) o se arregla lo accesorio (ayudas desconocidas,
+ * veredicto del cliente inválido), y se informa en `issues`. La corrección sigue siendo la del servidor:
+ * descartar un intento nunca convierte un error en acierto. Si un intento descartado era el primero de su
+ * ejercicio, el siguiente pasa a ser el primero (attempt_no se numera sobre lo aceptado).
+ */
 export function gradeLessonAttempts(
   snapshots: readonly PresentationSnapshot[],
   rawAttempts: readonly unknown[],
-): { attempts: LegacyAttempt[]; gradings: AttemptGrading[] } {
+  options: { lenient?: boolean } = {},
+): { attempts: LegacyAttempt[]; gradings: AttemptGrading[]; issues: LessonGradeIssue[] } {
   if (
     !Array.isArray(rawAttempts) ||
     rawAttempts.length === 0 ||
@@ -270,29 +327,56 @@ export function gradeLessonAttempts(
   ) {
     throw new LearningSessionError('invalid_attempts');
   }
+  const lenient = options.lenient === true;
   const byId = new Map(snapshots.map((s) => [s.presentation_id, s]));
   const history = new Map<number, { count: number; solved: boolean }>();
   const attempts: LegacyAttempt[] = [];
   const gradings: AttemptGrading[] = [];
+  const issues: LessonGradeIssue[] = [];
 
-  for (const raw of rawAttempts) {
+  for (const [index, raw] of rawAttempts.entries()) {
     const a = raw as Partial<SubmittedAttempt> | null;
     const p = a && typeof a.presentation_id === 'number' ? byId.get(a.presentation_id) : undefined;
-    if (!a || !p || !p.exercise_id) throw new LearningSessionError('presentation_not_found');
-    const answer = parseUserAnswer(a.answer);
-    const assists = parseAssists(a.assists);
-    const clientVerdict =
-      a.client_verdict === undefined || a.client_verdict === null
-        ? null
-        : VERDICTS.includes(a.client_verdict)
-          ? a.client_verdict
-          : (() => {
-              throw new LearningSessionError('invalid_client_verdict');
-            })();
+    const exerciseId = p?.exercise_id ?? null;
+    const skip = (code: string, detail?: string) => {
+      if (!lenient) throw new LearningSessionError(code);
+      issues.push({ code, index, exercise_id: exerciseId, ...(detail ? { detail } : {}) });
+    };
+    if (!a || !p || !p.exercise_id) {
+      skip(
+        'presentation_not_found',
+        a && typeof a === 'object' ? `presentation_id=${String(a.presentation_id)}` : undefined,
+      );
+      continue;
+    }
+    let answer: UserAnswer;
+    try {
+      answer = parseUserAnswer(a.answer);
+    } catch (err) {
+      if (!(err instanceof LearningSessionError)) throw err;
+      const kind = (a.answer as { kind?: unknown } | null)?.kind;
+      skip('invalid_answer', `kind=${typeof kind === 'string' ? kind : typeof kind}`);
+      continue;
+    }
+    const assists = lenient
+      ? lenientAssists(a.assists, (key) =>
+          issues.push({ code: 'assist_dropped', index, exercise_id: exerciseId, detail: key }),
+        )
+      : parseAssists(a.assists);
+    let clientVerdict: Verdict | null = null;
+    if (a.client_verdict !== undefined && a.client_verdict !== null) {
+      if (VERDICTS.includes(a.client_verdict)) clientVerdict = a.client_verdict;
+      else if (!lenient) throw new LearningSessionError('invalid_client_verdict');
+      else issues.push({ code: 'invalid_client_verdict', index, exercise_id: exerciseId });
+    }
 
     const seen = history.get(p.presentation_id) ?? { count: 0, solved: false };
     if (seen.solved || seen.count >= MAX_ATTEMPTS_PER_PRESENTATION) {
-      throw new LearningSessionError('invalid_sequence');
+      skip(
+        'invalid_sequence',
+        `${seen.solved ? 'after_solved' : 'too_many'} client=${String(a.client_verdict)}`,
+      );
+      continue;
     }
     const attemptNo = seen.count + 1;
     const { correct, grading } = gradeOne(
@@ -313,7 +397,8 @@ export function gradeLessonAttempts(
     });
     gradings.push(grading);
   }
-  return { attempts, gradings };
+  if (attempts.length === 0) throw new LearningSessionError('invalid_attempts');
+  return { attempts, gradings, issues };
 }
 
 /**

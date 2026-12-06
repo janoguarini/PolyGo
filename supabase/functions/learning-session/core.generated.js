@@ -697,26 +697,81 @@ function presentedProblem(p, answer) {
 }
 var clipAnswer = (s) => [...s].slice(0, MAX_TEXT).join("");
 var clipMs = (ms) => typeof ms === "number" && Number.isFinite(ms) ? Math.min(Math.max(Math.round(ms), 0), 6e5) : 0;
-function gradeLessonAttempts(snapshots, rawAttempts) {
+var KNOWN_ASSISTS = /* @__PURE__ */ new Set([
+  "audio_replays",
+  "slow_audio_plays",
+  "prompt_audio_plays",
+  "reading_visible",
+  "reading_toggles",
+  "hints_revealed",
+  "spoken",
+  "speech_attempts",
+  "cant_listen"
+]);
+function lenientAssists(raw, onDrop) {
+  const out = {};
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    if (raw !== void 0 && raw !== null) onDrop("(no es un objeto)");
+    return out;
+  }
+  for (const [k, v] of Object.entries(raw)) {
+    const ok = KNOWN_ASSISTS.has(k) && (typeof v === "boolean" || Number.isInteger(v) && v >= 0 && v < 1e4);
+    if (ok) out[k] = v;
+    else onDrop(k);
+  }
+  return out;
+}
+function gradeLessonAttempts(snapshots, rawAttempts, options = {}) {
   if (!Array.isArray(rawAttempts) || rawAttempts.length === 0 || rawAttempts.length > MAX_SESSION_ATTEMPTS) {
     throw new LearningSessionError("invalid_attempts");
   }
+  const lenient = options.lenient === true;
   const byId = new Map(snapshots.map((s) => [s.presentation_id, s]));
   const history = /* @__PURE__ */ new Map();
   const attempts = [];
   const gradings = [];
-  for (const raw of rawAttempts) {
+  const issues = [];
+  for (const [index, raw] of rawAttempts.entries()) {
     const a = raw;
     const p = a && typeof a.presentation_id === "number" ? byId.get(a.presentation_id) : void 0;
-    if (!a || !p || !p.exercise_id) throw new LearningSessionError("presentation_not_found");
-    const answer = parseUserAnswer(a.answer);
-    const assists = parseAssists(a.assists);
-    const clientVerdict = a.client_verdict === void 0 || a.client_verdict === null ? null : VERDICTS.includes(a.client_verdict) ? a.client_verdict : (() => {
-      throw new LearningSessionError("invalid_client_verdict");
-    })();
+    const exerciseId = p?.exercise_id ?? null;
+    const skip = (code, detail) => {
+      if (!lenient) throw new LearningSessionError(code);
+      issues.push({ code, index, exercise_id: exerciseId, ...detail ? { detail } : {} });
+    };
+    if (!a || !p || !p.exercise_id) {
+      skip(
+        "presentation_not_found",
+        a && typeof a === "object" ? `presentation_id=${String(a.presentation_id)}` : void 0
+      );
+      continue;
+    }
+    let answer;
+    try {
+      answer = parseUserAnswer(a.answer);
+    } catch (err) {
+      if (!(err instanceof LearningSessionError)) throw err;
+      const kind = a.answer?.kind;
+      skip("invalid_answer", `kind=${typeof kind === "string" ? kind : typeof kind}`);
+      continue;
+    }
+    const assists = lenient ? lenientAssists(
+      a.assists,
+      (key) => issues.push({ code: "assist_dropped", index, exercise_id: exerciseId, detail: key })
+    ) : parseAssists(a.assists);
+    let clientVerdict = null;
+    if (a.client_verdict !== void 0 && a.client_verdict !== null) {
+      if (VERDICTS.includes(a.client_verdict)) clientVerdict = a.client_verdict;
+      else if (!lenient) throw new LearningSessionError("invalid_client_verdict");
+      else issues.push({ code: "invalid_client_verdict", index, exercise_id: exerciseId });
+    }
     const seen = history.get(p.presentation_id) ?? { count: 0, solved: false };
     if (seen.solved || seen.count >= MAX_ATTEMPTS_PER_PRESENTATION) {
-      throw new LearningSessionError("invalid_sequence");
+      skip(
+        "invalid_sequence",
+        `${seen.solved ? "after_solved" : "too_many"} client=${String(a.client_verdict)}`
+      );
+      continue;
     }
     const attemptNo = seen.count + 1;
     const { correct, grading } = gradeOne(
@@ -736,7 +791,8 @@ function gradeLessonAttempts(snapshots, rawAttempts) {
     });
     gradings.push(grading);
   }
-  return { attempts, gradings };
+  if (attempts.length === 0) throw new LearningSessionError("invalid_attempts");
+  return { attempts, gradings, issues };
 }
 function gradePresented(p, answer, rules) {
   if (presentedProblem(p, answer)) return { status: "invalid_response", verdict: null };
@@ -879,6 +935,7 @@ function gradeWithKey(key, answer) {
   }
 }
 export {
+  KNOWN_ASSISTS,
   LEARNING_CONTRACT,
   LEARNING_GRADER,
   LearningSessionError,

@@ -459,10 +459,24 @@ Deno.serve(async (req: Request) => {
         p_session_id: sessionId,
       });
       if (snapshots.error) return sqlError(snapshots.error);
+      // Modo tolerante (v10): un intento raro se descarta y se registra; la lección se guarda igual.
       const graded = gradeLessonAttempts(
         snapshots.data,
         Array.isArray(body.attempts) ? body.attempts : [],
+        { lenient: true },
       );
+      if (graded.issues.length) {
+        console.warn(
+          'learning-session: submit tolerante',
+          JSON.stringify({
+            session_id: sessionId,
+            lesson_id: lessonId,
+            app_version: client.app_version,
+            platform: client.platform,
+            issues: graded.issues.slice(0, 20),
+          }),
+        );
+      }
       const saved = await admin.rpc('learning_submit_graded', {
         p_user: userId,
         p_session_id: sessionId,
@@ -473,7 +487,18 @@ Deno.serve(async (req: Request) => {
         p_gradings: graded.gradings,
         p_grader: LEARNING_GRADER,
       });
-      if (saved.error) return sqlError(saved.error);
+      if (saved.error) {
+        console.warn(
+          'learning-session: submit rechazado por la base',
+          JSON.stringify({
+            session_id: sessionId,
+            lesson_id: lessonId,
+            code: saved.error.message,
+            attempts: graded.attempts.length,
+          }),
+        );
+        return sqlError(saved.error);
+      }
       // Registro del cliente (sólo medición): nunca hace fallar un envío ya guardado.
       await admin.rpc('learning_note_client', {
         p_user: userId,
@@ -486,7 +511,19 @@ Deno.serve(async (req: Request) => {
 
     return json({ error: 'invalid_action' }, 400);
   } catch (err) {
-    if (err instanceof LearningSessionError) return json({ error: err.code }, 422);
+    if (err instanceof LearningSessionError) {
+      // Antes no se registraba: un 422 no decía por qué (2026-12-05, lecciones que no se guardaban).
+      console.warn(
+        'learning-session: 422',
+        JSON.stringify({
+          action: body?.action,
+          session_id: sessionId,
+          code: err.code,
+          detail: err.message,
+        }),
+      );
+      return json({ error: err.code }, 422);
+    }
     console.error(err);
     return json({ error: 'server_error' }, 500);
   }

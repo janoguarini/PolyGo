@@ -190,6 +190,56 @@ describe('gradeLessonAttempts', () => {
     );
   });
 
+  it('modo tolerante: un intento raro se descarta y la lección se guarda igual', () => {
+    const wrong = at(choice, { kind: 'option', value: 'chau' });
+    const right = at(choice, { kind: 'option', value: 'hola' });
+    const lenient = { lenient: true };
+
+    // Reintento después de acertar y de más: se descartan, la corrección no cambia.
+    const after = gradeLessonAttempts([choice], [right, wrong], lenient);
+    expect(after.attempts).toEqual([expect.objectContaining({ correct: true, first_try: true })]);
+    expect(after.issues.map((i) => i.code)).toEqual(['invalid_sequence']);
+    const tooMany = gradeLessonAttempts([choice], [wrong, wrong, wrong, wrong], lenient);
+    expect(tooMany.attempts).toHaveLength(3);
+    expect(tooMany.attempts.every((a) => !a.correct)).toBe(true);
+
+    // Presentación ajena y respuesta mal formada: se descartan; el siguiente intento pasa a ser el primero.
+    const r = gradeLessonAttempts(
+      [choice],
+      [{ ...right, presentation_id: 99 }, { ...right, answer: { kind: 'option', value: 3 } }, wrong],
+      lenient,
+    );
+    expect(r.attempts).toEqual([expect.objectContaining({ correct: false, first_try: true })]);
+    expect(r.gradings.map((g) => g.attempt_no)).toEqual([1]);
+    expect(r.issues.map((i) => i.code)).toEqual(['presentation_not_found', 'invalid_answer']);
+
+    // Ayudas desconocidas o mal formadas y veredicto del cliente inválido: se limpian.
+    const clean = gradeLessonAttempts(
+      [choice],
+      [
+        {
+          ...right,
+          client_verdict: 'meh',
+          assists: { x: -1, spoken: true, nueva_ayuda: 1, reading_visible: true },
+        },
+      ],
+      lenient,
+    );
+    expect(clean.gradings[0]!.assists).toEqual({ spoken: true, reading_visible: true });
+    expect(clean.gradings[0]!.client_verdict).toBeNull();
+    expect(clean.attempts[0]!.correct).toBe(true);
+    expect(clean.issues.map((i) => [i.code, i.detail ?? null])).toEqual([
+      ['assist_dropped', 'x'],
+      ['assist_dropped', 'nueva_ayuda'],
+      ['invalid_client_verdict', null],
+    ]);
+
+    // Si no queda ningún intento, no hay nada que guardar.
+    expect(
+      codeOf(() => gradeLessonAttempts([choice], [{ ...right, presentation_id: 99 }], lenient)),
+    ).toBe('invalid_attempts');
+  });
+
   it('valida la forma de las respuestas', () => {
     expect(codeOf(() => parseUserAnswer({ kind: 'option', value: 3 }))).toBe('invalid_answer');
     expect(codeOf(() => parseUserAnswer({ kind: 'text', value: 'x'.repeat(501) }))).toBe(
