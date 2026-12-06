@@ -22,4 +22,4 @@ export { StatTile } from './components/StatTile';
 export { EmptyState, ErrorState, LoadingState } from './components/States';
 export { Text } from './components/Text';
 export { TextField } from './components/TextField';
-export { calmEnter } from './motion';
+export { calmEnter, softPop } from './motion';

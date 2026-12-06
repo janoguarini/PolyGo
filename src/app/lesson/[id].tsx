@@ -33,10 +33,12 @@ import { uuid } from '@/features/learning/random';
 import { takeWarmSession, WarmLesson } from '@/features/learning/lessonWarmup';
 import { useCelebrationGate } from '@/features/learning/useCelebrationGate';
 import { useEnergy } from '@/features/plus/api';
+import { grantLessonPolysInstantly } from '@/features/polys/instantLessonPolys';
 import { useXp, type XpState } from '@/features/xp/api';
 import { XpRewardCard } from '@/features/xp/XpRewardCard';
 import { NoEnergyState } from '@/features/plus/components/NoEnergyState';
 import { useStrings } from '@/i18n';
+import { XP } from '@shared/xp';
 import { lessonStrings } from '@/i18n/screens/lesson';
 
 export default function LessonScreenWithLanguage() {
@@ -82,6 +84,14 @@ function LessonScreen() {
   const xp = useXp();
   const [xpBefore, setXpBefore] = useState<XpState | null | undefined>(undefined);
   if (xpBefore === undefined && xp.data !== undefined && !finished) setXpBefore(xp.data);
+  // ¿Es la primera vez que la completás? Se mira al entrar (al guardarla pasa a estar completa).
+  // Decide la XP (20 la primera vez, 5 al repetir) y los Polys (10 sólo la primera vez), que se
+  // muestran al terminar sin esperar al servidor.
+  const [firstTime, setFirstTime] = useState<boolean | undefined>(undefined);
+  if (firstTime === undefined && curriculum.data && !finished) {
+    const lesson = curriculum.data.units.flatMap((u) => u.lessons).find((l) => l.id === id);
+    if (lesson) setFirstTime(lesson.status !== 'completed');
+  }
 
   // Sólo se usa si cubre exactamente los ejercicios cargados y con la misma versión: si el contenido
   // cambió entre la lectura y el registro, se pide reintentar (nada se corrige con otra versión).
@@ -148,10 +158,11 @@ function LessonScreen() {
         ? qc.getQueryData<LearningSummary>(learningKeys.summary(userId))
         : undefined;
       if (userId && before && before.lessons_completed === 0) void metaFirstLesson(userId, id);
+      if (userId && firstTime) grantLessonPolysInstantly(qc, userId, id);
       setFinished({ state, attempts, graded, endedAt: new Date() });
       save(attempts, graded);
     },
-    [save, presented, id, startedAt, userId, qc],
+    [save, presented, id, startedAt, userId, qc, firstTime],
   );
 
   const confirmExit = () =>
@@ -229,7 +240,19 @@ function LessonScreen() {
         achievements={submit.data?.achievements_unlocked ?? []}
         onRetrySave={() => save(finished.attempts, finished.graded)}
         extra={<WritingPracticeCard lessonId={id} />}
-        reward={<XpRewardCard before={xpBefore} saved={submit.isSuccess} />}
+        reward={
+          <XpRewardCard
+            before={xpBefore}
+            saved={submit.isSuccess}
+            predictedGain={
+              firstTime === undefined
+                ? undefined
+                : firstTime
+                  ? XP.amounts.lesson_first
+                  : XP.amounts.lesson_repeat
+            }
+          />
+        }
         primaryLabel={hasNext ? t.nextLesson : t.backToPath}
         onPrimary={withPacedAd(
           celebration.guard(() =>

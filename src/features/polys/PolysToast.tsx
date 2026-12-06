@@ -15,6 +15,8 @@ import { polysStrings } from './strings';
 
 /** Ganancias ya anunciadas en esta sesión (la misma respuesta puede volver del caché). */
 const announced = new Set<string>();
+/** Ganancias ya contadas en la analítica (aparte: una se puede anunciar antes de acreditarse). */
+const tracked = new Set<string>();
 
 const VISIBLE_MS = 2800;
 
@@ -79,16 +81,26 @@ export function PolysToast() {
     // Llegar al máximo siempre ocurre con una ganancia, así que el aviso va junto con ella.
     const capped = newlyCapped(lastDaily.current, data.daily);
     lastDaily.current = data.daily;
+    // Cada ganancia se cuenta una vez por sesión, aunque ya se haya anunciado al instante (lección
+    // nueva: grantLessonPolysInstantly).
+    const untracked = data.granted.filter((g) => !tracked.has(`${g.reason}:${g.ref}`));
+    for (const g of untracked) tracked.add(`${g.reason}:${g.ref}`);
+    if (untracked.length > 0 || capped.length > 0) trackPolysSync(untracked, data.daily, capped);
     const fresh = data.granted.filter((g) => !announced.has(`${g.reason}:${g.ref}`));
-    if (fresh.length === 0) return;
+    const capNote = capped.length
+      ? capped.map((b) => daily.capToast(daily.buckets[b])).join(' · ')
+      : null;
+    if (fresh.length === 0) {
+      // El tope lo alcanzó una ganancia ya anunciada al instante: la nota va en ese mismo aviso.
+      if (capNote) setShown((prev) => (prev ? { ...prev, note: capNote } : prev));
+      return;
+    }
     for (const g of fresh) announced.add(`${g.reason}:${g.ref}`);
-    // Mismo criterio que el aviso: cada ganancia se cuenta una vez por sesión.
-    trackPolysSync(fresh, data.daily, capped);
     counter.current += 1;
     setShown({
       id: counter.current,
       ...grantSummary(fresh),
-      note: capped.length ? capped.map((b) => daily.capToast(daily.buckets[b])).join(' · ') : null,
+      note: capNote,
     });
     void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
   }, [data, daily]);

@@ -10,6 +10,7 @@ import {
   Button,
   Card,
   Screen,
+  calmEnter,
   StatTile,
   Text,
   colors,
@@ -231,9 +232,8 @@ export function SessionResults(props: Props) {
       ) : null}
 
       {props.achievements.length > 0 ? (
-        <Animated.View
-          entering={reduceMotion ? undefined : ZoomIn.delay(1100).springify().damping(10)}
-        >
+        // Aparece quieto (sólo se funde): sin rebote ni zoom.
+        <Animated.View entering={reduceMotion ? undefined : calmEnter()}>
           <Card style={[styles.gap, styles.achievements]} accessibilityLabel={t.newAchievements}>
             <Text variant="overline" color="gold">
               {t.unlocked(props.achievements.length)}

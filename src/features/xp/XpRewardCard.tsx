@@ -13,6 +13,8 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
+import { xpProgress } from '@shared/xp';
+
 import { calmEnter, Card, Text, colors, spacing, themedStyles } from '@/design-system';
 import { useCountUp } from '@/features/learning/useCountUp';
 import { useLocale, useStrings } from '@/i18n';
@@ -30,6 +32,22 @@ const FILL_MS = 1_300;
 
 const ratioOf = (xp: XpState) => (xp.need > 0 ? Math.min(1, xp.into / xp.need) : 1);
 
+/** El estado que deja sumar `gain` a `before` (la misma curva que la base: shared/xp.ts). */
+function predictXp(before: XpState, gain: number): XpState {
+  const p = xpProgress(before.total + gain);
+  return {
+    total: p.total,
+    level: p.level,
+    into: p.into,
+    need: p.need,
+    remaining: p.remaining,
+    level_before: before.level,
+    initial: false,
+    granted: [],
+    granted_total: gain,
+  };
+}
+
 /**
  * La experiencia que dio la sesión, en los resultados: «+20 XP» que sube contando y la barra del nivel
  * que se va llenando desde donde estaba. Si subís de nivel, la barra se completa, el nivel salta con
@@ -43,6 +61,7 @@ export function XpRewardCard({
   before,
   saved,
   compact = false,
+  predictedGain,
 }: {
   /** XP antes de la sesión (null: el servidor todavía no tiene XP; undefined: no se leyó). */
   before: XpState | null | undefined;
@@ -50,6 +69,12 @@ export function XpRewardCard({
   saved: boolean;
   /** Versión baja (resultado de Ranked): una fila con la ganancia, la barra y el nivel. */
   compact?: boolean;
+  /**
+   * XP que va a dar la sesión según las reglas (shared/xp.ts). Con esto la ganancia se ve al
+   * instante, sin «Sumando experiencia…»; cuando responde el servidor, si dio otra cosa (p. ej. un
+   * tope diario), se corrige a lo real.
+   */
+  predictedGain?: number;
 }) {
   const styles = useStyles();
   const t = useStrings(xpStrings);
@@ -57,20 +82,38 @@ export function XpRewardCard({
   const reduceMotion = useReducedMotion();
   const xp = useXp();
   const [after, setAfter] = useState<XpState | null>(null);
+  // El «después» ya es el del servidor (no el previsto).
+  const [confirmed, setConfirmed] = useState(false);
   // Nivel nuevo una vez que la barra lo alcanzó (con animación, a mitad de camino).
   const [reachedLevel, setReachedLevel] = useState<number | null>(null);
   const fill = useSharedValue(before ? ratioOf(before) : 0);
 
   useEffect(() => suppressXpAnnouncements(), []);
 
-  // La respuesta nueva de sync_xp (llega después de guardar) es el «después»; se fija una vez.
-  if (!after && saved && before && xp.data && xp.data !== before) setAfter(xp.data);
+  // Al instante: lo previsto por las reglas.
+  if (!after && before && predictedGain && predictedGain > 0) {
+    setAfter(predictXp(before, predictedGain));
+  }
+  // La respuesta nueva de sync_xp (llega después de guardar) es el «después» real; se fija una vez.
+  // Si coincide con lo previsto (lo normal) no cambia nada en pantalla. Se compara el total (no el
+  // objeto): una relectura durante la lección trae otro objeto con la misma XP de antes.
+  // Sin previsión (Ranked) alcanza con que llegue una respuesta nueva, como siempre.
+  const fresh =
+    xp.data && before && (predictedGain ? xp.data.total !== before.total : xp.data !== before);
+  if (!confirmed && saved && before && xp.data && fresh) {
+    setConfirmed(true);
+    if (!after || after.total !== xp.data.total) setAfter(xp.data);
+  }
   // Si el servidor tarda, se muestra lo que haya.
   useEffect(() => {
-    if (after || !saved || !before) return;
-    const timer = setTimeout(() => setAfter(xp.data ?? before), SETTLE_FALLBACK_MS);
+    if (confirmed || !saved || !before) return;
+    const timer = setTimeout(() => {
+      setConfirmed(true);
+      setAfter((prev) => prev ?? xp.data ?? before);
+      // (Sin XP nueva, p. ej. por el tope diario de repeticiones, la previsión queda: diferencia chica.)
+    }, SETTLE_FALLBACK_MS);
     return () => clearTimeout(timer);
-  }, [after, saved, before, xp.data]);
+  }, [confirmed, saved, before, xp.data]);
 
   const up = Boolean(after && before && after.level > before.level);
   // Con «reducir movimiento» el nivel nuevo se ve enseguida; si no, cuando la barra lo alcanza.

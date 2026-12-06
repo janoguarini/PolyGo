@@ -4,17 +4,6 @@ import { router } from 'expo-router';
 import { Play, Sparkles, TrendingUp } from 'lucide-react-native';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
-import Animated, {
-  Easing,
-  FadeIn,
-  FadeInDown,
-  useAnimatedStyle,
-  useReducedMotion,
-  useSharedValue,
-  withDelay,
-  withTiming,
-  ZoomIn,
-} from 'react-native-reanimated';
 
 import {
   buildDiagnostic,
@@ -46,7 +35,6 @@ import {
   spacing,
   themedStyles,
 } from '@/design-system';
-import { Confetti } from '@/features/battle/components/Confetti';
 import { PatternCard } from '@/features/coach/PatternCard';
 import {
   claimCoachPatternSession,
@@ -97,7 +85,6 @@ type Phase =
   | { kind: 'claiming' }
   | { kind: 'claim_error' }
   /** base: los patrones que ya tenía (pocos): el diagnóstico los completa. */
-  | { kind: 'diag_intro'; plan: DiagnosticPlan; base: CoachPattern[] }
   | { kind: 'diag'; plan: DiagnosticPlan; base: CoachPattern[] }
   | { kind: 'reveal'; patterns: CoachPattern[]; exclude: string[] }
   | { kind: 'session'; plan: CoachSessionPlan }
@@ -113,7 +100,6 @@ const grade: RemoteGrader = (exercise: Exercise, answer: UserAnswer, context) =>
   });
 
 function CoachSessionScreen() {
-  const styles = useStyles();
   const t = useStrings(coachPatternStrings);
   const qc = useQueryClient();
   const patterns = useCoachPatterns();
@@ -162,7 +148,8 @@ function CoachSessionScreen() {
         COACH_MIN_PATTERN_SESSION;
     const diagnostic = enough ? null : buildDiagnostic(course, diagnosticLevel(level), sessionId);
     if (diagnostic) {
-      setPhase({ kind: 'diag_intro', plan: diagnostic, base });
+      // Directo a las preguntas: sin pantalla de «Diagnóstico exprés» antes.
+      setPhase({ kind: 'diag', plan: diagnostic, base });
     } else {
       setPhase({ kind: 'reveal', patterns: base, exclude: [] });
     }
@@ -245,28 +232,6 @@ function CoachSessionScreen() {
       <Screen edges={['top', 'bottom']} scroll={false}>
         <ErrorState message={t.claimError} onRetry={() => void start()} />
         <Button label={t.leave} variant="secondary" onPress={() => router.back()} />
-      </Screen>
-    );
-  }
-
-  if (phase.kind === 'diag_intro') {
-    return (
-      <Screen edges={['top', 'bottom']}>
-        <View style={styles.hero}>
-          <Mascot pose="thinking" height={150} />
-          <Text variant="title" align="center" accessibilityRole="header">
-            {t.diagTitle}
-          </Text>
-          <Text color="text" align="center">
-            {phase.base.length > 0 ? t.diagMoreBody : t.diagBody}
-          </Text>
-        </View>
-        <Button
-          label={t.diagGo}
-          size="lg"
-          icon={<Play color={colors.onPrimary} fill={colors.onPrimary} size={18} />}
-          onPress={() => setPhase({ kind: 'diag', plan: phase.plan, base: phase.base })}
-        />
       </Screen>
     );
   }
@@ -398,91 +363,54 @@ function Results({ progress }: { progress: PatternProgress[] }) {
   useEffect(() => {
     if (anyImproved) void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
   }, [anyImproved]);
+  // Quieta a propósito: sin confeti, zoom ni deslizamientos (se movía demasiado). La vibración
+  // queda como festejo si mejoraste.
   return (
-    <View style={styles.flex}>
-      <Screen edges={['top', 'bottom']}>
-        <View style={styles.hero}>
-          <Animated.View entering={ZoomIn.springify().damping(11)}>
-            <Mascot pose={anyImproved ? 'wave' : 'thinking'} height={130} />
-          </Animated.View>
-          <Animated.View entering={FadeInDown.delay(150).duration(350)}>
-            <Text variant="title" align="center" accessibilityRole="header">
-              {t.resultTitle}
+    <Screen edges={['top', 'bottom']}>
+      <View style={styles.hero}>
+        <Mascot pose={anyImproved ? 'wave' : 'thinking'} height={130} />
+        <Text variant="title" align="center" accessibilityRole="header">
+          {t.resultTitle}
+        </Text>
+      </View>
+      <View style={styles.list}>
+        {rows.map((p) => (
+          <View key={p.key} style={styles.result}>
+            <Text variant="bodyStrong" color="textStrong">
+              {p.title}
             </Text>
-          </Animated.View>
-        </View>
-        <View style={styles.list}>
-          {rows.map((p, i) => (
-            <Animated.View
-              key={p.key}
-              entering={FadeInDown.delay(300 + i * 180).duration(400)}
-              style={styles.result}
-            >
-              <Text variant="bodyStrong" color="textStrong">
-                {p.title}
+            <View style={styles.resultRow}>
+              <Text variant="caption" color="textMuted">
+                {t.before(p.before)}
               </Text>
-              <View style={styles.resultRow}>
-                <Text variant="caption" color="textMuted">
-                  {t.before(p.before)}
-                </Text>
-                <TrendingUp color={p.improved ? colors.success : colors.gold} size={16} />
-                <Text
-                  variant="caption"
-                  style={[styles.bold, { color: p.improved ? colors.success : colors.gold }]}
-                >
-                  {t.today(p.right, p.total)}
-                </Text>
-              </View>
-              <View style={styles.track}>
-                <ResultBar
-                  percent={Math.max(4, p.accuracy)}
-                  color={p.improved ? colors.success : colors.gold}
-                  delayMs={500 + i * 180}
-                />
-              </View>
-              <Animated.View
-                entering={ZoomIn.delay(1100 + i * 180)
-                  .springify()
-                  .damping(9)}
+              <TrendingUp color={p.improved ? colors.success : colors.gold} size={16} />
+              <Text
+                variant="caption"
+                style={[styles.bold, { color: p.improved ? colors.success : colors.gold }]}
               >
-                <Text variant="caption" color={p.improved ? 'success' : 'text'} style={styles.bold}>
-                  {p.improved ? t.improved : t.keep}
-                </Text>
-              </Animated.View>
-            </Animated.View>
-          ))}
-        </View>
-        <Animated.View entering={FadeIn.delay(400 + rows.length * 180).duration(300)}>
-          <Button label={t.done} size="lg" onPress={() => router.back()} />
-        </Animated.View>
-      </Screen>
-      {anyImproved ? <Confetti /> : null}
-    </View>
+                {t.today(p.right, p.total)}
+              </Text>
+            </View>
+            <View style={styles.track}>
+              <View
+                style={[
+                  styles.fill,
+                  {
+                    width: `${Math.max(4, p.accuracy)}%`,
+                    backgroundColor: p.improved ? colors.success : colors.gold,
+                  },
+                ]}
+              />
+            </View>
+            <Text variant="caption" color={p.improved ? 'success' : 'text'} style={styles.bold}>
+              {p.improved ? t.improved : t.keep}
+            </Text>
+          </View>
+        ))}
+      </View>
+      <Button label={t.done} size="lg" onPress={() => router.back()} />
+    </Screen>
   );
-}
-
-/** Barra de antes / después: se llena desde cero cuando entra su tarjeta. */
-function ResultBar({
-  percent,
-  color,
-  delayMs,
-}: {
-  percent: number;
-  color: string;
-  delayMs: number;
-}) {
-  const styles = useStyles();
-  const reduceMotion = useReducedMotion();
-  const fill = useSharedValue(reduceMotion ? percent : 0);
-  useEffect(() => {
-    if (reduceMotion) return;
-    fill.value = withDelay(
-      delayMs,
-      withTiming(percent, { duration: 700, easing: Easing.out(Easing.cubic) }),
-    );
-  }, [fill, percent, delayMs, reduceMotion]);
-  const animated = useAnimatedStyle(() => ({ width: `${fill.value}%` }));
-  return <Animated.View style={[styles.fill, { backgroundColor: color }, animated]} />;
 }
 
 const useStyles = themedStyles(() =>

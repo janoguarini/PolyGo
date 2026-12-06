@@ -7,7 +7,6 @@ import { defineStrings } from '..';
 export const coachPatternStrings = defineStrings({
   es: {
     bubbleLocked: 'Haz tu primera lección y vuelve: con eso ya te armo un plan con tus errores.',
-    diagMoreBody: 'Todavía tengo pocos errores tuyos. Con 6 preguntas trampa completo tu sesión.',
     overline: 'LO QUE DETECTÉ EN TUS ERRORES',
     times: (n: number) => (n === 1 ? 'Te pasó 1 vez' : `Te pasó ${n} veces`),
     youWrote: 'Escribiste',
@@ -19,9 +18,6 @@ export const coachPatternStrings = defineStrings({
     sessionSub: (n: number) => `${n} ejercicios con tus errores reales`,
     loading: 'Preparando tu sesión…',
     claimError: 'No pudimos empezar la sesión.',
-    diagTitle: 'Diagnóstico exprés',
-    diagBody: 'Responde rápido, sin pensarlo mucho: así veo en qué caes de verdad.',
-    diagGo: 'Empezar',
     revealTitle: 'Encontré esto en tus errores',
     revealGo: 'Entrenarlo ahora',
     cleanTitle: '¡Vas impecable!',
@@ -42,8 +38,6 @@ export const coachPatternStrings = defineStrings({
   en: {
     bubbleLocked:
       'Do your first lesson and come back: that’s enough for me to build a plan from your mistakes.',
-    diagMoreBody:
-      'I only have a few of your mistakes so far. 6 trick questions will complete your session.',
     overline: 'WHAT I FOUND IN YOUR MISTAKES',
     times: (n: number) => (n === 1 ? 'Happened once' : `Happened ${n} times`),
     youWrote: 'You wrote',
@@ -55,9 +49,6 @@ export const coachPatternStrings = defineStrings({
     sessionSub: (n: number) => `${n} exercises built from your real mistakes`,
     loading: 'Preparing your session…',
     claimError: 'We couldn’t start the session.',
-    diagTitle: 'Quick check',
-    diagBody: 'Answer fast, without overthinking: that’s how I see where you really slip.',
-    diagGo: 'Start',
     revealTitle: 'Here’s what I found in your mistakes',
     revealGo: 'Train it now',
     cleanTitle: 'Spotless!',
@@ -77,7 +68,6 @@ export const coachPatternStrings = defineStrings({
   },
   'pt-BR': {
     bubbleLocked: 'Faça sua primeira lição e volte: com isso já monto um plano com seus erros.',
-    diagMoreBody: 'Ainda tenho poucos erros seus. Com 6 pegadinhas eu completo sua sessão.',
     overline: 'O QUE DETECTEI NOS SEUS ERROS',
     times: (n: number) => (n === 1 ? 'Aconteceu 1 vez' : `Aconteceu ${n} vezes`),
     youWrote: 'Você escreveu',
@@ -89,9 +79,6 @@ export const coachPatternStrings = defineStrings({
     sessionSub: (n: number) => `${n} exercícios com seus erros reais`,
     loading: 'Preparando sua sessão…',
     claimError: 'Não conseguimos começar a sessão.',
-    diagTitle: 'Diagnóstico rápido',
-    diagBody: 'Responda rápido, sem pensar muito: assim vejo onde você erra de verdade.',
-    diagGo: 'Começar',
     revealTitle: 'Encontrei isto nos seus erros',
     revealGo: 'Treinar agora',
     cleanTitle: 'Impecável!',
@@ -112,8 +99,6 @@ export const coachPatternStrings = defineStrings({
   it: {
     bubbleLocked:
       'Fai la tua prima lezione e torna: mi basta per prepararti un piano con i tuoi errori.',
-    diagMoreBody:
-      'Ho ancora pochi tuoi errori. Con 6 domande trabocchetto completo la tua sessione.',
     overline: 'COSA HO TROVATO NEI TUOI ERRORI',
     times: (n: number) => (n === 1 ? 'Successo 1 volta' : `Successo ${n} volte`),
     youWrote: 'Hai scritto',
@@ -125,9 +110,6 @@ export const coachPatternStrings = defineStrings({
     sessionSub: (n: number) => `${n} esercizi con i tuoi errori reali`,
     loading: 'Preparo la tua sessione…',
     claimError: 'Non siamo riusciti a iniziare la sessione.',
-    diagTitle: 'Diagnosi rapida',
-    diagBody: 'Rispondi in fretta, senza pensarci troppo: così vedo dove sbagli davvero.',
-    diagGo: 'Inizia',
     revealTitle: 'Ho trovato questo nei tuoi errori',
     revealGo: 'Allenalo ora',
     cleanTitle: 'Impeccabile!',
@@ -148,8 +130,6 @@ export const coachPatternStrings = defineStrings({
   fr: {
     bubbleLocked:
       'Fais ta première leçon et reviens : ça me suffit pour te préparer un plan avec tes erreurs.',
-    diagMoreBody:
-      'J’ai encore peu de tes erreurs. Avec 6 questions pièges, je complète ta session.',
     overline: 'CE QUE J’AI TROUVÉ DANS TES ERREURS',
     times: (n: number) => (n === 1 ? 'C’est arrivé 1 fois' : `C’est arrivé ${n} fois`),
     youWrote: 'Tu as écrit',
@@ -161,10 +141,6 @@ export const coachPatternStrings = defineStrings({
     sessionSub: (n: number) => `${n} exercices avec tes vraies erreurs`,
     loading: 'Je prépare ta session…',
     claimError: 'Impossible de commencer la session.',
-    diagTitle: 'Diagnostic express',
-    diagBody:
-      'Réponds vite, sans trop réfléchir : c’est comme ça que je vois où tu te trompes vraiment.',
-    diagGo: 'Commencer',
     revealTitle: 'Voici ce que j’ai trouvé dans tes erreurs',
     revealGo: 'L’entraîner maintenant',
     cleanTitle: 'Impeccable !',

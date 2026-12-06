@@ -4,14 +4,12 @@ import { useContext, useEffect } from 'react';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import Animated, {
   Easing,
-  FadeInDown,
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
   withDelay,
   withSequence,
   withTiming,
-  ZoomIn,
 } from 'react-native-reanimated';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 
@@ -81,20 +79,19 @@ export function ResultHero({ outcome, ratingBefore, ratingAfter, placedBefore, s
   const insets = useContext(SafeAreaInsetsContext) ?? { top: 0, bottom: 0 };
   const foxSize = resultFoxSize(height - insets.top - insets.bottom, rated);
   const reduceMotion = useReducedMotion();
-  // Victoria: todo entra con rebote, uno detrás del otro. Derrota: la entrada tranquila de siempre.
-  const pop = (delayMs: number, damping = 10) =>
-    reduceMotion ? undefined : ZoomIn.delay(delayMs).springify().damping(damping);
-  const party = win && !reduceMotion;
+  // Victoria y derrota entran igual: sólo se funden, sin rebote, zoom ni deslizamiento (se movía
+  // demasiado).
+  const enter = (delayMs = 0) => (reduceMotion ? undefined : calmEnter(delayMs));
 
   return (
     <View style={styles.wrap}>
       {win ? (
-        <Animated.View entering={pop(0, 8)} style={styles.crown}>
+        <Animated.View entering={enter()} style={styles.crown}>
           <Crown color={colors.primaryBright} size={34} strokeWidth={2.2} />
         </Animated.View>
       ) : null}
       <Animated.View
-        entering={party ? pop(120) : calmEnter()}
+        entering={enter()}
         style={[styles.titles, !win && styles.lossTitles]}
       >
         <Text variant="display" align="center" color="textStrong" style={styles.title}>
@@ -138,7 +135,7 @@ export function ResultHero({ outcome, ratingBefore, ratingAfter, placedBefore, s
           </Card>
         </Animated.View>
       ) : rated ? (
-        <Animated.View entering={party ? FadeInDown.delay(450).duration(400) : calmEnter(250)}>
+        <Animated.View entering={enter(250)}>
           <DivisionProgress before={ratingBefore} after={ratingAfter} placedBefore={placedBefore} />
         </Animated.View>
       ) : null}

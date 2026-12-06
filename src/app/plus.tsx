@@ -28,8 +28,9 @@ import {
 } from '@/design-system';
 import { plusFox } from '@/design-system/imageData.generated';
 import { useAuth } from '@/features/auth/AuthProvider';
-import { energyKeys, useEnergy } from '@/features/plus/api';
-import { entitlementKeys, useEntitlementsQuery } from '@/features/plus/entitlements';
+import { useEnergy } from '@/features/plus/api';
+import { applyPlusNow, confirmPlusSoon } from '@/features/plus/applyPlusNow';
+import { useEntitlementsQuery } from '@/features/plus/entitlements';
 import {
   acceptRetentionOffer,
   getRetentionOffer,
@@ -38,6 +39,7 @@ import {
   purchase,
   restore,
   storeSupported,
+  syncEntitlementsWithServer,
   type RetentionOffer,
 } from '@/features/plus/purchases';
 import { PlusWelcomeCelebration } from '@/features/plus/components/PlusWelcomeCelebration';
@@ -206,10 +208,8 @@ export default function PlusScreen() {
         formatPerMonth(savings.perMonth, annual.currencyCode, locale))
       : null;
 
-  const refreshEntitlements = () => {
-    void queryClient.invalidateQueries({ queryKey: entitlementKeys.all });
-    void queryClient.invalidateQueries({ queryKey: energyKeys.state(userId) });
-  };
+  // Plus queda activo en todas las pantallas al instante (Coach, energía…), sin salir y volver.
+  const refreshEntitlements = (confirmed: boolean) => applyPlusNow(queryClient, userId, confirmed);
   const runPurchase = (item: StorePlan, wants: 'plus' | 'ad_free') => {
     if (busy) return;
     setBusy('purchase');
@@ -240,7 +240,10 @@ export default function PlusScreen() {
         const paid = outcome === 'success' || outcome === 'confirming';
         if (paid && wants === 'plus') setCelebrate(true);
         else setNotice({ kind: 'purchase', outcome });
-        if (paid) refreshEntitlements();
+        if (paid) refreshEntitlements(outcome === 'success' && wants === 'plus');
+        if (outcome === 'confirming' && wants === 'plus') {
+          confirmPlusSoon(queryClient, userId, syncEntitlementsWithServer);
+        }
       })
       .finally(() => setBusy(null));
   };
@@ -251,7 +254,7 @@ export default function PlusScreen() {
     void restore()
       .then((outcome) => {
         setNotice({ kind: 'restore', outcome });
-        if (outcome === 'restored') refreshEntitlements();
+        if (outcome === 'restored') refreshEntitlements(false);
       })
       .finally(() => setBusy(null));
   };
@@ -291,7 +294,7 @@ export default function PlusScreen() {
           track('retention_offer_accepted', { product_id: productId });
           setRetention(null);
           setNotice({ kind: 'retention', outcome: 'success' });
-          refreshEntitlements();
+          refreshEntitlements(false);
         } else {
           setRetentionError(true);
         }

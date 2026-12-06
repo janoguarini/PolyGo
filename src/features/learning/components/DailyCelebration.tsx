@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import Animated, {
   Easing,
-  FadeInDown,
+  FadeIn,
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
@@ -12,13 +12,13 @@ import Animated, {
   withRepeat,
   withSequence,
   withTiming,
-  ZoomIn,
 } from 'react-native-reanimated';
 
 import { isStreakShareMilestone, type ShareAchievement } from '@shared/share';
 
 import {
   calmEnter,
+  softPop,
   Button,
   Card,
   Screen,
@@ -164,7 +164,7 @@ export function DailyCelebration({
       )}
 
       {celebration.streakExtended ? (
-        <Animated.View entering={reduceMotion ? undefined : FadeInDown.delay(300).duration(400)}>
+        <Animated.View entering={reduceMotion ? undefined : FadeIn.delay(300).duration(350)}>
           <Card style={styles.week} accessibilityLabel={t.yourWeek}>
             {week.map((d, i) => {
               // Los días encendidos se prenden uno detrás del otro; hoy, último y con onda.
@@ -181,9 +181,7 @@ export function DailyCelebration({
                     ) : null}
                     {d.active || d.frozen ? (
                       <Animated.View
-                        entering={
-                          reduceMotion ? undefined : ZoomIn.delay(delay).springify().damping(9)
-                        }
+                        entering={reduceMotion ? undefined : softPop(delay, 0.8)}
                         style={[
                           styles.dotFill,
                           d.active
@@ -275,7 +273,7 @@ function StreakHero({ days, title, subtitle }: { days: number; title: string; su
 
   const plusStyle = useAnimatedStyle(() => ({
     opacity: plus.value === 0 ? 0 : 1 - plus.value,
-    transform: [{ translateY: -46 * plus.value }, { scale: 1 + 0.3 * plus.value }],
+    transform: [{ translateY: -26 * plus.value }, { scale: 1 + 0.1 * plus.value }],
   }));
 
   return (
@@ -287,14 +285,14 @@ function StreakHero({ days, title, subtitle }: { days: number; title: string; su
       >
         {reduceMotion ? null : <Glow color={tier.color} />}
         {reduceMotion ? null : <Embers color={tier.color} />}
-        <Animated.View entering={reduceMotion ? undefined : ZoomIn.springify().damping(7)}>
+        <Animated.View entering={reduceMotion ? undefined : softPop(0, 0.9)}>
           <Flame color={tier.color} fill={tier.color} size={112} />
         </Animated.View>
       </View>
       <View style={styles.numberRow}>
         <Animated.View
           key={shown}
-          entering={reduceMotion || shown !== days ? undefined : ZoomIn.springify().damping(8)}
+          entering={reduceMotion || shown !== days ? undefined : softPop(0, 0.85)}
         >
           <Text style={[styles.number, { color: tier.color }]}>{shown}</Text>
         </Animated.View>
@@ -305,13 +303,7 @@ function StreakHero({ days, title, subtitle }: { days: number; title: string; su
         )}
       </View>
       <Animated.View
-        entering={
-          reduceMotion
-            ? undefined
-            : ZoomIn.delay(FLIP_MS + 150)
-                .springify()
-                .damping(10)
-        }
+        entering={reduceMotion ? undefined : softPop(FLIP_MS + 150)}
         style={[styles.tierChip, { borderColor: tier.color }]}
       >
         <Text variant="bodyStrong" style={{ color: tier.color }}>
@@ -319,7 +311,7 @@ function StreakHero({ days, title, subtitle }: { days: number; title: string; su
         </Text>
       </Animated.View>
       <Animated.View
-        entering={reduceMotion ? undefined : FadeInDown.delay(200).duration(400)}
+        entering={reduceMotion ? undefined : FadeIn.delay(200).duration(350)}
         style={styles.titles}
       >
         <Text variant="title" align="center">
@@ -347,7 +339,7 @@ function Glow({ color }: { color: string }) {
             withTiming(1, { duration: 800, easing: Easing.inOut(Easing.quad) }),
             withTiming(0.35, { duration: 800, easing: Easing.inOut(Easing.quad) }),
           ),
-          3,
+          2,
           false,
         ),
         withTiming(0, { duration: 900 }),
@@ -355,13 +347,13 @@ function Glow({ color }: { color: string }) {
     );
   }, [pulse]);
   const style = useAnimatedStyle(() => ({
-    opacity: 0.08 + 0.18 * pulse.value,
-    transform: [{ scale: 0.75 + 0.35 * pulse.value }],
+    opacity: 0.08 + 0.12 * pulse.value,
+    transform: [{ scale: 0.9 + 0.12 * pulse.value }],
   }));
   return <Animated.View style={[styles.glow, { backgroundColor: color }, style]} />;
 }
 
-const EMBERS = 12;
+const EMBERS = 6;
 
 /** Chispas que suben desde la llama. */
 function Embers({ color }: { color: string }) {
@@ -385,14 +377,11 @@ function Ember({ index, color }: { index: number; color: string }) {
   const x = (rand(index, 1) - 0.5) * 120;
   const drift = (rand(index, 2) - 0.5) * 40;
   const size = 4 + rand(index, 3) * 5;
-  const rise = 90 + rand(index, 4) * 70;
+  const rise = 60 + rand(index, 4) * 40;
   const delay = 250 + rand(index, 5) * 900;
   const duration = 1100 + rand(index, 6) * 700;
   useEffect(() => {
-    t.value = withDelay(
-      delay,
-      withRepeat(withTiming(1, { duration, easing: Easing.out(Easing.quad) }), 2, false),
-    );
+    t.value = withDelay(delay, withTiming(1, { duration, easing: Easing.out(Easing.quad) }));
   }, [t, delay, duration]);
   const style = useAnimatedStyle(() => ({
     opacity: t.value === 0 ? 0 : 1 - t.value,
@@ -425,7 +414,7 @@ function Ring({ color, delayMs }: { color: string; delayMs: number }) {
   }, [t, delayMs]);
   const style = useAnimatedStyle(() => ({
     opacity: t.value === 0 ? 0 : 1 - t.value,
-    transform: [{ scale: 1 + 1.4 * t.value }],
+    transform: [{ scale: 1 + 0.6 * t.value }],
   }));
   return <Animated.View style={[styles.ring, { borderColor: color }, style]} />;
 }
@@ -453,7 +442,7 @@ function NextGoal({ days }: { days: number }) {
   const color = goal.reached ? colors.gold : flameTier(days).color;
 
   return (
-    <Animated.View entering={reduceMotion ? undefined : FadeInDown.delay(1300).duration(400)}>
+    <Animated.View entering={reduceMotion ? undefined : FadeIn.delay(1300).duration(350)}>
       <Card style={[styles.goalCard, goal.reached && styles.goalReached]}>
         <View style={styles.goalHead}>
           <Text variant="overline" color={goal.reached ? 'gold' : 'textMuted'} style={styles.flex}>

@@ -28,7 +28,6 @@ import { smartLinkStrings } from '@/i18n/screens/smartLink';
 import { playSound } from '@/lib/sounds';
 
 import { BattleAnalysisCard } from '../analysis/BattleAnalysis';
-import { Confetti } from './Confetti';
 import { RankUpCelebration, rankUpKind } from './RankUpCelebration';
 import { ResultHero } from './ResultHero';
 import { battleStrings } from '../strings';
@@ -218,7 +217,6 @@ export function BattleResult({
         />
       ) : null}
       <Button label={t.back} variant="ghost" onPress={onExit} />
-      {victory ? <Confetti /> : null}
       {rankUp && celebrating && me.ratingBefore != null && me.ratingAfter != null ? (
         <RankUpCelebration
           ratingBefore={me.ratingBefore}
