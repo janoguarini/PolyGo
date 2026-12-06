@@ -1,6 +1,7 @@
-import { Image, StyleSheet, View, type ImageSourcePropType } from 'react-native';
+import { StyleSheet, View, type ImageSourcePropType } from 'react-native';
 
 import { Text, colors, themedStyles } from '@/design-system';
+import { AppImage } from '@/design-system/components/AppImage';
 
 /** Una burbuja de la ronda: emoji y ángulo en grados (0 = arriba, sentido horario). */
 export interface RingItem {
@@ -47,7 +48,7 @@ export function FoxRingHero({
           ✨
         </Text>
       ))}
-      <Image source={mascot} style={styles.mascot} resizeMode="contain" />
+      <AppImage source={mascot} style={styles.mascot} resizeMode="contain" />
     </View>
   );
 }

@@ -1,9 +1,17 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
-import { Image, type ImageSourcePropType } from 'react-native';
+import type { ImageSourcePropType } from 'react-native';
 
 import { prefetchImages } from './prefetchImages';
 
+import {
+  foxDefeat,
+  foxVictory,
+  mascotCelebrate,
+  mascotChallenge,
+  mascotRanked,
+  plusFox,
+} from '@/design-system/imageData.generated';
 import { useAuth } from '@/features/auth/AuthProvider';
 import {
   BACKGROUND_IMAGES,
@@ -38,13 +46,21 @@ function prefetchFriendPhotos(paths: readonly (string | null)[]) {
     const url = avatarPhotoUrl(path);
     if (!url || prefetchedPhotos.has(url)) continue;
     prefetchedPhotos.add(url);
-    void Image.prefetch(url).catch(() => prefetchedPhotos.delete(url));
+    prefetchImages([url]);
   }
 }
 
-/** Imágenes que no van incrustadas en el bundle (assets de Metro): perfil, tienda e invitaciones. */
+/** Zorros de las pantallas principales + arte de perfil, tienda e invitaciones (assets de Metro). */
 function metroImages(): ImageSourcePropType[] {
   return [
+    // Primero los zorros de Ranked, Amigos, resultados y Plus (incrustados, pero igual hay que
+    // decodificarlos): así al entrar a esas pantallas ya están en memoria.
+    mascotRanked,
+    mascotChallenge,
+    mascotCelebrate,
+    foxVictory,
+    foxDefeat,
+    plusFox,
     ...Object.values(SKIN_IMAGES),
     ...Object.values(FRAME_ART).map((f) => f.source),
     ...Object.values(RANK_FRAME_ART).map((f) => f.source),

@@ -1,6 +1,7 @@
-import { Image, StyleSheet, View, type ImageSourcePropType } from 'react-native';
+import { StyleSheet, View, type ImageSourcePropType } from 'react-native';
 
 import { mascotPointDown, mascotPointUp, mascotThinking, mascotWave } from '../imageData.generated';
+import { AppImage } from './AppImage';
 
 /**
  * Poses del zorro de Polygo: WebP de 480 px con fondo transparente (~40 KB), incrustados en el
@@ -22,7 +23,7 @@ const ASPECT = 480 / 556;
 /** La mascota en una pose. `height` en puntos; el ancho sale de la proporción de la imagen. */
 export function Mascot({ pose, height = 200 }: { pose: MascotPose; height?: number }) {
   return (
-    <Image
+    <AppImage
       source={POSES[pose]}
       style={{ height, width: height * ASPECT }}
       resizeMode="contain"

@@ -1,7 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { useState, type ReactNode } from 'react';
 import {
-  Image,
   StyleSheet,
   View,
   type ImageStyle,
@@ -14,6 +13,7 @@ import { colors, radii, spacing, themedStyles } from '@/design-system';
 
 import { BACKGROUND_ART_SIZE, BACKGROUND_FOCUS, BACKGROUND_IMAGES } from './assets';
 import { DEFAULT_BACKGROUND, backgroundStyle, type BackgroundStyle } from './visuals';
+import { AppImage } from '@/design-system/components/AppImage';
 
 /**
  * Proporción de la tarjeta del perfil (ancho / alto, con el panel de XP). La ficha de cada fondo en
@@ -95,7 +95,7 @@ export function ProfileBackdrop({
         }}
       >
         {box ? (
-          <Image
+          <AppImage
             source={image}
             style={artFrame(box, focus)}
             resizeMode="stretch"

@@ -2,7 +2,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { Check, ChevronRight, Crown, Lock, Plus } from 'lucide-react-native';
 import { useState } from 'react';
-import { Image, Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
 
 import { Button, Text, colors, radii, spacing, themedStyles } from '@/design-system';
 import {
@@ -20,6 +20,7 @@ import { WIDGET_CONTENT_OPTIONS } from './content';
 import { useSetWidgetContent, useWidgetContentPref } from './preferences';
 import { widgetStrings } from './strings';
 import { widgetsSupported } from './sync';
+import { AppImage } from '@/design-system/components/AppImage';
 
 /** Colores del widget «Racha» (los mismos de src/widgets/PolygoStreak.*). */
 const FLAME_ON = '#FF9600';
@@ -91,14 +92,14 @@ function StreakPreview() {
         accessible
         accessibilityLabel={`${t.streakName}: ${days} ${t.streakDays(days)}`}
       >
-        <Image
+        <AppImage
           source={done ? widgetStreakDone : widgetStreakPending}
           style={StyleSheet.absoluteFill}
           resizeMode="cover"
         />
         <View style={styles.streakOverlay}>
           <View style={styles.streakRow}>
-            <Image source={done ? widgetFlame : widgetFlameOff} style={styles.flame} />
+            <AppImage source={done ? widgetFlame : widgetFlameOff} style={styles.flame} />
             <Text style={[styles.streakNumber, { color }]}>{days}</Text>
           </View>
           <Text style={[styles.streakLabel, { color }]} numberOfLines={1}>

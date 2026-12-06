@@ -6,7 +6,6 @@ import { ChevronLeft, Sparkles, Star } from 'lucide-react-native';
 import { useCallback, useEffect, useState } from 'react';
 import {
   ActivityIndicator,
-  Image,
   Modal,
   Pressable,
   ScrollView,
@@ -43,6 +42,7 @@ import { LegendaryChest } from '@/features/welcomeRewards/LegendaryChest';
 import { useInterfaceLanguage, useStrings } from '@/i18n';
 import { metaPurchase } from '@/lib/metaEvents';
 import { playSound } from '@/lib/sounds';
+import { AppImage } from '@/design-system/components/AppImage';
 
 /** Paleta propia de la tienda (como el cofre legendario: el arte es igual en ambos temas). */
 const C = {
@@ -309,7 +309,7 @@ function Hero({ subtitle }: { subtitle: string }) {
       </View>
       <Text style={styles.subtitle}>{subtitle}</Text>
       <View style={styles.heroArt}>
-        <Image source={CELEBRATE} style={styles.mascot} resizeMode="contain" accessible={false} />
+        <AppImage source={CELEBRATE} style={styles.mascot} resizeMode="contain" accessible={false} />
         <Animated.View style={[styles.pile, shineStyle]}>
           <Sparkles color={C.gold} size={22} style={styles.sparkA} />
           <Sparkles color={C.gold} size={18} style={styles.sparkB} />

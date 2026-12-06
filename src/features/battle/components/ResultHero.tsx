@@ -1,7 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { ArrowRight, Crown } from 'lucide-react-native';
 import { useContext, useEffect } from 'react';
-import { Image, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import Animated, {
   Easing,
   FadeInDown,
@@ -32,6 +32,7 @@ import { useRankLabels } from '@/features/ranked/strings';
 import { useStrings } from '@/i18n';
 
 import { battleStrings } from '../strings';
+import { AppImage } from '@/design-system/components/AppImage';
 
 // Incrustadas en el bundle (scripts/build-image-data.ts): aparecen al instante.
 const FOX = { win: foxVictory, loss: foxDefeat };
@@ -115,7 +116,7 @@ export function ResultHero({ outcome, ratingBefore, ratingAfter, placedBefore, s
       {foxSize > 0 ? (
         // El zorro aparece quieto, sin rebote ni zoom (moverse para adelante y atrás molesta).
         <View style={[styles.foxWrap, { width: foxSize, height: foxSize }]}>
-          <Image
+          <AppImage
             source={FOX[outcome]}
             style={styles.fox}
             resizeMode="contain"

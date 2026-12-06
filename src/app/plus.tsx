@@ -4,7 +4,6 @@ import { router } from 'expo-router';
 import { AlertTriangle, Check, Crown, Info, X } from 'lucide-react-native';
 import { useEffect, useState, type ReactNode } from 'react';
 import {
-  Image,
   Linking,
   Platform,
   Pressable,
@@ -59,6 +58,7 @@ import { track } from '@/lib/analytics';
 import { metaPurchase } from '@/lib/metaEvents';
 import { plusStrings } from '@/i18n/screens/plus';
 import { env } from '@/lib/env';
+import { AppImage } from '@/design-system/components/AppImage';
 
 // Incrustado en el bundle (scripts/build-image-data.ts): se ve al instante, sin descarga aparte.
 const FOX = plusFox;
@@ -335,7 +335,7 @@ export default function PlusScreen() {
           >
             <Text style={[styles.spark, styles.sparkLeft]}>✨</Text>
             <Text style={[styles.spark, styles.sparkRight]}>✨</Text>
-            <Image
+            <AppImage
               source={FOX}
               // Ancho y alto explícitos: con sólo aspectRatio, iOS dibujaba la imagen a su tamaño original.
               style={{ width: layout.fox * 1.04, height: (layout.fox * 1.04) / FOX_ASPECT }}

@@ -2,7 +2,7 @@ import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Check, Crown } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
-import { Image, Modal, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Modal, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 
@@ -12,6 +12,7 @@ import { plusWelcomeStrings } from '@/i18n/screens/plusWelcome';
 import { playSound } from '@/lib/sounds';
 
 import { GoldButton, PLUS_INK } from './GoldButton';
+import { AppImage } from '@/design-system/components/AppImage';
 
 /** Ancho / alto de assets/plus/plus-fox.webp. */
 const FOX_ASPECT = 531 / 451;
@@ -99,7 +100,7 @@ export function PlusWelcomeCelebration({ onClose }: { onClose: () => void }) {
           </Animated.View>
           <View style={styles.glow} pointerEvents="none" />
           <Animated.View entering={fade(T.fox)} style={styles.abs}>
-            <Image
+            <AppImage
               source={plusFox}
               style={{ width: foxW, height: foxH }}
               resizeMode="contain"

@@ -2,7 +2,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { BarChart3, ChevronRight, Crown, Flame, Settings, Trophy } from 'lucide-react-native';
 import type { ReactNode } from 'react';
-import { Alert, Image, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Alert, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 
 import { defaultCourseFor } from '@shared/courses';
 
@@ -33,6 +33,7 @@ import { levelColor } from '../levelColor';
 import { useLanguageRows, type LanguageProgressRow } from '../languageProgress';
 import { sectionsStrings } from '../strings';
 import { AchievementsCarousel } from './AchievementsCarousel';
+import { AppImage } from '@/design-system/components/AppImage';
 
 /**
  * Encabezado en una sola fila: marca PolyGo, racha, Polys y Ajustes. Sin título «Perfil» (la pestaña ya
@@ -53,7 +54,7 @@ export function ProfileTopBar() {
   return (
     <View style={styles.topBar}>
       <View style={styles.brand}>
-        <Image source={brandLogo} style={styles.logo} fadeDuration={0} accessible={false} />
+        <AppImage source={brandLogo} style={styles.logo} fadeDuration={0} accessible={false} />
         {showWordmark ? (
           <Text variant="title" color="textStrong" numberOfLines={1}>
             PolyGo

@@ -1,4 +1,4 @@
-import { Image, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import Svg, { Defs, LinearGradient, Path, RadialGradient, Circle, Stop } from 'react-native-svg';
 
 import { ProgressBar, Text, colors, radii, spacing, themedStyles } from '@/design-system';
@@ -6,6 +6,7 @@ import { mascotCelebrate } from '@/design-system/imageData.generated';
 import { useStrings } from '@/i18n';
 
 import { heroStrings } from '../strings';
+import { AppImage } from '@/design-system/components/AppImage';
 
 /** Ancho / alto de la pose de festejo (assets/mascot/celebrate.webp). */
 const FOX_ASPECT = 480 / 510;
@@ -87,7 +88,7 @@ export function LearnHero({
               fill="url(#foxGlow)"
             />
           </Svg>
-          <Image
+          <AppImage
             source={mascotCelebrate}
             style={{ width: foxWidth, height: foxHeight }}
             resizeMode="contain"

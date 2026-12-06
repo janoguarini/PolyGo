@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { Info, Pencil } from 'lucide-react-native';
 import type { ReactNode } from 'react';
-import { Image, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 
 import { flagEmoji } from '@shared/profile';
 import { getRank, isPlaced } from '@shared/ranking';
@@ -29,6 +29,7 @@ import { avatarPhotoUrl } from '@/lib/avatarPhoto';
 import type { ProfileRow } from '@/lib/database.types';
 
 import { headerStrings } from '../strings';
+import { AppImage } from '@/design-system/components/AppImage';
 
 /** Lo que el encabezado necesita: sirve el perfil propio y el público de otro jugador. */
 export type HeaderProfile = Pick<ProfileRow, 'username' | 'display_name' | 'avatar_id'> & {
@@ -172,7 +173,7 @@ export function ProfileHeader({
                     accessibilityLabel={t.badgeA11y(t.badgeName(b, BADGES[b].name))}
                   >
                     {/* Insignia ilustrada (assets/profile/badges) junto a su nombre. */}
-                    <Image
+                    <AppImage
                       source={BADGE_IMAGES[b]}
                       style={styles.badgeImage}
                       resizeMode="contain"

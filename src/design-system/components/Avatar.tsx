@@ -1,6 +1,6 @@
 import { themedStyles } from '../theme';
 import { memo, useState } from 'react';
-import { Image, StyleSheet, View, type ImageSourcePropType } from 'react-native';
+import { StyleSheet, View, type ImageSourcePropType } from 'react-native';
 
 import { AVATARS, DEFAULT_AVATAR, type AvatarId } from '@shared/profile';
 
@@ -23,6 +23,7 @@ import {
 } from '../imageData.generated';
 import { SKIN_IMAGES } from '../skinImages';
 import { colors } from '../tokens';
+import { AppImage } from './AppImage';
 
 /**
  * Los avatares van incrustados en el bundle (scripts/build-image-data.ts): no se descargan aparte,
@@ -78,7 +79,7 @@ function AvatarBase({
           { width: size, height: size, borderRadius: size / 2 },
         ]}
       >
-        <Image source={skin} style={styles.image} resizeMode="cover" fadeDuration={0} />
+        <AppImage source={skin} style={styles.image} resizeMode="cover" fadeDuration={0} />
       </View>
     );
   }
@@ -86,7 +87,7 @@ function AvatarBase({
     AVATARS.find((a) => a.id === avatarId) ?? AVATARS.find((a) => a.id === DEFAULT_AVATAR)!;
   const usePhoto = Boolean(photoUrl) && failedUrl !== photoUrl;
   const photo = usePhoto ? (
-    <Image
+    <AppImage
       source={{ uri: photoUrl! }}
       onError={() => setFailedUrl(photoUrl ?? null)}
       style={instant ? styles.layer : styles.image}
@@ -106,7 +107,7 @@ function AvatarBase({
       {instant ? (
         <>
           {AVATARS.map((a) => (
-            <Image
+            <AppImage
               key={a.id}
               source={IMAGES[a.id]}
               style={[styles.layer, { opacity: !usePhoto && a.id === avatar.id ? 1 : 0 }]}
@@ -118,7 +119,7 @@ function AvatarBase({
         </>
       ) : (
         (photo ?? (
-          <Image
+          <AppImage
             source={IMAGES[avatar.id]}
             style={styles.image}
             resizeMode="cover"

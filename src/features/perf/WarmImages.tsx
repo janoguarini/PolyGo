@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
-import { Image, StyleSheet, View, type ImageSourcePropType } from 'react-native';
+import { StyleSheet, View, type ImageSourcePropType } from 'react-native';
 
 import { prefetchImages } from './prefetchImages';
+import { AppImage } from '@/design-system/components/AppImage';
 
 /**
  * Deja listas (descargadas y decodificadas) imágenes que se van a ver más adelante en el mismo flujo:
@@ -33,7 +34,7 @@ export function WarmImages({
     >
       {sizes.flatMap((size) =>
         sources.map((source, i) => (
-          <Image
+          <AppImage
             key={`${size}-${i}`}
             source={source}
             style={{ width: size, height: size * aspect }}

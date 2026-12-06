@@ -13,7 +13,6 @@ import {
 import { useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   ActivityIndicator,
-  Image,
   Modal,
   type GestureResponderEvent,
   Pressable,
@@ -49,6 +48,7 @@ import {
 } from '../streak';
 import { FLAME_GRADIENTS, flameTier, nextFlameTier, streakGameStrings } from '../streakLevels';
 import { streakStrings } from '../strings';
+import { AppImage } from '@/design-system/components/AppImage';
 
 interface Props {
   visible: boolean;
@@ -477,7 +477,7 @@ function PulsingFlame({ lit, animate }: { lit: boolean; animate: boolean }) {
       {/* Halo dorado en dos capas (afuera suave, adentro intenso). */}
       <Animated.View style={[styles.flameGlow, glow]} />
       <Animated.View style={[styles.flameGlowCore, glow]} />
-      <Image
+      <AppImage
         source={lit ? FLAME_3D : FLAME_3D_OFF}
         style={styles.flameArt}
         accessibilityIgnoresInvertColors

@@ -14,7 +14,7 @@ import {
   Swords,
   Trophy,
 } from 'lucide-react-native';
-import { Image, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useCosmeticRewards } from './rewards';
 
@@ -51,6 +51,7 @@ import { useBuyCosmetic } from './api';
 import { type CosmeticContext, type CosmeticStatus } from './state';
 import { cosmeticStrings } from './strings';
 import { RARITY_COLORS, RARITY_GLOW } from './visuals';
+import { AppImage } from '@/design-system/components/AppImage';
 
 /** Contexto para calcular estados: lo propio, Plus (servidor) y si está posicionado en ranked. */
 export function useCosmeticContext(owned: ReadonlySet<string>): CosmeticContext & {
@@ -462,7 +463,7 @@ export function RankLadder({ rating }: { rating: number | null }) {
               accessible
               accessibilityLabel={t.ladderA11y(ranks.tier(tier.id), reached, i === current)}
             >
-              <Image
+              <AppImage
                 source={RANK_FRAME_ART[tier.id].source}
                 style={[styles.ladderArt, !reached && styles.ladderLocked]}
                 resizeMode="contain"

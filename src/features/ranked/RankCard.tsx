@@ -1,5 +1,5 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { Image, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { getRank, isPlaced } from '@shared/ranking';
 
@@ -20,6 +20,7 @@ import { useStrings } from '@/i18n';
 import type { PlayerRatingRow } from '@/lib/database.types';
 
 import { rankedStrings, useRankLabels } from './strings';
+import { AppImage } from '@/design-system/components/AppImage';
 
 /** Ancho / alto de assets/mascot/ranked.webp. */
 const FOX_ASPECT = 480 / 560;
@@ -104,7 +105,7 @@ export function RankCard({ rating }: { rating: PlayerRatingRow }) {
           </View>
         )}
       </LinearGradient>
-      <Image
+      <AppImage
         source={mascotRanked}
         style={styles.fox}
         resizeMode="contain"

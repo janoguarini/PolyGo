@@ -12,7 +12,6 @@ import {
 import { useCallback, useState, type ReactNode } from 'react';
 import {
   ActivityIndicator,
-  Image,
   Platform,
   Pressable,
   ScrollView,
@@ -32,6 +31,7 @@ import { AppleButton } from '../AppleSignInButton';
 import { authStrings, welcomeStrings } from '../strings';
 import { GoogleIcon, Headline, WelcomeBackdrop } from './WelcomeArt';
 import { GUTTER, welcome, welcomeMetrics } from './welcomeTheme';
+import { AppImage } from '@/design-system/components/AppImage';
 
 // Incrustado en el bundle (scripts/build-image-data.ts): la primera pantalla nunca espera la imagen.
 const HERO = welcomeHero;
@@ -139,7 +139,7 @@ export function WelcomeScreen({ onCreateAccount, onSignIn, google, apple }: Welc
             setHeroCenter(y + h / 2);
           }}
         >
-          <Image
+          <AppImage
             source={HERO}
             style={[styles.heroImage, { height: heroHeight }]}
             resizeMode="contain"

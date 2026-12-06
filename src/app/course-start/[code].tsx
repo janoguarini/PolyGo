@@ -11,7 +11,7 @@ import {
   Target,
 } from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
-import { Alert, Image, Pressable, StyleSheet, View, type ImageSourcePropType } from 'react-native';
+import { Alert, Pressable, StyleSheet, View, type ImageSourcePropType } from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import { courseByCode, courseLanguage, courseLevels, isCourseSelectable } from '@shared/courses';
@@ -42,6 +42,7 @@ import { courseStartStrings } from '@/features/placement/strings';
 import { useIsContentTester } from '@/features/profile/hooks';
 import { useStrings } from '@/i18n';
 import { useLanguageName } from '@/i18n/languages';
+import { AppImage } from '@/design-system/components/AppImage';
 
 /**
  * Empezar un curso nuevo (Fase 4, docs/PLACEMENT_TEST.md): hacer el test de nivel o empezar desde A1.
@@ -305,7 +306,7 @@ function CourseHero({ photo, children }: { photo: ImageSourcePropType; children:
   return (
     <View style={styles.heroCard} onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
       {width > 0 ? (
-        <Image
+        <AppImage
           source={photo}
           fadeDuration={0}
           style={{

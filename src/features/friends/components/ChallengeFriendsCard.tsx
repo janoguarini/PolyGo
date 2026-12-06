@@ -1,7 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { ChevronRight, Gift, Swords } from 'lucide-react-native';
-import { Image, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import {
   Button,
@@ -21,6 +21,7 @@ import type { FriendEntry } from '../api';
 import { friendsStrings } from '../strings';
 import { IconTile } from './IconTile';
 import { StatusTag } from './PlayerRow';
+import { AppImage } from '@/design-system/components/AppImage';
 
 /** Ancho / alto de assets/mascot/challenge.webp. */
 const FOX_ASPECT = 520 / 486;
@@ -124,7 +125,7 @@ export function ChallengeFriendsCard({ friends }: { friends: FriendEntry[] }) {
         style={styles.card}
       >
         <View style={styles.hero}>
-          <Image
+          <AppImage
             source={mascotChallenge}
             style={styles.fox}
             resizeMode="contain"

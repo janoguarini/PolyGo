@@ -1,5 +1,5 @@
 import { LinearGradient as ExpoLinearGradient } from 'expo-linear-gradient';
-import { Image, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Svg, {
   Circle,
   Defs,
@@ -14,6 +14,7 @@ import Svg, {
 
 import { useTheme } from '@/design-system';
 import { languageBackground } from '@/design-system/languageImages';
+import { AppImage } from '@/design-system/components/AppImage';
 
 /**
  * Ambientación fija detrás del mapa de Aprender: la escena del idioma que se estudia
@@ -101,7 +102,7 @@ export function PathScenery({ language }: { language?: string }) {
   if (photo) {
     return (
       <View style={StyleSheet.absoluteFill}>
-        <Image source={photo} resizeMode="cover" fadeDuration={0} style={styles.photo} />
+        <AppImage source={photo} resizeMode="cover" fadeDuration={0} style={styles.photo} />
         <ExpoLinearGradient
           colors={VEILS[scheme]}
           locations={[0, 0.3, 0.7, 1]}

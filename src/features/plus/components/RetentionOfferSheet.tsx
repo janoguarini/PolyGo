@@ -1,5 +1,5 @@
 import { X } from 'lucide-react-native';
-import { Image, Modal, Pressable, StyleSheet, View } from 'react-native';
+import { Modal, Pressable, StyleSheet, View } from 'react-native';
 
 import { Card, Text, colors, radii, spacing, themedStyles } from '@/design-system';
 import { plusFox } from '@/design-system/imageData.generated';
@@ -8,6 +8,7 @@ import { plusRetentionStrings } from '@/i18n/screens/plusRetention';
 
 import type { RetentionOffer } from '../purchases';
 import { GoldButton, PLUS_INK } from './GoldButton';
+import { AppImage } from '@/design-system/components/AppImage';
 
 /** Ancho / alto de assets/plus/plus-fox.webp. */
 const FOX_ASPECT = 531 / 451;
@@ -47,7 +48,7 @@ export function RetentionOfferSheet(props: {
             >
               <X color={colors.textStrong} size={18} />
             </Pressable>
-            <Image
+            <AppImage
               source={plusFox}
               style={styles.fox}
               resizeMode="contain"

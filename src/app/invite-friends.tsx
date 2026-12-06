@@ -19,7 +19,6 @@ import { useEffect, useState, type ReactNode } from 'react';
 import {
   AccessibilityInfo,
   Animated,
-  Image,
   Pressable,
   Share,
   StyleSheet,
@@ -60,6 +59,7 @@ import { referralStrings } from '@/features/referrals/strings';
 import { useStrings } from '@/i18n';
 import { inviteFriendsStrings } from '@/i18n/screens/invite-friends';
 import { playSound } from '@/lib/sounds';
+import { AppImage } from '@/design-system/components/AppImage';
 
 const HERO = require('../../assets/profile/referrals/invite-hero.webp') as number;
 /** Ancho / alto de assets/profile/referrals/invite-hero.webp. */
@@ -176,7 +176,7 @@ function Hero() {
           {s.heroTitle2}
         </Text>
       </View>
-      <Image
+      <AppImage
         source={HERO}
         style={styles.heroArt}
         resizeMode="contain"

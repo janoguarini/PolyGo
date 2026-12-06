@@ -2,7 +2,7 @@ import { useEventListener } from 'expo';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useVideoPlayer, VideoView, type VideoPlayer } from 'expo-video';
 import { useEffect, useRef, useState } from 'react';
-import { Image, Pressable, StyleSheet, useWindowDimensions } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions } from 'react-native';
 import Animated, {
   Easing,
   runOnJS,
@@ -16,6 +16,7 @@ import { Confetti } from '@/features/battle/components/Confetti';
 import { useStrings } from '@/i18n';
 
 import { cheerStrings } from '../strings';
+import { AppImage } from '@/design-system/components/AppImage';
 
 /**
  * Video del zorro festejando (ElevenLabs · Seedance 2.5: el tramo de 1,1 s a 2,1 s, interpolado a
@@ -171,7 +172,7 @@ export function FoxCheer({
           style={[{ width: videoWidth, height: videoHeight }, foxStyle]}
           pointerEvents="none"
         >
-          <Image
+          <AppImage
             source={FOX_CHEER_POSTER}
             style={[StyleSheet.absoluteFill, { width: videoWidth, height: videoHeight }]}
             resizeMode="contain"

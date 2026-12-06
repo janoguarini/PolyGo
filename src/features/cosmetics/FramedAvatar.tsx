@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing, Image, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, StyleSheet, View } from 'react-native';
 import Svg, { Circle, Defs, Ellipse, G, LinearGradient, Path, Stop } from 'react-native-svg';
 
 import { getRank } from '@shared/ranking';
@@ -8,6 +8,7 @@ import { Avatar } from '@/design-system';
 
 import { FRAME_ART, RANK_FRAME_ART, type FrameArt as FrameImage } from './assets';
 import { frameStyle, type FrameStyle } from './visuals';
+import { AppImage } from '@/design-system/components/AppImage';
 
 /** Marcos que brillan (exclusivos): pulso suave detrás del arte, sólo con `animated`. */
 const GLOW: Record<string, string> = {
@@ -140,7 +141,7 @@ function ImageFramedAvatar({
       <View style={{ position: 'absolute', left, top }}>
         <Avatar avatarId={avatarId} photoUrl={photoUrl} size={inner} instant={instant} />
       </View>
-      <Image
+      <AppImage
         source={art.source}
         style={[StyleSheet.absoluteFill, { width, height }]}
         resizeMode="contain"
@@ -188,7 +189,7 @@ function StableFramedAvatar({
       <View style={{ width: box, height: box }}>
         {glow ? <Glow color={glow} size={size * 1.25} x={c} y={c} /> : null}
         {avatar}
-        <Image
+        <AppImage
           source={image.source}
           style={{
             position: 'absolute',

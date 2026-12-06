@@ -2,7 +2,7 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { Stack, type ErrorBoundaryProps } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { Image, View } from 'react-native';
+import { View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ErrorState, LoadingState, ThemeProvider, colors, useTheme } from '@/design-system';
@@ -25,6 +25,7 @@ import { useMyProfile } from '@/features/profile/hooks';
 import { ReferralBootstrap } from '@/features/referrals/ReferralBootstrap';
 import { captureInstallReferrerOnce } from '@/features/referrals/smartLinks';
 import { avatarPhotoUrl } from '@/lib/avatarPhoto';
+import { prefetchImages } from '@/features/perf/prefetchImages';
 import { envProblems } from '@/lib/env';
 import { configureNotifications } from '@/features/reminders/notifications';
 import { XpCelebration } from '@/features/xp/XpCelebration';
@@ -120,7 +121,7 @@ function RootNavigator() {
   // La foto propia se baja apenas se conoce, así el perfil ya la tiene en caché al abrirlo.
   const photoUrl = avatarPhotoUrl(profile.data?.profile.avatar_path);
   useEffect(() => {
-    if (photoUrl) void Image.prefetch(photoUrl).catch(() => undefined);
+    if (photoUrl) prefetchImages([photoUrl]);
   }, [photoUrl]);
 
   if (compat.data && mustUpdate(compat.data))

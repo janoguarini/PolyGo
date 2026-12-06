@@ -2,7 +2,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useFocusEffect } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useCallback, useEffect, useState } from 'react';
-import { Image, Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
   FadeIn,
   useAnimatedStyle,
@@ -24,6 +24,7 @@ import { deviceStorage } from '@/lib/secureStorage';
 
 import { widgetStrings } from './strings';
 import { widgetsSupported } from './sync';
+import { AppImage } from '@/design-system/components/AppImage';
 
 /** Lecciones terminadas antes de ofrecer el widget: ya probó la app y tiene una racha que cuidar. */
 export const PROMPT_AFTER_LESSONS = 3;
@@ -214,11 +215,11 @@ function WidgetHero({ days, label }: { days: number; label: string }) {
       accessibilityLabel={`${days} ${label}`}
     >
       <View style={styles.hero}>
-        <Image source={widgetStreakDone} style={StyleSheet.absoluteFill} resizeMode="cover" />
+        <AppImage source={widgetStreakDone} style={StyleSheet.absoluteFill} resizeMode="cover" />
         <View style={styles.heroOverlay}>
           <View style={styles.heroRow}>
             <Animated.View style={flameStyle}>
-              <Image source={widgetFlame} style={styles.heroFlame} />
+              <AppImage source={widgetFlame} style={styles.heroFlame} />
             </Animated.View>
             <Text style={styles.heroNumber}>{days}</Text>
           </View>
