@@ -804,7 +804,7 @@
 /* Word Rush */
 .games {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 18px;
 }
 .game {
@@ -1676,6 +1676,9 @@
   .games {
     grid-template-columns: repeat(2, 1fr);
   }
+  .games > .game:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
   .skins {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -2067,4 +2070,18 @@
   .hero-stores .store[data-store] strong {
     font-size: 1.08rem;
   }
+}
+
+/* Microjuego Imagen */
+.g-picture {
+  flex-direction: column;
+  gap: 8px;
+}
+.g-picture .pe {
+  font-size: 2.6rem;
+  line-height: 1;
+}
+.g-picture .pill-o.on {
+  border-color: var(--mint);
+  color: var(--mint);
 }

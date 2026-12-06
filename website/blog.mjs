@@ -230,7 +230,7 @@ export function llmsTxt(posts, siteUrl, { launched = false } = {}) {
     : 'Lanzamiento muy pronto en App Store (iPhone) y Google Play (Android); hoy se puede anotar en la lista de espera de la web.';
   return `# PolyGo
 
-> PolyGo es una app gratuita para iPhone y Android para aprender idiomas jugando: lecciones cortas, repaso con repetición espaciada y partidas competitivas 1 contra 1 en vivo (Word Rush, 60 segundos) con ELO y rangos de Bronce a Gran Maestro.
+> PolyGo es una app gratuita para iPhone y Android para aprender un idioma nuevo jugando. Su diferencial son las partidas competitivas 1 contra 1 en vivo (Ranked · Word Rush, 60 segundos) contra rivales de todo el mundo, con ELO y rangos de Bronce a Gran Maestro; además tiene lecciones cortas, repaso con repetición espaciada y salas para jugar con amigos o con toda una clase.
 
 Datos clave:
 - Disponibilidad: ${availability}
@@ -238,7 +238,10 @@ Datos clave:
 - Niveles (Marco Común Europeo): todos los cursos van desde cero (A1) hasta B1 (intermedio), pasando por A2; el de inglés llega hasta B2 (intermedio alto). Hay un test de nivel para empezar en el punto justo.
 - Aprender: un camino de lecciones de unos 5 minutos (elegir, escuchar, escribir, unir parejas); sin errores la lección queda dorada con 3 estrellas.
 - Repasar: las palabras vuelven justo antes de olvidarlas (repetición espaciada) y hay una palabra del día.
-- Competir: Word Rush, partidas en vivo de 60 segundos con 4 microjuegos (Swipe Battle, Connect, Audio Blitz y Sentence Rush), combos y «Frenesí» (puntos dobles los últimos 15 segundos). Ranking por ELO en cada idioma, 8 rangos y clasificación global.
+- Competir (Ranked): Word Rush, partidas 1 contra 1 en vivo de 60 segundos con 5 microjuegos (Swipe Battle, Connect, Audio Blitz, Sentence Rush e Imagen), combos y «Frenesí» (puntos dobles los últimos 15 segundos). Emparejamiento por ELO en el idioma que estás aprendiendo, rivales de todo el mundo (se ve el país de cada uno), 8 rangos (Bronce, Plata, Oro, Platino, Esmeralda, Diamante, Maestro y Gran Maestro) y clasificación por idioma y global. La dificultad sube con el rango.
+- Después de cada partida: análisis con cada error (contra quién y en qué formato) y entrenamiento de esos errores con el Coach.
+- Jugar con amigos: sala 1 contra 1 con código (el anfitrión elige idioma y dificultad; no cambia el ELO) y salas de hasta 50 personas tipo concurso en vivo, con ranking y podio, ideales para clases y grupos (crear una sala requiere PolyGo Plus; entrar es gratis).
+- Por qué aprender jugando funciona: lo nuevo se aprende en lecciones de 5 minutos, el repaso lo trae de vuelta antes de olvidarlo y las partidas obligan a recordarlo rápido y bajo presión, lo que lo fija.
 - Hábito: racha diaria con protector, misiones diarias, logros, niveles de experiencia y colección de skins de zorro.
 - Precio: gratis; PolyGo Plus es opcional.
 - Web: ${siteUrl}/

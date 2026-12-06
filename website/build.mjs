@@ -57,7 +57,7 @@ const PAGES = [
     path: '/',
     title: 'PolyGo · Aprende idiomas jugando y compite en vivo',
     description:
-      'Aprende inglés, italiano, portugués, francés y chino jugando, desde cero hasta B1 (inglés hasta B2): lecciones cortas, repaso inteligente y partidas 1 contra 1 de 60 segundos. Gratis en iPhone y Android.',
+      'Aprende un idioma nuevo jugando: inglés, italiano, portugués, francés o chino desde cero. Lecciones cortas, repaso inteligente y partidas competitivas 1 contra 1 en vivo con ELO y rangos. Gratis en iPhone y Android.',
     priority: '1.0',
   },
   {
@@ -430,6 +430,53 @@ function render(page) {
   return html;
 }
 
+// Portadas en el celular: el visitante va directo a la tienda de su teléfono (iPhone → App Store,
+// Android → Google Play). Los buscadores y las IAs leen la web completa igual: el HTML no cambia y
+// la redirección es un script que se salta con bots, con ?web, al navegar dentro del sitio y si ya
+// redirigió en esa visita. Sólo se activa para la tienda donde la app ya está publicada: sin eso,
+// el celular caería en «app no disponible». Se comprueba al armar el sitio (hay que republicarlo
+// cuando la app salga). STORES_LIVE=ios,android | none lo fuerza; launch.redirectMobile=false lo apaga.
+async function storesLive() {
+  const forced = process.env.STORES_LIVE;
+  if (forced) return { ios: /ios/.test(forced), android: /android/.test(forced) };
+  const ok = async (url, check) => {
+    try {
+      const res = await fetch(url, {
+        headers: { 'user-agent': 'Mozilla/5.0 (compatible; PolyGoSiteBuild/1.0)' },
+        signal: AbortSignal.timeout(10000),
+      });
+      return res.ok && (await check(res));
+    } catch {
+      warnings.push(`No se pudo comprobar ${url}: sin redirección a esa tienda`);
+      return false;
+    }
+  };
+  const appId = config.appStoreUrl.match(/id(\d+)/)?.[1];
+  const ios = appId
+    ? await ok(`https://itunes.apple.com/lookup?id=${appId}`, async (r) => (await r.json()).resultCount > 0)
+    : false;
+  const android = config.playStoreUrl ? await ok(config.playStoreUrl, async () => true) : false;
+  return { ios, android };
+}
+const live =
+  file.launch?.redirectMobile === false || showWaitlist ? { ios: false, android: false } : await storesLive();
+if (!live.ios) warnings.push('App Store sin la app publicada: el iPhone ve la web (sin redirección)');
+if (!live.android) warnings.push('Google Play sin la app publicada: Android ve la web (sin redirección)');
+const BOTS =
+  'bot|crawl|spider|slurp|scrape|fetcher|headless|lighthouse|preview|google-|googleother|mediapartners|adsbot|' +
+  'facebookexternalhit|meta-external|gptbot|chatgpt|oai-search|claude|anthropic|perplexity|bytespider|' +
+  'amazonbot|applebot|petalbot|yandex|baidu|duckduck|bing|semrush|ahrefs|whatsapp|' +
+  'embedly|cohere|diffbot|youbot|mistral|timpibot|ccbot|ia_archiver';
+const mobileRedirect =
+  live.ios || live.android
+    ? `<script>(function(){try{var ua=navigator.userAgent||'';if(navigator.webdriver||/${BOTS}/i.test(ua))return;` +
+      `if(/[?&]web(=|&|$)/.test(location.search))return;var r=document.referrer;if(r&&r.indexOf(location.host)>-1)return;` +
+      `try{if(sessionStorage.getItem('pgWeb'))return;sessionStorage.setItem('pgWeb','1')}catch(e){}` +
+      `var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);` +
+      `var t=ios?${JSON.stringify(live.ios ? config.appStoreUrl : '')}:/Android/.test(ua)?${JSON.stringify(live.android ? config.playStoreUrl : '')}:'';` +
+      `if(t)location.replace(t)}catch(e){}})();</script>`
+    : '';
+
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 cpSync(join(src, 'assets'), join(out, 'assets'), { recursive: true });
@@ -439,7 +486,9 @@ for (const locale of LOCALES) if (locale.dir) mkdirSync(join(out, locale.dir), {
 for (const page of PAGES) {
   const file = join(out, page.out ?? page.file);
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, render(page));
+  let html = render(page);
+  if (page.key === 'home' && mobileRedirect) html = html.replace('<head>', `<head>\n    ${mobileRedirect}`);
+  writeFileSync(file, html);
 }
 if (existsSync(join(src, '404.html'))) {
   writeFileSync(
