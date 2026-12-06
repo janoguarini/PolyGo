@@ -426,8 +426,13 @@ export interface ClientToServerEvents {
    * queda esperando; el amigo entra con el mismo código y se arma la partida (match:found). Salir de la
    * espera: queue:leave. Errores: challenge_not_found, challenge_expired, challenge_taken,
    * own_challenge, host_gone, language_mismatch, challenge_declined.
+   * difficulty (opcional, como en las salas): fija el contenido del duelo; sin dato o 'auto', como
+   * siempre (las unidades en común de los dos).
    */
-  'challenge:host': (p: { code: string }, ack: Ack<{ code: string }>) => void;
+  'challenge:host': (
+    p: { code: string; difficulty?: PartyDifficulty },
+    ack: Ack<{ code: string }>,
+  ) => void;
   'challenge:join': (p: { code: string }, ack: Ack<{ code: string }>) => void;
   /**
    * Salas (party, sólo Arcade). El anfitrión abre la sala con el código que creó en la base
