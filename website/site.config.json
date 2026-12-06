@@ -1,6 +1,6 @@
 {
   "siteUrl": "https://polygoidiomas.com",
-  "appStoreUrl": "",
+  "appStoreUrl": "https://apps.apple.com/app/id6835429486",
   "playStoreUrl": "https://play.google.com/store/apps/details?id=com.polygoidioma.app",
   "contactEmail": "polygocontacto@gmail.com",
   "ownerName": "Jano Guarini",
@@ -31,7 +31,7 @@
     "androidSha256": []
   },
   "launch": {
-    "mode": "waitlist"
+    "mode": "stores"
   },
   "waitlist": {
     "endpoint": "https://wtymosvsymzoosxscnxi.supabase.co/functions/v1/waitlist-join",
