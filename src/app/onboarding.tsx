@@ -30,6 +30,7 @@ import {
 import { languageBackground } from '@/design-system/languageImages';
 import { SKIN_IMAGES } from '@/design-system/skinImages';
 import { WarmImages } from '@/features/perf/WarmImages';
+import { signOut } from '@/features/auth/api';
 import { FormMessage } from '@/features/auth/FormMessage';
 import { MascotBubble } from '@/features/onboarding/signup/MascotBubble';
 import { OptionTile } from '@/features/onboarding/signup/OptionTile';
@@ -252,6 +253,10 @@ export default function OnboardingScreen() {
             loading={checkingUsername || complete.isPending}
             onPress={() => void next()}
           />
+          {/* Primer paso: salir para entrar o registrarse con otra cuenta (vuelve a la bienvenida). */}
+          {isWelcome ? (
+            <Button label={t.otherAccount} variant="ghost" onPress={() => void signOut()} />
+          ) : null}
         </>
       }
     >
