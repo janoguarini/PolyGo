@@ -92,12 +92,12 @@ describe('Desafiar (centro de desafíos)', () => {
     );
   });
 
-  it('«Crear sala» con Plus abre la sala como anfitrión en el idioma elegido', async () => {
+  it('«Crear sala» con Plus abre la sala como anfitrión en el idioma que estudia', async () => {
     await render(<ChallengeFriendScreen />);
     await fireEvent.press(screen.getByRole('button', { name: /^Crear sala/ }));
     expect(mockReplace).toHaveBeenCalledWith({
       pathname: '/party',
-      params: { host: '1', language: 'en', difficulty: 'auto' },
+      params: { host: '1', language: 'en' },
     });
   });
 
@@ -126,31 +126,14 @@ describe('Desafiar (centro de desafíos)', () => {
     await fireEvent.press(screen.getByRole('button', { name: /^Crear código/ }));
     expect(mockReplace).toHaveBeenCalledWith({
       pathname: '/battle',
-      params: { challenge: 'host', game: 'word_rush', language: 'en', difficulty: 'auto' },
+      params: { challenge: 'host', game: 'word_rush', language: 'en' },
     });
   });
 
-  it('«Crear código» en otro idioma: el código es en el idioma elegido', async () => {
+  it('el centro no muestra idioma ni dificultad: se eligen al crear el código o en la sala', async () => {
     await render(<ChallengeFriendScreen />);
-    await fireEvent.press(screen.getByRole('radio', { name: 'Francés' }));
-    await fireEvent.press(screen.getByRole('button', { name: /^Crear código/ }));
-    expect(mockReplace).toHaveBeenCalledWith({
-      pathname: '/battle',
-      params: { challenge: 'host', game: 'word_rush', language: 'fr', difficulty: 'auto' },
-    });
-  });
-
-  it('«Crear código» con dificultad: el código lleva la elegida', async () => {
-    await render(<ChallengeFriendScreen />);
-    expect(screen.getByRole('radio', { name: 'Automática' }).props.accessibilityState).toEqual({
-      selected: true,
-    });
-    await fireEvent.press(screen.getByRole('radio', { name: 'Intermedio · B1' }));
-    await fireEvent.press(screen.getByRole('button', { name: /^Crear código/ }));
-    expect(mockReplace).toHaveBeenCalledWith({
-      pathname: '/battle',
-      params: { challenge: 'host', game: 'word_rush', language: 'en', difficulty: 'b1' },
-    });
+    expect(screen.queryByRole('radio', { name: 'Francés' })).toBeNull();
+    expect(screen.queryByRole('radio', { name: 'Automática' })).toBeNull();
   });
 
   it('sin amigos: invita a agregarlos', async () => {

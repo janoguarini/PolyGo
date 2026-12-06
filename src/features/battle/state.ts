@@ -8,6 +8,7 @@ import type {
   ErrorCode,
   MatchRating,
   PartyClosedReason,
+  PartyDifficulty,
   PartyLobby,
   PublicPlayer,
   QuestionView,
@@ -53,8 +54,16 @@ export interface BattleState {
   mode: BattleMode;
   /** Desafío a un amigo: partida entre personas que no mueve el ELO. */
   friendly: boolean;
-  /** Quien desafía, mientras espera al amigo. */
-  challenge: { code: string; expiresAt: number } | null;
+  /**
+   * Quien desafía, mientras espera al amigo: el código y lo elegido (idioma y dificultad; sin dato,
+   * el idioma que estudia y automática).
+   */
+  challenge: {
+    code: string;
+    expiresAt: number;
+    language?: string;
+    difficulty?: PartyDifficulty;
+  } | null;
   /**
    * Idioma de la partida (lo manda el servidor; en un amistoso, el que eligió quien desafía). null =
    * todavía no llegó o servidor viejo: el del perfil.
@@ -107,7 +116,13 @@ export type BattleAction =
   | { type: 'connection_error'; code: ErrorCode | 'connection' }
   | { type: 'joined'; mode: BattleMode }
   | { type: 'queue_status'; window: number; waitedMs: number; botCalibrationLeft?: number }
-  | { type: 'challenge_waiting'; code: string; expiresAt: number }
+  | {
+      type: 'challenge_waiting';
+      code: string;
+      expiresAt: number;
+      language?: string;
+      difficulty?: PartyDifficulty;
+    }
   | { type: 'snapshot'; snapshot: BattleSnapshot; receivedAt: number }
   | { type: 'question'; question: QuestionView }
   | { type: 'scores'; scores: ScoreLine[] }
@@ -208,7 +223,12 @@ export function battleReducer(state: BattleState, action: BattleAction): BattleS
       return {
         ...state,
         phase: 'searching',
-        challenge: { code: action.code, expiresAt: action.expiresAt },
+        challenge: {
+          code: action.code,
+          expiresAt: action.expiresAt,
+          ...(action.language ? { language: action.language } : {}),
+          ...(action.difficulty ? { difficulty: action.difficulty } : {}),
+        },
       };
 
     case 'snapshot':

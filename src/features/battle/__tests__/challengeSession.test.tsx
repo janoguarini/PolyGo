@@ -105,6 +105,62 @@ describe('desafío a un amigo por el servidor de partidas (= Ranked, sin ELO)', 
     expect(mockSocket.emitted).toEqual([{ event: 'challenge:host', payload: { code: 'ABC123' } }]);
   });
 
+  it('en la espera con código: la dificultad se reanuncia con el mismo código', async () => {
+    const { result } = await renderHook(() => useBattleSession(), { wrapper });
+    await act(async () => result.current.start('ranked', { role: 'host', language: 'en' }));
+    await flush();
+    mockSocket.emitted = [];
+    await act(async () => result.current.updateChallenge({ difficulty: 'b1' }));
+    await flush();
+    expect(mockCreate).toHaveBeenCalledTimes(1);
+    expect(mockSocket.emitted).toEqual([
+      { event: 'challenge:host', payload: { code: 'ABC123', difficulty: 'b1' } },
+    ]);
+    expect(useBattleStore.getState().challenge).toMatchObject({
+      code: 'ABC123',
+      language: 'en',
+      difficulty: 'b1',
+    });
+    // Al reconectarse, también con la dificultad.
+    mockSocket.emitted = [];
+    await act(async () => mockSocket.fire('connect'));
+    await flush();
+    expect(mockSocket.emitted).toEqual([
+      { event: 'challenge:host', payload: { code: 'ABC123', difficulty: 'b1' } },
+    ]);
+  });
+
+  it('en la espera con código: cambiar el idioma crea un código nuevo (con la dificultad elegida)', async () => {
+    const { result } = await renderHook(() => useBattleSession(), { wrapper });
+    await act(async () => result.current.start('ranked', { role: 'host', language: 'en' }));
+    await flush();
+    await act(async () => result.current.updateChallenge({ difficulty: 'a2' }));
+    mockCreate.mockResolvedValueOnce({ code: 'FRA456', expires_at: Date.now() + 120_000 });
+    mockSocket.emitted = [];
+    await act(async () => result.current.updateChallenge({ language: 'fr' }));
+    await flush();
+    expect(mockCreate).toHaveBeenLastCalledWith(undefined, 'fr');
+    expect(mockSocket.emitted).toEqual([
+      { event: 'challenge:host', payload: { code: 'FRA456', difficulty: 'a2' } },
+    ]);
+    expect(useBattleStore.getState().challenge).toMatchObject({
+      code: 'FRA456',
+      language: 'fr',
+      difficulty: 'a2',
+    });
+  });
+
+  it('un desafío dirigido a un amigo no se cambia desde la espera', async () => {
+    const { result } = await renderHook(() => useBattleSession(), { wrapper });
+    await act(async () => result.current.start('ranked', { role: 'host', inviteeId: 'beto' }));
+    await flush();
+    mockSocket.emitted = [];
+    await act(async () => result.current.updateChallenge({ language: 'fr' }));
+    await flush();
+    expect(mockCreate).toHaveBeenCalledTimes(1);
+    expect(mockSocket.emitted).toEqual([]);
+  });
+
   it('salir de la espera anula el desafío', async () => {
     const { result } = await renderHook(() => useBattleSession(), { wrapper });
     await act(async () => result.current.start('ranked', { role: 'host' }));

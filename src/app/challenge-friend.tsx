@@ -58,7 +58,8 @@ import { partyStrings } from '@/i18n/screens/party';
 
 /**
  * Desafiar. Sin amigo elegido es el centro de desafíos: «Tengo un código» (casillas que entran solas),
- * «Crear código» y «Crear sala» (en el idioma y la dificultad elegidos) y tus amigos con «Desafiar». Con `friend` (id) y `friendName`,
+ * «Crear código» (idioma y dificultad se eligen en la pantalla de espera, junto al código), «Crear
+ * sala» (se eligen dentro de la sala) y tus amigos con «Desafiar». Con `friend` (id) y `friendName`,
  * el desafío dirigido a ese amigo: elige el idioma (cualquiera con partidas, lo estudien o no) y el modo.
  */
 export default function ChallengeFriendScreen() {
@@ -87,9 +88,8 @@ function ChallengeHub() {
   const [joining, setJoining] = useState(false);
   const [now] = useState(() => Date.now());
   const studied = useMyProfile().data?.profile.target_language;
-  const [picked, setLanguage] = useState<string | null>(null);
-  const language = picked ?? defaultChallengeLanguage(studied);
-  const [difficulty, setDifficulty] = useState<PartyDifficulty>('auto');
+  // Arranca en el que estudia (si tiene partidas); se cambia en la espera del código o en la sala.
+  const language = defaultChallengeLanguage(studied);
   const mode = GAME_MODES.find((m) => m.id === DEFAULT_GAME_MODE) ?? GAME_MODES[0]!;
   const list = rankFriends(friends.data ?? []);
 
@@ -101,7 +101,7 @@ function ChallengeHub() {
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     router.replace({
       pathname: '/battle',
-      params: { challenge: 'host', game: mode.id, language, difficulty },
+      params: { challenge: 'host', game: mode.id, language },
     });
   };
   // El mismo casillero sirve para un desafío o para una sala: la base dice de qué es el código.
@@ -119,7 +119,7 @@ function ChallengeHub() {
   const createRoom = () => {
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     if (plus === false) return router.push('/plus');
-    router.replace({ pathname: '/party', params: { host: '1', language, difficulty } });
+    router.replace({ pathname: '/party', params: { host: '1', language } });
   };
 
   return (
@@ -192,22 +192,6 @@ function ChallengeHub() {
           </View>
         </LinearGradient>
       </Pressable>
-
-      {/* Idioma y dificultad del código (o la sala) que se crea: quien entra juega con los del código. */}
-      <Text variant="overline" color="textStrong" style={styles.overline}>
-        {s.pickLanguage}
-      </Text>
-      <ChallengeLanguagePicker
-        value={language}
-        onChange={setLanguage}
-        studied={studied}
-        studiedLabel={s.youStudy}
-      />
-
-      <Text variant="overline" color="textStrong" style={styles.overline}>
-        {s.pickDifficulty}
-      </Text>
-      <ChallengeDifficultyPicker value={difficulty} onChange={setDifficulty} />
 
       {joining ? (
         <Animated.View entering={FadeInDown.duration(220)}>

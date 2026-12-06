@@ -19,21 +19,56 @@ export function defaultChallengeLanguage(studied: string | null | undefined): st
     : CHALLENGE_LANGUAGES[0]!.code;
 }
 
-/** Grilla de banderas para elegir el idioma del desafío (uno a la vez). */
+/**
+ * Grilla de banderas para elegir el idioma del desafío (uno a la vez). `compact`: una sola fila de
+ * banderas, sin nombres a la vista (están en la etiqueta de accesibilidad).
+ */
 export function ChallengeLanguagePicker({
   value,
   onChange,
   studied,
   studiedLabel,
+  compact = false,
 }: {
   value: string;
   onChange: (code: string) => void;
   /** El que estudia el jugador: se marca con `studiedLabel`. */
   studied?: string | null;
   studiedLabel: string;
+  compact?: boolean;
 }) {
   const styles = useStyles();
   const ui = useInterfaceLanguage();
+  if (compact) {
+    return (
+      <View style={styles.row} accessibilityRole="radiogroup">
+        {CHALLENGE_LANGUAGES.map((l) => {
+          const selected = l.code === value;
+          const name = languageShortName(l.code, ui);
+          return (
+            <Pressable
+              key={l.code}
+              accessibilityRole="radio"
+              accessibilityState={{ selected }}
+              accessibilityLabel={l.code === studied ? `${name}, ${studiedLabel}` : name}
+              hitSlop={4}
+              onPress={() => {
+                void Haptics.selectionAsync();
+                onChange(l.code);
+              }}
+              style={({ pressed }) => [
+                styles.flagChip,
+                selected && styles.tileSelected,
+                pressed && styles.pressed,
+              ]}
+            >
+              <Text style={styles.flagSmall}>{l.flag}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+    );
+  }
   return (
     <View style={styles.grid} accessibilityRole="radiogroup">
       {CHALLENGE_LANGUAGES.map((l) => {
@@ -85,6 +120,18 @@ export function ChallengeLanguagePicker({
 const useStyles = themedStyles(() =>
   StyleSheet.create({
     grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+    row: { flexDirection: 'row', gap: spacing.xs },
+    flagChip: {
+      flex: 1,
+      height: 48,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: radii.md,
+      backgroundColor: colors.surface,
+      borderWidth: 1.5,
+      borderColor: colors.border,
+    },
+    flagSmall: { fontSize: 24, lineHeight: 30 },
     tile: {
       // Tres por fila (dos huecos de spacing.sm entre ellas).
       flexBasis: '30%',

@@ -99,6 +99,12 @@ export const battleScreenStrings = defineStrings({
     codeNote:
       'Amistoso: no mueve el ELO. Deja esta pantalla abierta mientras esperas; el código vence en 15 minutos.',
     cancelChallenge: 'Cancelar desafío',
+    waitingRival: 'Esperando rival…',
+    codeLanguage: 'IDIOMA',
+    codeDifficulty: 'DIFICULTAD',
+    yourCode: 'TU CÓDIGO',
+    languageChangesCode: 'Si cambias el idioma, el código cambia.',
+    creatingCode: 'Creando código…',
     playerA11y: (name: string, elo: string | null) =>
       `${name}, ${elo !== null ? `${elo} ELO` : 'sin posicionar'}`,
   },
@@ -173,6 +179,12 @@ export const battleScreenStrings = defineStrings({
     codeNote:
       'Friendly: ELO doesn’t change. Keep this screen open while you wait; the code expires in 15 minutes.',
     cancelChallenge: 'Cancel challenge',
+    waitingRival: 'Waiting for a rival…',
+    codeLanguage: 'LANGUAGE',
+    codeDifficulty: 'DIFFICULTY',
+    yourCode: 'YOUR CODE',
+    languageChangesCode: 'Changing the language changes the code.',
+    creatingCode: 'Creating code…',
     playerA11y: (name: string, elo: string | null) =>
       `${name}, ${elo !== null ? `${elo} ELO` : 'unranked'}`,
   },
@@ -244,6 +256,12 @@ export const battleScreenStrings = defineStrings({
     codeNote:
       'Amistoso: não mexe no ELO. Deixe esta tela aberta enquanto espera; o código expira em 15 minutos.',
     cancelChallenge: 'Cancelar desafio',
+    waitingRival: 'Esperando rival…',
+    codeLanguage: 'IDIOMA',
+    codeDifficulty: 'DIFICULDADE',
+    yourCode: 'SEU CÓDIGO',
+    languageChangesCode: 'Se você mudar o idioma, o código muda.',
+    creatingCode: 'Criando código…',
     playerA11y: (name: string, elo: string | null) =>
       `${name}, ${elo !== null ? `${elo} ELO` : 'sem classificação'}`,
   },
@@ -317,6 +335,12 @@ export const battleScreenStrings = defineStrings({
     codeNote:
       'Amichevole: l’ELO non cambia. Tieni aperta questa schermata mentre aspetti; il codice scade tra 15 minuti.',
     cancelChallenge: 'Annulla sfida',
+    waitingRival: 'In attesa di un rivale…',
+    codeLanguage: 'LINGUA',
+    codeDifficulty: 'DIFFICOLTÀ',
+    yourCode: 'IL TUO CODICE',
+    languageChangesCode: 'Se cambi la lingua, il codice cambia.',
+    creatingCode: 'Creazione del codice…',
     playerA11y: (name: string, elo: string | null) =>
       `${name}, ${elo !== null ? `${elo} ELO` : 'non classificato'}`,
   },
@@ -391,6 +415,12 @@ export const battleScreenStrings = defineStrings({
     codeNote:
       'Match amical : l’ELO ne bouge pas. Garde cet écran ouvert pendant que tu attends ; le code expire dans 15 minutes.',
     cancelChallenge: 'Annuler le défi',
+    waitingRival: 'En attente d’un rival…',
+    codeLanguage: 'LANGUE',
+    codeDifficulty: 'DIFFICULTÉ',
+    yourCode: 'TON CODE',
+    languageChangesCode: 'Si tu changes la langue, le code change.',
+    creatingCode: 'Création du code…',
     playerA11y: (name: string, elo: string | null) =>
       `${name}, ${elo !== null ? `${elo} ELO` : 'non classé'}`,
   },

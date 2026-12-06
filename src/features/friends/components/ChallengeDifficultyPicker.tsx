@@ -15,12 +15,58 @@ import { partyStrings } from '@/i18n/screens/party';
 export function ChallengeDifficultyPicker({
   value,
   onChange,
+  compact = false,
 }: {
   value: PartyDifficulty;
   onChange: (difficulty: PartyDifficulty) => void;
+  /** Una sola fila (✨ A1 A2 B1 B2 C1) y debajo el nombre y qué significa la elegida. */
+  compact?: boolean;
 }) {
   const styles = useStyles();
   const t = useStrings(partyStrings);
+  if (compact) {
+    return (
+      <View style={styles.wrap}>
+        <View style={styles.row} accessibilityRole="radiogroup">
+          {PARTY_DIFFICULTIES.map((d) => {
+            const selected = d === value;
+            const level = t.difficultyName[d].split(' · ')[1];
+            return (
+              <Pressable
+                key={d}
+                accessibilityRole="radio"
+                accessibilityState={{ selected }}
+                accessibilityLabel={t.difficultyName[d]}
+                accessibilityHint={t.difficultyHint[d]}
+                hitSlop={4}
+                onPress={() => {
+                  void Haptics.selectionAsync();
+                  onChange(d);
+                }}
+                style={({ pressed }) => [
+                  styles.chip,
+                  selected && styles.tileSelected,
+                  pressed && styles.pressed,
+                ]}
+              >
+                {level ? (
+                  <Text style={[styles.chipLevel, selected && styles.levelSelected]}>{level}</Text>
+                ) : (
+                  <Sparkles color={selected ? colors.gold : colors.primarySoft} size={18} />
+                )}
+              </Pressable>
+            );
+          })}
+        </View>
+        <Text variant="caption" align="center" color="textMuted" numberOfLines={2}>
+          <Text variant="caption" color="textStrong" style={styles.nameSelected}>
+            {t.difficultyName[value]}
+          </Text>
+          {` · ${t.difficultyHint[value]}`}
+        </Text>
+      </View>
+    );
+  }
   return (
     <View style={styles.wrap}>
       <View style={styles.grid} accessibilityRole="radiogroup">
@@ -78,6 +124,18 @@ const useStyles = themedStyles(() =>
   StyleSheet.create({
     wrap: { gap: spacing.sm },
     grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+    row: { flexDirection: 'row', gap: spacing.xs },
+    chip: {
+      flex: 1,
+      height: 44,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: radii.md,
+      backgroundColor: colors.surface,
+      borderWidth: 1.5,
+      borderColor: colors.border,
+    },
+    chipLevel: { fontSize: 16, lineHeight: 20, fontWeight: '900', color: colors.primarySoft },
     tile: {
       // Tres por fila, como los idiomas.
       flexBasis: '30%',

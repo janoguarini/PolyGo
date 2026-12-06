@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { Search, Share2, Swords, UserPlus, X } from 'lucide-react-native';
+import { Search, Share2, Swords, X } from 'lucide-react-native';
 import { useCallback, useEffect, useState } from 'react';
 import {
   ActivityIndicator,
@@ -17,7 +17,12 @@ import type { ArcadeAnswer } from '@shared/arcade';
 
 import { gameLink } from '@shared/gameLink';
 import { languageConfig } from '@shared/languages';
-import { WORD_RUSH, isPartyDifficulty, type BattleMode } from '@shared/protocol';
+import {
+  WORD_RUSH,
+  isPartyDifficulty,
+  type BattleMode,
+  type PartyDifficulty,
+} from '@shared/protocol';
 import { isPlaced } from '@shared/ranking';
 
 import {
@@ -33,7 +38,12 @@ import {
   spacing,
   useTheme,
 } from '@/design-system';
-import { ArcadeLobby } from '@/features/battle/arcade/ArcadeLobby';
+import {
+  ArcadeLobby,
+  PlayerBanner,
+  VersusDivider,
+  WaitingBanner,
+} from '@/features/battle/arcade/ArcadeLobby';
 import { ArcadeSearching } from '@/features/battle/arcade/ArcadeSearching';
 import { ArcadeStage } from '@/features/battle/arcade/ArcadeStage';
 import { arcade, arcadeText } from '@/features/battle/arcade/theme';
@@ -60,6 +70,8 @@ import { useBattleSession, useNow } from '@/features/battle/useBattleSession';
 import { battleStrings, cancelStrings } from '@/features/battle/strings';
 import { useLocalBattleSession, type ChallengeRole } from '@/features/battle/useLocalBattleSession';
 import { FramedAvatar } from '@/features/cosmetics/FramedAvatar';
+import { ChallengeDifficultyPicker } from '@/features/friends/components/ChallengeDifficultyPicker';
+import { ChallengeLanguagePicker } from '@/features/friends/components/ChallengeLanguagePicker';
 import { SessionLanguageProvider } from '@/features/learning/SessionLanguageProvider';
 import { setSpeechLanguage } from '@/features/learning/speech';
 import { useMyProfile } from '@/features/profile/hooks';
@@ -73,6 +85,7 @@ import { battleCountsForStreak, useRecordBattleStreak } from '@/features/battle/
 import { useCelebrationGate } from '@/features/learning/useCelebrationGate';
 import { track } from '@/lib/analytics';
 import { battleScreenStrings } from '@/i18n/screens/battle';
+import { challengeFriendStrings } from '@/i18n/screens/challenge-friend';
 import { avatarPhotoUrl } from '@/lib/avatarPhoto';
 
 function RankedUnavailable({ language }: { language: string }) {
@@ -165,7 +178,11 @@ interface Session {
   /** Word Rush (motor interno Arcade, sólo con el servidor de partidas). */
   arcadeAnswer?: (answer: ArcadeAnswer) => void;
   leave: () => void;
+  /** Esperando con un código: cambiar idioma (código nuevo) o dificultad. */
+  updateChallenge?: ChallengeUpdate;
 }
+
+type ChallengeUpdate = (settings: { language?: string; difficulty?: PartyDifficulty }) => void;
 
 /**
  * Ranked y práctica: Word Rush con el servidor de partidas. Si no aparece una persona, el servidor pone
@@ -407,6 +424,7 @@ function BattleView({
         onExit={celebration.guard(exit)}
         inviteeName={inviteeName}
         xpBefore={xpBefore}
+        onUpdateChallenge={session.updateChallenge}
       />
     </Screen>
   );
@@ -428,6 +446,7 @@ interface BodyProps {
   inviteeName?: string;
   /** XP de antes de la partida (de qué partida es: battleId). */
   xpBefore?: { battleId: string; xp: XpState | null } | null;
+  onUpdateChallenge?: ChallengeUpdate;
 }
 
 function Body({
@@ -439,6 +458,7 @@ function Body({
   onExit,
   inviteeName,
   xpBefore,
+  onUpdateChallenge,
 }: BodyProps) {
   useTheme();
   const t = useStrings(battleScreenStrings);
@@ -484,7 +504,13 @@ function Body({
     case 'searching': {
       if (state.challenge)
         return (
-          <ChallengeWaiting code={state.challenge.code} inviteeName={inviteeName} onExit={onExit} />
+          <ChallengeWaiting
+            code={state.challenge.code}
+            challenge={state.challenge}
+            inviteeName={inviteeName}
+            onExit={onExit}
+            onUpdate={onUpdateChallenge}
+          />
         );
       const waited = state.queue?.waitedMs ?? 0;
       const mm = Math.floor(waited / 60_000);
@@ -662,22 +688,32 @@ function Body({
 /** Quien desafía espera con el código a la vista y lo puede compartir. */
 function ChallengeWaiting({
   code,
+  challenge,
   inviteeName,
   onExit,
+  onUpdate,
 }: {
   code: string;
+  challenge: BattleState['challenge'];
   inviteeName?: string;
   onExit: () => void;
+  /** Cambiar idioma o dificultad mientras se espera (sólo con el servidor de partidas). */
+  onUpdate?: ChallengeUpdate;
 }) {
   useTheme();
   const t = useStrings(battleScreenStrings);
+  const cf = useStrings(challengeFriendStrings);
   // El idioma del desafío (el elegido al crearlo) o, sin dato, el que estudia.
   const chosen = useLocalSearchParams<{ language?: string }>().language;
-  const me = useMyProfile().data?.profile;
+  const profile = useMyProfile().data;
+  const me = profile?.profile;
+  const myRating = profile?.rating;
   const studied = me?.target_language;
   // Código de invitación de quien comparte: el enlace lo lleva para atribuir a quien se instale.
   const myRef = me?.public_code ?? null;
-  const language = languageConfig(chosen ?? studied).code;
+  const language = languageConfig(challenge?.language ?? chosen ?? studied).code;
+  // Idioma tocado en esta pantalla (hasta que llega el código nuevo con ese idioma).
+  const [pickedLanguage, setPickedLanguage] = useState<string | null>(null);
   const share = useCallback(() => {
     const link = gameLink(code, myRef);
     void Share.share({
@@ -704,33 +740,99 @@ function ChallengeWaiting({
       </View>
     );
   }
+  // Esperando con un código: como «¡Rival encontrado!» de Ranked (tú arriba, VS, el lugar del rival
+  // vacío), y debajo idioma, dificultad y el código para compartir. Todo en una pantalla.
+  const difficulty = challenge?.difficulty ?? 'auto';
+  // Cambió el idioma y el código nuevo todavía no llegó: no se muestra el viejo.
+  const refreshing = pickedLanguage !== null && pickedLanguage !== language;
+  const shownLanguage = pickedLanguage ?? language;
+  const rating = shownLanguage === studied ? myRating : undefined;
   return (
-    <View style={styles.center}>
-      <Card style={styles.searchCard}>
-        <UserPlus color={colors.primaryBright} size={40} />
-        <Text variant="title" align="center">
-          {t.challengeCreated}
+    <View style={styles.hostLobby}>
+      <View style={styles.versusStack}>
+        <PlayerBanner
+          compact
+          name={me?.username ?? t.you}
+          player={{
+            slot: 1,
+            username: me?.username ?? t.you,
+            avatarId: me?.avatar_id ?? 'fox',
+            avatarPath: me?.avatar_path ?? null,
+            frameId: me?.frame_id ?? null,
+            rating: rating?.rating ?? 0,
+            gamesPlayed: rating?.games_played ?? 0,
+            country: me?.region ?? null,
+          }}
+          override={{
+            avatarId: me?.avatar_id,
+            frameId: me?.frame_id,
+            backgroundId: me?.background_id,
+          }}
+        />
+        <VersusDivider />
+        <WaitingBanner compact label={t.waitingRival} />
+      </View>
+
+      {onUpdate ? (
+        <>
+          <View style={styles.pickRow}>
+            <Text variant="overline" color="textStrong" style={styles.pickLabel}>
+              {t.codeLanguage}
+            </Text>
+            <ChallengeLanguagePicker
+              compact
+              value={shownLanguage}
+              onChange={(code) => {
+                if (code === shownLanguage) return;
+                setPickedLanguage(code);
+                onUpdate({ language: code });
+              }}
+              studied={studied}
+              studiedLabel={cf.youStudy}
+            />
+          </View>
+          <View style={styles.pickRow}>
+            <Text variant="overline" color="textStrong" style={styles.pickLabel}>
+              {t.codeDifficulty}
+            </Text>
+            <ChallengeDifficultyPicker
+              compact
+              value={difficulty}
+              onChange={(d) => onUpdate({ difficulty: d })}
+            />
+          </View>
+        </>
+      ) : null}
+
+      <Card style={styles.codeCard}>
+        <Text variant="overline" color="primarySoft" align="center">
+          {t.yourCode}
         </Text>
-        <Text color="textMuted" align="center">
-          {t.passCode}
-        </Text>
-        <Text
-          variant="display"
-          align="center"
-          style={styles.code}
-          selectable
-          accessibilityLabel={t.codeA11y(code.split('').join(' '))}
-        >
-          {code}
-        </Text>
+        {refreshing ? (
+          <View style={styles.codeLoading}>
+            <ActivityIndicator color={colors.primaryBright} />
+            <Text variant="caption">{t.creatingCode}</Text>
+          </View>
+        ) : (
+          <Text
+            variant="display"
+            align="center"
+            style={styles.code}
+            selectable
+            accessibilityLabel={t.codeA11y(code.split('').join(' '))}
+          >
+            {code}
+          </Text>
+        )}
         <Button
           label={t.shareChallenge}
           size="lg"
+          disabled={refreshing}
           icon={<Share2 color={colors.onPrimary} size={20} />}
           onPress={share}
         />
         <Text variant="caption" align="center">
-          {t.codeNote}
+          {onUpdate ? `${t.languageChangesCode} ${t.codeNote}` : t.codeNote}
         </Text>
       </Card>
       <Button label={t.cancelChallenge} variant="ghost" onPress={onExit} />
@@ -790,6 +892,19 @@ const styles = StyleSheet.create({
   badgeRating: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   countdown: { fontSize: 96, lineHeight: 110 },
   code: { letterSpacing: 6 },
+  // Espera con código: versus arriba, idioma y dificultad, y el código; todo en una pantalla.
+  hostLobby: { gap: spacing.md, paddingVertical: spacing.sm },
+  versusStack: { gap: spacing.xs },
+  pickRow: { gap: spacing.xs },
+  pickLabel: { letterSpacing: 2 },
+  codeCard: { alignItems: 'stretch', gap: spacing.sm, paddingVertical: spacing.md },
+  codeLoading: {
+    height: 56,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.sm,
+  },
   arcadeRoot: { flex: 1, backgroundColor: arcade.bg },
   arcadeSafe: {
     flex: 1,

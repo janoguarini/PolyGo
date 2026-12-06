@@ -40,6 +40,9 @@ const PARTY_REJOIN_TRIES = 6;
 const PARTY_REJOIN_MS = 1_500;
 
 /** Entrar a una sala: el anfitrión la crea (requiere Plus) y los demás entran con el código. */
+/** Desafío propio (anfitrión). */
+type HostChallenge = Extract<ChallengeRole, { role: 'host' }>;
+
 export type PartyRole =
   | { role: 'host'; language?: string; difficulty?: PartyDifficulty }
   | { role: 'guest'; code: string };
@@ -79,6 +82,10 @@ export function useBattleSession() {
   const hostingRef = useRef<string | null>(null);
   /** Dificultad elegida para ese desafío (se reanuncia con ella al reconectar). */
   const hostDifficultyRef = useRef<PartyDifficulty | undefined>(undefined);
+  /** El desafío que se está esperando, tal como se pidió (para cambiarle idioma o dificultad). */
+  const hostChallengeRef = useRef<HostChallenge | null>(null);
+  /** Cada pedido de código nuevo: una respuesta vieja (idioma anterior) no pisa la nueva. */
+  const hostSeqRef = useRef(0);
   const declinePollRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   /** Sala en la que se está (para volver a entrar al reconectar y salir al cerrar la pantalla). */
   const partyRef = useRef<{
@@ -284,29 +291,21 @@ export function useBattleSession() {
   );
 
   /**
-   * Ranked o práctica: a la cola. Con un desafío a un amigo: la MISMA partida que Ranked, sin ELO. El
-   * anfitrión crea el desafío en la base (y avisa al amigo), y espera en el servidor con su código; el
-   * amigo entra con ese código.
+   * El anfitrión crea el desafío en la base (y avisa al amigo, si es dirigido) y espera en el servidor
+   * con su código. Crear uno nuevo anula el anterior en la base (create_friend_challenge).
    */
-  const start = useCallback(
-    (mode: BattleMode, challenge?: ChallengeRole) => {
-      stopDeclinePoll();
-      hostingRef.current = null;
-      dispatch({
-        type: 'connecting',
-        mode: challenge ? 'friendly' : mode,
-        friendly: Boolean(challenge),
-      });
-      if (!challenge) return withSocket((socket) => join(socket, mode));
-      if (challenge.role === 'guest') {
-        return withSocket((socket) => joinChallenge(socket, challenge.code));
-      }
+  const hostChallenge = useCallback(
+    (challenge: HostChallenge) => {
+      const seq = ++hostSeqRef.current;
+      hostChallengeRef.current = challenge;
       void (async () => {
         try {
           const created = await humanMatchApi.createChallenge(
             challenge.inviteeId,
             challenge.language,
           );
+          // Otro pedido más nuevo (cambió el idioma) o salió de la pantalla: éste ya no cuenta.
+          if (seq !== hostSeqRef.current) return;
           // Desafío dirigido: push al amigo (si falla, igual lo ve en la app abierta).
           if (challenge.inviteeId) notifyBattleInvite(created.code);
           hostingRef.current = created.code;
@@ -315,6 +314,8 @@ export function useBattleSession() {
             type: 'challenge_waiting',
             code: created.code,
             expiresAt: created.expires_at,
+            language: challenge.language,
+            difficulty: challenge.difficulty,
           });
           withSocket((socket) => host(socket, created.code));
           // Si el amigo lo rechaza, se avisa enseguida (la base lo sabe; el servidor no).
@@ -338,6 +339,7 @@ export function useBattleSession() {
           };
           declinePollRef.current = setTimeout(() => void poll(), DECLINE_POLL_MS);
         } catch (error) {
+          if (seq !== hostSeqRef.current) return;
           // Lo que dice la base (sin amistad, idioma sin partidas, límite…) se muestra tal cual; sólo
           // lo desconocido es «no pudimos conectar».
           const code = (error as { message?: string } | null)?.message;
@@ -348,7 +350,63 @@ export function useBattleSession() {
         }
       })();
     },
-    [dispatch, host, join, joinChallenge, stopDeclinePoll, withSocket],
+    [dispatch, host, withSocket],
+  );
+
+  /**
+   * Ranked o práctica: a la cola. Con un desafío a un amigo: la MISMA partida que Ranked, sin ELO. El
+   * anfitrión crea el desafío en la base (y avisa al amigo), y espera en el servidor con su código; el
+   * amigo entra con ese código.
+   */
+  const start = useCallback(
+    (mode: BattleMode, challenge?: ChallengeRole) => {
+      stopDeclinePoll();
+      hostingRef.current = null;
+      hostChallengeRef.current = null;
+      hostSeqRef.current++;
+      dispatch({
+        type: 'connecting',
+        mode: challenge ? 'friendly' : mode,
+        friendly: Boolean(challenge),
+      });
+      if (!challenge) return withSocket((socket) => join(socket, mode));
+      if (challenge.role === 'guest') {
+        return withSocket((socket) => joinChallenge(socket, challenge.code));
+      }
+      hostChallenge(challenge);
+    },
+    [dispatch, hostChallenge, join, joinChallenge, stopDeclinePoll, withSocket],
+  );
+
+  /**
+   * Mientras se espera con un código: cambiar la dificultad la reanuncia en el servidor con el mismo
+   * código; cambiar el idioma crea un código nuevo (el idioma queda guardado en la base con el código).
+   */
+  const updateChallenge = useCallback(
+    (settings: { language?: string; difficulty?: PartyDifficulty }) => {
+      const current = hostChallengeRef.current;
+      const state = useBattleStore.getState();
+      if (!current || current.inviteeId || !state.challenge) return;
+      const next: HostChallenge = { ...current, ...settings };
+      if (next.language !== current.language) {
+        stopDeclinePoll();
+        hostingRef.current = null;
+        return hostChallenge(next);
+      }
+      const code = hostingRef.current;
+      if (!code) return;
+      hostChallengeRef.current = next;
+      hostDifficultyRef.current = next.difficulty;
+      dispatch({
+        type: 'challenge_waiting',
+        code,
+        expiresAt: state.challenge.expiresAt,
+        language: next.language,
+        difficulty: next.difficulty,
+      });
+      withSocket((socket) => host(socket, code));
+    },
+    [dispatch, host, hostChallenge, stopDeclinePoll, withSocket],
   );
 
   /** Sala (party): el anfitrión la crea en la base (requiere Plus) y la abre; los demás entran. */
@@ -573,6 +631,8 @@ export function useBattleSession() {
     // Esperando al amigo: se anula el desafío (ya no puede entrar).
     const hosting = hostingRef.current;
     hostingRef.current = null;
+    hostChallengeRef.current = null;
+    hostSeqRef.current++;
     stopDeclinePoll();
     if (hosting) void humanMatchApi.cancelChallenge(hosting).catch(() => {});
     if (!socket) return;
@@ -583,6 +643,7 @@ export function useBattleSession() {
   useEffect(
     () => () => {
       stopDeclinePoll();
+      hostSeqRef.current++;
       if (hostingRef.current)
         void humanMatchApi.cancelChallenge(hostingRef.current).catch(() => {});
       hostingRef.current = null;
@@ -603,6 +664,7 @@ export function useBattleSession() {
     answer,
     arcadeAnswer,
     leave,
+    updateChallenge,
     startParty,
     startPartyGame,
     partySettings,

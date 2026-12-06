@@ -1,6 +1,15 @@
-import { Timer } from 'lucide-react-native';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import Animated, { FadeIn, ZoomIn, useReducedMotion } from 'react-native-reanimated';
+import { Timer, UserRound } from 'lucide-react-native';
+import { useEffect } from 'react';
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import Animated, {
+  FadeIn,
+  ZoomIn,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withRepeat,
+  withTiming,
+} from 'react-native-reanimated';
 
 import type { PublicPlayer } from '@shared/protocol';
 import { botCountryFor } from '@shared/botIdentities';
@@ -124,6 +133,60 @@ export function ArcadeLobby({
   );
 }
 
+/** El «VS» entre las dos tarjetas. */
+export function VersusDivider() {
+  return (
+    <View style={styles.vsRow} accessibilityElementsHidden importantForAccessibility="no">
+      <View style={styles.vsLine} />
+      <View style={styles.vsBadge}>
+        <Text style={styles.vsText}>VS</Text>
+      </View>
+      <View style={styles.vsLine} />
+    </View>
+  );
+}
+
+/**
+ * El lugar del rival mientras no hay rival: la misma tarjeta, vacía (borde punteado, silueta que late)
+ * y el texto de espera.
+ */
+export function WaitingBanner({ label, compact = false }: { label: string; compact?: boolean }) {
+  const reduceMotion = useReducedMotion();
+  const pulse = useSharedValue(1);
+  useEffect(() => {
+    if (reduceMotion) return;
+    pulse.value = withRepeat(withTiming(0.45, { duration: 900 }), -1, true);
+  }, [pulse, reduceMotion]);
+  const pulsing = useAnimatedStyle(() => ({ opacity: pulse.value }));
+  const size = compact ? 64 : 90;
+  return (
+    <View
+      style={[styles.banner, styles.waitingBanner, compact && styles.bannerCompact]}
+      accessible
+      accessibilityLabel={label}
+      accessibilityLiveRegion="polite"
+    >
+      <View style={styles.bannerContent}>
+        <Animated.View
+          style={[
+            styles.ghostAvatar,
+            { width: size, height: size, borderRadius: size / 2 },
+            pulsing,
+          ]}
+        >
+          <UserRound color={arcade.muted} size={size * 0.5} />
+        </Animated.View>
+        <View style={styles.bannerText}>
+          <Text style={[styles.bannerName, styles.waitingName]} numberOfLines={1}>
+            {label}
+          </Text>
+          <ActivityIndicator color={arcade.violetGlow} style={styles.waitingSpinner} />
+        </View>
+      </View>
+    </View>
+  );
+}
+
 function Versus({
   me,
   opponent,
@@ -141,13 +204,7 @@ function Versus({
   return (
     <View style={styles.versusStack}>
       <PlayerBanner player={me} name={youLabel} override={myLook} />
-      <View style={styles.vsRow} accessibilityElementsHidden importantForAccessibility="no">
-        <View style={styles.vsLine} />
-        <View style={styles.vsBadge}>
-          <Text style={styles.vsText}>VS</Text>
-        </View>
-        <View style={styles.vsLine} />
-      </View>
+      <VersusDivider />
       <PlayerBanner player={opponent} name={opponent?.username ?? '…'} seed={seed} />
     </View>
   );
@@ -155,19 +212,21 @@ function Versus({
 
 /**
  * Tarjeta de jugador a todo el ancho: su fondo de perfil completo, avatar con marco, nombre, ELO y
- * rango con su color. Mismo formato para vos y para el rival.
+ * rango con su color. Mismo formato para vos y para el rival. `compact`: más baja (espera con código).
  */
-function PlayerBanner({
+export function PlayerBanner({
   player,
   name,
   override,
   seed,
+  compact = false,
 }: {
   player: PublicPlayer | undefined;
   name: string;
   override?: MyLook;
   /** Id de la partida: con servidores que no mandan el país, el del bot varía por partida. */
   seed?: string | null;
+  compact?: boolean;
 }) {
   const t = useStrings(battleScreenStrings);
   const ranks = useRankLabels();
@@ -187,12 +246,15 @@ function PlayerBanner({
   const rank = rating !== undefined ? getRank(rating) : null;
   const a11y = `${t.playerA11y(name, placed ? String(rating ?? '') : null)}${countryLabel ? `, ${countryLabel}` : ''}`;
   return (
-    <ProfileBackdrop backgroundId={look.backgroundId} style={styles.banner}>
+    <ProfileBackdrop
+      backgroundId={look.backgroundId}
+      style={[styles.banner, compact && styles.bannerCompact]}
+    >
       <View style={styles.bannerContent} accessible accessibilityLabel={a11y}>
         <FramedAvatar
           avatarId={look.avatarId}
           photoUrl={avatarPhotoUrl(player?.avatarPath)}
-          size={look.frameId ? 84 : 90}
+          size={compact ? (look.frameId ? 60 : 64) : look.frameId ? 84 : 90}
           frameId={look.frameId}
           rating={rating}
         />
@@ -250,6 +312,25 @@ const styles = StyleSheet.create({
   // Altura FIJA e igual para todas las tarjetas (rival encontrado y «Prepárate»): el fondo se recorta
   // siempre igual, tenga o no la línea del país.
   banner: { alignSelf: 'stretch', height: 168, justifyContent: 'center', paddingVertical: 0 },
+  bannerCompact: { height: 112 },
+  waitingBanner: {
+    borderRadius: arcadeRadii.card,
+    borderWidth: 1.5,
+    borderStyle: 'dashed',
+    borderColor: arcade.border,
+    backgroundColor: arcade.card,
+    paddingHorizontal: 16,
+  },
+  ghostAvatar: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: arcade.cardRaised,
+    borderWidth: 1.5,
+    borderStyle: 'dashed',
+    borderColor: arcade.muted,
+  },
+  waitingName: { color: arcade.muted, fontSize: 20 },
+  waitingSpinner: { alignSelf: 'flex-start' },
   bannerText: { flex: 1, gap: 4 },
   bannerContent: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingHorizontal: 4 },
   bannerName: { color: arcade.text, fontSize: 26, fontWeight: '900' },
