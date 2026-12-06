@@ -1,5 +1,5 @@
 import * as Haptics from 'expo-haptics';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import type { Exercise } from '@shared/exercises';
@@ -33,6 +33,7 @@ export function ExercisePrompt({
   picture,
   emojis,
   blankFill,
+  tagAccessory,
 }: {
   exercise: Exercise;
   answered?: boolean;
@@ -54,6 +55,8 @@ export function ExercisePrompt({
   emojis?: readonly string[];
   /** «Completar»: lo que va dentro del hueco (la opción elegida o, ya corregida, la respuesta). */
   blankFill?: BlankFill | null;
+  /** A la derecha de la etiqueta del tipo, en la misma línea (el botón Pinyin en chino). */
+  tagAccessory?: ReactNode;
 }) {
   const styles = useStyles();
   const t = useStrings(promptStrings);
@@ -95,7 +98,14 @@ export function ExercisePrompt({
   return (
     <View style={[styles.wrapper, grows && styles.grow]}>
       <View style={styles.headingBlock}>
-        <ExerciseTag exercise={exercise} spoken={spoken} />
+        {tagAccessory ? (
+          <View style={styles.tagRow}>
+            <ExerciseTag exercise={exercise} spoken={spoken} />
+            {tagAccessory}
+          </View>
+        ) : (
+          <ExerciseTag exercise={exercise} spoken={spoken} />
+        )}
         <Text variant="heading">
           {spoken
             ? speakT.sayIn(language.code)
@@ -286,6 +296,12 @@ const useStyles = themedStyles(() =>
   StyleSheet.create({
     wrapper: { gap: spacing.lg },
     headingBlock: { gap: spacing.sm },
+    tagRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: spacing.md,
+    },
     grow: { flexGrow: 1 },
     // El estímulo, centrado en el espacio que queda debajo de la consigna.
     stage: { flexGrow: 1, justifyContent: 'center' },

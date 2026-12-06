@@ -17,6 +17,7 @@ import { pictureEmojis } from '@shared/wordRush';
 import { Button, ProgressBar, Text, colors, radii, spacing, themedStyles } from '@/design-system';
 import { useStrings } from '@/i18n';
 import { playSound } from '@/lib/sounds';
+import { useKeyboardVisible } from '@/lib/useKeyboardVisible';
 
 import type { WordRow } from '../api';
 import {
@@ -147,6 +148,9 @@ export function SessionPlayer({
   cheerEvery,
 }: Props) {
   const styles = useStyles();
+  // Con el teclado abierto (respuestas escritas) los espacios se achican: «Comprobar» queda a la
+  // vista encima del teclado, sin tener que cerrarlo.
+  const keyboardOpen = useKeyboardVisible();
   const t = useStrings(playerStrings);
   const [state, dispatch] = useReducer(playerReducer, exercises, (list) =>
     createPlayer(list, { maxRetries, answered }),
@@ -388,6 +392,23 @@ export function SessionPlayer({
           ? { value: picked.value, status: 'picked' }
           : null;
 
+  // Chino: mostrar u ocultar el pinyin encima de los caracteres. Va en la línea de la etiqueta del
+  // ejercicio (no en una fila propia): así no empuja todo hacia abajo y «Comprobar» entra sin scroll.
+  const pinyinToggle = readings ? (
+    <Pressable
+      accessibilityRole="switch"
+      accessibilityLabel={t.showPinyin}
+      accessibilityState={{ checked: showReadings }}
+      onPress={() => setShowReadings(!showReadings)}
+      hitSlop={8}
+      style={[styles.pinyin, showReadings && styles.pinyinOn]}
+    >
+      <Text variant="caption" color={showReadings ? 'textStrong' : 'textMuted'}>
+        {t.pinyin}
+      </Text>
+    </Pressable>
+  ) : null;
+
   return (
     <SafeAreaView style={styles.fill} edges={['top', 'bottom']}>
       <KeyboardAvoidingView
@@ -411,7 +432,10 @@ export function SessionPlayer({
           {cheerEvery ? <LessonStreak count={trailingCorrect(state.attempts)} /> : null}
         </View>
 
-        <DragScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+        <DragScrollView
+          contentContainerStyle={[styles.content, keyboardOpen && styles.contentKeyboard]}
+          keyboardShouldPersistTaps="handled"
+        >
           {badge ? (
             <View style={[styles.badge, { borderColor: badge.color }]}>
               <View style={[styles.badgeDot, { backgroundColor: badge.color }]} />
@@ -420,31 +444,15 @@ export function SessionPlayer({
               </Text>
             </View>
           ) : null}
-          {isRetry || readings ? (
+          {isRetry ? (
             <View style={styles.meta}>
-              {isRetry ? (
-                <Text variant="overline" color="streak">
-                  {t.mistakeReview}
-                </Text>
-              ) : null}
-              {readings ? (
-                // Chino: mostrar u ocultar el pinyin encima de los caracteres.
-                <Pressable
-                  accessibilityRole="switch"
-                  accessibilityLabel={t.showPinyin}
-                  accessibilityState={{ checked: showReadings }}
-                  onPress={() => setShowReadings(!showReadings)}
-                  hitSlop={8}
-                  style={[styles.pinyin, showReadings && styles.pinyinOn]}
-                >
-                  <Text variant="caption" color={showReadings ? 'textStrong' : 'textMuted'}>
-                    {t.pinyin}
-                  </Text>
-                </Pressable>
-              ) : null}
+              <Text variant="overline" color="streak">
+                {t.mistakeReview}
+              </Text>
             </View>
           ) : null}
           <ExercisePrompt
+            tagAccessory={pinyinToggle}
             exercise={shown}
             answered={state.phase === 'feedback'}
             spoken={speaking}
@@ -623,7 +631,6 @@ const useStyles = themedStyles(() =>
     badgeDot: { width: 8, height: 8, borderRadius: 4 },
     badgeText: { fontWeight: '800' },
     pinyin: {
-      marginLeft: 'auto',
       paddingHorizontal: spacing.md,
       height: 32,
       alignItems: 'center',
@@ -636,6 +643,7 @@ const useStyles = themedStyles(() =>
     cantListen: { alignSelf: 'center', paddingVertical: spacing.xs },
     flex: { flex: 1 },
     content: { padding: spacing.xl, paddingTop: spacing.lg, gap: spacing.xl, flexGrow: 1 },
+    contentKeyboard: { paddingTop: spacing.sm, paddingBottom: spacing.sm, gap: spacing.lg },
     feedback: { flex: 1, gap: spacing.xl },
     // Ocupa el hueco entre el enunciado y el panel, con el resumen centrado.
     recap: { flex: 1, justifyContent: 'center' },

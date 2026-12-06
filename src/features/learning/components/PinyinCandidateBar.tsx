@@ -63,7 +63,8 @@ export function PinyinCandidateBar({ candidates, typing, onPick, disabled }: Pro
 
 const useStyles = themedStyles(() =>
   StyleSheet.create({
-    bar: { minHeight: MIN_TOUCH + 20, justifyContent: 'center' },
+    // Justo el alto de un carácter (chip): sin margen de más, para que «Comprobar» quede cerca.
+    bar: { minHeight: MIN_TOUCH + 16, justifyContent: 'center' },
     row: { gap: spacing.sm, alignItems: 'center' },
     chip: {
       minWidth: MIN_TOUCH + 8,

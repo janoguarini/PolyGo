@@ -23,6 +23,7 @@ import { prefetchSpeech, speak } from '../speech';
 import { answerInputStrings } from '../strings';
 import { PinyinCandidateBar } from './PinyinCandidateBar';
 import { WordOrderBoard } from './WordOrderBoard';
+import { useKeyboardVisible } from '@/lib/useKeyboardVisible';
 
 interface Props {
   exercise: Exercise;
@@ -87,9 +88,13 @@ function AnswerLayout({
   alignTop?: boolean;
 }) {
   const styles = useStyles();
+  // Respuesta escrita con el teclado abierto: más junto, así «Comprobar» entra encima del teclado.
+  const compact = useKeyboardVisible() && alignTop;
   return (
-    <View style={styles.layout}>
-      <View style={[styles.body, alignTop && styles.bodyTop]}>{children}</View>
+    <View style={[styles.layout, compact && styles.layoutCompact]}>
+      <View style={[styles.body, alignTop && styles.bodyTop, compact && styles.bodyCompact]}>
+        {children}
+      </View>
       <View style={styles.footer}>{footer}</View>
     </View>
   );
@@ -499,6 +504,8 @@ const useStyles = themedStyles(() =>
     layout: { flexGrow: 1, gap: spacing.xl },
     body: { flexGrow: 1, justifyContent: 'center', gap: spacing.lg },
     bodyTop: { justifyContent: 'flex-start' },
+    layoutCompact: { gap: spacing.md },
+    bodyCompact: { gap: spacing.sm },
     footer: { gap: spacing.md },
     textArea: {
       minHeight: 120,
