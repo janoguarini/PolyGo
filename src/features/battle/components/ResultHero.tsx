@@ -4,7 +4,6 @@ import { useContext, useEffect } from 'react';
 import { Image, StyleSheet, View, useWindowDimensions } from 'react-native';
 import Animated, {
   Easing,
-  FadeIn,
   FadeInDown,
   useAnimatedStyle,
   useReducedMotion,
@@ -114,10 +113,8 @@ export function ResultHero({ outcome, ratingBefore, ratingAfter, placedBefore, s
       </Animated.View>
 
       {foxSize > 0 ? (
-        <Animated.View
-          entering={party ? pop(260, 9) : FadeIn.delay(150).duration(500)}
-          style={[styles.foxWrap, { width: foxSize, height: foxSize }]}
-        >
+        // El zorro aparece quieto, sin rebote ni zoom (moverse para adelante y atrás molesta).
+        <View style={[styles.foxWrap, { width: foxSize, height: foxSize }]}>
           <Image
             source={FOX[outcome]}
             style={styles.fox}
@@ -125,7 +122,7 @@ export function ResultHero({ outcome, ratingBefore, ratingAfter, placedBefore, s
             accessibilityIgnoresInvertColors
             accessibilityLabel={t[FOX_LABEL[outcome]]}
           />
-        </Animated.View>
+        </View>
       ) : null}
 
       {rated && !placedBefore && !win ? (

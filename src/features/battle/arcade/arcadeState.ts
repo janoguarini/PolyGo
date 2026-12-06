@@ -23,8 +23,10 @@ export interface ArcadeVerdict {
   correct: boolean;
   points: number;
   multiplier: number;
-  /** Aciertos seguidos después de este veredicto (0 si falló). */
-  combo: number;
+  /** Preguntas terminadas seguidas después de este veredicto (0 si falló). */
+  questionStreak: number;
+  /** El desafío terminó con este veredicto (en Connect, al completar el tablero). */
+  done: boolean;
   frenzy: boolean;
   /** Se cortó un combo de al menos 3. */
   comboBroken: boolean;
@@ -45,6 +47,11 @@ export interface ArcadeClientState {
   combo: number;
   multiplier: number;
   bestCombo: number;
+  /**
+   * Preguntas terminadas seguidas sin errores (sólo para el sonido). En Connect cada pareja suma al
+   * combo, pero acá el tablero entero cuenta como una pregunta, recién al completarlo.
+   */
+  questionStreak: number;
   /** Instante del servidor en que empieza el Frenesí. */
   frenzyAt: number | null;
   durationMs: number;
@@ -93,6 +100,7 @@ export function arcadeFromSnapshot(
     combo: s.combo,
     multiplier: comboMultiplier(s.combo),
     bestCombo: s.bestCombo,
+    questionStreak: previous?.questionStreak ?? 0,
     frenzyAt: s.frenzyAt,
     durationMs: s.durationMs,
     solved: currentView?.kind === 'connect' ? currentView.solved.map(([l, r]) => [l, r]) : [],
@@ -144,6 +152,11 @@ export function arcadeReducer(state: ArcadeClientState, action: ArcadeAction): A
     case 'arcade_result': {
       const r = action.result;
       const previousCombo = state.combo;
+      const questionStreak = !r.correct
+        ? 0
+        : r.done
+          ? state.questionStreak + 1
+          : state.questionStreak;
       const verdict: ArcadeVerdict = {
         id: (state.verdict?.id ?? 0) + 1,
         challengeIndex: r.challengeIndex,
@@ -151,7 +164,8 @@ export function arcadeReducer(state: ArcadeClientState, action: ArcadeAction): A
         correct: r.correct,
         points: r.points,
         multiplier: r.multiplier,
-        combo: r.combo,
+        questionStreak,
+        done: r.done,
         frenzy: r.frenzy,
         comboBroken: !r.correct && previousCombo >= 3,
         tierUp: r.correct && comboMultiplier(r.combo) > comboMultiplier(previousCombo),
@@ -163,6 +177,7 @@ export function arcadeReducer(state: ArcadeClientState, action: ArcadeAction): A
         combo: r.combo,
         multiplier: comboMultiplier(r.combo),
         bestCombo: Math.max(state.bestCombo, r.combo),
+        questionStreak,
         verdict,
       };
       if (r.kind !== 'connect') {
@@ -218,9 +233,13 @@ export function frenzyActive(
 }
 
 /**
- * Sonido de un veredicto: cada error, y el acierto sólo cada 3 seguidos (combo 3, 6, 9…). El resto
- * de los aciertos no suena (la vibración avisa igual). null = sin sonido.
+ * Sonido de un veredicto: cada error, y el acierto sólo al terminar cada 3 preguntas seguidas (3, 6,
+ * 9…). Una pregunta de varias partes (Connect) cuenta una vez, al completarla. El resto de los
+ * aciertos no suena (la vibración avisa igual). null = sin sonido.
  */
-export function verdictSound(v: Pick<ArcadeVerdict, 'correct' | 'combo'>): SoundEffect | null {
-  return answerSound(v.correct, v.combo);
+export function verdictSound(
+  v: Pick<ArcadeVerdict, 'correct' | 'done' | 'questionStreak'>,
+): SoundEffect | null {
+  if (v.correct && !v.done) return null;
+  return answerSound(v.correct, v.questionStreak);
 }

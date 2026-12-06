@@ -167,12 +167,32 @@ describe('estado arcade del cliente', () => {
     expect(frenzyActive(s, endsAt, 0, 160_000)).toBe(false);
   });
 
-  it('sonidos: sólo el acierto cada 3 seguidos, cada error suena', () => {
-    expect(verdictSound({ correct: true, combo: 1 })).toBeNull();
-    expect(verdictSound({ correct: true, combo: 2 })).toBeNull();
-    expect(verdictSound({ correct: true, combo: 3 })).toBe('correct');
-    expect(verdictSound({ correct: true, combo: 6 })).toBe('correct');
-    expect(verdictSound({ correct: false, combo: 0 })).toBe('incorrect');
+  it('sonidos: cada error, y el acierto al terminar cada 3 preguntas seguidas', () => {
+    expect(verdictSound({ correct: true, done: true, questionStreak: 2 })).toBeNull();
+    expect(verdictSound({ correct: true, done: true, questionStreak: 3 })).toBe('correct');
+    expect(verdictSound({ correct: true, done: true, questionStreak: 6 })).toBe('correct');
+    // Una parte de Connect no suena aunque la racha esté en 3: suena al completar el tablero.
+    expect(verdictSound({ correct: true, done: false, questionStreak: 3 })).toBeNull();
+    expect(verdictSound({ correct: false, done: false, questionStreak: 0 })).toBe('incorrect');
+  });
+
+  it('Connect cuenta como una sola pregunta para el sonido: suena al completarlo', () => {
+    const sounds: (string | null)[] = [];
+    let s = base();
+    const answer = (r: Partial<ArcadeAnswerResult>) => {
+      s = arcadeReducer(s, { type: 'arcade_result', result: result(r) });
+      sounds.push(verdictSound(s.verdict!));
+    };
+    answer({ challengeIndex: 0, combo: 1 });
+    answer({ challengeIndex: 0, combo: 2 });
+    // Tercera pregunta: un Connect de 4 parejas. No suena en la primera pareja, sí al terminar.
+    for (let i = 0; i < 4; i++) {
+      answer({ kind: 'connect', challengeIndex: 1, combo: 3 + i, done: i === 3, pair: [i, i] });
+    }
+    expect(s.questionStreak).toBe(3);
+    expect(sounds).toEqual([null, null, null, null, null, 'correct']);
+    answer({ correct: false, combo: 0 });
+    expect(s.questionStreak).toBe(0);
   });
 });
 
