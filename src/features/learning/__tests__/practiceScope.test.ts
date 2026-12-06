@@ -78,6 +78,14 @@ describe('practiceWords', () => {
     ).toEqual(['u1-0', 'u1-1', 'u1-2']);
   });
 
+  it('tema elegido (Repaso por tema, sin empezar): sólo palabras de esa unidad, del banco', () => {
+    const units = [unit('u1', 3), unit('u2', 0), unit('u3', 0)];
+    const pool = [...poolWords('u1', 15), ...poolWords('u3', 15)];
+    const picked = practiceWords(words('u1', 12), pool, units, 10, 's', 'u3');
+    expect(picked).toHaveLength(10);
+    expect(picked.every((w) => w.unit_id === 'u3')).toBe(true);
+  });
+
   it('si ninguna palabra cae en esas unidades, las aprendidas (como antes)', () => {
     expect(practiceWords(words('otra', 5), [], [unit('u1', 1)], 10, 's')).toHaveLength(5);
   });

@@ -38,12 +38,14 @@ export function practiceWords<W extends { id: string; unit_id: string | null }>(
   units: readonly UnitWithStatus[],
   size: number,
   seed: string,
+  /** Una unidad elegida (Repaso por tema de un tema sin empezar): sólo sus palabras. */
+  onlyUnit?: string,
 ): W[] {
   const byUnit = new Map<string, number>();
   for (const e of learned) {
     if (e.word.unit_id) byUnit.set(e.word.unit_id, (byUnit.get(e.word.unit_id) ?? 0) + 1);
   }
-  const ids = new Set(practiceUnitIds(units, byUnit));
+  const ids = new Set(onlyUnit ? [onlyUnit] : practiceUnitIds(units, byUnit));
   const inScope = (w: W) => w.unit_id !== null && ids.has(w.unit_id);
   const known = learned.map((e) => e.word).filter(inScope);
   const knownIds = new Set(known.map((w) => w.id));

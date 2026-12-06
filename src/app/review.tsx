@@ -149,7 +149,12 @@ function ReviewScreen() {
   if ((mode === 'smart' || mode === 'topic') && focus) {
     return <PlusReviewScreen mode={mode} focus={focus} />;
   }
-  return <LegacyReviewScreen mode={mode === 'mistakes' ? 'mistakes' : 'practice'} />;
+  return (
+    <LegacyReviewScreen
+      mode={mode === 'mistakes' ? 'mistakes' : 'practice'}
+      unit={mode === 'practice' ? params.unit : undefined}
+    />
+  );
 }
 
 function PlusUpsell({ mode }: { mode: 'smart' | 'topic' | 'coach' }) {
@@ -588,7 +593,8 @@ function PersistentHelp({
  * cobra su energía al terminar). Desde el cierre de la fase 5 el repaso básico ya no se juega acá: lo
  * arma, corrige y guarda el servidor.
  */
-function LegacyReviewScreen({ mode }: { mode: 'practice' | 'mistakes' }) {
+/** `unit`: practicar sólo esa unidad (un tema sin empezar de Repaso por tema), con palabras del banco. */
+function LegacyReviewScreen({ mode, unit }: { mode: 'practice' | 'mistakes'; unit?: string }) {
   useTheme();
   const t = useStrings(reviewStrings);
   const myWords = useMyWords();
@@ -607,7 +613,14 @@ function LegacyReviewScreen({ mode }: { mode: 'practice' | 'mistakes' }) {
     const due =
       mode === 'practice'
         ? curriculum.data
-          ? practiceWords(myWords.data, pool.data, curriculum.data.units, PRACTICE_SIZE, sessionId)
+          ? practiceWords(
+              myWords.data,
+              pool.data,
+              curriculum.data.units,
+              PRACTICE_SIZE,
+              sessionId,
+              unit,
+            )
           : shuffle(myWords.data, sessionId)
               .slice(0, PRACTICE_SIZE)
               .map((w) => w.word)

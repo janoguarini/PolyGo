@@ -148,11 +148,15 @@ export default function ReviewTopicsScreen() {
   const weakCount = topics.filter((x) => x.groups.struggling + x.groups.due > 0).length;
   const startedCount = topics.filter((x) => x.started).length;
   const levels = [...new Set(topics.map((x) => x.summary.unit.level))];
-  // Sin Plus → Plus. Con Plus: un tema empezado se repasa; uno sin empezar se empieza en Aprender
-  // (el repaso por tema sólo usa palabras que ya estudiaste).
+  // Sin Plus → Plus. Con Plus: un tema empezado se repasa (palabras que ya estudiaste, servidor); uno
+  // sin empezar abre una práctica de ese tema con las palabras del banco (nunca manda a Aprender).
   const open = (topic: Topic) => {
     if (locked) router.push('/plus');
-    else if (!topic.started) router.dismissTo('/');
+    else if (!topic.started)
+      router.push({
+        pathname: '/review',
+        params: { mode: 'practice', unit: topic.summary.unit.id },
+      });
     else
       router.push({ pathname: '/review', params: { mode: 'topic', unit: topic.summary.unit.id } });
   };

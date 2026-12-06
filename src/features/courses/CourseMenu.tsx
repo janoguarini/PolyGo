@@ -58,7 +58,15 @@ export function CourseMenu({
           style={({ pressed }) => [styles.language, pressed && styles.pressed]}
         >
           <Text style={styles.flag}>{language.flag}</Text>
-          <Text variant="overline" color="primarySoft">
+          {/* Nombres largos («CHINO MANDARÍN») se achican para leerse enteros junto a energía, Polys y racha. */}
+          <Text
+            variant="overline"
+            color="primarySoft"
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.6}
+            style={styles.name}
+          >
             {name.toUpperCase()}
             {beta ? ' · BETA' : ''}
           </Text>
@@ -86,9 +94,10 @@ export function CourseMenu({
 
 const useStyles = themedStyles(() =>
   StyleSheet.create({
-    anchor: { alignSelf: 'flex-start' },
+    anchor: { alignSelf: 'flex-start', maxWidth: '100%' },
     language: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
     flag: { fontSize: 20, lineHeight: 24 },
+    name: { flexShrink: 1 },
     chevronOpen: { transform: [{ rotate: '180deg' }] },
     pressed: { opacity: 0.7 },
     popover: {
