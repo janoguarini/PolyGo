@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef } from 'react';
 
 import { BOT_CONFIG } from '@shared/bots';
 import { activeCourseOf } from '@shared/courses';
-import { WORD_RUSH, type BattleMode } from '@shared/protocol';
+import { WORD_RUSH, type BattleMode, type PartyDifficulty } from '@shared/protocol';
 import {
   generateQuestions,
   pictureEmojis,
@@ -34,7 +34,14 @@ const QUEUE_POLL_MS = 1_500;
 /** Desafío a un amigo: quien lo crea espera con un código; el amigo entra con ese código. */
 /** Anfitrión: `language` = idioma elegido para el desafío (sin dato, el que estudia). */
 export type ChallengeRole =
-  { role: 'host'; inviteeId?: string; language?: string } | { role: 'guest'; code: string };
+  | {
+      role: 'host';
+      inviteeId?: string;
+      language?: string;
+      /** Dificultad del duelo con código (como en las salas); sin dato = automática. */
+      difficulty?: PartyDifficulty;
+    }
+  | { role: 'guest'; code: string };
 
 /**
  * Misma interfaz que useBattleSession, pero sin servidor de partidas (MVP con Supabase):

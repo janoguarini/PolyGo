@@ -17,7 +17,7 @@ import type { ArcadeAnswer } from '@shared/arcade';
 
 import { gameLink } from '@shared/gameLink';
 import { languageConfig } from '@shared/languages';
-import { WORD_RUSH, type BattleMode } from '@shared/protocol';
+import { WORD_RUSH, isPartyDifficulty, type BattleMode } from '@shared/protocol';
 import { isPlaced } from '@shared/ranking';
 
 import {
@@ -127,6 +127,8 @@ export default function BattleScreen() {
     game?: string;
     /** Idioma elegido para el desafío en /challenge-friend (puede no ser el que estudia). */
     language?: string;
+    /** Dificultad elegida al crear el código en /challenge-friend (como en las salas). */
+    difficulty?: string;
   }>();
   const targetLanguage = useMyProfile().data?.profile.target_language;
   const isChallenge = params.challenge === 'host' || Boolean(params.code);
@@ -138,7 +140,12 @@ export default function BattleScreen() {
   if (params.challenge === 'host') {
     return (
       <ChallengeBattle
-        challenge={{ role: 'host', inviteeId: params.friend, language: params.language }}
+        challenge={{
+          role: 'host',
+          inviteeId: params.friend,
+          language: params.language,
+          difficulty: isPartyDifficulty(params.difficulty) ? params.difficulty : undefined,
+        }}
         inviteeName={params.friend ? params.friendName : undefined}
       />
     );
@@ -191,7 +198,7 @@ function ChallengeBattle({
 }) {
   const session = useChallengeSession();
   // Otra partida: a quien invitaste lo volvés a invitar; con código, un código nuevo (en el mismo
-  // idioma de la partida que acaban de jugar).
+  // idioma de la partida que acaban de jugar; la dificultad la fija quien crea el código).
   const again = (): ChallengeRole =>
     challenge.role === 'host'
       ? challenge

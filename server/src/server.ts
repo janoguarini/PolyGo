@@ -151,6 +151,8 @@ interface WaitingHost {
   info: PlayerInfo;
   protocol: number;
   timer: unknown;
+  /** Dificultad elegida por el anfitrión (como en las salas); 'auto' = como siempre. */
+  difficulty: PartyDifficulty;
 }
 
 /**
@@ -698,7 +700,12 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
     // Amistoso en un idioma que alguno no estudia: no hay unidades suyas que cruzar, va por rango
     // (con el rating inicial para quien no tiene en ese idioma: Bronce, lo más básico).
     // Sala (party): también por rango (con hasta 50 personas, las unidades en común serían casi nada).
-    const byRank = mode === 'ranked' || mode === 'party' || humans.some((p) => p.outsideLanguage);
+    // Con dificultad fija (sala o duelo con código) también: las unidades en común la recortarían.
+    const byRank =
+      mode === 'ranked' ||
+      mode === 'party' ||
+      options.contentRating !== undefined ||
+      humans.some((p) => p.outsideLanguage);
     const units = byRank
       ? null
       : await store.rushUnits(
@@ -1285,6 +1292,7 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
             },
             protocol: protocolVersion,
             timer: null,
+            difficulty: isPartyDifficulty(payload?.difficulty) ? payload.difficulty : 'auto',
           };
           waiting.timer = clock.setTimeout(
             () => {
@@ -1347,7 +1355,14 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
             members,
             'friendly',
             [host.info, guest],
-            { rating: 'unrated', calibration: null, challengeCode: code },
+            {
+              rating: 'unrated',
+              calibration: null,
+              challengeCode: code,
+              ...(host.difficulty === 'auto'
+                ? {}
+                : { contentRating: PARTY_DIFFICULTY_RATING[host.difficulty] }),
+            },
             ARCADE_PROTOCOL_VERSION,
           );
         } catch (err) {

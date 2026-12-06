@@ -179,6 +179,43 @@ test('amistoso en el idioma que estudian los dos: como siempre (unidades comunes
   assert.deepEqual(store.rushUnitCalls, [['en', ['ana', 'beto']]]);
 });
 
+test('amistoso con dificultad elegida: el contenido va por rango (no por unidades comunes)', async () => {
+  const store = setup().addChallenge('DIF123', 'ana', 'beto', Date.now() + 120_000, 'en');
+  const url = await startServer(store);
+  const ana = await client(url, 'ana');
+  const beto = await client(url, 'beto');
+  assert.equal(
+    (await ana.emitWithAck('challenge:host', { code: 'DIF123', difficulty: 'a1' })).ok,
+    true,
+  );
+  const found = next(ana, 'match:found');
+  assert.equal((await beto.emitWithAck('challenge:join', { code: 'DIF123' })).ok, true);
+  const snap = await found;
+  assert.equal(snap.mode, 'friendly');
+  // Sus ratings no cambian (sigue sin ELO); el contenido lo fija la dificultad, sin rushUnits.
+  assert.deepEqual(
+    snap.players.map((p) => p.rating),
+    [1200, 900],
+  );
+  assert.deepEqual(store.rushUnitCalls, []);
+});
+
+test('amistoso con dificultad inválida o «auto»: como siempre', async () => {
+  const store = setup().addChallenge('AUT123', 'ana', 'beto', Date.now() + 120_000, 'en');
+  const url = await startServer(store);
+  const ana = await client(url, 'ana');
+  const beto = await client(url, 'beto');
+  const res = await ana.emitWithAck('challenge:host', {
+    code: 'AUT123',
+    difficulty: 'imposible' as never,
+  });
+  assert.equal(res.ok, true);
+  const found = next(ana, 'match:found');
+  assert.equal((await beto.emitWithAck('challenge:join', { code: 'AUT123' })).ok, true);
+  await found;
+  assert.deepEqual(store.rushUnitCalls, [['en', ['ana', 'beto']]]);
+});
+
 test('si el anfitrión no está esperando, el amigo recibe host_gone', async () => {
   const store = setup().addChallenge('NOHOST', 'ana');
   const url = await startServer(store);

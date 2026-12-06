@@ -17,6 +17,8 @@ import { useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 
+import type { PartyDifficulty } from '@shared/protocol';
+
 import {
   Button,
   Card,
@@ -42,6 +44,7 @@ import { useFriends, type FriendEntry } from '@/features/friends/api';
 import { usePlus } from '@/features/plus/api';
 import { ChallengeAction } from '@/features/friends/components/ChallengeFriendsCard';
 import { ChallengeCodeEntry } from '@/features/friends/components/ChallengeCodeEntry';
+import { ChallengeDifficultyPicker } from '@/features/friends/components/ChallengeDifficultyPicker';
 import {
   ChallengeLanguagePicker,
   defaultChallengeLanguage,
@@ -55,7 +58,7 @@ import { partyStrings } from '@/i18n/screens/party';
 
 /**
  * Desafiar. Sin amigo elegido es el centro de desafíos: «Tengo un código» (casillas que entran solas),
- * «Crear código» (en el idioma elegido) y tus amigos con «Desafiar». Con `friend` (id) y `friendName`,
+ * «Crear código» y «Crear sala» (en el idioma y la dificultad elegidos) y tus amigos con «Desafiar». Con `friend` (id) y `friendName`,
  * el desafío dirigido a ese amigo: elige el idioma (cualquiera con partidas, lo estudien o no) y el modo.
  */
 export default function ChallengeFriendScreen() {
@@ -86,6 +89,7 @@ function ChallengeHub() {
   const studied = useMyProfile().data?.profile.target_language;
   const [picked, setLanguage] = useState<string | null>(null);
   const language = picked ?? defaultChallengeLanguage(studied);
+  const [difficulty, setDifficulty] = useState<PartyDifficulty>('auto');
   const mode = GAME_MODES.find((m) => m.id === DEFAULT_GAME_MODE) ?? GAME_MODES[0]!;
   const list = rankFriends(friends.data ?? []);
 
@@ -97,7 +101,7 @@ function ChallengeHub() {
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     router.replace({
       pathname: '/battle',
-      params: { challenge: 'host', game: mode.id, language },
+      params: { challenge: 'host', game: mode.id, language, difficulty },
     });
   };
   // El mismo casillero sirve para un desafío o para una sala: la base dice de qué es el código.
@@ -115,7 +119,7 @@ function ChallengeHub() {
   const createRoom = () => {
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     if (plus === false) return router.push('/plus');
-    router.replace({ pathname: '/party', params: { host: '1', language } });
+    router.replace({ pathname: '/party', params: { host: '1', language, difficulty } });
   };
 
   return (
@@ -189,7 +193,7 @@ function ChallengeHub() {
         </LinearGradient>
       </Pressable>
 
-      {/* El idioma del código que se crea (quien entra con un código juega en el de ese código). */}
+      {/* Idioma y dificultad del código (o la sala) que se crea: quien entra juega con los del código. */}
       <Text variant="overline" color="textStrong" style={styles.overline}>
         {s.pickLanguage}
       </Text>
@@ -199,6 +203,11 @@ function ChallengeHub() {
         studied={studied}
         studiedLabel={s.youStudy}
       />
+
+      <Text variant="overline" color="textStrong" style={styles.overline}>
+        {s.pickDifficulty}
+      </Text>
+      <ChallengeDifficultyPicker value={difficulty} onChange={setDifficulty} />
 
       {joining ? (
         <Animated.View entering={FadeInDown.duration(220)}>
@@ -336,6 +345,7 @@ function DirectChallenge({ friendId, friendName }: { friendId: string; friendNam
   const studied = useMyProfile().data?.profile.target_language;
   const [picked, setLanguage] = useState<string | null>(null);
   const language = picked ?? defaultChallengeLanguage(studied);
+  const [difficulty, setDifficulty] = useState<PartyDifficulty>('auto');
 
   const friend = friends.data?.find((f) => f.userId === friendId && f.state === 'friends');
   const name = friend?.username ?? friendName;
@@ -349,6 +359,7 @@ function DirectChallenge({ friendId, friendName }: { friendId: string; friendNam
         friendName: name ?? '',
         game: mode,
         language,
+        difficulty,
       },
     });
   };
@@ -404,6 +415,11 @@ function DirectChallenge({ friendId, friendName }: { friendId: string; friendNam
       <Text variant="caption" style={styles.hint}>
         {s.languageNote}
       </Text>
+
+      <Text variant="overline" color="textStrong" style={styles.overline}>
+        {s.pickDifficulty}
+      </Text>
+      <ChallengeDifficultyPicker value={difficulty} onChange={setDifficulty} />
 
       <Text variant="overline" color="textStrong" style={styles.overline}>
         {s.pickMode}

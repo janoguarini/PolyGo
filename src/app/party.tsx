@@ -14,7 +14,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { gameLink } from '@shared/gameLink';
-import type { PartySettings } from '@shared/protocol';
+import { isPartyDifficulty, type PartySettings } from '@shared/protocol';
 
 import { ArcadeStage } from '@/features/battle/arcade/ArcadeStage';
 import { arcade, arcadeText } from '@/features/battle/arcade/theme';
@@ -42,7 +42,12 @@ import { track } from '@/lib/analytics';
  * ven el podio y su puesto; después vuelven a la sala para jugar otra.
  */
 export default function PartyScreen() {
-  const params = useLocalSearchParams<{ host?: string; language?: string; code?: string }>();
+  const params = useLocalSearchParams<{
+    host?: string;
+    language?: string;
+    difficulty?: string;
+    code?: string;
+  }>();
   const t = useStrings(partyStrings);
   const session = useBattleSession();
   const state = useBattleStore();
@@ -54,7 +59,11 @@ export default function PartyScreen() {
     if (!battleServerConfigured) return;
     if (isHost) {
       track('party_created', { language: params.language ?? null });
-      session.startParty({ role: 'host', language: params.language });
+      session.startParty({
+        role: 'host',
+        language: params.language,
+        difficulty: isPartyDifficulty(params.difficulty) ? params.difficulty : undefined,
+      });
     } else if (params.code) {
       track('party_joined', {});
       session.startParty({ role: 'guest', code: params.code });

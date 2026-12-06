@@ -3,7 +3,13 @@ import * as Haptics from 'expo-haptics';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import type { ArcadeAnswer } from '@shared/arcade';
-import type { BattleFinish, BattleMode, ErrorCode, PartySettings } from '@shared/protocol';
+import type {
+  BattleFinish,
+  BattleMode,
+  ErrorCode,
+  PartyDifficulty,
+  PartySettings,
+} from '@shared/protocol';
 
 import { notifyBattleInvite } from '@/features/friends/push';
 import { prefetchSpeech } from '@/features/learning/speech';
@@ -34,7 +40,9 @@ const PARTY_REJOIN_TRIES = 6;
 const PARTY_REJOIN_MS = 1_500;
 
 /** Entrar a una sala: el anfitrión la crea (requiere Plus) y los demás entran con el código. */
-export type PartyRole = { role: 'host'; language?: string } | { role: 'guest'; code: string };
+export type PartyRole =
+  | { role: 'host'; language?: string; difficulty?: PartyDifficulty }
+  | { role: 'guest'; code: string };
 
 /**
  * Conecta la pantalla de batalla con el servidor. Un socket por pantalla: al salir se cierra
@@ -69,6 +77,8 @@ export function useBattleSession() {
   );
   /** Desafío propio mientras se espera al amigo (para reanunciarlo al reconectar y anularlo al salir). */
   const hostingRef = useRef<string | null>(null);
+  /** Dificultad elegida para ese desafío (se reanuncia con ella al reconectar). */
+  const hostDifficultyRef = useRef<PartyDifficulty | undefined>(undefined);
   const declinePollRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   /** Sala en la que se está (para volver a entrar al reconectar y salir al cerrar la pantalla). */
   const partyRef = useRef<{
@@ -129,7 +139,10 @@ export function useBattleSession() {
     (socket: BattleSocket, code: string) => {
       socket
         .timeout(ACK_TIMEOUT_MS)
-        .emitWithAck('challenge:host', { code })
+        .emitWithAck('challenge:host', {
+          code,
+          ...(hostDifficultyRef.current ? { difficulty: hostDifficultyRef.current } : {}),
+        })
         .then((res) => {
           if (!res.ok) {
             hostingRef.current = null;
@@ -297,6 +310,7 @@ export function useBattleSession() {
           // Desafío dirigido: push al amigo (si falla, igual lo ve en la app abierta).
           if (challenge.inviteeId) notifyBattleInvite(created.code);
           hostingRef.current = created.code;
+          hostDifficultyRef.current = challenge.difficulty;
           dispatch({
             type: 'challenge_waiting',
             code: created.code,
@@ -349,7 +363,11 @@ export function useBattleSession() {
       void (async () => {
         try {
           const created = await partyApi.create(role.language);
-          partyRef.current = { role: 'host', code: created.code };
+          partyRef.current = {
+            role: 'host',
+            code: created.code,
+            ...(role.difficulty ? { settings: { difficulty: role.difficulty } } : {}),
+          };
           withSocket((socket) => enterParty(socket));
         } catch (error) {
           const code = (error as { message?: string } | null)?.message;

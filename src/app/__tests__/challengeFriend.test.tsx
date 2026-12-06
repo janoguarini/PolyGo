@@ -97,7 +97,7 @@ describe('Desafiar (centro de desafíos)', () => {
     await fireEvent.press(screen.getByRole('button', { name: /^Crear sala/ }));
     expect(mockReplace).toHaveBeenCalledWith({
       pathname: '/party',
-      params: { host: '1', language: 'en' },
+      params: { host: '1', language: 'en', difficulty: 'auto' },
     });
   });
 
@@ -126,7 +126,7 @@ describe('Desafiar (centro de desafíos)', () => {
     await fireEvent.press(screen.getByRole('button', { name: /^Crear código/ }));
     expect(mockReplace).toHaveBeenCalledWith({
       pathname: '/battle',
-      params: { challenge: 'host', game: 'word_rush', language: 'en' },
+      params: { challenge: 'host', game: 'word_rush', language: 'en', difficulty: 'auto' },
     });
   });
 
@@ -136,7 +136,20 @@ describe('Desafiar (centro de desafíos)', () => {
     await fireEvent.press(screen.getByRole('button', { name: /^Crear código/ }));
     expect(mockReplace).toHaveBeenCalledWith({
       pathname: '/battle',
-      params: { challenge: 'host', game: 'word_rush', language: 'fr' },
+      params: { challenge: 'host', game: 'word_rush', language: 'fr', difficulty: 'auto' },
+    });
+  });
+
+  it('«Crear código» con dificultad: el código lleva la elegida', async () => {
+    await render(<ChallengeFriendScreen />);
+    expect(screen.getByRole('radio', { name: 'Automática' }).props.accessibilityState).toEqual({
+      selected: true,
+    });
+    await fireEvent.press(screen.getByRole('radio', { name: 'Intermedio · B1' }));
+    await fireEvent.press(screen.getByRole('button', { name: /^Crear código/ }));
+    expect(mockReplace).toHaveBeenCalledWith({
+      pathname: '/battle',
+      params: { challenge: 'host', game: 'word_rush', language: 'en', difficulty: 'b1' },
     });
   });
 
@@ -178,6 +191,7 @@ describe('Desafiar (centro de desafíos)', () => {
         friendName: 'ana',
         game: 'word_rush',
         language: 'en',
+        difficulty: 'auto',
       },
     });
   });
@@ -199,6 +213,7 @@ describe('Desafiar (centro de desafíos)', () => {
         friendName: 'ana',
         game: 'word_rush',
         language: 'it',
+        difficulty: 'auto',
       },
     });
   });
