@@ -6,6 +6,7 @@ import {
   type ChallengeView,
 } from '@shared/arcade';
 import type { SoundEffect } from '@/lib/sounds';
+import { answerSound } from '../answerSound';
 
 /**
  * Estado arcade de la pantalla (protocolo 3). Es un reflejo del servidor con UNA licencia: al
@@ -22,6 +23,8 @@ export interface ArcadeVerdict {
   correct: boolean;
   points: number;
   multiplier: number;
+  /** Aciertos seguidos después de este veredicto (0 si falló). */
+  combo: number;
   frenzy: boolean;
   /** Se cortó un combo de al menos 3. */
   comboBroken: boolean;
@@ -148,6 +151,7 @@ export function arcadeReducer(state: ArcadeClientState, action: ArcadeAction): A
         correct: r.correct,
         points: r.points,
         multiplier: r.multiplier,
+        combo: r.combo,
         frenzy: r.frenzy,
         comboBroken: !r.correct && previousCombo >= 3,
         tierUp: r.correct && comboMultiplier(r.combo) > comboMultiplier(previousCombo),
@@ -214,15 +218,9 @@ export function frenzyActive(
 }
 
 /**
- * Sonido de un veredicto: subir de multiplicador (tono creciente), cortar un combo, fallar o acertar.
- * null = sin sonido.
+ * Sonido de un veredicto: cada error, y el acierto sólo cada 3 seguidos (combo 3, 6, 9…). El resto
+ * de los aciertos no suena (la vibración avisa igual). null = sin sonido.
  */
-export function verdictSound(
-  v: Pick<ArcadeVerdict, 'correct' | 'comboBroken' | 'tierUp' | 'multiplier'>,
-): SoundEffect | null {
-  if (v.correct) {
-    if (v.tierUp) return v.multiplier >= 4 ? 'streak3' : v.multiplier === 3 ? 'streak2' : 'streak1';
-    return 'correct';
-  }
-  return v.comboBroken ? 'streakLost' : 'incorrect';
+export function verdictSound(v: Pick<ArcadeVerdict, 'correct' | 'combo'>): SoundEffect | null {
+  return answerSound(v.correct, v.combo);
 }

@@ -20,7 +20,7 @@ import type { ArcadeAnswer, ChallengeKind, ChallengeView } from '@shared/arcade'
 import { SessionLanguageProvider } from '@/features/learning/SessionLanguageProvider';
 import { prefetchSpeech } from '@/features/learning/speech';
 import { useStrings } from '@/i18n';
-import { playSound } from '@/lib/sounds';
+import { playSound, RANKED_VOLUME } from '@/lib/sounds';
 
 import { ArcadeHud, type PartyStanding } from './ArcadeHud';
 import { currentChallenge, frenzyActive, type ArcadeVerdict } from './arcadeState';
@@ -254,7 +254,7 @@ function FrenzyBorder({ active }: { active: boolean }) {
 
 /**
  * Cartel del Frenesí: 1,6 s en la franja de arriba (debajo del marcador), sobre el «+114». No pausa
- * nada ni recibe toques. Vibración y sonido una sola vez al activarse.
+ * nada ni recibe toques. Vibración y sonido (volumen de Ranked) una sola vez al activarse: avisa que empieza el x2.
  */
 function FrenzyBanner({ active }: { active: boolean }) {
   const t = useStrings(arcadeStrings);
@@ -266,7 +266,7 @@ function FrenzyBanner({ active }: { active: boolean }) {
     if (!active || fired.current) return;
     fired.current = true;
     setBanner(true);
-    playSound('streak3');
+    playSound('streak3', { volume: RANKED_VOLUME });
     void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
     const timer = setTimeout(() => setBanner(false), 1_600);
     return () => clearTimeout(timer);

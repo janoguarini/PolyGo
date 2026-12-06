@@ -7,7 +7,7 @@ import type { BattleFinish, BattleMode, ErrorCode, PartySettings } from '@shared
 
 import { notifyBattleInvite } from '@/features/friends/push';
 import { prefetchSpeech } from '@/features/learning/speech';
-import { playSound } from '@/lib/sounds';
+import { playSound, RANKED_VOLUME } from '@/lib/sounds';
 
 import { answerSound } from './answerSound';
 import { currentChallenge, verdictSound } from './arcade/arcadeState';
@@ -430,8 +430,8 @@ export function useBattleSession() {
           const chosen =
             typeof choice === 'number' ? choice : res.data.correct ? res.data.correctOption : -1;
           dispatch({ type: 'answer_result', result: res.data, chosen });
-          const sound = answerSound(res.data.correct, res.data.streak ?? 0, state.streak);
-          if (sound) playSound(sound);
+          const sound = answerSound(res.data.correct, res.data.streak ?? 0);
+          if (sound) playSound(sound, { volume: RANKED_VOLUME });
           void Haptics.notificationAsync(
             res.data.correct
               ? Haptics.NotificationFeedbackType.Success
@@ -516,7 +516,7 @@ export function useBattleSession() {
           dispatch({ type: 'arcade_result', result: res.data });
           const verdict = useBattleStore.getState().arcade?.verdict;
           const sound = verdict ? verdictSound(verdict) : null;
-          if (sound) playSound(sound);
+          if (sound) playSound(sound, { volume: RANKED_VOLUME });
           if (res.data.correct) {
             void Haptics.impactAsync(
               verdict?.tierUp

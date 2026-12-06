@@ -167,22 +167,12 @@ describe('estado arcade del cliente', () => {
     expect(frenzyActive(s, endsAt, 0, 160_000)).toBe(false);
   });
 
-  it('sonidos: tono creciente por escalón, combo perdido, error', () => {
-    expect(verdictSound({ correct: true, tierUp: true, multiplier: 2, comboBroken: false })).toBe(
-      'streak1',
-    );
-    expect(verdictSound({ correct: true, tierUp: true, multiplier: 4, comboBroken: false })).toBe(
-      'streak3',
-    );
-    expect(verdictSound({ correct: true, tierUp: false, multiplier: 3, comboBroken: false })).toBe(
-      'correct',
-    );
-    expect(verdictSound({ correct: false, tierUp: false, multiplier: 1, comboBroken: true })).toBe(
-      'streakLost',
-    );
-    expect(verdictSound({ correct: false, tierUp: false, multiplier: 1, comboBroken: false })).toBe(
-      'incorrect',
-    );
+  it('sonidos: sólo el acierto cada 3 seguidos, cada error suena', () => {
+    expect(verdictSound({ correct: true, combo: 1 })).toBeNull();
+    expect(verdictSound({ correct: true, combo: 2 })).toBeNull();
+    expect(verdictSound({ correct: true, combo: 3 })).toBe('correct');
+    expect(verdictSound({ correct: true, combo: 6 })).toBe('correct');
+    expect(verdictSound({ correct: false, combo: 0 })).toBe('incorrect');
   });
 });
 

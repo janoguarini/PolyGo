@@ -201,6 +201,7 @@ describe('Word Rush en juego', () => {
           correct: true,
           points: 400,
           multiplier: 4,
+          combo: 12,
           frenzy: false,
           comboBroken: false,
           tierUp: false,

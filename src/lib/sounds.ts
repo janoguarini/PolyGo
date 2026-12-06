@@ -67,10 +67,15 @@ export function preloadSounds() {
   for (const name of Object.keys(SOURCES) as SoundEffect[]) player(name);
 }
 
-export function playSound(name: SoundEffect) {
+/** Volumen de los efectos de Ranked: suenan seguido y a todo volumen molestan. */
+export const RANKED_VOLUME = 0.45;
+
+export function playSound(name: SoundEffect, options?: { volume?: number }) {
   if (!effectsEnabled) return;
   try {
     const p = player(name);
+    // Los reproductores se comparten: cada llamada fija su volumen (sin opción, el normal).
+    p.volume = options?.volume ?? 1;
     // Si ya sonó, queda al final: se rebobina antes de reproducir.
     void p
       .seekTo(0)

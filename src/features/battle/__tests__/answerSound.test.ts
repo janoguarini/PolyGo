@@ -1,19 +1,16 @@
 import { answerSound } from '../answerSound';
 
 describe('answerSound', () => {
-  it('sólo suena cada 5 aciertos seguidos, subiendo de tono', () => {
-    const sounds = Array.from({ length: 20 }, (_, i) => answerSound(true, i + 1, i));
+  it('sólo suena el acierto cada 3 seguidos, siempre el mismo sonido', () => {
+    const sounds = Array.from({ length: 9 }, (_, i) => answerSound(true, i + 1));
     expect(sounds.map((s, i) => (s ? `${i + 1}:${s}` : null)).filter(Boolean)).toEqual([
-      '5:streak1',
-      '10:streak2',
-      '15:streak3',
-      '20:streak3',
+      '3:correct',
+      '6:correct',
+      '9:correct',
     ]);
   });
 
-  it('un error sólo suena si corta una racha de al menos 5', () => {
-    expect(answerSound(false, 0, 0)).toBeNull();
-    expect(answerSound(false, 0, 4)).toBeNull();
-    expect(answerSound(false, 0, 5)).toBe('streakLost');
+  it('cada error suena', () => {
+    expect(answerSound(false, 0)).toBe('incorrect');
   });
 });

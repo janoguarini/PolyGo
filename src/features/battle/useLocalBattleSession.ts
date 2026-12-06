@@ -18,7 +18,7 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { notifyBattleInvite } from '@/features/friends/push';
 import { wordPoolQuery } from '@/features/learning/hooks';
 import { useMyProfile } from '@/features/profile/hooks';
-import { playSound } from '@/lib/sounds';
+import { playSound, RANKED_VOLUME } from '@/lib/sounds';
 
 import { answerSound } from './answerSound';
 import { botMatchApi, botMatchErrorCode, fetchRushUnits } from './botMatchApi';
@@ -105,7 +105,6 @@ export function useLocalBattleSession() {
           // cada partida (el banco de palabras puede venir del caché); si la base no responde, no hay
           // partida.
           const rushWords: RushWord[] = localRushWords(words, await fetchRushUnits(language));
-          let previousStreak = 0;
           const match = new LocalMatch({
             practiceWriting: writingEnabled(rating, language),
             dispatch,
@@ -126,9 +125,8 @@ export function useLocalBattleSession() {
             },
             feedbackMs: FEEDBACK_MS,
             onAnswer: (correct, streak) => {
-              const sound = answerSound(correct, streak, previousStreak);
-              if (sound) playSound(sound);
-              previousStreak = streak;
+              const sound = answerSound(correct, streak);
+              if (sound) playSound(sound, { volume: RANKED_VOLUME });
               void Haptics.notificationAsync(
                 correct
                   ? Haptics.NotificationFeedbackType.Success
