@@ -220,6 +220,7 @@ export function PlayerBanner({
   override,
   seed,
   compact = false,
+  pending,
 }: {
   player: PublicPlayer | undefined;
   name: string;
@@ -227,6 +228,8 @@ export function PlayerBanner({
   /** Id de la partida: con servidores que no mandan el país, el del bot varía por partida. */
   seed?: string | null;
   compact?: boolean;
+  /** Todavía no está (invitación enviada): una píldora con el indicador y este texto. */
+  pending?: string;
 }) {
   const t = useStrings(battleScreenStrings);
   const ranks = useRankLabels();
@@ -280,6 +283,14 @@ export function PlayerBanner({
               ) : null}
             </Text>
           ) : null}
+          {pending ? (
+            <View style={styles.pending} accessibilityLiveRegion="polite">
+              <ActivityIndicator color={arcade.gold} size="small" />
+              <Text style={styles.pendingText} numberOfLines={1}>
+                {pending}
+              </Text>
+            </View>
+          ) : null}
         </View>
       </View>
     </ProfileBackdrop>
@@ -330,6 +341,17 @@ const styles = StyleSheet.create({
     borderColor: arcade.muted,
   },
   waitingName: { color: arcade.muted, fontSize: 20 },
+  pending: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    gap: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: arcadeRadii.pill,
+    backgroundColor: 'rgba(0,0,0,0.45)',
+  },
+  pendingText: { color: arcade.gold, fontSize: 13, fontWeight: '800' },
   waitingSpinner: { alignSelf: 'flex-start' },
   bannerText: { flex: 1, gap: 4 },
   bannerContent: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingHorizontal: 4 },

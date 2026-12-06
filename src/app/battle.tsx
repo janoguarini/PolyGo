@@ -23,6 +23,7 @@ import {
   type BattleMode,
   type ErrorCode,
   type PartyDifficulty,
+  type PublicPlayer,
 } from '@shared/protocol';
 import { isPlaced } from '@shared/ranking';
 
@@ -75,7 +76,7 @@ import { ChallengeDifficultyPicker } from '@/features/friends/components/Challen
 import { ChallengeLanguagePicker } from '@/features/friends/components/ChallengeLanguagePicker';
 import { SessionLanguageProvider } from '@/features/learning/SessionLanguageProvider';
 import { setSpeechLanguage } from '@/features/learning/speech';
-import { useMyProfile } from '@/features/profile/hooks';
+import { useMyProfile, usePublicProfile } from '@/features/profile/hooks';
 import { trackSmartLinkCreated } from '@/features/referrals/smartLinks';
 import { useXp, type XpState } from '@/features/xp/api';
 import { XpRewardCard } from '@/features/xp/XpRewardCard';
@@ -735,8 +736,11 @@ function ChallengeWaiting({
   const ui = useInterfaceLanguage();
   const [starting, setStarting] = useState(false);
   const [startError, setStartError] = useState<string | null>(null);
-  // El idioma del desafío (el elegido al crearlo) o, sin dato, el que estudia.
-  const chosen = useLocalSearchParams<{ language?: string }>().language;
+  // El idioma del desafío (el elegido al crearlo) o, sin dato, el que estudia; y el amigo invitado.
+  const params = useLocalSearchParams<{ language?: string; friend?: string }>();
+  const chosen = params.language;
+  // Perfil público del amigo invitado (foto, marco, fondo, país): su tarjeta como en Ranked.
+  const invitee = usePublicProfile(inviteeName ? params.friend : undefined);
   const profile = useMyProfile().data;
   const me = profile?.profile;
   const myRating = profile?.rating;
@@ -753,12 +757,63 @@ function ChallengeWaiting({
     }).catch(() => {});
     trackSmartLinkCreated('challenge', Boolean(myRef));
   }, [code, language, t, myRef]);
+  // ELO en el idioma del desafío (sólo si es el que estudia: es el que trae el perfil).
+  const myLanguageRating = language === studied ? myRating : undefined;
+  // Mi tarjeta, igual en el desafío directo y en la sala con código.
+  const myBanner = (player: PublicPlayer | null) => (
+    <PlayerBanner
+      compact
+      name={me?.username ?? t.you}
+      player={
+        player ?? {
+          slot: 1,
+          username: me?.username ?? t.you,
+          avatarId: me?.avatar_id ?? 'fox',
+          avatarPath: me?.avatar_path ?? null,
+          frameId: me?.frame_id ?? null,
+          rating: myLanguageRating?.rating ?? 0,
+          gamesPlayed: myLanguageRating?.games_played ?? 0,
+          country: me?.region ?? null,
+        }
+      }
+      override={{
+        avatarId: me?.avatar_id,
+        frameId: me?.frame_id,
+        backgroundId: me?.background_id,
+      }}
+    />
+  );
   if (inviteeName) {
+    // Desafío directo: como «¡Rival encontrado!» de Ranked, con tu amigo abajo esperando que acepte.
+    const friend = invitee.data;
     return (
-      <View style={styles.center}>
-        <Card style={styles.searchCard}>
-          <ActivityIndicator color={colors.primaryBright} size="large" />
-          <Text variant="title" align="center">
+      <View style={styles.hostLobby}>
+        <View style={styles.versusStack}>
+          {myBanner(null)}
+          <VersusDivider />
+          {friend ? (
+            <PlayerBanner
+              compact
+              name={friend.username}
+              pending={t.inviteSentShort}
+              player={{
+                slot: 2,
+                username: friend.username,
+                avatarId: friend.avatar_id,
+                avatarPath: friend.avatar_path ?? null,
+                frameId: friend.frame_id ?? null,
+                rating: friend.rating?.rating ?? 0,
+                gamesPlayed: friend.rating?.games_played ?? 0,
+                country: friend.region ?? null,
+              }}
+              override={{ backgroundId: friend.background_id ?? null }}
+            />
+          ) : (
+            <WaitingBanner compact label={`@${inviteeName}`} />
+          )}
+        </View>
+        <Card style={styles.inviteCard}>
+          <Text variant="heading" color="textStrong" align="center">
             {t.waitingFor(inviteeName)}
           </Text>
           <Text color="textMuted" align="center">
@@ -779,7 +834,7 @@ function ChallengeWaiting({
   // Idioma tocado que la base todavía no confirmó: se ve elegido, pero no se comparte hasta que quede.
   const saving = isHost && pickedLanguage !== null && pickedLanguage !== language;
   const shownLanguage = isHost ? (pickedLanguage ?? language) : (room?.languageCode ?? language);
-  const rating = shownLanguage === studied ? myRating : undefined;
+
   const mine = room ? (room.isHost ? room.host : room.guest) : null;
   const other = room ? (room.isHost ? room.guest : room.host) : null;
   const canStart = isHost && other !== null && !room?.playing && !starting && !saving;
@@ -795,27 +850,7 @@ function ChallengeWaiting({
   return (
     <View style={styles.hostLobby}>
       <View style={styles.versusStack}>
-        <PlayerBanner
-          compact
-          name={me?.username ?? t.you}
-          player={
-            mine ?? {
-              slot: 1,
-              username: me?.username ?? t.you,
-              avatarId: me?.avatar_id ?? 'fox',
-              avatarPath: me?.avatar_path ?? null,
-              frameId: me?.frame_id ?? null,
-              rating: rating?.rating ?? 0,
-              gamesPlayed: rating?.games_played ?? 0,
-              country: me?.region ?? null,
-            }
-          }
-          override={{
-            avatarId: me?.avatar_id,
-            frameId: me?.frame_id,
-            backgroundId: me?.background_id,
-          }}
-        />
+        {myBanner(mine)}
         <VersusDivider />
         {other ? (
           <PlayerBanner compact player={other} name={other.username} />
@@ -980,6 +1015,7 @@ const styles = StyleSheet.create({
   code: { letterSpacing: 6 },
   // Espera con código: versus arriba, idioma y dificultad, y el código; todo en una pantalla.
   hostLobby: { gap: spacing.md, paddingVertical: spacing.sm },
+  inviteCard: { alignItems: 'center', gap: spacing.sm },
   versusStack: { gap: spacing.xs },
   pickRow: { gap: spacing.xs },
   pickLabel: { letterSpacing: 2 },

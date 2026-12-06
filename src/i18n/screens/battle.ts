@@ -92,6 +92,7 @@ export const battleScreenStrings = defineStrings({
     inviteNote:
       'Amistoso: no mueve el ELO. Deja esta pantalla abierta: si la cierras, la invitación se cancela.',
     cancelInvite: 'Cancelar invitación',
+    inviteSentShort: 'Invitación enviada',
     challengeCreated: 'Desafío creado',
     passCode: 'Pásale este código a tu amigo. Cuando entre, la partida empieza sola.',
     codeA11y: (spelled: string) => `Código ${spelled}`,
@@ -177,6 +178,7 @@ export const battleScreenStrings = defineStrings({
     inviteNote:
       'Friendly: ELO doesn’t change. Keep this screen open: if you close it, the invite is canceled.',
     cancelInvite: 'Cancel invite',
+    inviteSentShort: 'Invite sent',
     challengeCreated: 'Challenge created',
     passCode: 'Give this code to your friend. Once they join, the match starts on its own.',
     codeA11y: (spelled: string) => `Code ${spelled}`,
@@ -258,6 +260,7 @@ export const battleScreenStrings = defineStrings({
     inviteNote:
       'Amistoso: não mexe no ELO. Deixe esta tela aberta: se você fechar, o convite é cancelado.',
     cancelInvite: 'Cancelar convite',
+    inviteSentShort: 'Convite enviado',
     challengeCreated: 'Desafio criado',
     passCode: 'Passe este código para seu amigo. Quando ele entrar, a partida começa sozinha.',
     codeA11y: (spelled: string) => `Código ${spelled}`,
@@ -342,6 +345,7 @@ export const battleScreenStrings = defineStrings({
     inviteNote:
       'Amichevole: l’ELO non cambia. Tieni aperta questa schermata: se la chiudi, l’invito viene annullato.',
     cancelInvite: 'Annulla invito',
+    inviteSentShort: 'Invito inviato',
     challengeCreated: 'Sfida creata',
     passCode: 'Passa questo codice al tuo amico. Quando entra, la partita parte da sola.',
     codeA11y: (spelled: string) => `Codice ${spelled}`,
@@ -426,6 +430,7 @@ export const battleScreenStrings = defineStrings({
     inviteNote:
       'Match amical : l’ELO ne bouge pas. Garde cet écran ouvert : si tu le fermes, l’invitation est annulée.',
     cancelInvite: 'Annuler l’invitation',
+    inviteSentShort: 'Invitation envoyée',
     challengeCreated: 'Défi créé',
     passCode: 'Donne ce code à ton ami. Dès qu’il entre, le match démarre tout seul.',
     codeA11y: (spelled: string) => `Code ${spelled}`,
