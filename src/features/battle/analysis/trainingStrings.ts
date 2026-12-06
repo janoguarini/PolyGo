@@ -12,6 +12,9 @@ export const trainingStrings = defineStrings({
   es: {
     mistakesWord: (n: number): string => (n === 1 ? 'error' : 'errores'),
     against: (opponent: string | null) => (opponent ? `contra ${opponent}` : 'en esta partida'),
+    heroCoach: (n: number): string =>
+      n === 1 ? 'Practícalo con el Coach' : 'Practícalos todos con el Coach',
+    heroCoachSub: 'Te arma una lección con tus errores y te corrige',
     whereTitle: 'Dónde fallaste',
     practiceCta: 'Practicar mis errores',
     practiceSub: (n: number) =>
@@ -62,6 +65,9 @@ export const trainingStrings = defineStrings({
   en: {
     mistakesWord: (n: number) => (n === 1 ? 'mistake' : 'mistakes'),
     against: (opponent: string | null) => (opponent ? `against ${opponent}` : 'in this match'),
+    heroCoach: (n: number) =>
+      n === 1 ? 'Practice it with the Coach' : 'Practice them all with the Coach',
+    heroCoachSub: 'A lesson built from your mistakes, with feedback',
     whereTitle: 'Where you slipped',
     practiceCta: 'Practice my mistakes',
     practiceSub: (n: number) =>
@@ -111,6 +117,8 @@ export const trainingStrings = defineStrings({
   'pt-BR': {
     mistakesWord: (n: number) => (n === 1 ? 'erro' : 'erros'),
     against: (opponent: string | null) => (opponent ? `contra ${opponent}` : 'nesta partida'),
+    heroCoach: (n: number) => (n === 1 ? 'Pratique com o Coach' : 'Pratique todos com o Coach'),
+    heroCoachSub: 'Uma lição feita com seus erros, com correção',
     whereTitle: 'Onde você errou',
     practiceCta: 'Praticar meus erros',
     practiceSub: (n: number) =>
@@ -160,6 +168,8 @@ export const trainingStrings = defineStrings({
   it: {
     mistakesWord: (n: number) => (n === 1 ? 'errore' : 'errori'),
     against: (opponent: string | null) => (opponent ? `contro ${opponent}` : 'in questa partita'),
+    heroCoach: (n: number) => (n === 1 ? 'Allenalo con il Coach' : 'Allenali tutti con il Coach'),
+    heroCoachSub: 'Una lezione fatta con i tuoi errori, con correzione',
     whereTitle: 'Dove hai sbagliato',
     practiceCta: 'Allena i miei errori',
     practiceSub: (n: number) =>
@@ -211,6 +221,9 @@ export const trainingStrings = defineStrings({
   fr: {
     mistakesWord: (n: number) => (n === 1 ? 'erreur' : 'erreurs'),
     against: (opponent: string | null) => (opponent ? `contre ${opponent}` : 'dans cette partie'),
+    heroCoach: (n: number) =>
+      n === 1 ? 'Entraîne-toi avec le Coach' : 'Entraîne-les toutes avec le Coach',
+    heroCoachSub: 'Une leçon faite de tes erreurs, avec correction',
     whereTitle: 'Où tu as raté',
     practiceCta: 'Travailler mes erreurs',
     practiceSub: (n: number) =>

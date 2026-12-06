@@ -216,20 +216,73 @@ export function MistakeCard({ mistake, index }: { mistake: AnalysisMistake; inde
   );
 }
 
-/** Error bloqueado: la forma de una tarjeta, con el texto tapado (no llega al teléfono). */
-export function LockedCard({ kind, footer }: { kind: ChallengeKind; footer?: ReactNode }) {
+/**
+ * Error bloqueado: se ve como un error de verdad (consigna, «Correcta», «Tu respuesta») con el texto
+ * tapado (no llega al teléfono), y encima la píldora de Plus. Que no parezca algo cargando: hay un
+ * error ahí y se ve con Plus.
+ */
+export function LockedCard({
+  kind,
+  footer,
+  onUnlock,
+}: {
+  kind: ChallengeKind;
+  footer?: ReactNode;
+  /** Con esto, la tarjeta entera y la píldora llevan a Plus. */
+  onUnlock?: () => void;
+}) {
   const styles = useStyles();
   const t = useStrings(analysisStrings);
-  return (
-    <Card style={[styles.card, styles.locked]}>
+  const body = (
+    <>
       <View accessible accessibilityLabel={t.lockedA11y} style={styles.card}>
         <KindHeader kind={kind} right={<Lock color={colors.gold} size={18} />} />
-        <View style={[styles.bar, styles.barWide]} />
-        <View style={[styles.bar, styles.barMid]} />
-        <View style={[styles.bar, styles.barShort]} />
+        <View style={styles.body}>
+          <View style={[styles.bar, styles.barPrompt]} />
+          <View style={[styles.answer, styles.answerRight]}>
+            <Check color={colors.success} size={18} strokeWidth={3} />
+            <View style={[styles.flex, styles.hiddenCol]}>
+              <Text variant="caption">{t.correct}</Text>
+              <View style={[styles.bar, styles.barRight]} />
+            </View>
+          </View>
+          <View style={[styles.answer, styles.answerWrong]}>
+            <X color={colors.danger} size={18} strokeWidth={3} />
+            <View style={[styles.flex, styles.hiddenCol]}>
+              <Text variant="caption">{t.yours}</Text>
+              <View style={[styles.bar, styles.barWrong]} />
+            </View>
+          </View>
+        </View>
       </View>
+      {onUnlock ? (
+        <View pointerEvents="none" style={styles.lockOverlay}>
+          <LinearGradient
+            colors={PLUS_GRADIENT}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}
+            style={styles.lockPill}
+          >
+            <Lock color="#FFFFFF" size={16} strokeWidth={2.6} />
+            <Text style={styles.lockPillText} numberOfLines={1}>
+              {t.lockedCta}
+            </Text>
+          </LinearGradient>
+        </View>
+      ) : null}
       {footer}
-    </Card>
+    </>
+  );
+  if (!onUnlock) return <Card style={[styles.card, styles.locked]}>{body}</Card>;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityHint={t.lockedCta}
+      onPress={onUnlock}
+      style={({ pressed }) => pressed && styles.pressed}
+    >
+      <Card style={[styles.card, styles.lockedPlus]}>{body}</Card>
+    </Pressable>
   );
 }
 
@@ -310,9 +363,33 @@ const useStyles = themedStyles(() =>
     answerWrong: { backgroundColor: 'rgba(244,63,94,0.10)' },
     strike: { textDecorationLine: 'line-through' },
     locked: { opacity: 0.8 },
+    lockedPlus: { borderColor: 'rgba(139,92,246,0.55)', borderWidth: 1 },
     bar: { height: 14, borderRadius: radii.pill, backgroundColor: colors.surfaceHighlight },
-    barWide: { width: '70%', height: 20 },
-    barMid: { width: '55%' },
-    barShort: { width: '40%' },
+    barPrompt: { width: '45%', height: 22 },
+    barRight: { width: '50%', backgroundColor: 'rgba(16,185,129,0.35)' },
+    barWrong: { width: '38%', backgroundColor: 'rgba(244,63,94,0.30)' },
+    hiddenCol: { gap: 6 },
+    lockOverlay: {
+      ...StyleSheet.absoluteFill,
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingTop: spacing.xl,
+    },
+    lockPill: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.xs,
+      paddingHorizontal: spacing.lg,
+      paddingVertical: spacing.sm,
+      borderRadius: radii.pill,
+      borderWidth: 1,
+      borderColor: 'rgba(255,255,255,0.35)',
+      shadowColor: '#7C3AED',
+      shadowOpacity: 0.6,
+      shadowRadius: 12,
+      shadowOffset: { width: 0, height: 4 },
+      elevation: 8,
+    },
+    lockPillText: { color: '#FFFFFF', fontSize: 15, lineHeight: 19, fontWeight: '900' },
   }),
 );

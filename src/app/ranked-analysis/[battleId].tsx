@@ -1,6 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Crown, Lock, X } from 'lucide-react-native';
+import { ChevronRight, Crown, Lock, X } from 'lucide-react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
@@ -39,6 +39,9 @@ import { useStrings } from '@/i18n';
  * el primer error a la vista y el resto bloqueado. En chino, el pinyin encima (SessionLanguageProvider).
  * Abajo, «Practicar mis errores» lleva al entrenamiento con todos los pendientes.
  */
+/** Texto oscuro sobre el dorado del Coach (como «Practicar mis errores»). */
+const COACH_INK = '#1F1300';
+
 export default function RankedAnalysisRoute() {
   return (
     <SessionLanguageProvider>
@@ -105,18 +108,46 @@ function RankedAnalysisScreen() {
           end={{ x: 1, y: 1 }}
           style={styles.hero}
         >
-          <View style={styles.countCircle}>
-            <Text style={styles.count}>{analysis.total}</Text>
+          <View style={styles.heroTop}>
+            <View style={styles.countCircle}>
+              <Text style={styles.count}>{analysis.total}</Text>
+            </View>
+            <View style={styles.flex}>
+              <Text variant="title" color="textStrong">
+                {tt.mistakesWord(analysis.total)}
+              </Text>
+              <Text variant="bodyStrong" color="textMuted" numberOfLines={1}>
+                {tt.against(analysis.opponent)}
+              </Text>
+              <AccessChip access={analysis.access} />
+            </View>
           </View>
-          <View style={styles.flex}>
-            <Text variant="title" color="textStrong">
-              {tt.mistakesWord(analysis.total)}
-            </Text>
-            <Text variant="bodyStrong" color="textMuted" numberOfLines={1}>
-              {tt.against(analysis.opponent)}
-            </Text>
-            <AccessChip access={analysis.access} />
-          </View>
+          {analysis.total > 0 ? (
+            // Desde el primer vistazo: estos errores se practican con el Coach (lo mismo que el botón de abajo).
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`${tt.heroCoach(analysis.total)}. ${tt.heroCoachSub}`}
+              onPress={() => router.push('/ranked-training')}
+              style={({ pressed }) => pressed && styles.pressed}
+              testID="ranked-analysis-hero-coach"
+            >
+              <LinearGradient
+                colors={PRACTICE_GRADIENT}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 0 }}
+                style={styles.heroCoach}
+              >
+                <Text style={styles.heroCoachEmoji}>🦊</Text>
+                <View style={styles.flex}>
+                  <Text style={styles.heroCoachTitle}>{tt.heroCoach(analysis.total)}</Text>
+                  <Text style={styles.heroCoachSub} numberOfLines={2}>
+                    {tt.heroCoachSub}
+                  </Text>
+                </View>
+                <ChevronRight color={COACH_INK} size={22} strokeWidth={2.6} />
+              </LinearGradient>
+            </Pressable>
+          ) : null}
         </LinearGradient>
       </Animated.View>
 
@@ -137,7 +168,7 @@ function RankedAnalysisScreen() {
           <MistakeCard key={`${m.kind}-${i}`} mistake={m} index={i + 1} />
         ))}
         {analysis.locked.map((kind, i) => (
-          <LockedCard key={`locked-${i}`} kind={kind} />
+          <LockedCard key={`locked-${i}`} kind={kind} onUnlock={() => router.push('/plus')} />
         ))}
         {analysis.locked.length > 0 ? (
           <Card style={styles.upsell}>
@@ -199,14 +230,33 @@ const useStyles = themedStyles(() =>
     },
     close: { padding: spacing.xs },
     hero: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: spacing.lg,
+      gap: spacing.md,
       padding: spacing.lg,
       borderRadius: radii.xl,
       borderWidth: 1,
       borderColor: 'rgba(244,63,94,0.35)',
     },
+    heroTop: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg },
+    heroCoach: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.md,
+      paddingHorizontal: spacing.md,
+      paddingVertical: spacing.sm,
+      borderRadius: radii.lg,
+      borderWidth: 1,
+      borderColor: 'rgba(255,255,255,0.35)',
+    },
+    heroCoachEmoji: { fontSize: 30, lineHeight: 36 },
+    heroCoachTitle: { color: COACH_INK, fontSize: 17, lineHeight: 22, fontWeight: '900' },
+    heroCoachSub: {
+      color: COACH_INK,
+      fontSize: 13,
+      lineHeight: 17,
+      fontWeight: '700',
+      opacity: 0.85,
+    },
+    pressed: { opacity: 0.88, transform: [{ scale: 0.99 }] },
     countCircle: {
       width: 84,
       height: 84,

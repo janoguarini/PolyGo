@@ -25,6 +25,7 @@ export const analysisStrings = defineStrings({
       'Tienes 1 análisis gratis por día. Con PolyGo Plus analizas todas tus partidas sin límite.',
     unlock: 'Desbloquear con Plus',
     lockedA11y: 'Error bloqueado',
+    lockedCta: 'Desbloquea con Plus para verlo',
   },
   en: {
     seeMistakes: (n: number) => (n === 1 ? 'Review your mistake' : `Review your ${n} mistakes`),
@@ -49,6 +50,7 @@ export const analysisStrings = defineStrings({
       'You get 1 free analysis per day. With PolyGo Plus you can analyze every match, no limits.',
     unlock: 'Unlock with Plus',
     lockedA11y: 'Locked mistake',
+    lockedCta: 'Unlock with Plus to see it',
   },
   'pt-BR': {
     seeMistakes: (n: number) => (n === 1 ? 'Analise seu erro' : `Analise seus ${n} erros`),
@@ -73,6 +75,7 @@ export const analysisStrings = defineStrings({
       'Você tem 1 análise grátis por dia. Com o PolyGo Plus você analisa todas as suas partidas, sem limite.',
     unlock: 'Desbloquear com Plus',
     lockedA11y: 'Erro bloqueado',
+    lockedCta: 'Desbloqueie com o Plus para ver',
   },
   it: {
     seeMistakes: (n: number) =>
@@ -99,6 +102,7 @@ export const analysisStrings = defineStrings({
       'Hai 1 analisi gratuita al giorno. Con PolyGo Plus analizzi tutte le tue partite, senza limiti.',
     unlock: 'Sblocca con Plus',
     lockedA11y: 'Errore bloccato',
+    lockedCta: 'Sblocca con Plus per vederlo',
   },
   fr: {
     seeMistakes: (n: number) => (n === 1 ? 'Analyse ton erreur' : `Analyse tes ${n} erreurs`),
@@ -124,5 +128,6 @@ export const analysisStrings = defineStrings({
       'Tu as 1 analyse gratuite par jour. Avec PolyGo Plus, tu analyses toutes tes parties, sans limite.',
     unlock: 'Débloquer avec Plus',
     lockedA11y: 'Erreur verrouillée',
+    lockedCta: 'Débloque avec Plus pour la voir',
   },
 });
