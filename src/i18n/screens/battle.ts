@@ -103,8 +103,6 @@ export const battleScreenStrings = defineStrings({
     codeLanguage: 'IDIOMA',
     codeDifficulty: 'DIFICULTAD',
     yourCode: 'TU CÓDIGO',
-    languageChangesCode: 'Si cambias el idioma, el código cambia.',
-    creatingCode: 'Creando código…',
     playerA11y: (name: string, elo: string | null) =>
       `${name}, ${elo !== null ? `${elo} ELO` : 'sin posicionar'}`,
   },
@@ -183,8 +181,6 @@ export const battleScreenStrings = defineStrings({
     codeLanguage: 'LANGUAGE',
     codeDifficulty: 'DIFFICULTY',
     yourCode: 'YOUR CODE',
-    languageChangesCode: 'Changing the language changes the code.',
-    creatingCode: 'Creating code…',
     playerA11y: (name: string, elo: string | null) =>
       `${name}, ${elo !== null ? `${elo} ELO` : 'unranked'}`,
   },
@@ -260,8 +256,6 @@ export const battleScreenStrings = defineStrings({
     codeLanguage: 'IDIOMA',
     codeDifficulty: 'DIFICULDADE',
     yourCode: 'SEU CÓDIGO',
-    languageChangesCode: 'Se você mudar o idioma, o código muda.',
-    creatingCode: 'Criando código…',
     playerA11y: (name: string, elo: string | null) =>
       `${name}, ${elo !== null ? `${elo} ELO` : 'sem classificação'}`,
   },
@@ -339,8 +333,6 @@ export const battleScreenStrings = defineStrings({
     codeLanguage: 'LINGUA',
     codeDifficulty: 'DIFFICOLTÀ',
     yourCode: 'IL TUO CODICE',
-    languageChangesCode: 'Se cambi la lingua, il codice cambia.',
-    creatingCode: 'Creazione del codice…',
     playerA11y: (name: string, elo: string | null) =>
       `${name}, ${elo !== null ? `${elo} ELO` : 'non classificato'}`,
   },
@@ -419,8 +411,6 @@ export const battleScreenStrings = defineStrings({
     codeLanguage: 'LANGUE',
     codeDifficulty: 'DIFFICULTÉ',
     yourCode: 'TON CODE',
-    languageChangesCode: 'Si tu changes la langue, le code change.',
-    creatingCode: 'Création du code…',
     playerA11y: (name: string, elo: string | null) =>
       `${name}, ${elo !== null ? `${elo} ELO` : 'non classé'}`,
   },

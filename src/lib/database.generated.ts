@@ -6906,6 +6906,10 @@ export type Database = {
         Returns: boolean;
       };
       create_friend_challenge: { Args: { p_language?: string }; Returns: Json };
+      set_friend_challenge_language: {
+        Args: { p_code: string; p_language: string };
+        Returns: Json;
+      };
       current_streak: { Args: { p_user: string }; Returns: number };
       curriculum_enable_route: { Args: { p_route_id: string }; Returns: Json };
       curriculum_exercise_visible: {

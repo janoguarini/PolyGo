@@ -24,6 +24,8 @@ export const humanMatchApi: HumanMatchApi & {
   challengeStatus(code: string): Promise<ChallengeStatus>;
   acceptChallenge(code: string): Promise<{ status: 'matched'; battle_id: string }>;
   cancelChallenge(code: string): Promise<void>;
+  /** Cambia el idioma de un código propio, sin cambiar el código (mientras nadie entró). */
+  setChallengeLanguage(code: string, language: string): Promise<void>;
 } = {
   async join() {
     const { data, error } = await requireSupabase().rpc('join_human_queue');
@@ -67,6 +69,13 @@ export const humanMatchApi: HumanMatchApi & {
   },
   async cancelChallenge(code) {
     const { error } = await requireSupabase().rpc('cancel_friend_challenge', { p_code: code });
+    if (error) throw error;
+  },
+  async setChallengeLanguage(code, language) {
+    const { error } = await requireSupabase().rpc('set_friend_challenge_language', {
+      p_code: code,
+      p_language: language,
+    });
     if (error) throw error;
   },
   async finish(battleId, line, forfeit) {

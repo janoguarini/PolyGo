@@ -37,6 +37,7 @@ let mockSocket: FakeSocket;
 const mockCreate = jest.fn();
 const mockStatus = jest.fn();
 const mockCancel = jest.fn();
+const mockSetLanguage = jest.fn();
 const mockNotify = jest.fn();
 
 jest.mock('../client', () => ({
@@ -48,6 +49,7 @@ jest.mock('../humanMatchApi', () => ({
     createChallenge: (...a: unknown[]) => mockCreate(...a),
     challengeStatus: (...a: unknown[]) => mockStatus(...a),
     cancelChallenge: (...a: unknown[]) => mockCancel(...a),
+    setChallengeLanguage: (...a: unknown[]) => mockSetLanguage(...a),
   },
 }));
 jest.mock('@/features/friends/push', () => ({
@@ -71,6 +73,7 @@ beforeEach(() => {
   mockCreate.mockReset().mockResolvedValue({ code: 'ABC123', expires_at: Date.now() + 120_000 });
   mockStatus.mockReset().mockResolvedValue({ status: 'waiting', battle_id: null });
   mockCancel.mockReset().mockResolvedValue(undefined);
+  mockSetLanguage.mockReset().mockResolvedValue(undefined);
   mockNotify.mockReset();
   useBattleStore.getState().dispatch({ type: 'reset' });
 });
@@ -130,24 +133,40 @@ describe('desafío a un amigo por el servidor de partidas (= Ranked, sin ELO)', 
     ]);
   });
 
-  it('en la espera con código: cambiar el idioma crea un código nuevo (con la dificultad elegida)', async () => {
+  it('en la espera con código: cambiar el idioma mantiene el MISMO código', async () => {
     const { result } = await renderHook(() => useBattleSession(), { wrapper });
     await act(async () => result.current.start('ranked', { role: 'host', language: 'en' }));
     await flush();
     await act(async () => result.current.updateChallenge({ difficulty: 'a2' }));
-    mockCreate.mockResolvedValueOnce({ code: 'FRA456', expires_at: Date.now() + 120_000 });
     mockSocket.emitted = [];
-    await act(async () => result.current.updateChallenge({ language: 'fr' }));
-    await flush();
-    expect(mockCreate).toHaveBeenLastCalledWith(undefined, 'fr');
-    expect(mockSocket.emitted).toEqual([
-      { event: 'challenge:host', payload: { code: 'FRA456', difficulty: 'a2' } },
-    ]);
+    let ok = false;
+    await act(async () => {
+      ok = await result.current.updateChallenge({ language: 'fr' });
+    });
+    expect(ok).toBe(true);
+    expect(mockSetLanguage).toHaveBeenCalledWith('ABC123', 'fr');
+    expect(mockCreate).toHaveBeenCalledTimes(1);
+    expect(mockCancel).not.toHaveBeenCalled();
+    // La dificultad no cambió: no hace falta reanunciarse.
+    expect(mockSocket.emitted).toEqual([]);
     expect(useBattleStore.getState().challenge).toMatchObject({
-      code: 'FRA456',
+      code: 'ABC123',
       language: 'fr',
       difficulty: 'a2',
     });
+  });
+
+  it('si la base no deja cambiar el idioma, queda el de antes', async () => {
+    mockSetLanguage.mockRejectedValueOnce(new Error('challenge_expired'));
+    const { result } = await renderHook(() => useBattleSession(), { wrapper });
+    await act(async () => result.current.start('ranked', { role: 'host', language: 'en' }));
+    await flush();
+    let ok = true;
+    await act(async () => {
+      ok = await result.current.updateChallenge({ language: 'fr' });
+    });
+    expect(ok).toBe(false);
+    expect(useBattleStore.getState().challenge).toMatchObject({ code: 'ABC123', language: 'en' });
   });
 
   it('un desafío dirigido a un amigo no se cambia desde la espera', async () => {
@@ -158,6 +177,7 @@ describe('desafío a un amigo por el servidor de partidas (= Ranked, sin ELO)', 
     await act(async () => result.current.updateChallenge({ language: 'fr' }));
     await flush();
     expect(mockCreate).toHaveBeenCalledTimes(1);
+    expect(mockSetLanguage).not.toHaveBeenCalled();
     expect(mockSocket.emitted).toEqual([]);
   });
 

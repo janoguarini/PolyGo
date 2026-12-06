@@ -182,7 +182,11 @@ interface Session {
   updateChallenge?: ChallengeUpdate;
 }
 
-type ChallengeUpdate = (settings: { language?: string; difficulty?: PartyDifficulty }) => void;
+/** Devuelve si se pudo (el idioma se guarda en la base: puede fallar). */
+type ChallengeUpdate = (settings: {
+  language?: string;
+  difficulty?: PartyDifficulty;
+}) => Promise<boolean>;
 
 /**
  * Ranked y práctica: Word Rush con el servidor de partidas. Si no aparece una persona, el servidor pone
@@ -743,8 +747,8 @@ function ChallengeWaiting({
   // Esperando con un código: como «¡Rival encontrado!» de Ranked (tú arriba, VS, el lugar del rival
   // vacío), y debajo idioma, dificultad y el código para compartir. Todo en una pantalla.
   const difficulty = challenge?.difficulty ?? 'auto';
-  // Cambió el idioma y el código nuevo todavía no llegó: no se muestra el viejo.
-  const refreshing = pickedLanguage !== null && pickedLanguage !== language;
+  // Idioma tocado que la base todavía no confirmó: se ve elegido, pero no se comparte hasta que quede.
+  const saving = pickedLanguage !== null && pickedLanguage !== language;
   const shownLanguage = pickedLanguage ?? language;
   const rating = shownLanguage === studied ? myRating : undefined;
   return (
@@ -785,7 +789,10 @@ function ChallengeWaiting({
               onChange={(code) => {
                 if (code === shownLanguage) return;
                 setPickedLanguage(code);
-                onUpdate({ language: code });
+                // Si no se pudo, vuelve al idioma que tiene el código.
+                void onUpdate({ language: code }).then((ok) => {
+                  if (!ok) setPickedLanguage(null);
+                });
               }}
               studied={studied}
               studiedLabel={cf.youStudy}
@@ -798,7 +805,7 @@ function ChallengeWaiting({
             <ChallengeDifficultyPicker
               compact
               value={difficulty}
-              onChange={(d) => onUpdate({ difficulty: d })}
+              onChange={(d) => void onUpdate({ difficulty: d })}
             />
           </View>
         </>
@@ -808,31 +815,24 @@ function ChallengeWaiting({
         <Text variant="overline" color="primarySoft" align="center">
           {t.yourCode}
         </Text>
-        {refreshing ? (
-          <View style={styles.codeLoading}>
-            <ActivityIndicator color={colors.primaryBright} />
-            <Text variant="caption">{t.creatingCode}</Text>
-          </View>
-        ) : (
-          <Text
-            variant="display"
-            align="center"
-            style={styles.code}
-            selectable
-            accessibilityLabel={t.codeA11y(code.split('').join(' '))}
-          >
-            {code}
-          </Text>
-        )}
+        <Text
+          variant="display"
+          align="center"
+          style={styles.code}
+          selectable
+          accessibilityLabel={t.codeA11y(code.split('').join(' '))}
+        >
+          {code}
+        </Text>
         <Button
           label={t.shareChallenge}
           size="lg"
-          disabled={refreshing}
+          disabled={saving}
           icon={<Share2 color={colors.onPrimary} size={20} />}
           onPress={share}
         />
         <Text variant="caption" align="center">
-          {onUpdate ? `${t.languageChangesCode} ${t.codeNote}` : t.codeNote}
+          {t.codeNote}
         </Text>
       </Card>
       <Button label={t.cancelChallenge} variant="ghost" onPress={onExit} />
@@ -898,13 +898,6 @@ const styles = StyleSheet.create({
   pickRow: { gap: spacing.xs },
   pickLabel: { letterSpacing: 2 },
   codeCard: { alignItems: 'stretch', gap: spacing.sm, paddingVertical: spacing.md },
-  codeLoading: {
-    height: 56,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: spacing.sm,
-  },
   arcadeRoot: { flex: 1, backgroundColor: arcade.bg },
   arcadeSafe: {
     flex: 1,

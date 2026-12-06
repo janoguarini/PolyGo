@@ -379,23 +379,29 @@ export function useBattleSession() {
   );
 
   /**
-   * Mientras se espera con un código: cambiar la dificultad la reanuncia en el servidor con el mismo
-   * código; cambiar el idioma crea un código nuevo (el idioma queda guardado en la base con el código).
+   * Mientras se espera con un código, siempre el MISMO código: el idioma se cambia en la base
+   * (set_friend_challenge_language; el servidor lo lee cuando entra el amigo) y la dificultad se
+   * reanuncia en el servidor (challenge:host). Devuelve si se pudo (si no, queda lo de antes).
    */
   const updateChallenge = useCallback(
-    (settings: { language?: string; difficulty?: PartyDifficulty }) => {
+    async (settings: { language?: string; difficulty?: PartyDifficulty }): Promise<boolean> => {
       const current = hostChallengeRef.current;
-      const state = useBattleStore.getState();
-      if (!current || current.inviteeId || !state.challenge) return;
-      const next: HostChallenge = { ...current, ...settings };
-      if (next.language !== current.language) {
-        stopDeclinePoll();
-        hostingRef.current = null;
-        return hostChallenge(next);
-      }
       const code = hostingRef.current;
-      if (!code) return;
+      if (!current || current.inviteeId || !code) return false;
+      const next: HostChallenge = { ...current, ...settings };
+      if (next.language && next.language !== current.language) {
+        try {
+          await humanMatchApi.setChallengeLanguage(code, next.language);
+        } catch {
+          return false;
+        }
+        // Mientras tanto entró el amigo, salió o cambió otra cosa: no se pisa.
+        if (hostingRef.current !== code || hostChallengeRef.current !== current) return false;
+      }
+      const state = useBattleStore.getState();
+      if (!state.challenge) return false;
       hostChallengeRef.current = next;
+      const difficultyChanged = next.difficulty !== current.difficulty;
       hostDifficultyRef.current = next.difficulty;
       dispatch({
         type: 'challenge_waiting',
@@ -404,9 +410,10 @@ export function useBattleSession() {
         language: next.language,
         difficulty: next.difficulty,
       });
-      withSocket((socket) => host(socket, code));
+      if (difficultyChanged) withSocket((socket) => host(socket, code));
+      return true;
     },
-    [dispatch, host, hostChallenge, stopDeclinePoll, withSocket],
+    [dispatch, host, withSocket],
   );
 
   /** Sala (party): el anfitrión la crea en la base (requiere Plus) y la abre; los demás entran. */
