@@ -1,7 +1,6 @@
 import * as Haptics from 'expo-haptics';
 import { useRef, useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View, type TextInputInstance } from 'react-native';
-import Animated, { ZoomIn } from 'react-native-reanimated';
 
 import { Text, colors, radii, spacing, themedStyles } from '@/design-system';
 import { playSound } from '@/lib/sounds';
@@ -10,8 +9,8 @@ import { CHALLENGE_CODE_LENGTH, parseChallengeCode } from '../challengeCode';
 
 /**
  * Seis casillas para el código del amigo. Encima va un campo invisible que recibe lo tipeado o pegado
- * (se puede pegar el mensaje entero: se queda con el código). Cada carácter entra con un rebote y una
- * vibración; al completar las seis, `onComplete` (entra solo, sin botón).
+ * (se puede pegar el mensaje entero: se queda con el código). Cada carácter aparece quieto (sin
+ * rebote) con una vibración; al completar las seis, `onComplete` (entra solo, sin botón).
  */
 export function ChallengeCodeEntry({
   onComplete,
@@ -54,11 +53,9 @@ export function ChallengeCodeEntry({
             style={[styles.box, char ? styles.boxFilled : null, active && styles.boxActive]}
           >
             {char ? (
-              <Animated.View key={`${i}-${char}`} entering={ZoomIn.springify().damping(12)}>
-                <Text variant="display" color="textStrong" style={styles.char}>
-                  {char}
-                </Text>
-              </Animated.View>
+              <Text variant="display" color="textStrong" style={styles.char}>
+                {char}
+              </Text>
             ) : null}
           </View>
         );
