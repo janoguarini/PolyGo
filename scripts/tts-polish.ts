@@ -25,9 +25,9 @@
  */
 
 /** Nivel de la voz (RMS de la parte con voz, dBFS). */
-export const VOICE_TARGET_DB = -17;
+export const VOICE_TARGET_DB = -20;
 /** Pico máximo después de subir el volumen (dBFS). */
-export const PEAK_CEILING_DB = -0.5;
+export const PEAK_CEILING_DB = -3;
 /** Cuadros de silencio que quedan antes de la voz y después de ella. */
 const LEAD_FRAMES = 3;
 const TAIL_SECONDS = 0.15;
@@ -324,10 +324,22 @@ async function soundBeforeCut(
   return loud / 10 ** (peakDb / 20);
 }
 
-export async function polishFile(src: string, dest: string): Promise<PolishOutcome> {
+/**
+ * `trim: false` sólo nivela el volumen (no recorta silencios): el respaldo cuando recortar no se
+ * verifica, para que ningún audio quede con el nivel crudo de Google (pico ~0 dB, satura).
+ */
+export async function polishFile(
+  src: string,
+  dest: string,
+  options: { trim?: boolean } = {},
+): Promise<PolishOutcome> {
   const { readFileSync, writeFileSync, rmSync } = await import('node:fs');
   const before = await measureClip(src);
-  const result = polishMp3(readFileSync(src), before);
+  const trim = options.trim ?? true;
+  const result = polishMp3(
+    readFileSync(src),
+    trim ? before : { ...before, lead: 0, tail: 0 },
+  );
   if (!result) return { ok: false, why: 'formato no soportado' };
   const tmp = `${dest}.polish.mp3`;
   writeFileSync(tmp, result.data);
@@ -341,7 +353,7 @@ export async function polishFile(src: string, dest: string): Promise<PolishOutco
         ? `cambió la voz (${before.voiced.toFixed(2)} → ${after.voiced.toFixed(2)} s)`
         : after.lead > Math.max(0.2, before.lead + 0.02)
           ? `silencio inicial ${after.lead.toFixed(2)} s`
-          : after.peak > PEAK_CEILING_DB + 0.3
+          : after.peak > PEAK_CEILING_DB + 1
             ? `pico ${after.peak} dB`
             : null;
     if (why) return { ok: false, why };

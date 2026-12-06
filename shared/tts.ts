@@ -56,35 +56,37 @@ export const TTS_VOICES: Record<string, TtsVoiceConfig> = {
   // silencio inicial y con el mismo volumen en todos los idiomas (el inglés sonaba ~10 dB más bajo).
   // Tanda 4 (2026-12-05): la 3 dañaba el arranque de la voz en ~1 de cada 3 audios (un chasquido al
   // empezar la palabra; ver scripts/tts-polish.ts). Se vuelve a pulir desde los crudos de la tanda 2.
+  // Tanda 5 (2026-12-06): «se escuchan un poco saturados». Mismo pulido, ~3 dB más bajo (voz a −20 dB,
+  // pico máx. −3 dB) para dejar margen al mezclarse con los efectos y al remuestrear del teléfono.
   en: {
     googleLocale: 'en-US',
     voices: { a: 'en-US-Chirp3-HD-Leda', b: 'en-US-Chirp3-HD-Orus' },
-    revision: 4,
+    revision: 5,
   },
   it: {
     googleLocale: 'it-IT',
     voices: { a: 'it-IT-Chirp3-HD-Kore', b: 'it-IT-Chirp3-HD-Puck' },
-    revision: 4,
+    revision: 5,
   },
   pt: {
     googleLocale: 'pt-BR',
     voices: { a: 'pt-BR-Chirp3-HD-Kore', b: 'pt-BR-Chirp3-HD-Puck' },
-    revision: 4,
+    revision: 5,
   },
   zh: {
     googleLocale: 'cmn-CN',
     voices: { a: 'cmn-CN-Chirp3-HD-Kore', b: 'cmn-CN-Chirp3-HD-Puck' },
-    revision: 4,
+    revision: 5,
   },
   fr: {
     googleLocale: 'fr-FR',
     voices: { a: 'fr-FR-Chirp3-HD-Kore', b: 'fr-FR-Chirp3-HD-Puck' },
-    revision: 4,
+    revision: 5,
   },
   es: {
     googleLocale: 'es-US',
     voices: { a: 'es-US-Chirp3-HD-Zephyr', b: 'es-US-Chirp3-HD-Orus' },
-    revision: 4,
+    revision: 5,
   },
 };
 

@@ -482,11 +482,24 @@ async function generate(clips: Clip[]) {
 
 /** Guarda un audio pulido; si el pulido no se verifica, tal cual (nunca se pierde un audio). */
 let polishFallbacks = 0;
+/** Audios a los que sólo se les pudo nivelar el volumen (sin recortar silencios). */
+let gainOnlyClips = 0;
 async function saveClip(src: string, dest: string) {
-  const outcome = await polishFile(src, dest).catch((err: unknown) => ({
-    ok: false as const,
-    why: err instanceof Error ? err.message.split('\n')[0]! : String(err),
-  }));
+  const attempt = (trim: boolean) =>
+    polishFile(src, dest, { trim }).catch((err: unknown) => ({
+      ok: false as const,
+      why: err instanceof Error ? err.message.split('\n')[0]! : String(err),
+    }));
+  let outcome = await attempt(true);
+  // Si recortar no se verifica, al menos el volumen (sin recortar silencios).
+  if (!outcome.ok) {
+    const gainOnly = await attempt(false);
+    if (gainOnly.ok) {
+      gainOnlyClips++;
+      return;
+    }
+    outcome = { ok: false, why: `${outcome.why}; sólo volumen: ${gainOnly.why}` };
+  }
   if (!outcome.ok) {
     copyFileSync(src, dest);
     polishFallbacks++;
@@ -510,7 +523,7 @@ async function polish(clips: Clip[]) {
   });
   const missing = clips.filter((c) => !existsSync(localPath(c))).length;
   console.log(
-    `Pulidos ${pending.length - polishFallbacks}, sin pulir (copiados tal cual) ${polishFallbacks}; ` +
+    `Pulidos ${pending.length - polishFallbacks} (${gainOnlyClips} sólo volumen), sin pulir (copiados tal cual) ${polishFallbacks}; ` +
       `sin audio en la tanda anterior: ${missing} (los genera --generate).`,
   );
   writeManifests(clips);
