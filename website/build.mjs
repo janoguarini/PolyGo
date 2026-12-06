@@ -571,6 +571,20 @@ if (config.appLinks && existsSync(join(src, 'enlace', 'index.html'))) {
     writeFileSync(join(out, path.slice(1), 'index.html'), page);
   }
 
+  // Enlace de descarga inteligente (/descargar y su atajo /app): iPhone → App Store, Android →
+  // Google Play, computadora → ambos botones. No va en el AASA: siempre lleva a la tienda.
+  if (existsSync(join(src, 'descargar', 'index.html'))) {
+    const vars = { siteUrl: config.siteUrl, playStoreUrl, appStoreUrl };
+    const page = readFileSync(join(src, 'descargar', 'index.html'), 'utf8').replace(/\{\{(\w+)\}\}/g, (m, key) => {
+      if (!(key in vars)) throw new Error(`descargar/index.html: variable desconocida ${m}`);
+      return vars[key];
+    });
+    for (const dir of ['descargar', 'app']) {
+      mkdirSync(join(out, dir), { recursive: true });
+      writeFileSync(join(out, dir, 'index.html'), page);
+    }
+  }
+
   mkdirSync(join(out, '.well-known'), { recursive: true });
   // iOS 13+ lee appIDs/components; las versiones viejas, appID/paths.
   const aasa = {
