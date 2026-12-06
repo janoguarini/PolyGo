@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--
+      Enlace de descarga inteligente: /descargar y /app (build.mjs arma una copia por ruta).
+      - iPhone/iPad → App Store; Android → Google Play (redirección inmediata, sin pasar por la web).
+      - Computadora u otro: ambos botones + enlace al sitio.
+      - Los utm_* de la visita viajan a Google Play como Install Referrer (App Store no los acepta).
+      - Sin URL de una tienda: se muestran los botones que haya y nunca un enlace roto.
+    -->
+    <title>Descargar PolyGo</title>
+    <meta name="description" content="Descarga PolyGo gratis en App Store o Google Play." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0B0618" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PolyGo" />
+    <meta property="og:title" content="Descarga PolyGo gratis" />
+    <meta property="og:description" content="Aprende idiomas jugando. Disponible en App Store y Google Play." />
+    <meta property="og:image" content="https://polygoidiomas.com/assets/img/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/img/icon-192.png" />
+    <script>
+      (function () {
+        var PLAY = 'https://play.google.com/store/apps/details?id=com.polygoidioma.app';
+        var APP_STORE = 'https://apps.apple.com/app/id6835429486';
+        var ua = navigator.userAgent || '';
+        // iPadOS 13+ se presenta como Mac: se distingue por la pantalla táctil.
+        var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+        var android = /Android/i.test(ua);
+        var target = '';
+        if (ios && APP_STORE) target = APP_STORE;
+        if (android && PLAY) {
+          target = PLAY;
+          var utm = [];
+          new URLSearchParams(location.search).forEach(function (v, k) {
+            if (/^utm_/.test(k)) utm.push(k + '=' + encodeURIComponent(v));
+          });
+          if (utm.length) target += '&referrer=' + encodeURIComponent(utm.join('&'));
+        }
+        if (target) {
+          window.__polygoRedirect = target;
+          location.replace(target);
+        }
+      })();
+    </script>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; }
+      body {
+        display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 24px;
+        background: radial-gradient(circle at 50% 0%, #2a1260 0%, #0b0618 60%);
+        color: #fff; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      main { width: 100%; max-width: 420px; text-align: center; }
+      .logo { width: 88px; height: 88px; border-radius: 22px; }
+      h1 { font-size: 26px; line-height: 1.2; margin: 18px 0 6px; font-weight: 900; }
+      .lead { color: #b9a9e0; font-size: 16px; margin: 0 0 22px; font-weight: 600; }
+      .btn {
+        display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 54px;
+        border-radius: 999px; font-size: 17px; font-weight: 900; text-decoration: none; margin-top: 10px;
+      }
+      .primary { background: #ffc83d; color: #06030f; }
+      .secondary { background: #251646; color: #fff; border: 1px solid #3a2468; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img class="logo" src="/assets/img/icon-192.png" alt="PolyGo" width="88" height="88" />
+      <h1 id="title">Descarga PolyGo gratis</h1>
+      <p class="lead" id="lead">Aprende idiomas jugando.</p>
+      <a class="btn primary" id="appstore" href="https://apps.apple.com/app/id6835429486" hidden>Descargar en App Store</a>
+      <a class="btn primary" id="play" href="https://play.google.com/store/apps/details?id=com.polygoidioma.app" hidden>Descargar en Google Play</a>
+      <a class="btn secondary" id="site" href="https://polygoidiomas.com">Conocer PolyGo</a>
+    </main>
+    <script>
+      (function () {
+        var T = {
+          es: ['Descarga PolyGo gratis', 'Aprende idiomas jugando.', 'Descargar en App Store', 'Descargar en Google Play', 'Conocer PolyGo', 'Abriendo la tienda…'],
+          en: ['Get PolyGo for free', 'Learn languages by playing.', 'Download on the App Store', 'Get it on Google Play', 'Discover PolyGo', 'Opening the store…'],
+          pt: ['Baixe o PolyGo grátis', 'Aprenda idiomas jogando.', 'Baixar na App Store', 'Baixar no Google Play', 'Conhecer o PolyGo', 'Abrindo a loja…'],
+          it: ['Scarica PolyGo gratis', 'Impara le lingue giocando.', 'Scarica su App Store', 'Scarica su Google Play', 'Scopri PolyGo', 'Apertura dello store…'],
+          fr: ['Télécharge PolyGo gratuitement', 'Apprends des langues en jouant.', 'Télécharger dans l’App Store', 'Disponible sur Google Play', 'Découvrir PolyGo', 'Ouverture de la boutique…']
+        };
+        var lang = (navigator.language || 'es').slice(0, 2).toLowerCase();
+        var t = T[lang] || T.es;
+        document.documentElement.lang = lang in T ? lang : 'es';
+        var $ = function (id) { return document.getElementById(id); };
+        $('title').textContent = t[0];
+        $('lead').textContent = window.__polygoRedirect ? t[5] : t[1];
+        $('appstore').textContent = t[2];
+        $('play').textContent = t[3];
+        $('site').textContent = t[4];
+        if ($('appstore').getAttribute('href')) $('appstore').hidden = false;
+        if ($('play').getAttribute('href')) $('play').hidden = false;
+      })();
+    </script>
+  </body>
+</html>
