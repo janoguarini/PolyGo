@@ -1,5 +1,5 @@
 import { Timer, UserRound } from 'lucide-react-native';
-import { useEffect } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, {
   FadeIn,
@@ -134,14 +134,39 @@ export function ArcadeLobby({
 }
 
 /** El «VS» entre las dos tarjetas. */
-export function VersusDivider() {
+export function VersusDivider({ big = false }: { big?: boolean }) {
+  // Grande (espera del desafío directo): el VS dorado late y brilla.
+  const reduceMotion = useReducedMotion();
+  const beat = useSharedValue(1);
+  useEffect(() => {
+    if (!big || reduceMotion) return;
+    beat.value = withRepeat(withTiming(1.08, { duration: 700 }), -1, true);
+  }, [beat, big, reduceMotion]);
+  const beating = useAnimatedStyle(() => ({ transform: [{ scale: beat.value }] }));
   return (
     <View style={styles.vsRow} accessibilityElementsHidden importantForAccessibility="no">
-      <View style={styles.vsLine} />
-      <View style={styles.vsBadge}>
-        <Text style={styles.vsText}>VS</Text>
-      </View>
-      <View style={styles.vsLine} />
+      <View style={[styles.vsLine, big && styles.vsLineBig]} />
+      <Animated.View style={[styles.vsBadge, big && styles.vsBadgeBig, big && beating]}>
+        <Text style={[styles.vsText, big && styles.vsTextBig]}>VS</Text>
+      </Animated.View>
+      <View style={[styles.vsLine, big && styles.vsLineBig]} />
+    </View>
+  );
+}
+
+/** Borde dorado que respira alrededor de una tarjeta (el amigo invitado, que todavía no aceptó). */
+export function PendingGlow({ children }: { children: ReactNode }) {
+  const reduceMotion = useReducedMotion();
+  const glow = useSharedValue(1);
+  useEffect(() => {
+    if (reduceMotion) return;
+    glow.value = withRepeat(withTiming(0.25, { duration: 1100 }), -1, true);
+  }, [glow, reduceMotion]);
+  const glowing = useAnimatedStyle(() => ({ opacity: glow.value }));
+  return (
+    <View>
+      {children}
+      <Animated.View pointerEvents="none" style={[styles.pendingGlow, glowing]} />
     </View>
   );
 }
@@ -150,7 +175,15 @@ export function VersusDivider() {
  * El lugar del rival mientras no hay rival: la misma tarjeta, vacía (borde punteado, silueta que late)
  * y el texto de espera.
  */
-export function WaitingBanner({ label, compact = false }: { label: string; compact?: boolean }) {
+export function WaitingBanner({
+  label,
+  compact = false,
+  height,
+}: {
+  label: string;
+  compact?: boolean;
+  height?: number;
+}) {
   const reduceMotion = useReducedMotion();
   const pulse = useSharedValue(1);
   useEffect(() => {
@@ -161,7 +194,12 @@ export function WaitingBanner({ label, compact = false }: { label: string; compa
   const size = compact ? 64 : 90;
   return (
     <View
-      style={[styles.banner, styles.waitingBanner, compact && styles.bannerCompact]}
+      style={[
+        styles.banner,
+        styles.waitingBanner,
+        compact && styles.bannerCompact,
+        height ? { height } : null,
+      ]}
       accessible
       accessibilityLabel={label}
       accessibilityLiveRegion="polite"
@@ -221,6 +259,7 @@ export function PlayerBanner({
   seed,
   compact = false,
   pending,
+  height,
 }: {
   player: PublicPlayer | undefined;
   name: string;
@@ -230,6 +269,8 @@ export function PlayerBanner({
   compact?: boolean;
   /** Todavía no está (invitación enviada): una píldora con el indicador y este texto. */
   pending?: string;
+  /** Alto de la tarjeta (por defecto 168, o 112 compacta). */
+  height?: number;
 }) {
   const t = useStrings(battleScreenStrings);
   const ranks = useRankLabels();
@@ -251,7 +292,7 @@ export function PlayerBanner({
   return (
     <ProfileBackdrop
       backgroundId={look.backgroundId}
-      style={[styles.banner, compact && styles.bannerCompact]}
+      style={[styles.banner, compact && styles.bannerCompact, height ? { height } : null]}
     >
       <View style={styles.bannerContent} accessible accessibilityLabel={a11y}>
         <FramedAvatar
@@ -351,7 +392,17 @@ const styles = StyleSheet.create({
     borderRadius: arcadeRadii.pill,
     backgroundColor: 'rgba(0,0,0,0.45)',
   },
-  pendingText: { color: arcade.gold, fontSize: 13, fontWeight: '800' },
+  pendingText: { color: arcade.gold, fontSize: 14, fontWeight: '900' },
+  pendingGlow: {
+    ...StyleSheet.absoluteFill,
+    borderRadius: arcadeRadii.card,
+    borderWidth: 2.5,
+    borderColor: arcade.gold,
+    shadowColor: arcade.gold,
+    shadowOpacity: 0.9,
+    shadowRadius: 14,
+    shadowOffset: { width: 0, height: 0 },
+  },
   waitingSpinner: { alignSelf: 'flex-start' },
   bannerText: { flex: 1, gap: 4 },
   bannerContent: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingHorizontal: 4 },
@@ -371,6 +422,20 @@ const styles = StyleSheet.create({
   countryName: { color: arcade.text, fontSize: 13, fontWeight: '800' },
   vsRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   vsLine: { flex: 1, height: 1, backgroundColor: arcade.border },
+  vsLineBig: { height: 2, backgroundColor: arcade.violetGlow, opacity: 0.6 },
+  vsBadgeBig: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    borderWidth: 2.5,
+    borderColor: arcade.gold,
+    shadowColor: arcade.gold,
+    shadowOpacity: 0.8,
+    shadowRadius: 16,
+    shadowOffset: { width: 0, height: 0 },
+    elevation: 10,
+  },
+  vsTextBig: { fontSize: 26 },
   vsBadge: {
     width: 46,
     height: 46,

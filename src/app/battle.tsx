@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { Search, Share2, Swords, X } from 'lucide-react-native';
+import { Search, Send, Share2, Swords, X } from 'lucide-react-native';
 import { useCallback, useEffect, useState } from 'react';
 import {
   ActivityIndicator,
@@ -42,6 +42,7 @@ import {
 } from '@/design-system';
 import {
   ArcadeLobby,
+  PendingGlow,
   PlayerBanner,
   VersusDivider,
   WaitingBanner,
@@ -449,6 +450,9 @@ function BattleView({
   );
 }
 
+/** Alto de las tarjetas en la espera del desafío directo: grandes, y todo entra sin desplazar. */
+const INVITE_BANNER = 152;
+
 /** Si se entró por un link de desafío no hay pantalla anterior: vuelve a Ranked. */
 function leaveScreen() {
   if (router.canGoBack()) router.back();
@@ -760,9 +764,10 @@ function ChallengeWaiting({
   // ELO en el idioma del desafío (sólo si es el que estudia: es el que trae el perfil).
   const myLanguageRating = language === studied ? myRating : undefined;
   // Mi tarjeta, igual en el desafío directo y en la sala con código.
-  const myBanner = (player: PublicPlayer | null) => (
+  const myBanner = (player: PublicPlayer | null, height?: number) => (
     <PlayerBanner
-      compact
+      compact={!height}
+      height={height}
       name={me?.username ?? t.you}
       player={
         player ?? {
@@ -786,43 +791,49 @@ function ChallengeWaiting({
   if (inviteeName) {
     // Desafío directo: como «¡Rival encontrado!» de Ranked, con tu amigo abajo esperando que acepte.
     const friend = invitee.data;
+    // Tarjetas grandes y la pantalla entera: el versus arriba, el aviso y «Cancelar» abajo.
     return (
-      <View style={styles.hostLobby}>
-        <View style={styles.versusStack}>
-          {myBanner(null)}
-          <VersusDivider />
+      <View style={styles.inviteLobby}>
+        <View style={styles.inviteVersus}>
+          {myBanner(null, INVITE_BANNER)}
+          <VersusDivider big />
           {friend ? (
-            <PlayerBanner
-              compact
-              name={friend.username}
-              pending={t.inviteSentShort}
-              player={{
-                slot: 2,
-                username: friend.username,
-                avatarId: friend.avatar_id,
-                avatarPath: friend.avatar_path ?? null,
-                frameId: friend.frame_id ?? null,
-                rating: friend.rating?.rating ?? 0,
-                gamesPlayed: friend.rating?.games_played ?? 0,
-                country: friend.region ?? null,
-              }}
-              override={{ backgroundId: friend.background_id ?? null }}
-            />
+            <PendingGlow>
+              <PlayerBanner
+                height={INVITE_BANNER}
+                name={friend.username}
+                pending={t.inviteSentShort}
+                player={{
+                  slot: 2,
+                  username: friend.username,
+                  avatarId: friend.avatar_id,
+                  avatarPath: friend.avatar_path ?? null,
+                  frameId: friend.frame_id ?? null,
+                  rating: friend.rating?.rating ?? 0,
+                  gamesPlayed: friend.rating?.games_played ?? 0,
+                  country: friend.region ?? null,
+                }}
+                override={{ backgroundId: friend.background_id ?? null }}
+              />
+            </PendingGlow>
           ) : (
-            <WaitingBanner compact label={`@${inviteeName}`} />
+            <WaitingBanner height={INVITE_BANNER} label={`@${inviteeName}`} />
           )}
         </View>
-        <Card style={styles.inviteCard}>
-          <Text variant="heading" color="textStrong" align="center">
-            {t.waitingFor(inviteeName)}
-          </Text>
-          <Text color="textMuted" align="center">
-            {t.inviteSent}
-          </Text>
+        <View style={styles.inviteCard}>
+          <View style={styles.inviteHead}>
+            <View style={styles.inviteIcon}>
+              <Send color={arcade.gold} size={18} />
+            </View>
+            <Text style={styles.inviteTitle} numberOfLines={1} adjustsFontSizeToFit>
+              {t.waitingFor(inviteeName)}
+            </Text>
+          </View>
+          <Text style={styles.inviteBody}>{t.inviteSent}</Text>
           <Text variant="caption" align="center">
             {t.inviteNote}
           </Text>
-        </Card>
+        </View>
         <Button label={t.cancelInvite} variant="ghost" onPress={onExit} />
       </View>
     );
@@ -1015,7 +1026,35 @@ const styles = StyleSheet.create({
   code: { letterSpacing: 6 },
   // Espera con código: versus arriba, idioma y dificultad, y el código; todo en una pantalla.
   hostLobby: { gap: spacing.md, paddingVertical: spacing.sm },
-  inviteCard: { alignItems: 'center', gap: spacing.sm },
+  inviteLobby: { flex: 1, gap: spacing.lg },
+  inviteVersus: { flex: 1, justifyContent: 'center', gap: spacing.md },
+  inviteHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, maxWidth: '100%' },
+  inviteCard: {
+    alignItems: 'center',
+    gap: spacing.sm,
+    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.lg,
+    borderRadius: 24,
+    backgroundColor: arcade.card,
+    borderWidth: 1.5,
+    borderColor: arcade.violetGlow,
+    shadowColor: arcade.violetGlow,
+    shadowOpacity: 0.45,
+    shadowRadius: 18,
+    shadowOffset: { width: 0, height: 0 },
+  },
+  inviteIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(255, 200, 61, 0.14)',
+    borderWidth: 1.5,
+    borderColor: 'rgba(255, 200, 61, 0.5)',
+  },
+  inviteTitle: { color: arcade.text, fontSize: 22, fontWeight: '900', flexShrink: 1 },
+  inviteBody: { color: arcade.muted, fontSize: 17, lineHeight: 24, textAlign: 'center' },
   versusStack: { gap: spacing.xs },
   pickRow: { gap: spacing.xs },
   pickLabel: { letterSpacing: 2 },
