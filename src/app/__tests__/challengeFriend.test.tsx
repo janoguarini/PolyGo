@@ -109,6 +109,16 @@ describe('Desafiar (centro de desafíos)', () => {
     expect(mockReplace).not.toHaveBeenCalled();
   });
 
+  it('«Tengo un código» abre una caja encima; «Cancelar» la cierra', async () => {
+    await render(<ChallengeFriendScreen />);
+    expect(screen.queryByLabelText('Código de desafío de 6 caracteres')).toBeNull();
+    await fireEvent.press(screen.getByRole('button', { name: /^Tengo un código/ }));
+    expect(screen.getByText('Código de tu amigo')).toBeTruthy();
+    expect(screen.getByLabelText('Código de desafío de 6 caracteres')).toBeTruthy();
+    await fireEvent.press(screen.getAllByRole('button', { name: 'Cancelar' }).at(-1)!);
+    expect(screen.queryByLabelText('Código de desafío de 6 caracteres')).toBeNull();
+  });
+
   it('pegar el mensaje entero que mandó el amigo también sirve', async () => {
     await render(<ChallengeFriendScreen />);
     await fireEvent.press(screen.getByRole('button', { name: /^Tengo un código/ }));

@@ -15,7 +15,6 @@ import {
 } from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
 
 import type { PartyDifficulty } from '@shared/protocol';
 
@@ -43,7 +42,7 @@ import { partyApi } from '@/features/battle/partyApi';
 import { useFriends, type FriendEntry } from '@/features/friends/api';
 import { usePlus } from '@/features/plus/api';
 import { ChallengeAction } from '@/features/friends/components/ChallengeFriendsCard';
-import { ChallengeCodeEntry } from '@/features/friends/components/ChallengeCodeEntry';
+import { JoinCodeModal } from '@/features/friends/components/JoinCodeModal';
 import { ChallengeDifficultyPicker } from '@/features/friends/components/ChallengeDifficultyPicker';
 import {
   ChallengeLanguagePicker,
@@ -193,19 +192,19 @@ function ChallengeHub() {
         </LinearGradient>
       </Pressable>
 
-      {joining ? (
-        <Animated.View entering={FadeInDown.duration(220)}>
-          <Card style={styles.codeCard}>
-            <Text variant="heading" color="textStrong" align="center">
-              {s.enterCode}
-            </Text>
-            <ChallengeCodeEntry onComplete={join} accessibilityLabel={s.codeBoxesA11y} />
-            <Text variant="caption" align="center">
-              {s.enterCodeHint}
-            </Text>
-          </Card>
-        </Animated.View>
-      ) : null}
+      {/* «Tengo un código»: caja centrada encima (la pantalla de atrás no se mueve). */}
+      <JoinCodeModal
+        visible={joining}
+        onClose={() => setJoining(false)}
+        onComplete={(code) => {
+          setJoining(false);
+          join(code);
+        }}
+        title={s.enterCode}
+        hint={s.enterCodeHint}
+        cancelLabel={s.closeCode}
+        boxesA11y={s.codeBoxesA11y}
+      />
 
       <View style={styles.sectionHead}>
         <Users color={colors.primarySoft} size={18} />
@@ -545,7 +544,6 @@ const useStyles = themedStyles(() =>
       backgroundColor: colors.gold,
     },
     plusBadgeText: { color: '#1A1033', fontWeight: '900' },
-    codeCard: { gap: spacing.md, borderColor: colors.gold, borderWidth: 1.5 },
     sectionHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
     hint: { marginTop: -spacing.sm },
     list: { gap: spacing.sm },
