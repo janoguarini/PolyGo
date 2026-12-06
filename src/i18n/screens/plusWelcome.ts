@@ -8,6 +8,7 @@ export const plusWelcomeStrings = defineStrings({
     subtitle: 'Ahora aprendes sin límites.',
     perks: {
       coach: 'Coach personal ilimitado',
+      party: 'Salas de hasta 50 personas',
       energy: 'Energía infinita',
       ads: 'Cero anuncios',
       topic: 'Repaso por tema',
@@ -21,6 +22,7 @@ export const plusWelcomeStrings = defineStrings({
     subtitle: 'Now you learn without limits.',
     perks: {
       coach: 'Unlimited personal Coach',
+      party: 'Rooms of up to 50 people',
       energy: 'Infinite energy',
       ads: 'Zero ads',
       topic: 'Review by topic',
@@ -34,6 +36,7 @@ export const plusWelcomeStrings = defineStrings({
     subtitle: 'Agora você aprende sem limites.',
     perks: {
       coach: 'Coach pessoal ilimitado',
+      party: 'Salas de até 50 pessoas',
       energy: 'Energia infinita',
       ads: 'Zero anúncios',
       topic: 'Revisão por tema',
@@ -47,6 +50,7 @@ export const plusWelcomeStrings = defineStrings({
     subtitle: 'Ora impari senza limiti.',
     perks: {
       coach: 'Coach personale illimitato',
+      party: 'Stanze fino a 50 persone',
       energy: 'Energia infinita',
       ads: 'Zero pubblicità',
       topic: 'Ripasso per argomento',
@@ -60,6 +64,7 @@ export const plusWelcomeStrings = defineStrings({
     subtitle: 'Maintenant, tu apprends sans limites.',
     perks: {
       coach: 'Coach personnel illimité',
+      party: 'Salons jusqu’à 50 personnes',
       energy: 'Énergie infinie',
       ads: 'Zéro pub',
       topic: 'Révision par thème',

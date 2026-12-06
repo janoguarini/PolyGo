@@ -30,17 +30,18 @@ const T = {
   subtitle: 1150,
   perks: 1350,
   perkGap: 230,
-  cta: 2400,
+  cta: 2600,
 } as const;
 
 const PERKS = [
   { key: 'coach', emoji: '🤖' },
+  { key: 'party', emoji: '🎉' },
   { key: 'energy', emoji: '⚡' },
   { key: 'ads', emoji: '🚫' },
   { key: 'topic', emoji: '🎯' },
 ] as const;
 
-const PERK_SOUNDS = ['star1', 'star2', 'star3', 'star3'] as const;
+const PERK_SOUNDS = ['star1', 'star2', 'star2', 'star3', 'star3'] as const;
 
 /**
  * Festejo a pantalla completa cuando una compra de Plus se confirma. QUIETO (pedido del dueño): nada
