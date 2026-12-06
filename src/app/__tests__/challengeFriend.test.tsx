@@ -79,6 +79,21 @@ describe('Desafiar (centro de desafíos)', () => {
     );
   });
 
+  it('«Tengo un código» que nadie creó: no sale de la caja y dice que no es válido', async () => {
+    mockCodeKind = null;
+    await render(<ChallengeFriendScreen />);
+    await fireEvent.press(screen.getByRole('button', { name: /^Tengo un código/ }));
+    await fireEvent.changeText(
+      screen.getByLabelText('Código de desafío de 6 caracteres'),
+      'ZZZ999',
+    );
+    expect(await screen.findByText('Ese código no es válido')).toBeTruthy();
+    expect(mockReplace).not.toHaveBeenCalled();
+    // Las casillas vuelven vacías para escribir otro; al tipear, el aviso se va.
+    await fireEvent.changeText(screen.getByLabelText('Código de desafío de 6 caracteres'), 'a');
+    expect(screen.queryByText('Ese código no es válido')).toBeNull();
+  });
+
   it('«Tengo un código» de una sala: entra a la sala', async () => {
     mockCodeKind = 'party';
     await render(<ChallengeFriendScreen />);

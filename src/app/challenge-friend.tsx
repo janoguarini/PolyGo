@@ -104,13 +104,14 @@ function ChallengeHub() {
     });
   };
   // El mismo casillero sirve para un desafío o para una sala: la base dice de qué es el código.
-  const join = (code: string) => {
-    void partyApi
-      .lookup(code)
-      .catch(() => null)
-      .then((kind) =>
-        router.replace({ pathname: kind === 'party' ? '/party' : '/battle', params: { code } }),
-      );
+  // Un código que nadie creó no lleva a ningún lado: devuelve false y la caja dice «no es válido».
+  // Sin conexión (no se pudo comprobar), sigue como antes y la pantalla de la partida avisa.
+  const join = async (code: string): Promise<boolean> => {
+    const kind = await partyApi.lookup(code).catch(() => 'unknown' as const);
+    if (kind === null) return false;
+    setJoining(false);
+    router.replace({ pathname: kind === 'party' ? '/party' : '/battle', params: { code } });
+    return true;
   };
   // Sala tipo Kahoot: crearla es de Plus (unirse, gratis). Sin Plus, a la pantalla de Plus.
   const plus = usePlus();
@@ -196,12 +197,10 @@ function ChallengeHub() {
       <JoinCodeModal
         visible={joining}
         onClose={() => setJoining(false)}
-        onComplete={(code) => {
-          setJoining(false);
-          join(code);
-        }}
+        onComplete={join}
         title={s.enterCode}
         hint={s.enterCodeHint}
+        invalidLabel={s.invalidCode}
         cancelLabel={s.closeCode}
         boxesA11y={s.codeBoxesA11y}
       />

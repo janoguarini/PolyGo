@@ -3,21 +3,26 @@ import { useRef, useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View, type TextInputInstance } from 'react-native';
 
 import { Text, colors, radii, spacing, themedStyles } from '@/design-system';
-import { playSound } from '@/lib/sounds';
 
 import { CHALLENGE_CODE_LENGTH, parseChallengeCode } from '../challengeCode';
 
 /**
  * Seis casillas para el código del amigo. Encima va un campo invisible que recibe lo tipeado o pegado
  * (se puede pegar el mensaje entero: se queda con el código). Cada carácter aparece quieto (sin
- * rebote) con una vibración; al completar las seis, `onComplete` (entra solo, sin botón).
+ * rebote) con una vibración; al completar las seis, `onComplete` (entra solo, sin botón y sin sonido:
+ * todavía no se sabe si el código existe). `onType` avisa cada cambio (para borrar un error).
  */
 export function ChallengeCodeEntry({
   onComplete,
+  onType,
   accessibilityLabel,
+  invalid = false,
 }: {
   onComplete: (code: string) => void;
+  onType?: () => void;
   accessibilityLabel: string;
+  /** Casillas en rojo (código no válido). */
+  invalid?: boolean;
 }) {
   const styles = useStyles();
   const input = useRef<TextInputInstance>(null);
@@ -29,9 +34,8 @@ export function ChallengeCodeEntry({
     if (next === code) return;
     if (next.length > code.length) void Haptics.selectionAsync();
     setCode(next);
+    onType?.();
     if (next.length === CHALLENGE_CODE_LENGTH) {
-      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-      playSound('correct');
       input.current?.blur();
       onComplete(next);
     }
@@ -50,7 +54,12 @@ export function ChallengeCodeEntry({
         return (
           <View
             key={i}
-            style={[styles.box, char ? styles.boxFilled : null, active && styles.boxActive]}
+            style={[
+              styles.box,
+              char ? styles.boxFilled : null,
+              active && styles.boxActive,
+              invalid && styles.boxInvalid,
+            ]}
           >
             {char ? (
               <Text variant="display" color="textStrong" style={styles.char}>
@@ -98,6 +107,7 @@ const useStyles = themedStyles(() =>
     },
     boxFilled: { borderColor: colors.primary, backgroundColor: 'rgba(124, 58, 237, 0.18)' },
     boxActive: { borderColor: colors.gold },
+    boxInvalid: { borderColor: colors.danger, backgroundColor: 'rgba(239, 68, 68, 0.12)' },
     char: { fontSize: 28, lineHeight: 34 },
     hiddenInput: {
       ...StyleSheet.absoluteFill,
