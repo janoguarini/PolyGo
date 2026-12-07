@@ -1,3 +1,4 @@
+-- APLICADA en producción 2026-12-07 por psql (historial 237).
 -- Zorro Alemán: skin de idioma para el curso de alemán (de-from-es, docs/DE_A1_A2.md), como las de
 -- francés/italiano/chino/portugués/español. Se gana con 12 unidades completas de Alemán A2 en un mismo
 -- curso. Espejo: shared/cosmetics.ts y shared/cosmeticRewards.ts.
