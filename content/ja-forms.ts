@@ -39,6 +39,16 @@ const stripTail = (romaji: string, tail: string) => {
   return romaji.endsWith(r) ? romaji.slice(0, -r.length) : null;
 };
 
+/**
+ * Última kana de la raíz de un godan y el romaji sin ella. Los honoríficos en -aru (いらっしゃいます,
+ * おっしゃいます, くださいます) tienen la raíz en い pero se conjugan con ら / る: いらっしゃらない, いらっしゃる.
+ */
+function godanTail(stem: string, stemRomaji: string): [string, string | null] {
+  if (/(しゃ|ださ)い$/.test(stem) && stemRomaji.endsWith('ai')) return ['り', stemRomaji.slice(0, -1)];
+  const last = stem.at(-1)!;
+  return [last, stripTail(stemRomaji, last)];
+}
+
 /** Formas de un verbo en ます: [sufijo de la raíz, texto]. Null si la etiqueta no alcanza. */
 function verbForms(w: WordDef): JaForm[] | null {
   const text = w.text;
@@ -100,9 +110,8 @@ function verbForms(w: WordDef): JaForm[] | null {
     nai = { text: `${stem}ない`, romaji: `${stemRomaji}nai` };
     dict = { text: `${stem}る`, romaji: `${stemRomaji}ru` };
   } else if (w.tags.includes('verb-godan')) {
-    const last = stem.at(-1)!;
+    const [last, base] = godanTail(stem, stemRomaji);
     const g = GODAN[last];
-    const base = stripTail(stemRomaji, last);
     if (!g || base === null) return null;
     const p = stem.slice(0, -1);
     te = { text: p + g.te, romaji: base + kanaToRomaji(g.te) };
@@ -182,6 +191,7 @@ export class JaReadings {
   }
   addWord(w: WordDef) {
     for (const f of jaWordForms(w) ?? []) this.add(f.text, f.romaji);
+    for (const f of jaB1WordForms(w)) this.add(f.text, f.romaji);
     for (const alt of w.acceptedTexts ?? [])
       if (jaTokens(alt).length === 1 && w.romanization) this.add(alt, w.romanization);
   }
@@ -189,4 +199,140 @@ export class JaReadings {
   get = (token: string): string | undefined => this.map.get(token);
   has = (token: string) => this.map.has(token);
   keys = () => this.map.keys();
+}
+
+/** Filas -e y -o del godan (potencial, ば y volitiva), según la última kana de la raíz. */
+const GODAN_EO: Record<string, { e: string; o: string }> = {
+  い: { e: 'え', o: 'お' },
+  き: { e: 'け', o: 'こ' },
+  ぎ: { e: 'げ', o: 'ご' },
+  し: { e: 'せ', o: 'そ' },
+  ち: { e: 'て', o: 'と' },
+  に: { e: 'ね', o: 'の' },
+  び: { e: 'べ', o: 'ぼ' },
+  み: { e: 'め', o: 'も' },
+  り: { e: 'れ', o: 'ろ' },
+};
+
+/**
+ * Formas del B1 (docs/JA_B1.md), además de las de jaWordForms: sólo cuentan como enseñadas en las
+ * unidades B1 (content/ja-checks.ts), así el A1/A2 no cambia.
+ *
+ * - Verbos: potencial (飲める, 食べられる, できる, 来られる) con ます / ません / ない / なかった / た / て;
+ *   volitiva (飲もう, 食べよう, しよう, 来よう); pasiva (飲まれる, 食べられる, される, 来られる) y causativa
+ *   (飲ませる, 食べさせる, させる, 来させる) con ます / ました / た / て / ない; condicional ば (飲めば,
+ *   食べれば, すれば, 来れば, あれば) y su negativo なければ; なくて, なくても, ても, ちゃ (てしまう
+ *   coloquial no); raíz suelta (飲み: 飲みに 行く, 飲みやすい) y raíz + そう (ふりそう).
+ * - Adjetivos -i: raíz + そう (おいしそう; いい → よさそう), くなる → く + なります ya se escribe aparte.
+ */
+export function jaB1WordForms(w: WordDef): JaForm[] {
+  if (jaTokens(w.text).length !== 1) return [];
+  const romaji = (w.romanization ?? '').toLowerCase();
+  const out: JaForm[] = [];
+  const add = (t: string, r: string) => out.push({ text: t, romaji: r });
+
+  if (w.tags.includes('i-adjective') && w.text.endsWith('い') && romaji.endsWith('i')) {
+    if (w.text === 'いい') add('よさそう', 'yosasou');
+    else add(`${w.text.slice(0, -1)}そう`, `${romaji.slice(0, -1)}sou`);
+    return out;
+  }
+  if (!w.tags.some((t) => t.startsWith('verb-')) || !MASU.test(w.text) || !romaji.endsWith('masu'))
+    return out;
+  const stem = w.text.slice(0, -2);
+  const sr = romaji.slice(0, -4);
+  add(stem, sr);
+  add(`${stem}そう`, `${sr}sou`);
+
+  // Base de cada forma: [texto, romaji] de la raíz a la que se pegan los sufijos.
+  let pot: [string, string] | null; // 飲め / 食べられ (+ る, ます…)
+  let vol: [string, string]; // 飲もう
+  let pas: [string, string]; // 飲まれ
+  let cau: [string, string]; // 飲ませ
+  let ba: [string, string]; // 飲めば
+  let naiStem: [string, string]; // 飲ま (+ なければ, なくて…)
+  let te: [string, string] | null = null; // para ても (sólo si no es irregular raro)
+
+  const godan = (last: string, p: string, base: string) => {
+    const g = GODAN[last]!;
+    const eo = GODAN_EO[last]!;
+    const r = (k: string) => base + kanaToRomaji(k);
+    pot = [p + eo.e, r(eo.e)];
+    vol = [`${p + eo.o}う`, r(`${eo.o}う`)];
+    pas = [`${p + g.a}れ`, r(`${g.a}れ`)];
+    cau = [`${p + g.a}せ`, r(`${g.a}せ`)];
+    ba = [`${p + eo.e}ば`, r(`${eo.e}ば`)];
+    naiStem = [p + g.a, r(g.a)];
+    te = [p + g.te, r(g.te)];
+  };
+
+  if (w.tags.includes('verb-irregular')) {
+    if (stem.endsWith('し') && sr.endsWith('shi')) {
+      const p = stem.slice(0, -1);
+      const pr = sr.slice(0, -3);
+      pot = [`${p}でき`, `${pr}deki`];
+      vol = [`${p}しよう`, `${pr}shiyou`];
+      pas = [`${p}され`, `${pr}sare`];
+      cau = [`${p}させ`, `${pr}sase`];
+      ba = [`${p}すれば`, `${pr}sureba`];
+      naiStem = [`${p}し`, `${pr}shi`];
+      te = [`${p}して`, `${pr}shite`];
+    } else if (stem === '来' || stem === 'き') {
+      const k = stem === '来' ? '来' : 'こ';
+      const kb = stem === '来' ? '来' : 'く';
+      pot = [`${k}られ`, 'korare'];
+      vol = [`${k}よう`, 'koyou'];
+      pas = [`${k}られ`, 'korare'];
+      cau = [`${k}させ`, 'kosase'];
+      ba = [`${kb}れば`, 'kureba'];
+      naiStem = [k, 'ko'];
+      te = [`${stem}て`, 'kite'];
+    } else if (stem.endsWith('あり') && sr.endsWith('ari')) {
+      const p = stem.slice(0, -2);
+      const pr = sr.slice(0, -3);
+      add(`${p}あれば`, `${pr}areba`);
+      add('なければ', 'nakereba');
+      add('なくて', 'nakute');
+      add('なくても', 'nakutemo');
+      add(`${p}あっても`, `${pr}attemo`);
+      return out;
+    } else if (stem.endsWith('行き') || stem.endsWith('いき')) {
+      const p = stem.slice(0, -1);
+      godan('き', p, sr.slice(0, -2));
+      te = [`${p}って`, `${sr.slice(0, -2)}tte`];
+    } else return out;
+  } else if (w.tags.includes('verb-ichidan')) {
+    pot = [`${stem}られ`, `${sr}rare`];
+    vol = [`${stem}よう`, `${sr}you`];
+    pas = [`${stem}られ`, `${sr}rare`];
+    cau = [`${stem}させ`, `${sr}sase`];
+    ba = [`${stem}れば`, `${sr}reba`];
+    naiStem = [stem, sr];
+    te = [`${stem}て`, `${sr}te`];
+  } else if (w.tags.includes('verb-godan')) {
+    const [last, base] = godanTail(stem, sr);
+    if (!GODAN[last] || !GODAN_EO[last] || base === null) return out;
+    godan(last, stem.slice(0, -1), base);
+  } else return out;
+
+  // TypeScript no sigue las asignaciones dentro de godan(): ya están todas definidas.
+  const P = pot!;
+  const V = vol!;
+  const S = pas!;
+  const C = cau!;
+  const B = ba!;
+  const N = naiStem!;
+  const ichidanLike = (base: [string, string]) => {
+    for (const suf of ['る', 'ます', 'ました', 'ません', 'ませんでした', 'ない', 'なかった', 'た', 'て'])
+      add(base[0] + suf, base[1] + kanaToRomaji(suf));
+  };
+  ichidanLike(P);
+  add(V[0], V[1]);
+  ichidanLike(S);
+  ichidanLike(C);
+  add(B[0], B[1]);
+  for (const suf of ['なければ', 'なくて', 'なくても', 'なきゃ'])
+    add(N[0] + suf, N[1] + kanaToRomaji(suf));
+  const T = te as [string, string] | null;
+  if (T) add(`${T[0]}も`, `${T[1]}mo`);
+  return out;
 }

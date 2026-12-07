@@ -40,6 +40,8 @@ export const w = (
 /** Velocidad del audio: A1 más lento, A2 un poco menos (nunca acelerado). */
 export const JA_A1_RATE = 0.85;
 export const JA_A2_RATE = 0.9;
+/** B1 (docs/JA_B1.md): textos más largos, audio casi a velocidad normal. */
+export const JA_B1_RATE = 0.95;
 
 export const dialogue = (
   id: string,

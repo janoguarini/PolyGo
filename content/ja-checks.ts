@@ -1,7 +1,7 @@
 import { HAN } from '../shared/languages';
 import { hasKana, jaFold, jaTokenReading, jaTokens } from '../shared/japanese';
-import { JA_COURSE, JA_LEVELS, JA_PATH, jaReadings } from './ja-course';
-import { jaWordForms } from './ja-forms';
+import { JA_ALL_COURSE, JA_ALL_LEVELS, JA_B1_PATH, JA_PATH, jaReadings } from './ja-course';
+import { jaB1WordForms, jaWordForms } from './ja-forms';
 import { AUTHORED_ID } from './ids-lock';
 import type { PathUnit } from './index';
 import { englishTexts, gradingProblems } from './supplement-checks';
@@ -21,6 +21,9 @@ import type { ExerciseDef, WordDef } from './types';
  * - Lectura: toda palabra con kanji o con números tiene romaji (vocabulario, formas derivadas o
  *   `readings` de la unidad), así la app puede ponerlo encima.
  * - Corrección del servidor, context_choice sin `words`, con «?» y explicación.
+ * - B1 (docs/JA_B1.md): 8–10 ejercicios por lección, 4–5 estímulos por unidad con 2–3 preguntas cada
+ *   uno, audio hasta 1.0, y las formas del B1 (potencial, volitiva, pasiva, causativa, ば, なければ…:
+ *   jaB1WordForms) cuentan como enseñadas sólo en las unidades B1.
  */
 
 const PRODUCTION = new Set(['translate_write', 'short_answer']);
@@ -72,14 +75,23 @@ function addPathForms(out: Set<string>, p: PathUnit) {
   }
 }
 
-/** Orden de las unidades: A1 U1–U16, A2 U1–U12 (0…27). */
-const ORDER = JA_COURSE.flatMap((l) =>
+/** Formas del B1 de una palabra (sólo cuentan en las unidades B1). */
+const b1FormsOf = (w: WordDef) => jaB1WordForms(w).map((f) => f.text);
+
+/** Orden de las unidades: A1 U1–U16, A2 U1–U12, B1 U1–U12 (0…39). */
+const ORDER = JA_ALL_COURSE.flatMap((l) =>
   l.units.map((u) => ({ level: l.level, position: u.unit.position, def: u })),
 );
 const indexOf = (level: string, position: number) =>
   ORDER.findIndex((o) => o.level === level && o.position === position);
+const ALL_PATHS = [...JA_PATH, ...JA_B1_PATH];
 const pathOf = (level: string, position: number) =>
-  JA_PATH.find((p) => p.level === level && p.unit.position === position);
+  ALL_PATHS.find((p) => p.level === level && p.unit.position === position);
+
+/** Formas del B1 de todas las palabras enseñadas antes de la unidad número `index`. */
+function jaB1FormsBefore(index: number): Set<string> {
+  return new Set(ORDER.slice(0, Math.max(0, index)).flatMap((o) => o.def.unit.words.flatMap(b1FormsOf)));
+}
 
 /** Formas enseñadas antes de la unidad número `index` (0 = A1 U1). */
 export function jaTaughtFormsBefore(index: number): Set<string> {
@@ -105,7 +117,7 @@ export function jaProblems(only?: string): string[] {
   const problems: string[] = [];
   const byId = new Map<string, WordDef>();
   const linkable = new Set(
-    JA_COURSE.flatMap((l) => l.units.flatMap((u) => u.unit.words.map((w) => w.id))),
+    JA_ALL_COURSE.flatMap((l) => l.units.flatMap((u) => u.unit.words.map((w) => w.id))),
   );
   const texts = new Map<string, string>();
   const translations = new Map<string, string>();
@@ -113,7 +125,7 @@ export function jaProblems(only?: string): string[] {
   const dict = jaReadings();
   const readingOf = (t: string) => jaTokenReading(t, dict.get);
 
-  for (const { level, first, units } of JA_LEVELS)
+  for (const { level, first, units } of JA_ALL_LEVELS)
     units.forEach(({ unit, names: unitNames, support, readings }, ui) => {
       const where = `ja ${level} U${unit.position}`;
       const report = (p: string) => {
@@ -175,10 +187,14 @@ export function jaProblems(only?: string): string[] {
       }
 
       // --- Apoyo y lecturas
+      const b1 = level === 'B1';
+      // En el B1, las palabras traen también sus formas del B1 (飲める, 飲もう, 飲まれる…).
+      const unitFormsOf = (w: WordDef) => (b1 ? [...formsOf(w), ...b1FormsOf(w)] : formsOf(w));
       const taught = jaTaughtFormsBefore(index);
+      if (b1) jaB1FormsBefore(index).forEach((t) => taught.add(t));
       const supportSet = new Set(support);
       if (supportSet.size !== support.length) report(`${where}: apoyo con formas repetidas`);
-      const ownForms = new Set([...own.values()].flatMap(formsOf));
+      const ownForms = new Set([...own.values()].flatMap(unitFormsOf));
       for (const s of supportSet) {
         if (jaWords(s).join(' ') !== s)
           report(`${where}: «${s}» en el apoyo tiene que ser una sola palabra`);
@@ -200,6 +216,7 @@ export function jaProblems(only?: string): string[] {
       const introducedForms = new Set<string>();
       const unitTokens = new Set<string>();
       const stimulusPrefix = `ja.stim.${level.toLowerCase()}-u${unit.position}-`;
+      const stimulusQuestions = new Map<string, number>();
 
       const checkText = (at: string, textList: string[], forms: ReadonlySet<string>) => {
         const toks = [...new Set(textList.flatMap(jaWords))];
@@ -218,7 +235,7 @@ export function jaProblems(only?: string): string[] {
           for (const id of [...e.words, ...(e.concepts ?? [])])
             if (own.has(id) && !introduced.has(id)) {
               introduced.add(id);
-              formsOf(own.get(id)!).forEach((t) => introducedForms.add(t));
+              unitFormsOf(own.get(id)!).forEach((t) => introducedForms.add(t));
             }
 
         lesson.exercises.forEach((e, ei) => {
@@ -247,11 +264,13 @@ export function jaProblems(only?: string): string[] {
             if (prev && prev !== key) report(`${ex}: ${p.stimulus.id} con otro contenido`);
             stimuli.set(p.stimulus.id, key);
             if (!e.explanation) report(`${ex}: falta la explicación con la evidencia`);
+            const maxRate = b1 ? 1 : 0.9;
             if (
               p.stimulus.kind === 'listening' &&
-              (p.stimulus.rate < 0.75 || p.stimulus.rate > 0.9)
+              (p.stimulus.rate < 0.75 || p.stimulus.rate > maxRate)
             )
-              report(`${ex}: velocidad del audio fuera de 0.75–0.9`);
+              report(`${ex}: velocidad del audio fuera de 0.75–${maxRate.toFixed(1)}`);
+            stimulusQuestions.set(p.stimulus.id, (stimulusQuestions.get(p.stimulus.id) ?? 0) + 1);
           }
           if (PRODUCTION.has(e.type) && !/[ぁ-ゖァ-ヺ]|[一-鿿]/.test(e.answer))
             report(`${ex}: la respuesta escrita va en japonés (el romaji se agrega solo)`);
@@ -269,7 +288,8 @@ export function jaProblems(only?: string): string[] {
 
         // --- Estándar de lección
         const count = lesson.exercises.length;
-        if (count < 6 || count > 10) report(`${at}: ${count} ejercicios (6–10)`);
+        const minCount = b1 ? 8 : 6;
+        if (count < minCount || count > 10) report(`${at}: ${count} ejercicios (${minCount}–10)`);
         if (!lesson.intro?.explanation.trim() || (lesson.intro?.examples.length ?? 0) < 2)
           report(`${at}: falta la introducción con dos ejemplos`);
         if ((lesson.takeaways?.length ?? 0) < 2) report(`${at}: faltan los cierres`);
@@ -280,6 +300,12 @@ export function jaProblems(only?: string): string[] {
 
       for (const id of own.keys())
         if (!introduced.has(id)) report(`${where}: la palabra ${id} no se practica`);
+      if (b1) {
+        if (stimulusQuestions.size < 4 || stimulusQuestions.size > 5)
+          report(`${where}: ${stimulusQuestions.size} estímulos (4–5)`);
+        for (const [id, n] of stimulusQuestions)
+          if (n < 2 || n > 3) report(`${where}: ${id} con ${n} preguntas (2–3)`);
+      }
 
       // Ejemplos de las palabras, gramática y consolidación generada: vocabulario de toda la unidad.
       const generated = pathOf(level, unit.position);

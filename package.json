@@ -139,7 +139,9 @@
     "env:check": "tsx scripts/check-env.ts",
     "tts": "tsx --env-file=.env scripts/build-tts.ts",
     "maintenance": "tsx scripts/maintenance.ts",
-    "content:ja-ime": "tsx scripts/build-ja-ime-readings.ts"
+    "content:ja-ime": "tsx scripts/build-ja-ime-readings.ts",
+    "content:ja-b1": "tsx scripts/build-ja-b1-sql.ts",
+    "content:ja-b1-publish": "tsx scripts/build-ja-b1-publish-sql.ts"
   },
   "private": true,
   "jest": {

@@ -1,6 +1,6 @@
 import { jaFold, jaTokens, isJapaneseText, romajiToKana } from '@shared/japanese';
 
-import { JA_PATH, jaExtraReadings, jaRomaji } from '../../../../content/ja-course';
+import { JA_B1_PATH, JA_PATH, jaExtraReadings, jaRomaji } from '../../../../content/ja-course';
 import { JA_EXTRA_READINGS } from '../jaExtraReadings.generated';
 import {
   applyJaCandidate,
@@ -101,7 +101,7 @@ describe('cubre todo el curso de japonés', () => {
   // Como en la app (SessionLanguageProvider): el banco de palabras más las lecturas generadas.
   const dict: JaDictionary = new Map([
     ...JA_EXTRA_READINGS,
-    ...JA_PATH.flatMap((p) => p.unit.words).flatMap((w) =>
+    ...[...JA_PATH, ...JA_B1_PATH].flatMap((p) => p.unit.words).flatMap((w) =>
       w.romanization ? [[w.text, w.romanization] as const] : [],
     ),
   ]);
@@ -128,7 +128,7 @@ describe('cubre todo el curso de japonés', () => {
 
   const tokens = [
     ...new Set(
-      JA_PATH.flatMap((p) => p.lessons.flatMap((l) => l.exercises))
+      [...JA_PATH, ...JA_B1_PATH].flatMap((p) => p.lessons.flatMap((l) => l.exercises))
         .filter((e) => e.type === 'translate_write' || e.type === 'short_answer')
         .flatMap((e) => (isJapaneseText(e.answer) ? jaTokens(e.answer) : [])),
     ),

@@ -4,6 +4,7 @@ import type { ExpansionUnitDef } from './a2-expansion';
 import { unitId, type PathUnit } from './index';
 import { JA_A1_UNITS } from './ja/a1';
 import { JA_A2_UNITS } from './ja/a2';
+import { JA_B1_UNITS } from './ja/b1';
 import { JaReadings } from './ja-forms';
 import { unitPath } from './path';
 import type { ExerciseDef, Level } from './types';
@@ -47,10 +48,19 @@ export const JA_COURSE: readonly JaLevelDef[] = [
   { language: 'ja', level: 'A2', first: 1, units: JA_A2_UNITS },
 ];
 
+/**
+ * Japonés B1 U1–U12 (docs/JA_B1.md). Como el B1 del alemán, vive en su propio camino (`JA_B1_PATH`),
+ * fuera de `JA_PATH`: la carga del A1/A2 no cambia.
+ */
+export const JA_B1: JaLevelDef = { language: 'ja', level: 'B1', first: 1, units: JA_B1_UNITS };
+
+/** A1, A2 y B1 en orden: el validador cuenta lo enseñado en este orden. */
+export const JA_ALL_COURSE: readonly JaLevelDef[] = [...JA_COURSE, JA_B1];
+
 /** Diccionario de lecturas de todo el curso: vocabulario (con sus formas), lecturas declaradas. */
 export function jaReadings(): JaReadings {
   const r = new JaReadings();
-  for (const l of JA_COURSE)
+  for (const l of JA_ALL_COURSE)
     for (const u of l.units) {
       u.unit.words.forEach((w) => r.addWord(w));
       for (const [t, romaji] of Object.entries(u.readings)) r.add(t, romaji);
@@ -102,29 +112,32 @@ export function jaKnownWords() {
 /** Mismo tipo, payload y respuesta: el catálogo lo toma como copia del ejercicio escrito. */
 const copyKey = (e: ExerciseDef) => JSON.stringify([e.type, e.payload, e.answer]);
 
+/** Un repaso generado igual a un ejercicio escrito usa el escrito (un ítem, un contenido). */
+const withAuthoredCopies = (unit: JaUnitDef['unit'], lessons: PathUnit['lessons']) => {
+  const authored = new Map(
+    unit.lessons.flatMap((l) => l.exercises).map((e) => [copyKey(e), e] as const),
+  );
+  return lessons.map((l) =>
+    l.kind === 'lesson'
+      ? l
+      : { ...l, exercises: l.exercises.map((e) => authored.get(copyKey(e)) ?? withRomaji(e)) },
+  );
+};
+
 export const JA_PATH: PathUnit[] = JA_LEVELS.flatMap(({ language, level, units }) =>
-  units.map(({ unit }) => {
-    // Un repaso generado igual a un ejercicio escrito (p. ej. «cuatro» → 四) usa el escrito tal cual,
-    // con sus respuestas aceptadas: un ítem tiene un solo contenido (content/versions.ts §5).
-    const authored = new Map(
-      unit.lessons.flatMap((l) => l.exercises).map((e) => [copyKey(e), e] as const),
-    );
-    return {
-      language,
-      level,
+  // Un repaso generado igual a un ejercicio escrito (p. ej. «cuatro» → 四) usa el escrito tal cual,
+  // con sus respuestas aceptadas: un ítem tiene un solo contenido (content/versions.ts §5).
+  units.map(({ unit }) => ({
+    language,
+    level,
+    unit,
+    lessons: withAuthoredCopies(
       unit,
-      lessons: unitPath(unit, jaKnownWords(), unitId(language, level, unit), language, {
+      unitPath(unit, jaKnownWords(), unitId(language, level, unit), language, {
         unitWordsOnly: true,
-      }).map((l) =>
-        l.kind === 'lesson'
-          ? l
-          : {
-              ...l,
-              exercises: l.exercises.map((e) => authored.get(copyKey(e)) ?? withRomaji(e)),
-            },
-      ),
-    };
-  }),
+      }),
+    ),
+  })),
 );
 
 /**
@@ -133,9 +146,32 @@ export const JA_PATH: PathUnit[] = JA_LEVELS.flatMap(({ language, level, units }
  */
 export function jaExtraReadings(): Record<string, string> {
   const out: Record<string, string> = {};
-  for (const l of JA_COURSE)
+  for (const l of JA_ALL_COURSE)
     for (const u of l.units)
       for (const [text, romaji] of Object.entries(u.readings))
         out[text] ??= romaji;
   return Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));
 }
+
+/** B1 con el romaji aceptado en las respuestas escritas (lo que se carga). */
+export const JA_B1_LEVEL: JaLevelDef = { ...JA_B1, units: JA_B1.units.map(romajiUnit) };
+
+/** Los tres niveles como se cargan (A1, A2, B1). */
+export const JA_ALL_LEVELS: readonly JaLevelDef[] = [...JA_LEVELS, JA_B1_LEVEL];
+
+/** Palabras con las que el generador del B1 descarta traducciones ambiguas: todo el japonés con B1. */
+export function jaB1KnownWords() {
+  return [...jaKnownWords(), ...JA_B1.units.flatMap((u) => u.unit.words)];
+}
+
+export const JA_B1_PATH: PathUnit[] = JA_B1_LEVEL.units.map(({ unit }) => ({
+  language: JA_B1.language,
+  level: JA_B1.level,
+  unit,
+  lessons: withAuthoredCopies(
+    unit,
+    unitPath(unit, jaB1KnownWords(), unitId(JA_B1.language, JA_B1.level, unit), 'ja', {
+      unitWordsOnly: true,
+    }),
+  ),
+}));

@@ -1,6 +1,6 @@
 import { isJapaneseText, jaFold, jaTokens } from '@shared/japanese';
 
-import { JA_COURSE, JA_PATH, jaRomaji } from '../../../../content/ja-course';
+import { JA_ALL_COURSE, JA_B1_PATH, JA_PATH, jaRomaji } from '../../../../content/ja-course';
 import { JA_EXTRA_READINGS } from '../jaExtraReadings.generated';
 import { jaDisplaySegments, jaWordReading, type JaDictionary } from '../jaReadings';
 
@@ -48,7 +48,7 @@ describe('todo el japonés del curso lleva su romaji', () => {
   // Como en la app (SessionLanguageProvider): banco de palabras + lecturas generadas.
   const dict: JaDictionary = new Map([
     ...JA_EXTRA_READINGS,
-    ...JA_COURSE.flatMap((l) => l.units.flatMap((u) => u.unit.words)).flatMap((w) =>
+    ...JA_ALL_COURSE.flatMap((l) => l.units.flatMap((u) => u.unit.words)).flatMap((w) =>
       w.romanization ? [[w.text, w.romanization] as const] : [],
     ),
   ]);
@@ -60,7 +60,7 @@ describe('todo el japonés del curso lleva su romaji', () => {
     } else if (Array.isArray(value)) value.forEach(collect);
     else if (value && typeof value === 'object') Object.values(value).forEach(collect);
   };
-  for (const p of JA_PATH) {
+  for (const p of [...JA_PATH, ...JA_B1_PATH]) {
     collect(p.unit.grammar?.examples.map((e) => e.target));
     collect(p.unit.words);
     for (const l of p.lessons) collect(l.exercises);

@@ -6,8 +6,8 @@ import { isJapaneseContent, verdictForText, TEXT_RULES, rulesForContent } from '
 import { jaFold, kanaToRomaji } from '../../shared/japanese';
 import { ITEM_REGISTRY_PATH, registryCatalog } from '../comprehension';
 import { COURSES, CURRICULUM_PATH } from '../index';
-import { JA_COURSE, JA_PATH, jaRomaji } from '../ja-course';
-import { jaWordForms } from '../ja-forms';
+import { JA_B1, JA_B1_PATH, JA_COURSE, JA_PATH, jaRomaji } from '../ja-course';
+import { jaB1WordForms, jaWordForms } from '../ja-forms';
 import { jaProblems } from '../ja-checks';
 import { AUTHORED_ID } from '../ids-lock';
 
@@ -17,7 +17,7 @@ import { AUTHORED_ID } from '../ids-lock';
 
 const a1 = JA_COURSE.find((l) => l.level === 'A1')!;
 const a2 = JA_COURSE.find((l) => l.level === 'A2')!;
-const exercises = JA_PATH.flatMap((p) =>
+const exercises = [...JA_PATH, ...JA_B1_PATH].flatMap((p) =>
   p.lessons.filter((l) => l.kind === 'lesson').flatMap((l) => l.exercises),
 );
 
@@ -65,7 +65,7 @@ describe('japonés A1 y A2 (content/ja-course.ts)', () => {
       expect(e.id.startsWith('ja.ex.')).toBe(true);
     }
     expect(new Set(exercises.map((e) => e.id)).size).toBe(exercises.length);
-    expect(ITEM_REGISTRY_PATH.filter((p) => p.language === 'ja')).toHaveLength(28);
+    expect(ITEM_REGISTRY_PATH.filter((p) => p.language === 'ja')).toHaveLength(40);
     const items = new Set(registryCatalog().items.map((i) => i.id));
     for (const e of exercises) expect(items.has(e.id ?? '')).toBe(true);
   });
@@ -125,5 +125,33 @@ describe('japonés A1 y A2 (content/ja-course.ts)', () => {
     expect(isJapaneseContent('ja-a1-u01-l01-e01')).toBe(true);
     expect(isJapaneseContent('jacket')).toBe(false);
     expect(isJapaneseContent('fr.ex.o9jf6r7edsp958')).toBe(false);
+  });
+
+  it('B1 (docs/JA_B1.md): U1–U12 en su propio camino, 10 lecciones por unidad', () => {
+    expect(JA_B1.units.map((u) => u.unit.position)).toEqual(
+      Array.from({ length: 12 }, (_, i) => i + 1),
+    );
+    expect(JA_B1_PATH).toHaveLength(12);
+    for (const p of JA_B1_PATH) {
+      expect(p.level).toBe('B1');
+      expect(p.lessons).toHaveLength(10);
+    }
+    expect(JA_PATH.some((p) => p.level === 'B1')).toBe(false);
+  });
+
+  it('B1: potencial, volitiva, pasiva, causativa y ば salen de la palabra enseñada', () => {
+    const word = (id: string) =>
+      [...JA_COURSE, JA_B1].flatMap((l) => l.units.flatMap((u) => u.unit.words)).find((w) => w.id === id)!;
+    const forms = (id: string) => jaB1WordForms(word(id)).map((f) => `${f.text}:${f.romaji}`);
+    expect(forms('ja-nomimasu')).toEqual(
+      expect.arrayContaining(['飲める:nomeru', '飲もう:nomou', '飲まれる:nomareru', '飲ませる:nomaseru', '飲めば:nomeba', '飲まなければ:nomanakereba']),
+    );
+    expect(forms('ja-tabemasu')).toEqual(expect.arrayContaining(['食べられる:taberareru', '食べさせる:tabesaseru', '食べれば:tabereba']));
+    expect(forms('ja-shimasu')).toEqual(expect.arrayContaining(['できる:dekiru', 'しよう:shiyou', 'される:sareru', 'すれば:sureba']));
+    expect(forms('ja-kimasu')).toEqual(expect.arrayContaining(['来られる:korareru', '来よう:koyou', '来れば:kureba']));
+    // Honoríficos en -aru: いらっしゃる, no いらっしゃう.
+    expect((jaWordForms(word('ja-irasshaimasu')) ?? []).map((f) => f.text)).toEqual(
+      expect.arrayContaining(['いらっしゃる', 'いらっしゃらない', 'いらっしゃって']),
+    );
   });
 });
