@@ -36,7 +36,7 @@ import { COMPREHENSION_PATH, ITEM_REGISTRY_PATH } from '../content/comprehension
 import { enSrcCourse } from '../content/en-src/course';
 import { EN_SOURCES } from '../content/en-src/localize';
 import { ES_B1_PATH, ES_PATH } from '../content/es-course';
-import { DE_PATH } from '../content/de-course';
+import { DE_B1_PATH, DE_PATH } from '../content/de-course';
 import { FR_B1_PATH, FR_PATH } from '../content/fr-course';
 import { IT_B1_PATH, IT_PATH } from '../content/it-course';
 import { PT_B1_PATH, PT_PATH } from '../content/pt-course';
@@ -93,8 +93,9 @@ export const ALL_PATHS: readonly PathUnit[] = [
   ...ZH_B1_PATH,
   ...ES_PATH,
   ...ES_B1_PATH,
-  // Alemán A1–A2 (oculto en la app hasta una versión futura; docs/DE_A1_A2.md).
+  // Alemán A1–B1 (oculto en la app hasta una versión futura; docs/DE_A1_A2.md, docs/DE_B1.md).
   ...DE_PATH,
+  ...DE_B1_PATH,
   ...B1_PATH,
   ...B2_PATH,
   // Inglés para hablantes de portugués, italiano y francés: mismo inglés, pistas en otro idioma.

@@ -115,6 +115,8 @@
     "content:fr-publish": "tsx scripts/build-fr-publish-sql.ts",
     "content:de": "tsx scripts/build-de-sql.ts",
     "content:de-publish": "tsx scripts/build-de-publish-sql.ts",
+    "content:de-b1": "tsx scripts/build-de-b1-sql.ts",
+    "content:de-b1-publish": "tsx scripts/build-de-b1-publish-sql.ts",
     "content:fr-b1": "tsx scripts/build-fr-b1-sql.ts",
     "content:fr-b1-publish": "tsx scripts/build-fr-b1-publish-sql.ts",
     "content:es": "tsx scripts/build-es-sql.ts",

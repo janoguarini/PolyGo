@@ -1,6 +1,7 @@
 import type { ExpansionUnitDef } from './a2-expansion';
 import { DE_A1_UNITS } from './de/a1';
 import { DE_A2_UNITS } from './de/a2';
+import { DE_B1_UNITS } from './de/b1';
 import { unitId, type PathUnit } from './index';
 import { unitPath } from './path';
 import type { Level } from './types';
@@ -39,8 +40,14 @@ export const DE_COURSE: readonly DeLevelDef[] = [
   { language: 'de', level: 'A2', first: 1, units: DE_A2_UNITS },
 ];
 
-/** Niveles del curso en orden: el validador cuenta lo enseñado en este orden. */
-export const DE_LEVELS: readonly DeLevelDef[] = DE_COURSE;
+/**
+ * Alemán B1 U1–U12 (docs/DE_B1.md). Como el B1 del francés, vive en su propio camino (`DE_B1_PATH`),
+ * fuera de `DE_PATH`: la carga del A1/A2 no cambia.
+ */
+export const DE_B1: DeLevelDef = { language: 'de', level: 'B1', first: 1, units: DE_B1_UNITS };
+
+/** Niveles del curso en orden (A1, A2, B1): el validador cuenta lo enseñado en este orden. */
+export const DE_LEVELS: readonly DeLevelDef[] = [...DE_COURSE, DE_B1];
 
 /** Palabras con las que el generador descarta traducciones ambiguas: todo el alemán. */
 export function deKnownWords() {
@@ -57,3 +64,17 @@ export const DE_PATH: PathUnit[] = DE_COURSE.flatMap(({ language, level, units }
     }),
   })),
 );
+
+/** Palabras con las que el generador del B1 descarta traducciones ambiguas: todo el alemán con B1. */
+export function deB1KnownWords() {
+  return [...deKnownWords(), ...DE_B1.units.flatMap((u) => u.unit.words)];
+}
+
+export const DE_B1_PATH: PathUnit[] = DE_B1.units.map(({ unit }) => ({
+  language: DE_B1.language,
+  level: DE_B1.level,
+  unit,
+  lessons: unitPath(unit, deB1KnownWords(), unitId(DE_B1.language, DE_B1.level, unit), 'de', {
+    unitWordsOnly: true,
+  }),
+}));

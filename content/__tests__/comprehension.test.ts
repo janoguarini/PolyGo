@@ -34,7 +34,7 @@ import { IT_B1_PATH, IT_PATH } from '../it-course';
 import { ES_B1_PATH, ES_PATH } from '../es-course';
 import { FR_B1_PATH, FR_PATH } from '../fr-course';
 import { ZH_B1_PATH, ZH_PATH } from '../zh-course';
-import { DE_PATH } from '../de-course';
+import { DE_B1_PATH, DE_PATH } from '../de-course';
 import { PT_B1_PATH, PT_PATH } from '../pt-course';
 import { SUPPLEMENT_PATH } from '../supplement';
 import type { ContextLessonDef, ExerciseDef } from '../types';
@@ -277,8 +277,9 @@ describe('fase C: identidad', () => {
         PT_B1_PATH.length +
         // Chino B1 (docs/ZH_B1.md): 12 unidades nuevas.
         ZH_B1_PATH.length +
-        // Alemán A1 / A2 (docs/DE_A1_A2.md), oculto hasta una versión futura.
-        DE_PATH.length,
+        // Alemán A1 / A2 (docs/DE_A1_A2.md) y B1 (docs/DE_B1.md), oculto hasta una versión futura.
+        DE_PATH.length +
+        DE_B1_PATH.length,
     );
   });
 });

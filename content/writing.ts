@@ -7,6 +7,7 @@ import { EN_FROM_FR_WRITING_TASKS } from './en-src/generated/writing-fr';
 import { EN_FROM_IT_WRITING_TASKS } from './en-src/generated/writing-it';
 import { EN_FROM_PT_WRITING_TASKS } from './en-src/generated/writing-pt';
 import { ES_WRITING_TASKS } from './es/writing';
+import { DE_B1_WRITING_TASKS } from './de/b1';
 import { ES_B1_WRITING_TASKS } from './es/b1';
 import { FR_B1_WRITING_TASKS } from './fr/b1';
 import { FR_WRITING_TASKS } from './fr/writing';
@@ -46,6 +47,8 @@ export const WRITING_TASKS: readonly WritingTaskDef[] = [
   ...EN_FROM_PT_WRITING_TASKS,
   ...EN_FROM_IT_WRITING_TASKS,
   ...EN_FROM_FR_WRITING_TASKS,
+  // Alemán B1 (docs/DE_B1.md): oculto en la app hasta una versión futura (nadie llega a esas lecciones).
+  ...DE_B1_WRITING_TASKS,
 ];
 
 export const writingTask = (id: string) => WRITING_TASKS.find((t) => t.id === id);

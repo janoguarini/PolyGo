@@ -27,6 +27,8 @@ export const w = (
 /** Velocidad del audio: A1 más lento, A2 un poco menos (nunca acelerado). */
 export const DE_A1_RATE = 0.85;
 export const DE_A2_RATE = 0.9;
+/** B1 (docs/DE_B1.md): audios más naturales, hasta 1.0. */
+export const DE_B1_RATE = 0.95;
 
 export const dialogue = (
   id: string,

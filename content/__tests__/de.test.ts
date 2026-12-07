@@ -5,7 +5,9 @@ import { isHiddenCourseItem, visibleCosmetics } from '../../shared/cosmetics';
 import { isGermanContent } from '../../shared/answers';
 import { ITEM_REGISTRY_PATH, registryCatalog } from '../comprehension';
 import { COURSES, CURRICULUM_PATH } from '../index';
-import { DE_COURSE, DE_PATH } from '../de-course';
+import { DE_B1, DE_B1_PATH, DE_COURSE, DE_PATH } from '../de-course';
+import { DE_B1_WRITING_TASKS } from '../de/b1';
+import { WRITING_TASKS } from '../writing';
 import { deLemmas, deProblems, deWritingProblems } from '../de-checks';
 import { AUTHORED_ID } from '../ids-lock';
 
@@ -15,7 +17,7 @@ import { AUTHORED_ID } from '../ids-lock';
 
 const a1 = DE_COURSE.find((l) => l.level === 'A1')!;
 const a2 = DE_COURSE.find((l) => l.level === 'A2')!;
-const exercises = DE_COURSE.flatMap((l) =>
+const exercises = [...DE_COURSE, DE_B1].flatMap((l) =>
   l.units.flatMap((u) => u.unit.lessons.flatMap((x) => x.exercises)),
 );
 
@@ -63,7 +65,7 @@ describe('alemán A1 y A2 (content/de-course.ts)', () => {
       expect(e.id.startsWith('de.ex.')).toBe(true);
     }
     expect(new Set(exercises.map((e) => e.id)).size).toBe(exercises.length);
-    expect(ITEM_REGISTRY_PATH.filter((p) => p.language === 'de')).toHaveLength(30);
+    expect(ITEM_REGISTRY_PATH.filter((p) => p.language === 'de')).toHaveLength(42);
     const items = new Set(registryCatalog().items.map((i) => i.id));
     for (const e of exercises) expect(items.has(e.id ?? '')).toBe(true);
   });
@@ -91,5 +93,30 @@ describe('alemán A1 y A2 (content/de-course.ts)', () => {
     expect(isGermanContent('fr.ex.o9jf6r7edsp958')).toBe(false);
     expect(isGermanContent('a1-u01-l01-e01')).toBe(false);
     expect(isGermanContent('desk')).toBe(false);
+  });
+
+  it('B1 (docs/DE_B1.md): U1–U12 en su propio camino, 10 lecciones por unidad', () => {
+    expect(DE_B1.units.map((u) => u.unit.position)).toEqual(
+      Array.from({ length: 12 }, (_, i) => i + 1),
+    );
+    expect(DE_B1_PATH).toHaveLength(12);
+    for (const p of DE_B1_PATH) {
+      expect(p.level).toBe('B1');
+      expect(p.lessons).toHaveLength(10);
+    }
+    expect(DE_PATH.some((p) => p.level === 'B1')).toBe(false);
+  });
+
+  it('B1: una tarea guiada por unidad (tras la L5) y tres libres (U4, U8, U12), todas registradas', () => {
+    const guided = DE_B1_WRITING_TASKS.filter((t) => t.kind === 'guided').map((t) => t.lesson);
+    expect(guided.sort()).toEqual(
+      Array.from({ length: 12 }, (_, i) => `de-b1-u${String(i + 1).padStart(2, '0')}-l05`),
+    );
+    expect(
+      DE_B1_WRITING_TASKS.filter((t) => t.kind === 'free')
+        .map((t) => t.lesson)
+        .sort(),
+    ).toEqual(['de-b1-u04-final', 'de-b1-u08-final', 'de-b1-u12-final']);
+    for (const t of DE_B1_WRITING_TASKS) expect(WRITING_TASKS).toContain(t);
   });
 });

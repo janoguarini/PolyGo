@@ -1,5 +1,6 @@
 import { writingTaskProblems, writingTokens } from '../shared/writing';
-import { DE_LEVELS, DE_PATH } from './de-course';
+import { DE_B1_PATH, DE_LEVELS, DE_PATH } from './de-course';
+import { DE_B1_WRITING_TASKS } from './de/b1';
 import { DE_WRITING_TASKS } from './de/writing';
 import { AUTHORED_ID } from './ids-lock';
 import type { PathUnit } from './index';
@@ -23,6 +24,8 @@ import type { ExerciseDef, WordDef } from './types';
  *   plural); las formas irregulares (bin, ist, hat, war, gegangen…) se enseñan o se declaran.
  * - Corrección del servidor (`gradeWithSpec`), context_choice sin `words`, con conceptos, pregunta con
  *   «?» y explicación; repasos generados sin cognados en traducciones.
+ * - B1 (docs/DE_B1.md): 8–10 ejercicios por lección, 4–5 estímulos por unidad con 2–3 preguntas cada
+ *   uno y audio hasta 1.0.
  * - Vínculos: sólo palabras del alemán.
  */
 
@@ -114,14 +117,15 @@ function addPathForms(out: Set<string>, p: PathUnit) {
   }
 }
 
-/** Orden de las unidades: A1 U1–U17 y A2 U1–U13 (0…29). */
+/** Orden de las unidades: A1 U1–U17, A2 U1–U13 y B1 U1–U12 (0…41). */
 const ORDER = DE_LEVELS.flatMap((l) =>
   l.units.map((u) => ({ level: l.level, position: u.unit.position, def: u })),
 );
 const indexOf = (level: string, position: number) =>
   ORDER.findIndex((o) => o.level === level && o.position === position);
+const ALL_PATHS = [...DE_PATH, ...DE_B1_PATH];
 const pathOf = (level: string, position: number) =>
-  DE_PATH.find((p) => p.level === level && p.unit.position === position);
+  ALL_PATHS.find((p) => p.level === level && p.unit.position === position);
 
 /** Formas enseñadas antes de la unidad número `index` (0 = A1 U1): las unidades anteriores. */
 export function deTaughtFormsBefore(index: number): Set<string> {
@@ -218,6 +222,7 @@ export function deProblems(only?: string): string[] {
       const introducedForms = new Set<string>();
       const unitTokens = new Set<string>();
       const stimulusPrefix = `de.stim.${level.toLowerCase()}-u${unit.position}-`;
+      const stimulusQuestions = new Map<string, number>();
 
       unit.lessons.forEach((lesson, li) => {
         const at = `${where} L${li + 1} «${lesson.title}»`;
@@ -254,11 +259,13 @@ export function deProblems(only?: string): string[] {
             if (prev && prev !== key) report(`${ex}: ${p.stimulus.id} con otro contenido`);
             stimuli.set(p.stimulus.id, key);
             if (!e.explanation) report(`${ex}: falta la explicación con la evidencia`);
+            const maxRate = level === 'B1' ? 1 : 0.9;
             if (
               p.stimulus.kind === 'listening' &&
-              (p.stimulus.rate < 0.75 || p.stimulus.rate > 0.9)
+              (p.stimulus.rate < 0.75 || p.stimulus.rate > maxRate)
             )
-              report(`${ex}: velocidad del audio fuera de 0.75–0.9`);
+              report(`${ex}: velocidad del audio fuera de 0.75–${maxRate.toFixed(1)}`);
+            stimulusQuestions.set(p.stimulus.id, (stimulusQuestions.get(p.stimulus.id) ?? 0) + 1);
           }
           const tokens = [...new Set(deTexts(e).flatMap(deTokens))];
           tokens.forEach((t) => unitTokens.add(t));
@@ -279,7 +286,8 @@ export function deProblems(only?: string): string[] {
 
         // --- Estándar de lección
         const count = lesson.exercises.length;
-        if (count < 6 || count > 10) report(`${at}: ${count} ejercicios (6–10)`);
+        const minCount = level === 'B1' ? 8 : 6;
+        if (count < minCount || count > 10) report(`${at}: ${count} ejercicios (${minCount}–10)`);
         if (!lesson.intro?.explanation.trim() || (lesson.intro?.examples.length ?? 0) < 2)
           report(`${at}: falta la introducción con dos ejemplos`);
         if ((lesson.takeaways?.length ?? 0) < 2) report(`${at}: faltan los cierres`);
@@ -290,6 +298,12 @@ export function deProblems(only?: string): string[] {
 
       for (const id of own.keys())
         if (!introduced.has(id)) report(`${where}: la palabra ${id} no se practica`);
+      if (level === 'B1') {
+        if (stimulusQuestions.size < 4 || stimulusQuestions.size > 5)
+          report(`${where}: ${stimulusQuestions.size} estímulos (4–5)`);
+        for (const [id, n] of stimulusQuestions)
+          if (n < 2 || n > 3) report(`${where}: ${id} con ${n} preguntas (2–3)`);
+      }
 
       // Ejemplos de las palabras, gramática y consolidación generada: vocabulario de toda la unidad.
       const generated = pathOf(level, unit.position);
@@ -339,7 +353,7 @@ export function deProblems(only?: string): string[] {
 
 /** Lo enseñado hasta la unidad de la lección tras la que se ofrece una tarea (incluida). */
 function taughtForLesson(lesson: string): Set<string> | null {
-  const m = /^de-(a[12])-u(\d{2})-/.exec(lesson);
+  const m = /^de-(a[12]|b1)-u(\d{2})-/.exec(lesson);
   if (!m) return null;
   const index = indexOf(m[1]!.toUpperCase(), Number(m[2]));
   return index >= 0 ? deTaughtFormsBefore(index + 1) : null;
@@ -348,14 +362,14 @@ function taughtForLesson(lesson: string): Set<string> | null {
 /** Problemas de la escritura: definición, lección existente y vocabulario enseñado. */
 export function deWritingProblems(): string[] {
   const problems: string[] = [];
-  const lessons = new Set(DE_PATH.flatMap((p) => p.lessons.map((l) => l.id)));
+  const lessons = new Set(ALL_PATHS.flatMap((p) => p.lessons.map((l) => l.id)));
   const ids = new Set<string>();
-  for (const task of DE_WRITING_TASKS) {
+  for (const task of [...DE_WRITING_TASKS, ...DE_B1_WRITING_TASKS]) {
     problems.push(...writingTaskProblems(task));
     if (ids.has(task.id)) problems.push(`${task.id}: id repetido`);
     ids.add(task.id);
-    if (task.language !== 'de' || !/^de\.a[12]\.wt\./.test(task.id))
-      problems.push(`${task.id}: no es una tarea de alemán A1/A2`);
+    if (task.language !== 'de' || !/^de\.(a[12]|b1)\.wt\./.test(task.id))
+      problems.push(`${task.id}: no es una tarea de alemán A1/A2/B1`);
     if (!task.lesson || !lessons.has(task.lesson)) {
       problems.push(`${task.id}: la lección ${task.lesson} no existe`);
       continue;
