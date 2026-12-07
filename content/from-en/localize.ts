@@ -3,6 +3,7 @@ import { join } from 'node:path';
 
 import { supportId } from '../en-src/strings';
 import { mapSupport } from '../en-src/support';
+import type { ExampleDef, UnitDef } from '../types';
 import type { FromEnTarget } from './namespaces';
 import { targetSource, type SourceUnit } from './sources';
 import { buildFromEnCatalog } from './strings';
@@ -49,6 +50,26 @@ const SPANISH: Record<FromEnTarget, RegExp> = {
  * Quita lo que está citado (*…*, “…”, «…», "…", ‘…’): ahí va el idioma de destino o el inglés.
  */
 const unquoted = (s: string) => s.replace(/\*[^*]*\*|“[^”]*”|«[^»]*»|"[^"]*"|‘[^’]*’/g, ' ');
+
+/**
+ * Notas en español dentro de un ejemplo en el idioma de destino: «Obrigado, Ana! (lo dice Pedro)» →
+ * «(said by Pedro)». La voz no lee lo que va entre paréntesis (shared/tts.ts), así que el audio es el
+ * mismo.
+ */
+const WHO: Record<string, string> = { 'un hombre': 'a man', 'una mujer': 'a woman' };
+export const targetNotes = (text: string) =>
+  text.replace(/\((?:lo|la) dice ([^)]+)\)/g, (_, who: string) => `(said by ${WHO[who] ?? who})`);
+
+const withTargetNotes = (u: UnitDef): UnitDef => {
+  const ex = (list: ExampleDef[]) => list.map((e) => ({ ...e, target: targetNotes(e.target) }));
+  return {
+    ...u,
+    ...(u.grammar ? { grammar: { ...u.grammar, examples: ex(u.grammar.examples) } } : {}),
+    lessons: u.lessons.map((l) =>
+      l.intro ? { ...l, intro: { ...l.intro, examples: ex(l.intro.examples) } } : l,
+    ),
+  };
+};
 
 export interface Localized {
   units: SourceUnit[];
@@ -109,7 +130,7 @@ export function localizeFromEn(target: FromEnTarget, only?: readonly string[]): 
     .units.filter((u) => !missing.includes(u.source) && (!only || only.includes(u.source)))
     .map((u) => {
       const accepted = readFromEnTranslation(target, u.source)?.accepted ?? {};
-      const unit = mapSupport(u.unit, (text) => all.get(supportId(text)) ?? text);
+      const unit = withTargetNotes(mapSupport(u.unit, (text) => all.get(supportId(text)) ?? text));
       unit.words = unit.words.map((w) => {
         const list = [...new Set([...(w.acceptedTranslations ?? []), ...(accepted[w.text] ?? [])])]
           .filter((x) => x !== '' && x !== w.translation);

@@ -1,8 +1,8 @@
 # Cursos para angloparlantes: francés, italiano, portugués, chino, alemán y japonés desde inglés
 
-Estado (2026-12-07): **francés listo en local** (42 unidades traducidas y validadas, carga probada en
-PGlite); **portugués en traducción**. Nada aplicado en producción. Los cursos están **ocultos**: salen
-con la versión nueva de la app, cuando el dueño lo decida.
+Estado (2026-12-07): **francés y portugués listos en local** (traducidos, validados y con la carga
+probada en PGlite). Nada aplicado en producción. Los cursos están **ocultos**: salen con la versión
+nueva de la app, cuando el dueño lo decida.
 
 Archivos del francés:
 - Alta de cursos: `supabase/migrations/20270313120000_from_en_courses.sql` (fr-from-en y pt-from-en ocultos).
@@ -10,6 +10,15 @@ Archivos del francés:
   752 palabras · 4.198 ejercicios · 3.371 ítems, todo sin publicar). Se aplica por psql.
 - Publicación: `supabase/pending/20270313120200_publish_fr_from_en.sql` (no se aplica hasta la versión nueva).
 - Pruebas: `content/__tests__/fromEn.test.ts`, `supabase/tests/fromEnContent.test.mjs`.
+
+Archivos del portugués: carga `supabase/migrations/20270313120300_pt_from_en.sql` (8,9 MB: 40 unidades ·
+460 lecciones · 681 palabras · 3.867 ejercicios · 3.081 ítems) y publicación
+`supabase/pending/20270313120400_publish_pt_from_en.sql`. Fuente: A1 U1–U12 del piloto (CURRICULUM_PATH)
+más content/pt-course.ts. Las notas en español dentro de un ejemplo («(lo dice Pedro)») pasan a
+«(said by Pedro)» (`targetNotes`; la voz no lee los paréntesis).
+
+Orden para aplicar (con autorización): 20270313120000 → 20270313120100 → 20270313120300 (psql, superan
+el límite de la API). Las publicaciones, recién con la versión nueva de la app.
 
 **Decisión del dueño (2026-12-07):** «poner todos los idiomas que están en español en el inglés», para
 abrir la app a quienes hablan inglés y quieren aprender otro idioma. Orden: **piloto francés**
@@ -20,7 +29,7 @@ Toda escritura en producción, despliegue o build pide autorización aparte.
 | ------------ | ------- | ------- | ---------------- |
 | `fr-from-en` | `fre`   | A1–B1   | oculto; listo en local |
 | `it-from-en` | `ite`   | A1–B1   | pendiente        |
-| `pt-from-en` | `pte`   | A1–B1   | oculto; traduciendo |
+| `pt-from-en` | `pte`   | A1–B1   | oculto; listo en local |
 | `zh-from-en` | `zhe`   | A1–B1   | pendiente        |
 | `de-from-en` | `dee`   | A1–B1   | pendiente (el alemán sigue oculto) |
 | `ja-from-en` | `jae`   | A1–B1   | pendiente (el japonés sigue oculto) |
