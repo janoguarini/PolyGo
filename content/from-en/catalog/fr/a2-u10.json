@@ -1,0 +1,1432 @@
+{
+ "unit": "a2-u10",
+ "level": "A2",
+ "titleTarget": "La technologie",
+ "strings": [
+  {
+   "id": "37930ae887",
+   "es": "Tecnología y comunicación",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "La technologie"
+  },
+  {
+   "id": "b809dc3182",
+   "es": "La computadora, el celular y las apps; envoyer, recevoir, appeler; los pronombres le, la, l', les y lui, leur antes del verbo. Falso amigo: marcher (funcionar).",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "4c03966c59",
+   "es": "Puedes hablar de tu computadora y tu celular, decir que algo no funciona, mandar y recibir mensajes y mails, y decir a quién llamas, ves, escribes o hablas sin repetir su nombre.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "deda60a0eb",
+   "es": "Pronombres le, la, l', les · lui, leur",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "11477ffacd",
+   "es": "Para no repetir una persona o una cosa, el francés usa pronombres que van siempre delante del verbo. Objeto directo (verbos sin à, como appeler o voir): le, la (l' delante de vocal) y les: Paul? Je l'appelle. Objeto indirecto (verbos con à, como parler à, écrire à, envoyer à, téléphoner à): lui (a él o a ella) y leur (a ellos o a ellas, sin s): ma sœur? Je lui écris. En la negación el pronombre queda pegado al verbo: je ne l'appelle pas. Con un infinitivo va delante del infinitivo, nunca al final como en español: je vais l'appeler (voy a llamarlo).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "33531f25c7",
+   "es": "¿Paul? Lo llamo esta noche.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Paul? Je l'appelle ce soir."
+  },
+  {
+   "id": "6ae8f07872",
+   "es": "¿Mis padres? Los veo los domingos.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Mes parents? Je les vois le dimanche."
+  },
+  {
+   "id": "ee5f8dacaf",
+   "es": "¿Mi hermana? Le escribo un mail.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ma sœur? Je lui écris un mail."
+  },
+  {
+   "id": "de0c6bcf6a",
+   "es": "la computadora",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "l'ordinateur"
+  },
+  {
+   "id": "72b4f9a999",
+   "es": "la compu",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "l'ordinateur"
+  },
+  {
+   "id": "c8873de8cc",
+   "es": "Mi computadora está sobre la mesa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mon ordinateur est sur la table."
+  },
+  {
+   "id": "f14bb913e0",
+   "es": "Mi celular está en mi bolso.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Mon portable est dans mon sac."
+  },
+  {
+   "id": "287aff41e1",
+   "es": "mandar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "envoyer"
+  },
+  {
+   "id": "4ed33f9103",
+   "es": "enviar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "envoyer"
+  },
+  {
+   "id": "c95c0c7c80",
+   "es": "Le mando un mensaje a Paul.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "J'envoie un message à Paul."
+  },
+  {
+   "id": "74d137a723",
+   "es": "recibir",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "recevoir"
+  },
+  {
+   "id": "271af2a1a2",
+   "es": "Recibo muchos mails.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Je reçois beaucoup de mails."
+  },
+  {
+   "id": "6de31e3ae7",
+   "es": "el mensaje",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "le message"
+  },
+  {
+   "id": "06cbd95aa1",
+   "es": "¿Recibiste mi mensaje?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Tu as reçu mon message?"
+  },
+  {
+   "id": "eba116311c",
+   "es": "el mail",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "le mail"
+  },
+  {
+   "id": "0130ccc33e",
+   "es": "el correo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le mail"
+  },
+  {
+   "id": "855ff49955",
+   "es": "el email",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le mail"
+  },
+  {
+   "id": "0a80e01096",
+   "es": "Le escribo un mail.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je lui écris un mail."
+  },
+  {
+   "id": "4bb6a71150",
+   "es": "Voy a llamar a mi mamá esta noche.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je vais appeler ma mère ce soir."
+  },
+  {
+   "id": "f3ffeb2819",
+   "es": "descargar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "télécharger"
+  },
+  {
+   "id": "502f70bb67",
+   "es": "bajar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "télécharger"
+  },
+  {
+   "id": "5a92ee23b6",
+   "es": "Descargo la app del banco.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je télécharge l'appli de la banque."
+  },
+  {
+   "id": "d81315c47b",
+   "es": "la app",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "l'appli"
+  },
+  {
+   "id": "372f1ff5a8",
+   "es": "la aplicación",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "l'appli"
+  },
+  {
+   "id": "6a9b5ad6db",
+   "es": "Mi app no funciona.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Mon appli ne marche pas."
+  },
+  {
+   "id": "e82f9328c5",
+   "es": "la contraseña",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "le mot de passe"
+  },
+  {
+   "id": "3f560a6298",
+   "es": "la clave",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le mot de passe"
+  },
+  {
+   "id": "a260e0db72",
+   "es": "Me olvidé la contraseña.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "J'ai oublié mon mot de passe."
+  },
+  {
+   "id": "a62ce4a106",
+   "es": "en línea",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "en ligne"
+  },
+  {
+   "id": "f6fc84c9f2",
+   "es": "online",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "en ligne"
+  },
+  {
+   "id": "427bf2415d",
+   "es": "por internet",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "en ligne"
+  },
+  {
+   "id": "aeb02d7687",
+   "es": "Hago las compras en línea.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Je fais les courses en ligne."
+  },
+  {
+   "id": "a699ce55e4",
+   "es": "la pantalla",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "l'écran"
+  },
+  {
+   "id": "768a08db54",
+   "es": "La pantalla de mi celular es muy chica.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "L'écran de mon portable est très petit."
+  },
+  {
+   "id": "2b99601ba4",
+   "es": "funcionar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "marcher"
+  },
+  {
+   "id": "3bf3af0591",
+   "es": "andar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "marcher"
+  },
+  {
+   "id": "efb62f29e8",
+   "es": "caminar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "marcher"
+  },
+  {
+   "id": "6176d75370",
+   "es": "Mi computadora no funciona.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Mon ordinateur ne marche pas."
+  },
+  {
+   "id": "92956bfee4",
+   "es": "lo llamo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "je l'appelle"
+  },
+  {
+   "id": "2100ce74e6",
+   "es": "la llamo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je l'appelle"
+  },
+  {
+   "id": "c9917fc498",
+   "es": "¿Paul? Lo llamo mañana.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Paul? Je l'appelle demain."
+  },
+  {
+   "id": "5640bfea29",
+   "es": "los veo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "je les vois"
+  },
+  {
+   "id": "2590c7cdbb",
+   "es": "las veo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je les vois"
+  },
+  {
+   "id": "2aec0db751",
+   "es": "le escribo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "je lui écris"
+  },
+  {
+   "id": "da7951cc58",
+   "es": "Mi hermana vive en Lyon: le escribo seguido.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ma sœur habite à Lyon: je lui écris souvent."
+  },
+  {
+   "id": "343a290d72",
+   "es": "les hablo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "je leur parle"
+  },
+  {
+   "id": "5cc09550b7",
+   "es": "¿Mis abuelos? Les hablo todos los días.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Mes grands-parents? Je leur parle tous les jours."
+  },
+  {
+   "id": "1ba21946c3",
+   "es": "L'ordinateur et le portable",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "516782aba0",
+   "es": "Nombrar la computadora, el celular, la pantalla y las apps, y decir si funcionan.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d00379bdb0",
+   "es": "L'ordinateur es la computadora, le portable el celular, l'écran la pantalla y l'appli (de application) la app. Falso amigo: marcher es caminar, pero también funcionar: mon portable ne marche pas (mi celular no anda). Appli es femenino, pero delante de vocal ma se vuelve mon: mon appli. Pronunciación: con liaison, mon‿ordinateur se une con un sonido n y deux‿écrans, con un sonido z.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "162df4321c",
+   "es": "Nombras l'ordinateur, le portable, l'écran y l'appli.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e4782cd1ae",
+   "es": "Dices que algo no funciona con ne marche pas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "59f6886bbb",
+   "es": "¿Qué significa «l'ordinateur»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0f81c494b5",
+   "es": "¿Qué significa «marcher»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e89f801182",
+   "es": "Marcher es caminar, pero con aparatos quiere decir funcionar: ça ne marche pas.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "marcher"
+  },
+  {
+   "id": "ee585c2ce2",
+   "es": "Appli es femenino, pero empieza con vocal: mon appli, nunca «ma appli».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Mon"
+  },
+  {
+   "id": "5bea713d92",
+   "es": "La pantalla de mi computadora es muy chica.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "L'écran de mon ordinateur est très petit."
+  },
+  {
+   "id": "a39aec098a",
+   "es": "Écran es masculino: petit. El artículo l' no muestra el género.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "petit"
+  },
+  {
+   "id": "9d5c055059",
+   "es": "En deux écrans la x se une a la vocal con un sonido z (liaison).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Il y a deux écrans."
+  },
+  {
+   "id": "493880e616",
+   "es": "Messages et mails",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "122157efae",
+   "es": "Mandar y recibir mensajes y mails.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0c3fb7c1c1",
+   "es": "Envoyer (mandar) cambia la y por i delante de una e muda: j'envoie, tu envoies, il envoie, pero vous envoyez. Recevoir (recibir) es irregular: je reçois, il reçoit, vous recevez. La ç (con cedilla) suena s delante de o y u: reçois, reçu. En pasado: j'ai envoyé, j'ai reçu. Se manda algo à quelqu'un: j'envoie un message à Paul.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "469beb331f",
+   "es": "Le mando un mensaje a Claire.",
+   "kinds": [
+    "example"
+   ],
+   "target": "J'envoie un message à Claire."
+  },
+  {
+   "id": "534bda636b",
+   "es": "¿Recibiste mi mail?",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Tu as reçu mon mail?"
+  },
+  {
+   "id": "4fd2877599",
+   "es": "Conjugas envoyer (j'envoie) y recevoir (je reçois).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9a6fd749b6",
+   "es": "Cuentas lo que mandaste o recibiste con j'ai envoyé y j'ai reçu.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "588e04d36d",
+   "es": "¿Qué significa «envoyer»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0b17067f4a",
+   "es": "Con je: j'envoie (la y pasa a i). Envoyez es con vous.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "envoie"
+  },
+  {
+   "id": "c01625a348",
+   "es": "Con je: je reçois, con s. Il reçoit lleva t.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "reçois"
+  },
+  {
+   "id": "da1922b129",
+   "es": "J'ai envoyé (pasado) empieza con j'ai; j'envoie, no.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "J'ai envoyé un mail."
+  },
+  {
+   "id": "9ae9386706",
+   "es": "¿Qué significa «recevoir»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cf542ada13",
+   "es": "ver",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d2eb1a3388",
+   "es": "Message es masculino singular: mon message.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mon"
+  },
+  {
+   "id": "db886720d5",
+   "es": "Le manda un mensaje a su mamá.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il envoie un message à sa mère."
+  },
+  {
+   "id": "53e207c5d5",
+   "es": "¿Le mandas un mensaje a Léa? (Responde que sí.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu envoies un message à Léa?"
+  },
+  {
+   "id": "3176997124",
+   "es": "Appeler et télécharger",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "4bac7e6af1",
+   "es": "Llamar, descargar apps y hablar de contraseñas y de estar en línea.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "72c7f43573",
+   "es": "Appeler (llamar) duplica la l cuando la terminación no suena: j'appelle, tu appelles, il appelle, ils appellent; pero nous appelons, vous appelez. En j'appelle la e suena abierta; en appeler y appelez casi no suena. Télécharger es descargar: je télécharge une appli. Le mot de passe es la contraseña y en ligne, en línea. Y un dato: ça marche! también quiere decir ¡dale!",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "980c14b1e2",
+   "es": "Llamo a mi mamá esta noche.",
+   "kinds": [
+    "example"
+   ],
+   "target": "J'appelle ma mère ce soir."
+  },
+  {
+   "id": "9396cf2eb8",
+   "es": "Conjugas appeler: j'appelle con ll, vous appelez con una sola l.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1b11e1d5a9",
+   "es": "Hablas de descargar, de contraseñas y de estar en línea.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c078f061c2",
+   "es": "¿Qué significa «télécharger»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7c6ec7bca2",
+   "es": "¿Llama a Paul esta noche?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vous appelez Paul ce soir?"
+  },
+  {
+   "id": "5f36dfb288",
+   "es": "Con vous: vous appelez, con una sola l.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "appelez"
+  },
+  {
+   "id": "c9b1ce3f14",
+   "es": "J'appelle es presente; j'ai appelé, pasado.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "J'appelle Paul."
+  },
+  {
+   "id": "dabe83c92d",
+   "es": "¿Qué significa «le mot de passe»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "da3dac139a",
+   "es": "la palabra",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3fb955f4ed",
+   "es": "Mot es palabra, pero le mot de passe es la contraseña.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "le mot de passe"
+  },
+  {
+   "id": "d795031ee4",
+   "es": "Un mail de Inès a su amigo Julien.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a2-u10-mail"
+  },
+  {
+   "id": "2285d150e6",
+   "es": "¿Qué problema tiene Inès?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u10-mail"
+  },
+  {
+   "id": "7342860d67",
+   "es": "Su celular no funciona.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u10-mail"
+  },
+  {
+   "id": "d2e86dc9a2",
+   "es": "Perdió la computadora.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "429bd87333",
+   "es": "No tiene internet.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8fa7f7a7aa",
+   "es": "Su hermana tiene su celular.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a0bbf6ed46",
+   "es": "Inès escribe «Mon portable ne marche pas: l'écran est tout noir».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u10-mail"
+  },
+  {
+   "id": "a9e2000353",
+   "es": "¿Desde dónde manda el mail?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u10-mail"
+  },
+  {
+   "id": "b5abe5f023",
+   "es": "Desde la computadora de su hermana.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u10-mail"
+  },
+  {
+   "id": "5ff5b3690c",
+   "es": "Desde su celular.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1f0baa7597",
+   "es": "Desde la computadora de su hermano.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "04b2b19cfa",
+   "es": "Desde la oficina.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2259a16dd7",
+   "es": "Inès escribe «Je t'envoie ce mail de l'ordinateur de ma sœur».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u10-mail"
+  },
+  {
+   "id": "bfebacff88",
+   "es": "¿Qué no recibió Inès?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u10-mail"
+  },
+  {
+   "id": "d00314d28f",
+   "es": "El mensaje de Julien del sábado.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u10-mail"
+  },
+  {
+   "id": "c222df76c0",
+   "es": "Un mail de su hermana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7ebcc4158d",
+   "es": "La contraseña de la app.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b0f8a6a55a",
+   "es": "Una llamada de Julien.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bba239be64",
+   "es": "Inès escribe «Je n'ai pas reçu ton message de samedi».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u10-mail"
+  },
+  {
+   "id": "7bd1f27e53",
+   "es": "Descargo la app y llamo a mi hermano.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Je télécharge l'appli et j'appelle mon frère."
+  },
+  {
+   "id": "8ea9b68dfc",
+   "es": "Je l'appelle, je les vois",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7a1a78dae6",
+   "es": "Reemplazar a una persona o una cosa con le, la, l' y les.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1e0a08ea06",
+   "es": "Con verbos sin à, como appeler o voir, la persona o la cosa se reemplaza con le (masculino), la (femenino), l' (delante de vocal) o les (plural), y el pronombre va delante del verbo: Paul? Je l'appelle. En la negación queda pegado al verbo: je ne l'appelle pas. Con un infinitivo va delante del infinitivo: je vais l'appeler (voy a llamarlo). Escucha la diferencia: je le vois (e muda) y je les vois (e cerrada, como en el español «mes»).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d83f0b0785",
+   "es": "Pones le, la, l' o les delante del verbo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f4c4af3f87",
+   "es": "Dices je ne l'appelle pas y je vais l'appeler.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1b58a2886f",
+   "es": "¿Qué significa «je l'appelle»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "72dc372905",
+   "es": "llamo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9bb0222252",
+   "es": "Je l'appelle es lo llamo (o la llamo); je m'appelle es me llamo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "je l'appelle"
+  },
+  {
+   "id": "6cb00395d8",
+   "es": "¿Qué significa «je les vois»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "13946912c1",
+   "es": "los llamo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "61b77e4728",
+   "es": "veo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0faec3d27f",
+   "es": "Les suena con e cerrada; le, con e muda.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Je les vois."
+  },
+  {
+   "id": "b6cc126d5d",
+   "es": "¿Mi hermana? La llamo mañana.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ma sœur? Je l'appelle demain."
+  },
+  {
+   "id": "627e9d2db6",
+   "es": "Delante de vocal, la se vuelve l': je l'appelle.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "l'appelle"
+  },
+  {
+   "id": "83c0c8859f",
+   "es": "Parents es plural: je les vois.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "les"
+  },
+  {
+   "id": "32abc494db",
+   "es": "No lo llamo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je ne l'appelle pas."
+  },
+  {
+   "id": "76fa6de741",
+   "es": "¿Paul? Lo voy a llamar esta noche.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Paul? Je vais l'appeler ce soir."
+  },
+  {
+   "id": "44eb503e74",
+   "es": "Con un infinitivo, el pronombre va delante del infinitivo: je vais l'appeler.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "l'appeler"
+  },
+  {
+   "id": "3f4f1465b2",
+   "es": "¿Qué le pide Inès a Julien?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u10-mail"
+  },
+  {
+   "id": "bd436173c1",
+   "es": "Que la llame por la computadora a las nueve.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u10-mail"
+  },
+  {
+   "id": "a7944d5531",
+   "es": "Que le mande un mensaje al celular.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2827b53c44",
+   "es": "Que le descargue una app.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2084f909dd",
+   "es": "Que la llame al celular el sábado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "46113258ea",
+   "es": "Inès escribe «je suis en ligne à neuf heures: appelle-moi sur l'ordinateur».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u10-mail"
+  },
+  {
+   "id": "50be6c49b2",
+   "es": "¿Tus padres? Los veo el sábado.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Tes parents? Je les vois samedi."
+  },
+  {
+   "id": "c4f9ac5e4f",
+   "es": "¿Llamas a Claire esta noche? (Responde que sí, con un pronombre.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu appelles Claire ce soir?"
+  },
+  {
+   "id": "7270b645fb",
+   "es": "Je lui écris, je leur parle",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9ecaf3141b",
+   "es": "Reemplazar a una persona con lui y leur.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "afc304b78a",
+   "es": "Con verbos que llevan à (parler à, écrire à, envoyer à, téléphoner à), la persona se reemplaza con lui (a él o a ella) o leur (a ellos o a ellas), delante del verbo: ma sœur? Je lui écris. Leur nunca lleva s. Ojo con la diferencia con el español: appeler va sin à (je l'appelle), pero téléphoner lleva à (je lui téléphone), aunque en español los dos sean «la llamo». Escucha: lui y leur se distinguen por la vocal.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f136d04e3c",
+   "es": "¿Mi hermana? Le escribo seguido.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ma sœur? Je lui écris souvent."
+  },
+  {
+   "id": "6ee8532f18",
+   "es": "Usas lui y leur con parler à, écrire à y envoyer à.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d764c0b79c",
+   "es": "Distingues je l'appelle de je lui téléphone.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "909ae9225a",
+   "es": "¿Qué significa «je lui écris»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9c79c15e97",
+   "es": "¿Mis abuelos? Les hablo todos los domingos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mes grands-parents? Je leur parle tous les dimanches."
+  },
+  {
+   "id": "10bd33594f",
+   "es": "Parler à: objeto indirecto. En plural, leur, sin s.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "leur"
+  },
+  {
+   "id": "b09fde1760",
+   "es": "¿Paul? Le escribo un mail.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Paul? Je lui écris un mail."
+  },
+  {
+   "id": "65bce6de8f",
+   "es": "Écrire à: a una persona, lui (sirve para él y para ella).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "lui"
+  },
+  {
+   "id": "25d1a2c6e8",
+   "es": "¿Claire? La llamo esta noche.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Claire? Je lui téléphone ce soir."
+  },
+  {
+   "id": "67e5a66417",
+   "es": "Téléphoner lleva à: je lui téléphone. Con appeler sería je l'appelle.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "lui"
+  },
+  {
+   "id": "3a3b8fae16",
+   "es": "Dos hermanos hablan de cómo se comunican con sus abuelos.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a2-u10-grands-parents"
+  },
+  {
+   "id": "c579754fc7",
+   "es": "Chloé",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.a2-u10-grands-parents"
+  },
+  {
+   "id": "71db66321e",
+   "es": "¿Cuándo llama Marc a sus abuelos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u10-grands-parents"
+  },
+  {
+   "id": "a4ff48bcfc",
+   "es": "Todos los domingos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u10-grands-parents"
+  },
+  {
+   "id": "a4c7ce87cb",
+   "es": "Todos los días.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bf91ba4754",
+   "es": "Nunca los llama.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "67aeebdf0b",
+   "es": "Marc dice «je les appelle tous les dimanches».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u10-grands-parents"
+  },
+  {
+   "id": "658e8eade8",
+   "es": "¿Qué hace Chloé con su abuela?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u10-grands-parents"
+  },
+  {
+   "id": "511db8ce48",
+   "es": "Le escribe mails, porque no mira el celular.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u10-grands-parents"
+  },
+  {
+   "id": "b6278b7078",
+   "es": "Le manda mensajes al celular.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cb7a3da966",
+   "es": "La llama todos los domingos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b6231188ea",
+   "es": "Le habla por la computadora.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8200ef58e2",
+   "es": "Chloé dice que la abuela «ne regarde pas son portable» y «je lui écris des mails».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u10-grands-parents"
+  },
+  {
+   "id": "193d85fe5e",
+   "es": "¿Cómo habla Marc con los abuelos además de llamarlos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u10-grands-parents"
+  },
+  {
+   "id": "12cb38516b",
+   "es": "En línea por la computadora, y los ve en la pantalla.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u10-grands-parents"
+  },
+  {
+   "id": "64e01a0c4e",
+   "es": "Les manda fotos al celular.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4204e91d8b",
+   "es": "Les escribe mails.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9f3e4966dd",
+   "es": "Va a verlos a su casa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "44a4a7d56b",
+   "es": "Marc dice «je leur parle en ligne sur l'ordinateur: je les vois sur l'écran».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u10-grands-parents"
+  },
+  {
+   "id": "d33b2e3535",
+   "es": "¿Tu mamá? Le escribo un mensaje.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ta mère? Je lui écris un message."
+  },
+  {
+   "id": "cc87fb8cb6",
+   "es": "¿Hablas seguido con tus padres? (Responde que sí, que les hablas todos los días.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu parles souvent à tes parents?"
+  },
+  {
+   "id": "32e36243c7",
+   "es": "Un problema con la tecnología",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "5ae3a3c9ef",
+   "es": "Escríbele a un amigo: cuéntale qué problema tienes con la computadora o el celular y cómo lo vas a contactar. Usa un pronombre (le, la, les, lui, leur, te).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "2f6d2d247d",
+   "es": "Usas un pronombre antes del verbo (je t'appelle, je lui écris, je les vois…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "ad7611d625",
+   "es": "Nombras algo de tecnología (l'ordinateur, le portable, le mot de passe…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "b5f11514b3",
+   "es": "El pronombre va antes del verbo: je t'appelle, je lui écris.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "56891069c1",
+   "es": "Uso lui y leur con verbos como parler à, écrire à.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "fr.stim.a2-u10-mail": {
+   "setting": "Un mail de Inès a su amigo Julien.",
+   "lines": [
+    "Salut Julien,",
+    "Mon portable ne marche pas: l'écran est tout noir.",
+    "Je t'envoie ce mail de l'ordinateur de ma sœur.",
+    "Je n'ai pas reçu ton message de samedi.",
+    "Ce soir, je suis en ligne à neuf heures: appelle-moi sur l'ordinateur!",
+    "Et le mot de passe de l'appli de la banque ne marche pas non plus…",
+    "Inès"
+   ]
+  },
+  "fr.stim.a2-u10-grands-parents": {
+   "setting": "Dos hermanos hablan de cómo se comunican con sus abuelos.",
+   "lines": [
+    "Chloé: Marc, tu appelles souvent les grands-parents?",
+    "Marc: Oui, je les appelle tous les dimanches.",
+    "Chloé: Moi, je leur envoie des photos sur le portable.",
+    "Marc: Et grand-mère? Elle lit tes messages?",
+    "Chloé: Non, elle ne regarde pas son portable! Alors je lui écris des mails.",
+    "Marc: Moi, je leur parle en ligne sur l'ordinateur: je les vois sur l'écran!"
+   ]
+  }
+ }
+}

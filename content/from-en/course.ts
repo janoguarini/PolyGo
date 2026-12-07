@@ -1,0 +1,108 @@
+import { createHash } from 'node:crypto';
+
+import type { WritingTaskDef } from '../../shared/writing';
+import { supportId } from '../en-src/strings';
+import { mapWritingSupport } from '../en-src/writing';
+import type { PathUnit } from '../index';
+import { shortLessons, unitPath } from '../path';
+import type { ExerciseDef, UnitDef, WordDef } from '../types';
+import { localizeFromEn, readFromEnTranslation } from './localize';
+import { FROM_EN_NAMESPACES, type FromEnTarget } from './namespaces';
+import { targetSource } from './sources';
+
+/**
+ * Curso «desde inglés» (docs/FROM_EN.md) como PathUnit, listo para el SQL (scripts/build-from-en-sql.ts).
+ *
+ * - `language` de cada PathUnit = el espacio de ids del curso (fre, ite…): unidades fre-a1-u01,
+ *   lecciones fre-a1-u01-l01, palabras fre-bonjour, ítems fre.ex.… y fre.gen.…, estímulos fre.stim.….
+ *   La carga lo convierte en el language_code del destino y la base asigna el curso por el prefijo.
+ * - Ítems escritos: id determinista sacado del id del curso desde español, sin registro aparte.
+ * - Camino: el de siempre (content/path.ts) con consignas en inglés; B1 ya en lecciones cortas
+ *   (2 partes, como el B1 publicado desde 2026-12-05: scripts/build-short-lessons-sql.ts).
+ */
+
+const ALPHABET = '0123456789abcdefghijklmnopqrstuvwxyz';
+
+/** 14 caracteres [0-9a-z] estables para un ítem. */
+function itemSuffix(seed: string): string {
+  const bytes = createHash('sha256').update(seed, 'utf8').digest();
+  return Array.from(bytes.subarray(0, 14), (b) => ALPHABET[b % ALPHABET.length]).join('');
+}
+
+/** Partes por lección escrita (como SHORT_LESSON_PARTS de scripts/build-short-lessons-sql.ts). */
+const SHORT_PARTS: Partial<Record<string, number>> = { B1: 2, B2: 3 };
+
+export function fromEnCourse(target: FromEnTarget) {
+  const ns = FROM_EN_NAMESPACES[target];
+  /** fr-bonjour → fre-bonjour; fr.stim.x → fre.stim.x. Sólo ids, nunca texto. */
+  const rename = (id: string) => id.replace(new RegExp(`^${target}(?=[.-])`), ns);
+
+  const exercise = (e: ExerciseDef, location: string): ExerciseDef => ({
+    ...e,
+    id: `${ns}.ex.${itemSuffix(`${ns}:${e.id ?? location}`)}`,
+    payload:
+      e.payload.type === 'context_choice'
+        ? { ...e.payload, stimulus: { ...e.payload.stimulus, id: rename(e.payload.stimulus.id) } }
+        : e.payload,
+    words: e.words.map(rename),
+    ...(e.concepts ? { concepts: e.concepts.map(rename) } : {}),
+    // Las personas ficticias del catálogo son del curso desde español: el ítem queda sin persona,
+    // como en los cursos de inglés localizados (content/en-src/course.ts).
+    personalData: undefined,
+  });
+
+  const renameUnit = (key: string, u: UnitDef): UnitDef => ({
+    ...u,
+    words: u.words.map((w: WordDef) => ({ ...w, id: rename(w.id) })),
+    lessons: u.lessons.map((l, i) => ({
+      ...l,
+      exercises: l.exercises.map((e, j) => exercise(e, `${key}-l${i + 1}-e${j + 1}`)),
+    })),
+  });
+
+  const { units, problems, missing } = localizeFromEn(target);
+  const renamed = units.map((u) => ({
+    level: u.level,
+    unit: renameUnit(`${ns}-${u.source}`, u.unit),
+  }));
+  // Como el curso desde español: A1/A2 descartan traducciones ambiguas con las palabras de A1–A2;
+  // B1, con todo el curso.
+  const known = (level: string) =>
+    renamed.filter((u) => level === 'B1' || u.level !== 'B1').flatMap((u) => u.unit.words);
+  const path: PathUnit[] = renamed.map(({ level, unit }) => {
+    const lessons = unitPath(
+      unit,
+      known(level),
+      `${ns}-${level.toLowerCase()}-u${String(unit.position).padStart(2, '0')}`,
+      ns,
+      { unitWordsOnly: true },
+    );
+    const parts = SHORT_PARTS[level];
+    return { language: ns, level, unit, lessons: parts ? shortLessons(lessons, parts) : lessons };
+  });
+  return { target, namespace: ns, code: `${target}-from-en`, path, problems, missing };
+}
+
+export type FromEnCourse = ReturnType<typeof fromEnCourse>;
+
+/**
+ * Tareas de escritura del curso: las del curso desde español con la capa de apoyo traducida, la
+ * lección del curso (fr-a1-u02-l05 → fre-a1-u02-l05) y el id en su espacio (fr.a1.wt.x → fre.a1.wt.x).
+ */
+export function fromEnWritingTasks(target: FromEnTarget): WritingTaskDef[] {
+  const ns = FROM_EN_NAMESPACES[target];
+  const rename = (id: string) => id.replace(new RegExp(`^${target}(?=[.-])`), ns);
+  const { units, writing } = targetSource(target);
+  const all: Record<string, string> = {};
+  for (const u of units) Object.assign(all, readFromEnTranslation(target, u.source)?.strings ?? {});
+  const lookup = (text: string) => {
+    const v = all[supportId(text)];
+    if (v === undefined) throw new Error(`${target}: falta la traducción de «${text}»`);
+    return v;
+  };
+  return writing.map(({ task }) => ({
+    ...mapWritingSupport(task, lookup),
+    id: rename(task.id),
+    lesson: task.lesson && rename(task.lesson),
+  }));
+}

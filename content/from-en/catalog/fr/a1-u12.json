@@ -1,0 +1,1384 @@
+{
+ "unit": "a1-u12",
+ "level": "A1",
+ "titleTarget": "Questions et achats",
+ "strings": [
+  {
+   "id": "9e7b013357",
+   "es": "Preguntas, compras y precios",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Questions et achats"
+  },
+  {
+   "id": "94275e9862",
+   "es": "Tres maneras de preguntar (entonación, est-ce que, inversión); qui, qu'est-ce que, comment, pourquoi / parce que, combien, quel / quelle; números hasta 100 y precios en euros. Falso amigo: le magasin.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "5f0121d7db",
+   "es": "Puedes hacer preguntas de distintas maneras, preguntar y entender precios hasta 100 euros y pedir lo que buscas en una tienda.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "3acd5cdb98",
+   "es": "Tres maneras de preguntar · quel / quelle · los números",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "d2e45a584c",
+   "es": "Una pregunta de sí o no se hace de tres maneras: con la entonación (tu parles français?, lo más común al hablar), con est-ce que delante (est-ce que tu parles français?, neutro) o con inversión del verbo y el pronombre unidos por un guion (parles-tu français?, más formal y escrito). Para pedir información: qui (quién), qu'est-ce que (qué), comment (cómo), pourquoi (por qué, y se responde parce que), combien (cuánto; combien de + sustantivo, sin artículo). Quel concuerda con el sustantivo: quel sac, quelle couleur, y suenan igual. Los números siguen una lógica propia: 70 es soixante-dix (60 + 10), 80 es quatre-vingts (4 × 20) y 90, quatre-vingt-dix.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "18f4826eaa",
+   "es": "¿Hablas francés?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Est-ce que tu parles français?"
+  },
+  {
+   "id": "ba7c12a859",
+   "es": "¿Por qué te gusta París? — Porque es una ciudad grande.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Pourquoi tu aimes Paris? — Parce que c'est une grande ville."
+  },
+  {
+   "id": "f76875b21b",
+   "es": "¿Cuánto cuesta? — Cuarenta euros.",
+   "kinds": [
+    "example"
+   ],
+   "target": "C'est combien? — Quarante euros."
+  },
+  {
+   "id": "fbc7949ffd",
+   "es": "quién",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "qui"
+  },
+  {
+   "id": "2f8dde1f42",
+   "es": "quiénes",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "qui"
+  },
+  {
+   "id": "b87a6718b6",
+   "es": "¿Quién es? — Es mi hermano.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Qui est-ce? — C'est mon frère."
+  },
+  {
+   "id": "ecd6898fff",
+   "es": "qué (para preguntar)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "qu'est-ce que"
+  },
+  {
+   "id": "cdeef36869",
+   "es": "¿Qué buscas?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Qu'est-ce que tu cherches?"
+  },
+  {
+   "id": "45bbc6806c",
+   "es": "por qué",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "pourquoi"
+  },
+  {
+   "id": "2738a4f3c7",
+   "es": "¿Por qué vives en Lyon?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Pourquoi tu habites à Lyon?"
+  },
+  {
+   "id": "0ecb91a89d",
+   "es": "porque",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "parce que"
+  },
+  {
+   "id": "3d22563098",
+   "es": "Me gusta Lyon porque es una ciudad grande.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'aime Lyon parce que c'est une grande ville."
+  },
+  {
+   "id": "a429cf1061",
+   "es": "cómo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "comment"
+  },
+  {
+   "id": "281a4dd5b6",
+   "es": "¿Cómo es tu apartamento?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Comment est ton appartement?"
+  },
+  {
+   "id": "13f05111f2",
+   "es": "cuánto",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "combien"
+  },
+  {
+   "id": "1ba6fd04a0",
+   "es": "cuántos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "combien"
+  },
+  {
+   "id": "700b0cfe5e",
+   "es": "cuánta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "combien"
+  },
+  {
+   "id": "4d99eb5629",
+   "es": "cuántas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "combien"
+  },
+  {
+   "id": "ef9da2d389",
+   "es": "¿Cuántos libros tienes?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Tu as combien de livres?"
+  },
+  {
+   "id": "3993c269bb",
+   "es": "¿cuánto cuesta?",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "c'est combien?"
+  },
+  {
+   "id": "eee5436ebd",
+   "es": "¿cuánto es?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "c'est combien?"
+  },
+  {
+   "id": "80c35b785f",
+   "es": "¿cuánto sale?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "c'est combien?"
+  },
+  {
+   "id": "7c1294393f",
+   "es": "¿Cuánto cuesta el cruasán?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Le croissant, c'est combien?"
+  },
+  {
+   "id": "8a8a6627f2",
+   "es": "cuál (+ sustantivo)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "quel"
+  },
+  {
+   "id": "7d0b5aa70e",
+   "es": "qué + sustantivo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "quel"
+  },
+  {
+   "id": "9dda4b3e2b",
+   "es": "cuáles",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "quel"
+  },
+  {
+   "id": "5b1348e6e6",
+   "es": "¿Qué bolso prefieres?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Quel sac tu préfères?"
+  },
+  {
+   "id": "0426491043",
+   "es": "caro",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "cher"
+  },
+  {
+   "id": "f61f5c5e22",
+   "es": "cara",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "cher"
+  },
+  {
+   "id": "5ad5aae9ce",
+   "es": "El vino es caro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le vin est cher."
+  },
+  {
+   "id": "71edf8f22d",
+   "es": "la tienda",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "le magasin"
+  },
+  {
+   "id": "da1160e28b",
+   "es": "el negocio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le magasin"
+  },
+  {
+   "id": "d85e791148",
+   "es": "el local",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le magasin"
+  },
+  {
+   "id": "15379f4793",
+   "es": "La tienda está al lado del banco.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le magasin est à côté de la banque."
+  },
+  {
+   "id": "d2b8b55749",
+   "es": "el euro",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "l'euro"
+  },
+  {
+   "id": "386a2f8a5a",
+   "es": "El café cuesta dos euros.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le café, c'est deux euros."
+  },
+  {
+   "id": "8d323beb83",
+   "es": "busco",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "je cherche"
+  },
+  {
+   "id": "c7c9a31b51",
+   "es": "estoy buscando",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je cherche"
+  },
+  {
+   "id": "9a26ae5375",
+   "es": "Busco la estación, por favor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je cherche la gare, s'il vous plaît."
+  },
+  {
+   "id": "26cc870d30",
+   "es": "trece",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "treize"
+  },
+  {
+   "id": "1a012c4692",
+   "es": "Tengo trece años.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'ai treize ans."
+  },
+  {
+   "id": "4f67642c07",
+   "es": "quince",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "quinze"
+  },
+  {
+   "id": "d3ff50c226",
+   "es": "El libro cuesta quince euros.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le livre, c'est quinze euros."
+  },
+  {
+   "id": "37468ef39d",
+   "es": "treinta",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "trente"
+  },
+  {
+   "id": "a8dc21008b",
+   "es": "Mi hermano tiene treinta años.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mon frère a trente ans."
+  },
+  {
+   "id": "5827ef592b",
+   "es": "cuarenta",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "quarante"
+  },
+  {
+   "id": "512381c88d",
+   "es": "Mi mamá tiene cuarenta años.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ma mère a quarante ans."
+  },
+  {
+   "id": "4a09b38890",
+   "es": "cincuenta",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "cinquante"
+  },
+  {
+   "id": "27e8e84533",
+   "es": "El bolso cuesta cincuenta euros.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le sac, c'est cinquante euros."
+  },
+  {
+   "id": "6a1637820b",
+   "es": "sesenta",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "soixante"
+  },
+  {
+   "id": "3c1ada20a9",
+   "es": "Mi abuelo tiene setenta años.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Mon grand-père a soixante-dix ans."
+  },
+  {
+   "id": "05a3aa49f9",
+   "es": "cien",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "cent"
+  },
+  {
+   "id": "aeb3b917c9",
+   "es": "ciento",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "cent"
+  },
+  {
+   "id": "93d0e292b2",
+   "es": "¿El teléfono cuesta cien euros? ¡Es caro!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le téléphone, c'est cent euros? C'est cher!"
+  },
+  {
+   "id": "084f00d179",
+   "es": "Qui, qu'est-ce que, comment",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "4daa5334b9",
+   "es": "Hacer preguntas de tres maneras y preguntar quién, qué y cómo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "099c55bad4",
+   "es": "Una pregunta de sí o no se hace de tres maneras: con la entonación (tu parles français?, lo más común al hablar), con est-ce que (est-ce que tu parles français?) o con inversión (parles-tu français?, más formal). Para pedir información: qui es quién, qu'est-ce que es qué y comment es cómo. En qui y en qu'est-ce que, qu suena como una k.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "fd7de27549",
+   "es": "¿Hablas francés? (formal)",
+   "kinds": [
+    "example"
+   ],
+   "target": "Parles-tu français?"
+  },
+  {
+   "id": "886dd65e84",
+   "es": "¿Quién es? — Es mi hermana.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Qui est-ce? — C'est ma sœur."
+  },
+  {
+   "id": "1423a88ee9",
+   "es": "Preguntas sí o no con la entonación, con est-ce que o con inversión.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c062e32982",
+   "es": "Preguntas quién, qué y cómo con qui, qu'est-ce que y comment.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "be416a74f6",
+   "es": "¿Qué significa «qui»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "13c7e172f1",
+   "es": "¿Qué significa «comment»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a791c9b660",
+   "es": "Para preguntar por una persona: qui est-ce?",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Qui"
+  },
+  {
+   "id": "486af49558",
+   "es": "¿Qué comes? — Como un cruasán.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce que tu manges? — Je mange un croissant."
+  },
+  {
+   "id": "c0ab33df2c",
+   "es": "Para preguntar qué: qu'est-ce que + tu + verbo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Qu'est-ce que"
+  },
+  {
+   "id": "56f93381e6",
+   "es": "Qui est-ce? pregunta por una persona; qu'est-ce que c'est?, por una cosa.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Qui est-ce?"
+  },
+  {
+   "id": "cb5534fddf",
+   "es": "Para una pregunta de sí o no: est-ce que. Qu'est-ce que pide una información: qué.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Est-ce que"
+  },
+  {
+   "id": "a711b27d8b",
+   "es": "¿Quién es? Es mi papá.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Qui est-ce? C'est mon père."
+  },
+  {
+   "id": "c8ab04a05d",
+   "es": "¿Qué comes por la mañana? (Responde que comes pan.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce que tu manges le matin?"
+  },
+  {
+   "id": "c7f79b81a1",
+   "es": "Pourquoi? Parce que…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "78ad59eda1",
+   "es": "Preguntar y explicar por qué, y preguntar cuál con quel.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "08b211b204",
+   "es": "Pourquoi es por qué (una palabra) y se responde con parce que (dos palabras): es al revés que en español. Delante de vocal, parce que se vuelve parce qu': parce qu'il… Quel va delante de un sustantivo y concuerda con él: quel sac, quelle couleur (quels, quelles en plural). Las cuatro formas suenan igual.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6a72b48d29",
+   "es": "¿Por qué te gusta Lyon? — Porque es una ciudad grande.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Pourquoi tu aimes Lyon? — Parce que c'est une grande ville."
+  },
+  {
+   "id": "71dc3dc7db",
+   "es": "¿Qué color prefieres?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Quelle couleur tu préfères?"
+  },
+  {
+   "id": "deef2951ef",
+   "es": "Preguntas pourquoi? y respondes parce que…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e250993816",
+   "es": "Usas quel o quelle según el género del sustantivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "570a4f3473",
+   "es": "¿Qué significa «pourquoi»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bf75b39911",
+   "es": "Se pregunta con pourquoi y se responde con parce que.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Parce que"
+  },
+  {
+   "id": "88e66e1b8e",
+   "es": "La couleur es femenino en francés (el color, en español): quelle couleur.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Quelle"
+  },
+  {
+   "id": "15cccf4431",
+   "es": "Le sac es masculino singular: quel sac.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Quel"
+  },
+  {
+   "id": "22e00d74e5",
+   "es": "¿Qué significa «parce que»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0db9df7d8e",
+   "es": "pero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "93d972fa77",
+   "es": "¿Por qué te gusta el fútbol?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Pourquoi tu aimes le foot?"
+  },
+  {
+   "id": "a6aa51c064",
+   "es": "¿Por qué te gusta París? (Responde: porque es una ciudad grande.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Pourquoi tu aimes Paris?"
+  },
+  {
+   "id": "9d9e323e30",
+   "es": "De treize à cent",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "873da61253",
+   "es": "Entender y decir números hasta 100.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "770d11e937",
+   "es": "Las decenas: trente, quarante, cinquante, soixante. Después, el francés de Francia suma y multiplica: 70 es soixante-dix (60 + 10), 80 es quatre-vingts (4 × 20) y 90, quatre-vingt-dix. Con 1 se dice et un: trente et un; con los demás, guion: trente-cinq. Cent es 100. En Bélgica y Suiza se dice septante (70) y nonante (90). Ojo al escuchar: treize, trente y trois se parecen, igual que quinze y cinq.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4cfa72db42",
+   "es": "Tengo quince años.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "J'ai quinze ans."
+  },
+  {
+   "id": "9775ae8855",
+   "es": "Cuentas de diez en diez hasta cent.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c9be58637f",
+   "es": "Armas soixante-dix y quatre-vingts sumando y multiplicando.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2b5b2175ca",
+   "es": "¿Qué significa «treize»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4c3d6e3aaa",
+   "es": "En treize la z suena como una s sonora; trente termina en una t que sí suena.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "treize"
+  },
+  {
+   "id": "12284c0ab5",
+   "es": "¿Qué significa «soixante»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9285ffb018",
+   "es": "setenta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b2feac371b",
+   "es": "dieciséis",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f2f398c63c",
+   "es": "Setenta es soixante-dix: sesenta más diez.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dix"
+  },
+  {
+   "id": "2d00be65c1",
+   "es": "ochenta",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "quatre-vingts"
+  },
+  {
+   "id": "03b21f0c4d",
+   "es": "Quinze tiene la vocal nasal de vin al principio y termina en z; cinq termina en k.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "quinze"
+  },
+  {
+   "id": "f77d966944",
+   "es": "¿Cuántos años tiene tu abuelo? (Responde que tiene sesenta años.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quel âge a ton grand-père?"
+  },
+  {
+   "id": "3777cb1528",
+   "es": "C'est combien?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "546eff367f",
+   "es": "Buscar algo en una tienda y preguntar el precio.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f63ba8284d",
+   "es": "Al entrar a un magasin (falso amigo: es la tienda) se saluda con bonjour. Para pedir: je cherche + lo que buscas. Para el precio: c'est combien? Con euros hay liaison: deux euros y trois euros se unen con un sonido z; vingt euros y cent euros, con un sonido t. Y si es mucho: c'est cher!",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c5ed86615c",
+   "es": "¡Buenos días! Busco un bolso.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Bonjour! Je cherche un sac."
+  },
+  {
+   "id": "c8592fa960",
+   "es": "¿Cuánto cuesta? — Treinta euros.",
+   "kinds": [
+    "example"
+   ],
+   "target": "C'est combien? — Trente euros."
+  },
+  {
+   "id": "d4e93c1c5a",
+   "es": "Pides lo que buscas con je cherche.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "82f50a76c7",
+   "es": "Preguntas el precio con c'est combien? y entiendes la respuesta en euros.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7903ac8dda",
+   "es": "¿Qué significa «le magasin»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9f69ea7371",
+   "es": "la revista",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d639c622d7",
+   "es": "Falso amigo: le magasin es la tienda, cualquier negocio.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "le magasin"
+  },
+  {
+   "id": "522e5b7f13",
+   "es": "¿Qué significa «je cherche»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "315da70d41",
+   "es": "compro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "777e275a0d",
+   "es": "Buenos días, señora. Busco un bolso negro.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Bonjour, madame. Je cherche un sac noir."
+  },
+  {
+   "id": "444ce1a2b5",
+   "es": "Con je: je cherche. Tu cherches y vous cherchez son otras personas.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "cherche"
+  },
+  {
+   "id": "1e164e1eec",
+   "es": "¿Cien euros? ¡Es caro!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cent euros? C'est cher!"
+  },
+  {
+   "id": "7bc9765f2c",
+   "es": "Después de c'est, el adjetivo queda en masculino singular: c'est cher.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "cher"
+  },
+  {
+   "id": "c1b01603ce",
+   "es": "Julie entra a una tienda de bolsos y habla con el vendedor.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u12-magasin"
+  },
+  {
+   "id": "cfbd57640f",
+   "es": "¿Qué busca Julie?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u12-magasin"
+  },
+  {
+   "id": "a9a9057163",
+   "es": "Un bolso para su hija.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u12-magasin"
+  },
+  {
+   "id": "b12f7a4b2e",
+   "es": "Un bolso para su mamá.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "489a186fd6",
+   "es": "Un libro para su hija.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d37bb5e26c",
+   "es": "Una birome roja.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "202a8b093d",
+   "es": "Julie dice «Je cherche un sac pour ma fille».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u12-magasin"
+  },
+  {
+   "id": "067e173c9c",
+   "es": "¿Por qué no compra el bolso rojo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u12-magasin"
+  },
+  {
+   "id": "ed5133b312",
+   "es": "Porque es caro: cuesta cincuenta euros.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u12-magasin"
+  },
+  {
+   "id": "c3d9c54f18",
+   "es": "Porque no le gusta el rojo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "249f4bc3db",
+   "es": "Porque cuesta treinta euros.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ee66b8f896",
+   "es": "Porque no hay bolsos rojos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "44d2db9bdc",
+   "es": "Pregunta «C'est combien, le sac rouge?», le dicen «Cinquante euros» y responde «C'est cher!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u12-magasin"
+  },
+  {
+   "id": "de2c8578fe",
+   "es": "Busco una tienda, por favor.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Je cherche un magasin, s'il vous plaît."
+  },
+  {
+   "id": "ccacc108f9",
+   "es": "¿Cuánto cuesta el libro? (Responde que cuesta quince euros.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Le livre, c'est combien?"
+  },
+  {
+   "id": "dfbf79d396",
+   "es": "De compras",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e4d076aab8",
+   "es": "Comprar, comparar precios y preguntar cuántos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "21afc53071",
+   "es": "Combien sirve para el precio y para la cantidad: combien de + sustantivo, sin artículo (combien de livres?). Para comparar: c'est cher, ce n'est pas cher. Y para elegir: quel sac? quelle couleur? Recuerda que en un magasin se usa vous y se saluda al entrar y al salir.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5de7fe5cb8",
+   "es": "¿El bolígrafo? No es caro.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Le stylo? Ce n'est pas cher."
+  },
+  {
+   "id": "7bd699bbd6",
+   "es": "Preguntas cuántos con combien de + sustantivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "86dbed7cec",
+   "es": "Compras en una tienda: buscas, preguntas el precio y eliges.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ee07de1753",
+   "es": "Un cartel en la vitrina de una tienda.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u12-annonce"
+  },
+  {
+   "id": "d8f13b2883",
+   "es": "¿Cuánto cuesta un libro?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u12-annonce"
+  },
+  {
+   "id": "8e45b81b6a",
+   "es": "Quince euros.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u12-annonce"
+  },
+  {
+   "id": "d320cd536f",
+   "es": "Cincuenta euros.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d365d5a9d1",
+   "es": "El cartel dice «Le livre: quinze euros».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u12-annonce"
+  },
+  {
+   "id": "7d71a60a20",
+   "es": "¿Cuánto cuesta el bolso el fin de semana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u12-annonce"
+  },
+  {
+   "id": "f9908cc543",
+   "es": "Treinta euros.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u12-annonce"
+  },
+  {
+   "id": "54718c6358",
+   "es": "Cuarenta euros.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e0f0394f71",
+   "es": "Trece euros.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a6a86e3794",
+   "es": "Cien euros.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b75ff135ae",
+   "es": "Cuesta quarante euros, pero «Samedi et dimanche: le sac à trente euros!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u12-annonce"
+  },
+  {
+   "id": "57882658c1",
+   "es": "¿Qué bolso compra Julie?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u12-magasin"
+  },
+  {
+   "id": "4fd5b10543",
+   "es": "El negro, por treinta euros.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u12-magasin"
+  },
+  {
+   "id": "57143b531f",
+   "es": "El rojo, por cincuenta euros.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "afabc96f1f",
+   "es": "El negro, por trece euros.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "96ba81dc37",
+   "es": "El sac noir cuesta «Trente euros» y Julie dice «Je prends le sac noir».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u12-magasin"
+  },
+  {
+   "id": "f55fc78790",
+   "es": "¿Cuántos hermanos tienes?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu as combien de frères?"
+  },
+  {
+   "id": "5302ce3ee1",
+   "es": "Para la cantidad: combien de + sustantivo, sin artículo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "combien"
+  },
+  {
+   "id": "45a6f4ac88",
+   "es": "¿Qué significa «combien»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6e1c95576a",
+   "es": "¿La tienda queda lejos?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Est-ce que le magasin est loin?"
+  },
+  {
+   "id": "0de66ad315",
+   "es": "¿Qué significa «cher»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "253ec97368",
+   "es": "barato",
+   "kinds": [
+    "exercise.option",
+    "word.translation",
+    "exercise.pair"
+   ]
+  },
+  {
+   "id": "87671026ee",
+   "es": "¿Qué libro prefieres?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Quel livre tu préfères?"
+  },
+  {
+   "id": "62c43c3e9a",
+   "es": "¿Qué buscas? (Responde que buscas la panadería.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce que tu cherches?"
+  },
+  {
+   "id": "d63766da05",
+   "es": "En una tienda",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "cd5801f5c2",
+   "es": "Escribe lo que le dices a un vendedor: qué buscas, pregunta el precio y reacciona.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "d90351be49",
+   "es": "Dices qué buscas (je cherche…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "3f81039be4",
+   "es": "Haces una pregunta (combien, pourquoi, comment, quel…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "92c9e498f5",
+   "es": "Saludo con monsieur o madame.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "8663f8391e",
+   "es": "Pregunto el precio con c'est combien?",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "fr.stim.a1-u12-magasin": {
+   "setting": "Julie entra a una tienda de bolsos y habla con el vendedor.",
+   "lines": [
+    "Marc: Bonjour, madame! Qu'est-ce que vous cherchez?",
+    "Julie: Bonjour! Je cherche un sac pour ma fille.",
+    "Marc: Quelle couleur?",
+    "Julie: Rouge. C'est combien, le sac rouge?",
+    "Marc: Cinquante euros.",
+    "Julie: C'est cher! Et le sac noir?",
+    "Marc: Trente euros.",
+    "Julie: Je prends le sac noir, merci."
+   ]
+  },
+  "fr.stim.a1-u12-annonce": {
+   "setting": "Un cartel en la vitrina de una tienda.",
+   "lines": [
+    "Livres, stylos et sacs: pas chers!",
+    "Le livre: quinze euros.",
+    "Le stylo: deux euros.",
+    "Le sac: quarante euros.",
+    "Samedi et dimanche: le sac à trente euros!"
+   ]
+  }
+ }
+}

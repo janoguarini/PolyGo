@@ -1,0 +1,213 @@
+{
+  "unit": "a1-u03",
+  "strings": {
+    "605d6fabef": "Numbers and age",
+    "d4751de715": "Numbers from 1 to 12 and 20, avoir in the singular and age with avoir (j'ai vingt ans). Six and dix, deux and douze, liaison in deux‿ans.",
+    "8dafe4ebaa": "You can count from one to twelve and to twenty, say how old you are and ask someone else's age.",
+    "b0b6019e88": "Avoir and age",
+    "e4b3a7e648": "In French, you don't “are” an age; you “have” it. Age uses avoir (to have), not être: j'ai vingt ans (literally “I have twenty years”), never «je suis vingt». Avoir in the singular: j'ai (je becomes j' before a vowel), tu as, il a, elle a. Ans is the plural of an (year): un an, deux ans. To ask: quel âge as-tu? (with inversion and a hyphen) or, more casual, tu as quel âge? Watch the liaison: deux‿ans, trois‿ans, six‿ans and dix‿ans link with a z sound; huit ans and vingt ans make the t heard; neuf ans is said with a v sound.",
+    "0357f95072": "I'm twenty years old.",
+    "ac86ba94e6": "How old are you? — I'm twelve.",
+    "60d466453c": "He's six years old.",
+    "bf0ec3694e": "one",
+    "161f0e5ed4": "a",
+    "3d277702bb": "Rosario is a city.",
+    "c1299854f2": "two",
+    "44d54e1921": "He's two years old.",
+    "3d5f1d095f": "three",
+    "3da42748c7": "One, two, three!",
+    "0b701c8a16": "four",
+    "d79372e892": "Two plus two is four.",
+    "216e1e3f8f": "five",
+    "6e1e1323be": "She's five years old.",
+    "061b38e441": "six",
+    "f9d87cb669": "seven",
+    "017cae546f": "Seven plus three is ten.",
+    "7812878c84": "eight",
+    "5f1bdec10e": "She's eight years old.",
+    "2dd0926fc0": "nine",
+    "2ecbf2a882": "He's nine years old.",
+    "c1f77d7c22": "ten",
+    "1da9e5d8fa": "Are you ten?",
+    "200651a8b2": "eleven",
+    "dcfd0b3d82": "I'm eleven years old.",
+    "dfc34170bb": "twelve",
+    "ebdc628903": "She's twelve years old.",
+    "5a60571c09": "twenty",
+    "34f2bd9e1e": "I have",
+    "ef95754108": "I've got",
+    "a84497786c": "I'm twenty. And you?",
+    "07ecd75fc2": "you have (informal)",
+    "1a3980d968": "you have",
+    "3e4651ca2f": "",
+    "9652f1030d": "How old are you? (informal)",
+    "3a984c5295": "he has",
+    "66bcacdf34": "she has",
+    "8e572382c4": "He's eleven and she's twelve.",
+    "01305e0243": "how old are you? (informal)",
+    "ca10895425": "",
+    "ce2862af89": "",
+    "b4804c7e7e": "what's your age?",
+    "38602035ab": "one year",
+    "d4c2ce1718": "He's one year old.",
+    "f1b6d3f893": "Un, deux, trois",
+    "d7fec82202": "Count from one to five.",
+    "3a94b1a960": "Un, deux, trois, quatre, cinq. Un is a nasal vowel (the n is silent); with a feminine word, you say une: une ville. In deux and trois the final consonant is silent, but in cinq the final q is pronounced when the number is on its own. To add in everyday speech, you use et: deux et trois, cinq.",
+    "c0eb19827a": "One, two, three.",
+    "037c0632d9": "You count from one to five in French.",
+    "fbd749097d": "You use un or une depending on the gender of the word.",
+    "154e1cb0bf": "What does “trois” mean?",
+    "2194c50b51": "One, two, three, four, five.",
+    "0617a4a244": "Lyon is a city.",
+    "e7063af0da": "Ville is feminine: une ville. Un goes with masculine words: un pays.",
+    "69c1786811": "What does “cinq” mean?",
+    "7070a03025": "Cinq on its own makes the final q heard.",
+    "023c33d4f7": "Two plus two? (Write the answer in words.)",
+    "35ab97c3f5": "Six, sept, huit, neuf, dix",
+    "106557fe01": "Count from six to ten and tell six from dix.",
+    "86d868fd7e": "Six, sept, huit, neuf, dix. In sept the p is silent. The h in huit is silent and the t is pronounced. Six and dix change depending on what follows: on their own, the x sounds like s; before a consonant it's silent (six villes); before a vowel it links with a z sound (six‿ans, dix‿ans). Listen carefully to the first consonant: six starts with s, dix with d.",
+    "e40f4edf69": "Six, seven, eight, nine, ten.",
+    "1091b736d1": "Five plus five is ten.",
+    "c22c31c9ac": "You count from six to ten.",
+    "1b63257231": "You can tell six from dix, and you know their x changes depending on what follows.",
+    "1cfc77005a": "What does “huit” mean?",
+    "9c1f81abea": "Six starts with s; dix starts with d. On their own, both make the x sound like s.",
+    "afcd7de9f8": "What does “sept” mean?",
+    "25ace69509": "In sept the p isn't pronounced.",
+    "bc37721032": "Before a vowel, the x of dix links to ans with a z sound: dix‿ans.",
+    "71ad910918": "What does “neuf” mean?",
+    "a3356b9f05": "Neuf means nine; before ans it's pronounced with a v: neuf ans.",
+    "2d6051dc1b": "Eight plus two is ten.",
+    "6d0786364e": "Four plus four? (Write the answer in words.)",
+    "bbdc14230e": "J'ai vingt ans",
+    "e6616f01a5": "Count to twelve and to twenty, and say your age with avoir.",
+    "9e4db67900": "Onze, douze and vingt. In vingt the g and the t are silent (a nasal vowel), but in vingt ans the t links to ans. Age goes with avoir: j'ai vingt ans (I'm twenty, literally “I have twenty years”), never «je suis vingt». Un an is one year; in the plural, ans. Watch out for deux and douze: deux is short; douze ends with a z sound.",
+    "df89535b97": "I'm twelve years old.",
+    "4ee9be9aab": "You say your age with j'ai + number + ans.",
+    "2d5904bddb": "You can tell deux from douze when you hear them.",
+    "74da29f5e8": "What does “douze” mean?",
+    "09ee773c68": "Deux ends in a vowel; douze ends with a z sound.",
+    "14df4d7860": "Age uses avoir: j'ai vingt ans. «Je suis vingt» doesn't exist, even though English says “I am twenty.”",
+    "7cfdc1234a": "What does “un an” mean?",
+    "989296b5b4": "Deux ans links with a z sound: deux‿ans.",
+    "98270f8326": "With more than one year, use the plural: ans. Un an is only for one.",
+    "d83ca229fa": "I'm eleven years old and I'm from Lyon.",
+    "7593d68278": "Quel âge as-tu?",
+    "3cc9c717e4": "Ask someone's age and say how old someone else is.",
+    "ecf1b54f7d": "Avoir in the singular: j'ai, tu as, il a, elle a. In tu as the final s is silent. To ask someone's age: quel âge as-tu? (the verb goes before the subject, joined with a hyphen) or, between friends, tu as quel âge? Il a and elle a differ only in the pronoun: listen closely.",
+    "3ba3ecefb3": "You ask someone's age with quel âge as-tu? or tu as quel âge?",
+    "541915633b": "You say how old someone else is with il a or elle a.",
+    "a5b733e7ed": "What does “quel âge as-tu?” mean?",
+    "3e3f7480a5": "With tu: tu as. Age goes with avoir, not être (tu es).",
+    "58ddc5f987": "Lucas? He's nine years old.",
+    "d8e37820b1": "With il: il a. And neuf ans is said with a v sound.",
+    "b51f18225f": "Elle starts with an open vowel and ends in l; il is short.",
+    "61c0294f11": "Two kids meet at summer camp.",
+    "a6fa28fd5f": "Inès",
+    "b8982d4c60": "How old is Inès?",
+    "0fd3627ae5": "Twelve.",
+    "1d8355504c": "Two.",
+    "1ecc29d466": "Eleven.",
+    "fe25bc2aa5": "Ten.",
+    "eaffd88ca2": "Inès answers «J'ai douze ans».",
+    "ee744f6691": "How old is Hugo?",
+    "0673a9e3bc": "One.",
+    "3e7aae76f3": "Hugo says «Moi, j'ai onze ans».",
+    "0feca8a32e": "How old is Lucas?",
+    "921651560f": "Six.",
+    "e971cab3d0": "Hugo answers «Il a dix ans».",
+    "2a347e9971": "She's six years old.",
+    "e2afcfb836": "How old are you? (Answer that you're twenty.)",
+    "d4f3fdccc4": "Numbers and ages",
+    "e5d2392840": "Review the numbers and understand ages in a message and in a conversation.",
+    "be50b42811": "Now you can give a full introduction: je m'appelle…, j'ai… ans, je suis de…, j'habite à… Remember the liaison before ans: deux‿ans, trois‿ans, six‿ans and dix‿ans with a z sound, huit ans and vingt ans with a t, neuf ans with a v. And to ask: tu as quel âge?",
+    "d1359686f9": "My name is Clara. I'm twenty years old.",
+    "4b1919325b": "He's three years old.",
+    "2d9613c6b3": "You understand ages in a text and in a dialogue.",
+    "2a30d5aaa2": "You pronounce the liaison of numbers before ans.",
+    "ff4a69df17": "A message from Clara to a new classmate in her course.",
+    "249d79ee1a": "How old is Clara?",
+    "6975d8dc8a": "Twenty.",
+    "06bf647b08": "Clara writes «J'ai vingt ans».",
+    "e41693b0fe": "What does Clara ask Giulia?",
+    "ecf66b643e": "How old she is.",
+    "503a578788": "Where she's from.",
+    "0590868655": "What her name is.",
+    "8fe3e98d98": "Where she lives.",
+    "b4df2652b7": "At the end she writes «Et toi, tu as quel âge?».",
+    "d497437b17": "Who is the oldest of the three kids?",
+    "5bc9ccb069": "Inès, who's twelve.",
+    "f6b1c753a8": "Hugo, who's eleven.",
+    "20d8b65c23": "Lucas, who's ten.",
+    "7a4244d15a": "They're all the same age.",
+    "99b65e6c4f": "Inès is douze (12), Hugo onze (11) and Lucas dix (10).",
+    "e91ece79f8": "Six‿ans and dix‿ans: only the first consonant changes.",
+    "11bd112973": "What does “tu as” mean?",
+    "70a360b60c": "She's four years old.",
+    "72103b12a8": "How old is Paul? (Answer that he's twelve.)"
+  },
+  "accepted": {
+    "un": [
+      "one",
+      "a",
+      "an"
+    ],
+    "deux": [
+      "two"
+    ],
+    "trois": [
+      "three"
+    ],
+    "quatre": [
+      "four"
+    ],
+    "cinq": [
+      "five"
+    ],
+    "six": [
+      "six"
+    ],
+    "sept": [
+      "seven"
+    ],
+    "huit": [
+      "eight"
+    ],
+    "neuf": [
+      "nine"
+    ],
+    "dix": [
+      "ten"
+    ],
+    "onze": [
+      "eleven"
+    ],
+    "douze": [
+      "twelve"
+    ],
+    "vingt": [
+      "twenty"
+    ],
+    "j'ai": [
+      "I have",
+      "I've got"
+    ],
+    "tu as": [
+      "you have",
+      "you've got"
+    ],
+    "il a": [
+      "he has",
+      "he's got",
+      "it has"
+    ],
+    "quel âge as-tu?": [
+      "how old are you?"
+    ],
+    "un an": [
+      "one year",
+      "a year"
+    ]
+  },
+  "notes": "66bcacdf34: en el catálogo «ella tiene» figura como traducción aceptada de «il a» (debería ser «elle a»); se tradujo fielmente «she has», revisar en la fuente. Variantes de voseo («tenés», «¿cuántos años tenés?», «¿qué edad tenés?») quedan vacías. Las frases de edad usan he/she según el francés (il/elle), porque el inglés no puede omitir el sujeto."
+}

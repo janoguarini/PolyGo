@@ -1,0 +1,1642 @@
+{
+ "unit": "b1-u11",
+ "level": "B1",
+ "titleTarget": "Opiniões e relações",
+ "strings": [
+  {
+   "id": "a42eddee79",
+   "es": "Opiniones y relaciones",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Opiniões e relações"
+  },
+  {
+   "id": "1816e68899",
+   "es": "Da tu opinión con argumentos (por um lado, por outro lado, em compensação), di si estás a favor o en contra (sou contra), habla de amistad y de pareja e imagina situaciones con se eu tivesse, se eu pudesse + iria, faria.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "3b75b2f1be",
+   "es": "Puedes dar una opinión con argumentos, aceptar o rechazar la de otro con cortesía e imaginar situaciones hipotéticas.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "2d82d4e2ce",
+   "es": "Se eu tivesse… iria / faria · por um lado, por outro lado",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "a3a66e33c0",
+   "es": "Para imaginar algo que no es real, el portugués funciona como el español: se + imperfeito do subjuntivo + futuro do pretérito. Se eu tivesse tempo, faria um curso = si tuviera tiempo, haría un curso. El imperfeito do subjuntivo sale del perfeito de eles sin -ram + -sse: tiveram → tivesse, puderam → pudesse, foram → fosse, fizeram → fizesse; en los regulares: falaram → falasse. El futuro do pretérito es el condicional del español: infinitivo + -ia (moraria, compraria, iria); fazer, trazer y dizer acortan la raíz: faria, traria, diria. No lo confundas con el futuro do subjuntivo de la U4 (se eu tiver = si tengo, algo posible): se eu tivesse es «si tuviera», algo imaginado. En el habla, muchos brasileños usan el imperfeito en lugar del condicional (eu ia, eu fazia), pero en este curso usarás iria y faria. Para argumentar: por um lado… por outro lado (por un lado… por otro lado), em compensação (en cambio, como punto a favor) y ser contra (estar en contra), siempre con ser: eu sou contra.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "6ad5ddc46f",
+   "es": "Si tuviera tiempo, haría un curso de guitarra.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Se eu tivesse tempo, faria um curso de violão."
+  },
+  {
+   "id": "1edb8c37bb",
+   "es": "Si pudiera, iría a la playa hoy.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Se eu pudesse, iria para a praia hoje."
+  },
+  {
+   "id": "69178405d8",
+   "es": "Por un lado, la ciudad tiene más trabajo. Por otro lado, la vida es cara.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Por um lado, a cidade tem mais trabalho. Por outro lado, a vida é cara."
+  },
+  {
+   "id": "03813c5808",
+   "es": "la discusión",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "a discussão"
+  },
+  {
+   "id": "678ef0016d",
+   "es": "el debate",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "a discussão"
+  },
+  {
+   "id": "2f481595c6",
+   "es": "La discusión de hoy fue muy buena.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A discussão de hoje foi muito boa."
+  },
+  {
+   "id": "8b6af852f9",
+   "es": "la ventaja",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "a vantagem"
+  },
+  {
+   "id": "e5419f5d7f",
+   "es": "La mayor ventaja es no perder tiempo en el tráfico.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "A maior vantagem é não perder tempo no trânsito."
+  },
+  {
+   "id": "737f03689b",
+   "es": "la desventaja",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "a desvantagem"
+  },
+  {
+   "id": "5cd91ff9d1",
+   "es": "La desventaja es que la vida en la ciudad es cara.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A desvantagem é que a vida na cidade é cara."
+  },
+  {
+   "id": "9b7c66f852",
+   "es": "estar en contra",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ser contra"
+  },
+  {
+   "id": "d881e14dc6",
+   "es": "estar en contra de",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ser contra"
+  },
+  {
+   "id": "a143314e32",
+   "es": "Estoy en contra de esa idea.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Eu sou contra essa ideia."
+  },
+  {
+   "id": "8c0858af6b",
+   "es": "por un lado",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "por um lado"
+  },
+  {
+   "id": "7cb8b7dd62",
+   "es": "Por un lado, la ciudad tiene más trabajo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Por um lado, a cidade tem mais trabalho."
+  },
+  {
+   "id": "3cb0b60b56",
+   "es": "por otro lado",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "por outro lado"
+  },
+  {
+   "id": "f9826836a0",
+   "es": "Por otro lado, la vida en la ciudad es cara.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Por outro lado, a vida na cidade é cara."
+  },
+  {
+   "id": "2584a0170b",
+   "es": "en cambio",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "em compensação"
+  },
+  {
+   "id": "e0f74dda16",
+   "es": "a cambio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "em compensação"
+  },
+  {
+   "id": "875f92224c",
+   "es": "El interior tiene menos trabajo. En cambio, las casas son más baratas.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "O interior tem menos trabalho. Em compensação, as casas são mais baratas."
+  },
+  {
+   "id": "68076fa6a1",
+   "es": "si tuviera",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "se eu tivesse"
+  },
+  {
+   "id": "b4d1a5df4a",
+   "es": "si yo tuviera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "se eu tivesse"
+  },
+  {
+   "id": "65a3e74758",
+   "es": "si tuviese",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "se eu tivesse"
+  },
+  {
+   "id": "85107c58d1",
+   "es": "si pudiera",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "se eu pudesse"
+  },
+  {
+   "id": "fa07d8f0e6",
+   "es": "si yo pudiera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "se eu pudesse"
+  },
+  {
+   "id": "0364f50e20",
+   "es": "si pudiese",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "se eu pudesse"
+  },
+  {
+   "id": "02c8ddbe6a",
+   "es": "si fuera",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "se fosse"
+  },
+  {
+   "id": "84a5d631c5",
+   "es": "si fuese",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "se fosse"
+  },
+  {
+   "id": "7c3422cb2f",
+   "es": "Si fuera cerca, iría a pie.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Se fosse perto, eu iria a pé."
+  },
+  {
+   "id": "9289756a92",
+   "es": "iría",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "iria"
+  },
+  {
+   "id": "96b480643f",
+   "es": "yo iría",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "iria"
+  },
+  {
+   "id": "ea029a89ca",
+   "es": "Iría al cine, pero estoy cansado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu iria ao cinema, mas estou cansado."
+  },
+  {
+   "id": "2635d17941",
+   "es": "haría",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "faria"
+  },
+  {
+   "id": "705c2b1806",
+   "es": "yo haría",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "faria"
+  },
+  {
+   "id": "7578f7017d",
+   "es": "¿Qué harías en mi lugar?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O que você faria no meu lugar?"
+  },
+  {
+   "id": "57217b3dce",
+   "es": "la amistad",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "a amizade"
+  },
+  {
+   "id": "06e9b24daf",
+   "es": "Nuestra amistad empezó en la escuela.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A nossa amizade começou na escola."
+  },
+  {
+   "id": "4ecf3765be",
+   "es": "la confianza",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "a confiança"
+  },
+  {
+   "id": "0221f1ffe1",
+   "es": "En una amistad, la confianza es muy importante.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Numa amizade, a confiança é muito importante."
+  },
+  {
+   "id": "2db00c4976",
+   "es": "el respeto",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "o respeito"
+  },
+  {
+   "id": "8cd0c43f0d",
+   "es": "Un noviazgo necesita respeto.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Um namoro precisa de respeito."
+  },
+  {
+   "id": "5151b05eae",
+   "es": "el noviazgo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "o namoro"
+  },
+  {
+   "id": "4a4853b6b8",
+   "es": "la relación de pareja",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o namoro"
+  },
+  {
+   "id": "c0e1845ed5",
+   "es": "Mi noviazgo con Caio ya tiene dos años.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "O meu namoro com o Caio já tem dois anos."
+  },
+  {
+   "id": "7770280844",
+   "es": "pelear",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "brigar"
+  },
+  {
+   "id": "c139576c98",
+   "es": "pelearse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "brigar"
+  },
+  {
+   "id": "a2ce5698f0",
+   "es": "No me gusta pelear con mis amigos.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Eu não gosto de brigar com os meus amigos."
+  },
+  {
+   "id": "cade74f81b",
+   "es": "A favor ou contra?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3204bdc238",
+   "es": "Decir si estás a favor o en contra y nombrar ventajas y desventajas (a discussão, a vantagem, a desvantagem, ser contra).",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6c35f66ef8",
+   "es": "Para decir que estás en contra de algo, el portugués usa ser, no estar: eu sou contra (estoy en contra), a gente é contra. Lo contrario es ser a favor: eu sou a favor. A vantagem y a desvantagem son femeninas, como en español (a maior vantagem). Ojo con a discussão: puede ser una pelea, pero también un debate tranquilo, por ejemplo en clase (a discussão de hoje é sobre…).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ed861fb07d",
+   "es": "Dices si estás a favor o en contra con ser: eu sou contra, eu sou a favor.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e0a1398088",
+   "es": "Nombras ventajas y desventajas: a vantagem, a desvantagem.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6cf4ebddc1",
+   "es": "¿Qué significa «a discussão»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "49abac2110",
+   "es": "la decisión",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2533ad8994",
+   "es": "la diversión",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cb2bd05a64",
+   "es": "el acuerdo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "63f599b13a",
+   "es": "Estar en contra se dice ser contra, con ser y sin de: eu sou contra essa ideia. A favor es lo opuesto («a favor») y de acordo es «de acuerdo»; además, los dos pedirían de (a favor dessa ideia).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "contra"
+  },
+  {
+   "id": "c75ca6da37",
+   "es": "¿Qué significa «a vantagem»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5b8fb928df",
+   "es": "la ventana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0a25af1661",
+   "es": "la verdad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9383f2a833",
+   "es": "La mayor ventaja de trabajar desde casa es no perder tiempo en el tráfico.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A maior vantagem de trabalhar de casa é não perder tempo no trânsito."
+  },
+  {
+   "id": "6d373bb0d2",
+   "es": "No perder tiempo es algo bueno: a vantagem (la ventaja). A desvantagem es lo contrario (la desventaja) y a discussão es la discusión o el debate.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vantagem"
+  },
+  {
+   "id": "40848bf39a",
+   "es": "En una clase de São Paulo, la profesora Cláudia organiza una discusión sobre trabajar desde casa.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u11-debate"
+  },
+  {
+   "id": "d787aa1648",
+   "es": "¿Por qué Diego está a favor de trabajar desde casa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u11-debate"
+  },
+  {
+   "id": "36e16ec84c",
+   "es": "Porque no pierde tiempo en el tráfico",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u11-debate"
+  },
+  {
+   "id": "77dbbecae9",
+   "es": "Porque gana más dinero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a6f2c611ad",
+   "es": "Porque vive lejos de la oficina",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "20fa5449a9",
+   "es": "Porque no le gustan sus compañeros",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a3d84884a4",
+   "es": "Diego dice: «A maior vantagem é não perder tempo no trânsito».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u11-debate"
+  },
+  {
+   "id": "486887d419",
+   "es": "¿Por qué Paula está en contra?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u11-debate"
+  },
+  {
+   "id": "5b003a7f3d",
+   "es": "Porque en casa no habla con nadie",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u11-debate"
+  },
+  {
+   "id": "7edafdff31",
+   "es": "Porque en casa hay mucho ruido",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9b92303145",
+   "es": "Porque su casa está lejos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7d11341b07",
+   "es": "Porque no tiene computadora",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "51ad896832",
+   "es": "Paula dice: «Eu sou contra. Em casa eu não falo com ninguém».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u11-debate"
+  },
+  {
+   "id": "5307bf984e",
+   "es": "¿Cuál es la desventaja de vivir en el centro? (Responde que la desventaja es el ruido.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qual é a desvantagem de morar no centro?"
+  },
+  {
+   "id": "7cdcaacf97",
+   "es": "Por um lado, por outro lado",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e6aaf67f8a",
+   "es": "Comparar dos lados de un tema con por um lado, por outro lado y em compensação.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "28fc6fa4a0",
+   "es": "Por um lado… por outro lado funciona igual que «por un lado… por otro lado»; fíjate en um (no «un») y en outro (no «otro»). Em compensação es un falso amigo: no habla de un pago, sino que presenta un punto a favor después de uno en contra, como «en cambio» o «pero, por otro lado»: o interior tem menos trabalho; em compensação, as casas são mais baratas.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1c5f34277e",
+   "es": "Presentas los dos lados de un tema: por um lado…, por outro lado…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "84320c57f9",
+   "es": "Con em compensação das un punto a favor después de uno en contra.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "aae86e2d50",
+   "es": "¿Qué significa «por outro lado»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "eeaa7943b4",
+   "es": "al otro lado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d4c3548887",
+   "es": "Después de por um lado, el segundo argumento va con por outro lado (por otro lado). Repetir por um lado no presenta el otro lado, y «por o lado» no existe (sería pelo lado).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "outro"
+  },
+  {
+   "id": "dd83e03089",
+   "es": "¿Qué significa «em compensação»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6cb153b113",
+   "es": "un pago extra",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a8f8b18794",
+   "es": "por lo tanto",
+   "kinds": [
+    "exercise.option",
+    "word.translation"
+   ]
+  },
+  {
+   "id": "ada937bd29",
+   "es": "El interior tiene menos trabajo. En cambio, la vida es más barata.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O interior tem menos trabalho. Em compensação, a vida é mais barata."
+  },
+  {
+   "id": "3748a530cc",
+   "es": "Em compensação (en cambio) presenta un punto a favor después de uno en contra. «Em vantagem» y «em discussão» no conectan las dos ideas.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "compensação"
+  },
+  {
+   "id": "c7d83b635b",
+   "es": "En un foro, Renan responde a la pregunta «Morar na cidade ou no interior?».",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u11-forum"
+  },
+  {
+   "id": "f24e049769",
+   "es": "Según Renan, ¿qué tiene de bueno la ciudad grande?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u11-forum"
+  },
+  {
+   "id": "649f917c34",
+   "es": "Más trabajo, cines y restaurantes",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u11-forum"
+  },
+  {
+   "id": "a33511fd17",
+   "es": "Casas más baratas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "268ed2ec7b",
+   "es": "Menos tráfico",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2c9a869cca",
+   "es": "Todo queda cerca",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b7188910a0",
+   "es": "Renan escribe: «Por um lado, a cidade grande tem mais trabalho, cinemas e restaurantes».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u11-forum"
+  },
+  {
+   "id": "7e743df559",
+   "es": "¿Qué tiene de bueno el interior, aunque haya menos trabajo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u11-forum"
+  },
+  {
+   "id": "00c115126f",
+   "es": "Las casas son más baratas y todo queda cerca",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u11-forum"
+  },
+  {
+   "id": "f822b9eac1",
+   "es": "Hay más cines y restaurantes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8ef15097e2",
+   "es": "Los sueldos son más altos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5970f34ab8",
+   "es": "Hay más cosas para hacer",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "18e265f984",
+   "es": "Renan escribe: «No interior tem menos trabalho… Em compensação, as casas são mais baratas e tudo é perto».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u11-forum"
+  },
+  {
+   "id": "454eec3409",
+   "es": "Creo que la ciudad tiene más ventajas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu acho que a cidade tem mais vantagens."
+  },
+  {
+   "id": "3b404eb847",
+   "es": "Por un lado, la ciudad es cara. Por otro lado, tiene más trabajo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Por um lado, a cidade é cara. Por outro lado, tem mais trabalho."
+  },
+  {
+   "id": "006c2ba101",
+   "es": "¿Tu ciudad es cara? (Responde que sí, que es cara, pero que en cambio tiene mucho trabajo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A sua cidade é cara?"
+  },
+  {
+   "id": "9ebfe6357e",
+   "es": "Se eu tivesse…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3110b07924",
+   "es": "Imaginar situaciones con se eu tivesse, se eu pudesse + el condicional (iria, faria).",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "47ef50913c",
+   "es": "Para imaginar algo que no es real, el portugués usa la misma estructura que el español: se + imperfeito do subjuntivo + futuro do pretérito (el condicional). Se eu tivesse dinheiro, iria para o Japão = si tuviera dinero, iría a Japón. Las formas salen del perfeito de eles: tiveram → tivesse, puderam → pudesse. El condicional es infinitivo + -ia: iria, compraria, moraria; fazer acorta la raíz: faria (haría). No lo confundas con se eu tiver (U4), que es «si tengo»: algo posible, no imaginado.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "01d762e0b6",
+   "es": "Si tuviera un millón de reales, haría una fiesta grande.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Se eu tivesse um milhão de reais, faria uma festa grande."
+  },
+  {
+   "id": "a7a05ba14e",
+   "es": "Imaginas situaciones con se eu tivesse…, se eu pudesse…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8b2bac5c62",
+   "es": "Dices qué harías con el condicional: iria, faria, compraria.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5348a61f90",
+   "es": "¿Qué significa «se eu tivesse»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "83cd91e5f3",
+   "es": "si tengo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "505690d92c",
+   "es": "si tuve",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0ba8cf1b41",
+   "es": "Si tuviera dinero, iría a Japón.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Se eu tivesse dinheiro, iria para o Japão."
+  },
+  {
+   "id": "ae75606680",
+   "es": "Con iria (iría) la condición es imaginada: se eu tivesse (si tuviera). Tiver es el futuro do subjuntivo («si tengo», algo posible) y pide vou o irei; tenho es el presente.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tivesse"
+  },
+  {
+   "id": "bc717588c8",
+   "es": "¿Qué significa «faria»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a3d2514b49",
+   "es": "hará",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5f90299c30",
+   "es": "Después de se eu tivesse va el condicional: faria (haría). Farei es el futuro («haré») y fiz es el pasado («hice»): no combinan con una condición imaginada.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "faria"
+  },
+  {
+   "id": "d409d2a1b7",
+   "es": "Tres amigos de Recife imaginan qué harían con un premio de un millón de reales.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u11-premio"
+  },
+  {
+   "id": "48792faf3c",
+   "es": "¿Qué haría Léo con el millón de reales?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u11-premio"
+  },
+  {
+   "id": "3723ee6b3f",
+   "es": "Viajar por todo el mundo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u11-premio"
+  },
+  {
+   "id": "da3ed94cfa",
+   "es": "Comprar una casa para sus padres",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "be119c8bb2",
+   "es": "Hacer una fiesta grande",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "554dc512e8",
+   "es": "Vivir cerca del mar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3877994a81",
+   "es": "Bia pregunta «o que você faria?» y Léo responde: «Eu iria viajar pelo mundo!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u11-premio"
+  },
+  {
+   "id": "cec4ba18af",
+   "es": "¿Dónde viviría Rafa si pudiera elegir?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u11-premio"
+  },
+  {
+   "id": "130422126c",
+   "es": "En Fernando de Noronha, cerca del mar",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u11-premio"
+  },
+  {
+   "id": "4bc44d5d7a",
+   "es": "En Recife, con sus padres",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ff5ea5752e",
+   "es": "En Japón",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fbc6bcf5b4",
+   "es": "En una casa en el interior",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "11717ba212",
+   "es": "Rafa dice: «Se eu pudesse, moraria em Fernando de Noronha, perto do mar».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u11-premio"
+  },
+  {
+   "id": "071a2c1c10",
+   "es": "¿Qué harías con un millón de reales? (Responde que comprarías una casa para tus padres.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que você faria com um milhão de reais?"
+  },
+  {
+   "id": "09bb488d03",
+   "es": "Amizade e namoro",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "41b757e109",
+   "es": "Hablar de amistad y de pareja: a amizade, a confiança, o respeito, o namoro, brigar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "48247457e7",
+   "es": "A amizade (la amistad) y a confiança (la confianza) son femeninas; o respeito (el respeto) es masculino. O namoro es la relación de novios, el noviazgo; namorar es «ser novios» o «salir con alguien» (eles namoram há dois anos), y o namorado / a namorada son el novio y la novia. Brigar es «pelear» o «discutir» (a gente briga muito); para jugar se usa brincar, que no tiene nada que ver.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1ee3755c02",
+   "es": "Hablas de lo que importa en una amistad o un noviazgo: confiança, respeito.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2b44c8b5c8",
+   "es": "Dices que alguien pelea con brigar (a gente briga, eu nunca brigo).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9f3a464b34",
+   "es": "¿Qué significa «a amizade»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bb4c9a61b8",
+   "es": "la amiga",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "12ab7e7ad7",
+   "es": "el amor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eac185eddd",
+   "es": "¿Qué significa «brigar»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7731969a0a",
+   "es": "bromear",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7567a2c288",
+   "es": "brillar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3f131d3158",
+   "es": "Pelear es brigar. Brincar se parece, pero es «jugar» o «bromear», y ajudar es «ayudar»: ninguno es pelear.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "brigar"
+  },
+  {
+   "id": "582d6c635a",
+   "es": "La relación es o namoro (el noviazgo). O namorado es la persona («el novio»), y amizade es femenina (a minha amizade), así que no va con o meu.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "namoro"
+  },
+  {
+   "id": "b3a83bbc47",
+   "es": "Una lectora le escribe a la columna de consejos de una revista, y la columnista le responde.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u11-carta"
+  },
+  {
+   "id": "cd56ef42c0",
+   "es": "¿Cuál es el problema de la lectora?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u11-carta"
+  },
+  {
+   "id": "da26f1c5a2",
+   "es": "Pelea mucho con su novio por cosas pequeñas",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u11-carta"
+  },
+  {
+   "id": "a1232eb418",
+   "es": "Su novio quiere mudarse a otra ciudad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "23e641796d",
+   "es": "No tiene amigos en la ciudad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2fabda3c76",
+   "es": "Su novio no quiere conocer a sus padres",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fbe27dae85",
+   "es": "La lectora escribe: «Mas agora a gente briga muito, por coisas pequenas».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u11-carta"
+  },
+  {
+   "id": "7956747c57",
+   "es": "¿Qué le aconseja Dona Lúcia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u11-carta"
+  },
+  {
+   "id": "fad0785662",
+   "es": "Hablar con él con calma",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u11-carta"
+  },
+  {
+   "id": "b51c42626c",
+   "es": "Terminar el noviazgo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d110b1e25b",
+   "es": "Salir más con sus amigas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "035e578a48",
+   "es": "Dejar de ver a los amigos de él",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e24ca6e76d",
+   "es": "Dona Lúcia responde: «No seu lugar, eu conversaria com ele com calma».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u11-carta"
+  },
+  {
+   "id": "e8737fccde",
+   "es": "En una amistad, el respeto es muy importante.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Numa amizade, o respeito é muito importante."
+  },
+  {
+   "id": "abc0ec3069",
+   "es": "¿Peleas mucho con tus amigos? (Responde que no, que nunca peleas con tus amigos.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você briga muito com os seus amigos?"
+  },
+  {
+   "id": "bd46d442e1",
+   "es": "Se eu fosse você…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a253a313c9",
+   "es": "Dar consejos e imaginar con se fosse / se eu fosse você, y opinar con todo lo de la unidad.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f6641eb356",
+   "es": "Se fosse es «si fuera»: sale de foram (ser e ir). Se eu fosse você es la forma más común de dar un consejo, igual que «si yo fuera tú»: se eu fosse você, conversaria com ele. También sirve para cosas: se fosse perto, eu iria a pé (si fuera cerca, iría a pie). No lo confundas con se for (futuro do subjuntivo, U6): se for perto, vou a pé = si es cerca, voy a pie.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c2dcc26073",
+   "es": "Si yo fuera tú, hablaría con él.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Se eu fosse você, conversaria com ele."
+  },
+  {
+   "id": "acbfdc5753",
+   "es": "Das consejos con se eu fosse você + condicional.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "94a1ceb731",
+   "es": "Opinas con argumentos y, si hace falta, imaginas otra situación.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d10fba2f76",
+   "es": "¿Qué significa «se fosse»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e5abdfd59f",
+   "es": "si fue",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "232d1681b0",
+   "es": "si es",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f4f3185eda",
+   "es": "cuando sea",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d92578011d",
+   "es": "Con conversaria (hablaría) la condición es imaginada: se eu fosse você (si yo fuera tú). For es el futuro do subjuntivo («si soy», algo posible) y fui es el pasado («fui»).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fosse"
+  },
+  {
+   "id": "331fc74ee5",
+   "es": "¿Qué propone Diego al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u11-debate"
+  },
+  {
+   "id": "2b69a06605",
+   "es": "Trabajar algunos días en casa y otros en la oficina",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u11-debate"
+  },
+  {
+   "id": "7b12e2328f",
+   "es": "Trabajar siempre desde casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6b3bdc700f",
+   "es": "Trabajar siempre en la oficina",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "40e70f0942",
+   "es": "Trabajar menos horas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1cdb7a3db4",
+   "es": "Diego dice: «Eu acho que o melhor é ter os dois: alguns dias em casa e outros no escritório».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u11-debate"
+  },
+  {
+   "id": "0dd41e0c4d",
+   "es": "Según Renan, ¿para qué es mejor el interior?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u11-forum"
+  },
+  {
+   "id": "bb8f69e0c0",
+   "es": "Para tener hijos",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u11-forum"
+  },
+  {
+   "id": "82450e1785",
+   "es": "Para trabajar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4387e3dd7a",
+   "es": "Para ir al cine",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cbfea92020",
+   "es": "Para ahorrar en el auto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "60fabad36c",
+   "es": "Renan escribe: «Na minha opinião, o interior é melhor para ter filhos».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u11-forum"
+  },
+  {
+   "id": "c69a98decf",
+   "es": "¿Qué haría Bia con el dinero?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u11-premio"
+  },
+  {
+   "id": "d674767b36",
+   "es": "Viajar a Japón",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1d707907ab",
+   "es": "Vivir en Fernando de Noronha",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b554b739cb",
+   "es": "Bia dice: «Eu compraria uma casa para os meus pais».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u11-premio"
+  },
+  {
+   "id": "361dd246f6",
+   "es": "Iría al cine hoy, pero estoy muy cansado.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu iria ao cinema hoje, mas estou muito cansado."
+  },
+  {
+   "id": "c95f1b92e3",
+   "es": "Algo que harías pero no vas a hacer va en condicional: iria (iría). Fui es el pasado («fui») y vai es la forma de você o ele, no la de eu.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "iria"
+  },
+  {
+   "id": "107581f844",
+   "es": "Iría a pie si fuera cerca.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu iria a pé se fosse perto."
+  },
+  {
+   "id": "bece65e5fa",
+   "es": "Si yo fuera tú, no pelearía con él.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Se eu fosse você, não brigaria com ele."
+  },
+  {
+   "id": "57654c6812",
+   "es": "Si el pasaje fuera barato, ¿irías a Río? (Responde que sí: si fuera barato, irías.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Se a passagem fosse barata, você iria ao Rio?"
+  },
+  {
+   "id": "2dc1622f28",
+   "es": "Da tu opinión sobre trabajar desde casa (o sobre vivir en la ciudad o en el interior): presenta los dos lados con por um lado / por outro lado o em compensação, di si estás a favor o en contra y cuenta qué harías si pudieras elegir (se eu pudesse…, se eu tivesse… + iria, faria…).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "2f682e3df2",
+   "es": "Presentas dos lados (por um lado, por outro lado, em compensação)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "f497fcea55",
+   "es": "Imaginas una situación con se + imperfeito do subjuntivo (se eu pudesse, se eu tivesse…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "541ccee910",
+   "es": "Dices qué harías con el condicional (iria, faria, trabalharia…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "76d76ab6c7",
+   "es": "Presento los dos lados del tema (por um lado…, por outro lado…, em compensação…).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "faa7764fd4",
+   "es": "Digo mi opinión con cortesía: eu acho que…, eu sou contra…, eu sou a favor…",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "6761caec59",
+   "es": "Para imaginar, uso se + imperfeito do subjuntivo (se eu pudesse) y el condicional (trabalharia, iria).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "pt.stim.b1-u11-debate": {
+   "setting": "En una clase de São Paulo, la profesora Cláudia organiza una discusión sobre trabajar desde casa.",
+   "lines": [
+    "Cláudia: Hoje a nossa discussão é sobre trabalhar de casa. Quem é a favor?",
+    "Diego: Eu! A maior vantagem é não perder tempo no trânsito.",
+    "Paula: Eu sou contra. Em casa eu não falo com ninguém.",
+    "Diego: Mas em casa a gente trabalha mais tranquilo, sem barulho.",
+    "Paula: É verdade. Mas a desvantagem é que a gente trabalha mais horas.",
+    "Cláudia: Então cada um tem uma opinião diferente. Ótima discussão!",
+    "Diego: Eu acho que o melhor é ter os dois: alguns dias em casa e outros no escritório."
+   ]
+  },
+  "pt.stim.b1-u11-forum": {
+   "setting": "En un foro, Renan responde a la pregunta «Morar na cidade ou no interior?».",
+   "lines": [
+    "Eu moro em Belo Horizonte, mas sou do interior de Minas Gerais.",
+    "Por um lado, a cidade grande tem mais trabalho, cinemas e restaurantes.",
+    "Por outro lado, a vida é cara e o trânsito é horrível.",
+    "No interior tem menos trabalho e menos coisas para fazer.",
+    "Em compensação, as casas são mais baratas e tudo é perto.",
+    "Na minha opinião, o interior é melhor para ter filhos.",
+    "E vocês, o que acham?"
+   ]
+  },
+  "pt.stim.b1-u11-premio": {
+   "setting": "Tres amigos de Recife imaginan qué harían con un premio de un millón de reales.",
+   "lines": [
+    "Bia: Léo, se você tivesse um milhão de reais, o que você faria?",
+    "Léo: Eu iria viajar pelo mundo! Primeiro, para o Japão.",
+    "Bia: Que legal! Eu compraria uma casa para os meus pais.",
+    "Léo: E você, Rafa?",
+    "Rafa: Eu faria uma festa grande para todos os amigos.",
+    "Bia: E se você pudesse escolher um lugar para morar?",
+    "Rafa: Se eu pudesse, moraria em Fernando de Noronha, perto do mar.",
+    "Léo: Seria um sonho!"
+   ]
+  },
+  "pt.stim.b1-u11-carta": {
+   "setting": "Una lectora le escribe a la columna de consejos de una revista, y la columnista le responde.",
+   "lines": [
+    "Querida Dona Lúcia, o meu namoro com o Caio já tem dois anos.",
+    "Mas agora a gente briga muito, por coisas pequenas.",
+    "Ele não respeita os meus amigos, e eu não tenho mais confiança. O que eu faço?",
+    "Querida leitora, um namoro precisa de respeito e de confiança.",
+    "No seu lugar, eu conversaria com ele com calma.",
+    "E não esqueça: a amizade também é importante num namoro."
+   ]
+  }
+ }
+}

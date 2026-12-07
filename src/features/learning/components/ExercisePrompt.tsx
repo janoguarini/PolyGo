@@ -63,7 +63,7 @@ export function ExercisePrompt({
   const playerT = useStrings(playerStrings);
   const speakT = useStrings(speakAnswerStrings);
   // Idioma de apoyo del curso: el de la frase a traducir (español salvo en el curso de español).
-  const { language } = useSessionLanguage();
+  const { language, supportCode } = useSessionLanguage();
   const p = exercise.payload;
 
   // Si el ejercicio tiene algo para escuchar, suena una vez al aparecer (después, con el botón).
@@ -191,7 +191,7 @@ export function ExercisePrompt({
       {p.type === 'translate_write' ? (
         <View style={styles.sourceCard}>
           <Text variant="overline" color="primarySoft">
-            {t.inSupport(language.support?.code ?? 'es')}
+            {t.inSupport(supportCode ?? language.support?.code ?? 'es')}
           </Text>
           <Text variant="title" color="textStrong">
             {formatDialogue(p.source)}

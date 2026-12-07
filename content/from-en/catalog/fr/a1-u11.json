@@ -1,0 +1,1442 @@
+{
+ "unit": "a1-u11",
+ "level": "A1",
+ "titleTarget": "J'aime…",
+ "strings": [
+  {
+   "id": "4c7adfac36",
+   "es": "Gustos y tiempo libre",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "J'aime…"
+  },
+  {
+   "id": "bde357406d",
+   "es": "Aimer, adorer, détester y préférer + le / la o + infinitivo; faire du sport; jouer au foot y jouer de la guitare; avec; pas du tout. Terminaciones mudas y liaison ils‿aiment.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "d9f2358d7a",
+   "es": "Puedes decir qué te gusta, qué te encanta, qué odias y qué prefieres hacer en tu tiempo libre, y preguntárselo a otra persona.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "95c4276702",
+   "es": "Aimer + le / la · faire du · jouer au / jouer de la",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "22ca86573e",
+   "es": "Con aimer, adorer, détester y préférer va el artículo definido, como en español: j'aime le foot, je déteste la musique (nunca «j'aime du foot»). También van con un infinitivo, sin preposición: j'aime lire, je préfère danser. Para negar: je n'aime pas, y para reforzar, pas du tout. Faire va con du / de la: je fais du sport. Jouer cambia de preposición: jouer au foot (deportes: à + le = au) y jouer de la guitare o du piano (instrumentos: de + le = du). En español es «jugar» y «tocar»; en francés, siempre jouer.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "3423bf5081",
+   "es": "Me gusta el fútbol, pero prefiero la música.",
+   "kinds": [
+    "example"
+   ],
+   "target": "J'aime le foot, mais je préfère la musique."
+  },
+  {
+   "id": "eb68ffa056",
+   "es": "Hago deporte con Léa.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je fais du sport avec Léa."
+  },
+  {
+   "id": "aa1fcaf191",
+   "es": "Él toca la guitarra.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Il joue de la guitare."
+  },
+  {
+   "id": "7bf1380633",
+   "es": "me gusta",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "j'aime"
+  },
+  {
+   "id": "65e7d5306b",
+   "es": "amo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "j'aime"
+  },
+  {
+   "id": "2812cc950d",
+   "es": "quiero",
+   "kinds": [
+    "word.accepted",
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "j'aime"
+  },
+  {
+   "id": "759aadd7ab",
+   "es": "Me gusta la música.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "J'aime la musique."
+  },
+  {
+   "id": "b710dbadca",
+   "es": "me encanta",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "j'adore"
+  },
+  {
+   "id": "d11233f6a9",
+   "es": "adoro",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "j'adore"
+  },
+  {
+   "id": "7688bcf8f5",
+   "es": "Me encanta viajar con mi familia.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'adore voyager avec ma famille."
+  },
+  {
+   "id": "87aa4e6ae2",
+   "es": "odio",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "je déteste"
+  },
+  {
+   "id": "ec212f5327",
+   "es": "detesto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je déteste"
+  },
+  {
+   "id": "d561160353",
+   "es": "Odio el fútbol.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je déteste le foot."
+  },
+  {
+   "id": "85970e17a4",
+   "es": "prefiero",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "je préfère"
+  },
+  {
+   "id": "ef8c590033",
+   "es": "Prefiero el té.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je préfère le thé."
+  },
+  {
+   "id": "bcea1da53e",
+   "es": "te gusta",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "tu aimes"
+  },
+  {
+   "id": "ea474c00f2",
+   "es": "te gustan",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tu aimes"
+  },
+  {
+   "id": "a4688fb0d3",
+   "es": "¿Te gusta bailar?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tu aimes danser?"
+  },
+  {
+   "id": "775cecd5a7",
+   "es": "el deporte",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le sport"
+  },
+  {
+   "id": "2b990072e3",
+   "es": "Hago deporte los sábados.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je fais du sport le samedi."
+  },
+  {
+   "id": "5fb2a0c544",
+   "es": "la música",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "la musique"
+  },
+  {
+   "id": "422cd5b22e",
+   "es": "Escucho música por la noche.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'écoute de la musique le soir."
+  },
+  {
+   "id": "b356f1c1be",
+   "es": "el fútbol",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "le foot"
+  },
+  {
+   "id": "466b2147d2",
+   "es": "el futbol",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le foot"
+  },
+  {
+   "id": "2a9d6d1654",
+   "es": "Juego al fútbol con mi hermano.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je joue au foot avec mon frère."
+  },
+  {
+   "id": "c821c271ef",
+   "es": "la guitarra",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la guitare"
+  },
+  {
+   "id": "573905e510",
+   "es": "Ella toca la guitarra.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Elle joue de la guitare."
+  },
+  {
+   "id": "f13f8e16a9",
+   "es": "leer",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "lire"
+  },
+  {
+   "id": "d0de3d6e4c",
+   "es": "Me gusta leer por la noche.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "J'aime lire le soir."
+  },
+  {
+   "id": "52e9833dc9",
+   "es": "bailar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "danser"
+  },
+  {
+   "id": "bc4e85fc6b",
+   "es": "A Léa le encanta bailar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Léa adore danser."
+  },
+  {
+   "id": "2279e634f5",
+   "es": "viajar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "voyager"
+  },
+  {
+   "id": "5fb0624457",
+   "es": "¿Te gusta viajar?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tu aimes voyager?"
+  },
+  {
+   "id": "7057dc0f3b",
+   "es": "cocinar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "cuisiner"
+  },
+  {
+   "id": "4325f4df53",
+   "es": "A mi papá le gusta cocinar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mon père aime cuisiner."
+  },
+  {
+   "id": "513392b9b0",
+   "es": "hago",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "je fais"
+  },
+  {
+   "id": "d5f28e71b7",
+   "es": "yo hago",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je fais"
+  },
+  {
+   "id": "c5ff131e64",
+   "es": "Hago deporte todos los días.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Je fais du sport tous les jours."
+  },
+  {
+   "id": "e1419610a2",
+   "es": "haces",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "tu fais"
+  },
+  {
+   "id": "3e2b130838",
+   "es": "tú haces",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tu fais"
+  },
+  {
+   "id": "71c618d02c",
+   "es": "vos hacés",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tu fais"
+  },
+  {
+   "id": "5ae5d84d59",
+   "es": "hacés",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tu fais"
+  },
+  {
+   "id": "b31904a83a",
+   "es": "¿Qué haces el fin de semana?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce que tu fais le week-end?"
+  },
+  {
+   "id": "b9f58376bf",
+   "es": "jugar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "jouer"
+  },
+  {
+   "id": "440abaa351",
+   "es": "tocar (un instrumento)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "jouer"
+  },
+  {
+   "id": "444c467962",
+   "es": "Me gusta jugar al fútbol.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'aime jouer au foot."
+  },
+  {
+   "id": "3fece71631",
+   "es": "para nada",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "pas du tout"
+  },
+  {
+   "id": "acdef08fd6",
+   "es": "en absoluto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "pas du tout"
+  },
+  {
+   "id": "41a698236b",
+   "es": "nada",
+   "kinds": [
+    "word.accepted",
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "pas du tout"
+  },
+  {
+   "id": "a78b320468",
+   "es": "No me gusta para nada el café.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je n'aime pas du tout le café."
+  },
+  {
+   "id": "fcd5997228",
+   "es": "el tiempo libre",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "le temps libre"
+  },
+  {
+   "id": "7a035504af",
+   "es": "El fin de semana tengo tiempo libre.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le week-end, j'ai du temps libre."
+  },
+  {
+   "id": "1143da2bc5",
+   "es": "con",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "avec"
+  },
+  {
+   "id": "3b86529cd4",
+   "es": "Voy al cine con Léa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je vais au cinéma avec Léa."
+  },
+  {
+   "id": "ab356a0590",
+   "es": "J'aime, je déteste",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c57bc04ba9",
+   "es": "Decir qué te gusta, qué te encanta y qué odias.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "01f1d829e0",
+   "es": "Para los gustos: j'aime (me gusta), j'adore (me encanta), je déteste (odio). Para preguntar: tu aimes…? Van con el artículo definido, como en español: j'aime la musique, tu aimes le sport? Para negar, ne… pas alrededor del verbo (ne se vuelve n' delante de vocal): je n'aime pas. Y pas du tout es «para nada». Pronunciación: j'aime y tu aimes suenan igual, porque la es final no suena.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6cce89f950",
+   "es": "¿Te gusta el deporte? — No, para nada.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Tu aimes le sport? — Non, pas du tout."
+  },
+  {
+   "id": "d038a395b6",
+   "es": "Dices tus gustos con j'aime, j'adore y je déteste + le / la.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6622ec6d00",
+   "es": "Niegas con je n'aime pas y refuerzas con pas du tout.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e00e8ef2f4",
+   "es": "¿Qué significa «j'aime»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "04688ee05e",
+   "es": "¿Qué significa «je déteste»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7fcf34a4c2",
+   "es": "Con aimer va el artículo definido, como en español: j'aime la musique, nunca «j'aime de la musique».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "la"
+  },
+  {
+   "id": "3516fe3ae5",
+   "es": "Le tiene una e débil, como la eu de deux; les suena como «lé», con la e española. La s de chats no suena.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "J'aime le chat."
+  },
+  {
+   "id": "0b8c563478",
+   "es": "¿Te gusta el deporte? — ¡Sí, me encanta el deporte!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu aimes le sport? — Oui, j'adore le sport!"
+  },
+  {
+   "id": "df442f21d7",
+   "es": "¿Qué significa «pas du tout»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b87f0b5f9d",
+   "es": "un poco",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "51b1c84c8a",
+   "es": "¿Te gusta el café? — No, no me gusta para nada.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu aimes le café? — Non, je n'aime pas du tout."
+  },
+  {
+   "id": "ca617286f7",
+   "es": "Pas du tout es «para nada». La t final de tout no suena.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tout"
+  },
+  {
+   "id": "37917fb9a1",
+   "es": "¿Te gusta el deporte? (Responde que no te gusta para nada.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu aimes le sport?"
+  },
+  {
+   "id": "fb2120fe8e",
+   "es": "Lire, danser, voyager",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8b547d9d46",
+   "es": "Decir qué actividades te gustan y cuáles prefieres.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7388495aa0",
+   "es": "Después de aimer, adorer, détester y préférer puede ir un verbo en infinitivo, sin preposición: j'aime lire, j'adore danser. Muchos infinitivos terminan en -er, y la r final no suena: danser, voyager, cuisiner. Ojo con je préfère: la primera e lleva tilde aguda (é, cerrada) y la segunda, grave (è, abierta).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "90b3f1d667",
+   "es": "Me gusta leer.",
+   "kinds": [
+    "example"
+   ],
+   "target": "J'aime lire."
+  },
+  {
+   "id": "80e6e9b013",
+   "es": "Prefiero viajar.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je préfère voyager."
+  },
+  {
+   "id": "14657575ec",
+   "es": "Usas aimer, adorer o préférer + infinitivo: j'aime lire.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "09c9e4b339",
+   "es": "Dices qué prefieres con je préfère.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e7d1bbcfbf",
+   "es": "¿Qué significa «lire»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "59b50db923",
+   "es": "¿Qué significa «je préfère»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "692f31c200",
+   "es": "¿Te gusta el té? — No, prefiero el café.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu aimes le thé? — Non, je préfère le café."
+  },
+  {
+   "id": "0377206c2f",
+   "es": "Con je: je préfère, sin s. Préfères y aimes son las formas de tu (la s no suena, pero se escribe).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "préfère"
+  },
+  {
+   "id": "82eb2fffdf",
+   "es": "Prefiero leer por la noche.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je préfère lire le soir."
+  },
+  {
+   "id": "cf1a5960ce",
+   "es": "¿Qué significa «cuisiner»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1b4c5c3341",
+   "es": "Cuisiner es el verbo, cocinar; la cuisine es la cocina.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "cuisiner"
+  },
+  {
+   "id": "803831261c",
+   "es": "Me encanta bailar.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "J'adore danser."
+  },
+  {
+   "id": "5f42b5def0",
+   "es": "¿Prefieres leer o viajar? (Responde que prefieres viajar.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu préfères lire ou voyager?"
+  },
+  {
+   "id": "d2128e318b",
+   "es": "Je fais du sport",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e26eb8ecb6",
+   "es": "Preguntar y decir qué haces en tu tiempo libre.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a9963ee0c6",
+   "es": "Faire es hacer: je fais, tu fais, il fait. Las tres formas suenan igual: la s y la t finales no se pronuncian. Para preguntar: qu'est-ce que tu fais? Con actividades se usa du (de + le) o de la: je fais du sport. Con aimer, en cambio, va le: j'aime le sport. Avec es con: avec Hugo, avec mon frère.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b6adad3be4",
+   "es": "Hago deporte con Hugo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je fais du sport avec Hugo."
+  },
+  {
+   "id": "8d3f72c154",
+   "es": "Preguntas qu'est-ce que tu fais? y respondes je fais…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "46412c97ad",
+   "es": "Dices je fais du sport, pero j'aime le sport.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "745829701f",
+   "es": "¿Qué significa «je fais»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d6fdf6c56f",
+   "es": "Con tu: tu fais. Il fait es la forma de él; suenan igual.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fais"
+  },
+  {
+   "id": "b219ffd9bf",
+   "es": "Faire va con du (de + le): je fais du sport. Con aimer, en cambio: j'aime le sport.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "du"
+  },
+  {
+   "id": "57f319ab45",
+   "es": "Je fais e il fait suenan igual: lo que cambia es el pronombre.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Je fais du sport avec Hugo."
+  },
+  {
+   "id": "b19de45a41",
+   "es": "Inès se presenta en una red social para hacer amigos.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u11-profil"
+  },
+  {
+   "id": "0c722398ea",
+   "es": "¿Qué le encanta hacer a Inès en su tiempo libre?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u11-profil"
+  },
+  {
+   "id": "6fae1b4241",
+   "es": "Leer y viajar.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u11-profil"
+  },
+  {
+   "id": "34bd23c93e",
+   "es": "Hacer deporte.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2ebcd43790",
+   "es": "Bailar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "464cda9cc7",
+   "es": "Jugar al fútbol.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d211a7faf3",
+   "es": "Escribe «Mon temps libre? J'adore lire et voyager».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u11-profil"
+  },
+  {
+   "id": "d9d1f0dfbf",
+   "es": "¿Qué opina Inès del deporte?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u11-profil"
+  },
+  {
+   "id": "6f125b865e",
+   "es": "No le gusta para nada.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u11-profil"
+  },
+  {
+   "id": "9815b6e047",
+   "es": "Le encanta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1dc10a6f9b",
+   "es": "Lo prefiere a leer.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "88942e9b2d",
+   "es": "Lo hace con su hermana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c4fb57db0a",
+   "es": "Escribe «Je n'aime pas du tout le sport!»: no le gusta para nada.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u11-profil"
+  },
+  {
+   "id": "2313de9f99",
+   "es": "¿Qué significa «le temps libre»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4667101b17",
+   "es": "Hago deporte con mi hermano.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Je fais du sport avec mon frère."
+  },
+  {
+   "id": "83ec91ae80",
+   "es": "¿Qué haces el fin de semana? (Responde que haces deporte.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce que tu fais le week-end?"
+  },
+  {
+   "id": "8347ab9f5f",
+   "es": "Jouer au foot, jouer de la guitare",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "800212dea3",
+   "es": "Decir qué deporte juegas y qué instrumento tocas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f0009d13cd",
+   "es": "Jouer es jugar y también tocar un instrumento, pero cambia la preposición. Con deportes, jouer à: à + le = au (je joue au foot, au tennis). Con instrumentos, jouer de: de la guitare, du piano (de + le = du). El foot es el deporte más popular de Francia.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "442d049373",
+   "es": "Juego al fútbol.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Je joue au foot."
+  },
+  {
+   "id": "6a04f13fb8",
+   "es": "Dices jouer au + deporte: je joue au foot.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6075e3307f",
+   "es": "Dices jouer de la / du + instrumento: je joue de la guitare.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "02e35ea6c5",
+   "es": "¿Qué significa «jouer»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c3c116e768",
+   "es": "Con deportes, jouer à; à + le se contrae en au: je joue au foot.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "au"
+  },
+  {
+   "id": "f2401ec444",
+   "es": "Con instrumentos, jouer de: de la guitare, du piano. En español es «tocar», en francés jouer.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de la"
+  },
+  {
+   "id": "86501661ee",
+   "es": "Camille y Nicolas hablan de lo que hacen el fin de semana.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u11-week-end"
+  },
+  {
+   "id": "d647571066",
+   "es": "Camille",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.a1-u11-week-end"
+  },
+  {
+   "id": "bae8ccc7f0",
+   "es": "¿Qué hace Nicolas el fin de semana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u11-week-end"
+  },
+  {
+   "id": "159c075fbe",
+   "es": "Juega al fútbol con su hermano.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u11-week-end"
+  },
+  {
+   "id": "2b845177d5",
+   "es": "Toca la guitarra.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b8f48787ec",
+   "es": "Baila con Camille.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "984cd74c1d",
+   "es": "Va al cine con su hermano.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a77ce89ac0",
+   "es": "Nicolas dice «Je joue au foot avec mon frère».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u11-week-end"
+  },
+  {
+   "id": "d64a4787d4",
+   "es": "¿Qué instrumento toca Camille?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u11-week-end"
+  },
+  {
+   "id": "e1afa692a0",
+   "es": "La guitarra.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u11-week-end"
+  },
+  {
+   "id": "b96dc762d3",
+   "es": "El piano.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "35b4763106",
+   "es": "Ninguno.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6f9891e734",
+   "es": "Nicolas le pregunta «Tu joues de la guitare?» y ella responde «Oui».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u11-week-end"
+  },
+  {
+   "id": "640cb7408c",
+   "es": "Juego al fútbol con Hugo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Je joue au foot avec Hugo."
+  },
+  {
+   "id": "e81e01a810",
+   "es": "Mi tiempo libre",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7c141f1e77",
+   "es": "Contar qué te gusta hacer y qué no, y preguntarle a otra persona.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "61cb33b810",
+   "es": "Para hablar de tu tiempo libre combinas todo: j'aime + le / la o + infinitivo, je fais du sport, je joue au foot. En la negación el artículo no cambia: je n'aime pas le foot. Con ils y elles hay liaison: en ils aiment, la s se une a la vocal con un sonido z; en il aime no hay ningún sonido z.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9a52b2518e",
+   "es": "A ellos les gusta el fútbol.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ils aiment le foot."
+  },
+  {
+   "id": "fd1384441a",
+   "es": "No me gusta el fútbol, prefiero la música.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je n'aime pas le foot, je préfère la musique."
+  },
+  {
+   "id": "958068eca1",
+   "es": "Cuentas qué te gusta y qué no con j'aime, je n'aime pas y je préfère.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bbc2e1dd08",
+   "es": "Distingues il aime de ils aiment por la liaison con sonido z.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9ad66e0ec1",
+   "es": "¿Qué prefiere Camille?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u11-week-end"
+  },
+  {
+   "id": "32ae91c62d",
+   "es": "La música.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u11-week-end"
+  },
+  {
+   "id": "7ddcd16c29",
+   "es": "El fútbol.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "70e33c6e31",
+   "es": "El deporte.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1cd12aa912",
+   "es": "Leer.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c4de6be839",
+   "es": "Camille dice «Je déteste le foot! Je préfère la musique».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u11-week-end"
+  },
+  {
+   "id": "27562923e5",
+   "es": "¿Con quién cocina Inès?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u11-profil"
+  },
+  {
+   "id": "8a04298a25",
+   "es": "Con su hermana.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u11-profil"
+  },
+  {
+   "id": "01b016c5dc",
+   "es": "Con su mamá.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5cb70e4710",
+   "es": "Sola.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2bd469a6c0",
+   "es": "Con su hermano.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cc74b57ab6",
+   "es": "Escribe «J'aime aussi cuisiner avec ma sœur».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u11-profil"
+  },
+  {
+   "id": "a5fcd438d2",
+   "es": "En ils aiment se oye la liaison con sonido z; en il aime, no.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Ils aiment le foot."
+  },
+  {
+   "id": "311957bd98",
+   "es": "No me gusta el fútbol.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je n'aime pas le foot."
+  },
+  {
+   "id": "5f6be69661",
+   "es": "Con aimer, el artículo se mantiene en la negación: je n'aime pas le foot.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "le"
+  },
+  {
+   "id": "3b974afa01",
+   "es": "¿Te gusta tocar la guitarra?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu aimes jouer de la guitare?"
+  },
+  {
+   "id": "165fd328c0",
+   "es": "¿Qué significa «avec»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cccc68c792",
+   "es": "sin",
+   "kinds": [
+    "exercise.option",
+    "word.translation",
+    "exercise.pair"
+   ]
+  },
+  {
+   "id": "a1453f380f",
+   "es": "para",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "959a45d44e",
+   "es": "de",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "358891c924",
+   "es": "El fin de semana hago deporte con mi papá.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Le week-end, je fais du sport avec mon père."
+  },
+  {
+   "id": "15bfa29cc8",
+   "es": "Hacer deporte es faire du sport; «j'aime du sport» o «je joue du sport» no existen.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "je fais"
+  },
+  {
+   "id": "e54132ba93",
+   "es": "¿Qué significa «tu fais»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1db3614a3f",
+   "es": "juegas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "45ac516b4b",
+   "es": "Me gusta mucho viajar con mi familia.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "J'aime beaucoup voyager avec ma famille."
+  },
+  {
+   "id": "f757c24236",
+   "es": "¿Te gusta bailar? (Responde que sí, que te encanta bailar.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu aimes danser?"
+  },
+  {
+   "id": "16c8d84826",
+   "es": "Tu tiempo libre",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "07b3884eb4",
+   "es": "Cuenta qué te gusta y qué no te gusta hacer en tu tiempo libre. Recuerda: j'aime le sport (con artículo).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "698fb23af7",
+   "es": "Dices qué te gusta (j'aime, j'adore, je préfère, je déteste…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "62bc5b1f31",
+   "es": "Cuentas una actividad con faire o jouer (je fais du sport, je joue au foot…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "8acc25564d",
+   "es": "Después de j'aime y j'adore pongo el artículo: le sport, la musique.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "a724b950b8",
+   "es": "Con un verbo uso el infinitivo: je déteste cuisiner.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "fr.stim.a1-u11-profil": {
+   "setting": "Inès se presenta en una red social para hacer amigos.",
+   "lines": [
+    "Je m'appelle Inès. J'ai vingt ans.",
+    "Mon temps libre? J'adore lire et voyager.",
+    "J'aime aussi cuisiner avec ma sœur.",
+    "Le sport? Je n'aime pas du tout le sport!"
+   ]
+  },
+  "fr.stim.a1-u11-week-end": {
+   "setting": "Camille y Nicolas hablan de lo que hacen el fin de semana.",
+   "lines": [
+    "Camille: Nicolas, qu'est-ce que tu fais le week-end?",
+    "Nicolas: Je fais du sport. Je joue au foot avec mon frère.",
+    "Camille: Moi, je déteste le foot! Je préfère la musique.",
+    "Nicolas: Tu joues de la guitare?",
+    "Camille: Oui, et j'adore danser."
+   ]
+  }
+ }
+}

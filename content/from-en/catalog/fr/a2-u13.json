@@ -1,0 +1,1609 @@
+{
+ "unit": "a2-u13",
+ "level": "A2",
+ "titleTarget": "Moi, toi et l'impératif",
+ "strings": [
+  {
+   "id": "8927d2faa9",
+   "es": "Moi, toi y el imperativo",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Moi, toi et l'impératif"
+  },
+  {
+   "id": "8fa049436d",
+   "es": "Los pronombres tónicos (moi, toi, eux…), después de avec, pour, sans y chez, y para responder (c'est moi, moi aussi, moi non plus). El imperativo con tu y nous (regarde, prends, allons-y) y con pronombres (dépêche-toi, aide-moi).",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "8cbdc33cf4",
+   "es": "Puedes remarcar de quién hablas (moi, je…; lui, il…), usar los pronombres después de una preposición (avec moi, chez toi, sans eux), estar de acuerdo con moi aussi y moi non plus, y dar indicaciones o consejos a un amigo con el imperativo de tu y de nous, en afirmativo y en negativo (regarde, allons-y, n'oublie pas, dépêche-toi).",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "32b066c6b0",
+   "es": "Pronombres tónicos · imperativo con tu y nous",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "002fe2e649",
+   "es": "Los pronombres tónicos son moi, toi, lui, elle, nous, vous, eux y elles. No reemplazan al sujeto (je, tu, il, ils…), lo acompañan: moi, je préfère le thé. Se usan después de una preposición (avec moi, pour toi, sans eux, chez moi = en mi casa), solos para responder (c'est moi, moi aussi, moi non plus) y después de c'est. El imperativo es el presente sin el sujeto: tu prends → prends, nous allons → allons. En los verbos en -er (y en aller) la s de tu se cae: tu regardes → regarde, tu vas → va, salvo delante de y: vas-y. Être, avoir y savoir son irregulares: sois, aie, sache. En afirmativo el pronombre va después, con guion, y me o te pasan a moi o toi: dépêche-toi, aide-moi. En negativo vuelve adelante: ne te dépêche pas.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "54f48ccae8",
+   "es": "Yo prefiero el cine. ¿Y tú?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Moi, je préfère le cinéma. Et toi?"
+  },
+  {
+   "id": "b8c5208a78",
+   "es": "¿Vienes a mi casa el sábado?",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Tu viens chez moi samedi?"
+  },
+  {
+   "id": "c8c4d60ed2",
+   "es": "¡Apúrate, llegamos tarde! — No te preocupes.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Dépêche-toi, on est en retard! — Ne t'inquiète pas."
+  },
+  {
+   "id": "e9058ab198",
+   "es": "yo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "moi"
+  },
+  {
+   "id": "a66330dac1",
+   "es": "Yo soy argentino.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Moi, je suis argentin."
+  },
+  {
+   "id": "cfccfcdeb2",
+   "es": "ti",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "toi"
+  },
+  {
+   "id": "d6c1aaf965",
+   "es": "vos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "toi"
+  },
+  {
+   "id": "3072babc30",
+   "es": "¿Eres tú el de la foto?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "C'est toi sur la photo?"
+  },
+  {
+   "id": "fb9afd2331",
+   "es": "soy yo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "c'est moi"
+  },
+  {
+   "id": "fd2a27e52b",
+   "es": "¿Quién es? — Soy yo, Léa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Qui est-ce? — C'est moi, Léa."
+  },
+  {
+   "id": "3a72fc7ac3",
+   "es": "en mi casa",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "chez moi"
+  },
+  {
+   "id": "2203b7af16",
+   "es": "a mi casa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "chez moi"
+  },
+  {
+   "id": "254ce8b868",
+   "es": "¿Vienes a mi casa esta noche?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tu viens chez moi ce soir?"
+  },
+  {
+   "id": "72a6021893",
+   "es": "conmigo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "avec moi"
+  },
+  {
+   "id": "36d46cd59c",
+   "es": "¿Vienes al cine conmigo?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Tu viens au cinéma avec moi?"
+  },
+  {
+   "id": "77834f06f5",
+   "es": "No me voy sin ti.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je ne pars pas sans toi."
+  },
+  {
+   "id": "a2ba9a23bb",
+   "es": "¿Mis hermanos? Voy al cine con ellos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mes frères? Je vais au cinéma avec eux."
+  },
+  {
+   "id": "b4fed6c89a",
+   "es": "yo también",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "moi aussi"
+  },
+  {
+   "id": "8d4c1e59c4",
+   "es": "a mí también",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "moi aussi"
+  },
+  {
+   "id": "2a51cca388",
+   "es": "Me gusta el chocolate. — ¡A mí también!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "J'aime le chocolat. — Moi aussi!"
+  },
+  {
+   "id": "576040bb3d",
+   "es": "yo tampoco",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "moi non plus"
+  },
+  {
+   "id": "cae0f39e24",
+   "es": "a mí tampoco",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "moi non plus"
+  },
+  {
+   "id": "bd975522c9",
+   "es": "No me gusta el café. — A mí tampoco.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Je n'aime pas le café. — Moi non plus."
+  },
+  {
+   "id": "3c38aafb05",
+   "es": "mira",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "regarde"
+  },
+  {
+   "id": "b6c89efae6",
+   "es": "mirá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "regarde"
+  },
+  {
+   "id": "f294e5f899",
+   "es": "¡Mira, está nevando!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Regarde, il neige!"
+  },
+  {
+   "id": "861ef6e67f",
+   "es": "toma",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "prends"
+  },
+  {
+   "id": "cea7055211",
+   "es": "tomate",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "prends"
+  },
+  {
+   "id": "ebe65d29b8",
+   "es": "agarrá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "prends"
+  },
+  {
+   "id": "deb4259439",
+   "es": "tomá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "prends"
+  },
+  {
+   "id": "32101dc1ce",
+   "es": "¡Toma el autobús, es tarde!",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Prends le bus, il est tard!"
+  },
+  {
+   "id": "020c5079d2",
+   "es": "espera",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "attends"
+  },
+  {
+   "id": "c83aa801da",
+   "es": "esperá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "attends"
+  },
+  {
+   "id": "79f41a9b21",
+   "es": "¡Espérame, por favor!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Attends-moi, s'il te plaît!"
+  },
+  {
+   "id": "f1d0bd74af",
+   "es": "La película empieza a las ocho: ¡vamos!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Le film commence à huit heures: allons-y!"
+  },
+  {
+   "id": "d0355cec89",
+   "es": "adelante",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "vas-y"
+  },
+  {
+   "id": "feb728a524",
+   "es": "andá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "vas-y"
+  },
+  {
+   "id": "4bd2c412ba",
+   "es": "ve",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "vas-y"
+  },
+  {
+   "id": "ace3ca3145",
+   "es": "¿Quieres hablar? Adelante, te escucho.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tu veux parler? Vas-y, j'écoute."
+  },
+  {
+   "id": "c821815207",
+   "es": "pórtate bien",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "sois sage"
+  },
+  {
+   "id": "e24b044a55",
+   "es": "portate bien",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sois sage"
+  },
+  {
+   "id": "f61f5fdc97",
+   "es": "¡Pórtate bien con tu abuela!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sois sage avec ta grand-mère!"
+  },
+  {
+   "id": "fc6ec9f59a",
+   "es": "no te olvides",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "n'oublie pas"
+  },
+  {
+   "id": "e37f2d0002",
+   "es": "no olvides",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "n'oublie pas"
+  },
+  {
+   "id": "8f244899ab",
+   "es": "¡No te olvides el pasaporte!",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "N'oublie pas ton passeport!"
+  },
+  {
+   "id": "86329a6371",
+   "es": "apúrate",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "dépêche-toi"
+  },
+  {
+   "id": "8096298f08",
+   "es": "apurate",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "dépêche-toi"
+  },
+  {
+   "id": "59ddc2cdf8",
+   "es": "¡Apúrate, llegamos tarde!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Dépêche-toi, on est en retard!"
+  },
+  {
+   "id": "3bd5a96fe7",
+   "es": "siéntate",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "assieds-toi"
+  },
+  {
+   "id": "7b5db5aaee",
+   "es": "sentate",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "assieds-toi"
+  },
+  {
+   "id": "9e98cd2ca7",
+   "es": "¡Siéntate, vamos a comer!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Assieds-toi, on mange!"
+  },
+  {
+   "id": "f0327a7eff",
+   "es": "ayúdame",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "aide-moi"
+  },
+  {
+   "id": "b0e515fe51",
+   "es": "ayudame",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "aide-moi"
+  },
+  {
+   "id": "5dc716a48a",
+   "es": "Ayúdame con la maleta, por favor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Aide-moi avec la valise, s'il te plaît."
+  },
+  {
+   "id": "8410ff6cfc",
+   "es": "no te preocupes",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ne t'inquiète pas"
+  },
+  {
+   "id": "9f1b0cc7b5",
+   "es": "No te preocupes, todo está bien.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ne t'inquiète pas, tout va bien."
+  },
+  {
+   "id": "cb71d3f494",
+   "es": "Moi, je suis de Buenos Aires",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b5e5e1cfc8",
+   "es": "Remarcar de quién hablas con moi, toi, lui y elle, y responder con c'est moi.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0064344bbc",
+   "es": "En francés el sujeto (je, tu, il, elle) nunca va solo ni separado del verbo. Para remarcarlo, como cuando en español decimos «yo» con énfasis, se agrega el pronombre tónico adelante, con coma: moi, je suis argentine; toi, tu travailles où? Para responder a «¿quién es?» también se usa el tónico: c'est moi (soy yo), c'est lui (es él). Moi y toi ya los usabas en et toi?: son los mismos. Lui (él) y elle (ella) sirven tanto de tónicos como en lui, il… / elle, elle…",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5c274b60b8",
+   "es": "Yo soy argentina. ¿Y tú?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Moi, je suis argentine. Et toi?"
+  },
+  {
+   "id": "ac58bb5405",
+   "es": "¿Quién es? — Soy yo, Paul.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Qui est-ce? — C'est moi, Paul."
+  },
+  {
+   "id": "b0fea7c9af",
+   "es": "Remarcas el sujeto con moi, je… o toi, tu…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0b4c1b882f",
+   "es": "Respondes a qui est-ce? con c'est moi, c'est lui o c'est elle.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9912d15c89",
+   "es": "¿Qué significa «moi»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "022f7e9f9b",
+   "es": "tú",
+   "kinds": [
+    "exercise.option",
+    "exercise.pair"
+   ]
+  },
+  {
+   "id": "018576b803",
+   "es": "él",
+   "kinds": [
+    "exercise.option",
+    "exercise.pair"
+   ]
+  },
+  {
+   "id": "373b698667",
+   "es": "Je no puede ir solo ni con una coma antes del verbo. Para remarcar «yo» se pone moi adelante: moi, je suis…",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Moi"
+  },
+  {
+   "id": "882a9e0e75",
+   "es": "Después de c'est va el tónico: c'est moi, nunca «c'est je».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "moi"
+  },
+  {
+   "id": "fb2cb45b6b",
+   "es": "ella",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "elle"
+  },
+  {
+   "id": "357e794a2b",
+   "es": "Toi suena «tua»; moi, «mua». La pregunta sube al final.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "C'est toi, Léa?"
+  },
+  {
+   "id": "20ce659237",
+   "es": "Él trabaja en Lyon. Ella estudia en París.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Lui, il travaille à Lyon. Elle, elle étudie à Paris."
+  },
+  {
+   "id": "e9b6daf676",
+   "es": "Para remarcar a una mujer: elle, elle étudie. Lui es para un hombre; la y sa no son pronombres tónicos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Elle"
+  },
+  {
+   "id": "4c304642f0",
+   "es": "¿Qué significa «c'est moi»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7beb5600ed",
+   "es": "es mío",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dc4e7284f3",
+   "es": "eres tú",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ef42769e97",
+   "es": "es él",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4e22773fc5",
+   "es": "C'est moi es «soy yo». «Es mío» se dice c'est à moi.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "c'est moi"
+  },
+  {
+   "id": "82f035633b",
+   "es": "Yo soy de Buenos Aires. ¿Y tú?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Moi, je suis de Buenos Aires. Et toi?"
+  },
+  {
+   "id": "0bea9c7026",
+   "es": "¿Quién es el de la foto? ¿Eres tú? (Responde que sí, que eres tú.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qui est-ce sur la photo? C'est toi?"
+  },
+  {
+   "id": "d2933eb10a",
+   "es": "Chez moi, avec toi, sans eux",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9d14eff70f",
+   "es": "Usar los pronombres tónicos después de avec, pour, sans y chez.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b6898fd629",
+   "es": "Después de una preposición va siempre el pronombre tónico: avec moi (conmigo), avec toi (contigo), pour lui (para él), sans elle (sin ella). En francés no hay una palabra como «conmigo»: se dice avec moi. Chez + pronombre es «en la casa de»: chez moi (en mi casa o a mi casa), chez toi, chez eux. En plural, eux es «ellos» (también para un grupo mixto) y elles, «ellas»; nous y vous no cambian. Ojo: ils es sujeto (ils travaillent), pero después de avec se dice avec eux.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3f40403b5e",
+   "es": "¿Mis hermanos? Voy al mercado con ellos.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mes frères? Je vais au marché avec eux."
+  },
+  {
+   "id": "d4086dc7e5",
+   "es": "Después de avec, pour, sans y chez usas moi, toi, lui, elle, nous, vous, eux, elles.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ed3f368842",
+   "es": "Invitas con tu viens chez moi? y dices con quién vas con avec eux o avec elles.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1253c26e51",
+   "es": "¿Qué significa «chez moi»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f744b00868",
+   "es": "en tu casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2a506f9c4e",
+   "es": "Después de una preposición va el tónico: avec moi, nunca «avec me» ni «avec je».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "moi"
+  },
+  {
+   "id": "1224681fb9",
+   "es": "Este libro es para ti, Hugo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ce livre est pour toi, Hugo."
+  },
+  {
+   "id": "173b744335",
+   "es": "Pour + pronombre tónico: pour toi. Tu es sujeto y te va antes del verbo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "toi"
+  },
+  {
+   "id": "ff3aa2bb06",
+   "es": "¿Mis hermanos? Ceno con ellos esta noche.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mes frères? Je mange avec eux ce soir."
+  },
+  {
+   "id": "dcad02085d",
+   "es": "Ils es sujeto (ils mangent); después de avec va eux. Les y leur son complementos que van antes del verbo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "eux"
+  },
+  {
+   "id": "3b6d3aee00",
+   "es": "¿Léa y Julie? Me voy sin ellas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Léa et Julie? Je pars sans elles."
+  },
+  {
+   "id": "c9b629bcdb",
+   "es": "Léa y Julie son dos mujeres: sans elles. Eux es para varones o un grupo mixto.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "elles"
+  },
+  {
+   "id": "deef5c0f55",
+   "es": "Chez suena «she». Eux tiene una sola vocal, cerrada, que no es la de ou.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "On mange chez moi ce soir."
+  },
+  {
+   "id": "611d830e23",
+   "es": "¿Qué significa «avec moi»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0cc87231cb",
+   "es": "contigo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "caf5522a38",
+   "es": "sin mí",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8935a93c1a",
+   "es": "No hay «conmigo» en una sola palabra: avec moi; «contigo» es avec toi.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "avec moi"
+  },
+  {
+   "id": "ecfbae9b63",
+   "es": "¿Con quién vas al cine? (Responde que vas con ellos, tus hermanos.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu vas au cinéma avec qui?"
+  },
+  {
+   "id": "6794ad5203",
+   "es": "Moi aussi, moi non plus",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c59fd12c0e",
+   "es": "Estar de acuerdo o no con moi aussi, moi non plus y pas moi.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ec47c2671a",
+   "es": "Para estar de acuerdo con una frase afirmativa se dice moi aussi (yo también): j'aime le chocolat. — Moi aussi! Con una frase negativa, el acuerdo es moi non plus (yo tampoco): je n'aime pas le café. — Moi non plus. Para no estar de acuerdo: pas moi (yo no) después de una afirmativa. Funciona con todos los tónicos: lui aussi, eux non plus, nous aussi. El tónico también va primero cuando comparas a dos personas: moi, je préfère le cinéma; Julie, elle, préfère le marché.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "bec77a0969",
+   "es": "Respondes moi aussi a una afirmativa y moi non plus a una negativa.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "dd17f6ba8e",
+   "es": "Comparas gustos con moi, je… y lui, il…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c4bfe56209",
+   "es": "¿Qué significa «moi aussi»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3852cca710",
+   "es": "a mí no",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "76e2b05638",
+   "es": "yo sí",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5017eeb2c4",
+   "es": "¿Qué significa «moi non plus»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "db866bcc33",
+   "es": "nunca más",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4c326a147c",
+   "es": "a mí sí",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ee280cb054",
+   "es": "Moi non plus responde a una frase negativa: yo tampoco. Non plus no es «nunca más».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "moi non plus"
+  },
+  {
+   "id": "09a7aa3760",
+   "es": "No me gusta el té. — A mí tampoco.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je n'aime pas le thé. — Moi non plus."
+  },
+  {
+   "id": "700082c9bf",
+   "es": "Después de una negativa (je n'aime pas), el acuerdo es moi non plus.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "non"
+  },
+  {
+   "id": "a7859165f7",
+   "es": "Me encanta la música. — ¡A mí también!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "J'adore la musique. — Moi aussi!"
+  },
+  {
+   "id": "b465751a49",
+   "es": "La frase es afirmativa (j'adore), así que el acuerdo es moi aussi.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "aussi"
+  },
+  {
+   "id": "de69d46854",
+   "es": "En non plus la n no suena aparte: la o es nasal. La s final de plus no se pronuncia.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Moi non plus."
+  },
+  {
+   "id": "cb8ef4d4dd",
+   "es": "Léa y Hugo arreglan qué hacer el fin de semana.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a2-u13-sortie"
+  },
+  {
+   "id": "271b35fd66",
+   "es": "¿Qué prefiere Hugo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u13-sortie"
+  },
+  {
+   "id": "2391fd636d",
+   "es": "El cine",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u13-sortie"
+  },
+  {
+   "id": "bf47bf3433",
+   "es": "El mercado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1cff9df495",
+   "es": "Quedarse en casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7f55a700f8",
+   "es": "Ir a trabajar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c4c99b931d",
+   "es": "Hugo dice: «Moi, je n'aime pas le marché. Je préfère le cinéma».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u13-sortie"
+  },
+  {
+   "id": "1cd802cfcf",
+   "es": "¿Por qué no van los hermanos de Julie?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u13-sortie"
+  },
+  {
+   "id": "6a0f4ddada",
+   "es": "Porque trabajan el sábado",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u13-sortie"
+  },
+  {
+   "id": "05ea7e7e15",
+   "es": "Porque no les gusta el cine",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a6bc401ef0",
+   "es": "Porque van al mercado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e3ca147fb4",
+   "es": "Porque trabajan el domingo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "939ecc5ad7",
+   "es": "Léa dice: «Eux, ils travaillent samedi». Eux remarca que habla de ellos, los hermanos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u13-sortie"
+  },
+  {
+   "id": "71d494f597",
+   "es": "¿Qué quiere decir Léa con «Moi non plus» al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u13-sortie"
+  },
+  {
+   "id": "40f58554c3",
+   "es": "Que ella tampoco trabaja el domingo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u13-sortie"
+  },
+  {
+   "id": "4dc951c85e",
+   "es": "Que a ella tampoco le gusta el cine",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fa31c30dfd",
+   "es": "Que ella trabaja el domingo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d3fe9254bb",
+   "es": "Que no quiere ir con Hugo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d12a09d30a",
+   "es": "Hugo dice «Je ne travaille pas dimanche» y Léa responde «Moi non plus»: ella tampoco trabaja.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u13-sortie"
+  },
+  {
+   "id": "4a42068e25",
+   "es": "Me gusta el chocolate. ¿Y a ti? (Responde que a ti también.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "J'aime le chocolat. Et toi?"
+  },
+  {
+   "id": "d5a552edbc",
+   "es": "No tomo café. ¿Y tú? (Responde que tú tampoco.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je ne bois pas de café. Et toi?"
+  },
+  {
+   "id": "a76d7d4980",
+   "es": "Regarde! Allons-y!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a40741a849",
+   "es": "Dar indicaciones a un amigo con el imperativo de tu y proponer con el de nous.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a4e50c12e7",
+   "es": "El imperativo de tu y de nous es el presente sin el sujeto: tu prends → prends (toma), tu attends → attends (espera), nous allons → allons (vamos). En los verbos en -er la s de tu se cae: tu regardes → regarde, tu manges → mange; también en aller: va! Delante de y vuelve la s, que se oye como z: vas-y (dale), y con nous, allons-y (vamos). Regarde y regardes suenan igual: la diferencia es sólo escrita. Être y avoir son irregulares: sois sage (pórtate bien), n'aie pas peur (no tengas miedo). En negativo se usa ne… pas como siempre: n'oublie pas, ne regarde pas.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "179d634c3e",
+   "es": "Das una indicación a un amigo con regarde, prends o attends (sin tu y sin la s de -er).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a0efa7c5dd",
+   "es": "Propones con allons-y y avisas con n'oublie pas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "810f73383d",
+   "es": "¡Mira la foto, Hugo! ¿Eres tú?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Regarde la photo, Hugo! C'est toi?"
+  },
+  {
+   "id": "5d3deec64f",
+   "es": "En el imperativo de tu de los verbos en -er no va el sujeto y se cae la s: tu regardes → regarde.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Regarde"
+  },
+  {
+   "id": "e3b99caa5b",
+   "es": "Prendre no es de -er: la s se queda (tu prends → prends). Prend es de il.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Prends"
+  },
+  {
+   "id": "3385c58692",
+   "es": "¿Qué significa «allons-y»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f734ad4e84",
+   "es": "ven",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1fe09d13e1",
+   "es": "Son las ocho: ¡vamos, empieza la película!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il est huit heures: allons-y, le film commence!"
+  },
+  {
+   "id": "24d0bdf823",
+   "es": "Con nous: nous allons → allons-y (vamos). Allez es de vous y vont, de ils.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "allons"
+  },
+  {
+   "id": "1ab5034f2e",
+   "es": "Regarde termina en «rd»; regardez, en «e» cerrada (como «regardé»).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Regarde, il neige!"
+  },
+  {
+   "id": "694c954f45",
+   "es": "Negativo de tu: ne + imperativo + pas. Oublier es de -er, así que no lleva s: n'oublie pas. Oubliez es de vous.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "oublie"
+  },
+  {
+   "id": "a6f63eef97",
+   "es": "¿Qué significa «sois sage»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d391e79d99",
+   "es": "sé sabio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cbc7a5cc3f",
+   "es": "tranquilo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d47512393b",
+   "es": "A un chico, sois sage es «pórtate bien». Sois es el imperativo irregular de être (tu es → sois).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sois sage"
+  },
+  {
+   "id": "83f497db7b",
+   "es": "¡Espera, Léa! ¡No te olvides la llave!",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Attends, Léa! N'oublie pas la clé!"
+  },
+  {
+   "id": "6ab483fa10",
+   "es": "¿Vamos al cine o nos quedamos en casa? (Propón ir al cine con el imperativo de nous.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "On va au cinéma ou on reste à la maison?"
+  },
+  {
+   "id": "3452ab9c63",
+   "es": "Dépêche-toi! Ne t'inquiète pas",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "19987e50a3",
+   "es": "Usar el imperativo con pronombres en afirmativo y en negativo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "667d9b5cc6",
+   "es": "En el imperativo afirmativo el pronombre va después del verbo, con guion, y me y te pasan a moi y toi: aide-moi (ayúdame), attends-moi (espérame), dépêche-toi (apúrate), assieds-toi (siéntate). En negativo el pronombre vuelve adelante, como en el presente, y otra vez es me o te: ne te dépêche pas (no te apures), ne m'attends pas. Por eso no te preocupes es ne t'inquiète pas, con la elisión de te. Con vous es igual: dépêchez-vous, ne vous dépêchez pas.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "421df425dd",
+   "es": "En afirmativo dices dépêche-toi o aide-moi, con el pronombre después.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c23f022e6a",
+   "es": "En negativo dices ne te dépêche pas o ne t'inquiète pas, con el pronombre adelante.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3f1b399513",
+   "es": "¡Siéntate, Paul, vamos a comer!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Assieds-toi, Paul, on mange!"
+  },
+  {
+   "id": "4f25042953",
+   "es": "En el imperativo afirmativo el pronombre va después, con guion, y te pasa a toi.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "toi"
+  },
+  {
+   "id": "403e0d2a7e",
+   "es": "No te apures, tenemos tiempo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ne te dépêche pas, on a le temps."
+  },
+  {
+   "id": "56b0f8471b",
+   "es": "En negativo el pronombre vuelve adelante como te: ne te dépêche pas, nunca «ne dépêche-toi pas».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dépêche"
+  },
+  {
+   "id": "ae87538db4",
+   "es": "¡Ayúdame con la maleta, por favor!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Aide-moi avec la valise, s'il te plaît!"
+  },
+  {
+   "id": "c5759376a2",
+   "es": "Afirmativo: aide-moi, con moi después del verbo. En negativo sería ne m'aide pas.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "moi"
+  },
+  {
+   "id": "ad12f0725d",
+   "es": "Se oye ne te al principio: es el negativo, con el pronombre adelante.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Ne te dépêche pas."
+  },
+  {
+   "id": "2955fed33a",
+   "es": "Una mamá le deja un mensaje a su hijo antes de irse a trabajar.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a2-u13-mot"
+  },
+  {
+   "id": "6b8358a4f0",
+   "es": "¿Con quién come Hugo esta noche?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u13-mot"
+  },
+  {
+   "id": "1a19d32e5f",
+   "es": "Con su hermana",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u13-mot"
+  },
+  {
+   "id": "2f77002fcf",
+   "es": "Con su mamá",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a6db480094",
+   "es": "Solo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "81f9494cd4",
+   "es": "Con unos amigos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2798b03ad0",
+   "es": "«Ta sœur mange avec toi à sept heures»: no tiene que comer sin ella (sans elle).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u13-mot"
+  },
+  {
+   "id": "db887986c6",
+   "es": "¿Qué no tiene que hacer Hugo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u13-mot"
+  },
+  {
+   "id": "7747d8e12e",
+   "es": "Mirar la tele toda la noche",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u13-mot"
+  },
+  {
+   "id": "cc14a77232",
+   "es": "Comer con su hermana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "442e3fd553",
+   "es": "Agarrar las llaves",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3a92e80617",
+   "es": "Cuidar al gato",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a5b364e2d4",
+   "es": "«Ne regarde pas la télé toute la nuit»: ne… pas con el imperativo es una prohibición.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u13-mot"
+  },
+  {
+   "id": "a800ff8bb0",
+   "es": "¿Qué le pide la mamá al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u13-mot"
+  },
+  {
+   "id": "dd711d118d",
+   "es": "Que no se preocupe por ella y que se porte bien",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u13-mot"
+  },
+  {
+   "id": "3e5653b5b1",
+   "es": "Que la espere despierto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7b8d331858",
+   "es": "Que cierre la puerta del cuarto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3c07c59fc0",
+   "es": "Que la llame por teléfono",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cf6afc19c1",
+   "es": "«Ne t'inquiète pas pour moi et sois sage!»: no te preocupes por mí y pórtate bien.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u13-mot"
+  },
+  {
+   "id": "815f3369e0",
+   "es": "¡Apúrate, Hugo! ¡Llegamos tarde!",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Dépêche-toi, Hugo! On est en retard!"
+  },
+  {
+   "id": "28ac6f20bf",
+   "es": "¡Llego tarde! ¿Qué hago? (Responde «no te preocupes».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je suis en retard! Qu'est-ce que je fais?"
+  },
+  {
+   "id": "275905d2e8",
+   "es": "Una nota con indicaciones",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "942e6a2f0d",
+   "es": "Un amigo se queda en tu casa unos días. Déjale una nota: qué tiene que hacer y qué no (con el imperativo de tu) y usa al menos un pronombre tónico (chez moi, avec moi, pour toi…).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "81d58189a4",
+   "es": "Usas el imperativo con tu (prends, regarde, attends, dépêche-toi…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "ddf97509f2",
+   "es": "Usas un pronombre tónico después de una preposición (chez moi, avec toi, sans eux…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "806010a2bd",
+   "es": "En el imperativo de tu de los verbos en -er no va la s: regarde, mange.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "de8495be92",
+   "es": "Después de chez, avec, pour y sans uso moi, toi, lui, elle, eux…",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "fr.stim.a2-u13-sortie": {
+   "setting": "Léa y Hugo arreglan qué hacer el fin de semana.",
+   "lines": [
+    "Léa: Samedi, je vais au marché avec Julie. Tu viens avec nous?",
+    "Hugo: Non, merci. Moi, je n'aime pas le marché. Je préfère le cinéma.",
+    "Léa: Moi aussi, j'adore le cinéma! Mais Julie, elle, n'aime pas les films.",
+    "Hugo: Et ses frères?",
+    "Léa: Eux, ils travaillent samedi. Alors, dimanche, toi et moi?",
+    "Hugo: D'accord! Je ne travaille pas dimanche.",
+    "Léa: Moi non plus. Allons-y à six heures!"
+   ]
+  },
+  "fr.stim.a2-u13-mot": {
+   "setting": "Una mamá le deja un mensaje a su hijo antes de irse a trabajar.",
+   "lines": [
+    "Hugo, je travaille tard ce soir.",
+    "Ta sœur mange avec toi à sept heures: attends-la, ne mange pas sans elle!",
+    "Ne regarde pas la télé toute la nuit et n'oublie pas les clés.",
+    "Le chat dort dans ma chambre: ne ferme pas la porte.",
+    "Ne t'inquiète pas pour moi et sois sage!",
+    "Bisous, maman"
+   ]
+  }
+ }
+}

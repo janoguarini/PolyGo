@@ -1,0 +1,1286 @@
+{
+ "unit": "a1-u16",
+ "level": "A1",
+ "titleTarget": "La météo",
+ "strings": [
+  {
+   "id": "30ecf0c72d",
+   "es": "El clima y las estaciones",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "La météo"
+  },
+  {
+   "id": "153e0917fc",
+   "es": "Quel temps fait-il? Il fait beau / mauvais / froid / chaud, il pleut, il neige, il y a du soleil / du vent; las estaciones (en été, pero au printemps); la mer, la montagne, la plage. Los hemisferios.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "210ebcd789",
+   "es": "Puedes preguntar y decir qué tiempo hace, hablar de las estaciones y contar si prefieres el mar o la montaña.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "bc7b1cc157",
+   "es": "Il fait + adjetivo · en / au + estación",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "d0764b66b2",
+   "es": "Para el clima, el francés usa il fait + adjetivo: il fait beau (hace buen tiempo), il fait mauvais, il fait froid, il fait chaud; nunca «il est froid». La lluvia y la nieve tienen verbo propio: il pleut, il neige. Con el sol y el viento se usa il y a du: il y a du soleil, il y a du vent. Para preguntar: quel temps fait-il? Las estaciones son masculinas y se dicen con en (en été, en automne, en hiver), salvo au printemps. Ojo: la mer (el mar) es femenino.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "7ac8ee5032",
+   "es": "¿Qué tiempo hace? — Hace buen tiempo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Quel temps fait-il? — Il fait beau."
+  },
+  {
+   "id": "565b59d026",
+   "es": "Llueve y hay viento.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Il pleut et il y a du vent."
+  },
+  {
+   "id": "99d7b22759",
+   "es": "En primavera hace buen tiempo, pero en invierno hace frío.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Au printemps, il fait beau, mais en hiver, il fait froid."
+  },
+  {
+   "id": "ebb8777241",
+   "es": "¿qué tiempo hace?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "quel temps fait-il?"
+  },
+  {
+   "id": "8ec1a731a2",
+   "es": "¿cómo está el tiempo?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "quel temps fait-il?"
+  },
+  {
+   "id": "43cc6e5676",
+   "es": "¿Qué tiempo hace en Lyon?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Quel temps fait-il à Lyon?"
+  },
+  {
+   "id": "4a8d73c4ce",
+   "es": "hace buen tiempo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "il fait beau"
+  },
+  {
+   "id": "054b2f8b14",
+   "es": "está lindo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "il fait beau"
+  },
+  {
+   "id": "4c3851b3cc",
+   "es": "Hoy hace buen tiempo.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Aujourd'hui, il fait beau."
+  },
+  {
+   "id": "4c0eb59407",
+   "es": "hace mal tiempo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "il fait mauvais"
+  },
+  {
+   "id": "3b9cf5dc53",
+   "es": "está feo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "il fait mauvais"
+  },
+  {
+   "id": "3c139447bd",
+   "es": "Hace mal tiempo en París.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il fait mauvais à Paris."
+  },
+  {
+   "id": "91f7a67ad8",
+   "es": "hace frío",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "il fait froid"
+  },
+  {
+   "id": "870bc1e120",
+   "es": "En invierno hace frío.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "En hiver, il fait froid."
+  },
+  {
+   "id": "10a8ba7b58",
+   "es": "hace calor",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "il fait chaud"
+  },
+  {
+   "id": "6e0f1d0585",
+   "es": "En julio hace calor en Marsella.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "En juillet, il fait chaud à Marseille."
+  },
+  {
+   "id": "9dec0c9028",
+   "es": "llueve",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "il pleut"
+  },
+  {
+   "id": "109ddf375c",
+   "es": "está lloviendo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "il pleut"
+  },
+  {
+   "id": "8a64628662",
+   "es": "En otoño llueve mucho.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il pleut beaucoup en automne."
+  },
+  {
+   "id": "e682caf5b1",
+   "es": "nieva",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "il neige"
+  },
+  {
+   "id": "3df6647190",
+   "es": "está nevando",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "il neige"
+  },
+  {
+   "id": "ad1988d87a",
+   "es": "Nieva en la montaña.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il neige à la montagne."
+  },
+  {
+   "id": "8e9bc28696",
+   "es": "el sol",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "le soleil"
+  },
+  {
+   "id": "cb65809495",
+   "es": "Hoy hay sol.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Il y a du soleil aujourd'hui."
+  },
+  {
+   "id": "605d22f2c1",
+   "es": "el viento",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "le vent"
+  },
+  {
+   "id": "6fcad359aa",
+   "es": "Hay viento en la playa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il y a du vent à la plage."
+  },
+  {
+   "id": "f72899a4ee",
+   "es": "la lluvia",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "la pluie"
+  },
+  {
+   "id": "ca97e896e3",
+   "es": "Me gusta la lluvia.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'aime la pluie."
+  },
+  {
+   "id": "4798aa5f95",
+   "es": "la primavera",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le printemps"
+  },
+  {
+   "id": "66bdb2db7e",
+   "es": "En primavera hace buen tiempo.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Au printemps, il fait beau."
+  },
+  {
+   "id": "6402c138aa",
+   "es": "el verano",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "l'été"
+  },
+  {
+   "id": "985417e8c2",
+   "es": "En verano voy al mar.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "En été, je vais à la mer."
+  },
+  {
+   "id": "2e7daf8ab0",
+   "es": "el otoño",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "l'automne"
+  },
+  {
+   "id": "60c42e47ab",
+   "es": "En otoño hay viento.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "En automne, il y a du vent."
+  },
+  {
+   "id": "5005796a8c",
+   "es": "el invierno",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "l'hiver"
+  },
+  {
+   "id": "5243bee916",
+   "es": "En invierno nieva.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "En hiver, il neige."
+  },
+  {
+   "id": "425ac55670",
+   "es": "el mar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la mer"
+  },
+  {
+   "id": "f22e262232",
+   "es": "El mar es lindo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La mer est belle."
+  },
+  {
+   "id": "69726d4584",
+   "es": "la montaña",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la montagne"
+  },
+  {
+   "id": "a284eae831",
+   "es": "En invierno vamos a la montaña.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Nous allons à la montagne en hiver."
+  },
+  {
+   "id": "7c9d973216",
+   "es": "la playa",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la plage"
+  },
+  {
+   "id": "8751494823",
+   "es": "Por la mañana voy a la playa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le matin, je vais à la plage."
+  },
+  {
+   "id": "b513e62d60",
+   "es": "Quel temps fait-il?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "831c32bea7",
+   "es": "Preguntar qué tiempo hace y responder con il fait.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "81696cf1e1",
+   "es": "Para el clima, el francés usa il fait + adjetivo, como el «hace» del español pero con un adjetivo: il fait beau (hace buen tiempo), il fait mauvais (hace mal tiempo), il fait froid, il fait chaud. Para preguntar: quel temps fait-il?, con inversión como en comment est-il? La t de fait no suena, ni la d final de froid y chaud.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b7dd1c8271",
+   "es": "Hoy hace mucho calor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Aujourd'hui, il fait très chaud."
+  },
+  {
+   "id": "cd7b141c95",
+   "es": "Preguntas quel temps fait-il?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "66f1040be5",
+   "es": "Respondes con il fait beau, mauvais, froid o chaud.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a4de7e475e",
+   "es": "¿Qué significa «il fait froid»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b18e353919",
+   "es": "¿Qué significa «quel temps fait-il?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a9fb8004c3",
+   "es": "Hoy hace frío.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il fait froid aujourd'hui."
+  },
+  {
+   "id": "014404caaa",
+   "es": "Para el clima: il fait + adjetivo. Fais es la forma de je y tu.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fait"
+  },
+  {
+   "id": "7cc00f1193",
+   "es": "Hace mal tiempo: vamos al cine.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il fait mauvais: on va au cinéma."
+  },
+  {
+   "id": "7ca9050832",
+   "es": "Mal tiempo es il fait mauvais; il fait beau es buen tiempo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mauvais"
+  },
+  {
+   "id": "2ff69dbd3a",
+   "es": "¿Qué tiempo hace en París?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quel temps fait-il à Paris?"
+  },
+  {
+   "id": "036c611ff7",
+   "es": "Con il fait el adjetivo no cambia: il fait chaud, nunca «chaude».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "chaud"
+  },
+  {
+   "id": "789195b049",
+   "es": "¿Qué tiempo hace? (Responde que hace mucho frío.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quel temps fait-il?"
+  },
+  {
+   "id": "20c19774d3",
+   "es": "Il pleut, il neige",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1fcb6613c9",
+   "es": "Hablar de la lluvia, la nieve, el sol y el viento.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c920329be7",
+   "es": "La lluvia y la nieve tienen verbo propio: il pleut (llueve) e il neige (nieva). Con el sol y el viento se usa il y a du: il y a du soleil (hay sol), il y a du vent (hay viento). La pluie es la lluvia. Ojo al oído: vent tiene la vocal nasal de blanc y vin, la de pain: il y a du vent no es il y a du vin.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b75d9071b2",
+   "es": "Llueve en París.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Il pleut à Paris."
+  },
+  {
+   "id": "30afe17247",
+   "es": "Hay sol y viento.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Il y a du soleil et du vent."
+  },
+  {
+   "id": "937c2878e0",
+   "es": "Dices il pleut e il neige.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "424e358ec9",
+   "es": "Usas il y a du soleil e il y a du vent.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ecc50e25f9",
+   "es": "¿Qué significa «il pleut»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f6925d931e",
+   "es": "hay viento",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8fadbdb954",
+   "es": "Vent tiene la vocal nasal de blanc; vin, la de pain.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Il y a du vent."
+  },
+  {
+   "id": "b37b3535ca",
+   "es": "Hay sol.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il y a du soleil."
+  },
+  {
+   "id": "8c8aa6efc5",
+   "es": "Soleil es masculino: il y a du soleil (de + le = du).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "du"
+  },
+  {
+   "id": "651c442eb7",
+   "es": "Llueve en Lyon.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il pleut à Lyon."
+  },
+  {
+   "id": "1c63b3b472",
+   "es": "Llueve es il pleut (verbo); la pluie es el sustantivo, la lluvia.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pleut"
+  },
+  {
+   "id": "772f502db0",
+   "es": "¿Qué significa «la pluie»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4e721af7d1",
+   "es": "la nieve",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "54bad9cbf4",
+   "es": "Hace frío y nieva.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il fait froid et il neige."
+  },
+  {
+   "id": "e14494bd2d",
+   "es": "Llueve y hace frío.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Il pleut et il fait froid."
+  },
+  {
+   "id": "4112865601",
+   "es": "¿Qué tiempo hace en París? (Responde que hay viento y llueve.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quel temps fait-il à Paris?"
+  },
+  {
+   "id": "0f09d3004a",
+   "es": "Les saisons",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c4d5034b2e",
+   "es": "Nombrar las estaciones y decir qué tiempo hace en cada una.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4095a27320",
+   "es": "Las cuatro estaciones son masculinas: le printemps (la primavera, ¡masculino!), l'été, l'automne, l'hiver. «En verano» es en été, y lo mismo en automne, en hiver: la n de en se une a la vocal siguiente (liaison). Pero printemps empieza con consonante: au printemps. En automne, la m no suena.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a09fb76e25",
+   "es": "Nombras le printemps, l'été, l'automne y l'hiver.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0405521cde",
+   "es": "Dices en été, en automne, en hiver, pero au printemps.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f33f20c8c9",
+   "es": "¿Qué significa «l'hiver»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "dfde622a53",
+   "es": "En été y en hiver se unen con liaison: la n de en suena pegada a la vocal.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "En été, il fait chaud."
+  },
+  {
+   "id": "486a6ffc91",
+   "es": "Printemps empieza con consonante: au printemps. Las otras estaciones van con en.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Au"
+  },
+  {
+   "id": "d3fda66b87",
+   "es": "¿Qué significa «l'automne»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8d5ba6c7bc",
+   "es": "En otoño hay mucha lluvia.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "En automne, il y a beaucoup de pluie."
+  },
+  {
+   "id": "badfd1e2ae",
+   "es": "Mucho + sustantivo es beaucoup de: beaucoup de pluie. Très va con adjetivos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "beaucoup de"
+  },
+  {
+   "id": "3d3b890e30",
+   "es": "En verano hace mucho calor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "En été il fait très chaud."
+  },
+  {
+   "id": "c5738006ef",
+   "es": "En otoño llueve.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "En automne, il pleut."
+  },
+  {
+   "id": "60c00f98af",
+   "es": "¿Qué tiempo hace en invierno? (Responde que hace frío y nieva.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quel temps fait-il en hiver?"
+  },
+  {
+   "id": "5531fb2327",
+   "es": "La mer ou la montagne?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "76475838a3",
+   "es": "Hablar de la playa, el mar y la montaña, y decir qué prefieres.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4b3740eae8",
+   "es": "Ojo con el género: la mer (el mar) es femenino en francés. Mer y mère (madre) suenan igual. La montagne es la montaña y la plage, la playa. Para decir adónde vas: je vais à la mer, à la montagne, à la plage. Para elegir: tu préfères la mer ou la montagne?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "bd037bb2fd",
+   "es": "Dices la mer, la montagne y la plage, todas femeninas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b9771d808f",
+   "es": "Cuentas adónde vas con je vais à la…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "53b9ed430b",
+   "es": "¿Qué significa «la mer»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5c91314129",
+   "es": "La mer es el mar (femenino). La madre es la mère: suenan igual.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "la mer"
+  },
+  {
+   "id": "6e188683df",
+   "es": "Voy al mar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je vais à la mer."
+  },
+  {
+   "id": "3c93849d54",
+   "es": "Mer es femenino en francés: à la mer.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "la"
+  },
+  {
+   "id": "9819aa5a01",
+   "es": "Paul y Léa hablan de adónde les gusta ir de vacaciones.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u16-vacances"
+  },
+  {
+   "id": "6f3e89027d",
+   "es": "¿Qué prefiere Léa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u16-vacances"
+  },
+  {
+   "id": "27e0a2f036",
+   "es": "La montaña.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u16-vacances"
+  },
+  {
+   "id": "35bb31366f",
+   "es": "El mar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b87525ce98",
+   "es": "La playa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d4e5b92467",
+   "es": "La ciudad.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "962211b691",
+   "es": "Léa responde «La montagne!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u16-vacances"
+  },
+  {
+   "id": "e91e99a9eb",
+   "es": "¿Por qué a Paul le gusta el mar en verano?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u16-vacances"
+  },
+  {
+   "id": "25f3fe8b59",
+   "es": "Porque hace calor y hay sol.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u16-vacances"
+  },
+  {
+   "id": "10a1ac3edf",
+   "es": "Porque hay viento.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8bc72bbeeb",
+   "es": "Porque nieva.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "840114c5b5",
+   "es": "Porque llueve poco.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "21a869876a",
+   "es": "Paul dice «En été, il fait chaud et il y a du soleil».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u16-vacances"
+  },
+  {
+   "id": "eb2ae611c5",
+   "es": "¿Qué hace Paul cuando llueve?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u16-vacances"
+  },
+  {
+   "id": "0782b93065",
+   "es": "Va al cine.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u16-vacances"
+  },
+  {
+   "id": "4b5ca76f83",
+   "es": "Va a la playa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ac2612c57d",
+   "es": "Va a la montaña.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f754036589",
+   "es": "Se queda mirando el mar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9ff3f4a636",
+   "es": "Paul responde «Quand il pleut, je vais au cinéma!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u16-vacances"
+  },
+  {
+   "id": "0b1a21f627",
+   "es": "En invierno vamos a la montaña: nieva.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "En hiver, nous allons à la montagne: il neige."
+  },
+  {
+   "id": "94d5b5b86c",
+   "es": "En verano voy a la playa.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "En été, je vais à la plage."
+  },
+  {
+   "id": "7fed5ee1ad",
+   "es": "¿Prefieres el mar o la montaña? (Responde que prefieres el mar.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu préfères la mer ou la montagne?"
+  },
+  {
+   "id": "ca43cbe906",
+   "es": "Julio: ¿verano o invierno?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "4c06e56879",
+   "es": "Describir el clima de un lugar y entender la diferencia de hemisferios.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "99ce0df34a",
+   "es": "Francia está en el hemisferio norte: allí julio y agosto son verano y hace calor, mientras que en la Argentina es invierno. Por eso un francés dice en juillet, il fait chaud, y tú, en juillet, il fait froid. Recuerda: il fait + adjetivo, il pleut, il neige, il y a du soleil / du vent.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0129e54343",
+   "es": "En Francia hace calor en julio.",
+   "kinds": [
+    "example"
+   ],
+   "target": "En France, il fait chaud en juillet."
+  },
+  {
+   "id": "8b31086deb",
+   "es": "En la Argentina, en julio, es invierno.",
+   "kinds": [
+    "example"
+   ],
+   "target": "En Argentine, en juillet, c'est l'hiver."
+  },
+  {
+   "id": "19392afc8b",
+   "es": "Describes el clima de un lugar y de una estación.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a0e34e7897",
+   "es": "Sabes que en julio es verano en Francia e invierno en la Argentina.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0cc1b12127",
+   "es": "Una postal de Claire, que está de vacaciones en Francia, a su amiga Ana, en Buenos Aires.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u16-carte"
+  },
+  {
+   "id": "968f024584",
+   "es": "¿Qué estación es en Marsella?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u16-carte"
+  },
+  {
+   "id": "204ca96511",
+   "es": "Verano.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u16-carte"
+  },
+  {
+   "id": "80058a9b1f",
+   "es": "Invierno.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "35b04c5634",
+   "es": "Primavera.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "523add98bf",
+   "es": "Otoño.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c70e9ea4c7",
+   "es": "Claire escribe «C'est l'été».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u16-carte"
+  },
+  {
+   "id": "a3e98914c0",
+   "es": "¿Qué tiempo hace en Marsella?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u16-carte"
+  },
+  {
+   "id": "69ecdbd3ce",
+   "es": "Hace mucho calor y hay sol.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u16-carte"
+  },
+  {
+   "id": "01670008ee",
+   "es": "Hace frío y llueve.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "26c3ce0bef",
+   "es": "Hay viento y hace mal tiempo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d7256ec214",
+   "es": "Hace calor, pero llueve.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ab7e566dfa",
+   "es": "La postal dice «il fait très chaud et il y a du soleil».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u16-carte"
+  },
+  {
+   "id": "32183c6169",
+   "es": "¿Por qué Claire cree que en Buenos Aires hace frío?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u16-carte"
+  },
+  {
+   "id": "07d2d6eeb4",
+   "es": "Porque en julio es invierno en el hemisferio sur.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u16-carte"
+  },
+  {
+   "id": "5885f7d2e5",
+   "es": "Porque en Buenos Aires siempre nieva.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9e09428fe3",
+   "es": "Porque Ana se lo dijo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4595fe3eec",
+   "es": "Porque en julio llueve mucho.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3bc314b9a3",
+   "es": "Claire pregunta «Il fait froid en juillet, non?»: en julio es invierno en la Argentina.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u16-carte"
+  },
+  {
+   "id": "bceecaae63",
+   "es": "En la Argentina, en julio, hace frío.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "En Argentine, en juillet, il fait froid."
+  },
+  {
+   "id": "c5e674c62c",
+   "es": "En el hemisferio sur, julio es invierno: il fait froid (sin concordancia).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "froid"
+  },
+  {
+   "id": "280b8ea72a",
+   "es": "¿Qué significa «il fait mauvais»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "26e193f735",
+   "es": "¿Qué tiempo hace? — Hay viento.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quel temps fait-il? — Il y a du vent."
+  },
+  {
+   "id": "1170f19ac3",
+   "es": "El mar es lindo en verano.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "La mer est belle en été."
+  },
+  {
+   "id": "00a2c4493e",
+   "es": "Mer es femenino: la mer est belle.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "La mer est belle en été."
+  },
+  {
+   "id": "e0ce25e773",
+   "es": "¿Qué tiempo hace hoy? (Responde que hace buen tiempo y hay sol.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quel temps fait-il aujourd'hui?"
+  }
+ ],
+ "stimuli": {
+  "fr.stim.a1-u16-vacances": {
+   "setting": "Paul y Léa hablan de adónde les gusta ir de vacaciones.",
+   "lines": [
+    "Paul: Léa, tu préfères la mer ou la montagne?",
+    "Léa: La montagne! En hiver, il neige et j'adore la neige.",
+    "Paul: Moi, je préfère la mer. En été, il fait chaud et il y a du soleil.",
+    "Léa: Et quand il pleut?",
+    "Paul: Quand il pleut, je vais au cinéma!"
+   ]
+  },
+  "fr.stim.a1-u16-carte": {
+   "setting": "Una postal de Claire, que está de vacaciones en Francia, a su amiga Ana, en Buenos Aires.",
+   "lines": [
+    "Chère Ana,",
+    "Je suis à Marseille avec ma famille. C'est l'été: il fait très chaud et il y a du soleil.",
+    "Le matin, nous allons à la plage. La mer est belle!",
+    "Et à Buenos Aires? Il fait froid en juillet, non?",
+    "À bientôt! Claire"
+   ]
+  }
+ }
+}

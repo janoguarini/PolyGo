@@ -1,0 +1,1614 @@
+{
+ "unit": "b1-u08",
+ "level": "B1",
+ "titleTarget": "Technologie et communication",
+ "strings": [
+  {
+   "id": "108e308da0",
+   "es": "Describir apps y aparatos con los relativos (qui, que, où, dont, ce que, celui qui), pedir ayuda técnica cuando el celular no funciona, hablar de las redes sociales y mandar archivos y enlaces con dos pronombres (je te l'envoie).",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "3f89652d4f",
+   "es": "Puedes describir apps y aparatos, pedir ayuda técnica cuando algo no funciona, explicar cómo hacer una videollamada y hablar de lo que publicas y compartes en las redes sociales.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "65b27b49aa",
+   "es": "Los relativos: qui, que, où, dont · ce qui / ce que · celui qui / celle que",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "b617bf6b9b",
+   "es": "Qui es sujeto (une appli qui marche bien) y que es objeto, con otro sujeto después (l'appli que j'utilise); que se elide: qu'on. Où sirve para el lugar (la ville où j'habite) y también para el tiempo, donde el español dice «en que»: le jour où j'ai acheté mon portable (nunca «le jour que»). Dont reemplaza a de + algo: on parle de l'appli → l'appli dont on parle (la app de la que hablamos). Ce qui y ce que significan «lo que»: ce qui va directamente delante del verbo (ce qui m'inquiète, lo que me preocupa) y ce que, delante de un sujeto (ce que tu publies, lo que publicas). Celui qui / celle qui (el que, la que) y celui que / celle que concuerdan con lo que reemplazan: le chargeur → celui que j'ai acheté; la photo → celle que j'ai publiée. Repaso: con dos pronombres, el orden es me / te / nous / vous + le / la / les + lui / leur: je te l'envoie (te lo mando), je le lui envoie (se lo mando).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "4f7f3afbf9",
+   "es": "Es la app de la que te hablo.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "C'est l'appli dont je te parle."
+  },
+  {
+   "id": "d32e2d21e9",
+   "es": "Piensa en lo que publicas.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Pense à ce que tu publies."
+  },
+  {
+   "id": "783a338afe",
+   "es": "Era el día en que recibí mi primer celular.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "C'était le jour où j'ai reçu mon premier portable."
+  },
+  {
+   "id": "4cfd02a770",
+   "es": "lo que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ce que"
+  },
+  {
+   "id": "a51b869c15",
+   "es": "del que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "dont"
+  },
+  {
+   "id": "69c4ac3f18",
+   "es": "de la que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "dont"
+  },
+  {
+   "id": "63221560e8",
+   "es": "de lo que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "dont"
+  },
+  {
+   "id": "6473e673b7",
+   "es": "cuyo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "dont"
+  },
+  {
+   "id": "883ccc07c5",
+   "es": "el que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "celui qui"
+  },
+  {
+   "id": "c2c99f064d",
+   "es": "El que habla es mi hermano.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Celui qui parle, c'est mon frère."
+  },
+  {
+   "id": "da162e5d94",
+   "es": "el usuario",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "l'utilisateur"
+  },
+  {
+   "id": "30207bab4b",
+   "es": "Esta app tiene muchos usuarios.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Cette appli a beaucoup d'utilisateurs."
+  },
+  {
+   "id": "9530d81364",
+   "es": "las redes sociales",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "les réseaux sociaux"
+  },
+  {
+   "id": "380abd2e4f",
+   "es": "Paso demasiado tiempo en las redes sociales.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je passe trop de temps sur les réseaux sociaux."
+  },
+  {
+   "id": "54d850ca16",
+   "es": "publicar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "publier"
+  },
+  {
+   "id": "01bdded465",
+   "es": "postear",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "publier"
+  },
+  {
+   "id": "f2df514513",
+   "es": "subir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "publier"
+  },
+  {
+   "id": "15f676a706",
+   "es": "Voy a publicar las fotos del viaje.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je vais publier les photos du voyage."
+  },
+  {
+   "id": "24aa517bc5",
+   "es": "compartir",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "partager"
+  },
+  {
+   "id": "4d3c01fd09",
+   "es": "Me gusta compartir mis fotos con mi familia.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "J'aime partager mes photos avec ma famille."
+  },
+  {
+   "id": "8a71797bf4",
+   "es": "la videollamada",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "l'appel vidéo"
+  },
+  {
+   "id": "2308860fe0",
+   "es": "Hago una videollamada con mi mamá todos los domingos.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Je fais un appel vidéo avec ma mère tous les dimanches."
+  },
+  {
+   "id": "2f9cb0be29",
+   "es": "el archivo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "le fichier"
+  },
+  {
+   "id": "45b467cc86",
+   "es": "Te mandé el archivo por mail.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je t'ai envoyé le fichier par mail."
+  },
+  {
+   "id": "d97914b2ba",
+   "es": "la batería",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la batterie"
+  },
+  {
+   "id": "c8a20fe353",
+   "es": "Mi batería está al cinco por ciento.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ma batterie est à cinq pour cent."
+  },
+  {
+   "id": "eebfcb74f1",
+   "es": "cargar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "recharger"
+  },
+  {
+   "id": "2408554e70",
+   "es": "recargar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "recharger"
+  },
+  {
+   "id": "3cdcbb2465",
+   "es": "Hay que cargar la batería todas las noches.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Il faut recharger la batterie tous les soirs."
+  },
+  {
+   "id": "4a9cbf9f8d",
+   "es": "actualizar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "mettre à jour"
+  },
+  {
+   "id": "e109d8bee2",
+   "es": "Hay que actualizar la app.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Il faut mettre à jour l'appli."
+  },
+  {
+   "id": "3b12bcee5c",
+   "es": "borrar",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "supprimer"
+  },
+  {
+   "id": "9146d32959",
+   "es": "eliminar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "supprimer"
+  },
+  {
+   "id": "81cd549fea",
+   "es": "Borré la foto de la fiesta.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'ai supprimé la photo de la fête."
+  },
+  {
+   "id": "a4c3ef4b01",
+   "es": "el enlace",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "le lien"
+  },
+  {
+   "id": "d01f64cac6",
+   "es": "el link",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le lien"
+  },
+  {
+   "id": "599ad962a6",
+   "es": "el vínculo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le lien"
+  },
+  {
+   "id": "50c4213137",
+   "es": "Haz clic en el enlace que te mandé.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Clique sur le lien que je t'ai envoyé."
+  },
+  {
+   "id": "c2b4608280",
+   "es": "el comentario",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "le commentaire"
+  },
+  {
+   "id": "fbc6aebf4e",
+   "es": "¡Gracias por tu comentario!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Merci pour ton commentaire!"
+  },
+  {
+   "id": "2fcad64bb1",
+   "es": "guardar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "enregistrer"
+  },
+  {
+   "id": "5a1e684cb7",
+   "es": "grabar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "enregistrer"
+  },
+  {
+   "id": "f8191a6654",
+   "es": "No te olvides de guardar el archivo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "N'oublie pas d'enregistrer le fichier."
+  },
+  {
+   "id": "e803b9767f",
+   "es": "el cargador",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "le chargeur"
+  },
+  {
+   "id": "eb23a9cbed",
+   "es": "¿Tienes tu cargador? Tengo que cargar mi celular.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tu as ton chargeur? Je dois recharger mon portable."
+  },
+  {
+   "id": "3e1e1f818e",
+   "es": "Ce que je publie",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "12f671f189",
+   "es": "Decir «lo que» con ce qui y ce que y hablar de las redes sociales.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c0c64bb702",
+   "es": "Ce qui y ce que significan «lo que». Ce qui va directamente delante del verbo, porque es su sujeto: ce qui m'inquiète (lo que me preocupa). Ce que va delante de otro sujeto (je, tu, on…): ce que tu publies (lo que publicas). Truco: si después viene je, tu, il u on, es ce que. Les réseaux sociaux (las redes sociales) es masculino plural: réseau → réseaux, social → sociaux. En las redes se publie (publier), se partage (partager, compartir), se supprime (supprimer, borrar) y se escribe un commentaire (masculino).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "da83949a35",
+   "es": "Dices «lo que» con ce qui (delante del verbo) y ce que (delante de un sujeto).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "986779dec0",
+   "es": "Hablas de lo que publicas, compartes y borras en las redes sociales.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "585694010f",
+   "es": "¿Qué significa «ce que»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "450ae60ad1",
+   "es": "Después viene un sujeto (tu), así que es ce que: lo que tú publicas. Ce qui va directamente delante de un verbo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ce que"
+  },
+  {
+   "id": "0d8a3e7890",
+   "es": "Lo que me preocupa es que no duermes lo suficiente.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ce qui m'inquiète, c'est que tu ne dors pas assez."
+  },
+  {
+   "id": "0a79514ef3",
+   "es": "Ce qui es el sujeto de m'inquiète: va directamente delante del verbo. Ce que necesita otro sujeto después (ce que je pense).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Ce qui"
+  },
+  {
+   "id": "67d4bf72ca",
+   "es": "Inès encuentra a su hermano menor, Lucas, con el celular a medianoche.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u8-freres"
+  },
+  {
+   "id": "602d67c05c",
+   "es": "¿Qué está haciendo Lucas a medianoche?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u8-freres"
+  },
+  {
+   "id": "2b4d00113a",
+   "es": "Mira los comentarios de una foto que publicó.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u8-freres"
+  },
+  {
+   "id": "081d1bf0d2",
+   "es": "Publica una foto de la fiesta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b895d0ca63",
+   "es": "Hace una videollamada con sus amigos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0fe8506957",
+   "es": "Juega con la computadora.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "72d597bf7d",
+   "es": "Lucas dice «Je regarde les commentaires sur la photo que j'ai publiée ce soir».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u8-freres"
+  },
+  {
+   "id": "f773014fc8",
+   "es": "¿Qué le preocupa a Inès?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u8-freres"
+  },
+  {
+   "id": "cb26de7cbd",
+   "es": "Que Lucas no duerme lo suficiente.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u8-freres"
+  },
+  {
+   "id": "0fe4c9d278",
+   "es": "Que Lucas publica fotos de ella.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8b2545c45c",
+   "es": "Que Lucas no tiene amigos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c7f8523cfb",
+   "es": "Que Lucas gasta mucho dinero.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5d8fada78a",
+   "es": "Inès dice «Ce qui m'inquiète, c'est que tu ne dors pas assez».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u8-freres"
+  },
+  {
+   "id": "506c548eb5",
+   "es": "¿Qué decide hacer Lucas al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u8-freres"
+  },
+  {
+   "id": "2548c2bd1c",
+   "es": "Borrar la foto de la fiesta.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u8-freres"
+  },
+  {
+   "id": "1682bb21dd",
+   "es": "Compartir la foto con sus amigos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "83f86df48a",
+   "es": "Cerrar sus redes sociales.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "300627f2d3",
+   "es": "Publicar otra foto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9f8cda481d",
+   "es": "Lucas dice «Tu as raison. Je vais supprimer la photo de la fête».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u8-freres"
+  },
+  {
+   "id": "4e744e9862",
+   "es": "Me gusta lo que publicas.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "J'aime ce que tu publies."
+  },
+  {
+   "id": "a27cd5387a",
+   "es": "Di que compartes fotos con tu familia (empieza con «Je partage»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce que tu fais sur les réseaux sociaux?"
+  },
+  {
+   "id": "09f48e1929",
+   "es": "L'appli dont je te parle",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6b10af79bc",
+   "es": "Usar dont con parler de y hablar de apps, usuarios y videollamadas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9beaa27d74",
+   "es": "Dont reemplaza a de + algo. Se dice parler de quelque chose, así que: on parle de l'appli → l'appli dont on parle (la app de la que hablamos). En español cambia según el caso (del que, de la que, de lo que); en francés siempre es dont, invariable. L'utilisateur (el usuario; una mujer, l'utilisatrice) es masculino. Una videollamada es un appel vidéo, masculino: faire un appel vidéo. Enregistrer es guardar (un archivo, una foto) y también grabar.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0490775ade",
+   "es": "Dices «del que / de la que» con dont: l'appli dont je te parle.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3b78862f6f",
+   "es": "Hablas de usuarios, videollamadas y de guardar lo que te interesa.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "66c0f59435",
+   "es": "¿Qué significa «dont»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3d9ac7a050",
+   "es": "donde",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0ca3ed31d9",
+   "es": "Se dice parler de quelque chose: el de se convierte en dont. «L'appli que je te parle» es un error frecuente.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dont"
+  },
+  {
+   "id": "68f2e2a7fb",
+   "es": "Nadia publica en un foro su opinión sobre una app para aprender idiomas.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u8-avis"
+  },
+  {
+   "id": "1bebe95d6c",
+   "es": "¿Qué es lo que más le gusta a Nadia de Lingo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u8-avis"
+  },
+  {
+   "id": "cfdf35cae0",
+   "es": "Las videollamadas de diez minutos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u8-avis"
+  },
+  {
+   "id": "ddeb4bb1c8",
+   "es": "Las lecciones de gramática.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d309afbeb2",
+   "es": "Los juegos con amigos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1f2ee7fa2a",
+   "es": "Las fotos de otros países.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "66c096904c",
+   "es": "Nadia escribe «Ce que j'aime le plus, ce sont les appels vidéo de dix minutes».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u8-avis"
+  },
+  {
+   "id": "fd185fddaf",
+   "es": "¿Con quién se habla en Lingo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u8-avis"
+  },
+  {
+   "id": "4f9f8b63b0",
+   "es": "Con usuarios que viven en Quebec, Senegal o Bélgica.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u8-avis"
+  },
+  {
+   "id": "cd90879af5",
+   "es": "Con profesores de París.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0a5b912af7",
+   "es": "Sólo con los amigos de Nadia.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "11c45e2109",
+   "es": "Con usuarios que viven en España.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0da389c3dc",
+   "es": "Escribe «on parle avec des utilisateurs qui habitent au Québec, au Sénégal ou en Belgique», y es «l'appli dont tous mes amis parlent».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u8-avis"
+  },
+  {
+   "id": "527f3ef590",
+   "es": "¿Qué desventaja tiene la app?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u8-avis"
+  },
+  {
+   "id": "3f64156cda",
+   "es": "Gasta mucha batería.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u8-avis"
+  },
+  {
+   "id": "f4bbbddf6b",
+   "es": "Es cara.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "52aef1ad22",
+   "es": "No funciona en el metro.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5c844df653",
+   "es": "No se pueden guardar las palabras.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "068ac8e8ef",
+   "es": "Nadia escribe «L'inconvénient, c'est la batterie: après une heure, mon portable est à vingt pour cent».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u8-avis"
+  },
+  {
+   "id": "96d1e18cc0",
+   "es": "Puedes guardar la foto en tu celular.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu peux enregistrer la photo sur ton portable."
+  },
+  {
+   "id": "d37a9d3e98",
+   "es": "Guardar (un archivo, una foto) es enregistrer. Supprimer es borrar y publier, publicar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "enregistrer"
+  },
+  {
+   "id": "f6e0f799a0",
+   "es": "Di que haces una videollamada con tus padres todos los domingos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu fais souvent des appels vidéo?"
+  },
+  {
+   "id": "618f5e57b2",
+   "es": "Le jour où…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "511a9d3f51",
+   "es": "Usar où para el lugar y el tiempo, y celui qui / celle que.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "05e9537c88",
+   "es": "Où sirve para los lugares (la ville où j'habite) y también para el tiempo: le jour où (el día en que), le mois où, l'année où. Nunca se dice «le jour que». Celui qui / celle qui significan «el que / la que» cuando sigue un verbo; celui que / celle que, cuando sigue un sujeto. Concuerdan con lo que reemplazan: le fichier → celui, la photo → celle. Le fichier es el archivo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "02f7b0c672",
+   "es": "¿Qué archivo? El que te mandé ayer.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Quel fichier? Celui que je t'ai envoyé hier."
+  },
+  {
+   "id": "1652531d8e",
+   "es": "Dices «el día en que» con le jour où.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "68390ff449",
+   "es": "Señalas «el que / la que» con celui qui, celle que y compañía.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1720ea8bf5",
+   "es": "¿Qué significa «celui qui»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "493db851fd",
+   "es": "el mismo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "45bb1117dc",
+   "es": "Con una expresión de tiempo (le jour, le mois, l'année), el relativo es où: le jour où. «Le jour que» es un error.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "où"
+  },
+  {
+   "id": "d56b398937",
+   "es": "Le fichier es masculino, así que es celui. Celle reemplaza a un femenino (la photo) y ce que es «lo que», no «el que».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Celui"
+  },
+  {
+   "id": "abc27b7db6",
+   "es": "¿La foto? Es la que publiqué ayer.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "La photo? C'est celle que j'ai publiée hier."
+  },
+  {
+   "id": "ee18841447",
+   "es": "La photo es femenino: celle que. Fíjate también en publiée, que concuerda con la photo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "celle"
+  },
+  {
+   "id": "cadbf53a9d",
+   "es": "¿Qué significa «le fichier»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2ca34d955d",
+   "es": "la carpeta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fe1e8d3c26",
+   "es": "Es el día en que compré mi computadora.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "C'est le jour où j'ai acheté mon ordinateur."
+  },
+  {
+   "id": "8c5c40a59c",
+   "es": "Responde que quieres el que te mandó Sophie ayer (empieza con «Celui que»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quel fichier tu veux?"
+  },
+  {
+   "id": "b3e447c012",
+   "es": "Mon portable ne marche plus",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ccf354d726",
+   "es": "Pedir ayuda técnica: la batería, el cargador y las actualizaciones.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7347b97c69",
+   "es": "Para explicar un problema: mon portable ne marche plus (ya no funciona), je ne peux pas recharger la batterie. Recharger es cargar (el celular, la batería) y le chargeur, el cargador. Mettre à jour es actualizar: il faut mettre à jour l'appli; en passé composé, j'ai mis à jour (como j'ai mis de U1). Repaso de qui y que: une appli qui ne marche pas, le chargeur que j'ai acheté.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "553659a766",
+   "es": "Es el cargador que compré en el supermercado.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "C'est le chargeur que j'ai acheté au supermarché."
+  },
+  {
+   "id": "ed02fa29f0",
+   "es": "Explicas que tu celular no carga y preguntas por el cargador.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "aaef4c704a",
+   "es": "Dices que hay que actualizar una app con mettre à jour.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6c0f206ee6",
+   "es": "Mi batería está al cinco por ciento: tengo que cargar mi celular.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ma batterie est à cinq pour cent: je dois recharger mon portable."
+  },
+  {
+   "id": "1525831240",
+   "es": "Con la batería al cinco por ciento hay que cargar el celular: recharger. Supprimer es borrar y publier, publicar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "recharger"
+  },
+  {
+   "id": "3e3665dfe7",
+   "es": "Nadia llama al servicio técnico porque su celular no funciona. Yanis la atiende y la trata de vous.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u8-service"
+  },
+  {
+   "id": "88b9cf3cfb",
+   "es": "¿Cuál es el problema de Nadia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u8-service"
+  },
+  {
+   "id": "bf46bed595",
+   "es": "No puede cargar la batería del celular.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u8-service"
+  },
+  {
+   "id": "cf9b8e34e6",
+   "es": "La pantalla del celular está negra.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "76568567bd",
+   "es": "No puede descargar una app.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f2d579b92f",
+   "es": "Olvidó su contraseña.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "960e69f3a6",
+   "es": "Nadia dice «Mon portable ne marche plus: je ne peux pas recharger la batterie».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u8-service"
+  },
+  {
+   "id": "85b7569d6c",
+   "es": "¿Qué cargador usa Nadia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u8-service"
+  },
+  {
+   "id": "195cb8a838",
+   "es": "Uno que compró en el supermercado.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u8-service"
+  },
+  {
+   "id": "0f2046dce6",
+   "es": "El que recibió con el celular.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "00a4c60959",
+   "es": "El de su hermana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d19a7c74a3",
+   "es": "Uno que le regaló un amigo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ef165fd369",
+   "es": "Yanis pregunta si es el cargador que recibió con el celular y Nadia responde «Non, c'est celui que j'ai acheté au supermarché».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u8-service"
+  },
+  {
+   "id": "155886405d",
+   "es": "¿Qué le aconseja Yanis después de probar el otro cargador?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u8-service"
+  },
+  {
+   "id": "5028a48f50",
+   "es": "Actualizar el celular.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u8-service"
+  },
+  {
+   "id": "9aca79ea54",
+   "es": "Comprar un celular nuevo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ae225e71ca",
+   "es": "Borrar todas sus fotos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cec2ffb312",
+   "es": "Ir a la tienda.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5258d17006",
+   "es": "Yanis dice «Ensuite, mettez à jour votre portable: c'est ce que je conseille à tous les clients».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u8-service"
+  },
+  {
+   "id": "50c51e7476",
+   "es": "Después viene un sujeto (j'ai acheté): el relativo es que. Qui va directamente delante del verbo (un chargeur qui marche).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "que"
+  },
+  {
+   "id": "307ed6d2d9",
+   "es": "Tengo que cargar mi celular.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Je dois recharger mon portable."
+  },
+  {
+   "id": "f0d992b176",
+   "es": "Di que la vas a actualizar esta noche (empieza con «Je vais»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ton appli ne marche pas?"
+  },
+  {
+   "id": "32c6e3e9a1",
+   "es": "Je te l'envoie",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a7f36b6524",
+   "es": "Mandar enlaces y archivos con dos pronombres y seguir instrucciones.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "041389cb30",
+   "es": "Repaso: cuando hay dos pronombres, el orden es me / te / nous / vous + le / la / les + lui / leur. Le lien? Je te l'envoie (te lo mando). Le fichier? Je le lui envoie (se lo mando). Ojo: el español cambia «le lo» por «se lo», pero el francés no cambia nada: je le lui envoie. Le lien es el enlace: on clique sur le lien (se hace clic en el enlace).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "41b45880da",
+   "es": "¿El enlace? Te lo mando esta noche.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Le lien? Je te l'envoie ce soir."
+  },
+  {
+   "id": "e47447df05",
+   "es": "¿El archivo? Se lo mando mañana.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Le fichier? Je le lui envoie demain."
+  },
+  {
+   "id": "b67acee110",
+   "es": "Mandas cosas con dos pronombres: je te l'envoie, je le lui envoie.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f6c7b60230",
+   "es": "Sigues y das instrucciones para una videollamada.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2b28ebb372",
+   "es": "¿Qué significa «le lien»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f2706a4833",
+   "es": "Le fichier es masculino singular: le. El orden es le + lui: je le lui envoie. Les sería para varios archivos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "le"
+  },
+  {
+   "id": "67390e39ac",
+   "es": "Chloé, que vive en Burdeos, les explica a sus abuelos cómo hacer la videollamada del domingo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u8-appel"
+  },
+  {
+   "id": "c9fd2ac309",
+   "es": "¿Qué hay que hacer primero?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u8-appel"
+  },
+  {
+   "id": "3045e80bb0",
+   "es": "Cargar la computadora.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u8-appel"
+  },
+  {
+   "id": "d3a16a2c48",
+   "es": "Abrir la app.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ba34fd80dd",
+   "es": "Llamar a Chloé.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "33e3d3e0be",
+   "es": "Actualizar la app.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bcaefed1c2",
+   "es": "Chloé escribe «D'abord, rechargez l'ordinateur: un appel vidéo, ça prend beaucoup de batterie».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u8-appel"
+  },
+  {
+   "id": "e9fc2ebaf8",
+   "es": "¿Dónde está el enlace para la videollamada?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u8-appel"
+  },
+  {
+   "id": "b3147d74cd",
+   "es": "En un mensaje que les mandó Chloé.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u8-appel"
+  },
+  {
+   "id": "25858e2384",
+   "es": "En la app.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e0bfea8a14",
+   "es": "En un correo de la empresa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e249bff652",
+   "es": "En la pantalla de la computadora.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "27162fab65",
+   "es": "Chloé escribe «cliquez sur le lien que je vous ai envoyé par message».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u8-appel"
+  },
+  {
+   "id": "367a8b32a4",
+   "es": "¿Quién aparece en grande en la pantalla?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u8-appel"
+  },
+  {
+   "id": "6cec95eec8",
+   "es": "La persona que habla.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u8-appel"
+  },
+  {
+   "id": "e1ba496b71",
+   "es": "Chloé.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "de0fdb4291",
+   "es": "Los abuelos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "15abd5217b",
+   "es": "La persona que llama.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "424604e064",
+   "es": "Chloé escribe «Celui qui parle est en grand sur l'écran».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u8-appel"
+  },
+  {
+   "id": "5c6d562dde",
+   "es": "Se hace clic en un enlace: le lien. Le chargeur es el cargador y le commentaire, el comentario.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "lien"
+  },
+  {
+   "id": "8b86ff0e35",
+   "es": "Se lo mando mañana.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je le lui envoie demain."
+  },
+  {
+   "id": "8bcceafd88",
+   "es": "Di que sí, que se lo mandas esta noche (usa te l').",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu m'envoies le fichier?"
+  },
+  {
+   "id": "70e4417f40",
+   "es": "Recomienda una app",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "5cba7c6d0d",
+   "es": "Escríbele a un amigo una reseña breve de una app que usas (real o inventada): para qué sirve, qué es lo que más te gusta, qué no es tan bueno y a quién se la recomiendas. Usa relativos (qui, que, où, dont, ce que…).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "cc869112cc",
+   "es": "Usas una oración relativa (l'appli que…, qui…, où…, dont…, ce que…, celui qui…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "89eab55922",
+   "es": "Usas una palabra de tecnología (enregistrer, partager, publier, l'appel vidéo, le fichier, le lien…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "d1e03cdb47",
+   "es": "Uso qui delante de un verbo y que delante de un sujeto (une appli qui marche, l'appli que j'utilise).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "1048704a22",
+   "es": "Uso dont con parler de (l'appli dont je t'ai parlé) y où para el lugar y el tiempo (le jour où).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "6090ffdc64",
+   "es": "Uso ce que / ce qui para decir «lo que».",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "db2e75d330",
+   "es": "Escritura libre: la tecnología en tu vida",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "48e05583e2",
+   "es": "Escribe sobre el lugar de la tecnología en tu vida: qué aparatos y apps usas, cómo hablas con tu familia y tus amigos, qué publicas o compartes en las redes y qué te preocupa. No hay una respuesta correcta: compara tu texto con el modelo y repasa la lista.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "685793978c",
+   "es": "Pista: describe con qui, que, où, dont o ce que (l'appli que j'utilise…, ce que j'aime…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "e53ffd4d89",
+   "es": "Pista: da tu opinión o di qué te preocupa (à mon avis…, ça m'inquiète, j'ai peur que…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "3927f8ff1d",
+   "es": "Pista: unas 90 palabras",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "0bd63746cd",
+   "es": "Uso qui, que, où y ce que para unir mis ideas.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "637a82da51",
+   "es": "Uso plus…, moins… o de plus en plus para hablar de mis hábitos.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "c7eda73f9f",
+   "es": "Doy mi opinión o digo qué me preocupa (à mon avis…, ce qui m'inquiète, c'est…).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "fr.stim.b1-u8-freres": {
+   "setting": "Inès encuentra a su hermano menor, Lucas, con el celular a medianoche.",
+   "lines": [
+    "Inès: Lucas, tu es encore sur ton portable? Il est minuit!",
+    "Lucas: Je regarde les commentaires sur la photo que j'ai publiée ce soir.",
+    "Inès: Tu passes ta vie sur les réseaux sociaux. Ce qui m'inquiète, c'est que tu ne dors pas assez.",
+    "Lucas: Mais tous mes copains sont en ligne le soir! Et moi, j'aime partager mes photos.",
+    "Inès: D'accord, mais pense à ce que tu publies. Un jour, un patron va peut-être lire tout ça.",
+    "Lucas: Tu as raison. Je vais supprimer la photo de la fête.",
+    "Inès: Bonne idée. Et maintenant, recharge ton portable et dors!"
+   ]
+  },
+  "fr.stim.b1-u8-avis": {
+   "setting": "Nadia publica en un foro su opinión sobre una app para aprender idiomas.",
+   "lines": [
+    "J'utilise Lingo depuis six mois: c'est l'appli dont tous mes amis parlent.",
+    "C'est une appli gratuite: on parle avec des utilisateurs qui habitent au Québec, au Sénégal ou en Belgique.",
+    "Ce que j'aime le plus, ce sont les appels vidéo de dix minutes.",
+    "On peut aussi enregistrer les mots et les écouter dans le métro.",
+    "L'inconvénient, c'est la batterie: après une heure, mon portable est à vingt pour cent.",
+    "Je la recommande si vous voulez parler une langue sans payer."
+   ]
+  },
+  "fr.stim.b1-u8-service": {
+   "setting": "Nadia llama al servicio técnico porque su celular no funciona. Yanis la atiende y la trata de vous.",
+   "lines": [
+    "Yanis: Service client, bonjour. Qu'est-ce qui ne marche pas?",
+    "Nadia: Bonjour, monsieur. Mon portable ne marche plus: je ne peux pas recharger la batterie.",
+    "Yanis: C'est le chargeur que vous avez reçu avec le portable?",
+    "Nadia: Non, c'est celui que j'ai acheté au supermarché.",
+    "Yanis: Alors, le problème, c'est peut-être le chargeur. Essayez avec celui que vous avez reçu.",
+    "Nadia: D'accord. Et ensuite?",
+    "Yanis: Ensuite, mettez à jour votre portable: c'est ce que je conseille à tous les clients.",
+    "Nadia: Et si ça ne marche pas?",
+    "Yanis: Alors appelez-nous, et on va trouver une solution."
+   ]
+  },
+  "fr.stim.b1-u8-appel": {
+   "setting": "Chloé, que vive en Burdeos, les explica a sus abuelos cómo hacer la videollamada del domingo.",
+   "lines": [
+    "D'abord, rechargez l'ordinateur: un appel vidéo, ça prend beaucoup de batterie.",
+    "Ensuite, ouvrez l'appli dont je vous ai parlé.",
+    "Si l'appli n'est pas à jour, il faut la mettre à jour.",
+    "Après, cliquez sur le lien que je vous ai envoyé par message.",
+    "Celui qui parle est en grand sur l'écran.",
+    "Si ça ne marche pas, appelez-moi sur mon portable. Bisous, Chloé"
+   ]
+  }
+ }
+}

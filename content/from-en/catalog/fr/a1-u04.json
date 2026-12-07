@@ -1,0 +1,1322 @@
+{
+ "unit": "a1-u04",
+ "level": "A1",
+ "titleTarget": "La famille",
+ "strings": [
+  {
+   "id": "90a8f76cc1",
+   "es": "La familia",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "La famille"
+  },
+  {
+   "id": "60fabaf3d3",
+   "es": "La familia, los posesivos (mon / ma / mes, ton / ta / tes, son / sa / ses), il s'appelle y j'ai un frère. Falso amigo: les parents. Le fils y la fille.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "1c314e152f",
+   "es": "Puedes presentar a tu familia, decir cómo se llaman y cuántos años tienen, y preguntar por la familia de otra persona.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "d84030b52e",
+   "es": "Los posesivos",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "d2bd24f7f0",
+   "es": "El posesivo concuerda con la cosa o la persona poseída, no con quien la posee: mon père, ma mère, mes parents (mi, mis); ton / ta / tes (tu, tus); son / sa / ses (su, sus). Por eso son père es «su papá» tanto de Hugo como de Léa, y sa mère es «su mamá» aunque hable de un hombre. Delante de vocal se usa mon, ton, son aunque la palabra sea femenina: mon amie, nunca «ma amie». Para presentar: c'est mon frère, voici ma famille. Ojo con el falso amigo: les parents son los padres (no los parientes).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "06f0ca1919",
+   "es": "Es mi papá.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "C'est mon père."
+  },
+  {
+   "id": "496ea24bfd",
+   "es": "Esta es mi hermana y estos son mis padres.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Voici ma sœur et mes parents."
+  },
+  {
+   "id": "1034bab70b",
+   "es": "Su mamá se llama Anne.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Sa mère s'appelle Anne."
+  },
+  {
+   "id": "f233cbc91c",
+   "es": "la familia",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la famille"
+  },
+  {
+   "id": "d4ea129f81",
+   "es": "Esta es mi familia.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Voici ma famille."
+  },
+  {
+   "id": "3baef21b5d",
+   "es": "el padre",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le père"
+  },
+  {
+   "id": "a31c14aca6",
+   "es": "el papá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le père"
+  },
+  {
+   "id": "623555d4f5",
+   "es": "la madre",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la mère"
+  },
+  {
+   "id": "c8db4ff686",
+   "es": "la mamá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la mère"
+  },
+  {
+   "id": "c988dcf3b3",
+   "es": "Mi mamá es argentina.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ma mère est argentine."
+  },
+  {
+   "id": "4184e68671",
+   "es": "los padres",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "les parents"
+  },
+  {
+   "id": "ac9929cba6",
+   "es": "Estos son mis padres.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Voici mes parents."
+  },
+  {
+   "id": "4190bfab22",
+   "es": "el hermano",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le frère"
+  },
+  {
+   "id": "020e857bd3",
+   "es": "Tengo un hermano.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'ai un frère."
+  },
+  {
+   "id": "30b1ec65de",
+   "es": "la hermana",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la sœur"
+  },
+  {
+   "id": "8f642a65fd",
+   "es": "Mi hermana tiene doce años.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ma sœur a douze ans."
+  },
+  {
+   "id": "3f9ffe939f",
+   "es": "el hijo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "le fils"
+  },
+  {
+   "id": "8a00354ca2",
+   "es": "Tiene un hijo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il a un fils."
+  },
+  {
+   "id": "375e8fddcf",
+   "es": "la hija",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la fille"
+  },
+  {
+   "id": "a6ddfcd7c1",
+   "es": "la chica",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la fille"
+  },
+  {
+   "id": "1bb56bfb49",
+   "es": "Es mi hija, Chloé.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "C'est ma fille, Chloé."
+  },
+  {
+   "id": "20ec21200a",
+   "es": "el marido",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le mari"
+  },
+  {
+   "id": "be6a6f8f0f",
+   "es": "el esposo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le mari"
+  },
+  {
+   "id": "8bc23c3821",
+   "es": "Paul es el marido de Claire.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Paul est le mari de Claire."
+  },
+  {
+   "id": "dd6fa6c709",
+   "es": "la mujer",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la femme"
+  },
+  {
+   "id": "ee144dbdbf",
+   "es": "la esposa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la femme"
+  },
+  {
+   "id": "52131de5b9",
+   "es": "Claire es la esposa de Paul.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Claire est la femme de Paul."
+  },
+  {
+   "id": "f4a43dfe40",
+   "es": "el abuelo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le grand-père"
+  },
+  {
+   "id": "92fef71046",
+   "es": "Mi abuelo es italiano.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mon grand-père est italien."
+  },
+  {
+   "id": "226e511b75",
+   "es": "la abuela",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la grand-mère"
+  },
+  {
+   "id": "6805402147",
+   "es": "Mi abuela habla español.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ma grand-mère parle espagnol."
+  },
+  {
+   "id": "67203e4769",
+   "es": "el niño",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "l'enfant"
+  },
+  {
+   "id": "22f7ef7928",
+   "es": "la niña",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "l'enfant"
+  },
+  {
+   "id": "ab625fb452",
+   "es": "el nene",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "l'enfant"
+  },
+  {
+   "id": "c06b167dce",
+   "es": "¿Tiene hijos?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Vous avez des enfants?"
+  },
+  {
+   "id": "eee1c1ade6",
+   "es": "mi",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "mon / ma"
+  },
+  {
+   "id": "857f1a617c",
+   "es": "Son mi hermano y mi hermana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "C'est mon frère et ma sœur."
+  },
+  {
+   "id": "d5519d3c29",
+   "es": "mis",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "mes"
+  },
+  {
+   "id": "e9e766b7af",
+   "es": "Estas son mis hermanas.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Voici mes sœurs."
+  },
+  {
+   "id": "764c4c7b78",
+   "es": "tu",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ton / ta"
+  },
+  {
+   "id": "a65a1aa587",
+   "es": "¿Es tu hermana?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "C'est ta sœur?"
+  },
+  {
+   "id": "0a64ce1085",
+   "es": "su",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "son / sa"
+  },
+  {
+   "id": "79f90e7046",
+   "es": "¿Léa? Su papá se llama Marc.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Léa? Son père s'appelle Marc."
+  },
+  {
+   "id": "c1b8cb30b0",
+   "es": "se llama",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "il s'appelle"
+  },
+  {
+   "id": "ef9b704077",
+   "es": "él se llama",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "il s'appelle"
+  },
+  {
+   "id": "e15b6c28bd",
+   "es": "ella se llama",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "il s'appelle"
+  },
+  {
+   "id": "c219ebcb59",
+   "es": "Se llama Hugo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il s'appelle Hugo."
+  },
+  {
+   "id": "cccb324f6d",
+   "es": "el perro",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "le chien"
+  },
+  {
+   "id": "456a7e515a",
+   "es": "Tengo un perro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'ai un chien."
+  },
+  {
+   "id": "b7860db99d",
+   "es": "el gato",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "le chat"
+  },
+  {
+   "id": "a335424723",
+   "es": "Mi gato tiene tres años.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Mon chat a trois ans."
+  },
+  {
+   "id": "9502f273dc",
+   "es": "Ma famille",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "0ac33cffb8",
+   "es": "Presentar a tus padres con mon, ma y mes.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3f4bde53de",
+   "es": "Le père es el padre y la mère, la madre (la è es una e abierta). Les parents son los padres: es un falso amigo, no significa parientes. Mi se dice mon con palabras masculinas (mon père), ma con femeninas (ma mère) y mes en plural (mes parents). Para presentar: c'est mon père (es mi papá) o voici ma famille (esta es mi familia).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8ebbf40012",
+   "es": "Presentas a tu familia con c'est y voici.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "70f041bad5",
+   "es": "Eliges mon, ma o mes según la palabra que sigue.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "69bb28d677",
+   "es": "¿Qué significa «la mère»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "77a3136992",
+   "es": "¿Qué significa «les parents»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1c237f78d0",
+   "es": "los parientes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1e50389656",
+   "es": "Falso amigo: les parents son el padre y la madre, no los parientes.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "les parents"
+  },
+  {
+   "id": "29eccd7c53",
+   "es": "Mon es una vocal nasal; ma termina en a abierta.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "C'est mon père."
+  },
+  {
+   "id": "18649ea0d1",
+   "es": "Es mi mamá.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "C'est ma mère."
+  },
+  {
+   "id": "1bae1f16d6",
+   "es": "Mère es femenino: ma mère.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ma"
+  },
+  {
+   "id": "9573563f34",
+   "es": "Parents es plural: mes parents.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mes"
+  },
+  {
+   "id": "a82706e272",
+   "es": "¿Qué significa «mes»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a0c37dc86b",
+   "es": "¿Es la mamá de Léa? (Responde que no, que es tu mamá.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "C'est la mère de Léa?"
+  },
+  {
+   "id": "7109f56caa",
+   "es": "J'ai un frère",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7d3c29705a",
+   "es": "Hablar de hermanos e hijos con avoir.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "cb1047cf3e",
+   "es": "Con avoir dices quién está en tu familia: j'ai un frère, j'ai une sœur. Le fils es el hijo: la l no suena y la s final sí (una excepción). La fille es la hija (también la chica): la ll suena como una y. En sœur, œ es una vocal que no existe en español: se dice con la boca redondeada. L'enfant es el niño o la niña; para preguntar si alguien tiene hijos: vous avez des enfants?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e686c8adeb",
+   "es": "Tengo un hermano y una hermana.",
+   "kinds": [
+    "example"
+   ],
+   "target": "J'ai un frère et une sœur."
+  },
+  {
+   "id": "57ec570495",
+   "es": "Dices cuántos hermanos o hijos tienes con j'ai.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "717e2f5e74",
+   "es": "Pronuncias le fils con s y la fille con sonido y.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "94715b52bb",
+   "es": "¿Qué significa «la sœur»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "57276b95f6",
+   "es": "En fils la s final suena y la l no; en fille, la ll suena como y.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "le fils"
+  },
+  {
+   "id": "1bbd0360e9",
+   "es": "Tengo un hermano y dos hermanas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "J'ai un frère et deux sœurs."
+  },
+  {
+   "id": "cc90c6891b",
+   "es": "Con deux va el plural: sœurs. La s del plural no suena, pero se escribe.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sœurs"
+  },
+  {
+   "id": "f6b3b79779",
+   "es": "Para preguntar por los hijos en general se usa des enfants, en plural.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "enfants"
+  },
+  {
+   "id": "4ca2c89718",
+   "es": "¿Qué significa «l'enfant»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "81788ffb5c",
+   "es": "Deux termina en vocal; douze, con sonido z.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "J'ai deux frères."
+  },
+  {
+   "id": "8da54735c3",
+   "es": "Tengo un hijo y una hija.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "J'ai un fils et une fille."
+  },
+  {
+   "id": "efb9098aef",
+   "es": "Tengo una hermana.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "J'ai une sœur."
+  },
+  {
+   "id": "df87c29777",
+   "es": "¿Tienes hermanos? (Responde que tienes un hermano y una hermana.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu as des frères?"
+  },
+  {
+   "id": "b5969a723a",
+   "es": "Ton mari, ta grand-mère",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9fad1eee1d",
+   "es": "Hablar de la pareja y los abuelos, y preguntar con ton, ta y tes.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "951269f9b2",
+   "es": "Le mari es el marido y la femme, la mujer o la esposa (en femme la e suena como a). Los abuelos: le grand-père y la grand-mère; los dos juntos, les grands-parents. Para tu: ton con palabras masculinas (ton mari), ta con femeninas (ta grand-mère) y tes en plural (tes grands-parents). La d de grand no suena.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8719a6e0a8",
+   "es": "¿Es tu marido?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "C'est ton mari?"
+  },
+  {
+   "id": "0154e9a70e",
+   "es": "Mi abuela es italiana.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Ma grand-mère est italienne."
+  },
+  {
+   "id": "801c5b832a",
+   "es": "Nombras a la pareja y a los abuelos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c2113c844e",
+   "es": "Preguntas por la familia de otro con ton, ta y tes.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "efe14bb7d2",
+   "es": "¿Qué significa «le grand-père»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2a59faa641",
+   "es": "Mari es masculino: ton mari.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ton"
+  },
+  {
+   "id": "56aebef269",
+   "es": "La femme es la mujer y también la esposa. Le mari es el marido.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "femme"
+  },
+  {
+   "id": "b1ed4acf43",
+   "es": "¿Qué significa «ton / ta»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4bb172a5f6",
+   "es": "¡Aquí están tus abuelos, Hugo!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Voici tes grands-parents, Hugo!"
+  },
+  {
+   "id": "7bd88ef522",
+   "es": "Grands-parents es plural: tes grands-parents.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tes"
+  },
+  {
+   "id": "cd3c3519be",
+   "es": "¿Tu esposa habla francés?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ta femme parle français?"
+  },
+  {
+   "id": "3fdd38f27b",
+   "es": "¿Tu abuelo es francés? (Responde que no, que es español.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ton grand-père est français?"
+  },
+  {
+   "id": "872e669b3a",
+   "es": "Il s'appelle Marc",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "78f1e957b3",
+   "es": "Decir cómo se llama alguien y usar son y sa.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8177e674ba",
+   "es": "Para decir el nombre de otra persona: il s'appelle Marc, elle s'appelle Chloé. Su se dice son, sa o ses según la palabra que sigue, no según quién la posee: son père es su papá (de Léa o de Hugo) y sa mère, su mamá. Delante de vocal se usa mon, ton, son aunque la palabra sea femenina: mon amie Inès, nunca «ma amie».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f02890b7df",
+   "es": "Se llama Marc.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Il s'appelle Marc."
+  },
+  {
+   "id": "cfabafbb4e",
+   "es": "¿Hugo? Su mamá se llama Anne.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Hugo? Sa mère s'appelle Anne."
+  },
+  {
+   "id": "ddb8f57031",
+   "es": "Dices cómo se llama alguien con il s'appelle o elle s'appelle.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c5efa544d8",
+   "es": "Eliges son o sa por la palabra que sigue, no por el dueño.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d4c20ac62d",
+   "es": "¿Qué significa «il s'appelle»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6dac4e252d",
+   "es": "tiene",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4b37f61075",
+   "es": "Père es masculino: son père, aunque sea el papá de Léa.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Son"
+  },
+  {
+   "id": "3187e50450",
+   "es": "Mère es femenino: sa mère, aunque sea la mamá de Hugo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Sa"
+  },
+  {
+   "id": "d4710f2716",
+   "es": "Léa le muestra a Hugo una foto de su familia.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u4-photo"
+  },
+  {
+   "id": "23a53b8e9a",
+   "es": "¿Cómo se llama el papá de Léa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u4-photo"
+  },
+  {
+   "id": "4ccdc9ac78",
+   "es": "Marc.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u4-photo"
+  },
+  {
+   "id": "8c2e91774d",
+   "es": "Anne.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "64a7ad96dd",
+   "es": "Hugo pregunta «C'est ton père?» y Léa responde «Oui. Il s'appelle Marc».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u4-photo"
+  },
+  {
+   "id": "617cb11d6e",
+   "es": "¿Quién es Chloé?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u4-photo"
+  },
+  {
+   "id": "b0b09db324",
+   "es": "La hermana de Léa.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u4-photo"
+  },
+  {
+   "id": "1f5b22dc4b",
+   "es": "La mamá de Léa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "339cfe4951",
+   "es": "La hija de Hugo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8ded06f4bd",
+   "es": "Una amiga de Léa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6c4840813e",
+   "es": "Léa dice «C'est ma sœur. Elle s'appelle Chloé».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u4-photo"
+  },
+  {
+   "id": "e27088e71a",
+   "es": "¿Cuántos años tiene Chloé?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u4-photo"
+  },
+  {
+   "id": "61b26e4420",
+   "es": "Ocho.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u4-photo"
+  },
+  {
+   "id": "8a12053684",
+   "es": "Léa dice «Elle a huit ans».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u4-photo"
+  },
+  {
+   "id": "4f85c68012",
+   "es": "Esta es mi amiga Inès.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Voici mon amie Inès."
+  },
+  {
+   "id": "6598c4a656",
+   "es": "Amie empieza con vocal: mon amie, aunque sea femenino. «Ma amie» no se dice.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mon"
+  },
+  {
+   "id": "24fc7fe27b",
+   "es": "Su hermano se llama Lucas.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Son frère s'appelle Lucas."
+  },
+  {
+   "id": "3ca81c9098",
+   "es": "¿Cómo se llama tu mamá? (Responde que se llama Marie.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ta mère s'appelle comment?"
+  },
+  {
+   "id": "b3cb33a13d",
+   "es": "Mon chien et mon chat",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2ce531623c",
+   "es": "Hablar de las mascotas y describir a tu familia.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "eb2f08da47",
+   "es": "Le chien es el perro y le chat, el gato: en chat la t final no suena. Las mascotas también entran en la familia: j'ai un chien, mon chat a trois ans. Con ses hablas de varias cosas de otra persona: Léa et ses parents (Léa y sus padres).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "60156e3221",
+   "es": "Tengo un perro y dos gatos.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "J'ai un chien et deux chats."
+  },
+  {
+   "id": "3d2b395ea3",
+   "es": "Hablas de tus mascotas con le chien y le chat.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e112025ad2",
+   "es": "Entiendes una descripción corta de una familia.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e6d93d3868",
+   "es": "¿Qué significa «le chat»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d2406c38fa",
+   "es": "¿Qué muestra la imagen?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "057141bff5",
+   "es": "Thomas describe a su familia en un trabajo para la clase de francés.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u4-famille"
+  },
+  {
+   "id": "ee6c2f7cc0",
+   "es": "¿De dónde es la mamá de Thomas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u4-famille"
+  },
+  {
+   "id": "a2f5c5333e",
+   "es": "De Argentina.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u4-famille"
+  },
+  {
+   "id": "b9c96d4758",
+   "es": "De Francia.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6cd0924ddc",
+   "es": "De Italia.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7d95fed179",
+   "es": "Thomas escribe «ma mère est argentine».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u4-famille"
+  },
+  {
+   "id": "b92a65997a",
+   "es": "¿Cuántos años tiene la hermana de Thomas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u4-famille"
+  },
+  {
+   "id": "e41ad6f306",
+   "es": "Escribe «J'ai une sœur, Léa. Elle a onze ans».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u4-famille"
+  },
+  {
+   "id": "54dfd44de6",
+   "es": "¿Quién es Rex?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u4-famille"
+  },
+  {
+   "id": "24c68f3bf0",
+   "es": "El perro de Thomas.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u4-famille"
+  },
+  {
+   "id": "57ca735c6c",
+   "es": "El gato de Thomas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ebcb817779",
+   "es": "El hermano de Thomas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2d95efac4f",
+   "es": "El abuelo de Thomas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2312331c8b",
+   "es": "El texto termina con «Et voici Rex, mon chien!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u4-famille"
+  },
+  {
+   "id": "ec76ab59c0",
+   "es": "Aquí están Léa y sus padres.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Voici Léa et ses parents."
+  },
+  {
+   "id": "168d56f53a",
+   "es": "Parents es plural: ses parents (sus padres).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ses"
+  },
+  {
+   "id": "c0376eeea2",
+   "es": "Mi perro tiene cinco años.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mon chien a cinq ans."
+  },
+  {
+   "id": "280a1d8c4e",
+   "es": "¿Tiene hijos? (Responde que sí: un hijo y una hija.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vous avez des enfants?"
+  },
+  {
+   "id": "1beda43ddd",
+   "es": "Tu familia",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "ddefa37bd7",
+   "es": "Presenta a tu familia: quiénes son y cómo se llaman. Usa mon, ma y mes.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "1b61d44bbe",
+   "es": "Usas mon, ma o mes (mon père, ma sœur…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "42cdae42dc",
+   "es": "Dices cómo se llama alguien (il s'appelle… / elle s'appelle…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "1e680724f7",
+   "es": "Uso ma con femeninos, mon con masculinos y mes con plurales.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "780f9d2ee5",
+   "es": "Para la edad uso avoir: elle a douze ans.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "fr.stim.a1-u4-photo": {
+   "setting": "Léa le muestra a Hugo una foto de su familia.",
+   "lines": [
+    "Léa: Voici ma famille!",
+    "Hugo: C'est ton père?",
+    "Léa: Oui. Il s'appelle Marc. Et voici ma mère, Anne.",
+    "Hugo: Et la fille?",
+    "Léa: C'est ma sœur. Elle s'appelle Chloé. Elle a huit ans."
+   ]
+  },
+  "fr.stim.a1-u4-famille": {
+   "setting": "Thomas describe a su familia en un trabajo para la clase de francés.",
+   "lines": [
+    "Je m'appelle Thomas et j'habite à Lyon.",
+    "Mon père est français et ma mère est argentine.",
+    "J'ai une sœur, Léa. Elle a onze ans.",
+    "Ma grand-mère parle espagnol.",
+    "Et voici Rex, mon chien!"
+   ]
+  }
+ }
+}

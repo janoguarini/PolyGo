@@ -1,0 +1,103 @@
+# Brief for translators: course support layer Spanish → English — read fully
+
+Repo c:/Users/janog/Desktop/Polygo. The app teaches languages. The French course (A1–B1) was written for
+Spanish speakers: everything the learner reads *about* the French (translations, instructions,
+explanations, comprehension questions, writing-task instructions) is in Spanish. You localize that
+support layer into **English, for English speakers (US first, UK too) who learn French**. The French
+itself (words, sentences, audio, answers) never changes.
+
+Input per unit: `content/from-en/catalog/<target>/<unit>.json`:
+- `strings`: `[{ id, es, kinds, target? }]`. `es` = the Spanish text; `target` = the French it goes with
+  (given for the word, the answer, or a comprehension stimulus id).
+- `stimuli`: comprehension texts (in French) referenced by `context.*` strings.
+
+Output per unit: `content/from-en/<target>/<unit>.json` (2-space JSON, UTF-8):
+```json
+{ "unit": "a1-u01",
+  "strings": { "<id>": "English text, for EVERY id of the catalog" },
+  "accepted": { "<French word text exactly as in the course>": ["other valid English translations"] },
+  "notes": "doubts for the human review, in Spanish" }
+```
+
+## Rules
+
+1. **Adapt, don't calque.** Rewrite comparisons with Spanish («como en español», tú/usted, ser/estar,
+   género como en español, «ojo, no es como…») as comparisons with ENGLISH, or drop them when they
+   don't help an English speaker. Explain what is hard *for an English speaker*: grammatical gender
+   and agreement, tu vs vous (English has one "you"), the subjunctive, passé composé vs imparfait,
+   être/avoir as auxiliaries, reflexive verbs, liaison, silent letters, false friends from English
+   (actually ≠ actuellement, library ≠ librairie, eventually ≠ éventuellement, sensible ≠ sensible,
+   attend ≠ attendre, college ≠ collège, deception ≠ déception, rest ≠ rester, journey ≠ journée,
+   sympathetic ≠ sympathique, coin ≠ coin, pain ≠ pain, assist ≠ assister…).
+2. **The French is untouched.** French words and sentences inside a string stay exactly as they are
+   (same accents, apostrophes, spaces, «guillemets» or *asterisks* around them). A string that is all
+   French is returned identical. Keep emoji, "…", "___", numbers, names and places.
+3. **Same meaning as the French (`target`).** No information added or lost.
+4. **The learner must be able to reach the exact French answer.** English loses information that
+   Spanish carried. In `exercise.source` (sentence the learner translates INTO French), and in hints,
+   add a short cue in parentheses whenever the French answer depends on something English does not
+   show:
+   - formality / number of "you": "Are you tired? (informal)", "(formal)", "(you all)";
+   - gender of the speaker or of "you"/"they": "I'm tired. (said by a woman)", "they (women)";
+   - anything else Spanish made explicit (e.g. "ellas"). Read the `target` answer to decide.
+   Do NOT add cues that the Spanish didn't need and the answer doesn't need.
+5. **Options and pairs stay distinct.** In one exercise, the options (`exercise.option`) and the right
+   side of match pairs (`exercise.pair`) must remain different from each other in English. When two
+   Spanish texts collapse into one English text ("tú" / "usted" → "you"), disambiguate: "you
+   (informal)" / "you (formal)". The validator reports collisions.
+6. **Kinds.**
+   - `word.translation`: the English meaning of the French word (`target`), short, as in a
+     dictionary: "hello", "to eat", "the bread". Infinitives with "to".
+   - `word.accepted`: other accepted translations of the word. A Spanish-only variant with no English
+     equivalent may be `""` (dropped). Add more common English translations in `accepted`, keyed by
+     the French word text (e.g. `"salut": ["hi", "bye"]`).
+   - `word.example` / `example`: translation of the French example sentence.
+   - `exercise.option` / `exercise.pair`: an answer the learner picks: concise, natural.
+   - `exercise.cue`: a hint in parentheses inside a French sentence ("Je ___ (ser) étudiant" →
+     translate only the cue: "to be").
+   - `context.speaker`: names stay identical; Spanish labels ("Anuncio", "Camarero") are translated.
+   - `context.setting` / `context.question`: scene and question for the French stimulus.
+   - `writing.*`: writing tasks (title, instructions, glossary meaning, requirement labels, checklist).
+   - `exercise.prompt` / `lesson.*` / `unit.*` / `grammar.*`: instructions and teaching text.
+7. **Style.** American English spelling, friendly, clear, second person "you", short sentences, like a
+   good app (Duolingo-like tone, not academic). Imperatives for instructions: "Translate into French",
+   "Complete the sentence", "Listen and choose what you hear", "Match each word with its meaning",
+   "Put the words in order", "Write the whole word", "What does “X” mean?", "Answer in French",
+   "Read and answer", "Listen and answer", "Review". Use “curly quotes” for English; leave French
+   quoted as it was. Grammar terms: "passé composé", "imparfait", "subjunctive", "conditional",
+   "future", "near future (aller + infinitive)", "reflexive verbs", "direct/indirect object
+   pronouns", "agreement".
+8. **Doubts** go in `notes` (in Spanish). Never invent a French rule; if the Spanish source has an error,
+   translate faithfully when possible and report it in `notes`.
+
+## Workflow
+
+- Read the catalog file of each of your units, write the output file, then validate:
+  `npx tsx scripts/from-en-check.ts fr <your units>` until 0 problems. ("sin traducir" counts other
+  agents' units: ignore it.) The Spanish-residue check is heuristic: if it flags something that is
+  correct (e.g. a French or English word), reword if possible; otherwise report it.
+- Write with a script or the Write tool; JSON must parse. Edit ONLY `content/from-en/fr/<your units>.json`.
+  Scratch files only in a subfolder of the scratchpad named after your units.
+- Report: per-unit counts, validator result, 5 key adaptation choices, problems found in the source.
+
+## Portuguese (pt) — Brazilian Portuguese course
+
+The course teaches **Brazilian Portuguese** (você, ônibus, celular…). Everything above applies; replace
+the French examples with these:
+- What is hard for an English speaker: gender and agreement, ser vs estar (English has one "to be"),
+  você/vocês vs tu (Brazil uses você with the 3rd person verb), contractions (no, na, do, da, pelo,
+  num), the personal infinitive, the subjunctive (que eu fale, se eu falasse, quando eu falar),
+  pretérito perfeito vs imperfeito, nasal vowels (ão, ãe, õe, -em), object pronoun placement (Brazilian
+  "me ajuda" vs European "ajuda-me"), "a gente" = "we" (informal).
+- False friends from English: pretender ≠ pretend, puxar ≠ push, parentes ≠ parents, livraria ≠
+  library, atualmente ≠ actually, eventualmente ≠ eventually, realizar ≠ realize, assistir ≠ assist,
+  esquisito ≠ exquisite, costume ≠ costume, fábrica ≠ fabric, data ≠ data, novela ≠ novel, educado ≠
+  educated, injúria ≠ injury, sensível ≠ sensible, apontamento, collar…
+- Cues in `exercise.source`: "(informal)" is rarely needed (você covers both), but add "(you all)"
+  for vocês, "(said by a woman)" when the answer is obrigada/cansada/pronta…, "(a woman)" for
+  professora/amiga, "(we, informal: a gente)" when the answer uses a gente, "(use estar)" only if
+  the English could reasonably lead to the other verb.
+- Grammar terms: "present tense", "preterite (pretérito perfeito)", "imperfect (imperfeito)",
+  "subjunctive", "future subjunctive", "personal infinitive", "contractions".
+- Validate with `npx tsx scripts/from-en-check.ts pt <your units>`. The French typography rules don't
+  apply: use “curly quotes” in English.

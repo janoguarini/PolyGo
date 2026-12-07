@@ -1,0 +1,76 @@
+# Cursos para angloparlantes: francés, italiano, portugués, chino, alemán y japonés desde inglés
+
+Estado (2026-12-07): **francés listo en local** (42 unidades traducidas y validadas, carga probada en
+PGlite); **portugués en traducción**. Nada aplicado en producción. Los cursos están **ocultos**: salen
+con la versión nueva de la app, cuando el dueño lo decida.
+
+Archivos del francés:
+- Alta de cursos: `supabase/migrations/20270313120000_from_en_courses.sql` (fr-from-en y pt-from-en ocultos).
+- Carga: `supabase/migrations/20270313120100_fr_from_en.sql` (9,9 MB: 42 unidades · 480 lecciones ·
+  752 palabras · 4.198 ejercicios · 3.371 ítems, todo sin publicar). Se aplica por psql.
+- Publicación: `supabase/pending/20270313120200_publish_fr_from_en.sql` (no se aplica hasta la versión nueva).
+- Pruebas: `content/__tests__/fromEn.test.ts`, `supabase/tests/fromEnContent.test.mjs`.
+
+**Decisión del dueño (2026-12-07):** «poner todos los idiomas que están en español en el inglés», para
+abrir la app a quienes hablan inglés y quieren aprender otro idioma. Orden: **piloto francés**
+(sistema completo: traducción, validador, carga, pruebas); validado eso, los otros cinco en paralelo.
+Toda escritura en producción, despliegue o build pide autorización aparte.
+
+| Curso        | Prefijo | Niveles | Estado en la app |
+| ------------ | ------- | ------- | ---------------- |
+| `fr-from-en` | `fre`   | A1–B1   | oculto; listo en local |
+| `it-from-en` | `ite`   | A1–B1   | pendiente        |
+| `pt-from-en` | `pte`   | A1–B1   | oculto; traduciendo |
+| `zh-from-en` | `zhe`   | A1–B1   | pendiente        |
+| `de-from-en` | `dee`   | A1–B1   | pendiente (el alemán sigue oculto) |
+| `ja-from-en` | `jae`   | A1–B1   | pendiente (el japonés sigue oculto) |
+
+## 1. Enfoque: localizar, no reescribir
+
+Igual que el inglés para pt/it/fr (docs/EN_MULTI_SOURCE.md), pero al revés: el curso de siempre
+(desde español) **queda igual en el idioma que se enseña** (palabras, oraciones, audios, respuestas) y
+sólo se reescribe la capa de apoyo (traducciones, consignas, explicaciones, preguntas de comprensión,
+tareas de escritura) **al inglés**. Los audios del bucket `tts` se reusan: cada clip se identifica por
+su texto en el idioma que se enseña.
+
+## 2. Piezas (content/from-en/)
+
+- `namespaces.ts`: prefijos por curso y `contentLanguage(ns)`: con el prefijo, el generador de repasos
+  (content/path.ts, content/builders.ts) usa la configuración del destino con apoyo en inglés
+  («Translate into French», «Review 1»…). Los cursos de siempre no cambian.
+- `sources.ts`: el curso desde español de cada idioma, unidad por unidad (`a1-u01` … `b1-u12`), y sus
+  tareas de escritura. Hoy: francés (42 unidades: A1 17, A2 13, B1 12).
+- `strings.ts` + `scripts/from-en-catalog.ts`: catálogo `content/from-en/catalog/<destino>/<unidad>.json`
+  (mismo id por hash que el inglés localizado; la capa de apoyo la define `content/en-src/support.ts`).
+  Francés: 7.898 textos, ~397 mil caracteres.
+- Traducciones: `content/from-en/<destino>/<unidad>.json` (`strings`, `accepted`, `notes`), según
+  `content/from-en/BRIEF.md`. Regla clave del inglés: cuando la respuesta depende de algo que el inglés
+  no muestra (tu/vous, género de quien habla, plural), la consigna lleva una pista entre paréntesis.
+- `localize.ts` + `scripts/from-en-check.ts`: validador (todo traducido, restos de español por idioma,
+  opciones y pares distintos).
+- `course.ts`: el curso como PathUnit con ids propios (fre-a1-u01, fre-bonjour, fre.ex.…), repasos
+  regenerados en inglés y **B1 ya en lecciones cortas** (2 partes, como el B1 publicado).
+- Carga y publicación: `scripts/build-from-en-sql.ts`, `scripts/build-from-en-publish-sql.ts`.
+  Escritura para la app: `scripts/build-from-en-writing.ts` → `content/from-en/generated/`.
+
+## 3. Base
+
+`supabase/migrations/20270313120000_from_en_courses.sql`: `content_prefix_allowed` acepta los seis
+prefijos y da de alta `fr-from-en` **oculto** (posición 12). Rollback en `supabase/rollback/`.
+
+## 4. App
+
+- Etiqueta del idioma de apoyo en las lecciones: sale del curso (`supportCode` en SessionLanguageProvider): «EM PORTUGUÊS» en inglés para brasileños, «IN ENGLISH» en francés para angloparlantes.
+
+- `shared/courses.ts`: `fr-from-en` oculto; `courseLanguageConfig` da apoyo en inglés a un curso desde
+  inglés, y `useStudyLanguage` lo usa (etiquetas «IN ENGLISH», consignas generadas en el teléfono).
+- Para abrirlo: status `available` en shared/courses.ts (requiere build) y la publicación en la base.
+
+## 5. Pendiente
+
+- Ranked compartido (docs/RANKED_SHARED_POOL.md): traducciones al inglés del banco de Word Rush del
+  francés (`word_rush_sentence_translations`, source_language `en`) y prueba del servidor con un
+  asiento fr-from-en.
+- Test de nivel (content/placement/select.ts) para `fr-from-en` al publicarlo.
+- Revisión nativa de las notas de cada unidad.
+- Visto de paso: las cargas de alemán B1 y japonés B1 (ocultas) no pasaron por las lecciones cortas.

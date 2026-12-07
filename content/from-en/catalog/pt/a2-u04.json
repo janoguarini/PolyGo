@@ -1,0 +1,1772 @@
+{
+ "unit": "a2-u04",
+ "level": "A2",
+ "titleTarget": "Infância",
+ "strings": [
+  {
+   "id": "db63265dc8",
+   "es": "Cuando era chico",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Infância"
+  },
+  {
+   "id": "b4eca4f352",
+   "es": "El pretérito imperfeito (era, tinha, morava, brincava, ia), costumava, el barrio, los vecinos y el falso amigo brincar.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "375047437a",
+   "es": "Puedes contar cómo era tu vida de niño, qué hacías siempre y cómo eran las personas y los lugares de antes.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "caad27b922",
+   "es": "Pretérito imperfeito",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "5b6d0c0f38",
+   "es": "Para costumbres y descripciones del pasado («hacía», «era»). -ar: eu / ele morava, nós morávamos, eles moravam. -er / -ir: comia, saía. Irregulares: ser → era; ter → tinha; ir → ia. Costumava + verbo es «solía»: costumava ir a pé.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "43b88d222a",
+   "es": "Cuando era chico, vivía en el interior.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Quando eu era criança, morava no interior."
+  },
+  {
+   "id": "e5ef3c5259",
+   "es": "Jugábamos en la calle.",
+   "kinds": [
+    "example"
+   ],
+   "target": "A gente brincava na rua."
+  },
+  {
+   "id": "8f35a7c487",
+   "es": "Todos los domingos íbamos a la casa de los abuelos.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Todo domingo a gente ia à casa dos avós."
+  },
+  {
+   "id": "49eaab7e75",
+   "es": "era",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "era"
+  },
+  {
+   "id": "613b42710d",
+   "es": "Cuando era chico, era muy tímido.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Quando eu era criança, eu era muito tímido."
+  },
+  {
+   "id": "c944b138c3",
+   "es": "tenía",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "tinha"
+  },
+  {
+   "id": "b3823626a1",
+   "es": "Tenía un perro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu tinha um cachorro."
+  },
+  {
+   "id": "ddc4005dd7",
+   "es": "vivía",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "morava"
+  },
+  {
+   "id": "28115482bd",
+   "es": "Vivía cerca de la escuela.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu morava perto da escola."
+  },
+  {
+   "id": "f1c27c5c35",
+   "es": "jugaba",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "brincava"
+  },
+  {
+   "id": "8c4acd5022",
+   "es": "Jugaba en la calle con los vecinos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu brincava na rua com os vizinhos."
+  },
+  {
+   "id": "2b0326b5d3",
+   "es": "me gustaba / le gustaba",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "gostava de"
+  },
+  {
+   "id": "eaa212ab3b",
+   "es": "me gustaba",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "gostava de"
+  },
+  {
+   "id": "ca25c9c1a2",
+   "es": "le gustaba",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "gostava de"
+  },
+  {
+   "id": "ba7ceb7a8e",
+   "es": "Me gustaba leer.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu gostava de ler."
+  },
+  {
+   "id": "3b596eb588",
+   "es": "iba",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ia"
+  },
+  {
+   "id": "5cdf330f8f",
+   "es": "Iba a la escuela caminando.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu ia à escola a pé."
+  },
+  {
+   "id": "ca8c4da5e8",
+   "es": "solía",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "costumava"
+  },
+  {
+   "id": "814e6bc48d",
+   "es": "Solía leer por la noche.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu costumava ler à noite."
+  },
+  {
+   "id": "37ad2909fa",
+   "es": "niño / niña (chico)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "criança"
+  },
+  {
+   "id": "d6108ffef0",
+   "es": "niño",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "criança"
+  },
+  {
+   "id": "b142d3098f",
+   "es": "niña",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "criança"
+  },
+  {
+   "id": "b852ca55ec",
+   "es": "nene",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "criança"
+  },
+  {
+   "id": "e8a5e0c5cd",
+   "es": "infancia",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "infância"
+  },
+  {
+   "id": "ee5f75c597",
+   "es": "Tuve una infancia feliz.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Eu tive uma infância feliz."
+  },
+  {
+   "id": "19e14bb77e",
+   "es": "barrio",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "bairro"
+  },
+  {
+   "id": "c6b96698d4",
+   "es": "Mi barrio es muy tranquilo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O meu bairro é muito tranquilo."
+  },
+  {
+   "id": "6fd2b1d8d6",
+   "es": "vecino",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "vizinho"
+  },
+  {
+   "id": "babdf21f2f",
+   "es": "vecina",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "vizinho"
+  },
+  {
+   "id": "b6c642b601",
+   "es": "Los vecinos son simpáticos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Os vizinhos são simpáticos."
+  },
+  {
+   "id": "643eea2140",
+   "es": "antes / antiguamente",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "antigamente"
+  },
+  {
+   "id": "60a6c2661d",
+   "es": "antes",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "antigamente"
+  },
+  {
+   "id": "84e95a42d5",
+   "es": "antiguamente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "antigamente"
+  },
+  {
+   "id": "33de33b3bd",
+   "es": "Antes escribíamos cartas.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Antigamente, a gente escrevia cartas."
+  },
+  {
+   "id": "95702a0c37",
+   "es": "en esa época",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "naquela época"
+  },
+  {
+   "id": "3790d5f833",
+   "es": "en aquella época",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "naquela época"
+  },
+  {
+   "id": "2315f28398",
+   "es": "en ese tiempo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "naquela época"
+  },
+  {
+   "id": "6dcbb2d542",
+   "es": "En esa época no había celulares.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Naquela época não tinha celular."
+  },
+  {
+   "id": "19773a2ff9",
+   "es": "me acuerdo / recuerdo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "lembro"
+  },
+  {
+   "id": "854438a84d",
+   "es": "me acuerdo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "lembro"
+  },
+  {
+   "id": "b539dc0c70",
+   "es": "recuerdo",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "lembro"
+  },
+  {
+   "id": "6a0d834b95",
+   "es": "Me acuerdo de mi primera escuela.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu lembro da minha primeira escola."
+  },
+  {
+   "id": "f3db42f842",
+   "es": "juguete",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "brinquedo"
+  },
+  {
+   "id": "8f8a75ae2f",
+   "es": "Mi juguete favorito era una pelota.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "O meu brinquedo favorito era uma bola."
+  },
+  {
+   "id": "21b28af0ac",
+   "es": "campo / granja",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "fazenda"
+  },
+  {
+   "id": "b1a593c350",
+   "es": "campo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "fazenda"
+  },
+  {
+   "id": "dea9b72809",
+   "es": "granja",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "fazenda"
+  },
+  {
+   "id": "3462fb6558",
+   "es": "estancia",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "fazenda"
+  },
+  {
+   "id": "1dd4302460",
+   "es": "hacienda",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "fazenda"
+  },
+  {
+   "id": "67f8b4334a",
+   "es": "Mi abuelo vivía en el campo.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "O meu avô morava numa fazenda."
+  },
+  {
+   "id": "49304f6175",
+   "es": "Quando eu era criança",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ec8906f3ca",
+   "es": "Describir cómo eras de niño con era y tinha.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "749829f30a",
+   "es": "Para describir el pasado se usa el imperfeito. Ser → era («era») y ter → tinha («tenía»): eu era tímido, eu tinha um cachorro. Quando eu era criança es «cuando era chico».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9e8218bcb9",
+   "es": "Tenía un perro negro.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Eu tinha um cachorro preto."
+  },
+  {
+   "id": "59720964e2",
+   "es": "Describes el pasado con era y tinha.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "99bc0e4822",
+   "es": "Empiezas un recuerdo: quando eu era criança…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a193058ce9",
+   "es": "¿Qué significa «criança»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f1f1bc3e74",
+   "es": "crianza",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "261d796f07",
+   "es": "adulto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ac033718f6",
+   "es": "Criança es «niño» o «niña» (un chico); no es «crianza».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "criança"
+  },
+  {
+   "id": "f44817e345",
+   "es": "¿Qué significa «tinha»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3c71c8b327",
+   "es": "tenían",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8d96ff94c8",
+   "es": "Cuando era chico, vivía en Río.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quando eu era criança, morava no Rio."
+  },
+  {
+   "id": "5f81d936b0",
+   "es": "Descripción del pasado: imperfeito → era.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "era"
+  },
+  {
+   "id": "28c4d41727",
+   "es": "Tenía un gato blanco.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu tinha um gato branco."
+  },
+  {
+   "id": "963a909759",
+   "es": "Algo que tenías durante un tiempo: tinha.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tinha"
+  },
+  {
+   "id": "068cc85460",
+   "es": "La descripción de una foto vieja en un álbum familiar.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u4-foto"
+  },
+  {
+   "id": "c5245bc15c",
+   "es": "¿Cómo era la chica de la foto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u4-foto"
+  },
+  {
+   "id": "0ffb85a08a",
+   "es": "Bajita y con lentes",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u4-foto"
+  },
+  {
+   "id": "2da406a34d",
+   "es": "Alta y con lentes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3cf5dd1913",
+   "es": "Bajita y rubia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7ba4a6f8d5",
+   "es": "Muy tímida",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f373cc021d",
+   "es": "La descripción dice: «Eu era baixinha e usava óculos».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u4-foto"
+  },
+  {
+   "id": "9c9871a353",
+   "es": "¿Cuál era su juguete favorito?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u4-foto"
+  },
+  {
+   "id": "2344c8012e",
+   "es": "Una bicicleta roja",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u4-foto"
+  },
+  {
+   "id": "d0ff5bcc08",
+   "es": "Una pelota roja",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "df68c18ea9",
+   "es": "Un auto azul",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bdbf1eece8",
+   "es": "Una muñeca",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d486215ade",
+   "es": "Dice: «O meu brinquedo favorito era uma bicicleta vermelha».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u4-foto"
+  },
+  {
+   "id": "d366c4009e",
+   "es": "Cuando era chico tenía un perro.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quando eu era criança eu tinha um cachorro."
+  },
+  {
+   "id": "2819e0a945",
+   "es": "tímido",
+   "kinds": [
+    "exercise.cue",
+    "exercise.option"
+   ],
+   "target": "Como você era quando era criança? (tímido)"
+  },
+  {
+   "id": "eda5796ec5",
+   "es": "¿Cómo eras de niño? (Responde que eras muy tímido.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Como você era quando era criança? (tímido)"
+  },
+  {
+   "id": "71724276bb",
+   "es": "Cuando era chico, tenía un perro.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Quando eu era criança, eu tinha um cachorro."
+  },
+  {
+   "id": "4665b0b01b",
+   "es": "Eu morava, eu brincava",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3dc2c145ac",
+   "es": "Contar qué hacías siempre con el imperfeito en -ava.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5beca0a0d9",
+   "es": "Los verbos en -ar hacen el imperfeito en -ava: morar → eu morava, brincar → eu brincava, gostar → eu gostava de. Falso amigo: brincar es «jugar» (los chicos); jogar es jugar a un deporte o un juego con reglas.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "332dda05ea",
+   "es": "Vivía cerca de la playa.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Eu morava perto da praia."
+  },
+  {
+   "id": "ceaa654bd7",
+   "es": "Cuentas costumbres: morava, brincava, gostava de.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "26a53fe56c",
+   "es": "Distingues brincar (jugar de niño) y jogar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "69032ebde3",
+   "es": "¿Qué significa «brincava»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3fbe05fd83",
+   "es": "saltaba",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3cd02dd4b6",
+   "es": "trabajaba",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3fe83fe2eb",
+   "es": "caminaba",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c32945e42d",
+   "es": "Falso amigo: brincar es «jugar», no «saltar».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "brincava"
+  },
+  {
+   "id": "442c1db99d",
+   "es": "¿Qué significa «morava»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bdbd59629d",
+   "es": "moría",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "385d55c7a0",
+   "es": "viví",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3c38aafb05",
+   "es": "mira",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "502df82c85",
+   "es": "Cuando era chico, vivía en Recife.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quando eu era criança, eu morava em Recife."
+  },
+  {
+   "id": "f20075ba8f",
+   "es": "Los chicos jugaban en el parque todos los días.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "As crianças brincavam no parque todo dia."
+  },
+  {
+   "id": "f68517f3e1",
+   "es": "Los chicos jugando: brincar; con elas, -avam.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "brincavam"
+  },
+  {
+   "id": "7dc36032c1",
+   "es": "Me gustaba leer historias.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu gostava de ler histórias."
+  },
+  {
+   "id": "224db1a2a6",
+   "es": "Una nieta le pregunta a su abuelo por su infancia.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u4-vovo"
+  },
+  {
+   "id": "8655288b6f",
+   "es": "Lívia",
+   "kinds": [
+    "context.speaker",
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u4-vovo"
+  },
+  {
+   "id": "04fb5c8681",
+   "es": "Vovô",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a2-u4-vovo"
+  },
+  {
+   "id": "a3a3749ed0",
+   "es": "¿Dónde vivía el abuelo de niño?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u4-vovo"
+  },
+  {
+   "id": "38d03ed175",
+   "es": "En el campo, en el interior de Minas",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u4-vovo"
+  },
+  {
+   "id": "98e06e3444",
+   "es": "En el centro de una ciudad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0aea72c125",
+   "es": "Cerca de la playa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dde1c3c663",
+   "es": "En São Paulo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3b93b87b49",
+   "es": "El abuelo dice: «Eu morava numa fazenda no interior de Minas».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u4-vovo"
+  },
+  {
+   "id": "4d2cd91aff",
+   "es": "¿Qué hacían los chicos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u4-vovo"
+  },
+  {
+   "id": "e4a08838f0",
+   "es": "Jugaban en el río y ayudaban con los animales",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u4-vovo"
+  },
+  {
+   "id": "b2a5ef60cd",
+   "es": "Miraban televisión",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f30e6ffda5",
+   "es": "Jugaban al fútbol en la calle",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7bbc180ba1",
+   "es": "Iban a la escuela en autobús",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5baaa2e026",
+   "es": "Dice: «A gente brincava no rio e ajudava o meu pai com os animais».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u4-vovo"
+  },
+  {
+   "id": "5ccf91569e",
+   "es": "Rosario",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "Onde você morava quando era criança? (Rosario)"
+  },
+  {
+   "id": "c4e1be3d60",
+   "es": "¿Dónde vivías de niño? (Responde que vivías en Rosario.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Onde você morava quando era criança? (Rosario)"
+  },
+  {
+   "id": "eedf2fa300",
+   "es": "Me gustaba jugar en la calle.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Eu gostava de brincar na rua."
+  },
+  {
+   "id": "8f07918f37",
+   "es": "O meu bairro",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3fe555ae06",
+   "es": "Describir el barrio y los vecinos de antes.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f7dfa9170c",
+   "es": "Bairro es «barrio» y vizinho, «vecino». Naquela época es «en esa época»: naquela época todo mundo se conhecia. Lembro (de) es «me acuerdo (de)»: eu lembro de tudo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "560854a50f",
+   "es": "En esa época los vecinos charlaban en la calle.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Naquela época os vizinhos conversavam na rua."
+  },
+  {
+   "id": "9f5a7c8965",
+   "es": "Me acuerdo de mi primer barrio.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Eu lembro do meu primeiro bairro."
+  },
+  {
+   "id": "e0d62cfa87",
+   "es": "Describes un barrio y a sus vecinos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "27f9556c47",
+   "es": "Dices que te acuerdas de algo: eu lembro de…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "266ecdad58",
+   "es": "¿Qué significa «vizinho»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ae4987f717",
+   "es": "primo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "07ccf17e02",
+   "es": "¿Qué significa «lembro»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "03bb17a265",
+   "es": "llevo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fbe8b7e122",
+   "es": "lloro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ac9d25143b",
+   "es": "En esa época todos se conocían.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Naquela época, todo mundo se conhecia."
+  },
+  {
+   "id": "04ecd2954f",
+   "es": "Una mujer recuerda el barrio donde creció.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u4-bairro"
+  },
+  {
+   "id": "458a3c0564",
+   "es": "¿Cómo era el barrio de Cecília?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u4-bairro"
+  },
+  {
+   "id": "816818ffb8",
+   "es": "Chico, y todos se conocían",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u4-bairro"
+  },
+  {
+   "id": "7b75b264e7",
+   "es": "Grande y ruidoso",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0828cda7ea",
+   "es": "Nuevo y moderno",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1a720e9907",
+   "es": "Cecília escribe: «um bairro pequeno… Naquela época todo mundo se conhecia».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u4-bairro"
+  },
+  {
+   "id": "d4f62a5c4c",
+   "es": "¿Qué hacían los vecinos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u4-bairro"
+  },
+  {
+   "id": "1330d6747a",
+   "es": "Charlaban en la acera",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u4-bairro"
+  },
+  {
+   "id": "ec038d3896",
+   "es": "Jugaban en la calle",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "87e8e68f00",
+   "es": "Trabajaban en el campo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6c45b82310",
+   "es": "Iban a la playa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "52387675be",
+   "es": "Dice: «Os vizinhos conversavam na calçada».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u4-bairro"
+  },
+  {
+   "id": "654b7aef4a",
+   "es": "¿Cómo es el barrio hoy?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u4-bairro"
+  },
+  {
+   "id": "0cdeb1b05d",
+   "es": "Diferente, pero Cecília se acuerda de todo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u4-bairro"
+  },
+  {
+   "id": "e2dc93d322",
+   "es": "Igual que antes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1355ea76dd",
+   "es": "Ya no existe",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "aeca62204b",
+   "es": "Más chico",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "57394c0fce",
+   "es": "Al final: «Hoje o bairro é diferente, mas eu lembro de tudo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u4-bairro"
+  },
+  {
+   "id": "252a753024",
+   "es": "¿Te acuerdas de tu primera escuela? (Responde que sí, que te acuerdas de todo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você lembra da sua primeira escola?"
+  },
+  {
+   "id": "2c9304c046",
+   "es": "Mis vecinos eran muy simpáticos.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Os meus vizinhos eram muito simpáticos."
+  },
+  {
+   "id": "0767704f5e",
+   "es": "Eu costumava…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d5ed733964",
+   "es": "Contar costumbres con costumava, ia y antigamente.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "70e119e98c",
+   "es": "Costumava + verbo es «solía»: eu costumava ir a pé. Ir en imperfeito es ia: todo domingo a gente ia à praia. Antigamente es «antes», «en otros tiempos».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6ccbf6f910",
+   "es": "Antes solía leer mucho.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Antigamente eu costumava ler muito."
+  },
+  {
+   "id": "54db68f45e",
+   "es": "Todos los veranos íbamos al campo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Todo verão a gente ia para a fazenda."
+  },
+  {
+   "id": "e67bba426d",
+   "es": "Cuentas costumbres con costumava e ia.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "aa025683cb",
+   "es": "Comparas con antigamente.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "036aaa5f75",
+   "es": "¿Qué significa «costumava»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e9acb010e6",
+   "es": "costaba",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e3df42e7a7",
+   "es": "acostumbro",
+   "kinds": [
+    "exercise.option",
+    "word.accepted"
+   ]
+  },
+  {
+   "id": "2def0834b3",
+   "es": "cosía",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fde253bb9f",
+   "es": "¿Qué significa «antigamente»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "078f91fbc8",
+   "es": "ahora",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d0bc639368",
+   "es": "Iba a la escuela en bicicleta.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu ia à escola de bicicleta."
+  },
+  {
+   "id": "085a693907",
+   "es": "Costumbre del pasado: ir → ia.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ia"
+  },
+  {
+   "id": "ce8a697480",
+   "es": "Solía levantarme temprano en verano.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu costumava acordar cedo no verão."
+  },
+  {
+   "id": "6f34adc596",
+   "es": "Una entrevista en una radio sobre la escuela de antes.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u4-entrevista"
+  },
+  {
+   "id": "302ff2dbbe",
+   "es": "Repórter",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a2-u4-entrevista"
+  },
+  {
+   "id": "ea4d591a92",
+   "es": "Dona Rosa",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a2-u4-entrevista"
+  },
+  {
+   "id": "6faa4bf0fe",
+   "es": "¿Cómo iba Dona Rosa a la escuela?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u4-entrevista"
+  },
+  {
+   "id": "a692174172",
+   "es": "Caminando",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u4-entrevista"
+  },
+  {
+   "id": "b96e59e839",
+   "es": "En bicicleta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7dca1c4758",
+   "es": "En auto con su papá",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1b2c76133f",
+   "es": "Dona Rosa dice: «A gente costumava ir a pé».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u4-entrevista"
+  },
+  {
+   "id": "d0f0945eba",
+   "es": "¿Qué le gustaba y qué no?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u4-entrevista"
+  },
+  {
+   "id": "be3782ad9b",
+   "es": "Le gustaba leer, pero no matemática",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u4-entrevista"
+  },
+  {
+   "id": "22c9ca79de",
+   "es": "Le gustaba matemática, pero no leer",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7586f33e4d",
+   "es": "Le gustaba todo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7eefc53e84",
+   "es": "No le gustaba estudiar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e66a998c25",
+   "es": "Dice: «Eu gostava de ler, mas não gostava de matemática!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u4-entrevista"
+  },
+  {
+   "id": "98cda26655",
+   "es": "¿Qué hacía la familia los domingos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u4-foto"
+  },
+  {
+   "id": "3a04e301a1",
+   "es": "Iba a la casa de los abuelos",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u4-foto"
+  },
+  {
+   "id": "f6b696f2fd",
+   "es": "Iba a la playa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d8c8471d73",
+   "es": "Andaba en bicicleta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6656fae96b",
+   "es": "Se quedaba en casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ea1f01c68d",
+   "es": "La descripción dice: «Todo domingo a gente ia à casa dos meus avós».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u4-foto"
+  },
+  {
+   "id": "69dbfbbe26",
+   "es": "ir à praia",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "O que você costumava fazer no verão? (ir à praia)"
+  },
+  {
+   "id": "1d5dc665c1",
+   "es": "¿Qué solías hacer en verano? (Responde que solías ir a la playa.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que você costumava fazer no verão? (ir à praia)"
+  },
+  {
+   "id": "5a00e98902",
+   "es": "Antes iba a la escuela caminando.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Antigamente eu ia à escola a pé."
+  },
+  {
+   "id": "e02a0faf5c",
+   "es": "A minha infância",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5c1e6b3b62",
+   "es": "Contar tu infancia combinando todo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4d8ac7816c",
+   "es": "Para contar la infancia se combinan descripciones (eu era, eu tinha) y costumbres (eu brincava, a gente ia). El perfeito queda para algo que pasó una vez: um dia eu caí da bicicleta.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a6025e676c",
+   "es": "Vivía en el campo y jugaba con los animales.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Eu morava numa fazenda e brincava com os animais."
+  },
+  {
+   "id": "7c365513b6",
+   "es": "Cuentas tu infancia con el imperfeito.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d058bf02f5",
+   "es": "Nombras juguetes, lugares y personas de antes.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "97ca5e65e6",
+   "es": "¿Qué significa «brinquedo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "62e4fb9f63",
+   "es": "brindis",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1a78c2c9d1",
+   "es": "regalo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "962f4bfe00",
+   "es": "pelota",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "03542c7d4d",
+   "es": "¿Qué significa «fazenda»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2a829823b8",
+   "es": "hacienda pública",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "35908bfa31",
+   "es": "fábrica",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6eaef6707e",
+   "es": "¿Cómo describe el abuelo su vida de niño?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u4-vovo"
+  },
+  {
+   "id": "76c570abec",
+   "es": "Simple, pero feliz",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u4-vovo"
+  },
+  {
+   "id": "9d8f64e1fd",
+   "es": "Difícil y triste",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "23f57e14fa",
+   "es": "Muy moderna",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "80ee18d678",
+   "es": "Aburrida",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "43ba875733",
+   "es": "El abuelo dice: «Era uma vida simples, mas feliz».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u4-vovo"
+  },
+  {
+   "id": "8039a61f47",
+   "es": "uma bola",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "Qual era o seu brinquedo favorito? (uma bola)"
+  },
+  {
+   "id": "f33806aeae",
+   "es": "¿Cuál era tu juguete favorito? (Responde que era una pelota.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qual era o seu brinquedo favorito? (uma bola)"
+  },
+  {
+   "id": "357355fe7b",
+   "es": "Tuve una infancia feliz en el campo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Eu tive uma infância feliz na fazenda."
+  },
+  {
+   "id": "4f21d18094",
+   "es": "Tu infancia",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "712e08eea5",
+   "es": "Cuenta cómo era tu vida de niño: dónde vivías, cómo eras y qué hacías siempre. Usa el imperfeito.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "6d834b9c14",
+   "es": "Usas el imperfeito (era, tinha, morava, brincava, ia…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "6fe8e5cf6d",
+   "es": "Ubicas el recuerdo (quando eu era criança, naquela época…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "d4b38b1c63",
+   "es": "Uso el imperfeito para costumbres y descripciones.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "faa33e711d",
+   "es": "Digo dónde vivía y qué hacía.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "pt.stim.a2-u4-foto": {
+   "setting": "La descripción de una foto vieja en un álbum familiar.",
+   "lines": [
+    "Nesta foto eu tinha seis anos.",
+    "Eu era baixinha e usava óculos.",
+    "O meu brinquedo favorito era uma bicicleta vermelha.",
+    "Todo domingo a gente ia à casa dos meus avós."
+   ]
+  },
+  "pt.stim.a2-u4-vovo": {
+   "setting": "Una nieta le pregunta a su abuelo por su infancia.",
+   "lines": [
+    "Lívia: Vovô, como era a sua vida quando o senhor era criança?",
+    "Vovô: Eu morava numa fazenda no interior de Minas. A gente não tinha televisão.",
+    "Lívia: E o que vocês faziam?",
+    "Vovô: A gente brincava no rio e ajudava o meu pai com os animais. Era uma vida simples, mas feliz."
+   ]
+  },
+  "pt.stim.a2-u4-bairro": {
+   "setting": "Una mujer recuerda el barrio donde creció.",
+   "lines": [
+    "Eu cresci num bairro pequeno em Porto Alegre.",
+    "Naquela época todo mundo se conhecia. Os vizinhos conversavam na calçada.",
+    "Eu e os meus amigos brincávamos na rua até a noite.",
+    "Hoje o bairro é diferente, mas eu lembro de tudo."
+   ]
+  },
+  "pt.stim.a2-u4-entrevista": {
+   "setting": "Una entrevista en una radio sobre la escuela de antes.",
+   "lines": [
+    "Repórter: Como era a escola antigamente?",
+    "Dona Rosa: Era muito diferente. A gente costumava ir a pé, e as aulas começavam às sete.",
+    "Repórter: E a senhora gostava de estudar?",
+    "Dona Rosa: Eu gostava de ler, mas não gostava de matemática!"
+   ]
+  }
+ }
+}

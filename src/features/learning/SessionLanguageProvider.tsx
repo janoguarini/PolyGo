@@ -5,7 +5,7 @@ import { readingDictionary } from '@shared/readings';
 
 import { deviceStorage } from '@/lib/secureStorage';
 
-import { useStudyLanguage, useWordPool } from './hooks';
+import { useStudyCourse, useStudyLanguage, useWordPool } from './hooks';
 import { JA_EXTRA_READINGS } from './jaExtraReadings.generated';
 import { SessionLanguageContext } from './readings';
 import { useSpeechLanguage } from './speech';
@@ -31,6 +31,7 @@ function useShowPinyinPref() {
 /** Se monta en las pantallas de lección y repaso, con el idioma del perfil. */
 export function SessionLanguageProvider({ children }: { children: ReactNode }) {
   const language = useStudyLanguage();
+  const supportCode = useStudyCourse()?.source;
   useSpeechLanguage(language.code);
   const pool = useWordPool();
   const pref = useShowPinyinPref();
@@ -62,12 +63,13 @@ export function SessionLanguageProvider({ children }: { children: ReactNode }) {
   const value = useMemo(
     () => ({
       language,
+      supportCode,
       readings,
       jaWords,
       showReadings: pref.data ?? true,
       setShowReadings: (show: boolean) => save.mutate(show),
     }),
-    [language, readings, jaWords, pref.data, save],
+    [language, supportCode, readings, jaWords, pref.data, save],
   );
   return (
     <SessionLanguageContext.Provider value={value}>{children}</SessionLanguageContext.Provider>

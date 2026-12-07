@@ -1,0 +1,1761 @@
+{
+ "unit": "b1-u04",
+ "level": "B1",
+ "titleTarget": "Planos e metas",
+ "strings": [
+  {
+   "id": "c9477fafae",
+   "es": "Planes y metas",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Planos e metas"
+  },
+  {
+   "id": "4c96c3aa36",
+   "es": "Habla de tus metas y planes con el futuro (farei, terei, poderei) y con ir + infinitivo, di qué harás cuando algo pase con el futuro do subjuntivo (quando eu tiver, se eu conseguir) y en cuánto tiempo (daqui a cinco anos).",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "000e964440",
+   "es": "Puedes hablar de tus metas y planes, decir qué harás cuando algo pase o si logras algo, y en cuánto tiempo.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "8724c0475e",
+   "es": "Futuro do presente · futuro do subjuntivo (quando eu tiver, se eu conseguir)",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "78e8988b2e",
+   "es": "El futuro do presente se forma como en español: infinitivo + -ei, -á, -emos, -ão (terei, terá, teremos, terão; poderei, poderá). Unos pocos verbos acortan la raíz: fazer → farei, trazer → trarei, dizer → direi. En el habla de Brasil el futuro más común es ir + infinitivo (vou fazer, a gente vai viajar); el futuro simple suena más firme o más formal: se usa en promesas, listas de metas y textos escritos. La gran diferencia con el español está después de quando, se, assim que y enquanto cuando hablan del futuro: el portugués usa el futuro do subjuntivo, un tiempo que el español ya no usa en el habla. Donde el español dice «cuando tenga» (presente de subjuntivo) o «si logro» (presente de indicativo), el portugués dice quando eu tiver y se eu conseguir. En los verbos regulares tiene la misma forma que el infinitivo: quando eu terminar, se eu conseguir, se a gente economizar. Los irregulares salen del perfeito de eles sin -am: tiveram → tiver, puderam → puder, quiseram → quiser, fizeram → fizer, foram → for. Nunca digas quando eu tenho (para el futuro) ni se eu consiga.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "3ccecb4906",
+   "es": "El año que viene tendré más tiempo para estudiar.",
+   "kinds": [
+    "example"
+   ],
+   "target": "No ano que vem, terei mais tempo para estudar."
+  },
+  {
+   "id": "bfe22e921e",
+   "es": "Cuando tenga dinero, voy a viajar.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Quando eu tiver dinheiro, vou viajar."
+  },
+  {
+   "id": "e3f0b93915",
+   "es": "Si consigo el puesto, haré una fiesta.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Se eu conseguir a vaga, farei uma festa."
+  },
+  {
+   "id": "169b346e36",
+   "es": "el objetivo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "o objetivo"
+  },
+  {
+   "id": "d0b13266c8",
+   "es": "el propósito",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o objetivo"
+  },
+  {
+   "id": "a94ecb8155",
+   "es": "Mi objetivo es trabajar en ingeniería.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O meu objetivo é trabalhar com engenharia."
+  },
+  {
+   "id": "687e587d97",
+   "es": "la meta",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "a meta"
+  },
+  {
+   "id": "e6348841bf",
+   "es": "Mi meta es ahorrar dinero para viajar.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "A minha meta é economizar dinheiro para viajar."
+  },
+  {
+   "id": "ed7cb60185",
+   "es": "lograr",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "conseguir"
+  },
+  {
+   "id": "4020b717c5",
+   "es": "alcanzar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "conseguir"
+  },
+  {
+   "id": "6db7a60ee0",
+   "es": "¡Logré aprobar el examen!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Eu consegui passar na prova!"
+  },
+  {
+   "id": "38039a4821",
+   "es": "ahorrar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "economizar"
+  },
+  {
+   "id": "8ab616055a",
+   "es": "Vamos a ahorrar para mudarnos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A gente vai economizar para mudar de casa."
+  },
+  {
+   "id": "601fd3a9f7",
+   "es": "mudarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "mudar de casa"
+  },
+  {
+   "id": "082ba13050",
+   "es": "mudarse de casa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "mudar de casa"
+  },
+  {
+   "id": "a05ead6e93",
+   "es": "Dentro de un año nos vamos a mudar.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Daqui a um ano, a gente vai mudar de casa."
+  },
+  {
+   "id": "e449fcf8f8",
+   "es": "planear",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "planejar"
+  },
+  {
+   "id": "87786d9aaa",
+   "es": "planificar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "planejar"
+  },
+  {
+   "id": "5cfcd8dfbf",
+   "es": "¿Planeamos las vacaciones juntos?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vamos planejar as férias juntos?"
+  },
+  {
+   "id": "d0fa5df3a2",
+   "es": "haré",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "farei"
+  },
+  {
+   "id": "cace91cff9",
+   "es": "yo haré",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "farei"
+  },
+  {
+   "id": "7aaaec8661",
+   "es": "Mañana haré el almuerzo.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Amanhã eu farei o almoço."
+  },
+  {
+   "id": "149ab3def5",
+   "es": "traeré",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "trarei"
+  },
+  {
+   "id": "afaa4d4790",
+   "es": "yo traeré",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "trarei"
+  },
+  {
+   "id": "d173f79cf0",
+   "es": "En la fiesta, yo traeré el postre.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Na festa, eu trarei a sobremesa."
+  },
+  {
+   "id": "7c0b96d730",
+   "es": "tendré",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "terei"
+  },
+  {
+   "id": "30e92196cc",
+   "es": "yo tendré",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "terei"
+  },
+  {
+   "id": "2657e16242",
+   "es": "El año que viene tendré más tiempo.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "No ano que vem, terei mais tempo."
+  },
+  {
+   "id": "113cab4032",
+   "es": "podré",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "poderei"
+  },
+  {
+   "id": "f6478a537f",
+   "es": "yo podré",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "poderei"
+  },
+  {
+   "id": "d2c03473ce",
+   "es": "El sábado podré ayudarte.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "No sábado, poderei ajudar você."
+  },
+  {
+   "id": "a59b18041b",
+   "es": "cuando tenga",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "quando eu tiver"
+  },
+  {
+   "id": "07c7954e42",
+   "es": "cuando yo tenga",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "quando eu tiver"
+  },
+  {
+   "id": "4db3df82cb",
+   "es": "cuando termine",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "quando terminar"
+  },
+  {
+   "id": "535e8187d7",
+   "es": "cuando termines",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "quando terminar"
+  },
+  {
+   "id": "4f30a5b4d7",
+   "es": "cuando yo termine",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "quando terminar"
+  },
+  {
+   "id": "87f841e15f",
+   "es": "Cuando termine la facultad, voy a vivir en Río.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Quando eu terminar a faculdade, vou morar no Rio."
+  },
+  {
+   "id": "142a3d43b0",
+   "es": "si logro",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "se eu conseguir"
+  },
+  {
+   "id": "3e5eb83d77",
+   "es": "si consigo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "se eu conseguir"
+  },
+  {
+   "id": "1028d3c2ad",
+   "es": "si lo logro",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "se eu conseguir"
+  },
+  {
+   "id": "29621ae270",
+   "es": "dentro de (tiempo)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "daqui a"
+  },
+  {
+   "id": "c58756cb25",
+   "es": "dentro de",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "daqui a"
+  },
+  {
+   "id": "b858c06b72",
+   "es": "Dentro de cinco años tendré treinta años.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Daqui a cinco anos, terei trinta anos."
+  },
+  {
+   "id": "6cd31dec38",
+   "es": "algún día",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "algum dia"
+  },
+  {
+   "id": "b5f229a1d5",
+   "es": "un día",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "algum dia"
+  },
+  {
+   "id": "87637ff39b",
+   "es": "Algún día quiero vivir cerca de la playa.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Algum dia, quero morar perto da praia."
+  },
+  {
+   "id": "7618aba3c4",
+   "es": "el proyecto",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "o projeto"
+  },
+  {
+   "id": "e941d297c6",
+   "es": "Mi proyecto va a terminar en marzo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O meu projeto vai terminar em março."
+  },
+  {
+   "id": "a27c6d3a41",
+   "es": "el futuro",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "o futuro"
+  },
+  {
+   "id": "03208f2cc2",
+   "es": "¿Qué quieres hacer en el futuro?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O que você quer fazer no futuro?"
+  },
+  {
+   "id": "ec7cc8505a",
+   "es": "Farei, terei, poderei",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d9ea940a60",
+   "es": "Hablar de planes y promesas con el futuro do presente (farei, trarei, terei, poderei).",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f1fd2c0ec2",
+   "es": "El futuro simple del portugués se forma como el español: infinitivo + -ei (eu), -á (você, ele, a gente), -emos (nós), -ão (vocês, eles): ter → terei, terá; poder → poderei, poderá. Dos verbos muy usados acortan la raíz: fazer → farei (haré) y trazer → trarei (traeré). En la conversación de todos los días, los brasileños prefieren ir + infinitivo (vou fazer, vou ter); el futuro simple aparece en promesas, listas de metas, noticias y textos escritos. Ojo: no existe «fazerei» ni «trazerei».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0883be1b1a",
+   "es": "Usas el futuro simple para planes y promesas: farei, trarei, terei, poderei.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4513fe4108",
+   "es": "Sabes que en el habla también se dice vou fazer, vou ter.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8a97a586c6",
+   "es": "¿Qué significa «farei»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7875b0a52c",
+   "es": "Mañana haré el almuerzo para la familia.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Amanhã eu farei o almoço para a família."
+  },
+  {
+   "id": "5b770d6939",
+   "es": "Amanhã pide futuro: farei (haré), con la raíz corta de fazer. Fiz es el perfeito («hice») y fez es la forma de você o ele en pasado.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "farei"
+  },
+  {
+   "id": "97c8df6842",
+   "es": "¿Qué significa «trarei»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6d81a5dcc0",
+   "es": "traje",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f21f59d5d0",
+   "es": "traigo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c3bc841c0e",
+   "es": "Trazer acorta la raíz en el futuro: trarei (traeré), nunca «trazerei». Traz es el presente de você o ele, y trazer es el infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "trarei"
+  },
+  {
+   "id": "a14b622f63",
+   "es": "Gabi publica en una red social cómo imagina su vida dentro de cinco años.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u4-daqui"
+  },
+  {
+   "id": "61a31965ac",
+   "es": "¿Dónde cree Gabi que vivirá dentro de cinco años?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u4-daqui"
+  },
+  {
+   "id": "707ed77ae1",
+   "es": "En Florianópolis, cerca de la playa",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u4-daqui"
+  },
+  {
+   "id": "6bc32ba5c0",
+   "es": "En Belém, con su familia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0d824afa1b",
+   "es": "En la Chapada Diamantina",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f605345357",
+   "es": "En São Paulo, cerca del trabajo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fb0bc4158b",
+   "es": "Gabi escribe: «Daqui a cinco anos… Acho que vou morar em Florianópolis, perto da praia».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u4-daqui"
+  },
+  {
+   "id": "53e986c5cf",
+   "es": "¿Qué les promete Gabi a sus amigos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u4-daqui"
+  },
+  {
+   "id": "20a6fac42c",
+   "es": "Llevarles un regalo cuando los visite",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u4-daqui"
+  },
+  {
+   "id": "789195fe6e",
+   "es": "Hacerles un asado en su casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d3d11c29c6",
+   "es": "Llevarlos a la playa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "656bd8de61",
+   "es": "Visitarlos todos los años",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "60bf40cf23",
+   "es": "Gabi promete: «quando eu visitar vocês, trarei um presente para cada um!». Trarei es el futuro de trazer.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u4-daqui"
+  },
+  {
+   "id": "71209b37ad",
+   "es": "¿Qué vas a hacer el fin de semana? (Responde con el futuro de fazer: harás un asado con tu familia.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que você vai fazer no fim de semana?"
+  },
+  {
+   "id": "466aca0aa6",
+   "es": "Metas e objetivos",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d83a5a90f3",
+   "es": "Hablar de tus metas y objetivos con conseguir, economizar y planejar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "45b65b27e8",
+   "es": "O objetivo y a meta son casi sinónimos: «el objetivo», «la meta» (a meta es femenina: a minha meta). Conseguir + infinitivo es «lograr»: consegui passar na prova (logré aprobar el examen). En negativo suele equivaler a «no poder»: não consegui dormir (no pude dormir). Economizar es «ahorrar» (economizar dinheiro, economizar tempo), y planejar es «planear», con j: vamos planejar as férias.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b775aed1e1",
+   "es": "Dices cuáles son tus metas: a minha meta é…, o meu objetivo é…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fd48004b96",
+   "es": "Usas conseguir + infinitivo para lo que logras (o no logras) hacer.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "48dea90a65",
+   "es": "¿Qué significa «conseguir»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "359f5854a9",
+   "es": "Ayer no pude dormir.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu não consegui dormir ontem."
+  },
+  {
+   "id": "b0d54654fd",
+   "es": "Con eu y en pasado: consegui. Não consegui dormir = no pude dormir (no logré dormir). Conseguiu es la forma de você o ele, y conseguir es el infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "consegui"
+  },
+  {
+   "id": "5550ef8ea2",
+   "es": "¿Qué significa «economizar»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3e23b615e2",
+   "es": "gastar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "44cc159149",
+   "es": "cobrar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ec1ff06272",
+   "es": "Mi objetivo es vivir en Río.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O meu objetivo é morar no Rio."
+  },
+  {
+   "id": "f378ac5d7c",
+   "es": "O meu pide una palabra masculina singular: o meu objetivo. Meta es femenina (a minha meta), y metas además es plural.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "objetivo"
+  },
+  {
+   "id": "057af41f60",
+   "es": "Larissa escribe sus propósitos de año nuevo en su blog.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u4-propositos"
+  },
+  {
+   "id": "3f3c06e852",
+   "es": "¿Cuánto dinero quiere ahorrar Larissa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u4-propositos"
+  },
+  {
+   "id": "7153fd38ef",
+   "es": "Cincuenta reales por semana",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u4-propositos"
+  },
+  {
+   "id": "e725556f84",
+   "es": "Cincuenta reales por mes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7e408a969e",
+   "es": "Quinientos reales por año",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "61af8d7a28",
+   "es": "Todo su primer sueldo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "441f5c2454",
+   "es": "Larissa escribe: «Primeiro, vou economizar cinquenta reais por semana».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u4-propositos"
+  },
+  {
+   "id": "104f0ade14",
+   "es": "¿Qué pasará si Larissa consigue una pasantía?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u4-propositos"
+  },
+  {
+   "id": "f357c46c7c",
+   "es": "Tendrá su primer sueldo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u4-propositos"
+  },
+  {
+   "id": "1662187792",
+   "es": "Se mudará a Belém",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "47f216dee4",
+   "es": "Dejará el curso de español",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "760da2681c",
+   "es": "Vivirá en Argentina",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2bb017fa1d",
+   "es": "Larissa escribe: «Se eu conseguir um estágio, terei o meu primeiro salário!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u4-propositos"
+  },
+  {
+   "id": "25e9800071",
+   "es": "¿Conseguiste el puesto? (Responde que sí, que lo lograste.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você conseguiu a vaga?"
+  },
+  {
+   "id": "7bc3eb0f1b",
+   "es": "Quando eu tiver…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "788d985a07",
+   "es": "Decir qué harás cuando algo pase o si logras algo con el futuro do subjuntivo (quando eu tiver, quando terminar, se eu conseguir).",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a79845de86",
+   "es": "Después de quando, se y assim que, cuando hablas del futuro, el portugués usa el futuro do subjuntivo. El español pone presente de subjuntivo después de «cuando» (cuando tenga) y presente de indicativo después de «si» (si logro); el portugués usa la misma forma en los dos casos: quando eu tiver, se eu tiver. En los verbos regulares es igual al infinitivo: quando eu terminar (cuando termine), se eu conseguir (si logro), se a gente economizar. Los irregulares hay que aprenderlos: ter → tiver, poder → puder, querer → quiser, fazer → fizer, ser / ir → for. El resultado va en futuro o con ir + infinitivo: quando eu tiver dinheiro, vou viajar.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3d303e2a10",
+   "es": "Dices qué harás cuando algo pase: quando eu tiver…, quando eu terminar…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c5724be8ac",
+   "es": "Pones condiciones sobre el futuro con se + futuro do subjuntivo: se eu conseguir…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9601d3e94f",
+   "es": "¿Qué significa «quando eu tiver»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b6d5c55c22",
+   "es": "cuando tenía",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "86bfe7572c",
+   "es": "cuando tuve",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6b73d7de27",
+   "es": "cuando tengo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6cd609f45b",
+   "es": "Quando + futuro: futuro do subjuntivo, tiver (cuando tenga). Tive y tinha son pasados («tuve», «tenía») y no combinan con vou viajar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tiver"
+  },
+  {
+   "id": "4d5234b4e1",
+   "es": "El español dice «si consigo» (presente); el portugués, se + futuro do subjuntivo, que en los verbos regulares es igual al infinitivo: se eu conseguir. Consegui y conseguiu son pasados.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "conseguir"
+  },
+  {
+   "id": "284abfdc5e",
+   "es": "Cuando termine el curso, haré un viaje.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quando eu terminar o curso, farei uma viagem."
+  },
+  {
+   "id": "a1695ac438",
+   "es": "Quando + futuro do subjuntivo: quando eu terminar (cuando termine), igual al infinitivo. Terminei es pasado («terminé») y terminando es gerundio.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "terminar"
+  },
+  {
+   "id": "134cf57346",
+   "es": "Renata y Fábio, una pareja de Brasília, hablan de mudarse.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u4-mudanca"
+  },
+  {
+   "id": "f53d2e6091",
+   "es": "¿Cómo van a juntar el dinero para el apartamento?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u4-mudanca"
+  },
+  {
+   "id": "9486fd3a0b",
+   "es": "Ahorrando un poco todos los meses",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u4-mudanca"
+  },
+  {
+   "id": "5573141e06",
+   "es": "Vendiendo el auto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f35eb17076",
+   "es": "Pidiendo dinero al banco",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "13cbc23d4d",
+   "es": "Trabajando los domingos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fb59b1bc35",
+   "es": "Renata dice: «Se a gente economizar um pouco todo mês, daqui a um ano a gente terá o dinheiro».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u4-mudanca"
+  },
+  {
+   "id": "f31a3008b4",
+   "es": "¿Qué pasará cuando Fábio termine su proyecto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u4-mudanca"
+  },
+  {
+   "id": "e9095669ed",
+   "es": "Va a tener un sueldo mejor",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u4-mudanca"
+  },
+  {
+   "id": "fff9afacda",
+   "es": "Va a cambiar de trabajo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7fc4dcf208",
+   "es": "Va a tener vacaciones",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dd7f1f1a96",
+   "es": "Va a trabajar desde casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9e65cbf290",
+   "es": "Fábio dice: «Quando eu terminar o meu projeto no trabalho, vou ter um salário melhor».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u4-mudanca"
+  },
+  {
+   "id": "51bc26edde",
+   "es": "Voy a visitarte cuando tenga tiempo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vou visitar você quando eu tiver tempo."
+  },
+  {
+   "id": "e1840a4ee7",
+   "es": "Si logro ahorrar, voy a mudarme el año que viene.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Se eu conseguir economizar, vou mudar de casa no ano que vem."
+  },
+  {
+   "id": "3457c6494b",
+   "es": "¿Qué vas a hacer cuando tengas vacaciones? (Responde que cuando tengas vacaciones vas a viajar a la playa.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que você vai fazer quando tiver férias?"
+  },
+  {
+   "id": "1d31f69c51",
+   "es": "Daqui a cinco anos",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "273f90f1ac",
+   "es": "Decir en cuánto tiempo harás algo (daqui a, algum dia) y hablar de mudarte y de tu futuro.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "805eaf6535",
+   "es": "Daqui a + tiempo es «dentro de»: daqui a dois anos (dentro de dos años), contado desde ahora. No lo confundas con faz / há + tiempo, que mira al pasado (faz dois anos = hace dos años). Algum dia es «algún día». Falso amigo: mudar es «cambiar» (mudar de ideia, cambiar de idea), y «mudarse» es mudar de casa: eu mudei de casa no ano passado. O futuro es «el futuro»: no futuro (en el futuro).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1a9d00b588",
+   "es": "Dices en cuánto tiempo pasará algo con daqui a + tiempo, y algum dia.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ba4e5f6bce",
+   "es": "Dices «mudarse» con mudar de casa (mudar solo es «cambiar»).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0932b66768",
+   "es": "¿Qué significa «daqui a»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3bc875ca0b",
+   "es": "desde aquí",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ebcc2629d2",
+   "es": "hace (tiempo)",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b513bb817e",
+   "es": "hasta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eb7cd704c3",
+   "es": "Dentro de tres meses tendré vacaciones.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Daqui a três meses, eu terei férias."
+  },
+  {
+   "id": "8b31708ae5",
+   "es": "Daqui a + tiempo mira al futuro: daqui a três meses = dentro de tres meses. Faz y há + tiempo miran al pasado («hace tres meses») y no van con terei.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Daqui a"
+  },
+  {
+   "id": "d9ce805fc9",
+   "es": "¿Qué significa «mudar de casa»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7325481c8d",
+   "es": "cambiar los muebles",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e3575bb5a9",
+   "es": "limpiar la casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "da2d771e2b",
+   "es": "salir de casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2358013522",
+   "es": "Me mudé el año pasado.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu mudei de casa no ano passado."
+  },
+  {
+   "id": "9af25f5cf3",
+   "es": "No ano passado pide el perfeito: eu mudei de casa (me mudé). Mudarei es futuro («me mudaré») y mudar es el infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mudei"
+  },
+  {
+   "id": "d031a24859",
+   "es": "Teresa, orientadora de una facultad, habla de metas con el estudiante Mateus.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u4-orientadora"
+  },
+  {
+   "id": "a27f2f3186",
+   "es": "Teresa",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.b1-u4-orientadora"
+  },
+  {
+   "id": "0f8c257f77",
+   "es": "Mateus",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.b1-u4-orientadora"
+  },
+  {
+   "id": "fed573102b",
+   "es": "¿Dónde quiere estar Mateus dentro de cinco años?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u4-orientadora"
+  },
+  {
+   "id": "2aae9ccee0",
+   "es": "En São Paulo, trabajando en una empresa grande",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u4-orientadora"
+  },
+  {
+   "id": "79f2b1177f",
+   "es": "En Brasília, con su familia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dd418b77da",
+   "es": "En la facultad, como profesor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9846739a4f",
+   "es": "En el extranjero, estudiando",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "40c3d1dff3",
+   "es": "Mateus responde: «Daqui a cinco anos, quero morar em São Paulo e trabalhar numa empresa grande».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u4-orientadora"
+  },
+  {
+   "id": "88d261aac2",
+   "es": "¿Qué hará Mateus si las cosas no salen bien?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u4-orientadora"
+  },
+  {
+   "id": "9086a63ff2",
+   "es": "Planear otra cosa: no se va a rendir",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u4-orientadora"
+  },
+  {
+   "id": "8cc3ce2fa1",
+   "es": "Volver a vivir con sus padres",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "881ad0d4ee",
+   "es": "Dejar la facultad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "93f68ea6c0",
+   "es": "Pedirle un trabajo a Teresa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "409eff2528",
+   "es": "Teresa pregunta «E se não der certo?» y Mateus responde: «Aí eu vou planejar outra coisa. Não vou desistir!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u4-orientadora"
+  },
+  {
+   "id": "bfde79dbb0",
+   "es": "Dentro de cinco años voy a vivir en Salvador.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Daqui a cinco anos, vou morar em Salvador."
+  },
+  {
+   "id": "d91003cd03",
+   "es": "¿Y tu futuro? (Responde que algún día vas a vivir en Brasil.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "E o seu futuro?"
+  },
+  {
+   "id": "64fc65f189",
+   "es": "Planos para o futuro",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e605c27214",
+   "es": "Entender y contar planes completos: qué harás, cuándo y con qué condición.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "43ac18f9f9",
+   "es": "Para contar un plan completo juntas lo de toda la unidad: la meta (o meu objetivo é…, a minha meta é…), el tiempo (daqui a um ano, algum dia), la condición o el momento con el futuro do subjuntivo (se eu conseguir…, quando eu terminar…, assim que eu puder…) y el resultado en futuro (farei, terei, poderei) o con ir + infinitivo. O projeto es «el proyecto», en el trabajo o en la vida.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "79d44f5dc6",
+   "es": "Cuando termine el proyecto, voy a planear las vacaciones.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Quando eu terminar o projeto, vou planejar as férias."
+  },
+  {
+   "id": "ca96cb6853",
+   "es": "En cuanto pueda, te llamo.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Assim que eu puder, ligo para você."
+  },
+  {
+   "id": "ca6be95494",
+   "es": "Cuentas un plan con meta, tiempo, condición y resultado.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "26b71f84e8",
+   "es": "Usas assim que / quando / se + futuro do subjuntivo para lo que todavía no pasó.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "137e929e33",
+   "es": "¿Qué significa «o projeto»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9b2daab382",
+   "es": "el horario",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "963ec8e439",
+   "es": "el contrato",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "750111c16e",
+   "es": "¿Qué hará Fábio en el apartamento nuevo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u4-mudanca"
+  },
+  {
+   "id": "a5de3e7135",
+   "es": "El asado del domingo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u4-mudanca"
+  },
+  {
+   "id": "54a85ed5cd",
+   "es": "La cena de los sábados",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "62da060094",
+   "es": "Una fiesta para los vecinos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "98fbccb3f9",
+   "es": "El almuerzo de todos los días",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "17b62e7422",
+   "es": "Fábio promete: «E no apartamento novo, eu farei o churrasco de domingo!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u4-mudanca"
+  },
+  {
+   "id": "b8f53d5e73",
+   "es": "¿Qué hará Mateus primero?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u4-orientadora"
+  },
+  {
+   "id": "2f4215ec7c",
+   "es": "Un posgrado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5aac44f583",
+   "es": "Un viaje a São Paulo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "365dcb9e77",
+   "es": "Un curso de idiomas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "63b9fbd4f8",
+   "es": "Mateus dice: «Primeiro, farei um estágio». O estágio es la pasantía.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u4-orientadora"
+  },
+  {
+   "id": "ffc57e28f8",
+   "es": "¿Qué hará Gabi cuando tenga dinero?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u4-daqui"
+  },
+  {
+   "id": "254d2b7f81",
+   "es": "Visitar la Chapada Diamantina",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u4-daqui"
+  },
+  {
+   "id": "0461a299af",
+   "es": "Comprar un auto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d74cbaacf9",
+   "es": "Mudarse a Belém",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6d93d7be88",
+   "es": "Dejar de trabajar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d8f8aec010",
+   "es": "Gabi escribe: «Quando eu tiver dinheiro, vou visitar a Chapada Diamantina».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u4-daqui"
+  },
+  {
+   "id": "39512f9dbf",
+   "es": "Assim que + futuro: futuro do subjuntivo. Poder es irregular: puder (en cuanto pueda). Posso es el presente («puedo») y poder es el infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "puder"
+  },
+  {
+   "id": "e8aebdf4ef",
+   "es": "El proyecto de la empresa va a terminar en marzo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O projeto da empresa vai terminar em março."
+  },
+  {
+   "id": "9c42a3b111",
+   "es": "O pide una palabra masculina singular: o projeto. Meta es femenina (a meta) y metas es plural.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "projeto"
+  },
+  {
+   "id": "d9efbe93a4",
+   "es": "Voy a planear las vacaciones cuando termine el proyecto.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vou planejar as férias quando eu terminar o projeto."
+  },
+  {
+   "id": "df59faab24",
+   "es": "Cuando tenga tiempo, haré un curso de portugués.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Quando eu tiver tempo, farei um curso de português."
+  },
+  {
+   "id": "4874219d65",
+   "es": "¿Cuál es tu objetivo para el año que viene? (Responde que tu objetivo es ahorrar dinero.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qual é o seu objetivo para o ano que vem?"
+  },
+  {
+   "id": "45e465db5d",
+   "es": "Tus metas",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "7df7205cb3",
+   "es": "Escribe sobre tus metas para los próximos años (reales o inventadas): qué quieres lograr, qué harás cuando algo pase o si logras algo (quando / se + futuro do subjuntivo) y cuándo (daqui a…, algum dia). Usa el futuro (farei, terei, poderei…).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "06d4434bf1",
+   "es": "Usas el futuro simple (farei, terei, poderei, trabalharei…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "8dc40136d1",
+   "es": "Usas quando o se + futuro do subjuntivo (quando eu tiver…, se eu conseguir…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "7414730508",
+   "es": "Dices cuándo con daqui a o algum dia",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "7cf8a7d94a",
+   "es": "Uso el futuro para metas y promesas (farei, terei, poderei) o ir + infinitivo (vou economizar).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "4132bcc488",
+   "es": "Después de quando y se, uso el futuro do subjuntivo, nunca el presente: quando eu tiver, se eu conseguir.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "0e109cc8b9",
+   "es": "Digo cuándo con daqui a + tiempo o algum dia.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "9071880b02",
+   "es": "Escritura libre: tu vida dentro de diez años",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "985e7338f4",
+   "es": "Imagina tu vida dentro de diez años: dónde vivirás, qué harás, con quién estarás y qué será diferente. Di qué harás cuando ciertas cosas pasen. No hay una respuesta correcta: compara tu texto con el modelo y revisa la lista de control.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "f44409c418",
+   "es": "Pista: usa el futuro (terei, morarei, poderei…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "0e5620df8e",
+   "es": "Pista: di qué harás cuando algo pase (quando eu tiver…, se eu conseguir…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "83abcd312f",
+   "es": "Pista: di cuándo (daqui a…, algum dia)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "ee43255f7d",
+   "es": "Pista: unas 80 palabras",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "52ab9e0775",
+   "es": "Uso el futuro para lo que imagino (terei, trabalharei, poderei) y también ir + infinitivo (vou morar).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "dc8fbaee7f",
+   "es": "Uso quando / se + futuro do subjuntivo para lo que depende de otra cosa (quando eu tiver filhos…).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "59db5dc03b",
+   "es": "Digo cuándo (daqui a dez anos, algum dia) y doy una razón con porque.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "pt.stim.b1-u4-daqui": {
+   "setting": "Gabi publica en una red social cómo imagina su vida dentro de cinco años.",
+   "lines": [
+    "Daqui a cinco anos, eu terei trinta anos.",
+    "Acho que vou morar em Florianópolis, perto da praia.",
+    "Trabalharei em casa, com o meu computador, e poderei viajar muito.",
+    "Quando eu tiver dinheiro, vou visitar a Chapada Diamantina.",
+    "E quando eu visitar vocês, trarei um presente para cada um!",
+    "Algum dia, quero ter uma casa com varanda e um cachorro.",
+    "E vocês? O que vocês vão fazer daqui a cinco anos?"
+   ]
+  },
+  "pt.stim.b1-u4-propositos": {
+   "setting": "Larissa escribe sus propósitos de año nuevo en su blog.",
+   "lines": [
+    "Este ano eu vou fazer diferente: estas são as minhas metas.",
+    "Primeiro, vou economizar cinquenta reais por semana.",
+    "Também farei um curso de espanhol, porque algum dia quero morar na Argentina.",
+    "Quando eu tiver mais tempo, vou visitar a minha avó em Belém.",
+    "Se eu conseguir um estágio, terei o meu primeiro salário!",
+    "O meu objetivo é simples: ser mais feliz."
+   ]
+  },
+  "pt.stim.b1-u4-mudanca": {
+   "setting": "Renata y Fábio, una pareja de Brasília, hablan de mudarse.",
+   "lines": [
+    "Renata: Fábio, tenho uma ideia: a gente poderia mudar de casa no ano que vem.",
+    "Fábio: Mudar de casa? Para onde?",
+    "Renata: Para um apartamento perto do meu trabalho, aqui em Brasília. Eu perco duas horas no trânsito todo dia.",
+    "Fábio: Boa ideia, mas é caro. Quanto a gente terá que pagar?",
+    "Renata: Se a gente economizar um pouco todo mês, daqui a um ano a gente terá o dinheiro.",
+    "Fábio: Tá bom. Quando eu terminar o meu projeto no trabalho, vou ter um salário melhor.",
+    "Renata: Perfeito! Então vamos planejar tudo juntos.",
+    "Fábio: Combinado. E no apartamento novo, eu farei o churrasco de domingo!"
+   ]
+  },
+  "pt.stim.b1-u4-orientadora": {
+   "setting": "Teresa, orientadora de una facultad, habla de metas con el estudiante Mateus.",
+   "lines": [
+    "Teresa: Mateus, quais são os seus objetivos para o futuro?",
+    "Mateus: Quando eu terminar a faculdade, quero trabalhar com engenharia.",
+    "Teresa: Ótimo. E o que você vai fazer para conseguir isso?",
+    "Mateus: Primeiro, farei um estágio. Se eu conseguir uma vaga numa empresa boa, vai ser ótimo para o meu currículo.",
+    "Teresa: E daqui a cinco anos? Onde você quer estar?",
+    "Mateus: Daqui a cinco anos, quero morar em São Paulo e trabalhar numa empresa grande.",
+    "Teresa: E se não der certo?",
+    "Mateus: Aí eu vou planejar outra coisa. Não vou desistir!"
+   ]
+  }
+ }
+}

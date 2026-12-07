@@ -1,0 +1,135 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { supportId } from '../en-src/strings';
+import { mapSupport } from '../en-src/support';
+import type { FromEnTarget } from './namespaces';
+import { targetSource, type SourceUnit } from './sources';
+import { buildFromEnCatalog } from './strings';
+
+/**
+ * Curso localizado al inglés (docs/FROM_EN.md §2): el curso de siempre con la capa de apoyo
+ * reemplazada por las traducciones de content/from-en/<destino>/<unidad>.json, más sus problemas.
+ */
+
+export interface UnitTranslation {
+  unit: string;
+  strings: Record<string, string>;
+  /** Palabra en el idioma de destino → otras traducciones al inglés válidas. */
+  accepted?: Record<string, string[]>;
+  notes?: string;
+}
+
+export function readFromEnTranslation(
+  target: FromEnTarget,
+  unit: string,
+): UnitTranslation | undefined {
+  const file = join(__dirname, target, `${unit}.json`);
+  return existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as UnitTranslation) : undefined;
+}
+
+/**
+ * Restos del español (heurística): palabras y signos que no existen en inglés. Lo que es del idioma
+ * de destino depende del curso (la «y» francesa, «para» y «está» en portugués, la «á» portuguesa).
+ */
+const BASE =
+  'el|los|las|usted|ustedes|tú|muy|pero|también|hola|gracias|puedes|usas|dices|hay|palabra|oración|español|cuando';
+const residueRe = (chars: string, extra: string) =>
+  new RegExp(`[${chars}]|(?<![-\\p{L}])(${BASE}|${extra})(?![-\\p{L}])`, 'iu');
+const SPANISH: Record<FromEnTarget, RegExp> = {
+  fr: residueRe('ñ¿¡áíóú', 'significa|para|porque|está'),
+  it: residueRe('ñ¿¡áíú', 'y|para|porque|está'),
+  pt: residueRe('ñ¿¡', 'y'),
+  zh: residueRe('ñ¿¡áéíóú', 'y|para|porque|está|significa'),
+  de: residueRe('ñ¿¡áéíóú', 'y|para|porque|está|significa'),
+  ja: residueRe('ñ¿¡áéíóú', 'y|para|porque|está|significa'),
+};
+
+/**
+ * Quita lo que está citado (*…*, “…”, «…», "…", ‘…’): ahí va el idioma de destino o el inglés.
+ */
+const unquoted = (s: string) => s.replace(/\*[^*]*\*|“[^”]*”|«[^»]*»|"[^"]*"|‘[^’]*’/g, ' ');
+
+export interface Localized {
+  units: SourceUnit[];
+  problems: string[];
+  /** Unidades sin archivo de traducción todavía. */
+  missing: string[];
+}
+
+export function localizeFromEn(target: FromEnTarget, only?: readonly string[]): Localized {
+  const catalogs = buildFromEnCatalog(target);
+  const all = new Map<string, string>();
+  const problems: string[] = [];
+  const missing: string[] = [];
+  // Palabras del idioma de destino: pueden aparecer sin comillas en la explicación en inglés.
+  const targetWords = new Set(
+    targetSource(target).units.flatMap((u) =>
+      u.unit.words.flatMap((w) => w.text.toLowerCase().split(/[\s'’]+/)),
+    ),
+  );
+  const residue = (v: string, context = '') => {
+    // Palabras del texto en el idioma de destino que acompaña (nombres: «Córdoba»).
+    const near = new Set(context.toLowerCase().split(/[^\p{L}]+/u));
+    const text = unquoted(v)
+      .split(/(?<![-\p{L}])|(?![-\p{L}])/u)
+      .filter((t) => !targetWords.has(t.toLowerCase()) && !near.has(t.toLowerCase()))
+      .join('');
+    return SPANISH[target].exec(text)?.[0];
+  };
+  for (const catalog of catalogs) {
+    const { unit } = catalog;
+    const t = readFromEnTranslation(target, unit);
+    if (!t) {
+      missing.push(unit);
+      continue;
+    }
+    if (t.unit !== unit) problems.push(`${unit}: el archivo dice unit=${t.unit}`);
+    const ids = new Set(catalog.strings.map((s) => s.id));
+    for (const s of catalog.strings) {
+      const v = t.strings[s.id];
+      // Una variante aceptada que sólo existe en español puede quedar vacía: se descarta.
+      if (v === '' && s.kinds.every((k) => k === 'word.accepted')) {
+        all.set(s.id, '');
+        continue;
+      }
+      if (typeof v !== 'string' || !v.trim()) {
+        problems.push(`${unit} ${s.id}: falta la traducción de «${s.es}»`);
+        continue;
+      }
+      const left = v !== s.es ? residue(v, s.target) : undefined;
+      if (left) problems.push(`${unit} ${s.id}: ¿queda español («${left}»)? «${v}»`);
+      all.set(s.id, v);
+    }
+    for (const id of Object.keys(t.strings))
+      if (!ids.has(id)) problems.push(`${unit} ${id}: id que no está en el catálogo`);
+  }
+
+  const units = targetSource(target)
+    .units.filter((u) => !missing.includes(u.source) && (!only || only.includes(u.source)))
+    .map((u) => {
+      const accepted = readFromEnTranslation(target, u.source)?.accepted ?? {};
+      const unit = mapSupport(u.unit, (text) => all.get(supportId(text)) ?? text);
+      unit.words = unit.words.map((w) => {
+        const list = [...new Set([...(w.acceptedTranslations ?? []), ...(accepted[w.text] ?? [])])]
+          .filter((x) => x !== '' && x !== w.translation);
+        return { ...w, acceptedTranslations: list.length ? list : undefined };
+      });
+      for (const [i, l] of unit.lessons.entries()) {
+        for (const [j, e] of l.exercises.entries()) {
+          const where = `${u.source} L${i + 1} E${j + 1} (${e.type})`;
+          const p = e.payload;
+          const options = 'options' in p ? p.options : [];
+          if (new Set(options).size !== options.length)
+            problems.push(`${where}: opciones repetidas tras traducir: ${options.join(' / ')}`);
+          if (p.type === 'match_pairs') {
+            const rights = p.pairs.map((x) => x.right);
+            if (new Set(rights).size !== rights.length)
+              problems.push(`${where}: pares repetidos tras traducir: ${rights.join(' / ')}`);
+          }
+        }
+      }
+      return { ...u, unit };
+    });
+  return { units, problems, missing };
+}

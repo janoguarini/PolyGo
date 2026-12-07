@@ -1,0 +1,83 @@
+import type { WritingTaskDef } from '../../shared/writing';
+import { FR_B1_WRITING_TASKS } from '../fr/b1';
+import { FR_WRITING_TASKS } from '../fr/writing';
+import { FR_LEVELS } from '../fr-course';
+import { CURRICULUM_PATH } from '../index';
+import { PT_B1_WRITING_TASKS } from '../pt/b1';
+import { PT_WRITING_TASKS } from '../pt/writing';
+import { PT_LEVELS } from '../pt-course';
+import type { Level, UnitDef } from '../types';
+import type { FromEnTarget } from './namespaces';
+
+/**
+ * El curso de siempre (desde español) de cada idioma, unidad por unidad: lo que se localiza al inglés
+ * (docs/FROM_EN.md). Lo que se enseña queda igual; sólo cambia la capa de apoyo.
+ */
+
+export interface SourceUnit {
+  level: Level;
+  /** Unidad en el curso desde español, sin el prefijo del idioma: a1-u01, b1-u12. */
+  source: string;
+  unit: UnitDef;
+}
+
+export interface TargetSource {
+  units: SourceUnit[];
+  /** Tareas de escritura, con la unidad a la que pertenecen. */
+  writing: { unit: string; task: WritingTaskDef }[];
+}
+
+const pad = (n: number) => String(n).padStart(2, '0');
+
+function fromLevels(
+  levels: readonly { level: Level; units: readonly { unit: UnitDef }[] }[],
+): SourceUnit[] {
+  return levels.flatMap(({ level, units }) =>
+    units.map(({ unit }) => ({
+      level,
+      source: `${level.toLowerCase()}-u${pad(unit.position)}`,
+      unit,
+    })),
+  );
+}
+
+function withUnits(target: string, tasks: readonly WritingTaskDef[]) {
+  const re = new RegExp(`^${target}-([ab]\\d-u\\d{2})-`);
+  return tasks.map((task) => {
+    const unit = re.exec(task.lesson ?? '')?.[1];
+    if (!unit) throw new Error(`${task.id}: sin lección de unidad`);
+    return { unit, task };
+  });
+}
+
+const SOURCES: Partial<Record<FromEnTarget, () => TargetSource>> = {
+  fr: () => ({
+    units: fromLevels(FR_LEVELS),
+    writing: withUnits('fr', [...FR_WRITING_TASKS, ...FR_B1_WRITING_TASKS]),
+  }),
+  // Portugués: A1 U1–U12 del piloto (CURRICULUM_PATH) y después A1 U13–U16, A2 y B1 (content/pt-course.ts).
+  pt: () => ({
+    units: [
+      ...fromLevels([
+        {
+          level: 'A1',
+          units: CURRICULUM_PATH.filter((p) => p.language === 'pt').map((p) => ({ unit: p.unit })),
+        },
+      ]),
+      ...fromLevels(PT_LEVELS),
+    ],
+    writing: withUnits('pt', [...PT_WRITING_TASKS, ...PT_B1_WRITING_TASKS]),
+  }),
+};
+
+const cache = new Map<FromEnTarget, TargetSource>();
+
+export function targetSource(target: FromEnTarget): TargetSource {
+  const make = SOURCES[target];
+  if (!make) throw new Error(`${target}: todavía sin curso desde inglés`);
+  let s = cache.get(target);
+  if (!s) cache.set(target, (s = make()));
+  return s;
+}
+
+export const FROM_EN_READY = Object.keys(SOURCES) as FromEnTarget[];

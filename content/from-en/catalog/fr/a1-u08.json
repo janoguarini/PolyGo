@@ -1,0 +1,1390 @@
+{
+ "unit": "a1-u08",
+ "level": "A1",
+ "titleTarget": "Ma journée",
+ "strings": [
+  {
+   "id": "05a65ee800",
+   "es": "Mi día",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Ma journée"
+  },
+  {
+   "id": "c216a98e78",
+   "es": "Rutina y momentos del día; verbos en -er en presente, nous / ils / on; je me lève, je me couche; d'abord, ensuite; toujours, souvent. -e, -es, -ent mudas y liaison ils‿écoutent.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "d4dd4a4a4a",
+   "es": "Puedes contar tu rutina: a qué momento del día haces cada cosa, en qué orden y con qué frecuencia, y lo que hacen otras personas.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "259d25f3f1",
+   "es": "Verbos en -er en presente",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "4ec22f6bf6",
+   "es": "Los verbos en -er (travailler, regarder, écouter) cambian la terminación: je travaille, tu travailles, il / elle / on travaille, nous travaillons, vous travaillez, ils / elles travaillent. Las terminaciones -e, -es y -ent no se pronuncian: travaille, travailles y travaillent suenan igual; sólo nous (-ons) y vous (-ez) suenan distinto. On (nosotros, informal) va con el verbo como il: on travaille. Delante de vocal hay liaison con sonido z: nous‿écoutons, ils‿écoutent. Los pronominales llevan me / te / se: je me lève, tu te lèves, il se lève.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "6e88ea6e44",
+   "es": "Trabajo por la mañana.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je travaille le matin."
+  },
+  {
+   "id": "30e13c35a7",
+   "es": "Trabajamos en Lyon.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Nous travaillons à Lyon."
+  },
+  {
+   "id": "bd70791932",
+   "es": "Ellos escuchan la radio por la noche.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Ils écoutent la radio le soir."
+  },
+  {
+   "id": "82b8be9908",
+   "es": "la mañana",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le matin"
+  },
+  {
+   "id": "9d40fb160d",
+   "es": "Por la mañana tomo un café.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le matin, je bois un café."
+  },
+  {
+   "id": "17b41bdacb",
+   "es": "la tarde",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "l'après-midi"
+  },
+  {
+   "id": "9dfe5c0fe5",
+   "es": "Por la tarde trabajo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "L'après-midi, je travaille."
+  },
+  {
+   "id": "047f618beb",
+   "es": "la noche",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le soir"
+  },
+  {
+   "id": "5bc54bcf9e",
+   "es": "Por la noche miro la tele.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Le soir, je regarde la télé."
+  },
+  {
+   "id": "73790952ae",
+   "es": "me levanto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "je me lève"
+  },
+  {
+   "id": "97bbf67f1b",
+   "es": "Primero me levanto. Después tomo un café.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "D'abord, je me lève. Ensuite, je bois un café."
+  },
+  {
+   "id": "b4bb4b559c",
+   "es": "me acuesto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "je me couche"
+  },
+  {
+   "id": "662e99d836",
+   "es": "Por la noche me acuesto tarde.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Le soir, je me couche tard."
+  },
+  {
+   "id": "96c39f73a9",
+   "es": "trabajo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "je travaille"
+  },
+  {
+   "id": "1a428fa911",
+   "es": "yo trabajo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je travaille"
+  },
+  {
+   "id": "9a2f5a43ef",
+   "es": "Trabajo en Lyon.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je travaille à Lyon."
+  },
+  {
+   "id": "e402bd4f0a",
+   "es": "miro",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "je regarde"
+  },
+  {
+   "id": "3f559381ad",
+   "es": "yo miro",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je regarde"
+  },
+  {
+   "id": "2031f93071",
+   "es": "escucho",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "j'écoute"
+  },
+  {
+   "id": "b519acd9dd",
+   "es": "yo escucho",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "j'écoute"
+  },
+  {
+   "id": "fa5b2616fa",
+   "es": "Escucho la radio por la mañana.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "J'écoute la radio le matin."
+  },
+  {
+   "id": "9159402996",
+   "es": "nosotros",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "nous"
+  },
+  {
+   "id": "a3db55ab78",
+   "es": "nosotras",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "nous"
+  },
+  {
+   "id": "6a07eeb966",
+   "es": "Trabajamos en París.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Nous travaillons à Paris."
+  },
+  {
+   "id": "0d2633608e",
+   "es": "ellos",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ils"
+  },
+  {
+   "id": "67411e2263",
+   "es": "nosotros, informal",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "on"
+  },
+  {
+   "id": "ad9a67fefa",
+   "es": "se",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "on"
+  },
+  {
+   "id": "7b764e581a",
+   "es": "Por la noche miramos la tele.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Le soir, on regarde la télé."
+  },
+  {
+   "id": "8ffbcf002e",
+   "es": "primero",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "d'abord"
+  },
+  {
+   "id": "da02fd35cd",
+   "es": "Primero me levanto.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "D'abord, je me lève."
+  },
+  {
+   "id": "e73c8c4f3a",
+   "es": "después",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "ensuite"
+  },
+  {
+   "id": "5ac675ba63",
+   "es": "luego",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ensuite"
+  },
+  {
+   "id": "ea6cf78a37",
+   "es": "Como y después trabajo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je mange, ensuite je travaille."
+  },
+  {
+   "id": "6df536c8f6",
+   "es": "todos los días",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "tous les jours"
+  },
+  {
+   "id": "97adf23b44",
+   "es": "Trabajo todos los días.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je travaille tous les jours."
+  },
+  {
+   "id": "a1e9e0f953",
+   "es": "el desayuno",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le petit-déjeuner"
+  },
+  {
+   "id": "be9d5786a0",
+   "es": "En el desayuno como un cruasán.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Au petit-déjeuner, je mange un croissant."
+  },
+  {
+   "id": "5727973dd9",
+   "es": "el almuerzo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le déjeuner"
+  },
+  {
+   "id": "797a3b0587",
+   "es": "En el almuerzo como carne.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Au déjeuner, je mange de la viande."
+  },
+  {
+   "id": "13e837ea5f",
+   "es": "la cena",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le dîner"
+  },
+  {
+   "id": "3c0c79b7f9",
+   "es": "En la cena tomo agua.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Au dîner, je bois de l'eau."
+  },
+  {
+   "id": "1fc9374e66",
+   "es": "seguido",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "souvent"
+  },
+  {
+   "id": "505511e9c3",
+   "es": "a menudo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "souvent"
+  },
+  {
+   "id": "443c700936",
+   "es": "frecuentemente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "souvent"
+  },
+  {
+   "id": "a1ccd4f86d",
+   "es": "Miro la tele seguido.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je regarde souvent la télé."
+  },
+  {
+   "id": "8d6b69638b",
+   "es": "siempre",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "toujours"
+  },
+  {
+   "id": "4198b541f5",
+   "es": "Por la mañana siempre tomo un café.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le matin, je bois toujours un café."
+  },
+  {
+   "id": "db8a0461ec",
+   "es": "Le matin, le soir",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a3ee1bb55d",
+   "es": "Decir en qué momento del día te levantas y te acuestas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8bad4d28b3",
+   "es": "Le matin es la mañana; l'après-midi, la tarde; le soir, la noche. Para decir «por la mañana» no hace falta preposición: le matin, je me lève. Se lever y se coucher son pronominales, como s'appeler: je me lève, tu te lèves, il / elle se lève. La s de tu te lèves no suena: lève y lèves se pronuncian igual.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "42bc01758b",
+   "es": "Por la mañana me levanto.",
+   "kinds": [
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Le matin, je me lève."
+  },
+  {
+   "id": "0d8555c625",
+   "es": "Nombras los momentos del día: le matin, l'après-midi, le soir.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fd09cf32e6",
+   "es": "Dices je me lève y je me couche, con me como en je m'appelle.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e8704417c6",
+   "es": "¿Qué significa «le matin»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ab720cb7bf",
+   "es": "Me acuesto es je me couche. Con je, la terminación es -e; couches es para tu.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "couche"
+  },
+  {
+   "id": "d81644b28f",
+   "es": "Con je va me: je me lève. Te es para tu y se, para il o elle.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "me"
+  },
+  {
+   "id": "47bb71221a",
+   "es": "¿Qué significa «l'après-midi»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6e4d08a1b2",
+   "es": "La s final de lèves no suena: lo que cambia es el pronombre tu te.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Tu te lèves le matin?"
+  },
+  {
+   "id": "c03a5985fd",
+   "es": "¿Te acuestas tarde por la noche? (Responde que sí.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu te couches tard le soir?"
+  },
+  {
+   "id": "50c048bcff",
+   "es": "Je travaille, je regarde",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e3c7b9af8d",
+   "es": "Contar qué haces con verbos en -er (je, tu, il, elle).",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "822c76640c",
+   "es": "Travailler, regarder y écouter son verbos en -er. En singular: je travaille, tu travailles, il / elle travaille. Las tres formas suenan igual, porque la -e y la -es finales no se pronuncian. Delante de vocal, je se vuelve j': j'écoute. Regarder es mirar (la télé, un livre).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d2a1926afe",
+   "es": "Ella mira la tele.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Elle regarde la télé."
+  },
+  {
+   "id": "1226fed56e",
+   "es": "Conjugas un verbo en -er con je, tu, il y elle.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "aeded7cddd",
+   "es": "Sabes que travaille y travailles suenan igual y que je se vuelve j' delante de vocal.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4366e05dc1",
+   "es": "¿Qué significa «je travaille»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3c6f3c2359",
+   "es": "¿Escuchas la radio?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu écoutes la radio?"
+  },
+  {
+   "id": "e77e735ccc",
+   "es": "Con tu, el verbo termina en -es (que no suena): tu écoutes.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "écoutes"
+  },
+  {
+   "id": "8e1d9a64d5",
+   "es": "Mirar es regarder: je regarde la télé.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "regarde"
+  },
+  {
+   "id": "0c6720cc20",
+   "es": "¿Qué significa «j'écoute»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c33982dc1a",
+   "es": "Je se vuelve j' delante de vocal: j'écoute.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "j'écoute"
+  },
+  {
+   "id": "525112e358",
+   "es": "Él trabaja en Lyon.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il travaille à Lyon."
+  },
+  {
+   "id": "a39d13b672",
+   "es": "Con il o elle, igual que con je: il travaille. La -es es de tu.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "travaille"
+  },
+  {
+   "id": "f832cb68e6",
+   "es": "Trabajo por la tarde.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Je travaille l'après-midi."
+  },
+  {
+   "id": "f64f969b1c",
+   "es": "¿Escuchas la radio por la mañana? (Responde que sí.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu écoutes la radio le matin?"
+  },
+  {
+   "id": "d4700b7855",
+   "es": "Nous, ils, on",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3f22950a21",
+   "es": "Contar qué hacen otras personas con nous, vous, ils y on.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5339fb43ef",
+   "es": "En plural: nous travaillons, vous travaillez, ils / elles travaillent. La -ent de ils travaillent no suena: se pronuncia igual que il travaille. On es muy común en lo oral y significa nosotros; va con el verbo como il: on regarde. Delante de vocal hay liaison con sonido z: nous‿écoutons, ils‿écoutent. Así se distingue ils écoutent de il écoute.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ef79dce463",
+   "es": "Trabajamos por la mañana.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Nous travaillons le matin."
+  },
+  {
+   "id": "43304be5ab",
+   "es": "Ellos escuchan la radio.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ils écoutent la radio."
+  },
+  {
+   "id": "a1ef229d2b",
+   "es": "Conjugas con nous (-ons), vous (-ez) e ils (-ent, que no suena).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0456d58cac",
+   "es": "Usas on como nosotros, con el verbo como il.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b6ef583d54",
+   "es": "¿Qué significa «nous»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3365689e22",
+   "es": "usted",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d786858479",
+   "es": "Con nous, la terminación es -ons: nous travaillons.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "travaillons"
+  },
+  {
+   "id": "fa7598b543",
+   "es": "Ellos miran la tele por la noche.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ils regardent la télé le soir."
+  },
+  {
+   "id": "43d4b08cd7",
+   "es": "Con ils, la terminación es -ent, aunque no suena: ils regardent.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "regardent"
+  },
+  {
+   "id": "9217d645cb",
+   "es": "En ils écoutent la s se une a la vocal con sonido z (liaison); en il écoute no hay z.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Ils écoutent la radio."
+  },
+  {
+   "id": "db27d5784b",
+   "es": "Regarde va con on (como con il). Con nous sería nous regardons; con ils, ils regardent.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "on"
+  },
+  {
+   "id": "75b802e333",
+   "es": "Julie y Marc hablan de lo que hace cada uno durante el día.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u8-famille"
+  },
+  {
+   "id": "abaa68c541",
+   "es": "Julie",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.a1-u8-famille"
+  },
+  {
+   "id": "88c3cf3641",
+   "es": "Marc",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.a1-u8-famille"
+  },
+  {
+   "id": "2e2b13b56e",
+   "es": "¿Cuándo trabaja Marc?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u8-famille"
+  },
+  {
+   "id": "e3e4f0efe0",
+   "es": "Por la mañana.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u8-famille"
+  },
+  {
+   "id": "57e6b55b82",
+   "es": "Por la tarde.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d2e4459692",
+   "es": "Por la noche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b4980e4b70",
+   "es": "No trabaja.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ccdc8f8def",
+   "es": "Marc responde «Oui, je travaille le matin».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u8-famille"
+  },
+  {
+   "id": "66f9ad6dd0",
+   "es": "¿Qué hacen los hermanos de Marc por la mañana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u8-famille"
+  },
+  {
+   "id": "bba92e81bd",
+   "es": "Miran la tele.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u8-famille"
+  },
+  {
+   "id": "c6fdd484c2",
+   "es": "Trabajan.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5f208e4606",
+   "es": "Escuchan música.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1bd1761c5f",
+   "es": "Se acuestan.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ce89c76f54",
+   "es": "Marc dice «Le matin, ils regardent la télé»; trabajan por la noche.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u8-famille"
+  },
+  {
+   "id": "ca975a1d57",
+   "es": "¿Ustedes trabajan por la noche? (Responde que no, que trabajan por la tarde.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vous travaillez le soir?"
+  },
+  {
+   "id": "72d0e3519b",
+   "es": "D'abord, ensuite",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c13fca653a",
+   "es": "Nombrar las comidas del día y contar las cosas en orden.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "70895a38a1",
+   "es": "Ojo con el falso amigo: le petit-déjeuner es el desayuno, le déjeuner es el almuerzo (en Francia, cerca del mediodía) y le dîner es la cena (alrededor de las ocho). «En el desayuno» se dice au petit-déjeuner (à + le = au). Para ordenar: d'abord (primero), ensuite (después). Desayunar se puede decir je prends le petit-déjeuner.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9876a3ae5c",
+   "es": "Primero me levanto. Después desayuno.",
+   "kinds": [
+    "example"
+   ],
+   "target": "D'abord, je me lève. Ensuite, je prends le petit-déjeuner."
+  },
+  {
+   "id": "ff41fa4dc4",
+   "es": "En el almuerzo como pescado.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Au déjeuner, je mange du poisson."
+  },
+  {
+   "id": "478ebc3b83",
+   "es": "Distingues le petit-déjeuner, le déjeuner (el almuerzo) y le dîner.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3ad7b74f76",
+   "es": "Cuentas tu día en orden con d'abord y ensuite.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ab3d3bbe82",
+   "es": "¿Qué significa «le déjeuner»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "63fac62e48",
+   "es": "Falso amigo: le déjeuner es el almuerzo; el desayuno es le petit-déjeuner.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "le déjeuner"
+  },
+  {
+   "id": "e3c438c6bd",
+   "es": "En el desayuno como un cruasán y tomo un café.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Au petit-déjeuner, je mange un croissant et je bois un café."
+  },
+  {
+   "id": "c7f0e000fc",
+   "es": "El desayuno es le petit-déjeuner; le déjeuner es el almuerzo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "petit-déjeuner"
+  },
+  {
+   "id": "be0bb957b2",
+   "es": "Primero es d'abord; ensuite es después.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "D'abord"
+  },
+  {
+   "id": "9dc91f972b",
+   "es": "Camille cuenta su día en un blog.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u8-journee"
+  },
+  {
+   "id": "1b37ce9a25",
+   "es": "¿Qué come Camille en el desayuno?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u8-journee"
+  },
+  {
+   "id": "56c1930896",
+   "es": "Un cruasán.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u8-journee"
+  },
+  {
+   "id": "c422c5d797",
+   "es": "Pescado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9abb5f22d0",
+   "es": "Pan con queso.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7432491c98",
+   "es": "Nada, sólo toma café.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e4b8553651",
+   "es": "Escribe «Au petit-déjeuner, je mange un croissant».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u8-journee"
+  },
+  {
+   "id": "0531a0059c",
+   "es": "¿Qué hace Camille después del desayuno?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u8-journee"
+  },
+  {
+   "id": "0d34b8d0d5",
+   "es": "Trabaja.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u8-journee"
+  },
+  {
+   "id": "b01c2ae48b",
+   "es": "Se acuesta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8c853e66bd",
+   "es": "Mira la tele.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c97df142ad",
+   "es": "Almuerza pescado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "15907f355e",
+   "es": "Después del croissant escribe «Ensuite, je travaille»; la tele es por la noche.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u8-journee"
+  },
+  {
+   "id": "83856a44e0",
+   "es": "Primero desayuno. Después trabajo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "D'abord, je prends le petit-déjeuner. Ensuite, je travaille."
+  },
+  {
+   "id": "606d593d85",
+   "es": "¿En la cena tomas vino? (Responde que no, que tomas agua.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Au dîner, tu bois du vin?"
+  },
+  {
+   "id": "fb7053ee69",
+   "es": "Toujours, souvent",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "00b3c85b57",
+   "es": "Decir con qué frecuencia haces las cosas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ad02dc2a35",
+   "es": "Toujours (siempre) y souvent (seguido) van después del verbo: je bois toujours un café, il regarde souvent la télé. Tous les jours (todos los días) suele ir al final. En tous les jours, la s de tous no suena; no confundas tous les jours con toujours.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6a28e2a19e",
+   "es": "Siempre tomo un café por la mañana.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Je bois toujours un café le matin."
+  },
+  {
+   "id": "14f07b720f",
+   "es": "Trabajamos todos los días.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Nous travaillons tous les jours."
+  },
+  {
+   "id": "2a9d49b5e8",
+   "es": "Pones toujours y souvent después del verbo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b1a9ddc4b0",
+   "es": "Distingues toujours (siempre) de tous les jours (todos los días).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a71516916b",
+   "es": "¿Qué significa «souvent»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f39178b36f",
+   "es": "Toujours (siempre) es una sola palabra; en tous les jours la s de tous no suena.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Je travaille toujours le soir."
+  },
+  {
+   "id": "437810bf13",
+   "es": "Siempre es toujours y va después del verbo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "toujours"
+  },
+  {
+   "id": "3c0d5107cf",
+   "es": "Él mira la tele seguido.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il regarde souvent la télé."
+  },
+  {
+   "id": "ac10c20500",
+   "es": "Seguido es souvent; toujours es siempre.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "souvent"
+  },
+  {
+   "id": "8c5a15d4f5",
+   "es": "Léa y Nicolas comparan sus costumbres.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u8-rythme"
+  },
+  {
+   "id": "35298781dc",
+   "es": "Nicolas",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.a1-u8-rythme"
+  },
+  {
+   "id": "702a2937a4",
+   "es": "¿Qué hace Nicolas todos los días?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u8-rythme"
+  },
+  {
+   "id": "7f69d29e36",
+   "es": "Escucha música.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2ffdf818b0",
+   "es": "Se acuesta tarde.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "95e24d20ce",
+   "es": "Léa pregunta «tu travailles tous les jours?» y Nicolas responde «Oui».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u8-rythme"
+  },
+  {
+   "id": "cfa3a8e977",
+   "es": "¿Qué hace Léa por la noche?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u8-rythme"
+  },
+  {
+   "id": "e2a7bdda3c",
+   "es": "Mira la tele seguido.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u8-rythme"
+  },
+  {
+   "id": "9a43162bee",
+   "es": "Escucha siempre la radio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bb7ed029b8",
+   "es": "Trabaja seguido.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "41c566b032",
+   "es": "Nunca mira la tele.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f8e9eb62b2",
+   "es": "Léa dice «Je regarde souvent la télé le soir»; la radio es de Nicolas.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u8-rythme"
+  },
+  {
+   "id": "e0e8b7ea73",
+   "es": "Escucho la radio todos los días.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "J'écoute la radio tous les jours."
+  },
+  {
+   "id": "6febc8b534",
+   "es": "¿Tomas café seguido? (Responde que sí, todos los días.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu bois souvent du café?"
+  },
+  {
+   "id": "14c4bd1118",
+   "es": "Tu día",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "aae31efb45",
+   "es": "Cuenta un día normal: qué haces por la mañana, por la tarde y por la noche. Ordena las acciones con d'abord y ensuite.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "a0a2953028",
+   "es": "Usas un verbo con me (je me lève, je me couche)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "da6d884974",
+   "es": "Ordenas con d'abord o ensuite",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "f9aa87442a",
+   "es": "Escribes al menos 4 oraciones",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "b4ca67c6f9",
+   "es": "Uso je + verbo en presente.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "bdfd616e27",
+   "es": "Ordeno el día con le matin, le soir, d'abord y ensuite.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "fr.stim.a1-u8-famille": {
+   "setting": "Julie y Marc hablan de lo que hace cada uno durante el día.",
+   "lines": [
+    "Julie: Marc, tu travailles le matin?",
+    "Marc: Oui, je travaille le matin. L'après-midi, j'écoute de la musique.",
+    "Julie: Et ta sœur?",
+    "Marc: Ma sœur et mon frère travaillent le soir. Le matin, ils regardent la télé.",
+    "Julie: Nous, on regarde la télé le soir."
+   ]
+  },
+  "fr.stim.a1-u8-journee": {
+   "setting": "Camille cuenta su día en un blog.",
+   "lines": [
+    "D'abord, je me lève et je bois un café.",
+    "Au petit-déjeuner, je mange un croissant.",
+    "Ensuite, je travaille.",
+    "Au déjeuner, je mange du poisson.",
+    "Le soir, je regarde la télé."
+   ]
+  },
+  "fr.stim.a1-u8-rythme": {
+   "setting": "Léa y Nicolas comparan sus costumbres.",
+   "lines": [
+    "Léa: Nicolas, tu travailles tous les jours?",
+    "Nicolas: Oui, et le soir, je travaille souvent.",
+    "Léa: Tu regardes la télé?",
+    "Nicolas: Non, j'écoute toujours la radio. Et toi?",
+    "Léa: Je regarde souvent la télé le soir."
+   ]
+  }
+ }
+}

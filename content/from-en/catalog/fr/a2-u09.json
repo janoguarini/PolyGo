@@ -1,0 +1,1390 @@
+{
+ "unit": "a2-u09",
+ "level": "A2",
+ "titleTarget": "Les achats",
+ "strings": [
+  {
+   "id": "4de452e46f",
+   "es": "Compras y servicios",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Les achats"
+  },
+  {
+   "id": "a0cda34d38",
+   "es": "La ropa, el talle y el número; comparar con plus, moins, aussi… que, meilleur y le plus; el pronombre en con cantidades; pagar. Falsos amigos: la robe, les soldes.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "3b2c8905ea",
+   "es": "Puedes comprar ropa y zapatos: pedir tu talle y tu número, probarte algo, comparar precios y calidad, decir cuántos te llevas y pagar.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "63b8e05b33",
+   "es": "Comparar · meilleur · el pronombre en",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "093438daef",
+   "es": "Para comparar: plus / moins / aussi + adjetivo + que (en francés siempre que, también con aussi: nunca «comme»). El adjetivo concuerda: la robe est plus chère que la veste. Bon tiene una forma propia: meilleur (meilleure en femenino), nunca «plus bon». El superlativo lleva artículo: la veste la plus chère du magasin, la meilleure boulangerie de la ville. Para no repetir el sustantivo con una cantidad se usa en, delante del verbo: des chemises? J'en prends deux.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "82240c2ced",
+   "es": "La chaqueta es más cara que la camisa.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "La veste est plus chère que la chemise."
+  },
+  {
+   "id": "e8de0f9dfc",
+   "es": "Es la mejor panadería de la ciudad.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "C'est la meilleure boulangerie de la ville."
+  },
+  {
+   "id": "20c12e8c00",
+   "es": "¿Camisas? Me llevo dos.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Des chemises? J'en prends deux."
+  },
+  {
+   "id": "ebb53d579a",
+   "es": "más… que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "plus… que"
+  },
+  {
+   "id": "b9feaac08a",
+   "es": "menos… que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "moins… que"
+  },
+  {
+   "id": "c41a8c81c9",
+   "es": "El pantalón es más barato que el vestido.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Le pantalon est moins cher que la robe."
+  },
+  {
+   "id": "336498998a",
+   "es": "tan… como",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "aussi… que"
+  },
+  {
+   "id": "a15582d6cf",
+   "es": "Aquí los zapatos son tan caros como en París.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ici, les chaussures sont aussi chères qu'à Paris."
+  },
+  {
+   "id": "a922247821",
+   "es": "mejor",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "meilleur"
+  },
+  {
+   "id": "2be5545147",
+   "es": "Este cruasán es mejor que el del supermercado.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ce croissant est meilleur que le croissant du supermarché."
+  },
+  {
+   "id": "6bf3455094",
+   "es": "el más",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "le plus"
+  },
+  {
+   "id": "869383a195",
+   "es": "la más",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le plus"
+  },
+  {
+   "id": "0d4fe0f157",
+   "es": "Es la chaqueta más cara de la tienda.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "C'est la veste la plus chère du magasin."
+  },
+  {
+   "id": "f9d5c92310",
+   "es": "me llevo dos",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "j'en prends deux"
+  },
+  {
+   "id": "d4660dac88",
+   "es": "llevo dos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "j'en prends deux"
+  },
+  {
+   "id": "2e4aa6d451",
+   "es": "Las camisas están baratas: me llevo dos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Les chemises sont bon marché: j'en prends deux."
+  },
+  {
+   "id": "f34f1088f7",
+   "es": "el talle",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la taille"
+  },
+  {
+   "id": "73f57d47c4",
+   "es": "la talla",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la taille"
+  },
+  {
+   "id": "e7f64468bd",
+   "es": "¿Qué talle usa? — Uso 38.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vous faites quelle taille? — Je fais du 38."
+  },
+  {
+   "id": "7938e7d354",
+   "es": "el número (de calzado)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la pointure"
+  },
+  {
+   "id": "38dcb7624f",
+   "es": "¿Qué número calza? — Calzo 40.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vous faites quelle pointure? — Je fais du 40."
+  },
+  {
+   "id": "4a5fd17708",
+   "es": "probarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "essayer"
+  },
+  {
+   "id": "1a2bf4b26a",
+   "es": "probar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "essayer"
+  },
+  {
+   "id": "f2085c95fd",
+   "es": "¿Puedo probarme este vestido?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Je peux essayer cette robe?"
+  },
+  {
+   "id": "ce64390edc",
+   "es": "el probador",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la cabine d'essayage"
+  },
+  {
+   "id": "a0c8f13360",
+   "es": "El probador está a la derecha.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "La cabine d'essayage est à droite."
+  },
+  {
+   "id": "496b7b0e46",
+   "es": "las rebajas",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "les soldes"
+  },
+  {
+   "id": "a36f1635aa",
+   "es": "las liquidaciones",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "les soldes"
+  },
+  {
+   "id": "23febe103a",
+   "es": "las ofertas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "les soldes"
+  },
+  {
+   "id": "5ec0dc14c5",
+   "es": "Las rebajas empiezan en enero.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Les soldes commencent en janvier."
+  },
+  {
+   "id": "d283a91356",
+   "es": "la camisa",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la chemise"
+  },
+  {
+   "id": "a7f9993b66",
+   "es": "Tu camisa blanca es muy linda.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ta chemise blanche est très belle."
+  },
+  {
+   "id": "966e3682aa",
+   "es": "el pantalón",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "le pantalon"
+  },
+  {
+   "id": "c2e7057c23",
+   "es": "Este pantalón negro es demasiado largo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ce pantalon noir est trop long."
+  },
+  {
+   "id": "aeaa17aab9",
+   "es": "el vestido",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "la robe"
+  },
+  {
+   "id": "829b4dd5a3",
+   "es": "Lleva un vestido rojo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Elle porte une robe rouge."
+  },
+  {
+   "id": "59271928b5",
+   "es": "los zapatos",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "les chaussures"
+  },
+  {
+   "id": "bf27d45de9",
+   "es": "el calzado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "les chaussures"
+  },
+  {
+   "id": "3350a0233f",
+   "es": "Estos zapatos son demasiado chicos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ces chaussures sont trop petites."
+  },
+  {
+   "id": "5fc35c22f2",
+   "es": "la chaqueta",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la veste"
+  },
+  {
+   "id": "f0d6d8860d",
+   "es": "el saco",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la veste"
+  },
+  {
+   "id": "2fc40c0363",
+   "es": "la campera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la veste"
+  },
+  {
+   "id": "dc958ce31b",
+   "es": "Hace frío: ¡lleva la chaqueta!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il fait froid: prends ta veste!"
+  },
+  {
+   "id": "401e555cab",
+   "es": "pagar con tarjeta",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "payer par carte"
+  },
+  {
+   "id": "8e0f1b0d23",
+   "es": "¿Puedo pagar con tarjeta?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Je peux payer par carte?"
+  },
+  {
+   "id": "397737c5fe",
+   "es": "barata",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "bon marché"
+  },
+  {
+   "id": "3e46580cdd",
+   "es": "económico",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "bon marché"
+  },
+  {
+   "id": "ed95836fc7",
+   "es": "Durante las rebajas, la ropa está barata.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Pendant les soldes, les vêtements sont bon marché."
+  },
+  {
+   "id": "26e7719002",
+   "es": "La ropa y les soldes",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "02dafc8b92",
+   "es": "Nombrar la ropa y los zapatos y decir de qué color son.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c841991dc9",
+   "es": "La chemise es la camisa, le pantalon el pantalón, la veste la chaqueta y les chaussures los zapatos. Ojo con dos falsos amigos: la robe es el vestido (la ropa en general es les vêtements) y les soldes son las rebajas (el sueldo es le salaire). El color va después y concuerda: une veste noire, des chaussures noires. La ch de chemise y de chaussures suena como la sh de show. En Francia hay soldes dos veces por año: en enero y en verano, entre fines de junio y julio.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "94550d1d31",
+   "es": "Busco un vestido rojo.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Je cherche une robe rouge."
+  },
+  {
+   "id": "fe1f89515e",
+   "es": "Nombras la ropa: la chemise, le pantalon, la robe, la veste, les chaussures.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c45aa785d8",
+   "es": "Sabes que la robe es el vestido y les soldes, las rebajas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "37e11d929c",
+   "es": "¿Qué significa «la robe»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "aeeb762577",
+   "es": "la ropa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2aaf8f04d0",
+   "es": "Falso amigo: la robe es el vestido. La ropa en general se dice les vêtements.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "la robe"
+  },
+  {
+   "id": "63bd385dda",
+   "es": "Robe es femenino: une robe, aunque en español sea un vestido.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "une"
+  },
+  {
+   "id": "9a7ba4f08c",
+   "es": "Mi chaqueta es negra.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ma veste est noire."
+  },
+  {
+   "id": "1fb841c93e",
+   "es": "Veste es femenino singular: noire, con e.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "noire"
+  },
+  {
+   "id": "95d29674e4",
+   "es": "¿Qué significa «les soldes»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b5a61ad056",
+   "es": "Falso amigo: les soldes son las rebajas. El sueldo es le salaire.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "les soldes"
+  },
+  {
+   "id": "3392001448",
+   "es": "Los zapatos son muy caros.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Les chaussures sont très chères."
+  },
+  {
+   "id": "a9fdf6c63c",
+   "es": "Me gusta tu vestido rojo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "J'aime ta robe rouge."
+  },
+  {
+   "id": "2d3ecdfb41",
+   "es": "Busco un pantalón negro y una camisa blanca.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Je cherche un pantalon noir et une chemise blanche."
+  },
+  {
+   "id": "efc8166048",
+   "es": "La cabine d'essayage",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c96188eda9",
+   "es": "Pedir tu talle o tu número y probarte ropa.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "374be910bb",
+   "es": "Para probarte algo: je peux essayer…? (después de je peux va el infinitivo). La taille es el talle de la ropa y la pointure, el número de los zapatos; las dos se preguntan con vous faites quelle…? y se responden con je fais du + número: je fais du 38. Te pruebas la ropa en la cabine d'essayage. Pronunciación: una s sola entre vocales suena como z (chemise), pero la ss de essayer suena s.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c7a26091ae",
+   "es": "¿Qué número calza?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Vous faites quelle pointure?"
+  },
+  {
+   "id": "c0a0eadbf7",
+   "es": "Pides probarte algo con je peux essayer…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "82ec013a0c",
+   "es": "Dices tu talle y tu número con je fais du…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "46f1136535",
+   "es": "¿Qué significa «essayer»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "37e4f313e9",
+   "es": "comprar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f9d21a3ad4",
+   "es": "Después de je peux va el infinitivo: je peux essayer.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "essayer"
+  },
+  {
+   "id": "34450e0bcc",
+   "es": "Para los zapatos, ¿qué número calza?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Pour les chaussures, vous faites quelle pointure?"
+  },
+  {
+   "id": "feab44b944",
+   "es": "Para los zapatos se dice la pointure; la taille es el talle de la ropa.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pointure"
+  },
+  {
+   "id": "75a2582844",
+   "es": "El probador está a la izquierda.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "La cabine d'essayage est à gauche."
+  },
+  {
+   "id": "e6772373e5",
+   "es": "A la izquierda: à gauche.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "à"
+  },
+  {
+   "id": "0997e5d308",
+   "es": "¿Puedo probarme esta camisa?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Je peux essayer cette chemise?"
+  },
+  {
+   "id": "e278c807aa",
+   "es": "¿Qué número calza? (Responde que calzas 39.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vous faites quelle pointure?"
+  },
+  {
+   "id": "9b5bd933fc",
+   "es": "Más caro, más barato",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "509def8dbe",
+   "es": "Comparar precios y cosas con plus, moins y aussi… que.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "93652be4a3",
+   "es": "Para comparar: plus + adjetivo + que (más… que), moins + adjetivo + que (menos… que) y aussi + adjetivo + que (tan… como). Siempre que, nunca «comme»; delante de vocal, qu': aussi cher qu'à Paris. El adjetivo concuerda con el primer sustantivo: la veste est plus chère. Bon marché (barato) no cambia: des chaussures bon marché. La s final de plus y de moins no suena delante de consonante: plus cher, moins cher.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "59c157230b",
+   "es": "La bici es más barata que el auto.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Le vélo est moins cher que la voiture."
+  },
+  {
+   "id": "d961738bd3",
+   "es": "Comparas con plus, moins y aussi + adjetivo + que.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5438615eca",
+   "es": "Dices que algo es barato con bon marché, que no cambia.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4fe0d3f43b",
+   "es": "¿Qué significa «plus… que»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "23d4a838ba",
+   "es": "¿Qué significa «bon marché»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2ac7c4aa07",
+   "es": "el mercado",
+   "kinds": [
+    "exercise.option",
+    "word.translation",
+    "exercise.pair"
+   ]
+  },
+  {
+   "id": "705762e59a",
+   "es": "Bon marché quiere decir barato y no cambia: des chaussures bon marché.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "bon marché"
+  },
+  {
+   "id": "64f6cdd935",
+   "es": "En las comparaciones siempre va que: moins cher que.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "que"
+  },
+  {
+   "id": "07025b3117",
+   "es": "Tan… como es aussi… que (nunca «comme»). Chaussures es femenino plural: chères.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "chères"
+  },
+  {
+   "id": "bbe6980963",
+   "es": "Los zapatos son más caros que la chaqueta.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Les chaussures sont plus chères que la veste."
+  },
+  {
+   "id": "5fce3f02c9",
+   "es": "Durante las rebajas, los pantalones son baratos.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Pendant les soldes, les pantalons sont bon marché."
+  },
+  {
+   "id": "21881e9533",
+   "es": "Lo mejor y lo más",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b70b70b18a",
+   "es": "Decir qué es mejor y qué es lo más caro o lo más lindo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3497740f95",
+   "es": "Bon (bueno) tiene un comparativo propio: meilleur, meilleure en femenino. Nunca «plus bon». El superlativo lleva el artículo: le plus, la plus, les plus + adjetivo, y de para el grupo: la veste la plus chère du magasin. Con adjetivos que van antes del sustantivo (beau, petit, grand) el superlativo también va antes: la plus belle robe. Le meilleur, la meilleure: lo mejor de todo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "cebd21e180",
+   "es": "Usas meilleur o meilleure, nunca «plus bon».",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9e5a98d3f5",
+   "es": "Armas el superlativo con le plus o la plus.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d459bd582a",
+   "es": "El comparativo de bon es meilleur (croissant es masculino). Nunca «plus bon».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "meilleur"
+  },
+  {
+   "id": "181936b93b",
+   "es": "Boulangerie es femenino: la meilleure.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "meilleure"
+  },
+  {
+   "id": "8940f6690c",
+   "es": "Es el pantalón más caro de la tienda.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "C'est le pantalon le plus cher du magasin."
+  },
+  {
+   "id": "44ec671f30",
+   "es": "Pantalon es masculino singular: le pantalon le plus cher.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "le"
+  },
+  {
+   "id": "45f830d3b8",
+   "es": "Camille entra a una tienda de ropa.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a2-u9-boutique"
+  },
+  {
+   "id": "4f961a4bc5",
+   "es": "Vendeuse",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.a2-u9-boutique"
+  },
+  {
+   "id": "79f864ca74",
+   "es": "¿Qué busca Camille?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u9-boutique"
+  },
+  {
+   "id": "3df4041298",
+   "es": "Un vestido para una fiesta.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u9-boutique"
+  },
+  {
+   "id": "deee16351c",
+   "es": "Una chaqueta para el invierno.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e68b923fac",
+   "es": "Zapatos para una fiesta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "adbb304eb4",
+   "es": "Una camisa roja.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2dad63ac3d",
+   "es": "Camille dice «Je cherche une robe pour une fête».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u9-boutique"
+  },
+  {
+   "id": "c24beb0b97",
+   "es": "¿Cómo es el precio del vestido rojo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u9-boutique"
+  },
+  {
+   "id": "152a697cbe",
+   "es": "Es más barato que el negro.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u9-boutique"
+  },
+  {
+   "id": "e259f2c9f9",
+   "es": "Es más caro que el negro.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4b1af68726",
+   "es": "Cuesta lo mismo que el negro.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "98d67a3d75",
+   "es": "No está en rebaja.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c4e585713c",
+   "es": "La vendedora dice «elle est moins chère» y que está «en soldes».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u9-boutique"
+  },
+  {
+   "id": "3dded3f9ee",
+   "es": "¿Qué talle usa Camille?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u9-boutique"
+  },
+  {
+   "id": "64a7e94064",
+   "es": "38.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u9-boutique"
+  },
+  {
+   "id": "d785564460",
+   "es": "36.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6dc865fc51",
+   "es": "40.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ce7a0ffb72",
+   "es": "Camille dice «Je fais du trente-huit».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u9-boutique"
+  },
+  {
+   "id": "7871827589",
+   "es": "¿Dónde se prueba el vestido?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u9-boutique"
+  },
+  {
+   "id": "fce213ca94",
+   "es": "En el probador de la izquierda.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u9-boutique"
+  },
+  {
+   "id": "a55f034036",
+   "es": "En el probador de la derecha.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f292c67876",
+   "es": "No se lo prueba.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f02c847b89",
+   "es": "La vendedora dice «La cabine d'essayage est à gauche».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u9-boutique"
+  },
+  {
+   "id": "3a9fc18952",
+   "es": "Es la mejor panadería de París.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "C'est la meilleure boulangerie de Paris."
+  },
+  {
+   "id": "a05f3d4c21",
+   "es": "Es el vestido más lindo de la tienda.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "C'est la plus belle robe du magasin."
+  },
+  {
+   "id": "50ff1e20a5",
+   "es": "En la caja",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9d80a06c5d",
+   "es": "Decir cuántos te llevas con en y pagar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0e1c2ab2fc",
+   "es": "Para no repetir el sustantivo con una cantidad, el francés usa en delante del verbo: des chemises? J'en prends deux (me llevo dos). En con je se apostrofa: j'en. Para pagar: payer par carte (con tarjeta: en francés par, no «avec») o en espèces (en efectivo). Escucha bien: j'en prends tiene la vocal nasal de en, como en vent; je prends no la tiene.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "36975e7244",
+   "es": "Dices cuántos te llevas con j'en prends…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "07baecd18f",
+   "es": "Pagas par carte o en espèces.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "990cc0707f",
+   "es": "¿Qué significa «j'en prends deux»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cafceca1e7",
+   "es": "quiero uno",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b74cc32621",
+   "es": "tengo dos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3201f9aa99",
+   "es": "pago con tarjeta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fb9cd9f22c",
+   "es": "En j'en prends se oye la vocal nasal de en; en je prends, no.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "J'en prends deux."
+  },
+  {
+   "id": "0e94662617",
+   "es": "¿Manzanas? Sí, me llevo dos kilos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Des pommes? Oui, j'en prends deux kilos."
+  },
+  {
+   "id": "373a1aac5f",
+   "es": "Con una cantidad (deux kilos), el sustantivo se reemplaza con en: j'en prends.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "j'en"
+  },
+  {
+   "id": "6ecefbbae5",
+   "es": "Con tarjeta se dice par carte; en efectivo, en espèces.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "par"
+  },
+  {
+   "id": "f6ade02e28",
+   "es": "Me llevo dos para mi hermano.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "J'en prends deux pour mon frère."
+  },
+  {
+   "id": "47fbd8e872",
+   "es": "Un cartel en la vitrina de una tienda de ropa.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a2-u9-soldes"
+  },
+  {
+   "id": "73f6290d81",
+   "es": "¿Hasta cuándo son las rebajas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u9-soldes"
+  },
+  {
+   "id": "d87a828d1b",
+   "es": "Hasta el 4 de febrero.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u9-soldes"
+  },
+  {
+   "id": "5e07f47a34",
+   "es": "Hasta el 8 de enero.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8fde8b608a",
+   "es": "Hasta el 4 de enero.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d8fb097712",
+   "es": "Hasta julio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ecd594420e",
+   "es": "El cartel dice «Soldes d'hiver: du 8 janvier au 4 février».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u9-soldes"
+  },
+  {
+   "id": "51079909a6",
+   "es": "¿Dónde están los probadores?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u9-soldes"
+  },
+  {
+   "id": "04c18fea33",
+   "es": "En el primer piso.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u9-soldes"
+  },
+  {
+   "id": "0c6861deb5",
+   "es": "Al lado de la caja.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5c9af558b3",
+   "es": "No hay probadores.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fa08ed45a2",
+   "es": "El cartel dice «Cabines d'essayage au premier étage».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u9-soldes"
+  },
+  {
+   "id": "f2dec161f9",
+   "es": "¿Cómo se puede pagar?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u9-soldes"
+  },
+  {
+   "id": "0e1e1e4ba1",
+   "es": "Con tarjeta o en efectivo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u9-soldes"
+  },
+  {
+   "id": "efee44d7aa",
+   "es": "Sólo con tarjeta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "adbb846605",
+   "es": "Sólo en efectivo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b7280d9883",
+   "es": "El cartel dice «Paiement par carte ou en espèces».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u9-soldes"
+  },
+  {
+   "id": "751109c568",
+   "es": "¿Camisas? ¿Cuántas quiere? (Responde que te llevas dos.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Des chemises? Vous en voulez combien?"
+  },
+  {
+   "id": "02bb1e538a",
+   "es": "Me llevo dos y pago con tarjeta.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "J'en prends deux et je paie par carte."
+  },
+  {
+   "id": "9401895a19",
+   "es": "Comparar antes de comprar",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "b70df89720",
+   "es": "Cuenta una compra: compara dos prendas (precio, calidad) y di cuál eliges y cómo pagas.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "44774df6d3",
+   "es": "Comparas (plus… que, moins… que, aussi… que, meilleur…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "5bfbbc4b0f",
+   "es": "Usas una palabra de la tienda (la taille, la pointure, payer par carte…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "a9018ed683",
+   "es": "Comparo con plus / moins / aussi + adjetivo + que.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "1675b2dc44",
+   "es": "Para bueno uso meilleur, no plus bon.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "fr.stim.a2-u9-boutique": {
+   "setting": "Camille entra a una tienda de ropa.",
+   "lines": [
+    "Vendeuse: Bonjour, madame. Je peux vous aider?",
+    "Camille: Bonjour. Je cherche une robe pour une fête.",
+    "Vendeuse: Cette robe rouge est très belle, et elle est en soldes.",
+    "Camille: Elle est plus chère que la robe noire?",
+    "Vendeuse: Non, elle est moins chère: quarante-cinq euros.",
+    "Camille: Je peux essayer la rouge? Je fais du trente-huit.",
+    "Vendeuse: Bien sûr. La cabine d'essayage est à gauche."
+   ]
+  },
+  "fr.stim.a2-u9-soldes": {
+   "setting": "Un cartel en la vitrina de una tienda de ropa.",
+   "lines": [
+    "Soldes d'hiver: du 8 janvier au 4 février!",
+    "Les vestes: moins 50 %.",
+    "Les chemises: 20 euros, ou deux chemises pour 30 euros.",
+    "Les chaussures: la meilleure qualité au meilleur prix.",
+    "Cabines d'essayage au premier étage.",
+    "Paiement par carte ou en espèces."
+   ]
+  }
+ }
+}

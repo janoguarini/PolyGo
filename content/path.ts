@@ -1,4 +1,4 @@
-import { languageConfig } from '../shared/languages';
+import { contentLanguage } from './from-en/namespaces';
 import { exercisesFor } from './builders';
 import { enSrcPathTexts, type PathTexts } from './en-src/texts';
 import type { ExerciseDef, LessonDef, UnitDef, WordDef } from './types';
@@ -120,7 +120,7 @@ class Generator {
     language: string,
   ) {
     this.byId = new Map(allWords.map((w) => [w.id, w]));
-    const config = languageConfig(language);
+    const config = contentLanguage(language);
     this.ex = exercisesFor(config, language);
     this.han = config.script === 'han';
     this.ja = config.script === 'ja';
@@ -292,7 +292,7 @@ function pathTexts(language: string): PathTexts {
   const localized = enSrcPathTexts(language);
   if (localized) return localized;
   const quote = (title: string) => `«${title}»`;
-  if (languageConfig(language).support?.code === 'en') {
+  if (contentLanguage(language).support?.code === 'en') {
     const q = (title: string) => `“${title}”`;
     return {
       review: (n: number) => `Review ${n}`,

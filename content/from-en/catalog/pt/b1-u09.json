@@ -1,0 +1,1833 @@
+{
+ "unit": "b1-u09",
+ "level": "B1",
+ "titleTarget": "Meio ambiente e sociedade",
+ "strings": [
+  {
+   "id": "25f91afa42",
+   "es": "Medio ambiente y sociedad",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Meio ambiente e sociedade"
+  },
+  {
+   "id": "f3a2d8af96",
+   "es": "Hablar del medio ambiente y de los problemas del barrio, explicar qué se hace con la voz pasiva (foi criado, são vendidas) y el se impersonal (aqui se recicla), y dar una opinión matizada con não acho que y duvido que + subjuntivo.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "9399bc8b10",
+   "es": "Puedes hablar de problemas del medio ambiente y de la comunidad, explicar qué se hace para resolverlos y dar una opinión matizada.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "f403a170af",
+   "es": "Voz pasiva · se pasivo e impersonal · não acho que + subjuntivo",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "1c03fb5f91",
+   "es": "La voz pasiva se forma como en español, con ser + participio, y el participio concuerda con el sujeto: o parque foi criado, as frutas são vendidas, os sacos são dados pela organização (por + a = pela). En el habla es más frecuente el se: aqui se recicla tudo («aquí se recicla todo»). En carteles y textos escritos el se va después del verbo con guion (vende-se, aluga-se); en el habla de Brasil va antes (aqui se vende). Para opinar, acho que va con indicativo (acho que é), pero la opinión negada y la duda llevan subjuntivo, igual que en español: não acho que seja («no creo que sea»), duvido que eles saibam («dudo que sepan»), não acredito que esteja limpo. Ojo: el portugués usa achar para opinar donde el español dice «creer».",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "33b1753741",
+   "es": "El parque fue creado para proteger el bosque.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "O parque foi criado para proteger a floresta."
+  },
+  {
+   "id": "9a6b3e893d",
+   "es": "Aquí se recicla todo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Aqui se recicla tudo."
+  },
+  {
+   "id": "67845afbab",
+   "es": "No creo que el río esté limpio.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Não acho que o rio esteja limpo."
+  },
+  {
+   "id": "612853979a",
+   "es": "la basura",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "o lixo"
+  },
+  {
+   "id": "bf92bff100",
+   "es": "La basura se separa en casa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O lixo é separado em casa."
+  },
+  {
+   "id": "0af5b1b507",
+   "es": "tirar (a la basura)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "jogar fora"
+  },
+  {
+   "id": "a12ad62f13",
+   "es": "tirar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "jogar fora"
+  },
+  {
+   "id": "70bcd995ba",
+   "es": "botar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "jogar fora"
+  },
+  {
+   "id": "f94b85b9a6",
+   "es": "No tires las botellas de plástico.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Não jogue fora as garrafas de plástico."
+  },
+  {
+   "id": "05128f2122",
+   "es": "el reciclaje",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "a reciclagem"
+  },
+  {
+   "id": "7f74bd557a",
+   "es": "El papel y el vidrio van al reciclaje.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O papel e o vidro vão para a reciclagem."
+  },
+  {
+   "id": "a8d52aea6a",
+   "es": "la recolección selectiva",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "a coleta seletiva"
+  },
+  {
+   "id": "700d3e9dda",
+   "es": "la separación de residuos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "a coleta seletiva"
+  },
+  {
+   "id": "fcd3895042",
+   "es": "la recolección de reciclables",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "a coleta seletiva"
+  },
+  {
+   "id": "5bf13de708",
+   "es": "La recolección selectiva pasa dos veces por semana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A coleta seletiva passa duas vezes por semana."
+  },
+  {
+   "id": "059044e8f6",
+   "es": "el plástico",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "o plástico"
+  },
+  {
+   "id": "a7ae552646",
+   "es": "El plástico se vende a empresas.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O plástico é vendido para empresas."
+  },
+  {
+   "id": "ddd1fc0b7d",
+   "es": "el medio ambiente",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "o meio ambiente"
+  },
+  {
+   "id": "4deacec0da",
+   "es": "El medio ambiente es importante para todos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O meio ambiente é importante para todo mundo."
+  },
+  {
+   "id": "ee6e6ea242",
+   "es": "la naturaleza",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "a natureza"
+  },
+  {
+   "id": "2b86814ae4",
+   "es": "Me gusta pasar el fin de semana en la naturaleza.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu gosto de passar o fim de semana na natureza."
+  },
+  {
+   "id": "6f7e417f69",
+   "es": "el bosque, la selva",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "a floresta"
+  },
+  {
+   "id": "0c28420db3",
+   "es": "el bosque",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "a floresta"
+  },
+  {
+   "id": "37fba39779",
+   "es": "la selva",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "a floresta"
+  },
+  {
+   "id": "549a56f001",
+   "es": "la energía",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "a energia"
+  },
+  {
+   "id": "87690eb3f4",
+   "es": "Es importante apagar la computadora para ahorrar energía.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "É importante desligar o computador para economizar energia."
+  },
+  {
+   "id": "2be20cd35e",
+   "es": "la contaminación",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "a poluição"
+  },
+  {
+   "id": "fec4e1412d",
+   "es": "la polución",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "a poluição"
+  },
+  {
+   "id": "d2508453d2",
+   "es": "La contaminación del aire es un problema en la ciudad.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A poluição do ar é um problema na cidade."
+  },
+  {
+   "id": "aa2235f768",
+   "es": "contaminar",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "poluir"
+  },
+  {
+   "id": "efe8f9c75e",
+   "es": "Los autos contaminan mucho el aire de la ciudad.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Os carros poluem muito o ar da cidade."
+  },
+  {
+   "id": "57839a69b0",
+   "es": "desperdiciar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "desperdiçar"
+  },
+  {
+   "id": "22be4bf0fa",
+   "es": "No debemos desperdiciar agua.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "A gente não deve desperdiçar água."
+  },
+  {
+   "id": "143893368c",
+   "es": "el cambio climático",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "as mudanças climáticas"
+  },
+  {
+   "id": "53534dbcdb",
+   "es": "los cambios climáticos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "as mudanças climáticas"
+  },
+  {
+   "id": "a3190b89b6",
+   "es": "Por el cambio climático, hace cada vez más calor en verano.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Por causa das mudanças climáticas, faz cada vez mais calor no verão."
+  },
+  {
+   "id": "93f5d994c0",
+   "es": "la comunidad",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "a comunidade"
+  },
+  {
+   "id": "3c7f1daaea",
+   "es": "La comunidad hizo una reunión sobre el río.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A comunidade fez uma reunião sobre o rio."
+  },
+  {
+   "id": "2445dd63f8",
+   "es": "no creo que",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "não acho que"
+  },
+  {
+   "id": "6cd4c32289",
+   "es": "no pienso que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "não acho que"
+  },
+  {
+   "id": "8cea22a3c2",
+   "es": "No creo que sea fácil limpiar el río.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Não acho que seja fácil limpar o rio."
+  },
+  {
+   "id": "12a8ad3650",
+   "es": "dudo que",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "duvido que"
+  },
+  {
+   "id": "0b0ff76c1c",
+   "es": "Dudo que sepan del problema.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Duvido que eles saibam do problema."
+  },
+  {
+   "id": "512adea1b1",
+   "es": "el voluntario",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "o voluntário"
+  },
+  {
+   "id": "f933092cfe",
+   "es": "Necesitamos voluntarios para limpiar la playa.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Precisamos de voluntários para limpar a praia."
+  },
+  {
+   "id": "cd1ed554b6",
+   "es": "Aqui se recicla tudo",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "4a84444097",
+   "es": "Hablar de la basura y del reciclaje, y explicar qué se hace con el se impersonal.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a82634bbf7",
+   "es": "Falso amigo: o lixo es «la basura» (el lujo es o luxo). Jogar fora es «tirar» algo a la basura: jogar solo es «jugar» o «lanzar». A coleta seletiva es la recolección de lo que se recicla. Para decir qué se hace en general, el portugués de Brasil usa se antes del verbo: aqui se recicla tudo («aquí se recicla todo»). En carteles verás el se después, con guion: vende-se, aluga-se.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3fc33b40ff",
+   "es": "El plástico va al reciclaje.",
+   "kinds": [
+    "example"
+   ],
+   "target": "O plástico vai para a reciclagem."
+  },
+  {
+   "id": "b226c6337b",
+   "es": "Sabes que o lixo es «la basura» y jogar fora es «tirar».",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4c93a315df",
+   "es": "Explicas qué se hace con el se impersonal: aqui se recicla tudo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "741fe8fb41",
+   "es": "¿Qué significa «o lixo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "22bb6e1c2c",
+   "es": "el lujo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4130e34e1e",
+   "es": "la limpieza",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c9008057cd",
+   "es": "el ruido",
+   "kinds": [
+    "exercise.option",
+    "word.translation"
+   ]
+  },
+  {
+   "id": "350610bef6",
+   "es": "¿Qué significa «jogar fora»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "23e064a5d7",
+   "es": "jugar afuera",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fee6baba71",
+   "es": "salir a jugar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5e3c388dbf",
+   "es": "echar de menos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d00ba9d3d8",
+   "es": "Esta camiseta está muy vieja: la voy a tirar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Essa camiseta está muito velha: vou jogar fora."
+  },
+  {
+   "id": "2aa390020e",
+   "es": "Jogar fora es «tirar» algo que ya no sirve. Jogar futebol es «jugar al fútbol» (jogar solo no es «tirar») y comprar una camiseta vieja no tiene sentido.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "jogar fora"
+  },
+  {
+   "id": "664ba9bb33",
+   "es": "Aquí se recicla todo: el papel, el vidrio y el plástico.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Aqui se recicla tudo: o papel, o vidro e o plástico."
+  },
+  {
+   "id": "5d934da522",
+   "es": "Para decir qué se hace en general se usa se + verbo conjugado: se recicla («se recicla»). Con el infinitivo (se reciclar, é reciclar) la oración no tiene verbo conjugado.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "se recicla"
+  },
+  {
+   "id": "671867aed0",
+   "es": "Un programa de radio de Curitiba: Sônia entrevista a Guilherme, que trabaja en la recolección selectiva.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u9-radio"
+  },
+  {
+   "id": "04c276f325",
+   "es": "Sônia",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.b1-u9-radio"
+  },
+  {
+   "id": "e969d0f1de",
+   "es": "Guilherme",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.b1-u9-radio"
+  },
+  {
+   "id": "ed2e1c62b3",
+   "es": "¿Cada cuánto pasa la recolección selectiva por cada barrio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u9-radio"
+  },
+  {
+   "id": "f6b73c28da",
+   "es": "Una vez por mes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "69a892e7e7",
+   "es": "Sólo los sábados",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cf98c7fba0",
+   "es": "Guilherme dice «Ela passa duas vezes por semana em cada bairro». Ela es a coleta seletiva.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u9-radio"
+  },
+  {
+   "id": "a527e0a8cb",
+   "es": "¿Por qué mucha gente tira todo junto, según Guilherme?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u9-radio"
+  },
+  {
+   "id": "aa66b95cba",
+   "es": "Porque muchas personas no saben cómo separar la basura",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u9-radio"
+  },
+  {
+   "id": "10fde9e009",
+   "es": "Porque no le interesa el medio ambiente",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "def1f04d48",
+   "es": "Porque la recolección no pasa por su barrio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2afe975a36",
+   "es": "Porque separar la basura es caro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b7f525835d",
+   "es": "Guilherme dice «não acho que seja falta de interesse: muitas pessoas não sabem como separar». Não acho que va con subjuntivo: seja.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u9-radio"
+  },
+  {
+   "id": "53a279588d",
+   "es": "¿Qué se hace con el plástico?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u9-radio"
+  },
+  {
+   "id": "8a60a366de",
+   "es": "Se vende a empresas que hacen cosas nuevas",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u9-radio"
+  },
+  {
+   "id": "5e7c516154",
+   "es": "Se tira al río",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3fca0a8a51",
+   "es": "Se quema en el barrio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c20e8a59eb",
+   "es": "Se manda a otra ciudad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b416ce85ff",
+   "es": "Guilherme dice «O plástico é vendido para empresas que fazem coisas novas, como cadeiras e sacolas». É vendido es la voz pasiva: «es vendido, se vende».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u9-radio"
+  },
+  {
+   "id": "d581dce0c0",
+   "es": "Aquí se recicla todo el plástico.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Aqui se recicla todo o plástico."
+  },
+  {
+   "id": "0b0fdfe8ba",
+   "es": "reciclagem",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "O que você faz com as garrafas de plástico? (reciclagem)"
+  },
+  {
+   "id": "98706974dc",
+   "es": "¿Qué haces con las botellas de plástico? (Responde que las separas para el reciclaje.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que você faz com as garrafas de plástico? (reciclagem)"
+  },
+  {
+   "id": "fe554268a6",
+   "es": "O parque foi criado em 1990",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "11ed8544e5",
+   "es": "Contar qué se hizo o qué se hace con la voz pasiva (foi criado, são vendidas).",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "50e8a24958",
+   "es": "La voz pasiva se forma como en español: ser + participio. El participio concuerda con el sujeto en género y número: o parque foi criado, a ideia foi criada, as frutas são vendidas. Quien hace la acción va con por, que se contrae con el artículo: pelo, pela (os sacos são dados pela organização). O meio ambiente es «el medio ambiente» y a floresta puede ser «el bosque» o «la selva» (a floresta amazônica).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "779eef543a",
+   "es": "Las frutas se venden sin bolsa.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "As frutas são vendidas sem sacola."
+  },
+  {
+   "id": "6277dc8866",
+   "es": "Formas la voz pasiva con ser + participio que concuerda: foi criado, são vendidas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d1733eca46",
+   "es": "Hablas de la naturaleza, el bosque y la energía.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "96c0c55670",
+   "es": "¿Qué significa «o meio ambiente»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "843ada6b69",
+   "es": "el mediodía",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f0de95bc30",
+   "es": "el clima",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4f4777139e",
+   "es": "el aire libre",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "56032a8ece",
+   "es": "¿Qué significa «a floresta»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d338baf16f",
+   "es": "la flor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "08c2dff9e3",
+   "es": "la huerta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5872714b8b",
+   "es": "El parque fue creado para proteger la naturaleza.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O parque foi criado para proteger a natureza."
+  },
+  {
+   "id": "503c3e45a2",
+   "es": "En la voz pasiva el participio concuerda con el sujeto: o parque (masculino) foi criado. Criada sería para un sujeto femenino (a ideia foi criada) y criar es el infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "criado"
+  },
+  {
+   "id": "fc7ddc3ebc",
+   "es": "La pasiva se hace con ser, y as frutas es plural: são vendidas. É es singular y la pasiva no se forma con estar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "são"
+  },
+  {
+   "id": "0fc8488065",
+   "es": "Una nota sobre una feria de São Paulo que dejó de usar plástico.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u9-feira"
+  },
+  {
+   "id": "4a5ddce8c6",
+   "es": "¿Quién tuvo la idea de la feria sin plástico?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u9-feira"
+  },
+  {
+   "id": "6d9e8af057",
+   "es": "Un grupo de vendedores, en 2024",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u9-feira"
+  },
+  {
+   "id": "58fdcec37f",
+   "es": "La alcaldía de São Paulo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "19cbf4601c",
+   "es": "Los clientes de la feria",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "35afe423b9",
+   "es": "Una empresa de reciclaje",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "13d0b05e77",
+   "es": "La nota dice «A ideia foi criada por um grupo de vendedores em 2024». Foi criada: voz pasiva, con el participio en femenino porque concuerda con a ideia.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u9-feira"
+  },
+  {
+   "id": "5fedaa818b",
+   "es": "¿Cómo se venden ahora las frutas y las verduras?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u9-feira"
+  },
+  {
+   "id": "072744e2a9",
+   "es": "Sin bolsa: cada cliente trae la suya",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u9-feira"
+  },
+  {
+   "id": "41ed6773e9",
+   "es": "En bolsas de plástico gratis",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "804be8080b",
+   "es": "Sólo por internet",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0df83f939c",
+   "es": "En cajas de papel de la feria",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4c43df8d15",
+   "es": "La nota dice «as frutas e as verduras são vendidas sem sacola: cada cliente traz a sua». A sacola es «la bolsa».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u9-feira"
+  },
+  {
+   "id": "b657618366",
+   "es": "Al apagar (desligar) un aparato se ahorra energía: economizar energia. No se «ahorra» la naturaleza ni el bosque.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "energia"
+  },
+  {
+   "id": "866f765507",
+   "es": "El parque fue creado en 1990.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "O parque foi criado em 1990."
+  },
+  {
+   "id": "b70bb02140",
+   "es": "a floresta",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "Por que o parque foi criado? (a floresta)"
+  },
+  {
+   "id": "781d20aa7e",
+   "es": "¿Por qué fue creado el parque? (Responde que fue creado para proteger el bosque.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Por que o parque foi criado? (a floresta)"
+  },
+  {
+   "id": "9b4ad39ec9",
+   "es": "Poluição e desperdício",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "62377403ef",
+   "es": "Hablar de la contaminación, del desperdicio y del cambio climático.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e6144969c7",
+   "es": "A poluição es «la contaminación» y poluir, «contaminar» (os carros poluem o ar). En portugués, contaminar se usa sobre todo para una infección o un alimento, así que para el aire o el agua di poluir. Desperdiçar es «desperdiciar», con ç. As mudanças climáticas es «el cambio climático»: mudança es «cambio» (falso amigo de «mudanza»; mudar de casa es «mudarse»).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "708723f88f",
+   "es": "Dices poluir y a poluição para el aire y el agua.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b69084bc9d",
+   "es": "Hablas del desperdicio y de as mudanças climáticas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "09e9b33664",
+   "es": "¿Qué significa «a poluição»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bce9975c0c",
+   "es": "la población",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ce918cc5b0",
+   "es": "la política",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "da2b8031ea",
+   "es": "la solución",
+   "kinds": [
+    "exercise.option",
+    "word.translation"
+   ]
+  },
+  {
+   "id": "13c9fc6626",
+   "es": "Os carros (ellos) pide el verbo conjugado en plural: poluem. Poluir es el infinitivo y poluição es el sustantivo («la contaminación»).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "poluem"
+  },
+  {
+   "id": "318d5740b4",
+   "es": "¿Qué significa «desperdiçar»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e7bb59dfaf",
+   "es": "despertar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "98fdd7e195",
+   "es": "desordenar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0b21c7724b",
+   "es": "Bañarse una hora es desperdiciar agua.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tomar banho de uma hora é desperdiçar água."
+  },
+  {
+   "id": "62c069c764",
+   "es": "Un baño de una hora gasta mucha agua: es desperdiçar («desperdiciar»). Economizar es lo contrario («ahorrar») y el agua no se recicla en la ducha.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "desperdiçar"
+  },
+  {
+   "id": "03d4c0d57b",
+   "es": "¿Qué significa «as mudanças climáticas»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "648cb80aa5",
+   "es": "las mudanzas de casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "779466e36f",
+   "es": "el pronóstico del tiempo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "81f6e234bc",
+   "es": "las estaciones del año",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4d6798fa8f",
+   "es": "El calor que aumenta cada año es efecto de as mudanças climáticas. As mudanças de casa son «mudanzas» y as florestas no causan calor (al contrario).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mudanças climáticas"
+  },
+  {
+   "id": "da5b96c925",
+   "es": "¿Cuántas bolsas tiraba la feria antes?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u9-feira"
+  },
+  {
+   "id": "b8ae8240f1",
+   "es": "Dos mil por semana",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u9-feira"
+  },
+  {
+   "id": "bc4c025e07",
+   "es": "Doscientas por día",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2277def38e",
+   "es": "Cinco mil por mes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "265a022263",
+   "es": "Ninguna",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3100befce0",
+   "es": "La nota dice «Antes, a feira jogava fora duas mil sacolas por semana». Jogava fora: «tiraba» (imperfeito de jogar fora).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u9-feira"
+  },
+  {
+   "id": "cb9108005a",
+   "es": "os carros",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "O que polui o ar da sua cidade? (os carros)"
+  },
+  {
+   "id": "25fbf6fa34",
+   "es": "¿Qué contamina el aire de tu ciudad? (Responde que los autos contaminan el aire.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que polui o ar da sua cidade? (os carros)"
+  },
+  {
+   "id": "5e5976f08c",
+   "es": "Não acho que seja fácil",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "40f281b6f4",
+   "es": "Dar una opinión matizada sobre un problema del barrio con não acho que y duvido que.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "57d8c65d97",
+   "es": "Para opinar, el portugués usa achar donde el español dice «creer» o «pensar». Acho que va con indicativo: acho que o rio está poluído. La opinión negada y la duda van con subjuntivo, igual que en español: não acho que seja fácil («no creo que sea fácil»), duvido que eles saibam («dudo que sepan»), não acredito que o rio esteja limpo. Formas frecuentes: seja (ser), esteja (estar), tenha (ter), saiba (saber), resolva (resolver). A comunidade es la gente del barrio que se organiza.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "01e0a36279",
+   "es": "Opinas con acho que + indicativo y niegas o dudas con não acho que / duvido que + subjuntivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fe3cbb148e",
+   "es": "Hablas de un problema de la comunidad y propones qué hacer.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "685abf72c2",
+   "es": "¿Qué significa «duvido que»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "22790269e1",
+   "es": "dudé que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1e94fdd12c",
+   "es": "debo que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "efdee897e7",
+   "es": "opino que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "655228fcea",
+   "es": "Creo que el río está contaminado.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Acho que o rio está poluído."
+  },
+  {
+   "id": "10e48d2143",
+   "es": "Acho que (afirmativo) va con indicativo: está. Esteja es subjuntivo, para não acho que o duvido que; estar es el infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "está"
+  },
+  {
+   "id": "ea8ec7726c",
+   "es": "Não acho que lleva subjuntivo, como «no creo que esté» en español: esteja. Está es indicativo (sería acho que o rio está limpo) y estar, el infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "esteja"
+  },
+  {
+   "id": "15c1c457e8",
+   "es": "¿Qué significa «a comunidade»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "97c06bff42",
+   "es": "la comodidad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8b05b78971",
+   "es": "la comunicación",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ad8fceb265",
+   "es": "la unidad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cb9c6e85ac",
+   "es": "Dos vecinos de Belém, Jorge y doña Cida, hablan del río de su barrio.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u9-rio"
+  },
+  {
+   "id": "6411c27110",
+   "es": "Jorge",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.b1-u9-rio"
+  },
+  {
+   "id": "ba9baf0d6b",
+   "es": "Cida",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.b1-u9-rio"
+  },
+  {
+   "id": "9d465a3384",
+   "es": "¿Por qué Jorge duda de que el problema sea la fábrica?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u9-rio"
+  },
+  {
+   "id": "e5f1b7f873",
+   "es": "Porque la fábrica cerró el año pasado",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u9-rio"
+  },
+  {
+   "id": "2fc83aff02",
+   "es": "Porque la fábrica está lejos del río",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eeee2656c7",
+   "es": "Porque la fábrica recicla todo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b0c4394c93",
+   "es": "Porque él trabaja en la fábrica",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9fc784178d",
+   "es": "Jorge dice «Duvido que seja a fábrica. Ela foi fechada no ano passado». Foi fechada: voz pasiva («fue cerrada»).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u9-rio"
+  },
+  {
+   "id": "9fc6ccb3b4",
+   "es": "¿Qué cree Cida que contamina el río al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u9-rio"
+  },
+  {
+   "id": "b182b98f10",
+   "es": "Las aguas residuales de las casas nuevas",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u9-rio"
+  },
+  {
+   "id": "fce2861510",
+   "es": "La basura de la feria",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fc0623abb3",
+   "es": "Los autos del barrio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "723155b52d",
+   "es": "La fábrica que abrió este año",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2b151b0d42",
+   "es": "Cida dice «Então é o esgoto das casas novas. Essa poluição é um absurdo!». O esgoto son las aguas residuales.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u9-rio"
+  },
+  {
+   "id": "c4e4e93c6e",
+   "es": "¿Qué deciden hacer los vecinos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u9-rio"
+  },
+  {
+   "id": "29d84a586e",
+   "es": "Una reunión de la comunidad el sábado y un reclamo a la alcaldía",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u9-rio"
+  },
+  {
+   "id": "26d6bb28d9",
+   "es": "Limpiar el río ellos solos el domingo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "23787f7df2",
+   "es": "Llamar a un periodista",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "079e64177e",
+   "es": "Mudarse a otro barrio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "149a4e7c22",
+   "es": "Cida propone «Vamos fazer uma reunião da comunidade no sábado?» y Jorge dice «Eu escrevo a reclamação». Antes dijo «A gente precisa falar com a prefeitura».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u9-rio"
+  },
+  {
+   "id": "53cbfe5440",
+   "es": "No creo que sea fácil.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Não acho que seja fácil."
+  },
+  {
+   "id": "d6fa88068a",
+   "es": "duvido",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "A prefeitura vai resolver o problema do rio? (duvido)"
+  },
+  {
+   "id": "9cc74053c4",
+   "es": "¿La alcaldía va a resolver el problema del río? (Responde que dudas que la alcaldía resuelva el problema.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A prefeitura vai resolver o problema do rio? (duvido)"
+  },
+  {
+   "id": "e72bc56f89",
+   "es": "Mutirão na praia",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "26eaf6a6d5",
+   "es": "Entender un cartel de voluntarios y hablar de lo que hace tu comunidad por el medio ambiente.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7a377f00ab",
+   "es": "Um mutirão es un trabajo colectivo y voluntario: la gente del barrio se junta para limpiar una playa, pintar una escuela o plantar árboles. Para contar lo que se hizo, usa la voz pasiva en pasado: foram tirados 300 quilos de lixo («se sacaron 300 kilos de basura»). Precisar lleva de antes de un sustantivo: precisamos de voluntários; antes de un infinitivo, no: precisamos limpar.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "85dd30c334",
+   "es": "El año pasado se sacaron 300 kilos de basura de la playa.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "No ano passado, foram tirados 300 quilos de lixo da praia."
+  },
+  {
+   "id": "d778283ac7",
+   "es": "Entiendes un cartel de voluntarios: qué, cuándo, qué llevar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "927479cdd0",
+   "es": "Cuentas lo que se hizo con la voz pasiva en pasado: foram tirados.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "65bcbc1545",
+   "es": "¿Qué significa «o voluntário»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e69424d9ef",
+   "es": "el vecino",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "33d93e170b",
+   "es": "el vendedor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "03aff40deb",
+   "es": "el bombero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1d0f27ccbd",
+   "es": "Un cartel invita a limpiar una playa de Florianópolis.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u9-mutirao"
+  },
+  {
+   "id": "a32c0eff89",
+   "es": "¿Qué se sacó de la playa el año pasado?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u9-mutirao"
+  },
+  {
+   "id": "67559b4882",
+   "es": "Más de 300 kilos de basura, la mayor parte de plástico",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u9-mutirao"
+  },
+  {
+   "id": "687ea6a03c",
+   "es": "Más de 300 botellas de vidrio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e1c72577d3",
+   "es": "Sólo papel y cartón",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b17c6a9187",
+   "es": "Muy poca basura",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d57be28e30",
+   "es": "El cartel dice «foram tirados mais de 300 quilos de lixo da areia, a maior parte de plástico».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u9-mutirao"
+  },
+  {
+   "id": "5b2e5cae2f",
+   "es": "¿Qué da la organización?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u9-mutirao"
+  },
+  {
+   "id": "c65ecba699",
+   "es": "Los guantes y las bolsas",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u9-mutirao"
+  },
+  {
+   "id": "961dad903f",
+   "es": "La botella de agua",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "51d0d15e92",
+   "es": "La gorra y el protector solar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ba6b2be43f",
+   "es": "El açaí y el almuerzo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8a78630971",
+   "es": "El cartel dice «As luvas e os sacos são dados pela organização» (pela = por + a). El agua, la gorra y el protector los lleva cada voluntario: «Traga uma garrafa de água, boné e protetor solar».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u9-mutirao"
+  },
+  {
+   "id": "e5d6769065",
+   "es": "¿Qué hay después del mutirão?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u9-mutirao"
+  },
+  {
+   "id": "621d6b155e",
+   "es": "Açaí para todos",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u9-mutirao"
+  },
+  {
+   "id": "6b51b8efd2",
+   "es": "Una fiesta con música",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "aee1ab0fa8",
+   "es": "Un almuerzo en la playa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6582c10a05",
+   "es": "Una reunión con la alcaldía",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a4ff766fb1",
+   "es": "El cartel dice «Depois do mutirão, tem açaí para todo mundo!». Todo mundo es «todo el mundo, todos».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u9-mutirao"
+  },
+  {
+   "id": "549fe08d5f",
+   "es": "El sujeto es plural (300 quilos) y la acción es pasada (no ano passado): foram tirados. Foi es singular y são es presente.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "foram"
+  },
+  {
+   "id": "ce5680cd92",
+   "es": "Los voluntarios cuidan la playa todos los sábados.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Os voluntários cuidam da praia todo sábado."
+  },
+  {
+   "id": "0dd29bb3b6",
+   "es": "sim, no sábado",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "Você quer ser voluntário no mutirão? (sim, no sábado)"
+  },
+  {
+   "id": "4df6caf05a",
+   "es": "¿Quieres ser voluntario en el mutirão? (Responde que sí, que quieres ser voluntario el sábado.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você quer ser voluntário no mutirão? (sim, no sábado)"
+  },
+  {
+   "id": "2a917417b4",
+   "es": "Tu barrio y el medio ambiente",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "76c9f29e1a",
+   "es": "Describe tu barrio (real o inventado) y el medio ambiente: qué se hace con la basura, qué problemas hay y qué opinas. Usa el se impersonal (aqui se recicla…), una pasiva (foi criado, é separado…) y não acho que o duvido que + subjuntivo.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "8d4287b782",
+   "es": "Usas el se impersonal (aqui se recicla…, se separa…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "5c1e78c27d",
+   "es": "Usas una pasiva (foi criado, é separado, são vendidas…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "74049cdacd",
+   "es": "Das una opinión con não acho que o duvido que",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "5fc4322aa3",
+   "es": "Uso se antes del verbo para lo que se hace en general (aqui se recicla).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "946fa2ad34",
+   "es": "En la pasiva, el participio concuerda con el sujeto (o lixo é separado, as frutas são vendidas).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "fb473f0483",
+   "es": "Después de não acho que y duvido que uso subjuntivo (seja, possa, esteja).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "pt.stim.b1-u9-radio": {
+   "setting": "Un programa de radio de Curitiba: Sônia entrevista a Guilherme, que trabaja en la recolección selectiva.",
+   "lines": [
+    "Sônia: Bom dia! Hoje a gente vai falar de reciclagem aqui em Curitiba. Guilherme, como funciona?",
+    "Guilherme: Bom dia, Sônia. Aqui o lixo é separado em casa: o plástico, o papel e o vidro vão para a reciclagem.",
+    "Sônia: E quando passa a coleta seletiva?",
+    "Guilherme: Ela passa duas vezes por semana em cada bairro.",
+    "Sônia: Mas muita gente ainda joga tudo fora junto, não é?",
+    "Guilherme: É verdade. Mas não acho que seja falta de interesse: muitas pessoas não sabem como separar.",
+    "Sônia: E o que se faz com o plástico?",
+    "Guilherme: O plástico é vendido para empresas que fazem coisas novas, como cadeiras e sacolas."
+   ]
+  },
+  "pt.stim.b1-u9-feira": {
+   "setting": "Una nota sobre una feria de São Paulo que dejó de usar plástico.",
+   "lines": [
+    "Na Vila Madalena, em São Paulo, uma feira de rua não usa mais sacolas de plástico.",
+    "A ideia foi criada por um grupo de vendedores em 2024.",
+    "Hoje, as frutas e as verduras são vendidas sem sacola: cada cliente traz a sua.",
+    "Quem esquece pode comprar uma sacola de pano por cinco reais.",
+    "Antes, a feira jogava fora duas mil sacolas por semana.",
+    "Nem todo mundo gostou no começo, mas agora os clientes acham normal.",
+    "E as frutas que não são vendidas vão para uma cozinha do bairro."
+   ]
+  },
+  "pt.stim.b1-u9-rio": {
+   "setting": "Dos vecinos de Belém, Jorge y doña Cida, hablan del río de su barrio.",
+   "lines": [
+    "Jorge: Dona Cida, a senhora viu o rio hoje? A água está preta e com um cheiro horrível.",
+    "Cida: Vi, sim. Acho que a fábrica do bairro está jogando lixo no rio.",
+    "Jorge: Duvido que seja a fábrica. Ela foi fechada no ano passado.",
+    "Cida: Então é o esgoto das casas novas. Essa poluição é um absurdo!",
+    "Jorge: A gente precisa falar com a prefeitura. Não acho que eles saibam do problema.",
+    "Cida: Concordo. Vamos fazer uma reunião da comunidade no sábado?",
+    "Jorge: Boa ideia. Eu escrevo a reclamação e a senhora chama os vizinhos."
+   ]
+  },
+  "pt.stim.b1-u9-mutirao": {
+   "setting": "Un cartel invita a limpiar una playa de Florianópolis.",
+   "lines": [
+    "Precisamos de voluntários para limpar a praia da Joaquina no sábado, às oito da manhã.",
+    "No ano passado, foram tirados mais de 300 quilos de lixo da areia, a maior parte de plástico.",
+    "Traga uma garrafa de água, boné e protetor solar.",
+    "As luvas e os sacos são dados pela organização.",
+    "Depois do mutirão, tem açaí para todo mundo!",
+    "Participe: a natureza agradece."
+   ]
+  }
+ }
+}

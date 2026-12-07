@@ -1,0 +1,1771 @@
+{
+ "unit": "b1-u05",
+ "level": "B1",
+ "titleTarget": "Trabalho e estudos",
+ "strings": [
+  {
+   "id": "ce0a2baa46",
+   "es": "El presente do subjuntivo: di qué quieres o esperas que hagan otros (quero que, espero que) y qué es importante o necesario (é importante que, é preciso que); postúlate a un puesto o a una beca, preséntate en una entrevista y escribe un correo formal.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "a8e22f3b3d",
+   "es": "Puedes postularte a un puesto o a una beca, presentarte en una entrevista tratando de o senhor / a senhora, decir qué quieres, esperas o necesitas que hagan otros con el subjuntivo y escribir un correo formal breve.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "34c6888cee",
+   "es": "Presente do subjuntivo · quero que, espero que, é importante / preciso que",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "df4d68a7f7",
+   "es": "Como en español, después de expresiones de deseo, esperanza y necesidad con dos sujetos distintos va que + subjuntivo: quero que você fale (quiero que hables). Con un solo sujeto o una regla general va el infinitivo: quero trabalhar, é importante chegar cedo; pero é importante que você chegue cedo. Se forma desde la forma de eu del presente: se quita la -o y se cambia la vocal. Verbos en -ar toman -e: falo → fale, fale, falemos, falem; en -er y en -ir toman -a: como → coma, escrevo → escreva. Las irregularidades de eu pasan al subjuntivo: tenho → tenha, faço → faça, posso → possa. De memoria: ser → seja, estar → esteja, ir → vá, saber → saiba, querer → queira, dar → dê. Ortografía: chegar → chegue, ficar → fique. Ojo: con você y con o senhor / a senhora se usa la forma de ele (que você tenha, que a senhora saiba), y no hay forma de tú distinta en Brasil. Correo formal: abre con Prezado senhor / Prezada senhora (con coma, no con dos puntos como en español), di para qué escribes con venho por meio deste e-mail + infinitivo y cierra con Atenciosamente.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "a75e713f15",
+   "es": "Quiero que hables con el cliente hoy.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Quero que você fale com o cliente hoje."
+  },
+  {
+   "id": "6d22db4dac",
+   "es": "Es necesario que usted sepa inglés para este puesto.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "É preciso que a senhora saiba inglês para este cargo."
+  },
+  {
+   "id": "4202648d0f",
+   "es": "Espero que consigas la beca.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Espero que você consiga a bolsa de estudos."
+  },
+  {
+   "id": "5be8accf08",
+   "es": "quiero que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "quero que"
+  },
+  {
+   "id": "dd520811df",
+   "es": "espero que / ojalá que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "espero que"
+  },
+  {
+   "id": "654b3ec064",
+   "es": "ojalá que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "espero que"
+  },
+  {
+   "id": "ba6cac3a57",
+   "es": "ojalá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "espero que"
+  },
+  {
+   "id": "4e920c3fff",
+   "es": "Espero que tengas un buen día.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Espero que você tenha um bom dia."
+  },
+  {
+   "id": "ffdbd1e9b6",
+   "es": "es importante que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "é importante que"
+  },
+  {
+   "id": "1e1311c6bb",
+   "es": "Es importante que llegues a tiempo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "É importante que você chegue na hora."
+  },
+  {
+   "id": "c6b8dd6fac",
+   "es": "es necesario que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "é preciso que"
+  },
+  {
+   "id": "58f6fdc883",
+   "es": "hace falta que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "é preciso que"
+  },
+  {
+   "id": "76b4704d7f",
+   "es": "es preciso que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "é preciso que"
+  },
+  {
+   "id": "9035c82f26",
+   "es": "el puesto",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "o cargo"
+  },
+  {
+   "id": "3a71bf63e2",
+   "es": "el cargo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o cargo"
+  },
+  {
+   "id": "629c1c6ff1",
+   "es": "la posición",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o cargo"
+  },
+  {
+   "id": "0bd5a7ad5e",
+   "es": "Quiero postularme al puesto de recepcionista.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Eu quero me candidatar ao cargo de recepcionista."
+  },
+  {
+   "id": "308c29743e",
+   "es": "candidatearse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "se candidatar"
+  },
+  {
+   "id": "43d776c819",
+   "es": "presentarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "se candidatar"
+  },
+  {
+   "id": "f6c9d05cbc",
+   "es": "Voy a postularme a una beca en Lisboa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vou me candidatar a uma bolsa de estudos em Lisboa."
+  },
+  {
+   "id": "30b7b60d6f",
+   "es": "el cliente",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "o cliente"
+  },
+  {
+   "id": "d894421caf",
+   "es": "la clienta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o cliente"
+  },
+  {
+   "id": "a4255f36d6",
+   "es": "la cliente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o cliente"
+  },
+  {
+   "id": "5a20a95185",
+   "es": "Hoy tengo una reunión con un cliente de Recife.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hoje eu tenho uma reunião com um cliente de Recife."
+  },
+  {
+   "id": "83f906a4f5",
+   "es": "despedir (echar del trabajo)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "demitir"
+  },
+  {
+   "id": "897d151847",
+   "es": "despedir",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "demitir"
+  },
+  {
+   "id": "ced126fce1",
+   "es": "echar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "demitir"
+  },
+  {
+   "id": "f03b4882d1",
+   "es": "El jefe despidió a Pedro porque siempre llegaba tarde.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O chefe demitiu o Pedro porque ele sempre estava atrasado."
+  },
+  {
+   "id": "2918ae8f9f",
+   "es": "renunciar (dejar el trabajo)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "pedir demissão"
+  },
+  {
+   "id": "f52848f8c0",
+   "es": "renunciar",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "pedir demissão"
+  },
+  {
+   "id": "610f945dce",
+   "es": "dimitir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "pedir demissão"
+  },
+  {
+   "id": "5d99e7a5ed",
+   "es": "Rodrigo renunció porque el sueldo era bajo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O Rodrigo pediu demissão porque o salário era baixo."
+  },
+  {
+   "id": "35e87bd96f",
+   "es": "la beca",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "a bolsa de estudos"
+  },
+  {
+   "id": "1ce26d00a9",
+   "es": "Mi hermana tiene una beca para estudiar en Lisboa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A minha irmã tem uma bolsa de estudos para estudar em Lisboa."
+  },
+  {
+   "id": "4a4c538747",
+   "es": "el plazo / la fecha límite",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "o prazo"
+  },
+  {
+   "id": "74e0a6dc02",
+   "es": "el plazo",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "o prazo"
+  },
+  {
+   "id": "f413a974b8",
+   "es": "la fecha límite",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o prazo"
+  },
+  {
+   "id": "a0b3ca0ac3",
+   "es": "La fecha límite para postularse es el treinta de abril.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O prazo para se candidatar é trinta de abril."
+  },
+  {
+   "id": "6d876a2754",
+   "es": "el turno",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "o turno"
+  },
+  {
+   "id": "c9d0b5a7df",
+   "es": "Esta semana trabajo en el turno de la noche.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Esta semana eu trabalho no turno da noite."
+  },
+  {
+   "id": "b67aa1d6b5",
+   "es": "el ascenso",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "a promoção"
+  },
+  {
+   "id": "ad7d157316",
+   "es": "la promoción",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "a promoção"
+  },
+  {
+   "id": "465cc78387",
+   "es": "¡Felicitaciones por el ascenso, Bruna!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Parabéns pela promoção, Bruna!"
+  },
+  {
+   "id": "499311f039",
+   "es": "el horario de trabajo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "o expediente"
+  },
+  {
+   "id": "6ea84665de",
+   "es": "la jornada laboral",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o expediente"
+  },
+  {
+   "id": "ba1f58fd57",
+   "es": "el horario laboral",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o expediente"
+  },
+  {
+   "id": "9ff2233b59",
+   "es": "Mi horario de trabajo es de nueve a seis.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "O meu expediente é das nove às seis."
+  },
+  {
+   "id": "9cf2e615ce",
+   "es": "estimado",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "prezado"
+  },
+  {
+   "id": "2c1e7cf41c",
+   "es": "estimada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "prezado"
+  },
+  {
+   "id": "dcefd31b1c",
+   "es": "Estimado señor Silva: le escribo para postularme a la vacante.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Prezado senhor Silva, venho por meio deste e-mail me candidatar à vaga."
+  },
+  {
+   "id": "cf3916c482",
+   "es": "atentamente",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "atenciosamente"
+  },
+  {
+   "id": "69eaa104b4",
+   "es": "saludos cordiales",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "atenciosamente"
+  },
+  {
+   "id": "e1c7c8ad8d",
+   "es": "Gracias por su atención. Atentamente, Juliana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Obrigada pela atenção. Atenciosamente, Juliana."
+  },
+  {
+   "id": "114fc00c62",
+   "es": "Quero que…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8115d9cfc2",
+   "es": "Decir qué quieres o esperas que haga otra persona con quero que y espero que + subjuntivo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d14da7b019",
+   "es": "Compara quero trabalhar (quiero trabajar: un solo sujeto) con quero que você trabalhe (quiero que trabajes: dos sujetos). Igual que en español, cuando quien quiere y quien hace son personas distintas va que + presente do subjuntivo. Se forma desde la forma de eu: trabalho → trabalhe, tenho → tenha, falo → fale. Con você se usa la forma de ele: que você tenha (que tengas). Espero que funciona igual y sirve también para «ojalá»: espero que você tenha um bom dia. Dar tiene un subjuntivo corto con tilde: dê (espero que a empresa me dê o cargo).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "40b753c577",
+   "es": "Mi jefa quiere que llegue a las ocho.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "A minha chefe quer que eu chegue às oito."
+  },
+  {
+   "id": "70a8e723ef",
+   "es": "Dices qué quieres que haga otra persona con quero que + subjuntivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0cab87c88e",
+   "es": "Formas el subjuntivo desde la forma de eu: trabalho → trabalhe, tenho → tenha.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6cc53e3abd",
+   "es": "¿Qué significa «quero que»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5de7e88f80",
+   "es": "Dos sujetos (ella quiere / yo llego), así que va que + subjuntivo: chegue. La g pasa a gu para mantener el sonido, como en español (llegue). Chegou y cheguei son pasado, y chegar es el infinitivo: no van después de quer que con otro sujeto.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "chegue"
+  },
+  {
+   "id": "28651965c3",
+   "es": "¿Qué significa «espero que»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1c4274c7cf",
+   "es": "Espero que + subjuntivo. De tenho sale tenha, y con você se usa esa forma: que você tenha. Tem es el presente normal (você tem = tienes) y no va después de espero que.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tenha"
+  },
+  {
+   "id": "2cedbb4535",
+   "es": "Espero que la empresa me dé el puesto.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Espero que a empresa me dê o cargo."
+  },
+  {
+   "id": "c1d1199def",
+   "es": "Dar tiene un subjuntivo corto con tilde: dê (como «dé» en español). Dá es el presente normal (a empresa dá = la empresa da). Ojo: o cargo es «el puesto», no una carga.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dê"
+  },
+  {
+   "id": "648dc555f0",
+   "es": "Quiero que hables con el cliente.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quero que você fale com o cliente."
+  },
+  {
+   "id": "9df006a403",
+   "es": "Espero que consigas el puesto.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Espero que você consiga o cargo."
+  },
+  {
+   "id": "94ebf8e368",
+   "es": "¿Qué quiere tu jefa? Responde que quiere que trabajes el sábado (empieza con «Ela quer que eu»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que a sua chefe quer?"
+  },
+  {
+   "id": "d5af54ec8d",
+   "es": "É importante que…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9f771794c5",
+   "es": "Decir qué es importante o necesario en un trabajo con é importante que y é preciso que, y usar los subjuntivos irregulares más frecuentes.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "cd18690267",
+   "es": "É importante que y é preciso que (es necesario que) llevan subjuntivo cuando hablan de una persona concreta: é importante que você chegue cedo. Para una regla general, infinitivo: é importante chegar cedo. Ojo: «preciso» solo es «necesito» (preciso de ajuda), pero é preciso que es «hace falta que». Irregulares que tienes que saber ya: ser → seja, estar → esteja, ir → vá, saber → saiba, fazer → faça, poder → possa, ter → tenha. Los avisos de trabajo los usan mucho: é preciso que o candidato saiba inglês. O turno es igual que en español; o expediente es el horario de trabajo (no un legajo).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3842f98961",
+   "es": "Es importante que llegues temprano.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "É importante que você chegue cedo."
+  },
+  {
+   "id": "a687e9a6a1",
+   "es": "Es necesario que el candidato sepa inglés.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "É preciso que o candidato saiba inglês."
+  },
+  {
+   "id": "dae27766c2",
+   "es": "Dices qué es necesario o importante para alguien con é preciso / importante que + subjuntivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a7af2a7337",
+   "es": "Reconoces los irregulares seja, esteja, vá, saiba, faça, possa y tenha.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2bffb8005b",
+   "es": "¿Qué significa «é preciso que»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c4a31880f6",
+   "es": "necesito que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2adf5e4bfc",
+   "es": "es posible que",
+   "kinds": [
+    "exercise.option",
+    "word.accepted"
+   ]
+  },
+  {
+   "id": "19b701a0ba",
+   "es": "Saber tiene un subjuntivo irregular: saiba (como «sepa»). Sei y sabem son el presente normal (yo sé, ellos saben) y no van después de é preciso que.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "saiba"
+  },
+  {
+   "id": "29ef5c06a0",
+   "es": "Es importante que el cliente esté satisfecho.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "É importante que o cliente esteja satisfeito."
+  },
+  {
+   "id": "d9181e1e46",
+   "es": "Satisfeito va con estar, y después de é importante que se usa el subjuntivo de estar: esteja (como «esté»). Está es el presente normal; estava es el pasado.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "esteja"
+  },
+  {
+   "id": "b3e8281893",
+   "es": "Es necesario que vayas al banco hoy.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "É preciso que você vá ao banco hoje."
+  },
+  {
+   "id": "2239c15593",
+   "es": "Ir tiene un subjuntivo irregular: vá (como «vaya»), con tilde. Vai es el presente normal (você vai = vas) y no va después de é preciso que.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vá"
+  },
+  {
+   "id": "5c20c983b7",
+   "es": "Un aviso de trabajo de un hotel de Salvador.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u5-anuncio"
+  },
+  {
+   "id": "7a533c9642",
+   "es": "¿Para qué turno es el puesto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u5-anuncio"
+  },
+  {
+   "id": "32ec5444be",
+   "es": "El de la noche, de las 22 a las 6 h",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u5-anuncio"
+  },
+  {
+   "id": "c651411ed2",
+   "es": "El de la mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "42fa8272af",
+   "es": "El de la tarde, de las 14 a las 22 h",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fb5d527c97",
+   "es": "Solo los domingos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b9f0ffa415",
+   "es": "El aviso dice «vaga de recepcionista para o turno da noite» y «O expediente é de terça a sábado, das 22h às 6h». O expediente es el horario de trabajo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u5-anuncio"
+  },
+  {
+   "id": "30e6beb011",
+   "es": "¿Qué es necesario para el puesto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u5-anuncio"
+  },
+  {
+   "id": "0f436bae34",
+   "es": "Hablar inglés y tener experiencia con clientes",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u5-anuncio"
+  },
+  {
+   "id": "769904cc81",
+   "es": "Tener un título universitario",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b6714a8a4f",
+   "es": "Vivir en el centro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "89dd5e97d4",
+   "es": "Trabajar los lunes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dd7e86fb1e",
+   "es": "El aviso dice «É preciso que o candidato fale inglês e tenha experiência com clientes». Fale y tenha son subjuntivos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u5-anuncio"
+  },
+  {
+   "id": "70f761f817",
+   "es": "¿Qué es necesario para el puesto? Responde que es necesario que el candidato hable inglés (empieza con «É preciso que»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que é preciso para o cargo?"
+  },
+  {
+   "id": "53507fa512",
+   "es": "A entrevista",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1cf92031fa",
+   "es": "Presentarte en una entrevista de trabajo con o senhor / a senhora y hablar de tus estudios y tu experiencia.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "009310bdca",
+   "es": "En una entrevista se usa o senhor / a senhora, con la forma de ele: o que a senhora estudou? (¿qué estudió usted?). Se candidatar es «postularse»: lleva el pronombre antes del verbo en el habla (eu me candidato) y la preposición a (me candidatar ao cargo, à vaga). O cargo es el puesto: o cargo de recepcionista. Ojo: contratar es igual que en español, pero sin «a» personal: a gente quer contratar alguém.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "58166ae3c1",
+   "es": "Queremos contratar a alguien este mes.",
+   "kinds": [
+    "example"
+   ],
+   "target": "A gente quer contratar alguém este mês."
+  },
+  {
+   "id": "c0d1462dbb",
+   "es": "Respondes preguntas de una entrevista sobre tus estudios y tu experiencia.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a94f64d71b",
+   "es": "Dices que te postulas con me candidatar a + cargo, vaga o bolsa.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9c0d29c531",
+   "es": "¿Qué significa «se candidatar»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "744a9a0658",
+   "es": "contratar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "36091af08f",
+   "es": "Quiero postularme para la vacante de recepcionista.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu quero me candidatar para a vaga de recepcionista."
+  },
+  {
+   "id": "708f851101",
+   "es": "Se candidatar es «postularse», con el pronombre: eu quero me candidatar. Trabalhar no lleva me, y me chamar es «llamarme».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "candidatar"
+  },
+  {
+   "id": "309af63332",
+   "es": "Una entrevista de trabajo en una empresa de São Paulo. Marcelo, el gerente, trata de «a senhora» a Juliana, la candidata.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u5-entrevista"
+  },
+  {
+   "id": "585bb9847b",
+   "es": "Marcelo",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.b1-u5-entrevista"
+  },
+  {
+   "id": "6df5f3b05f",
+   "es": "Juliana",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.b1-u5-entrevista"
+  },
+  {
+   "id": "1a5ccd8f20",
+   "es": "¿Qué experiencia tiene Juliana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u5-entrevista"
+  },
+  {
+   "id": "e9fdb1fbb2",
+   "es": "Trabajó tres años en un hotel de Recife",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u5-entrevista"
+  },
+  {
+   "id": "67769d8869",
+   "es": "Trabajó tres años en una empresa de São Paulo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5c64d2805a",
+   "es": "Vivió tres años en Recife sin trabajar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0d2bb513d3",
+   "es": "Nunca trabajó con clientes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f9acf43832",
+   "es": "Juliana dice «Eu me formei em administração e trabalhei três anos num hotel em Recife».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u5-entrevista"
+  },
+  {
+   "id": "d3d6611b97",
+   "es": "¿Por qué es necesario que Juliana hable inglés?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u5-entrevista"
+  },
+  {
+   "id": "dffffc97df",
+   "es": "Porque va a hablar con clientes de otros países",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u5-entrevista"
+  },
+  {
+   "id": "6c8c80f93f",
+   "es": "Porque va a vivir en Londres",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f5b93baedb",
+   "es": "Porque el gerente no habla portugués",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "13eed2bcd2",
+   "es": "Porque tiene que escribir cartas en inglés",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "02cc9095c5",
+   "es": "Marcelo dice «é preciso que a senhora fale inglês com clientes de outros países». Fale es subjuntivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u5-entrevista"
+  },
+  {
+   "id": "8ca4c35b9a",
+   "es": "¿Qué dice Marcelo al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u5-entrevista"
+  },
+  {
+   "id": "e6e2aee772",
+   "es": "Que quieren contratar a alguien este mes y que la llama el viernes",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u5-entrevista"
+  },
+  {
+   "id": "304053afc9",
+   "es": "Que el puesto ya es de Juliana y empieza el lunes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "674d0d7bf7",
+   "es": "Que no quieren contratar a nadie este año",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "14ee8d6342",
+   "es": "Que Juliana tiene que volver mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5c344b323e",
+   "es": "Marcelo dice «A gente quer contratar alguém este mês. Eu ligo para a senhora na sexta», y Juliana responde «espero que o senhor me ligue na sexta».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u5-entrevista"
+  },
+  {
+   "id": "a70b6c6917",
+   "es": "¿Qué significa «o expediente»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "16abfe5a61",
+   "es": "el archivo de un caso",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "85fda57def",
+   "es": "el examen",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eff8247e54",
+   "es": "la oficina",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "458fe3266b",
+   "es": "O expediente es el horario de trabajo (falso amigo: no es un legajo). O cargo es el puesto y o projeto es un proyecto: ninguno es un horario.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "expediente"
+  },
+  {
+   "id": "e458dc65d9",
+   "es": "Espero que la empresa me contrate.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Espero que a empresa me contrate."
+  },
+  {
+   "id": "d972b73ab9",
+   "es": "Estás en una entrevista. Responde que te gusta trabajar con clientes (empieza con «Porque eu gosto de»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Por que a senhora quer esse cargo?"
+  },
+  {
+   "id": "be3bc229d8",
+   "es": "Prezado senhor",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f883f57205",
+   "es": "Entender y escribir un correo formal de trabajo, y hablar de plazos, ascensos, despidos y renuncias.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1728482181",
+   "es": "Un correo formal en portugués abre con Prezado senhor, o Prezada senhora, (prezado concuerda con la persona y lleva coma, no dos puntos). A un grupo: Prezada equipe,. Para decir por qué escribes: venho por meio deste e-mail + infinitivo (le escribo para…). Se cierra con Atenciosamente y tu nombre. Falsos amigos: demitir es «despedir» (lo hace la empresa); para renunciar se dice pedir demissão. A promoção en el trabajo es el ascenso (en una tienda, la oferta). O prazo es el plazo o la fecha límite.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e007319c53",
+   "es": "Estimada señora: le escribo para postularme a la vacante.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Prezada senhora, venho por meio deste e-mail me candidatar à vaga."
+  },
+  {
+   "id": "ffc2128076",
+   "es": "Rodrigo renunció la semana pasada.",
+   "kinds": [
+    "example"
+   ],
+   "target": "O Rodrigo pediu demissão na semana passada."
+  },
+  {
+   "id": "fbd9543f86",
+   "es": "Escribes un correo formal con prezado, venho por meio deste e-mail y atenciosamente.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3c3fe3f42e",
+   "es": "Distingues demitir (despedir) de pedir demissão (renunciar).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "29305e2441",
+   "es": "¿Qué significa «a promoção»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4c5ec84479",
+   "es": "el ascensor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c8f2b79386",
+   "es": "Prezado concuerda con la persona: prezado senhor, prezada senhora. Atenciosamente va al final del correo, y oi es demasiado informal.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Prezado"
+  },
+  {
+   "id": "8055cf10e8",
+   "es": "Si la empresa no me da el ascenso, voy a renunciar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Se a empresa não me der a promoção, eu vou pedir demissão."
+  },
+  {
+   "id": "089fe25a78",
+   "es": "Pedir demissão es renunciar (lo decide el trabajador). Demitir es un falso amigo: significa «despedir» y lo hace la empresa (o chefe demitiu o Pedro). Contratar también lo hace la empresa.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pedir demissão"
+  },
+  {
+   "id": "412b0f8573",
+   "es": "Fernanda, jefa de un equipo de ventas en Recife, le escribe a su equipo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u5-email"
+  },
+  {
+   "id": "13d36d425a",
+   "es": "¿Por qué Rodrigo deja el equipo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u5-email"
+  },
+  {
+   "id": "fdf255b878",
+   "es": "Renunció porque se va a vivir a Fortaleza",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u5-email"
+  },
+  {
+   "id": "ee40f19cff",
+   "es": "Lo despidieron",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f2f6cdfbf1",
+   "es": "Recibió un ascenso",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "61410bfce2",
+   "es": "Va a estudiar en Recife",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9cf7218797",
+   "es": "Fernanda escribe «o Rodrigo pediu demissão na semana passada porque vai morar em Fortaleza». Pedir demissão es renunciar; no lo despidieron (demitir).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u5-email"
+  },
+  {
+   "id": "89b9b96575",
+   "es": "¿Qué le pasó a Bruna?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u5-email"
+  },
+  {
+   "id": "122a313756",
+   "es": "Recibió un ascenso: es la nueva jefa del equipo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u5-email"
+  },
+  {
+   "id": "31f89829af",
+   "es": "Renunció",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6ef4b39e5b",
+   "es": "Se va a vivir a Fortaleza",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "68d6194dd0",
+   "es": "Tiene que hacer todo el informe",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3d1d19d2e1",
+   "es": "Fernanda escribe «a Bruna é a nova chefe da equipe: parabéns pela promoção, Bruna!». A promoção es el ascenso.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u5-email"
+  },
+  {
+   "id": "603ad91b31",
+   "es": "¿Cuál es la fecha límite del informe?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u5-email"
+  },
+  {
+   "id": "75f0175ce5",
+   "es": "El viernes 20",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u5-email"
+  },
+  {
+   "id": "cc5a2fe05e",
+   "es": "El jueves",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ed9cd8c623",
+   "es": "El lunes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "297a1922fe",
+   "es": "La semana que viene",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "19b9dedcc3",
+   "es": "El correo dice «o prazo do relatório é sexta-feira, dia 20». El jueves es el día para que cada uno termine su parte («até quinta»), y el viernes lo revisan juntos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u5-email"
+  },
+  {
+   "id": "199bec288b",
+   "es": "Es importante que mandes el informe antes del plazo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "É importante que você mande o relatório antes do prazo."
+  },
+  {
+   "id": "4dca55e982",
+   "es": "En un correo formal, di que escribes para postularte al puesto (empieza con «Venho por meio deste e-mail»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que a senhora deseja?"
+  },
+  {
+   "id": "806a2f3523",
+   "es": "A bolsa de estudos",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "558a811ae5",
+   "es": "Entender una conversación sobre una beca y un aviso de trabajo, y usar el subjuntivo para hablar de requisitos y deseos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a54d9c514f",
+   "es": "A bolsa de estudos es la beca (a bolsa sola es la cartera o el bolso): me candidatar a uma bolsa de estudos. Los requisitos se dicen con é preciso que + subjuntivo: é preciso que você tenha notas boas. Para desear suerte, espero que: espero que você consiga a bolsa! O prazo es el plazo o la fecha límite: qual é o prazo?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9777f6aa8f",
+   "es": "Quiero postularme a una beca.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Eu quero me candidatar a uma bolsa de estudos."
+  },
+  {
+   "id": "038f9273c0",
+   "es": "Es necesario que tengas buenas notas.",
+   "kinds": [
+    "example"
+   ],
+   "target": "É preciso que você tenha notas boas."
+  },
+  {
+   "id": "cadf509b1c",
+   "es": "Entiendes los requisitos y el plazo de una beca.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5300ddd125",
+   "es": "Le deseas suerte a alguien con espero que + subjuntivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "50329fe3f2",
+   "es": "¿Qué significa «a bolsa de estudos»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "55da061e8a",
+   "es": "la mochila",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "374b496154",
+   "es": "la cartera",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "186a8c47fa",
+   "es": "Dos estudiantes de una facultad de Belo Horizonte hablan de una beca.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u5-bolsa"
+  },
+  {
+   "id": "a93b15e29e",
+   "es": "¿Qué quiere hacer Bia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u5-bolsa"
+  },
+  {
+   "id": "ad28065817",
+   "es": "Postularse a una beca para estudiar un año en Lisboa",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u5-bolsa"
+  },
+  {
+   "id": "a492f39bc9",
+   "es": "Buscar trabajo en Lisboa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ae46366051",
+   "es": "Estudiar inglés en Belo Horizonte",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9d1bf6bdf0",
+   "es": "Visitar a Lucas en Lisboa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "86d1f6579e",
+   "es": "Lucas pregunta por «a bolsa de estudos para estudar um ano em Lisboa» y Bia responde «Quero me candidatar».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u5-bolsa"
+  },
+  {
+   "id": "69a8ce48c8",
+   "es": "¿Qué es necesario para la beca?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u5-bolsa"
+  },
+  {
+   "id": "8e4402c6c3",
+   "es": "Buenas notas y una carta en portugués y en inglés",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u5-bolsa"
+  },
+  {
+   "id": "32bc1e0fe8",
+   "es": "Una entrevista en inglés",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8cf8e161d3",
+   "es": "Dos años de experiencia de trabajo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cbca2f65d5",
+   "es": "Una carta de un profesor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "743d52d8e4",
+   "es": "Lucas dice «É preciso que você tenha notas boas e escreva uma carta em português e em inglês». Tenha y escreva son subjuntivos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u5-bolsa"
+  },
+  {
+   "id": "ed9b962a34",
+   "es": "¿Cuánto tiempo tiene Bia antes de la fecha límite?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u5-bolsa"
+  },
+  {
+   "id": "9a6d8efbf8",
+   "es": "Tres semanas",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u5-bolsa"
+  },
+  {
+   "id": "54e032a9c9",
+   "es": "Tres días",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2763685025",
+   "es": "Hasta mayo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "95917176cc",
+   "es": "Un año",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ddc181bfa0",
+   "es": "O prazo es el 30 de abril, y Lucas dice «então você tem três semanas».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u5-bolsa"
+  },
+  {
+   "id": "4e5c5e3d0a",
+   "es": "Es importante que mandes la carta antes del plazo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "É importante que você mande a carta antes do prazo."
+  },
+  {
+   "id": "67edb3d1cc",
+   "es": "Mandar es regular en -ar: mando → mande. Después de é importante que + una persona concreta va el subjuntivo. Manda es el presente normal y mandou es el pasado.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mande"
+  },
+  {
+   "id": "b2df318ad8",
+   "es": "¿Cómo te postulas al puesto del hotel?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u5-anuncio"
+  },
+  {
+   "id": "2401961206",
+   "es": "Mandando el currículum antes del 15 de marzo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u5-anuncio"
+  },
+  {
+   "id": "7825cca3b2",
+   "es": "Yendo al hotel el sábado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4454567a61",
+   "es": "Llamando al hotel a la noche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a1751f5a39",
+   "es": "Escribiendo una carta en inglés",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "42944038f1",
+   "es": "El aviso termina con «Para se candidatar ao cargo, envie o seu currículo até o dia 15 de março».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u5-anuncio"
+  },
+  {
+   "id": "f2d2219e8c",
+   "es": "Es necesario que escribas una carta en inglés.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "É preciso que você escreva uma carta em inglês."
+  },
+  {
+   "id": "4615f53d47",
+   "es": "Tu amiga tiene una entrevista mañana. Deséale suerte: di que esperas que consiga el puesto (empieza con «Espero que»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Amanhã eu tenho uma entrevista!"
+  },
+  {
+   "id": "40517fc085",
+   "es": "Un correo formal para postularte",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "74d988691d",
+   "es": "Escribe un correo formal para postularte a un puesto o a una beca (con datos reales o inventados). Abre con Prezado / Prezada, di para qué escribes (venho por meio deste e-mail…), qué estudiaste y qué experiencia tienes, di qué esperas con espero que + subjuntivo y cierra con Atenciosamente. Trata de o senhor / a senhora y no incluyas datos de contacto reales.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "f09ebc929b",
+   "es": "turismo",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "turismo"
+  },
+  {
+   "id": "3aaf8e1e89",
+   "es": "Abres con Prezado o Prezada (Prezada senhora,…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "8c7df2b404",
+   "es": "Dices para qué escribes (venho por meio deste e-mail…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "9f50e2aaf8",
+   "es": "Usas un deseo o una necesidad + que (espero que, quero que, é importante que, é preciso que…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "18348422ab",
+   "es": "Cierras con Atenciosamente",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "fc402f2b14",
+   "es": "Abro con Prezado / Prezada + coma y cierro con Atenciosamente.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "d280946ed9",
+   "es": "Trato de o senhor / a senhora todo el tiempo: no seu hotel, a senhora.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "d0337993ec",
+   "es": "Después de espero que o é importante que, el verbo va en subjuntivo (ligue, possa, tenha).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "pt.stim.b1-u5-anuncio": {
+   "setting": "Un aviso de trabajo de un hotel de Salvador.",
+   "lines": [
+    "Hotel em Salvador tem vaga de recepcionista para o turno da noite.",
+    "É preciso que o candidato fale inglês e tenha experiência com clientes.",
+    "Também é importante que saiba usar o computador e que possa trabalhar nos fins de semana.",
+    "O expediente é de terça a sábado, das 22h às 6h.",
+    "Salário: 2.500 reais por mês.",
+    "Para se candidatar ao cargo, envie o seu currículo até o dia 15 de março."
+   ]
+  },
+  "pt.stim.b1-u5-entrevista": {
+   "setting": "Una entrevista de trabajo en una empresa de São Paulo. Marcelo, el gerente, trata de «a senhora» a Juliana, la candidata.",
+   "lines": [
+    "Marcelo: Bom dia, Juliana. Fale um pouco sobre a senhora.",
+    "Juliana: Eu me formei em administração e trabalhei três anos num hotel em Recife.",
+    "Marcelo: E por que a senhora quer esse cargo?",
+    "Juliana: Porque eu gosto muito de trabalhar com clientes e quero crescer na empresa.",
+    "Marcelo: Muito bem. Nesta vaga, é preciso que a senhora fale inglês com clientes de outros países.",
+    "Juliana: Sem problema: eu morei dois anos em Londres e falo inglês todo dia.",
+    "Marcelo: Ótimo. A gente quer contratar alguém este mês. Eu ligo para a senhora na sexta.",
+    "Juliana: Muito obrigada. Então espero que o senhor me ligue na sexta!"
+   ]
+  },
+  "pt.stim.b1-u5-email": {
+   "setting": "Fernanda, jefa de un equipo de ventas en Recife, le escribe a su equipo.",
+   "lines": [
+    "Prezada equipe,",
+    "Venho por meio deste e-mail falar de duas coisas importantes.",
+    "Primeiro, como vocês já sabem, o Rodrigo pediu demissão na semana passada porque vai morar em Fortaleza.",
+    "Por isso, a partir de segunda, a Bruna é a nova chefe da equipe: parabéns pela promoção, Bruna!",
+    "Também lembro que o prazo do relatório é sexta-feira, dia 20.",
+    "É preciso que cada um faça a sua parte até quinta, porque quero que a gente revise tudo junto na sexta de manhã.",
+    "Atenciosamente, Fernanda"
+   ]
+  },
+  "pt.stim.b1-u5-bolsa": {
+   "setting": "Dos estudiantes de una facultad de Belo Horizonte hablan de una beca.",
+   "lines": [
+    "Lucas: Bia, você viu a bolsa de estudos para estudar um ano em Lisboa?",
+    "Bia: Vi! Quero me candidatar, mas não sei o que é preciso fazer.",
+    "Lucas: É preciso que você tenha notas boas e escreva uma carta em português e em inglês.",
+    "Bia: E qual é o prazo?",
+    "Lucas: Trinta de abril. É importante que você mande tudo antes, então você tem três semanas.",
+    "Bia: É pouco tempo… Você me ajuda com a carta em inglês?",
+    "Lucas: Claro! Espero que você consiga a bolsa.",
+    "Bia: Obrigada! Se der certo, te levo para Lisboa!"
+   ]
+  }
+ }
+}

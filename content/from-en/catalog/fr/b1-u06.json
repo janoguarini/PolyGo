@@ -1,0 +1,1718 @@
+{
+ "unit": "b1-u06",
+ "level": "B1",
+ "titleTarget": "Voyages et culture",
+ "strings": [
+  {
+   "id": "8177900fb9",
+   "es": "Viajes y cultura",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Voyages et culture"
+  },
+  {
+   "id": "76a01e5c1f",
+   "es": "Aconseja y recomienda a un visitante (je te conseille de, je te recommande, il vaut mieux que + subjuntivo), resuelve un retraso o una cancelación en el aeropuerto con si + presente, da consejos con el imperativo y los pronombres (goûte-le, vas-y, n'y va pas) y aprende las costumbres de cortesía: saludar y la bise.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "b37d15c345",
+   "es": "Puedes recomendar lugares y costumbres a un visitante, resolver un retraso o una cancelación en el aeropuerto y comportarte con cortesía en otra cultura.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "42a81d0d0c",
+   "es": "Je te conseille de · il vaut mieux que + subjonctif · imperativo con pronombres",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "341d558abb",
+   "es": "Para aconsejar: je te conseille de + infinitivo (je vous conseille de con vous). Ojo: el español dice «te aconsejo que tomes» con subjuntivo, pero el francés usa de + infinitivo: je te conseille de prendre le train. Je te recommande va con un nombre (je te recommande ce restaurant) o con de + infinitivo. Il vaut mieux (es mejor) va con infinitivo para una regla general (il vaut mieux réserver) y con que + subjuntivo para una persona (il vaut mieux que tu réserves), como il faut que en la U5. Para una condición real: si + presente y después futuro o imperativo: si le vol est annulé, il y aura un autre vol; si tu vas à Aix, va au marché. Después de si nunca va futuro. Imperativo con pronombres: en afirmativo, el pronombre va detrás con guion (goûte-le, prends-la, vas-y: con y, va recupera la s); en negativo, va delante (ne le goûte pas, n'y va pas).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "e8f8e4dd10",
+   "es": "Te aconsejo hacer una visita guiada.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je te conseille de prendre une visite guidée."
+  },
+  {
+   "id": "d68bc12c36",
+   "es": "Es mejor que reserves antes del verano.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Il vaut mieux que tu réserves avant l'été."
+  },
+  {
+   "id": "c7f7d4d036",
+   "es": "Si vas al mercado, ¡prueba el queso!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Si tu vas au marché, goûte le fromage!"
+  },
+  {
+   "id": "61a61382b1",
+   "es": "te aconsejo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "je te conseille de"
+  },
+  {
+   "id": "307d938fe6",
+   "es": "te aconsejo que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je te conseille de"
+  },
+  {
+   "id": "fd6ce60e73",
+   "es": "Te aconsejo reservar tu hotel antes del verano.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je te conseille de réserver ton hôtel avant l'été."
+  },
+  {
+   "id": "cd4d40c570",
+   "es": "te recomiendo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "je te recommande"
+  },
+  {
+   "id": "e1b96387bf",
+   "es": "Te recomiendo este restaurante: el pescado es muy bueno.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je te recommande ce restaurant: le poisson est très bon."
+  },
+  {
+   "id": "5de63b8437",
+   "es": "es mejor que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "il vaut mieux que"
+  },
+  {
+   "id": "80c1cf2e02",
+   "es": "más vale que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "il vaut mieux que"
+  },
+  {
+   "id": "82d54c237b",
+   "es": "conviene que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "il vaut mieux que"
+  },
+  {
+   "id": "5fad1520d6",
+   "es": "la tradición",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la tradition"
+  },
+  {
+   "id": "d92ff3dff0",
+   "es": "En la Provenza, el mercado de los sábados es una tradición.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "En Provence, le marché du samedi est une tradition."
+  },
+  {
+   "id": "802291223f",
+   "es": "el destino",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la destination"
+  },
+  {
+   "id": "d2e2f891b4",
+   "es": "Niza es un destino perfecto para el verano.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Nice est une destination parfaite pour l'été."
+  },
+  {
+   "id": "fd549faa67",
+   "es": "el alojamiento",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "l'hébergement"
+  },
+  {
+   "id": "ca2831dbc1",
+   "es": "El alojamiento está incluido en el precio del viaje.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "L'hébergement est compris dans le prix du voyage."
+  },
+  {
+   "id": "0cb23df146",
+   "es": "la visita guiada",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la visite guidée"
+  },
+  {
+   "id": "4d55f61209",
+   "es": "el recorrido guiado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la visite guidée"
+  },
+  {
+   "id": "23b1cb5c3e",
+   "es": "La visita guiada del museo empieza a las diez.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "La visite guidée du musée commence à dix heures."
+  },
+  {
+   "id": "16ffe47451",
+   "es": "el retraso",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "le retard"
+  },
+  {
+   "id": "76332e77ba",
+   "es": "la demora",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le retard"
+  },
+  {
+   "id": "1e78855363",
+   "es": "el atraso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le retard"
+  },
+  {
+   "id": "058fc443e4",
+   "es": "El tren tiene una hora de retraso.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le train a une heure de retard."
+  },
+  {
+   "id": "3f1b1d5978",
+   "es": "cancelar",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "annuler"
+  },
+  {
+   "id": "221624c5b8",
+   "es": "anular",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "annuler"
+  },
+  {
+   "id": "729f2ad557",
+   "es": "Nieva mucho: van a cancelar el vuelo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il neige beaucoup: ils vont annuler le vol."
+  },
+  {
+   "id": "09de31ceb9",
+   "es": "la reserva",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "la réservation"
+  },
+  {
+   "id": "4d9d5b5355",
+   "es": "la reservación",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la réservation"
+  },
+  {
+   "id": "56db3e0f7f",
+   "es": "Tengo una reserva para dos noches.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'ai une réservation pour deux nuits."
+  },
+  {
+   "id": "5f0137d92e",
+   "es": "Los sábados hago las compras en el mercado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le samedi, je fais les courses au marché."
+  },
+  {
+   "id": "f23b85d82a",
+   "es": "la artesanía",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "l'artisanat"
+  },
+  {
+   "id": "17869075ad",
+   "es": "las artesanías",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "l'artisanat"
+  },
+  {
+   "id": "e813bd9dc8",
+   "es": "En el mercado hay artesanía de la Provenza.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Au marché, il y a de l'artisanat de Provence."
+  },
+  {
+   "id": "d9e6286189",
+   "es": "el monumento",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "le monument"
+  },
+  {
+   "id": "99a88832fb",
+   "es": "La torre Eiffel es el monumento más visitado de París.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "La tour Eiffel est le monument le plus visité de Paris."
+  },
+  {
+   "id": "5aa67a97d2",
+   "es": "educado",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "poli"
+  },
+  {
+   "id": "6664626421",
+   "es": "cortés",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "poli"
+  },
+  {
+   "id": "78d785d5f9",
+   "es": "de buena educación",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "poli"
+  },
+  {
+   "id": "e69c7afee8",
+   "es": "Saludar en una tienda es de buena educación.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Dire bonjour dans un magasin, c'est poli."
+  },
+  {
+   "id": "e70086cdb0",
+   "es": "maleducado",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "impoli"
+  },
+  {
+   "id": "0a737dcc4c",
+   "es": "grosero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "impoli"
+  },
+  {
+   "id": "35643c02a6",
+   "es": "descortés",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "impoli"
+  },
+  {
+   "id": "b3eae2bcf3",
+   "es": "de mala educación",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "impoli"
+  },
+  {
+   "id": "a41dd985c8",
+   "es": "No saludar es de mala educación.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ne pas dire bonjour, c'est impoli."
+  },
+  {
+   "id": "a30d2484fd",
+   "es": "saludar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "saluer"
+  },
+  {
+   "id": "9a4d23abc4",
+   "es": "En Francia, hay que saludar al vendedor en una tienda.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "En France, il faut saluer le vendeur dans un magasin."
+  },
+  {
+   "id": "73e22f7b2f",
+   "es": "el beso en la mejilla",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la bise"
+  },
+  {
+   "id": "4e7eadad72",
+   "es": "el beso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la bise"
+  },
+  {
+   "id": "62d0de6081",
+   "es": "En París, se dan dos besos en la mejilla para saludar.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "À Paris, on fait deux bises pour dire bonjour."
+  },
+  {
+   "id": "67221e1e9e",
+   "es": "Je te conseille de…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1da1ff5a97",
+   "es": "Recomendar lugares a un visitante con je te conseille de + infinitivo y je te recommande.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9dfc77b714",
+   "es": "Para dar un consejo: je te conseille de + infinitivo (je vous conseille de con vous). En español decimos «te aconsejo que tomes el tren», con subjuntivo; en francés va de + infinitivo: je te conseille de prendre le train (nunca «je te conseille que»). Je te recommande va con un nombre: je te recommande ce musée. La destination es el destino de un viaje, le monument es un monumento y la visite guidée, una visita con guía. Una tradition es una costumbre de un lugar: le marché du samedi est une tradition.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7b6cf001c0",
+   "es": "Te aconsejo tomar el tren.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Je te conseille de prendre le train."
+  },
+  {
+   "id": "927f7c3e4e",
+   "es": "Te recomiendo este museo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je te recommande ce musée."
+  },
+  {
+   "id": "2af0cb2b76",
+   "es": "Aconsejas con je te conseille de + infinitivo (je vous conseille de con vous).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1d06dd6cac",
+   "es": "Recomiendas un lugar con je te recommande + nombre.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "043b530000",
+   "es": "¿Qué significa «je te conseille de»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9034625a83",
+   "es": "te invito a",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6d018faa7a",
+   "es": "Conseiller va con de + infinitivo: je te conseille de prendre. El español dice «te aconsejo que tomes», pero en francés no va que.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de"
+  },
+  {
+   "id": "c1848d8214",
+   "es": "Escucha el pronombre (te, informal; vous, formal) y el verbo: conseille (aconsejo) o recommande (recomiendo).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Je te conseille de visiter le musée."
+  },
+  {
+   "id": "246472bec7",
+   "es": "¿Qué significa «je te recommande»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "db7ddbcf62",
+   "es": "te pido",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "60cdeb2877",
+   "es": "Para el verano, Niza es un destino perfecto.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Pour l'été, Nice est une destination parfaite."
+  },
+  {
+   "id": "d9738136d4",
+   "es": "La destination es el lugar adonde viajas. Es femenino en francés (une destination parfaite), aunque en español sea «el destino».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "destination"
+  },
+  {
+   "id": "e59b9ddebe",
+   "es": "La torre Eiffel es un monumento: le monument (masculino, como en español).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "monument"
+  },
+  {
+   "id": "3e4a83485a",
+   "es": "Después de la va un sustantivo: la visite (la visita). Visiter es el verbo (visitar).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "visite"
+  },
+  {
+   "id": "9f43b259b3",
+   "es": "Te aconsejo visitar el museo por la mañana.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Je te conseille de visiter le musée le matin."
+  },
+  {
+   "id": "e3ddd30b3b",
+   "es": "Tu amigo va a París. ¿Qué le aconsejas? (Aconséjale visitar la torre Eiffel; empieza con «Je te conseille de».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ton ami va à Paris. Qu'est-ce que tu lui conseilles?"
+  },
+  {
+   "id": "d94477f5b0",
+   "es": "Il vaut mieux que…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "871ac8dd12",
+   "es": "Aconsejar con il vaut mieux que + subjuntivo y hablar de alojamiento, reservas y mercados.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a148d0217c",
+   "es": "Il vaut mieux significa es mejor. Con infinitivo da una regla general: il vaut mieux réserver (es mejor reservar). Con que + subjuntivo habla de una persona concreta: il vaut mieux que tu réserves (es mejor que reserves), igual que il faut que en la U5. Réserver forma el subjuntivo con la raíz de ils réservent: que tu réserves (suena igual que el presente). L'hébergement es el alojamiento (hotel, apartamento, casa); la réservation, la reserva; le marché, el mercado (ojo: bon marché significa barato); y l'artisanat, la artesanía, siempre en singular.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "13cc866d5d",
+   "es": "Es mejor tomar el tren.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Il vaut mieux prendre le train."
+  },
+  {
+   "id": "1df88e2d3a",
+   "es": "Aconsejas con il vaut mieux que + subjuntivo (o il vaut mieux + infinitivo).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "dd542b28ee",
+   "es": "Hablas del alojamiento, la reserva y el mercado de un lugar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "83eb7d18f3",
+   "es": "¿Qué significa «il vaut mieux que»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0092833b9a",
+   "es": "Es mejor que reserves el hotel antes del verano.",
+   "kinds": [
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Il vaut mieux que tu réserves l'hôtel avant l'été."
+  },
+  {
+   "id": "94ebcad213",
+   "es": "Después de il vaut mieux que va el subjuntivo: que tu réserves (raíz de ils réservent + -es). Réserver es el infinitivo y réservé, el participio.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "réserves"
+  },
+  {
+   "id": "d3f4677288",
+   "es": "Escucha el comienzo (il vaut mieux / il faut) y lo que sigue: que tu réserves (para ti) o réserver (regla general).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Il vaut mieux que tu réserves."
+  },
+  {
+   "id": "6aa3456a8e",
+   "es": "Es mejor que llegue a tiempo al aeropuerto.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il vaut mieux que vous soyez à l'heure à l'aéroport."
+  },
+  {
+   "id": "7ffe9df3a3",
+   "es": "Être es irregular en subjuntivo (U5): que vous soyez. Vous êtes es el presente.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "soyez"
+  },
+  {
+   "id": "6b6393f28a",
+   "es": "En el mercado hay verduras, queso y artesanía.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Au marché, il y a des légumes, du fromage et de l'artisanat."
+  },
+  {
+   "id": "3922eab546",
+   "es": "Las verduras, el queso y la artesanía se compran en el mercado: au marché (à + le).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "marché"
+  },
+  {
+   "id": "346fa6df93",
+   "es": "Una guía corta de la Provenza para visitantes.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u6-guide"
+  },
+  {
+   "id": "28104ad496",
+   "es": "¿Qué consejo da la guía sobre el alojamiento?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u6-guide"
+  },
+  {
+   "id": "31de4082dd",
+   "es": "Es mejor reservar dos meses antes, porque en verano hay muchos turistas.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u6-guide"
+  },
+  {
+   "id": "385ac09ec9",
+   "es": "Es mejor no reservar y buscar al llegar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3627c6b057",
+   "es": "Es mejor dormir en un pueblo de la montaña.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1de402f7d2",
+   "es": "Es mejor reservar sólo una noche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dcc1c2edc8",
+   "es": "La guía dice «Pour l'hébergement, il vaut mieux que tu réserves deux mois avant: en été, il y a beaucoup de touristes».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u6-guide"
+  },
+  {
+   "id": "79426d0db8",
+   "es": "¿Qué puedes encontrar en el mercado de Aix-en-Provence?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u6-guide"
+  },
+  {
+   "id": "43f077527e",
+   "es": "Verduras, queso y artesanía.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u6-guide"
+  },
+  {
+   "id": "658b18025e",
+   "es": "Ropa y zapatos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b627d2a5f1",
+   "es": "Libros viejos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4c32281304",
+   "es": "Sólo pescado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3db6dc6c0d",
+   "es": "La guía dice «Le samedi, va au marché d'Aix-en-Provence: il y a des légumes, du fromage et de l'artisanat».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u6-guide"
+  },
+  {
+   "id": "2ca38c1d10",
+   "es": "¿Qué hago el sábado en Aix? (Dile que es mejor que vaya al mercado; empieza con «Il vaut mieux que tu».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce que je fais samedi à Aix?"
+  },
+  {
+   "id": "e0721b1479",
+   "es": "Le vol a du retard",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "204fb3908e",
+   "es": "Resolver un retraso o una cancelación en el aeropuerto y hacer planes con si + presente.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "29578e031e",
+   "es": "Le retard es el retraso: le vol a du retard, le vol a trois heures de retard. Ya conoces être en retard (llegar tarde). Annuler es cancelar: le vol est annulé (el vuelo está cancelado). Para una condición real: si + presente y después futuro o imperativo: si le vol est annulé, il y aura un autre vol (habrá otro vuelo); si tu as le temps, visite le musée. Después de si nunca va futuro. En el mostrador del aeropuerto se usa vous: je vous conseille de…, il vaut mieux que vous appeliez l'hôtel.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "20b98584ff",
+   "es": "El vuelo tiene tres horas de retraso.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Le vol a trois heures de retard."
+  },
+  {
+   "id": "d3404fb1b4",
+   "es": "Si cancelan el vuelo, va a haber otro vuelo mañana.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Si le vol est annulé, il y aura un autre vol demain."
+  },
+  {
+   "id": "1211153b23",
+   "es": "Hablas de un retraso o una cancelación con le retard y annuler.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0ecddfea1f",
+   "es": "Haces planes con si + presente → futuro o imperativo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9af7025623",
+   "es": "¿Qué significa «le retard»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2c6c34efc8",
+   "es": "la llegada",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "73a2d61d95",
+   "es": "Tres horas de retraso: trois heures de retard (sin artículo después de de).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "retard"
+  },
+  {
+   "id": "7442051159",
+   "es": "Escucha el final: annulé (cancelado), en retard (atrasado) o arrivé (llegó).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Le vol est annulé."
+  },
+  {
+   "id": "f98a5541b7",
+   "es": "Si + presente (le vol est annulé) y después futuro: il y aura (habrá). El imperfecto il y avait no sirve para un plan.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "aura"
+  },
+  {
+   "id": "99b0d6b447",
+   "es": "Si tienes tiempo, visita el museo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Si tu as le temps, visite le musée."
+  },
+  {
+   "id": "73db3088be",
+   "es": "Después de si va el presente: si tu as. Que tu aies es el subjuntivo (va después de il faut que, il vaut mieux que…), nunca después de si.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "as"
+  },
+  {
+   "id": "4e7758a8c9",
+   "es": "En el mostrador de una aerolínea en el aeropuerto de Niza. Lucas, un viajero, y Nadia, la empleada, se tratan de vous.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u6-aeroport"
+  },
+  {
+   "id": "e840e5e59b",
+   "es": "¿Cuánto retraso tiene el vuelo de Lucas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u6-aeroport"
+  },
+  {
+   "id": "159cde0957",
+   "es": "Tres horas.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u6-aeroport"
+  },
+  {
+   "id": "6ecb97b48c",
+   "es": "Media hora.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "df53877155",
+   "es": "Un día entero.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "204db88e78",
+   "es": "No tiene retraso: está cancelado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a87cbab5e0",
+   "es": "Nadia dice «Il a trois heures de retard: il neige beaucoup à Montréal».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u6-aeroport"
+  },
+  {
+   "id": "b6bebb9050",
+   "es": "¿Qué pasa si sigue nevando?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u6-aeroport"
+  },
+  {
+   "id": "a1c453e177",
+   "es": "Va a haber otro vuelo a la mañana siguiente.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u6-aeroport"
+  },
+  {
+   "id": "36032ac45b",
+   "es": "Le devuelven el dinero del pasaje.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8798b98875",
+   "es": "Lucas tiene que tomar el tren.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "826cb80926",
+   "es": "Lucas va a dormir en el aeropuerto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e5d1528bf7",
+   "es": "Nadia dice «si la neige continue, il y aura un autre vol demain matin»: si + presente y después futuro.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u6-aeroport"
+  },
+  {
+   "id": "c6f04ffa5d",
+   "es": "¿Qué le aconseja Nadia a Lucas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u6-aeroport"
+  },
+  {
+   "id": "2e97abe904",
+   "es": "Ir al restaurante del primer piso y llamar ahora al hotel.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u6-aeroport"
+  },
+  {
+   "id": "fea7b198a0",
+   "es": "Volver a su casa y esperar un mensaje.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "82610ccfd7",
+   "es": "Cambiar la reserva del hotel para mañana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bbf5bdcb2f",
+   "es": "Ir a visitar Niza durante tres horas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8fdff88079",
+   "es": "Nadia dice «Je vous conseille d'aller au restaurant du premier étage» y, sobre la reserva, «Il vaut mieux que vous appeliez l'hôtel maintenant».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u6-aeroport"
+  },
+  {
+   "id": "a725042b88",
+   "es": "El vuelo tiene dos horas de retraso.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Le vol a deux heures de retard."
+  },
+  {
+   "id": "e0989f984c",
+   "es": "¿Y si cancelan el vuelo? ¿Qué vas a hacer? (Responde que si cancelan el vuelo, tomarás el tren; empieza con «Si le vol est annulé».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Et si le vol est annulé? Qu'est-ce que tu vas faire?"
+  },
+  {
+   "id": "80f606cdb9",
+   "es": "Saluer et faire la bise",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f90f4d2a84",
+   "es": "Hablar de costumbres de cortesía: saludar, dar un beso en la mejilla y saber qué es educado o maleducado.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "dd3da93463",
+   "es": "Faire la bise es saludar con un beso en la mejilla: entre amigos y en la familia. En París se dan dos bises; en otras ciudades, a veces tres o cuatro. En el trabajo, al principio, il vaut mieux que tu dises bonjour (dire → que tu dises). Saluer es saludar: en Francia hay que saluer al vendedor al entrar a una tienda. Poli (polie) es educado, cortés, e impoli, maleducado: c'est impoli de ne pas dire bonjour. Una tradition es una costumbre: saluer, c'est une tradition.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1e8f35dd2f",
+   "es": "Es de mala educación no saludar.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "C'est impoli de ne pas dire bonjour."
+  },
+  {
+   "id": "e537cc3f85",
+   "es": "Hablas de cómo se saluda en distintos lugares con saluer y faire la bise.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2bd11ccd64",
+   "es": "Dices qué es educado o maleducado con c'est poli / c'est impoli de…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8f9322fda1",
+   "es": "¿Qué significa «la bise»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "54bc441349",
+   "es": "el abrazo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6b4b6846fb",
+   "es": "el saludo con la mano",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cefee449de",
+   "es": "la sonrisa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4e989beb6a",
+   "es": "Dar un beso en la mejilla se dice faire la bise: on fait deux bises.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fait"
+  },
+  {
+   "id": "2ebbaa7088",
+   "es": "Escucha el comienzo (impoli / poli) y el último verbo: saluer (saludar) o parler (hablar).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "C'est impoli de ne pas saluer."
+  },
+  {
+   "id": "1baec490dd",
+   "es": "Saludar es de buena educación: poli. Impoli es lo contrario (maleducado).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "poli"
+  },
+  {
+   "id": "62269c0383",
+   "es": "Awa, que es de Dakar, y Chloé, que es de París, comparan costumbres.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u6-coutumes"
+  },
+  {
+   "id": "c866087348",
+   "es": "Awa",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.b1-u6-coutumes"
+  },
+  {
+   "id": "dc2af78c9a",
+   "es": "¿Cómo se saluda en Senegal, según Awa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u6-coutumes"
+  },
+  {
+   "id": "e4ecb7dae1",
+   "es": "Se toman tiempo para saludar a cada persona y hablar de la familia.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u6-coutumes"
+  },
+  {
+   "id": "d140c115e2",
+   "es": "Con dos besos en la mejilla.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "006515690e",
+   "es": "Con un abrazo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "53a5442c3f",
+   "es": "Con un «bonjour» rápido y nada más.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ebfd757c67",
+   "es": "Awa dice «Chez nous, on prend le temps de saluer chaque personne et de parler de la famille».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u6-coutumes"
+  },
+  {
+   "id": "a0216657e8",
+   "es": "¿Qué le aconseja Chloé a Awa para el trabajo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u6-coutumes"
+  },
+  {
+   "id": "be9bc48c6d",
+   "es": "Decir bonjour y esperar: si un colega le da un beso, ella también puede dárselo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u6-coutumes"
+  },
+  {
+   "id": "3b34d0e51b",
+   "es": "Dar dos besos a todos sus colegas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0a2d323efd",
+   "es": "No saludar a nadie el primer día.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "73d9b04484",
+   "es": "Dar un beso sólo a su jefe.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "15acff3457",
+   "es": "Chloé dice «il vaut mieux que tu dises bonjour et que tu attendes. Si un collègue te fait la bise, tu peux la faire aussi». Dises y attendes son subjuntivos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u6-coutumes"
+  },
+  {
+   "id": "b44bb566f6",
+   "es": "¿Qué es importante hacer en una tienda en Francia, según Chloé?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u6-coutumes"
+  },
+  {
+   "id": "9464b319a5",
+   "es": "Saludar siempre al vendedor o a la vendedora.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u6-coutumes"
+  },
+  {
+   "id": "ca4935172b",
+   "es": "Dar un beso en la mejilla al vendedor.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7f6be20ada",
+   "es": "Pagar con tarjeta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6bb4ac5952",
+   "es": "Hablar en voz baja.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a9cdb3a4a6",
+   "es": "Awa pregunta si es maleducado no saludar («c'est impoli de ne pas dire bonjour?») y Chloé responde «Oui, très! Dis toujours bonjour au vendeur ou à la vendeuse».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u6-coutumes"
+  },
+  {
+   "id": "7b70fb6531",
+   "es": "En Francia, ¿qué se hace para saludar a una amiga? (Responde que se da un beso en la mejilla; empieza con «On fait».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "En France, qu'est-ce qu'on fait pour dire bonjour à une amie?"
+  },
+  {
+   "id": "e4cc61cff0",
+   "es": "Goûte-le!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "269de1e4b1",
+   "es": "Dar consejos a un visitante con el imperativo y los pronombres (goûte-le, vas-y, n'y va pas) y entender una lista de costumbres.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b924cdcc21",
+   "es": "En el imperativo afirmativo, el pronombre va detrás del verbo, con guion: goûte-le (pruébalo), prends-la (tómala), vas-y (ve). Con y, va recupera la s para el enlace: vas-y. En el negativo, el pronombre vuelve delante: ne le goûte pas, n'y va pas (no vayas). Goûter es probar una comida (j'ai goûté, U1). El imperativo de aller con tu es va, sin s: va au marché. Con si + presente, el consejo va en imperativo: si tu vas à Aix, va au marché le samedi.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9f8a35bf60",
+   "es": "Este queso está muy rico: ¡pruébalo!",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ce fromage est très bon: goûte-le!"
+  },
+  {
+   "id": "e81b28383a",
+   "es": "El museo está cerrado el lunes: no vayas el lunes.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Le musée est fermé lundi: n'y va pas lundi."
+  },
+  {
+   "id": "c90fc75f07",
+   "es": "Das consejos con el imperativo y los pronombres: goûte-le, vas-y, n'y va pas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "871132c422",
+   "es": "Entiendes una lista de costumbres para visitar Francia.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6d9e0ed844",
+   "es": "Le fromage es masculino singular: goûte-le. En el imperativo afirmativo, el pronombre va detrás con guion.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "le"
+  },
+  {
+   "id": "6f7da42bd3",
+   "es": "Escucha el comienzo: n'y va pas (no vayas), vas-y (ve, con la s que suena z) o il y va (él va).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "N'y va pas lundi."
+  },
+  {
+   "id": "c093a581c2",
+   "es": "El museo está cerrado: no vayas hoy.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Le musée est fermé: n'y va pas aujourd'hui."
+  },
+  {
+   "id": "3fd786a02b",
+   "es": "Y reemplaza al lugar (au musée). En el imperativo negativo va delante del verbo: n'y va pas.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "y"
+  },
+  {
+   "id": "38152bd508",
+   "es": "Si vas a Aix, ve al mercado el sábado.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Si tu vas à Aix, va au marché le samedi."
+  },
+  {
+   "id": "0ae0a6857e",
+   "es": "El imperativo de aller con tu es va, sin s (la s sólo vuelve en vas-y). Si + presente (tu vas) y después el consejo en imperativo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "va"
+  },
+  {
+   "id": "ab1e225712",
+   "es": "Una bloguera de viajes da consejos para visitar Francia.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u6-cinq-choses"
+  },
+  {
+   "id": "7d2a59f447",
+   "es": "Según la publicación, ¿qué no debes hacer al entrar a una tienda?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u6-cinq-choses"
+  },
+  {
+   "id": "0eb548c43b",
+   "es": "Entrar sin decir bonjour.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u6-cinq-choses"
+  },
+  {
+   "id": "e0736fd5d7",
+   "es": "Hablar en inglés.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0e5b4898fe",
+   "es": "Entrar con una maleta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8bf0833e81",
+   "es": "La publicación dice «N'entre pas dans un magasin sans dire bonjour: pour les Français, c'est très impoli».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u6-cinq-choses"
+  },
+  {
+   "id": "7d54b405d1",
+   "es": "¿Qué aconseja hacer antes de ir a un museo un lunes?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u6-cinq-choses"
+  },
+  {
+   "id": "ab09565941",
+   "es": "Mirar en internet, porque muchos museos cierran los lunes.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u6-cinq-choses"
+  },
+  {
+   "id": "2ef2d149fd",
+   "es": "Comprar el boleto el domingo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3623d64c3d",
+   "es": "Hacer una visita guiada.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "98ed01ea38",
+   "es": "Llegar muy temprano.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c0779e1c4e",
+   "es": "La publicación dice «Le lundi, beaucoup de musées sont fermés: regarde en ligne avant d'y aller». Y reemplaza a au musée.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u6-cinq-choses"
+  },
+  {
+   "id": "7899d88dc5",
+   "es": "¿Por qué la guía aconseja hacer la visita guiada por la mañana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u6-guide"
+  },
+  {
+   "id": "5809ace6d8",
+   "es": "Porque por la tarde hace mucho calor.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u6-guide"
+  },
+  {
+   "id": "94ec0f2a9c",
+   "es": "Porque por la tarde está cerrado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4ba815d4ab",
+   "es": "Porque por la mañana es más barato.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "219b37c88d",
+   "es": "Porque por la tarde hay mercado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "054e8e23b8",
+   "es": "La guía dice «je te conseille de prendre une visite guidée le matin, parce que l'après-midi, il fait très chaud».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u6-guide"
+  },
+  {
+   "id": "541bc3c626",
+   "es": "Prueba el queso si vas al mercado.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Goûte le fromage si tu vas au marché."
+  },
+  {
+   "id": "16c7a305c7",
+   "es": "Esta tarta está muy rica: ¡pruébala!",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Cette tarte est très bonne: goûte-la!"
+  },
+  {
+   "id": "c9411215d6",
+   "es": "La tarte es femenino: goûte-la, con el pronombre detrás y un guion.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Cette tarte est très bonne: goûte-la!"
+  },
+  {
+   "id": "5d1bfabf34",
+   "es": "Voy a Niza el sábado. ¿Tienes alguna idea? (Recomiéndale el mercado de Niza; empieza con «Je te recommande».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je vais à Nice samedi. Tu as une idée?"
+  },
+  {
+   "id": "821192cb97",
+   "es": "Consejos para un visitante",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "dfc8f70a3d",
+   "es": "Un amigo va a visitar tu ciudad o un lugar que conoces. Escríbele consejos: qué lugares visitar (je te conseille de…, je te recommande…), qué es mejor hacer (il vaut mieux que + subjuntivo), qué hacer según la situación (si + presente) y qué es educado o maleducado allí. Puedes inventar los datos.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "accbe254c7",
+   "es": "Aconsejas o recomiendas con je te conseille de… o je te recommande…",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "d07838e994",
+   "es": "Usas il vaut mieux (que)…",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "14eff0c099",
+   "es": "Das un consejo para una situación con si + presente (si tu vas…, si tu as…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "6a8d4850e4",
+   "es": "Uso je te conseille de + infinitivo (no «je te conseille que»).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "5326635d25",
+   "es": "Después de il vaut mieux que, el verbo va en subjuntivo (que tu réserves, que tu ailles).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "cb341a24a0",
+   "es": "Después de si va el presente, nunca el futuro (si tu vas…, si tu as…).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "fr.stim.b1-u6-guide": {
+   "setting": "Una guía corta de la Provenza para visitantes.",
+   "lines": [
+    "Si tu aimes le soleil, les marchés et les traditions, la Provence est une destination parfaite.",
+    "Je te recommande Avignon et son pont, un monument très connu.",
+    "Pour le visiter, je te conseille de prendre une visite guidée le matin, parce que l'après-midi, il fait très chaud.",
+    "Le samedi, va au marché d'Aix-en-Provence: il y a des légumes, du fromage et de l'artisanat.",
+    "Pour l'hébergement, il vaut mieux que tu réserves deux mois avant: en été, il y a beaucoup de touristes.",
+    "Et si tu as le temps, visite un village dans la montagne: c'est calme et très beau."
+   ]
+  },
+  "fr.stim.b1-u6-aeroport": {
+   "setting": "En el mostrador de una aerolínea en el aeropuerto de Niza. Lucas, un viajero, y Nadia, la empleada, se tratan de vous.",
+   "lines": [
+    "Lucas: Bonjour, madame. Le vol pour Montréal a du retard?",
+    "Nadia: Oui, monsieur. Il a trois heures de retard: il neige beaucoup à Montréal.",
+    "Lucas: Trois heures! Et le vol n'est pas annulé, au moins?",
+    "Nadia: Non, monsieur. Mais si la neige continue, il y aura un autre vol demain matin.",
+    "Lucas: D'accord. Qu'est-ce que je peux faire pendant trois heures?",
+    "Nadia: Je vous conseille d'aller au restaurant du premier étage: c'est calme et pas trop cher.",
+    "Lucas: Et ma réservation d'hôtel à Montréal? Je vais arriver très tard…",
+    "Nadia: Il vaut mieux que vous appeliez l'hôtel maintenant.",
+    "Lucas: Bonne idée. Merci, madame, vous êtes très gentille."
+   ]
+  },
+  "fr.stim.b1-u6-coutumes": {
+   "setting": "Awa, que es de Dakar, y Chloé, que es de París, comparan costumbres.",
+   "lines": [
+    "Chloé: Awa, au Sénégal, vous faites la bise pour dire bonjour?",
+    "Awa: Pas souvent. Chez nous, on prend le temps de saluer chaque personne et de parler de la famille.",
+    "Chloé: Ici, à Paris, on fait deux bises aux amis. À Montpellier, c'est parfois trois!",
+    "Awa: Et au travail? Je fais la bise à mes collègues?",
+    "Chloé: Non, il vaut mieux que tu dises bonjour et que tu attendes. Si un collègue te fait la bise, tu peux la faire aussi.",
+    "Awa: D'accord. Et dans un magasin, c'est impoli de ne pas dire bonjour?",
+    "Chloé: Oui, très! Dis toujours bonjour au vendeur ou à la vendeuse: ici, c'est très important.",
+    "Awa: Chez nous aussi: saluer, c'est une tradition très importante!"
+   ]
+  },
+  "fr.stim.b1-u6-cinq-choses": {
+   "setting": "Una bloguera de viajes da consejos para visitar Francia.",
+   "lines": [
+    "N'entre pas dans un magasin sans dire bonjour: pour les Français, c'est très impoli.",
+    "Ne fais pas la bise à ton patron le premier jour: dis bonjour, c'est plus poli.",
+    "Au restaurant, ne pars pas après le dessert: prends un café et parle avec tes amis.",
+    "Le dimanche, beaucoup de magasins sont fermés: fais tes courses le samedi.",
+    "Le lundi, beaucoup de musées sont fermés: regarde en ligne avant d'y aller."
+   ]
+  }
+ }
+}

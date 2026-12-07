@@ -1,0 +1,1244 @@
+{
+ "unit": "a1-u07",
+ "level": "A1",
+ "titleTarget": "Manger et boire",
+ "strings": [
+  {
+   "id": "b3ed26df7c",
+   "es": "Comer y beber",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Manger et boire"
+  },
+  {
+   "id": "46921e82a4",
+   "es": "Comida y bebida, je voudrais y je prends en el café, los partitivos (du pain, de la viande, de l'eau, des légumes), pas de y las cantidades (beaucoup de, un peu de). Vocales nasales.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "c86847a281",
+   "es": "Puedes pedir algo de comer y de tomar en un café, decir qué comes y qué no, y hablar de cantidades.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "69b0aad3fb",
+   "es": "Los partitivos · pas de · beaucoup de, un peu de",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "e1d97fab03",
+   "es": "Para algo que no se cuenta, el francés usa el partitivo, que en español no se dice: du (masculino), de la (femenino), de l' (delante de vocal) y des (plural). Je mange du pain (como pan), je bois de l'eau (tomo agua), je mange des légumes. En la negación y después de una cantidad queda sólo de (d' delante de vocal): je ne bois pas de café, beaucoup de fromage, un peu de lait, une bouteille d'eau. Para pedir con cortesía: je voudrais (quisiera) + un / une: je voudrais un café, s'il vous plaît.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "bad053df34",
+   "es": "Como pan y carne.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je mange du pain et de la viande."
+  },
+  {
+   "id": "ad75335554",
+   "es": "No tomo café.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je ne bois pas de café."
+  },
+  {
+   "id": "ef3825d36f",
+   "es": "Un poco de leche, por favor.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Un peu de lait, s'il vous plaît."
+  },
+  {
+   "id": "a043d3dd07",
+   "es": "el pan",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le pain"
+  },
+  {
+   "id": "a87c605640",
+   "es": "Como pan.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je mange du pain."
+  },
+  {
+   "id": "2dcc7079c8",
+   "es": "el café",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le café"
+  },
+  {
+   "id": "465c1a75d0",
+   "es": "Quisiera un café, por favor.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Je voudrais un café, s'il vous plaît."
+  },
+  {
+   "id": "72630fd7ec",
+   "es": "el té",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le thé"
+  },
+  {
+   "id": "93c35f79a9",
+   "es": "Tomo té.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je bois du thé."
+  },
+  {
+   "id": "44d1ce6043",
+   "es": "la leche",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le lait"
+  },
+  {
+   "id": "8b78bd0b37",
+   "es": "Un café con leche.",
+   "kinds": [
+    "word.example",
+    "exercise.option"
+   ],
+   "target": "Un café avec du lait."
+  },
+  {
+   "id": "d06bdfda37",
+   "es": "el agua",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "l'eau"
+  },
+  {
+   "id": "08ee5a2a65",
+   "es": "Tomo agua.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Je bois de l'eau."
+  },
+  {
+   "id": "99b01d422e",
+   "es": "el queso",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le fromage"
+  },
+  {
+   "id": "94ff2e9ca2",
+   "es": "Hay mucho queso.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il y a beaucoup de fromage."
+  },
+  {
+   "id": "0aedd3e5c0",
+   "es": "el cruasán",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le croissant"
+  },
+  {
+   "id": "1a8a6637a1",
+   "es": "la medialuna",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le croissant"
+  },
+  {
+   "id": "1d8a257f34",
+   "es": "Pido un cruasán.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je prends un croissant."
+  },
+  {
+   "id": "4e1624e2a1",
+   "es": "la manzana",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la pomme"
+  },
+  {
+   "id": "a9becf2e48",
+   "es": "Como una manzana.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Je mange une pomme."
+  },
+  {
+   "id": "16316be777",
+   "es": "el vino",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le vin"
+  },
+  {
+   "id": "d2f0f852b6",
+   "es": "No tomo vino.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Je ne bois pas de vin."
+  },
+  {
+   "id": "a24e38f13e",
+   "es": "la carne",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la viande"
+  },
+  {
+   "id": "0788348aca",
+   "es": "No como carne.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Je ne mange pas de viande."
+  },
+  {
+   "id": "912513de6a",
+   "es": "el pescado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le poisson"
+  },
+  {
+   "id": "3fd6d931e6",
+   "es": "Quisiera pescado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je voudrais du poisson."
+  },
+  {
+   "id": "01dc034d33",
+   "es": "las verduras",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "les légumes"
+  },
+  {
+   "id": "9c83b0d59a",
+   "es": "Como verduras.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Je mange des légumes."
+  },
+  {
+   "id": "f02915974d",
+   "es": "quisiera",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "je voudrais"
+  },
+  {
+   "id": "26bbc92963",
+   "es": "querría",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je voudrais"
+  },
+  {
+   "id": "9a3e2b999a",
+   "es": "Quisiera un té, por favor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je voudrais un thé, s'il vous plaît."
+  },
+  {
+   "id": "b2a62fb52f",
+   "es": "tomo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "je prends"
+  },
+  {
+   "id": "05053182f8",
+   "es": "pido",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je prends"
+  },
+  {
+   "id": "e42af963f6",
+   "es": "Tomo un café.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je prends un café."
+  },
+  {
+   "id": "ea3dc747f1",
+   "es": "como",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair",
+    "word.accepted"
+   ],
+   "target": "je mange"
+  },
+  {
+   "id": "a8bdccf335",
+   "es": "yo como",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je mange"
+  },
+  {
+   "id": "79e489fc4a",
+   "es": "Como queso.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Je mange du fromage."
+  },
+  {
+   "id": "1453ef1af5",
+   "es": "bebo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "je bois"
+  },
+  {
+   "id": "d20737e350",
+   "es": "Tomo leche.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je bois du lait."
+  },
+  {
+   "id": "68faa687ba",
+   "es": "mucho",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "beaucoup de"
+  },
+  {
+   "id": "97d1d236b7",
+   "es": "mucha",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "beaucoup de"
+  },
+  {
+   "id": "1bd2730b9b",
+   "es": "muchos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "beaucoup de"
+  },
+  {
+   "id": "f30e08be1e",
+   "es": "muchas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "beaucoup de"
+  },
+  {
+   "id": "fcc4be2bd7",
+   "es": "Como muchas verduras.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Je mange beaucoup de légumes."
+  },
+  {
+   "id": "ff6fbd1d76",
+   "es": "un poco de",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "un peu de"
+  },
+  {
+   "id": "6952d86c43",
+   "es": "Au café",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9edb928049",
+   "es": "Pedir algo en un café con je voudrais.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ee36a1e9f5",
+   "es": "Para pedir con cortesía se usa je voudrais (quisiera) + un / une, y siempre s'il vous plaît. En Francia, un café es un espresso chico; le croissant es el cruasán. Pronunciación: en pain y en croissant la n no suena como n: la vocal sale por la nariz (es una vocal nasal).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5f5e6ffb3e",
+   "es": "Un té y un cruasán, por favor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Un thé et un croissant, s'il vous plaît."
+  },
+  {
+   "id": "e12eceb724",
+   "es": "Pides con je voudrais y s'il vous plaît.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4849ae4dbd",
+   "es": "Nombras el café, el té, el pan y el cruasán.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c5910d241a",
+   "es": "¿Qué significa «le croissant»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a09a4474cc",
+   "es": "¿Qué significa «je voudrais»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "327f1b570b",
+   "es": "Quisiera un cruasán, por favor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je voudrais un croissant, s'il vous plaît."
+  },
+  {
+   "id": "ddc0eed89d",
+   "es": "Café es masculino y es uno solo: un café.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "un"
+  },
+  {
+   "id": "b047228908",
+   "es": "Quisiera un té.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je voudrais un thé."
+  },
+  {
+   "id": "2de313d82d",
+   "es": "¡Buenos días, señora! ¿Un café? (Responde que no, que quieres un té, por favor.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Bonjour, madame! Un café?"
+  },
+  {
+   "id": "eb3975324b",
+   "es": "Je mange, je bois",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "91180491d9",
+   "es": "Decir qué comes y qué tomas con du, de la y de l'.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ede75a4f99",
+   "es": "Para una cantidad que no se cuenta (pan, agua, queso) el francés usa el partitivo: du con masculinos, de la con femeninos y de l' delante de vocal. En español no se dice nada («como queso»), pero en francés hace falta: je mange du fromage. Con algo que se cuenta, un / une: je mange une pomme. Ojo con el género: l'eau es femenino y le lait, masculino (la leche). Eau suena como una o.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ba9c108232",
+   "es": "Usas du, de la o de l' con lo que no se cuenta.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8e3b842b2f",
+   "es": "Dices qué comes con je mange y qué tomas con je bois.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "208246ae35",
+   "es": "¿Qué significa «le lait»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8e933c18dd",
+   "es": "Lait es masculino en francés: le lait, du lait.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "le lait"
+  },
+  {
+   "id": "575bf0f400",
+   "es": "Eau se pronuncia como una o: de l'eau.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Je bois de l'eau."
+  },
+  {
+   "id": "a60d8bc597",
+   "es": "Fromage es masculino y no se cuenta: du fromage.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "du"
+  },
+  {
+   "id": "fc8325413c",
+   "es": "¿Tomas leche?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu bois du lait?"
+  },
+  {
+   "id": "40fcdef1ba",
+   "es": "Lait es masculino (le lait): du lait, aunque en español sea la leche.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "du"
+  },
+  {
+   "id": "944ba955eb",
+   "es": "¿Qué significa «je bois»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6c22e87f0b",
+   "es": "Como pan y queso.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Je mange du pain et du fromage."
+  },
+  {
+   "id": "e6185dcd6f",
+   "es": "Bebo agua.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Je bois de l'eau."
+  },
+  {
+   "id": "6a4f718b45",
+   "es": "Viande, poisson, légumes",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ce42cc9577",
+   "es": "Hablar de carne, pescado y verduras, y decir qué no comes.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e70f3c3e58",
+   "es": "En plural el partitivo es des: je mange des légumes. En la negación, du / de la / de l' / des pasan a de: je ne mange pas de viande, je ne bois pas de vin. Dos falsos amigos: le poisson es el pescado y les légumes son las verduras (no las legumbres). Vin, viande y pain tienen vocales nasales: la n no se pronuncia como n.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a8582af9d0",
+   "es": "Usas des con los plurales: des légumes.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a824b31be5",
+   "es": "Dices qué no comes con ne… pas de.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8cc0126308",
+   "es": "¿Qué significa «le poisson»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2239c28294",
+   "es": "el veneno",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f473fc9654",
+   "es": "Falso amigo: le poisson es el pescado.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "le poisson"
+  },
+  {
+   "id": "a05114373c",
+   "es": "¿Qué significa «les légumes»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8820bbedea",
+   "es": "las legumbres",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bf2b4d989e",
+   "es": "Falso amigo: les légumes son las verduras en general.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "les légumes"
+  },
+  {
+   "id": "c71884c591",
+   "es": "Vin y pain tienen la misma vocal nasal: cambia sólo la primera consonante.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Je voudrais du vin."
+  },
+  {
+   "id": "e0520c6dbe",
+   "es": "Légumes es plural: des légumes.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "des"
+  },
+  {
+   "id": "22b537b414",
+   "es": "En la negación, de la pasa a de: je ne mange pas de viande.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de"
+  },
+  {
+   "id": "4175f1ee0a",
+   "es": "Como pescado y verduras.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Je mange du poisson et des légumes."
+  },
+  {
+   "id": "b1a9b5e6cf",
+   "es": "¿Comes carne? (Responde que no, que no comes carne.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu manges de la viande?"
+  },
+  {
+   "id": "7b71bcef6d",
+   "es": "Beaucoup, un peu",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c62f12c5cc",
+   "es": "Pedir con je prends y hablar de cantidades.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8e91f7a522",
+   "es": "Después de una cantidad el artículo desaparece y queda de (d' delante de vocal): beaucoup de légumes, un peu de lait, une bouteille d'eau. Je prends (tomo, pido) sirve para pedir en un café, igual que je voudrais pero más directo. La d de prends no suena.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5eacd78de2",
+   "es": "Tomo un té con un poco de leche.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Je prends un thé avec un peu de lait."
+  },
+  {
+   "id": "367ae7442e",
+   "es": "Una botella de agua, por favor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Une bouteille d'eau, s'il vous plaît."
+  },
+  {
+   "id": "5539280e12",
+   "es": "Usas beaucoup de y un peu de sin artículo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0cf8e35a53",
+   "es": "Pides en un café con je prends o je voudrais.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8370530a6b",
+   "es": "¿Qué significa «je prends»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6a336b204a",
+   "es": "Después de beaucoup va sólo de, sin artículo: beaucoup de légumes.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de"
+  },
+  {
+   "id": "6989500d06",
+   "es": "Una botella de vino, por favor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Une bouteille de vin, s'il vous plaît."
+  },
+  {
+   "id": "da36bdf625",
+   "es": "Thomas está con una amiga en un café de París y pide a la mesera.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u7-cafe"
+  },
+  {
+   "id": "c088ebe478",
+   "es": "Serveuse",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.a1-u7-cafe"
+  },
+  {
+   "id": "5dfcf9ef1f",
+   "es": "Thomas",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.a1-u7-cafe"
+  },
+  {
+   "id": "c5b323a76c",
+   "es": "¿Qué pide Thomas para él?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u7-cafe"
+  },
+  {
+   "id": "b288f45bda",
+   "es": "Un café y un cruasán.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u7-cafe"
+  },
+  {
+   "id": "13885ef153",
+   "es": "Un té y un cruasán.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8ec494b805",
+   "es": "Pan y queso.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c8c1064fd6",
+   "es": "Thomas dice «Je voudrais un café et un croissant, s'il vous plaît».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u7-cafe"
+  },
+  {
+   "id": "9163881cbe",
+   "es": "¿Qué pide Thomas para su amiga?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u7-cafe"
+  },
+  {
+   "id": "34fdf9e5de",
+   "es": "Un té con un poco de leche.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u7-cafe"
+  },
+  {
+   "id": "a61ce5384a",
+   "es": "Un té con mucha leche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "930c3f516c",
+   "es": "Una copa de vino.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3b997a6896",
+   "es": "A «Et pour madame?», Thomas responde «Un thé avec un peu de lait».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u7-cafe"
+  },
+  {
+   "id": "c6bf21b7ff",
+   "es": "Pido un cruasán y un café.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je prends un croissant et un café."
+  },
+  {
+   "id": "67da27ed59",
+   "es": "Para pedir comida y bebida juntas: je prends.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "prends"
+  },
+  {
+   "id": "6b0b9b5ee5",
+   "es": "Como mucho queso.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Je mange beaucoup de fromage."
+  },
+  {
+   "id": "19a55e42de",
+   "es": "Le petit café",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "906401f279",
+   "es": "Leer una carta y pedir comida y bebida en un café.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d077871558",
+   "es": "En un café o un restaurante de Francia se pide con je voudrais o je prends, y siempre con s'il vous plaît. Un dato cultural: la carafe d'eau (una jarra de agua de la canilla) es gratis; si quieres agua mineral, pides une bouteille d'eau.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2b93fefe6f",
+   "es": "Pido pescado y verduras.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Je prends du poisson et des légumes."
+  },
+  {
+   "id": "dc0cd53f46",
+   "es": "Una jarra de agua, por favor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Une carafe d'eau, s'il vous plaît."
+  },
+  {
+   "id": "f62c6459f8",
+   "es": "Entiendes una carta con precios.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "96fae764fb",
+   "es": "Pides comida y bebida en un café.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6198680f5f",
+   "es": "La carta de un café de barrio.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u7-menu"
+  },
+  {
+   "id": "e119f242be",
+   "es": "¿Cuánto cuesta un café?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u7-menu"
+  },
+  {
+   "id": "8d0fcbfe1d",
+   "es": "Tres euros.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "056362b38c",
+   "es": "Doce euros.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "16df997db0",
+   "es": "La carta dice «Café: deux euros»; el té cuesta tres.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u7-menu"
+  },
+  {
+   "id": "d61a9d0d09",
+   "es": "¿Qué plato viene con verduras?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u7-menu"
+  },
+  {
+   "id": "3fade7fda1",
+   "es": "El pescado.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u7-menu"
+  },
+  {
+   "id": "903730fe86",
+   "es": "El pan con queso.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b64bde943a",
+   "es": "La carne.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6a92ef1d49",
+   "es": "El cruasán.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fd193d8175",
+   "es": "La carta dice «Poisson et légumes: douze euros».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u7-menu"
+  },
+  {
+   "id": "8e7e6087cd",
+   "es": "¿Cuánto cuesta la jarra de agua?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u7-menu"
+  },
+  {
+   "id": "110e5d3e5d",
+   "es": "Nada: es gratis.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u7-menu"
+  },
+  {
+   "id": "575b6b9921",
+   "es": "No hay agua.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9715a8ef78",
+   "es": "La carta dice «Carafe d'eau: gratuite».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u7-menu"
+  },
+  {
+   "id": "cc2ebd9d2b",
+   "es": "¿Qué más pide Thomas al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u7-cafe"
+  },
+  {
+   "id": "133e1b8529",
+   "es": "Una jarra de agua.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u7-cafe"
+  },
+  {
+   "id": "619c1c1ac7",
+   "es": "Una botella de vino.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ef1bc41302",
+   "es": "Otro café.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ac190c9920",
+   "es": "Una manzana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cfdb59f606",
+   "es": "Thomas termina con «Et une carafe d'eau, s'il vous plaît».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u7-cafe"
+  },
+  {
+   "id": "9fab3defdc",
+   "es": "Una manzana se cuenta y pomme es femenino: une pomme.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "une"
+  },
+  {
+   "id": "3736518cc3",
+   "es": "¿Qué significa «un peu de»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9959aea0b9",
+   "es": "una botella de",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c09036fd0c",
+   "es": "nada de",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "01a4c09b4c",
+   "es": "Quisiera una botella de agua, por favor.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Je voudrais une bouteille d'eau, s'il vous plaît."
+  },
+  {
+   "id": "49531ea4c5",
+   "es": "¿Qué va a tomar? (Pide un café y un cruasán.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce que vous prenez?"
+  }
+ ],
+ "stimuli": {
+  "fr.stim.a1-u7-cafe": {
+   "setting": "Thomas está con una amiga en un café de París y pide a la mesera.",
+   "lines": [
+    "Serveuse: Bonjour, monsieur. Qu'est-ce que vous prenez?",
+    "Thomas: Bonjour! Je voudrais un café et un croissant, s'il vous plaît.",
+    "Serveuse: Et pour madame?",
+    "Thomas: Un thé avec un peu de lait. Et une carafe d'eau, s'il vous plaît.",
+    "Serveuse: Très bien, monsieur."
+   ]
+  },
+  "fr.stim.a1-u7-menu": {
+   "setting": "La carta de un café de barrio.",
+   "lines": [
+    "Café: deux euros",
+    "Thé: trois euros",
+    "Croissant: deux euros",
+    "Pain et fromage: six euros",
+    "Poisson et légumes: douze euros",
+    "Vin rouge: cinq euros",
+    "Carafe d'eau: gratuite"
+   ]
+  }
+ }
+}

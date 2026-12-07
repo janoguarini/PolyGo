@@ -1,0 +1,1469 @@
+{
+ "unit": "a1-u16",
+ "level": "A1",
+ "titleTarget": "Transporte e lazer",
+ "strings": [
+  {
+   "id": "efab0d4758",
+   "es": "Transporte y tiempo libre",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Transporte e lazer"
+  },
+  {
+   "id": "bd5f5dfd6a",
+   "es": "Ir de ônibus, de carro o a pé; las contracciones ao, à, pelo y pela; fazer e ir en plural para proponer planes.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "d9bf977bb7",
+   "es": "Puedes decir cómo vas a un lugar, por dónde pasa el autobús, qué haces en tu tiempo libre y proponer un plan con vamos…?",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "8b077b08c6",
+   "es": "Ir de + transporte · ao, à, pelo, pela · fazer",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "e8eefbd879",
+   "es": "El transporte va con de (no con «en»): vou de ônibus, de carro, de metrô; caminando es a pé. A + o = ao y a + a = à: vou ao cinema, vou à praia. Por + o = pelo y por + a = pela: passo pela praça. Fazer: eu faço, você / ele faz, nós fazemos. Ir: nós vamos, eles vão.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "eca14874a1",
+   "es": "¿Vamos al cine?",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Vamos ao cinema?"
+  },
+  {
+   "id": "b4cc1be2f6",
+   "es": "El autobús pasa por la plaza.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "O ônibus passa pela praça."
+  },
+  {
+   "id": "929260ad9b",
+   "es": "auto",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "carro"
+  },
+  {
+   "id": "8fb3aaa2de",
+   "es": "coche",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "carro"
+  },
+  {
+   "id": "3d6e20777a",
+   "es": "Voy en auto.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu vou de carro."
+  },
+  {
+   "id": "6eb79d27a7",
+   "es": "metro / subte",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "metrô"
+  },
+  {
+   "id": "e63c542b95",
+   "es": "subte",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "metrô"
+  },
+  {
+   "id": "670038e888",
+   "es": "Vamos en metro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A gente vai de metrô."
+  },
+  {
+   "id": "7d443d0e06",
+   "es": "bicicleta",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "bicicleta"
+  },
+  {
+   "id": "a9d76c6d34",
+   "es": "Voy en bicicleta.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu vou de bicicleta."
+  },
+  {
+   "id": "baeec92986",
+   "es": "a pie / caminando",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "a pé"
+  },
+  {
+   "id": "b47addcc17",
+   "es": "a pie",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "a pé"
+  },
+  {
+   "id": "3577275ed2",
+   "es": "caminando",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "a pé"
+  },
+  {
+   "id": "4703fb3d22",
+   "es": "La escuela está cerca: voy caminando.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "A escola é perto: vou a pé."
+  },
+  {
+   "id": "3a7c5b16ac",
+   "es": "avión",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "avião"
+  },
+  {
+   "id": "04d140702f",
+   "es": "Vamos a Recife en avión.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vamos para Recife de avião."
+  },
+  {
+   "id": "76abef6399",
+   "es": "tren",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "trem"
+  },
+  {
+   "id": "6c0f11a047",
+   "es": "El tren es rápido.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O trem é rápido."
+  },
+  {
+   "id": "5525c7d7de",
+   "es": "al (a + o)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ao"
+  },
+  {
+   "id": "6351825030",
+   "es": "al",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ao"
+  },
+  {
+   "id": "6650a3a06a",
+   "es": "Voy al cine.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Vou ao cinema."
+  },
+  {
+   "id": "31acc4ca5c",
+   "es": "por el (por + o)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "pelo"
+  },
+  {
+   "id": "d72adfe436",
+   "es": "por el",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "pelo"
+  },
+  {
+   "id": "f3e3e782d8",
+   "es": "Paseo por el centro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Passeio pelo centro."
+  },
+  {
+   "id": "42e753d729",
+   "es": "por la (por + a)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "pela"
+  },
+  {
+   "id": "4e77ac5308",
+   "es": "por la",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "pela"
+  },
+  {
+   "id": "1694f83179",
+   "es": "cine",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "cinema"
+  },
+  {
+   "id": "1591ab4c33",
+   "es": "pasear",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "passear"
+  },
+  {
+   "id": "21033d83b4",
+   "es": "Me gusta pasear por la playa.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Eu gosto de passear pela praia."
+  },
+  {
+   "id": "1d259971bc",
+   "es": "tiempo libre",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "tempo livre"
+  },
+  {
+   "id": "ffceb1384e",
+   "es": "¿Qué haces en tu tiempo libre?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O que você faz no seu tempo livre?"
+  },
+  {
+   "id": "513392b9b0",
+   "es": "hago",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "faço"
+  },
+  {
+   "id": "287bf8250b",
+   "es": "Yo hago el almuerzo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu faço o almoço."
+  },
+  {
+   "id": "f43ddced68",
+   "es": "hace / haces (con você)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "faz"
+  },
+  {
+   "id": "bdef2a7f65",
+   "es": "hace",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "faz"
+  },
+  {
+   "id": "5ae5d84d59",
+   "es": "hacés",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "faz"
+  },
+  {
+   "id": "f2d3bd8513",
+   "es": "hace / hacés (con você)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "faz"
+  },
+  {
+   "id": "e1419610a2",
+   "es": "haces",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "faz"
+  },
+  {
+   "id": "1803f50289",
+   "es": "¿Qué hace él el sábado?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O que ele faz no sábado?"
+  },
+  {
+   "id": "db307e84a8",
+   "es": "hacemos",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "fazemos"
+  },
+  {
+   "id": "8ef3f0502b",
+   "es": "Hacemos la cena juntos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Nós fazemos o jantar juntos."
+  },
+  {
+   "id": "06b557a84d",
+   "es": "vamos",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "vamos"
+  },
+  {
+   "id": "bf8bd17aed",
+   "es": "¿Vamos a la playa?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vamos à praia?"
+  },
+  {
+   "id": "970b1897af",
+   "es": "van",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "vão"
+  },
+  {
+   "id": "b06a073ee0",
+   "es": "Ellos van en tren.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eles vão de trem."
+  },
+  {
+   "id": "cf68e67838",
+   "es": "De ônibus, de carro, a pé",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "459e42c3a9",
+   "es": "Decir cómo vas a un lugar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b219371c61",
+   "es": "En portugués el transporte va con de, no con «en»: vou de ônibus, de carro, de metrô, de bicicleta. Caminando se dice a pé.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e31a14a88a",
+   "es": "La panadería está cerca: voy caminando.",
+   "kinds": [
+    "example"
+   ],
+   "target": "A padaria é perto: vou a pé."
+  },
+  {
+   "id": "6a4c7fc885",
+   "es": "Dices cómo vas: de ônibus, de carro, a pé.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "dbe8eaa23f",
+   "es": "Nombras medios de transporte.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a6f27b6ccb",
+   "es": "¿Qué significa «trem»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0bc851d8e8",
+   "es": "metro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "77f42ac121",
+   "es": "Voy al trabajo en auto.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu vou para o trabalho de carro."
+  },
+  {
+   "id": "66d7190759",
+   "es": "El transporte va con de: de carro.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de"
+  },
+  {
+   "id": "26332c8fd8",
+   "es": "Ella va a la escuela en bicicleta.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ela vai para a escola de bicicleta."
+  },
+  {
+   "id": "7be5b9cce2",
+   "es": "🚌",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "Como você vai para o trabalho? (🚌)"
+  },
+  {
+   "id": "f1478a5516",
+   "es": "¿Cómo vas al trabajo? (Responde que vas en autobús.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Como você vai para o trabalho? (🚌)"
+  },
+  {
+   "id": "b27f8bc2d9",
+   "es": "Voy en metro.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Eu vou de metrô."
+  },
+  {
+   "id": "29c1fca1fb",
+   "es": "Vou ao cinema",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1319c77354",
+   "es": "Usar ao y à para decir adónde vas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e8e173be5a",
+   "es": "A + o se une en ao y a + a, en à (con acento grave): vou ao cinema, vou à praia. En Brasil también se dice vou para o / pra: vou pra praia.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "02259753cc",
+   "es": "El sábado voy al cine.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "No sábado eu vou ao cinema."
+  },
+  {
+   "id": "a91160185e",
+   "es": "¿Vas a la playa mañana?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Você vai à praia amanhã?"
+  },
+  {
+   "id": "e88ea736fb",
+   "es": "Usas ao con masculino y à con femenino.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "528434fd80",
+   "es": "Dices adónde vas el fin de semana.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ca656c36c1",
+   "es": "¿Qué significa «cinema»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a7e507e7aa",
+   "es": "teatro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "363023b3c9",
+   "es": "¿Qué significa «ao»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d3e6fdb6af",
+   "es": "en el",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "828c59792d",
+   "es": "Cinema es masculino: a + o = ao.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ao"
+  },
+  {
+   "id": "7532071a4f",
+   "es": "Praia es femenino: a + a = à.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "à"
+  },
+  {
+   "id": "6891371cf1",
+   "es": "Voy al restaurante por la noche.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu vou ao restaurante à noite."
+  },
+  {
+   "id": "b9e47e7e13",
+   "es": "Mañana vamos al cine.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Amanhã a gente vai ao cinema."
+  },
+  {
+   "id": "0de8a531e8",
+   "es": "🎬",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "Aonde você vai no sábado? (🎬)"
+  },
+  {
+   "id": "0079bc41e9",
+   "es": "¿Adónde vas el sábado? (Responde que vas al cine.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Aonde você vai no sábado? (🎬)"
+  },
+  {
+   "id": "4aef232722",
+   "es": "Pela praça, pelo centro",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8dc7a211ba",
+   "es": "Decir por dónde pasa algo y pasear.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5afae43cd0",
+   "es": "Por + o se une en pelo y por + a, en pela: o ônibus passa pela praça. Falso amigo: pelo no es el pelo (eso es cabelo). Passear es «pasear»: eu passeio pelo centro.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "09d0c5762b",
+   "es": "Me gusta pasear por el centro.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Eu gosto de passear pelo centro."
+  },
+  {
+   "id": "f7984c1cc9",
+   "es": "Usas pelo y pela para «por el» y «por la».",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6005964a6f",
+   "es": "Dices dónde te gusta pasear.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bd56f95247",
+   "es": "¿Qué significa «pelo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "58e08bee70",
+   "es": "el pelo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4e205f6766",
+   "es": "para el",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "50de77cef6",
+   "es": "Pelo es por + o; el pelo de la cabeza es cabelo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pelo"
+  },
+  {
+   "id": "a832a94e9a",
+   "es": "¿Qué significa «passear»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7c30a24516",
+   "es": "pasar",
+   "kinds": [
+    "exercise.option",
+    "word.accepted"
+   ]
+  },
+  {
+   "id": "60bb0d14da",
+   "es": "pagar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d1fbff4734",
+   "es": "parar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c5e259bd0c",
+   "es": "Praia es femenino: por + a = pela.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pela"
+  },
+  {
+   "id": "4e41ef0222",
+   "es": "El metro pasa por el centro.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O metrô passa pelo centro."
+  },
+  {
+   "id": "f6e187565a",
+   "es": "Centro es masculino: por + o = pelo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pelo"
+  },
+  {
+   "id": "601bb44747",
+   "es": "Una amiga le explica a Sofia cómo llegar a su casa.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a1-u16-caminho"
+  },
+  {
+   "id": "da7be7f7c2",
+   "es": "¿Por dónde pasa el autobús 42?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a1-u16-caminho"
+  },
+  {
+   "id": "6feaa56ac0",
+   "es": "Por la plaza y por el mercado",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a1-u16-caminho"
+  },
+  {
+   "id": "c205de471c",
+   "es": "Por la estación y la panadería",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f4af3ca04f",
+   "es": "Por la playa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "22b783b4e0",
+   "es": "Por el centro y la escuela",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c1cba0786c",
+   "es": "Clara escribe: «O ônibus passa pela praça e pelo mercado».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a1-u16-caminho"
+  },
+  {
+   "id": "f6dd538613",
+   "es": "¿Cómo llega Sofia desde la parada hasta la casa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a1-u16-caminho"
+  },
+  {
+   "id": "e8c1a90399",
+   "es": "Camina cinco minutos",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a1-u16-caminho"
+  },
+  {
+   "id": "d398f37629",
+   "es": "Toma el metro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "76654486fc",
+   "es": "Va en bicicleta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1aff591822",
+   "es": "Toma otro autobús",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8c4d50f8e6",
+   "es": "El mensaje dice: «vai a pé: são cinco minutos».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a1-u16-caminho"
+  },
+  {
+   "id": "bff8310c3a",
+   "es": "Paseamos por la ciudad.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A gente passeia pela cidade."
+  },
+  {
+   "id": "2b4009a89e",
+   "es": "🏖️",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "Onde você gosta de passear? (🏖️)"
+  },
+  {
+   "id": "6bb01beeab",
+   "es": "¿Dónde te gusta pasear? (Responde que por la playa.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Onde você gosta de passear? (🏖️)"
+  },
+  {
+   "id": "90dd57f4e9",
+   "es": "O que você faz no tempo livre?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1732f8575a",
+   "es": "Contar qué haces en tu tiempo libre con fazer.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "50d832580c",
+   "es": "Fazer es irregular: eu faço, você / ele / ela faz, nós fazemos. Tempo livre es «tiempo libre»: o que você faz no seu tempo livre?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b31904a83a",
+   "es": "¿Qué haces el fin de semana?",
+   "kinds": [
+    "example"
+   ],
+   "target": "O que você faz no fim de semana?"
+  },
+  {
+   "id": "83d1267597",
+   "es": "Yo hago el almuerzo el domingo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Eu faço o almoço no domingo."
+  },
+  {
+   "id": "332ebf8ca7",
+   "es": "Conjugas fazer: faço, faz, fazemos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "82c4d762b0",
+   "es": "Cuentas qué haces en tu tiempo libre.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3ee7ecfda8",
+   "es": "¿Qué significa «faço»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7be6acafad",
+   "es": "¿Qué significa «tempo livre»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e5864d970f",
+   "es": "mucho tiempo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2c5582a463",
+   "es": "Yo hago la cena por la noche.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu faço o jantar à noite."
+  },
+  {
+   "id": "156a87bf86",
+   "es": "Con eu, fazer es faço.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "faço"
+  },
+  {
+   "id": "2157d1644f",
+   "es": "Hacemos el almuerzo juntos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Nós fazemos o almoço juntos."
+  },
+  {
+   "id": "a132bba03d",
+   "es": "¿Qué hace Nina en su tiempo libre?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que a Nina faz no tempo livre?"
+  },
+  {
+   "id": "d273e2ec6b",
+   "es": "Un chico de Río cuenta qué hace su familia los domingos.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a1-u16-domingo"
+  },
+  {
+   "id": "f13d5deeac",
+   "es": "¿Qué hace Gabriel el domingo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a1-u16-domingo"
+  },
+  {
+   "id": "7fb34501d3",
+   "es": "Hace el almuerzo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a1-u16-domingo"
+  },
+  {
+   "id": "c90a23460e",
+   "es": "Va al mercado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "faca7b472d",
+   "es": "Trabaja todo el día",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "51441dc738",
+   "es": "Va a la escuela",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d41399820b",
+   "es": "Gabriel escribe: «Os meus pais vão ao mercado e eu faço o almoço».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a1-u16-domingo"
+  },
+  {
+   "id": "a0b9d1d720",
+   "es": "¿Qué hace la familia por la mañana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a1-u16-domingo"
+  },
+  {
+   "id": "6b52a4cdef",
+   "es": "Pasea en bicicleta por la playa",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a1-u16-domingo"
+  },
+  {
+   "id": "f90ccb2c3c",
+   "es": "Va al cine",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a11553f694",
+   "es": "Va al mercado en auto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8a3b117bd1",
+   "es": "Mira una película",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e422e3fd26",
+   "es": "Dice: «De manhã a gente passeia de bicicleta pela praia».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a1-u16-domingo"
+  },
+  {
+   "id": "4cb948bc5d",
+   "es": "📖",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "O que você faz no seu tempo livre? (📖)"
+  },
+  {
+   "id": "df2e4dcf2f",
+   "es": "¿Qué haces en tu tiempo libre? (Responde que lees.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que você faz no seu tempo livre? (📖)"
+  },
+  {
+   "id": "6654355d48",
+   "es": "¿Qué haces el domingo?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "O que você faz no domingo?"
+  },
+  {
+   "id": "dbf3c092c4",
+   "es": "Vamos?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9187019ca1",
+   "es": "Proponer planes con vamos y hablar de otros con vão.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0b9ae9f1bd",
+   "es": "Ir en plural: nós vamos, eles / vocês vão. Para proponer un plan alcanza con vamos…?: vamos ao cinema? Para aceptar: vamos!",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d65b27141f",
+   "es": "¿Vamos a la playa el domingo?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Vamos à praia no domingo?"
+  },
+  {
+   "id": "18cd307322",
+   "es": "Ellos van en tren a São Paulo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Eles vão de trem para São Paulo."
+  },
+  {
+   "id": "17c8c2aeff",
+   "es": "Propones un plan con vamos…?",
+   "kinds": [
+    "lesson.takeaway",
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "4d7b659787",
+   "es": "Dices adónde van otros con vão.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ddfcec63a0",
+   "es": "¿Qué significa «vão»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ce4fd0b64b",
+   "es": "Ellos van en avión a Recife.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eles vão de avião para Recife."
+  },
+  {
+   "id": "c80a475f38",
+   "es": "Con eles, ir es vão.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vão"
+  },
+  {
+   "id": "03be6f5363",
+   "es": "¿Vamos al cine hoy?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vamos ao cinema hoje?"
+  },
+  {
+   "id": "f47f48a7ae",
+   "es": "Dos amigos arreglan qué hacer el sábado.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a1-u16-sabado"
+  },
+  {
+   "id": "d0b6e705c1",
+   "es": "Léo",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a1-u16-sabado"
+  },
+  {
+   "id": "675fc69c86",
+   "es": "Nina",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a1-u16-sabado"
+  },
+  {
+   "id": "4e1bf26552",
+   "es": "¿Qué le propone Nina a Léo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a1-u16-sabado"
+  },
+  {
+   "id": "e08038489f",
+   "es": "Ir al cine el sábado",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a1-u16-sabado"
+  },
+  {
+   "id": "3a5b44eec1",
+   "es": "Ir a la playa el domingo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9f2574a6c4",
+   "es": "Tomar el metro al centro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1cff9df495",
+   "es": "Quedarse en casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0c0aa06096",
+   "es": "Nina pregunta: «Vamos ao cinema?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a1-u16-sabado"
+  },
+  {
+   "id": "154ad2ef87",
+   "es": "¿Cómo van a ir al cine?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a1-u16-sabado"
+  },
+  {
+   "id": "82e8788a72",
+   "es": "Caminando, porque está cerca",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a1-u16-sabado"
+  },
+  {
+   "id": "946f7cc1d9",
+   "es": "En metro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "220a733b53",
+   "es": "En auto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "727dc20fef",
+   "es": "En autobús",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1ed26576d5",
+   "es": "Léo propone el metrô, pero Nina dice: «vamos a pé. O cinema é perto».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a1-u16-sabado"
+  },
+  {
+   "id": "93b425e849",
+   "es": "¿Vamos al cine hoy? (Acepta y propón ir en metro.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vamos ao cinema hoje?"
+  },
+  {
+   "id": "ca0ee92009",
+   "es": "¿Vamos al cine el sábado?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Vamos ao cinema no sábado?"
+  },
+  {
+   "id": "8c1c50558f",
+   "es": "Un mensaje para salir",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "44679fead9",
+   "es": "Escríbele un mensaje corto a un amigo para proponerle un plan: qué día, adónde (ao / à) y cómo van.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "f8353edfe3",
+   "es": "Dices adónde con ao o à",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "f28c9f0171",
+   "es": "Dices qué día (no sábado, amanhã…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "330175137a",
+   "es": "Saludo y me despido.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "76cc7b05e8",
+   "es": "Uso ao con masculino y à con femenino.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "83ee8dea89",
+   "es": "Texto libre: yo",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "358290e2c8",
+   "es": "Escribe un texto libre sobre ti: quién eres, tu familia, tu rutina, lo que te gusta y qué haces en tu tiempo libre. No hay respuesta correcta: compara con el modelo y revisa la lista.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "f72a8905a0",
+   "es": "Pista: cuenta algo que te gusta (gosto de…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "f5b1e0f099",
+   "es": "Pista: di cómo estás hoy (estou…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "97b89432b0",
+   "es": "Pista: unas 40 palabras",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "3b6e05dac8",
+   "es": "Me presento y hablo de mi familia.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "f682811a89",
+   "es": "Cuento mi rutina con verbos en presente.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "06a54abb53",
+   "es": "Uso ser para cómo soy y estar para cómo estoy.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "pt.stim.a1-u16-caminho": {
+   "setting": "Una amiga le explica a Sofia cómo llegar a su casa.",
+   "lines": [
+    "Sofia, para chegar na minha casa você pega o ônibus 42 na estação.",
+    "O ônibus passa pela praça e pelo mercado.",
+    "Você desce no ponto da padaria e vai a pé: são cinco minutos."
+   ]
+  },
+  "pt.stim.a1-u16-domingo": {
+   "setting": "Un chico de Río cuenta qué hace su familia los domingos.",
+   "lines": [
+    "Domingo é o nosso dia de tempo livre.",
+    "De manhã a gente passeia de bicicleta pela praia.",
+    "Os meus pais vão ao mercado e eu faço o almoço.",
+    "À noite nós vamos ao cinema ou assistimos a um filme em casa."
+   ]
+  },
+  "pt.stim.a1-u16-sabado": {
+   "setting": "Dos amigos arreglan qué hacer el sábado.",
+   "lines": [
+    "Léo: O que você faz no sábado?",
+    "Nina: Nada! Vamos ao cinema?",
+    "Léo: Vamos! A gente vai de metrô?",
+    "Nina: Não, vamos a pé. O cinema é perto."
+   ]
+  }
+ }
+}

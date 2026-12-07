@@ -1,0 +1,1191 @@
+{
+ "unit": "a1-u15",
+ "level": "A1",
+ "titleTarget": "Datas e tempo",
+ "strings": [
+  {
+   "id": "ccfa57958c",
+   "es": "Fechas, meses y clima",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Datas e tempo"
+  },
+  {
+   "id": "7464a1ce00",
+   "es": "Los meses, la fecha y el cumpleaños, em + mes y el clima con faz calor, faz frio y chove.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "1a5d51fe61",
+   "es": "Puedes decir la fecha y cuándo es tu cumpleaños, nombrar los meses y las estaciones y contar qué tiempo hace.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "c0ca121fd9",
+   "es": "La fecha · em + mes · fazer para el clima",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "4abd63b64d",
+   "es": "La fecha: dia + número + de + mes (dia cinco de maio). Con meses va em: em março; con un día, no dia: no dia dez. El clima se dice con fazer: faz calor, faz frio; «llueve» es chove. Los meses van con minúscula.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "18e89a2c1d",
+   "es": "Hoy es 10 de mayo.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Hoje é dia dez de maio."
+  },
+  {
+   "id": "1b844152ac",
+   "es": "Mi cumpleaños es en marzo.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "O meu aniversário é em março."
+  },
+  {
+   "id": "870bc1e120",
+   "es": "En invierno hace frío.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "No inverno faz frio."
+  },
+  {
+   "id": "f1308241eb",
+   "es": "mes",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "mês"
+  },
+  {
+   "id": "42db43c082",
+   "es": "¿Cuál es tu mes favorito?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Qual é o seu mês favorito?"
+  },
+  {
+   "id": "0710eab930",
+   "es": "enero",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "janeiro"
+  },
+  {
+   "id": "43ca180d5f",
+   "es": "En enero hace calor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Em janeiro faz calor."
+  },
+  {
+   "id": "75e6c84820",
+   "es": "febrero",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "fevereiro"
+  },
+  {
+   "id": "455e686a54",
+   "es": "El Carnaval es en febrero.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "O Carnaval é em fevereiro."
+  },
+  {
+   "id": "934ded44ae",
+   "es": "marzo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "março"
+  },
+  {
+   "id": "d6c025ab87",
+   "es": "abril",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "abril"
+  },
+  {
+   "id": "a5028dd9d0",
+   "es": "En abril llueve mucho.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Em abril chove muito."
+  },
+  {
+   "id": "74831bf043",
+   "es": "mayo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "maio"
+  },
+  {
+   "id": "2ca1f6ef2c",
+   "es": "junio",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "junho"
+  },
+  {
+   "id": "f3aca02aa0",
+   "es": "La Festa Junina es en junio.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A Festa Junina é em junho."
+  },
+  {
+   "id": "901be86d45",
+   "es": "julio",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "julho"
+  },
+  {
+   "id": "488eb8ceae",
+   "es": "En julio hace frío.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Em julho faz frio."
+  },
+  {
+   "id": "bd9ed22b98",
+   "es": "agosto",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "agosto"
+  },
+  {
+   "id": "d52e31c159",
+   "es": "En agosto trabajo mucho.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Em agosto eu trabalho muito."
+  },
+  {
+   "id": "d6b09def59",
+   "es": "septiembre",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "setembro"
+  },
+  {
+   "id": "ca72dbb40b",
+   "es": "setiembre",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "setembro"
+  },
+  {
+   "id": "438f9ff0d8",
+   "es": "¿La escuela empieza en septiembre?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A escola começa em setembro?"
+  },
+  {
+   "id": "785c07307d",
+   "es": "octubre",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "outubro"
+  },
+  {
+   "id": "4f621c905c",
+   "es": "En octubre hace calor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Em outubro faz calor."
+  },
+  {
+   "id": "a648ead98e",
+   "es": "noviembre",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "novembro"
+  },
+  {
+   "id": "b6574cbcb7",
+   "es": "El cumpleaños de ella es en noviembre.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "O aniversário dela é em novembro."
+  },
+  {
+   "id": "a2ee6272e9",
+   "es": "diciembre",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "dezembro"
+  },
+  {
+   "id": "6f4b69bfa7",
+   "es": "La Navidad es en diciembre.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "O Natal é em dezembro."
+  },
+  {
+   "id": "cd99961a52",
+   "es": "cumpleaños",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "aniversário"
+  },
+  {
+   "id": "37dce691bc",
+   "es": "aniversario",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "aniversário"
+  },
+  {
+   "id": "bad714e3d8",
+   "es": "¿Cuándo es tu cumpleaños?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Quando é o seu aniversário?"
+  },
+  {
+   "id": "10a8ba7b58",
+   "es": "hace calor",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "faz calor"
+  },
+  {
+   "id": "6698a4399b",
+   "es": "En verano hace calor.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "No verão faz calor."
+  },
+  {
+   "id": "91f7a67ad8",
+   "es": "hace frío",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "faz frio"
+  },
+  {
+   "id": "46d542195d",
+   "es": "Hoy hace mucho frío.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hoje faz muito frio."
+  },
+  {
+   "id": "9dec0c9028",
+   "es": "llueve",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "chove"
+  },
+  {
+   "id": "50a35e862d",
+   "es": "verano",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "verão"
+  },
+  {
+   "id": "c9fdac1a94",
+   "es": "Me encanta el verano.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu adoro o verão."
+  },
+  {
+   "id": "25cab50dac",
+   "es": "invierno",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "inverno"
+  },
+  {
+   "id": "c81199ce51",
+   "es": "El invierno es de junio a agosto.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O inverno é de junho a agosto."
+  },
+  {
+   "id": "9251dfbdbf",
+   "es": "De janeiro a junho",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "37196fc042",
+   "es": "Nombrar los primeros meses del año.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a2257c382e",
+   "es": "Los meses se parecen al español, pero cambian algunas letras: janeiro (enero), fevereiro (febrero), março (marzo). Se escriben con minúscula. Mês es «mes».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "786bfd0091",
+   "es": "Nombras los meses de enero a junio.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "01c2028e10",
+   "es": "Usas em con los meses: em março.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ab55bae6f4",
+   "es": "¿Qué significa «janeiro»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "dad7f2cbb5",
+   "es": "¿Qué significa «maio»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "90585dae91",
+   "es": "Mi cumpleaños es en abril.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O meu aniversário é em abril."
+  },
+  {
+   "id": "8a929915e7",
+   "es": "Con los meses va em: em abril.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "em"
+  },
+  {
+   "id": "fe10906ede",
+   "es": "Después de enero viene febrero.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Depois de janeiro vem fevereiro."
+  },
+  {
+   "id": "ca69e34746",
+   "es": "En marzo estudio mucho.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Em março eu estudo muito."
+  },
+  {
+   "id": "57f800092b",
+   "es": "¿Cuál es el mes después de mayo?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qual é o mês depois de maio?"
+  },
+  {
+   "id": "d3282e2a51",
+   "es": "De julho a dezembro",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d55b4a6313",
+   "es": "Nombrar los meses del segundo semestre.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f0752080f3",
+   "es": "Julho es «julio» y junho, «junio»: cuidado, se parecen. Setembro, outubro, novembro y dezembro terminan en -bro, como en español.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9897ebda02",
+   "es": "En julio trabajo mucho.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Em julho eu trabalho muito."
+  },
+  {
+   "id": "4dde9a8597",
+   "es": "Nombras los meses de julio a diciembre.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "07760a0bfd",
+   "es": "Distingues junho (junio) y julho (julio).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bf3d5988aa",
+   "es": "¿Qué significa «julho»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "30d8620986",
+   "es": "Julho es julio; junho, junio.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "julho"
+  },
+  {
+   "id": "32d7f4402f",
+   "es": "¿Qué significa «outubro»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2e5f07602f",
+   "es": "Después de julio viene agosto.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Depois de julho vem agosto."
+  },
+  {
+   "id": "e9764ed2e8",
+   "es": "¿Cuál es el mes de Navidad?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qual é o mês do Natal?"
+  },
+  {
+   "id": "a1e437fce4",
+   "es": "En octubre estudio mucho.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Em outubro eu estudo muito."
+  },
+  {
+   "id": "b4196532d3",
+   "es": "Que dia é hoje?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "28304d81e8",
+   "es": "Decir la fecha y cuándo es tu cumpleaños.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1e276373f5",
+   "es": "La fecha: dia + número + de + mes: hoje é dia dez de maio. «El 10» de un mes es no dia dez. Aniversário es «cumpleaños» (también «aniversario»).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4fa0b2c393",
+   "es": "Mi cumpleaños es el 5 de marzo.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "O meu aniversário é no dia cinco de março."
+  },
+  {
+   "id": "fa5a9ce210",
+   "es": "Dices la fecha: dia dez de maio.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "699011b5a4",
+   "es": "Preguntas y dices cuándo es el cumpleaños.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f2408663a1",
+   "es": "¿Qué significa «aniversário»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5911d0156c",
+   "es": "fiesta",
+   "kinds": [
+    "exercise.option",
+    "word.translation"
+   ]
+  },
+  {
+   "id": "f641894fac",
+   "es": "En Brasil, aniversário es sobre todo el cumpleaños.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "aniversário"
+  },
+  {
+   "id": "cb952fb7ad",
+   "es": "Con un día: no dia cinco.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "no"
+  },
+  {
+   "id": "286ab58e28",
+   "es": "Hoy es 20 de abril.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hoje é dia vinte de abril."
+  },
+  {
+   "id": "89940f1ee1",
+   "es": "Dos compañeros de trabajo hablan en el almuerzo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a1-u15-aniversario"
+  },
+  {
+   "id": "d62ab489c5",
+   "es": "Paula",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a1-u15-aniversario"
+  },
+  {
+   "id": "0e7122a2e3",
+   "es": "Caio",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a1-u15-aniversario"
+  },
+  {
+   "id": "89080d1b26",
+   "es": "¿Cuándo es el cumpleaños de Caio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a1-u15-aniversario"
+  },
+  {
+   "id": "d7fe3c4371",
+   "es": "El 25 de julio",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a1-u15-aniversario"
+  },
+  {
+   "id": "d6070476e0",
+   "es": "El 25 de junio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c48dd10e6f",
+   "es": "El 2 de diciembre",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9d5e8df440",
+   "es": "El 5 de julio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bab739149b",
+   "es": "Caio dice: «É no dia vinte e cinco de julho».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a1-u15-aniversario"
+  },
+  {
+   "id": "7dd46b7d1f",
+   "es": "¿Por qué a Caio le gusta la fecha del cumpleaños de Paula?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a1-u15-aniversario"
+  },
+  {
+   "id": "1478d503e9",
+   "es": "Porque es en diciembre, en verano",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a1-u15-aniversario"
+  },
+  {
+   "id": "68210a6ae3",
+   "es": "Porque es en julio, en vacaciones",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "db2998852f",
+   "es": "Porque es el mismo día",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "babf164fa6",
+   "es": "Porque es en invierno",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2e3bea052e",
+   "es": "Paula dice que es «em dezembro» y Caio responde: «No verão!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a1-u15-aniversario"
+  },
+  {
+   "id": "fdfc31f701",
+   "es": "5/3",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "Quando é o seu aniversário? (5/3)"
+  },
+  {
+   "id": "23f3828d09",
+   "es": "¿Cuándo es tu cumpleaños? (Responde que es el 5 de marzo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quando é o seu aniversário? (5/3)"
+  },
+  {
+   "id": "53ecbc9432",
+   "es": "Faz calor, faz frio",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "554b803a08",
+   "es": "Decir qué tiempo hace.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3280cad7ff",
+   "es": "El clima se dice con fazer, como en español con «hacer»: faz calor, faz frio. «Llueve» es chove. Las estaciones: o verão, o inverno; no verão = «en verano».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b7dd1c8271",
+   "es": "Hoy hace mucho calor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Hoje faz muito calor."
+  },
+  {
+   "id": "53c576a483",
+   "es": "En invierno llueve mucho.",
+   "kinds": [
+    "example"
+   ],
+   "target": "No inverno chove muito."
+  },
+  {
+   "id": "df9f62414d",
+   "es": "Dices qué tiempo hace: faz calor, faz frio, chove.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d7567839dc",
+   "es": "Hablas de verão e inverno.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1d59526b6d",
+   "es": "¿Qué significa «verão»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a62ee5ab3e",
+   "es": "primavera",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "94633901c3",
+   "es": "vacaciones",
+   "kinds": [
+    "exercise.option",
+    "word.translation"
+   ]
+  },
+  {
+   "id": "935ac5db1e",
+   "es": "El clima se dice con fazer: faz calor.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "faz"
+  },
+  {
+   "id": "d834274f50",
+   "es": "En julio hace frío: es invierno.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Em julho faz frio: é inverno."
+  },
+  {
+   "id": "50bcae59fb",
+   "es": "Una chica de Porto Alegre escribe sobre el clima de su ciudad.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a1-u15-clima"
+  },
+  {
+   "id": "8f3cc7b696",
+   "es": "¿Cómo es el invierno en Porto Alegre?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a1-u15-clima"
+  },
+  {
+   "id": "4ce9f6a19f",
+   "es": "De junio a agosto y hace mucho frío",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a1-u15-clima"
+  },
+  {
+   "id": "9ed5d3e072",
+   "es": "De diciembre a febrero y hace calor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "607ba730be",
+   "es": "Llueve todos los días",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f0adb500e6",
+   "es": "No hace frío",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2598ee6895",
+   "es": "Bia escribe: «o inverno é de junho a agosto e faz muito frio».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a1-u15-clima"
+  },
+  {
+   "id": "16745d89f7",
+   "es": "¿Qué pasa en verano?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a1-u15-clima"
+  },
+  {
+   "id": "7c426f0905",
+   "es": "Hace mucho calor y llueve poco",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a1-u15-clima"
+  },
+  {
+   "id": "f1e29ff9a8",
+   "es": "Hace frío y llueve mucho",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0fb6a0c959",
+   "es": "Llueve mucho",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b5048a6d17",
+   "es": "Hace calor y llueve todos los días",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "97376e9b85",
+   "es": "El texto dice: «No verão faz muito calor e chove pouco».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a1-u15-clima"
+  },
+  {
+   "id": "30d158e4a3",
+   "es": "¿Hace frío hoy? (Responde que no, que hace calor.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Faz frio hoje?"
+  },
+  {
+   "id": "37b05e51a4",
+   "es": "O ano no Brasil",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "daac1b8c23",
+   "es": "Combinar fechas, meses y clima.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f994f6c88b",
+   "es": "Brasil está en el hemisferio sur: em dezembro faz calor (o Natal é no verão) y em julho é inverno. En junio se hacen las festas juninas, con comida y música.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9754f54908",
+   "es": "La Navidad es en verano.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "O Natal é no verão."
+  },
+  {
+   "id": "cefaa3c635",
+   "es": "En junio hace frío en el sur.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Em junho faz frio no sul."
+  },
+  {
+   "id": "2d54a83f3b",
+   "es": "Hablas del año: meses, fiestas y clima.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1b8c10f89d",
+   "es": "Entiendes un aviso con fecha y hora.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6e1aac6e92",
+   "es": "La Navidad es en diciembre, en verano.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O Natal é em dezembro, no verão."
+  },
+  {
+   "id": "41c998f527",
+   "es": "Un aviso en la escuela de un barrio.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a1-u15-junina"
+  },
+  {
+   "id": "d9299f767b",
+   "es": "¿Cuándo es la Festa Junina?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a1-u15-junina"
+  },
+  {
+   "id": "c975796a9f",
+   "es": "El sábado 24 de junio a las seis",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a1-u15-junina"
+  },
+  {
+   "id": "d317be77fc",
+   "es": "El domingo 24 de junio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ba069d81a0",
+   "es": "El sábado 4 de julio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "39e4c1af26",
+   "es": "El viernes 24 de junio a las seis",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "73248c6588",
+   "es": "El aviso dice: «Sábado, dia vinte e quatro de junho, às seis horas».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a1-u15-junina"
+  },
+  {
+   "id": "0939606ace",
+   "es": "¿Qué pasa si llueve?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a1-u15-junina"
+  },
+  {
+   "id": "6a21815fce",
+   "es": "La fiesta pasa al domingo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a1-u15-junina"
+  },
+  {
+   "id": "2368086059",
+   "es": "No hay fiesta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bd98719e3f",
+   "es": "La fiesta es en la escuela",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "46222c6e8b",
+   "es": "La fiesta empieza más tarde",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fac3f8c25f",
+   "es": "El aviso dice: «Se chover, a festa é no domingo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a1-u15-junina"
+  },
+  {
+   "id": "ab3cfc33da",
+   "es": "En diciembre hace mucho calor en Brasil.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Em dezembro faz muito calor no Brasil."
+  },
+  {
+   "id": "06652590e6",
+   "es": "¿Cuál es tu mes favorito? (Responde que es enero, porque hace calor.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qual é o seu mês favorito?"
+  }
+ ],
+ "stimuli": {
+  "pt.stim.a1-u15-aniversario": {
+   "setting": "Dos compañeros de trabajo hablan en el almuerzo.",
+   "lines": [
+    "Paula: Quando é o seu aniversário, Caio?",
+    "Caio: É no dia vinte e cinco de julho. E o seu?",
+    "Paula: O meu é em dezembro, no dia dois.",
+    "Caio: Em dezembro? No verão! Que legal."
+   ]
+  },
+  "pt.stim.a1-u15-clima": {
+   "setting": "Una chica de Porto Alegre escribe sobre el clima de su ciudad.",
+   "lines": [
+    "Eu moro em Porto Alegre, no sul do Brasil.",
+    "Aqui o inverno é de junho a agosto e faz muito frio.",
+    "No verão faz muito calor e chove pouco.",
+    "Eu adoro o verão!"
+   ]
+  },
+  "pt.stim.a1-u15-junina": {
+   "setting": "Un aviso en la escuela de un barrio.",
+   "lines": [
+    "Festa Junina da escola!",
+    "Sábado, dia vinte e quatro de junho, às seis horas.",
+    "Comida, música e dança.",
+    "Se chover, a festa é no domingo."
+   ]
+  }
+ }
+}

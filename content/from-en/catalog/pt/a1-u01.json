@@ -1,0 +1,1002 @@
+{
+ "unit": "a1-u01",
+ "level": "A1",
+ "titleTarget": "Cumprimentos e apresentações",
+ "strings": [
+  {
+   "id": "f09b2f0644",
+   "es": "Saludos y presentaciones",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Cumprimentos e apresentações"
+  },
+  {
+   "id": "81803d48aa",
+   "es": "Saludar, despedirte, agradecer y presentarte en portugués de Brasil.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "260f1a0548",
+   "es": "Puedes saludar según el momento del día, presentarte, preguntar cómo está alguien y responder con cortesía.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "acb36453df",
+   "es": "Obrigado / obrigada",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "796b314a42",
+   "es": "Para agradecer, la palabra concuerda con quien habla: un hombre dice obrigado y una mujer, obrigada.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "a1b7ca90a9",
+   "es": "¡Gracias, Ana!",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Obrigado, Ana! (lo dice Pedro)"
+  },
+  {
+   "id": "0698a6df82",
+   "es": "¡Gracias, Pedro!",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Obrigada, Pedro! (lo dice Ana)"
+  },
+  {
+   "id": "b21616f5f2",
+   "es": "hola (informal)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "oi"
+  },
+  {
+   "id": "b221d9dbb0",
+   "es": "hola",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "oi"
+  },
+  {
+   "id": "6595085ac8",
+   "es": "¡Hola, Lucas!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Oi, Lucas!"
+  },
+  {
+   "id": "266dd25dac",
+   "es": "chao",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "tchau"
+  },
+  {
+   "id": "b21b0777c6",
+   "es": "adiós",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tchau"
+  },
+  {
+   "id": "2274631b81",
+   "es": "chau",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tchau"
+  },
+  {
+   "id": "23aa3c2927",
+   "es": "¡Chao, hasta mañana!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tchau, até amanhã!"
+  },
+  {
+   "id": "6c60d59c50",
+   "es": "hasta luego",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "até logo"
+  },
+  {
+   "id": "7972fe31b0",
+   "es": "¡Chao, hasta luego!",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Tchau, até logo!"
+  },
+  {
+   "id": "4f87498b67",
+   "es": "sí",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "sim"
+  },
+  {
+   "id": "b17b73ff16",
+   "es": "Sí, gracias.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sim, obrigado."
+  },
+  {
+   "id": "9390298f3f",
+   "es": "no",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "não"
+  },
+  {
+   "id": "1b2d883c35",
+   "es": "No, gracias.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Não, obrigada."
+  },
+  {
+   "id": "5ab4d7f1fc",
+   "es": "buenos días",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "bom dia"
+  },
+  {
+   "id": "57407653d5",
+   "es": "¡Buenos días, profesora!",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Bom dia, professora!"
+  },
+  {
+   "id": "0de6a7102e",
+   "es": "buenas tardes",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "boa tarde"
+  },
+  {
+   "id": "981c769a00",
+   "es": "Buenas tardes, señor Silva.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Boa tarde, senhor Silva."
+  },
+  {
+   "id": "8cbbc6554f",
+   "es": "buenas noches",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "boa noite"
+  },
+  {
+   "id": "5e10b55b42",
+   "es": "¡Buenas noches! Hasta mañana.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Boa noite! Até amanhã."
+  },
+  {
+   "id": "fa9eac274d",
+   "es": "gracias (lo dice un hombre)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "obrigado"
+  },
+  {
+   "id": "3f8852329b",
+   "es": "gracias",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "obrigado"
+  },
+  {
+   "id": "e3ca105e18",
+   "es": "gracias (lo dice una mujer)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "obrigada"
+  },
+  {
+   "id": "847c9e5d00",
+   "es": "de nada",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "de nada"
+  },
+  {
+   "id": "557d0044e9",
+   "es": "¡Gracias! — De nada.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Obrigado! — De nada."
+  },
+  {
+   "id": "7864ddcc9f",
+   "es": "perdón",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "desculpa"
+  },
+  {
+   "id": "dac13e7f94",
+   "es": "disculpá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "desculpa"
+  },
+  {
+   "id": "147d195cf8",
+   "es": "disculpa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "desculpa"
+  },
+  {
+   "id": "d5b32b6de4",
+   "es": "¡Perdón, Júlia!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Desculpa, Júlia!"
+  },
+  {
+   "id": "84ac4a1ebb",
+   "es": "mi nombre es",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "meu nome é"
+  },
+  {
+   "id": "cf64fa769b",
+   "es": "me llamo",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "meu nome é"
+  },
+  {
+   "id": "a80a611dcf",
+   "es": "Mi nombre es Rafael.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Meu nome é Rafael."
+  },
+  {
+   "id": "90e09d730f",
+   "es": "¿cómo te llamas?",
+   "kinds": [
+    "word.translation",
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "como você se chama?"
+  },
+  {
+   "id": "a89fe306bb",
+   "es": "¿cómo te llamás?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "como você se chama?"
+  },
+  {
+   "id": "561a0d1d9c",
+   "es": "¡Hola! ¿Cómo te llamas?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Oi! Como você se chama?"
+  },
+  {
+   "id": "4d17c35987",
+   "es": "mucho gusto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "prazer"
+  },
+  {
+   "id": "7ba55c25e9",
+   "es": "encantado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "prazer"
+  },
+  {
+   "id": "5b308c2d7d",
+   "es": "encantada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "prazer"
+  },
+  {
+   "id": "affe8f223b",
+   "es": "Mucho gusto, soy Carla.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Prazer, eu sou a Carla."
+  },
+  {
+   "id": "e9058ab198",
+   "es": "yo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "eu"
+  },
+  {
+   "id": "feebf2ed7d",
+   "es": "Yo soy Tiago.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu sou o Tiago."
+  },
+  {
+   "id": "7140ad646c",
+   "es": "¿todo bien?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "tudo bem?"
+  },
+  {
+   "id": "bbeffe60c3",
+   "es": "¿cómo estás?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tudo bem?"
+  },
+  {
+   "id": "d72c07a48b",
+   "es": "¿qué tal?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tudo bem?"
+  },
+  {
+   "id": "9e36d35d1a",
+   "es": "¡Hola, Marina! ¿Todo bien?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Oi, Marina! Tudo bem?"
+  },
+  {
+   "id": "48b3f8392f",
+   "es": "bien",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "bem"
+  },
+  {
+   "id": "b67505b071",
+   "es": "Estoy bien, gracias.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Estou bem, obrigado."
+  },
+  {
+   "id": "9ba8596b81",
+   "es": "¿y tú?",
+   "kinds": [
+    "word.translation",
+    "word.accepted",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "e você?"
+  },
+  {
+   "id": "3575616558",
+   "es": "y vos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "e você?"
+  },
+  {
+   "id": "afbe146146",
+   "es": "y tú",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "e você?"
+  },
+  {
+   "id": "675f3a86c4",
+   "es": "¿y vos?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "e você?"
+  },
+  {
+   "id": "e9aab7edfc",
+   "es": "Todo bien. ¿Y tú?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Tudo bem. E você?"
+  },
+  {
+   "id": "20af4511c7",
+   "es": "también",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "também"
+  },
+  {
+   "id": "c62ca994ad",
+   "es": "Yo también estoy bien.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Eu também estou bem."
+  },
+  {
+   "id": "c3e3c3b420",
+   "es": "Oi y tchau",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "441bd07079",
+   "es": "Saludar y despedirte; decir sí y no.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0f7965c3b8",
+   "es": "En Brasil se saluda con oi y se despide con tchau, que se escribe así pero suena como «chau». Ojo con não: la «ão» se dice por la nariz.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "18cb36a730",
+   "es": "Saludas con oi y te despides con tchau o até logo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0b272ef29f",
+   "es": "Dices sim y não.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "52cd063c14",
+   "es": "¿Qué significa «oi»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d2406c38fa",
+   "es": "¿Qué muestra la imagen?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c20f2db3aa",
+   "es": "Escucha y elige lo que oyes",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fae62217be",
+   "es": "Une cada palabra con su significado",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "68e1933344",
+   "es": "Completa la frase",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2fcef88bf0",
+   "es": "Traduce al portugués",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1ea442a134",
+   "es": "No",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "não"
+  },
+  {
+   "id": "5dccd61541",
+   "es": "Não lleva tilde (~) sobre la a: sin ella es otra cosa.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "não"
+  },
+  {
+   "id": "40aa3ca8d1",
+   "es": "Hasta luego",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "até logo"
+  },
+  {
+   "id": "52a82a00ba",
+   "es": "Bom dia y boa noite",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ca28df72e4",
+   "es": "Saludar según el momento del día.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a79ad90b4f",
+   "es": "Bom dia es para la mañana y boa tarde para la tarde. Boa noite sirve para saludar y para despedirte por la noche. Fíjate: bom con día, boa con tarde y noite.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e35c056263",
+   "es": "Saludas con bom dia, boa tarde y boa noite.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a6b98b6f0a",
+   "es": "Boa noite sirve para saludar y para despedirte.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ef58a94724",
+   "es": "¿Qué significa «boa tarde»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "963c517448",
+   "es": "Dia es masculino: bom dia. Tarde y noite son femeninas: boa tarde, boa noite.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Bom"
+  },
+  {
+   "id": "21aebc4838",
+   "es": "Buenos días",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "bom dia"
+  },
+  {
+   "id": "559690aadc",
+   "es": "Buenas noches",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "boa noite"
+  },
+  {
+   "id": "0f8b471167",
+   "es": "Obrigado y desculpa",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7f9714a654",
+   "es": "Agradecer, responder y disculparte.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "727211da2d",
+   "es": "Para agradecer, un hombre dice obrigado y una mujer, obrigada. Se responde de nada. Desculpa sirve para pedir perdón.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9d4694df1d",
+   "es": "lo dice una mujer",
+   "kinds": [
+    "example.note"
+   ],
+   "target": "Obrigada, Pedro!"
+  },
+  {
+   "id": "090369b7aa",
+   "es": "Agradeces con obrigado u obrigada, según quién habla.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2d6333cd2e",
+   "es": "Respondes de nada y te disculpas con desculpa.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d08c488703",
+   "es": "¿Qué significa «obrigado»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "87d73033cc",
+   "es": "por favor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "50fff20db5",
+   "es": "Ana: «¡Gracias, Pedro!»",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ana: «Obrigada, Pedro!»"
+  },
+  {
+   "id": "83344a5fdd",
+   "es": "Ana es mujer, así que dice obrigada (con a).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Obrigada"
+  },
+  {
+   "id": "8e5116fbb7",
+   "es": "A: ¡Gracias! B: De nada.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A: Obrigado! B: De nada."
+  },
+  {
+   "id": "a61f4819ce",
+   "es": "¿Qué significa «desculpa»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6fff73e7eb",
+   "es": "Ana le dice a Pedro: «¡Gracias!»",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Obrigada!"
+  },
+  {
+   "id": "55a7385e6b",
+   "es": "Perdón",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "desculpa"
+  },
+  {
+   "id": "4b1aea201b",
+   "es": "Meu nome é…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2c7d078336",
+   "es": "Decir tu nombre y preguntar el de otra persona.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "559a65c60a",
+   "es": "Para presentarte dices meu nome é + tu nombre. Para preguntar: como você se chama? Al conocer a alguien se dice prazer o muito prazer.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "cdad59b249",
+   "es": "¡Mucho gusto!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Muito prazer!"
+  },
+  {
+   "id": "e9e2428996",
+   "es": "Te presentas con meu nome é + tu nombre.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0167ce3acd",
+   "es": "Preguntas el nombre con como você se chama?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7b80e9bf00",
+   "es": "Al conocer a alguien dices prazer.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5069843b70",
+   "es": "¿Qué significa «meu nome é»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ea74947052",
+   "es": "Ordena las palabras",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "76e502581c",
+   "es": "Mi nombre es Carla.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Meu nome é Carla."
+  },
+  {
+   "id": "67389bfbcf",
+   "es": "¿Qué significa «prazer»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "23b8a5a90b",
+   "es": "Responde en portugués",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d1d0b6dc13",
+   "es": "¡Hola! ¿Cómo te llamas? (Responde que te llamas Ana.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Oi! Como você se chama?"
+  },
+  {
+   "id": "1e52ce41a7",
+   "es": "También se dice eu me chamo Ana. En Brasil es común poner el artículo: eu sou a Ana.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Meu nome é Ana."
+  },
+  {
+   "id": "8da98da9a0",
+   "es": "¿Cómo te llamas?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Como você se chama?"
+  },
+  {
+   "id": "022b1125fe",
+   "es": "Tudo bem?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "10562fcbf9",
+   "es": "Preguntar y responder cómo está alguien.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7218f2f475",
+   "es": "Tudo bem? es la forma más común de preguntar cómo está alguien. Se responde tudo bem o tudo bom, y se devuelve con e você?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0d69730d78",
+   "es": "Preguntas tudo bem? y respondes tudo bem.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fda8b68e7d",
+   "es": "Devuelves la pregunta con e você?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fbf201f04d",
+   "es": "Dices «también» con também.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "172c6e9e00",
+   "es": "¿Qué significa «tudo bem?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fe36349c3c",
+   "es": "¿Qué significa «também»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c170b40791",
+   "es": "Bem es «bien» (cómo estás); bom es «bueno»: bom dia.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "bem"
+  },
+  {
+   "id": "958f1283d2",
+   "es": "Todo bien, ¿y tú?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tudo bem, e você?"
+  },
+  {
+   "id": "bc8da1e776",
+   "es": "¡Hola! ¿Todo bien?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Oi! Tudo bem?"
+  }
+ ],
+ "stimuli": {}
+}

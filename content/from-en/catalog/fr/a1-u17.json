@@ -1,0 +1,1512 @@
+{
+ "unit": "a1-u17",
+ "level": "A1",
+ "titleTarget": "Transports et projets",
+ "strings": [
+  {
+   "id": "3ff9d60685",
+   "es": "Transporte y planes",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Transports et projets"
+  },
+  {
+   "id": "188cecfaac",
+   "es": "Medios de transporte (en bus, en train, pero à pied y à vélo), prendre en presente y el futuro próximo con aller + infinitivo. Ce soir, ce week-end, la semaine prochaine. Liaison en‿avion; il prend / ils prennent.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "819c49f84e",
+   "es": "Puedes decir cómo vas a un lugar, comprar un pasaje y contar qué vas a hacer esta noche, el fin de semana o en las vacaciones.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "60cea83568",
+   "es": "Prendre · aller + infinitivo",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "521cb833b6",
+   "es": "Prendre es irregular: je prends, tu prends, il prend (suenan igual: la s y la d finales no se pronuncian), nous prenons, vous prenez, ils prennent (aquí suena la doble n). Con los transportes con motor se usa en (en bus, en train, en voiture, en avion, en métro), pero à pied y à vélo. Para los planes cercanos, el futuro próximo: aller en presente + infinitivo (je vais partir, tu vas rester, on va visiter). En la negación, ne… pas rodea a aller: je ne vais pas partir.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "286af48c73",
+   "es": "Tomamos el metro.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Nous prenons le métro."
+  },
+  {
+   "id": "a511b6d1ce",
+   "es": "Este fin de semana vamos a visitar París.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ce week-end, on va visiter Paris."
+  },
+  {
+   "id": "35340c5cc0",
+   "es": "No me voy a ir esta noche.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je ne vais pas partir ce soir."
+  },
+  {
+   "id": "3e6a3d1920",
+   "es": "el autobús",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "le bus"
+  },
+  {
+   "id": "7ed53b65db",
+   "es": "el bus",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le bus"
+  },
+  {
+   "id": "9fbba589a3",
+   "es": "el colectivo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le bus"
+  },
+  {
+   "id": "bfab82aea9",
+   "es": "Tomo el autobús a las ocho.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je prends le bus à huit heures."
+  },
+  {
+   "id": "673f66fbcc",
+   "es": "el tren",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "le train"
+  },
+  {
+   "id": "d4c443de7a",
+   "es": "El tren a Lyon es al mediodía.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le train pour Lyon est à midi."
+  },
+  {
+   "id": "4d8727d73e",
+   "es": "el auto",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "la voiture"
+  },
+  {
+   "id": "01fb655f89",
+   "es": "el coche",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la voiture"
+  },
+  {
+   "id": "f80da6ad6a",
+   "es": "Mi papá va al trabajo en auto.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mon père va au travail en voiture."
+  },
+  {
+   "id": "4e72946011",
+   "es": "el avión",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "l'avion"
+  },
+  {
+   "id": "9795b66cb9",
+   "es": "Voy a París en avión.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je vais à Paris en avion."
+  },
+  {
+   "id": "f086e3f267",
+   "es": "el metro",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le métro"
+  },
+  {
+   "id": "0aad7c570d",
+   "es": "el subte",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le métro"
+  },
+  {
+   "id": "9b7cd45726",
+   "es": "Toma el metro todos los días.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il prend le métro tous les jours."
+  },
+  {
+   "id": "c46f989d64",
+   "es": "la bici",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "le vélo"
+  },
+  {
+   "id": "33aa9c7e94",
+   "es": "la bicicleta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le vélo"
+  },
+  {
+   "id": "bc3d91221d",
+   "es": "Mi hermana va a la escuela en bici.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ma sœur va à l'école à vélo."
+  },
+  {
+   "id": "b47addcc17",
+   "es": "a pie",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "à pied"
+  },
+  {
+   "id": "3577275ed2",
+   "es": "caminando",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "à pied"
+  },
+  {
+   "id": "10599fca37",
+   "es": "Es cerca: voy a pie.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "C'est près: je vais à pied."
+  },
+  {
+   "id": "43a4caf12a",
+   "es": "tomar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "prendre"
+  },
+  {
+   "id": "de1f454e62",
+   "es": "agarrar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "prendre"
+  },
+  {
+   "id": "23cfc0eeb7",
+   "es": "Vamos a tomar el tren.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Nous allons prendre le train."
+  },
+  {
+   "id": "31de95422e",
+   "es": "el pasaje",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "le billet"
+  },
+  {
+   "id": "0d9305aaa7",
+   "es": "el boleto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le billet"
+  },
+  {
+   "id": "8742eb10b4",
+   "es": "el billete",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le billet"
+  },
+  {
+   "id": "e1e65e83d0",
+   "es": "Un pasaje a Marsella, por favor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Un billet pour Marseille, s'il vous plaît."
+  },
+  {
+   "id": "c7775e500f",
+   "es": "irse",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "partir"
+  },
+  {
+   "id": "045c42e8a7",
+   "es": "salir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "partir"
+  },
+  {
+   "id": "7e484747a2",
+   "es": "Me voy a ir mañana por la mañana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je vais partir demain matin."
+  },
+  {
+   "id": "e702f3b939",
+   "es": "quedarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "rester"
+  },
+  {
+   "id": "211c748e4b",
+   "es": "Esta noche me voy a quedar en casa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ce soir, je vais rester à la maison."
+  },
+  {
+   "id": "afbfa50610",
+   "es": "visitar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "visiter"
+  },
+  {
+   "id": "de452882ce",
+   "es": "Vamos a visitar el museo.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "On va visiter le musée."
+  },
+  {
+   "id": "e10d5578d4",
+   "es": "esta noche",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ce soir"
+  },
+  {
+   "id": "d368999405",
+   "es": "Esta noche vamos al cine.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ce soir, on va au cinéma."
+  },
+  {
+   "id": "f6c47f6cca",
+   "es": "este fin de semana",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ce week-end"
+  },
+  {
+   "id": "96119d0de4",
+   "es": "Este fin de semana voy a visitar Lyon.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ce week-end, je vais visiter Lyon."
+  },
+  {
+   "id": "658a7b3f1e",
+   "es": "la semana que viene",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la semaine prochaine"
+  },
+  {
+   "id": "f4b2612b54",
+   "es": "la próxima semana",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la semaine prochaine"
+  },
+  {
+   "id": "945abaf137",
+   "es": "La semana que viene nos vamos a ir.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La semaine prochaine, nous allons partir."
+  },
+  {
+   "id": "213c9bf7cb",
+   "es": "el viaje",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "le voyage"
+  },
+  {
+   "id": "9e40a46a72",
+   "es": "¡Buen viaje, Julie!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Bon voyage, Julie!"
+  },
+  {
+   "id": "2dd32e5487",
+   "es": "las vacaciones",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "les vacances"
+  },
+  {
+   "id": "376a4c4723",
+   "es": "En agosto me voy de vacaciones.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "En août, je pars en vacances."
+  },
+  {
+   "id": "bbd0cdd566",
+   "es": "vamos a",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "on va"
+  },
+  {
+   "id": "bf8bd17aed",
+   "es": "¿Vamos a la playa?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "On va à la plage?"
+  },
+  {
+   "id": "078f91fbc8",
+   "es": "ahora",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "maintenant"
+  },
+  {
+   "id": "7ce182774d",
+   "es": "Tomo el autobús ahora.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je prends le bus maintenant."
+  },
+  {
+   "id": "39abe3ca5c",
+   "es": "En bus, en train, à pied",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1cc6f0e190",
+   "es": "Nombrar los medios de transporte y decir cómo vas a un lugar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "06afa7a66c",
+   "es": "Para decir cómo viajas, con los transportes con motor se usa en: en bus, en train, en voiture, en avion, en métro. Pero se dice à pied y à vélo. Ojo con la pronunciación: en bus la s final sí suena (es una excepción), y en en avion hay liaison: la n de en se une con la a de avion.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a7c926ee36",
+   "es": "Voy a la estación en autobús.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Je vais à la gare en bus."
+  },
+  {
+   "id": "0219c0ffb4",
+   "es": "Voy al trabajo a pie.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je vais au travail à pied."
+  },
+  {
+   "id": "1a36f782cb",
+   "es": "Dices en bus, en train, en voiture, en avion y en métro.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a75ff91965",
+   "es": "Pero dices à pied y à vélo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "38a565f194",
+   "es": "¿Qué significa «le train»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "26bfc52f92",
+   "es": "Voy al trabajo en autobús.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je vais au travail en bus."
+  },
+  {
+   "id": "45896b4da8",
+   "es": "Con los transportes con motor se usa en: en bus, en train, en voiture.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "en"
+  },
+  {
+   "id": "adce76855a",
+   "es": "Léa va a la escuela a pie.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Léa va à l'école à pied."
+  },
+  {
+   "id": "07964feb2d",
+   "es": "A pie se dice à pied, nunca «en pied». La d final no suena.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "à"
+  },
+  {
+   "id": "ea46901c75",
+   "es": "En en avion hay liaison: la n de en se une con avion.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Je vais à Lyon en avion."
+  },
+  {
+   "id": "5a75288615",
+   "es": "Vamos a la playa en auto.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Nous allons à la plage en voiture."
+  },
+  {
+   "id": "91d1a357df",
+   "es": "Mi hermano va al trabajo en bici.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mon frère va au travail à vélo."
+  },
+  {
+   "id": "86d7bf708c",
+   "es": "Je prends le train",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "64657e45b1",
+   "es": "Conjugar prendre y comprar un pasaje.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3a447b33c8",
+   "es": "Prendre (tomar) es irregular. Je prends, tu prends e il prend suenan igual: la s y la d finales no se pronuncian y termina en una vocal nasal. En plural cambia: nous prenons, vous prenez, ils prennent (en ils prennent suena la doble n). Le billet es el pasaje o la entrada (y también el billete de dinero). Maintenant es ahora.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "509a3e9378",
+   "es": "Tomamos el tren.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Nous prenons le train."
+  },
+  {
+   "id": "535249fe82",
+   "es": "Ahora ellos toman el metro.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ils prennent le métro maintenant."
+  },
+  {
+   "id": "c826765836",
+   "es": "Conjugas prendre: je prends, nous prenons, ils prennent.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4fec3b089a",
+   "es": "Pides un billet pour Lyon, s'il vous plaît.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "79cdf1a7ae",
+   "es": "¿Qué significa «prendre»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "021181d13e",
+   "es": "buscar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d57ff0a999",
+   "es": "mirar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cda116a0b9",
+   "es": "¿Qué significa «le billet»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "56d7adb03f",
+   "es": "Tomamos el tren a las ocho.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Nous prenons le train à huit heures."
+  },
+  {
+   "id": "e620488747",
+   "es": "Con nous, la terminación es -ons: nous prenons.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "prenons"
+  },
+  {
+   "id": "0fb6e3e615",
+   "es": "Ellos toman el metro.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ils prennent le métro."
+  },
+  {
+   "id": "35a42b4a0a",
+   "es": "Con ils: ils prennent, con doble n. La terminación -ent no suena.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "prennent"
+  },
+  {
+   "id": "e6e602b66f",
+   "es": "En ils prennent suena la n doble; il prend termina en vocal nasal, sin la d.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Ils prennent le bus."
+  },
+  {
+   "id": "a2a16a4377",
+   "es": "tomamos",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "nous prenons"
+  },
+  {
+   "id": "e596eebfde",
+   "es": "ustedes toman",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "vous prenez"
+  },
+  {
+   "id": "2193b9bc9c",
+   "es": "ellos toman",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "ils prennent"
+  },
+  {
+   "id": "5b9dfafc42",
+   "es": "Un pasaje a Lyon, por favor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Un billet pour Lyon, s'il vous plaît."
+  },
+  {
+   "id": "f92b0d9470",
+   "es": "El pasaje es le billet. Para el destino se usa pour: pour Lyon.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "billet"
+  },
+  {
+   "id": "04467a64e9",
+   "es": "Ahora tomamos el metro.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Maintenant, nous prenons le métro."
+  },
+  {
+   "id": "42292596a9",
+   "es": "¿Tomas el autobús o el tren? (Responde que tomas el tren.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu prends le bus ou le train?"
+  },
+  {
+   "id": "7063254647",
+   "es": "Je vais partir",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8078307445",
+   "es": "Contar planes con aller + infinitivo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "fcb0d3a2ab",
+   "es": "Para hablar de un plan cercano se usa aller en presente + infinitivo, igual que «ir a» en español: je vais partir, tu vas rester, il va visiter. Entre amigos, on va + infinitivo es la forma más común de decir «vamos a»: on va prendre le train. En la negación, ne… pas rodea a aller: je ne vais pas partir. Ojo: rester es quedarse, no «restar».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e340547a25",
+   "es": "Me voy a ir mañana.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je vais partir demain."
+  },
+  {
+   "id": "f6edfd3cb7",
+   "es": "Cuentas un plan con aller + infinitivo: je vais partir.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "42f5e96304",
+   "es": "Dices «vamos a…» con on va: on va rester.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "07b34528e5",
+   "es": "¿Qué significa «partir»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c6c44c1ff3",
+   "es": "¿Qué significa «rester»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "77fb82d38c",
+   "es": "restar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5530c12417",
+   "es": "Falso amigo: rester es quedarse, no restar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "rester"
+  },
+  {
+   "id": "f5c440cea2",
+   "es": "Mañana voy a visitar París.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Demain, je vais visiter Paris."
+  },
+  {
+   "id": "c5a98cd4ab",
+   "es": "Con je: je vais + infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vais"
+  },
+  {
+   "id": "b75b37f24d",
+   "es": "Llueve: nos vamos a quedar en casa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il pleut: on va rester à la maison."
+  },
+  {
+   "id": "5ecadd6927",
+   "es": "Quedarse es rester; después de on va va el infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "rester"
+  },
+  {
+   "id": "39cae1cb31",
+   "es": "Il va y ils vont suenan distinto: escucha el final, va o vont.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Ils vont rester."
+  },
+  {
+   "id": "c40fff833e",
+   "es": "Mañana vamos a visitar el museo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Nous allons visiter le musée demain."
+  },
+  {
+   "id": "8de359e169",
+   "es": "¿Te vas a ir mañana? (Responde que no, que te vas a quedar.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu vas partir demain?"
+  },
+  {
+   "id": "6400b27302",
+   "es": "Ce soir, ce week-end",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e7206b241b",
+   "es": "Ubicar los planes en el tiempo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "211f58d67b",
+   "es": "Ce soir es esta noche; ce week-end, este fin de semana; la semaine prochaine, la semana que viene (prochaine va después de semaine). No confundas ce soir (esta noche) con le soir (por la noche, todos los días). Con estos marcadores se usa el futuro próximo: ce soir, je vais rester à la maison.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e6402f2f56",
+   "es": "La semana que viene me voy a ir.",
+   "kinds": [
+    "example"
+   ],
+   "target": "La semaine prochaine, je vais partir."
+  },
+  {
+   "id": "f79ec0f06e",
+   "es": "Ubicas un plan con ce soir, ce week-end o la semaine prochaine.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f6711f7409",
+   "es": "Distingues ce soir (esta noche) de le soir (todas las noches).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8953c3465a",
+   "es": "¿Qué significa «ce soir»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0f24a425b4",
+   "es": "Ce soir es esta noche; le soir, la noche en general.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ce soir"
+  },
+  {
+   "id": "804e3ced46",
+   "es": "¿Qué significa «la semaine prochaine»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d116e9de6f",
+   "es": "Esta noche voy al cine con Léa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ce soir, je vais au cinéma avec Léa."
+  },
+  {
+   "id": "4bfc6dad01",
+   "es": "Esta noche es ce soir. Le soir es «por la noche» como costumbre.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Ce soir"
+  },
+  {
+   "id": "57c47f6a4f",
+   "es": "Escucha ce o le: ce week-end es este fin de semana.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "On va partir ce week-end."
+  },
+  {
+   "id": "ef48eba8b6",
+   "es": "Dos amigos hablan de sus planes para el fin de semana.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u17-week-end"
+  },
+  {
+   "id": "260f7f6892",
+   "es": "Antoine",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.a1-u17-week-end"
+  },
+  {
+   "id": "b7be094907",
+   "es": "¿Qué va a hacer Antoine este fin de semana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u17-week-end"
+  },
+  {
+   "id": "560aac2f2e",
+   "es": "Visitar Lyon con su hermana.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u17-week-end"
+  },
+  {
+   "id": "2ca1601a70",
+   "es": "Quedarse en casa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "23d9e3ccfb",
+   "es": "Ir al cine con Julie.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c3da487560",
+   "es": "Visitar París con su papá.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8102e7afa0",
+   "es": "Antoine dice «Je vais visiter Lyon avec ma sœur».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u17-week-end"
+  },
+  {
+   "id": "61c68c8479",
+   "es": "¿Cómo van a viajar Antoine y su hermana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u17-week-end"
+  },
+  {
+   "id": "d1d219a885",
+   "es": "En tren.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u17-week-end"
+  },
+  {
+   "id": "3ed90da133",
+   "es": "En auto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "22a7fa3705",
+   "es": "En avión.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fce870149d",
+   "es": "En bici.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "36d5438028",
+   "es": "Antoine dice «On va prendre le train samedi».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u17-week-end"
+  },
+  {
+   "id": "72b8a49815",
+   "es": "¿Qué van a hacer esta noche?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u17-week-end"
+  },
+  {
+   "id": "b0a0e44088",
+   "es": "Antoine se queda en casa y Julie va al cine en bici.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u17-week-end"
+  },
+  {
+   "id": "f5fc657c6b",
+   "es": "Los dos van al cine.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "004a01e037",
+   "es": "Antoine va al cine y Julie se queda en casa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2a0257813e",
+   "es": "Los dos toman el tren.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1a337df547",
+   "es": "Antoine dice «Ce soir, je vais rester à la maison» y Julie, «Je vais au cinéma à vélo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u17-week-end"
+  },
+  {
+   "id": "c175b1ff0d",
+   "es": "La semana que viene voy a visitar Marsella.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "La semaine prochaine, je vais visiter Marseille."
+  },
+  {
+   "id": "b28ab9cf6d",
+   "es": "¿Qué vas a hacer esta noche? (Responde que te vas a quedar en casa.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce que tu vas faire ce soir?"
+  },
+  {
+   "id": "1c0ec0aa99",
+   "es": "Les vacances",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "756989c39a",
+   "es": "Hablar de un viaje y de las vacaciones.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "780ff2c719",
+   "es": "Les vacances va siempre en plural (la s final no suena): partir en vacances es irse de vacaciones. Le voyage es el viaje y voyager, el verbo. Para despedir a alguien que viaja: bon voyage! En Francia muchas familias se van de vacaciones en julio o en agosto.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4458b86b92",
+   "es": "¡Buen viaje!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Bon voyage!"
+  },
+  {
+   "id": "2a049e473a",
+   "es": "En agosto nos vamos a ir de vacaciones.",
+   "kinds": [
+    "example"
+   ],
+   "target": "En août, on va partir en vacances."
+  },
+  {
+   "id": "043f801d6b",
+   "es": "Dices les vacances siempre en plural: partir en vacances.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "42f13b423e",
+   "es": "Despides a un viajero con bon voyage!",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a32ed28185",
+   "es": "¿Qué significa «les vacances»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5e51354acd",
+   "es": "¿Qué significa «le voyage»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9e4eaafefa",
+   "es": "¡Buen viaje, Paul!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Bon voyage, Paul!"
+  },
+  {
+   "id": "954b28f1da",
+   "es": "En vacances la s final no suena; en en avion, la n se une a la vocal.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Je pars en vacances."
+  },
+  {
+   "id": "191d779ae0",
+   "es": "Un mensaje de Camille a su amigo Nicolas.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u17-vacances"
+  },
+  {
+   "id": "0e66709810",
+   "es": "¿Con quién se va de vacaciones Camille?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u17-vacances"
+  },
+  {
+   "id": "73f899885b",
+   "es": "Con sus padres.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u17-vacances"
+  },
+  {
+   "id": "5aff803ab6",
+   "es": "Con Nicolas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "aa4bf30542",
+   "es": "Escribe «je pars en vacances à Nice avec mes parents».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u17-vacances"
+  },
+  {
+   "id": "3fa9b455fc",
+   "es": "¿Cómo van a viajar a Niza?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u17-vacances"
+  },
+  {
+   "id": "52e2bcfd19",
+   "es": "En avión, porque en auto es lejos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u17-vacances"
+  },
+  {
+   "id": "40c6eaa47e",
+   "es": "En tren, porque es más barato.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "59db7124c4",
+   "es": "En autobús.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0d072029ae",
+   "es": "Camille escribe «On va prendre l'avion: en voiture, c'est loin».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u17-vacances"
+  },
+  {
+   "id": "a686dd52bf",
+   "es": "¿Cuánto tiempo se van a quedar?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u17-vacances"
+  },
+  {
+   "id": "8aa0b6b2a9",
+   "es": "Dos semanas.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u17-vacances"
+  },
+  {
+   "id": "205aed48ac",
+   "es": "Un fin de semana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "36c88ba5d4",
+   "es": "Dos días.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1bcf1fba09",
+   "es": "Todo julio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "86474f6158",
+   "es": "Escribe «Nous allons rester deux semaines».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u17-vacances"
+  },
+  {
+   "id": "8e873447b5",
+   "es": "Nos vamos a ir de vacaciones en julio.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Nous allons partir en vacances en juillet."
+  },
+  {
+   "id": "2694fad1f8",
+   "es": "En julio me voy de vacaciones a Niza.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "En juillet, je pars en vacances à Nice."
+  },
+  {
+   "id": "e4762b6f80",
+   "es": "¿Cómo vas a viajar? (Responde que vas a tomar el tren.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Comment est-ce que tu vas voyager?"
+  },
+  {
+   "id": "63a51bb882",
+   "es": "Tus planes",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "52243e9d2c",
+   "es": "Cuenta tus planes para el fin de semana o las vacaciones: adónde vas, con quién y en qué medio de transporte.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "4262f54b4c",
+   "es": "Usas aller + infinitivo (je vais visiter…, on va prendre…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "f63f02b36b",
+   "es": "Nombras un medio de transporte (le train, en voiture, à pied…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "43af51fa53",
+   "es": "Uso aller conjugado + infinitivo para el futuro cercano.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "22d0c8e219",
+   "es": "Uso prendre con los transportes: prendre le train.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "83ee8dea89",
+   "es": "Texto libre: yo",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "b42b15cf39",
+   "es": "Escribe un texto libre sobre ti: quién eres, tu familia, tu día, lo que te gusta y tus planes. No hay respuesta correcta: compara con el modelo y revisa la lista.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "4009c759db",
+   "es": "Pista: cuenta algo que te gusta (j'aime…, j'adore…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "1783d8796e",
+   "es": "Pista: cuenta un plan (je vais + infinitivo)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "97b89432b0",
+   "es": "Pista: unas 40 palabras",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "3b6e05dac8",
+   "es": "Me presento y hablo de mi familia.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "bd1aa36cef",
+   "es": "Cuento lo que me gusta con el artículo (le foot, la musique).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "44aba9c578",
+   "es": "Cuento un plan con je vais + infinitivo.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "fr.stim.a1-u17-week-end": {
+   "setting": "Dos amigos hablan de sus planes para el fin de semana.",
+   "lines": [
+    "Julie: Salut, Antoine! Qu'est-ce que tu vas faire ce week-end?",
+    "Antoine: Je vais visiter Lyon avec ma sœur. On va prendre le train samedi.",
+    "Julie: Et ce soir?",
+    "Antoine: Ce soir, je vais rester à la maison. Et toi?",
+    "Julie: Moi, je vais au cinéma à vélo."
+   ]
+  },
+  "fr.stim.a1-u17-vacances": {
+   "setting": "Un mensaje de Camille a su amigo Nicolas.",
+   "lines": [
+    "Salut, Nicolas!",
+    "Samedi, je pars en vacances à Nice avec mes parents.",
+    "On va prendre l'avion: en voiture, c'est loin.",
+    "Nous allons rester deux semaines.",
+    "Et toi, tu vas partir en juillet?",
+    "À bientôt! Camille"
+   ]
+  }
+ }
+}

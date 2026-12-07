@@ -18,6 +18,11 @@ import { Text, spacing } from '@/design-system';
 
 export interface SessionLanguage {
   language: LanguageConfig;
+  /**
+   * Idioma de las traducciones y consignas: el de origen del curso (en-from-pt → 'pt', fr-from-en →
+   * 'en'). Sin curso, el de apoyo del idioma (shared/languages.ts `support`) o español.
+   */
+  supportCode?: string;
   /** Diccionario de lecturas; null si el idioma no usa caracteres chinos. */
   readings: ReadingDictionary | null;
   /** Japonés: palabras del banco (texto → romaji) para el teclado japonés (japaneseIme.ts). */

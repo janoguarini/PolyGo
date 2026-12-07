@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMemo } from 'react';
 
 import { useAuth } from '@/features/auth/AuthProvider';
 import { useMyProfile } from '@/features/profile/hooks';
@@ -32,9 +33,8 @@ import {
   type SubmitInput,
 } from './lessonOutbox';
 import { reviewAnswerQueue } from './reviewAnswerQueue';
-import { activeCourseOf, type CourseDef } from '@shared/courses';
+import { activeCourseOf, courseLanguageConfig, type CourseDef } from '@shared/courses';
 import { retryDelayMs } from '@shared/retryPolicy';
-import { languageConfig } from '@shared/languages';
 
 /**
  * Claves de caché. Lo que depende del contenido (camino, banco de palabras, palabras, palabra del día,
@@ -58,9 +58,16 @@ export const learningKeys = {
     ['learning', 'activity', userId, from, to] as const,
 };
 
-/** Idioma que estudiás (configuración de shared/languages.ts). */
+/**
+ * Idioma que estudiás (configuración de shared/languages.ts), con el apoyo del curso: en un curso desde
+ * inglés (fr-from-en) las consignas y etiquetas van en inglés.
+ */
 export function useStudyLanguage() {
-  return languageConfig(useIdentity().language);
+  const course = useStudyCourse();
+  const code = course?.code;
+  // Mismo objeto mientras no cambie el curso (lo usan dependencias de memos y efectos).
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  return useMemo(() => courseLanguageConfig(course), [code]);
 }
 
 /** Curso que estudiás (el activo del perfil; puede no ser el por defecto de su idioma). */

@@ -80,6 +80,29 @@ const EXTRA_COURSES: CourseDef[] = [
     status: 'available',
     levels: ['A1', 'A2', 'B1', 'B2'],
   },
+  /**
+   * Francés para angloparlantes (docs/FROM_EN.md; prefijo fre, 20270313120000_from_en_courses.sql):
+   * el francés de siempre con el apoyo en inglés. Oculto hasta cargarlo y publicarlo.
+   */
+  {
+    code: 'fr-from-en',
+    target: 'fr',
+    source: 'en',
+    isDefault: false,
+    position: 12,
+    status: 'hidden',
+    levels: ['A1', 'A2', 'B1'],
+  },
+  /** Portugués de Brasil para angloparlantes (docs/FROM_EN.md; prefijo pte). Oculto. */
+  {
+    code: 'pt-from-en',
+    target: 'pt',
+    source: 'en',
+    isDefault: false,
+    position: 13,
+    status: 'hidden',
+    levels: ['A1', 'A2', 'B1'],
+  },
 ];
 
 /** Todos los cursos, también los ocultos (para reconocer un curso activo o inscripto). */
@@ -87,6 +110,30 @@ export const ALL_COURSES: readonly CourseDef[] = [...DEFAULT_COURSES, ...EXTRA_C
 
 /** Idioma de destino de un curso (con su configuración). */
 export const courseLanguage = (course: CourseDef): LanguageConfig => languageConfig(course.target);
+
+/** Nombre en inglés del idioma de destino (consignas de un curso con apoyo en inglés). */
+const ENGLISH_NAMES: Record<string, string> = {
+  fr: 'French',
+  it: 'Italian',
+  pt: 'Portuguese',
+  zh: 'Chinese',
+  de: 'German',
+  ja: 'Japanese',
+  es: 'Spanish',
+};
+
+/**
+ * Configuración del idioma que se estudia en un curso: la del destino y, si el curso se enseña desde
+ * el inglés sin que el idioma lo declare (fr-from-en, docs/FROM_EN.md), el apoyo en inglés.
+ */
+export function courseLanguageConfig(course: CourseDef | undefined): LanguageConfig {
+  const language = languageConfig(course?.target);
+  if (!course || course.source !== 'en' || language.support) return language;
+  return {
+    ...language,
+    support: { code: 'en', targetName: ENGLISH_NAMES[language.code] ?? language.code },
+  };
+}
 
 /** Disponibilidad del curso: la suya o, sin ella, la del idioma de destino. */
 export const courseStatus = (course: CourseDef): LanguageStatus =>

@@ -1,0 +1,1666 @@
+{
+ "unit": "a2-u08",
+ "level": "A2",
+ "titleTarget": "Saúde",
+ "strings": [
+  {
+   "id": "5839914705",
+   "es": "Salud y bienestar",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Saúde"
+  },
+  {
+   "id": "51ac70d1da",
+   "es": "Estar com dor de…, el cuerpo, los síntomas, la farmacia, pedir una cita y el imperativo para indicaciones y consejos.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "6175f39f36",
+   "es": "Puedes decir qué te duele y qué síntomas tienes, pedir una cita, entender indicaciones de un remedio y dar consejos de salud.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "f76bbf087d",
+   "es": "Imperativo · estar com dor de",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "4c73ab585c",
+   "es": "«Me duele la cabeza» se dice estou com dor de cabeça. Para indicaciones y consejos se usa el imperativo (con você): -ar → -e (tome, descanse, evite); -er / -ir → -a (beba, coma, abra). Negativo: não tome. Entre amigos también se oye toma, bebe.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "cfff26e228",
+   "es": "Me duele la cabeza.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Estou com dor de cabeça."
+  },
+  {
+   "id": "4bdc0d41c6",
+   "es": "Toma este remedio y toma mucha agua.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Tome este remédio e beba muita água."
+  },
+  {
+   "id": "d0a03783bf",
+   "es": "No comas mucho hoy.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Não coma muito hoje."
+  },
+  {
+   "id": "67f047db15",
+   "es": "dolor",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "dor"
+  },
+  {
+   "id": "f5cbe7d881",
+   "es": "cabeza",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "cabeça"
+  },
+  {
+   "id": "db6e1f57fa",
+   "es": "panza / barriga",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "barriga"
+  },
+  {
+   "id": "e7ec931fce",
+   "es": "panza",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "barriga"
+  },
+  {
+   "id": "e0dc16b8b4",
+   "es": "estómago",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "barriga"
+  },
+  {
+   "id": "e218a290e6",
+   "es": "Me duele la panza.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Estou com dor de barriga."
+  },
+  {
+   "id": "ab07f6b269",
+   "es": "garganta",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "garganta"
+  },
+  {
+   "id": "f49ea3fca0",
+   "es": "Me duele la garganta.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Estou com dor de garganta."
+  },
+  {
+   "id": "784166b890",
+   "es": "espalda",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "costas"
+  },
+  {
+   "id": "195a4b3d82",
+   "es": "Me duele la espalda.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Estou com dor nas costas."
+  },
+  {
+   "id": "9200ad2e1a",
+   "es": "diente",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "dente"
+  },
+  {
+   "id": "e54e2cd3d6",
+   "es": "muela",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "dente"
+  },
+  {
+   "id": "753e6b7b06",
+   "es": "Me duele una muela.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Estou com dor de dente."
+  },
+  {
+   "id": "12f47127ad",
+   "es": "fiebre",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "febre"
+  },
+  {
+   "id": "ab076debae",
+   "es": "Él tiene fiebre.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ele está com febre."
+  },
+  {
+   "id": "d9809f0559",
+   "es": "resfrío",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "resfriado"
+  },
+  {
+   "id": "5e38a8f23f",
+   "es": "resfriado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "resfriado"
+  },
+  {
+   "id": "218a2eb8c2",
+   "es": "resfriada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "resfriado"
+  },
+  {
+   "id": "7dd485617d",
+   "es": "Estoy resfriado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Estou com um resfriado."
+  },
+  {
+   "id": "757a69a5fd",
+   "es": "remedio / medicamento",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "remédio"
+  },
+  {
+   "id": "22521a87b2",
+   "es": "remedio",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "remédio"
+  },
+  {
+   "id": "647bfaaf05",
+   "es": "medicamento",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "remédio"
+  },
+  {
+   "id": "64f4155788",
+   "es": "Toma el remedio después del almuerzo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tome o remédio depois do almoço."
+  },
+  {
+   "id": "871218d9cd",
+   "es": "farmacia",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "farmácia"
+  },
+  {
+   "id": "edfb221436",
+   "es": "La farmacia está en la esquina.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "A farmácia fica na esquina."
+  },
+  {
+   "id": "c298c399f6",
+   "es": "toma / tome",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "tome"
+  },
+  {
+   "id": "deb4259439",
+   "es": "tomá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tome"
+  },
+  {
+   "id": "9aa3cf7622",
+   "es": "tomá / tome",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tome"
+  },
+  {
+   "id": "861ef6e67f",
+   "es": "toma",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tome"
+  },
+  {
+   "id": "2129bfdecd",
+   "es": "Toma una pastilla.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tome um comprimido."
+  },
+  {
+   "id": "e2eb4c0474",
+   "es": "toma (un líquido) / bebe",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "beba"
+  },
+  {
+   "id": "872645a753",
+   "es": "bebé",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "beba"
+  },
+  {
+   "id": "3bac6d22d4",
+   "es": "tomá (un líquido) / bebé",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "beba"
+  },
+  {
+   "id": "0a8a32b655",
+   "es": "bebe",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "beba"
+  },
+  {
+   "id": "dff408d8f4",
+   "es": "Toma mucha agua.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Beba muita água."
+  },
+  {
+   "id": "9aec005c1c",
+   "es": "descansa / descanse",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "descanse"
+  },
+  {
+   "id": "c9e0cb8124",
+   "es": "descansá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "descanse"
+  },
+  {
+   "id": "b15faaaa69",
+   "es": "descansá / descanse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "descanse"
+  },
+  {
+   "id": "850bfa03d7",
+   "es": "descansa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "descanse"
+  },
+  {
+   "id": "9e1d3b7934",
+   "es": "Descansa en casa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Descanse em casa."
+  },
+  {
+   "id": "20d351ca81",
+   "es": "evita / evite",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "evite"
+  },
+  {
+   "id": "bc261986cd",
+   "es": "evitá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "evite"
+  },
+  {
+   "id": "d579e38362",
+   "es": "evitá / evite",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "evite"
+  },
+  {
+   "id": "6c564b0e8b",
+   "es": "evita",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "evite"
+  },
+  {
+   "id": "94fcc8a425",
+   "es": "Evita el café por la noche.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Evite café à noite."
+  },
+  {
+   "id": "ab02d4cdcc",
+   "es": "¡que te mejores!",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "melhoras!"
+  },
+  {
+   "id": "82154942cb",
+   "es": "que te mejores",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "melhoras!"
+  },
+  {
+   "id": "1cb082f8e9",
+   "es": "¡que se mejore!",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "melhoras!"
+  },
+  {
+   "id": "ccceef5ecd",
+   "es": "¿Estás enfermo? ¡Que te mejores!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Você está doente? Melhoras!"
+  },
+  {
+   "id": "45263af738",
+   "es": "cita (médica)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "consulta"
+  },
+  {
+   "id": "dc453d0c72",
+   "es": "turno",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "consulta"
+  },
+  {
+   "id": "999876641f",
+   "es": "cita médica",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "consulta"
+  },
+  {
+   "id": "ffa563da72",
+   "es": "turno (médico)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "consulta"
+  },
+  {
+   "id": "76ba03ff49",
+   "es": "cita",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "consulta"
+  },
+  {
+   "id": "5254446b4f",
+   "es": "Pedí cita para mañana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Marquei uma consulta para amanhã."
+  },
+  {
+   "id": "735a0cf6d9",
+   "es": "Estou com dor de cabeça",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c83e71636e",
+   "es": "Decir qué te duele.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f27dfe2999",
+   "es": "«Me duele…» se dice estou com dor de…: estou com dor de cabeça, de garganta, de dente. Con la espalda va nas: estou com dor nas costas. Falso amigo: costas es la «espalda».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "39e1922bc9",
+   "es": "A él le duele la espalda.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ele está com dor nas costas."
+  },
+  {
+   "id": "4cf72c5c93",
+   "es": "Dices qué te duele: estou com dor de…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d315962e45",
+   "es": "Sabes que costas es «espalda».",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9da5013346",
+   "es": "¿Qué significa «costas»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "65fa568dbb",
+   "es": "costa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ec78b25724",
+   "es": "costillas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9be6879cff",
+   "es": "cuello",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f58f20609b",
+   "es": "Falso amigo: costas es la espalda.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "costas"
+  },
+  {
+   "id": "d6591019b1",
+   "es": "¿Qué significa «dor»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d733d1c8a8",
+   "es": "Con la espalda: dor nas costas.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "nas"
+  },
+  {
+   "id": "4e22ef469f",
+   "es": "🤕",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "O que você tem? (🤕)"
+  },
+  {
+   "id": "8d69052f59",
+   "es": "¿Qué te pasa? (Responde que te duele la cabeza.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que você tem? (🤕)"
+  },
+  {
+   "id": "3b7d0b9745",
+   "es": "Febre e resfriado",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "39917d2b14",
+   "es": "Contar tus síntomas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "97bdb673b6",
+   "es": "Con estar com se dicen los síntomas: estou com febre (tengo fiebre), estou com um resfriado (estoy resfriado). En Brasil gripe es una gripe fuerte; un resfrío común es um resfriado.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "644bfd0a4d",
+   "es": "Tengo fiebre desde ayer.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Estou com febre desde ontem."
+  },
+  {
+   "id": "57ba606eb4",
+   "es": "Creo que es un resfrío.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Acho que é um resfriado."
+  },
+  {
+   "id": "b877c2ba3b",
+   "es": "Cuentas síntomas con estou com…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d602202bc4",
+   "es": "Distingues resfriado y gripe.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a60830e6e5",
+   "es": "Mi hija tiene fiebre: 38 grados.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A minha filha está com febre: 38 graus."
+  },
+  {
+   "id": "f5a1bfc5a2",
+   "es": "En el consultorio de una médica.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u8-consulta"
+  },
+  {
+   "id": "173826f5a7",
+   "es": "Médica",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a2-u8-consulta"
+  },
+  {
+   "id": "a432d817e8",
+   "es": "Pedro",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a2-u8-consulta"
+  },
+  {
+   "id": "a5abf194ed",
+   "es": "¿Qué síntomas tiene Pedro?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u8-consulta"
+  },
+  {
+   "id": "e1ced96995",
+   "es": "Dolor de garganta y un poco de fiebre",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u8-consulta"
+  },
+  {
+   "id": "b94f73d666",
+   "es": "Dolor de cabeza y de espalda",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "06479962fa",
+   "es": "Dolor de panza",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3ec4f58d0b",
+   "es": "Mucha fiebre y tos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "27e4e51877",
+   "es": "Pedro dice: «Estou com dor de garganta e um pouco de febre desde ontem».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u8-consulta"
+  },
+  {
+   "id": "cb500771f7",
+   "es": "¿Qué tiene Pedro según la médica?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u8-consulta"
+  },
+  {
+   "id": "b43d8e8995",
+   "es": "Un resfrío",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u8-consulta"
+  },
+  {
+   "id": "3f026b5be8",
+   "es": "Una gripe fuerte",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "29c17feb7f",
+   "es": "Una infección grave",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "22b028da10",
+   "es": "La médica dice: «É um resfriado».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u8-consulta"
+  },
+  {
+   "id": "be7b8f246a",
+   "es": "Clara le escribe a su compañera de trabajo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u8-mensagem"
+  },
+  {
+   "id": "9ccd160924",
+   "es": "¿Por qué Clara no va a trabajar?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u8-mensagem"
+  },
+  {
+   "id": "25c243d616",
+   "es": "Le duele mucho la panza",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u8-mensagem"
+  },
+  {
+   "id": "5456f94f7a",
+   "es": "Tiene fiebre",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ee0b962d99",
+   "es": "Le duele la espalda",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "04d9d73b6e",
+   "es": "Tiene que ir al dentista",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5536baf19c",
+   "es": "Clara escribe: «Estou com uma dor de barriga horrível».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u8-mensagem"
+  },
+  {
+   "id": "e573f1c327",
+   "es": "🤒 febre",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "Como você está? (🤒 febre)"
+  },
+  {
+   "id": "3cf065129b",
+   "es": "¿Cómo estás? (Responde que tienes fiebre.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Como você está? (🤒 febre)"
+  },
+  {
+   "id": "259aadf12e",
+   "es": "Tome o remédio",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f56afdae9b",
+   "es": "Entender y dar indicaciones con el imperativo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1df7d11e5e",
+   "es": "El imperativo con você: los verbos en -ar terminan en -e (tomar → tome) y los en -er / -ir, en -a (beber → beba). Remédio es «remedio» o «medicamento». Se compra na farmácia.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7de2db6216",
+   "es": "Toma una pastilla cada ocho horas.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Tome um comprimido de oito em oito horas."
+  },
+  {
+   "id": "5c3023188f",
+   "es": "Entiendes indicaciones: tome, beba.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2218adc274",
+   "es": "Compras un remedio en la farmacia.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8e2ccd84b4",
+   "es": "¿Qué significa «remédio»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "262298dc64",
+   "es": "receta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e4e3f6b4bb",
+   "es": "Toma este remedio cada ocho horas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tome este remédio de oito em oito horas."
+  },
+  {
+   "id": "99f1b99cf8",
+   "es": "Imperativo con você de tomar: tome.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Tome"
+  },
+  {
+   "id": "8c4f29d626",
+   "es": "Toma mucha agua, por favor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Beba muita água, por favor."
+  },
+  {
+   "id": "c3a5fc30bd",
+   "es": "Imperativo de beber con você: beba.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Beba"
+  },
+  {
+   "id": "a6445fad02",
+   "es": "Las indicaciones de un remedio para el dolor.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u8-bula"
+  },
+  {
+   "id": "54d97b29ba",
+   "es": "¿Cada cuánto se toma el remedio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u8-bula"
+  },
+  {
+   "id": "e66f28655b",
+   "es": "Cada seis horas",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u8-bula"
+  },
+  {
+   "id": "ed1869533e",
+   "es": "Cada ocho horas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "81f3e28164",
+   "es": "Una vez por día",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b693765927",
+   "es": "Cuatro veces por hora",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b67319c137",
+   "es": "Las indicaciones dicen: «tome um comprimido de seis em seis horas».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u8-bula"
+  },
+  {
+   "id": "87322c494d",
+   "es": "¿Qué hay que hacer con los chicos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u8-bula"
+  },
+  {
+   "id": "e904a39db6",
+   "es": "Consultar a un médico",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u8-bula"
+  },
+  {
+   "id": "2e8089729c",
+   "es": "Darles medio comprimido",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e3d8d5268d",
+   "es": "Darles el remedio con agua",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d802fb2398",
+   "es": "Nada especial",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c1d90cd1fe",
+   "es": "Dice: «Crianças: consulte um médico».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u8-bula"
+  },
+  {
+   "id": "74309adb43",
+   "es": "¿Dónde compro el remedio? (Responde que en la farmacia.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Onde eu compro o remédio?"
+  },
+  {
+   "id": "18289f66b6",
+   "es": "Descanse e evite café",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b4eb5f2930",
+   "es": "Dar consejos de salud (y en negativo).",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2dd93e3d8e",
+   "es": "Para aconsejar: descanse (descansa), evite (evita), coma frutas. En negativo se agrega não: não tome café, não coma doce. A alguien enfermo se le dice melhoras! («¡que te mejores!»).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5cefbefaa0",
+   "es": "Descansa y evita el café por la noche.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Descanse e evite café à noite."
+  },
+  {
+   "id": "b2bcdce4d8",
+   "es": "No comas mucho hoy. ¡Que te mejores!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Não coma muito hoje. Melhoras!"
+  },
+  {
+   "id": "dbf5d019b0",
+   "es": "Das consejos: descanse, evite.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c560b69a7c",
+   "es": "Saludas a un enfermo: melhoras!",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bf255de6ab",
+   "es": "¿Qué significa «melhoras!»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "38d5950821",
+   "es": "¡mejor!",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b194075f07",
+   "es": "¡qué mal!",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9500f73395",
+   "es": "¡buen provecho!",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5907dd430f",
+   "es": "¿Qué significa «evite»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "09fd01a544",
+   "es": "invita",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "020c5079d2",
+   "es": "espera",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9c19636dde",
+   "es": "come",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "89c85a8cd6",
+   "es": "No comas dulces, te duele una muela.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Não coma doce, você está com dor de dente."
+  },
+  {
+   "id": "9a5595c03a",
+   "es": "Imperativo negativo de comer: não coma.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "coma"
+  },
+  {
+   "id": "30f4759926",
+   "es": "¿Qué le dice la médica sobre ir a trabajar?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u8-consulta"
+  },
+  {
+   "id": "299f59aaba",
+   "es": "Que no vaya: que descanse dos días en casa",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u8-consulta"
+  },
+  {
+   "id": "c275b82fe4",
+   "es": "Que puede ir a trabajar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ef7a04d74d",
+   "es": "Que vaya solo por la tarde",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9376503119",
+   "es": "Que vuelva al consultorio mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c864c2bee4",
+   "es": "La médica dice: «Não. Descanse em casa por dois dias».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u8-consulta"
+  },
+  {
+   "id": "101553cc7e",
+   "es": "¿Qué hay que evitar?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u8-bula"
+  },
+  {
+   "id": "4959051578",
+   "es": "Las bebidas alcohólicas",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u8-bula"
+  },
+  {
+   "id": "e4fff51215",
+   "es": "El café",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d9840c158e",
+   "es": "Comer después del remedio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0f854e68ea",
+   "es": "Tomar agua",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f3a9f6173a",
+   "es": "Dice: «Evite bebidas alcoólicas».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u8-bula"
+  },
+  {
+   "id": "bf920c0c72",
+   "es": "Estoy resfriado. (Aconseja: descansa y toma mucha agua.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Estou com um resfriado."
+  },
+  {
+   "id": "d38e48914f",
+   "es": "Descansa en casa. ¡Que te mejores!",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Descanse em casa. Melhoras!"
+  },
+  {
+   "id": "035b31ca4b",
+   "es": "Marcar uma consulta",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d6f4273829",
+   "es": "Pedir un turno y avisar que estás enfermo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c1d5c79d19",
+   "es": "Una consulta es la «cita» con el médico; «pedir cita» es marcar uma consulta. Por teléfono: eu gostaria de marcar uma consulta. Para avisar: hoje não vou trabalhar, estou doente.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2ee89bc4ad",
+   "es": "Quisiera pedir una cita.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Eu gostaria de marcar uma consulta."
+  },
+  {
+   "id": "d3c0878e74",
+   "es": "Ya pedí cita para las once.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Já marquei uma consulta para as onze."
+  },
+  {
+   "id": "f15ef5a6d2",
+   "es": "Pides una cita: marcar uma consulta.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f53381a4b6",
+   "es": "Avisas que no vas a trabajar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9c3e087003",
+   "es": "¿Qué significa «consulta»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f480c3e5d3",
+   "es": "pregunta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "32fc4e3c36",
+   "es": "Quisiera pedir una cita para mañana.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu gostaria de marcar uma consulta para amanhã."
+  },
+  {
+   "id": "f7a774a0e0",
+   "es": "Una llamada a un consultorio odontológico.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u8-dentista"
+  },
+  {
+   "id": "c08c8ab76c",
+   "es": "Recepção",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a2-u8-dentista"
+  },
+  {
+   "id": "d70b489bb9",
+   "es": "Hugo",
+   "kinds": [
+    "context.speaker",
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u8-dentista"
+  },
+  {
+   "id": "fb7c0fe54d",
+   "es": "¿Por qué llama Hugo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u8-dentista"
+  },
+  {
+   "id": "82357cc15f",
+   "es": "Para pedir cita: le duele mucho una muela",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u8-dentista"
+  },
+  {
+   "id": "4226d96176",
+   "es": "Para cancelar una cita",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "65dd54830e",
+   "es": "Para preguntar un precio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "21f9cb9fb1",
+   "es": "Para comprar un remedio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5f5205c976",
+   "es": "Hugo dice: «Eu gostaria de marcar uma consulta. Estou com muita dor de dente».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u8-dentista"
+  },
+  {
+   "id": "4a1c2eec58",
+   "es": "¿Para cuándo es la cita?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u8-dentista"
+  },
+  {
+   "id": "1fc7722ebd",
+   "es": "Para hoy a las cuatro de la tarde",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u8-dentista"
+  },
+  {
+   "id": "69c3fa9cd7",
+   "es": "Para mañana a las cuatro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ad6bd3503d",
+   "es": "Para hoy a las once",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9a046f37b3",
+   "es": "Para el lunes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "18da2ff9c2",
+   "es": "En la recepción dicen: «Hoje às quatro da tarde está bom para o senhor?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u8-dentista"
+  },
+  {
+   "id": "1a1e662c0b",
+   "es": "¿Qué le pide Clara a Lu?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u8-mensagem"
+  },
+  {
+   "id": "df6c75b2ea",
+   "es": "Que le avise a la jefa",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u8-mensagem"
+  },
+  {
+   "id": "8efabdce24",
+   "es": "Que le compre un remedio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a87c4590fa",
+   "es": "Que la lleve al médico",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4611a8bd4d",
+   "es": "Que trabaje por ella",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "22e61c835b",
+   "es": "Clara escribe: «Já marquei uma consulta para as onze. Avisa a chefe, por favor?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u8-mensagem"
+  },
+  {
+   "id": "2c42e82666",
+   "es": "Ya pedí cita para mañana.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Já marquei uma consulta para amanhã."
+  },
+  {
+   "id": "72ef06bd5b",
+   "es": "Consultorio, ¡buenos días! (Pide una cita para mañana.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Consultório, bom dia!"
+  },
+  {
+   "id": "0919eb663f",
+   "es": "Hoy no voy a trabajar: me duele la garganta.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Hoje eu não vou trabalhar: estou com dor de garganta."
+  },
+  {
+   "id": "79d9f519b3",
+   "es": "Consejos de salud",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "542b2eab72",
+   "es": "Un amigo está resfriado. Escríbele un mensaje: pregunta cómo está y dale al menos dos consejos con el imperativo.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "45163c3cc6",
+   "es": "salí / no salgas (imperativo de sair)",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "saia"
+  },
+  {
+   "id": "3a3499ad31",
+   "es": "seguir",
+   "kinds": [
+    "writing.glossary",
+    "exercise.option"
+   ],
+   "target": "continuar"
+  },
+  {
+   "id": "9ba66fd546",
+   "es": "Das consejos con el imperativo (tome, beba, descanse, evite…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "6ac12f2762",
+   "es": "Das un consejo en negativo (não tome…, não saia…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "eb434ff220",
+   "es": "Te despides deseando que se mejore (melhoras!)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "e826e78a4b",
+   "es": "Uso el imperativo con você (-e / -a).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "8224487b07",
+   "es": "Me despido con melhoras.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "pt.stim.a2-u8-consulta": {
+   "setting": "En el consultorio de una médica.",
+   "lines": [
+    "Médica: Bom dia! O que você está sentindo?",
+    "Pedro: Estou com dor de garganta e um pouco de febre desde ontem.",
+    "Médica: É um resfriado. Tome este remédio de oito em oito horas e beba muita água.",
+    "Pedro: Posso ir trabalhar?",
+    "Médica: Não. Descanse em casa por dois dias."
+   ]
+  },
+  "pt.stim.a2-u8-mensagem": {
+   "setting": "Clara le escribe a su compañera de trabajo.",
+   "lines": [
+    "Oi, Lu! Hoje não vou trabalhar. Estou com uma dor de barriga horrível.",
+    "Acho que comi alguma coisa estragada ontem.",
+    "Já marquei uma consulta para as onze. Avisa a chefe, por favor?"
+   ]
+  },
+  "pt.stim.a2-u8-bula": {
+   "setting": "Las indicaciones de un remedio para el dolor.",
+   "lines": [
+    "Para dor de cabeça, dor nas costas e febre.",
+    "Adultos: tome um comprimido de seis em seis horas.",
+    "Não tome mais de quatro comprimidos por dia.",
+    "Evite bebidas alcoólicas. Crianças: consulte um médico."
+   ]
+  },
+  "pt.stim.a2-u8-dentista": {
+   "setting": "Una llamada a un consultorio odontológico.",
+   "lines": [
+    "Recepção: Consultório Sorriso, bom dia.",
+    "Hugo: Bom dia. Eu gostaria de marcar uma consulta. Estou com muita dor de dente.",
+    "Recepção: Hoje às quatro da tarde está bom para o senhor?",
+    "Hugo: Está ótimo. Obrigado!"
+   ]
+  }
+ }
+}

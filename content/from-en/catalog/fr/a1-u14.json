@@ -1,0 +1,1600 @@
+{
+ "unit": "a1-u14",
+ "level": "A1",
+ "titleTarget": "Comment est-il?",
+ "strings": [
+  {
+   "id": "754d9a9014",
+   "es": "Cómo es: describir personas",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Comment est-il?"
+  },
+  {
+   "id": "5d2cb9e6c3",
+   "es": "Describir el físico y el carácter de alguien: comment est-il?, avoir les cheveux / les yeux, très y assez. Femeninos irregulares y posición del adjetivo. Falsos amigos: gentil y drôle.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "e7c063cec1",
+   "es": "Puedes preguntar cómo es una persona y describir su físico (altura, pelo, ojos) y su carácter, con muy y bastante.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "8f3da52034",
+   "es": "El adjetivo: concordancia y lugar",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "2d58e77fd7",
+   "es": "El adjetivo concuerda con la persona: en femenino suele sumar una e (blond → blonde, court → courte) y en plural una s. Algunos femeninos son irregulares: beau → belle, vieux → vieille, gentil → gentille, sportif → sportive, sérieux → sérieuse. La mayoría va después del sustantivo (un chat noir, une fille sportive), pero beau, jeune, vieux, petit y grand van antes: un beau garçon, une jeune femme. Para el pelo y los ojos se usa avoir + les: elle a les cheveux longs, il a les yeux bleus (yeux es el plural irregular de œil). Para preguntar se invierte el verbo: comment est-il? / comment est-elle?",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "5255a27a87",
+   "es": "¿Cómo es? — Es joven y muy linda.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Comment est-elle? — Elle est jeune et très belle."
+  },
+  {
+   "id": "a7838ed272",
+   "es": "Tiene el pelo corto y los ojos azules.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Il a les cheveux courts et les yeux bleus."
+  },
+  {
+   "id": "bc6ee94b8a",
+   "es": "Es un perro negro viejo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "C'est un vieux chien noir."
+  },
+  {
+   "id": "f65317f703",
+   "es": "¿cómo es?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "comment est-il?"
+  },
+  {
+   "id": "80195a1f62",
+   "es": "¿cómo es él?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "comment est-il?"
+  },
+  {
+   "id": "b7bc915f19",
+   "es": "Tu profesor, ¿cómo es?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ton professeur, comment est-il?"
+  },
+  {
+   "id": "955cd2727e",
+   "es": "lindo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "beau"
+  },
+  {
+   "id": "0de2516452",
+   "es": "hermoso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "beau"
+  },
+  {
+   "id": "d014737671",
+   "es": "bello",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "beau"
+  },
+  {
+   "id": "6bab3007f5",
+   "es": "linda",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "beau"
+  },
+  {
+   "id": "a2f4bbfcaa",
+   "es": "hermosa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "beau"
+  },
+  {
+   "id": "2dbad35fef",
+   "es": "Es un chico lindo.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "C'est un beau garçon."
+  },
+  {
+   "id": "977a5d6fec",
+   "es": "joven",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "jeune"
+  },
+  {
+   "id": "7d510c6d2e",
+   "es": "Es una mujer joven.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "C'est une jeune femme."
+  },
+  {
+   "id": "b3d59a6fe4",
+   "es": "viejo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "vieux"
+  },
+  {
+   "id": "29124d08ab",
+   "es": "vieja",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "vieux"
+  },
+  {
+   "id": "9558757e49",
+   "es": "Tengo un perro viejo.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "J'ai un vieux chien."
+  },
+  {
+   "id": "7d07faa3b6",
+   "es": "amable",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "gentil"
+  },
+  {
+   "id": "3ea7bee855",
+   "es": "bueno",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "gentil"
+  },
+  {
+   "id": "052d370ac4",
+   "es": "buena",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "gentil"
+  },
+  {
+   "id": "d58e1b6ddf",
+   "es": "Léa es muy amable.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Léa est très gentille."
+  },
+  {
+   "id": "749644678d",
+   "es": "simpático",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "sympa"
+  },
+  {
+   "id": "6428fc3f04",
+   "es": "simpática",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sympa"
+  },
+  {
+   "id": "aa62a0d682",
+   "es": "buena onda",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sympa"
+  },
+  {
+   "id": "04610080f5",
+   "es": "Mi profesor es simpático.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mon professeur est sympa."
+  },
+  {
+   "id": "22708d9596",
+   "es": "serio",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "sérieux"
+  },
+  {
+   "id": "7c289f2ce8",
+   "es": "seria",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sérieux"
+  },
+  {
+   "id": "f6d9558066",
+   "es": "Mi mamá es muy seria.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ma mère est très sérieuse."
+  },
+  {
+   "id": "575a5b2f86",
+   "es": "gracioso",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "drôle"
+  },
+  {
+   "id": "e8eaa8424d",
+   "es": "graciosa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "drôle"
+  },
+  {
+   "id": "3e1ab0f835",
+   "es": "divertido",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "drôle"
+  },
+  {
+   "id": "7f4b5b713a",
+   "es": "divertida",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "drôle"
+  },
+  {
+   "id": "7c26f728f5",
+   "es": "Hugo es muy gracioso.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Hugo est très drôle."
+  },
+  {
+   "id": "2819e0a945",
+   "es": "tímido",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "timide"
+  },
+  {
+   "id": "0fcc50b19c",
+   "es": "tímida",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "timide"
+  },
+  {
+   "id": "93e015b041",
+   "es": "Es un poco tímida.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Elle est un peu timide."
+  },
+  {
+   "id": "ef65963148",
+   "es": "deportista",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "sportif"
+  },
+  {
+   "id": "9cdc38956d",
+   "es": "Mi papá es muy deportista.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mon père est très sportif."
+  },
+  {
+   "id": "2eddb42f1c",
+   "es": "delgado",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "mince"
+  },
+  {
+   "id": "cfa9ce43d1",
+   "es": "delgada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "mince"
+  },
+  {
+   "id": "aec98ebd92",
+   "es": "flaco",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "mince"
+  },
+  {
+   "id": "589935b962",
+   "es": "flaca",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "mince"
+  },
+  {
+   "id": "1d715b499f",
+   "es": "Es alto y delgado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il est grand et mince."
+  },
+  {
+   "id": "58e08bee70",
+   "es": "el pelo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "les cheveux"
+  },
+  {
+   "id": "e93f63cfd4",
+   "es": "el cabello",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "les cheveux"
+  },
+  {
+   "id": "c1f6d1ee8f",
+   "es": "Tiene el pelo largo.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Elle a les cheveux longs."
+  },
+  {
+   "id": "e5139c7e85",
+   "es": "los ojos",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "les yeux"
+  },
+  {
+   "id": "65a6629f84",
+   "es": "Tiene los ojos azules.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Il a les yeux bleus."
+  },
+  {
+   "id": "00aa47c8a6",
+   "es": "rubio",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "blond"
+  },
+  {
+   "id": "a900d6722b",
+   "es": "rubia",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "blond"
+  },
+  {
+   "id": "d28fcbc828",
+   "es": "Marie es rubia.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Marie est blonde."
+  },
+  {
+   "id": "45710bf7b4",
+   "es": "morocho",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "brun"
+  },
+  {
+   "id": "ee4a6c341f",
+   "es": "morocha",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "brun"
+  },
+  {
+   "id": "0aa949d93f",
+   "es": "castaño",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "brun"
+  },
+  {
+   "id": "2bccbe0591",
+   "es": "castaña",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "brun"
+  },
+  {
+   "id": "8f2d336ebd",
+   "es": "Paul es morocho.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Paul est brun."
+  },
+  {
+   "id": "462d0ccb2d",
+   "es": "corto",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "court"
+  },
+  {
+   "id": "cec396807d",
+   "es": "corta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "court"
+  },
+  {
+   "id": "df5c29f666",
+   "es": "Tiene el pelo corto.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Il a les cheveux courts."
+  },
+  {
+   "id": "2a0a132ef2",
+   "es": "largo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "long"
+  },
+  {
+   "id": "c76a68c504",
+   "es": "larga",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "long"
+  },
+  {
+   "id": "1fb5661f11",
+   "es": "Mi hermana tiene el pelo muy largo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ma sœur a les cheveux très longs."
+  },
+  {
+   "id": "6e52ce99f4",
+   "es": "muy",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "très"
+  },
+  {
+   "id": "4b939a9b8e",
+   "es": "Es muy simpático.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il est très sympa."
+  },
+  {
+   "id": "819d4b0167",
+   "es": "bastante",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "assez"
+  },
+  {
+   "id": "27d4a88de9",
+   "es": "Es bastante alta.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Elle est assez grande."
+  },
+  {
+   "id": "19492cb7b5",
+   "es": "Comment est-il?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "da60212693",
+   "es": "Preguntar cómo es alguien y describirlo como joven, viejo o lindo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "24db031746",
+   "es": "Para preguntar cómo es una persona: comment est-il? (él) o comment est-elle? (ella). El verbo va antes del pronombre y se une con un guion (inversión). Respondes con il est / elle est + adjetivo; muy es très. El adjetivo concuerda: beau → belle, vieux → vieille; jeune no cambia. Con personas, grand es alto y petit, bajo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3b0ee8e99d",
+   "es": "¿Cómo es? — Es alto y lindo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Comment est-il? — Il est grand et beau."
+  },
+  {
+   "id": "91a120a41b",
+   "es": "Es muy joven.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Elle est très jeune."
+  },
+  {
+   "id": "ac7d501996",
+   "es": "Preguntas comment est-il? o comment est-elle?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "eac7d8bfb4",
+   "es": "Describes con il est / elle est + jeune, vieux, beau y très.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "39e50388fc",
+   "es": "¿Qué significa «comment est-il?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3380633bbf",
+   "es": "¿cuántos años tiene?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eb695aab8f",
+   "es": "¿cómo se llama?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2db5700a2d",
+   "es": "¿quién es?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a1c6651b23",
+   "es": "¿Qué significa «jeune»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ac4375433c",
+   "es": "Mi abuelo es viejo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mon grand-père est vieux."
+  },
+  {
+   "id": "231a2192af",
+   "es": "Con un hombre, vieux. Vieille es el femenino: ma grand-mère est vieille.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vieux"
+  },
+  {
+   "id": "128729e8a5",
+   "es": "¡Tu hermana es muy linda!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ta sœur est très belle!"
+  },
+  {
+   "id": "ac226256e3",
+   "es": "Beau cambia mucho en femenino: belle. Ta sœur es femenino.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "belle"
+  },
+  {
+   "id": "98206f61bc",
+   "es": "¿Cómo es? — Es joven.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Comment est-elle? — Elle est jeune."
+  },
+  {
+   "id": "2ee40a42b6",
+   "es": "Con elle, el verbo es est: comment est-elle? El verbo va antes del pronombre.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "est"
+  },
+  {
+   "id": "8546866135",
+   "es": "¿Cómo es tu hermano?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Comment est ton frère?"
+  },
+  {
+   "id": "141691cefc",
+   "es": "Él es muy joven.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Il est très jeune."
+  },
+  {
+   "id": "c7f8c05a33",
+   "es": "¿Cómo es tu papá? (Responde que es alto y lindo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Comment est ton père?"
+  },
+  {
+   "id": "f4975ddd2a",
+   "es": "Les cheveux et les yeux",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "0db83409c4",
+   "es": "Describir el pelo, los ojos y la figura de una persona.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "04514f0aa5",
+   "es": "Para el pelo y los ojos se usa avoir + les: elle a les cheveux longs (tiene el pelo largo), il a les yeux bleus. Cheveux va siempre en plural, y el adjetivo también: longs, courts, blonds. Yeux es el plural irregular de œil; les se une a yeux con liaison, con un sonido z. Ojos marrones: les yeux marron (marron no cambia). Mince es delgado y assez, bastante.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "dd69bade82",
+   "es": "Tiene el pelo largo y rubio.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Elle a les cheveux longs et blonds."
+  },
+  {
+   "id": "5baef70d46",
+   "es": "Describes el pelo y los ojos con avoir les cheveux / les yeux.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "484c7a4acb",
+   "es": "Usas mince y assez para la figura.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "54f49edc92",
+   "es": "¿Qué significa «les cheveux»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9412efe79e",
+   "es": "la cara",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8306ef27cf",
+   "es": "Il a y ils ont se distinguen por la liaison: en ils ont se oye un sonido z entre las dos palabras.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Il a les yeux bleus."
+  },
+  {
+   "id": "e8c78f6583",
+   "es": "Cheveux es masculino plural: longs. Longue es el femenino singular.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "longs"
+  },
+  {
+   "id": "6d81ff2554",
+   "es": "Con el pelo y los ojos se usa les: il a les yeux bleus. Les se une a yeux con un sonido z.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "les"
+  },
+  {
+   "id": "f9e30a7df5",
+   "es": "¿Qué significa «mince»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6d9a8d826a",
+   "es": "Marie es bastante alta.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Marie est assez grande."
+  },
+  {
+   "id": "332e0db5d8",
+   "es": "Bastante es assez; très es muy. Beaucoup no va delante de un adjetivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "assez"
+  },
+  {
+   "id": "b19563a03f",
+   "es": "Paul tiene el pelo corto y oscuro.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Paul a les cheveux courts et bruns."
+  },
+  {
+   "id": "03b55765ed",
+   "es": "Cheveux es plural: courts. En courte, la t final sí suena.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "courts"
+  },
+  {
+   "id": "39e13f5fa9",
+   "es": "Ella tiene los ojos verdes.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Elle a les yeux verts."
+  },
+  {
+   "id": "d683c14c4f",
+   "es": "¿Cómo es tu hermano? (Responde que es rubio y tiene el pelo corto.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Comment est ton frère?"
+  },
+  {
+   "id": "19543a69d8",
+   "es": "Gentil, drôle, timide",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3f397476ce",
+   "es": "Describir el carácter de una persona.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "55ebf84197",
+   "es": "Para el carácter: sympa (simpático, igual en femenino), gentil (¡falso amigo!: amable), drôle (gracioso, divertido), timide, sérieux y sportif. En femenino: gentille, sérieuse, sportive. En gentil la l final no suena; en gentille, -ille suena como una y (gentiy). En sportive, la f del masculino se vuelve v. Pero (para contrastar) es mais.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d9233a0cf7",
+   "es": "Es amable y un poco tímida.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Elle est gentille et un peu timide."
+  },
+  {
+   "id": "849a12090b",
+   "es": "Describes el carácter con sympa, gentil, drôle, timide, sérieux y sportif.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a044cd7545",
+   "es": "Recuerdas que gentil es amable y drôle, gracioso.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "70e7b8811d",
+   "es": "¿Qué significa «gentil»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "81f8b3207d",
+   "es": "Falso amigo: gentil es amable.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "gentil"
+  },
+  {
+   "id": "097a1ae753",
+   "es": "¿Qué significa «drôle»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "65a440f183",
+   "es": "Drôle es gracioso o divertido.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "drôle"
+  },
+  {
+   "id": "4f2d7073cd",
+   "es": "Sportive termina con un sonido v; sportif, con f.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Elle est sportive."
+  },
+  {
+   "id": "720c1cd26d",
+   "es": "Léa es mujer: gentille, que termina con un sonido de y (gentiy).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "gentille"
+  },
+  {
+   "id": "337848b178",
+   "es": "Mi papá es deportista: juega al fútbol.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mon père est sportif: il joue au foot."
+  },
+  {
+   "id": "01621d61ae",
+   "es": "Mon père es masculino: sportif. Sportive es el femenino.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sportif"
+  },
+  {
+   "id": "358b807549",
+   "es": "Ma mère es femenino singular: sérieuse.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sérieuse"
+  },
+  {
+   "id": "fb4c8bf894",
+   "es": "Mi hermana es muy graciosa.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ma sœur est très drôle."
+  },
+  {
+   "id": "db224c69fd",
+   "es": "¿Cómo es tu amigo? (Responde que es simpático pero tímido.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Comment est ton ami?"
+  },
+  {
+   "id": "7cba250c80",
+   "es": "Un beau garçon, une fille sportive",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "96b8a2cba5",
+   "es": "Ubicar el adjetivo antes o después del sustantivo y usar los femeninos irregulares.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c009bb9828",
+   "es": "Como en español, la mayoría de los adjetivos va después del sustantivo: un chat noir, une fille sportive. Pero beau, jeune, vieux, petit y grand van antes: un beau garçon, une jeune femme, un vieux chien. Y concuerdan: une belle maison, une vieille table.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "efece12de0",
+   "es": "Es una mujer joven muy simpática.",
+   "kinds": [
+    "example"
+   ],
+   "target": "C'est une jeune femme très sympa."
+  },
+  {
+   "id": "ecf513fd77",
+   "es": "Pones beau, jeune, vieux, petit y grand antes del sustantivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "485d00f9d1",
+   "es": "Usas belle, vieille, gentille, sportive y sérieuse con el femenino.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "18b143be8f",
+   "es": "Beau va antes del sustantivo y concuerda: un beau garçon, une belle fille.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "beau"
+  },
+  {
+   "id": "5edd3c0c29",
+   "es": "Mi abuela es vieja pero muy deportista.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ma grand-mère est vieille mais très sportive."
+  },
+  {
+   "id": "9c47b66d15",
+   "es": "Ma grand-mère es femenino singular: vieille.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vieille"
+  },
+  {
+   "id": "21ce7c65b1",
+   "es": "Claire le pregunta a Hugo cómo es su profesor de guitarra.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u14-professeur"
+  },
+  {
+   "id": "1ca4fb63c4",
+   "es": "¿Cómo es el profesor de Hugo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u14-professeur"
+  },
+  {
+   "id": "d119716035",
+   "es": "Joven, simpático y gracioso.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u14-professeur"
+  },
+  {
+   "id": "5e94a8d593",
+   "es": "Viejo y serio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "44055ca6f9",
+   "es": "Alto y tímido.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ea505cf9d8",
+   "es": "Joven pero muy serio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "579437a7d0",
+   "es": "Hugo dice «Il est jeune et très sympa» y «Il est très drôle».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u14-professeur"
+  },
+  {
+   "id": "0fe37bc093",
+   "es": "¿Cómo tiene el pelo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u14-professeur"
+  },
+  {
+   "id": "0ea4014c87",
+   "es": "Largo y oscuro.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u14-professeur"
+  },
+  {
+   "id": "9a122ac01b",
+   "es": "Corto y rubio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f3c0961496",
+   "es": "Largo y rubio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a9736bbfd9",
+   "es": "Corto y oscuro.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d53f812013",
+   "es": "Hugo dice «Il a les cheveux longs et bruns».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u14-professeur"
+  },
+  {
+   "id": "425ddb52be",
+   "es": "¿Es alto el profesor?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u14-professeur"
+  },
+  {
+   "id": "599d53a170",
+   "es": "No: es bajo y delgado.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u14-professeur"
+  },
+  {
+   "id": "27616ec83f",
+   "es": "Sí, es alto y delgado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "970bbf1f82",
+   "es": "Sí, muy alto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "933234261e",
+   "es": "Claire pregunta «Il est grand?» y Hugo responde «Non, il est petit et mince».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u14-professeur"
+  },
+  {
+   "id": "4e14bd42e5",
+   "es": "un chico lindo",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "un beau garçon"
+  },
+  {
+   "id": "14491c9725",
+   "es": "una mujer joven",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "une jeune femme"
+  },
+  {
+   "id": "247de1306f",
+   "es": "un perro viejo",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "un vieux chien"
+  },
+  {
+   "id": "8c8f0002b6",
+   "es": "una chica deportista",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "une fille sportive"
+  },
+  {
+   "id": "aa7cc1efbd",
+   "es": "Es una chica muy amable.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "C'est une fille très gentille."
+  },
+  {
+   "id": "e370e7ec85",
+   "es": "Describir a alguien",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "37deb95fd3",
+   "es": "Describir a una persona completa: físico y carácter.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f9dbd9204f",
+   "es": "Para describir a alguien, combinas todo: elle est grande et mince, elle a les cheveux blonds, elle est très gentille. Escucha el final del adjetivo: en el masculino la consonante final no suena (blond, brun, court) y en el femenino sí (blonde, courte); brune suena distinto de brun, que tiene vocal nasal.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "60069675cd",
+   "es": "Es rubia y bastante alta.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Elle est blonde et assez grande."
+  },
+  {
+   "id": "a957425a69",
+   "es": "Es morocho, tiene los ojos marrones.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Il est brun, il a les yeux marron."
+  },
+  {
+   "id": "7275d84ad8",
+   "es": "Describes a una persona con su físico y su carácter.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e8d5264e1d",
+   "es": "Distingues al oído el masculino y el femenino: blond / blonde.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e45576472d",
+   "es": "Sophie publica una foto de su hermana con un texto.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u14-soeur"
+  },
+  {
+   "id": "6d6a1988ff",
+   "es": "¿Cómo es Marie físicamente?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u14-soeur"
+  },
+  {
+   "id": "542669de68",
+   "es": "Alta, delgada, rubia y de ojos azules.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u14-soeur"
+  },
+  {
+   "id": "12949640ac",
+   "es": "Baja, delgada y morocha.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b85e80eeff",
+   "es": "Alta, morocha y de ojos azules.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9fc16c0f69",
+   "es": "Baja, rubia y de ojos verdes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c60067e6c7",
+   "es": "Sophie escribe «Elle est grande et mince, elle a les cheveux blonds et les yeux bleus».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u14-soeur"
+  },
+  {
+   "id": "51ae04aec1",
+   "es": "¿Por qué Sophie dice que su hermana es deportista?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u14-soeur"
+  },
+  {
+   "id": "d17c901e35",
+   "es": "Porque juega al fútbol.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u14-soeur"
+  },
+  {
+   "id": "3323d34dc6",
+   "es": "Porque baila.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6816a6c9ce",
+   "es": "Porque es alta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2586a35ef8",
+   "es": "No lo explica.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e8e37e45d2",
+   "es": "Escribe «Elle est très sportive: elle joue au foot».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u14-soeur"
+  },
+  {
+   "id": "cc6d2ac30e",
+   "es": "¿Cómo es el carácter de Marie?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u14-soeur"
+  },
+  {
+   "id": "c9b8d54f32",
+   "es": "Bastante tímida, pero muy amable.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u14-soeur"
+  },
+  {
+   "id": "b0fc493401",
+   "es": "Muy tímida y seria.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6007b610eb",
+   "es": "Graciosa y simpática.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4796812937",
+   "es": "Muy seria, pero amable.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "44590091fb",
+   "es": "El texto dice «Elle est assez timide, mais très gentille».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u14-soeur"
+  },
+  {
+   "id": "532f682145",
+   "es": "En blonde la d final suena; en blond, no.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Elle est blonde."
+  },
+  {
+   "id": "9087bbcfbe",
+   "es": "¿Cómo es ella? — Es muy graciosa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Comment est-elle? — Elle est très drôle."
+  },
+  {
+   "id": "7aff8026c2",
+   "es": "La respuesta habla de una mujer (elle est): comment est-elle?",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "elle"
+  },
+  {
+   "id": "e961f71579",
+   "es": "¿Qué significa «assez»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4b847b9c46",
+   "es": "Mis hermanas son rubias.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mes sœurs sont blondes."
+  },
+  {
+   "id": "5a693a5328",
+   "es": "Mes sœurs es femenino plural: blondes (e del femenino + s del plural).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "blondes"
+  },
+  {
+   "id": "69f86dfff0",
+   "es": "Mi mamá es morocha y tiene los ojos marrones.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ma mère est brune et elle a les yeux marron."
+  },
+  {
+   "id": "ca612bfbfe",
+   "es": "¿Cómo es tu hermana? (Responde que es alta, morocha y muy simpática.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Comment est ta sœur?"
+  },
+  {
+   "id": "8dd9bbe25c",
+   "es": "Describe a alguien",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "238ea2e9d3",
+   "es": "Describe a un amigo o a alguien de tu familia: cómo es físicamente y cómo es su carácter.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "d8e69edf24",
+   "es": "Describes con il est / elle est + adjetivo",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "c7f7daf123",
+   "es": "Nombras el pelo o los ojos (il a les cheveux… / les yeux…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "e73c0f3f0d",
+   "es": "Concuerdo el adjetivo: il est grand, elle est grande.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "7218437762",
+   "es": "Para el pelo y los ojos uso avoir: il a les yeux bleus.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "fr.stim.a1-u14-professeur": {
+   "setting": "Claire le pregunta a Hugo cómo es su profesor de guitarra.",
+   "lines": [
+    "Claire: Tu as un professeur de guitare? Comment est-il?",
+    "Hugo: Il est jeune et très sympa.",
+    "Claire: Il est grand?",
+    "Hugo: Non, il est petit et mince. Il a les cheveux longs et bruns.",
+    "Claire: Et il est sérieux?",
+    "Hugo: Pas du tout! Il est très drôle."
+   ]
+  },
+  "fr.stim.a1-u14-soeur": {
+   "setting": "Sophie publica una foto de su hermana con un texto.",
+   "lines": [
+    "C'est ma sœur Marie. Elle a vingt ans.",
+    "Elle est grande et mince, elle a les cheveux blonds et les yeux bleus.",
+    "Elle est très sportive: elle joue au foot.",
+    "Elle est assez timide, mais très gentille."
+   ]
+  }
+ }
+}
