@@ -1,0 +1,1104 @@
+{
+ "unit": "a1-u04",
+ "level": "A1",
+ "titleTarget": "これは なんですか",
+ "strings": [
+  {
+   "id": "6935f54eec",
+   "es": "Objetos y demostrativos",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "これは なんですか"
+  },
+  {
+   "id": "4c6ec3b8da",
+   "es": "これ / それ / あれ y この / その / あの; これ は なん です か; la posesión con の y だれ の.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "d50c253c09",
+   "es": "Puedes preguntar qué es algo, señalar objetos cerca o lejos, y decir y preguntar de quién son.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "ec72c1e888",
+   "es": "これ / この · の · だれ の",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "2f492cab41",
+   "es": "これ (esto) es lo que está cerca de quien habla; それ (eso), lo que está cerca de quien escucha; あれ (aquello), lo que está lejos de los dos. Van solos: これ は 本 です. Delante de un sustantivo se usan この, その, あの: この 本. Para la posesión, の une dos sustantivos y el dueño va primero: わたし の けいたい (mi celular), 田中 さん の かさ (el paraguas del señor Tanaka). ¿De quién? = だれ の. Si ya se sabe de qué se habla, el objeto se omite: わたし の です (es mío).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "4f30851d88",
+   "es": "¿Qué es esto? —Eso es un libro.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "これ は なん です か。— それ は 本 です。"
+  },
+  {
+   "id": "2c72b389f9",
+   "es": "¿De quién es este paraguas?",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "この かさ は だれ の です か。"
+  },
+  {
+   "id": "a0a1470f45",
+   "es": "Es mi celular.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "わたし の けいたい です。"
+  },
+  {
+   "id": "be39af6105",
+   "es": "esto",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "これ"
+  },
+  {
+   "id": "910c36dd0b",
+   "es": "Esto es un libro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "これ は 本 です。"
+  },
+  {
+   "id": "f45140f001",
+   "es": "eso",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "それ"
+  },
+  {
+   "id": "3821087041",
+   "es": "¿Qué es eso?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "それ は なん です か。"
+  },
+  {
+   "id": "44d76f9099",
+   "es": "aquello",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "あれ"
+  },
+  {
+   "id": "9d3b4ae2c8",
+   "es": "¿Aquello es un reloj?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あれ は とけい です か。"
+  },
+  {
+   "id": "0a191dc048",
+   "es": "este, esta (+ sustantivo)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "この"
+  },
+  {
+   "id": "d5294810d5",
+   "es": "Este bolígrafo es mío.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "この ペン は わたし の です。"
+  },
+  {
+   "id": "ab1ac1be17",
+   "es": "ese, esa (+ sustantivo)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "その"
+  },
+  {
+   "id": "4f4388c7b5",
+   "es": "¿De quién es ese bolso?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "その かばん は だれ の です か。"
+  },
+  {
+   "id": "74757ae099",
+   "es": "aquel, aquella (+ sustantivo)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "あの"
+  },
+  {
+   "id": "ae2e8c7763",
+   "es": "Aquel paraguas es del señor Tanaka.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あの かさ は 田中 さん の です。"
+  },
+  {
+   "id": "4a1e8c16a9",
+   "es": "libro",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "本"
+  },
+  {
+   "id": "96c20435bb",
+   "es": "Este es un libro de japonés.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "これ は 日本語 の 本 です。"
+  },
+  {
+   "id": "3654cc25fa",
+   "es": "bolígrafo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ペン"
+  },
+  {
+   "id": "11f2d84bf4",
+   "es": "lapicera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ペン"
+  },
+  {
+   "id": "6f5a964ddb",
+   "es": "pluma",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ペン"
+  },
+  {
+   "id": "a174de3308",
+   "es": "Ese es mi bolígrafo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "それ は わたし の ペン です。"
+  },
+  {
+   "id": "eb3655a0d6",
+   "es": "bolso, mochila",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "かばん"
+  },
+  {
+   "id": "87d3b9ce32",
+   "es": "bolso",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "かばん"
+  },
+  {
+   "id": "a4f6433a1b",
+   "es": "mochila",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "かばん"
+  },
+  {
+   "id": "c5fa8aba36",
+   "es": "cartera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "かばん"
+  },
+  {
+   "id": "1be34e0c8b",
+   "es": "Aquel bolso es de María.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あの かばん は マリア さん の です。"
+  },
+  {
+   "id": "e1534634f2",
+   "es": "paraguas",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "かさ"
+  },
+  {
+   "id": "4b5d02b228",
+   "es": "reloj",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "とけい"
+  },
+  {
+   "id": "00522b3e5f",
+   "es": "Aquel es un reloj japonés.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あれ は 日本 の とけい です。"
+  },
+  {
+   "id": "c3ada42de2",
+   "es": "celular",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair",
+    "word.accepted"
+   ],
+   "target": "けいたい"
+  },
+  {
+   "id": "82d3c9da55",
+   "es": "teléfono celular",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "けいたい"
+  },
+  {
+   "id": "d6041bf2c0",
+   "es": "móvil",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "けいたい"
+  },
+  {
+   "id": "47b7f7507a",
+   "es": "Este es mi celular.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "これ は わたし の けいたい です。"
+  },
+  {
+   "id": "fbc7949ffd",
+   "es": "quién",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "だれ"
+  },
+  {
+   "id": "82538edce3",
+   "es": "¿De quién son esos anteojos?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "その めがね は だれ の です か。"
+  },
+  {
+   "id": "dff24396cd",
+   "es": "de (posesión)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "の"
+  },
+  {
+   "id": "6a471e9cf7",
+   "es": "Es el cuaderno de Carlos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "カルロス さん の ノート です。"
+  },
+  {
+   "id": "6bb37fcd22",
+   "es": "cuaderno",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "ノート"
+  },
+  {
+   "id": "42b10476ff",
+   "es": "libreta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ノート"
+  },
+  {
+   "id": "8083c41b71",
+   "es": "Este cuaderno es de Kenta.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "この ノート は けんた さん の です。"
+  },
+  {
+   "id": "09184bbce1",
+   "es": "anteojos",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "めがね"
+  },
+  {
+   "id": "687a110712",
+   "es": "lentes",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "めがね"
+  },
+  {
+   "id": "717da21f90",
+   "es": "gafas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "めがね"
+  },
+  {
+   "id": "168d1c69b0",
+   "es": "Esos son los anteojos del profesor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "それ は 先生 の めがね です。"
+  },
+  {
+   "id": "458616975d",
+   "es": "これ, それ, あれ",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2e202c7850",
+   "es": "Señalar objetos cerca y lejos y preguntar qué son.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9aa0fd3ede",
+   "es": "これ es «esto», cerca de quien habla; それ, «eso», cerca de quien escucha; あれ, «aquello», lejos de los dos. Para preguntar qué es algo: これ は なん です か. Si alguien pregunta por algo que tiene en la mano (これ), tú respondes それ: está cerca de esa persona. En japonés no hay artículos: 本 es «libro», «un libro» o «el libro».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c4d24aa92e",
+   "es": "¿Aquello es un paraguas?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "あれ は かさ です か。"
+  },
+  {
+   "id": "97c7921b74",
+   "es": "Puedes señalar cosas con これ, それ y あれ según la distancia.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1cbb78cbf2",
+   "es": "Puedes preguntar qué es algo con なん です か.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "78e1d45e92",
+   "es": "¿Qué significa «これ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0e2dde6123",
+   "es": "¿Qué significa «あれ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "497c5bf814",
+   "es": "これ: cerca de quien habla; それ: cerca de quien escucha; あれ: lejos de los dos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "あれ"
+  },
+  {
+   "id": "6d3965eca6",
+   "es": "La respuesta usa それ (cerca de quien escucha): la pregunta es sobre algo cerca de quien pregunta, これ.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "これ"
+  },
+  {
+   "id": "32fff81e7b",
+   "es": "Esto es un bolígrafo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "これ は ペン です。"
+  },
+  {
+   "id": "08e43b4ed5",
+   "es": "¿Qué es eso? (Tienes un libro en la mano: responde «esto es un libro».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "それ は なん です か。"
+  },
+  {
+   "id": "1012c1a853",
+   "es": "この, その, あの",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6b0f9adedd",
+   "es": "Señalar un objeto con この, その y あの + sustantivo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "abe0947b1c",
+   "es": "Cuando el objeto se nombra, en lugar de これ / それ / あれ se usan この / その / あの + sustantivo: この かばん (este bolso), その とけい (ese reloj), あの ノート (aquel cuaderno). これ va solo; この, nunca solo. ノート se escribe en katakana porque viene del inglés «notebook»; la raya ー alarga la vocal: nōto.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d795587f5a",
+   "es": "Aquel profesor es japonés.",
+   "kinds": [
+    "example"
+   ],
+   "target": "あの 先生 は 日本人 です。"
+  },
+  {
+   "id": "b30aba9c21",
+   "es": "¿Es ese reloj?",
+   "kinds": [
+    "example"
+   ],
+   "target": "その とけい です か。"
+  },
+  {
+   "id": "376bc1babe",
+   "es": "Puedes usar この, その y あの delante de un sustantivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cadbb2fe57",
+   "es": "Sabes cuándo va これ (solo) y cuándo この (con sustantivo).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e515fa02c9",
+   "es": "¿Qué significa «この»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3ed6875ffd",
+   "es": "Ese profesor es japonés.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "その 先生 は 日本人 です。"
+  },
+  {
+   "id": "975932beff",
+   "es": "Delante de un sustantivo va その, no それ.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "その"
+  },
+  {
+   "id": "eae178de99",
+   "es": "Esto es un cuaderno.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "これ は ノート です。"
+  },
+  {
+   "id": "507c04400f",
+   "es": "Solo, sin sustantivo detrás, va これ. この necesita un sustantivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "これ"
+  },
+  {
+   "id": "c2becd09a9",
+   "es": "Este estudiante es mexicano.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "この 学生 は メキシコ人 です"
+  },
+  {
+   "id": "60f48c7448",
+   "es": "Eso es un cuaderno. No es un libro.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "それ は ノート です。本 じゃ ありません。"
+  },
+  {
+   "id": "d72093a94d",
+   "es": "¿Es ese bolso? (Lo tienes en la mano: responde que sí, que es este bolso.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "その かばん です か。"
+  },
+  {
+   "id": "2e99788ebd",
+   "es": "わたし の けいたい",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f874debaa5",
+   "es": "Decir de quién es algo con の.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f6f4ff214b",
+   "es": "の une dos sustantivos: el primero es el dueño o la característica y el segundo, la cosa. わたし の けいたい = «mi celular» (literalmente «el celular de mí»); 田中 さん の めがね = «los anteojos del señor Tanaka»; 日本語 の 本 = «un libro de japonés». El orden es al revés que en español: primero el dueño.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c30b1dc890",
+   "es": "Estos son los anteojos del señor Tanaka.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "これ は 田中 さん の めがね です。"
+  },
+  {
+   "id": "ef7468a024",
+   "es": "Puedes decir de quién es algo con の.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1dbb87d795",
+   "es": "Sabes que con の el dueño va primero.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6994d740fb",
+   "es": "¿Qué significa «けいたい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "43a07ec8d2",
+   "es": "¿Qué significa «の»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bc44f68f2f",
+   "es": "の une dos sustantivos: わたし の けいたい = mi celular. から es «desde».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "の"
+  },
+  {
+   "id": "794a07611c",
+   "es": "Ese es un libro de japonés.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "それ は 日本語 の 本 です。"
+  },
+  {
+   "id": "ae05a1f716",
+   "es": "Estos son mis anteojos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "これ は わたし の めがね です"
+  },
+  {
+   "id": "8a0a5105b9",
+   "es": "Este es el cuaderno de Carlos.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "これ は カルロス さん の ノート です。"
+  },
+  {
+   "id": "b33064be21",
+   "es": "だれ の です か",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "85209b629a",
+   "es": "Preguntar y decir de quién es algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e1756e0e16",
+   "es": "だれ es «quién»; だれ の, «de quién»: これ は だれ の かさ です か («¿de quién es este paraguas?»). Si ya se sabe de qué se habla, el objeto se omite: この かさ は だれ の です か — わたし の です («es mío»). En Japón es muy común encontrar paraguas olvidados: casi todos son iguales, transparentes.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0ed311a909",
+   "es": "Es mío.",
+   "kinds": [
+    "example"
+   ],
+   "target": "わたし の です。"
+  },
+  {
+   "id": "6677893b21",
+   "es": "Puedes preguntar de quién es algo con だれ の.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "58fcfe02d3",
+   "es": "Puedes responder «es mío» o «es de…» sin repetir el objeto.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d1ef673532",
+   "es": "¿Qué significa «だれ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a0cb85250e",
+   "es": "¿De quién es ese bolígrafo?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "それ は だれ の ペン です か。"
+  },
+  {
+   "id": "b38b220431",
+   "es": "¿De quién son estos anteojos? —Son de la señora Suzuki.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "この めがね は だれ の です か。— 鈴木 さん の です。"
+  },
+  {
+   "id": "1bb6c25c1d",
+   "es": "Cuando ya se sabe de qué se habla, el objeto se omite: 鈴木 さん の (de la señora Suzuki).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "の"
+  },
+  {
+   "id": "46c1fc506d",
+   "es": "Al final de la clase, el profesor Nakamura encuentra cosas olvidadas.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u4-wasuremono"
+  },
+  {
+   "id": "adaab6500b",
+   "es": "中村",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "ja.stim.a1-u4-wasuremono"
+  },
+  {
+   "id": "6e7a7374a3",
+   "es": "カルロス",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "ja.stim.a1-u4-wasuremono"
+  },
+  {
+   "id": "93141d9b77",
+   "es": "¿De quién es el paraguas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u4-wasuremono"
+  },
+  {
+   "id": "dd91aaa07f",
+   "es": "De Carlos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u4-wasuremono"
+  },
+  {
+   "id": "8ca0e411c9",
+   "es": "De María.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f156ac3dbf",
+   "es": "Del profesor Nakamura.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7472e1e957",
+   "es": "Carlos responde «わたし の です» y da las gracias.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u4-wasuremono"
+  },
+  {
+   "id": "bdb99c4b6a",
+   "es": "¿De quién es el celular?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u4-wasuremono"
+  },
+  {
+   "id": "26184a739f",
+   "es": "De nadie.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f619ddf11e",
+   "es": "Carlos dice «いいえ、それ は マリア さん の です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u4-wasuremono"
+  },
+  {
+   "id": "74aafb9416",
+   "es": "¿De quién es aquel reloj?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あの とけい は だれ の です か"
+  },
+  {
+   "id": "b92cc9a635",
+   "es": "¿De quién es este bolso?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "この かばん は だれ の です か。"
+  },
+  {
+   "id": "d632be4bc5",
+   "es": "¿De quién es ese bolígrafo? (Responde que es tuyo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "その ペン は だれ の です か。"
+  },
+  {
+   "id": "38bf4d5b0e",
+   "es": "Cosas de todos los días",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "cde8406966",
+   "es": "Hablar de objetos y de sus dueños.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "cf9882c4a4",
+   "es": "Repaso de la unidad: これ / それ / あれ solos, この / その / あの con un sustantivo, の para el dueño y だれ の para preguntar. Con じゃ ありません niegas que algo sea tuyo: わたし の じゃ ありません. Y si no sabes qué es algo, siempre puedes señalar y preguntar: これ は なん です か.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "05b6f139c1",
+   "es": "No es mi paraguas.",
+   "kinds": [
+    "example"
+   ],
+   "target": "わたし の かさ じゃ ありません。"
+  },
+  {
+   "id": "2f680b6f46",
+   "es": "Aquel libro es un libro de japonés.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "あの 本 は 日本語 の 本 です。"
+  },
+  {
+   "id": "8c1b36561a",
+   "es": "Puedes hablar de objetos cerca y lejos y de quién son.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3576fb08f6",
+   "es": "Puedes decir que algo no es tuyo con じゃ ありません.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5220514bba",
+   "es": "María le escribe al señor Tanaka después de una reunión.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u4-messeji"
+  },
+  {
+   "id": "14dd357470",
+   "es": "¿Qué le pregunta María al señor Tanaka?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u4-messeji"
+  },
+  {
+   "id": "5b41d07c42",
+   "es": "Si aquel paraguas es de él.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u4-messeji"
+  },
+  {
+   "id": "40f71cdf78",
+   "es": "Si ese celular es de él.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0aef07a58e",
+   "es": "Qué es aquello.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ecf66b643e",
+   "es": "Cuántos años tiene.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c232567f7e",
+   "es": "Escribe «あの かさ は 田中 さん の です か».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u4-messeji"
+  },
+  {
+   "id": "d126c6a1cb",
+   "es": "¿El paraguas es de María?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u4-messeji"
+  },
+  {
+   "id": "351aefb32f",
+   "es": "No, no es suyo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u4-messeji"
+  },
+  {
+   "id": "c464b99602",
+   "es": "Sí, es de ella.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a8380dcc2b",
+   "es": "Es de Carlos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "95a4c68f2d",
+   "es": "Es del profesor.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6119be3e40",
+   "es": "María escribe «わたし の かさ じゃ ありません».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u4-messeji"
+  },
+  {
+   "id": "f345ec4301",
+   "es": "Delante de 本 va あの; あれ va solo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "あの"
+  },
+  {
+   "id": "912d07eabe",
+   "es": "¿Qué significa «それ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9ca6fa104d",
+   "es": "Aquello es un reloj.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "あれ は とけい です。"
+  },
+  {
+   "id": "4c313602e6",
+   "es": "¿Ese celular es de María?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "その けいたい は マリア さん の です か。"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.a1-u4-wasuremono": {
+   "setting": "Al final de la clase, el profesor Nakamura encuentra cosas olvidadas.",
+   "lines": [
+    "中村: すみません。これ は だれ の かさ です か。",
+    "カルロス: わたし の です。どうも ありがとう ございます。",
+    "中村: この けいたい も カルロス さん の です か。",
+    "カルロス: いいえ、それ は マリア さん の です。"
+   ]
+  },
+  "ja.stim.a1-u4-messeji": {
+   "setting": "María le escribe al señor Tanaka después de una reunión.",
+   "lines": [
+    "田中 さん、こんにちは。",
+    "すみません。",
+    "あの かさ は 田中 さん の です か。",
+    "わたし の かさ じゃ ありません。",
+    "マリア"
+   ]
+  }
+ }
+}

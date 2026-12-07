@@ -2,14 +2,14 @@
 -- primero hay que borrar su carga: unidades, palabras, lecciones y ejercicios fre-/fre.).
 do $$
 begin
-  if exists (select 1 from public.curriculum_units where course_code in ('fr-from-en', 'pt-from-en', 'it-from-en', 'zh-from-en', 'de-from-en'))
-     or exists (select 1 from public.words where course_code in ('fr-from-en', 'pt-from-en', 'it-from-en', 'zh-from-en', 'de-from-en')) then
-    raise exception 'fr/pt/it/zh/de-from-en tienen contenido: borrar la carga antes';
+  if exists (select 1 from public.curriculum_units where course_code in ('fr-from-en', 'pt-from-en', 'it-from-en', 'zh-from-en', 'de-from-en', 'ja-from-en'))
+     or exists (select 1 from public.words where course_code in ('fr-from-en', 'pt-from-en', 'it-from-en', 'zh-from-en', 'de-from-en', 'ja-from-en')) then
+    raise exception 'fr/pt/it/zh/de/ja-from-en tienen contenido: borrar la carga antes';
   end if;
 end;
 $$;
 
-delete from public.courses where code in ('fr-from-en', 'pt-from-en', 'it-from-en', 'zh-from-en', 'de-from-en');
+delete from public.courses where code in ('fr-from-en', 'pt-from-en', 'it-from-en', 'zh-from-en', 'de-from-en', 'ja-from-en');
 
 create or replace function public.content_prefix_allowed(p_prefix text, p_language text)
 returns boolean

@@ -6,6 +6,7 @@ import { fromEnCourse, fromEnWritingTasks } from '../from-en/course';
 import { DE_FROM_EN_WRITING_TASKS } from '../from-en/generated/writing-de';
 import { FR_FROM_EN_WRITING_TASKS } from '../from-en/generated/writing-fr';
 import { IT_FROM_EN_WRITING_TASKS } from '../from-en/generated/writing-it';
+import { JA_FROM_EN_WRITING_TASKS } from '../from-en/generated/writing-ja';
 import { PT_FROM_EN_WRITING_TASKS } from '../from-en/generated/writing-pt';
 import { ZH_FROM_EN_WRITING_TASKS } from '../from-en/generated/writing-zh';
 import { contentLanguage, type FromEnTarget } from '../from-en/namespaces';
@@ -63,6 +64,14 @@ const CASES: {
     name: 'German',
     migration: '20270313120900_de_from_en.sql',
     writing: DE_FROM_EN_WRITING_TASKS,
+  },
+  {
+    target: 'ja',
+    ns: 'jae',
+    units: 40,
+    name: 'Japanese',
+    migration: '20270313121100_ja_from_en.sql',
+    writing: JA_FROM_EN_WRITING_TASKS,
   },
 ];
 
@@ -149,8 +158,8 @@ describe('cursos desde inglés en la app', () => {
       expect(COURSES.some((x) => x.code === code)).toBe(false);
       expect(courseLanguageConfig(c).support?.code).toBe('en');
     }
-    // El alemán sigue sin cursos en la app (content/__tests__/de.test.ts): de-from-en sólo en la base.
-    expect(ALL_COURSES.some((x) => x.code === 'de-from-en')).toBe(false);
+    // El alemán y el japonés siguen sin cursos en la app (content/__tests__/de.test.ts): de-from-en sólo en la base.
+    expect(ALL_COURSES.some((x) => x.code === 'de-from-en' || x.code === 'ja-from-en')).toBe(false);
     // Los cursos de siempre no cambian.
     const frEs = ALL_COURSES.find((x) => x.code === 'fr-from-es')!;
     expect(courseLanguageConfig(frEs).support).toBeUndefined();

@@ -1,0 +1,1165 @@
+{
+ "unit": "a1-u13",
+ "level": "A1",
+ "titleTarget": "いっしょに 行きませんか",
+ "strings": [
+  {
+   "id": "13a24a9f0a",
+   "es": "Días de la semana y planes",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "いっしょに 行きませんか"
+  },
+  {
+   "id": "10ed8a2cd7",
+   "es": "Los días de la semana, しゅうまつ, ひま y いそがしい, invitar con 〜ませんか, aceptar con 〜ましょう, y ね y よ al final de la frase.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "92d025ab95",
+   "es": "Puedes decir qué día es, contar tus planes de la semana, decir si estás libre u ocupado, invitar a alguien a hacer algo juntos y aceptar o rechazar con cortesía.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "30dfb9fd2a",
+   "es": "〜ませんか · 〜ましょう · ね y よ",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "eb0d64e035",
+   "es": "Para invitar, el japonés pregunta en negativo: 見ません か？ (literalmente «¿no vemos?») suena amable y deja al otro libre de decir que no. Para aceptar o proponer con entusiasmo se usa ましょう: 見ましょう (¡veamos!). いっしょに significa juntos. Los días terminan todos en ようび y pueden llevar に: どようび に (el sábado). Al final de la frase, ね busca que el otro esté de acuerdo (como «¿no?») y よ avisa algo que el otro no sabe (como «te cuento»). Para decir que no, en Japón casi nunca se dice いいえ: se dice ちょっと… (es que…) y la otra persona entiende.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "c12d0c7927",
+   "es": "¿Vemos una película juntos el sábado?",
+   "kinds": [
+    "example"
+   ],
+   "target": "どようび に いっしょに えいが を 見ません か？"
+  },
+  {
+   "id": "b6b2db42f8",
+   "es": "¡Buena idea! ¡Veámosla!",
+   "kinds": [
+    "example"
+   ],
+   "target": "いい です ね。 見ましょう！"
+  },
+  {
+   "id": "3da401883c",
+   "es": "Mañana es domingo, te aviso.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "あした は にちようび です よ。"
+  },
+  {
+   "id": "6020ac9750",
+   "es": "lunes",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "げつようび"
+  },
+  {
+   "id": "ded005a08a",
+   "es": "El lunes voy a la escuela.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "げつようび に がっこう へ 行きます。"
+  },
+  {
+   "id": "bd539dd597",
+   "es": "martes",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "かようび"
+  },
+  {
+   "id": "954f98ee3d",
+   "es": "El martes trabajo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "かようび は しごと です。"
+  },
+  {
+   "id": "ba08108cd6",
+   "es": "miércoles",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "すいようび"
+  },
+  {
+   "id": "bddcebe321",
+   "es": "El miércoles estudio japonés.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "すいようび に 日本語 を べんきょう します。"
+  },
+  {
+   "id": "15b84102a7",
+   "es": "jueves",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "もくようび"
+  },
+  {
+   "id": "cc25d7326c",
+   "es": "El jueves estoy ocupado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "もくようび は いそがしい です。"
+  },
+  {
+   "id": "5b456b3ff1",
+   "es": "viernes",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "きんようび"
+  },
+  {
+   "id": "84013b776b",
+   "es": "El viernes hay una fiesta.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "きんようび に パーティー が あります"
+  },
+  {
+   "id": "04bc66d1db",
+   "es": "sábado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "どようび"
+  },
+  {
+   "id": "3a89b29f36",
+   "es": "El sábado veo una película.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "どようび に えいが を 見ます。"
+  },
+  {
+   "id": "7800630f3d",
+   "es": "domingo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "にちようび"
+  },
+  {
+   "id": "42104039e9",
+   "es": "El domingo estoy libre.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "にちようび は ひま です。"
+  },
+  {
+   "id": "8edb3cd0c5",
+   "es": "¿qué día de la semana?",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "なんようび"
+  },
+  {
+   "id": "961d05c0ff",
+   "es": "¿qué día?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "なんようび"
+  },
+  {
+   "id": "a9a200ed18",
+   "es": "¿Qué día es hoy?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "きょう は なんようび です か？"
+  },
+  {
+   "id": "d9c1178307",
+   "es": "fin de semana",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "しゅうまつ"
+  },
+  {
+   "id": "9d51baec9f",
+   "es": "El fin de semana juego fútbol con mis amigos.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "しゅうまつ に ともだち と サッカー を します。"
+  },
+  {
+   "id": "841bb71f99",
+   "es": "juntos",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "いっしょに"
+  },
+  {
+   "id": "d41bd6647e",
+   "es": "juntas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "いっしょに"
+  },
+  {
+   "id": "5cca94e716",
+   "es": "con alguien",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "いっしょに"
+  },
+  {
+   "id": "b7505f0b0f",
+   "es": "¿Vamos juntos?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "いっしょに 行きません か？"
+  },
+  {
+   "id": "cd99961a52",
+   "es": "cumpleaños",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "たんじょうび"
+  },
+  {
+   "id": "0f3d9f658c",
+   "es": "Mañana es mi cumpleaños.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あした は わたし の たんじょうび です。"
+  },
+  {
+   "id": "5911d0156c",
+   "es": "fiesta",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "パーティー"
+  },
+  {
+   "id": "73d4687113",
+   "es": "El sábado hay una fiesta, te aviso.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "どようび に パーティー が あります よ。"
+  },
+  {
+   "id": "57e3b7c369",
+   "es": "¿no?, ¿verdad? (al final)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ね"
+  },
+  {
+   "id": "129fd9bba5",
+   "es": "Este sushi está rico, ¿no?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "この すし は おいしい です ね。"
+  },
+  {
+   "id": "0844d398b9",
+   "es": "¡eh!, te aviso (al final)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "よ"
+  },
+  {
+   "id": "e319f7575a",
+   "es": "libre, sin nada que hacer",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ひま"
+  },
+  {
+   "id": "78253216f7",
+   "es": "libre",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ひま"
+  },
+  {
+   "id": "f5c2876f2d",
+   "es": "desocupado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ひま"
+  },
+  {
+   "id": "2eb7d20c1e",
+   "es": "¿Estás libre el fin de semana?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "しゅうまつ は ひま です か"
+  },
+  {
+   "id": "d178403131",
+   "es": "ocupado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "いそがしい"
+  },
+  {
+   "id": "f4a10d57a1",
+   "es": "ocupada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "いそがしい"
+  },
+  {
+   "id": "80f12e3ffb",
+   "es": "Hoy estoy un poco ocupado.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "きょう は ちょっと いそがしい です。"
+  },
+  {
+   "id": "e1d7b1a7a8",
+   "es": "げつようび、かようび、すいようび",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ebfe278b3a",
+   "es": "Decir qué día es hoy y preguntar el día de la semana.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7534364e07",
+   "es": "Todos los días de la semana terminan en ようび (día). Cada uno lleva un elemento de la naturaleza: げつ es la luna (lunes, como en español), か el fuego, すい el agua. Para preguntar qué día es: なんようび です か？ Recuerda que きょう es hoy y あした, mañana.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "fe8094e67c",
+   "es": "Hoy es lunes.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "きょう は げつようび です。"
+  },
+  {
+   "id": "f04b96edcb",
+   "es": "Puedes decir lunes, martes y miércoles: げつようび, かようび, すいようび.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fb7b2ab520",
+   "es": "Puedes preguntar qué día es con なんようび です か？",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "35e95312da",
+   "es": "¿Qué significa «げつようび»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b1cfefc876",
+   "es": "¿Qué significa «かようび»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4a91b53486",
+   "es": "¿Qué significa «すいようび»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8c4000dd93",
+   "es": "すい es el agua: el miércoles es el día del agua.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "すいようび"
+  },
+  {
+   "id": "4dcc36b229",
+   "es": "なんようび pregunta el día de la semana; なんじ, la hora.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "なんようび"
+  },
+  {
+   "id": "4dd3ce6157",
+   "es": "Mañana es miércoles.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あした は すいようび です"
+  },
+  {
+   "id": "291e08312f",
+   "es": "¿Qué día es hoy? (Responde que hoy es martes.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "きょう は なんようび です か？"
+  },
+  {
+   "id": "0937af8ab2",
+   "es": "もくようび から にちようび まで",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e8d3929115",
+   "es": "Nombrar el resto de los días y hablar del fin de semana.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "fdf48a9811",
+   "es": "Siguen もく (el árbol, jueves), きん (el oro, viernes), ど (la tierra, sábado) y にち (el sol, domingo). El fin de semana es しゅうまつ. Con から y まで dices desde qué día y hasta qué día: げつようび から きんようび まで. Para decir qué haces un día, usa el día + に: どようび に えいが を 見ます.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6b8e4b46d8",
+   "es": "Trabajo de lunes a viernes.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "げつようび から きんようび まで しごと です。"
+  },
+  {
+   "id": "22ac20bbb2",
+   "es": "Puedes nombrar los siete días de la semana.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ab0168435d",
+   "es": "Puedes contar qué haces el fin de semana con しゅうまつ に.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c2676ea2b9",
+   "es": "¿Qué significa «もくようび»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7a97f99800",
+   "es": "¿Qué significa «きんようび»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b7a6d23e41",
+   "es": "El fin de semana es el sábado y el domingo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "しゅうまつ は どようび と にちようび です。"
+  },
+  {
+   "id": "d390bf0c2e",
+   "es": "から marca el comienzo (desde) y まで, el final (hasta).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "から"
+  },
+  {
+   "id": "36be49db1c",
+   "es": "La semana del señor Tanaka, en su agenda.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u13-schedule"
+  },
+  {
+   "id": "5baa8085a5",
+   "es": "¿Qué día está libre el señor Tanaka?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u13-schedule"
+  },
+  {
+   "id": "c337cce774",
+   "es": "El domingo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u13-schedule"
+  },
+  {
+   "id": "d04d0d0990",
+   "es": "El sábado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d991e430b3",
+   "es": "El miércoles.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8b1dd7b6ef",
+   "es": "Ningún día.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "920f782a0f",
+   "es": "La agenda dice «にちようび は ひま です»: el domingo está libre.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u13-schedule"
+  },
+  {
+   "id": "4da0e65377",
+   "es": "¿Qué hace el señor Tanaka el sábado?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u13-schedule"
+  },
+  {
+   "id": "12e8471d86",
+   "es": "Juega fútbol con sus amigos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u13-schedule"
+  },
+  {
+   "id": "fbc33767ae",
+   "es": "La agenda dice «どようび は ともだち と サッカー を します».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u13-schedule"
+  },
+  {
+   "id": "90d6d2740d",
+   "es": "El domingo veo una película.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "にちようび に えいが を 見ます。"
+  },
+  {
+   "id": "214e9aea72",
+   "es": "ひま、いそがしい、ね、よ",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "26df78eb36",
+   "es": "Decir si estás libre u ocupado y usar ね y よ al final.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "eb756c09ec",
+   "es": "ひま (libre) es un adjetivo -na: ひま です, y en negativo ひま じゃ ありません. いそがしい (ocupado) es un adjetivo -i: いそがしい です, y en negativo いそがしくない です. Al final de la frase, ね busca que el otro esté de acuerdo, como «¿no?»; よ le cuenta al otro algo que no sabe, como «te aviso». Van separadas, después de です.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d638ae842e",
+   "es": "Este ramen está rico, ¿no?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "この ラーメン は おいしい です ね。"
+  },
+  {
+   "id": "adf0b81412",
+   "es": "Puedes decir que estás libre (ひま) u ocupado (いそがしい).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "56db360789",
+   "es": "Puedes usar ね para buscar acuerdo y よ para avisar algo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fa407cdf47",
+   "es": "¿Qué significa «ひま»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d3b2ac1c65",
+   "es": "¿Qué significa «いそがしい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2dff4688ec",
+   "es": "cansado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "734813672d",
+   "es": "ね busca que el otro esté de acuerdo: es el «¿no?» del español.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ね"
+  },
+  {
+   "id": "f0af158159",
+   "es": "よ cuenta algo que el otro no sabe o olvidó: «te aviso».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "よ"
+  },
+  {
+   "id": "d52d365a84",
+   "es": "El domingo no estoy libre.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "にちようび は ひま じゃ ありません。"
+  },
+  {
+   "id": "2c8f8136ad",
+   "es": "ひま es un adjetivo -na: el negativo es ひま じゃ ありません.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "じゃ"
+  },
+  {
+   "id": "e04498e8e4",
+   "es": "¿Estás libre el sábado? (Responde que sí, que estás libre, y avísale con よ.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "どようび は ひま です か？"
+  },
+  {
+   "id": "bbc19fdd40",
+   "es": "いっしょに 行きませんか",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9220b317ea",
+   "es": "Invitar con 〜ませんか y aceptar con 〜ましょう.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "48fc7f4d38",
+   "es": "Para invitar, se pone el verbo en negativo y se agrega か: 行きません か？ (¿vamos?). Suena más amable que una pregunta afirmativa, porque deja al otro decir que no. Para aceptar: いい です ね (¡buena idea!) y el verbo con ましょう: 行きましょう (¡vamos!). いっしょに (juntos) va antes del verbo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7318a1217d",
+   "es": "¿Comemos juntos?",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "いっしょに ごはん を 食べません か？"
+  },
+  {
+   "id": "401c5e4f7c",
+   "es": "¡Buena idea! ¡Vamos!",
+   "kinds": [
+    "example"
+   ],
+   "target": "いい です ね。 行きましょう！"
+  },
+  {
+   "id": "d20dd4975d",
+   "es": "Puedes invitar a alguien con いっしょに + verbo en ませんか.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d5ed67d124",
+   "es": "Puedes aceptar con いい です ね y 〜ましょう.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "548525a269",
+   "es": "¿Qué significa «いっしょに»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "864bd4c160",
+   "es": "¿Qué significa «たんじょうび»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "983db10ed7",
+   "es": "¿Tomamos un café juntos?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "いっしょに コーヒー を 飲みません か？"
+  },
+  {
+   "id": "2c80760c41",
+   "es": "Para invitar: verbo en ません + か (飲みません か？).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "飲みません"
+  },
+  {
+   "id": "31f57aef96",
+   "es": "¡Buena idea! Vamos juntos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "いい です ね。 いっしょに 行きましょう。"
+  },
+  {
+   "id": "f148bd7668",
+   "es": "Para aceptar con entusiasmo se usa ましょう: 行きましょう.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "行きましょう"
+  },
+  {
+   "id": "0a3e72cdca",
+   "es": "Sakura les escribe un mensaje a sus amigos.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u13-tanjoubi"
+  },
+  {
+   "id": "16d414c9c5",
+   "es": "¿Cuándo es la fiesta de Sakura?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u13-tanjoubi"
+  },
+  {
+   "id": "26f741aa59",
+   "es": "El sábado a la noche, desde las 7.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u13-tanjoubi"
+  },
+  {
+   "id": "6de4c47bb9",
+   "es": "El viernes a la noche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0892299734",
+   "es": "El sábado a la mañana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d9cff4f015",
+   "es": "El domingo, desde las 7.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "549f433ccd",
+   "es": "El mensaje dice «どようび の よる» y «7時 から です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u13-tanjoubi"
+  },
+  {
+   "id": "5271d7dffe",
+   "es": "¿Por qué hace una fiesta Sakura?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u13-tanjoubi"
+  },
+  {
+   "id": "f47a053d67",
+   "es": "Porque el viernes es su cumpleaños.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u13-tanjoubi"
+  },
+  {
+   "id": "b4aaebf9d6",
+   "es": "Porque tiene una casa nueva.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4ca64fb717",
+   "es": "Porque termina el trabajo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e778b0a2f1",
+   "es": "Escribe «きんようび は わたし の たんじょうび です»: su cumpleaños es el viernes.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u13-tanjoubi"
+  },
+  {
+   "id": "7e0f8b0fb2",
+   "es": "¿Vemos una película juntos? (Acepta: «¡Buena idea! ¡Veámosla!».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "いっしょに えいが を 見ません か？"
+  },
+  {
+   "id": "428be43051",
+   "es": "Planes para el fin de semana",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2ad3eefbc6",
+   "es": "Invitar, aceptar y rechazar con cortesía en una conversación.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "59a6d9ca65",
+   "es": "Si no puedes, en japonés no se dice いいえ: se dice すみません y una frase a medias con ちょっと, como どようび は ちょっと…, y el otro entiende que no. Después puedes proponer otro día: にちようび は ひま です よ.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "05edd6f67e",
+   "es": "Lo siento, el sábado estoy un poco ocupado.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "すみません、 どようび は ちょっと いそがしい です。"
+  },
+  {
+   "id": "91175a1342",
+   "es": "El domingo estoy libre, te aviso.",
+   "kinds": [
+    "example"
+   ],
+   "target": "にちようび は ひま です よ。"
+  },
+  {
+   "id": "f0470d34d9",
+   "es": "Puedes rechazar una invitación con すみません y ちょっと.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7b866d3238",
+   "es": "Puedes organizar un plan de fin de semana: el día, la invitación y la respuesta.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "56ae89dca2",
+   "es": "Kenta invita a María a hacer algo el fin de semana.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u13-sasoi"
+  },
+  {
+   "id": "d950b32bd5",
+   "es": "¿Qué día van a ver la película?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u13-sasoi"
+  },
+  {
+   "id": "f67d6f0c9e",
+   "es": "El viernes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f274ec576d",
+   "es": "No van a ver ninguna película.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6c7d02cf96",
+   "es": "María dice «にちようび は ひま です よ» y acepta con «見ましょう».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u13-sasoi"
+  },
+  {
+   "id": "156f0ba356",
+   "es": "¿Por qué María no puede el sábado?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u13-sasoi"
+  },
+  {
+   "id": "37461bc563",
+   "es": "Está un poco ocupada.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u13-sasoi"
+  },
+  {
+   "id": "42b58fc133",
+   "es": "Es su cumpleaños.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "00b51b7fe4",
+   "es": "Trabaja de noche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "80f584b73c",
+   "es": "No le gustan las películas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "61f16bed1a",
+   "es": "Dice «どようび は ちょっと いそがしい です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u13-sasoi"
+  },
+  {
+   "id": "bbcf551f8e",
+   "es": "すみません + ちょっと es la forma suave de decir que no.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "いそがしい"
+  },
+  {
+   "id": "f959b85e35",
+   "es": "¿Qué significa «なんようび»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "33d1b9b5a5",
+   "es": "¿Jugamos fútbol juntos el domingo?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "にちようび に いっしょに サッカー を しません か"
+  },
+  {
+   "id": "7005509c56",
+   "es": "El sábado hay una fiesta. ¿Vamos juntos?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "どようび に パーティー が あります。 いっしょに 行きません か？"
+  },
+  {
+   "id": "e55f4b92b2",
+   "es": "¿Estás libre el fin de semana? (Responde que el sábado estás ocupado, pero el domingo estás libre.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "しゅうまつ は ひま です か"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.a1-u13-schedule": {
+   "setting": "La semana del señor Tanaka, en su agenda.",
+   "lines": [
+    "げつようび から きんようび まで しごと です。",
+    "すいようび の よる は 日本語 の べんきょう です。",
+    "どようび は ともだち と サッカー を します。",
+    "にちようび は ひま です。"
+   ]
+  },
+  "ja.stim.a1-u13-tanjoubi": {
+   "setting": "Sakura les escribe un mensaje a sus amigos.",
+   "lines": [
+    "きんようび は わたし の たんじょうび です。",
+    "どようび の よる、 わたし の いえ で パーティー を します。",
+    "7時 から です。",
+    "いっしょに 食べません か？"
+   ]
+  },
+  "ja.stim.a1-u13-sasoi": {
+   "setting": "Kenta invita a María a hacer algo el fin de semana.",
+   "lines": [
+    "けんた: マリア さん、 どようび は ひま です か？",
+    "マリア: どようび は ちょっと いそがしい です。",
+    "けんた: そう です か。 じゃあ、 にちようび は？",
+    "マリア: にちようび は ひま です よ。",
+    "けんた: いっしょに えいが を 見ません か？",
+    "マリア: いい です ね。 見ましょう！"
+   ]
+  }
+ }
+}

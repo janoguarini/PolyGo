@@ -1,0 +1,1392 @@
+{
+ "unit": "a2-u07",
+ "level": "A2",
+ "titleTarget": "どうしましたか",
+ "strings": [
+  {
+   "id": "bb90cb0e05",
+   "es": "Salud",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "どうしましたか"
+  },
+  {
+   "id": "a138a44d5e",
+   "es": "Las partes del cuerpo y qué te duele (あたま が いたい), el resfrío, la fiebre y la tos, la consulta con el médico, los consejos con た ほう が いい です y ないで ください.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "02aa84c938",
+   "es": "Puedes decir qué te duele y qué tienes, entender al médico, dar y recibir consejos de salud (やすんだ ほう が いい です) y pedir que alguien no haga algo (むり を しないで ください).",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "647f09772f",
+   "es": "〜が いたい · た ほう が いい です · ないで ください",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "b5baf77f5d",
+   "es": "Para decir qué te duele se usa la parte del cuerpo con が y el adjetivo いたい: あたま が いたい です (me duele la cabeza). No hace falta decir «me»: se entiende que es quien habla. Para dar un consejo se usa la forma た del verbo + ほう が いい です: やすんだ ほう が いい です (es mejor que descanses); para aconsejar no hacer algo, la forma ない: 飲まない ほう が いい です. Para pedir que alguien no haga algo, la forma ない + で ください, todo junto en la forma ないで: 飲まないで ください. El médico pregunta どう しました か (¿qué le pasó?) y al despedirse se dice おだいじに (que te mejores).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "cfff26e228",
+   "es": "Me duele la cabeza.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "あたま が いたい です。"
+  },
+  {
+   "id": "41627f5c9d",
+   "es": "Es mejor que tomes el remedio.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "くすり を 飲んだ ほう が いい です よ。"
+  },
+  {
+   "id": "c9247bb9a0",
+   "es": "No te exijas demasiado.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "むり を しないで ください。"
+  },
+  {
+   "id": "d7f22f9d74",
+   "es": "enfermedad",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "びょうき"
+  },
+  {
+   "id": "fc20a91979",
+   "es": "enfermo",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "びょうき"
+  },
+  {
+   "id": "65e177faaf",
+   "es": "enferma",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "びょうき"
+  },
+  {
+   "id": "07e614e3af",
+   "es": "Mi papá está enfermo.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "ちち は びょうき です。"
+  },
+  {
+   "id": "d9809f0559",
+   "es": "resfrío",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "風邪"
+  },
+  {
+   "id": "5e38a8f23f",
+   "es": "resfriado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "風邪"
+  },
+  {
+   "id": "20153f81ef",
+   "es": "catarro",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "風邪"
+  },
+  {
+   "id": "b5f7ac12ee",
+   "es": "Me resfrié.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "風邪 を ひきました。"
+  },
+  {
+   "id": "22521a87b2",
+   "es": "remedio",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "くすり"
+  },
+  {
+   "id": "647bfaaf05",
+   "es": "medicamento",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "くすり"
+  },
+  {
+   "id": "bed9ae713b",
+   "es": "medicina",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "くすり"
+  },
+  {
+   "id": "6dc1224db1",
+   "es": "Toma este remedio.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "この くすり を 飲んで ください。"
+  },
+  {
+   "id": "12f47127ad",
+   "es": "fiebre",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ねつ"
+  },
+  {
+   "id": "ba2d75a885",
+   "es": "Tengo fiebre.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "ねつ が あります。"
+  },
+  {
+   "id": "1290f98cf6",
+   "es": "que duele",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "いたい"
+  },
+  {
+   "id": "5112624d6f",
+   "es": "doloroso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "いたい"
+  },
+  {
+   "id": "1889236da2",
+   "es": "duele",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "いたい"
+  },
+  {
+   "id": "161d6b774d",
+   "es": "me duele",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "いたい"
+  },
+  {
+   "id": "e0dc16b8b4",
+   "es": "estómago",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "おなか"
+  },
+  {
+   "id": "e7ec931fce",
+   "es": "panza",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "おなか"
+  },
+  {
+   "id": "c4d40cfb3a",
+   "es": "barriga",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "おなか"
+  },
+  {
+   "id": "ced838c344",
+   "es": "vientre",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "おなか"
+  },
+  {
+   "id": "0d549720e7",
+   "es": "Me duele el estómago.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "おなか が いたい です。"
+  },
+  {
+   "id": "ab07f6b269",
+   "es": "garganta",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "のど"
+  },
+  {
+   "id": "f49ea3fca0",
+   "es": "Me duele la garganta.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "のど が いたい です。"
+  },
+  {
+   "id": "9200ad2e1a",
+   "es": "diente",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "歯"
+  },
+  {
+   "id": "3d22a85412",
+   "es": "dientes",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "歯"
+  },
+  {
+   "id": "e54e2cd3d6",
+   "es": "muela",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "歯"
+  },
+  {
+   "id": "b35013c92d",
+   "es": "Me duele un diente.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "歯 が いたい です。"
+  },
+  {
+   "id": "b35eaa0e49",
+   "es": "cuerpo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "からだ"
+  },
+  {
+   "id": "5d993243f7",
+   "es": "Las verduras son buenas para el cuerpo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "やさい は からだ に いい です。"
+  },
+  {
+   "id": "0c8e481d5c",
+   "es": "sano, con energía",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "げんき"
+  },
+  {
+   "id": "dfa268d4cd",
+   "es": "con energía",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "げんき"
+  },
+  {
+   "id": "b278a37566",
+   "es": "sano",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "げんき"
+  },
+  {
+   "id": "fb6954369a",
+   "es": "bien de salud",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "げんき"
+  },
+  {
+   "id": "dddfd3304c",
+   "es": "¿Tu mamá está bien?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "おかあさん は げんき です か？"
+  },
+  {
+   "id": "5ff9230e67",
+   "es": "bien, sin problema",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "だいじょうぶ"
+  },
+  {
+   "id": "20b2b7ee0d",
+   "es": "está bien",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "だいじょうぶ"
+  },
+  {
+   "id": "1f830a9365",
+   "es": "no pasa nada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "だいじょうぶ"
+  },
+  {
+   "id": "63db77c71d",
+   "es": "sin problema",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "だいじょうぶ"
+  },
+  {
+   "id": "98d6c1a818",
+   "es": "¿Estás bien?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "だいじょうぶ です か？"
+  },
+  {
+   "id": "44f298fd25",
+   "es": "médico",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "いしゃ"
+  },
+  {
+   "id": "2a819e0c56",
+   "es": "médica",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "いしゃ"
+  },
+  {
+   "id": "72f4be89d6",
+   "es": "doctor",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "いしゃ"
+  },
+  {
+   "id": "2b2f4b3d52",
+   "es": "doctora",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "いしゃ"
+  },
+  {
+   "id": "0933b35d4e",
+   "es": "Mi hermana mayor es médica.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あね は いしゃ です。"
+  },
+  {
+   "id": "4c6f83cf95",
+   "es": "descansar; faltar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "やすみます"
+  },
+  {
+   "id": "2afc85ae1b",
+   "es": "descansar",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "やすみます"
+  },
+  {
+   "id": "c502720dfb",
+   "es": "faltar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "やすみます"
+  },
+  {
+   "id": "129d08a503",
+   "es": "Hoy falto al trabajo.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "きょう は しごと を やすみます。"
+  },
+  {
+   "id": "82154942cb",
+   "es": "que te mejores",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "おだいじに"
+  },
+  {
+   "id": "a8242f2ac8",
+   "es": "cuídate",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "おだいじに"
+  },
+  {
+   "id": "2f42850324",
+   "es": "que se mejore",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "おだいじに"
+  },
+  {
+   "id": "57a0f5eb99",
+   "es": "mejórate",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "おだいじに"
+  },
+  {
+   "id": "fb46a3c518",
+   "es": "¿Tienes un resfrío? Que te mejores.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "風邪 です か？ おだいじに。"
+  },
+  {
+   "id": "76f762f261",
+   "es": "tos",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "せき"
+  },
+  {
+   "id": "2ab093880e",
+   "es": "También tengo tos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "せき も あります。"
+  },
+  {
+   "id": "8611640038",
+   "es": "imposible, demasiado",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "むり"
+  },
+  {
+   "id": "409965383c",
+   "es": "imposible",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "むり"
+  },
+  {
+   "id": "7eacd2aa88",
+   "es": "exigirse demasiado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "むり"
+  },
+  {
+   "id": "d0c1edd4bb",
+   "es": "あたま が いたい",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "44c4e0bae1",
+   "es": "Nombrar partes del cuerpo y decir qué te duele con 〜が いたい です.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d09ce9c008",
+   "es": "Para decir qué te duele, la parte del cuerpo va con が y después el adjetivo いたい (que duele): おなか が いたい です (me duele el estómago). En japonés no se dice «me»: se entiende que habla quien siente el dolor. Para preguntar: どこ が いたい です か (¿dónde te duele?). Ya conoces あたま, て y あし; ahora suman おなか (estómago), のど (garganta), 歯 (diente) y からだ (cuerpo). いたい es un adjetivo -i: se niega como たかい, いたくない です.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a22488bb98",
+   "es": "¿Dónde te duele?",
+   "kinds": [
+    "example"
+   ],
+   "target": "どこ が いたい です か？"
+  },
+  {
+   "id": "bab1ba723c",
+   "es": "Puedes decir qué te duele: あたま が いたい です, おなか が いたい です.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7a81b7be2c",
+   "es": "Puedes preguntar どこ が いたい です か y nombrar のど, 歯, おなか y からだ.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c4597405d7",
+   "es": "¿Qué significa «いたい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8bd3ae2dfa",
+   "es": "caliente",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fef14a66f0",
+   "es": "Lo que duele es el sujeto y va con が: のど が いたい です. No se dice «me»: se entiende.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "が"
+  },
+  {
+   "id": "31dde664ae",
+   "es": "Me duele mucho un diente.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "歯 が とても いたい です"
+  },
+  {
+   "id": "b5acda7a2a",
+   "es": "El deporte es bueno para el cuerpo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "スポーツ は からだ に いい です。"
+  },
+  {
+   "id": "d48eed4ccf",
+   "es": "からだ に いい = bueno para el cuerpo (para la salud).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "からだ"
+  },
+  {
+   "id": "8ae3896834",
+   "es": "¿Dónde te duele? (Responde: la garganta.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "どこ が いたい です か？"
+  },
+  {
+   "id": "80b970edba",
+   "es": "風邪 を ひきました",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "4e3069826b",
+   "es": "Decir que estás enfermo, resfriado, con fiebre o con tos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1e176b2747",
+   "es": "風邪 (かぜ) es el resfrío; se escribe con kanji para no confundirlo con かぜ (viento). «Me resfrié» se dice 風邪 を ひきました, con el mismo verbo ひきます de ギター を ひきます. La fiebre y la tos «hay», como una cosa: ねつ が あります, せき が あります. びょうき es la enfermedad (ちち は びょうき です: mi papá está enfermo) y げんき, estar sano y con energía: げんき です か (¿cómo estás?, ¿estás bien?).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7e4be40f81",
+   "es": "Tengo fiebre y tos.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "ねつ と せき が あります。"
+  },
+  {
+   "id": "fffd7e3bf9",
+   "es": "Puedes decir 風邪 を ひきました, ねつ が あります y せき が あります.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1adfeb112e",
+   "es": "Puedes preguntar げんき です か y decir que alguien está びょうき.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5813be898b",
+   "es": "¿Qué significa «風邪»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "493adfa6e7",
+   "es": "風邪 (かぜ) es el resfrío; かぜ sin kanji, de la unidad del clima, es el viento.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "風邪"
+  },
+  {
+   "id": "c181418782",
+   "es": "¿Qué significa «ねつ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "23ab767486",
+   "es": "La fiebre «hay», como una cosa: ねつ が あります (con あります, no います).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "あります"
+  },
+  {
+   "id": "088235e974",
+   "es": "¿Estás bien? (Responde: sí, estoy bien.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "げんき です か？"
+  },
+  {
+   "id": "5b37332ee2",
+   "es": "どう しました か",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8a852fa763",
+   "es": "Entender al médico, hablar de remedios y despedirse con おだいじに.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0aa33accdb",
+   "es": "En la consulta, el médico (いしゃ) pregunta どう しました か (¿qué le pasó?). Al médico se le dice 先生, como a los profesores: 山田 先生. Los remedios (くすり) «se beben» en japonés, también las pastillas: くすり を 飲みます. だいじょうぶ significa «bien, sin problema»: だいじょうぶ です か (¿estás bien?). Al despedirte de alguien enfermo se dice おだいじに (que te mejores).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b20aee3812",
+   "es": "¿Qué le pasó?",
+   "kinds": [
+    "example"
+   ],
+   "target": "どう しました か？"
+  },
+  {
+   "id": "c433e8080d",
+   "es": "Tome este remedio.",
+   "kinds": [
+    "example"
+   ],
+   "target": "この くすり を 飲んで ください。"
+  },
+  {
+   "id": "37b8ed2f9b",
+   "es": "Puedes entender どう しました か y explicarle al médico qué tienes.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7792a63634",
+   "es": "Puedes decir くすり を 飲みます, preguntar だいじょうぶ です か y despedirte con おだいじに.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0955ce53f2",
+   "es": "¿Qué significa «いしゃ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fafc83d849",
+   "es": "Tome este remedio en la mañana y en la noche.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "この くすり を あさ と よる に 飲んで ください。"
+  },
+  {
+   "id": "aa33a187b2",
+   "es": "Los remedios se «beben» en japonés: くすり を 飲みます, también las pastillas.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "飲んで"
+  },
+  {
+   "id": "69b1039cc4",
+   "es": "María va al consultorio del doctor Yamada en Tokio.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a2-u7-shinsatsu"
+  },
+  {
+   "id": "3226e22893",
+   "es": "山田 先生",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "ja.stim.a2-u7-shinsatsu"
+  },
+  {
+   "id": "c41ae4400b",
+   "es": "¿Qué le duele a María?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u7-shinsatsu"
+  },
+  {
+   "id": "e343e8eee4",
+   "es": "La garganta.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u7-shinsatsu"
+  },
+  {
+   "id": "f585f6fc99",
+   "es": "La cabeza.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "edf3aba4c7",
+   "es": "El estómago.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "203fb1302b",
+   "es": "Un diente.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b7a6b1a062",
+   "es": "María dice 「のど が いたい です」 (me duele la garganta) y que también tiene tos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u7-shinsatsu"
+  },
+  {
+   "id": "d49c706812",
+   "es": "¿Puede ir a trabajar mañana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u7-shinsatsu"
+  },
+  {
+   "id": "f9c94b5402",
+   "es": "Sí, pero hoy tiene que acostarse temprano.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u7-shinsatsu"
+  },
+  {
+   "id": "aa750698c2",
+   "es": "No, tiene que descansar toda la semana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "283fa80f3f",
+   "es": "Sí, pero no puede tomar el remedio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c6c9be9f03",
+   "es": "No, tiene que volver al consultorio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d49f1bc110",
+   "es": "El médico dice 「はい、 だいじょうぶ です」 y 「きょう は はやく ねて ください」 (hoy acuéstese temprano).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u7-shinsatsu"
+  },
+  {
+   "id": "7828a54d71",
+   "es": "Ayer fui al médico.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "きのう いしゃ に 行きました"
+  },
+  {
+   "id": "c6c067dfaa",
+   "es": "¿Estás bien? Que te mejores.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "だいじょうぶ です か？ おだいじに。"
+  },
+  {
+   "id": "fee525378e",
+   "es": "¿Tomaste el remedio? (Responde: sí, lo tomé.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "くすり を 飲みました か？"
+  },
+  {
+   "id": "6499831769",
+   "es": "やすんだ ほう が いい です",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3430dd766c",
+   "es": "Dar consejos con la forma た + ほう が いい です y avisar que faltas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3ba5f567a2",
+   "es": "Para aconsejar se usa la forma た del verbo (la del pasado plano) + ほう が いい です: やすんだ ほう が いい です (es mejor que descanses), いしゃ に 行った ほう が いい です (es mejor que vayas al médico). Aunque la forma parece pasada, el consejo es para ahora. Con よ al final suena más amable y convencido. やすみます es descansar y también faltar: がっこう を やすみます (falto a la escuela), con を.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b996dc6896",
+   "es": "Es mejor que descanses.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "やすんだ ほう が いい です よ。"
+  },
+  {
+   "id": "45ec4020f2",
+   "es": "Puedes aconsejar con la forma た + ほう が いい です: 飲んだ ほう が いい です.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1c0159436d",
+   "es": "Puedes avisar que faltas: がっこう を やすみます.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b849a6b718",
+   "es": "¿Qué significa «やすみます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5fdb1a0365",
+   "es": "El consejo se arma con la forma た: 飲んだ ほう が いい です.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "飲んだ"
+  },
+  {
+   "id": "432e9bebf1",
+   "es": "Kenta le escribe a su profesora, la señora Tanaka, temprano en la mañana.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a2-u7-yasumi"
+  },
+  {
+   "id": "b75878d4ba",
+   "es": "¿Por qué Kenta no va a la escuela hoy?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u7-yasumi"
+  },
+  {
+   "id": "354e130d50",
+   "es": "Porque se resfrió y tiene fiebre.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u7-yasumi"
+  },
+  {
+   "id": "9c2ea8a3f4",
+   "es": "Porque le duele un diente.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b07870f85e",
+   "es": "Porque tiene que ir al hospital con su mamá.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d1184661a1",
+   "es": "Porque se levantó tarde.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "75b59e8d98",
+   "es": "Kenta escribe 「風邪 を ひきました」 y 「ねつ が 38ど あって」: se resfrió y tiene 38 de fiebre.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u7-yasumi"
+  },
+  {
+   "id": "9f91039612",
+   "es": "¿Qué le pregunta Kenta a la profesora?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u7-yasumi"
+  },
+  {
+   "id": "c9a5b53b78",
+   "es": "Si es mejor ir al médico.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u7-yasumi"
+  },
+  {
+   "id": "f28223c2c5",
+   "es": "Si puede ir a la escuela mañana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b905e7ed12",
+   "es": "Dónde hay un hospital.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "61f0c3e53b",
+   "es": "Qué remedio tiene que tomar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3694bc8632",
+   "es": "Kenta pregunta 「いしゃ に 行った ほう が いい です か？」 (¿es mejor que vaya al médico?).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u7-yasumi"
+  },
+  {
+   "id": "2cc92a2382",
+   "es": "Hoy es mejor que descanses tranquilo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "きょう は ゆっくり やすんだ ほう が いい です。"
+  },
+  {
+   "id": "5bd0f0ec58",
+   "es": "やすみます → やすんだ (forma た) + ほう が いい です = es mejor que descanses.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "やすんだ"
+  },
+  {
+   "id": "2a1606b98e",
+   "es": "Es mejor que te acuestes temprano.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "はやく ねた ほう が いい です よ"
+  },
+  {
+   "id": "44b74b11d8",
+   "es": "Es mejor que vayas al médico.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "いしゃ に 行った ほう が いい です。"
+  },
+  {
+   "id": "23ddc53b7c",
+   "es": "むり を しないで ください",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "57b9abc5c8",
+   "es": "Pedir que no se haga algo con ないで ください y aconsejar con ない ほう が いい.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4dead51c96",
+   "es": "Para pedir que alguien no haga algo se usa la forma ない + で ください, que se escribe junta: 飲まないで ください (no tomes), すわないで ください (no fumes). Para aconsejar no hacer algo, la forma ない + ほう が いい です: コーヒー を 飲まない ほう が いい です (es mejor que no tomes café). むり es «demasiado, imposible»: むり を しないで ください es «no te exijas demasiado», algo que se le dice a alguien enfermo o cansado.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "57733d3743",
+   "es": "Es mejor que no te bañes.",
+   "kinds": [
+    "example"
+   ],
+   "target": "おふろ に はいらない ほう が いい です。"
+  },
+  {
+   "id": "2962d0f075",
+   "es": "Puedes pedir que no se haga algo: たばこ を すわないで ください.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ef1d30d5cc",
+   "es": "Puedes aconsejar no hacer algo con ない ほう が いい です y decir むり を しないで ください.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4a26197fc4",
+   "es": "¿Qué significa «むり»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bb681265b7",
+   "es": "No fumes, por favor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "たばこ を すわないで ください。"
+  },
+  {
+   "id": "a1ec237988",
+   "es": "Para pedir que no se haga algo: forma ない + で ください → すわないで ください.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "すわないで"
+  },
+  {
+   "id": "94f1c96559",
+   "es": "Es mejor que no tomes café.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "コーヒー は 飲まない ほう が いい です よ。"
+  },
+  {
+   "id": "ac181056a6",
+   "es": "Consejo negativo: forma ない + ほう が いい です (飲まない ほう が いい).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ほう"
+  },
+  {
+   "id": "5feb4dffb9",
+   "es": "Yui ve a su amiga Sakura en la escuela y la nota cansada.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a2-u7-onaka"
+  },
+  {
+   "id": "ae9bff1802",
+   "es": "¿Qué le pasa a Sakura?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u7-onaka"
+  },
+  {
+   "id": "c18365603f",
+   "es": "Le duele el estómago.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u7-onaka"
+  },
+  {
+   "id": "9e94e152d3",
+   "es": "Le duele la cabeza.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "937fe2dda6",
+   "es": "Tiene fiebre.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0d8c2a516c",
+   "es": "Tiene tos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0ba4a49c79",
+   "es": "Sakura dice 「おなか が いたい です」: le duele el estómago y anoche comió ramen.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u7-onaka"
+  },
+  {
+   "id": "fde14ca08b",
+   "es": "¿Qué le aconseja Yui?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u7-onaka"
+  },
+  {
+   "id": "e237b25d2e",
+   "es": "No tomar café y tomar té caliente.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u7-onaka"
+  },
+  {
+   "id": "31d1cf4060",
+   "es": "Ir al médico hoy.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f5aa659e31",
+   "es": "Comer ramen otra vez.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0e140f7c2a",
+   "es": "Faltar a la escuela.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5bbdd0714c",
+   "es": "Yui dice 「コーヒー を 飲まない ほう が いい です よ」 y 「あたたかい おちゃ を 飲んで ください」.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u7-onaka"
+  },
+  {
+   "id": "a061f30255",
+   "es": "Hoy es mejor que no te bañes.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "きょう は おふろ に はいらない ほう が いい です"
+  },
+  {
+   "id": "46718c69ec",
+   "es": "No te exijas demasiado. Que te mejores.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "むり を しないで ください。 おだいじに。"
+  },
+  {
+   "id": "5c794c2c46",
+   "es": "¿Qué te pasó? (Responde: me duele la cabeza.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "どう しました か？"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.a2-u7-shinsatsu": {
+   "setting": "María va al consultorio del doctor Yamada en Tokio.",
+   "lines": [
+    "山田 先生: どう しました か？",
+    "マリア: きのう から のど が いたい です。 せき も あります。",
+    "山田 先生: ねつ は あります か？",
+    "マリア: はい、 38ど あります。",
+    "山田 先生: 風邪 です ね。 この くすり を あさ と よる に 飲んで ください。",
+    "マリア: あした、 しごと に 行って も いい です か？",
+    "山田 先生: はい、 だいじょうぶ です。 でも、 きょう は はやく ねて ください。 おだいじに。"
+   ]
+  },
+  "ja.stim.a2-u7-yasumi": {
+   "setting": "Kenta le escribe a su profesora, la señora Tanaka, temprano en la mañana.",
+   "lines": [
+    "田中 先生、 おはよう ございます。",
+    "すみません、 風邪 を ひきました。",
+    "ねつ が 38ど あって、 あたま も いたい です。",
+    "きょう は がっこう を やすみます。",
+    "いしゃ に 行った ほう が いい です か？",
+    "けんた"
+   ]
+  },
+  "ja.stim.a2-u7-onaka": {
+   "setting": "Yui ve a su amiga Sakura en la escuela y la nota cansada.",
+   "lines": [
+    "ゆい: さくら さん、 げんき が ない です ね。 だいじょうぶ です か？",
+    "さくら: おなか が いたい です。 きのう の よる、 ラーメン を 食べました。",
+    "ゆい: きょう は コーヒー を 飲まない ほう が いい です よ。 あたたかい おちゃ を 飲んで ください。",
+    "さくら: そう します。 ありがとう。",
+    "ゆい: むり を しないで ください ね。 おだいじに。"
+   ]
+  }
+ }
+}

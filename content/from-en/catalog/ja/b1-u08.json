@@ -1,0 +1,1510 @@
+{
+ "unit": "b1-u08",
+ "level": "B1",
+ "titleTarget": "ニュースに よると",
+ "strings": [
+  {
+   "id": "96d46f3cb6",
+   "es": "Noticias e internet",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "ニュースに よると"
+  },
+  {
+   "id": "692933c3f9",
+   "es": "Contar lo que dicen las noticias con そう です y に よると, decir «por lo visto» con らしい y «parece» con よう です, y no confundir ふりそう con ふる そう: celular, aplicaciones, videos y publicidad.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "02e94fb673",
+   "es": "Puedes contar lo que oíste o leíste con そう です y に よると, decir lo que parece con らしい y よう です, y hablar de noticias, aplicaciones e información de internet.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "814c323060",
+   "es": "forma llana + そう です · X に よると · らしい · よう です",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "e6c55d97e4",
+   "es": "Para contar lo que oíste o leíste: forma llana + そう です (ゆき が ふる そう です; さむい そう です; しずか だ そう です; あめ だ そう です). La fuente va con に よると: ニュース に よると、 … そう です. らしい también es «por lo visto, parece que», con menos seguridad o como rumor; va después de la forma llana y, con sustantivos y adjetivos -na, sin だ (やすみ らしい です). よう です es lo que deduces tú por lo que ves: forma llana + よう です; adjetivo -na + な; sustantivo + の (こうこく の よう です). Cuidado con dos «そう»: ふりそう です (pegado a la raíz) = «parece que va a llover» por lo que ves; ふる そう です = «dicen que va a llover».",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "57ed28ac35",
+   "es": "Según las noticias, mañana va a nevar.",
+   "kinds": [
+    "example"
+   ],
+   "target": "ニュース に よると、 あした は ゆき が ふる そう です。"
+  },
+  {
+   "id": "b45857f73e",
+   "es": "Por lo visto, esta aplicación está de moda ahora.",
+   "kinds": [
+    "example"
+   ],
+   "target": "この アプリ は いま はやって いる らしい です。"
+  },
+  {
+   "id": "b2863afa37",
+   "es": "Este artículo parece una publicidad.",
+   "kinds": [
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "この きじ は こうこく の よう です。"
+  },
+  {
+   "id": "0c0080a0a2",
+   "es": "noticias",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "ニュース"
+  },
+  {
+   "id": "76cc2fd27f",
+   "es": "noticia",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ニュース"
+  },
+  {
+   "id": "28d5188968",
+   "es": "las noticias",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ニュース"
+  },
+  {
+   "id": "319e69325b",
+   "es": "Todas las mañanas miro las noticias en el celular.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "まいあさ スマホ で ニュース を 見ます。"
+  },
+  {
+   "id": "3b0fe0d342",
+   "es": "internet",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "インターネット"
+  },
+  {
+   "id": "049260e325",
+   "es": "Reservé el hotel por internet.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "インターネット で ホテル を よやく しました。"
+  },
+  {
+   "id": "9035946a6a",
+   "es": "celular (smartphone)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "スマホ"
+  },
+  {
+   "id": "358aea9928",
+   "es": "smartphone",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "スマホ"
+  },
+  {
+   "id": "3db8f8f9e3",
+   "es": "teléfono inteligente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "スマホ"
+  },
+  {
+   "id": "d0ebac6780",
+   "es": "Me compré un celular nuevo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あたらしい スマホ を かいました。"
+  },
+  {
+   "id": "bfcf335131",
+   "es": "aplicación",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "アプリ"
+  },
+  {
+   "id": "a172cedcae",
+   "es": "app",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "アプリ"
+  },
+  {
+   "id": "01591ddd5f",
+   "es": "Estudio japonés con esta aplicación.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "この アプリ で 日本語 を べんきょう して います。"
+  },
+  {
+   "id": "63990e18e9",
+   "es": "programa (de TV)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ばんぐみ"
+  },
+  {
+   "id": "17ab4e940f",
+   "es": "¿Cuál es tu programa favorito?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "すきな ばんぐみ は なん です か？"
+  },
+  {
+   "id": "2477803baf",
+   "es": "datos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "じょうほう"
+  },
+  {
+   "id": "9ac54b174f",
+   "es": "Busco información del viaje en internet.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "インターネット で りょこう の じょうほう を しらべます。"
+  },
+  {
+   "id": "5122d58f39",
+   "es": "búsqueda (en internet)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "けんさく"
+  },
+  {
+   "id": "836ad96380",
+   "es": "búsqueda",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "けんさく"
+  },
+  {
+   "id": "c44f36583c",
+   "es": "buscar en internet",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "けんさく"
+  },
+  {
+   "id": "d3bdead33a",
+   "es": "Busqué en internet una palabra que no sabía.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "わからない ことば を けんさく しました。"
+  },
+  {
+   "id": "74b14b3288",
+   "es": "pantalla",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "がめん"
+  },
+  {
+   "id": "e98f042a90",
+   "es": "La pantalla del celular es pequeña.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "スマホ の がめん が 小さい です。"
+  },
+  {
+   "id": "757bf2d713",
+   "es": "publicidad",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "こうこく"
+  },
+  {
+   "id": "5c1acf62b2",
+   "es": "anuncio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "こうこく"
+  },
+  {
+   "id": "c82d3d4865",
+   "es": "propaganda",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "こうこく"
+  },
+  {
+   "id": "0e7fb5283c",
+   "es": "Antes del video hay publicidad.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "どうが の まえ に こうこく が あります。"
+  },
+  {
+   "id": "3b9254f1c3",
+   "es": "ponerse de moda",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "はやります"
+  },
+  {
+   "id": "cef54942d9",
+   "es": "estar de moda",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "はやります"
+  },
+  {
+   "id": "eefdc6573a",
+   "es": "Ahora esta canción está de moda.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "いま、 この うた が はやって います。"
+  },
+  {
+   "id": "481cd73f80",
+   "es": "parece que, dicen que",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "らしい"
+  },
+  {
+   "id": "77a0a08e59",
+   "es": "por lo visto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "らしい"
+  },
+  {
+   "id": "fc207af8b4",
+   "es": "al parecer",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "らしい"
+  },
+  {
+   "id": "bbc2ac3fa1",
+   "es": "Por lo visto, ese restaurante es rico.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あの レストラン は おいしい らしい です。"
+  },
+  {
+   "id": "6b35e5c51e",
+   "es": "según (に よると)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "よると"
+  },
+  {
+   "id": "bee37b9559",
+   "es": "según",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "よると"
+  },
+  {
+   "id": "de2245fdab",
+   "es": "Según las noticias, mañana va a llover.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "ニュース に よると、 あした は あめ が ふる そう です。"
+  },
+  {
+   "id": "0cab1c9617",
+   "es": "video",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "どうが"
+  },
+  {
+   "id": "b11740b53d",
+   "es": "vídeo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "どうが"
+  },
+  {
+   "id": "d819566c96",
+   "es": "Me gusta mirar videos de gatos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ねこ の どうが を 見る の が すき です。"
+  },
+  {
+   "id": "d44a426e44",
+   "es": "artículo (de diario)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "きじ"
+  },
+  {
+   "id": "a1cb6bd814",
+   "es": "artículo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "きじ"
+  },
+  {
+   "id": "108ffcf2ca",
+   "es": "nota",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "きじ"
+  },
+  {
+   "id": "8798a9ddf7",
+   "es": "Leí un artículo interesante en el diario.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "しんぶん で おもしろい きじ を よみました。"
+  },
+  {
+   "id": "f2c4d6ac2c",
+   "es": "investigar, averiguar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "しらべます"
+  },
+  {
+   "id": "2820e045ad",
+   "es": "investigar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "しらべます"
+  },
+  {
+   "id": "e107e38e93",
+   "es": "averiguar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "しらべます"
+  },
+  {
+   "id": "b667f1d863",
+   "es": "Busqué la estación en el mapa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ちず で えき を しらべました。"
+  },
+  {
+   "id": "6ca772ed75",
+   "es": "confiar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "しんじます"
+  },
+  {
+   "id": "0dd91e2873",
+   "es": "Yo creo en las palabras de mi amigo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "わたし は ともだち の ことば を しんじます。"
+  },
+  {
+   "id": "03f753731f",
+   "es": "ふる そう です — dicen que",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8e3a42f6f0",
+   "es": "Contar lo que oíste o leíste con la forma llana + そう です.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9420deb317",
+   "es": "Para contar algo que oíste o leíste (en las noticias, en internet), pon la forma llana y después そう です: «dicen que…». Verbos: ふる そう です, ふった そう です. Adjetivos -i: さむい そう です. Adjetivos -na y sustantivos llevan だ: しずか だ そう です, あめ だ そう です. そう です no cambia: el pasado va en el verbo. Entre amigos: そう だ よ.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4590c70fc9",
+   "es": "Dicen que mañana va a nevar.",
+   "kinds": [
+    "example"
+   ],
+   "target": "あした は ゆき が ふる そう です。"
+  },
+  {
+   "id": "6e62fcb1d1",
+   "es": "Dicen que esa tienda es muy cara.",
+   "kinds": [
+    "example"
+   ],
+   "target": "その みせ は とても たかい そう です。"
+  },
+  {
+   "id": "4ef1549339",
+   "es": "Puedes contar lo que oíste con la forma llana + そう です.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "345113edd9",
+   "es": "Puedes hablar de las noticias que ves en el celular.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7bd0771429",
+   "es": "Dicen que mañana va a hacer frío.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あした は さむい そう です。"
+  },
+  {
+   "id": "caf40c6115",
+   "es": "Forma llana + そう です = «dicen que»: さむい そう です.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "そう"
+  },
+  {
+   "id": "775083806e",
+   "es": "Dicen que ese parque es muy tranquilo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "その こうえん は とても しずか だ そう です。"
+  },
+  {
+   "id": "c9d87db313",
+   "es": "Con adjetivos -na y sustantivos, antes de そう です va だ: しずか だ そう です.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "だ"
+  },
+  {
+   "id": "36c1ba8208",
+   "es": "Dicen que ayer nevó en Kioto.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "きのう、 京都 で ゆき が ふった そう です。"
+  },
+  {
+   "id": "a036ab6234",
+   "es": "そう です no cambia; el pasado va en el verbo, en forma llana: ふった そう です.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ふった"
+  },
+  {
+   "id": "e8a5745f6f",
+   "es": "dicen que…",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "そう です"
+  },
+  {
+   "id": "d4b0e17e0f",
+   "es": "Yui y Haruto, dos amigos, comentan una noticia (estilo llano).",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u8-yuki"
+  },
+  {
+   "id": "5b6ac04e2d",
+   "es": "¿Qué dicen las noticias que vio Yui?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u8-yuki"
+  },
+  {
+   "id": "10cf37c967",
+   "es": "Que mañana va a nevar y no habrá clases.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u8-yuki"
+  },
+  {
+   "id": "32f330c1c4",
+   "es": "Que mañana va a hacer calor.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2bccf684ff",
+   "es": "Que mañana hay examen.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ebe8b2835f",
+   "es": "Que la escuela va a cerrar por obras.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "72a80d8e4a",
+   "es": "Yui dice «あした は ゆき が ふる そう だ よ» y «がっこう も やすみ に なる そう だ よ».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u8-yuki"
+  },
+  {
+   "id": "a77a4ecd55",
+   "es": "¿Dónde vio Yui la noticia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u8-yuki"
+  },
+  {
+   "id": "bf7de8fed4",
+   "es": "En las noticias del celular.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u8-yuki"
+  },
+  {
+   "id": "b50923bf60",
+   "es": "En la televisión.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ea60bd4095",
+   "es": "En el diario.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "18aeabce16",
+   "es": "Se lo contó un profesor.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "89afd63430",
+   "es": "Haruto pregunta dónde la vio y Yui responde «スマホ の ニュース で 見た».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u8-yuki"
+  },
+  {
+   "id": "fe6dd7713e",
+   "es": "Dicen que mañana va a llover.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "あした は あめ が ふる そう です。"
+  },
+  {
+   "id": "1f9ae941d6",
+   "es": "¿Con qué miras las noticias? (Responde: con el celular.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ニュース は なに で 見ます か？"
+  },
+  {
+   "id": "23e69dc29f",
+   "es": "ニュース に よると",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5e8c6dcb71",
+   "es": "Citar la fuente con に よると y contar lo que dice.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "25344c6276",
+   "es": "X に よると es «según X»: dice de dónde sale la información. Casi siempre termina con そう です: ニュース に よると、 あした は あめ が ふる そう です. Fuentes: ニュース, きじ (artículo), ばんぐみ (programa de TV), じょうほう (información): てんき の じょうほう に よると…",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "94d0d37d1f",
+   "es": "Según este artículo, ahora en Kioto hace mucho calor.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "この きじ に よると、 京都 は いま とても あつい そう です。"
+  },
+  {
+   "id": "d948f08469",
+   "es": "Puedes citar la fuente con に よると.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "752942d2d4",
+   "es": "Puedes contar lo que dice un artículo, un programa o las noticias.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ec962ce630",
+   "es": "¿Qué significa «きじ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ed01c021da",
+   "es": "«Según» es siempre に よると: きじ に よると, ニュース に よると.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "に"
+  },
+  {
+   "id": "9f1ae6524f",
+   "es": "Según las noticias, mañana va a hacer frío.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ニュース に よると、 あした は さむく なる そう です。"
+  },
+  {
+   "id": "ffd226bd76",
+   "es": "に よると se cierra con そう です. Esta そう です no va en pasado (no そう でした): el tiempo va en el verbo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "そう です"
+  },
+  {
+   "id": "00503cc251",
+   "es": "Miro información del viaje en internet.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "インターネット で りょこう の じょうほう を 見ます。"
+  },
+  {
+   "id": "aea65f4d85",
+   "es": "Una aplicación de noticias resume lo que pasará este fin de semana en Kioto.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u8-matsuri"
+  },
+  {
+   "id": "e7f5be3194",
+   "es": "¿Qué hay este fin de semana en Kioto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u8-matsuri"
+  },
+  {
+   "id": "f2b4f52f4e",
+   "es": "Un festival, hasta las nueve de la noche.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u8-matsuri"
+  },
+  {
+   "id": "bc9ebe8d36",
+   "es": "Un concierto en la estación.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7c873d88cf",
+   "es": "Un examen de japonés.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "806a3b4420",
+   "es": "Nada: va a llover.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "441b2ecb85",
+   "es": "Según las noticias, «京都 で おまつり が ある そう です», y según el artículo, «よる 9時 まで だ そう です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u8-matsuri"
+  },
+  {
+   "id": "f4a7a56b12",
+   "es": "¿Cómo va a estar el domingo a la noche?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u8-matsuri"
+  },
+  {
+   "id": "927623269f",
+   "es": "Va a hacer frío.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u8-matsuri"
+  },
+  {
+   "id": "8b8f8ad557",
+   "es": "Va a llover.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fbe500f8ca",
+   "es": "Va a hacer mucho calor.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0b62fce521",
+   "es": "El fin de semana va a hacer buen tiempo, pero «にちようび の よる は さむく なる そう です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u8-matsuri"
+  },
+  {
+   "id": "b69911b84e",
+   "es": "Según el artículo, ese restaurante es muy rico.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "きじ に よると、 その レストラン は とても おいしい そう です。"
+  },
+  {
+   "id": "20775f2b12",
+   "es": "Según las noticias, ¿cómo va a estar el tiempo mañana? (Responde: dicen que va a hacer calor.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ニュース に よると、 あした の てんき は どう です か？"
+  },
+  {
+   "id": "bff72c4586",
+   "es": "はやって いる らしい",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "205f79a885",
+   "es": "Decir «por lo visto» con らしい y hablar de lo que está de moda.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "53c771ec69",
+   "es": "らしい también cuenta algo que oíste o que deduces, pero como un rumor o con menos seguridad: «por lo visto, parece que». Va después de la forma llana: はやって いる らしい です. Con sustantivos y adjetivos -na, sin だ: やすみ らしい です. はやります es «ponerse de moda»: はやって います = está de moda. どうが es un video y アプリ, una aplicación.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "10e0a5ac3a",
+   "es": "Parece que Tanaka hoy tiene el día libre.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "田中 さん は きょう やすみ らしい です。"
+  },
+  {
+   "id": "677d1e5adb",
+   "es": "Puedes contar un rumor o algo poco seguro con らしい.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d43d05011c",
+   "es": "Puedes decir qué está de moda con はやって います.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ada427bd5b",
+   "es": "¿Qué significa «どうが»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ffcc346332",
+   "es": "¿Qué significa «はやります»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1557dd4ce0",
+   "es": "Con sustantivos, らしい va directo, sin だ: やすみ らしい です. («やすみ そう です» no existe; sería «やすみ だ そう です».)",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "らしい"
+  },
+  {
+   "id": "5ec9e9bea8",
+   "es": "Ahora este video está muy de moda.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "いま、 この どうが が とても はやって います。"
+  },
+  {
+   "id": "d095d92e29",
+   "es": "Para «estar de moda» se usa la forma て + います: はやって います.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "はやって"
+  },
+  {
+   "id": "a7d9c11953",
+   "es": "Suzuki le cuenta a su compañero Carlos de una aplicación nueva.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u8-apuri"
+  },
+  {
+   "id": "bc55d65d4b",
+   "es": "¿Para qué sirve la aplicación de la que habla Suzuki?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u8-apuri"
+  },
+  {
+   "id": "7443a0ccfe",
+   "es": "Para estudiar japonés mirando videos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u8-apuri"
+  },
+  {
+   "id": "04abf389b7",
+   "es": "Para ver las noticias.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3fb09fd673",
+   "es": "Para reservar hoteles.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f52cc22d23",
+   "es": "Para jugar videojuegos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1e2e5deb6e",
+   "es": "Suzuki dice «どうが を 見ながら 日本語 を べんきょう できる アプリ です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u8-apuri"
+  },
+  {
+   "id": "0df08e56b3",
+   "es": "¿Qué sabe Suzuki de la aplicación?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u8-apuri"
+  },
+  {
+   "id": "4e87ddd344",
+   "es": "Que, por lo visto, está muy de moda y no es cara.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u8-apuri"
+  },
+  {
+   "id": "4f96cacb56",
+   "es": "Que es muy cara.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6b1ee3077f",
+   "es": "Que la usa todos los días desde hace años.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fbbf5ae43f",
+   "es": "Que es solo para profesores.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "42e50b27d2",
+   "es": "Suzuki habla con らしい (lo sabe de oídas): «とても はやって いる らしい» y «あまり たかく ない らしい».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u8-apuri"
+  },
+  {
+   "id": "d083c0ff2e",
+   "es": "Por lo visto, ese video está de moda.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "その どうが は はやって いる らしい です。"
+  },
+  {
+   "id": "3347e27968",
+   "es": "¿Qué aplicación usas? (Responde: una aplicación de japonés.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "どんな アプリ を つかって います か？"
+  },
+  {
+   "id": "65bd73f4f9",
+   "es": "こうこく の よう です",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3b07835c0d",
+   "es": "Decir lo que parece, por lo que ves, con よう です, y buscar información.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "17ee5e0594",
+   "es": "よう です es lo que deduces tú, por lo que ves o notas: «parece que…». Va después de la forma llana (だれ も いない よう です); los adjetivos -na llevan な (しずかな よう です) y los sustantivos, の (こうこく の よう です). Compara: そう です = me lo dijeron; よう です = lo deduzco yo. Para buscar: けんさく します (buscar en internet) y しらべます (investigar, averiguar). がめん es la pantalla.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c0888ad3c9",
+   "es": "Lo que no sé, lo averiguo en internet.",
+   "kinds": [
+    "example"
+   ],
+   "target": "わからない こと は インターネット で しらべます。"
+  },
+  {
+   "id": "5b73593898",
+   "es": "Puedes decir lo que parece con よう です (の con sustantivos, な con adjetivos -na).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "126be55964",
+   "es": "Puedes contar cómo buscas información: けんさく します, しらべます.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cc0fff6052",
+   "es": "¿Qué significa «こうこく»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7ba6667961",
+   "es": "¿Qué significa «がめん»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5f4ae5040d",
+   "es": "Con un sustantivo, よう です lleva の: こうこく の よう です. Con adjetivos -na, な: しずかな よう です.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "の"
+  },
+  {
+   "id": "61eb1ffc48",
+   "es": "Parece que no hay nadie en la habitación.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "へや に は だれ も いない よう です。"
+  },
+  {
+   "id": "949b2acf77",
+   "es": "Forma llana + よう です: lo que deduces por lo que ves (だれ も いない よう です).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "よう"
+  },
+  {
+   "id": "50627877ff",
+   "es": "Las palabras que no sé, las averiguo con el celular.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "わからない ことば は スマホ で しらべます。"
+  },
+  {
+   "id": "a1c8b63093",
+   "es": "Lo busqué en internet.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "インターネット で けんさく しました"
+  },
+  {
+   "id": "650565183a",
+   "es": "¿Qué haces con las palabras que no sabes? (Responde: las averiguo en internet.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "わからない ことば は どう します か？"
+  },
+  {
+   "id": "c9872ce9df",
+   "es": "ふりそう？ ふる そう？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "01aa2fbb8c",
+   "es": "Distinguir las dos «そう» y no creer toda la información de internet.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "325382862e",
+   "es": "Cuidado con las dos «そう». Pegada a la raíz (ふりそう です, おいしそう です) es «parece, tiene pinta», por lo que ves. Después de la forma llana (ふる そう です, おいしい そう です) es «dicen que», por lo que oíste. しんじます es creer: ニュース を しんじます. No lo creas enseguida: すぐ しんじない で、 しらべましょう.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4a36e6347e",
+   "es": "Parece que va a llover.",
+   "kinds": [
+    "example"
+   ],
+   "target": "あめ が ふりそう です。"
+  },
+  {
+   "id": "ba4236ae32",
+   "es": "Según las noticias, va a llover.",
+   "kinds": [
+    "example"
+   ],
+   "target": "ニュース に よると、 あめ が ふる そう です。"
+  },
+  {
+   "id": "05927711c9",
+   "es": "Puedes distinguir ふりそう です (parece) de ふる そう です (dicen que).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2dbbaae399",
+   "es": "Puedes decir si crees o no una información con しんじます.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0014ec10d0",
+   "es": "El profesor Yamamoto escribe a sus estudiantes sobre la información de internet.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u8-kiji"
+  },
+  {
+   "id": "4e0cbde656",
+   "es": "¿Qué decía el artículo que leyó el profesor Yamamoto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u8-kiji"
+  },
+  {
+   "id": "fbe013b3aa",
+   "es": "Que si tomas ese té no te resfrías.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u8-kiji"
+  },
+  {
+   "id": "2c1a340b51",
+   "es": "Que el té es malo para la salud.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "aebc206a52",
+   "es": "Que internet es peligroso.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1dd4096d0d",
+   "es": "Que va a nevar mañana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7273abc8b6",
+   "es": "El artículo decía «「この おちゃ を 飲めば、 風邪 を ひきません」».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u8-kiji"
+  },
+  {
+   "id": "d8ddd74dbc",
+   "es": "¿Por qué le pareció que era una publicidad?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u8-kiji"
+  },
+  {
+   "id": "b27e28bfa3",
+   "es": "Porque abajo, en la pantalla, había un anuncio de ese té.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u8-kiji"
+  },
+  {
+   "id": "bd3cb1983a",
+   "es": "Porque se lo dijo un estudiante.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4859825ea0",
+   "es": "Porque el artículo era muy largo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "53cbd665c4",
+   "es": "Porque lo vio en un programa de TV.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "23ab8af2b3",
+   "es": "Escribe «がめん の した に おちゃ の こうこく が ありました» y por eso «こうこく の よう でした».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u8-kiji"
+  },
+  {
+   "id": "6cc354426a",
+   "es": "¿Qué les recomienda a sus estudiantes?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u8-kiji"
+  },
+  {
+   "id": "97ef8bf6d4",
+   "es": "No creer enseguida y buscar para comprobar.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u8-kiji"
+  },
+  {
+   "id": "f44bb698b6",
+   "es": "No usar internet.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2f1dc1263d",
+   "es": "Tomar mucho té.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b0e2d82948",
+   "es": "Leer solo el diario.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "935d9f2ba8",
+   "es": "El profesor termina con «すぐ しんじない で、 けんさく して、 しらべましょう».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u8-kiji"
+  },
+  {
+   "id": "747e0b2865",
+   "es": "¿Qué significa «しんじます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3bdce21fa2",
+   "es": "Para «dicen que», la forma llana completa: ふる そう です. ふりそう です (raíz + そう) sería «parece que va a llover».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ふる"
+  },
+  {
+   "id": "07ab271964",
+   "es": "¡Uy, esta torta se ve rica!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "わあ、 この ケーキ は おいしそう です ね。"
+  },
+  {
+   "id": "76afa730fb",
+   "es": "Por lo que ves: raíz + そう, pegado (おいしそう です). おいしい そう です sería «dicen que es rica».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "おいしそう"
+  },
+  {
+   "id": "dfd5ac5ae5",
+   "es": "parece que va a llover",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "ふりそう です"
+  },
+  {
+   "id": "b4625224f8",
+   "es": "dicen que va a llover",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "ふる そう です"
+  },
+  {
+   "id": "af5709da03",
+   "es": "No creo esa noticia.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "その ニュース を しんじません。"
+  },
+  {
+   "id": "3ac73873ca",
+   "es": "¿Crees ese artículo? (Responde: no, parece una publicidad.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "その きじ を しんじます か？"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.b1-u8-yuki": {
+   "setting": "Yui y Haruto, dos amigos, comentan una noticia (estilo llano).",
+   "lines": [
+    "ゆい: ねえ、 ニュース 見た？ あした は ゆき が ふる そう だ よ。",
+    "はると: ほんとう？ どこ で 見た の？",
+    "ゆい: スマホ の ニュース で 見た。 がっこう も やすみ に なる そう だ よ。",
+    "はると: じゃあ、 あした は いえ で ゲーム が できる ね！",
+    "ゆい: でも、 しゅくだい は ある と おもう よ。",
+    "はると: そう だ ね。 じゃあ、 しゅくだい の あと で ゲーム を しよう。"
+   ]
+  },
+  "ja.stim.b1-u8-matsuri": {
+   "setting": "Una aplicación de noticias resume lo que pasará este fin de semana en Kioto.",
+   "lines": [
+    "ニュース に よると、 こんど の しゅうまつ は 京都 で おまつり が ある そう です。",
+    "きじ に よると、 おまつり は よる 9時 まで だ そう です。",
+    "てんき の じょうほう に よると、 しゅうまつ は いい てんき だ そう です。",
+    "でも、 にちようび の よる は さむく なる そう です。",
+    "ばんぐみ に よると、 えき から バス も たくさん でる そう です。"
+   ]
+  },
+  "ja.stim.b1-u8-apuri": {
+   "setting": "Suzuki le cuenta a su compañero Carlos de una aplicación nueva.",
+   "lines": [
+    "鈴木: カルロス さん、 この アプリ を つかった こと が あります か？",
+    "カルロス: いいえ、 ありません。 どんな アプリ です か？",
+    "鈴木: どうが を 見ながら 日本語 を べんきょう できる アプリ です。",
+    "鈴木: いま、 とても はやって いる らしい です よ。",
+    "カルロス: そう です か。 たかい です か？",
+    "鈴木: いいえ、 あまり たかく ない らしい です。",
+    "カルロス: じゃあ、 わたし も つかいたい です。"
+   ]
+  },
+  "ja.stim.b1-u8-kiji": {
+   "setting": "El profesor Yamamoto escribe a sus estudiantes sobre la información de internet.",
+   "lines": [
+    "インターネット に は いろいろな じょうほう が あります。",
+    "でも、 ぜんぶ が ほんとう じゃ ありません。",
+    "きのう、 スマホ で ある きじ を 見ました。",
+    "「この おちゃ を 飲めば、 風邪 を ひきません」 と かいて ありました。",
+    "でも、 がめん の した に おちゃ の こうこく が ありました。",
+    "この きじ は こうこく の よう でした。",
+    "すぐ しんじない で、 けんさく して、 しらべましょう。"
+   ]
+  }
+ }
+}

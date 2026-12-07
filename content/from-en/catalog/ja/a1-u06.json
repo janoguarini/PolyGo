@@ -1,0 +1,1054 @@
+{
+ "unit": "a1-u06",
+ "level": "A1",
+ "titleTarget": "たべもの",
+ "strings": [
+  {
+   "id": "c07b136e93",
+   "es": "Comida y bebida",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "たべもの"
+  },
+  {
+   "id": "b901719a64",
+   "es": "Qué comes y qué tomas: を, 食べます / 飲みます y su negativo ません, おいしい, いただきます y ごちそうさま でした.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "7565041ebc",
+   "es": "Puedes decir qué comes y qué tomas (y qué no), preguntar qué come alguien, decir que algo está rico y usar las frases de la mesa.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "de4ba37a01",
+   "es": "X を 食べます / 飲みます · ません",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "4aa0079fe1",
+   "es": "El verbo va siempre al final y no cambia con la persona: 食べます es «como», «comes», «come»… Lo que se come o se toma va con を (se escribe «wo» y se lee «o»): 水 を 飲みます. Para el negativo, ます pasa a ません: 食べません. La forma en ます sirve para el presente, los hábitos y el futuro. Para preguntar qué: なに を 食べます か？ No hay artículos ni plural: さかな es «pescado», «el pescado» o «los pescados».",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "08ee5a2a65",
+   "es": "Tomo agua.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "水 を 飲みます。"
+  },
+  {
+   "id": "0788348aca",
+   "es": "No como carne.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "にく を 食べません。"
+  },
+  {
+   "id": "b424421235",
+   "es": "¿Qué comes? — Como sushi.",
+   "kinds": [
+    "example"
+   ],
+   "target": "なに を 食べます か？ — すし を 食べます。"
+  },
+  {
+   "id": "868507cb69",
+   "es": "comer",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "食べます"
+  },
+  {
+   "id": "a87c605640",
+   "es": "Como pan.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "わたし は パン を 食べます。"
+  },
+  {
+   "id": "256bad4624",
+   "es": "beber, tomar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "飲みます"
+  },
+  {
+   "id": "c0f3497927",
+   "es": "Tanaka toma café.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "田中 さん は コーヒー を 飲みます。"
+  },
+  {
+   "id": "5f1da0912e",
+   "es": "agua",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "水"
+  },
+  {
+   "id": "7e6e466f7e",
+   "es": "té",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "おちゃ"
+  },
+  {
+   "id": "280497110c",
+   "es": "té verde",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "おちゃ"
+  },
+  {
+   "id": "b29ddc1413",
+   "es": "¿Tomas té?",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "おちゃ を 飲みます か？"
+  },
+  {
+   "id": "850f7dc439",
+   "es": "café",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "コーヒー"
+  },
+  {
+   "id": "ad75335554",
+   "es": "No tomo café.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "コーヒー は 飲みません。"
+  },
+  {
+   "id": "610be3a31c",
+   "es": "arroz, comida",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ごはん"
+  },
+  {
+   "id": "55febabc17",
+   "es": "Como arroz.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ごはん を 食べます。"
+  },
+  {
+   "id": "00e37ffae0",
+   "es": "pan",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "パン"
+  },
+  {
+   "id": "1ec79da8e5",
+   "es": "No como pan.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "パン を 食べません。"
+  },
+  {
+   "id": "cf98f59c0c",
+   "es": "sushi",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "すし"
+  },
+  {
+   "id": "7188c7c4e8",
+   "es": "El sushi es rico.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "すし は おいしい です。"
+  },
+  {
+   "id": "d8472e7f4f",
+   "es": "ramen",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ラーメン"
+  },
+  {
+   "id": "14196b0a0d",
+   "es": "Como ramen.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ラーメン を 食べます。"
+  },
+  {
+   "id": "27b1a1e485",
+   "es": "verduras",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "やさい"
+  },
+  {
+   "id": "c3891e4f23",
+   "es": "verdura",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "やさい"
+  },
+  {
+   "id": "a4988c732d",
+   "es": "vegetales",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "やさい"
+  },
+  {
+   "id": "9c83b0d59a",
+   "es": "Como verduras.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "やさい を 食べます。"
+  },
+  {
+   "id": "842eac58c5",
+   "es": "fruta",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "くだもの"
+  },
+  {
+   "id": "c2a59c1125",
+   "es": "frutas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "くだもの"
+  },
+  {
+   "id": "99840bba37",
+   "es": "La fruta es rica.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "くだもの は おいしい です。"
+  },
+  {
+   "id": "e7b5b3f001",
+   "es": "carne",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "にく"
+  },
+  {
+   "id": "ac445d6161",
+   "es": "pescado",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "さかな"
+  },
+  {
+   "id": "472353467f",
+   "es": "pez",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "さかな"
+  },
+  {
+   "id": "4eab4538aa",
+   "es": "¿Comes pescado?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "さかな を 食べます か？"
+  },
+  {
+   "id": "23193be1fb",
+   "es": "partícula de objeto",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "を"
+  },
+  {
+   "id": "93c35f79a9",
+   "es": "Tomo té.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "おちゃ を 飲みます。"
+  },
+  {
+   "id": "3863842c3f",
+   "es": "rico, sabroso",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "おいしい"
+  },
+  {
+   "id": "50ed5d52c5",
+   "es": "delicioso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "おいしい"
+  },
+  {
+   "id": "87775ca908",
+   "es": "Este ramen es rico.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "この ラーメン は おいしい です。"
+  },
+  {
+   "id": "587c20625a",
+   "es": "¡a comer! (antes de comer)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "いただきます"
+  },
+  {
+   "id": "5b758826a1",
+   "es": "buen provecho",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "いただきます"
+  },
+  {
+   "id": "2e3e72953e",
+   "es": "¡A comer!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "いただきます！"
+  },
+  {
+   "id": "21b7d32192",
+   "es": "gracias por la comida (al terminar)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ごちそうさま でした"
+  },
+  {
+   "id": "8d6a83b938",
+   "es": "Gracias por la comida. Estuvo rico.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "ごちそうさま でした。おいしかった です。"
+  },
+  {
+   "id": "c2c217277f",
+   "es": "食べます、飲みます",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d3ff03a48c",
+   "es": "Decir qué tomas y qué comes con を.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f9ffbde487",
+   "es": "En japonés el verbo va al final: 水 を 飲みます (agua · を · tomo). を marca lo que comes o tomas; se escribe «wo», pero se lee «o». 食べます es comer y 飲みます es beber o tomar. La forma en ます es cortés y no cambia con la persona.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a35348f374",
+   "es": "Yo tomo café.",
+   "kinds": [
+    "example"
+   ],
+   "target": "わたし は コーヒー を 飲みます。"
+  },
+  {
+   "id": "439505b489",
+   "es": "Puedes decir qué tomas con を 飲みます.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8597779145",
+   "es": "Sabes que el verbo va al final de la frase.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "10f2a291da",
+   "es": "¿Qué significa «食べます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5783fbbc49",
+   "es": "¿Qué significa «水»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "23f7ed3ec4",
+   "es": "Lo que comes o tomas va con を (se lee «o»).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "を"
+  },
+  {
+   "id": "f5847427f5",
+   "es": "Yo tomo té.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "わたし は おちゃ を 飲みます"
+  },
+  {
+   "id": "2d121377dd",
+   "es": "Tomo café.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "コーヒー を 飲みます。"
+  },
+  {
+   "id": "88e88007a7",
+   "es": "ごはん と パン",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5631b3a1ab",
+   "es": "Decir qué comes y qué no comes.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "15d723e413",
+   "es": "Para el negativo, ます pasa a ません: 食べます → 食べません, 飲みます → 飲みません. ごはん es el arroz cocido y también «la comida». En japonés no hay plural: やさい es «verdura» o «verduras». と une las comidas: ごはん と さかな.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2a4bbeae8f",
+   "es": "Como arroz y pescado.",
+   "kinds": [
+    "example"
+   ],
+   "target": "ごはん と さかな を 食べます。"
+  },
+  {
+   "id": "731a2a511f",
+   "es": "Puedes decir qué comes: ごはん, パン, やさい, くだもの, にく, さかな.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5369ac9354",
+   "es": "Puedes decir qué no comes con ません.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1ae1a74724",
+   "es": "¿Qué significa «さかな»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "707e6b2dbf",
+   "es": "¿Qué significa «ごはん»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5330756f10",
+   "es": "El negativo de 食べます es 食べません.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "食べません"
+  },
+  {
+   "id": "a5f49d26cd",
+   "es": "María no come carne.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "マリア さん は にく を 食べません。"
+  },
+  {
+   "id": "55d7000049",
+   "es": "Yo no como pan.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "わたし は パン を 食べません"
+  },
+  {
+   "id": "61a5b03f24",
+   "es": "No como pescado.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "さかな を 食べません。"
+  },
+  {
+   "id": "394a879581",
+   "es": "¿Comes verduras? (Responde que sí.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "やさい を 食べます か？"
+  },
+  {
+   "id": "f832d9d296",
+   "es": "すし は おいしい です",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b853bd73a4",
+   "es": "Decir que algo está rico y preguntar qué come alguien.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f6bd17dd3a",
+   "es": "おいしい es «rico, sabroso»: すし は おいしい です. Delante de una comida también funciona: おいしい すし. Para preguntar «qué» antes de を se dice なに: なに を 食べます か？ (antes de です se dice なん: なん です か). Las palabras que vienen de otros idiomas se escriben en katakana: ラーメン, コーヒー, パン.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "48371db601",
+   "es": "Puedes decir que una comida está rica con おいしい です.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d4eb3b05ad",
+   "es": "Puedes preguntar qué come alguien con なに を 食べます か？",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "25c51a286a",
+   "es": "¿Qué significa «おいしい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4be7e2de59",
+   "es": "¿Qué comes?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "なに を 食べます か？"
+  },
+  {
+   "id": "a7dfe73b47",
+   "es": "Antes de を se dice なに; なん va antes de です (なん です か).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "なに"
+  },
+  {
+   "id": "826d7c0be0",
+   "es": "¿Qué significa «ラーメン»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a7e08ac88d",
+   "es": "Este café es rico.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "この コーヒー は おいしい です。"
+  },
+  {
+   "id": "e089ed90b2",
+   "es": "Este sushi es rico.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "この すし は おいしい です"
+  },
+  {
+   "id": "20f98562f5",
+   "es": "El ramen es rico.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "ラーメン は おいしい です。"
+  },
+  {
+   "id": "6b9a07468c",
+   "es": "¿Qué comes? (Responde que comes sushi.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "なに を 食べます か？"
+  },
+  {
+   "id": "37f7ed6ee1",
+   "es": "いただきます",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a2ea003eff",
+   "es": "Usar las frases de antes y después de comer.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "63352113c7",
+   "es": "Antes de comer se dice いただきます (literalmente «recibo»): es un agradecimiento por la comida. Al terminar se dice ごちそうさま でした. Se dicen siempre, también en casa y aunque comas solo. Si alguien te ofrece algo, dice どうぞ («adelante, sírvete»). Después de comer puedes decir おいしかった です (estuvo rico): es el pasado de おいしい です.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7e9cf56c95",
+   "es": "Puedes decir いただきます antes de comer y ごちそうさま でした al terminar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a26a40b573",
+   "es": "Puedes decir que la comida estuvo rica con おいしかった です.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9759cbd8de",
+   "es": "¿Qué significa «いただきます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4f063b755e",
+   "es": "¿Qué significa «ごちそうさま でした»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c369a3b594",
+   "es": "María cena en la casa de la familia Tanaka.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u6-uchi"
+  },
+  {
+   "id": "85f744dc0f",
+   "es": "¿Qué no come María?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u6-uchi"
+  },
+  {
+   "id": "0377b324d4",
+   "es": "Carne.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u6-uchi"
+  },
+  {
+   "id": "c422c5d797",
+   "es": "Pescado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cefa10cbc7",
+   "es": "Sushi.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "19796a5128",
+   "es": "Arroz.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9dfafb0154",
+   "es": "María dice «にく は 食べません».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u6-uchi"
+  },
+  {
+   "id": "c6952e91bf",
+   "es": "¿Qué le parece el sushi a María?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u6-uchi"
+  },
+  {
+   "id": "4e345ff069",
+   "es": "Le parece rico.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u6-uchi"
+  },
+  {
+   "id": "6fa1f194db",
+   "es": "No le gusta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5c2805b4c3",
+   "es": "No lo come.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3987c5e70b",
+   "es": "Después de decir «いただきます», María dice «この すし は おいしい です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u6-uchi"
+  },
+  {
+   "id": "0ef1515de6",
+   "es": "Estuvo rico. Gracias por la comida.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "おいしかった です。ごちそうさま でした。"
+  },
+  {
+   "id": "ba603a2514",
+   "es": "Al terminar de comer se dice ごちそうさま でした.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ごちそうさま でした"
+  },
+  {
+   "id": "178fa2ab20",
+   "es": "Es sushi. Sírvete. (Responde lo que se dice antes de comer.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "すし です。どうぞ。"
+  },
+  {
+   "id": "b7f83d6a1e",
+   "es": "なに を 食べます か",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5de6571173",
+   "es": "Contar qué comes y qué tomas, y entender a otros.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0c156765f5",
+   "es": "Con lo que ya sabes puedes contar tus costumbres en la mesa: qué comes (を 食べます), qué no (を 食べません) y qué tomas. Para lo que no comes o no tomas se suele usar は en lugar de を: コーヒー は 飲みません (café, no tomo).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4175f1ee0a",
+   "es": "Como pescado y verduras.",
+   "kinds": [
+    "example"
+   ],
+   "target": "さかな と やさい を 食べます。"
+  },
+  {
+   "id": "f53ab0dbf1",
+   "es": "Puedes contar qué comes y qué tomas, y qué no.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "44c89c272e",
+   "es": "Puedes entender un texto corto sobre las comidas de otra persona.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7d25bdd64f",
+   "es": "Kenta cuenta en una red social qué come y qué toma.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u6-post"
+  },
+  {
+   "id": "49f07658a7",
+   "es": "¿Qué toma Kenta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u6-post"
+  },
+  {
+   "id": "991289d92a",
+   "es": "Té.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u6-post"
+  },
+  {
+   "id": "7d84df6634",
+   "es": "Café.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "71c5681ef0",
+   "es": "Agua.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1c6cc72c11",
+   "es": "Café y té.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bf6cdd76a2",
+   "es": "Kenta escribe «コーヒー は 飲みません。おちゃ を 飲みます».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u6-post"
+  },
+  {
+   "id": "2c45cf1b59",
+   "es": "¿Qué come Kenta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u6-post"
+  },
+  {
+   "id": "ce46564b84",
+   "es": "Pescado y verduras.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u6-post"
+  },
+  {
+   "id": "2e0b294089",
+   "es": "Carne y verduras.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3836fb6ba8",
+   "es": "Pan y fruta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7181074e70",
+   "es": "Carne y pescado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2e91895b44",
+   "es": "Escribe «さかな と やさい を 食べます»; carne no come.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u6-post"
+  },
+  {
+   "id": "b2ec5b1e70",
+   "es": "Como fruta.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "くだもの を 食べます。"
+  },
+  {
+   "id": "eb7f2b6ce2",
+   "es": "Como arroz y verduras.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ごはん と やさい を 食べます"
+  },
+  {
+   "id": "89516eb2c6",
+   "es": "No tomo café. Tomo agua.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "コーヒー は 飲みません。水 を 飲みます。"
+  },
+  {
+   "id": "504db3b3a3",
+   "es": "¿Comes carne?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "にく を 食べます か？"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.a1-u6-uchi": {
+   "setting": "María cena en la casa de la familia Tanaka.",
+   "lines": [
+    "田中: マリア さん、さかな を 食べます か？",
+    "マリア: はい、食べます。にく は 食べません。",
+    "田中: じゃあ、すし を どうぞ。",
+    "マリア: いただきます！ この すし は おいしい です！",
+    "田中: おちゃ も どうぞ。",
+    "マリア: ありがとう ございます。ごちそうさま でした。"
+   ]
+  },
+  "ja.stim.a1-u6-post": {
+   "setting": "Kenta cuenta en una red social qué come y qué toma.",
+   "lines": [
+    "わたし は にく を 食べません。",
+    "さかな と やさい を 食べます。",
+    "コーヒー は 飲みません。おちゃ を 飲みます。",
+    "すし は おいしい です！"
+   ]
+  }
+ }
+}

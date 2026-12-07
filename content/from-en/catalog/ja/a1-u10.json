@@ -1,0 +1,1359 @@
+{
+ "unit": "a1-u10",
+ "level": "A1",
+ "titleTarget": "いくらですか",
+ "strings": [
+  {
+   "id": "dfbf79d396",
+   "es": "De compras",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "いくらですか"
+  },
+  {
+   "id": "eab0791059",
+   "es": "Precios con いくら です か y 円, pedir con を ください, ropa, colores y adjetivos -i: たかい, やすい, 大きい, 小さい.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "74428965f4",
+   "es": "Puedes preguntar cuánto cuesta algo, entender precios en yenes, pedir lo que quieres en una tienda y describir ropa por su tamaño, su precio y su color.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "0f7d808a8b",
+   "es": "いくら です か · 〜を ください · adjetivo -i + sustantivo",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "16935bd861",
+   "es": "Para preguntar el precio: この くつ は いくら です か？ El precio se dice con 円 (yen), que se lee «en»: 500円. Ojo con los sonidos: 300 es さんびゃく, 600 ろっぴゃく, 800 はっぴゃく, 3000 さんぜん y 8000 はっせん. Para pedir algo: これ を ください (deme esto, por favor). Los adjetivos -i, como たかい (caro), やすい (barato) o あかい (rojo), terminan en い y van delante del sustantivo sin nada en medio (あかい くつ: zapatos rojos) o al final con です (この くつ は たかい です).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "863bc1862a",
+   "es": "¿Cuánto cuesta este sombrero?",
+   "kinds": [
+    "example"
+   ],
+   "target": "この ぼうし は いくら です か？"
+  },
+  {
+   "id": "134148db82",
+   "es": "Deme la camisa roja, por favor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "あかい シャツ を ください。"
+  },
+  {
+   "id": "f8360c3742",
+   "es": "Estos zapatos cuestan 3000 yenes. Son baratos.",
+   "kinds": [
+    "example"
+   ],
+   "target": "この くつ は 3000円 です。 やすい です。"
+  },
+  {
+   "id": "7b9f7be979",
+   "es": "¿cuánto? (precio)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "いくら"
+  },
+  {
+   "id": "3993c269bb",
+   "es": "¿cuánto cuesta?",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "いくら"
+  },
+  {
+   "id": "13f05111f2",
+   "es": "cuánto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "いくら"
+  },
+  {
+   "id": "2254721e5d",
+   "es": "¿Cuánto cuesta este paraguas?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "この かさ は いくら です か？"
+  },
+  {
+   "id": "e0ca449589",
+   "es": "yen",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "円"
+  },
+  {
+   "id": "bff47ede05",
+   "es": "yenes",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "円"
+  },
+  {
+   "id": "c4b1e95c42",
+   "es": "Este libro cuesta 800 yenes.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "この 本 は 800円 です。"
+  },
+  {
+   "id": "84489c650c",
+   "es": "caro; alto",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "たかい"
+  },
+  {
+   "id": "0426491043",
+   "es": "caro",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "たかい"
+  },
+  {
+   "id": "175d374a1e",
+   "es": "alto",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "たかい"
+  },
+  {
+   "id": "d64921472c",
+   "es": "Este reloj es caro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "この とけい は たかい です。"
+  },
+  {
+   "id": "253ec97368",
+   "es": "barato",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "やすい"
+  },
+  {
+   "id": "02ef0ddc8d",
+   "es": "Esta tienda es barata.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "この みせ は やすい です。"
+  },
+  {
+   "id": "0d188c00b6",
+   "es": "deme, por favor",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ください"
+  },
+  {
+   "id": "87d73033cc",
+   "es": "por favor",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ください"
+  },
+  {
+   "id": "56b1c02d4c",
+   "es": "deme",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ください"
+  },
+  {
+   "id": "5fce7cfeed",
+   "es": "Deme esto, por favor.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "これ を ください。"
+  },
+  {
+   "id": "cb0d84d0f0",
+   "es": "tienda",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "みせ"
+  },
+  {
+   "id": "d692799f86",
+   "es": "negocio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "みせ"
+  },
+  {
+   "id": "60109448b2",
+   "es": "Aquella tienda es cara.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あの みせ は たかい です。"
+  },
+  {
+   "id": "308c058318",
+   "es": "zapatos",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "くつ"
+  },
+  {
+   "id": "a8fa60a3db",
+   "es": "zapato",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "くつ"
+  },
+  {
+   "id": "8867f47e4d",
+   "es": "calzado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "くつ"
+  },
+  {
+   "id": "05aabc2d5c",
+   "es": "Estos zapatos cuestan 5000 yenes.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "この くつ は 5000円 です。"
+  },
+  {
+   "id": "4a3fd2fd07",
+   "es": "camisa",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "シャツ"
+  },
+  {
+   "id": "d9b7f7bc1c",
+   "es": "camiseta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "シャツ"
+  },
+  {
+   "id": "17bc7e94b3",
+   "es": "playera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "シャツ"
+  },
+  {
+   "id": "7270f4067d",
+   "es": "Deme la camisa blanca, por favor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "しろい シャツ を ください。"
+  },
+  {
+   "id": "591033d208",
+   "es": "sombrero, gorra",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "ぼうし"
+  },
+  {
+   "id": "a1ef919687",
+   "es": "sombrero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ぼうし"
+  },
+  {
+   "id": "2dc56434dc",
+   "es": "gorra",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ぼうし"
+  },
+  {
+   "id": "33c0b9ae4a",
+   "es": "gorro",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ぼうし"
+  },
+  {
+   "id": "0818266f10",
+   "es": "¿Cuánto cuesta aquel sombrero?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あの ぼうし は いくら です か？"
+  },
+  {
+   "id": "34ca6bb103",
+   "es": "grande",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "大きい"
+  },
+  {
+   "id": "00d796d435",
+   "es": "Deme un bolso grande, por favor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "大きい かばん を ください。"
+  },
+  {
+   "id": "8d34b7b6ce",
+   "es": "pequeño",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "小さい"
+  },
+  {
+   "id": "5a7e7a8a9b",
+   "es": "chico",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "小さい"
+  },
+  {
+   "id": "5edb214c91",
+   "es": "Este sombrero es pequeño.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "この ぼうし は 小さい です。"
+  },
+  {
+   "id": "49bfb8998b",
+   "es": "rojo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "あかい"
+  },
+  {
+   "id": "a691c809be",
+   "es": "roja",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "あかい"
+  },
+  {
+   "id": "5fdd71fadd",
+   "es": "El paraguas rojo cuesta 600 yenes.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あかい かさ は 600円 です。"
+  },
+  {
+   "id": "a4bd1d3a69",
+   "es": "azul",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "あおい"
+  },
+  {
+   "id": "4c5d650ba3",
+   "es": "Hay un auto azul.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あおい くるま が あります。"
+  },
+  {
+   "id": "d599668f93",
+   "es": "blanco",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "しろい"
+  },
+  {
+   "id": "91262d0ed1",
+   "es": "blanca",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "しろい"
+  },
+  {
+   "id": "ee01348369",
+   "es": "Hay un gato blanco.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "しろい ねこ が います。"
+  },
+  {
+   "id": "f59e28f8bb",
+   "es": "negro",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "くろい"
+  },
+  {
+   "id": "ef9ab3d75b",
+   "es": "negra",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "くろい"
+  },
+  {
+   "id": "8bb3a4a5db",
+   "es": "Deme los zapatos negros, por favor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "くろい くつ を ください。"
+  },
+  {
+   "id": "9dedce9ea9",
+   "es": "bienvenido (en una tienda)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "いらっしゃいませ"
+  },
+  {
+   "id": "01f11df122",
+   "es": "bienvenido",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "いらっしゃいませ"
+  },
+  {
+   "id": "aec18d0272",
+   "es": "bienvenida",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "いらっしゃいませ"
+  },
+  {
+   "id": "b37128440c",
+   "es": "¡Bienvenido!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "いらっしゃいませ！"
+  },
+  {
+   "id": "b19ab9cf45",
+   "es": "いくら です か",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c1c53cfc05",
+   "es": "Preguntar cuánto cuesta algo y entender precios en yenes.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "092f3fa423",
+   "es": "Al entrar a una みせ (tienda), el vendedor dice いらっしゃいませ (bienvenido); no se responde igual, basta con una inclinación de cabeza. Para preguntar el precio: これ は いくら です か？ (¿cuánto cuesta esto?). El precio va con 円, que se lee «en»: 100円 (hyakuen). Ojo: 300 es さんびゃく, 600 es ろっぴゃく y 800 es はっぴゃく.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "452feeee23",
+   "es": "Disculpe, ¿cuánto cuesta esto?",
+   "kinds": [
+    "example"
+   ],
+   "target": "すみません、 これ は いくら です か？"
+  },
+  {
+   "id": "2094ff0477",
+   "es": "Este libro cuesta 300 yenes.",
+   "kinds": [
+    "example"
+   ],
+   "target": "この 本 は 300円 です。"
+  },
+  {
+   "id": "82d5babcd1",
+   "es": "Puedes preguntar un precio con いくら です か.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d1641ffff0",
+   "es": "Puedes entender precios en 円, como 300円 (さんびゃくえん) y 800円 (はっぴゃくえん).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "258b2dc51c",
+   "es": "¿Qué significa «いくら»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f2f527b438",
+   "es": "¿qué hora es?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f7a529b6ab",
+   "es": "¿quién?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c0b6da8877",
+   "es": "¿Qué significa «いらっしゃいませ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "84591c0281",
+   "es": "Lo dice el vendedor cuando entras. El cliente no responde いらっしゃいませ: alcanza con una inclinación de cabeza.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "いらっしゃいませ"
+  },
+  {
+   "id": "b31345e64b",
+   "es": "¿cuánto?",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "いくら"
+  },
+  {
+   "id": "97a8a6b785",
+   "es": "300 se dice さんびゃく; 600, ろっぴゃく; 800, はっぴゃく.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "この 本 は 300円 です。"
+  },
+  {
+   "id": "4f8a9b132e",
+   "es": "El precio se pregunta con いくら.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "いくら"
+  },
+  {
+   "id": "4331552383",
+   "es": "El café cuesta 500 yenes.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "コーヒー は 500円 です。"
+  },
+  {
+   "id": "5f2401761d",
+   "es": "円 (yen) va pegado al número y se lee «en»: 500円, gohyakuen.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "円"
+  },
+  {
+   "id": "0e693a8b4d",
+   "es": "¿Qué significa «みせ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a971ee4664",
+   "es": "¿Cuánto cuesta este libro?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "この 本 は いくら です か？"
+  },
+  {
+   "id": "fe34695ca3",
+   "es": "¿Cuánto cuesta este bolígrafo? (Responde que cuesta 100 yenes.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "この ペン は いくら です か？"
+  },
+  {
+   "id": "17172037b6",
+   "es": "これ を ください",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "824d41c50e",
+   "es": "Pedir lo que quieres comprar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "50a045ef7a",
+   "es": "Para pedir algo en una tienda: objeto + を + ください (deme…, por favor). Con これ / それ / あれ señalas sin nombrar (これ を ください); con この / その / あの + sustantivo nombras la cosa (この くつ を ください). En japonés no hay plural: くつ es zapato o zapatos.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e41525840b",
+   "es": "Deme esa camisa, por favor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "その シャツ を ください。"
+  },
+  {
+   "id": "462b97a245",
+   "es": "Puedes pedir algo con 〜を ください.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5487df241d",
+   "es": "Puedes nombrar zapatos, camisas y sombreros: くつ, シャツ, ぼうし.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "87484fa239",
+   "es": "¿Qué significa «ください»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a0dd268e18",
+   "es": "Disculpe, deme esto, por favor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "すみません、 これ を ください。"
+  },
+  {
+   "id": "6d33bebb17",
+   "es": "Lo que pides es el objeto: va con を. これ を ください.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "を"
+  },
+  {
+   "id": "6b8ef886db",
+   "es": "¿Cuánto cuesta esta camisa? — 2000 yenes.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "この シャツ は いくら です か？ — 2000円 です。"
+  },
+  {
+   "id": "d716fbed24",
+   "es": "Deme aquel sombrero, por favor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あの ぼうし を ください"
+  },
+  {
+   "id": "eba38a13a2",
+   "es": "Deme esos zapatos, por favor.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "その くつ を ください。"
+  },
+  {
+   "id": "eb948af886",
+   "es": "¡Bienvenido! (Pide la camisa que tienes en la mano: «esta camisa».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "いらっしゃいませ。"
+  },
+  {
+   "id": "5f1db337af",
+   "es": "たかい, やすい, 大きい, 小さい",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7304183eb8",
+   "es": "Decir si algo es caro o barato, grande o pequeño.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a5815abd52",
+   "es": "たかい (caro; también alto), やすい (barato), 大きい (grande) y 小さい (pequeño) son adjetivos -i: terminan en い. Van delante del sustantivo, sin nada en medio (やすい くつ: zapatos baratos), o al final con です (この くつ は たかい です: estos zapatos son caros). 大きい se lee おおきい y 小さい, ちいさい.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2fdbf80809",
+   "es": "Estos zapatos son caros.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "この くつ は たかい です。"
+  },
+  {
+   "id": "4d3a9a7215",
+   "es": "¿No hay zapatos baratos?",
+   "kinds": [
+    "example"
+   ],
+   "target": "やすい くつ は ありません か？"
+  },
+  {
+   "id": "a257e6f83b",
+   "es": "Puedes poner un adjetivo -i delante del sustantivo: 大きい かばん.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "80d8d5280f",
+   "es": "Puedes decir cómo es algo con adjetivo + です: たかい です.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "62f6ee9170",
+   "es": "¿Qué significa «たかい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fdf4cbe5c7",
+   "es": "Esta camisa cuesta 500 yenes. Es barata.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "この シャツ は 500円 です。 やすい です。"
+  },
+  {
+   "id": "0579ce11a0",
+   "es": "¿No hay zapatos pequeños?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "小さい くつ は ありません か？"
+  },
+  {
+   "id": "67251c821d",
+   "es": "El adjetivo -i va delante del sustantivo sin nada en medio: 小さい くつ.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "小さい"
+  },
+  {
+   "id": "b503b94be7",
+   "es": "Ana busca zapatos en una tienda de Tokio. La atiende el señor Yamada.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u10-kutsu"
+  },
+  {
+   "id": "9a619496c5",
+   "es": "アナ",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "ja.stim.a1-u10-kutsu"
+  },
+  {
+   "id": "511232a38b",
+   "es": "¿Cuánto cuestan los primeros zapatos que mira Ana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u10-kutsu"
+  },
+  {
+   "id": "4c7b4bcf6d",
+   "es": "8000 yenes.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u10-kutsu"
+  },
+  {
+   "id": "07ba85230f",
+   "es": "3000 yenes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "02977fa998",
+   "es": "800 yenes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e8533f4290",
+   "es": "300 yenes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "49af043b89",
+   "es": "El señor Yamada dice «8000円 です» (はっせんえん).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u10-kutsu"
+  },
+  {
+   "id": "fe9382518f",
+   "es": "¿Qué compra Ana al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u10-kutsu"
+  },
+  {
+   "id": "918711b04f",
+   "es": "Unos zapatos más baratos, de 3000 yenes.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u10-kutsu"
+  },
+  {
+   "id": "f7c40e2d59",
+   "es": "Los zapatos de 8000 yenes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a9c37c3b0b",
+   "es": "Nada: todo es caro.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a75f24768f",
+   "es": "Un sombrero.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fa6d155332",
+   "es": "Ana dice «たかい です» y pide zapatos baratos; luego dice «これ を ください» por los de 3000円.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u10-kutsu"
+  },
+  {
+   "id": "ddf0596c72",
+   "es": "Deme un sombrero pequeño, por favor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "小さい ぼうし を ください"
+  },
+  {
+   "id": "906ad30b6f",
+   "es": "¿Ese bolso es grande? (Responde que sí, que es grande.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "その かばん は 大きい です か？"
+  },
+  {
+   "id": "653d11f137",
+   "es": "あかい, あおい, しろい, くろい",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e2d28f05fa",
+   "es": "Elegir ropa por su color.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "658a6b6756",
+   "es": "Los colores básicos también son adjetivos -i: あかい (rojo), あおい (azul), しろい (blanco) y くろい (negro). Funcionan igual que たかい: delante del sustantivo (あかい シャツ: camisa roja) o con です (この シャツ は あかい です). En japonés el color no cambia con el género ni con el número.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "eba676199c",
+   "es": "Este sombrero es negro.",
+   "kinds": [
+    "example"
+   ],
+   "target": "この ぼうし は くろい です。"
+  },
+  {
+   "id": "564e1554fd",
+   "es": "Puedes nombrar los colores あかい, あおい, しろい y くろい.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d60193f9c9",
+   "es": "Puedes pedir algo por su color: しろい くつ を ください.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6d26cfee56",
+   "es": "¿Cuánto cuesta el sombrero negro?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "くろい ぼうし は いくら です か？"
+  },
+  {
+   "id": "c58aafcdb8",
+   "es": "Un cartel en la puerta de una tienda de ropa.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u10-seeru"
+  },
+  {
+   "id": "1ed4d00196",
+   "es": "¿Cuánto cuesta la camisa blanca?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u10-seeru"
+  },
+  {
+   "id": "d345c7add0",
+   "es": "1000 yenes.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u10-seeru"
+  },
+  {
+   "id": "a79a597622",
+   "es": "1500 yenes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7b03841115",
+   "es": "5000 yenes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "01f9efbe18",
+   "es": "El cartel dice «しろい シャツ 1000円»: せんえん.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u10-seeru"
+  },
+  {
+   "id": "6689c5dbd7",
+   "es": "¿Qué cuesta 800 yenes?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u10-seeru"
+  },
+  {
+   "id": "ecf621b38e",
+   "es": "La gorra azul.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u10-seeru"
+  },
+  {
+   "id": "66aaf96540",
+   "es": "La camisa roja.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "88d4094e3d",
+   "es": "Los zapatos negros.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cc1dc68fca",
+   "es": "La camisa blanca.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e5b66f2e2c",
+   "es": "El cartel dice «あおい ぼうし 800円».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u10-seeru"
+  },
+  {
+   "id": "2afc9c6751",
+   "es": "Aquellos zapatos rojos cuestan 3000 yenes.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あの あかい くつ は 3000円 です"
+  },
+  {
+   "id": "69637f54b1",
+   "es": "Deme la camisa azul, por favor.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "あおい シャツ を ください。"
+  },
+  {
+   "id": "5097b50cb2",
+   "es": "¡Bienvenido! (Pide unos zapatos blancos.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "いらっしゃいませ。"
+  },
+  {
+   "id": "21b3bc915e",
+   "es": "ぜんぶ で いくら です か",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "46ba83e129",
+   "es": "Comprar varias cosas, entender precios en miles y pagar el total.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e89929d378",
+   "es": "Los miles se dicen con せん: 1000円 es せんえん, 2000円 にせんえん, 5000円 ごせんえん. Ojo: 3000 es さんぜん y 8000 es はっせん. ぜんぶ で es «en total»: ぜんぶ で 3500円 です. En Japón no se deja propina: pagas lo que dice el precio, y dejar dinero de más puede incomodar.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3af9a3c165",
+   "es": "¿Cuánto es en total?",
+   "kinds": [
+    "example"
+   ],
+   "target": "ぜんぶ で いくら です か？"
+  },
+  {
+   "id": "3194634b86",
+   "es": "Son 3000 yenes en total.",
+   "kinds": [
+    "example"
+   ],
+   "target": "ぜんぶ で 3000円 です。"
+  },
+  {
+   "id": "0eea2d4b60",
+   "es": "Puedes entender precios en miles, como 3000円 (さんぜんえん) y 8000円 (はっせんえん).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "83d83ec255",
+   "es": "Puedes preguntar el total con ぜんぶ で いくら です か.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0791630f61",
+   "es": "Carlos compra en una tienda de ropa. Lo atiende el señor Yamada.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u10-boushi"
+  },
+  {
+   "id": "50888889ab",
+   "es": "¿Cuánto paga Carlos en total?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u10-boushi"
+  },
+  {
+   "id": "9022a40839",
+   "es": "3500 yenes.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u10-boushi"
+  },
+  {
+   "id": "39725f9a0d",
+   "es": "2000 yenes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d6bb8f9ba1",
+   "es": "El señor Yamada dice «ぜんぶ で 3500円 です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u10-boushi"
+  },
+  {
+   "id": "3e530c9cb6",
+   "es": "¿Qué compra Carlos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u10-boushi"
+  },
+  {
+   "id": "e7a0667608",
+   "es": "Un sombrero grande y una camisa pequeña.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u10-boushi"
+  },
+  {
+   "id": "12b2de376f",
+   "es": "Un sombrero pequeño y una camisa grande.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "731ac674ff",
+   "es": "Sólo un sombrero.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b6f2b7e11c",
+   "es": "Unos zapatos y una camisa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2e6877c9d6",
+   "es": "Carlos pide «あの ぼうし と この 小さい シャツ», y el sombrero era «あの 大きい ぼうし».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u10-boushi"
+  },
+  {
+   "id": "3199fc103a",
+   "es": "3000 se dice さんぜん y 8000, はっせん.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ぜんぶ で 3000円 です。"
+  },
+  {
+   "id": "0d7084a4a8",
+   "es": "Esta camisa cuesta 1500 yenes.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "この シャツ は 1500円 です。"
+  },
+  {
+   "id": "392ba9cad0",
+   "es": "De qué se habla (el tema) va con は: この シャツ は….",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "は"
+  },
+  {
+   "id": "b27458f855",
+   "es": "¿Qué significa «小さい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3f2ecc83aa",
+   "es": "Esta camisa blanca cuesta 2000 yenes.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "この しろい シャツ は 2000円 です"
+  },
+  {
+   "id": "1c06f65c4e",
+   "es": "¿Cuánto cuesta ese sombrero rojo?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "その あかい ぼうし は いくら です か？"
+  },
+  {
+   "id": "4aeae5949e",
+   "es": "¿Cuánto es en total? (Responde que son 8000 yenes.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ぜんぶ で いくら です か？"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.a1-u10-kutsu": {
+   "setting": "Ana busca zapatos en una tienda de Tokio. La atiende el señor Yamada.",
+   "lines": [
+    "山田: いらっしゃいませ。",
+    "アナ: すみません、 この くつ は いくら です か？",
+    "山田: 8000円 です。",
+    "アナ: たかい です。 やすい くつ は ありません か？",
+    "山田: この くつ は 3000円 です。",
+    "アナ: じゃあ、 これ を ください。"
+   ]
+  },
+  "ja.stim.a1-u10-seeru": {
+   "setting": "Un cartel en la puerta de una tienda de ropa.",
+   "lines": [
+    "きょう は セール です！",
+    "あかい シャツ 1500円",
+    "しろい シャツ 1000円",
+    "くろい くつ 5000円",
+    "あおい ぼうし 800円"
+   ]
+  },
+  "ja.stim.a1-u10-boushi": {
+   "setting": "Carlos compra en una tienda de ropa. Lo atiende el señor Yamada.",
+   "lines": [
+    "山田: いらっしゃいませ。",
+    "カルロス: すみません、 あの 大きい ぼうし は いくら です か？",
+    "山田: 2000円 です。",
+    "カルロス: じゃあ、 あの ぼうし と この 小さい シャツ を ください。",
+    "山田: シャツ は 1500円 です。 ぜんぶ で 3500円 です。",
+    "カルロス: はい。 ありがとう ございます。"
+   ]
+  }
+ }
+}

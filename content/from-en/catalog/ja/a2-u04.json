@@ -1,0 +1,1308 @@
+{
+ "unit": "a2-u04",
+ "level": "A2",
+ "titleTarget": "ふじさんに のぼった ことが ありますか",
+ "strings": [
+  {
+   "id": "1ac618927c",
+   "es": "Experiencias",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "ふじさんに のぼった ことが ありますか"
+  },
+  {
+   "id": "3cb1009ecd",
+   "es": "た こと が あります para contar lo que hiciste alguna vez; 〜たり 〜たり します; もう y まだ; はじめて; 〜かい y なんかい. Santuarios, templos, festivales y el monte Fuji.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "0c1ad762ca",
+   "es": "Puedes contar lo que hiciste alguna vez y lo que nunca hiciste, enumerar actividades de un viaje, decir si ya hiciste algo o todavía no, y cuántas veces.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "30c9ef0e44",
+   "es": "た こと が あります · 〜たり 〜たり します",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "d11db659d7",
+   "es": "Para hablar de una experiencia («alguna vez en la vida») se usa la forma た del verbo + こと が あります: 富士山 に のぼった こと が あります (he subido al monte Fuji). Si nunca lo hiciste: こと が ありません. La forma た es la forma plana del pasado: のぼります → のぼった, 行きます → 行った, 食べます → 食べた. Para nombrar algunas actividades entre otras, se usa 〜たり 〜たり します: 見たり 食べたり しました (vi, comí y otras cosas). もう = ya; まだ = todavía (no). Para contar veces: número + かい (1かい いっかい, 3かい さんかい).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "50909aa2e0",
+   "es": "He subido al monte Fuji.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "富士山 に のぼった こと が あります。"
+  },
+  {
+   "id": "c434d6fd0c",
+   "es": "Visité templos, saqué fotos y otras cosas.",
+   "kinds": [
+    "example"
+   ],
+   "target": "おてら を 見たり しゃしん を とったり しました。"
+  },
+  {
+   "id": "0121c31cc4",
+   "es": "Nunca me he subido a un barco.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "まだ ふね に のった こと が ありません。"
+  },
+  {
+   "id": "9276a8f7fe",
+   "es": "subir (una montaña)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "のぼります"
+  },
+  {
+   "id": "f3578fe3b5",
+   "es": "escalar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "のぼります"
+  },
+  {
+   "id": "f2df514513",
+   "es": "subir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "のぼります"
+  },
+  {
+   "id": "1510713926",
+   "es": "Mañana subo a la montaña.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あした やま に のぼります。"
+  },
+  {
+   "id": "c87b8f0277",
+   "es": "monte Fuji",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "富士山"
+  },
+  {
+   "id": "85a9ca8c17",
+   "es": "Fuji",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "富士山"
+  },
+  {
+   "id": "557ddced0e",
+   "es": "El monte Fuji es muy grande.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "富士山 は とても 大きい です。"
+  },
+  {
+   "id": "0fc3799dec",
+   "es": "kimono",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "きもの"
+  },
+  {
+   "id": "9bd065b00c",
+   "es": "Sakura compró un kimono lindo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "さくら さん は きれいな きもの を かいました。"
+  },
+  {
+   "id": "8ffaaf97ad",
+   "es": "festival",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "おまつり"
+  },
+  {
+   "id": "c47aa4ff9d",
+   "es": "fiesta popular",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "おまつり"
+  },
+  {
+   "id": "9e355d925c",
+   "es": "En verano fui a un festival.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "なつ に おまつり に 行きました。"
+  },
+  {
+   "id": "602e23a4f7",
+   "es": "santuario sintoísta",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "じんじゃ"
+  },
+  {
+   "id": "4da787e1cb",
+   "es": "santuario",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "じんじゃ"
+  },
+  {
+   "id": "77cdc4cc3e",
+   "es": "Este santuario es famoso.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "この じんじゃ は ゆうめい です。"
+  },
+  {
+   "id": "917c322d3b",
+   "es": "templo budista",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "おてら"
+  },
+  {
+   "id": "53cbe696dc",
+   "es": "templo",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "おてら"
+  },
+  {
+   "id": "49409c6741",
+   "es": "Saqué fotos en el templo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "おてら で しゃしん を とりました。"
+  },
+  {
+   "id": "2596acd5ff",
+   "es": "por primera vez",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "はじめて"
+  },
+  {
+   "id": "27dec2a8ad",
+   "es": "primera vez",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "はじめて"
+  },
+  {
+   "id": "8acdb04803",
+   "es": "Vine a Japón por primera vez.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "はじめて 日本 に 来ました。"
+  },
+  {
+   "id": "8cc4027411",
+   "es": "todavía",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "まだ"
+  },
+  {
+   "id": "3507791f4a",
+   "es": "todavía no",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "まだ"
+  },
+  {
+   "id": "b92bbbf57f",
+   "es": "aún",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "まだ"
+  },
+  {
+   "id": "198827847a",
+   "es": "Todavía no he subido nunca al monte Fuji.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "まだ 富士山 に のぼった こと が ありません。"
+  },
+  {
+   "id": "6663103a3e",
+   "es": "ya",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "もう"
+  },
+  {
+   "id": "ddce8965f5",
+   "es": "¿Ya comiste?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "もう 食べました か？"
+  },
+  {
+   "id": "ca91333dde",
+   "es": "vez, veces",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "かい"
+  },
+  {
+   "id": "953be68a95",
+   "es": "He ido a Japón dos veces.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "日本 に 2かい 行った こと が あります。"
+  },
+  {
+   "id": "9f8db0cbad",
+   "es": "¿cuántas veces?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "なんかい"
+  },
+  {
+   "id": "e44033bdfc",
+   "es": "¿Cuántas veces fuiste a unas aguas termales?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "おんせん に なんかい 行きました か？"
+  },
+  {
+   "id": "b6e81b71ac",
+   "es": "castillo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "しろ"
+  },
+  {
+   "id": "26d87cb808",
+   "es": "Aquel castillo es muy antiguo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あの しろ は とても ふるい です。"
+  },
+  {
+   "id": "8215575ec8",
+   "es": "paisaje",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "けしき"
+  },
+  {
+   "id": "527bc96e01",
+   "es": "vista",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "けしき"
+  },
+  {
+   "id": "77ff40e7e0",
+   "es": "El paisaje de la montaña es lindo, ¿no?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "やま の けしき は きれい です ね。"
+  },
+  {
+   "id": "04d63c116d",
+   "es": "barco",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ふね"
+  },
+  {
+   "id": "4222e0502b",
+   "es": "barca",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ふね"
+  },
+  {
+   "id": "375aea3c49",
+   "es": "¿Te has subido alguna vez a un barco?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "ふね に のった こと が あります か？"
+  },
+  {
+   "id": "ad9301252d",
+   "es": "subirse (a un vehículo)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "のります"
+  },
+  {
+   "id": "a7137a0772",
+   "es": "tomar (un transporte)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "のります"
+  },
+  {
+   "id": "fe7090371c",
+   "es": "viajar en",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "のります"
+  },
+  {
+   "id": "08d35e568a",
+   "es": "Me subo al tren en la estación.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "えき で でんしゃ に のります。"
+  },
+  {
+   "id": "369b5d6b53",
+   "es": "zoológico",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "どうぶつえん"
+  },
+  {
+   "id": "24fe93c9e1",
+   "es": "zoo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "どうぶつえん"
+  },
+  {
+   "id": "be45a7cd68",
+   "es": "El fin de semana fui al zoológico con mis hijos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "しゅうまつ に こども と どうぶつえん に 行きました。"
+  },
+  {
+   "id": "4b28e2824f",
+   "es": "富士山 に のぼった こと が あります",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7a392d62da",
+   "es": "Contar una experiencia con た こと が あります.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "69ee9d9153",
+   "es": "Para decir que hiciste algo alguna vez en la vida, se pone el verbo en forma た y se agrega こと が あります: のぼります → のぼった → のぼった こと が あります (he subido). La forma た se arma como la forma て, cambiando て por た: のぼって → のぼった, 見て → 見た, 行って → 行った. Para preguntar, か al final: 富士山 に のぼった こと が あります か？ Con «montaña» se usa に: やま に のぼります.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "daeac008cc",
+   "es": "¿Has visto paisajes de Japón?",
+   "kinds": [
+    "example"
+   ],
+   "target": "日本 の けしき を 見た こと が あります か？"
+  },
+  {
+   "id": "dca9cfd02f",
+   "es": "Puedes contar una experiencia con la forma た + こと が あります.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3791e93223",
+   "es": "Puedes preguntar si alguien hizo algo alguna vez: 〜た こと が あります か？",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c14c4b4bb9",
+   "es": "¿Qué significa «のぼります»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "502f70bb67",
+   "es": "bajar",
+   "kinds": [
+    "exercise.option",
+    "word.accepted"
+   ]
+  },
+  {
+   "id": "b76e82df26",
+   "es": "¿Qué significa «けしき»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5bc8a64d1c",
+   "es": "Delante de こと が あります va la forma た: のぼります → のぼった.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "のぼった"
+  },
+  {
+   "id": "f8e64af93b",
+   "es": "He visto paisajes de Japón.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "日本 の けしき を 見た こと が あります。"
+  },
+  {
+   "id": "94975ca758",
+   "es": "La estructura es fija: 〜た こと が あります (こと con が).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "が"
+  },
+  {
+   "id": "635679ad56",
+   "es": "He visto el monte Fuji.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "富士山 を 見た こと が あります。"
+  },
+  {
+   "id": "848fb80127",
+   "es": "¿Has subido a una montaña? (Responde que sí.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "やま に のぼった こと が あります か？"
+  },
+  {
+   "id": "cdfb2dc46a",
+   "es": "じんじゃ と おてら",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "dd4edece42",
+   "es": "Nombrar lugares y costumbres de Japón y enumerar actividades con 〜たり 〜たり.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "bee7c00c68",
+   "es": "じんじゃ es un santuario sintoísta (con su portal rojo, el torii) y おてら, un templo budista. En verano hay おまつり, festivales a los que mucha gente va con きもの o yukata. Para contar algunas cosas que hiciste, entre otras, se usa la forma た + り, dos veces, y el verbo します al final: 見たり 食べたり しました (vi, comí y otras cosas). El tiempo lo marca します: しました para el pasado.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "cffb146981",
+   "es": "En el templo saqué fotos, compré recuerdos y otras cosas.",
+   "kinds": [
+    "example"
+   ],
+   "target": "おてら で しゃしん を とったり おみやげ を かったり しました。"
+  },
+  {
+   "id": "0b041a4b04",
+   "es": "En el festival vi kimonos.",
+   "kinds": [
+    "example"
+   ],
+   "target": "おまつり で きもの を 見ました。"
+  },
+  {
+   "id": "9f4ee68980",
+   "es": "Puedes nombrar じんじゃ, おてら, おまつり y きもの.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "50dd551bb4",
+   "es": "Puedes enumerar actividades con 〜たり 〜たり しました.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4ae25c856a",
+   "es": "En el festival comí sushi, tomé té y otras cosas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "おまつり で すし を 食べたり おちゃ を 飲んだり しました。"
+  },
+  {
+   "id": "0d21f2ec53",
+   "es": "Con 〜たり 〜たり los dos verbos van en forma た + り: 食べたり, 飲んだり; el tiempo lo da しました.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "飲んだり"
+  },
+  {
+   "id": "c1cfa1bb4b",
+   "es": "El lunes, けんた le pregunta a マリア por su fin de semana.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a2-u4-omatsuri"
+  },
+  {
+   "id": "f41a1ee6fc",
+   "es": "¿Qué tal fue el fin de semana de María?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u4-omatsuri"
+  },
+  {
+   "id": "13cd97f013",
+   "es": "Muy divertido: fue a un festival por primera vez.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u4-omatsuri"
+  },
+  {
+   "id": "4ff69abfc9",
+   "es": "Aburrido: se quedó en casa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7871d28f99",
+   "es": "Muy divertido: fue a un santuario.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f12da0ff3b",
+   "es": "Cansador: trabajó todo el fin de semana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6797076b3e",
+   "es": "María dice «とても たのしかった です。はじめて おまつり に 行きました。»; al santuario no fue.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u4-omatsuri"
+  },
+  {
+   "id": "87f1437709",
+   "es": "¿Qué hizo María en el festival?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u4-omatsuri"
+  },
+  {
+   "id": "636ff618b1",
+   "es": "Vio kimonos y comió sushi, entre otras cosas.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u4-omatsuri"
+  },
+  {
+   "id": "32002bcd84",
+   "es": "Se puso un kimono y bailó.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "170c0f578b",
+   "es": "Sacó fotos y compró recuerdos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "30d225ff7c",
+   "es": "Comió ramen y tomó té.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bdfdee33b0",
+   "es": "María cuenta «はい、きもの を 見たり すし を 食べたり しました。».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u4-omatsuri"
+  },
+  {
+   "id": "09e6a04289",
+   "es": "Vi kimonos, fui a santuarios y otras cosas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "きもの を 見たり じんじゃ に 行ったり しました"
+  },
+  {
+   "id": "555dd47761",
+   "es": "Fui a un festival.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "おまつり に 行きました。"
+  },
+  {
+   "id": "37e7dc1fde",
+   "es": "¿Sacaste fotos en el templo? (Responde que sí: sacaste fotos, compraste recuerdos y otras cosas.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "おてら で しゃしん を とりました か？"
+  },
+  {
+   "id": "7a7d7acbe6",
+   "es": "ふね に のった こと が あります か",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "86259d0975",
+   "es": "Hablar de transportes y paseos con のります y た こと が あります.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "281412da95",
+   "es": "のります (subirse, viajar en un transporte) va con に: ふね に のります, でんしゃ に のります. No hay que confundirlo con のぼります (subir una montaña): やま に のぼります. Para decir que nunca hiciste algo, こと が ありません: ふね に のった こと が ありません. Lugares para visitar: しろ (castillo) y どうぶつえん (zoológico).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "94c5645323",
+   "es": "Nunca he ido al zoológico.",
+   "kinds": [
+    "example"
+   ],
+   "target": "どうぶつえん に 行った こと が ありません。"
+  },
+  {
+   "id": "d365cdf897",
+   "es": "Puedes decir que viajaste en un transporte con に のります.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bf308cd301",
+   "es": "Puedes decir que nunca hiciste algo con 〜た こと が ありません.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "32f2f4d6ce",
+   "es": "¿Qué significa «のります»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1bc4661484",
+   "es": "manejar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a1bdc151f5",
+   "es": "のります va con に: ふね に のります, でんしゃ に のります.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "に"
+  },
+  {
+   "id": "5924227979",
+   "es": "El fin de semana vi un castillo, me subí a un barco y otras cosas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "しゅうまつ は しろ を 見たり ふね に のったり しました。"
+  },
+  {
+   "id": "cb5affdb6f",
+   "es": "Al barco uno se sube con のります (のったり); のぼります es subir una montaña.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "のったり"
+  },
+  {
+   "id": "88226c6c9f",
+   "es": "He ido al zoológico con mis hijos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "こども と どうぶつえん に 行った こと が あります"
+  },
+  {
+   "id": "1c8fbe4e43",
+   "es": "¿Has visto un castillo? (Responde que no, nunca.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "しろ を 見た こと が あります か？"
+  },
+  {
+   "id": "b794f0255a",
+   "es": "もう と まだ",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a0d9a14952",
+   "es": "Decir si ya hiciste algo o todavía no, y que algo es la primera vez.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e6240d4a65",
+   "es": "もう + pasado = ya: もう 食べました (ya comí). Para responder «todavía no» se dice いいえ、まだ です, o まだ + て いません: まだ 見て いません (todavía no lo vi). Ojo: «todavía no» no usa ませんでした. はじめて = por primera vez: はじめて 日本 に 来ました; 日本 は はじめて です = es mi primera vez en Japón.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ce2e9fd930",
+   "es": "¿Ya compraste los recuerdos?",
+   "kinds": [
+    "example"
+   ],
+   "target": "もう おみやげ を かいました か？"
+  },
+  {
+   "id": "53c4c9c13b",
+   "es": "No, todavía no.",
+   "kinds": [
+    "example"
+   ],
+   "target": "いいえ、まだ です。"
+  },
+  {
+   "id": "adf77b09f4",
+   "es": "Puedes decir que ya hiciste algo con もう 〜ました.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6dbb473f75",
+   "es": "Puedes decir que todavía no con まだ です o まだ 〜て いません.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c7c94d5db1",
+   "es": "¿Qué significa «まだ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cba7a01fbc",
+   "es": "¿Ya subiste al monte Fuji? — No, todavía no.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "もう 富士山 に のぼりました か？ — いいえ、まだ です。"
+  },
+  {
+   "id": "57820f5ed3",
+   "es": "A una pregunta con もう (ya) se responde «todavía no» con まだ です.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "まだ"
+  },
+  {
+   "id": "e00e153c20",
+   "es": "Es mi primera vez en Japón. Es muy divertido.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "日本 は はじめて です。とても たのしい です。"
+  },
+  {
+   "id": "c1a07a6258",
+   "es": "〜は はじめて です = es la primera vez que vengo, que lo hago.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "はじめて"
+  },
+  {
+   "id": "bc516b4f0f",
+   "es": "マリア escribe en su red social durante su viaje por Japón.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a2-u4-blog"
+  },
+  {
+   "id": "3fec4acd54",
+   "es": "¿Ya subió María al monte Fuji?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u4-blog"
+  },
+  {
+   "id": "a16c20a849",
+   "es": "No, todavía no: sube mañana con un amigo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u4-blog"
+  },
+  {
+   "id": "5380a5e451",
+   "es": "Sí, subió ayer.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9c9ddf7c14",
+   "es": "Sí, ya subió dos veces.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0f34b05e06",
+   "es": "No, y no va a subir.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f3027298ba",
+   "es": "María escribe «まだ 富士山 に のぼって いません» y «あした ともだち と のぼります».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u4-blog"
+  },
+  {
+   "id": "1d454bd495",
+   "es": "¿Qué dice María sobre su viaje?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u4-blog"
+  },
+  {
+   "id": "7ade34f51b",
+   "es": "Es su primera vez en Japón y ya fue a un templo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u4-blog"
+  },
+  {
+   "id": "d8ac20ae81",
+   "es": "Ya vino a Japón muchas veces.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b1ca1bcf93",
+   "es": "Todavía no fue a ningún templo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "51e99d3c54",
+   "es": "Ayer no pudo ver el monte Fuji.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e8b2c34cdc",
+   "es": "Escribe «はじめて 日本 に 来ました» y «おてら に は もう 行きました».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u4-blog"
+  },
+  {
+   "id": "dbd26ae12d",
+   "es": "Todavía no he visto el castillo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "まだ しろ を 見て いません"
+  },
+  {
+   "id": "97a1310903",
+   "es": "Ya comí.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "もう 食べました。"
+  },
+  {
+   "id": "8b74fe585c",
+   "es": "¿Ya fuiste al templo? (Responde que todavía no.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "もう おてら に 行きました か？"
+  },
+  {
+   "id": "e5114c1d9c",
+   "es": "なんかい 行きました か",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6da0b76012",
+   "es": "Contar y preguntar cuántas veces hiciste algo con 〜かい y なんかい.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6664753a11",
+   "es": "Para contar veces se pega かい al número: 1かい (いっかい), 2かい (にかい), 3かい (さんかい), 4かい (よんかい), 6かい (ろっかい), 10かい (じゅっかい). Fíjate en los cambios de sonido de 1, 6 y 10. Para preguntar: なんかい (¿cuántas veces?). El número va antes del verbo: 日本 に 2かい 行きました.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "edf3e55c4b",
+   "es": "¿Cuántas veces te subiste a un barco?",
+   "kinds": [
+    "example"
+   ],
+   "target": "ふね に なんかい のりました か？"
+  },
+  {
+   "id": "12b99122cf",
+   "es": "Puedes contar veces con número + かい (いっかい, さんかい).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e28cd684f4",
+   "es": "Puedes preguntar cuántas veces con なんかい.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8037a87989",
+   "es": "¿Qué significa «なんかい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0b6396df64",
+   "es": "una vez",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "1かい"
+  },
+  {
+   "id": "e30a9aff55",
+   "es": "dos veces",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "2かい"
+  },
+  {
+   "id": "235b60b6ac",
+   "es": "tres veces",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "3かい"
+  },
+  {
+   "id": "17dbfba335",
+   "es": "¿Cuántas veces subiste al monte Fuji?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "富士山 に なんかい のぼりました か？"
+  },
+  {
+   "id": "be97aa8df3",
+   "es": "なんかい pregunta cuántas veces; なんさい, la edad; なんにん, cuántas personas.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "なんかい"
+  },
+  {
+   "id": "dd52b3f750",
+   "es": "En la oficina, 田中 さん le pregunta a カルロス por sus viajes en Japón.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a2-u4-fune"
+  },
+  {
+   "id": "a798bb4a22",
+   "es": "¿Cuántas veces se subió Carlos a un barco en Japón?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u4-fune"
+  },
+  {
+   "id": "e5c4649c68",
+   "es": "Dos veces.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u4-fune"
+  },
+  {
+   "id": "fa0fe21bcb",
+   "es": "Una vez.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5713865cf3",
+   "es": "Tres veces.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4de0d70364",
+   "es": "Nunca.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d4bbe107ea",
+   "es": "Carlos responde «はい、2かい あります。»; las 3 veces son del castillo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u4-fune"
+  },
+  {
+   "id": "7285d54c2c",
+   "es": "¿Qué dice Carlos del zoológico?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u4-fune"
+  },
+  {
+   "id": "98c67e085c",
+   "es": "Todavía no fue nunca.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u4-fune"
+  },
+  {
+   "id": "7e4b123b96",
+   "es": "Fue dos veces.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "482a99bcd6",
+   "es": "Fue tres veces.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "222b8dd6f7",
+   "es": "Le gusta mucho.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "590dfb43ab",
+   "es": "Carlos dice «いいえ、まだ ありません。»; al castillo sí fue tres veces.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u4-fune"
+  },
+  {
+   "id": "0990a91e53",
+   "es": "Fui dos veces al templo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "おてら に 2かい 行きました"
+  },
+  {
+   "id": "a99010680d",
+   "es": "He ido dos veces al zoológico.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "どうぶつえん に 2かい 行った こと が あります。"
+  },
+  {
+   "id": "38ff799219",
+   "es": "¿Cuántas veces has ido a unas aguas termales? (Responde que una vez.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "おんせん に なんかい 行った こと が あります か？"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.a2-u4-omatsuri": {
+   "setting": "El lunes, けんた le pregunta a マリア por su fin de semana.",
+   "lines": [
+    "けんた: マリア さん、しゅうまつ は どう でした か？",
+    "マリア: とても たのしかった です。はじめて おまつり に 行きました。",
+    "けんた: いい です ね。おまつり で きもの を 見ました か？",
+    "マリア: はい、きもの を 見たり すし を 食べたり しました。",
+    "けんた: じんじゃ に も 行きました か？",
+    "マリア: いいえ、じんじゃ に は 行きませんでした。"
+   ]
+  },
+  "ja.stim.a2-u4-blog": {
+   "setting": "マリア escribe en su red social durante su viaje por Japón.",
+   "lines": [
+    "はじめて 日本 に 来ました。",
+    "きのう 富士山 を 見ました。とても きれい でした。",
+    "でも まだ 富士山 に のぼって いません。",
+    "あした ともだち と のぼります！",
+    "おてら に は もう 行きました。"
+   ]
+  },
+  "ja.stim.a2-u4-fune": {
+   "setting": "En la oficina, 田中 さん le pregunta a カルロス por sus viajes en Japón.",
+   "lines": [
+    "田中: カルロス さん は 日本 で ふね に のった こと が あります か？",
+    "カルロス: はい、2かい あります。",
+    "田中: どうぶつえん に は 行った こと が あります か？",
+    "カルロス: いいえ、まだ ありません。でも しろ に は 3かい 行きました。",
+    "田中: しろ が すき です ね。"
+   ]
+  }
+ }
+}

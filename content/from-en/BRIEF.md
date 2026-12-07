@@ -178,3 +178,28 @@ replace the French examples with these:
   "word order: verb second / verb at the end", "Konjunktiv II", "two-way prepositions".
 - Validate with `npx tsx scripts/from-en-check.ts de <your units>`. Use “curly quotes” in English;
   German quotes „…“ inside the German stay as they are.
+
+## Japanese (ja) — standard Japanese, kana + basic kanji, with romaji
+
+The course teaches **standard Japanese** written with spaces between words and particles (わたし は
+がくせい です), with romaji shown above. Everything above applies; replace the French examples:
+- Japanese text and romaji stay exactly as given (kana, kanji, spaces, long vowels: ō, ū, aa, ou).
+  Romaji may appear unquoted in an English explanation; that's fine.
+- What is hard for an English speaker: verb at the end (SOV), particles (は topic vs が subject, を
+  object, に time/destination, で place of action/means, へ, と, も, の), no articles or plurals,
+  the subject is often dropped, politeness levels (です/ます vs plain form, keigo at B1), verb groups
+  and the て-form, い-adjectives vs な-adjectives (and that い-adjectives conjugate: たかい →
+  たかかった), counters (〜つ, 〜人, 〜まい, 〜ほん), こ/そ/あ/ど (this / that / that over there /
+  which), giving and receiving (あげる / くれる / もらう), three scripts.
+- Explanations that compared Japanese with Spanish now compare it with English: "unlike English, the
+  verb goes last", "no 'a' / 'the'", "no plural -s", "like English, adjectives come before the noun",
+  "katakana is for foreign words: コーヒー = coffee". Point out English loanwords (テレビ, パン is
+  Portuguese, アルバイト is German).
+- Cues in `exercise.source`: "(polite)" / "(plain form)" when the answer's politeness can't be told
+  from the English; "(formal)" for keigo; "(said by a man)" only if the answer uses ぼく; "(older
+  sister)" / "(younger brother)" when the answer is あね / おとうと… and English "sister" hides it;
+  "(my own family)" vs "(someone else's family)" when the answer depends on it (はは vs おかあさん).
+- Grammar terms: "particle", "topic marker は", "て-form", "plain form", "polite form (です/ます)",
+  "い-adjective", "な-adjective", "counter", "keigo (honorific/humble)", "potential form", "passive".
+- Validate with `npx tsx scripts/from-en-check.ts ja <your units>`. Use “curly quotes” in English;
+  Japanese 「…」 inside the Japanese stays as it is.

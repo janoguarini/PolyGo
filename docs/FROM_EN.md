@@ -1,11 +1,11 @@
 # Cursos para angloparlantes: francés, italiano, portugués, chino, alemán y japonés desde inglés
 
-Estado (2026-12-07): **francés, portugués, italiano, chino y alemán listos en local** (traducidos, validados y con la carga
+Estado (2026-12-07): **los seis cursos listos en local** (francés, portugués, italiano, chino, alemán y japonés) (traducidos, validados y con la carga
 probada en PGlite). Nada aplicado en producción. Los cursos están **ocultos**: salen con la versión
 nueva de la app, cuando el dueño lo decida.
 
 Archivos del francés:
-- Alta de cursos: `supabase/migrations/20270313120000_from_en_courses.sql` (fr-from-en, pt-from-en, it-from-en, zh-from-en y de-from-en ocultos).
+- Alta de cursos: `supabase/migrations/20270313120000_from_en_courses.sql` (fr-from-en, pt-from-en, it-from-en, zh-from-en, de-from-en y ja-from-en ocultos).
 - Carga: `supabase/migrations/20270313120100_fr_from_en.sql` (9,9 MB: 42 unidades · 480 lecciones ·
   752 palabras · 4.198 ejercicios · 3.371 ítems, todo sin publicar). Se aplica por psql.
 - Publicación: `supabase/pending/20270313120200_publish_fr_from_en.sql` (no se aplica hasta la versión nueva).
@@ -45,7 +45,16 @@ repasos elijan las mismas 4 palabras, se repite el orden de la primera vez (un c
 Errores de la fuente en las `notes`: «ella tiene» aceptado para er hat (A1 U4), «¿Cómo está?» para Wie
 geht's? (A1 U1), «Me alegra mucho» sin sehr (A2 U11), falta la coma en «Ich weiß nicht wo…» (B1 U5).
 
-Orden para aplicar (con autorización): 20270313120000 → 20270313120100 → 20270313120300 → 20270313120500 → 20270313120700 → 20270313120900 (psql, superan
+Archivos del japonés: carga `supabase/migrations/20270313121100_ja_from_en.sql` (8,9 MB: 40 unidades ·
+460 lecciones · 648 palabras · 3.938 ejercicios · 2.806 ítems activos y 267 en draft) y publicación
+`supabase/pending/20270313121200_publish_ja_from_en.sql`. Fuente: JA_ALL_LEVELS (content/ja-course.ts), con el
+romaji aceptado en las respuestas; los repasos usan withAuthoredCopies como el curso desde español. Sin
+tareas de escritura. Como el alemán, **ja-from-en no está en shared/courses.ts** (ja.test.ts). Nombres con
+tilde (María, Sofía) van sin tilde en inglés: en japonés están en katakana. Errores de la fuente en las
+`notes`: mayoría de edad «20» (es 18 desde 2022, A1 U3), negativos con が/は inconsistentes (A1 U6/U8),
+学生 por せいと (B1 U1), «quedarse» aceptado para なります (B1 U2), «lloró» para un perro que ladra (B1 U6).
+
+Orden para aplicar (con autorización): 20270313120000 → 20270313120100 → 20270313120300 → 20270313120500 → 20270313120700 → 20270313120900 → 20270313121100 (psql, superan
 el límite de la API). Las publicaciones, recién con la versión nueva de la app.
 
 **Decisión del dueño (2026-12-07):** «poner todos los idiomas que están en español en el inglés», para
@@ -60,7 +69,7 @@ Toda escritura en producción, despliegue o build pide autorización aparte.
 | `pt-from-en` | `pte`   | A1–B1   | oculto; listo en local |
 | `zh-from-en` | `zhe`   | A1–B1   | oculto; listo en local |
 | `de-from-en` | `dee`   | A1–B1   | listo en local; sin curso en la app (el alemán sigue oculto) |
-| `ja-from-en` | `jae`   | A1–B1   | pendiente (el japonés sigue oculto) |
+| `ja-from-en` | `jae`   | A1–B1   | listo en local; sin curso en la app (el japonés sigue oculto) |
 
 ## 1. Enfoque: localizar, no reescribir
 

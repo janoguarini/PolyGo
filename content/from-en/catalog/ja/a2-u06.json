@@ -1,0 +1,1274 @@
+{
+ "unit": "a2-u06",
+ "level": "A2",
+ "titleTarget": "かみが ながい ひと",
+ "strings": [
+  {
+   "id": "81fcb7d8c6",
+   "es": "Cómo es una persona",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "かみが ながい ひと"
+  },
+  {
+   "id": "70b73b41b0",
+   "es": "X は Y が + adjetivo (かみ が ながい, せ が たかい); la cara y el cuerpo; la ropa con て います y los verbos de ponerse: 着ます, はきます, かけます, かぶります; かみ が ながい ひと.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "970f967135",
+   "es": "Puedes describir cómo es una persona (pelo, ojos, estatura, edad), decir qué ropa lleva puesta y reconocer a alguien por su descripción.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "d0caec165e",
+   "es": "X は Y が + adjetivo · て います (estado)",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "d65f6878ac",
+   "es": "Para describir a alguien se dice de quién se habla con は y la parte del cuerpo con が: マリア さん は かみ が ながい です (María tiene el pelo largo; literalmente «en cuanto a María, el pelo es largo»). La ropa que alguien lleva puesta es un estado: forma て + います (めがね を かけて います = lleva anteojos). Cada prenda tiene su verbo: 着ます (camisa, suéter, kimono), はきます (pantalón, falda, zapatos), かけます (anteojos), かぶります (sombrero). Una frase delante de ひと la describe: かみ が ながい ひと (la persona de pelo largo), めがね を かけて いる ひと (la persona que lleva anteojos).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "59a9994940",
+   "es": "María tiene el pelo largo.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "マリア さん は かみ が ながい です。"
+  },
+  {
+   "id": "dbfe53d8c1",
+   "es": "Mi papá lleva anteojos.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "ちち は めがね を かけて います。"
+  },
+  {
+   "id": "18f9cbac73",
+   "es": "La persona de pelo largo es mi hermana mayor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "かみ が ながい ひと は わたし の あね です。"
+  },
+  {
+   "id": "9cbd508282",
+   "es": "pelo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "かみ"
+  },
+  {
+   "id": "f082e74f7a",
+   "es": "cabello",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "かみ"
+  },
+  {
+   "id": "3c52384d87",
+   "es": "ojo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "め"
+  },
+  {
+   "id": "0ca83fe188",
+   "es": "ojos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "め"
+  },
+  {
+   "id": "deffd59bd6",
+   "es": "Sakura tiene los ojos grandes.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "さくら さん は め が 大きい です。"
+  },
+  {
+   "id": "bdbfafcb4e",
+   "es": "estatura",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "せ"
+  },
+  {
+   "id": "d6ed7fc1d3",
+   "es": "altura",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "せ"
+  },
+  {
+   "id": "35635948bd",
+   "es": "Mi hermano mayor es alto.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "あに は せ が たかい です。"
+  },
+  {
+   "id": "f61f5c5e22",
+   "es": "cara",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "かお"
+  },
+  {
+   "id": "b10b36e6de",
+   "es": "rostro",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "かお"
+  },
+  {
+   "id": "91d0e01ba0",
+   "es": "Aquel niño tiene la cara pequeña, ¿no?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あの こども は かお が 小さい です ね。"
+  },
+  {
+   "id": "f5cbe7d881",
+   "es": "cabeza",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "あたま"
+  },
+  {
+   "id": "380bca660d",
+   "es": "Kenta es inteligente.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "けんた さん は あたま が いい です。"
+  },
+  {
+   "id": "3ebf7a087f",
+   "es": "mano",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "て"
+  },
+  {
+   "id": "d95c8210b1",
+   "es": "manos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "て"
+  },
+  {
+   "id": "49d43b2f61",
+   "es": "Mi papá tiene las manos grandes.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ちち は て が 大きい です。"
+  },
+  {
+   "id": "b402b9d65c",
+   "es": "pie, pierna",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "あし"
+  },
+  {
+   "id": "d721685100",
+   "es": "pierna",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "あし"
+  },
+  {
+   "id": "558211ed72",
+   "es": "pie",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "あし"
+  },
+  {
+   "id": "57fc02aa39",
+   "es": "Haruto tiene las piernas largas.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "はると さん は あし が ながい です。"
+  },
+  {
+   "id": "275a619be1",
+   "es": "vestirse con, llevar puesto",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "着ます"
+  },
+  {
+   "id": "2750fe6450",
+   "es": "vestir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "着ます"
+  },
+  {
+   "id": "e88166dceb",
+   "es": "Hoy llevo un suéter.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "きょう は セーター を 着て います。"
+  },
+  {
+   "id": "30d5aa772a",
+   "es": "calzarse, ponerse pantalón",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "はきます"
+  },
+  {
+   "id": "cba2458a6b",
+   "es": "llevar puesto pantalón",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "はきます"
+  },
+  {
+   "id": "7624b5d859",
+   "es": "Llevo un pantalón negro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "くろい ズボン を はいて います。"
+  },
+  {
+   "id": "b23c9194d4",
+   "es": "ponerse los anteojos",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "かけます"
+  },
+  {
+   "id": "331afbb988",
+   "es": "llevar anteojos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "かけます"
+  },
+  {
+   "id": "ebcd136a66",
+   "es": "ponerse un sombrero",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "かぶります"
+  },
+  {
+   "id": "112f8b4ca0",
+   "es": "ponerse una gorra",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "かぶります"
+  },
+  {
+   "id": "4cebdf9ed9",
+   "es": "llevar sombrero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "かぶります"
+  },
+  {
+   "id": "690915a01f",
+   "es": "El niño lleva una gorra.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "こども は ぼうし を かぶって います。"
+  },
+  {
+   "id": "215e563b87",
+   "es": "falda",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "スカート"
+  },
+  {
+   "id": "b0d42c9fdf",
+   "es": "pollera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "スカート"
+  },
+  {
+   "id": "2567c89646",
+   "es": "Mi hermana mayor lleva una falda larga.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あね は ながい スカート を はいて います。"
+  },
+  {
+   "id": "3e15c11478",
+   "es": "pantalón",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ズボン"
+  },
+  {
+   "id": "b9a352a319",
+   "es": "pantalones",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ズボン"
+  },
+  {
+   "id": "cb6d07bc34",
+   "es": "Este pantalón es un poco corto.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "この ズボン は ちょっと みじかい です。"
+  },
+  {
+   "id": "cd4c42ad1c",
+   "es": "suéter",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "セーター"
+  },
+  {
+   "id": "5184a1cdb1",
+   "es": "jersey",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "セーター"
+  },
+  {
+   "id": "93cc7d21cd",
+   "es": "chompa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "セーター"
+  },
+  {
+   "id": "3673bd04ae",
+   "es": "En invierno me pongo suéter.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ふゆ は セーター を 着ます。"
+  },
+  {
+   "id": "977a5d6fec",
+   "es": "joven",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "わかい"
+  },
+  {
+   "id": "e040f2b618",
+   "es": "Mi mamá es joven.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "はは は わかい です。"
+  },
+  {
+   "id": "a021e1c974",
+   "es": "adelgazar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "やせます"
+  },
+  {
+   "id": "e04f59f2bc",
+   "es": "bajar de peso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "やせます"
+  },
+  {
+   "id": "50cbf2b0e6",
+   "es": "Mi hermano mayor es alto y delgado.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "あに は せ が たかくて やせて います。"
+  },
+  {
+   "id": "bf4bc2595d",
+   "es": "かみ が ながい です",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "03a0a06214",
+   "es": "Describir la cara y el pelo con X は Y が + adjetivo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2d4c6f1e3d",
+   "es": "Para describir a alguien: persona + は, parte del cuerpo + が, adjetivo + です. マリア さん は かみ が ながい です = María tiene el pelo largo (literalmente, «el pelo es largo»). No se usa «tener». Partes: かみ (pelo), め (ojos), かお (cara), あたま (cabeza). Ojo: あたま が いい = es inteligente.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0adc780195",
+   "es": "Puedes describir el pelo, los ojos y la cara con 〜は 〜が + adjetivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0f61b269de",
+   "es": "Puedes decir que alguien es inteligente con あたま が いい.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "da9f7b9fe8",
+   "es": "¿Qué significa «かみ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "179e73825f",
+   "es": "La persona va con は y la parte del cuerpo con が: かみ が ながい.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "が"
+  },
+  {
+   "id": "2c327a4ab3",
+   "es": "あたま が いい (literalmente, «la cabeza es buena») = ser inteligente.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "あたま"
+  },
+  {
+   "id": "1e49e726b1",
+   "es": "Ayaka tiene el pelo corto.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あやか さん は かみ が みじかい です"
+  },
+  {
+   "id": "fd805e1e72",
+   "es": "¿Kenta tiene el pelo largo? (Responde que no, que lo tiene corto.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "けんた さん は かみ が ながい です か？"
+  },
+  {
+   "id": "9541ad03c4",
+   "es": "せ が たかい ひと",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f3250a6c68",
+   "es": "Describir la estatura, el cuerpo y la edad.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "dbf9cfb211",
+   "es": "La estatura se dice con せ: せ が たかい (es alto), せ が ひくい (es bajo). No se dice たかい ひと sin せ. Otras partes: て (mano), あし (pie, pierna). わかい = joven. Dos adjetivos se unen con la forma くて: せ が たかくて わかい です (es alto y joven).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "973cfb23fc",
+   "es": "Puedes decir si alguien es alto o bajo con せ が たかい / ひくい.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a2e5f71ec5",
+   "es": "Puedes describir las manos, las piernas y la edad con て, あし y わかい.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1cc1b0e024",
+   "es": "¿Qué significa «わかい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2eddb42f1c",
+   "es": "delgado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2c51492056",
+   "es": "La estatura se dice con せ: せ が たかい = es alto.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "せ"
+  },
+  {
+   "id": "70b4dd5e00",
+   "es": "あし が ながい = tener las piernas largas.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ながい"
+  },
+  {
+   "id": "88d2e83ce4",
+   "es": "Mi hermana mayor es joven y alta.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あね は わかくて せ が たかい です"
+  },
+  {
+   "id": "55438d4cef",
+   "es": "¿Tu papá es alto? (Responde que sí.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "おとうさん は せ が たかい です か？"
+  },
+  {
+   "id": "cd6397b8bf",
+   "es": "セーター を 着て います",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "0c083bde89",
+   "es": "Decir qué ropa lleva alguien con 着ます, はきます y て います.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "909aeb7254",
+   "es": "Lo que alguien lleva puesto es un estado: forma て + います. El verbo depende de la prenda: 着ます para la parte de arriba o el cuerpo entero (シャツ, セーター, きもの) y はきます para lo que va de la cintura para abajo (ズボン, スカート, くつ). セーター を 着て います = lleva un suéter; ズボン を はいて います = lleva pantalón. 着ます se lee きます, igual que 来ます (venir): el kanji los distingue.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "10c0a0585e",
+   "es": "María lleva un suéter rojo.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "マリア さん は あかい セーター を 着て います。"
+  },
+  {
+   "id": "31ff2d49c4",
+   "es": "Kenta lleva un pantalón negro.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "けんた さん は くろい ズボン を はいて います。"
+  },
+  {
+   "id": "8af6cd6d52",
+   "es": "Puedes decir qué ropa lleva alguien con 〜て います.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e91c2485e8",
+   "es": "Puedes elegir 着ます (arriba) o はきます (abajo y pies).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5df6d4aebc",
+   "es": "ponerse (pantalón, zapatos)",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "はきます"
+  },
+  {
+   "id": "4d33bafda2",
+   "es": "Un suéter se lleva con 着ます, y el estado se dice con la forma て + います: 着て います.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "着て"
+  },
+  {
+   "id": "951da7d8d5",
+   "es": "El pantalón se lleva con はきます: ズボン を はいて います.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "はいて"
+  },
+  {
+   "id": "9c52307444",
+   "es": "En una fiesta, ソフィア le pregunta a はると quién es cada persona.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a2-u6-party"
+  },
+  {
+   "id": "f082fc649a",
+   "es": "¿Quién es la persona alta que lleva pantalón?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u6-party"
+  },
+  {
+   "id": "41925b5806",
+   "es": "Yui, una amiga de Haruto.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u6-party"
+  },
+  {
+   "id": "52b5f504ed",
+   "es": "Ayaka, la hermana de Yui.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a56590c50e",
+   "es": "La hermana menor de Haruto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6cacf9f896",
+   "es": "Una profesora.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0ca4197d54",
+   "es": "Haruto dice «あの ひと は ゆい さん です。わたし の ともだち です。».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u6-party"
+  },
+  {
+   "id": "a73d47c0a0",
+   "es": "¿Qué lleva puesto Ayaka?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u6-party"
+  },
+  {
+   "id": "cc50e4d6b8",
+   "es": "Un suéter rojo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u6-party"
+  },
+  {
+   "id": "a5c7f17d57",
+   "es": "Un pantalón rojo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3429a2e8f9",
+   "es": "Una falda roja.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0bc0121d45",
+   "es": "Un suéter azul.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "88e380294d",
+   "es": "Sofía pregunta por «あかい セーター を 着て いる ひと» y Haruto responde que es Ayaka.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u6-party"
+  },
+  {
+   "id": "0f0be56a1d",
+   "es": "Haruto lleva una camisa blanca.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "はると さん は しろい シャツ を 着て います"
+  },
+  {
+   "id": "42971badb7",
+   "es": "Llevo un suéter azul.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "あおい セーター を 着て います。"
+  },
+  {
+   "id": "a4208d598d",
+   "es": "¿Hoy llevas pantalón? (Responde que no, que llevas falda.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "きょう は ズボン を はいて います か？"
+  },
+  {
+   "id": "ab5acac49b",
+   "es": "めがね を かけて いる ひと",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9abdb8d8c9",
+   "es": "Hablar de anteojos y sombreros, y reconocer a alguien por lo que lleva.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4b21b58f9d",
+   "es": "Los anteojos se «cuelgan»: めがね を かけます; el sombrero o la gorra se «cubren»: ぼうし を かぶります. Como con la ropa, el estado es て います: めがね を かけて います. Para señalar a alguien, la frase va delante de ひと, con いる en lugar de います: めがね を かけて いる ひと = la persona que lleva anteojos.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "34099e5c7a",
+   "es": "El señor Yamada lleva anteojos.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "山田 さん は めがね を かけて います。"
+  },
+  {
+   "id": "0b1392e390",
+   "es": "La persona que lleva sombrero es mi hermano mayor.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "ぼうし を かぶって いる ひと は あに です。"
+  },
+  {
+   "id": "0e793f89e4",
+   "es": "Puedes decir que alguien lleva anteojos o sombrero con かけて / かぶって います.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "59198d00bf",
+   "es": "Puedes señalar a alguien con 〜て いる ひと.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "eed2c20e3c",
+   "es": "¿Qué significa «かぶります»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a2eaa235df",
+   "es": "calzarse",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1ef2108612",
+   "es": "Los anteojos van con かけます: めがね を かけて います.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "かけて"
+  },
+  {
+   "id": "d1443ee8f8",
+   "es": "El sombrero o la gorra van con かぶります: ぼうし を かぶって います.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "かぶって"
+  },
+  {
+   "id": "51f9ec6d81",
+   "es": "ponerse un pantalón",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "ズボン を はきます"
+  },
+  {
+   "id": "588dc98afc",
+   "es": "ponerse una camisa",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "シャツ を 着ます"
+  },
+  {
+   "id": "534af6fbae",
+   "es": "あやか va a buscar a ソフィア a la estación y le cuenta cómo reconocerla.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a2-u6-message"
+  },
+  {
+   "id": "4fef00824d",
+   "es": "¿Cómo es Ayaka?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u6-message"
+  },
+  {
+   "id": "d6d2c66ab6",
+   "es": "Alta y con el pelo corto.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u6-message"
+  },
+  {
+   "id": "493f3b571e",
+   "es": "Baja y con el pelo largo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3267d714a0",
+   "es": "Alta y con el pelo largo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cf4b421700",
+   "es": "Baja y con el pelo corto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "28c8851dab",
+   "es": "Ayaka escribe «せ が たかくて、かみ が みじかい です。».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u6-message"
+  },
+  {
+   "id": "0fba4a79bf",
+   "es": "¿Qué va a llevar puesto Ayaka?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u6-message"
+  },
+  {
+   "id": "9213bd6154",
+   "es": "Un sombrero azul, un suéter blanco y anteojos negros.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u6-message"
+  },
+  {
+   "id": "0ccc0d92c9",
+   "es": "Un sombrero blanco, un suéter azul y anteojos negros.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "001bf8caa7",
+   "es": "Un sombrero negro, un suéter blanco y anteojos azules.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f944400773",
+   "es": "Un kimono y un sombrero azul.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fb0563db44",
+   "es": "Escribe «くろい めがね を かけて います» y «あおい ぼうし を かぶって、しろい セーター を 着て います».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u6-message"
+  },
+  {
+   "id": "892259613e",
+   "es": "Llevo anteojos.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "めがね を かけて います。"
+  },
+  {
+   "id": "f625d9220c",
+   "es": "¿Quién es la persona que lleva anteojos? (Responde que es el señor Yamada.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "めがね を かけて いる ひと は だれ です か？"
+  },
+  {
+   "id": "a2a0ddb0e7",
+   "es": "かみ が ながい ひと",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d75db2138e",
+   "es": "Describir y reconocer a una persona combinando todo lo de la unidad.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1672123c78",
+   "es": "やせます es «adelgazar»; como estado, やせて います = es delgado (やせました = adelgazó). Para identificar a alguien, cualquier descripción puede ir delante de ひと: かみ が ながい ひと (la persona de pelo largo), せ が たかい ひと (la persona alta). Así se pregunta: かみ が ながい ひと は だれ です か？",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a3ce15535b",
+   "es": "Puedes decir que alguien es delgado con やせて います.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1f1bf8541d",
+   "es": "Puedes identificar a alguien con una descripción delante de ひと.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "986699aaf1",
+   "es": "¿Qué significa «やせます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6389d3c580",
+   "es": "engordar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eb91ad579d",
+   "es": "«Es delgado» es un estado: やせて います (forma て + います).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "やせて"
+  },
+  {
+   "id": "b442e1c4ca",
+   "es": "ディエゴ mira una foto de la familia de 中村 さん.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a2-u6-shashin"
+  },
+  {
+   "id": "9bcd62787f",
+   "es": "¿Quién es la persona de la foto que lleva anteojos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u6-shashin"
+  },
+  {
+   "id": "22621c243b",
+   "es": "El papá de Nakamura.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u6-shashin"
+  },
+  {
+   "id": "d4f4172724",
+   "es": "El hermano mayor de Nakamura.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c2b6dd7054",
+   "es": "Nakamura.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a0aaeeb28d",
+   "es": "Un amigo de Nakamura.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8bfdd8a199",
+   "es": "Diego pregunta por «めがね を かけて いる ひと» y Nakamura responde «その ひと は ちち です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u6-shashin"
+  },
+  {
+   "id": "e1634cac94",
+   "es": "¿Qué dice Nakamura de su papá?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u6-shashin"
+  },
+  {
+   "id": "4d91570ddd",
+   "es": "Que adelgazó: está más delgado que antes.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u6-shashin"
+  },
+  {
+   "id": "e9c7df6e56",
+   "es": "Que es más alto que antes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a59379dcf4",
+   "es": "Que es muy viejo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "da9fe63b2d",
+   "es": "Que engordó.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "21456e314a",
+   "es": "Nakamura dice «ちち は まえ より やせました»; Diego comenta que se ve joven (わかい).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u6-shashin"
+  },
+  {
+   "id": "afb7d4c142",
+   "es": "¿Quién es la persona de pelo largo?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "かみ が ながい ひと は だれ です か"
+  },
+  {
+   "id": "0445a77503",
+   "es": "Yui tiene los ojos grandes y el pelo largo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ゆい さん は め が 大きくて、かみ が ながい です。"
+  },
+  {
+   "id": "0d68c8a572",
+   "es": "め = ojos; て = mano; あし = pie, pierna; せ = estatura.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "め"
+  },
+  {
+   "id": "697fa0e5e1",
+   "es": "La persona que lleva sombrero es mi papá.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "ぼうし を かぶって いる ひと は ちち です。"
+  },
+  {
+   "id": "95100fd331",
+   "es": "¿Cómo es tu amigo? (Responde que es alto y tiene el pelo corto.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ともだち は どんな ひと です か？"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.a2-u6-party": {
+   "setting": "En una fiesta, ソフィア le pregunta a はると quién es cada persona.",
+   "lines": [
+    "ソフィア: はると さん、あの ひと は だれ です か？",
+    "はると: あの あかい セーター を 着て いる ひと です か？",
+    "ソフィア: いいえ、ズボン を はいて、せ が たかい ひと です。",
+    "はると: あの ひと は ゆい さん です。わたし の ともだち です。",
+    "ソフィア: じゃあ、あかい セーター を 着て いる ひと は だれ です か？",
+    "はると: あやか さん です。ゆい さん の いもうと です よ。"
+   ]
+  },
+  "ja.stim.a2-u6-message": {
+   "setting": "あやか va a buscar a ソフィア a la estación y le cuenta cómo reconocerla.",
+   "lines": [
+    "ソフィア さん、あした えき で まって います。",
+    "わたし は せ が たかくて、かみ が みじかい です。",
+    "くろい めがね を かけて います。",
+    "あおい ぼうし を かぶって、しろい セーター を 着て います。",
+    "よろしく おねがいします。"
+   ]
+  },
+  "ja.stim.a2-u6-shashin": {
+   "setting": "ディエゴ mira una foto de la familia de 中村 さん.",
+   "lines": [
+    "ディエゴ: 中村 さん、この しゃしん の ひと は だれ です か？",
+    "中村: せ が たかい ひと です か？ あに です。",
+    "ディエゴ: いいえ、めがね を かけて いる ひと です。",
+    "中村: その ひと は ちち です。",
+    "ディエゴ: わかい です ね！",
+    "中村: はい。ちち は まえ より やせました。"
+   ]
+  }
+ }
+}

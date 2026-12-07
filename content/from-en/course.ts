@@ -4,6 +4,7 @@ import type { WritingTaskDef } from '../../shared/writing';
 import { supportId } from '../en-src/strings';
 import { mapWritingSupport } from '../en-src/writing';
 import type { PathUnit } from '../index';
+import { withAuthoredCopies } from '../ja-course';
 import { shortLessons, unitPath } from '../path';
 import type { ExerciseDef, UnitDef, WordDef } from '../types';
 import { localizeFromEn, readFromEnTranslation } from './localize';
@@ -83,13 +84,19 @@ export function fromEnCourse(target: FromEnTarget) {
     return { ...e, payload: first.payload, words: first.words };
   };
   const path: PathUnit[] = renamed.map(({ level, unit }) => {
-    const lessons = unitPath(
+    const generated = unitPath(
       unit,
       known(level),
       `${ns}-${level.toLowerCase()}-u${String(unit.position).padStart(2, '0')}`,
       ns,
       { unitWordsOnly: true },
-    ).map((l) => ({ ...l, exercises: l.exercises.map(samePairs) }));
+    );
+    // Japonés: un repaso igual a un ejercicio escrito usa el escrito, y los generados suman el romaji
+    // (content/ja-course.ts), como el curso desde español.
+    const lessons = (target === 'ja' ? withAuthoredCopies(unit, generated) : generated).map((l) => ({
+      ...l,
+      exercises: l.exercises.map(samePairs),
+    }));
     const parts = SHORT_PARTS[level];
     return { language: ns, level, unit, lessons: parts ? shortLessons(lessons, parts) : lessons };
   });

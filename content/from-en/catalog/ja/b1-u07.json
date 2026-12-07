@@ -1,0 +1,1524 @@
+{
+ "unit": "b1-u07",
+ "level": "B1",
+ "titleTarget": "こどもに やさいを 食べさせます",
+ "strings": [
+  {
+   "id": "4d6736b5b9",
+   "es": "Padres e hijos",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "こどもに やさいを 食べさせます"
+  },
+  {
+   "id": "93798197ec",
+   "es": "La forma causativa para decir lo que los padres hacen hacer o dejan hacer a sus hijos, pedir permiso con させて ください y contar lo que te dejaron hacer con させて もらいます: tarea, じゅく, actividades, reglas y promesas.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "11fb84d94f",
+   "es": "Puedes contar qué hacen hacer o dejan hacer los padres a sus hijos con la forma causativa, pedir permiso con させて ください y decir lo que te dejaron hacer con させて もらいました.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "a615429363",
+   "es": "Causativa: させます (obligar / dejar) · させて ください · させて もらいます",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "c97dcb38f4",
+   "es": "La causativa dice que alguien hace que otro haga algo. Godan: raíz en -a + せます (行きます → 行かせます, よみます → よませます, かよいます → かよわせます, あそびます → あそばせます). Ichidan: raíz + させます (食べます → 食べさせます). Irregulares: します → させます, 来ます → 来させます (kosasemasu). Quien hace la acción lleva に si ya hay un objeto con を (こども に やさい を 食べさせます) y を con verbos sin objeto (こども を こうえん で あそばせます). Puede ser «obligar» o «dejar»: el contexto lo dice. Para pedir permiso con cortesía: causativa en て + ください (はやく かえらせて ください, «déjeme volver temprano»). Para contar que alguien te dejó hacer algo: させて もらいました (おや に りゅうがく させて もらいました).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "5102290f33",
+   "es": "Mi madre me hacía comer verduras.",
+   "kinds": [
+    "example"
+   ],
+   "target": "はは は わたし に やさい を 食べさせました。"
+  },
+  {
+   "id": "72b5b4fad2",
+   "es": "En las vacaciones de verano dejo que los niños jueguen libremente.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "なつやすみ は こども を じゆうに あそばせます。"
+  },
+  {
+   "id": "9e432258d0",
+   "es": "Disculpe, ¿me deja volver temprano hoy?",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "すみません、 きょう は はやく かえらせて ください。"
+  },
+  {
+   "id": "765dad6753",
+   "es": "criar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "そだてます"
+  },
+  {
+   "id": "f0b3f852ee",
+   "es": "educar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "そだてます"
+  },
+  {
+   "id": "26245002a1",
+   "es": "cultivar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "そだてます"
+  },
+  {
+   "id": "98fa0127ff",
+   "es": "Mi madre crió sola a tres hijos.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "はは は 3にん の こども を ひとり で そだてました。"
+  },
+  {
+   "id": "6c40651d46",
+   "es": "padres",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "おや"
+  },
+  {
+   "id": "98ac6028b7",
+   "es": "padre o madre",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "おや"
+  },
+  {
+   "id": "4184e68671",
+   "es": "los padres",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "おや"
+  },
+  {
+   "id": "968fe4f986",
+   "es": "Los padres siempre se preocupan por sus hijos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "おや は いつも こども の こと を しんぱい して います。"
+  },
+  {
+   "id": "2634562768",
+   "es": "hijo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "むすこ"
+  },
+  {
+   "id": "a255384693",
+   "es": "Mi hijo tiene diez años.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "むすこ は 10さい です。"
+  },
+  {
+   "id": "fa36d380c1",
+   "es": "Hago que mi hija aprenda piano.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "むすめ に ピアノ を ならわせて います。"
+  },
+  {
+   "id": "1d416a4c69",
+   "es": "libre, libertad",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "じゆう"
+  },
+  {
+   "id": "6e97caf191",
+   "es": "libertad",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "じゆう"
+  },
+  {
+   "id": "676f3e049d",
+   "es": "ir regularmente",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "かよいます"
+  },
+  {
+   "id": "37c2e20cf9",
+   "es": "asistir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "かよいます"
+  },
+  {
+   "id": "dbdfa363ff",
+   "es": "ir con regularidad",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "かよいます"
+  },
+  {
+   "id": "c18e1e2201",
+   "es": "Mi hijo va todos los días a la academia.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "むすこ は まいにち じゅく に かよって います。"
+  },
+  {
+   "id": "a55e4e0c10",
+   "es": "academia de apoyo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "じゅく"
+  },
+  {
+   "id": "de98e5ea56",
+   "es": "academia",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "じゅく"
+  },
+  {
+   "id": "e965455cba",
+   "es": "clases de apoyo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "じゅく"
+  },
+  {
+   "id": "5a1fe6e680",
+   "es": "La academia es hasta las nueve de la noche.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "じゅく は よる 9時 まで です。"
+  },
+  {
+   "id": "9e081f63b8",
+   "es": "actividad extraescolar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ならいごと"
+  },
+  {
+   "id": "36b19de944",
+   "es": "clase extraescolar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ならいごと"
+  },
+  {
+   "id": "3e591319dd",
+   "es": "actividad extracurricular",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ならいごと"
+  },
+  {
+   "id": "0c9f94b621",
+   "es": "Las actividades extraescolares de mi hija son el piano y el fútbol.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "むすめ の ならいごと は ピアノ と サッカー です。"
+  },
+  {
+   "id": "f70a1f0967",
+   "es": "tarea (escolar)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "しゅくだい"
+  },
+  {
+   "id": "fd74986ba7",
+   "es": "deberes",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "しゅくだい"
+  },
+  {
+   "id": "f84a0ac515",
+   "es": "tarea",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "しゅくだい"
+  },
+  {
+   "id": "8cd73e9f08",
+   "es": "Cuando termines la tarea, puedes jugar videojuegos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "しゅくだい が おわったら、 ゲーム を しても いい よ。"
+  },
+  {
+   "id": "8dafbb4bef",
+   "es": "tranquilidad",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "あんしん"
+  },
+  {
+   "id": "7d07d244e6",
+   "es": "alivio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "あんしん"
+  },
+  {
+   "id": "09d9489a6b",
+   "es": "Me quedé tranquilo porque mi hija se comunicó.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "むすめ から れんらく が あった ので、 あんしん しました。"
+  },
+  {
+   "id": "f32549b4a7",
+   "es": "estricto",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "きびしい"
+  },
+  {
+   "id": "90ad4e6735",
+   "es": "severo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "きびしい"
+  },
+  {
+   "id": "cdb1c2e349",
+   "es": "exigente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "きびしい"
+  },
+  {
+   "id": "de6de31ca1",
+   "es": "Mi padre era muy estricto.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "わたし の ちち は とても きびしかった です。"
+  },
+  {
+   "id": "6397538229",
+   "es": "consentir, malcriar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "あまやかします"
+  },
+  {
+   "id": "817b8cc84f",
+   "es": "consentir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "あまやかします"
+  },
+  {
+   "id": "333dc59360",
+   "es": "malcriar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "あまやかします"
+  },
+  {
+   "id": "1f0fb95c18",
+   "es": "mimar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "あまやかします"
+  },
+  {
+   "id": "144db668aa",
+   "es": "Mi madre consiente mucho a mi hermano menor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "おかあさん は おとうと を よく あまやかします。"
+  },
+  {
+   "id": "1d460a2ce0",
+   "es": "cuidado (de alguien)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "せわ"
+  },
+  {
+   "id": "7f3af47fe7",
+   "es": "Del cuidado del perro se encarga mi hijo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "いぬ の せわ は むすこ が します。"
+  },
+  {
+   "id": "79ae7a8147",
+   "es": "permitir, perdonar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ゆるします"
+  },
+  {
+   "id": "f8d04a500c",
+   "es": "permitir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ゆるします"
+  },
+  {
+   "id": "9982243ca1",
+   "es": "perdonar",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "ゆるします"
+  },
+  {
+   "id": "38daf8cf05",
+   "es": "Mi padre me permitió estudiar en el extranjero.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "ちち は わたし の りゅうがく を ゆるして くれました。"
+  },
+  {
+   "id": "2b9af20ea7",
+   "es": "promesa",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "やくそく"
+  },
+  {
+   "id": "a3af7c990a",
+   "es": "compromiso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "やくそく"
+  },
+  {
+   "id": "76ba03ff49",
+   "es": "cita",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "やくそく"
+  },
+  {
+   "id": "8dfc117538",
+   "es": "Hice una promesa con los niños.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "こども と やくそく を しました。"
+  },
+  {
+   "id": "26ce006516",
+   "es": "regla",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "ルール"
+  },
+  {
+   "id": "f815dff6b3",
+   "es": "norma",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ルール"
+  },
+  {
+   "id": "8e28d7f4e5",
+   "es": "Las reglas son las reglas.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ルール は ルール です。"
+  },
+  {
+   "id": "187516b535",
+   "es": "食べさせます — obligar",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8d383c9d83",
+   "es": "Decir lo que los padres hacen hacer a sus hijos con la forma causativa.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a208b10397",
+   "es": "La forma causativa dice que alguien hace que otro haga algo. Godan: la raíz pasa a -a y se agrega せます (よみます → よませます, 行きます → 行かせます). Ichidan: raíz + させます (食べます → 食べさせます). します → させます. Quien hace la acción lleva に: おや は こども に しゅくだい を させます (los padres hacen que los niños hagan la tarea). Con verbos de movimiento sin objeto, lleva を: むすこ を コンビニ へ 行かせました.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8f9665dc50",
+   "es": "Los padres hacen que su hijo haga la tarea.",
+   "kinds": [
+    "example"
+   ],
+   "target": "おや は むすこ に しゅくだい を させます。"
+  },
+  {
+   "id": "ac9188e53d",
+   "es": "Puedes formar la causativa: 食べさせます, よませます, 行かせます, させます.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d47284ba9f",
+   "es": "Puedes decir quién hace hacer qué a quién con に y を.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c25a0998b1",
+   "es": "¿Qué significa «おや»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "56c3d72d5b",
+   "es": "profesores",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "43a3f84e21",
+   "es": "Los padres hacen que los niños coman verduras.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "おや は こども に やさい を 食べさせます。"
+  },
+  {
+   "id": "678d68a1c7",
+   "es": "Con la causativa, quien hace la acción lleva に cuando ya hay un objeto con を: こども に やさい を 食べさせます.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "に"
+  },
+  {
+   "id": "b098e260fc",
+   "es": "¿Qué significa «むすめ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d99468a541",
+   "es": "madre",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8a6fff92da",
+   "es": "hermana mayor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ec456a62b5",
+   "es": "Hago que mi hija lea un libro todos los días.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "わたし は むすめ に まいにち 本 を よませます。"
+  },
+  {
+   "id": "472bf4a019",
+   "es": "よみます es godan: la raíz pasa a -a (よま) y se agrega せます: よませます. よまれます es la pasiva y よめます, el potencial.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "よませます"
+  },
+  {
+   "id": "911642cb6e",
+   "es": "Mandé a mi hijo a la tienda de conveniencia.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "わたし は むすこ を コンビニ へ 行かせました。"
+  },
+  {
+   "id": "28a7b8d904",
+   "es": "行きます → 行かせます (hacer ir, mandar). Con un verbo de movimiento sin objeto, la persona lleva を: むすこ を 行かせました.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "行かせました"
+  },
+  {
+   "id": "7c15fd42cb",
+   "es": "Los padres hicieron que su hijo hiciera la tarea.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "おや は むすこ に しゅくだい を させました"
+  },
+  {
+   "id": "41785927af",
+   "es": "Hago que mi hijo coma verduras.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "むすこ に やさい を 食べさせます。"
+  },
+  {
+   "id": "b6ef1e85f8",
+   "es": "¿Qué les haces hacer a los niños? (Responde: les hago hacer la tarea.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "こども に なに を させます か？"
+  },
+  {
+   "id": "654d5ec27e",
+   "es": "あそばせます — dejar",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "51fe196f2b",
+   "es": "Usar la causativa para «dejar hacer» y hablar de padres estrictos o que consienten.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "76911fcb83",
+   "es": "La misma forma también significa «dejar»: こども を じゆうに あそばせます (dejo que los niños jueguen libremente). El contexto dice si es obligar o dejar. Entre familia, la causativa en て sirve para pedir: あそばせて (déjame jugar). En negativo, させません es «no dejo hacer»: ゲーム を させません. Para hablar de los padres: きびしい (estricto), あまやかします (consentir), ゆるします (permitir, perdonar) y ルール (regla).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "57f451b2f6",
+   "es": "Mi padre era estricto, así que no me dejaba jugar videojuegos.",
+   "kinds": [
+    "example"
+   ],
+   "target": "ちち は きびしかった ので、 ゲーム を させませんでした。"
+  },
+  {
+   "id": "d731c4f4ec",
+   "es": "Puedes usar la causativa para «dejar hacer» (あそばせます) y su negativo (させません).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bd0cd6363c",
+   "es": "Puedes describir a unos padres estrictos (きびしい) o que consienten (あまやかします).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cf771d5287",
+   "es": "¿Qué significa «きびしい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "252a1640c6",
+   "es": "Mi padre es muy estricto. De noche no me deja jugar videojuegos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "わたし の ちち は とても きびしい です。 よる は ゲーム を させません。"
+  },
+  {
+   "id": "9859291348",
+   "es": "En vacaciones dejo que los niños jueguen libremente.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "なつやすみ は こども を じゆうに あそばせます。"
+  },
+  {
+   "id": "98caba82f9",
+   "es": "じゆう es un adjetivo -na: delante de un verbo va con に (じゆうに あそびます, «jugar libremente»).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "じゆうに"
+  },
+  {
+   "id": "473edd0296",
+   "es": "て くれました dice que alguien hizo algo por ti: ゆるして くれました (me lo permitió).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ゆるして"
+  },
+  {
+   "id": "fdfa46c736",
+   "es": "Haruto le pide permiso a su madre para jugar videojuegos (estilo llano, en familia).",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u7-geemu"
+  },
+  {
+   "id": "d84ba68beb",
+   "es": "¿Qué le pide Haruto a su madre?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u7-geemu"
+  },
+  {
+   "id": "c2a317bf18",
+   "es": "Que lo deje jugar videojuegos un rato.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u7-geemu"
+  },
+  {
+   "id": "e8a368a87e",
+   "es": "Que lo ayude con la tarea.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "79a81a0fb4",
+   "es": "Que lo lleve a la academia.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c5d107551b",
+   "es": "Que le compre un videojuego.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cb4a21c0b9",
+   "es": "Haruto pregunta «ゲーム を しても いい？» y pide «30分 だけ あそばせて» (déjame jugar solo treinta minutos).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u7-geemu"
+  },
+  {
+   "id": "7cfe1f81f8",
+   "es": "¿Qué dice la madre del padre de Haruto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u7-geemu"
+  },
+  {
+   "id": "45a5a14131",
+   "es": "Que lo consiente, pero que las reglas son las reglas.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u7-geemu"
+  },
+  {
+   "id": "b492334f65",
+   "es": "Que es muy estricto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3059e0c042",
+   "es": "Que no lo deja jugar nunca.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ce8a667abb",
+   "es": "Que está de acuerdo con ella.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5f1128522c",
+   "es": "La madre dice «おとうさん は あまやかす から ね。 でも、 ルール は ルール»: el padre lo consiente, pero la regla se cumple.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u7-geemu"
+  },
+  {
+   "id": "0a497d0e28",
+   "es": "¿Dejas que los niños jueguen videojuegos? (Responde: sí, después de la tarea.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "こども に ゲーム を させます か？"
+  },
+  {
+   "id": "e9b6a64566",
+   "es": "じゅく と ならいごと",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "052b30ace4",
+   "es": "Hablar de la academia y las actividades de los hijos con かよいます y la causativa.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d73ea2f5fc",
+   "es": "かよいます es ir a un lugar con regularidad (la escuela, el trabajo, una academia): じゅく に かよって います. Es godan: かよわせます (hacer ir). En Japón muchos chicos van a la じゅく (academia de apoyo para exámenes) y tienen ならいごと (actividades extraescolares: piano, fútbol…). Para contar que los padres los mandan: むすこ を じゅく に かよわせて います; むすめ に ピアノ を ならわせて います.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "eaeac7250c",
+   "es": "Puedes decir a dónde va alguien con regularidad con かよいます.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e0ffcfa8ef",
+   "es": "Puedes contar qué actividades hacen los hijos con ならわせます y かよわせます.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7e61e91be8",
+   "es": "¿Qué significa «じゅく»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fdbc0afce2",
+   "es": "¿Qué significa «ならいごと»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2cf53b6461",
+   "es": "ならいます → ならわせます (hacer aprender): la い de la raíz pasa a わ. ならわせて います = lo hago de forma habitual.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ならわせて"
+  },
+  {
+   "id": "979bc69968",
+   "es": "Mando a mi hijo a la academia.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "むすこ を じゅく に かよわせて います。"
+  },
+  {
+   "id": "e25044a869",
+   "es": "かよいます no tiene objeto con を, así que en la causativa la persona lleva を: むすこ を じゅく に かよわせます.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "を"
+  },
+  {
+   "id": "41ab102cda",
+   "es": "Tanaka escribe en una red social sobre las actividades de su hijo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u7-juku"
+  },
+  {
+   "id": "0135f12f66",
+   "es": "¿Qué días va el hijo de Tanaka a la academia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u7-juku"
+  },
+  {
+   "id": "1218037042",
+   "es": "Los lunes y los jueves.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u7-juku"
+  },
+  {
+   "id": "a4c7ce87cb",
+   "es": "Todos los días.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "751ac2a9bc",
+   "es": "Los miércoles y los sábados.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6672d761a4",
+   "es": "Solo los domingos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "974d4c5f39",
+   "es": "Tanaka escribe «げつようび と もくようび は じゅく に も かよって います».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u7-juku"
+  },
+  {
+   "id": "37f0bb8a81",
+   "es": "¿Qué opina Tanaka?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u7-juku"
+  },
+  {
+   "id": "b5761aca62",
+   "es": "Que su hijo también necesita tiempo para jugar.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u7-juku"
+  },
+  {
+   "id": "714c3eb941",
+   "es": "Que su hijo tiene que ir más a la academia.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eaed7b1d69",
+   "es": "Que el fútbol es más importante que el estudio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "517c1802f6",
+   "es": "Que su hijo no está cansado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b73cb14844",
+   "es": "Dice que su hijo siempre está cansado (いつも つかれて います) y que cree que también hace falta tiempo para jugar (あそぶ じかん も ひつよう だ と おもいます).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u7-juku"
+  },
+  {
+   "id": "5f6729bac3",
+   "es": "Mi hijo va a una academia de apoyo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "むすこ は じゅく に かよって います。"
+  },
+  {
+   "id": "7d1f6386c3",
+   "es": "De niño, ¿qué actividad extraescolar hacías? (Responde: piano.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "こども の とき、 ならいごと は なん でした か？"
+  },
+  {
+   "id": "a0bad69f9b",
+   "es": "させて ください",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "eccfe9bd54",
+   "es": "Pedir permiso con させて ください y contar lo que te dejaron hacer con させて もらいます.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "94197a9c48",
+   "es": "Para pedir permiso con cortesía (a un jefe, a un profesor), usa la causativa en て + ください: きょう は はやく かえらせて ください (déjeme volver temprano hoy). Quien habla es quien quiere hacer la acción. Para contar que alguien te dejó hacer algo y lo agradeces: させて もらいました: おや に りゅうがく させて もらいました. Vocabulario: やくそく (promesa), あんしん (tranquilidad: あんしん します), せわ (cuidado: せわ を します) y そだてます (criar).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2eaf87f812",
+   "es": "Mis padres me dejaron estudiar en el extranjero.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "おや に りゅうがく させて もらいました。"
+  },
+  {
+   "id": "36404b9744",
+   "es": "Puedes pedir permiso con cortesía: かえらせて ください.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "17df461339",
+   "es": "Puedes contar lo que te dejaron hacer: させて もらいました.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "872d73a518",
+   "es": "¿Qué significa «やくそく»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "eb683b38dc",
+   "es": "Déjame ayudar a mí también.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "わたし に も てつだわせて ください。"
+  },
+  {
+   "id": "6c45059c0b",
+   "es": "てつだいます → てつだわせます; en て + ください pide permiso para hacerlo uno mismo: てつだわせて ください (déjame ayudar).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "てつだわせて"
+  },
+  {
+   "id": "8721adf006",
+   "es": "させて もらいました = me dejaron hacerlo (y lo agradezco). して もらいました sería «hicieron algo por mí».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "させて"
+  },
+  {
+   "id": "43813e2e07",
+   "es": "Me quedé tranquila porque mi hija se comunicó.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "むすめ から れんらく が あった ので、 あんしん しました。"
+  },
+  {
+   "id": "aed72a296e",
+   "es": "Sato le pide a su jefa, Yamada, salir temprano del trabajo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u7-netsu"
+  },
+  {
+   "id": "9ae0107f02",
+   "es": "¿Por qué quiere Sato volver temprano?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u7-netsu"
+  },
+  {
+   "id": "69b1cffa89",
+   "es": "Porque a su hija le dio fiebre en la escuela.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u7-netsu"
+  },
+  {
+   "id": "8b739c3fc1",
+   "es": "Porque tiene una reunión.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0295c3edc9",
+   "es": "Porque está resfriado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "226ab22fa0",
+   "es": "Porque tiene que llevar a su hija a la academia.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "58140eb16b",
+   "es": "Sato dice «むすめ が がっこう で ねつ を だしました» y pide «はやく かえらせて ください».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u7-netsu"
+  },
+  {
+   "id": "662bed13f8",
+   "es": "¿Cuándo va a entregar Sato los documentos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u7-netsu"
+  },
+  {
+   "id": "dbdaf07376",
+   "es": "Mañana, antes de la reunión.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u7-netsu"
+  },
+  {
+   "id": "edf6903e94",
+   "es": "Hoy, antes de irse.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0a0596d767",
+   "es": "Esta noche, desde su casa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "82d538e117",
+   "es": "La jefa dice que los documentos pueden ser mañana, y Sato responde «あした の 会議 の まえ に だします».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u7-netsu"
+  },
+  {
+   "id": "029aadbbe0",
+   "es": "De niño, ¿qué te dejaron hacer tus padres? (Responde: me dejaron aprender piano.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "こども の とき、 おや に なに を させて もらいました か？"
+  },
+  {
+   "id": "235f945837",
+   "es": "どんな おや？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d6dc2f3979",
+   "es": "Entender y contar cómo crían los padres a sus hijos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "83e6771d76",
+   "es": "Para hablar de la crianza se combinan la causativa y el vocabulario de la unidad: きびしい おや は こども に しゅくだい を させます; じゆうに そだてたい おや は すきな こと を させます. そだてます es criar (a un hijo, a una planta). Con やくそく: やくそく を します (prometer), やくそく を まもります (cumplir una promesa).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "09f013407d",
+   "es": "Quiero criar a mi hijo con libertad.",
+   "kinds": [
+    "example"
+   ],
+   "target": "わたし は むすこ を じゆうに そだてたい と おもって います。"
+  },
+  {
+   "id": "eac2aec728",
+   "es": "Si no cumples la promesa, no te dejo jugar videojuegos.",
+   "kinds": [
+    "example"
+   ],
+   "target": "やくそく を まもらない と、 ゲーム は させません。"
+  },
+  {
+   "id": "5e3c87a557",
+   "es": "Puedes entender cómo cuenta alguien su crianza.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "01adde21c8",
+   "es": "Puedes hablar de reglas y promesas en casa.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b3c4ebbfe0",
+   "es": "Nakamura cuenta en su blog cómo lo criaron y cómo cría él a su hijo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u7-oya"
+  },
+  {
+   "id": "fc000f82ae",
+   "es": "¿Cómo era el padre de Nakamura?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u7-oya"
+  },
+  {
+   "id": "da0a873a57",
+   "es": "Muy estricto: lo mandaba a la academia todos los días.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u7-oya"
+  },
+  {
+   "id": "689350ccf4",
+   "es": "Lo consentía mucho.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2ab231de59",
+   "es": "Lo dejaba jugar videojuegos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ea79c3c778",
+   "es": "Le daba mucha libertad.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "75d9c925db",
+   "es": "Nakamura escribe «ちち は とても きびしい おや でした» y «まいにち じゅく に かよわせました».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u7-oya"
+  },
+  {
+   "id": "f28cb9821a",
+   "es": "¿Cómo quiere criar Nakamura a su hijo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u7-oya"
+  },
+  {
+   "id": "2772b00ca7",
+   "es": "Con libertad: lo deja hacer las actividades que le gustan.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u7-oya"
+  },
+  {
+   "id": "2e44dde474",
+   "es": "Igual que su padre.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "822dd845d6",
+   "es": "Mandándolo a la academia todos los días.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "699e32915a",
+   "es": "Sin ninguna regla.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "90b8c04e5d",
+   "es": "Escribe «むすこ を じゆうに そだてたい» y «すきな ならいごと を させて います».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u7-oya"
+  },
+  {
+   "id": "dc5f5f36e0",
+   "es": "¿Cuál es la regla de la casa de Nakamura?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u7-oya"
+  },
+  {
+   "id": "4806495747",
+   "es": "Cumplir las promesas.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u7-oya"
+  },
+  {
+   "id": "b23386e3bb",
+   "es": "Hacer la tarea antes de jugar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7674025475",
+   "es": "No leer manga.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "06f967f409",
+   "es": "Volver antes de las nueve.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c6d2652bd4",
+   "es": "La única regla es «「やくそく は まもる こと」»: hay que cumplir las promesas, porque consentir no es bueno.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u7-oya"
+  },
+  {
+   "id": "489e3b4554",
+   "es": "Creo que no es bueno consentir a los niños.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "こども を あまやかす の は よく ない と おもいます。"
+  },
+  {
+   "id": "f70c5785e3",
+   "es": "Delante de の は va la forma de diccionario: あまやかす の は (consentir…).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "あまやかす"
+  },
+  {
+   "id": "e5eac5f7c4",
+   "es": "そだてます (criar) lleva objeto con を: こども を そだてます. そだちます es «criarse, crecer» y no lleva を.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "そだてました"
+  },
+  {
+   "id": "acd68e2509",
+   "es": "Mis padres eran estrictos.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "おや は きびしかった です。"
+  },
+  {
+   "id": "4c20465212",
+   "es": "¿Qué reglas hay en tu casa? (Responde: de noche, nada de videojuegos.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "いえ に どんな ルール が あります か？"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.b1-u7-geemu": {
+   "setting": "Haruto le pide permiso a su madre para jugar videojuegos (estilo llano, en familia).",
+   "lines": [
+    "はると: おかあさん、 ゲーム を しても いい？",
+    "おかあさん: しゅくだい は？ もう おわった？",
+    "はると: ううん、 まだ。 でも、 30分 だけ あそばせて。",
+    "おかあさん: だめ。 しゅくだい が おわったら、 じゆうに あそんでも いい よ。",
+    "はると: おとうさん は いつも あそばせて くれる よ。",
+    "おかあさん: おとうさん は あまやかす から ね。 でも、 ルール は ルール。",
+    "はると: わかった。 じゃあ、 しゅくだい が おわったら、 1じかん あそばせて ね。",
+    "おかあさん: いい よ。 がんばって ね。"
+   ]
+  },
+  "ja.stim.b1-u7-juku": {
+   "setting": "Tanaka escribe en una red social sobre las actividades de su hijo.",
+   "lines": [
+    "むすこ は ちゅうがっこう に かよって います。",
+    "げつようび と もくようび は じゅく に も かよって います。",
+    "じゅく は よる 9時 まで です。",
+    "すいようび は サッカー、 どようび は ピアノ の ならいごと が あります。",
+    "でも、 むすこ は いつも つかれて います。",
+    "わたし は あそぶ じかん も ひつよう だ と おもいます。"
+   ]
+  },
+  "ja.stim.b1-u7-netsu": {
+   "setting": "Sato le pide a su jefa, Yamada, salir temprano del trabajo.",
+   "lines": [
+    "佐藤: 山田 さん、 すみません。 ちょっと いい です か？",
+    "山田: はい、 どう しました か？",
+    "佐藤: むすめ が がっこう で ねつ を だしました。",
+    "佐藤: きょう は はやく かえらせて ください。",
+    "山田: それ は しんぱい です ね。 いい です よ。",
+    "山田: しりょう は あした で いい です から。",
+    "佐藤: ありがとう ございます。 あした の 会議 の まえ に だします。",
+    "山田: むすめ さん の せわ を して ください。 おだいじに。"
+   ]
+  },
+  "ja.stim.b1-u7-oya": {
+   "setting": "Nakamura cuenta en su blog cómo lo criaron y cómo cría él a su hijo.",
+   "lines": [
+    "わたし の ちち は とても きびしい おや でした。",
+    "ちち は わたし を まいにち じゅく に かよわせました。",
+    "ゲーム も まんが も だめ でした。",
+    "でも、 わたし は むすこ を じゆうに そだてたい と おもって います。",
+    "むすこ に は すきな ならいごと を させて います。",
+    "でも、 いえ の ルール が ひとつ あります。",
+    "「やくそく は まもる こと」 です。",
+    "あまやかす の は よく ない と おもいます から。"
+   ]
+  }
+ }
+}

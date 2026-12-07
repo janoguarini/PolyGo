@@ -1,0 +1,1642 @@
+{
+ "unit": "b1-u02",
+ "level": "B1",
+ "titleTarget": "できるように なりました",
+ "strings": [
+  {
+   "id": "893ff4ffe9",
+   "es": "Lo que ya puedo hacer",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "できるように なりました"
+  },
+  {
+   "id": "abee876a25",
+   "es": "Decir lo que puedes y no puedes hacer con la forma potencial (はなせる, 食べられる, できる), contar lo que ya llegaste a poder hacer y lo que quieres lograr.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "6e2a38a8af",
+   "es": "Puedes decir lo que sabes y puedes hacer, contar tus progresos con 〜よう に なりました y hablar de lo que quieres llegar a hacer.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "f8b41e1095",
+   "es": "Forma potencial · 〜よう に なりました · 〜よう に なりたい",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "7a71e5a37d",
+   "es": "La forma potencial dice que algo se puede hacer. Grupo 1: la última sílaba pasa a la fila -e + る (はなす → はなせる, よむ → よめる, 行く → 行ける). Grupo 2: る → られる (食べる → 食べられる, 見る → 見られる). Irregulares: する → できる, 来る → 来られる. Se conjugan como el grupo 2: はなせます, はなせません, はなせなかった. Lo que se puede hacer suele llevar が: 日本語 が はなせます. Potencial (o diccionario) + よう に なりました = «llegué a poder»: かんじ が よめる よう に なりました. Con なりたい, lo que quieres lograr: はなせる よう に なりたい です.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "046a96269a",
+   "es": "Puedo hablar un poco de japonés.",
+   "kinds": [
+    "example"
+   ],
+   "target": "わたし は 日本語 が ちょっと はなせます。"
+  },
+  {
+   "id": "320be2cb05",
+   "es": "Ya puedo leer kanji (antes no podía).",
+   "kinds": [
+    "example"
+   ],
+   "target": "かんじ が よめる よう に なりました。"
+  },
+  {
+   "id": "c51d0c48bc",
+   "es": "Quiero llegar a poder manejar.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "くるま の うんてん が できる よう に なりたい です。"
+  },
+  {
+   "id": "defdc8f582",
+   "es": "llegar a ser, volverse",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "なります"
+  },
+  {
+   "id": "d60abaac8f",
+   "es": "volverse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "なります"
+  },
+  {
+   "id": "3353cdf118",
+   "es": "hacerse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "なります"
+  },
+  {
+   "id": "71f1a7fc18",
+   "es": "Mi hermano mayor se hizo profesor.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "あに は 先生 に なりました。"
+  },
+  {
+   "id": "174c84ff0d",
+   "es": "modo (〜ように)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "よう"
+  },
+  {
+   "id": "eae452a221",
+   "es": "manera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "よう"
+  },
+  {
+   "id": "04a92cab51",
+   "es": "modo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "よう"
+  },
+  {
+   "id": "666329db73",
+   "es": "Ya puedo leer kanji.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "かんじ が よめる よう に なりました。"
+  },
+  {
+   "id": "51030dda03",
+   "es": "el manejo (de un auto)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "うんてん"
+  },
+  {
+   "id": "dacd57b0f7",
+   "es": "manejo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "うんてん"
+  },
+  {
+   "id": "749e6bbbe9",
+   "es": "conducción",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "うんてん"
+  },
+  {
+   "id": "8195a5d3a5",
+   "es": "Mi padre maneja muy bien.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ちち は くるま の うんてん が じょうず です。"
+  },
+  {
+   "id": "1aba56bf0c",
+   "es": "licencia",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "めんきょ"
+  },
+  {
+   "id": "479a5d66ad",
+   "es": "licencia de manejo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "めんきょ"
+  },
+  {
+   "id": "07661e3d28",
+   "es": "permiso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "めんきょ"
+  },
+  {
+   "id": "39353f1f02",
+   "es": "Mi hermana mayor sacó la licencia la semana pasada.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あね は せんしゅう めんきょ を とりました。"
+  },
+  {
+   "id": "742c77a37f",
+   "es": "práctica",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "れんしゅう"
+  },
+  {
+   "id": "854c6acf9b",
+   "es": "entrenamiento",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "れんしゅう"
+  },
+  {
+   "id": "79cd78be59",
+   "es": "ensayo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "れんしゅう"
+  },
+  {
+   "id": "bf5651e175",
+   "es": "Practico guitarra todos los días.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "まいにち ギター を れんしゅう して います。"
+  },
+  {
+   "id": "f3ef2e78e6",
+   "es": "palabra, idioma",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ことば"
+  },
+  {
+   "id": "2381f18059",
+   "es": "palabra",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ことば"
+  },
+  {
+   "id": "7dbcc3e97c",
+   "es": "lengua",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ことば"
+  },
+  {
+   "id": "e9c87e66bc",
+   "es": "Esta palabra se usa mucho.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "この ことば は よく つかいます。"
+  },
+  {
+   "id": "2a02608604",
+   "es": "idioma extranjero",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "がいこくご"
+  },
+  {
+   "id": "af0aebb400",
+   "es": "lengua extranjera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "がいこくご"
+  },
+  {
+   "id": "00635af87b",
+   "es": "Aprender idiomas extranjeros es divertido.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "がいこくご を ならう の は たのしい です。"
+  },
+  {
+   "id": "7faabe854b",
+   "es": "kanji",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "かんじ"
+  },
+  {
+   "id": "a4d52492d3",
+   "es": "carácter chino",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "かんじ"
+  },
+  {
+   "id": "0e960c3de5",
+   "es": "ideograma",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "かんじ"
+  },
+  {
+   "id": "c4de58a8f1",
+   "es": "¿Puedes leer este kanji?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "この かんじ は よめます か？"
+  },
+  {
+   "id": "91c8a582f7",
+   "es": "uno mismo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "自分"
+  },
+  {
+   "id": "ff3e7379be",
+   "es": "sí mismo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "自分"
+  },
+  {
+   "id": "896163113d",
+   "es": "yo mismo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "自分"
+  },
+  {
+   "id": "47e234118a",
+   "es": "Cocino yo mismo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "自分 で りょうり を つくります。"
+  },
+  {
+   "id": "2499c5d8ca",
+   "es": "progreso (en una habilidad)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "じょうたつ"
+  },
+  {
+   "id": "b45fae26bc",
+   "es": "progreso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "じょうたつ"
+  },
+  {
+   "id": "ad77d34852",
+   "es": "mejora",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "じょうたつ"
+  },
+  {
+   "id": "966f93bd01",
+   "es": "Luis progresó mucho en japonés.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ルイス さん は 日本語 が じょうたつ しました。"
+  },
+  {
+   "id": "4eceb65dab",
+   "es": "continuar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "つづけます"
+  },
+  {
+   "id": "3a3499ad31",
+   "es": "seguir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "つづけます"
+  },
+  {
+   "id": "6fe9fe3f04",
+   "es": "Es difícil, pero sigo estudiando.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "むずかしい です が、 べんきょう を つづけます。"
+  },
+  {
+   "id": "ffb042e741",
+   "es": "rendirse, abandonar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "あきらめます"
+  },
+  {
+   "id": "917dabe94c",
+   "es": "darse por vencido",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "あきらめます"
+  },
+  {
+   "id": "dc2904ddb5",
+   "es": "rendirse",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "あきらめます"
+  },
+  {
+   "id": "a87c61d9fa",
+   "es": "No te rindas.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "あきらめないで ください。"
+  },
+  {
+   "id": "6c70c18493",
+   "es": "gradualmente",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "だんだん"
+  },
+  {
+   "id": "1776c608b3",
+   "es": "cada vez más",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "だんだん"
+  },
+  {
+   "id": "43b90b748f",
+   "es": "paulatinamente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "だんだん"
+  },
+  {
+   "id": "7c371aa346",
+   "es": "Hace cada vez más frío, ¿verdad?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "だんだん さむく なりました ね。"
+  },
+  {
+   "id": "e395f94e05",
+   "es": "poco a poco",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "すこしずつ"
+  },
+  {
+   "id": "13e86d78ed",
+   "es": "un poco cada vez",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "すこしずつ"
+  },
+  {
+   "id": "6006c7a0fc",
+   "es": "Practico un poco cada día.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "まいにち すこしずつ れんしゅう して います。"
+  },
+  {
+   "id": "41a151127e",
+   "es": "casi (todo)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ほとんど"
+  },
+  {
+   "id": "18b8808b53",
+   "es": "casi todo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ほとんど"
+  },
+  {
+   "id": "2c3fca59ac",
+   "es": "casi",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ほとんど"
+  },
+  {
+   "id": "bad6e8d2d5",
+   "es": "Entiendo casi todas las palabras de este libro.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "この 本 の ことば は ほとんど わかります。"
+  },
+  {
+   "id": "602fae580f",
+   "es": "todo",
+   "kinds": [
+    "word.translation",
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "ぜんぶ"
+  },
+  {
+   "id": "7b3f064b9c",
+   "es": "entero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ぜんぶ"
+  },
+  {
+   "id": "5bbc6ee458",
+   "es": "Me comí todo el pastel.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "ケーキ を ぜんぶ 食べました。"
+  },
+  {
+   "id": "2bf6be5f40",
+   "es": "よめる、 はなせる",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8f2140e337",
+   "es": "Decir lo que puedes hacer con la forma potencial.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0c554e1b6f",
+   "es": "La forma potencial dice «poder, saber hacer». Grupo 1: よむ → よめる, はなす → はなせる, 行く → 行ける. Grupo 2: 食べる → 食べられる, 見る → 見られる. Irregulares: する → できる, 来る → 来られる. Todas se conjugan como el grupo 2: よめます, よめません, よめなかった. Lo que se puede hacer va con が: かんじ が よめます. ぜんぶ es «todo»: ぜんぶ よめます.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b0b9c93f8b",
+   "es": "Puedo leer kanji.",
+   "kinds": [
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "わたし は かんじ が よめます。"
+  },
+  {
+   "id": "82ad66e2ce",
+   "es": "¿Puedes venir a la fiesta de mañana?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "あした の パーティー に 来られます か？"
+  },
+  {
+   "id": "6cbfd19760",
+   "es": "Puedes decir lo que sabes y puedes hacer con la forma potencial.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "dc6abf77ab",
+   "es": "Puedes marcar con が lo que puedes hacer: 日本語 が はなせます.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "67426cf69a",
+   "es": "¿Qué significa «がいこくご»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f76b2ea4ce",
+   "es": "país extranjero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2565a3419d",
+   "es": "¿Qué significa «ことば»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3287481ebc",
+   "es": "poder hablar",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "はなせる"
+  },
+  {
+   "id": "6e1e3c2ffe",
+   "es": "poder comer",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "食べられる"
+  },
+  {
+   "id": "8d7855ab78",
+   "es": "poder hacer",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "できる"
+  },
+  {
+   "id": "904bdf6b07",
+   "es": "poder venir",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "来られる"
+  },
+  {
+   "id": "6c7f7f2752",
+   "es": "よむ es del grupo 1: la potencial cambia む por め + る: よめる, よめます. よまれます es la pasiva.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "よめます"
+  },
+  {
+   "id": "2d3154b6b1",
+   "es": "¿Puedes comer sushi? — Sí, me encanta.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "すし が 食べられます か？ — はい、 だいすき です。"
+  },
+  {
+   "id": "692809de89",
+   "es": "食べる es del grupo 2: る → られる. 食べられます = «puedo comer».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "食べられます"
+  },
+  {
+   "id": "a1b5aa40ed",
+   "es": "来る es irregular: su potencial es 来られる (こられる), 来られます.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "来られます"
+  },
+  {
+   "id": "700bb8c876",
+   "es": "Mi hermano mayor habla dos idiomas extranjeros.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あに は がいこくご が ふたつ はなせます"
+  },
+  {
+   "id": "3037a32712",
+   "es": "¿Puedes hablar japonés? (Responde que sí, un poco.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "日本語 が はなせます か？"
+  },
+  {
+   "id": "f6c5149c8a",
+   "es": "よめる よう に なりました",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a675de1159",
+   "es": "Contar lo que llegaste a poder hacer con 〜よう に なりました.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c51bc5b79a",
+   "es": "なります es «llegar a ser, volverse»: 先生 に なりました (se hizo profesor), さむく なりました (empezó a hacer frío). Con よう に (de modo que) cuenta un cambio de capacidad o de costumbre: potencial o diccionario + よう に なりました = «llegué a poder, ahora sí»: かんじ が よめる よう に なりました. だんだん es «gradualmente, cada vez más», y じょうたつ (します), «progresar» en una habilidad.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6514734b95",
+   "es": "Ya puedo leer kanji (antes no).",
+   "kinds": [
+    "example"
+   ],
+   "target": "かんじ が よめる よう に なりました。"
+  },
+  {
+   "id": "bcf2ed9f7e",
+   "es": "Cada vez entiendo más japonés.",
+   "kinds": [
+    "example"
+   ],
+   "target": "日本語 が だんだん わかる よう に なりました。"
+  },
+  {
+   "id": "5f83c6f76f",
+   "es": "Puedes contar un cambio con 〜よう に なりました.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3a3eb94d74",
+   "es": "Puedes hablar de tu progreso con だんだん y じょうたつ.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "61635e5a54",
+   "es": "¿Qué significa «なります»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e702f3b939",
+   "es": "quedarse",
+   "kinds": [
+    "exercise.option",
+    "word.accepted"
+   ]
+  },
+  {
+   "id": "5cf6278f43",
+   "es": "¿Qué significa «だんだん»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "124c7e65b0",
+   "es": "de repente",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f2ca158b12",
+   "es": "nunca",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e9ca682743",
+   "es": "Ahora ya puedo leer kanji.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "いま は かんじ が よめる よう に なりました。"
+  },
+  {
+   "id": "24c0389c1a",
+   "es": "よめる よう に なりました = «llegué a poder leer». こと に なりました significa otra cosa: «se decidió que…».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "よう"
+  },
+  {
+   "id": "7803776371",
+   "es": "Sustantivo + に なりました = «se convirtió en, llegó a ser».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "なりました"
+  },
+  {
+   "id": "b80090c074",
+   "es": "Estudiando todos los días, progresé en japonés.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "まいにち べんきょう して、 日本語 が じょうたつ しました。"
+  },
+  {
+   "id": "546d61c873",
+   "es": "La profesora Suzuki habla con su alumno Luis después de clase.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u2-kanji"
+  },
+  {
+   "id": "f0cd9fa47b",
+   "es": "¿Qué no podía hacer Luis cuando llegó a Japón?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u2-kanji"
+  },
+  {
+   "id": "a13041fbe4",
+   "es": "No podía leer ni siquiera hiragana.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u2-kanji"
+  },
+  {
+   "id": "9fef8243ef",
+   "es": "No podía hablar con la profesora.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f63e81b0a4",
+   "es": "No podía escribir su nombre.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c52f697c65",
+   "es": "No entendía nada.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c87defa05c",
+   "es": "Luis dice «日本 に 来た とき は、 ひらがな も よめませんでした» (ni siquiera podía leer hiragana).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u2-kanji"
+  },
+  {
+   "id": "248aa82050",
+   "es": "¿Qué le cuesta todavía a Luis?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u2-kanji"
+  },
+  {
+   "id": "065d6d43e8",
+   "es": "Escribir kanji.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u2-kanji"
+  },
+  {
+   "id": "b12994fdbf",
+   "es": "Leer kanji sencillos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9855269f99",
+   "es": "Leer hiragana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "30ee675be2",
+   "es": "Entender a la profesora.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5bd94a1b31",
+   "es": "Luis ya lee kanji sencillos (やさしい かんじ は よめる よう に なりました), pero «まだ あまり かけません». La profesora le dice que poco a poco podrá: «だんだん かける よう に なります».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u2-kanji"
+  },
+  {
+   "id": "60c73e1e45",
+   "es": "¿Qué tal tu japonés? (Responde: cada vez lo entiendo más.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "日本語 は どう です か？"
+  },
+  {
+   "id": "dc197e0881",
+   "es": "できる よう に なりたい",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3dc064b487",
+   "es": "Hablar de lo que quieres llegar a hacer, como manejar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "961b8f1b52",
+   "es": "〜よう に なりたい です = «quiero llegar a poder…»: ピアノ が ひける よう に なりたい です. Para manejar: くるま の うんてん が できます, o うんてん します. めんきょ es la licencia: めんきょ を とりました (saqué la licencia). れんしゅう (します) es «practicar». 自分 es «uno mismo»: 自分 で = «por mi cuenta, yo solo».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3575d5c779",
+   "es": "La semana pasada saqué la licencia.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "せんしゅう、 めんきょ を とりました。"
+  },
+  {
+   "id": "0c56db7f79",
+   "es": "Puedes decir lo que quieres llegar a hacer con 〜よう に なりたい.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b6087dc8df",
+   "es": "Puedes hablar de manejar, practicar y sacar una licencia.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3345b1afbd",
+   "es": "Practico manejo todos los días.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "まいにち うんてん の れんしゅう を して います。"
+  },
+  {
+   "id": "8401f9d7e2",
+   "es": "Quiero llegar a poder tocar el piano.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ピアノ が ひける よう に なりたい です。"
+  },
+  {
+   "id": "e381a9e81a",
+   "es": "Lo que quieres lograr: よう に なりたい です (たい = querer).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "なりたい"
+  },
+  {
+   "id": "217ad6ef2f",
+   "es": "Ya puedo cocinar yo solo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "自分 で りょうり が できる よう に なりました。"
+  },
+  {
+   "id": "02873bd324",
+   "es": "Yui y Kenta, dos amigos, hablan por teléfono.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u2-menkyo"
+  },
+  {
+   "id": "0b59d7b1fc",
+   "es": "¿Qué hizo Kenta la semana pasada?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u2-menkyo"
+  },
+  {
+   "id": "fc5a4effaf",
+   "es": "Sacó la licencia de manejo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u2-menkyo"
+  },
+  {
+   "id": "94bcadef24",
+   "es": "Compró un auto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "467bf67720",
+   "es": "Fue al mar con Yui.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cb339ac0b5",
+   "es": "Empezó a practicar manejo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4111217896",
+   "es": "Yui pregunta «めんきょ、 とった？» y Kenta responde «うん、 せんしゅう とった よ！».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u2-menkyo"
+  },
+  {
+   "id": "df2c381bd6",
+   "es": "¿Por qué Kenta no lleva a Yui al mar este fin de semana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u2-menkyo"
+  },
+  {
+   "id": "1eb7acb812",
+   "es": "Todavía no puede manejar lejos y quiere practicar más.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u2-menkyo"
+  },
+  {
+   "id": "2351aaecef",
+   "es": "Porque no tiene auto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0b0798ca3e",
+   "es": "Porque tiene que trabajar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e4ee8a30b4",
+   "es": "Porque no le gusta el mar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5662b09c59",
+   "es": "Kenta dice «まだ とおく へ は 行けない よ。 もう ちょっと れんしゅう する».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u2-menkyo"
+  },
+  {
+   "id": "6a92b5a9f4",
+   "es": "¿Qué quieres llegar a poder hacer? (Responde: hablar japonés.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "なに が できる よう に なりたい です か？"
+  },
+  {
+   "id": "36ffcbe3ee",
+   "es": "あきらめないで！",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "835d2a4fd2",
+   "es": "Hablar de seguir o abandonar algo y de cuánto puedes hacer.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "70229be144",
+   "es": "つづけます es «continuar» (べんきょう を つづけます) y あきらめます, «rendirse, abandonar»: あきらめないで ください = «no te rindas». すこしずつ es «poco a poco, a pasos pequeños»: lo que uno hace un poco cada vez. だんだん, en cambio, describe un cambio que avanza solo (だんだん さむく なります). ほとんど es «casi todo»; con verbo negativo, «casi nada»: ほとんど わかります / ほとんど わかりません.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "02da78d95d",
+   "es": "Sigo estudiando un poco cada día.",
+   "kinds": [
+    "example"
+   ],
+   "target": "まいにち すこしずつ べんきょう を つづけて います。"
+  },
+  {
+   "id": "ce4013a52e",
+   "es": "Es difícil, pero no te rindas.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "むずかしい です が、 あきらめないで ください。"
+  },
+  {
+   "id": "97ae64e432",
+   "es": "Puedes animar a alguien a seguir con つづけて y あきらめないで.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bec377e146",
+   "es": "Puedes decir cuánto puedes hacer con ほとんど y すこしずつ.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a8d6e20e75",
+   "es": "¿Qué significa «つづけます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "698b60c6dc",
+   "es": "¿Qué significa «あきらめます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1ca1f2f19e",
+   "es": "recordar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f45669299f",
+   "es": "practicar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "524d5f548d",
+   "es": "Para pedir que alguien no haga algo: forma ない + で ください: あきらめないで ください.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "あきらめないで"
+  },
+  {
+   "id": "03e5c98370",
+   "es": "ほとんど わかります = «entiendo casi todo». ぜんぜん va con negativo: ぜんぜん わかりません.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ほとんど"
+  },
+  {
+   "id": "384b3061e0",
+   "es": "Sigo con el piano desde la secundaria.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ちゅうがっこう から ずっと ピアノ を つづけて います。"
+  },
+  {
+   "id": "562981252f",
+   "es": "Algo que empezó antes y sigue: て います. つづけて います = «sigo, continúo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "つづけて"
+  },
+  {
+   "id": "e6e95910ef",
+   "es": "Sofía escribe en su blog sobre cómo aprende japonés.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u2-blog"
+  },
+  {
+   "id": "5c370f7293",
+   "es": "¿Qué puede leer Sofía ahora?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u2-blog"
+  },
+  {
+   "id": "4e7d180d57",
+   "es": "Todo el hiragana y casi todos los kanji sencillos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u2-blog"
+  },
+  {
+   "id": "7777096092",
+   "es": "Solo un poco de hiragana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c9163313f6",
+   "es": "Todos los kanji, pero no el hiragana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a4c09efe76",
+   "es": "Nada todavía: acaba de empezar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a68f661191",
+   "es": "Sofía escribe «いま は ひらがな が ぜんぶ よめます» y «やさしい かんじ は ほとんど わかります».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u2-blog"
+  },
+  {
+   "id": "031c1777f7",
+   "es": "¿Por qué Sofía sigue estudiando japonés?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u2-blog"
+  },
+  {
+   "id": "c82a28f3f9",
+   "es": "Porque quiere llegar a poder ver anime en japonés.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u2-blog"
+  },
+  {
+   "id": "259654aad5",
+   "es": "Porque tiene un examen en la universidad.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8f96f1b761",
+   "es": "Porque quiere trabajar en Japón.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ec5688674b",
+   "es": "Porque su profesora no la deja abandonar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2b48140f42",
+   "es": "Al final escribe «アニメ を 日本語 で 見られる よう に なりたい ので、 つづけます».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u2-blog"
+  },
+  {
+   "id": "931f8e46f7",
+   "es": "¿Puedes leer kanji? (Responde que sí, que puedes leer casi todos.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "かんじ が よめます か？"
+  },
+  {
+   "id": "bb8a43ae69",
+   "es": "いま は できる！",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "06daabefb7",
+   "es": "Contar tu progreso: lo que antes no podías y ahora sí.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "366fa6183e",
+   "es": "Para contar un progreso, compara antes y ahora: まえ は ひけませんでした。 いま は ひける よう に なりました. La potencial negativa dice lo que no puedes: あした は 行けません (no puedo ir), 来られません (no puedo venir). Entre amigos y en familia, en estilo llano: ひけなかった, ひける.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "480075f155",
+   "es": "Antes no podía tocarla, pero ahora ya puedo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "まえ は ひけませんでした が、 いま は ひける よう に なりました。"
+  },
+  {
+   "id": "9cd40e5519",
+   "es": "Disculpa, mañana no puedo ir.",
+   "kinds": [
+    "example"
+   ],
+   "target": "すみません、 あした は 行けません。"
+  },
+  {
+   "id": "c7fae94f5a",
+   "es": "Puedes comparar lo que podías antes y lo que puedes ahora.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "aed5c11bb8",
+   "es": "Puedes decir que no puedes hacer algo con la potencial negativa.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2f1651f5a8",
+   "es": "Yui habla con su mamá en casa sobre sus clases de piano.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u2-piano"
+  },
+  {
+   "id": "25b24efef5",
+   "es": "おかあさん",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "ja.stim.b1-u2-piano"
+  },
+  {
+   "id": "7172e4509f",
+   "es": "¿Por qué quiere dejar el piano Yui?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u2-piano"
+  },
+  {
+   "id": "1ea07f3bf3",
+   "es": "Porque siente que no progresa aunque practique.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u2-piano"
+  },
+  {
+   "id": "47944f69ff",
+   "es": "Porque ya no le gusta la música.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "99bff49d2c",
+   "es": "Porque no tiene tiempo para practicar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dea751341d",
+   "es": "Porque su mamá quiere que juegue fútbol.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "589ba6c913",
+   "es": "Yui dice «れんしゅう しても、 ぜんぜん じょうたつ しない から» (aunque practique, no progreso nada).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u2-piano"
+  },
+  {
+   "id": "2a7089b499",
+   "es": "¿Qué decide Yui al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u2-piano"
+  },
+  {
+   "id": "5f15d0742d",
+   "es": "Seguir un poco más con el piano.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u2-piano"
+  },
+  {
+   "id": "5f9b2c118d",
+   "es": "Dejar el piano ya.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9948811e8c",
+   "es": "Cambiar a la guitarra.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "75c41b06b9",
+   "es": "Buscar otra profesora.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fcdeea62b6",
+   "es": "Su mamá le recuerda que antes no podía tocar esa canción y ahora casi sí (ほとんど ひける), y le dice «あきらめないで». Yui responde «もう ちょっと つづける».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u2-piano"
+  },
+  {
+   "id": "a0064b80ce",
+   "es": "¿Sofía pensó alguna vez en abandonar el japonés?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u2-blog"
+  },
+  {
+   "id": "a78be24b61",
+   "es": "Sí, muchas veces.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u2-blog"
+  },
+  {
+   "id": "687b643b7b",
+   "es": "No, nunca.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b25e5162a6",
+   "es": "Sí, una vez, en la universidad.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "887d5b58df",
+   "es": "No, porque es muy fácil.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f68a7e5ca4",
+   "es": "Sofía escribe «なんかい も あきらめたく なりました» (muchas veces me dieron ganas de rendirme).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u2-blog"
+  },
+  {
+   "id": "9c0bb4c29c",
+   "es": "Mañana tengo trabajo, así que no puedo ir a la fiesta.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あした は しごと が ある ので、 パーティー に 行けません。"
+  },
+  {
+   "id": "f3d2c12c19",
+   "es": "行く → 行ける (poder ir); en negativo cortés, 行けません.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "行けません"
+  },
+  {
+   "id": "3df60eb166",
+   "es": "Poco a poco llegué a poder hablar japonés.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "すこしずつ 日本語 が はなせる よう に なりました"
+  },
+  {
+   "id": "70aeae5e97",
+   "es": "Mañana no puedo venir.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "あした は 来られません。"
+  },
+  {
+   "id": "3ee939c25b",
+   "es": "¿Qué ya puedes hacer ahora? (Responde: ya puedo manejar.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "いま、 なに が できる よう に なりました か？"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.b1-u2-kanji": {
+   "setting": "La profesora Suzuki habla con su alumno Luis después de clase.",
+   "lines": [
+    "鈴木: ルイス さん、 日本語 が じょうたつ しました ね。",
+    "ルイス: ありがとう ございます。 日本 に 来た とき は、 ひらがな も よめませんでした。",
+    "鈴木: いま は かんじ も よめます か？",
+    "ルイス: はい、 やさしい かんじ は よめる よう に なりました。 でも、 まだ あまり かけません。",
+    "鈴木: だいじょうぶ です よ。 だんだん かける よう に なります。",
+    "ルイス: はい。 まいにち べんきょう します。"
+   ]
+  },
+  "ja.stim.b1-u2-menkyo": {
+   "setting": "Yui y Kenta, dos amigos, hablan por teléfono.",
+   "lines": [
+    "ゆい: けんた、 めんきょ、 とった？",
+    "けんた: うん、 せんしゅう とった よ！",
+    "ゆい: おめでとう！ うんてん、 むずかしかった？",
+    "けんた: うん。 まえ は ぜんぜん できなかった。 でも、 まいにち れんしゅう した から。",
+    "ゆい: じゃあ、 こんど の しゅうまつ、 うみ まで うんてん して！",
+    "けんた: まだ とおく へ は 行けない よ。 もう ちょっと れんしゅう する。",
+    "ゆい: わかった。 じゃあ、 らいしゅう ね。"
+   ]
+  },
+  "ja.stim.b1-u2-blog": {
+   "setting": "Sofía escribe en su blog sobre cómo aprende japonés.",
+   "lines": [
+    "わたし は だいがく で 日本語 を べんきょう して います。",
+    "まえ は ひらがな も よめませんでした。",
+    "でも、 まいにち すこしずつ べんきょう を つづけました。",
+    "いま は ひらがな が ぜんぶ よめます。",
+    "かんじ は まだ むずかしい です が、 やさしい かんじ は ほとんど わかります。",
+    "なんかい も あきらめたく なりました。",
+    "でも、 アニメ を 日本語 で 見られる よう に なりたい ので、 つづけます。"
+   ]
+  },
+  "ja.stim.b1-u2-piano": {
+   "setting": "Yui habla con su mamá en casa sobre sus clases de piano.",
+   "lines": [
+    "ゆい: おかあさん、 ピアノ、 もう やめたい。",
+    "おかあさん: どうして？ 小さい ころ から ずっと つづけて いる でしょう。",
+    "ゆい: れんしゅう しても、 ぜんぜん じょうたつ しない から。",
+    "おかあさん: まえ は この うた、 ひけなかった よ ね？",
+    "ゆい: うん…。 いま は ほとんど ひける。",
+    "おかあさん: でしょう？ すこしずつ じょうたつ して いる よ。 あきらめないで。",
+    "ゆい: わかった。 もう ちょっと つづける。"
+   ]
+  }
+ }
+}

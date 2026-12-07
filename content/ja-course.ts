@@ -113,7 +113,7 @@ export function jaKnownWords() {
 const copyKey = (e: ExerciseDef) => JSON.stringify([e.type, e.payload, e.answer]);
 
 /** Un repaso generado igual a un ejercicio escrito usa el escrito (un ítem, un contenido). */
-const withAuthoredCopies = (unit: JaUnitDef['unit'], lessons: PathUnit['lessons']) => {
+export const withAuthoredCopies = (unit: JaUnitDef['unit'], lessons: PathUnit['lessons']) => {
   const authored = new Map(
     unit.lessons.flatMap((l) => l.exercises).map((e) => [copyKey(e), e] as const),
   );

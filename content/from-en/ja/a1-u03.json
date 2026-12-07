@@ -1,0 +1,203 @@
+{
+  "unit": "a1-u03",
+  "strings": {
+    "2523307035": "I’m ten years old.",
+    "605d6fabef": "Numbers and age",
+    "91fdae297c": "From 0 to 1,000: 一, 十, 二十, 百, 千 and the sound changes. Age with 〜さい: いっさい, はっさい, じゅっさい.",
+    "d75bc9bba0": "You can count from 0 to 10, say tens, hundreds and a thousand, and say and ask someone’s age.",
+    "d68c526fe9": "Numbers · 〜さい · なんさい / おいくつ",
+    "f1478b389b": "Japanese numbers are built like a sum: 十一 (jūichi) is “ten-one” = 11; 二十 (nijū) is “two-ten” = 20; 三百 (sanbyaku) is “three-hundred” = 300. Some change their sound: 三百 sanbyaku, 六百 roppyaku, 八百 happyaku. For age, write the number + さい: 8さい. Watch the readings: 1さい issai, 8さい hassai, 10さい jussai. To ask, say なんさい です か or, more politely, おいくつ です か. Age 20 has its own word: はたち.",
+    "6e425e0c5f": "—How old are you? —I’m 8.",
+    "5cefe05da5": "Mr. Tanaka is 50 years old.",
+    "5ec5746b5f": "May I ask how old you are?",
+    "bf0ec3694e": "one",
+    "c0eb19827a": "One, two, three.",
+    "c1299854f2": "two",
+    "2df13c49f6": "Two, four, six, eight.",
+    "3d5f1d095f": "three",
+    "94d54a8c29": "Three, two, one, zero!",
+    "0b701c8a16": "four",
+    "4b6074df1a": "Three, four, five.",
+    "216e1e3f8f": "five",
+    "58f7c01e53": "Five, ten, fifteen.",
+    "061b38e441": "six",
+    "875565b0d8": "Five, six, seven.",
+    "f9d87cb669": "seven",
+    "4b726c7adb": "Six, seven, eight.",
+    "7812878c84": "eight",
+    "432398976e": "Eight, nine, ten.",
+    "2dd0926fc0": "nine",
+    "6d70fb4ca2": "Seven, eight, nine.",
+    "c1f77d7c22": "ten",
+    "cc3062b854": "Ten, twenty, thirty.",
+    "05a3aa49f9": "one hundred",
+    "63b0178cc1": "One hundred, three hundred, six hundred.",
+    "5592821008": "one thousand",
+    "f9f5065cb8": "Ten, one hundred, one thousand.",
+    "976393f9a9": "zero",
+    "094a043df4": "Zero, one, two.",
+    "1aafe866ba": "how old?",
+    "f7030da54c": "How old is Yui?",
+    "155187a190": "years old",
+    "1d4db93899": "I’m 25 years old.",
+    "64b4a69a64": "how old? (polite)",
+    "2b98fe3574": "How old is Mr. Tanaka?",
+    "535aba863d": "ゼロ, 一, 二, 三: from 0 to 5",
+    "c4e12c20ab": "Count from 0 to 5.",
+    "be55254ade": "The numbers from 1 to 5: 一 (ichi), 二 (ni), 三 (san), 四 (yon), 五 (go). Zero is ゼロ (zero), in katakana because it comes from English. Numbers are written in kanji, very simple Chinese characters: 一 is one stroke, 二 is two strokes, 三 is three. 4 can also be read し (shi), but that sounds like the word for “death,” so in everyday life people prefer よん.",
+    "c54efbe13d": "You can count from 0 to 5 in Japanese.",
+    "6bc3684b66": "You can recognize the kanji 一, 二, 三, 四 and 五.",
+    "3f37def79b": "What does “一” mean?",
+    "85d5b8e212": "What does “四” mean?",
+    "b6960e9274": "四 is read よん; し also exists, but people avoid it because it sounds like the word for “death.”",
+    "2194c50b51": "One, two, three, four, five.",
+    "fc03f8b2c7": "What does “ゼロ” mean?",
+    "02694a5f66": "六, 七, 八, 九, 十: from 6 to 10",
+    "372bf23733": "Count from 6 to 10.",
+    "7a20388f37": "From 6 to 10: 六 (roku), 七 (nana), 八 (hachi), 九 (kyū), 十 (jū). 7 can also be read しち (shichi), but nana is clearer. 9 can also be く (ku), which sounds like the word for “suffering,” so people say きゅう. The little lines over kyū and jū mark a long vowel: “kyuu,” “juu.”",
+    "e40f4edf69": "Six, seven, eight, nine, ten.",
+    "5e76de231f": "Ten, nine, eight.",
+    "0162b70bf7": "You can count from 6 to 10.",
+    "5f2e65449e": "You know that 七 is said nana and 九 is kyū.",
+    "abac0acd27": "What does “六” mean?",
+    "13706b1dd4": "What does “九” mean?",
+    "97f6ecc58f": "九 is read きゅう; く also exists, but people avoid it.",
+    "71c867e463": "Seven, eight, nine, ten.",
+    "29d8aadbc7": "二十, 百, 千: big numbers",
+    "d18375fa03": "Say tens, hundreds and a thousand.",
+    "f18246fb6b": "Big numbers are built like a sum of blocks. 十一 = ten + one = 11; 十五 = 15. 二十 = two-ten = 20; 五十 = 50. 百 (hyaku) is one hundred: 三百 = 300. 千 (sen) is one thousand. Watch the sound changes: 三百 sanbyaku, 六百 roppyaku, 八百 happyaku. Unlike English “one hundred” and “one thousand,” 百 and 千 go alone, with no “one” in front.",
+    "4509de9ca9": "You can build numbers with tens and hundreds.",
+    "1090c664bb": "You know that 三百, 六百 and 八百 change their sound.",
+    "c6ee8315f2": "What does “百” mean?",
+    "db47910a5b": "What does “千” mean?",
+    "200651a8b2": "eleven",
+    "5a60571c09": "twenty",
+    "4a09b38890": "fifty",
+    "95bf36feb5": "Ten, twenty, thirty, forty, fifty.",
+    "e64f07bac7": "What does “六百” mean?",
+    "e0f3ac9475": "six hundred",
+    "6a1637820b": "sixty",
+    "f4a695b608": "six thousand",
+    "b2feac371b": "sixteen",
+    "b5e700d1a7": "ろっぴゃく: ろく + ひゃく changes its sound, like さんびゃく (300) and はっぴゃく (800).",
+    "ee2f16370b": "What does “九十” mean?",
+    "f83f490a66": "ninety",
+    "accb35887e": "nineteen",
+    "b2acc317b6": "nine hundred",
+    "339681cc79": "九十 = nine-ten = 90. Nineteen would be 十九.",
+    "4f67642c07": "fifteen",
+    "e69e6e2d18": "なんさい です か",
+    "6a30cebf57": "Say and ask someone’s age.",
+    "89de8ddf75": "You say your age with the number + さい: 8さい です (“I’m 8 years old”). Some change their sound: 1さい issai, 8さい hassai, 10さい jussai. To ask: なんさい です か (“how old are you?”). With an adult or someone older, おいくつ です か is kinder (“may I ask how old you are?”). Age 20 has its own word: はたち.",
+    "0c9723320e": "—How old are you? —I’m 10.",
+    "a8b96aa529": "—May I ask how old you are? —I’m 25.",
+    "4373a8aa3f": "You can say your age with the number + さい.",
+    "597b54ad2a": "You can ask someone’s age with なんさい or おいくつ.",
+    "38feee4330": "What does “なんさい” mean?",
+    "e1840cec3a": "where from?",
+    "e0abb8cd46": "What does “おいくつ” mean?",
+    "e3726aef79": "where?",
+    "b5822b35bb": "what?",
+    "5c17d06263": "おいくつ is the polite way to ask an adult’s age.",
+    "49c9cec59e": "10さい is read じゅっさい; 1さい, いっさい; 8さい, はっさい.",
+    "2634bed34b": "In the park, Mr. Yamada talks with a boy.",
+    "c62d7b8640": "けんた",
+    "29597b493b": "How old is Kenta?",
+    "61b26e4420": "Eight.",
+    "5e776bf16d": "Four.",
+    "4c970b5d49": "Eighteen.",
+    "fe25bc2aa5": "Ten.",
+    "a9ee46b56c": "Kenta answers “8さい です” (はっさい).",
+    "fc0822c061": "What does Mr. Yamada ask first?",
+    "0a3af7f4c0": "His name.",
+    "b4436c4354": "His age.",
+    "503a578788": "Where he’s from.",
+    "060efb8ec5": "Whether he’s a student.",
+    "bbc6deae49": "First he asks “おなまえ は？” and then “なんさい です か.”",
+    "d2733a11cb": "Sakura is 7 years old.",
+    "605ba56385": "I’m 30 years old.",
+    "77e6a12769": "May I ask how old you are? (Answer that you’re 25.)",
+    "d4f3fdccc4": "Numbers and ages",
+    "c5ff7f3acf": "Understand ages and numbers in an introduction.",
+    "503d3c097a": "In an introduction, you can add your age after your name and country: 22さい です. Notice the difference between 8さい (hassai) and 18さい (jūhassai): the 10 in front is said jū. Age 20 is はたち, a special age in Japan: it’s traditionally the coming of age, celebrated in January.",
+    "997dfa751f": "Sofia is 18 years old.",
+    "1a524260ea": "Carlos is 20 years old.",
+    "64eafb9862": "You can understand someone’s age in an introduction.",
+    "c8e1c7c62d": "You can say someone is 20 years old with はたち.",
+    "4acb0ae5dc": "Sofia introduces herself to her Japanese class.",
+    "8b2084ddd0": "How old is Sofia?",
+    "34f4c39557": "Twenty-two.",
+    "0fd3627ae5": "Twelve.",
+    "6975d8dc8a": "Twenty.",
+    "1d8355504c": "Two.",
+    "f7c0d0d830": "She writes “22さい です” (にじゅうにさい).",
+    "3cb0ec6fd5": "Who is Ms. Suzuki?",
+    "2b0cee107b": "The class teacher.",
+    "4040db9759": "A student from Colombia.",
+    "e1d374d129": "A 22-year-old friend.",
+    "7ad68186db": "Sofia writes “先生 は 鈴木 さん です.”",
+    "ae1cf13194": "For the age of 20, say はたち. 二十 alone is just the number.",
+    "75aec90092": "Maria is 33 years old.",
+    "4cb1651d00": "How old are you? (Answer that you’re 18.)"
+  },
+  "accepted": {
+    "一": [
+      "1"
+    ],
+    "二": [
+      "2"
+    ],
+    "三": [
+      "3"
+    ],
+    "四": [
+      "4"
+    ],
+    "五": [
+      "5"
+    ],
+    "六": [
+      "6"
+    ],
+    "七": [
+      "7"
+    ],
+    "八": [
+      "8"
+    ],
+    "九": [
+      "9"
+    ],
+    "十": [
+      "10"
+    ],
+    "百": [
+      "100",
+      "hundred",
+      "a hundred"
+    ],
+    "千": [
+      "1000",
+      "1,000",
+      "thousand",
+      "a thousand"
+    ],
+    "ゼロ": [
+      "0"
+    ],
+    "なんさい": [
+      "how old",
+      "what age"
+    ],
+    "さい": [
+      "years",
+      "years of age",
+      "age"
+    ],
+    "おいくつ": [
+      "how old",
+      "what age"
+    ]
+  },
+  "notes": "503d3c097a: el original dice que 20 años «es la mayoría de edad»; desde abril de 2022 la mayoría de edad legal en Japón es 18. Se tradujo como «traditionally the coming of age, celebrated in January» (la ceremonia sigue siendo a los 20): revisar el texto en español. おいくつ です か se tradujo como «May I ask how old you are?» para marcar la cortesía que el inglés no tiene. «No se dice “un cien”» se adaptó al inglés («one hundred»: en japonés 百 va solo)."
+}

@@ -9,6 +9,7 @@ import { CURRICULUM_PATH } from '../index';
 import { IT_B1_WRITING_TASKS } from '../it/b1';
 import { IT_WRITING_TASKS } from '../it/writing';
 import { IT_LEVELS } from '../it-course';
+import { JA_ALL_LEVELS } from '../ja-course';
 import { PT_B1_WRITING_TASKS } from '../pt/b1';
 import { PT_WRITING_TASKS } from '../pt/writing';
 import { PT_LEVELS } from '../pt-course';
@@ -95,6 +96,9 @@ const SOURCES: Partial<Record<FromEnTarget, () => TargetSource>> = {
     units: fromLevels(DE_LEVELS),
     writing: withUnits('de', [...DE_WRITING_TASKS, ...DE_B1_WRITING_TASKS]),
   }),
+  // Japonés: como el alemán, sin piloto; con el romaji aceptado en las respuestas escritas (lo que se
+  // carga). No tiene tareas de escritura.
+  ja: () => ({ units: fromLevels(JA_ALL_LEVELS), writing: [] }),
   // Chino: A1 U1–U12 del piloto y después A1 U13–U16, A2 y B1 (content/zh-course.ts).
   zh: () => ({
     units: [

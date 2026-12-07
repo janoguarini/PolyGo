@@ -1,0 +1,1468 @@
+{
+ "unit": "a2-u09",
+ "level": "A2",
+ "titleTarget": "なつやすみに なにを しますか",
+ "strings": [
+  {
+   "id": "48ee251d63",
+   "es": "Planes y deseos",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "なつやすみに なにを しますか"
+  },
+  {
+   "id": "fdc4b50089",
+   "es": "Lo que quieres hacer (〜たい です) y tener (〜が ほしい です), lo que piensas hacer (〜つもり です), lo que está programado (〜よてい です) y lo que crees (〜と おもいます). La semana y el año que viene, la próxima vez y algún día.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "fd8802540d",
+   "es": "Puedes contar tus planes para las vacaciones y el año que viene, decir qué quieres hacer y qué quieres tener, distinguir una intención (つもり) de algo programado (よてい) y dar una opinión simple con と おもいます.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "41165d4455",
+   "es": "〜たい · 〜が ほしい · つもり · よてい · と おもいます",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "083e24ccc7",
+   "es": "Para decir que quieres hacer algo, el verbo pierde ます y toma たい です: 行きます → 行きたい です. Para querer una cosa se usa が ほしい です: くるま が ほしい です. La intención se dice con la forma de diccionario + つもり です (うける つもり です: pienso rendirlo), y con la forma ない si no piensas hacerlo (かえらない つもり です). Lo que ya está programado o agendado va con よてい です: しけん の よてい です, かえる よてい です. つもり es tu decisión; よてい, algo fijado. Para dar tu opinión: forma de diccionario (o adjetivo) + と おもいます: いい と おもいます (creo que está bien).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "298579bbf8",
+   "es": "En las vacaciones de verano quiero ir a Japón.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "なつやすみ に 日本 へ 行きたい です。"
+  },
+  {
+   "id": "cbb197b815",
+   "es": "El año que viene pienso rendir el examen de japonés.",
+   "kinds": [
+    "example"
+   ],
+   "target": "らいねん 日本語 の しけん を うける つもり です。"
+  },
+  {
+   "id": "b1b9684247",
+   "es": "Mañana tengo programado un examen.",
+   "kinds": [
+    "example"
+   ],
+   "target": "あした は しけん の よてい です。"
+  },
+  {
+   "id": "675c324ba4",
+   "es": "intención, plan",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "つもり"
+  },
+  {
+   "id": "11a69eb57a",
+   "es": "intención",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "つもり"
+  },
+  {
+   "id": "2694c3daa6",
+   "es": "pensar hacer",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "つもり"
+  },
+  {
+   "id": "8c4e74d107",
+   "es": "El año que viene pienso ir a Japón.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "らいねん 日本 に 行く つもり です。"
+  },
+  {
+   "id": "fec91c6e50",
+   "es": "plan, agenda",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "よてい"
+  },
+  {
+   "id": "df71fb0bd9",
+   "es": "agenda",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "よてい"
+  },
+  {
+   "id": "a1192b1ada",
+   "es": "programa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "よてい"
+  },
+  {
+   "id": "03724a6248",
+   "es": "lo programado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "よてい"
+  },
+  {
+   "id": "0a73fb9c0e",
+   "es": "¿Qué planes tienes para el fin de semana?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "しゅうまつ の よてい は？"
+  },
+  {
+   "id": "f5be49ccd4",
+   "es": "vacaciones de verano",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "なつやすみ"
+  },
+  {
+   "id": "307c06dece",
+   "es": "las vacaciones de verano",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "なつやすみ"
+  },
+  {
+   "id": "94633901c3",
+   "es": "vacaciones",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "なつやすみ"
+  },
+  {
+   "id": "734224678c",
+   "es": "En las vacaciones de verano quiero ir al mar.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "なつやすみ に うみ へ 行きたい です。"
+  },
+  {
+   "id": "9b4a1db57d",
+   "es": "el año que viene",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "らいねん"
+  },
+  {
+   "id": "1b60ab2e53",
+   "es": "el próximo año",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "らいねん"
+  },
+  {
+   "id": "a3f9261ed7",
+   "es": "año que viene",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "らいねん"
+  },
+  {
+   "id": "d6c2bc6bec",
+   "es": "Me caso el año que viene.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "らいねん けっこん します。"
+  },
+  {
+   "id": "658a7b3f1e",
+   "es": "la semana que viene",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "らいしゅう"
+  },
+  {
+   "id": "f4b2612b54",
+   "es": "la próxima semana",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "らいしゅう"
+  },
+  {
+   "id": "d78f5353d6",
+   "es": "semana que viene",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "らいしゅう"
+  },
+  {
+   "id": "51a77f5557",
+   "es": "El sábado de la semana que viene tengo un examen.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "らいしゅう の どようび に しけん が あります。"
+  },
+  {
+   "id": "da605ff5ff",
+   "es": "la próxima vez",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "こんど"
+  },
+  {
+   "id": "0e51b2d7bc",
+   "es": "próxima vez",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "こんど"
+  },
+  {
+   "id": "11f1eb9d9f",
+   "es": "esta vez",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "こんど"
+  },
+  {
+   "id": "37709dab3a",
+   "es": "La próxima vez vamos juntos.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "こんど いっしょに 行きましょう。"
+  },
+  {
+   "id": "45997e9495",
+   "es": "querer (algo)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ほしい"
+  },
+  {
+   "id": "a22b096455",
+   "es": "querer",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ほしい"
+  },
+  {
+   "id": "59802883bd",
+   "es": "desear",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ほしい"
+  },
+  {
+   "id": "953600f0eb",
+   "es": "Quiero un celular nuevo.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "あたらしい けいたい が ほしい です。"
+  },
+  {
+   "id": "b0f7fce653",
+   "es": "pensar, creer",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "おもいます"
+  },
+  {
+   "id": "3a4e1d9e10",
+   "es": "pensar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "おもいます"
+  },
+  {
+   "id": "d9efa28123",
+   "es": "creer",
+   "kinds": [
+    "word.accepted",
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "おもいます"
+  },
+  {
+   "id": "6acaee803c",
+   "es": "Creo que mañana va a llover.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あした は あめ が ふる と おもいます。"
+  },
+  {
+   "id": "bcc6d03443",
+   "es": "estudiar en el extranjero",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "りゅうがく"
+  },
+  {
+   "id": "d9e993b88d",
+   "es": "estudios en el extranjero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "りゅうがく"
+  },
+  {
+   "id": "2e03955b44",
+   "es": "intercambio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "りゅうがく"
+  },
+  {
+   "id": "a9db9f7342",
+   "es": "Quiero estudiar en Japón.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "日本 に りゅうがく したい です。"
+  },
+  {
+   "id": "854a557fb0",
+   "es": "examen",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "しけん"
+  },
+  {
+   "id": "85fda57def",
+   "es": "el examen",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "しけん"
+  },
+  {
+   "id": "655e786674",
+   "es": "prueba",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "しけん"
+  },
+  {
+   "id": "71b51513d6",
+   "es": "Mañana es el examen de japonés.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あした は 日本語 の しけん です。"
+  },
+  {
+   "id": "82d1273990",
+   "es": "rendir (un examen)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "うけます"
+  },
+  {
+   "id": "336e44c5fa",
+   "es": "rendir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "うけます"
+  },
+  {
+   "id": "dab6fe6902",
+   "es": "presentar (un examen)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "うけます"
+  },
+  {
+   "id": "670b02079c",
+   "es": "dar (un examen)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "うけます"
+  },
+  {
+   "id": "e2e178a3a5",
+   "es": "La semana que viene rindo un examen.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "らいしゅう しけん を うけます。"
+  },
+  {
+   "id": "c9387aa8eb",
+   "es": "aprender (con alguien)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "ならいます"
+  },
+  {
+   "id": "bb4eb4cc81",
+   "es": "aprender",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ならいます"
+  },
+  {
+   "id": "11c1fd7d67",
+   "es": "tomar clases",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ならいます"
+  },
+  {
+   "id": "5b89a83e1e",
+   "es": "Mi hermana menor aprende piano.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "いもうと は ピアノ を ならって います。"
+  },
+  {
+   "id": "f5ed95ffef",
+   "es": "casamiento",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "けっこん"
+  },
+  {
+   "id": "34f6590c29",
+   "es": "boda",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "けっこん"
+  },
+  {
+   "id": "7542cf575e",
+   "es": "matrimonio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "けっこん"
+  },
+  {
+   "id": "5c8b00e993",
+   "es": "casarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "けっこん"
+  },
+  {
+   "id": "fc9a3924db",
+   "es": "Mi hermana mayor se casa el año que viene.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あね は らいねん けっこん します。"
+  },
+  {
+   "id": "a0c0b05d46",
+   "es": "empezar (algo)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "はじめます"
+  },
+  {
+   "id": "9414d9d81d",
+   "es": "empezar",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "はじめます"
+  },
+  {
+   "id": "96ef4ea0fe",
+   "es": "comenzar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "はじめます"
+  },
+  {
+   "id": "762d890b75",
+   "es": "Empecé a estudiar japonés.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "日本語 の べんきょう を はじめました。"
+  },
+  {
+   "id": "77caa74418",
+   "es": "dejar (de hacer)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "やめます"
+  },
+  {
+   "id": "13e0f743ae",
+   "es": "dejar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "やめます"
+  },
+  {
+   "id": "f52848f8c0",
+   "es": "renunciar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "やめます"
+  },
+  {
+   "id": "7892e732b1",
+   "es": "Mi papá dejó el cigarrillo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ちち は たばこ を やめました。"
+  },
+  {
+   "id": "6cd31dec38",
+   "es": "algún día",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "いつか"
+  },
+  {
+   "id": "8420e9b03c",
+   "es": "alguna vez",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "いつか"
+  },
+  {
+   "id": "b5f229a1d5",
+   "es": "un día",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "いつか"
+  },
+  {
+   "id": "ea77fd0943",
+   "es": "Algún día quiero subir el monte Fuji.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "いつか 富士山 に のぼりたい です。"
+  },
+  {
+   "id": "23da941b0c",
+   "es": "日本 へ 行きたい です",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c80cc92da5",
+   "es": "Decir lo que quieres hacer con 〜たい です, en las vacaciones, el año que viene o algún día.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ecfe01ca7d",
+   "es": "Para decir que quieres hacer algo, el verbo pierde ます y toma たい です: 行きます → 行きたい です, ならいます → ならいたい です. たい funciona como un adjetivo -i: 行きたくない です (no quiero ir). Las palabras de tiempo van al principio: なつやすみ に (en las vacaciones de verano), らいねん (el año que viene), いつか (algún día). ならいます es aprender con un profesor o en clases: ピアノ を ならいます.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7f56bfdc42",
+   "es": "Algún día quiero aprender piano.",
+   "kinds": [
+    "example"
+   ],
+   "target": "いつか ピアノ を ならいたい です。"
+  },
+  {
+   "id": "e40961b7cb",
+   "es": "Puedes decir lo que quieres hacer: 行きたい です, ならいたい です.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "af964fa6f3",
+   "es": "Puedes ubicar tus deseos en el tiempo con なつやすみ, らいねん e いつか.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "40960c4994",
+   "es": "¿Qué significa «なつやすみ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4efb24f7b2",
+   "es": "Querer hacer algo: el verbo sin ます + たい です → のぼりたい です.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "のぼりたい"
+  },
+  {
+   "id": "beb42b9fc3",
+   "es": "¿Qué significa «ならいます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "efe5e79f97",
+   "es": "olvidar",
+   "kinds": [
+    "exercise.option",
+    "word.translation",
+    "exercise.pair"
+   ]
+  },
+  {
+   "id": "ff473082c3",
+   "es": "El año que viene quiero aprender piano.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "らいねん ピアノ を ならいたい です。"
+  },
+  {
+   "id": "a97f8a6323",
+   "es": "ならいます → ならい + たい です = quiero aprender.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ならいたい"
+  },
+  {
+   "id": "4367844159",
+   "es": "Algún día quiero trabajar en Japón.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "いつか 日本 で はたらきたい です"
+  },
+  {
+   "id": "8ed8e85dac",
+   "es": "¿Adónde quieres ir algún día? (Responde: a Japón.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "いつか どこ へ 行きたい です か？"
+  },
+  {
+   "id": "0ae49fb894",
+   "es": "やめる つもり です",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b3de1fbd09",
+   "es": "Decir lo que piensas hacer (o no hacer) con la forma de diccionario + つもり です.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ebc164b30c",
+   "es": "つもり es la intención: lo que tú decidiste hacer. Va después de la forma de diccionario: やめます → やめる つもり です (pienso dejarlo), はじめます → はじめる つもり です. Para lo que no piensas hacer se usa la forma ない: 行かない つもり です. らいしゅう es la semana que viene y こんど, la próxima vez: こんど いっしょに 行きましょう.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c5fcaaa42a",
+   "es": "Pienso dejar el cigarrillo.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "たばこ を やめる つもり です。"
+  },
+  {
+   "id": "1fcd4a83a3",
+   "es": "Pienso empezar guitarra la semana que viene.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "らいしゅう から ギター を はじめる つもり です。"
+  },
+  {
+   "id": "9fee165bc9",
+   "es": "Puedes decir lo que piensas hacer: はじめる つもり です, やめる つもり です.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "11f8dbef26",
+   "es": "Puedes hablar de la semana que viene (らいしゅう) y de la próxima vez (こんど).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bc00b232f8",
+   "es": "¿Qué significa «つもり»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0bdf1027af",
+   "es": "つもり va después de la forma de diccionario: はじめます → はじめる つもり です.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "はじめる"
+  },
+  {
+   "id": "2c6c5a1392",
+   "es": "こんど mira hacia adelante: la próxima vez. きのう y せんしゅう son pasado.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "こんど"
+  },
+  {
+   "id": "36add1c92d",
+   "es": "Pienso dejar el trabajo la semana que viene.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "らいしゅう しごと を やめる つもり です"
+  },
+  {
+   "id": "fe89ff4f14",
+   "es": "¿La semana que viene también vas a clases de piano? (Responde: no, pienso dejarlo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "らいしゅう も ピアノ を ならいます か？"
+  },
+  {
+   "id": "755e0668de",
+   "es": "しけん の よてい",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a7d701b9a0",
+   "es": "Hablar de lo programado con よてい y distinguirlo de つもり.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "54afa16f61",
+   "es": "よてい es lo que está programado o en la agenda: しけん の よてい です (tengo programado un examen), かえる よてい です (está previsto que vuelva). Va después de un sustantivo con の o de la forma de diccionario. つもり es tu decisión personal; よてい suena a algo ya fijado (una fecha, un pasaje, un turno). Para un examen se dice しけん を うけます (rendir). りゅうがく します es ir a estudiar al extranjero y けっこん します, casarse.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c8b94c8c32",
+   "es": "El año que viene está previsto que estudie en Japón.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "らいねん 日本 に りゅうがく する よてい です。"
+  },
+  {
+   "id": "18f24c8572",
+   "es": "Puedes hablar de lo programado: しけん の よてい です, かえる よてい です.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "288e6683fe",
+   "es": "Puedes decir しけん を うけます, りゅうがく します y けっこん します.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "136df8f6d8",
+   "es": "¿Qué significa «しけん»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "55bca48a52",
+   "es": "Está previsto que mi hermana mayor se case el año que viene.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あね は らいねん けっこん する よてい です。"
+  },
+  {
+   "id": "c813c1e66c",
+   "es": "Algo ya fijado (una boda con fecha) va con よてい: けっこん する よてい です.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "よてい"
+  },
+  {
+   "id": "6b6ce4f52a",
+   "es": "Sakura y su compañero Luis hablan en la universidad antes del verano.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a2-u9-natsuyasumi"
+  },
+  {
+   "id": "4cc3626ef0",
+   "es": "¿Qué va a hacer Luis en las vacaciones de verano?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u9-natsuyasumi"
+  },
+  {
+   "id": "8c7b32d1f1",
+   "es": "Volver a México y ver a su familia.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u9-natsuyasumi"
+  },
+  {
+   "id": "872bee96e4",
+   "es": "Rendir un examen de español.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bea39a8a38",
+   "es": "Estudiar en Japón.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b550c5fec6",
+   "es": "Quedarse a trabajar en Japón.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eb9021e446",
+   "es": "Luis dice 「メキシコ に かえる よてい です。 かぞく に あいます」.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u9-natsuyasumi"
+  },
+  {
+   "id": "c8b3c56e4a",
+   "es": "¿Qué piensa hacer Sakura el año que viene?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u9-natsuyasumi"
+  },
+  {
+   "id": "570c61940b",
+   "es": "Estudiar en México.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u9-natsuyasumi"
+  },
+  {
+   "id": "55dd48584a",
+   "es": "Casarse en México.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4afe072a53",
+   "es": "Volver a Japón.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "75a5c5d2a8",
+   "es": "Empezar a trabajar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3e2651d29c",
+   "es": "Sakura dice 「らいねん、 メキシコ に りゅうがく する つもり です」; antes, en el verano, rinde un examen de español.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u9-natsuyasumi"
+  },
+  {
+   "id": "ee053fd160",
+   "es": "Rindo el examen de japonés.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "日本語 の しけん を うけます。"
+  },
+  {
+   "id": "de6bdd23bd",
+   "es": "El examen es el objeto de うけます: しけん を うけます.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "を"
+  },
+  {
+   "id": "3846d3cfc7",
+   "es": "Mañana tengo un examen.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "あした しけん が あります。"
+  },
+  {
+   "id": "ec0d2baa25",
+   "es": "¿Qué planes tienes para el fin de semana? (Responde: rindo un examen.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "しゅうまつ の よてい は？"
+  },
+  {
+   "id": "b89d178ee5",
+   "es": "あたらしい ギター が ほしい",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "fba62a946a",
+   "es": "Decir qué cosa quieres con 〜が ほしい です y opinar con 〜と おもいます.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e757ced70c",
+   "es": "Para querer una cosa se usa ほしい con が: あたらしい ギター が ほしい です (quiero una guitarra nueva). Para querer hacer algo, en cambio, se usa たい: ギター を ならいたい です. ほしい es un adjetivo -i: ほしくない です (no lo quiero). Para dar tu opinión, pon la forma de diccionario o el adjetivo + と おもいます: いい と おもいます (creo que está bien), あめ が ふる と おもいます (creo que va a llover).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9ac94bace3",
+   "es": "Quiero un auto nuevo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "あたらしい くるま が ほしい です。"
+  },
+  {
+   "id": "4f175fa592",
+   "es": "Creo que esta película es interesante.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "この えいが は おもしろい と おもいます。"
+  },
+  {
+   "id": "d377cf6c65",
+   "es": "Puedes decir qué cosa quieres con が ほしい です, y qué quieres hacer con たい です.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "372371c63f",
+   "es": "Puedes dar una opinión simple con と おもいます.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "dffd798b95",
+   "es": "¿Qué significa «ほしい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "18f940660e",
+   "es": "necesitar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d9c93ce08e",
+   "es": "Con ほしい, la cosa que quieres va con が: けいたい が ほしい です.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "が"
+  },
+  {
+   "id": "2ef4409e8a",
+   "es": "Quiero aprender japonés.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "日本語 を ならいたい です。"
+  },
+  {
+   "id": "24dc3ffec8",
+   "es": "Para una acción se usa たい (ならいたい); ほしい es para cosas.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ならいたい"
+  },
+  {
+   "id": "69ff06e1b4",
+   "es": "María y Kenta conversan en un café.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a2-u9-gitaa"
+  },
+  {
+   "id": "624190e506",
+   "es": "¿Qué quiere tener Kenta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u9-gitaa"
+  },
+  {
+   "id": "26c2be096b",
+   "es": "Una guitarra nueva.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u9-gitaa"
+  },
+  {
+   "id": "c9af4fe0f1",
+   "es": "Un piano nuevo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fb5f20bf21",
+   "es": "Un celular nuevo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "69fda39b17",
+   "es": "Clases de canto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f906ce07e8",
+   "es": "Kenta dice 「あたらしい ギター が ほしい です」 porque la suya es muy vieja.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u9-gitaa"
+  },
+  {
+   "id": "ede12d902b",
+   "es": "¿Qué piensa hacer Kenta la semana que viene?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u9-gitaa"
+  },
+  {
+   "id": "745cdde487",
+   "es": "Empezar clases de guitarra.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u9-gitaa"
+  },
+  {
+   "id": "ca8ef0d1dc",
+   "es": "Comprar una guitarra.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "afb448d833",
+   "es": "Tocar la guitarra para María.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8dee1a04fe",
+   "es": "Dejar la guitarra.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "094f11b6a6",
+   "es": "Kenta dice 「らいしゅう から ならう つもり です」 (desde la semana que viene pienso tomar clases).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u9-gitaa"
+  },
+  {
+   "id": "ea355839ec",
+   "es": "Quiero una bicicleta nueva.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "あたらしい じてんしゃ が ほしい です。"
+  },
+  {
+   "id": "1eddcc1d5f",
+   "es": "¿Crees que mañana hará frío? (Responde: sí, creo que hará frío.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あした は さむい と おもいます か？"
+  },
+  {
+   "id": "030e46967f",
+   "es": "らいねん の よてい",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8166d30147",
+   "es": "Contar tus planes y deseos para el futuro con todo lo de la unidad.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e53d5029d0",
+   "es": "Para contar tus planes puedes combinar todo: lo que quieres (りゅうがく したい です), lo que piensas hacer (うける つもり です), lo que está programado (かえる よてい です) y tu opinión (たのしい と おもいます). りゅうがく したい と おもいます es una forma suave de decir «me gustaría estudiar en el extranjero».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f568c144f1",
+   "es": "El año que viene pienso casarme.",
+   "kinds": [
+    "example"
+   ],
+   "target": "らいねん けっこん する つもり です。"
+  },
+  {
+   "id": "fa620219bc",
+   "es": "Algún día me gustaría estudiar en Japón.",
+   "kinds": [
+    "example"
+   ],
+   "target": "いつか 日本 に りゅうがく したい と おもいます。"
+  },
+  {
+   "id": "44c21fe5c6",
+   "es": "Puedes contar tus planes con つもり, よてい, たい y と おもいます.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fe91a1dbf4",
+   "es": "Puedes entender los planes de otra persona en un texto corto.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ed169e1889",
+   "es": "Sofía, una chica argentina, escribe sus planes en un foro para estudiantes de japonés.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a2-u9-sofia"
+  },
+  {
+   "id": "ec6e41054d",
+   "es": "¿Qué piensa hacer Sofía el año que viene?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u9-sofia"
+  },
+  {
+   "id": "34ede7e4a6",
+   "es": "Rendir el examen de japonés.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u9-sofia"
+  },
+  {
+   "id": "a18cf9db84",
+   "es": "Casarse.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fa61de09ed",
+   "es": "Ir a estudiar a Japón.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "010604a9c3",
+   "es": "Volver a Argentina.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ebbe2987ac",
+   "es": "Sofía escribe 「らいねん、 日本語 の しけん を うける つもり です」; estudiar en Japón es para いつか (algún día).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u9-sofia"
+  },
+  {
+   "id": "8528a4c2a1",
+   "es": "¿Qué no va a hacer en las próximas vacaciones de verano?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u9-sofia"
+  },
+  {
+   "id": "ce741dc62e",
+   "es": "Trabajar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ceed766a48",
+   "es": "Estudiar japonés.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "323c82df6d",
+   "es": "Ahorrar dinero.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a5974a838c",
+   "es": "Sofía escribe 「こんど の なつやすみ は アルゼンチン に かえらない つもり です」: va a trabajar todos los días.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u9-sofia"
+  },
+  {
+   "id": "1b692951d3",
+   "es": "Pienso dejar el trabajo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "しごと を やめる つもり です。"
+  },
+  {
+   "id": "1d8546d5d2",
+   "es": "つもり va después de la forma de diccionario: やめます → やめる.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "やめる"
+  },
+  {
+   "id": "5c73b16beb",
+   "es": "Me gustaría estudiar en Japón.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "日本 に りゅうがく したい と おもいます。"
+  },
+  {
+   "id": "91a439b039",
+   "es": "〜たい と おもいます es una forma suave de decir lo que te gustaría hacer.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "おもいます"
+  },
+  {
+   "id": "511dbfdb55",
+   "es": "En las vacaciones de verano quiero empezar guitarra.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "なつやすみ に ギター を はじめたい です"
+  },
+  {
+   "id": "f1c7700ac8",
+   "es": "Algún día quiero estudiar en Japón.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "いつか 日本 に りゅうがく したい です。"
+  },
+  {
+   "id": "93d1672835",
+   "es": "¿Vas a rendir un examen el año que viene? (Responde: sí, pienso rendirlo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "らいねん しけん を うけます か？"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.a2-u9-natsuyasumi": {
+   "setting": "Sakura y su compañero Luis hablan en la universidad antes del verano.",
+   "lines": [
+    "さくら: ルイス さん、 なつやすみ の よてい は？",
+    "ルイス: メキシコ に かえる よてい です。 かぞく に あいます。",
+    "さくら: いい です ね。",
+    "ルイス: さくら さん は？",
+    "さくら: わたし は らいねん、 メキシコ に りゅうがく する つもり です。",
+    "さくら: その まえ に、 なつやすみ に スペイン語 の しけん を うけます。",
+    "ルイス: そう です か！ がんばって ください！"
+   ]
+  },
+  "ja.stim.a2-u9-gitaa": {
+   "setting": "María y Kenta conversan en un café.",
+   "lines": [
+    "マリア: けんた さん、 いま いちばん ほしい の は なん です か？",
+    "けんた: あたらしい ギター が ほしい です。 いま の ギター は とても ふるい です。",
+    "マリア: ギター を ならって います か？",
+    "けんた: いいえ。 でも、 らいしゅう から ならう つもり です。",
+    "マリア: いい と おもいます！ こんど、 ひいて ください ね。"
+   ]
+  },
+  "ja.stim.a2-u9-sofia": {
+   "setting": "Sofía, una chica argentina, escribe sus planes en un foro para estudiantes de japonés.",
+   "lines": [
+    "わたし は いま 日本語 を ならって います。",
+    "らいねん、 日本語 の しけん を うける つもり です。",
+    "それから、 いつか 日本 に りゅうがく したい です。",
+    "でも、 おかね が あまり ありません。",
+    "こんど の なつやすみ は アルゼンチン に かえらない つもり です。",
+    "まいにち はたらきます！"
+   ]
+  }
+ }
+}
