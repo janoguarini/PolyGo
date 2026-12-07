@@ -1,0 +1,954 @@
+{
+ "unit": "a1-u01",
+ "level": "A1",
+ "titleTarget": "你好！Tones and greetings",
+ "strings": [
+  {
+   "id": "1d15eece5d",
+   "es": "Tonos y saludos",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "你好！Tones and greetings"
+  },
+  {
+   "id": "039f1587a0",
+   "es": "Los cuatro tonos, saludar, agradecer, disculparte y decir tu nombre.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "53ba2c661c",
+   "es": "Puedes distinguir los cuatro tonos, saludar, agradecer, disculparte, decir tu nombre y responder que estás bien.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "e0b79609e0",
+   "es": "Los tonos",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "390c8024a3",
+   "es": "Cada sílaba tiene un tono que cambia el significado: 1.º alto y parejo (mā), 2.º sube (má), 3.º baja y sube (mǎ), 4.º baja (mà). Sin marca, el tono es neutro y corto.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "162e30509e",
+   "es": "mamá",
+   "kinds": [
+    "example",
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "妈 mā"
+  },
+  {
+   "id": "70c1589616",
+   "es": "caballo",
+   "kinds": [
+    "example"
+   ],
+   "target": "马 mǎ"
+  },
+  {
+   "id": "71cc6240cf",
+   "es": "regañar",
+   "kinds": [
+    "example"
+   ],
+   "target": "骂 mà"
+  },
+  {
+   "id": "b221d9dbb0",
+   "es": "hola",
+   "kinds": [
+    "word.translation",
+    "word.accepted",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "你好"
+  },
+  {
+   "id": "2143706566",
+   "es": "¡Hola, Wang Ming!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "你好，王明！"
+  },
+  {
+   "id": "8a328bd97d",
+   "es": "hola (formal)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "您好"
+  },
+  {
+   "id": "824fdacbb4",
+   "es": "¡Hola, profe!",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "老师，您好！"
+  },
+  {
+   "id": "b21b0777c6",
+   "es": "adiós",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "再见"
+  },
+  {
+   "id": "2274631b81",
+   "es": "chau",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "再见"
+  },
+  {
+   "id": "6c60d59c50",
+   "es": "hasta luego",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "再见"
+  },
+  {
+   "id": "266dd25dac",
+   "es": "chao",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "再见"
+  },
+  {
+   "id": "28e33e849d",
+   "es": "¡Adiós, profe!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "老师，再见！"
+  },
+  {
+   "id": "0e540432c8",
+   "es": "profesor/a",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "老师"
+  },
+  {
+   "id": "48a8d9ca65",
+   "es": "profesor",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "老师"
+  },
+  {
+   "id": "53004f05db",
+   "es": "profesora",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "老师"
+  },
+  {
+   "id": "a53dfa154c",
+   "es": "docente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "老师"
+  },
+  {
+   "id": "3f8852329b",
+   "es": "gracias",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "example",
+    "exercise.pair"
+   ],
+   "target": "谢谢"
+  },
+  {
+   "id": "da364c98b4",
+   "es": "¡Gracias!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "谢谢你！"
+  },
+  {
+   "id": "847c9e5d00",
+   "es": "de nada",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "不客气"
+  },
+  {
+   "id": "557d0044e9",
+   "es": "¡Gracias! — De nada.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "谢谢！——不客气。"
+  },
+  {
+   "id": "7864ddcc9f",
+   "es": "perdón",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair",
+    "word.accepted"
+   ],
+   "target": "对不起"
+  },
+  {
+   "id": "df63e6da8c",
+   "es": "lo siento",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "对不起"
+  },
+  {
+   "id": "dac13e7f94",
+   "es": "disculpá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "对不起"
+  },
+  {
+   "id": "147d195cf8",
+   "es": "disculpa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "对不起"
+  },
+  {
+   "id": "370166acd1",
+   "es": "Perdón, profe.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "对不起，老师。"
+  },
+  {
+   "id": "1f830a9365",
+   "es": "no pasa nada",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "没关系"
+  },
+  {
+   "id": "cfb68b4bb7",
+   "es": "no hay problema",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "没关系"
+  },
+  {
+   "id": "3ba6b166bd",
+   "es": "¡Perdón! — No pasa nada.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "对不起！——没关系。"
+  },
+  {
+   "id": "e9058ab198",
+   "es": "yo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "我"
+  },
+  {
+   "id": "8c99e77730",
+   "es": "Me llamo Wang Ming.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "我叫王明。"
+  },
+  {
+   "id": "022f7e9f9b",
+   "es": "tú",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "你"
+  },
+  {
+   "id": "d6c1aaf965",
+   "es": "vos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "你"
+  },
+  {
+   "id": "ffb948556a",
+   "es": "¡Hola!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "你好！"
+  },
+  {
+   "id": "530e4776df",
+   "es": "llamarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "叫"
+  },
+  {
+   "id": "9030c4df6a",
+   "es": "qué",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "什么"
+  },
+  {
+   "id": "8da98da9a0",
+   "es": "¿Cómo te llamas?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "你叫什么名字？"
+  },
+  {
+   "id": "0bfe93928a",
+   "es": "nombre",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "名字"
+  },
+  {
+   "id": "6e52ce99f4",
+   "es": "muy",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair",
+    "word.accepted"
+   ],
+   "target": "很"
+  },
+  {
+   "id": "62bcfc34ce",
+   "es": "Estoy bien.",
+   "kinds": [
+    "word.example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "我很好。"
+  },
+  {
+   "id": "48b3f8392f",
+   "es": "bien",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "好"
+  },
+  {
+   "id": "3ea7bee855",
+   "es": "bueno",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "好"
+  },
+  {
+   "id": "9ba8596b81",
+   "es": "¿y tú?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "你呢"
+  },
+  {
+   "id": "675f3a86c4",
+   "es": "¿y vos?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "你呢"
+  },
+  {
+   "id": "3575616558",
+   "es": "y vos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "你呢"
+  },
+  {
+   "id": "afbe146146",
+   "es": "y tú",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "你呢"
+  },
+  {
+   "id": "20dedab130",
+   "es": "Estoy bien, ¿y tú?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我很好，你呢？"
+  },
+  {
+   "id": "20af4511c7",
+   "es": "también",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "也"
+  },
+  {
+   "id": "c62ca994ad",
+   "es": "Yo también estoy bien.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我也很好。"
+  },
+  {
+   "id": "ecde115cdc",
+   "es": "你好！",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a40c489884",
+   "es": "Saludar y despedirte.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ae0b595b60",
+   "es": "你好 (nǐ hǎo) es «hola». Con un profesor o alguien mayor se usa 您好 (nín hǎo), más respetuoso. Arriba de los caracteres vas a ver el pinyin, que indica cómo se pronuncian. Para escribir el pinyin puedes usar números de tono: ni3 hao3.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ed13ff938c",
+   "es": "¡Adiós!",
+   "kinds": [
+    "example"
+   ],
+   "target": "再见！"
+  },
+  {
+   "id": "e70458f2ff",
+   "es": "Saludas con 你好 y, con respeto, con 您好.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d30d4e7d46",
+   "es": "Te despides con 再见.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "dffd77b68c",
+   "es": "Escribes pinyin con números de tono (ni3 hao3).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8d0e93ca4f",
+   "es": "¿Qué significa «你好»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "35816fef47",
+   "es": "¿Qué significa «再见»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c20f2db3aa",
+   "es": "Escucha y elige lo que oyes",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fe6f0a74ed",
+   "es": "¿Qué significa «老师»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fae62217be",
+   "es": "Une cada palabra con su significado",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "68e1933344",
+   "es": "Completa la frase",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0eeae02b8e",
+   "es": "Para saludar a alguien se puede poner 好 después de su título: 老师好.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "好"
+  },
+  {
+   "id": "4d972cf6e1",
+   "es": "Escribe en pinyin",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e633f4fc79",
+   "es": "Hola",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "nǐ hǎo"
+  },
+  {
+   "id": "c99a71d3a9",
+   "es": "Se escribe nǐ hǎo, pero se pronuncia ní hǎo: dos terceros tonos seguidos, el primero sube.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "nǐ hǎo"
+  },
+  {
+   "id": "229892b5bf",
+   "es": "Adiós",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "zàijiàn"
+  },
+  {
+   "id": "2380b2627b",
+   "es": "Los cuatro tonos",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d2b53e35a3",
+   "es": "Distinguir de oído los cuatro tonos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8b0ef9dc1c",
+   "es": "El mismo sonido con otro tono es otra palabra. 1.º alto y parejo (ā), 2.º sube como una pregunta (á), 3.º baja y vuelve a subir (ǎ), 4.º baja seco (à). Escucha cada palabra y fíjate en la melodía.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "faf06b6a6a",
+   "es": "mamá · cáñamo · caballo · regañar",
+   "kinds": [
+    "example"
+   ],
+   "target": "妈 mā · 麻 má · 马 mǎ · 骂 mà"
+  },
+  {
+   "id": "3f83a45192",
+   "es": "la segunda sílaba es neutra",
+   "kinds": [
+    "example.note"
+   ],
+   "target": "谢谢 xièxie"
+  },
+  {
+   "id": "f810b737ec",
+   "es": "Reconoces los cuatro tonos y el neutro.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8c84935425",
+   "es": "Sabes que un tono distinto cambia la palabra.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "69278d3d7e",
+   "es": "Escucha y elige el tono correcto",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b391aa9de8",
+   "es": "¿Qué significa «谢谢»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3d03f6acd5",
+   "es": "Gracias",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "xièxie"
+  },
+  {
+   "id": "af4ac7d6d6",
+   "es": "La segunda sílaba de 谢谢 es neutra: se dice corta y sin tono (xie4xie5 o xie4xie).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "xièxie"
+  },
+  {
+   "id": "b02c02324c",
+   "es": "Tú",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "nǐ"
+  },
+  {
+   "id": "413ccf7bb5",
+   "es": "谢谢 y 对不起",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "bc7bd1a4e1",
+   "es": "Agradecer, disculparte y responder.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "fa086eefeb",
+   "es": "A 谢谢 (gracias) se responde 不客气 (de nada). A 对不起 (perdón) se responde 没关系 (no pasa nada).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "eafc2d753d",
+   "es": "Respondes 不客气 cuando te agradecen.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a6405ee657",
+   "es": "Te disculpas con 对不起 y respondes 没关系.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "19397e8fa4",
+   "es": "¿Qué significa «不客气»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c0a5d830c2",
+   "es": "¿Qué significa «对不起»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8e5116fbb7",
+   "es": "A: ¡Gracias! B: De nada.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A：谢谢！ B：不客气。"
+  },
+  {
+   "id": "2bfb61c995",
+   "es": "A: ¡Perdón! B: No pasa nada.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A：对不起！ B：没关系。"
+  },
+  {
+   "id": "2de8f7494b",
+   "es": "A 对不起 se responde 没关系; 不客气 es la respuesta a 谢谢.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "没关系"
+  },
+  {
+   "id": "6b433792c8",
+   "es": "De nada",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "bú kèqi"
+  },
+  {
+   "id": "ce282e257a",
+   "es": "不 es bù, pero antes de un cuarto tono se dice bú: bú kèqi.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "bú kèqi"
+  },
+  {
+   "id": "55a7385e6b",
+   "es": "Perdón",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "duìbuqǐ"
+  },
+  {
+   "id": "846588fa03",
+   "es": "我叫…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2c7d078336",
+   "es": "Decir tu nombre y preguntar el de otra persona.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a84023e0e3",
+   "es": "Para decir tu nombre: 我叫 + nombre («yo me llamo…»). Para preguntar: 你叫什么名字？, literalmente «¿tú te llamas qué nombre?». La pregunta va en el mismo lugar que la respuesta.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "fd68b0c5e5",
+   "es": "Te presentas con 我叫 + tu nombre.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "55d9771f81",
+   "es": "Preguntas el nombre con 你叫什么名字？",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ab91f31345",
+   "es": "¿Qué significa «我»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7d53cd9ef5",
+   "es": "¿Qué significa «名字»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ea74947052",
+   "es": "Ordena las palabras",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c9a703c2da",
+   "es": "En chino la palabra de pregunta va donde iría la respuesta: 你叫什么名字？ → 我叫王明。",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "什么"
+  },
+  {
+   "id": "4eeac15ae3",
+   "es": "Yo",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ"
+  },
+  {
+   "id": "0e81c06652",
+   "es": "我很好",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e1c3c08de1",
+   "es": "Decir que estás bien y devolver la pregunta.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "af56d84a38",
+   "es": "Para decir que estás bien: 我很好. En chino no hace falta un verbo «estar» y antes de 好 casi siempre va 很 (muy), aunque se traduce simplemente «bien». Para devolver la pregunta: 你呢？",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "cbd9132bb3",
+   "es": "Dices que estás bien con 我很好.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d0e81a34b6",
+   "es": "Devuelves la pregunta con 你呢？",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f3d509cc7d",
+   "es": "Dices «también» con 也, antes del verbo o adjetivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "880a431220",
+   "es": "¿Qué significa «很»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "399dcc4e9a",
+   "es": "¿Qué significa «也»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "74d1cec65f",
+   "es": "Antes de un adjetivo como 好 se pone 很: 我很好. Sin 很 suena incompleto.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "很"
+  },
+  {
+   "id": "56124a3f16",
+   "es": "也 va después de quién y antes de lo que se dice de esa persona: 我也很好.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "我也很好。"
+  },
+  {
+   "id": "97f59488cb",
+   "es": "¿Y tú?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "nǐ ne"
+  },
+  {
+   "id": "029de4d4f3",
+   "es": "Se dice 我很好 (wǒ hěn hǎo): sin verbo «estar» y con 很 antes de 好.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "wǒ hěn hǎo"
+  }
+ ],
+ "stimuli": {}
+}

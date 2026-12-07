@@ -1,0 +1,126 @@
+{
+  "unit": "a1-u07",
+  "strings": {
+    "b3ed26df7c": "Eating and drinking",
+    "cb70c97a66": "Eat and drink with 吃 and 喝, order with 要, say what you feel like eating with 想.",
+    "38eac34503": "You can say what you eat and drink, order with 要 (and say no with 不要), say what you feel like eating with 想 and say that something is tasty.",
+    "908685142a": "要 and 想 + verb",
+    "640b960b3e": "要 (yào) means “to want” when you ask for something specific: 我要一杯茶. 想 (xiǎng) + verb means “to feel like (doing)”: 我想吃饺子. Both are made negative with 不 (不要, 不想). The verb never changes.",
+    "392eb42bd3": "I want a coffee.",
+    "9e15a617ce": "I feel like eating noodles.",
+    "f5c757994d": "I don't want milk.",
+    "e629b62503": "bú yào",
+    "868507cb69": "to eat",
+    "55febabc17": "I eat rice.",
+    "da3b67e06b": "to drink",
+    "43a4caf12a": "to have (a drink)",
+    "08ee5a2a65": "I drink water.",
+    "754f3bf197": "to want (to order)",
+    "a22b096455": "to want",
+    "16442e8138": "to order",
+    "a3a9c8bed2": "to feel like",
+    "49efefa1bc": "I feel like drinking tea.",
+    "7e6e466f7e": "tea",
+    "93c35f79a9": "I drink tea.",
+    "850f7dc439": "coffee",
+    "25e4131c13": "milk",
+    "b4441a9b8b": "rice",
+    "a427c12804": "noodles",
+    "5a1f3fc53f": "jiaozi (Chinese dumplings)",
+    "dbc35848ac": "jiaozi",
+    "00e18b0941": "Chinese dumplings",
+    "06f1054521": "",
+    "3f59b48027": "dumplings",
+    "dae43767f8": "I feel like eating jiaozi.",
+    "5795b07249": "apple",
+    "dc4a1f117a": "I feel like eating an apple.",
+    "890bb914fd": "to be hungry",
+    "1bdecbe9fa": "hungry",
+    "71813657b5": "I'm hungry.",
+    "d943fae5ad": "tasty (food)",
+    "1d281b3306": "delicious",
+    "cfbbedae74": "tasty",
+    "962d06d3e3": "Jiaozi are very tasty.",
+    "3466269d7e": "吃和喝",
+    "20cade521b": "Say what you eat and drink.",
+    "e34dfbfc14": "吃 (chī) means “to eat” and 喝 (hē) means “to drink.” The word order is like English: 我吃米饭 “I eat rice.” The verb doesn't change for the person or the tense.",
+    "7322177c3e": "Do you drink water?",
+    "cdb283f225": "You say what you eat with 吃 and what you drink with 喝.",
+    "4c826c2518": "You ask questions with 吗 at the end.",
+    "540f5a1610": "What does “吃” mean?",
+    "bd3c118590": "What does “喝” mean?",
+    "a6d5441bd4": "茶、咖啡、牛奶",
+    "b98319fa82": "Name drinks.",
+    "5fa5009108": "Drinks: 茶 (chá) tea, 咖啡 (kāfēi) coffee and 牛奶 (niúnǎi) milk (literally “cow milk”). They're counted with 杯: 一杯茶.",
+    "8fff16bf19": "a (cup of) coffee",
+    "d801a702fd": "You name tea, coffee and milk.",
+    "0a8a717852": "What does “牛奶” mean?",
+    "73473dcc12": "Coffee",
+    "d20737e350": "I drink milk.",
+    "92c0e8f7bf": "我要…",
+    "5cee378478": "Ask for something with 要 and turn it down with 不要.",
+    "6a57ffc748": "要 (yào) means “to want” when you ask for something specific: 我要一杯茶 “I want a tea.” It's the most common way to order in a restaurant or a store. To say no: 不要; since 要 is 4th tone, 不 is said bú.",
+    "12a76ad841": "You order with 要.",
+    "a334a3c2dd": "You say no with 不要 (bú yào).",
+    "966eef9d96": "What does “要” mean?",
+    "b0cfe7483c": "I want a cup of tea.",
+    "beaaf97dbf": "I want two coffees.",
+    "af1beaddbe": "I don't want coffee.",
+    "6b15fc4041": "要 is made negative with 不: 不要. 没 goes with 有.",
+    "4c70c60022": "不 before a 4th tone is said bú: bú yào.",
+    "6f16fbbc08": "我想…",
+    "cd32e7733c": "Say what you feel like eating and that you're hungry.",
+    "07cf99000c": "想 (xiǎng) + verb means “to feel like (doing)”: 我想吃饺子 “I feel like eating jiaozi.” 饿 (è) means “hungry” and works like an adjective: it takes 很 and no 是: 我很饿. Unlike English, there's no “am.”",
+    "183a067be1": "You say what you feel like eating with 想.",
+    "62081370e7": "You say you're hungry with 我很饿.",
+    "d9f4c06cfd": "What does “想” mean?",
+    "d9dd086c01": "What does “饿” mean?",
+    "3e0a2d0b52": "饿 works like an adjective: it takes 很 and no 是.",
+    "6cd8481a5e": "好吃！",
+    "0a15864640": "Say that something is tasty.",
+    "bb7ea09d82": "好吃 (hǎochī) means “tasty” for food: 好 + 吃 (“good to eat”). For drinks, say 好喝. Like any adjective, it takes 很: 饺子很好吃.",
+    "ba96d3f8dc": "Are the apples tasty?",
+    "da0f62fd63": "You say something is tasty with 好吃.",
+    "dfcd9ff524": "You use 好喝 for drinks.",
+    "955259e6c7": "What does “好吃” mean?",
+    "0b79f46a04": "This apple is very tasty.",
+    "8d56f14bef": "Do you feel like eating an apple?"
+  },
+  "accepted": {
+    "吃": [
+      "to have"
+    ],
+    "喝": [
+      "to have"
+    ],
+    "要": [
+      "to want",
+      "would like",
+      "to order"
+    ],
+    "想": [
+      "to want",
+      "would like",
+      "to feel like"
+    ],
+    "米饭": [
+      "cooked rice"
+    ],
+    "饺子": [
+      "dumplings",
+      "jiaozi"
+    ],
+    "好吃": [
+      "delicious",
+      "yummy",
+      "good"
+    ],
+    "饿": [
+      "hungry"
+    ],
+    "面条": [
+      "noodle"
+    ]
+  },
+  "notes": ""
+}

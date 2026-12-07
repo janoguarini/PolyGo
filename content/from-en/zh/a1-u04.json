@@ -1,0 +1,142 @@
+{
+  "unit": "a1-u04",
+  "strings": {
+    "90a8f76cc1": "Family",
+    "81daff47c2": "Name your family members, say how many siblings you have and whose something is.",
+    "0a43bca35d": "You can name your family members, say how many siblings you have (or that you don't have any) and show whose something is with 的.",
+    "4ccae72fd5": "有 / 没有 and the measure word 个",
+    "fb60d4bb44": "有 means “to have,” and it's made negative with 没: 没有 (never 不有). To count people, a measure word (classifier) goes between the number and the noun: 两个哥哥. 个 is the most common one. English has something similar in “two cups of tea,” but Chinese needs it every time.",
+    "4f4ab3ad4c": "I have two older brothers.",
+    "81791282a8": "I don't have any younger sisters.",
+    "b058a80c06": "family / home",
+    "d368c2ac7f": "family",
+    "b3813027ed": "home",
+    "24ee3c4794": "There are four people in my family.",
+    "d193df4aee": "dad",
+    "26709765e7": "father",
+    "ff53d9df69": "My dad is a teacher.",
+    "d99468a541": "mother",
+    "efa04f1aa9": "My mom is fine.",
+    "fbca9e883d": "older brother",
+    "6e060ae23e": "He's my older brother.",
+    "8a6fff92da": "older sister",
+    "014f8f68ee": "I have an older sister.",
+    "dc115ce4c2": "younger brother",
+    "9df541eadf": "My younger brother is eight years old.",
+    "07b703cea4": "younger sister",
+    "1e8b4a94a3": "She's my younger sister.",
+    "dcbf611fa5": "to have",
+    "fbda56f6ef": "to not have",
+    "6cf445d10d": "measure word (for people and things)",
+    "d2ab9dc65c": "measure word",
+    "c9ea410900": "two older sisters",
+    "dff24396cd": "'s (possession)",
+    "717ce6a67f": "my friend",
+    "9159402996": "we",
+    "a3db55ab78": "",
+    "e14fdbf57c": "We're friends.",
+    "868a925d82": "爸爸妈妈",
+    "3a998247a4": "Name your dad and mom.",
+    "97570920d5": "爸爸 (bàba) and 妈妈 (māma) are dad and mom; the second syllable is neutral. With close family you say 我妈妈 “my mom,” with nothing in between. 家 means “family” or “home.”",
+    "5057007417": "You name your dad and mom.",
+    "d141ba5f8b": "You say “my mom” with 我妈妈.",
+    "22054ddd44": "What does “爸爸” mean?",
+    "f4cbb245df": "What does “妈妈” mean?",
+    "5d47b0a35d": "妈 is 1st tone (mā); the second syllable is neutral.",
+    "d76a410409": "My mom is a teacher.",
+    "014d7fe5e3": "My mom",
+    "fe4cc6cb53": "Dad",
+    "e72b22a402": "哥哥、姐姐、弟弟、妹妹",
+    "e40e824e03": "Name your siblings by age.",
+    "b7c3c493a4": "Chinese has no single word for “brother” or “sister”: you always say whether they're older or younger. 哥哥 older brother, 姐姐 older sister, 弟弟 younger brother, 妹妹 younger sister.",
+    "b35c52d15f": "You name your siblings by whether they're older or younger.",
+    "218182e49f": "You introduce a sibling with 他是我….",
+    "0136f6118b": "What does “哥哥” mean?",
+    "ebb1cf0147": "What does “妹妹” mean?",
+    "98acdfe72f": "哥哥 is your older brother; 弟弟 is your younger one.",
+    "fda209d7c6": "Older brother",
+    "154017a22b": "我有…",
+    "a9b0c3c460": "Say how many siblings you have with 有 and 个.",
+    "b52bfb4324": "有 (yǒu) means “to have.” To count people, 个 goes between the number and the noun: 两个哥哥 “two older brothers.” Here “two” is 两. Before 个, 一 is said yí: 一个 (yí ge).",
+    "3b161cbda4": "I have a younger brother.",
+    "2e29611012": "yí ge",
+    "d05aa41428": "You say you have something with 有.",
+    "e4a8bc9f21": "You count people with number + 个.",
+    "7c81518b3a": "What does “有” mean?",
+    "203744c14f": "“To have” is 有. 是 is “to be.”",
+    "9fd73a82dd": "I have two older sisters.",
+    "353414bba4": "The measure word 个 goes between the number and the person: 两个姐姐.",
+    "38008ff505": "I have two younger sisters.",
+    "b54d89acf2": "一 before 个 is said yí: yí ge.",
+    "d70d5205a0": "“Two” before 个 is 两 (liǎng), not 二.",
+    "f127804b92": "没有",
+    "9b0f4de053": "Say you don't have something and ask if someone has it.",
+    "6298e6d266": "有 is always made negative with 没: 没有 (méiyǒu). “不有” doesn't exist. To ask: 你有姐姐吗？",
+    "ce2403ddd7": "Do you have an older sister?",
+    "263045b40b": "You make 有 negative with 没有.",
+    "0d19251576": "You ask if someone has something with 有…吗？",
+    "52eca0fbd7": "What does “没有” mean?",
+    "26a27987ec": "I don't have any older sisters.",
+    "3464f47881": "有 is made negative with 没: 没有. “不有” is a very common mistake.",
+    "4312844b3d": "I don't have any older brothers.",
+    "738119fced": "Do you have a younger brother?",
+    "39cbfc30c8": "I don't have any younger brothers.",
+    "d94b487ae3": "With 有, the negative is 没: 我没有弟弟.",
+    "a09d8f0034": "我的 and 我们家",
+    "899d497c6f": "Show whose something is with 的 and count your family.",
+    "92f4750d0e": "的 (de) shows whose something is, like English “'s”: 我的朋友 “my friend,” 老师的家 “the teacher's home.” With close family it's usually left out: 我妈妈. 我们家 means “our family.”",
+    "3e556130e1": "There are four people in our family.",
+    "23b267b13c": "You show whose something is with 的.",
+    "b48e1625d8": "You say how many people are in your family with 家有 … 个人.",
+    "e049fd50c3": "What does “的” mean?",
+    "d5ee1f8585": "What does “我们” mean?",
+    "ae2a1157f8": "的 links the owner to what they have: 我的朋友 “my friend.”",
+    "138b60989c": "There are five people in our family.",
+    "e56b8590e9": "My friend",
+    "d2dab6d1df": "You can also say 四口人, with the measure word 口, used for families.",
+    "1beda43ddd": "Your family",
+    "4594d8f7dd": "Describe your family: how many people there are, which siblings you have and which you don't. You can write in characters or in pinyin with spaces between words (with tone marks, tone numbers or no tones).",
+    "06644df724": "You say what you have with 有 + number + 个",
+    "5a9912294e": "You say something you don't have (没有)",
+    "18f5685776": "I use 个 after the number.",
+    "cdf294967c": "I make 有 negative with 没有 (never 不有)."
+  },
+  "accepted": {
+    "爸爸": [
+      "father",
+      "daddy",
+      "papa"
+    ],
+    "妈妈": [
+      "mother",
+      "mommy",
+      "mum"
+    ],
+    "家": [
+      "house"
+    ],
+    "哥哥": [
+      "big brother"
+    ],
+    "姐姐": [
+      "big sister"
+    ],
+    "弟弟": [
+      "little brother"
+    ],
+    "妹妹": [
+      "little sister"
+    ],
+    "没有": [
+      "don't have",
+      "not have"
+    ],
+    "个": [
+      "classifier"
+    ],
+    "的": [
+      "of"
+    ]
+  },
+  "notes": ""
+}

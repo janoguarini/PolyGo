@@ -10,6 +10,9 @@ import { PT_B1_WRITING_TASKS } from '../pt/b1';
 import { PT_WRITING_TASKS } from '../pt/writing';
 import { PT_LEVELS } from '../pt-course';
 import type { Level, UnitDef } from '../types';
+import { ZH_B1_WRITING_TASKS } from '../zh/b1';
+import { ZH_WRITING_TASKS } from '../zh/writing';
+import { ZH_LEVELS } from '../zh-course';
 import type { FromEnTarget } from './namespaces';
 
 /**
@@ -83,6 +86,19 @@ const SOURCES: Partial<Record<FromEnTarget, () => TargetSource>> = {
       ...fromLevels(PT_LEVELS),
     ],
     writing: withUnits('pt', [...PT_WRITING_TASKS, ...PT_B1_WRITING_TASKS]),
+  }),
+  // Chino: A1 U1–U12 del piloto y después A1 U13–U16, A2 y B1 (content/zh-course.ts).
+  zh: () => ({
+    units: [
+      ...fromLevels([
+        {
+          level: 'A1',
+          units: CURRICULUM_PATH.filter((p) => p.language === 'zh').map((p) => ({ unit: p.unit })),
+        },
+      ]),
+      ...fromLevels(ZH_LEVELS),
+    ],
+    writing: withUnits('zh', [...ZH_WRITING_TASKS, ...ZH_B1_WRITING_TASKS]),
   }),
 };
 

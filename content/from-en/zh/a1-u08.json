@@ -1,0 +1,157 @@
+{
+  "unit": "a1-u08",
+  "strings": {
+    "3da90a7818": "Every day",
+    "2d60929381": "Describe your routine: getting up, having breakfast, working or studying, with the time word before the verb.",
+    "2723bffde4": "You can say what you do on a normal day (起床, 工作, 学习, 睡觉) and when (每天, 早上, 晚上), with the time before the verb.",
+    "36cce938f9": "Time before the verb",
+    "55589cf993": "In Chinese, the time word goes before the verb, never at the end like in English: 我每天学习中文 (“I every day study Chinese”). It can also go at the start of the sentence: 早上我喝咖啡. The verb never changes.",
+    "83a479a92d": "I study Chinese every day.",
+    "519036b2fd": "In the morning I drink coffee.",
+    "5bc54bcf9e": "I watch TV in the evening.",
+    "6df536c8f6": "every day",
+    "75622e7e4d": "each day",
+    "208b49bfd4": "in the morning",
+    "b9c28a8ef5": "",
+    "f78732d7da": "in the afternoon",
+    "3a2e9466be": "",
+    "9dfe5c0fe5": "I work in the afternoon.",
+    "17e8703178": "in the evening",
+    "ff7ac10e3e": "at night",
+    "c30a1ee17f": "to get up",
+    "4eead89044": "I get up in the morning.",
+    "4948388a01": "breakfast",
+    "92c85df9f9": "I have breakfast.",
+    "b0a4d86b9c": "to work",
+    "96c39f73a9": "job",
+    "48284f3c1f": "He works at home.",
+    "efaed1fbd9": "to study",
+    "f3f41833b8": "to watch / to read",
+    "d57ff0a999": "to watch",
+    "cf542ada13": "to see",
+    "f13f8e16a9": "to read",
+    "172def95a4": "I read in the evening.",
+    "156cbdc95b": "TV",
+    "9a767c45d4": "television",
+    "2d6e0ba075": "to speak",
+    "2cd0f4308f": "to say",
+    "340a7aadd2": "Do you speak Chinese?",
+    "7057dc0f3b": "to cook",
+    "a77b05bdbc": "Mom often cooks.",
+    "931bd8c8cc": "to sleep",
+    "82b9388299": "I sleep at night.",
+    "d1b6e00f8d": "at home",
+    "e73c8c4f3a": "then",
+    "5ac675ba63": "after that",
+    "a09cfc13a7": "I get up and then I have breakfast.",
+    "5ded7256bd": "often",
+    "505511e9c3": "",
+    "1fc9374e66": "",
+    "443c700936": "frequently",
+    "97548b2e28": "I often cook.",
+    "c6fe2eb2c9": "早上",
+    "6748ff21ad": "Describe how your day starts.",
+    "4ff9e1215b": "起床 (qǐchuáng) means “to get up.” 早饭 (zǎofàn) means “breakfast”: 吃早饭 is “to have breakfast.” 早上 (zǎoshang) “in the morning” goes before the verb: 我早上起床.",
+    "771b2b6458": "In the morning I have breakfast.",
+    "73e6242765": "You say you get up with 起床.",
+    "cc29e444a9": "You put the time before the verb.",
+    "fc10ebda00": "What does “早上” mean?",
+    "c258437ca5": "What does “早饭” mean?",
+    "4d6d73822b": "The time goes before the verb: 我早上吃早饭.",
+    "4dec0b5788": "工作和学习",
+    "72d40126f3": "Say whether you work or study.",
+    "dd205122ac": "工作 (gōngzuò) means “to work” and also “job.” 学习 (xuéxí) means “to study”: 学 is the same as in 学生 (student). 在家 (zài jiā) means “at home,” and it goes before the verb: 我在家工作.",
+    "eab2ec69ed": "I study Chinese.",
+    "3ad50a18be": "You say whether you work or study.",
+    "486c15c9f8": "You say where with 在家 before the verb.",
+    "c976ad7997": "What does “学习” mean?",
+    "efaa0cd1de": "I work at home.",
+    "15a1652a19": "The place with 在 goes before the verb: 我在家工作.",
+    "0d27502e84": "看和说",
+    "ab315104a7": "Say what you watch, read and speak.",
+    "e0c0dee7e8": "看 (kàn) means “to watch, to look at”: 看电视 “to watch TV.” With a book it means “to read”: 看书. 说 (shuō) means “to speak, to say”: 说中文 “to speak Chinese.”",
+    "91a60042a4": "You use 看 for watching TV and reading a book.",
+    "31bde516f4": "You say what language you speak with 说.",
+    "4d4dc4c715": "What does “看” mean?",
+    "932a75dbeb": "What does “说” mean?",
+    "931d4b6fae": "下午和晚上",
+    "111d33232b": "Say what you do in the afternoon and in the evening.",
+    "82312b8f46": "下午 (xiàwǔ) means “in the afternoon” and 晚上 (wǎnshang) “in the evening / at night.” 做饭 (zuò fàn) means “to cook” and 睡觉 (shuìjiào) “to sleep.” The time always comes first: 我晚上做饭.",
+    "7399e3a77f": "I cook in the evening.",
+    "83bf9c6fd2": "You say what you do in the afternoon and in the evening.",
+    "6fea017116": "You say that you cook and that you sleep.",
+    "ccd078fa01": "What does “下午” mean?",
+    "7831f7e5cf": "I study in the afternoon.",
+    "eea1694c23": "每天",
+    "fcad55689e": "Describe your routine in order.",
+    "e146992bc9": "每天 (měitiān) means “every day”; 常常 (chángcháng) “often”; 然后 (ránhòu) “then.” 每天 and 常常 go before the verb: 我每天学习, 我常常做饭.",
+    "d5a671363c": "You describe your routine with 每天 and 然后.",
+    "1cee8043a0": "You put 常常 before the verb.",
+    "5404346047": "What does “每天” mean?",
+    "7177ab7e2e": "What does “然后” mean?",
+    "c3cc18ab86": "每天 goes before the verb, not at the end.",
+    "14c4bd1118": "Your day",
+    "3a733c18f9": "Describe what you do every day: in the morning, in the afternoon and in the evening. You can write in characters or in pinyin with spaces between words (with tone marks, tone numbers or no tones).",
+    "1a31072288": "You say what you do in the morning (早上)",
+    "761e8e7e79": "You put things in order with 然后",
+    "a12770caa8": "The time of day goes before the verb.",
+    "10d15366ee": "I use 然后 to say what I do next."
+  },
+  "accepted": {
+    "每天": [
+      "every day",
+      "daily",
+      "each day"
+    ],
+    "早上": [
+      "morning"
+    ],
+    "下午": [
+      "afternoon"
+    ],
+    "晚上": [
+      "evening",
+      "at night",
+      "night",
+      "in the evening"
+    ],
+    "工作": [
+      "job",
+      "work"
+    ],
+    "看": [
+      "to look at",
+      "to read",
+      "to watch"
+    ],
+    "说": [
+      "to say",
+      "to talk"
+    ],
+    "做饭": [
+      "to make a meal"
+    ],
+    "睡觉": [
+      "to go to bed"
+    ],
+    "然后": [
+      "afterwards",
+      "after that",
+      "next"
+    ],
+    "常常": [
+      "frequently"
+    ],
+    "电视": [
+      "television"
+    ],
+    "早饭": [
+      "breakfast"
+    ],
+    "起床": [
+      "to get out of bed",
+      "to wake up"
+    ]
+  },
+  "notes": ""
+}

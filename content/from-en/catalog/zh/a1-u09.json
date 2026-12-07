@@ -1,0 +1,745 @@
+{
+ "unit": "a1-u09",
+ "level": "A1",
+ "titleTarget": "时间",
+ "strings": [
+  {
+   "id": "ca0abd3414",
+   "es": "La hora y los días",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "时间"
+  },
+  {
+   "id": "f77ecddd10",
+   "es": "Preguntar y decir la hora con 几点, los días con 星期 y la fecha con 月 y 号.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "225fbbe86e",
+   "es": "Puedes preguntar y decir la hora (现在几点？八点半), decir a qué hora haces algo, nombrar los días con 星期 y decir la fecha.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "dcef9b303f",
+   "es": "几点, 星期几 y 几月几号",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "ec8f4a18ab",
+   "es": "La hora es número + 点: 八点 (las ocho), 八点半 (ocho y media), 八点十分 (ocho y diez). Las dos son 两点, no 二点. Los días son 星期 + número: 星期一 es lunes; el domingo es 星期天. Para preguntar se pone 几 donde va el número: 几点？星期几？几月几号？",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "6ec38ec248",
+   "es": "¿Qué hora es? Son las ocho y media.",
+   "kinds": [
+    "example"
+   ],
+   "target": "现在几点？现在八点半。"
+  },
+  {
+   "id": "0d9f55d9cb",
+   "es": "¿Qué día es hoy? Hoy es lunes.",
+   "kinds": [
+    "example"
+   ],
+   "target": "今天星期几？今天星期一。"
+  },
+  {
+   "id": "a6e39690cc",
+   "es": "Hoy es 3 de mayo.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "今天五月三号。"
+  },
+  {
+   "id": "078f91fbc8",
+   "es": "ahora",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "现在"
+  },
+  {
+   "id": "6d8a51741a",
+   "es": "¿Qué hora es (ahora)?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "现在几点？"
+  },
+  {
+   "id": "309a6d42ac",
+   "es": "¿qué hora?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "几点"
+  },
+  {
+   "id": "3d80da8002",
+   "es": "¿a qué hora?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "几点"
+  },
+  {
+   "id": "08d07a783a",
+   "es": "¿Qué hora es?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "现在几点？"
+  },
+  {
+   "id": "d0d692b489",
+   "es": "hora (del reloj)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "点"
+  },
+  {
+   "id": "c2c411e8e9",
+   "es": "en punto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "点"
+  },
+  {
+   "id": "3e77215b4c",
+   "es": "Son las ocho.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "现在八点。"
+  },
+  {
+   "id": "a9c7513238",
+   "es": "media (hora)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "半"
+  },
+  {
+   "id": "82a8a10e7c",
+   "es": "y media",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "半"
+  },
+  {
+   "id": "d22f559988",
+   "es": "mitad",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "半"
+  },
+  {
+   "id": "c16e55a0d1",
+   "es": "Son las tres y media.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "现在三点半。"
+  },
+  {
+   "id": "aeb6183e32",
+   "es": "minutos",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "分"
+  },
+  {
+   "id": "27da2b9dff",
+   "es": "minuto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "分"
+  },
+  {
+   "id": "0d5836c162",
+   "es": "las ocho y diez",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "八点十分"
+  },
+  {
+   "id": "02fe327721",
+   "es": "semana",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "星期"
+  },
+  {
+   "id": "c956be9abf",
+   "es": "una semana",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "一个星期"
+  },
+  {
+   "id": "6020ac9750",
+   "es": "lunes",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "星期一"
+  },
+  {
+   "id": "fe8094e67c",
+   "es": "Hoy es lunes.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "今天星期一。"
+  },
+  {
+   "id": "5b456b3ff1",
+   "es": "viernes",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "星期五"
+  },
+  {
+   "id": "4350b1e8f6",
+   "es": "Mañana es viernes.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "明天星期五。"
+  },
+  {
+   "id": "04bc66d1db",
+   "es": "sábado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "星期六"
+  },
+  {
+   "id": "da7d453cc8",
+   "es": "El sábado estoy en casa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "星期六我在家。"
+  },
+  {
+   "id": "7800630f3d",
+   "es": "domingo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "星期天"
+  },
+  {
+   "id": "7955854fd6",
+   "es": "El domingo duermo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "星期天我睡觉。"
+  },
+  {
+   "id": "b40f9b6bd6",
+   "es": "hoy",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "今天"
+  },
+  {
+   "id": "15e48e9dfa",
+   "es": "mañana (el día siguiente)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "明天"
+  },
+  {
+   "id": "ff87c6b08e",
+   "es": "Mañana es sábado.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "明天星期六。"
+  },
+  {
+   "id": "7fba6b396b",
+   "es": "ayer",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "昨天"
+  },
+  {
+   "id": "529a32c07f",
+   "es": "Ayer fue domingo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "昨天星期天。"
+  },
+  {
+   "id": "d9c1178307",
+   "es": "fin de semana",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "周末"
+  },
+  {
+   "id": "b1fb729d00",
+   "es": "El fin de semana estoy en casa.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "周末我在家。"
+  },
+  {
+   "id": "f1308241eb",
+   "es": "mes",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "月"
+  },
+  {
+   "id": "a9d5fd4cb7",
+   "es": "mayo (el mes cinco)",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "五月"
+  },
+  {
+   "id": "8d0922bde6",
+   "es": "día (del mes)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "号"
+  },
+  {
+   "id": "6feb4bf104",
+   "es": "现在几点？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d642d5fbad",
+   "es": "Preguntar y decir la hora en punto.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c6e83635a5",
+   "es": "现在 (xiànzài) es «ahora». Para preguntar la hora: 现在几点？ Se responde con número + 点: 现在八点. No hace falta verbo. Las dos son 两点, no 二点.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "195f9bf32a",
+   "es": "Son las dos.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "现在两点。"
+  },
+  {
+   "id": "d3cccbd22f",
+   "es": "liǎng diǎn",
+   "kinds": [
+    "example.note"
+   ],
+   "target": "现在两点。"
+  },
+  {
+   "id": "6542ae9792",
+   "es": "Preguntas la hora con 现在几点？",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a93c9a57c7",
+   "es": "Dices la hora con número + 点 (y 两点).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b9d19ff021",
+   "es": "¿Qué significa «现在»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cb78a55fb2",
+   "es": "¿Qué significa «几点»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0b72c7e419",
+   "es": "Para la hora, las dos son 两点, no 二点.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "两"
+  },
+  {
+   "id": "73bbfb2603",
+   "es": "半和分",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2b2abb8966",
+   "es": "Decir la hora con media y con minutos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "19925d0c65",
+   "es": "Y media es 半 (bàn): 三点半. Los minutos son número + 分 (fēn): 八点十分 «ocho y diez». La hora siempre va antes que los minutos.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6b21a14918",
+   "es": "Dices y media con 半.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "696fa54fb9",
+   "es": "Dices minutos con 分.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1c53295fd9",
+   "es": "¿Qué significa «半»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d14f223dff",
+   "es": "¿Qué significa «分»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c029edec56",
+   "es": "Son las nueve y media.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "现在九点半。"
+  },
+  {
+   "id": "c3ed46b466",
+   "es": "las seis y cinco",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "liù diǎn wǔ fēn"
+  },
+  {
+   "id": "0e09a1317e",
+   "es": "几点…？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "866fb37203",
+   "es": "Decir a qué hora haces algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "50f791ae95",
+   "es": "Para decir a qué hora haces algo, la hora va antes del verbo, como las demás palabras de tiempo: 我七点起床 «me levanto a las siete». Para preguntar: 你几点工作？",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c83ab9681a",
+   "es": "Me levanto a las siete.",
+   "kinds": [
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "我七点起床。"
+  },
+  {
+   "id": "90e19ecbc4",
+   "es": "¿A qué hora trabajas?",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "你几点工作？"
+  },
+  {
+   "id": "079be76192",
+   "es": "Dices a qué hora haces algo con la hora antes del verbo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "48ad708b0a",
+   "es": "Preguntas con 几点 + verbo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "97d506fdce",
+   "es": "¿A qué hora desayunas?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你几点吃早饭？"
+  },
+  {
+   "id": "092bca3c07",
+   "es": "Trabajo a las nueve.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我九点工作。"
+  },
+  {
+   "id": "8fac830ebd",
+   "es": "La hora va antes del verbo: 我九点工作.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "我九点工作。"
+  },
+  {
+   "id": "f64ef62ad3",
+   "es": "星期几？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7ac911b2e7",
+   "es": "Nombrar los días de la semana.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "66f457483c",
+   "es": "Los días son 星期 (xīngqī, «semana») + número: 星期一 lunes, 星期二 martes… hasta 星期六 sábado. El domingo es 星期天. Para preguntar el día: 今天星期几？ (sin verbo).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a9a200ed18",
+   "es": "¿Qué día es hoy?",
+   "kinds": [
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "今天星期几？"
+  },
+  {
+   "id": "1192304b4e",
+   "es": "Nombras los días con 星期 + número.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e091741eeb",
+   "es": "Sabes que el domingo es 星期天.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fc3a7490bd",
+   "es": "¿Qué significa «星期一»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bd539dd597",
+   "es": "martes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "36c0ea4013",
+   "es": "¿Qué significa «星期天»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "27edafd64f",
+   "es": "¿Qué significa «星期»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5b20116965",
+   "es": "Se pregunta con 几 donde va el número: 星期几？",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "几"
+  },
+  {
+   "id": "4e5980ac93",
+   "es": "今天、明天、昨天",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "02a2aa8b47",
+   "es": "Hablar de hoy, mañana, ayer y la fecha.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0cf42f5e8f",
+   "es": "今天 (jīntiān) hoy, 明天 (míngtiān) mañana, 昨天 (zuótiān) ayer: los tres terminan en 天 «día». La fecha va de grande a chico: mes + 月, día + 号. 五月三号 es «3 de mayo».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3b83a4013d",
+   "es": "Distingues 今天, 明天 y 昨天.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "be365798d7",
+   "es": "Dices la fecha con 月 y 号.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d31ed2a7d1",
+   "es": "¿Qué significa «明天»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "188d49d18a",
+   "es": "明天 es el día siguiente; «por la mañana» es 早上.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "明天"
+  },
+  {
+   "id": "8d33bc4ebc",
+   "es": "¿Qué significa «昨天»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "db3202dd63",
+   "es": "¿Qué significa «周末»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  }
+ ],
+ "stimuli": {}
+}

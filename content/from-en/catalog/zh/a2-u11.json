@@ -1,0 +1,1245 @@
+{
+ "unit": "a2-u11",
+ "level": "A2",
+ "titleTarget": "节日 Festivals and customs",
+ "strings": [
+  {
+   "id": "d371e23d1b",
+   "es": "Cultura y costumbres chinas",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "节日 Festivals and customs"
+  },
+  {
+   "id": "518fbbcd7d",
+   "es": "El Año Nuevo chino, la Fiesta de Medio Otoño, regalos y tradiciones, por qué y en qué orden.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "8daac01569",
+   "es": "Puedes contar cómo se festeja el Año Nuevo chino y la Fiesta de Medio Otoño, preguntar y explicar por qué, decir en qué orden se hacen las cosas y hablar de regalos.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "63752965d2",
+   "es": "为什么 · 因为…所以… · 先…再… · adjetivos repetidos",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "eafe046773",
+   "es": "为什么 pregunta «¿por qué?» y se responde con 因为 (porque); 所以 es «por eso», y los dos se pueden usar juntos. 先 A 再 B es «primero A y después B». Algunos adjetivos se repiten para sonar más vivos: 甜甜的 (dulcecito).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "1fbc567887",
+   "es": "Como llueve, no voy.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "因为下雨了，所以我不去。"
+  },
+  {
+   "id": "1e4b89220d",
+   "es": "Primero comemos y después miramos la tele.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "我们先吃饭，再看电视。"
+  },
+  {
+   "id": "c63366833d",
+   "es": "Los pasteles de luna son dulcecitos y muy ricos.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "月饼甜甜的，很好吃。"
+  },
+  {
+   "id": "9403dd63d9",
+   "es": "Año Nuevo chino",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "春节"
+  },
+  {
+   "id": "d61063b288",
+   "es": "Fiesta de la Primavera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "春节"
+  },
+  {
+   "id": "bf33b27cd0",
+   "es": "Año Nuevo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "春节"
+  },
+  {
+   "id": "c9404b024c",
+   "es": "En Año Nuevo chino tenemos vacaciones.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "春节的时候我们放假。"
+  },
+  {
+   "id": "539c13444a",
+   "es": "festejar el Año Nuevo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "过年"
+  },
+  {
+   "id": "8d890e5097",
+   "es": "pasar el Año Nuevo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "过年"
+  },
+  {
+   "id": "128d5495ef",
+   "es": "¿Dónde pasas el Año Nuevo?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "你在哪儿过年？"
+  },
+  {
+   "id": "6100f5714d",
+   "es": "tener vacaciones",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "放假"
+  },
+  {
+   "id": "b9b46c3318",
+   "es": "estar de vacaciones",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "放假"
+  },
+  {
+   "id": "94633901c3",
+   "es": "vacaciones",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "放假"
+  },
+  {
+   "id": "196468d8a7",
+   "es": "sobre rojo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "红包"
+  },
+  {
+   "id": "d6aa06fdfb",
+   "es": "sobre rojo con dinero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "红包"
+  },
+  {
+   "id": "3abc6b82e6",
+   "es": "¡Todos los chicos reciben un sobre rojo!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "孩子都有红包！"
+  },
+  {
+   "id": "4eef8f10e6",
+   "es": "Fiesta de Medio Otoño",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "中秋节"
+  },
+  {
+   "id": "9805f50e90",
+   "es": "Fiesta de la Luna",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "中秋节"
+  },
+  {
+   "id": "52d32a504d",
+   "es": "En la Fiesta de Medio Otoño comemos pasteles de luna.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "中秋节我们吃月饼。"
+  },
+  {
+   "id": "f6262b2e20",
+   "es": "pastel de luna",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "月饼"
+  },
+  {
+   "id": "6cf0cec32c",
+   "es": "pasteles de luna",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "月饼"
+  },
+  {
+   "id": "3f99f76fb1",
+   "es": "fiesta (día festivo)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "节日"
+  },
+  {
+   "id": "bd936cfa34",
+   "es": "feriado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "节日"
+  },
+  {
+   "id": "8f9c5644bc",
+   "es": "festividad",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "节日"
+  },
+  {
+   "id": "2c7db8991a",
+   "es": "El Año Nuevo es la fiesta más grande de China.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "春节是中国最大的节日。"
+  },
+  {
+   "id": "bb4bcca0b7",
+   "es": "tradición",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "word.accepted"
+   ],
+   "target": "传统"
+  },
+  {
+   "id": "1320643bee",
+   "es": "tradicional",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "传统"
+  },
+  {
+   "id": "54545b5a05",
+   "es": "Comer jiaozi es una tradición del Año Nuevo.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "吃饺子是春节的传统。"
+  },
+  {
+   "id": "e78523ff55",
+   "es": "regalar",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "送"
+  },
+  {
+   "id": "a2eb0106ea",
+   "es": "obsequiar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "送"
+  },
+  {
+   "id": "b246d5ec1d",
+   "es": "Le quiero hacer un regalo a mamá.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我想送妈妈一个礼物。"
+  },
+  {
+   "id": "1a78c2c9d1",
+   "es": "regalo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "礼物"
+  },
+  {
+   "id": "0e779c4acc",
+   "es": "obsequio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "礼物"
+  },
+  {
+   "id": "7fde2ecf12",
+   "es": "¿por qué?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "为什么"
+  },
+  {
+   "id": "45bbc6806c",
+   "es": "por qué",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "为什么"
+  },
+  {
+   "id": "d96d8bf867",
+   "es": "¿Por qué no vas?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "你为什么不去？"
+  },
+  {
+   "id": "0ecb91a89d",
+   "es": "porque",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "因为"
+  },
+  {
+   "id": "ea3dc747f1",
+   "es": "como",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "因为"
+  },
+  {
+   "id": "9410b07246",
+   "es": "por eso",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair",
+    "word.accepted"
+   ],
+   "target": "所以"
+  },
+  {
+   "id": "c38e30ff24",
+   "es": "así que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "所以"
+  },
+  {
+   "id": "ed0c4cfaf1",
+   "es": "entonces",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "所以"
+  },
+  {
+   "id": "3a4be20d7e",
+   "es": "Estoy cansado, por eso quiero descansar.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "我很累，所以我想休息。"
+  },
+  {
+   "id": "8ffbcf002e",
+   "es": "primero",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "先"
+  },
+  {
+   "id": "89a37b9b21",
+   "es": "después (otra vez)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "再"
+  },
+  {
+   "id": "c027ba1919",
+   "es": "otra vez",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "再"
+  },
+  {
+   "id": "7bdb86c609",
+   "es": "de nuevo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "再"
+  },
+  {
+   "id": "fe8199ceb5",
+   "es": "Primero la tarea y después juegas.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "先写作业，再玩游戏。"
+  },
+  {
+   "id": "33e6521013",
+   "es": "interesante",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "有意思"
+  },
+  {
+   "id": "dae7cbd759",
+   "es": "entretenido",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "有意思"
+  },
+  {
+   "id": "3e1ab0f835",
+   "es": "divertido",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "有意思"
+  },
+  {
+   "id": "5f2b59c04a",
+   "es": "Las fiestas chinas son muy interesantes.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "中国的节日很有意思。"
+  },
+  {
+   "id": "48eb870b39",
+   "es": "春节",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "72ae2f5320",
+   "es": "Contar cómo se festeja el Año Nuevo chino.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f1b1b92db3",
+   "es": "春节 es el Año Nuevo chino (en enero o febrero, según la luna) y 过年, festejarlo. Todos 放假 (tienen vacaciones) y muchos vuelven a su ciudad. A los chicos se les da un 红包: un sobre rojo con dinero.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6a0149e9bd",
+   "es": "En Año Nuevo los chicos reciben sobres rojos.",
+   "kinds": [
+    "example"
+   ],
+   "target": "孩子过年的时候有红包。"
+  },
+  {
+   "id": "9f0894477d",
+   "es": "Hablas del 春节 y de 过年.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "220b177c73",
+   "es": "Sabes qué es un 红包.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f8f5ad6f0d",
+   "es": "¿Qué significa «春节»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c101cea609",
+   "es": "¿Qué significa «红包»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "458fedb60d",
+   "es": "bolso rojo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d64c09bdb3",
+   "es": "En Año Nuevo, todos los chicos reciben un sobre rojo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "春节的时候，孩子都有红包。"
+  },
+  {
+   "id": "3bfd1aa0f2",
+   "es": "¿Tienes vacaciones en Año Nuevo chino? (Responde que sí.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "春节的时候你放假吗？"
+  },
+  {
+   "id": "395ba1f4ad",
+   "es": "En Año Nuevo chino vuelvo a casa.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "chūnjié de shíhou wǒ huí jiā"
+  },
+  {
+   "id": "efbc629d39",
+   "es": "为什么？因为…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8a478c2399",
+   "es": "Preguntar y explicar por qué.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5458778244",
+   "es": "为什么 es «¿por qué?». Se responde con 因为 (porque), y 所以 es «por eso». En chino se usan juntos sin problema: 因为下雨了，所以我不去.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6b1258e334",
+   "es": "Preguntas con 为什么.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f7d9c548c3",
+   "es": "Explicas con 因为…所以….",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d069fc031d",
+   "es": "¿Qué significa «为什么»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ce08172fe0",
+   "es": "¿cuándo?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e48ffa14cf",
+   "es": "¿Qué significa «所以»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0db9df7d8e",
+   "es": "pero",
+   "kinds": [
+    "exercise.option",
+    "word.translation",
+    "exercise.pair"
+   ]
+  },
+  {
+   "id": "4bd2878a7e",
+   "es": "Como me enfermé, no fui.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "因为我生病了，所以没去。"
+  },
+  {
+   "id": "c42dd86c9a",
+   "es": "¿Por qué estudias chino? (Responde que porque te gusta China.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你为什么学中文？"
+  },
+  {
+   "id": "51d236da29",
+   "es": "Como estoy ocupado, no voy.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "yīnwèi wǒ hěn máng, suǒyǐ wǒ bú qù"
+  },
+  {
+   "id": "dd86e3bfa7",
+   "es": "中秋节",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8d1d7075ca",
+   "es": "Hablar de la Fiesta de Medio Otoño y de las fiestas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e93a9850d9",
+   "es": "中秋节 es la Fiesta de Medio Otoño: la familia se junta, mira la luna llena y come 月饼 (pasteles de luna). 节日 es una fiesta o feriado. Algunos adjetivos se repiten para sonar más vivos: 甜甜的 (dulcecito).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "696af44a1a",
+   "es": "Hablas del 中秋节 y los 月饼.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3e25bb0c61",
+   "es": "Reconoces adjetivos repetidos como 甜甜的.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7835cc2edf",
+   "es": "¿Qué significa «月饼»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d499244027",
+   "es": "¿Qué significa «节日»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "dedada6c0d",
+   "es": "Algunos adjetivos se repiten (甜甜的) para sonar más vivos y cariñosos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "甜"
+  },
+  {
+   "id": "12e9f41161",
+   "es": "¿Qué comen en la Fiesta de Medio Otoño? (Responde: pasteles de luna.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "中秋节你们吃什么？"
+  },
+  {
+   "id": "f22d757e7b",
+   "es": "Me gustan las fiestas chinas.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ xǐhuan Zhōngguó de jiérì"
+  },
+  {
+   "id": "7b03d61656",
+   "es": "送礼物",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "62f6cb4a24",
+   "es": "Hablar de regalos y tradiciones.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4927a4f39d",
+   "es": "送 es regalar o dar: 送礼物 (hacer un regalo). Quien recibe va enseguida: 送老师一个礼物. 传统 es la tradición. Ojo: en China no se regala un reloj de pared (钟), porque 送钟 suena igual que una expresión sobre la muerte.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "308f329036",
+   "es": "Dices a quién regalas algo con 送.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d87d226665",
+   "es": "Conoces algunas tradiciones con los regalos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a523f5bc57",
+   "es": "¿Qué significa «礼物»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0f902b1d65",
+   "es": "¿Qué significa «传统»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7bcff523de",
+   "es": "Para mi cumpleaños, un amigo me regaló un libro.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "生日的时候，朋友送了我一本书。"
+  },
+  {
+   "id": "da47d5a149",
+   "es": "送 + persona + cosa: a quién le regalas qué.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "送"
+  },
+  {
+   "id": "777a87f54e",
+   "es": "Anna le pide un consejo a Zhang Li.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a2-u11-liwu"
+  },
+  {
+   "id": "61ef3710b7",
+   "es": "¿Qué le recomienda Zhang Li regalarle al profesor?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u11-liwu"
+  },
+  {
+   "id": "0e6edee568",
+   "es": "Un reloj",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7094b8be9c",
+   "es": "Pasteles de luna",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "95e35cfe9c",
+   "es": "Zhang Li dice: «你可以送茶».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u11-liwu"
+  },
+  {
+   "id": "24f416f198",
+   "es": "¿Qué no conviene regalar y por qué?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u11-liwu"
+  },
+  {
+   "id": "1952ef1d2a",
+   "es": "Un reloj, porque a mucha gente en China no le gusta",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u11-liwu"
+  },
+  {
+   "id": "0573722fda",
+   "es": "Té, porque es caro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "048668e58b",
+   "es": "Un libro, porque es aburrido",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c5b984667f",
+   "es": "Un reloj, porque es caro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "aa8a631302",
+   "es": "Zhang Li dice: «别送钟！… 因为很多中国人不喜欢。这是传统». 送钟 suena igual que una expresión sobre la muerte.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u11-liwu"
+  },
+  {
+   "id": "bb8734402b",
+   "es": "¿Qué le quieres regalar? (Responde que un libro.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你想送他什么？"
+  },
+  {
+   "id": "2f52983cc3",
+   "es": "Le hice un regalo a mamá.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ sòng le māma yí ge lǐwù"
+  },
+  {
+   "id": "bab4ca08f0",
+   "es": "先…再…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "dfeb3f5eda",
+   "es": "Decir en qué orden se hacen las cosas y entender textos sobre fiestas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "154e8e0803",
+   "es": "先 A 再 B (o 然后 B) es «primero A y después B»: 我们先吃饭，再看电视. 再 también es «otra vez». 有意思 es «interesante, entretenido».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b5898da928",
+   "es": "Ordenas acciones con 先…再….",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "da8cc053c1",
+   "es": "Entiendes cómo se festejan las fiestas chinas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "51abe25852",
+   "es": "¿Qué significa «有意思»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bbca7cb490",
+   "es": "aburrido",
+   "kinds": [
+    "exercise.option",
+    "word.translation"
+   ]
+  },
+  {
+   "id": "b0cfeb97ad",
+   "es": "difícil",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cb5ae5b3e3",
+   "es": "Primero haz la tarea y después juega.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "先写作业，再玩游戏。"
+  },
+  {
+   "id": "5e3eb07535",
+   "es": "Anna le pregunta a Li Hua por el Año Nuevo chino.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a2-u11-chunjie"
+  },
+  {
+   "id": "6f89e8195c",
+   "es": "¿Qué hace primero la familia de Li Hua en Año Nuevo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u11-chunjie"
+  },
+  {
+   "id": "6d3e17209f",
+   "es": "Vuelve a su ciudad de origen",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u11-chunjie"
+  },
+  {
+   "id": "e50bd1a11c",
+   "es": "Come jiaozi",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2dd1d65fbc",
+   "es": "Va de viaje al extranjero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5d573fd75b",
+   "es": "Trabaja",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "20096fa558",
+   "es": "Li Hua dice: «我们先回老家，然后一起吃饺子».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u11-chunjie"
+  },
+  {
+   "id": "331b1768da",
+   "es": "¿Por qué comen jiaozi?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u11-chunjie"
+  },
+  {
+   "id": "66521f137d",
+   "es": "Porque es una comida tradicional de Año Nuevo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u11-chunjie"
+  },
+  {
+   "id": "402b316c50",
+   "es": "Porque son baratos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f73182fafc",
+   "es": "Porque a los chicos les gustan",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ab5cc8df32",
+   "es": "Porque son fáciles de hacer",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "86bb69cc67",
+   "es": "Li Hua dice: «因为饺子是传统的春节菜».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u11-chunjie"
+  },
+  {
+   "id": "d9ca62b8fa",
+   "es": "Una explicación breve de la Fiesta de Medio Otoño.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a2-u11-zhongqiu"
+  },
+  {
+   "id": "814e634850",
+   "es": "¿Qué hace la familia en la Fiesta de Medio Otoño?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u11-zhongqiu"
+  },
+  {
+   "id": "995c0eb349",
+   "es": "Come pasteles de luna y mira la luna",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u11-zhongqiu"
+  },
+  {
+   "id": "f7300543a3",
+   "es": "Come jiaozi y da sobres rojos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0994ff9ddf",
+   "es": "Viaja al extranjero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "51441dc738",
+   "es": "Va a la escuela",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ff13e6f813",
+   "es": "El texto dice: «家人一起吃月饼，看月亮».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u11-zhongqiu"
+  },
+  {
+   "id": "f7213c23b6",
+   "es": "¿Cómo son los pasteles de luna, según el texto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u11-zhongqiu"
+  },
+  {
+   "id": "4116373803",
+   "es": "Dulcecitos y muy ricos",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u11-zhongqiu"
+  },
+  {
+   "id": "04f0e49740",
+   "es": "Picantes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "33602af508",
+   "es": "Salados",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e21ba29b33",
+   "es": "Fríos y feos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "db2e7af22a",
+   "es": "El texto dice: «月饼甜甜的，很好吃».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u11-zhongqiu"
+  },
+  {
+   "id": "7caa22c40c",
+   "es": "¿Qué tal las fiestas chinas? (Responde que son muy interesantes.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "中国的节日怎么样？"
+  },
+  {
+   "id": "bd16a0459c",
+   "es": "Primero como y después miro la tele.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ xiān chīfàn, zài kàn diànshì"
+  },
+  {
+   "id": "4e69e7cf98",
+   "es": "Cuenta cómo se festeja una fiesta (china o de tu país): qué hacen primero, qué comen y por qué te gusta. Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "c8759b0d07",
+   "es": "Explicas por qué (因为 / 所以)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "1ff0e29fc9",
+   "es": "Ordenas con 先… (然后 / 再)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "99d451096b",
+   "es": "Uso 先…然后 para el orden.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "03c420e0ae",
+   "es": "Explico con 因为…所以.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "zh.stim.a2-u11-liwu": {
+   "setting": "Anna le pide un consejo a Zhang Li.",
+   "lines": [
+    "安娜: 我想送陈老师一个礼物。送什么好？",
+    "张丽: 你可以送茶。别送钟！",
+    "安娜: 为什么？",
+    "张丽: 因为很多中国人不喜欢。这是传统。"
+   ]
+  },
+  "zh.stim.a2-u11-chunjie": {
+   "setting": "Anna le pregunta a Li Hua por el Año Nuevo chino.",
+   "lines": [
+    "安娜: 春节的时候你们做什么？",
+    "李华: 我们先回老家，然后一起吃饺子。",
+    "安娜: 为什么吃饺子？",
+    "李华: 因为饺子是传统的春节菜。孩子都有红包！"
+   ]
+  },
+  "zh.stim.a2-u11-zhongqiu": {
+   "setting": "Una explicación breve de la Fiesta de Medio Otoño.",
+   "lines": [
+    "中秋节在秋天。",
+    "中秋节的时候，家人一起吃月饼，看月亮。",
+    "月饼甜甜的，很好吃。",
+    "学生都不去学校。"
+   ]
+  }
+ }
+}

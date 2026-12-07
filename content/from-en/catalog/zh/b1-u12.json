@@ -1,0 +1,1482 @@
+{
+ "unit": "b1-u12",
+ "level": "B1",
+ "titleTarget": "解决问题 Solving problems",
+ "strings": [
+  {
+   "id": "40cb2b2d28",
+   "es": "Problemas y soluciones",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "解决问题 Solving problems"
+  },
+  {
+   "id": "27b843b3a3",
+   "es": "Explica un problema, presenta una queja formal (我想投诉, 麻烦您, 希望您尽快…) y negocia una solución con 由于…因此 y 否则.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "2b4b6f617b",
+   "es": "Puedes explicar un problema con un producto o un servicio, presentar una queja formal y negociar una solución.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "d85627da66",
+   "es": "La queja formal · 由于…因此 · 否则 · 麻烦您 / 希望您尽快",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "54e9a309a9",
+   "es": "由于…，因此… es «debido a…, por lo tanto…»: significa lo mismo que 因为…所以, pero suena formal y escrito; por eso aparece en correos y quejas. 否则 es «si no, de lo contrario»: 请尽快退款，否则我会投诉. Para pedir con cortesía: 麻烦您… (¿me haría el favor de…?), 希望您尽快… (espero que lo antes posible…). Para disculparse en un servicio: 非常抱歉 (más formal que 对不起). 如果…就 y 只要…就 siguen sirviendo para negociar: 如果修不好，我们就给您退款.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "dbe3c96cb9",
+   "es": "Debido a la lluvia, el tren se retrasó.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "由于下雨，因此高铁推迟了。"
+  },
+  {
+   "id": "b6cfc3c38f",
+   "es": "Devuélvanme el dinero lo antes posible; de lo contrario, voy a presentar una queja.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "请尽快给我退款，否则我会投诉。"
+  },
+  {
+   "id": "ea8644e95f",
+   "es": "¿Me haría el favor de revisarlo?",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "麻烦您帮我看看。"
+  },
+  {
+   "id": "2cc602c6ab",
+   "es": "presentar una queja",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "投诉"
+  },
+  {
+   "id": "47d32cc55c",
+   "es": "quejarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "投诉"
+  },
+  {
+   "id": "a2b189196c",
+   "es": "reclamar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "投诉"
+  },
+  {
+   "id": "7aea994169",
+   "es": "queja",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "投诉"
+  },
+  {
+   "id": "f38bfd9eca",
+   "es": "Quiero presentar una queja: su envío llegó demasiado tarde.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我想投诉，你们的快递太晚了。"
+  },
+  {
+   "id": "4e300f7119",
+   "es": "calidad",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "质量"
+  },
+  {
+   "id": "7bc42f441d",
+   "es": "Esta lavadora tiene un problema de calidad.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "这个洗衣机的质量有问题。"
+  },
+  {
+   "id": "d1cfbc61cc",
+   "es": "reembolso, devolver el dinero",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "退款"
+  },
+  {
+   "id": "d07ebd1054",
+   "es": "reembolso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "退款"
+  },
+  {
+   "id": "f57c734c38",
+   "es": "devolver el dinero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "退款"
+  },
+  {
+   "id": "dfb21a38a5",
+   "es": "Devuélvanme el dinero lo antes posible, por favor.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "请尽快给我退款。"
+  },
+  {
+   "id": "b212885326",
+   "es": "devolver un producto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "退货"
+  },
+  {
+   "id": "a8fcb22775",
+   "es": "devolución",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "退货"
+  },
+  {
+   "id": "7ae9d79cf3",
+   "es": "La cosa se rompió; quiero devolverla.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "东西坏了，我想退货。"
+  },
+  {
+   "id": "439c363507",
+   "es": "resolver",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "解决"
+  },
+  {
+   "id": "89ade739ff",
+   "es": "solucionar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "解决"
+  },
+  {
+   "id": "a5ab0f5342",
+   "es": "Busquemos juntos una forma de resolver este problema.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我们一起想办法解决这个问题吧。"
+  },
+  {
+   "id": "f0dcf28d4d",
+   "es": "lo siento, disculpas",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "抱歉"
+  },
+  {
+   "id": "0916d3c5c8",
+   "es": "disculpas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "抱歉"
+  },
+  {
+   "id": "8ed66b4a3c",
+   "es": "Lo sentimos mucho; enseguida lo revisamos.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "非常抱歉，我们马上帮您看看。"
+  },
+  {
+   "id": "30801daad4",
+   "es": "molestar, molestia",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "麻烦"
+  },
+  {
+   "id": "389d2b6d9d",
+   "es": "molestia",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "麻烦"
+  },
+  {
+   "id": "dcffd0d465",
+   "es": "molestar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "麻烦"
+  },
+  {
+   "id": "467f84bb90",
+   "es": "complicado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "麻烦"
+  },
+  {
+   "id": "3f48f87540",
+   "es": "debido a",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "由于"
+  },
+  {
+   "id": "c5138d1add",
+   "es": "a causa de",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "由于"
+  },
+  {
+   "id": "a8f8b18794",
+   "es": "por lo tanto",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "因此"
+  },
+  {
+   "id": "9efcfcace7",
+   "es": "Debido a un problema de calidad, le devolvemos el dinero.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "由于质量有问题，因此我们给您退款。"
+  },
+  {
+   "id": "4239d7ddb1",
+   "es": "de lo contrario",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "否则"
+  },
+  {
+   "id": "9e866e7cb8",
+   "es": "si no",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "否则"
+  },
+  {
+   "id": "18aa7e2cfe",
+   "es": "de otro modo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "否则"
+  },
+  {
+   "id": "e5d9766ed0",
+   "es": "Devuélvanme el dinero pronto; de lo contrario, voy a presentar una queja.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "请尽快给我退款，否则我会投诉。"
+  },
+  {
+   "id": "af8a9e7643",
+   "es": "lo antes posible",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "尽快"
+  },
+  {
+   "id": "ade7410880",
+   "es": "cuanto antes",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "尽快"
+  },
+  {
+   "id": "5f14a26bd0",
+   "es": "pronto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "尽快"
+  },
+  {
+   "id": "bee66eb308",
+   "es": "Espero que se comunique conmigo lo antes posible.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "希望您尽快跟我联系。"
+  },
+  {
+   "id": "7b264aff2f",
+   "es": "satisfecho",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "满意"
+  },
+  {
+   "id": "c6d5770521",
+   "es": "conforme",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "满意"
+  },
+  {
+   "id": "40aa532f5f",
+   "es": "No estoy conforme con esta falda.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我对这个裙子不满意。"
+  },
+  {
+   "id": "408ae91340",
+   "es": "reparación",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "维修"
+  },
+  {
+   "id": "65a86b576e",
+   "es": "arreglo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "维修"
+  },
+  {
+   "id": "92c182240c",
+   "es": "Mañana vamos a su casa a hacer la reparación.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我们明天去您家维修。"
+  },
+  {
+   "id": "00283e6c4c",
+   "es": "garantía",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "保修"
+  },
+  {
+   "id": "95f4189c58",
+   "es": "Mi lavadora todavía tiene garantía.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我的洗衣机还在保修。"
+  },
+  {
+   "id": "1a63ef89fd",
+   "es": "envío, paquete (mensajería)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "快递"
+  },
+  {
+   "id": "84a68012ab",
+   "es": "paquete",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "快递"
+  },
+  {
+   "id": "055e4e6a4d",
+   "es": "envío",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "快递"
+  },
+  {
+   "id": "46a6f501c1",
+   "es": "mensajería",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "快递"
+  },
+  {
+   "id": "39e441da21",
+   "es": "Llegó mi paquete.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "我的快递到了。"
+  },
+  {
+   "id": "f608d99b17",
+   "es": "dañar(se), dañado",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "损坏"
+  },
+  {
+   "id": "4d6fb6eae3",
+   "es": "dañado",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "损坏"
+  },
+  {
+   "id": "afdd3e7e8e",
+   "es": "dañar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "损坏"
+  },
+  {
+   "id": "0382f1cd5a",
+   "es": "estropeado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "损坏"
+  },
+  {
+   "id": "02d12da95c",
+   "es": "Lo que venía en el paquete llegó dañado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "快递里的东西损坏了。"
+  },
+  {
+   "id": "e5283322c8",
+   "es": "servicio al cliente",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "客服"
+  },
+  {
+   "id": "eac1a2fdea",
+   "es": "atención al cliente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "客服"
+  },
+  {
+   "id": "5f7b6c2e47",
+   "es": "Quiero llamar al servicio al cliente.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "我想给客服打电话。"
+  },
+  {
+   "id": "35cc8e7587",
+   "es": "ruido",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "噪音"
+  },
+  {
+   "id": "acabe5f22c",
+   "es": "De noche hay demasiado ruido.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "晚上的噪音太大了。"
+  },
+  {
+   "id": "106ced78ee",
+   "es": "出问题了",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "075768d906",
+   "es": "Explicar qué problema tiene un producto.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "87158b8754",
+   "es": "质量 es la calidad: 质量很好, 质量有问题. 快递 es el envío a domicilio o el paquete: 我的快递到了. 损坏 es dañar(se) o dañado, más formal que 坏了. 维修 es la reparación (de técnicos) y 保修 la garantía: 还在保修 (todavía tiene garantía).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c357dc9df2",
+   "es": "Llegó mi paquete, pero la cosa vino dañada.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我的快递到了，可是东西损坏了。"
+  },
+  {
+   "id": "847f7f1404",
+   "es": "Explicas un problema de calidad o de un envío.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f5f9aa8cb5",
+   "es": "Preguntas por la garantía y la reparación.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c65792f5a6",
+   "es": "¿Qué significa «质量»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "16c7b3aa43",
+   "es": "envío, paquete",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "快递"
+  },
+  {
+   "id": "3ff4d1d078",
+   "es": "质量有问题: hay un problema de calidad.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "质量"
+  },
+  {
+   "id": "a102f61320",
+   "es": "Lo que llega es el paquete: 快递.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "快递"
+  },
+  {
+   "id": "2f66345666",
+   "es": "La calidad de esto es muy buena.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "这个东西的质量很好。"
+  },
+  {
+   "id": "dd54b0786b",
+   "es": "¿Qué significa «维修»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d371bdae70",
+   "es": "Responde que sí, que todavía tiene garantía.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你的手机还在保修吗？"
+  },
+  {
+   "id": "dbb87ac259",
+   "es": "我想投诉",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6f71da624f",
+   "es": "Presentar una queja y pedir algo con cortesía.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3376b741da",
+   "es": "投诉 es presentar una queja formal: 我想投诉. 客服 es el servicio al cliente. 抱歉 es «lo siento, disculpas», más formal que 对不起: 非常抱歉. 麻烦 es molestia; 麻烦您… es la forma cortés de pedir un favor: 麻烦您帮我看看.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "81b0138c12",
+   "es": "Presentas una queja con 我想投诉.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e403dbc157",
+   "es": "Pides con cortesía con 麻烦您 y te disculpas con 抱歉.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d380b51d93",
+   "es": "¿Qué significa «抱歉»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9bcfd24a29",
+   "es": "麻烦您 + verbo: la forma cortés de pedir un favor.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "麻烦"
+  },
+  {
+   "id": "57dc8ebcc9",
+   "es": "非常抱歉: lo sentimos mucho.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "抱歉"
+  },
+  {
+   "id": "54a038c387",
+   "es": "客服: servicio al cliente.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "客服"
+  },
+  {
+   "id": "1d0ff54aa4",
+   "es": "Quiero presentar una queja.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ xiǎng tóusù"
+  },
+  {
+   "id": "8ebc0334a4",
+   "es": "Responde que tu paquete todavía no llegó (我的快递还没到).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "您好，这里是客服。请问有什么问题？"
+  },
+  {
+   "id": "8865fbcb01",
+   "es": "退货和退款",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "709c6ad2e5",
+   "es": "Pedir que te cambien o te devuelvan el dinero.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6a839113e3",
+   "es": "退货 es devolver un producto y 退款 devolver el dinero, el reembolso. 满意 es satisfecho o conforme: 我对…很满意 / 不满意 (fíjate en el 对 de U2). 尽快 es «lo antes posible»: 请尽快给我退款.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "acf536fac8",
+   "es": "No estoy conforme con esta falda; quiero devolverla.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我对这个裙子不满意，我想退货。"
+  },
+  {
+   "id": "1f0a715df8",
+   "es": "Pides devolver un producto (退货) o el dinero (退款).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "df36399e2c",
+   "es": "Dices si estás conforme con 满意 y pides rapidez con 尽快.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1c949a8b4d",
+   "es": "¿Qué significa «退款»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "798166fd3c",
+   "es": "对…不满意: no estar conforme con algo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "满意"
+  },
+  {
+   "id": "319579a12f",
+   "es": "尽快 + verbo: lo antes posible.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "尽快"
+  },
+  {
+   "id": "ad2b340a08",
+   "es": "Li Hua llama al servicio al cliente porque su lavadora nueva se rompió.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u12-kefu"
+  },
+  {
+   "id": "eae0efe236",
+   "es": "客服",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "zh.stim.b1-u12-kefu"
+  },
+  {
+   "id": "fbe605978f",
+   "es": "Su lavadora nueva se rompió",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u12-kefu"
+  },
+  {
+   "id": "04e55676d0",
+   "es": "Su paquete no llegó",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "539e27c4e5",
+   "es": "Le cobraron de más",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eb49e72b6b",
+   "es": "Le llegó una lavadora equivocada",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3cca7d9202",
+   "es": "Li Hua dice 我上个星期买了一个洗衣机，可是昨天坏了, y cree que es un problema de calidad.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u12-kefu"
+  },
+  {
+   "id": "a56c9995e2",
+   "es": "¿Qué pasa si no pueden arreglar la lavadora?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u12-kefu"
+  },
+  {
+   "id": "0f8a0038af",
+   "es": "Le devuelven el dinero",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u12-kefu"
+  },
+  {
+   "id": "f41a9ae27e",
+   "es": "Le dan otra lavadora usada",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ed7abdb7bc",
+   "es": "Tiene que pagar la reparación",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e2c03609d3",
+   "es": "No pueden hacer nada",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3236207272",
+   "es": "El servicio al cliente dice 如果修不好，我们就给您退款.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u12-kefu"
+  },
+  {
+   "id": "a005c4508f",
+   "es": "No estoy conforme; quiero que me devuelvan el dinero.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ bù mǎnyì, wǒ xiǎng tuìkuǎn"
+  },
+  {
+   "id": "5def6fc464",
+   "es": "Responde que sí, que estás muy satisfecho.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "您对我们的东西满意吗？"
+  },
+  {
+   "id": "99052252a3",
+   "es": "由于…因此 · 否则",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ba7e3eff39",
+   "es": "Explicar causas y consecuencias con un registro formal.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2ce9f2ee9b",
+   "es": "由于…，因此… es «debido a…, por lo tanto…»: significa lo mismo que 因为…所以, pero suena formal; se usa en correos, avisos y quejas. 否则 es «si no, de lo contrario»: 请尽快给我退款，否则我会投诉.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5aaa5c3034",
+   "es": "Explicas causa y consecuencia con 由于…因此.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b90b639cdc",
+   "es": "Avisas qué pasará si no se cumple algo con 否则.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d0ed801ac0",
+   "es": "¿Qué significa «否则»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "28e3f3e5cd",
+   "es": "由于 va con 因此: debido a…, por lo tanto….",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "由于"
+  },
+  {
+   "id": "5b54a4480c",
+   "es": "由于…，因此…: la consecuencia va con 因此.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "因此"
+  },
+  {
+   "id": "aef5a6e2e8",
+   "es": "否则: si no, de lo contrario.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "否则"
+  },
+  {
+   "id": "9ad21a105d",
+   "es": "La respuesta de una tienda en línea a Zhang Li, que devolvió una falda.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u12-tuikuan"
+  },
+  {
+   "id": "401bd86bc7",
+   "es": "¿Por qué le devuelven el dinero a Zhang Li?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u12-tuikuan"
+  },
+  {
+   "id": "adfb148661",
+   "es": "Porque la falda tenía un problema de calidad",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u12-tuikuan"
+  },
+  {
+   "id": "11a7389c28",
+   "es": "Porque el envío llegó tarde",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cbfae604a3",
+   "es": "Porque cambió de opinión",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6ffd2e449a",
+   "es": "Porque la falda era muy cara",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "738c48979a",
+   "es": "La tienda escribe 非常抱歉，您买的裙子质量有问题.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u12-tuikuan"
+  },
+  {
+   "id": "ac98738932",
+   "es": "¿Cuándo le devuelven el dinero?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u12-tuikuan"
+  },
+  {
+   "id": "4a0450ef0f",
+   "es": "Lo antes posible",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u12-tuikuan"
+  },
+  {
+   "id": "502a8bdd0a",
+   "es": "Dentro de un mes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "332869886a",
+   "es": "Cuando compre otra falda",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "de8e7b1ffa",
+   "es": "La tienda escribe 我们会尽快给您退款.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u12-tuikuan"
+  },
+  {
+   "id": "09260f0bbf",
+   "es": "Ven temprano; de lo contrario, no llegas a tiempo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "zǎo yìdiǎnr lái, fǒuzé lái bu jí"
+  },
+  {
+   "id": "ebdb803fd3",
+   "es": "Responde de forma formal con 由于 (debido a la lluvia).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "为什么高铁推迟了？"
+  },
+  {
+   "id": "083ce1c2f6",
+   "es": "解决问题",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "596045f641",
+   "es": "Escribir una queja formal completa y negociar una solución.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0e20abcbd8",
+   "es": "解决 es resolver: 解决问题. 噪音 es el ruido molesto: 噪音很大. Una queja formal junta todo lo que viste: 尊敬的… y 您好, el problema con 由于…因此, el pedido con 麻烦您 o 希望您尽快…, y, si hace falta, 否则. Con un vecino basta un tono amable: 麻烦你一下, 谢谢你的理解.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "370fe2e4f4",
+   "es": "Espero que resuelva este problema lo antes posible.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "希望您尽快解决这个问题。"
+  },
+  {
+   "id": "77cf83e930",
+   "es": "Escribes una queja formal completa.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "79cfb70ef5",
+   "es": "Negocias una solución con amabilidad.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f95c6028e2",
+   "es": "¿Qué significa «解决»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "440c5a8b61",
+   "es": "解决问题: resolver un problema.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "解决"
+  },
+  {
+   "id": "b1c1b55dd7",
+   "es": "Mark le escribe un correo de queja al gerente de un hotel.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u12-tousu"
+  },
+  {
+   "id": "78992579c5",
+   "es": "¿Por qué no durmió bien Mark?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u12-tousu"
+  },
+  {
+   "id": "b10dd6ee64",
+   "es": "Porque había mucho ruido al lado de la habitación",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u12-tousu"
+  },
+  {
+   "id": "e889d4c087",
+   "es": "Porque la cama era incómoda",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2962014c23",
+   "es": "Porque hacía mucho calor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d80ecedd75",
+   "es": "Porque llegó muy tarde",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "87b00b3a42",
+   "es": "Mark escribe 由于房间旁边的噪音很大，因此我两个晚上都没睡好.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u12-tousu"
+  },
+  {
+   "id": "4c55dece65",
+   "es": "¿Qué va a hacer Mark si el hotel no se comunica con él?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u12-tousu"
+  },
+  {
+   "id": "be89f942f5",
+   "es": "Presentar una queja en internet",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u12-tousu"
+  },
+  {
+   "id": "c013b3284b",
+   "es": "Volver al hotel",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d6e193083c",
+   "es": "Pedir otra habitación",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8128f83e59",
+   "es": "Llamar a la policía",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "78732e3945",
+   "es": "Mark escribe 希望您尽快跟我联系，否则我会在网上投诉.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u12-tousu"
+  },
+  {
+   "id": "ec147e3ca9",
+   "es": "Zhao Jing habla con su vecino Wang Ming por el ruido de la noche.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u12-zaoyin"
+  },
+  {
+   "id": "9d19f917f6",
+   "es": "¿Qué le promete Wang Ming a Zhao Jing?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u12-zaoyin"
+  },
+  {
+   "id": "c6f84bafdc",
+   "es": "Que después de las diez no van a cantar más",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u12-zaoyin"
+  },
+  {
+   "id": "701a239f04",
+   "es": "Que se van a mudar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5dffeb20c8",
+   "es": "Que van a cantar más bajo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "da52466019",
+   "es": "Que van a dormir a las diez",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "de589c52fb",
+   "es": "Wang Ming dice 十点以后我们就不唱歌了.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u12-zaoyin"
+  },
+  {
+   "id": "d6b88e1482",
+   "es": "Espero que resuelvan el problema lo antes posible.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "xīwàng nǐmen jǐnkuài jiějué wèntí"
+  },
+  {
+   "id": "93cc00e112",
+   "es": "Responde que sí, que ya se resolvió.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "问题解决了吗？"
+  },
+  {
+   "id": "4cc46e494f",
+   "es": "Una queja formal",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "1b410787ec",
+   "es": "Escribe una queja formal a una tienda o a un hotel: saluda (尊敬的…), explica el problema y su causa (由于…因此), di qué hiciste y pide una solución (希望您尽快…, 否则…). Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "1f6ea05ba9",
+   "es": "Explicas la causa (由于…因此 o 因为…所以)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "391ba1858e",
+   "es": "Pides una solución (希望, 麻烦您, 尽快)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "478529b0c7",
+   "es": "Explico el problema con 由于…因此.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "627bc0d89c",
+   "es": "Pido una solución con 希望您尽快… y, si hace falta, 否则.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "c04b0be098",
+   "es": "Un problema que resolviste",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "e5d4167378",
+   "es": "Terminaste el B1: cuenta un problema que tuviste (un producto, un servicio, un vecino…), qué hiciste y cómo se resolvió. Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "01e43047a3",
+   "es": "Pista: cuenta el problema (坏了, 损坏, 质量, 噪音)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "dd0885d8d9",
+   "es": "Pista: cuenta cómo se resolvió (解决, 退货, 维修)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "5d0fa0c888",
+   "es": "Cuento qué problema tuve.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "7913e7c89e",
+   "es": "Cuento qué hice (llamé, me quejé, devolví…).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "0119e28545",
+   "es": "Cuento cómo terminó, con 后来, 终于 o 结果.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "zh.stim.b1-u12-kefu": {
+   "setting": "Li Hua llama al servicio al cliente porque su lavadora nueva se rompió.",
+   "lines": [
+    "客服: 您好，这里是客服。请问有什么问题？",
+    "李华: 你好。我上个星期买了一个洗衣机，可是昨天坏了。",
+    "客服: 非常抱歉。请问是什么问题？",
+    "李华: 洗衣机不能开了。我觉得是质量问题。",
+    "客服: 您的洗衣机还在保修。我们明天安排人去您家维修。",
+    "李华: 如果修不好，可以退货吗？",
+    "客服: 可以。如果修不好，我们就给您退款。",
+    "李华: 好，麻烦你们尽快来。"
+   ]
+  },
+  "zh.stim.b1-u12-tuikuan": {
+   "setting": "La respuesta de una tienda en línea a Zhang Li, que devolvió una falda.",
+   "lines": [
+    "张丽，您好！",
+    "非常抱歉，您买的裙子质量有问题。",
+    "我们已经收到了您的快递。",
+    "我们会尽快给您退款。",
+    "如果您还有问题，请跟客服联系。",
+    "谢谢您的理解！"
+   ]
+  },
+  "zh.stim.b1-u12-tousu": {
+   "setting": "Mark le escribe un correo de queja al gerente de un hotel.",
+   "lines": [
+    "尊敬的经理：您好！",
+    "我上个周末住在你们酒店。由于房间旁边的噪音很大，因此我两个晚上都没睡好。",
+    "我给服务员打电话了，可是他们没有解决这个问题。",
+    "我对这次住酒店很不满意。",
+    "希望您尽快跟我联系，否则我会在网上投诉。"
+   ]
+  },
+  "zh.stim.b1-u12-zaoyin": {
+   "setting": "Zhao Jing habla con su vecino Wang Ming por el ruido de la noche.",
+   "lines": [
+    "赵静: 王明，你好。麻烦你一下，可以吗？",
+    "王明: 当然。怎么了？",
+    "赵静: 你家晚上的噪音有点儿大。我的孩子十点就睡觉，可是常常听见你们唱歌。",
+    "王明: 对不起，我不知道。十点以后我们就不唱歌了。",
+    "赵静: 谢谢你的理解！",
+    "王明: 不客气。要是还有问题，你就给我打电话。"
+   ]
+  }
+ }
+}

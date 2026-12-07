@@ -113,6 +113,15 @@ const EXTRA_COURSES: CourseDef[] = [
     status: 'hidden',
     levels: ['A1', 'A2', 'B1'],
   },
+  {
+    code: 'zh-from-en',
+    target: 'zh',
+    source: 'en',
+    isDefault: false,
+    position: 15,
+    status: 'hidden',
+    levels: ['A1', 'A2', 'B1'],
+  },
 ];
 
 /** Todos los cursos, también los ocultos (para reconocer un curso activo o inscripto). */

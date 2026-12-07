@@ -6,6 +6,7 @@ import { fromEnCourse, fromEnWritingTasks } from '../from-en/course';
 import { FR_FROM_EN_WRITING_TASKS } from '../from-en/generated/writing-fr';
 import { IT_FROM_EN_WRITING_TASKS } from '../from-en/generated/writing-it';
 import { PT_FROM_EN_WRITING_TASKS } from '../from-en/generated/writing-pt';
+import { ZH_FROM_EN_WRITING_TASKS } from '../from-en/generated/writing-zh';
 import { contentLanguage, type FromEnTarget } from '../from-en/namespaces';
 import { targetSource } from '../from-en/sources';
 import { fromEnSql } from '../../scripts/build-from-en-sql';
@@ -45,6 +46,14 @@ const CASES: {
     name: 'Italian',
     migration: '20270313120500_it_from_en.sql',
     writing: IT_FROM_EN_WRITING_TASKS,
+  },
+  {
+    target: 'zh',
+    ns: 'zhe',
+    units: 40,
+    name: 'Chinese',
+    migration: '20270313120700_zh_from_en.sql',
+    writing: ZH_FROM_EN_WRITING_TASKS,
   },
 ];
 
@@ -125,7 +134,7 @@ describe.each(CASES)(
 
 describe('cursos desde inglés en la app', () => {
   it('los cursos desde inglés están ocultos en la app y con apoyo en inglés', () => {
-    for (const code of ['fr-from-en', 'pt-from-en', 'it-from-en']) {
+    for (const code of ['fr-from-en', 'pt-from-en', 'it-from-en', 'zh-from-en']) {
       const c = ALL_COURSES.find((x) => x.code === code)!;
       expect([c.source, c.status, c.isDefault]).toEqual(['en', 'hidden', false]);
       expect(COURSES.some((x) => x.code === code)).toBe(false);

@@ -1,0 +1,921 @@
+{
+ "unit": "a1-u12",
+ "level": "A1",
+ "titleTarget": "多少钱",
+ "strings": [
+  {
+   "id": "dfbf79d396",
+   "es": "De compras",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "多少钱"
+  },
+  {
+   "id": "6df51564d8",
+   "es": "Preguntar cuánto cuesta algo (多少钱), entender precios en 块, opinar con 太…了 y 怎么样 y preguntar «¿y…?» con 呢.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "ed6a23c78e",
+   "es": "Puedes preguntar 多少钱？, entender precios (二十块), decir 太贵了！, preguntar 怎么样？, usar 呢 para «¿y…?» y distinguir 买 (comprar) de 卖 (vender).",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "7362eb92ea",
+   "es": "多少钱 · 太 + adjetivo + 了 · 呢",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "6108467c0d",
+   "es": "Para el precio: cosa + 多少钱？ (这个多少钱？). En la charla la moneda se dice 块 (kuài): 十块. Con ropa van clasificadores: 一件衣服 (una prenda), 一双鞋 (un par de zapatos). Para «demasiado»: 太 + adjetivo + 了 (太贵了！). 呢 al final pregunta «¿y…?»: 你呢？, 我的手机呢？",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "6a13b44220",
+   "es": "¿Cuánto cuesta esta prenda?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "这件衣服多少钱？"
+  },
+  {
+   "id": "92a015de7b",
+   "es": "¿Noventa yuanes? ¡Es carísimo!",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "九十块？太贵了！"
+  },
+  {
+   "id": "dec1eecc33",
+   "es": "jiǔshí kuài",
+   "kinds": [
+    "example.note"
+   ],
+   "target": "九十块？太贵了！"
+  },
+  {
+   "id": "7ac5ee9559",
+   "es": "¿Qué tal estos zapatos?",
+   "kinds": [
+    "example"
+   ],
+   "target": "这双鞋怎么样？"
+  },
+  {
+   "id": "3993c269bb",
+   "es": "¿cuánto cuesta?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "多少钱"
+  },
+  {
+   "id": "eee5436ebd",
+   "es": "¿cuánto es?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "多少钱"
+  },
+  {
+   "id": "80c35b785f",
+   "es": "¿cuánto sale?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "多少钱"
+  },
+  {
+   "id": "b54985e470",
+   "es": "¿Cuánto cuesta esto?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "这个多少钱？"
+  },
+  {
+   "id": "b31345e64b",
+   "es": "¿cuánto?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "多少"
+  },
+  {
+   "id": "62a9bf9942",
+   "es": "¿Cuánto dinero tienes?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "你有多少钱？"
+  },
+  {
+   "id": "51a2cff68e",
+   "es": "dinero",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "钱"
+  },
+  {
+   "id": "bd6835f399",
+   "es": "plata",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "钱"
+  },
+  {
+   "id": "07c4302e50",
+   "es": "No tengo dinero.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我没有钱。"
+  },
+  {
+   "id": "dc56eb5048",
+   "es": "yuan (en la charla)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "块"
+  },
+  {
+   "id": "802c038af8",
+   "es": "yuan",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "块"
+  },
+  {
+   "id": "4937b19e1c",
+   "es": "yuanes",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "块"
+  },
+  {
+   "id": "6d432d0b46",
+   "es": "Diez yuanes.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "十块。"
+  },
+  {
+   "id": "0426491043",
+   "es": "caro",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "贵"
+  },
+  {
+   "id": "ed6ffbd1ac",
+   "es": "Esto es muy caro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "这个很贵。"
+  },
+  {
+   "id": "253ec97368",
+   "es": "barato",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "便宜"
+  },
+  {
+   "id": "9a98ebe49a",
+   "es": "Esto es muy barato.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "这个很便宜。"
+  },
+  {
+   "id": "24bf0100e3",
+   "es": "demasiado",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "太"
+  },
+  {
+   "id": "36aa2c795f",
+   "es": "¡Es demasiado grande!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "太大了！"
+  },
+  {
+   "id": "5e43140abe",
+   "es": "¡es carísimo!",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "太贵了"
+  },
+  {
+   "id": "10c851cef5",
+   "es": "es demasiado caro",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "太贵了"
+  },
+  {
+   "id": "3c2cd11249",
+   "es": "demasiado caro",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "太贵了"
+  },
+  {
+   "id": "d444f097e9",
+   "es": "¡buenísimo!",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "太好了"
+  },
+  {
+   "id": "68c0992d83",
+   "es": "¡genial!",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "太好了"
+  },
+  {
+   "id": "167d5f7dd1",
+   "es": "¡excelente!",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "太好了"
+  },
+  {
+   "id": "936921da57",
+   "es": "¿Puedes venir? ¡Buenísimo!",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "你能来？太好了！"
+  },
+  {
+   "id": "d72c07a48b",
+   "es": "¿qué tal?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "怎么样"
+  },
+  {
+   "id": "f65317f703",
+   "es": "¿cómo es?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "怎么样"
+  },
+  {
+   "id": "63a963141f",
+   "es": "¿cómo está?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "怎么样"
+  },
+  {
+   "id": "78b0a0e7c4",
+   "es": "¿Qué tal esta prenda?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "这件衣服怎么样？"
+  },
+  {
+   "id": "81b486ab49",
+   "es": "partícula: ¿y…?",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "呢"
+  },
+  {
+   "id": "a721c119ae",
+   "es": "¿Y mi celular?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "我的手机呢？"
+  },
+  {
+   "id": "019e93ad37",
+   "es": "ropa",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "衣服"
+  },
+  {
+   "id": "61d517d57c",
+   "es": "prenda",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "衣服"
+  },
+  {
+   "id": "6e1d88a53d",
+   "es": "Esta prenda es muy linda.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "这件衣服很漂亮。"
+  },
+  {
+   "id": "308c058318",
+   "es": "zapatos",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "鞋"
+  },
+  {
+   "id": "a8fa60a3db",
+   "es": "zapato",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "鞋"
+  },
+  {
+   "id": "549cb4b2a3",
+   "es": "zapatillas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "鞋"
+  },
+  {
+   "id": "16440868c2",
+   "es": "Estos zapatos son muy caros.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "这双鞋很贵。"
+  },
+  {
+   "id": "40e8cd2610",
+   "es": "clasificador de prendas",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "件"
+  },
+  {
+   "id": "3a863f2c1f",
+   "es": "una prenda",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "一件衣服"
+  },
+  {
+   "id": "b438d77432",
+   "es": "par (clasificador)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "双"
+  },
+  {
+   "id": "c9d9d2c4be",
+   "es": "par",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "双"
+  },
+  {
+   "id": "d5cb569f40",
+   "es": "un par de zapatos",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "一双鞋"
+  },
+  {
+   "id": "37e4f313e9",
+   "es": "comprar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "买"
+  },
+  {
+   "id": "4c33055437",
+   "es": "Compro esto.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "我买这个。"
+  },
+  {
+   "id": "845b6b3fa0",
+   "es": "vender",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "卖"
+  },
+  {
+   "id": "849240024a",
+   "es": "Él vende manzanas.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "他卖苹果。"
+  },
+  {
+   "id": "4d8ea6d25e",
+   "es": "en total",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "一共"
+  },
+  {
+   "id": "11239872d1",
+   "es": "total",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "一共"
+  },
+  {
+   "id": "4a994b4027",
+   "es": "En total, cincuenta yuanes.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "一共五十块。"
+  },
+  {
+   "id": "4eb241c847",
+   "es": "多少钱？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "fce749f37d",
+   "es": "Preguntar y entender precios.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c9aa559052",
+   "es": "多少钱 (duōshao qián) es «¿cuánto cuesta?»: va después de la cosa, 这个多少钱？ En la charla la moneda (el yuan) se dice 块 (kuài) y va después del número: 十块, 二十块.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "91755cc804",
+   "es": "Veinte yuanes.",
+   "kinds": [
+    "example"
+   ],
+   "target": "二十块。"
+  },
+  {
+   "id": "c8ff28bbbf",
+   "es": "Preguntas el precio con 多少钱？",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a754275b92",
+   "es": "Entiendes precios con 块.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "99aa6c5dfc",
+   "es": "¿Qué significa «多少钱»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f2f527b438",
+   "es": "¿qué hora es?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1aafe866ba",
+   "es": "¿cuántos años?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a689196683",
+   "es": "¿Qué significa «钱»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "74718720df",
+   "es": "二十 es veinte (2 × 10); 十二 es doce (10 + 2).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "二十块。"
+  },
+  {
+   "id": "45eef746d0",
+   "es": "一件衣服",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "fc6d13db9e",
+   "es": "Nombrar ropa y comprar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d2f7a022c8",
+   "es": "衣服 (yīfu) es «ropa» y 鞋 (xié) «zapatos». Con números y con 这 / 那 llevan su clasificador: 一件衣服 (una prenda), 一双鞋 (un par de zapatos). 买 (mǎi) es «comprar».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d3f8b7cd09",
+   "es": "Compro estos zapatos.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我买这双鞋。"
+  },
+  {
+   "id": "13b70acdf6",
+   "es": "Nombras ropa y zapatos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "949a3b7c19",
+   "es": "Usas los clasificadores 件 y 双.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cf907ad23a",
+   "es": "¿Qué significa «买»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5a5c4e72c5",
+   "es": "Los zapatos van de a pares: 双.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "双"
+  },
+  {
+   "id": "d05ae84aba",
+   "es": "Para la ropa, el clasificador es 件.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "件"
+  },
+  {
+   "id": "94a8fc9587",
+   "es": "¿Cuánto cuestan estos zapatos?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "zhè shuāng xié duōshao qián"
+  },
+  {
+   "id": "5f69de5d2e",
+   "es": "太贵了！",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "eab7e32ecb",
+   "es": "Opinar sobre un precio.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "34a8348cc2",
+   "es": "贵 (guì) es «caro» y 便宜 (piányi) «barato»; como los adjetivos, van con 很: 这个很便宜. Para «demasiado»: 太 + adjetivo + 了: 太贵了！ 一共 (yígòng) es «en total».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b753b36e50",
+   "es": "Dices si algo es caro o barato.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8596e4e31e",
+   "es": "Te quejas del precio con 太贵了！",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c7b22b1a92",
+   "es": "¿Qué significa «贵»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1d09bf3e2b",
+   "es": "¿Qué significa «便宜»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a604e06a4c",
+   "es": "¡Esto es demasiado grande!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "这个太大了！"
+  },
+  {
+   "id": "5cf60daee0",
+   "es": "«Demasiado» es 太 + adjetivo + 了.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "太"
+  },
+  {
+   "id": "59d27d16d2",
+   "es": "Esta prenda es muy barata.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "这件衣服很便宜。"
+  },
+  {
+   "id": "08e277b141",
+   "es": "¡Es carísimo!",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "tài guì le"
+  },
+  {
+   "id": "b5c870b85e",
+   "es": "怎么样？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c7ccb6f0dd",
+   "es": "Pedir y dar una opinión.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7c0d957852",
+   "es": "怎么样 (zěnmeyàng) va al final y pregunta «¿qué tal?»: 这件衣服怎么样？ Para festejar, 太好了！ («¡buenísimo!»): 太 + 好 + 了.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "55f146dfa7",
+   "es": "¿Qué tal estos zapatos? — ¡Muy lindos!",
+   "kinds": [
+    "example"
+   ],
+   "target": "这双鞋怎么样？——很漂亮！"
+  },
+  {
+   "id": "7bc9e0cc80",
+   "es": "Pides una opinión con 怎么样？",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3c89c036be",
+   "es": "Festejas con 太好了！",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9611d9d925",
+   "es": "¿Qué significa «怎么样»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5a0df0c2d9",
+   "es": "¿cómo vas?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "50f7059438",
+   "es": "¿Qué significa «太好了»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e730a1d833",
+   "es": "¿Qué tal?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "zěnmeyàng"
+  },
+  {
+   "id": "5a2d95003f",
+   "es": "¡Buenísimo!",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "tài hǎo le"
+  },
+  {
+   "id": "62f635435a",
+   "es": "买和卖・你呢？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b940398474",
+   "es": "Distinguir comprar y vender, y preguntar «¿y…?».",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ddbcfa6649",
+   "es": "Sólo el tono separa 买 (mǎi, tercer tono) «comprar» y 卖 (mài, cuarto tono) «vender». 呢 (ne) al final pregunta «¿y…?»: 我很好，你呢？, 我的手机呢？ («¿y mi celular?», «¿dónde está?»).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "06e5e53e4b",
+   "es": "Él vende manzanas y yo compro manzanas.",
+   "kinds": [
+    "example"
+   ],
+   "target": "他卖苹果，我买苹果。"
+  },
+  {
+   "id": "9165e6047d",
+   "es": "Distingues 买 y 卖 por el tono.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "dabc5edbf6",
+   "es": "Preguntas «¿y…?» con 呢.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4fb35751ed",
+   "es": "¿Qué significa «卖»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bd06cedddc",
+   "es": "Comprar es tercer tono: mǎi.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mǎi"
+  },
+  {
+   "id": "7a5bd1163d",
+   "es": "Vender es cuarto tono: mài.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mài"
+  },
+  {
+   "id": "19d097bf8c",
+   "es": "Para devolver la pregunta («¿y tú?») se usa 呢, no 吗.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "呢"
+  },
+  {
+   "id": "28876374f7",
+   "es": "Me gusta tomar té, ¿y a ti?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我喜欢喝茶，你呢？"
+  },
+  {
+   "id": "9d592d3d8f",
+   "es": "¿Qué vende él?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "tā mài shénme"
+  }
+ ],
+ "stimuli": {}
+}

@@ -1,0 +1,165 @@
+{
+  "unit": "a1-u11",
+  "strings": {
+    "51e93a8f92": "Likes and skills",
+    "f731c3f5d3": "Say what you like with 喜欢, what you know how to do with 会, what you're able to do with 能 and how you feel with 很 + adjective.",
+    "fc7074e607": "You can say 我喜欢… / 我不喜欢…, talk about what you know how to do (我会游泳), say whether you can make it (我今天不能去) and describe things with 很 + adjective (我很忙).",
+    "66c0c2e46c": "喜欢 + thing or verb · 会 and 能 · 很 + adjective",
+    "977944a109": "喜欢 (xǐhuan) means “to like,” and it works just like the English verb: 我喜欢猫 “I like cats”; it can also go with another verb: 我喜欢看电影. English uses “can” for two different words: 会 (huì) is “can” for a learned skill (我会游泳), and 能 (néng) is “can” meaning able at that moment (我今天不能去). Adjectives take 很 and no 是: 我很忙.",
+    "82b1691881": "I like listening to music.",
+    "c5be1cb972": "Can you speak Chinese?",
+    "d2fbc4f789": "I'm very tired today.",
+    "a2a5023c57": "to like",
+    "7bf1380633": "I like",
+    "f0a88e36a8": "I like cats.",
+    "3ba5486a28": "to listen",
+    "867a81954c": "to hear",
+    "88752b6636": "music",
+    "5367db38d0": "movie",
+    "1694f83179": "the movies",
+    "6edeee4e21": "Do you like watching movies?",
+    "3f5c5d6ba9": "to swim",
+    "e6dccda867": "I can swim.",
+    "c8f1fc284c": "to sing",
+    "6b03ba2e8f": "I don't like singing.",
+    "52e9833dc9": "to dance",
+    "ad9c3100fe": "Can you dance?",
+    "a17d3f9d73": "to play soccer",
+    "444c467962": "I like playing soccer.",
+    "1bc4661484": "to drive",
+    "577d624bbe": "",
+    "1524f1c1c6": "I can't drive.",
+    "fa22ea6458": "can (know how to)",
+    "e4c3c15369": "to know how to",
+    "8c2128df69": "can (be able to)",
+    "e098df51c1": "Can you come tomorrow?",
+    "d178403131": "busy",
+    "f4a10d57a1": "",
+    "47e613ffcc": "I'm very busy today.",
+    "2dff4688ec": "tired",
+    "6f35ac9efa": "",
+    "a912ef8dbd": "I'm very tired.",
+    "0e02f47425": "happy",
+    "56c7511a7f": "",
+    "9f1bd57ca8": "glad",
+    "737bbbf41c": "I'm very happy.",
+    "955cd2727e": "pretty",
+    "6bab3007f5": "",
+    "0e19bd1726": "beautiful",
+    "d3ef6182c9": "",
+    "4cf9bb1510": "She's very pretty.",
+    "f79a2f035b": "This room is very big.",
+    "5a7e7a8a9b": "small",
+    "057bb44c9d": "",
+    "8d34b7b6ce": "little",
+    "91b00b35a1": "",
+    "1af9dc6344": "My room is very small.",
+    "1da26ce490": "extremely",
+    "b5caa1ecc1": "very much",
+    "f24c45f401": "I really like playing soccer.",
+    "46fe9aacfa": "我喜欢…",
+    "89ad552c2a": "Say what you like and don't like.",
+    "e18e192ce4": "喜欢 (xǐhuan) means “to like,” and the word order is the same as in English: 我喜欢猫 “I like cats.” To make it negative, put 不 before it: 我不喜欢…",
+    "5539ed9f9b": "I don't like milk.",
+    "54fb28107d": "You say what you like with 喜欢.",
+    "fd9345ec25": "You make it negative with 不喜欢.",
+    "83760afebe": "What does “喜欢” mean?",
+    "0eeff5f7bd": "I don't like tea.",
+    "55961f0275": "喜欢 is made negative with 不.",
+    "3a5c84d4e1": "唱歌和跳舞",
+    "73dec83cef": "Talk about hobbies.",
+    "aad8a721fc": "Many activities are verb + thing: 唱歌 “to sing” (sing songs), 跳舞 “to dance,” 踢足球 “to play soccer” (kick the ball). They go after 喜欢: 我喜欢跳舞.",
+    "5dc321931b": "I like dancing.",
+    "9498fc23e2": "He really loves playing soccer.",
+    "22fc24c17d": "You name hobbies.",
+    "02e073c80b": "You say you really love something with 非常喜欢.",
+    "c38959771c": "What does “非常” mean?",
+    "edd6bafefa": "我会游泳",
+    "3e361df09e": "Say what you know how to do.",
+    "97c30b9beb": "会 (huì) means “can” for something you learn: swimming, driving, a language. It goes before the verb: 我会游泳. It's made negative with 不, which is said bú before the 4th tone of 会: 我不会开车 (wǒ bú huì kāichē).",
+    "85398021c5": "You say what you know how to do with 会.",
+    "1b0bb7b354": "You say what you don't know how to do with 不会.",
+    "20d6472b26": "What does “会” mean?",
+    "f7bbf8951a": "For something learned, like swimming, use 会.",
+    "ed9c641edf": "不 goes before 会 and is pronounced bú.",
+    "13e64d4e2d": "不 before a 4th tone (会) is said bú.",
+    "52b686b8be": "你能来吗？",
+    "a149c9288b": "Say whether you can do something.",
+    "116deaca4e": "能 (néng) means “can, to be able to”: whether it's possible at that moment. 我今天不能去 “I can't go today.” Compare: 我会游泳 (I can swim: I know how) and 今天我不能游泳 (I can't swim today).",
+    "960391dd2b": "I can't go today.",
+    "257b9f6663": "You ask if someone can with 能…吗？",
+    "dcb05f0f05": "You tell 会 (know how to) from 能 (be able to).",
+    "9c4124cb5b": "What does “能” mean?",
+    "df4ad3bb40": "Able to right now: 能. Know how to: 会.",
+    "93440ada39": "I can speak Chinese.",
+    "d3ef756f3a": "A language is something you learn: 会.",
+    "88c7e4cf8d": "Can you come tomorrow?",
+    "960aa0208a": "我很忙",
+    "33b6dec877": "Say how you feel and describe things.",
+    "cf979a3a30": "Adjectives take 很 and no 是: 我很忙 “I'm (very) busy,” 这个房间很大 “this room is big.” 很 barely adds “very”: it's just the normal way to say it. For “extremely,” use 非常: 我非常累.",
+    "b231f40d1e": "I'm busy today.",
+    "4e7bb84c19": "My room is small.",
+    "472feadc6d": "You say how you feel with 很 + adjective.",
+    "130197b1fc": "You describe things as big or small.",
+    "cf0cd408dd": "What does “忙” mean?",
+    "e3ec54ffa3": "With adjectives, use 很, not 是.",
+    "3da1c217de": "I'm very tired.",
+    "ed15cb8efe": "I'm busy today.",
+    "fcd1f79275": "What you like",
+    "97dc6ee1da": "Write about what you like to do and what you can do (and what you can't). You can write in characters or in pinyin with spaces between words (with tone marks, tone numbers or no tones).",
+    "64abe132cb": "You say what you like (喜欢)",
+    "7a88466dda": "You say what you know how to do (会)",
+    "fb2da48bc1": "I use 喜欢 + verb or thing.",
+    "117e098d61": "I use 会 / 不会 for what I know how to do."
+  },
+  "accepted": {
+    "喜欢": [
+      "to love",
+      "to be fond of"
+    ],
+    "听": [
+      "to hear",
+      "to listen to"
+    ],
+    "电影": [
+      "film"
+    ],
+    "踢足球": [
+      "to play football"
+    ],
+    "开车": [
+      "to drive a car"
+    ],
+    "会": [
+      "can",
+      "to be able to",
+      "to know how to"
+    ],
+    "能": [
+      "can",
+      "to be able to"
+    ],
+    "高兴": [
+      "glad",
+      "pleased"
+    ],
+    "漂亮": [
+      "beautiful",
+      "lovely"
+    ],
+    "小": [
+      "little"
+    ],
+    "非常": [
+      "very",
+      "really"
+    ],
+    "累": [
+      "exhausted"
+    ],
+    "唱歌": [
+      "to sing songs"
+    ]
+  },
+  "notes": ""
+}

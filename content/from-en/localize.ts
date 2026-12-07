@@ -41,7 +41,8 @@ const SPANISH: Record<FromEnTarget, RegExp> = {
   fr: residueRe('ñ¿¡áíóú', 'significa|para|porque|está'),
   it: residueRe('ñ¿¡áíú', 'y|para|porque|está'),
   pt: residueRe('ñ¿¡', 'y'),
-  zh: residueRe('ñ¿¡áéíóú', 'y|para|porque|está|significa'),
+  // El pinyin lleva tildes (má, nín): en chino no se marcan las vocales acentuadas.
+  zh: residueRe('ñ¿¡', 'y|para|porque|está|significa|qué|cómo|también'),
   de: residueRe('ñ¿¡áéíóú', 'y|para|porque|está|significa'),
   ja: residueRe('ñ¿¡áéíóú', 'y|para|porque|está|significa'),
 };

@@ -1,0 +1,145 @@
+{
+  "unit": "a1-u10",
+  "strings": {
+    "97fd017df7": "Going places",
+    "223dad552f": "Say where you're going with 去, places in town, how you get there (坐地铁, 走路) and whether it's near or far.",
+    "55972f21ad": "You can say where you're going (我去商店), how you get there (我坐地铁去学校), ask 怎么去？ and say whether a place is near (近) or far (远).",
+    "983614d32d": "去 + place and 坐 + vehicle + 去",
+    "366ccc82a6": "去 (qù) means “to go,” and the place comes right after it, with no “to”: 我去学校. The means of transportation goes first: 坐 (zuò, “to take, to ride”) + vehicle + 去 + place: 我坐地铁去学校. To ask how: 你怎么去？",
+    "560d362dbd": "Where are you going? I'm going to the store.",
+    "7dd0932c27": "I go to school by subway.",
+    "960b699d9c": "Is the hospital far? No, it's very close.",
+    "08c85bd37c": "to go",
+    "55736691e5": "I go to school.",
+    "4e467f2a42": "to come",
+    "b0e9cfb33c": "Are you coming to my house?",
+    "cb0d84d0f0": "store",
+    "c0d9e31e42": "I'm going to the store.",
+    "cc22b26e63": "supermarket",
+    "5f803c2a2c": "The supermarket is very close.",
+    "8afe3c83de": "hospital",
+    "93c19d3ed8": "Where's the hospital?",
+    "56e5fa72ae": "school",
+    "36eff028d6": "",
+    "6ebac15514": "restaurant",
+    "82f416c6c9": "The restaurant is over there.",
+    "3866b7b713": "Beijing",
+    "65bb46ed07": "",
+    "37d86af88d": "I'm going to Beijing.",
+    "a7137a0772": "to take (transportation)",
+    "706f2912c9": "to sit",
+    "c668cc3ec4": "to ride",
+    "0bc851d8e8": "subway",
+    "e63c542b95": "metro",
+    "2cfe02a4fb": "underground",
+    "cf1ee3c464": "I take the subway.",
+    "b393c0a2e1": "bus",
+    "af964e9821": "",
+    "04e027e499": "",
+    "186641861d": "",
+    "81b6eba065": "I go to the store by bus.",
+    "12796d3d5f": "taxi",
+    "496425b353": "I go to the hospital by taxi.",
+    "efb62f29e8": "to walk",
+    "bc349ea357": "to go on foot",
+    "79ae0dbe41": "",
+    "84a8127381": "I walk to the supermarket.",
+    "b8a3b552fe": "how?",
+    "0aaeb54e26": "How are you getting there?",
+    "bbd6749e09": "far",
+    "0ef8466e3c": "The hospital is very far.",
+    "2e2793f16d": "close",
+    "a8fcfe47bb": "你去哪儿？",
+    "eb29a88828": "Say where you're going.",
+    "51b884e224": "去 (qù) means “to go.” The place comes right after it, with no “to”: 我去商店 “I'm going to the store.” To ask where: 你去哪儿？ (哪儿 goes where the place would be).",
+    "a83c161276": "Where are you going?",
+    "23605382b3": "You say where you're going with 去 + place.",
+    "ae5af9efe4": "You ask where with 去哪儿？",
+    "59535fb634": "What does “去” mean?",
+    "f8fb5bfdc4": "去 goes right before the place: 我去商店.",
+    "e38a0bf550": "I'm going to the supermarket.",
+    "892f882470": "医院和饭馆",
+    "79c6c25dbc": "Name more places and say someone is coming.",
+    "ede9f0e91c": "医院 (yīyuàn) means “hospital” and 饭馆 (fànguǎn) “restaurant” (饭 is food, as in 米饭). 来 (lái) means “to come”: 你来我家吗？ Cities work the same way: 我去北京.",
+    "09a84790d1": "You name the hospital and the restaurant.",
+    "e10f484f17": "You tell 去 (to go) from 来 (to come).",
+    "eb1ae38ef9": "What does “饭馆” mean?",
+    "5209e58f89": "What does “来” mean?",
+    "61a20f9f7d": "来 is to come (toward here); 去 is to go (toward there).",
+    "e3db988867": "Where's the restaurant?",
+    "7a80e2742b": "坐地铁",
+    "89f16b0371": "Say how you travel.",
+    "460e51e2d4": "坐 (zuò) means “to sit” and also “to take” transportation: 坐地铁 “to take the subway,” 坐公交车 “to take the bus,” 坐出租车 “to take a taxi.” The transportation goes before 去: 我坐地铁去学校.",
+    "8f1d6458c9": "You name the subway, the bus and taxis.",
+    "674da7d54f": "You say how you travel with 坐 + vehicle + 去.",
+    "0b39da8930": "What does “公交车” mean?",
+    "125f87de16": "First how (坐出租车), then where (去医院).",
+    "dd2b939f4c": "I go to school by bus.",
+    "64bbe29dbb": "怎么去？",
+    "628a3bd7b9": "Ask and say how you get somewhere.",
+    "6c7f4fbc0a": "怎么 (zěnme) means “how?” and goes before the verb: 你怎么去？ “How are you getting there?”. To say you walk: 走路 (zǒulù) + 去: 我走路去超市.",
+    "fa565571dd": "How do you get to school?",
+    "e9ac447aa0": "I walk there.",
+    "517e1cb8e4": "You ask how with 怎么 + verb.",
+    "4018f8c14b": "You say you walk there with 走路去.",
+    "053b576bc4": "What does “怎么” mean?",
+    "93aa534bb8": "How do you get to the supermarket?",
+    "bce9c41359": "“How?” is 怎么, and it goes before the verb.",
+    "ca2d80d749": "I walk to the store.",
+    "3ea60fa407": "远吗？",
+    "6121f32c16": "Say whether a place is close or far.",
+    "4e9b01a414": "远 (yuǎn) means “far” and 近 (jìn) means “close.” Like adjectives, they take 很 and no 是: 医院很远 “the hospital is (very) far.” They're made negative with 不: 不远.",
+    "5417cbe721": "Is the hospital far? No.",
+    "2a5c61488f": "You say whether something is close or far.",
+    "bb55a87265": "You use 很, not 是, with 远 and 近.",
+    "369536f9da": "What does “远” mean?",
+    "34ca6bb103": "big",
+    "02c27bc27e": "What does “近” mean?",
+    "bd8ee72150": "Is the restaurant far?",
+    "74ff9faea8": "The school isn't far."
+  },
+  "accepted": {
+    "商店": [
+      "shop"
+    ],
+    "饭馆": [
+      "eatery"
+    ],
+    "地铁": [
+      "metro",
+      "underground"
+    ],
+    "公交车": [
+      "city bus"
+    ],
+    "出租车": [
+      "cab"
+    ],
+    "走路": [
+      "to go on foot",
+      "to walk"
+    ],
+    "近": [
+      "near",
+      "nearby"
+    ],
+    "远": [
+      "far away"
+    ],
+    "怎么": [
+      "how"
+    ],
+    "坐": [
+      "to take",
+      "to ride",
+      "to sit"
+    ],
+    "北京": [
+      "Peking"
+    ],
+    "学校": [
+      "high school"
+    ]
+  },
+  "notes": ""
+}

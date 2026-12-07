@@ -124,3 +124,29 @@ replace the French examples with these:
   "subjunctive", "articulated prepositions", "reflexive verbs", "direct/indirect object pronouns".
 - Validate with `npx tsx scripts/from-en-check.ts it <your units>`. The French typography rules don't
   apply: use “curly quotes” in English.
+
+## Chinese (zh) — Mandarin, simplified characters + pinyin
+
+The course teaches **Mandarin with simplified characters and pinyin with tone marks**. Everything
+above applies; replace the French examples with these:
+- Never change hanzi or pinyin: copy them exactly, tone marks included (nǐ hǎo, xièxie, bú kèqi).
+  Pinyin may appear unquoted in an English explanation; that's fine.
+- What is hard for an English speaker: tones (and tone sandhi: 你好 ní hǎo, 不 bú before a 4th tone,
+  一 yí/yì), measure words (一个人, 一本书, 一杯茶), no verb conjugation or plurals (time words and 了 /
+  过 / 在 / 着 carry the time instead), word order (time and place go BEFORE the verb: 我明天在家学习),
+  是 is not used with adjectives (我很忙, not *我是忙; 很 is often just glue), questions with 吗 or
+  verb-不-verb with no word-order change, 的 for possession and before nouns, 了 (completed action /
+  change of state), 在 (at / -ing), 会/能/可以 (can), comparisons with 比, 把 and 被 at B1.
+- Explanations that compared Chinese with Spanish now compare it with English: "like English, the
+  verb doesn't change for 'he'", "unlike English, no 'is' before an adjective", "the question
+  keeps statement word order, then add 吗", "English 'the' and 'a' have no equivalent".
+- Cues in `exercise.source`: "(formal)" when the answer uses 您, "(you all)" for 你们, "(she)" or
+  "(he)" only if the answer needs 她/他 and the English hides it. Gender agreement doesn't exist, so
+  "(said by a woman)" is almost never needed.
+- Names: keep the Chinese names as the course writes them (Wang Ming, Li Hua, 小王…). Argentine names
+  and places may stay as cultural context.
+- Writing in pinyin: when an exercise asks to write pinyin, say "in pinyin"; when it asks for
+  characters, say "in Chinese characters".
+- Grammar terms: "measure word (classifier)", "aspect particle 了 / 过", "tone", "tone change",
+  "pinyin", "characters (hanzi)", "question particle 吗", "the 把 construction", "the passive 被".
+- Validate with `npx tsx scripts/from-en-check.ts zh <your units>`. Use “curly quotes” in English.

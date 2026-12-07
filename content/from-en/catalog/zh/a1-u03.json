@@ -1,0 +1,766 @@
+{
+ "unit": "a1-u03",
+ "level": "A1",
+ "titleTarget": "数字和年龄",
+ "strings": [
+  {
+   "id": "605d6fabef",
+   "es": "Números y edad",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "数字和年龄"
+  },
+  {
+   "id": "4e79728300",
+   "es": "Contar hasta veinte, preguntar la edad y decir cuántos años tienes.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "5a9e0a6983",
+   "es": "Puedes contar hasta veinte, armar números con 十, preguntar la edad y decir cuántos años tienes.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "3b0c1fe136",
+   "es": "Números con 十 y la edad con 岁",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "af864b1cbd",
+   "es": "Los números se arman como una cuenta: 十八 = 10 + 8, 二十 = 2 × 10. La edad no lleva verbo: 我二十岁 «yo veinte años». Para contar cosas, «dos» es 两: 两岁.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "0357f95072",
+   "es": "Tengo veinte años.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "我二十岁。"
+  },
+  {
+   "id": "1200f83f76",
+   "es": "¿Cuántos años tienes? (a un chico)",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "你几岁？"
+  },
+  {
+   "id": "1d487be639",
+   "es": "¿Qué edad tienes? (a un joven o adulto)",
+   "kinds": [
+    "example"
+   ],
+   "target": "你多大？"
+  },
+  {
+   "id": "bf0ec3694e",
+   "es": "uno",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "一"
+  },
+  {
+   "id": "c0eb19827a",
+   "es": "Uno, dos, tres.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "一，二，三。"
+  },
+  {
+   "id": "c1299854f2",
+   "es": "dos",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "二"
+  },
+  {
+   "id": "5a60571c09",
+   "es": "veinte",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "二十"
+  },
+  {
+   "id": "3d5f1d095f",
+   "es": "tres",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "三"
+  },
+  {
+   "id": "00a233f8d8",
+   "es": "En mi familia somos tres.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我家有三个人。"
+  },
+  {
+   "id": "0b701c8a16",
+   "es": "cuatro",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "四"
+  },
+  {
+   "id": "5827ef592b",
+   "es": "cuarenta",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "四十"
+  },
+  {
+   "id": "216e1e3f8f",
+   "es": "cinco",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "五"
+  },
+  {
+   "id": "4f67642c07",
+   "es": "quince",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.pair"
+   ],
+   "target": "十五"
+  },
+  {
+   "id": "061b38e441",
+   "es": "seis",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "六"
+  },
+  {
+   "id": "f12ff23c25",
+   "es": "Él tiene seis años.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "他六岁。"
+  },
+  {
+   "id": "f9d87cb669",
+   "es": "siete",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "七"
+  },
+  {
+   "id": "568db0339a",
+   "es": "siete años",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "七岁"
+  },
+  {
+   "id": "7812878c84",
+   "es": "ocho",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "八"
+  },
+  {
+   "id": "7a50064241",
+   "es": "dieciocho",
+   "kinds": [
+    "word.example",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "十八"
+  },
+  {
+   "id": "2dd0926fc0",
+   "es": "nueve",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "九"
+  },
+  {
+   "id": "5504f898bc",
+   "es": "Ella tiene nueve años.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "她九岁。"
+  },
+  {
+   "id": "c1f77d7c22",
+   "es": "diez",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "十"
+  },
+  {
+   "id": "e1f8b208bb",
+   "es": "diez estudiantes",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "十个学生"
+  },
+  {
+   "id": "c062f3c59f",
+   "es": "dos (para contar)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "两"
+  },
+  {
+   "id": "bcc1c79107",
+   "es": "Él tiene dos años.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "他两岁。"
+  },
+  {
+   "id": "155187a190",
+   "es": "años (de edad)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "岁"
+  },
+  {
+   "id": "724d13135d",
+   "es": "¿cuántos?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "几"
+  },
+  {
+   "id": "9652f1030d",
+   "es": "¿Cuántos años tienes?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "你几岁？"
+  },
+  {
+   "id": "781c8601ad",
+   "es": "¿qué edad?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "多大"
+  },
+  {
+   "id": "e70d3f3c3b",
+   "es": "¿Qué edad tienes?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "你多大？"
+  },
+  {
+   "id": "5960b9decc",
+   "es": "este año",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "今年"
+  },
+  {
+   "id": "01bcd38124",
+   "es": "Tengo dieciocho años.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "我今年十八岁。"
+  },
+  {
+   "id": "ed6266469d",
+   "es": "一 a 五",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d7fec82202",
+   "es": "Contar del uno al cinco.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c4ec7bc4bd",
+   "es": "一 (yī), 二 (èr), 三 (sān), 四 (sì), 五 (wǔ). Los tres primeros son una, dos y tres rayitas. Ojo con 四 (sì, baja) y 十 (shí, sube): suenan parecido.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "eb7dc4414b",
+   "es": "Cuentas del uno al cinco.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a7bd992121",
+   "es": "Distingues 四 (sì) de 十 (shí) por el tono.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d2406c38fa",
+   "es": "¿Qué muestra la imagen?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ef885e64f2",
+   "es": "¿Qué significa «三»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3405b04106",
+   "es": "四 es cuarto tono: baja seco (sì).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sì"
+  },
+  {
+   "id": "2b1b6d4aa6",
+   "es": "Cinco",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǔ"
+  },
+  {
+   "id": "17bcc6fa36",
+   "es": "Uno",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "yī"
+  },
+  {
+   "id": "63bfd802a2",
+   "es": "六 a 十",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8105a21e89",
+   "es": "Contar del seis al diez.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "bdb3eb63e6",
+   "es": "六 (liù), 七 (qī), 八 (bā), 九 (jiǔ), 十 (shí). 七 y 八 son primer tono, altos y parejos.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e40f4edf69",
+   "es": "Seis, siete, ocho, nueve, diez.",
+   "kinds": [
+    "example"
+   ],
+   "target": "六，七，八，九，十。"
+  },
+  {
+   "id": "c22c31c9ac",
+   "es": "Cuentas del seis al diez.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6bedd9963e",
+   "es": "Reconoces los números de oído.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "10feb9b3ff",
+   "es": "¿Qué significa «八»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c9dd3e886e",
+   "es": "十 es segundo tono: sube (shí). Con cuarto tono, shì, es 是.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "shí"
+  },
+  {
+   "id": "a6fae06424",
+   "es": "Diez",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "shí"
+  },
+  {
+   "id": "536c0534dc",
+   "es": "Seis",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "liù"
+  },
+  {
+   "id": "c61370f2be",
+   "es": "Hasta veinte",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "da0f9dcbd6",
+   "es": "Armar números con 十.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "cef2e7b143",
+   "es": "Del 11 al 19 se dice 十 + unidad: 十五 (15), 十八 (18). Las decenas, número + 十: 二十 (20). 十二 es 12 y 二十, 20: el orden importa.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "46c8800320",
+   "es": "Armas del 11 al 20 con 十.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4c0499f470",
+   "es": "Distingues 十二 (12) de 二十 (20).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f82d920a0e",
+   "es": "¿Qué significa «十八»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2d00be65c1",
+   "es": "ochenta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b2feac371b",
+   "es": "dieciséis",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3417ea2437",
+   "es": "¿Qué significa «二十»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "dfc34170bb",
+   "es": "doce",
+   "kinds": [
+    "exercise.option",
+    "exercise.pair"
+   ]
+  },
+  {
+   "id": "e8c85fb00c",
+   "es": "二十 es «dos dieces»: 20. 十二 sería 12.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "二十"
+  },
+  {
+   "id": "adf580a9ef",
+   "es": "10 + 10 = 20",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "十 + 十 = 二十"
+  },
+  {
+   "id": "486c1bd979",
+   "es": "20 es 二十. 十二 es 12 y «两十» no se usa.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "二十"
+  },
+  {
+   "id": "c1bc7a975b",
+   "es": "¿Qué significa «十二»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "200651a8b2",
+   "es": "once",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4a1239e413",
+   "es": "Quince",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "shíwǔ"
+  },
+  {
+   "id": "7ad8a5dcca",
+   "es": "Veinte",
+   "kinds": [
+    "exercise.source",
+    "exercise.option"
+   ],
+   "target": "èrshí"
+  },
+  {
+   "id": "5dabf3893e",
+   "es": "你几岁？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6cd5148e62",
+   "es": "Preguntar y decir la edad.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e1030d4065",
+   "es": "La edad se dice sin verbo: 我二十岁 «yo veinte años». A un chico se le pregunta 你几岁？ (几 es para números chicos); a un joven o adulto, 你多大？",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6063d6e980",
+   "es": "a un chico",
+   "kinds": [
+    "example.note"
+   ],
+   "target": "你几岁？"
+  },
+  {
+   "id": "deab6a2b46",
+   "es": "Dices tu edad con número + 岁.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7a1be76cea",
+   "es": "Preguntas 你多大？ a adultos y 你几岁？ a chicos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4c57ee8bce",
+   "es": "¿Qué significa «岁»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2c485083a9",
+   "es": "¿Qué significa «多大»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "680be05d15",
+   "es": "La edad va con 岁 y sin verbo: 我二十岁. «我是二十岁» no hace falta.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "岁"
+  },
+  {
+   "id": "416b886082",
+   "es": "几 pregunta por una cantidad chica. 什么 es «qué» y 哪, «cuál».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "几"
+  },
+  {
+   "id": "aaa8638b5c",
+   "es": "两 y 今年",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1db29a8201",
+   "es": "Usar 两 para contar y decir tu edad este año.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ea3b9a4058",
+   "es": "Para contar cosas o medidas, «dos» es 两 (liǎng), no 二: 两岁 (dos años). 二 se usa al contar en voz alta y dentro de números como 十二 o 二十. 今年 es «este año».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d357f53966",
+   "es": "literalmente «este año tengo»",
+   "kinds": [
+    "example.note"
+   ],
+   "target": "我今年十八岁。"
+  },
+  {
+   "id": "8f488452ba",
+   "es": "Usas 两 para «dos» antes de una medida.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "62cc7053ba",
+   "es": "Dices tu edad con 今年 + número + 岁.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8a72f276a0",
+   "es": "¿Qué significa «今年»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4158357f93",
+   "es": "Antes de una medida como 岁 se usa 两: 两岁. 二 va al contar o dentro de un número (十二).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "两"
+  },
+  {
+   "id": "6f2a964432",
+   "es": "años de edad",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "岁"
+  },
+  {
+   "id": "c59ba27e9b",
+   "es": "Dos años es 两岁, con 两 y no con 二.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tā liǎng suì"
+  }
+ ],
+ "stimuli": {}
+}

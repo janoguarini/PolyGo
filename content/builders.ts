@@ -49,7 +49,7 @@ function promptsFor(language: LanguageConfig, namespace?: string) {
     return {
       image: 'What does the picture show?',
       meaning: (word: string) => `What does “${word}” mean?`,
-      translate: han ? 'Write it in pinyin' : `Translate into ${name}`,
+      translate: han ? 'Write in pinyin' : `Translate into ${name}`,
       complete: 'Write the whole word',
       fill: 'Complete the sentence',
       order: 'Put the words in order',

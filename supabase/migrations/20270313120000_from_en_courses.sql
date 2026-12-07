@@ -4,7 +4,7 @@
 -- zhe, dee, jae; la base asigna el curso por el prefijo (20270108120000_courses_per_language.sql).
 --
 -- 1. content_prefix_allowed acepta los seis prefijos nuevos (además de ept / eit / efr).
--- 2. Alta de fr-from-en, pt-from-en e it-from-en, OCULTOS (status 'hidden'): nadie los ve hasta
+-- 2. Alta de fr-from-en, pt-from-en, it-from-en y zh-from-en, OCULTOS (status 'hidden'): nadie los ve hasta
 --    publicarlos. Los otros tres se dan de alta con su carga.
 --
 -- Idempotente. Sin cambios de datos existentes. Aborta si algún id ya cae en un espacio nuevo.
@@ -44,16 +44,17 @@ insert into public.courses (code, target_language, source_language, is_default, 
 values
   ('fr-from-en', 'fr', 'en', false, 12, 'hidden', 'fre'),
   ('pt-from-en', 'pt', 'en', false, 13, 'hidden', 'pte'),
-  ('it-from-en', 'it', 'en', false, 14, 'hidden', 'ite')
+  ('it-from-en', 'it', 'en', false, 14, 'hidden', 'ite'),
+  ('zh-from-en', 'zh', 'en', false, 15, 'hidden', 'zhe')
 on conflict (code) do nothing;
 
 do $$
 begin
   if (select count(*) from public.courses
       where (code, target_language, content_prefix) in (('fr-from-en', 'fr', 'fre'), ('pt-from-en', 'pt', 'pte'),
-                                                     ('it-from-en', 'it', 'ite'))
-        and source_language = 'en' and not is_default) <> 3 then
-    raise exception 'from_en_courses: fr-from-en / pt-from-en / it-from-en no quedaron como se esperaba';
+                                                     ('it-from-en', 'it', 'ite'), ('zh-from-en', 'zh', 'zhe'))
+        and source_language = 'en' and not is_default) <> 4 then
+    raise exception 'from_en_courses: fr/pt/it/zh-from-en no quedaron como se esperaba';
   end if;
 end;
 $$;
