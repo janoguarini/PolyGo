@@ -92,6 +92,23 @@ var LANGUAGES = [
     // B1 (13 unidades) publicado en producción el 2026-11-27 (docs/ES_B1.md).
     levels: ["A1", "A2", "B1"],
     support: { code: "en", targetName: "Spanish" }
+  },
+  {
+    // Alemán A1 U1–U17 y A2 U1–U13 en preparación (docs/DE_A1_A2.md), para una versión futura de
+    // la app: oculto hasta que el curso esté completo, cargado y publicado. Sin curso en
+    // shared/courses.ts ni Ranked todavía. Para habilitarlo: status 'available', levels ['A1', 'A2'],
+    // 'de' en el ORDER de shared/courses.ts y la fila en public.languages / public.courses.
+    code: "de",
+    name: "Alemán",
+    inName: "en alemán",
+    alName: "al alemán",
+    flag: "🇩🇪",
+    status: "hidden",
+    ranked: false,
+    speechLocale: "de-DE",
+    script: "latin",
+    variant: "Alemán estándar de Alemania",
+    levels: []
   }
 ];
 var DEFAULT_LANGUAGE = LANGUAGES[0];
@@ -282,6 +299,7 @@ function editDistance(a, b) {
 var apostropheOnly = (a, b) => a !== b && a.replace(/'/g, "") === b.replace(/'/g, "");
 var TEXT_RULES_V1 = { apostropheTypo: false };
 var TEXT_RULES = { apostropheTypo: true, flexible: true, wordTypos: true };
+var germanFold = (s) => s.replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue");
 var SWAPPABLE = [
   /* @__PURE__ */ new Set(["his", "her", "their"]),
   /* @__PURE__ */ new Set(["him", "her"]),
@@ -366,6 +384,10 @@ function flexibleVerdict(given, expected, allowTypo, options, rules) {
   if (candidates.some((c) => sameUpToPronouns(words2, c))) return ok;
   const open = (w, c) => containsRun(w, c) || w.length >= 3 && w.length < c.length && sameUpToPronouns(c.slice(0, w.length), w);
   if (options.open && candidates.some((c) => open(words2, c))) return ok;
+  if (rules.germanSpelling) {
+    const folded = germanFold(words2.join(" "));
+    if (candidates.some((c) => germanFold(c.join(" ")) === folded)) return ok;
+  }
   if (!allowTypo) return null;
   const loose = looseForm(given);
   const looseWords = loose.split(" ");
@@ -4579,6 +4601,10 @@ var ES = {
   badgeError: "🎯 Tu error real",
   badgeBefore: (g) => `🎯 Antes: ${guillemets(g)}`,
   badgeChose: (g) => `🎯 Antes elegiste ${guillemets(g)}`,
+  badgeRanked: (o) => o ? `⚔️ Fallada en Ranked vs. ${o}` : "⚔️ Fallada en Ranked",
+  hear: "¿Qué escuchaste?",
+  sayIt: "¿Cómo se dice?",
+  rankedTitle: "Tus errores de Ranked",
   spellHint: (g) => `escribiste ${guillemets(g)}`,
   yourPattern: "Tu patrón",
   short: { word_order: "Orden", missing_word: "Frase completa", spelling: "Ortografía" },
@@ -4622,6 +4648,10 @@ var EN = {
   badgeError: "🎯 Your real mistake",
   badgeBefore: (g) => `🎯 Before: ${curly(g)}`,
   badgeChose: (g) => `🎯 You chose ${curly(g)}`,
+  badgeRanked: (o) => o ? `⚔️ Missed in Ranked vs. ${o}` : "⚔️ Missed in Ranked",
+  hear: "What did you hear?",
+  sayIt: "How do you say it?",
+  rankedTitle: "Your Ranked mistakes",
   spellHint: (g) => `you wrote ${curly(g)}`,
   yourPattern: "Your pattern",
   short: { word_order: "Word order", missing_word: "Full sentence", spelling: "Spelling" },
@@ -4665,6 +4695,10 @@ var IT = {
   badgeError: "🎯 Il tuo errore vero",
   badgeBefore: (g) => `🎯 Prima: ${guillemets(g)}`,
   badgeChose: (g) => `🎯 Prima hai scelto ${guillemets(g)}`,
+  badgeRanked: (o) => o ? `⚔️ Sbagliata in Ranked vs. ${o}` : "⚔️ Sbagliata in Ranked",
+  hear: "Che cosa hai sentito?",
+  sayIt: "Come si dice?",
+  rankedTitle: "I tuoi errori in Ranked",
   spellHint: (g) => `hai scritto ${guillemets(g)}`,
   yourPattern: "Il tuo schema",
   short: { word_order: "Ordine", missing_word: "Frase completa", spelling: "Ortografia" },
@@ -4708,6 +4742,10 @@ var FR = {
   badgeError: "🎯 Ta vraie erreur",
   badgeBefore: (g) => `🎯 Avant${NNBSP}: ${frQuote(g)}`,
   badgeChose: (g) => `🎯 Tu avais choisi ${frQuote(g)}`,
+  badgeRanked: (o) => o ? `⚔️ Ratée en Ranked contre ${o}` : "⚔️ Ratée en Ranked",
+  hear: "Qu’as-tu entendu ?",
+  sayIt: "Comment dit-on ?",
+  rankedTitle: "Tes erreurs en Ranked",
   spellHint: (g) => `tu as écrit ${frQuote(g)}`,
   yourPattern: "Ton point faible",
   short: { word_order: "Ordre", missing_word: "Phrase complète", spelling: "Orthographe" },
@@ -4751,6 +4789,10 @@ var PT = {
   badgeError: "🎯 Seu erro real",
   badgeBefore: (g) => `🎯 Antes: ${curly(g)}`,
   badgeChose: (g) => `🎯 Antes você escolheu ${curly(g)}`,
+  badgeRanked: (o) => o ? `⚔️ Errou no Ranked vs. ${o}` : "⚔️ Errou no Ranked",
+  hear: "O que você ouviu?",
+  sayIt: "Como se diz?",
+  rankedTitle: "Seus erros no Ranked",
   spellHint: (g) => `você escreveu ${curly(g)}`,
   yourPattern: "Seu padrão",
   short: { word_order: "Ordem", missing_word: "Frase completa", spelling: "Ortografia" },

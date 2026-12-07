@@ -104,9 +104,14 @@ suyas y su apoyo.**
   `supabase/tests/deContent.test.mjs`). Publicación lista en `supabase/pending/20270307120000_publish_de_a1_a2.sql`
   (aplicarla, moverla a migrations/ y pasar `languages.content_status` / `courses.status` a `available`
   recién con la build que habilite el alemán).
-- Audios (`scripts/build-tts.ts`, voz de-DE), banco de nivelación (`content/placement`), Word Rush y banco
-  de Ranked (cuando se habilite Ranked), nombres del idioma en `src/i18n/languages.ts`, fondo de Aprender
-  (`assets/languages/de.webp`), skin de idioma, Coach (patrones de error de-es).
-- Corrector: aceptar `ss` por `ß` y `ae / oe / ue` por `ä / ö / ü` (`shared/answers.ts`, requiere
-  desplegar learning-session). Las diéresis que faltan ya cuentan como tipeo.
+- HECHO 2026-12-07: audios (2.193, en prod), nombres del idioma en `src/i18n/languages.ts`, fondo de Aprender
+  (`assets/languages/de.webp`, 720×1279) y Zorro Alemán (`assets/profile/avatars/german.webp`, `skin-german`,
+  12 unidades de Alemán A2; migración `20270308120000_german_fox_skin.sql`; oculto en Personalizar mientras el
+  idioma esté en `hidden`: `isHiddenCourseItem`).
+- Falta: banco de nivelación (`content/placement`), tareas de escritura, Word Rush y banco de Ranked (cuando se
+  habilite Ranked), Coach (patrones de error de-es).
+- Corrector 1.3.0 HECHO 2026-12-07: `ss` = `ß` y `ae / oe / ue` = `ä / ö / ü` como correcta, sólo en contenido de
+  alemán (`rulesForContent`); las diéresis que faltan siguen como tipeo. Servidor: `ops/learning-session/v11`
+  lista SIN desplegar: desplegarla con la publicación (rollback v10). Fuera del alemán las claves siguen en
+  1.2.0, así las builds publicadas no pierden la corrección instantánea.
 - Web (polygoidiomas.com): sólo cuando salga la build.

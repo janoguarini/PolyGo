@@ -16,6 +16,7 @@
  */
 
 import { COURSE_FOR, STREAK_DAYS_FOR } from './cosmeticRewards';
+import { VISIBLE_LANGUAGES } from './languages';
 
 export type CosmeticKind = 'skin' | 'frame' | 'background';
 export type CosmeticRarity =
@@ -70,14 +71,7 @@ const ROWS = [
   ['skin-cyber', 'skin', 'epic', 'Cyber', 850, 'polys'],
   ['skin-guardian', 'skin', 'legendary', 'Guardián', 1300, 'polys'],
   ['skin-omega', 'skin', 'mythic', 'Omega', 2000, 'polys'],
-  [
-    'skin-social-explorer',
-    'skin',
-    'exclusive',
-    'Explorador Social',
-    null,
-    'referral',
-  ],
+  ['skin-social-explorer', 'skin', 'exclusive', 'Explorador Social', null, 'referral'],
   ['skin-team-legend', 'skin', 'exclusive', 'Leyenda del Equipo', null, 'referral'],
   // ---------- marcos ----------
   ['frame_basic', 'frame', 'free', 'Básico', null, 'free'],
@@ -122,6 +116,8 @@ const ROWS = [
   ['bg_plus_diamond', 'background', 'exclusive', 'Plus Diamante', null, 'plus'],
   // Posición 47 (20270212120000_spanish_fox_skin): Español A2, para los que aprenden español.
   ['skin-spanish', 'skin', 'exclusive', 'Zorro Español', null, 'course'],
+  // Posición 48 (20270308120000_german_fox_skin): Alemán A2. Oculta mientras el alemán esté oculto.
+  ['skin-german', 'skin', 'exclusive', 'Zorro Alemán', null, 'course'],
   // ---------- catálogo anterior: retirado, lo conserva quien lo tiene ----------
   ['frame_mint', 'frame', 'common', 'Menta', 150, 'polys', 'retired'],
   ['frame_coral', 'frame', 'common', 'Coral', 150, 'polys', 'retired'],
@@ -178,9 +174,21 @@ export function isSkinId(id: string | null | undefined): id is SkinId {
   return typeof id === 'string' && id.startsWith('skin-');
 }
 
-/** Lo que se muestra en Personalizar: lo vigente y, de lo retirado, sólo lo propio. */
+/**
+ * Skin de un idioma que esta versión de la app todavía no muestra (status 'hidden' en
+ * shared/languages.ts, como el alemán): no aparece en Personalizar hasta que el idioma se habilite.
+ */
+export function isHiddenCourseItem(item: Pick<CosmeticItem, 'id' | 'source'>): boolean {
+  if (item.source !== 'course') return false;
+  const course = COURSE_FOR(item.id);
+  return !!course && !VISIBLE_LANGUAGES.some((l) => l.code === course.language);
+}
+
+/** Lo que se muestra en Personalizar: lo vigente y, de lo retirado o de un idioma oculto, sólo lo propio. */
 export function visibleCosmetics(kind: CosmeticKind, owned: ReadonlySet<string>): CosmeticItem[] {
-  return COSMETICS.filter((c) => c.kind === kind && (!c.retired || owned.has(c.id)));
+  return COSMETICS.filter(
+    (c) => c.kind === kind && ((!c.retired && !isHiddenCourseItem(c)) || owned.has(c.id)),
+  );
 }
 
 /** Se gana, no se compra: Plus, invitaciones, eventos, rango o temporada. */
@@ -230,6 +238,7 @@ export const LANGUAGE_NAMES_ES: Record<string, string> = {
   pt: 'Portugués',
   zh: 'Chino',
   es: 'Español',
+  de: 'Alemán',
 };
 
 /** Requisito de invitaciones de cada premio (shared/referrals.ts lo usa para los hitos). */

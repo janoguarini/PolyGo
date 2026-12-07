@@ -19,16 +19,40 @@ import type { CosmeticStatus } from './state';
 
 /** Nombres de los idiomas de los cursos en cada interfaz (las pistas de las skins de idioma). */
 const LANGUAGE_NAMES_EN: Record<string, string> = {
-  en: 'English', fr: 'French', it: 'Italian', pt: 'Portuguese', zh: 'Chinese', es: 'Spanish',
+  en: 'English',
+  fr: 'French',
+  it: 'Italian',
+  pt: 'Portuguese',
+  zh: 'Chinese',
+  es: 'Spanish',
+  de: 'German',
 };
 const LANGUAGE_NAMES_PT: Record<string, string> = {
-  en: 'Inglês', fr: 'Francês', it: 'Italiano', pt: 'Português', zh: 'Chinês', es: 'Espanhol',
+  en: 'Inglês',
+  fr: 'Francês',
+  it: 'Italiano',
+  pt: 'Português',
+  zh: 'Chinês',
+  es: 'Espanhol',
+  de: 'Alemão',
 };
 const LANGUAGE_NAMES_IT: Record<string, string> = {
-  en: 'Inglese', fr: 'Francese', it: 'Italiano', pt: 'Portoghese', zh: 'Cinese', es: 'Spagnolo',
+  en: 'Inglese',
+  fr: 'Francese',
+  it: 'Italiano',
+  pt: 'Portoghese',
+  zh: 'Cinese',
+  es: 'Spagnolo',
+  de: 'Tedesco',
 };
 const LANGUAGE_NAMES_FR: Record<string, string> = {
-  en: 'Anglais', fr: 'Français', it: 'Italien', pt: 'Portugais', zh: 'Chinois', es: 'Espagnol',
+  en: 'Anglais',
+  fr: 'Français',
+  it: 'Italien',
+  pt: 'Portugais',
+  zh: 'Chinois',
+  es: 'Espagnol',
+  de: 'Allemand',
 };
 /** «de Français», pero «d’Anglais» (elisión ante vocal). */
 const deFr = (label: string) => (/^[AEIOUÉ]/i.test(label) ? `d’${label}` : `de ${label}`);
@@ -95,6 +119,7 @@ const NAMES_EN: Record<CosmeticId, string> = {
   'skin-chinese': 'Chinese Fox',
   'skin-portuguese': 'Portuguese Fox',
   'skin-spanish': 'Spanish Fox',
+  'skin-german': 'German Fox',
   frame_streak_30: 'Streak 30',
   frame_streak_100: 'Streak 100',
   frame_streak_365: 'Streak 365',
@@ -160,6 +185,7 @@ const NAMES_PT: Record<CosmeticId, string> = {
   'skin-chinese': 'Raposa Chinesa',
   'skin-portuguese': 'Raposa Portuguesa',
   'skin-spanish': 'Raposa Espanhola',
+  'skin-german': 'Raposa Alemã',
   frame_streak_30: 'Sequência 30',
   frame_streak_100: 'Sequência 100',
   frame_streak_365: 'Sequência 365',
@@ -225,6 +251,7 @@ const NAMES_IT: Record<CosmeticId, string> = {
   'skin-chinese': 'Volpe Cinese',
   'skin-portuguese': 'Volpe Portoghese',
   'skin-spanish': 'Volpe Spagnola',
+  'skin-german': 'Volpe Tedesca',
   frame_streak_30: 'Serie 30',
   frame_streak_100: 'Serie 100',
   frame_streak_365: 'Serie 365',
@@ -517,6 +544,7 @@ const NAMES_FR: Record<CosmeticId, string> = {
   'skin-chinese': 'Renard Chinois',
   'skin-portuguese': 'Renard Portugais',
   'skin-spanish': 'Renard Espagnol',
+  'skin-german': 'Renard Allemand',
   frame_streak_30: 'Série 30',
   frame_streak_100: 'Série 100',
   frame_streak_365: 'Série 365',
@@ -731,8 +759,7 @@ export const cosmeticStrings = defineStrings({
       `Ti mancano ${missing} Polys. Guadagnali con missioni, lezioni e serie.`,
     plusExclusive: 'Esclusiva PolyGo Plus',
     referralReward: 'Ricompensa per inviti',
-    plusBody: (name: string) =>
-      `${name} è il look di chi impara con Plus, ed è tuo per sempre.`,
+    plusBody: (name: string) => `${name} è il look di chi impara con Plus, ed è tuo per sempre.`,
     referralBody: (name: string) =>
       `${name} non si compra con i Polys, né con soldi, né con Plus. È per chi porta amici su PolyGo.`,
     learnPlus: 'Scopri PolyGo Plus',

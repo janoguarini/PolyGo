@@ -18,6 +18,7 @@ const NAMES: Record<Exclude<InterfaceLanguage, 'es'>, Names> = {
     zh: { name: 'Mandarin Chinese', short: 'Chinese' },
     fr: { name: 'French', short: 'French' },
     es: { name: 'Spanish', short: 'Spanish' },
+    de: { name: 'German', short: 'German' },
   },
   'pt-BR': {
     en: { name: 'Inglês', short: 'Inglês' },
@@ -26,6 +27,7 @@ const NAMES: Record<Exclude<InterfaceLanguage, 'es'>, Names> = {
     zh: { name: 'Chinês mandarim', short: 'Chinês' },
     fr: { name: 'Francês', short: 'Francês' },
     es: { name: 'Espanhol', short: 'Espanhol' },
+    de: { name: 'Alemão', short: 'Alemão' },
   },
   it: {
     en: { name: 'Inglese', short: 'Inglese' },
@@ -34,6 +36,7 @@ const NAMES: Record<Exclude<InterfaceLanguage, 'es'>, Names> = {
     zh: { name: 'Cinese mandarino', short: 'Cinese' },
     fr: { name: 'Francese', short: 'Francese' },
     es: { name: 'Spagnolo', short: 'Spagnolo' },
+    de: { name: 'Tedesco', short: 'Tedesco' },
   },
   fr: {
     en: { name: 'Anglais', short: 'Anglais' },
@@ -42,6 +45,7 @@ const NAMES: Record<Exclude<InterfaceLanguage, 'es'>, Names> = {
     zh: { name: 'Chinois mandarin', short: 'Chinois' },
     fr: { name: 'Français', short: 'Français' },
     es: { name: 'Espagnol', short: 'Espagnol' },
+    de: { name: 'Allemand', short: 'Allemand' },
   },
 };
 

@@ -211,11 +211,13 @@ describe('versión del corrector (apóstrofos)', () => {
   ];
 
   it('el servidor corrige con las reglas de LEARNING_GRADER, no con las de la app', () => {
-    expect(LEARNING_GRADER.grader_version).toBe('1.2.0');
+    expect(LEARNING_GRADER.grader_version).toBe('1.3.0');
     expect(TEXT_RULES_BY_GRADER['1.0.0']).toEqual({ apostropheTypo: true });
     // 1.1.0 congelada (lo que corrigió la v8 se puede volver a corregir igual).
     expect(TEXT_RULES_BY_GRADER['1.1.0']).toEqual({ apostropheTypo: true, flexible: true });
     expect(TEXT_RULES_BY_GRADER['1.2.0']).toEqual(TEXT_RULES);
+    // 1.3.0 = 1.2.0 + ortografía alemana, que sólo corre en ítems de alemán.
+    expect(TEXT_RULES_BY_GRADER['1.3.0']).toEqual({ ...TEXT_RULES, germanSpelling: true });
     expect(TEXT_RULES).toEqual({ apostropheTypo: true, flexible: true, wordTypos: true });
     const server = gradeReviewAnswer(
       [wasnt],
@@ -249,5 +251,89 @@ describe('versión del corrector (apóstrofos)', () => {
     expect(
       gradeWithKey({ ...key, grader_version: undefined as unknown as string }, CASES[0]!),
     ).toBeNull();
+  });
+});
+
+describe('corrector 1.3.0: ortografía alemana sólo en alemán', () => {
+  const strasse = review({
+    ...write,
+    presentation_id: 8,
+    item_id: 'de.ex.test0000000001',
+    answer: 'Die Straße ist schön.',
+    accepted_answers: [],
+    payload: { type: 'translate_write', source: 'La calle es linda.' },
+  });
+  const maestro = review({
+    ...write,
+    presentation_id: 9,
+    item_id: 'it-9',
+    answer: 'Il maestro è qui.',
+    accepted_answers: [],
+    payload: { type: 'translate_write', source: 'El maestro está aquí.' },
+  });
+  const grade = (p: typeof strasse, value: string) =>
+    gradeReviewAnswer(
+      [p],
+      { presentation_id: p.presentation_id, answer: { kind: 'text', value }, response_ms: 1 },
+      { [p.item_id]: 'w' },
+    ).grading.verdict;
+
+  it('ss / ae / oe / ue valen por ß / ä / ö / ü, sin aviso; la diéresis que falta sigue con aviso', () => {
+    expect(grade(strasse, 'Die Strasse ist schoen.')).toBe('correct');
+    expect(grade(strasse, 'Die Straße ist schön.')).toBe('correct');
+    expect(grade(strasse, 'die strasse ist schön')).toBe('correct');
+    expect(grade(strasse, 'Die Straße ist schon.')).toBe('typo');
+    expect(grade(strasse, 'Die Strase ist schön.')).toBe('typo');
+    expect(grade(strasse, 'Die Haus ist schön.')).toBe('incorrect');
+  });
+
+  it('la clave de un ítem de alemán declara 1.3.0 y la app corrige igual que el servidor', () => {
+    const key = reviewGradingKey(strasse);
+    expect(key.grader_version).toBe('1.3.0');
+    for (const value of ['Die Strasse ist schoen.', 'Die Straße ist schon.', 'Die Haus ist schön.'])
+      expect(gradeWithKey(key, { kind: 'text', value })?.verdict).toBe(grade(strasse, value));
+  });
+
+  it('fuera del alemán nada cambia: la clave sigue en 1.2.0 (builds viejas) y ae no vale por ä', () => {
+    expect(reviewGradingKey(maestro).grader_version).toBe('1.2.0');
+    expect(grade(maestro, 'Il mästro è qui.')).toBe('incorrect');
+    expect(
+      gradeWithKey(reviewGradingKey(maestro), { kind: 'text', value: 'Il mästro è qui.' })?.verdict,
+    ).toBe('incorrect');
+  });
+
+  it('en las lecciones de la app, sólo los ejercicios de alemán («de-…»)', () => {
+    const base: Exercise = {
+      id: 'de-a1-u06-l01-e09',
+      lessonId: 'de-a1-u06-l01',
+      position: 9,
+      type: 'translate_write',
+      skill: 'translation',
+      prompt: '',
+      payload: { type: 'translate_write', source: 'La calle es linda.' },
+      answer: 'Die Straße ist schön.',
+      acceptedAnswers: [],
+      explanation: null,
+      difficulty: 1,
+      recommendedSeconds: 20,
+      wordIds: [],
+    };
+    const answer: UserAnswer = { kind: 'text', value: 'Die Strasse ist schoen.' };
+    expect(checkAnswer(base, answer)).toMatchObject({ correct: true, typo: false });
+    expect(checkAnswer({ ...base, id: 'fr-a1-u06-l01-e09' }, answer)).toMatchObject({
+      correct: false,
+    });
+    // complete_word (sin tipeo) también acepta la escritura de reemplazo.
+    expect(
+      checkAnswer(
+        {
+          ...base,
+          type: 'complete_word',
+          payload: { type: 'complete_word', sentence: '', hint: '' } as never,
+          answer: 'Straße',
+        },
+        { kind: 'text', value: 'Strasse' },
+      ),
+    ).toMatchObject({ correct: true, typo: false });
   });
 });

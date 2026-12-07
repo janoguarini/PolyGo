@@ -170,13 +170,41 @@ export interface TextRules {
    * de una palabra (-s, -es, -ed, -d, -ing: «watches» por «watched»).
    */
   wordTypos?: boolean;
+  /**
+   * Ortografía alemana sin teclado alemán (corrector 1.3.0): «ss» vale por «ß» y «ae», «oe», «ue» por
+   * «ä», «ö», «ü» («Strasse» = «Straße», «schoen» = «schön»). Es la escritura de reemplazo que usan
+   * los propios alemanes: cuenta como correcta, sin aviso. La diéresis que FALTA («schon» por «schön»)
+   * sigue siendo tipeo con aviso, porque es otra palabra.
+   */
+  germanSpelling?: boolean;
 }
 
 /** polygo.answers.v1 tal cual (congelado): la regla por defecto de verdictForText. */
 export const TEXT_RULES_V1: TextRules = { apostropheTypo: false };
 
-/** Reglas de la app (Aprender, práctica, nivelación): la corrección flexible (= corrector 1.2.0). */
+/**
+ * Reglas de la app (Aprender, práctica, nivelación): la corrección flexible (corrector 1.2.0; la 1.3.0 le
+ * suma la ortografía alemana sólo en contenido de alemán: rulesForContent).
+ */
 export const TEXT_RULES: TextRules = { apostropheTypo: true, flexible: true, wordTypos: true };
+
+/** Contenido del curso de alemán: ítems «de.ex.…» y ejercicios / palabras «de-…» (ids de content/de). */
+export const isGermanContent = (id: string | null | undefined) => !!id && /^de[.-]/.test(id);
+
+/**
+ * Las reglas para un ítem o ejercicio: la ortografía alemana (germanSpelling, corrector 1.3.0) sólo en
+ * contenido de alemán. Así, en los demás idiomas la 1.3.0 corrige exactamente como la 1.2.0.
+ */
+export function rulesForContent(rules: TextRules, id: string | null | undefined): TextRules {
+  if (isGermanContent(id)) return rules.flexible ? { ...rules, germanSpelling: true } : rules;
+  if (!rules.germanSpelling) return rules;
+  const { germanSpelling: _omit, ...rest } = rules;
+  return rest;
+}
+
+/** «Straße» → «strasse», «schön» → «schoen» (sobre la forma canónica, ya en minúsculas). */
+export const germanFold = (s: string) =>
+  s.replace(/ß/g, 'ss').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue');
 
 /** Opciones del ejercicio que cambian la corrección flexible. */
 export interface TextOptions {
@@ -336,6 +364,10 @@ function flexibleVerdict(
     containsRun(w, c) ||
     (w.length >= 3 && w.length < c.length && sameUpToPronouns(c.slice(0, w.length), w));
   if (options.open && candidates.some((c) => open(words, c))) return ok;
+  if (rules.germanSpelling) {
+    const folded = germanFold(words.join(' '));
+    if (candidates.some((c) => germanFold(c.join(' ')) === folded)) return ok;
+  }
   if (!allowTypo) return null;
 
   const loose = looseForm(given);
@@ -409,13 +441,22 @@ export function checkAnswer(exercise: Exercise, answer: UserAnswer): AnswerVerdi
         : { correct: false, expected: display };
 
     case 'tokens':
-      return verdictForText(answer.value.join(' '), expected, false, TEXT_RULES);
+      return verdictForText(
+        answer.value.join(' '),
+        expected,
+        false,
+        rulesForContent(TEXT_RULES, exercise.id),
+      );
 
     case 'text':
       // complete_word es de ortografía: ahí no se perdona el tipeo.
-      return verdictForText(answer.value, expected, exercise.type !== 'complete_word', TEXT_RULES, {
-        open: exercise.type === 'short_answer',
-      });
+      return verdictForText(
+        answer.value,
+        expected,
+        exercise.type !== 'complete_word',
+        rulesForContent(TEXT_RULES, exercise.id),
+        { open: exercise.type === 'short_answer' },
+      );
 
     case 'pairs': {
       if (exercise.payload.type !== 'match_pairs') return { correct: false, expected: display };

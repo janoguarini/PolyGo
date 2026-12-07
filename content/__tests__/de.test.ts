@@ -1,6 +1,8 @@
 import { LANGUAGES, languageConfig, VISIBLE_LANGUAGES } from '../../shared/languages';
 import { ALL_COURSES } from '../../shared/courses';
 import { TTS_VOICES } from '../../shared/tts';
+import { isHiddenCourseItem, visibleCosmetics } from '../../shared/cosmetics';
+import { isGermanContent } from '../../shared/answers';
 import { ITEM_REGISTRY_PATH, registryCatalog } from '../comprehension';
 import { COURSES, CURRICULUM_PATH } from '../index';
 import { DE_COURSE, DE_PATH } from '../de-course';
@@ -73,5 +75,21 @@ describe('alemán A1 y A2 (content/de-course.ts)', () => {
     expect(deLemmas('ärztin')).toContain('arzt');
     expect(deLemmas('kleinen')).toContain('klein');
     expect(deLemmas('katze')).not.toContain('kind');
+  });
+
+  it('el Zorro Alemán no aparece en Personalizar mientras el alemán esté oculto (salvo a quien lo tenga)', () => {
+    const ids = (owned: string[]) => visibleCosmetics('skin', new Set(owned)).map((c) => c.id);
+    expect(ids([])).not.toContain('skin-german');
+    expect(ids([])).toContain('skin-spanish');
+    expect(ids(['skin-german'])).toContain('skin-german');
+    expect(isHiddenCourseItem({ id: 'skin-french', source: 'course' })).toBe(false);
+  });
+
+  it('la ortografía alemana del corrector sólo reconoce ids de alemán', () => {
+    expect(isGermanContent('de.ex.e19yrwfuhau9b0')).toBe(true);
+    expect(isGermanContent('de-a1-u01-l01-e01')).toBe(true);
+    expect(isGermanContent('fr.ex.o9jf6r7edsp958')).toBe(false);
+    expect(isGermanContent('a1-u01-l01-e01')).toBe(false);
+    expect(isGermanContent('desk')).toBe(false);
   });
 });

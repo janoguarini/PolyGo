@@ -1,4 +1,4 @@
-import { serializeAnswer, type TextRules } from './answers';
+import { isGermanContent, rulesForContent, serializeAnswer, type TextRules } from './answers';
 import type { UserAnswer } from './exercises';
 import {
   gradeWithSpec,
@@ -21,7 +21,7 @@ import { choiceSeed, shuffleOrderV1 } from './shuffle';
 /** Identifica el corrector en exercise_attempt_gradings. Cambiar la corrección exige subirla. */
 export const LEARNING_GRADER = {
   grader: 'shared/grading.ts#gradeWithSpec',
-  grader_version: '1.2.0',
+  grader_version: '1.3.0',
 } as const;
 
 /**
@@ -29,7 +29,8 @@ export const LEARNING_GRADER = {
  * las de LEARNING_GRADER (gradeOne), no con las de la app: una regla nueva entra recién cuando se sube
  * la versión y se agrega acá, y la app corrige cada repaso con la versión que declara su clave
  * (gradeWithKey). 1.0.0 = la corrección de producción desde la fase 2; 1.1.0 = la flexible
- * (shared/answers.ts flexibleVerdict); 1.2.0 = la flexible con el tipeo medido por palabra (wordTypos).
+ * (shared/answers.ts flexibleVerdict); 1.2.0 = la flexible con el tipeo medido por palabra (wordTypos);
+ * 1.3.0 = 1.2.0 + ortografía alemana de reemplazo (ss = ß, ae/oe/ue = ä/ö/ü; germanSpelling).
  */
 export const TEXT_RULES_BY_GRADER: Readonly<Record<string, TextRules>> = {
   '1.0.0': { apostropheTypo: true },
@@ -37,6 +38,9 @@ export const TEXT_RULES_BY_GRADER: Readonly<Record<string, TextRules>> = {
   '1.1.0': { apostropheTypo: true, flexible: true },
   // Tipeo por palabra (2026-12-02): «has write» ya no pasa por «has written». = TEXT_RULES.
   '1.2.0': { apostropheTypo: true, flexible: true, wordTypos: true },
+  // Alemán sin teclado alemán (2026-12-07): «Strasse» = «Straße», SÓLO en ítems de alemán
+  // (rulesForContent). En los demás idiomas corrige exactamente como la 1.2.0.
+  '1.3.0': { apostropheTypo: true, flexible: true, wordTypos: true, germanSpelling: true },
 };
 
 const GRADER_RULES = TEXT_RULES_BY_GRADER[LEARNING_GRADER.grader_version]!;
@@ -294,7 +298,8 @@ function lenientAssists(raw: unknown, onDrop: (key: string) => void) {
   for (const [k, v] of Object.entries(raw)) {
     const ok =
       KNOWN_ASSISTS.has(k) &&
-      (typeof v === 'boolean' || (Number.isInteger(v) && (v as number) >= 0 && (v as number) < 10000));
+      (typeof v === 'boolean' ||
+        (Number.isInteger(v) && (v as number) >= 0 && (v as number) < 10000));
     if (ok) out[k] = v as number | boolean;
     else onDrop(k);
   }
@@ -438,7 +443,8 @@ function gradeOne(
     if (gradingSpecProblems(p.grading_spec).length) {
       throw new LearningSessionError('invalid_grading_spec', p.item_id);
     }
-    const { status, verdict } = gradePresented(p, answer, GRADER_RULES);
+    // La ortografía alemana de la 1.3.0 sólo corre en ítems de alemán (como declara su clave).
+    const { status, verdict } = gradePresented(p, answer, rulesForContent(GRADER_RULES, p.item_id));
     const correct = verdict === 'correct' || verdict === 'typo';
     return {
       correct,
@@ -650,8 +656,15 @@ export interface ReviewGradingKey extends GradingKey {
   grader_version: string;
 }
 
+/**
+ * Versión que declara la clave de un ítem. Fuera del alemán la 1.3.0 corrige igual que la 1.2.0, así que
+ * esos ítems declaran 1.2.0: las builds que no conocen la 1.3.0 siguen corrigiendo los repasos al instante.
+ */
+const keyGraderVersion = (itemId: string | null | undefined) =>
+  isGermanContent(itemId) ? LEARNING_GRADER.grader_version : '1.2.0';
+
 export const reviewGradingKey = (p: PresentationSnapshot): ReviewGradingKey => ({
-  grader_version: LEARNING_GRADER.grader_version,
+  grader_version: keyGraderVersion(p.item_id),
   grading_spec: p.grading_spec,
   answer: p.answer,
   accepted_answers: p.accepted_answers ?? null,

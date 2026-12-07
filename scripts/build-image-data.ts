@@ -48,6 +48,7 @@ const IMAGES: Record<string, string> = {
   languagePt: 'assets/languages/pt.webp',
   languageZh: 'assets/languages/zh.webp',
   languageFr: 'assets/languages/fr.webp',
+  languageDe: 'assets/languages/de.webp',
   // Vista previa de los widgets en Repaso (360 px; los originales del widget están en assets/widgets/streak).
   widgetStreakDone: 'assets/widgets/preview/streak-done.jpg',
   widgetStreakPending: 'assets/widgets/preview/streak-pending.jpg',

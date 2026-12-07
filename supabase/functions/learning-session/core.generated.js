@@ -92,6 +92,23 @@ var LANGUAGES = [
     // B1 (13 unidades) publicado en producción el 2026-11-27 (docs/ES_B1.md).
     levels: ["A1", "A2", "B1"],
     support: { code: "en", targetName: "Spanish" }
+  },
+  {
+    // Alemán A1 U1–U17 y A2 U1–U13 en preparación (docs/DE_A1_A2.md), para una versión futura de
+    // la app: oculto hasta que el curso esté completo, cargado y publicado. Sin curso en
+    // shared/courses.ts ni Ranked todavía. Para habilitarlo: status 'available', levels ['A1', 'A2'],
+    // 'de' en el ORDER de shared/courses.ts y la fila en public.languages / public.courses.
+    code: "de",
+    name: "Alemán",
+    inName: "en alemán",
+    alName: "al alemán",
+    flag: "🇩🇪",
+    status: "hidden",
+    ranked: false,
+    speechLocale: "de-DE",
+    script: "latin",
+    variant: "Alemán estándar de Alemania",
+    levels: []
   }
 ];
 var DEFAULT_LANGUAGE = LANGUAGES[0];
@@ -282,6 +299,14 @@ function editDistance(a, b) {
 var apostropheOnly = (a, b) => a !== b && a.replace(/'/g, "") === b.replace(/'/g, "");
 var TEXT_RULES_V1 = { apostropheTypo: false };
 var TEXT_RULES = { apostropheTypo: true, flexible: true, wordTypos: true };
+var isGermanContent = (id) => !!id && /^de[.-]/.test(id);
+function rulesForContent(rules, id) {
+  if (isGermanContent(id)) return rules.flexible ? { ...rules, germanSpelling: true } : rules;
+  if (!rules.germanSpelling) return rules;
+  const { germanSpelling: _omit, ...rest } = rules;
+  return rest;
+}
+var germanFold = (s) => s.replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue");
 var SWAPPABLE = [
   /* @__PURE__ */ new Set(["his", "her", "their"]),
   /* @__PURE__ */ new Set(["him", "her"]),
@@ -366,6 +391,10 @@ function flexibleVerdict(given, expected, allowTypo, options, rules) {
   if (candidates.some((c) => sameUpToPronouns(words, c))) return ok;
   const open = (w, c) => containsRun(w, c) || w.length >= 3 && w.length < c.length && sameUpToPronouns(c.slice(0, w.length), w);
   if (options.open && candidates.some((c) => open(words, c))) return ok;
+  if (rules.germanSpelling) {
+    const folded = germanFold(words.join(" "));
+    if (candidates.some((c) => germanFold(c.join(" ")) === folded)) return ok;
+  }
   if (!allowTypo) return null;
   const loose = looseForm(given);
   const looseWords = loose.split(" ");
@@ -586,14 +615,17 @@ var choiceSeed = (sessionId, exerciseId) => `${sessionId}:${exerciseId}`;
 // shared/learningSession.ts
 var LEARNING_GRADER = {
   grader: "shared/grading.ts#gradeWithSpec",
-  grader_version: "1.2.0"
+  grader_version: "1.3.0"
 };
 var TEXT_RULES_BY_GRADER = {
   "1.0.0": { apostropheTypo: true },
   // Corrección flexible (2026-12-02, v8): tipeo medido sobre la frase entera (congelada).
   "1.1.0": { apostropheTypo: true, flexible: true },
   // Tipeo por palabra (2026-12-02): «has write» ya no pasa por «has written». = TEXT_RULES.
-  "1.2.0": { apostropheTypo: true, flexible: true, wordTypos: true }
+  "1.2.0": { apostropheTypo: true, flexible: true, wordTypos: true },
+  // Alemán sin teclado alemán (2026-12-07): «Strasse» = «Straße», SÓLO en ítems de alemán
+  // (rulesForContent). En los demás idiomas corrige exactamente como la 1.2.0.
+  "1.3.0": { apostropheTypo: true, flexible: true, wordTypos: true, germanSpelling: true }
 };
 var GRADER_RULES = TEXT_RULES_BY_GRADER[LEARNING_GRADER.grader_version];
 var MAX_ATTEMPTS_PER_PRESENTATION = 3;
@@ -814,7 +846,7 @@ function gradeOne(p, answer, assists, clientVerdict, attemptNo) {
     if (gradingSpecProblems(p.grading_spec).length) {
       throw new LearningSessionError("invalid_grading_spec", p.item_id);
     }
-    const { status, verdict } = gradePresented(p, answer, GRADER_RULES);
+    const { status, verdict } = gradePresented(p, answer, rulesForContent(GRADER_RULES, p.item_id));
     const correct = verdict === "correct" || verdict === "typo";
     return {
       correct,
@@ -906,8 +938,9 @@ function gradeReviewAnswer(snapshots, raw, wordByItem, attemptNo = 1) {
     responseMs
   };
 }
+var keyGraderVersion = (itemId) => isGermanContent(itemId) ? LEARNING_GRADER.grader_version : "1.2.0";
 var reviewGradingKey = (p) => ({
-  grader_version: LEARNING_GRADER.grader_version,
+  grader_version: keyGraderVersion(p.item_id),
   grading_spec: p.grading_spec,
   answer: p.answer,
   accepted_answers: p.accepted_answers ?? null,

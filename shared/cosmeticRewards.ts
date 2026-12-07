@@ -27,6 +27,8 @@ export const COURSE_SKIN_REWARDS = [
   { item: 'skin-chinese', language: 'zh', level: 'A2' },
   { item: 'skin-portuguese', language: 'pt', level: 'A2' },
   { item: 'skin-spanish', language: 'es', level: 'A2' },
+  // Alemán (oculto hasta que una versión de la app lo habilite: visibleCosmetics no la muestra antes).
+  { item: 'skin-german', language: 'de', level: 'A2' },
 ] as const;
 
 /** Mínimo de unidades de un nivel completo (PLANNED_UNITS_PER_LEVEL); la meta real la manda el servidor. */
@@ -41,7 +43,11 @@ export type SeasonBadgeId = (typeof SEASON_BADGES)[number];
  * Oro, Platino y Esmeralda → Oro; Diamante y Maestro → Diamante; Gran Maestro → Gran Maestro.
  * Debajo de Oro, nada.
  */
-export const SEASON_1_REWARDS: readonly { minTier: TierId; items: string[]; badge: SeasonBadgeId }[] = [
+export const SEASON_1_REWARDS: readonly {
+  minTier: TierId;
+  items: string[];
+  badge: SeasonBadgeId;
+}[] = [
   { minTier: 'gold', items: ['frame_season_1'], badge: 'season_1_gold' },
   { minTier: 'diamond', items: ['frame_season_1'], badge: 'season_1_diamond' },
   { minTier: 'grandmaster', items: ['frame_season_1'], badge: 'season_1_grandmaster' },
