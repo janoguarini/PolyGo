@@ -1,4 +1,4 @@
-import { isGermanContent, rulesForContent, serializeAnswer, type TextRules } from './answers';
+import { isGermanContent, isJapaneseContent, rulesForContent, serializeAnswer, type TextRules } from './answers';
 import type { UserAnswer } from './exercises';
 import {
   gradeWithSpec,
@@ -30,7 +30,8 @@ export const LEARNING_GRADER = {
  * la versión y se agrega acá, y la app corrige cada repaso con la versión que declara su clave
  * (gradeWithKey). 1.0.0 = la corrección de producción desde la fase 2; 1.1.0 = la flexible
  * (shared/answers.ts flexibleVerdict); 1.2.0 = la flexible con el tipeo medido por palabra (wordTypos);
- * 1.3.0 = 1.2.0 + ortografía alemana de reemplazo (ss = ß, ae/oe/ue = ä/ö/ü; germanSpelling).
+ * 1.3.0 = 1.2.0 + ortografía alemana de reemplazo (ss = ß, ae/oe/ue = ä/ö/ü; germanSpelling) y
+ * japonés en romaji o kana (japanese; docs/JA_A1_A2.md), cada una sólo en su idioma.
  */
 export const TEXT_RULES_BY_GRADER: Readonly<Record<string, TextRules>> = {
   '1.0.0': { apostropheTypo: true },
@@ -39,8 +40,15 @@ export const TEXT_RULES_BY_GRADER: Readonly<Record<string, TextRules>> = {
   // Tipeo por palabra (2026-12-02): «has write» ya no pasa por «has written». = TEXT_RULES.
   '1.2.0': { apostropheTypo: true, flexible: true, wordTypos: true },
   // Alemán sin teclado alemán (2026-12-07): «Strasse» = «Straße», SÓLO en ítems de alemán
-  // (rulesForContent). En los demás idiomas corrige exactamente como la 1.2.0.
-  '1.3.0': { apostropheTypo: true, flexible: true, wordTypos: true, germanSpelling: true },
+  // (rulesForContent). Japonés en romaji o kana (2026-12-07), SÓLO en ítems de japonés. En los
+  // demás idiomas corrige exactamente como la 1.2.0.
+  '1.3.0': {
+    apostropheTypo: true,
+    flexible: true,
+    wordTypos: true,
+    germanSpelling: true,
+    japanese: true,
+  },
 };
 
 const GRADER_RULES = TEXT_RULES_BY_GRADER[LEARNING_GRADER.grader_version]!;
@@ -661,7 +669,7 @@ export interface ReviewGradingKey extends GradingKey {
  * esos ítems declaran 1.2.0: las builds que no conocen la 1.3.0 siguen corrigiendo los repasos al instante.
  */
 const keyGraderVersion = (itemId: string | null | undefined) =>
-  isGermanContent(itemId) ? LEARNING_GRADER.grader_version : '1.2.0';
+  isGermanContent(itemId) || isJapaneseContent(itemId) ? LEARNING_GRADER.grader_version : '1.2.0';
 
 export const reviewGradingKey = (p: PresentationSnapshot): ReviewGradingKey => ({
   grader_version: keyGraderVersion(p.item_id),

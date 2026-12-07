@@ -19,6 +19,7 @@ const NAMES: Record<Exclude<InterfaceLanguage, 'es'>, Names> = {
     fr: { name: 'French', short: 'French' },
     es: { name: 'Spanish', short: 'Spanish' },
     de: { name: 'German', short: 'German' },
+    ja: { name: 'Japanese', short: 'Japanese' },
   },
   'pt-BR': {
     en: { name: 'Inglês', short: 'Inglês' },
@@ -28,6 +29,7 @@ const NAMES: Record<Exclude<InterfaceLanguage, 'es'>, Names> = {
     fr: { name: 'Francês', short: 'Francês' },
     es: { name: 'Espanhol', short: 'Espanhol' },
     de: { name: 'Alemão', short: 'Alemão' },
+    ja: { name: 'Japonês', short: 'Japonês' },
   },
   it: {
     en: { name: 'Inglese', short: 'Inglese' },
@@ -37,6 +39,7 @@ const NAMES: Record<Exclude<InterfaceLanguage, 'es'>, Names> = {
     fr: { name: 'Francese', short: 'Francese' },
     es: { name: 'Spagnolo', short: 'Spagnolo' },
     de: { name: 'Tedesco', short: 'Tedesco' },
+    ja: { name: 'Giapponese', short: 'Giapponese' },
   },
   fr: {
     en: { name: 'Anglais', short: 'Anglais' },
@@ -46,6 +49,7 @@ const NAMES: Record<Exclude<InterfaceLanguage, 'es'>, Names> = {
     fr: { name: 'Français', short: 'Français' },
     es: { name: 'Espagnol', short: 'Espagnol' },
     de: { name: 'Allemand', short: 'Allemand' },
+    ja: { name: 'Japonais', short: 'Japonais' },
   },
 };
 

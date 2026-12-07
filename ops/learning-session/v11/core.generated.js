@@ -109,6 +109,24 @@ var LANGUAGES = [
     script: "latin",
     variant: "Alemán estándar de Alemania",
     levels: []
+  },
+  {
+    // Japonés A1 y A2 en preparación (docs/JA_A1_A2.md), para una versión futura de la app: oculto
+    // hasta que el curso esté completo, cargado y publicado, como el alemán. Sin curso en
+    // shared/courses.ts ni Ranked. Para habilitarlo: status 'available', levels ['A1', 'A2'], 'ja' en
+    // el ORDER de shared/courses.ts, la fila en public.languages / public.courses y el romaji encima
+    // en la app (docs/JA_A1_A2.md §6).
+    code: "ja",
+    name: "Japonés",
+    inName: "en japonés",
+    alName: "al japonés",
+    flag: "🇯🇵",
+    status: "hidden",
+    ranked: false,
+    speechLocale: "ja-JP",
+    script: "ja",
+    variant: "Japonés estándar (hiragana, katakana y kanji básicos, con romaji)",
+    levels: []
   }
 ];
 var DEFAULT_LANGUAGE = LANGUAGES[0];
@@ -199,6 +217,202 @@ var CONFUSABLE_PAIRS = [
 ];
 var CONFUSABLE = new Set(CONFUSABLE_PAIRS.flatMap(([a, b]) => [`${a}|${b}`, `${b}|${a}`]));
 var confusable = (a, b) => CONFUSABLE.has(`${a}|${b}`);
+
+// shared/japanese.ts
+var JA_CHAR = new RegExp(`[\\u3041-\\u3096\\u30A1-\\u30FAー${HAN.source.slice(1, -1)}]`, "u");
+var toHiragana = (s) => s.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 96));
+var BASE = {
+  あ: "a",
+  い: "i",
+  う: "u",
+  え: "e",
+  お: "o",
+  か: "ka",
+  き: "ki",
+  く: "ku",
+  け: "ke",
+  こ: "ko",
+  が: "ga",
+  ぎ: "gi",
+  ぐ: "gu",
+  げ: "ge",
+  ご: "go",
+  さ: "sa",
+  し: "shi",
+  す: "su",
+  せ: "se",
+  そ: "so",
+  ざ: "za",
+  じ: "ji",
+  ず: "zu",
+  ぜ: "ze",
+  ぞ: "zo",
+  た: "ta",
+  ち: "chi",
+  つ: "tsu",
+  て: "te",
+  と: "to",
+  だ: "da",
+  ぢ: "ji",
+  づ: "zu",
+  で: "de",
+  ど: "do",
+  な: "na",
+  に: "ni",
+  ぬ: "nu",
+  ね: "ne",
+  の: "no",
+  は: "ha",
+  ひ: "hi",
+  ふ: "fu",
+  へ: "he",
+  ほ: "ho",
+  ば: "ba",
+  び: "bi",
+  ぶ: "bu",
+  べ: "be",
+  ぼ: "bo",
+  ぱ: "pa",
+  ぴ: "pi",
+  ぷ: "pu",
+  ぺ: "pe",
+  ぽ: "po",
+  ま: "ma",
+  み: "mi",
+  む: "mu",
+  め: "me",
+  も: "mo",
+  や: "ya",
+  ゆ: "yu",
+  よ: "yo",
+  ら: "ra",
+  り: "ri",
+  る: "ru",
+  れ: "re",
+  ろ: "ro",
+  わ: "wa",
+  ゐ: "i",
+  ゑ: "e",
+  を: "o",
+  ん: "n",
+  ゔ: "vu",
+  ぁ: "a",
+  ぃ: "i",
+  ぅ: "u",
+  ぇ: "e",
+  ぉ: "o",
+  ゎ: "wa"
+};
+var DIGRAPH = {
+  きゃ: "kya",
+  きゅ: "kyu",
+  きょ: "kyo",
+  ぎゃ: "gya",
+  ぎゅ: "gyu",
+  ぎょ: "gyo",
+  しゃ: "sha",
+  しゅ: "shu",
+  しょ: "sho",
+  じゃ: "ja",
+  じゅ: "ju",
+  じょ: "jo",
+  しぇ: "she",
+  じぇ: "je",
+  ちゃ: "cha",
+  ちゅ: "chu",
+  ちょ: "cho",
+  ちぇ: "che",
+  ぢゃ: "ja",
+  ぢゅ: "ju",
+  ぢょ: "jo",
+  にゃ: "nya",
+  にゅ: "nyu",
+  にょ: "nyo",
+  ひゃ: "hya",
+  ひゅ: "hyu",
+  ひょ: "hyo",
+  びゃ: "bya",
+  びゅ: "byu",
+  びょ: "byo",
+  ぴゃ: "pya",
+  ぴゅ: "pyu",
+  ぴょ: "pyo",
+  みゃ: "mya",
+  みゅ: "myu",
+  みょ: "myo",
+  りゃ: "rya",
+  りゅ: "ryu",
+  りょ: "ryo",
+  てぃ: "ti",
+  でぃ: "di",
+  とぅ: "tu",
+  どぅ: "du",
+  てゅ: "tyu",
+  でゅ: "dyu",
+  ふぁ: "fa",
+  ふぃ: "fi",
+  ふぇ: "fe",
+  ふぉ: "fo",
+  ふゅ: "fyu",
+  うぃ: "wi",
+  うぇ: "we",
+  うぉ: "wo",
+  ゔぁ: "va",
+  ゔぃ: "vi",
+  ゔぇ: "ve",
+  ゔぉ: "vo",
+  つぁ: "tsa",
+  つぃ: "tsi",
+  つぇ: "tse",
+  つぉ: "tso",
+  いぇ: "ye"
+};
+var MACRON = { a: "ā", i: "ī", u: "ū", e: "ē", o: "ō" };
+function kanaToRomaji(text) {
+  const s = toHiragana(text);
+  let out = "";
+  let geminate = false;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (c === "っ") {
+      geminate = true;
+      continue;
+    }
+    if (c === "ー") {
+      const m = /([aiueo])$/.exec(out);
+      if (m) out = out.slice(0, -1) + MACRON[m[1]];
+      continue;
+    }
+    const pair = s.slice(i, i + 2);
+    let syl = DIGRAPH[pair];
+    if (syl) i++;
+    else syl = BASE[c];
+    if (syl === void 0) {
+      if (geminate) geminate = false;
+      out += c;
+      continue;
+    }
+    if (geminate) {
+      out += syl.startsWith("ch") ? "t" : /^[aiueon]/.test(syl) ? "" : syl[0];
+      geminate = false;
+    }
+    if (c === "ん") {
+      const next = toHiragana(s.slice(i + 1, i + 2));
+      const nextSyl = next ? BASE[next] ?? "" : "";
+      out += /^[aiueoy]/.test(nextSyl) ? "n'" : "n";
+      continue;
+    }
+    out += syl;
+  }
+  return out;
+}
+var PUNCT = /[。、！？・「」『』（）()〜~…,.!?¿¡:;'"“”‘’\-–—]/g;
+var UNMACRON = { ā: "a", ī: "i", ū: "u", ē: "e", ō: "o", â: "a", î: "i", û: "u", ê: "e", ô: "o" };
+function jaFold(text) {
+  let s = kanaToRomaji(text.normalize("NFC").toLowerCase()).replace(/[āīūēōâîûêô]/g, (c) => UNMACRON[c]).replace(PUNCT, "").replace(/[\s　]+/g, "");
+  s = s.replace(/sy/g, "sh").replace(/zy|jy|dy/g, "j").replace(/ty/g, "ch").replace(/c(?=[aueo])/g, "k").replace(/cch/g, "tch").replace(/(?<!t)si/g, "shi").replace(/ti/g, "chi").replace(/(?<![t])tu/g, "tsu").replace(/zi|di/g, "ji").replace(/du/g, "zu").replace(/hu/g, "fu").replace(/m(?=[bpm])/g, "n").replace(/nn/g, "n").replace(/wo/g, "o").replace(/(?<![sc])ha/g, "wa").replace(/(?<![sc])he/g, "e").replace(/ou|oo/g, "o").replace(/uu/g, "u").replace(/aa/g, "a").replace(/ii/g, "i").replace(/ee/g, "e");
+  return s;
+}
 
 // shared/answers.ts
 var CONTRACTIONS = {
@@ -300,10 +514,12 @@ var apostropheOnly = (a, b) => a !== b && a.replace(/'/g, "") === b.replace(/'/g
 var TEXT_RULES_V1 = { apostropheTypo: false };
 var TEXT_RULES = { apostropheTypo: true, flexible: true, wordTypos: true };
 var isGermanContent = (id) => !!id && /^de[.-]/.test(id);
+var isJapaneseContent = (id) => !!id && /^ja[.-]/.test(id);
 function rulesForContent(rules, id) {
-  if (isGermanContent(id)) return rules.flexible ? { ...rules, germanSpelling: true } : rules;
-  if (!rules.germanSpelling) return rules;
-  const { germanSpelling: _omit, ...rest } = rules;
+  const { germanSpelling: _g, japanese: _j, ...rest } = rules;
+  if (!rules.flexible) return rest;
+  if (isGermanContent(id)) return { ...rest, germanSpelling: true };
+  if (isJapaneseContent(id)) return { ...rest, japanese: true };
   return rest;
 }
 var germanFold = (s) => s.replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue");
@@ -394,6 +610,15 @@ function flexibleVerdict(given, expected, allowTypo, options, rules) {
   if (rules.germanSpelling) {
     const folded = germanFold(words.join(" "));
     if (candidates.some((c) => germanFold(c.join(" ")) === folded)) return ok;
+  }
+  if (rules.japanese) {
+    const folded = jaFold(given);
+    if (folded && expected.some((e) => jaFold(e) === folded)) return ok;
+    if (allowTypo && folded.length >= TYPO_MIN_LENGTH && /^[a-z']+$/.test(folded) && expected.some((e) => {
+      const f = jaFold(e);
+      return /^[a-z']+$/.test(f) && editDistance(f, folded) === 1;
+    }))
+      return "typo";
   }
   if (!allowTypo) return null;
   const loose = looseForm(given);
@@ -624,8 +849,15 @@ var TEXT_RULES_BY_GRADER = {
   // Tipeo por palabra (2026-12-02): «has write» ya no pasa por «has written». = TEXT_RULES.
   "1.2.0": { apostropheTypo: true, flexible: true, wordTypos: true },
   // Alemán sin teclado alemán (2026-12-07): «Strasse» = «Straße», SÓLO en ítems de alemán
-  // (rulesForContent). En los demás idiomas corrige exactamente como la 1.2.0.
-  "1.3.0": { apostropheTypo: true, flexible: true, wordTypos: true, germanSpelling: true }
+  // (rulesForContent). Japonés en romaji o kana (2026-12-07), SÓLO en ítems de japonés. En los
+  // demás idiomas corrige exactamente como la 1.2.0.
+  "1.3.0": {
+    apostropheTypo: true,
+    flexible: true,
+    wordTypos: true,
+    germanSpelling: true,
+    japanese: true
+  }
 };
 var GRADER_RULES = TEXT_RULES_BY_GRADER[LEARNING_GRADER.grader_version];
 var MAX_ATTEMPTS_PER_PRESENTATION = 3;
@@ -938,7 +1170,7 @@ function gradeReviewAnswer(snapshots, raw, wordByItem, attemptNo = 1) {
     responseMs
   };
 }
-var keyGraderVersion = (itemId) => isGermanContent(itemId) ? LEARNING_GRADER.grader_version : "1.2.0";
+var keyGraderVersion = (itemId) => isGermanContent(itemId) || isJapaneseContent(itemId) ? LEARNING_GRADER.grader_version : "1.2.0";
 var reviewGradingKey = (p) => ({
   grader_version: keyGraderVersion(p.item_id),
   grading_spec: p.grading_spec,

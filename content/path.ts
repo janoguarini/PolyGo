@@ -110,6 +110,8 @@ class Generator {
   private readonly ex: Builders;
   /** Chino: no hay ortografía letra por letra y lo que se escribe es el pinyin. */
   private readonly han: boolean;
+  /** Japonés: tampoco hay ortografía letra por letra; se escribe en japonés, romaji o kana. */
+  private readonly ja: boolean;
 
   constructor(
     private readonly unit: UnitDef,
@@ -121,6 +123,7 @@ class Generator {
     const config = languageConfig(language);
     this.ex = exercisesFor(config, language);
     this.han = config.script === 'han';
+    this.ja = config.script === 'ja';
   }
 
   word(id: string) {
@@ -158,7 +161,7 @@ class Generator {
 
   completeWord(w: WordDef): ExerciseDef | null {
     // En un cognado la pista (la traducción) ya es la respuesta.
-    if (this.han || w.text.replace(/\s/g, '').length < 4 || isCognate(w)) return null;
+    if (this.han || this.ja || w.text.replace(/\s/g, '').length < 4 || isCognate(w)) return null;
     return this.ex.completeWord(mask(w.text), w.text, w.translation, [w.id]);
   }
 
@@ -177,11 +180,16 @@ class Generator {
         acceptedAnswers: pinyinVariants(w.romanization, w.text),
       });
     }
+    // Japonés: también vale el romaji de la palabra (y, por el corrector, el kana).
+    const accepted = [
+      ...(this.ja && w.romanization ? [w.romanization] : []),
+      ...(w.acceptedTexts ?? []),
+    ];
     return this.ex.translateWrite(
       writeSource(w),
       w.text,
       [w.id],
-      w.acceptedTexts?.length ? { acceptedAnswers: w.acceptedTexts } : {},
+      accepted.length ? { acceptedAnswers: accepted } : {},
     );
   }
 

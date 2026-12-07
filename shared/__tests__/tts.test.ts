@@ -34,7 +34,7 @@ describe('voces neurales: contrato entre el script y la app', () => {
       expect(cfg.voices.a.startsWith(cfg.googleLocale)).toBe(true);
       expect(ttsClipPath(lang, cfg.voices.a, 'abc')).toBe(`${lang}/${cfg.voices.a}/abc.mp3`);
     }
-    expect(Object.keys(TTS_VOICES).sort()).toEqual(['de', 'en', 'es', 'fr', 'it', 'pt', 'zh']);
+    expect(Object.keys(TTS_VOICES).sort()).toEqual(['de', 'en', 'es', 'fr', 'it', 'ja', 'pt', 'zh']);
   });
 
   it('las pistas entre paréntesis no se leen, pero la clave es la del texto completo', () => {

@@ -29,6 +29,8 @@ export const COURSE_SKIN_REWARDS = [
   { item: 'skin-spanish', language: 'es', level: 'A2' },
   // Alemán (oculto hasta que una versión de la app lo habilite: visibleCosmetics no la muestra antes).
   { item: 'skin-german', language: 'de', level: 'A2' },
+  // Japonés (oculto como el alemán).
+  { item: 'skin-japanese', language: 'ja', level: 'A2' },
 ] as const;
 
 /** Mínimo de unidades de un nivel completo (PLANNED_UNITS_PER_LEVEL); la meta real la manda el servidor. */

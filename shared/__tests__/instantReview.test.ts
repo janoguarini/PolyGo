@@ -216,8 +216,12 @@ describe('versión del corrector (apóstrofos)', () => {
     // 1.1.0 congelada (lo que corrigió la v8 se puede volver a corregir igual).
     expect(TEXT_RULES_BY_GRADER['1.1.0']).toEqual({ apostropheTypo: true, flexible: true });
     expect(TEXT_RULES_BY_GRADER['1.2.0']).toEqual(TEXT_RULES);
-    // 1.3.0 = 1.2.0 + ortografía alemana, que sólo corre en ítems de alemán.
-    expect(TEXT_RULES_BY_GRADER['1.3.0']).toEqual({ ...TEXT_RULES, germanSpelling: true });
+    // 1.3.0 = 1.2.0 + ortografía alemana y japonés en romaji, cada uno sólo en su idioma.
+    expect(TEXT_RULES_BY_GRADER['1.3.0']).toEqual({
+      ...TEXT_RULES,
+      germanSpelling: true,
+      japanese: true,
+    });
     expect(TEXT_RULES).toEqual({ apostropheTypo: true, flexible: true, wordTypos: true });
     const server = gradeReviewAnswer(
       [wasnt],
@@ -335,5 +339,68 @@ describe('corrector 1.3.0: ortografía alemana sólo en alemán', () => {
         { kind: 'text', value: 'Strasse' },
       ),
     ).toMatchObject({ correct: true, typo: false });
+  });
+});
+
+describe('corrector 1.3.0: japonés en romaji o kana, sólo en japonés', () => {
+  const gakusei = review({
+    ...write,
+    presentation_id: 10,
+    item_id: 'ja.ex.test0000000001',
+    answer: 'わたし は 学生 です。',
+    accepted_answers: ['watashi wa gakusei desu'],
+    payload: { type: 'translate_write', source: 'Soy estudiante.' },
+  });
+  const grade = (p: typeof gakusei, value: string) =>
+    gradeReviewAnswer(
+      [p],
+      { presentation_id: p.presentation_id, answer: { kind: 'text', value }, response_ms: 1 },
+      { [p.item_id]: 'w' },
+    ).grading.verdict;
+
+  it('romaji (Hepburn o Kunrei, con o sin espacios), kana y kanji', () => {
+    for (const value of [
+      'watashi wa gakusei desu',
+      'Watashi wa gakusei desu.',
+      'watasi ha gakusei desu',
+      'watashiwagakuseidesu',
+      'わたしはがくせいです',
+      'わたし は 学生 です',
+      'わたしは学生です。',
+    ])
+      expect(grade(gakusei, value)).toBe('correct');
+    expect(grade(gakusei, 'watashi wa gakusie desu')).toBe('typo');
+    expect(grade(gakusei, 'watashi wa sensei desu')).toBe('incorrect');
+    expect(grade(gakusei, 'わたしは先生です')).toBe('incorrect');
+  });
+
+  it('la clave declara 1.3.0 y la app corrige igual que el servidor', () => {
+    const key = reviewGradingKey(gakusei);
+    expect(key.grader_version).toBe('1.3.0');
+    for (const value of ['watasi ha gakusei desu', 'わたしはがくせいです', 'watashi wa sensei desu'])
+      expect(gradeWithKey(key, { kind: 'text', value })?.verdict).toBe(grade(gakusei, value));
+  });
+
+  it('en las lecciones de la app, sólo los ejercicios de japonés («ja-…»)', () => {
+    const base: Exercise = {
+      id: 'ja-a1-u01-l01-e09',
+      lessonId: 'ja-a1-u01-l01',
+      position: 9,
+      type: 'translate_write',
+      skill: 'translation',
+      prompt: '',
+      payload: { type: 'translate_write', source: 'Soy estudiante.' },
+      answer: 'わたし は 学生 です。',
+      acceptedAnswers: ['watashi wa gakusei desu'],
+      explanation: null,
+      difficulty: 1,
+      recommendedSeconds: 20,
+      wordIds: [],
+    };
+    const answer: UserAnswer = { kind: 'text', value: 'watasi ha gakusei desu' };
+    expect(checkAnswer(base, answer)).toMatchObject({ correct: true, typo: false });
+    expect(checkAnswer({ ...base, id: 'fr-a1-u06-l01-e09' }, answer)).toMatchObject({
+      correct: false,
+    });
   });
 });

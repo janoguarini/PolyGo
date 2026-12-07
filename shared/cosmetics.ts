@@ -118,6 +118,8 @@ const ROWS = [
   ['skin-spanish', 'skin', 'exclusive', 'Zorro Español', null, 'course'],
   // Posición 48 (20270308120000_german_fox_skin): Alemán A2. Oculta mientras el alemán esté oculto.
   ['skin-german', 'skin', 'exclusive', 'Zorro Alemán', null, 'course'],
+  // Posición 49 (20270311120000_japanese_fox_skin): Japonés A2. Oculta mientras el japonés esté oculto.
+  ['skin-japanese', 'skin', 'exclusive', 'Zorro Japonés', null, 'course'],
   // ---------- catálogo anterior: retirado, lo conserva quien lo tiene ----------
   ['frame_mint', 'frame', 'common', 'Menta', 150, 'polys', 'retired'],
   ['frame_coral', 'frame', 'common', 'Coral', 150, 'polys', 'retired'],
@@ -239,6 +241,7 @@ export const LANGUAGE_NAMES_ES: Record<string, string> = {
   zh: 'Chino',
   es: 'Español',
   de: 'Alemán',
+  ja: 'Japonés',
 };
 
 /** Requisito de invitaciones de cada premio (shared/referrals.ts lo usa para los hitos). */

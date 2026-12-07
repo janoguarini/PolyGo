@@ -24,8 +24,11 @@ export interface LanguageConfig {
   ranked: boolean;
   /** Locale de la voz sintetizada (expo-speech). */
   speechLocale: string;
-  /** 'han': caracteres chinos con pinyin encima; el resto, alfabeto latino. */
-  script: 'latin' | 'han';
+  /**
+   * 'han': caracteres chinos con pinyin encima; 'ja': japonés (kana y kanji, palabras separadas por
+   * espacios) con romaji encima (shared/japanese.ts); el resto, alfabeto latino.
+   */
+  script: 'latin' | 'han' | 'ja';
   /** Variante enseñada, para la UI y la documentación. */
   variant: string;
   /** Niveles con contenido (content/index.ts COURSES): los que se pueden elegir al registrarse. */
@@ -146,6 +149,24 @@ export const LANGUAGES: readonly LanguageConfig[] = [
     speechLocale: 'de-DE',
     script: 'latin',
     variant: 'Alemán estándar de Alemania',
+    levels: [],
+  },
+  {
+    // Japonés A1 y A2 en preparación (docs/JA_A1_A2.md), para una versión futura de la app: oculto
+    // hasta que el curso esté completo, cargado y publicado, como el alemán. Sin curso en
+    // shared/courses.ts ni Ranked. Para habilitarlo: status 'available', levels ['A1', 'A2'], 'ja' en
+    // el ORDER de shared/courses.ts, la fila en public.languages / public.courses y el romaji encima
+    // en la app (docs/JA_A1_A2.md §6).
+    code: 'ja',
+    name: 'Japonés',
+    inName: 'en japonés',
+    alName: 'al japonés',
+    flag: '🇯🇵',
+    status: 'hidden',
+    ranked: false,
+    speechLocale: 'ja-JP',
+    script: 'ja',
+    variant: 'Japonés estándar (hiragana, katakana y kanji básicos, con romaji)',
     levels: [],
   },
 ];

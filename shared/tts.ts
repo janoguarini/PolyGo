@@ -43,8 +43,14 @@ export function ttsVoiceFolder(config: TtsVoiceConfig, slot: TtsSlot): string {
  * alta). La clave sigue siendo la del texto completo, que es lo que la app pide.
  */
 export function ttsSpeechText(text: string): string {
-  return spokenText(text.replace(/\s*[(（][^()（）]*[)）]/g, ' '));
+  const spoken = spokenText(text.replace(/\s*[(（][^()（）]*[)）]/g, ' '));
+  // Japonés: el contenido separa las palabras con espacios para leerlo (docs/JA_A1_A2.md); la voz
+  // tiene que leer la frase seguida, como se escribe en japonés.
+  return KANA.test(spoken) ? spoken.replace(/\s+/g, '') : spoken;
 }
+
+/** Hiragana o katakana: un texto en japonés. */
+const KANA = /[ぁ-ゖァ-ヺ]/;
 
 /**
  * Voces por idioma del curso: `a` femenina y `b` masculina, para que los dos hablantes de un diálogo
@@ -93,6 +99,12 @@ export const TTS_VOICES: Record<string, TtsVoiceConfig> = {
   de: {
     googleLocale: 'de-DE',
     voices: { a: 'de-DE-Chirp3-HD-Kore', b: 'de-DE-Chirp3-HD-Puck' },
+    revision: 5,
+  },
+  // Japonés (docs/JA_A1_A2.md, 2026-12-07): oculto hasta una versión futura, como el alemán.
+  ja: {
+    googleLocale: 'ja-JP',
+    voices: { a: 'ja-JP-Chirp3-HD-Kore', b: 'ja-JP-Chirp3-HD-Puck' },
     revision: 5,
   },
 };

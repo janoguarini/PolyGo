@@ -26,6 +26,7 @@ const LANGUAGE_NAMES_EN: Record<string, string> = {
   zh: 'Chinese',
   es: 'Spanish',
   de: 'German',
+  ja: 'Japanese',
 };
 const LANGUAGE_NAMES_PT: Record<string, string> = {
   en: 'Inglês',
@@ -35,6 +36,7 @@ const LANGUAGE_NAMES_PT: Record<string, string> = {
   zh: 'Chinês',
   es: 'Espanhol',
   de: 'Alemão',
+  ja: 'Japonês',
 };
 const LANGUAGE_NAMES_IT: Record<string, string> = {
   en: 'Inglese',
@@ -44,6 +46,7 @@ const LANGUAGE_NAMES_IT: Record<string, string> = {
   zh: 'Cinese',
   es: 'Spagnolo',
   de: 'Tedesco',
+  ja: 'Giapponese',
 };
 const LANGUAGE_NAMES_FR: Record<string, string> = {
   en: 'Anglais',
@@ -53,6 +56,7 @@ const LANGUAGE_NAMES_FR: Record<string, string> = {
   zh: 'Chinois',
   es: 'Espagnol',
   de: 'Allemand',
+  ja: 'Japonais',
 };
 /** «de Français», pero «d’Anglais» (elisión ante vocal). */
 const deFr = (label: string) => (/^[AEIOUÉ]/i.test(label) ? `d’${label}` : `de ${label}`);
@@ -120,6 +124,7 @@ const NAMES_EN: Record<CosmeticId, string> = {
   'skin-portuguese': 'Portuguese Fox',
   'skin-spanish': 'Spanish Fox',
   'skin-german': 'German Fox',
+  'skin-japanese': 'Japanese Fox',
   frame_streak_30: 'Streak 30',
   frame_streak_100: 'Streak 100',
   frame_streak_365: 'Streak 365',
@@ -186,6 +191,7 @@ const NAMES_PT: Record<CosmeticId, string> = {
   'skin-portuguese': 'Raposa Portuguesa',
   'skin-spanish': 'Raposa Espanhola',
   'skin-german': 'Raposa Alemã',
+  'skin-japanese': 'Raposa Japonesa',
   frame_streak_30: 'Sequência 30',
   frame_streak_100: 'Sequência 100',
   frame_streak_365: 'Sequência 365',
@@ -252,6 +258,7 @@ const NAMES_IT: Record<CosmeticId, string> = {
   'skin-portuguese': 'Volpe Portoghese',
   'skin-spanish': 'Volpe Spagnola',
   'skin-german': 'Volpe Tedesca',
+  'skin-japanese': 'Volpe Giapponese',
   frame_streak_30: 'Serie 30',
   frame_streak_100: 'Serie 100',
   frame_streak_365: 'Serie 365',
@@ -545,6 +552,7 @@ const NAMES_FR: Record<CosmeticId, string> = {
   'skin-portuguese': 'Renard Portugais',
   'skin-spanish': 'Renard Espagnol',
   'skin-german': 'Renard Allemand',
+  'skin-japanese': 'Renard Japonais',
   frame_streak_30: 'Série 30',
   frame_streak_100: 'Série 100',
   frame_streak_365: 'Série 365',

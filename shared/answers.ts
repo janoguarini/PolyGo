@@ -1,6 +1,7 @@
 import type { Exercise, UserAnswer } from './exercises';
 import { HAN } from './languages';
 import { confusable, sameVerb } from './englishForms';
+import { jaFold } from './japanese';
 
 /**
  * Validación determinista de respuestas. Reglas (documentadas en docs/LEARNING_CURRICULUM.md):
@@ -177,6 +178,12 @@ export interface TextRules {
    * sigue siendo tipeo con aviso, porque es otra palabra.
    */
   germanSpelling?: boolean;
+  /**
+   * Japonés sin teclado japonés (corrector 1.3.0, docs/JA_A1_A2.md): vale escribir en romaji o en kana
+   * («watashi wa gakusei desu» = «わたし は 学生 です»), con o sin espacios, con largas o sin ellas
+   * (tōkyō = toukyou = tokyo) y Kunrei o Hepburn (si = shi). Ver jaFold (shared/japanese.ts).
+   */
+  japanese?: boolean;
 }
 
 /** polygo.answers.v1 tal cual (congelado): la regla por defecto de verdictForText. */
@@ -191,14 +198,19 @@ export const TEXT_RULES: TextRules = { apostropheTypo: true, flexible: true, wor
 /** Contenido del curso de alemán: ítems «de.ex.…» y ejercicios / palabras «de-…» (ids de content/de). */
 export const isGermanContent = (id: string | null | undefined) => !!id && /^de[.-]/.test(id);
 
+/** Contenido del curso de japonés: ítems «ja.ex.…» y ejercicios / palabras «ja-…» (ids de content/ja). */
+export const isJapaneseContent = (id: string | null | undefined) => !!id && /^ja[.-]/.test(id);
+
 /**
  * Las reglas para un ítem o ejercicio: la ortografía alemana (germanSpelling, corrector 1.3.0) sólo en
- * contenido de alemán. Así, en los demás idiomas la 1.3.0 corrige exactamente como la 1.2.0.
+ * contenido de alemán y el romaji / kana (japanese, 1.3.0) sólo en contenido de japonés. Así, en los
+ * demás idiomas la 1.3.0 corrige exactamente como la 1.2.0.
  */
 export function rulesForContent(rules: TextRules, id: string | null | undefined): TextRules {
-  if (isGermanContent(id)) return rules.flexible ? { ...rules, germanSpelling: true } : rules;
-  if (!rules.germanSpelling) return rules;
-  const { germanSpelling: _omit, ...rest } = rules;
+  const { germanSpelling: _g, japanese: _j, ...rest } = rules;
+  if (!rules.flexible) return rest;
+  if (isGermanContent(id)) return { ...rest, germanSpelling: true };
+  if (isJapaneseContent(id)) return { ...rest, japanese: true };
   return rest;
 }
 
@@ -367,6 +379,21 @@ function flexibleVerdict(
   if (rules.germanSpelling) {
     const folded = germanFold(words.join(' '));
     if (candidates.some((c) => germanFold(c.join(' ')) === folded)) return ok;
+  }
+  if (rules.japanese) {
+    const folded = jaFold(given);
+    if (folded && expected.some((e) => jaFold(e) === folded)) return ok;
+    // Romaji mal tipeado: 1 letra desde 8 (sin contar kanji, que nunca son tipeo).
+    if (
+      allowTypo &&
+      folded.length >= TYPO_MIN_LENGTH &&
+      /^[a-z']+$/.test(folded) &&
+      expected.some((e) => {
+        const f = jaFold(e);
+        return /^[a-z']+$/.test(f) && editDistance(f, folded) === 1;
+      })
+    )
+      return 'typo';
   }
   if (!allowTypo) return null;
 

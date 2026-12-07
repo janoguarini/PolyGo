@@ -2,6 +2,7 @@ import type { ImageSourcePropType } from 'react-native';
 
 import {
   languageDe,
+  languageJa,
   languageEn,
   languageEs,
   languageFr,
@@ -24,6 +25,7 @@ export const LANGUAGE_BACKGROUNDS = {
   zh: languageZh,
   fr: languageFr,
   de: languageDe,
+  ja: languageJa,
 } as const satisfies Record<string, ImageSourcePropType>;
 
 /** Alto / ancho de las escenas (720×1279), para recortarlas sin deformarlas. */
