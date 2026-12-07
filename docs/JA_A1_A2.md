@@ -147,10 +147,9 @@ de cada unidad.
 
 - `shared/languages.ts`: `status: 'available'`, `levels: ['A1', 'A2']`; `'ja'` en el `ORDER` de
   `shared/courses.ts`; filas `available` en `public.languages` / `public.courses`; aplicar la publicación.
-- **Romaji encima en la app**: `SessionLanguageProvider` / `TargetText` (`src/features/learning/readings.tsx`)
-  hoy sólo leen chino (`script === 'han'`). Falta: con `script === 'ja'`, poner el romaji de `jaReading`
-  encima de cada palabra (diccionario: las palabras del banco con su `romanization` y sus formas,
-  `content/ja-forms.ts`, más las lecturas de las unidades); el interruptor «mostrar pinyin» como «mostrar
-  romaji».
+- ~~Romaji encima en la app~~ HECHO 2026-12-07 (`src/features/learning/jaReadings.ts` + `TargetText`; botón «Romaji» para ocultarlo, cuenta como ayuda `reading_visible` igual que el pinyin).
+  Diccionario: banco de palabras + `jaExtraReadings.generated.ts`; las formas conjugadas se leen por
+  partes (kanji con la lectura de su palabra + kana). El test `jaReadings.test.ts` compara cada palabra
+  del curso con el romaji del contenido.
 - Desplegar learning-session con el corrector 1.3.0 (`ops/learning-session/v11` regenerada).
 - Banco de nivelación, Coach (patrones ja-es), Word Rush / Ranked: después.

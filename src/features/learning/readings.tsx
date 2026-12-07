@@ -1,9 +1,11 @@
 import { createContext, useContext } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { isJapaneseText } from '@shared/japanese';
 import { DEFAULT_LANGUAGE, type LanguageConfig } from '@shared/languages';
 import { hasHan, type ReadingDictionary } from '@shared/readings';
 
+import { jaDisplaySegments } from './jaReadings';
 import { zhDisplaySegments } from './zhFallbackReadings';
 
 import { Text, spacing } from '@/design-system';
@@ -36,21 +38,27 @@ export const useSessionLanguage = () => useContext(SessionLanguageContext);
 type TargetTextProps = Omit<React.ComponentProps<typeof Text>, 'children'> & { children: string };
 
 /**
- * Texto en el idioma que se aprende. En chino, con el pinyin encima de cada palabra (si no está
- * oculto); en el resto, igual que Text.
+ * Texto en el idioma que se aprende. En chino, con el pinyin encima de cada palabra; en japonés, con
+ * el romaji (jaReadings.ts); los dos se pueden ocultar. En el resto, igual que Text.
  */
 export function TargetText({ children, ...props }: TargetTextProps) {
-  const { readings, showReadings } = useSessionLanguage();
-  if (!readings || !showReadings || !hasHan(children)) return <Text {...props}>{children}</Text>;
+  const { language, readings, jaWords, showReadings } = useSessionLanguage();
+  const japanese =
+    language.script === 'ja' && jaWords && showReadings && isJapaneseText(children);
+  if (!japanese && (!readings || !showReadings || !hasHan(children)))
+    return <Text {...props}>{children}</Text>;
   const justify =
     props.align === 'center' ? 'center' : props.align === 'right' ? 'flex-end' : 'flex-start';
+  const segments = japanese
+    ? jaDisplaySegments(children, jaWords)
+    : zhDisplaySegments(children, readings!);
   return (
     <View
-      style={[styles.row, { justifyContent: justify }]}
+      style={[styles.row, japanese && styles.rowJa, { justifyContent: justify }]}
       accessible
       accessibilityLabel={children}
     >
-      {zhDisplaySegments(children, readings).map((s, i) => (
+      {segments.map((s, i) => (
         <View key={i} style={styles.segment}>
           <Text variant="caption" color="primarySoft" align="center">
             {s.reading ?? ' '}
@@ -64,5 +72,7 @@ export function TargetText({ children, ...props }: TargetTextProps) {
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', columnGap: spacing.xxs },
+  // Japonés: las palabras van separadas (el texto se escribe con espacios entre palabras).
+  rowJa: { columnGap: spacing.sm },
   segment: { alignItems: 'center' },
 });

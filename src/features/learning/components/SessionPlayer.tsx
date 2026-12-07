@@ -171,7 +171,9 @@ export function SessionPlayer({
   const attemptKey = useRef<string | null>(null);
   // Intentos ya corregidos en el dispositivo (bloqueo síncrono contra el doble toque).
   const answeredLocally = useRef(new Set<string>());
-  const { language, readings, showReadings, setShowReadings } = useSessionLanguage();
+  const { language, readings, jaWords, showReadings, setShowReadings } = useSessionLanguage();
+  // Chino (pinyin) o japonés (romaji): lecturas encima del texto, que se pueden ocultar.
+  const hasReadings = Boolean(readings || jaWords);
   // Emojis inequívocos de las palabras de la sesión (mismo criterio que las imágenes de Ranked).
   const pictures = useMemo(
     () =>
@@ -257,9 +259,9 @@ export function SessionPlayer({
     Boolean(newWordHints?.has(exercise.id)) && triesSoFar <= (state.phase === 'feedback' ? 1 : 0);
   const hintRevealed = newWord && hintsRevealed.has(exercise.id);
   const assistsNow: Record<string, number | boolean> | undefined =
-    readings || noAudio || hintRevealed
+    hasReadings || noAudio || hintRevealed
       ? {
-          ...(readings ? { reading_visible: showReadings } : {}),
+          ...(hasReadings ? { reading_visible: showReadings } : {}),
           ...(noAudio ? { cant_listen: true } : {}),
           ...(hintRevealed ? { hints_revealed: 1 } : {}),
         }
@@ -394,17 +396,17 @@ export function SessionPlayer({
 
   // Chino: mostrar u ocultar el pinyin encima de los caracteres. Va en la línea de la etiqueta del
   // ejercicio (no en una fila propia): así no empuja todo hacia abajo y «Comprobar» entra sin scroll.
-  const pinyinToggle = readings ? (
+  const pinyinToggle = hasReadings ? (
     <Pressable
       accessibilityRole="switch"
-      accessibilityLabel={t.showPinyin}
+      accessibilityLabel={jaWords ? t.showRomaji : t.showPinyin}
       accessibilityState={{ checked: showReadings }}
       onPress={() => setShowReadings(!showReadings)}
       hitSlop={8}
       style={[styles.pinyin, showReadings && styles.pinyinOn]}
     >
       <Text variant="caption" color={showReadings ? 'textStrong' : 'textMuted'}>
-        {t.pinyin}
+        {jaWords ? t.romaji : t.pinyin}
       </Text>
     </Pressable>
   ) : null;
