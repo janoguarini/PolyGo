@@ -1,0 +1,1753 @@
+{
+ "unit": "b1-u05",
+ "level": "B1",
+ "titleTarget": "Lavoro e studio",
+ "strings": [
+  {
+   "id": "1476d28f46",
+   "es": "Expresa deseos y necesidades con el congiuntivo presente (voglio che, spero che, è importante che, bisogna che), busca trabajo o una beca y escribe un correo formal con Gentile… y Cordiali saluti.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "7b9ce281c5",
+   "es": "Puedes postularte a un puesto, presentarte en una entrevista y escribir un correo formal.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "f25687d724",
+   "es": "Congiuntivo presente con deseo y necesidad · el correo formal",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "499e6eeed5",
+   "es": "Después de un verbo de deseo o de necesidad con OTRO sujeto, el italiano usa el congiuntivo, como el español usa el subjuntivo: voglio che tu venga (quiero que vengas), spero che Marco trovi lavoro, è importante che Lei parli inglese, bisogna che finiamo oggi (hace falta que terminemos hoy). Formación regular: los verbos en -are toman -i (parlare → che io / tu / lui parli, che loro parlino); los verbos en -ere y en -ire toman -a (scrivere → scriva, partire → parta; finire → finisca). Las tres personas del singular son iguales, por eso muchas veces se pone el sujeto: che io parli, che tu parli. Con noi es como el presente (che parliamo, che finiamo). Irregulares frecuentes: essere → sia, avere → abbia, fare → faccia, andare → vada, potere → possa, venire → venga, dire → dica. Si el sujeto es el mismo, no hay che sino infinitivo: spero di trovare lavoro (espero encontrar trabajo), pero spero che tu trovi lavoro. En el correo formal se usa Lei (con mayúscula en la carta): se abre con Gentile signora / Gentile dottore (estimada señora, estimado doctor), se dice el motivo con Le scrivo per… y se cierra con Cordiali saluti (saludos cordiales).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "60f5d11b9a",
+   "es": "Quiero que vengas a la reunión.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Voglio che tu venga alla riunione."
+  },
+  {
+   "id": "cdd596bf84",
+   "es": "Es importante que el candidato hable bien inglés.",
+   "kinds": [
+    "example"
+   ],
+   "target": "È importante che il candidato parli bene l’inglese."
+  },
+  {
+   "id": "dc7ca5f935",
+   "es": "Estimada señora: le escribo para postularme al puesto de asistente.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Gentile signora, Le scrivo per candidarmi al posto di assistente."
+  },
+  {
+   "id": "5be8accf08",
+   "es": "quiero que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "voglio che"
+  },
+  {
+   "id": "0eec9eaca4",
+   "es": "espero que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "spero che"
+  },
+  {
+   "id": "ccd53a7302",
+   "es": "Espero que Marco encuentre un buen trabajo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Spero che Marco trovi un buon lavoro."
+  },
+  {
+   "id": "ffdbd1e9b6",
+   "es": "es importante que",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "è importante che"
+  },
+  {
+   "id": "cfa60dc528",
+   "es": "Es importante que usted hable bien inglés.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "È importante che Lei parli bene l’inglese."
+  },
+  {
+   "id": "58f6fdc883",
+   "es": "hace falta que",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "bisogna che"
+  },
+  {
+   "id": "c6b8dd6fac",
+   "es": "es necesario que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "bisogna che"
+  },
+  {
+   "id": "09b1a81d8a",
+   "es": "hay que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "bisogna che"
+  },
+  {
+   "id": "e6b6b920d8",
+   "es": "Hace falta que terminemos todo para el viernes.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Bisogna che finiamo tutto entro venerdì."
+  },
+  {
+   "id": "046d1e7533",
+   "es": "la empresa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "azienda"
+  },
+  {
+   "id": "be834f8298",
+   "es": "Trabajo en una empresa de moda en Milán.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Lavoro in un’azienda di moda a Milano."
+  },
+  {
+   "id": "1cb4a05523",
+   "es": "puesto de trabajo",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "posto di lavoro"
+  },
+  {
+   "id": "8d38e9323b",
+   "es": "empleo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "posto di lavoro"
+  },
+  {
+   "id": "3bb9bfd9f4",
+   "es": "Encontré un nuevo puesto de trabajo en Turín.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ho trovato un nuovo posto di lavoro a Torino."
+  },
+  {
+   "id": "44970d8564",
+   "es": "postularse",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "candidarsi"
+  },
+  {
+   "id": "2f0f368fe7",
+   "es": "presentarse como candidato",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "candidarsi"
+  },
+  {
+   "id": "0ec5e6d078",
+   "es": "aplicar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "candidarsi"
+  },
+  {
+   "id": "9f3b8939ea",
+   "es": "Quiero postularme para este trabajo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Voglio candidarmi per questo lavoro."
+  },
+  {
+   "id": "744a9a0658",
+   "es": "contratar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "assumere"
+  },
+  {
+   "id": "9194e5c43e",
+   "es": "La empresa quiere contratar a tres jóvenes.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "L’azienda vuole assumere tre giovani."
+  },
+  {
+   "id": "d72c264f24",
+   "es": "reunión",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "riunione"
+  },
+  {
+   "id": "6668e6aa7a",
+   "es": "la reunión",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "riunione"
+  },
+  {
+   "id": "344974d30d",
+   "es": "La reunión es a las diez en la sala grande.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "La riunione è alle dieci nella sala grande."
+  },
+  {
+   "id": "fd01de4e5c",
+   "es": "carrera (universitaria)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "corso di laurea"
+  },
+  {
+   "id": "9e334420f8",
+   "es": "carrera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "corso di laurea"
+  },
+  {
+   "id": "e2e678b5b3",
+   "es": "carrera universitaria",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "corso di laurea"
+  },
+  {
+   "id": "f152fe1075",
+   "es": "Terminé la carrera de Economía.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ho finito il corso di laurea in economia."
+  },
+  {
+   "id": "8c78915c42",
+   "es": "beca",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "borsa di studio"
+  },
+  {
+   "id": "35e87bd96f",
+   "es": "la beca",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "borsa di studio"
+  },
+  {
+   "id": "8ee83f7215",
+   "es": "Gané una beca para el Erasmus.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho vinto una borsa di studio per l’Erasmus."
+  },
+  {
+   "id": "ee5b337a32",
+   "es": "pasantía",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "tirocinio"
+  },
+  {
+   "id": "73bb486173",
+   "es": "prácticas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tirocinio"
+  },
+  {
+   "id": "ec955bdd96",
+   "es": "la pasantía",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tirocinio"
+  },
+  {
+   "id": "797d7b2a1a",
+   "es": "Hago una pasantía de seis meses en un hotel.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Faccio un tirocinio di sei mesi in un albergo."
+  },
+  {
+   "id": "98038194cd",
+   "es": "fecha límite",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "scadenza"
+  },
+  {
+   "id": "b4f78ae860",
+   "es": "plazo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "scadenza"
+  },
+  {
+   "id": "381c2bab5b",
+   "es": "vencimiento",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "scadenza"
+  },
+  {
+   "id": "4d353d3744",
+   "es": "La fecha límite es el 15 de marzo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La scadenza è il 15 marzo."
+  },
+  {
+   "id": "76e9fb789d",
+   "es": "estimado (en cartas)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "gentile"
+  },
+  {
+   "id": "9cf2e615ce",
+   "es": "estimado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "gentile"
+  },
+  {
+   "id": "2c1e7cf41c",
+   "es": "estimada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "gentile"
+  },
+  {
+   "id": "7d07faa3b6",
+   "es": "amable",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "gentile"
+  },
+  {
+   "id": "8a96e117ea",
+   "es": "Estimada señora: le escribo por el puesto de asistente.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Gentile signora, Le scrivo per il posto di assistente."
+  },
+  {
+   "id": "69eaa104b4",
+   "es": "saludos cordiales",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "cordiali saluti"
+  },
+  {
+   "id": "cf3916c482",
+   "es": "atentamente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "cordiali saluti"
+  },
+  {
+   "id": "249399e9a1",
+   "es": "cordiales saludos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "cordiali saluti"
+  },
+  {
+   "id": "69fd6022ae",
+   "es": "Gracias por su tiempo. Saludos cordiales, Elena.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Grazie per il Suo tempo. Cordiali saluti, Elena."
+  },
+  {
+   "id": "f52848f8c0",
+   "es": "renunciar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "dimettersi"
+  },
+  {
+   "id": "ca8768eb22",
+   "es": "renunciar al trabajo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "dimettersi"
+  },
+  {
+   "id": "610f945dce",
+   "es": "dimitir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "dimettersi"
+  },
+  {
+   "id": "18da4da788",
+   "es": "Paolo quiere renunciar porque el sueldo es bajo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Paolo vuole dimettersi perché lo stipendio è basso."
+  },
+  {
+   "id": "589fee0a96",
+   "es": "ascenso",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "promozione"
+  },
+  {
+   "id": "b67aa1d6b5",
+   "es": "el ascenso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "promozione"
+  },
+  {
+   "id": "0c3966c3ce",
+   "es": "Marco tuvo un ascenso: ahora es el jefe.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Marco ha avuto una promozione: adesso è il capo."
+  },
+  {
+   "id": "e41f07c42a",
+   "es": "Cercare lavoro",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c3a7a65ec4",
+   "es": "Hablar de buscar trabajo, de pasantías y de becas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "daabe264c5",
+   "es": "Para buscar trabajo: un’azienda (una empresa) cerca o vuole assumere (contratar) a alguien para un posto di lavoro (un puesto de trabajo). Tú ti candidi (te postulas): candidarsi es reflexivo, como el español postularse (mi candido, ti candidi, si candida). Después de la universidad (il corso di laurea, la carrera) muchos jóvenes hacen un tirocinio (una pasantía). Para estudiar en otro país se puede ganar una borsa di studio (una beca): ojo, la borsa sola es la cartera o el bolso.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2723ccbdc1",
+   "es": "Me postulo para una pasantía en Milán.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mi candido per un tirocinio a Milano."
+  },
+  {
+   "id": "9a2ad9e5d4",
+   "es": "Hablas de buscar trabajo con azienda, posto di lavoro, assumere y candidarsi.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2390613f02",
+   "es": "Hablas de estudios con corso di laurea, tirocinio y borsa di studio.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4197b45c24",
+   "es": "¿Qué significa «azienda»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "df71fb0bd9",
+   "es": "agenda",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fdaf1ae087",
+   "es": "Un puesto de trabajo es un posto di lavoro.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "posto"
+  },
+  {
+   "id": "cf65cb75b1",
+   "es": "Mañana me postulo para una pasantía.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Domani mi candido per un tirocinio."
+  },
+  {
+   "id": "8e07b54036",
+   "es": "Candidarsi es reflexivo: io mi candido, tu ti candidi, lui si candida.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "candido"
+  },
+  {
+   "id": "5b6f81e6d9",
+   "es": "La carrera universitaria es il corso di laurea; la laurea es el título.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "laurea"
+  },
+  {
+   "id": "d48063dd8e",
+   "es": "Un aviso de trabajo en un sitio de empleo de Milano.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u5-annuncio"
+  },
+  {
+   "id": "d7f4a8cebf",
+   "es": "¿Qué ofrece la empresa a los estudiantes de Economía?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u5-annuncio"
+  },
+  {
+   "id": "7e56d529d5",
+   "es": "Una pasantía de seis meses",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u5-annuncio"
+  },
+  {
+   "id": "41ec974949",
+   "es": "Una beca para el Erasmus",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4635a01373",
+   "es": "Un contrato de dos años",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "55e875acaa",
+   "es": "Un ascenso enseguida",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fec13ed059",
+   "es": "El aviso dice: «Per i giovani del corso di laurea in economia c’è anche un tirocinio di sei mesi».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u5-annuncio"
+  },
+  {
+   "id": "aa7fe7acbf",
+   "es": "Chiara y Davide, estudiantes de la universidad de Bologna, hablan de una beca Erasmus.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u5-borsa"
+  },
+  {
+   "id": "e00f57a430",
+   "es": "¿Por qué Chiara no se postula a la beca?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u5-borsa"
+  },
+  {
+   "id": "7378950b64",
+   "es": "Porque este año hace una pasantía en una empresa de Bologna",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u5-borsa"
+  },
+  {
+   "id": "d3c56b48c7",
+   "es": "Porque no habla español",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "98453bea61",
+   "es": "Porque la fecha límite ya pasó",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "56db33720c",
+   "es": "Porque su madre no quiere",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8674baa2fa",
+   "es": "Davide le pregunta «Ti candidi?» y Chiara responde: «No, quest’anno faccio un tirocinio in un’azienda di Bologna».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u5-borsa"
+  },
+  {
+   "id": "a58ae6238d",
+   "es": "La empresa quiere contratar a una asistente.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "L’azienda vuole assumere un’assistente."
+  },
+  {
+   "id": "c03e4d17dc",
+   "es": "Responde que sí, que hiciste una pasantía de seis meses.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hai mai fatto un tirocinio?"
+  },
+  {
+   "id": "4b10094567",
+   "es": "Voglio che…, spero che…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "cf06f00ec7",
+   "es": "Decir qué quieres o esperas que haga otra persona con el congiuntivo presente.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "94389ca09f",
+   "es": "Cuando quieres o esperas algo de OTRA persona, el italiano usa che + congiuntivo, como el español usa que + subjuntivo: voglio che tu venga (quiero que vengas), spero che Marco trovi lavoro (espero que Marco encuentre trabajo). Los verbos en -are toman -i: parlare → che lui parli, trovare → che lei trovi. Los verbos en -ere / -ire toman -a: scrivere → che scriva, partire → che parta, finire → che finisca. En plural se agrega -no: che parlino, che scrivano. Ojo: las tres personas del singular son iguales (che io parli, che tu parli, che lei parli). Si el sujeto es el mismo, no hay che: spero di trovare lavoro (espero encontrar trabajo).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "38d0c33967",
+   "es": "Quiero que Marco hable con el jefe.",
+   "kinds": [
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Voglio che Marco parli con il capo."
+  },
+  {
+   "id": "e81765d13d",
+   "es": "Espero que encuentres un buen trabajo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Spero che tu trovi un buon lavoro."
+  },
+  {
+   "id": "ae84fa5c77",
+   "es": "Usas voglio che y spero che + congiuntivo cuando hablas de otra persona.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cf0e8710b6",
+   "es": "Formas el congiuntivo regular: -are → parli; -ere / -ire → scriva, parta, finisca.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cdccc59ad1",
+   "es": "¿Qué significa «voglio che»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5cad8b0ef4",
+   "es": "quería que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ee95c629ee",
+   "es": "quiero ver",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f266abd161",
+   "es": "¿Qué significa «spero che»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "49dee0b47c",
+   "es": "espero ver",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ab1bc88258",
+   "es": "creo que",
+   "kinds": [
+    "exercise.option",
+    "word.translation"
+   ]
+  },
+  {
+   "id": "a0b06104b2",
+   "es": "sé que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8e0e5435ea",
+   "es": "Después de voglio che va el congiuntivo. Parlare es de -are, así que toma -i: che lui parli. Parla es el presente normal.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "parli"
+  },
+  {
+   "id": "19b5c06a81",
+   "es": "Espero que Chiara escriba la carta hoy.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Spero che Chiara scriva la lettera oggi."
+  },
+  {
+   "id": "34856eae21",
+   "es": "Scrivere es de -ere: el congiuntivo toma -a (che lei scriva). Scrive es el presente normal.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "scriva"
+  },
+  {
+   "id": "6841a70d9f",
+   "es": "Si el sujeto es el mismo (yo espero, yo encuentro), no hay che: spero di + infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "di"
+  },
+  {
+   "id": "7c8e480c48",
+   "es": "¿Qué quiere la madre de Chiara?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u5-borsa"
+  },
+  {
+   "id": "d7340ae55c",
+   "es": "Que Chiara termine primero la carrera",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u5-borsa"
+  },
+  {
+   "id": "8efcbc336d",
+   "es": "Que Chiara se vaya de Erasmus",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f98205824c",
+   "es": "Que Chiara deje la pasantía",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "afaa710b08",
+   "es": "Que Chiara viva en Valencia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "025c5ba425",
+   "es": "Chiara dice: «mia madre vuole che io finisca prima il corso di laurea». Finisca es el congiuntivo de finire.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u5-borsa"
+  },
+  {
+   "id": "a22647f4b4",
+   "es": "¿Adónde le gustaría ir a Davide?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u5-borsa"
+  },
+  {
+   "id": "75511933c7",
+   "es": "A Valencia, con una beca Erasmus",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u5-borsa"
+  },
+  {
+   "id": "df61ba77eb",
+   "es": "A Bologna, a hacer una pasantía",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "85263a4f13",
+   "es": "A Londres, a trabajar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f9ac48be50",
+   "es": "A Milán, a estudiar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "aa97ca84f8",
+   "es": "Chiara habla de las «borse di studio per l’Erasmus» y Davide responde: «Mi piacerebbe andare a Valencia».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u5-borsa"
+  },
+  {
+   "id": "1f9b08bc5b",
+   "es": "Responde con «Spero che…» + congiuntivo (por ejemplo, que encuentre trabajo).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cosa speri per il tuo amico?"
+  },
+  {
+   "id": "0af851fbab",
+   "es": "È importante che, bisogna che",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c9fdaa975f",
+   "es": "Decir qué es importante o necesario con los congiuntivi irregulares más usados.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1ad7d1934c",
+   "es": "È importante che (es importante que) y bisogna che (hace falta que) también llevan congiuntivo. Los irregulares más frecuentes: essere → sia, avere → abbia, fare → faccia, andare → vada, potere → possa, venire → venga, dire → dica. Con noi el congiuntivo es como el presente: bisogna che finiamo, che andiamo. Muchas veces se dice también bisogna + infinitivo, sin persona: bisogna finire oggi (hay que terminar hoy). La scadenza es la fecha límite: la scadenza è venerdì.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e70c7a86b8",
+   "es": "Es importante que el candidato tenga experiencia.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "È importante che il candidato abbia esperienza."
+  },
+  {
+   "id": "f633dbd329",
+   "es": "Usas è importante che y bisogna che + congiuntivo para hablar de necesidades.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ab143febd3",
+   "es": "Reconoces los congiuntivi irregulares sia, abbia, faccia, vada, possa y venga.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "769acdae68",
+   "es": "¿Qué significa «scadenza»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4b1ca3de62",
+   "es": "Avere es irregular en el congiuntivo: che lui abbia. Ha es el presente normal y no puede ir después de è importante che.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "abbia"
+  },
+  {
+   "id": "3529f32338",
+   "es": "Hace falta que vayas al médico.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Bisogna che tu vada dal medico."
+  },
+  {
+   "id": "93320812b1",
+   "es": "Andare es irregular: che tu vada. Vai es el presente; con bisogna che hace falta el congiuntivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vada"
+  },
+  {
+   "id": "1d5f995303",
+   "es": "Es importante que la reunión sea hoy.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "È importante che la riunione sia oggi."
+  },
+  {
+   "id": "64a5e7f0ab",
+   "es": "El congiuntivo de essere es sia (como el español «sea»). È es el presente.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sia"
+  },
+  {
+   "id": "f5af07f347",
+   "es": "¿Qué es importante para la empresa de moda?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u5-annuncio"
+  },
+  {
+   "id": "76a8b5931f",
+   "es": "Que el candidato hable bien inglés y español",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u5-annuncio"
+  },
+  {
+   "id": "fb82336497",
+   "es": "Que el candidato viva en Milán",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "878f280f95",
+   "es": "Que el candidato tenga una carrera en moda",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e61bd60aaf",
+   "es": "Que el candidato pueda trabajar los sábados",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f79efbdbef",
+   "es": "El aviso dice: «È importante che il candidato parli bene l’inglese e lo spagnolo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u5-annuncio"
+  },
+  {
+   "id": "d12e68f59b",
+   "es": "¿Qué pasa si mandas el currículum después del 15 de marzo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u5-annuncio"
+  },
+  {
+   "id": "ea91fca8fa",
+   "es": "No lo leen: es la fecha límite",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u5-annuncio"
+  },
+  {
+   "id": "5678ceaf33",
+   "es": "Te llaman igual para una entrevista",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "126be032b6",
+   "es": "Te ofrecen una pasantía",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "da9b60e5ec",
+   "es": "Tienes que mandarlo dos veces",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ba9f64fdfb",
+   "es": "El aviso dice: «mandare il curriculum entro il 15 marzo: dopo la scadenza non leggiamo più niente!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u5-annuncio"
+  },
+  {
+   "id": "b24127e587",
+   "es": "Es importante que tengas experiencia.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "È importante che tu abbia esperienza."
+  },
+  {
+   "id": "5e89f82978",
+   "es": "Di que la fecha límite es el viernes (la scadenza…).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quando è la scadenza?"
+  },
+  {
+   "id": "6e81d543d6",
+   "es": "Il colloquio",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c2e2a26977",
+   "es": "Presentarte en una entrevista con Lei y hablar de reuniones, ascensos y renuncias.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "be6de29ecb",
+   "es": "En una entrevista se usa Lei, que va con el verbo en tercera persona, como usted: Perché vuole lavorare con noi? (¿Por qué quiere trabajar con nosotros?). En el trabajo hay riunioni (reuniones), y si trabajas bien puedes tener una promozione (un ascenso; en una tienda, la promozione es una oferta). Si te quieres ir, ti dimetti: dimettersi (renunciar) es reflexivo y en pasado va con essere (mi sono dimesso, mi sono dimessa). No lo confundas con licenziare: cuando la empresa te echa, ti licenzia.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e073976b7d",
+   "es": "¿Por qué quiere trabajar en nuestra empresa?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Perché vuole lavorare nella nostra azienda?"
+  },
+  {
+   "id": "72ee5b793b",
+   "es": "Marco tuvo un ascenso.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Marco ha avuto una promozione."
+  },
+  {
+   "id": "acb47a8585",
+   "es": "Respondes en una entrevista con Lei.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "af2eb3e9be",
+   "es": "Hablas de riunione, promozione y dimettersi en el trabajo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "47f995f255",
+   "es": "¿Qué significa «promozione»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4a4d23ddfb",
+   "es": "contrato",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "520f6370a6",
+   "es": "¿Qué significa «dimettersi»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "897d151847",
+   "es": "despedir",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2afc85ae1b",
+   "es": "descansar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1d4c7fbe92",
+   "es": "Una reunión de trabajo es una riunione.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "riunione"
+  },
+  {
+   "id": "d628957e18",
+   "es": "Paolo renunció porque el sueldo era bajo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Paolo si è dimesso perché lo stipendio era basso."
+  },
+  {
+   "id": "24a9e7e338",
+   "es": "Dimettersi es reflexivo: en pasado va con essere y el participio irregular dimesso concuerda con Paolo (masculino).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dimesso"
+  },
+  {
+   "id": "a7f6e8e7a1",
+   "es": "Luca tiene una entrevista de trabajo con la directora de una agencia de viajes en Verona.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u5-colloquio"
+  },
+  {
+   "id": "99316fbd50",
+   "es": "¿Por qué quiere Luca trabajar en esa empresa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u5-colloquio"
+  },
+  {
+   "id": "a55a0bec9d",
+   "es": "Porque es una empresa joven y le gustaría crecer con ellos",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u5-colloquio"
+  },
+  {
+   "id": "f9255b41f8",
+   "es": "Porque paga un buen sueldo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d1626d8b86",
+   "es": "Porque está cerca de su casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f710ad036b",
+   "es": "Porque busca un trabajo en Londres",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eb17e03ec8",
+   "es": "Luca dice: «Perché è un’azienda giovane e mi piacerebbe crescere con voi».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u5-colloquio"
+  },
+  {
+   "id": "8109f1feb0",
+   "es": "¿Por qué es importante el inglés en ese trabajo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u5-colloquio"
+  },
+  {
+   "id": "14beca1126",
+   "es": "Porque las reuniones son a menudo en inglés",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u5-colloquio"
+  },
+  {
+   "id": "3fcdc35b6c",
+   "es": "Porque los clientes son de Londres",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e6754ae4ca",
+   "es": "Porque la directora no habla italiano",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cc7736d741",
+   "es": "Porque Luca va a vivir en Londres",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f3f3b2994f",
+   "es": "La directora dice: «Qui le riunioni sono spesso in inglese: è importante che Lei lo parli bene».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u5-colloquio"
+  },
+  {
+   "id": "11f9d4d631",
+   "es": "Giulia, la jefa de una oficina de Torino, escribe a su equipo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u5-email"
+  },
+  {
+   "id": "fbfa9932e5",
+   "es": "¿Qué buena noticia da Giulia al final del correo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u5-email"
+  },
+  {
+   "id": "99b1358c8e",
+   "es": "Que Marco tuvo un ascenso y va a ser el nuevo jefe de ventas",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u5-email"
+  },
+  {
+   "id": "0152298669",
+   "es": "Que la empresa va a contratar a tres personas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "40f49cc4fc",
+   "es": "Que la reunión se cancela",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "01533039f4",
+   "es": "Que Marco renunció",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b65eab8cd0",
+   "es": "Giulia escribe: «Marco ha avuto una promozione e dal mese prossimo è il nuovo capo dell’ufficio vendite!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u5-email"
+  },
+  {
+   "id": "11ac240de7",
+   "es": "Mi hermana renunció ayer.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mia sorella si è dimessa ieri."
+  },
+  {
+   "id": "4ae52b8538",
+   "es": "Di que la reunión es a las diez.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A che ora è la riunione?"
+  },
+  {
+   "id": "1788fd31db",
+   "es": "Gentile…, cordiali saluti",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5f5f14148f",
+   "es": "Escribir un correo formal para postularte, con el congiuntivo y Lei.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5d59001089",
+   "es": "Un correo formal en italiano se abre con Gentile + título o nombre: Gentile signora, Gentile dottor Ricci, Gentili colleghi (en plural). Gentile aquí es «estimado / estimada», no sólo «amable». Después se dice el motivo: Le scrivo per candidarmi… (le escribo para postularme…), con Le en mayúscula, que es el Lei de la cortesía. Al final: Cordiali saluti (saludos cordiales), coma y tu nombre. Para terminar con amabilidad se puede usar el congiuntivo: Spero che il mio curriculum sia interessante.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6916229453",
+   "es": "Abres un correo formal con Gentile… y lo cierras con Cordiali saluti.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ad59957c94",
+   "es": "Dices el motivo con Le scrivo per… y usas Lei todo el tiempo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ccb35235e9",
+   "es": "¿Qué significa «cordiali saluti»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a27f1c75b6",
+   "es": "muchas gracias",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1a20356d43",
+   "es": "Estimada señora: le escribo para postularme.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Gentile signora, Le scrivo per candidarmi."
+  },
+  {
+   "id": "c53d3854bc",
+   "es": "En un correo formal se abre con Gentile. Cara es para amigos y familiares; ciao es informal.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Gentile"
+  },
+  {
+   "id": "5998680159",
+   "es": "Estimada señora: le escribo por la pasantía.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Gentile signora, Le scrivo per il tirocinio."
+  },
+  {
+   "id": "f57c768bbd",
+   "es": "Con Lei (usted), el pronombre de «a usted» es Le, que en las cartas se escribe con mayúscula. Ti es de tú.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Le"
+  },
+  {
+   "id": "1d2efbe39a",
+   "es": "Espero que mi currículum sea interesante.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Spero che il mio curriculum sia interessante."
+  },
+  {
+   "id": "5e66394d17",
+   "es": "Después de spero che, essere va en congiuntivo: sia.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sia"
+  },
+  {
+   "id": "025601782f",
+   "es": "¿Qué quiere Giulia para la reunión de mañana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u5-email"
+  },
+  {
+   "id": "7f68a9087e",
+   "es": "Que todos lleven ideas para el nuevo proyecto",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u5-email"
+  },
+  {
+   "id": "b3ed004f2c",
+   "es": "Que todos lleguen a las nueve",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e98ee7cd73",
+   "es": "Que nadie hable de Marco",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "45f5af1f98",
+   "es": "Que todos terminen el trabajo hoy",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e4e2e88942",
+   "es": "Giulia escribe: «Voglio che tutti portino le idee per il nuovo progetto». Portino es el congiuntivo de portare.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u5-email"
+  },
+  {
+   "id": "5f695331df",
+   "es": "¿Para cuándo tienen que terminar el trabajo del cliente de Bologna?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u5-email"
+  },
+  {
+   "id": "fd4cc5267a",
+   "es": "Para el jueves, porque la fecha límite es el viernes",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u5-email"
+  },
+  {
+   "id": "9b4205d3b2",
+   "es": "Para el viernes a la noche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b1083cc333",
+   "es": "Para mañana a las diez",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "53ec4a848a",
+   "es": "Para el mes que viene",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "07546c05b8",
+   "es": "Giulia escribe: «La scadenza … è venerdì, quindi bisogna che finiamo tutto entro giovedì».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u5-email"
+  },
+  {
+   "id": "9bf2fda61e",
+   "es": "Estimada señora: le escribo para postularme al puesto.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Gentile signora, Le scrivo per candidarmi al posto."
+  },
+  {
+   "id": "94b9ed88ef",
+   "es": "Responde con la fórmula de cierre formal y tu nombre (por ejemplo, Elena).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Come finisci una mail formale?"
+  },
+  {
+   "id": "40517fc085",
+   "es": "Un correo formal para postularte",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "5753ea0bdb",
+   "es": "Escribe un correo formal para postularte a un puesto o a una pasantía (datos reales o inventados, sin datos de contacto). Abre con Gentile…, di el motivo con Le scrivo per…, cuenta qué estudiaste y qué experiencia tienes, usa spero che o è importante che + congiuntivo y cierra con Cordiali saluti. Usa Lei todo el tiempo.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "96392f77a6",
+   "es": "Abres con Gentile… (Gentile signora, Gentile dottore…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "e0218b12eb",
+   "es": "Dices el motivo (Le scrivo per…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "4b6d2c88d9",
+   "es": "Usas un deseo o una necesidad + che (spero che, è importante che, voglio che…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "7de753fe74",
+   "es": "Cierras con Cordiali saluti",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "f392647f60",
+   "es": "Abro con Gentile… y cierro con Cordiali saluti y mi nombre.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "251d222061",
+   "es": "Uso Lei todo el tiempo: Le scrivo, la Sua azienda, per Lei.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "3546faaefb",
+   "es": "Después de spero che o è importante che, el verbo va en congiuntivo (sia, abbia, possa).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "it.stim.b1-u5-annuncio": {
+   "setting": "Un aviso de trabajo en un sitio de empleo de Milano.",
+   "lines": [
+    "Azienda di moda a Milano cerca un assistente per l’ufficio vendite.",
+    "Offriamo un contratto di un anno e, dopo, la possibilità di una promozione.",
+    "È importante che il candidato parli bene l’inglese e lo spagnolo.",
+    "Bisogna che abbia almeno un anno di esperienza in un negozio o in un ufficio.",
+    "Per i giovani del corso di laurea in economia c’è anche un tirocinio di sei mesi.",
+    "Per candidarsi, mandare il curriculum entro il 15 marzo: dopo la scadenza non leggiamo più niente!"
+   ]
+  },
+  "it.stim.b1-u5-borsa": {
+   "setting": "Chiara y Davide, estudiantes de la universidad de Bologna, hablan de una beca Erasmus.",
+   "lines": [
+    "Chiara: Hai visto? L’università offre dieci borse di studio per l’Erasmus.",
+    "Davide: Sì! Mi piacerebbe andare a Valencia. Quando è la scadenza?",
+    "Chiara: Il trenta aprile. Bisogna che tu scriva una lettera e che parli con la professoressa.",
+    "Davide: E tu? Ti candidi?",
+    "Chiara: No, quest’anno faccio un tirocinio in un’azienda di Bologna.",
+    "Davide: Brava! E i tuoi genitori cosa dicono?",
+    "Chiara: Sono contenti, ma mia madre vuole che io finisca prima il corso di laurea.",
+    "Davide: Ha ragione. Allora… in bocca al lupo!"
+   ]
+  },
+  "it.stim.b1-u5-colloquio": {
+   "setting": "Luca tiene una entrevista de trabajo con la directora de una agencia de viajes en Verona.",
+   "lines": [
+    "Direttrice: Buongiorno, si accomodi. Perché vuole lavorare nella nostra azienda?",
+    "Luca: Perché è un’azienda giovane e mi piacerebbe crescere con voi.",
+    "Direttrice: Ha già fatto un tirocinio?",
+    "Luca: Sì, di sei mesi, in un albergo di Verona, dopo il corso di laurea in turismo.",
+    "Direttrice: Bene. Qui le riunioni sono spesso in inglese: è importante che Lei lo parli bene.",
+    "Luca: Nessun problema: ho vissuto un anno a Londra.",
+    "Direttrice: Perfetto. Allora spero che possa cominciare il primo maggio.",
+    "Luca: Certo! Grazie mille."
+   ]
+  },
+  "it.stim.b1-u5-email": {
+   "setting": "Giulia, la jefa de una oficina de Torino, escribe a su equipo.",
+   "lines": [
+    "Gentili colleghi,",
+    "domani alle dieci c’è una riunione importante nella sala grande.",
+    "Voglio che tutti portino le idee per il nuovo progetto.",
+    "La scadenza per il cliente di Bologna è venerdì, quindi bisogna che finiamo tutto entro giovedì.",
+    "Infine, una bella novità: Marco ha avuto una promozione e dal mese prossimo è il nuovo capo dell’ufficio vendite!",
+    "Cordiali saluti,",
+    "Giulia"
+   ]
+  }
+ }
+}

@@ -103,6 +103,16 @@ const EXTRA_COURSES: CourseDef[] = [
     status: 'hidden',
     levels: ['A1', 'A2', 'B1'],
   },
+  /** Italiano para angloparlantes (docs/FROM_EN.md; prefijo ite). Oculto. */
+  {
+    code: 'it-from-en',
+    target: 'it',
+    source: 'en',
+    isDefault: false,
+    position: 14,
+    status: 'hidden',
+    levels: ['A1', 'A2', 'B1'],
+  },
 ];
 
 /** Todos los cursos, también los ocultos (para reconocer un curso activo o inscripto). */

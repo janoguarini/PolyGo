@@ -1,0 +1,172 @@
+{
+  "unit": "a1-u02",
+  "strings": {
+    "12542aaa8b": "Who are you and where are you from?",
+    "3dd151ef47": "The verb essere, saying where you're from and talking about other people.",
+    "b40cf7ffaf": "You can say who you are and where you're from, ask someone else the same, and talk about someone with lui and lei.",
+    "16d4ba33f3": "Essere (to be) and -o / -a agreement",
+    "987f33b919": "Io sono, tu sei, lui/lei è. Nationalities change with gender: italiano (man) / italiana (woman). To make it negative, put non before the verb: non sono.",
+    "0823206363": "I'm Argentine. (said by a woman)",
+    "1f061946cc": "He is Italian.",
+    "d15651bdbf": "I'm not Spanish.",
+    "e676b5103a": "I am",
+    "4f9d635057": "I'm Marco.",
+    "0710ec7b46": "you are",
+    "c0946106b7": "",
+    "e069a5b017": "Are you Italian?",
+    "c0bc1e08f9": "he/she is",
+    "93928fdb56": "She is Giulia.",
+    "3fa9b1aa5a": "not (before the verb)",
+    "4846452141": "I'm not Italian.",
+    "018576b803": "he",
+    "76d960b681": "He is Paolo.",
+    "fb2cb45b6b": "she",
+    "3d502097e3": "She's from Rome.",
+    "ba0c525ab9": "student (male)",
+    "b45513fe30": "student",
+    "86871caec2": "I'm a student.",
+    "877a531caf": "student (female)",
+    "a8758c9c85": "Anna is a student.",
+    "a29bb351ab": "friend (male)",
+    "2ee48b6c25": "Luca is a friend.",
+    "d0711972e2": "friend (female)",
+    "b362123241": "Sara is my friend.",
+    "2cb4c2ac57": "Italian (male)",
+    "cbaaa8ee73": "Marco is Italian.",
+    "51ec20c58f": "Italian (female)",
+    "0e4af23c88": "Giulia is Italian.",
+    "7ad2d966d1": "Argentine (male)",
+    "6e663ecf1b": "I'm Argentine.",
+    "3a73954246": "Argentine (female)",
+    "87f859e977": "She is Argentine.",
+    "0c7ab686d8": "Spanish",
+    "89c5a646ec": "Pablo is Spanish.",
+    "f71066dbc0": "Mexican",
+    "3cce52ba9f": "Carlos is Mexican.",
+    "36ba17ceca": "where are you from?",
+    "2a596d5318": "",
+    "852bb359d5": "Hi! Where are you from?",
+    "19e979bb4f": "I'm from",
+    "d05d0dda5d": "I'm from Buenos Aires.",
+    "219d1904a6": "Io sono…",
+    "7a248634bf": "Say who you are with sono.",
+    "90a46900c1": "Sono means “I am.” In Italian the pronoun io is usually dropped: sono Marco (“I'm Marco”). Studente is for a man and studentessa for a woman.",
+    "9d4694df1d": "said by a woman",
+    "affca5adc4": "You say who you are with sono.",
+    "8fe7371dd5": "You use studente or studentessa depending on who is speaking.",
+    "5e19b7d58c": "What does “sono” mean?",
+    "26499eef83": "What does “studentessa” mean?",
+    "c79d01b676": "I am Marco.",
+    "2fb99b5457": "With io (I), the verb essere is sono.",
+    "74db61b816": "Anna is a woman: studentessa. Studente is for a man.",
+    "9add79442a": "I am a student.",
+    "5926446928": "I'm a student. (said by a man)",
+    "b54010caa9": "Before st-, the word for “a” is uno: uno studente.",
+    "cd587ef9a4": "Tu sei, lui è",
+    "a3178f8e5f": "Talk about yourself and other people with sei and è.",
+    "b9f71e390c": "Tu sei means “you are” (informal) and lui è / lei è mean “he is / she is.” Careful: è with an accent means “is”; without it, e means “and.”",
+    "4ea1cc4139": "Are you Luca?",
+    "a469e055dc": "She is my friend.",
+    "4c25aca2c0": "You use sei with tu and è with lui or lei.",
+    "279696b43e": "You can tell è (is) from e (and).",
+    "b4c78d96e8": "What does “lui” mean?",
+    "f2192a06f0": "What does “lei” mean?",
+    "07636f3f43": "With tu, the verb is sei.",
+    "5487e2b6b0": "È with an accent is the verb (“is”). E without an accent means “and.”",
+    "d9a4da48e0": "Are you Anna? (informal)",
+    "ec632c4b0e": "Non sono…",
+    "d752da63f8": "Make negative sentences and ask questions with essere.",
+    "b1f3e7c643": "To make a sentence negative, put non before the verb: non sono, non è. A yes/no question is the same sentence with a question intonation, with no change in word order: Sei italiano?",
+    "9982b0746b": "Are you Italian? — No, I'm not Italian.",
+    "ffd2f6a558": "He's not a friend.",
+    "f547e64b81": "You make sentences negative with non before the verb.",
+    "d54953b33d": "You ask questions with the same sentence and a question intonation.",
+    "5b83ccecf8": "What does “non” mean?",
+    "b7e9ade265": "No, I'm not Italian.",
+    "7db486a664": "Non goes before the verb. No is only used as a standalone answer: “No, non sono…”",
+    "55e1d6bbd5": "He's not Italian.",
+    "d500b37915": "What does “amico” mean?",
+    "fd3734d133": "Are you Italian? (Answer no.)",
+    "e5deb9812a": "Answer no, then the sentence with non: No, non sono italiano.",
+    "816e42f3b7": "I'm not a student. (said by a man)",
+    "6c20567199": "She is not my friend.",
+    "d453166e4e": "Nationalities",
+    "56448e9554": "Say your nationality with the right ending.",
+    "8f2761a0ba": "Many nationalities end in -o for a man and in -a for a woman: italiano / italiana, argentino / argentina. Spanish is spagnolo and Mexican is messicano.",
+    "ddaa290ee7": "I'm Argentine. (said by a woman)",
+    "941c00ccee": "You say your nationality with sono + nationality.",
+    "e95445d727": "You change -o to -a when you talk about a woman.",
+    "efb37c0fa6": "What does “spagnolo” mean?",
+    "a961d1e7e6": "Giulia is a woman: italiana, with -a.",
+    "b290a43765": "He is Spanish.",
+    "df28cb3ec3": "Di dove sei?",
+    "f2b6954b06": "Ask and say where you're from.",
+    "bc6a65e5bb": "Di dove sei? means “where are you from?” Answer with sono di + city: sono di Roma, sono di Buenos Aires.",
+    "9047ffcb58": "Where are you from? (informal)",
+    "01e3bfe632": "She's from Rome too.",
+    "c62cab5897": "You ask where someone is from with di dove sei?",
+    "dad947f4eb": "You answer with sono di + city.",
+    "a356e38208": "What does “di dove sei?” mean?",
+    "270e9d46e6": "I'm from Rome.",
+    "cce0de7e85": "For your hometown, use di: sono di Roma.",
+    "0720a9f241": "Hi! Where are you from? (Answer that you're from Córdoba.)",
+    "f4507e330f": "My friend (a man) is from Rome.",
+    "aa31b7c854": "With amico you use the article: il mio amico (literally “the my friend”).",
+    "eee9a6695a": "Introduce yourself",
+    "55331b8e6f": "Introduce yourself in Italian (real or made-up details): say hello, say your name, where you're from and what you are (studente, studentessa…).",
+    "23299dfac5": "You say your name (mi chiamo…)",
+    "5caf3eef98": "You say where you're from (sono di…)",
+    "713aac97b9": "You write at least 3 sentences",
+    "c44fcadcbe": "Each sentence starts with a capital letter",
+    "ff2c119731": "You end with a period, exclamation point or question mark",
+    "2c9a31fc7f": "I say hello at the beginning.",
+    "3aec8e48a8": "I use sono to say where I'm from and what I am."
+  },
+  "accepted": {
+    "sono": [
+      "I'm"
+    ],
+    "sei": [
+      "you're"
+    ],
+    "è": [
+      "is",
+      "he is",
+      "she is"
+    ],
+    "non": [
+      "not",
+      "don't"
+    ],
+    "studente": [
+      "student"
+    ],
+    "studentessa": [
+      "student"
+    ],
+    "amico": [
+      "friend"
+    ],
+    "amica": [
+      "friend"
+    ],
+    "italiano": [
+      "Italian"
+    ],
+    "italiana": [
+      "Italian"
+    ],
+    "argentino": [
+      "Argentine",
+      "Argentinian"
+    ],
+    "argentina": [
+      "Argentine",
+      "Argentinian"
+    ],
+    "sono di": [
+      "I am from"
+    ]
+  },
+  "notes": "Nacionalidades y amico/amica llevan (male)/(female) en la traducción para que las opciones no choquen; en accepted va la forma simple."
+}

@@ -1,0 +1,1757 @@
+{
+ "unit": "b1-u10",
+ "level": "B1",
+ "titleTarget": "Notizie e media",
+ "strings": [
+  {
+   "id": "e0f9c7fc95",
+   "es": "Noticias y medios",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Notizie e media"
+  },
+  {
+   "id": "840d44872a",
+   "es": "Cuenta noticias y transmite lo que te dijeron, contaron o preguntaron con el discurso indirecto (ha spiegato che, mi ha chiesto se, mi ha chiesto di) y cita la fuente con secondo.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "dd0088b8ad",
+   "es": "Puedes contar una noticia, transmitir lo que dijo o preguntó otra persona y hablar de los medios que consultas.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "d15226353c",
+   "es": "Discurso indirecto · chiedere se / chiedere di · secondo",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "6ab3923e5d",
+   "es": "Para contar lo que dijo otra persona usas ha detto che, ha spiegato che o ha raccontato che. Como en español, el tiempo se mueve hacia el pasado: «Sono stanco» → ha detto che era stanco (dijo que estaba cansado); «Ho perso il treno» → ha raccontato che aveva perso il treno. Si lo que dijo sigue siendo verdad, también se puede dejar el presente (ha detto che domani piove). El futuro pasa a condizionale passato: «Arriverò domani» → ha detto che sarebbe arrivato il giorno dopo; ojo, en español decimos «dijo que llegaría», pero en italiano se usa la forma compuesta. Chiedere significa «preguntar» y también «pedir». Para una pregunta de sí o no se usa se: mi ha chiesto se ero libero (me preguntó si estaba libre); con una palabra interrogativa, se mantiene: mi ha chiesto dove abitavo. Para un pedido se usa di + infinitivo: mi ha chiesto di aspettare (me pidió que esperara), mientras el español usa «que» + subjuntivo. Para citar la fuente: secondo il giornale (según el diario), secondo gli esperti.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "a7c37eef2c",
+   "es": "El alcalde explicó que las escuelas estaban cerradas.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Il sindaco ha spiegato che le scuole erano chiuse."
+  },
+  {
+   "id": "a12f74608d",
+   "es": "Me preguntó si había visto todo.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Mi ha chiesto se avevo visto tutto."
+  },
+  {
+   "id": "672c4b5f90",
+   "es": "Según el noticiero, mañana llueve.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Secondo il telegiornale, domani piove."
+  },
+  {
+   "id": "76cc2fd27f",
+   "es": "noticia",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "notizia"
+  },
+  {
+   "id": "f5bd77d90c",
+   "es": "la noticia",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "notizia"
+  },
+  {
+   "id": "d530733f15",
+   "es": "Leí una buena noticia en el diario.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho letto una bella notizia sul giornale."
+  },
+  {
+   "id": "25ae79a2fe",
+   "es": "diario (periódico)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "giornale"
+  },
+  {
+   "id": "1123e12d3a",
+   "es": "diario",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "giornale"
+  },
+  {
+   "id": "91e6b6a758",
+   "es": "periódico",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "giornale"
+  },
+  {
+   "id": "2a5c3633d4",
+   "es": "el diario",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "giornale"
+  },
+  {
+   "id": "c0a464bb09",
+   "es": "el periódico",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "giornale"
+  },
+  {
+   "id": "b1bdc2c593",
+   "es": "Mi abuelo lee el diario todas las mañanas.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Mio nonno legge il giornale ogni mattina."
+  },
+  {
+   "id": "a1cb6bd814",
+   "es": "artículo",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "articolo"
+  },
+  {
+   "id": "a94a5ae8ca",
+   "es": "el artículo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "articolo"
+  },
+  {
+   "id": "c7b5b877ad",
+   "es": "Leí un artículo sobre el cambio climático.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho letto un articolo sul cambiamento climatico."
+  },
+  {
+   "id": "df7ef32cd4",
+   "es": "periodista",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "giornalista"
+  },
+  {
+   "id": "b91dfb427d",
+   "es": "el periodista",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "giornalista"
+  },
+  {
+   "id": "ad6f056080",
+   "es": "la periodista",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "giornalista"
+  },
+  {
+   "id": "9e22714acd",
+   "es": "La periodista habló con muchas personas.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La giornalista ha parlato con molte persone."
+  },
+  {
+   "id": "8ab96cae8a",
+   "es": "titular",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "titolo"
+  },
+  {
+   "id": "b83192569e",
+   "es": "el titular",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "titolo"
+  },
+  {
+   "id": "d9464f74e9",
+   "es": "El titular del artículo es muy largo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il titolo dell’articolo è molto lungo."
+  },
+  {
+   "id": "ff851b0a5d",
+   "es": "noticiero",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "telegiornale"
+  },
+  {
+   "id": "51c5fb58e8",
+   "es": "el noticiero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "telegiornale"
+  },
+  {
+   "id": "ba9675d78d",
+   "es": "noticias de la tele",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "telegiornale"
+  },
+  {
+   "id": "e317445f4f",
+   "es": "telediario",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "telegiornale"
+  },
+  {
+   "id": "2a4223bf76",
+   "es": "Todas las noches veo el noticiero de las ocho.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ogni sera guardo il telegiornale delle otto."
+  },
+  {
+   "id": "9d8b067fa4",
+   "es": "explicó que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ha spiegato che"
+  },
+  {
+   "id": "a633ddd292",
+   "es": "ha explicado que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ha spiegato che"
+  },
+  {
+   "id": "8cb5ea5398",
+   "es": "contó que",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "ha raccontato che"
+  },
+  {
+   "id": "a0a1f0ffee",
+   "es": "ha contado que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ha raccontato che"
+  },
+  {
+   "id": "0ff7f893f5",
+   "es": "Sara contó que el viaje era hermosísimo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sara ha raccontato che il viaggio era bellissimo."
+  },
+  {
+   "id": "89351f6823",
+   "es": "me preguntó si",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "mi ha chiesto se"
+  },
+  {
+   "id": "89232e07ab",
+   "es": "me ha preguntado si",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "mi ha chiesto se"
+  },
+  {
+   "id": "a79cfbba92",
+   "es": "Luca me preguntó si estaba libre el sábado.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Luca mi ha chiesto se ero libero sabato."
+  },
+  {
+   "id": "bb28bdf1c2",
+   "es": "me pidió que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "mi ha chiesto di"
+  },
+  {
+   "id": "28dd38719b",
+   "es": "me ha pedido que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "mi ha chiesto di"
+  },
+  {
+   "id": "54ce8c932b",
+   "es": "me pidió",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "mi ha chiesto di"
+  },
+  {
+   "id": "2b542d2f0f",
+   "es": "El jefe me pidió que escribiera un correo.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Il capo mi ha chiesto di scrivere un’email."
+  },
+  {
+   "id": "bee37b9559",
+   "es": "según",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "secondo"
+  },
+  {
+   "id": "20718dabaf",
+   "es": "ocurrir",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "accadere"
+  },
+  {
+   "id": "1b0e8907e3",
+   "es": "suceder",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "accadere"
+  },
+  {
+   "id": "7c30a24516",
+   "es": "pasar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "accadere"
+  },
+  {
+   "id": "6fd35fd298",
+   "es": "¿Qué ocurrió anoche?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Cosa è accaduto ieri sera?"
+  },
+  {
+   "id": "e020d48508",
+   "es": "anunciar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "annunciare"
+  },
+  {
+   "id": "c3658b8f3a",
+   "es": "El gobierno anunció ayudas para las familias.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Il governo ha annunciato aiuti per le famiglie."
+  },
+  {
+   "id": "aedead6d4b",
+   "es": "la inundación",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "alluvione"
+  },
+  {
+   "id": "9b3c8da19e",
+   "es": "Después de la inundación muchas familias están fuera de su casa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Dopo l’alluvione molte famiglie sono fuori casa."
+  },
+  {
+   "id": "33be749e95",
+   "es": "tormenta",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "temporale"
+  },
+  {
+   "id": "29fded64f9",
+   "es": "la tormenta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "temporale"
+  },
+  {
+   "id": "e4540a7c84",
+   "es": "temporal",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "temporale"
+  },
+  {
+   "id": "a66ae082e6",
+   "es": "Anoche hubo una tormenta fuerte.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ieri sera c’è stato un forte temporale."
+  },
+  {
+   "id": "d1638f2a89",
+   "es": "gobierno",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "governo"
+  },
+  {
+   "id": "05af7f7384",
+   "es": "el gobierno",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "governo"
+  },
+  {
+   "id": "040fd05ca1",
+   "es": "El gobierno anunció nuevas reglas.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il governo ha annunciato nuove regole."
+  },
+  {
+   "id": "b6c2888152",
+   "es": "testigo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "testimone"
+  },
+  {
+   "id": "ee1834970e",
+   "es": "el testigo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "testimone"
+  },
+  {
+   "id": "ba716b77f6",
+   "es": "la testigo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "testimone"
+  },
+  {
+   "id": "834c8f54da",
+   "es": "La policía habló con un testigo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La polizia ha parlato con un testimone."
+  },
+  {
+   "id": "8e2cae7751",
+   "es": "Le notizie di oggi",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d6f0786ed6",
+   "es": "Hablar de los medios que usas para informarte: el diario, el noticiero, los artículos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1fde589414",
+   "es": "La notizia es la noticia (le notizie, en plural). Il giornale es el diario o periódico: ojo, no tiene nada que ver con el «jornal» (sueldo). Il telegiornale es el noticiero de la tele; en Italia muchas familias lo miran a la hora de la cena. Un articolo es un artículo, il titolo es el titular (y también el título de un libro) y il / la giornalista es el periodista o la periodista: la palabra termina en -a para los dos. Se dice leggere il giornale y guardare il telegiornale; las noticias se leen sul giornale o sul cellulare.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a56834018a",
+   "es": "Nombras los medios con giornale, telegiornale, articolo, titolo y notizia.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "809c9a6daa",
+   "es": "Dices dónde te informas: leggo il giornale, guardo il telegiornale, leggo le notizie sul cellulare.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6b7f7d9870",
+   "es": "¿Qué significa «notizia»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "89a1392ae7",
+   "es": "noche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "108ffcf2ca",
+   "es": "nota",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cb71c6c37b",
+   "es": "novela",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d103863c10",
+   "es": "Il telegiornale es el noticiero de la tele: se dice guardare il telegiornale. El diario, en cambio, se lee (leggere il giornale).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "telegiornale"
+  },
+  {
+   "id": "e4270d4dfc",
+   "es": "Leí un artículo muy interesante en el diario.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ho letto un articolo molto interessante sul giornale."
+  },
+  {
+   "id": "bbe1d7c7e8",
+   "es": "En el diario se lee un articolo (artículo). Il telegiornale se mira en la tele y il giornalista es una persona.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "articolo"
+  },
+  {
+   "id": "97b2f6d277",
+   "es": "¿Qué significa «giornalista»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "774dbaf080",
+   "es": "jornalero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ae87211efc",
+   "es": "abogado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "13bb40a4c7",
+   "es": "La portada de un diario en línea muestra los titulares del día.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u10-titoli"
+  },
+  {
+   "id": "926ead56e3",
+   "es": "¿Qué cambia en Milán desde el lunes?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u10-titoli"
+  },
+  {
+   "id": "617303810f",
+   "es": "Los boletos del autobús cuestan más",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u10-titoli"
+  },
+  {
+   "id": "de2fc534b9",
+   "es": "Los autobuses son gratis",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "097974bbba",
+   "es": "Abre una exposición nueva",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fafed4e84d",
+   "es": "Hay aguaceros todo el fin de semana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f89106773f",
+   "es": "El titular dice: «Milano: da lunedì i biglietti dell’autobus costano di più».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u10-titoli"
+  },
+  {
+   "id": "2b712772ee",
+   "es": "¿Qué dicen los expertos sobre el fin de semana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u10-titoli"
+  },
+  {
+   "id": "895e9b25a2",
+   "es": "Que va a llegar el calor",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u10-titoli"
+  },
+  {
+   "id": "c1a6b424de",
+   "es": "Que va a llover mucho",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fd42d56582",
+   "es": "Que va a nevar en Venecia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b1cb16ecca",
+   "es": "Que va a hacer frío",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d3a67c5f35",
+   "es": "El titular dice: «Meteo: secondo gli esperti, nel fine settimana arriva il caldo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u10-titoli"
+  },
+  {
+   "id": "924bc91558",
+   "es": "Leo el diario todas las mañanas.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Leggo il giornale ogni mattina."
+  },
+  {
+   "id": "10b483087a",
+   "es": "Di dónde lees las noticias (sul giornale, sul cellulare…).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Dove leggi le notizie?"
+  },
+  {
+   "id": "b2087c4559",
+   "es": "Ha spiegato che…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f0f2e83ef7",
+   "es": "Transmitir lo que dijo, explicó o contó otra persona y citar la fuente con secondo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e6baec4de3",
+   "es": "Para contar lo que dijo alguien usas ha detto che, ha spiegato che (explicó que) o ha raccontato che (contó que). Como en español, el presente pasa a imperfetto: «Sono stanco» → Marco ha detto che era stanco (dijo que estaba cansado); «Il viaggio è bellissimo» → ha raccontato che il viaggio era bellissimo. Si la información sigue siendo verdad, el presente también es correcto: ha detto che domani piove. Secondo + fuente es «según»: secondo il giornale, secondo gli esperti, secondo Elena. Ya conoces secondo me (para mí): es la misma palabra.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9bffd5537e",
+   "es": "Marco dijo que estaba cansado.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Marco ha detto che era stanco."
+  },
+  {
+   "id": "faf6aca203",
+   "es": "Según el diario, mañana llueve.",
+   "kinds": [
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Secondo il giornale, domani piove."
+  },
+  {
+   "id": "5e14f16822",
+   "es": "Transmites lo que dijo alguien con ha detto / ha spiegato / ha raccontato che + imperfetto.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9c05eb0d64",
+   "es": "Citas la fuente de una noticia con secondo (secondo il giornale).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5c547ad4eb",
+   "es": "¿Qué significa «ha spiegato che»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4e7c3c022d",
+   "es": "va a explicar que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cd9a0e5d6e",
+   "es": "preguntó si",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b24178fc4d",
+   "es": "esperó que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "71e4190976",
+   "es": "«Sono stanco», dijo Marco. Al contarlo, el presente pasa a imperfetto y a la tercera persona: ha detto che era stanco, como «dijo que estaba cansado».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "era"
+  },
+  {
+   "id": "26e55e9766",
+   "es": "El alcalde explicó que mañana las escuelas están cerradas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il sindaco ha spiegato che domani le scuole sono chiuse."
+  },
+  {
+   "id": "07e19c67f0",
+   "es": "Después de ha va el participio: ha spiegato (explicó). Spiegare es el infinitivo y spiega, el presente.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "spiegato"
+  },
+  {
+   "id": "85c3df6fa7",
+   "es": "Secondo + fuente es «según»: secondo il giornale, secondo gli esperti. Es la misma palabra de secondo me.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Secondo"
+  },
+  {
+   "id": "fa5e1f4b06",
+   "es": "En un noticiero de radio, Paolo habla desde el estudio con Elena, una periodista que está en Génova.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u10-radio"
+  },
+  {
+   "id": "e901b5ae9a",
+   "es": "¿Qué explicó el alcalde de Génova?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u10-radio"
+  },
+  {
+   "id": "0d2cfc3f49",
+   "es": "Que mañana las escuelas van a estar cerradas",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u10-radio"
+  },
+  {
+   "id": "7eb33ab43c",
+   "es": "Que mañana no va a llover",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a069c262a1",
+   "es": "Que los trenes funcionan bien",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0ed4ffa3aa",
+   "es": "Que el ministro ya llegó",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e67c1d361a",
+   "es": "Elena dice: «Il sindaco ha spiegato che domani le scuole resteranno chiuse».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u10-radio"
+  },
+  {
+   "id": "cec148c2b0",
+   "es": "¿Qué pasa con los trenes, según la empresa de ferrocarriles?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u10-radio"
+  },
+  {
+   "id": "866ded2e16",
+   "es": "Muchos trenes regionales van con retraso",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u10-radio"
+  },
+  {
+   "id": "0de6a21cab",
+   "es": "Todos los trenes están cancelados",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ba04445094",
+   "es": "Los trenes son gratis por la tormenta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1b4d142137",
+   "es": "Los trenes funcionan con normalidad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b1ca86ebcd",
+   "es": "Elena dice: «Secondo le Ferrovie, molti treni regionali sono in ritardo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u10-radio"
+  },
+  {
+   "id": "929eb40f0b",
+   "es": "Cuenta lo que dijo Marco en estilo indirecto (Marco ha detto che…).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "«Sono stanco», dice Marco. Cosa ha detto Marco?"
+  },
+  {
+   "id": "c072efe514",
+   "es": "Mi ha chiesto se…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d1e5b8d277",
+   "es": "Contar lo que te preguntaron o te pidieron con chiedere se y chiedere di.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5dac5a6888",
+   "es": "Chiedere significa «preguntar» y también «pedir». Si alguien te hizo una pregunta de sí o no, usas se: «Sei libero sabato?» → mi ha chiesto se ero libero sabato (me preguntó si estaba libre el sábado). Si te pidió algo, usas di + infinitivo: «Aspetta un po’!» → mi ha chiesto di aspettare un po’ (me pidió que esperara un poco). En español el pedido va con «que» + subjuntivo; en italiano, con di + infinitivo, mucho más simple. Il / la testimone es el testigo o la testigo de un hecho.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6361bea5c3",
+   "es": "Cuentas una pregunta con mi ha chiesto se + imperfetto.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a9744c5fcf",
+   "es": "Cuentas un pedido con mi ha chiesto di + infinitivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "153e0371a3",
+   "es": "¿Qué significa «mi ha chiesto se»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9a71388952",
+   "es": "me dijo que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0f0bdd0305",
+   "es": "me contestó que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "397b34ce25",
+   "es": "¿Qué significa «mi ha chiesto di»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ad6b566e6e",
+   "es": "me habló de",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a5530b02d6",
+   "es": "me contó que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "313e685670",
+   "es": "Es una pregunta de sí o no («Ha visto tutto?»), así que va con se: mi ha chiesto se… Di va con un pedido + infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "se"
+  },
+  {
+   "id": "3ba0cfe467",
+   "es": "Después de chiedere di va el infinitivo: mi ha chiesto di scrivere. En español decimos «que escribiera», con subjuntivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "scrivere"
+  },
+  {
+   "id": "c6b929a98c",
+   "es": "¿Qué significa «testimone»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a3d870074a",
+   "es": "testamento",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d5672f037d",
+   "es": "turista",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "aaa37585bc",
+   "es": "En Cagliari, el periodista Marco entrevista a Silvia, que vio caer un árbol en la calle.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u10-testimone"
+  },
+  {
+   "id": "d012ac08f3",
+   "es": "¿Qué vio Silvia desde la parada del autobús?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u10-testimone"
+  },
+  {
+   "id": "bad4e73f7d",
+   "es": "Un árbol que cayó sobre la calle",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u10-testimone"
+  },
+  {
+   "id": "07824a02d8",
+   "es": "Un choque entre dos autos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "91c62f2d4a",
+   "es": "Un autobús que se descompuso",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b01c697015",
+   "es": "Un incendio en una casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e8576d4aa7",
+   "es": "Silvia cuenta: «ero alla fermata dell’autobus. All’improvviso un albero è caduto sulla strada».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u10-testimone"
+  },
+  {
+   "id": "2a0dab260f",
+   "es": "¿Qué le pidió la policía a Silvia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u10-testimone"
+  },
+  {
+   "id": "bc4fecd479",
+   "es": "Que esperara un poco",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u10-testimone"
+  },
+  {
+   "id": "494f460026",
+   "es": "Que llamara a los bomberos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "01f5fa6f6c",
+   "es": "Que moviera el auto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "db43ecd57a",
+   "es": "Que se fuera a su casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "447cdcacd7",
+   "es": "Silvia dice: «mi ha chiesto se avevo visto tutto e mi ha chiesto di aspettare un po’». Chiedere di + infinitivo es un pedido.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u10-testimone"
+  },
+  {
+   "id": "222e598165",
+   "es": "Me preguntó si quería un café.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mi ha chiesto se volevo un caffè."
+  },
+  {
+   "id": "f58f59d5c7",
+   "es": "Cuenta lo que te pidió Anna (Anna mi ha chiesto di…).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "«Puoi chiudere la finestra?», chiede Anna. Cosa ti ha chiesto Anna?"
+  },
+  {
+   "id": "00379a1541",
+   "es": "Cos’è accaduto?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "da5118abbb",
+   "es": "Contar una noticia: qué ocurrió, dónde y qué anunció el gobierno.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5a0a5bf54d",
+   "es": "Accadere es «ocurrir»: es más formal que succedere (que ya conoces) y se usa mucho en las noticias. Como succedere, va con essere: cosa è accaduto? (¿qué ocurrió?). Il temporale es la tormenta (con lluvia, truenos y viento) y l’alluvione, la inundación; las dos son masculino y femenino: il temporale, l’alluvione (la). Annunciare es anunciar: il governo ha annunciato aiuti (el gobierno anunció ayudas). Los titulares suelen ir en presente y sin artículo: «Alluvione in Romagna: il governo annuncia aiuti».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "acbfb429c3",
+   "es": "Cuentas qué ocurrió con accadere (è accaduto) y nombras temporale y alluvione.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0a95a5a747",
+   "es": "Dices qué anunció el governo con ha annunciato.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "77a3d02dad",
+   "es": "¿Qué significa «alluvione»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f17a793904",
+   "es": "sequía",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ea4a36f2ad",
+   "es": "terremoto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "da4693d765",
+   "es": "Quien anuncia ayudas es il governo (el gobierno). Il temporale es una tormenta e il titolo, un titular.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "governo"
+  },
+  {
+   "id": "313d719e55",
+   "es": "Accadere va con essere, como succedere: è accaduto (ocurrió). Accadere es el infinitivo y accade, el presente.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "accaduto"
+  },
+  {
+   "id": "1c0dae51bc",
+   "es": "¿Había gente cerca del árbol?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u10-testimone"
+  },
+  {
+   "id": "efa130c4e5",
+   "es": "No, sólo un auto sin nadie adentro",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u10-testimone"
+  },
+  {
+   "id": "223bbaefa8",
+   "es": "Sí, un señor que esperaba el autobús",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4c1f7b4ffd",
+   "es": "Sí, unos niños que salían de la escuela",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d3b8b38d12",
+   "es": "No se sabe, Silvia no lo vio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5bc4661945",
+   "es": "Silvia dice: «Per fortuna no. C’era solo una macchina, ma dentro non c’era nessuno».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u10-testimone"
+  },
+  {
+   "id": "2a6ae293f1",
+   "es": "¿Qué dijo el ministro?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u10-radio"
+  },
+  {
+   "id": "39d2f82f69",
+   "es": "Que va a llegar a Génova mañana por la mañana",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u10-radio"
+  },
+  {
+   "id": "b7210a43cd",
+   "es": "Que ya anunció ayudas para las familias",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "47666f150b",
+   "es": "Que las escuelas van a abrir mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6f06e6de20",
+   "es": "Que no va a ir a Génova",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "67b78df89e",
+   "es": "Paolo pregunta si el gobierno anunció ayudas y Elena responde: «Non ancora. Il ministro ha detto che arriverà a Genova domani mattina».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u10-radio"
+  },
+  {
+   "id": "ea53169af2",
+   "es": "Ayer hubo una inundación en Liguria.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ieri c’è stata un’alluvione in Liguria."
+  },
+  {
+   "id": "687f0f50b4",
+   "es": "Responde si alguna vez viste una tormenta muy fuerte.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hai mai visto un temporale molto forte?"
+  },
+  {
+   "id": "1b69432d01",
+   "es": "Ti racconto la riunione",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "dcb3f09aa5",
+   "es": "Resumir para otra persona lo que se dijo, se preguntó y se pidió en una reunión.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "617ebcf579",
+   "es": "Para resumir una conversación combinas todo: ha detto che / ha spiegato che (lo que alguien informó), ha raccontato che (lo que contó), ha chiesto se (lo que preguntó) y ha chiesto di + infinitivo (lo que pidió). El verbo de introducción va en passato prossimo y lo que se cuenta, en presente si sigue siendo verdad (i lavori cominciano a marzo) o en imperfetto o trapassato si es pasado (è entrata acqua, aveva visto). Con varias personas: mi hanno chiesto di scrivere (me pidieron que escribiera).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "984bc42c99",
+   "es": "El administrador dijo que las obras empiezan en marzo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "L’amministratore ha detto che i lavori cominciano a marzo."
+  },
+  {
+   "id": "cd8c7c396a",
+   "es": "Me pidieron que les escribiera a todos los vecinos.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mi hanno chiesto di scrivere a tutti i vicini."
+  },
+  {
+   "id": "a851c7d1cd",
+   "es": "Resumes una reunión con ha detto, ha spiegato, ha raccontato y ha chiesto.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a190e7c750",
+   "es": "Eliges se para las preguntas y di + infinitivo para los pedidos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7fc308c9a6",
+   "es": "¿Qué significa «ha raccontato che»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d7191c668f",
+   "es": "contestó que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6f7610a645",
+   "es": "contaba con",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2e425a21ec",
+   "es": "Giorgio contó que entró agua en el garaje.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Giorgio ha raccontato che è entrata acqua nel garage."
+  },
+  {
+   "id": "a7d8fbc6f3",
+   "es": "Después de ha va el participio: ha raccontato (contó). Raccontare es el infinitivo y racconta, el presente.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "raccontato"
+  },
+  {
+   "id": "8e59a154dc",
+   "es": "La señora preguntó si se puede pagar en tres cuotas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "La signora ha chiesto se si può pagare in tre volte."
+  },
+  {
+   "id": "1d4d569a91",
+   "es": "La señora hizo una pregunta de sí o no («Si può pagare in tre volte?»), así que va con se.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "se"
+  },
+  {
+   "id": "5afcc815ae",
+   "es": "Laura le escribe a su esposo para resumirle la reunión de vecinos del edificio.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u10-riunione"
+  },
+  {
+   "id": "d3f1270f7e",
+   "es": "¿Cuándo empiezan las obras en el techo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u10-riunione"
+  },
+  {
+   "id": "4a0394e3f0",
+   "es": "En marzo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u10-riunione"
+  },
+  {
+   "id": "3e9facb40c",
+   "es": "En tres meses",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "02e6fdb1b2",
+   "es": "Durante la próxima tormenta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4511df34ed",
+   "es": "Esta noche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7ad4187a1e",
+   "es": "Laura escribe: «L’amministratore ha detto che i lavori sul tetto cominciano a marzo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u10-riunione"
+  },
+  {
+   "id": "ca974daae1",
+   "es": "¿Qué preguntó la señora Bruni?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u10-riunione"
+  },
+  {
+   "id": "842fd09c5e",
+   "es": "Si se puede pagar en tres cuotas",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u10-riunione"
+  },
+  {
+   "id": "3a53821da8",
+   "es": "Cuánto cuestan las obras",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "649ae2d3d3",
+   "es": "Si entró agua en su garaje",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6d9e2ec08e",
+   "es": "Quién va a escribir a los vecinos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7a2a84fa3e",
+   "es": "Laura escribe: «La signora Bruni ha chiesto se si può pagare in tre volte, e lui ha risposto di sì».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u10-riunione"
+  },
+  {
+   "id": "7011179a1a",
+   "es": "¿Qué le pidieron a Laura?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u10-riunione"
+  },
+  {
+   "id": "b4b1e48d75",
+   "es": "Que les escribiera a todos los vecinos",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u10-riunione"
+  },
+  {
+   "id": "02ff308965",
+   "es": "Que pagara las obras",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f5932e2635",
+   "es": "Que hablara con Giorgio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "96d5900da8",
+   "es": "Que fuera a la próxima reunión",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7b04953244",
+   "es": "Laura escribe: «Alla fine mi hanno chiesto di scrivere a tutti i vicini».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u10-riunione"
+  },
+  {
+   "id": "74664f6b3e",
+   "es": "El periodista contó que la tormenta fue muy fuerte.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Il giornalista ha raccontato che il temporale è stato molto forte."
+  },
+  {
+   "id": "f56384e23e",
+   "es": "Cuenta lo que dijo Luca en estilo indirecto (Luca ha detto che…).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "«Domani arrivo alle otto», dice Luca. Cosa ha detto Luca?"
+  },
+  {
+   "id": "3b5eb4ad91",
+   "es": "Lo que te contaron",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "66c0df4726",
+   "es": "Cuenta una conversación reciente con un amigo o una amiga (real o inventada): qué te contó o te explicó (ha detto che, ha raccontato che + imperfetto), qué te preguntó (mi ha chiesto se) y qué te pidió (mi ha chiesto di + infinitivo).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "7a0d2425e5",
+   "es": "Cuentas lo que dijo con ha detto / ha spiegato / ha raccontato che",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "f62eb70f1a",
+   "es": "Cuentas una pregunta o un pedido con chiesto se / chiesto di",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "ce9d114b2a",
+   "es": "Uso ha detto / ha raccontato che y paso el presente a imperfetto (era, aveva).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "0d6a1a7127",
+   "es": "Cuento las preguntas con mi ha chiesto se y los pedidos con mi ha chiesto di + infinitivo.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "31bb2050e3",
+   "es": "Digo quién me lo contó y cuándo.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "it.stim.b1-u10-titoli": {
+   "setting": "La portada de un diario en línea muestra los titulares del día.",
+   "lines": [
+    "Alluvione in Romagna: il governo annuncia aiuti per le famiglie.",
+    "Milano: da lunedì i biglietti dell’autobus costano di più.",
+    "Calcio: il Napoli vince a Torino e resta primo.",
+    "Meteo: secondo gli esperti, nel fine settimana arriva il caldo.",
+    "Cultura: a Venezia apre una mostra su Tiziano."
+   ]
+  },
+  "it.stim.b1-u10-radio": {
+   "setting": "En un noticiero de radio, Paolo habla desde el estudio con Elena, una periodista que está en Génova.",
+   "lines": [
+    "Paolo: Buonasera. Apriamo con il temporale che da ieri sera colpisce la Liguria.",
+    "Elena: Sì, Paolo. Qui a Genova piove da ieri sera e alcune strade sono chiuse.",
+    "Paolo: Ci sono problemi anche per i treni?",
+    "Elena: Purtroppo sì. Secondo le Ferrovie, molti treni regionali sono in ritardo.",
+    "Paolo: E per domani?",
+    "Elena: Il sindaco ha spiegato che domani le scuole resteranno chiuse.",
+    "Paolo: Il governo ha annunciato aiuti per le famiglie?",
+    "Elena: Non ancora. Il ministro ha detto che arriverà a Genova domani mattina."
+   ]
+  },
+  "it.stim.b1-u10-testimone": {
+   "setting": "En Cagliari, el periodista Marco entrevista a Silvia, que vio caer un árbol en la calle.",
+   "lines": [
+    "Marco: Signora, lei ha visto cosa è successo?",
+    "Silvia: Sì, ero alla fermata dell’autobus. All’improvviso un albero è caduto sulla strada.",
+    "Marco: C’erano persone vicino all’albero?",
+    "Silvia: Per fortuna no. C’era solo una macchina, ma dentro non c’era nessuno.",
+    "Marco: E poi cosa è accaduto?",
+    "Silvia: Un signore ha chiamato i vigili del fuoco e sono arrivati dopo dieci minuti.",
+    "Marco: La polizia le ha chiesto qualcosa?",
+    "Silvia: Sì, mi ha chiesto se avevo visto tutto e mi ha chiesto di aspettare un po’."
+   ]
+  },
+  "it.stim.b1-u10-riunione": {
+   "setting": "Laura le escribe a su esposo para resumirle la reunión de vecinos del edificio.",
+   "lines": [
+    "Ciao Dario, ti racconto la riunione di condominio.",
+    "L’amministratore ha detto che i lavori sul tetto cominciano a marzo.",
+    "Ha spiegato che costano tremila euro per ogni appartamento.",
+    "La signora Bruni ha chiesto se si può pagare in tre volte, e lui ha risposto di sì.",
+    "Poi Giorgio ha raccontato che durante il temporale è entrata acqua nel suo garage.",
+    "Alla fine mi hanno chiesto di scrivere a tutti i vicini. Lo faccio stasera!"
+   ]
+  }
+ }
+}

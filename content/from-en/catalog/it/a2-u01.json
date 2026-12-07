@@ -1,0 +1,1482 @@
+{
+ "unit": "a2-u01",
+ "level": "A2",
+ "titleTarget": "Il fine settimana",
+ "strings": [
+  {
+   "id": "bfbba2d9bd",
+   "es": "¿Qué hiciste el fin de semana?",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Il fine settimana"
+  },
+  {
+   "id": "c885e81715",
+   "es": "Contar lo que hiciste con el passato prossimo: participios regulares e irregulares, già, non… ancora y las expresiones del pasado.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "ae4f4313b9",
+   "es": "Puedes contar qué hiciste el fin de semana o ayer (ho dormito, abbiamo preso il treno), decir lo que ya hiciste y lo que todavía no, y entender el relato de otra persona.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "365d88fa32",
+   "es": "Passato prossimo con avere",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "ef8c813d11",
+   "es": "Para contar algo terminado: avere en presente + participio. Los regulares: -are → -ato (parlato), -ere → -uto (bevuto), -ire → -ito (dormito). Irregulares frecuentes: fatto, letto, scritto, preso, visto. Con avere el participio no cambia: Sara ha letto, loro hanno letto. Donde en español solemos decir «comí», en italiano se dice ho mangiato. Già y ancora van entre avere y el participio: ho già mangiato, non ho ancora mangiato.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "5c1391591c",
+   "es": "El sábado dormí hasta las diez.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Sabato ho dormito fino alle dieci."
+  },
+  {
+   "id": "775e8c834f",
+   "es": "Tomamos el tren a Como.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Abbiamo preso il treno per Como."
+  },
+  {
+   "id": "6faaae1cb1",
+   "es": "Todavía no comí.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Non ho ancora mangiato."
+  },
+  {
+   "id": "c84e826487",
+   "es": "hablé",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ho parlato"
+  },
+  {
+   "id": "7dc9a28cdc",
+   "es": "Hablé con Marco.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho parlato con Marco."
+  },
+  {
+   "id": "77f24adc45",
+   "es": "dormí",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ho dormito"
+  },
+  {
+   "id": "54d5aa14cb",
+   "es": "Dormí mucho.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ho dormito molto."
+  },
+  {
+   "id": "acd6b30019",
+   "es": "bebí",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ho bevuto"
+  },
+  {
+   "id": "0df5db2711",
+   "es": "Me tomé un café.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho bevuto un caffè."
+  },
+  {
+   "id": "bb04968fd4",
+   "es": "hice",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "ho fatto"
+  },
+  {
+   "id": "fc2ef139e2",
+   "es": "Desayuné en el bar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho fatto colazione al bar."
+  },
+  {
+   "id": "a3fd270ff3",
+   "es": "yo leí",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ho letto"
+  },
+  {
+   "id": "a1256c7078",
+   "es": "Leí un libro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho letto un libro."
+  },
+  {
+   "id": "a215264e4b",
+   "es": "escribí",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "ho scritto"
+  },
+  {
+   "id": "72f9c2b080",
+   "es": "Escribí una carta.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho scritto una lettera."
+  },
+  {
+   "id": "f238820194",
+   "es": "tomé",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ho preso"
+  },
+  {
+   "id": "f40ac8a213",
+   "es": "agarré",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ho preso"
+  },
+  {
+   "id": "b6f923416a",
+   "es": "Tomé el tren.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Ho preso il treno."
+  },
+  {
+   "id": "99dfa9c781",
+   "es": "limpié",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "ho pulito"
+  },
+  {
+   "id": "0fab7bc5ac",
+   "es": "Limpié la casa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho pulito la casa."
+  },
+  {
+   "id": "0274465c7b",
+   "es": "tenemos",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "abbiamo"
+  },
+  {
+   "id": "82d567854f",
+   "es": "Tenemos un perro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Abbiamo un cane."
+  },
+  {
+   "id": "688778fd1c",
+   "es": "tienen",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "hanno"
+  },
+  {
+   "id": "dd7351f8c7",
+   "es": "Tienen dos hijos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hanno due figli."
+  },
+  {
+   "id": "6663103a3e",
+   "es": "ya",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "già"
+  },
+  {
+   "id": "97a1310903",
+   "es": "Ya comí.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho già mangiato."
+  },
+  {
+   "id": "8cc4027411",
+   "es": "todavía",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ancora"
+  },
+  {
+   "id": "b92bbbf57f",
+   "es": "aún",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ancora"
+  },
+  {
+   "id": "c027ba1919",
+   "es": "otra vez",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ancora"
+  },
+  {
+   "id": "e520f182d4",
+   "es": "pasado",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "scorso"
+  },
+  {
+   "id": "cefa5da5fd",
+   "es": "pasada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "scorso"
+  },
+  {
+   "id": "1491b5ac2e",
+   "es": "El sábado pasado vi una película.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sabato scorso ho visto un film."
+  },
+  {
+   "id": "f2ea05676f",
+   "es": "esta mañana",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "stamattina"
+  },
+  {
+   "id": "5e04bf6dac",
+   "es": "Esta mañana hice las compras.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Stamattina ho fatto la spesa."
+  },
+  {
+   "id": "5fd14e2dd9",
+   "es": "anoche",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ieri sera"
+  },
+  {
+   "id": "46c4c0c820",
+   "es": "ayer a la noche",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ieri sera"
+  },
+  {
+   "id": "6308d0f9c4",
+   "es": "Anoche dormí mal.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ieri sera ho dormito male."
+  },
+  {
+   "id": "63eeed27e6",
+   "es": "partido (de fútbol)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "partita"
+  },
+  {
+   "id": "237ff46550",
+   "es": "partido",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "partita"
+  },
+  {
+   "id": "145b59343f",
+   "es": "Vi el partido.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho visto la partita."
+  },
+  {
+   "id": "91ff9625ff",
+   "es": "las compras (de comida)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "la spesa"
+  },
+  {
+   "id": "8f505831a6",
+   "es": "las compras",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la spesa"
+  },
+  {
+   "id": "2a156aa9c3",
+   "es": "el súper",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la spesa"
+  },
+  {
+   "id": "7c0e26c200",
+   "es": "Hago las compras los sábados.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Faccio la spesa il sabato."
+  },
+  {
+   "id": "81be5c4f8c",
+   "es": "Ho parlato, ho dormito",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8ed960ee02",
+   "es": "Contar lo que hiciste con los participios regulares.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b10a1a8db9",
+   "es": "El passato prossimo cuenta algo terminado: avere + participio. -are → -ato (parlato), -ere → -uto (bevuto), -ire → -ito (dormito). Donde decimos «hablé», en italiano se dice ho parlato.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4f3e89a70f",
+   "es": "Ayer hablé con mi mamá.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ieri ho parlato con mia madre."
+  },
+  {
+   "id": "2a06aff34e",
+   "es": "Formas el passato prossimo con ho + participio.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5440a14624",
+   "es": "Conoces los participios en -ato, -uto, -ito.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8761681e25",
+   "es": "¿Qué significa «ho dormito»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fdd337f6ec",
+   "es": "dormimos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4eadd5ce2e",
+   "es": "voy a dormir",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3bcdce28f6",
+   "es": "Parlare es de -are: el participio es parlato.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "parlato"
+  },
+  {
+   "id": "82b4ce907a",
+   "es": "Tomé un café en el bar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ho bevuto un caffè al bar."
+  },
+  {
+   "id": "4961b962c8",
+   "es": "Bere da bevuto; con avere el participio no cambia.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "bevuto"
+  },
+  {
+   "id": "48d232b24d",
+   "es": "Dormire forma el pasado con avere: ho dormito.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ho"
+  },
+  {
+   "id": "c541da1e02",
+   "es": "Ayer hablé con Marco.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ieri ho parlato con Marco."
+  },
+  {
+   "id": "734672b34d",
+   "es": "¿Dormiste bien? (Responde que sí, que dormiste mucho.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hai dormito bene?"
+  },
+  {
+   "id": "d9b7fcc73a",
+   "es": "Ayer hablé con mi hermana.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ieri ho parlato con mia sorella."
+  },
+  {
+   "id": "35d911ffa2",
+   "es": "Ho fatto, ho preso",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a2034141b2",
+   "es": "Usar los participios irregulares más frecuentes.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c7a6eb88f3",
+   "es": "Algunos participios son irregulares: fare → fatto, leggere → letto, scrivere → scritto, prendere → preso (y vedere → visto). Ojo: fare la spesa es hacer las compras de comida, y la lettera es la carta que se escribe.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2c2bba91cb",
+   "es": "Hice las compras en el súper.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ho fatto la spesa al supermercato."
+  },
+  {
+   "id": "1ded2b7066",
+   "es": "Tomé el tren a las ocho.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ho preso il treno alle otto."
+  },
+  {
+   "id": "5baaa695a1",
+   "es": "Usas fatto, letto, scritto y preso.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "dbdbc600e0",
+   "es": "Dices que hiciste las compras: ho fatto la spesa.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "65a7b9fa78",
+   "es": "¿Qué significa «ho letto»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6d2d365c07",
+   "es": "leí",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ho letto"
+  },
+  {
+   "id": "aff5e3fcd3",
+   "es": "yo leo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ef8b764901",
+   "es": "yo escribí",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "89557d898a",
+   "es": "yo elegí",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b8d0a2ebbb",
+   "es": "Ayer leí un libro.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ieri ho letto un libro."
+  },
+  {
+   "id": "58da2ecfd2",
+   "es": "¿Qué significa «la spesa»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "da4c4a0043",
+   "es": "el gasto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9fd526c16e",
+   "es": "el precio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b96aedd24e",
+   "es": "Fare la spesa es hacer las compras de comida (en el súper, en el mercado).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "la spesa"
+  },
+  {
+   "id": "ed20895887",
+   "es": "Le escribí una carta a la abuela.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ho scritto una lettera alla nonna."
+  },
+  {
+   "id": "e6c21d04ac",
+   "es": "Scrivere da scritto. La lettera es la carta (en italiano, carta es «papel»).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "scritto"
+  },
+  {
+   "id": "d258cfc146",
+   "es": "¿Qué hiciste ayer? (Responde que hiciste las compras.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cosa hai fatto ieri?"
+  },
+  {
+   "id": "fb0d378ab0",
+   "es": "Abbiamo mangiato, hanno parlato",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "95161e67e1",
+   "es": "Contar lo que hizo un grupo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8208f61ff8",
+   "es": "Avere en plural: abbiamo (noi), avete (voi), hanno (loro). Con avere el participio no cambia aunque hablen varias personas: abbiamo mangiato, hanno parlato, Sara ha letto.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "baac9e003d",
+   "es": "Comimos en una trattoria.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Abbiamo mangiato in una trattoria."
+  },
+  {
+   "id": "2547a7453e",
+   "es": "Mis amigos hablaron todo el día.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "I miei amici hanno parlato tutto il giorno."
+  },
+  {
+   "id": "fda7024f11",
+   "es": "Cuentas en plural: abbiamo, hanno + participio.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2643222503",
+   "es": "Sabes que con avere el participio no concuerda.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6f0604ed75",
+   "es": "¿Qué significa «hanno»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f535f4f814",
+   "es": "Sara leyó un libro.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sara ha letto un libro."
+  },
+  {
+   "id": "6d23de024c",
+   "es": "Con avere el participio queda en -o aunque hable una mujer: Sara ha letto.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "letto"
+  },
+  {
+   "id": "c21772d7e8",
+   "es": "Sara cuenta en su blog un paseo de domingo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u1-como"
+  },
+  {
+   "id": "88ea3be961",
+   "es": "¿Cómo fueron Sara y sus amigos a Como?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u1-como"
+  },
+  {
+   "id": "f70214e56b",
+   "es": "Sara escribe: «abbiamo preso il treno per Como».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u1-como"
+  },
+  {
+   "id": "c4be4a2d93",
+   "es": "¿Dónde comieron?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u1-como"
+  },
+  {
+   "id": "01900f807a",
+   "es": "En una trattoria cerca del lago",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u1-como"
+  },
+  {
+   "id": "070994f694",
+   "es": "En la casa de un amigo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7dc362789d",
+   "es": "En el tren",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5132208ded",
+   "es": "En un bar de la estación",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ecf271a3e4",
+   "es": "Sara escribe: «Abbiamo mangiato in una trattoria vicino al lago».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u1-como"
+  },
+  {
+   "id": "256a3ed9ea",
+   "es": "¿Qué hizo Sara mientras sus amigos hablaban?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u1-como"
+  },
+  {
+   "id": "f7f9515e93",
+   "es": "Durmió en el tren",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u1-como"
+  },
+  {
+   "id": "bab8b6aff5",
+   "es": "Leyó un libro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "49d82090f0",
+   "es": "Habló todo el día",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3ed11ba3d8",
+   "es": "Tomó un café",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "02a6dcd3d9",
+   "es": "Sara escribe: «I miei amici hanno parlato tutto il giorno… e io ho dormito sul treno!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u1-como"
+  },
+  {
+   "id": "36bc8928d7",
+   "es": "¿Qué comieron ustedes? (Responde que comieron una pizza.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cosa avete mangiato?"
+  },
+  {
+   "id": "f40aa25553",
+   "es": "Ellos tomaron un café.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Hanno preso un caffè."
+  },
+  {
+   "id": "17985079a0",
+   "es": "Già, non… ancora",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "bd48fac313",
+   "es": "Decir lo que ya hiciste y lo que todavía no.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1ecb57f052",
+   "es": "Già (ya) y ancora (todavía) van entre avere y el participio: ho già mangiato (ya comí), non ho ancora mangiato (todavía no comí). Non… ancora también sirve solo: non ancora!",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b5506073ae",
+   "es": "Ya hice las compras.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Ho già fatto la spesa."
+  },
+  {
+   "id": "87bc13d41e",
+   "es": "Todavía no le escribí a la abuela.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Non ho ancora scritto alla nonna."
+  },
+  {
+   "id": "7a015b913d",
+   "es": "Dices ho già + participio.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fa123aa06a",
+   "es": "Dices non ho ancora + participio.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8a0959a8ce",
+   "es": "¿Qué significa «già»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f2ca158b12",
+   "es": "nunca",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "176ee44559",
+   "es": "¿Qué significa «ancora»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "078f91fbc8",
+   "es": "ahora",
+   "kinds": [
+    "exercise.option",
+    "word.accepted"
+   ]
+  },
+  {
+   "id": "cfa1b6c4a0",
+   "es": "Non… ancora es «todavía no»; ancora solo también es «otra vez» o «más».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ancora"
+  },
+  {
+   "id": "c3a5ec53a9",
+   "es": "Ya comí, gracias.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ho già mangiato, grazie."
+  },
+  {
+   "id": "08ebbc0e0d",
+   "es": "Todavía no leí el libro.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Non ho ancora letto il libro."
+  },
+  {
+   "id": "f14a0b8677",
+   "es": "La mamá de Luca le deja un mensaje.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u1-messaggio"
+  },
+  {
+   "id": "5bd3e02ca6",
+   "es": "¿Qué hizo la mamá de Luca a la mañana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u1-messaggio"
+  },
+  {
+   "id": "36ab60b5e7",
+   "es": "Las compras",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u1-messaggio"
+  },
+  {
+   "id": "eec86ce17b",
+   "es": "Pasta para la cena",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8719657780",
+   "es": "Llamó a la abuela",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9fc29f1fdb",
+   "es": "Limpió la casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "845c77ab65",
+   "es": "La mamá escribe: «Stamattina ho fatto la spesa».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u1-messaggio"
+  },
+  {
+   "id": "e4bcf4bff1",
+   "es": "¿Qué todavía no hizo Luca?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u1-messaggio"
+  },
+  {
+   "id": "462a2d47c5",
+   "es": "Escribirle a la abuela",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u1-messaggio"
+  },
+  {
+   "id": "aaa3679fcb",
+   "es": "Comer",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3091fa3e31",
+   "es": "Hacer las compras",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3cd7e45d6f",
+   "es": "Llamar a su mamá",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "954414ad05",
+   "es": "La mamá escribe: «non le hai ancora scritto!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u1-messaggio"
+  },
+  {
+   "id": "7099d88fec",
+   "es": "¿Ya comiste? (Responde que no, que todavía no comiste.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hai già mangiato?"
+  },
+  {
+   "id": "e754557633",
+   "es": "Sabato scorso",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c4b8c617ad",
+   "es": "Ubicar en el tiempo lo que hiciste y entender un relato.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "db01064c55",
+   "es": "Para el pasado: stamattina (esta mañana), ieri sera (anoche), sabato scorso, la settimana scorsa (scorso concuerda). Ojo: la partita es el partido; la partida de un viaje es otra cosa.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3c610bfe17",
+   "es": "Anoche vi el partido.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ieri sera ho visto la partita."
+  },
+  {
+   "id": "858b51641a",
+   "es": "La semana pasada limpié la casa.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "La settimana scorsa ho pulito la casa."
+  },
+  {
+   "id": "3302abcdca",
+   "es": "Dices cuándo: stamattina, ieri sera, sabato scorso.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2451df5eff",
+   "es": "Entiendes un relato de fin de semana.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "594ae81579",
+   "es": "¿Qué significa «ieri sera»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4c86ea9040",
+   "es": "ayer a la mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e10d5578d4",
+   "es": "esta noche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "792b9f7ecb",
+   "es": "mañana a la noche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d2c3894225",
+   "es": "¿Qué significa «partita»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a47facb29a",
+   "es": "partida",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e5f6a0c82f",
+   "es": "parte",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6534d1989a",
+   "es": "Falso amigo: la partita es el partido (de fútbol, de cartas).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "partita"
+  },
+  {
+   "id": "47d4d7a235",
+   "es": "El sábado pasado vi el partido.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sabato scorso ho visto la partita."
+  },
+  {
+   "id": "b8081864f0",
+   "es": "Sabato es masculino: sabato scorso.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "scorso"
+  },
+  {
+   "id": "109a3a1838",
+   "es": "Settimana es femenino: la settimana scorsa.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "scorsa"
+  },
+  {
+   "id": "0d770f31de",
+   "es": "El lunes en la oficina, Chiara y Davide hablan del fin de semana.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u1-lunedi"
+  },
+  {
+   "id": "0d8d2647a1",
+   "es": "Chiara",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.a2-u1-lunedi"
+  },
+  {
+   "id": "d40776fedc",
+   "es": "Davide",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.a2-u1-lunedi"
+  },
+  {
+   "id": "c69b5554c5",
+   "es": "¿Qué hizo Davide el sábado?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u1-lunedi"
+  },
+  {
+   "id": "eb61d11129",
+   "es": "Durmió hasta las diez y después hizo las compras",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u1-lunedi"
+  },
+  {
+   "id": "6fa826d665",
+   "es": "Vio el partido con su hermano",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "59d8980971",
+   "es": "Leyó un libro y limpió la casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "234bb144a5",
+   "es": "Trabajó hasta las diez",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c726c46354",
+   "es": "Davide dice: «Sabato ho dormito fino alle dieci e poi ho fatto la spesa».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u1-lunedi"
+  },
+  {
+   "id": "cbc42273b9",
+   "es": "¿Y el domingo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u1-lunedi"
+  },
+  {
+   "id": "672255a0ce",
+   "es": "Fue al estadio con su papá",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "737111c0c9",
+   "es": "Hizo las compras",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1a2af4ae0a",
+   "es": "Durmió todo el día",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "23739676cf",
+   "es": "Davide dice: «Ho visto la partita con mio fratello».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u1-lunedi"
+  },
+  {
+   "id": "96c63b4574",
+   "es": "¿Cómo fue el fin de semana de Chiara?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u1-lunedi"
+  },
+  {
+   "id": "f6c763d7ca",
+   "es": "Aburrido: leyó y limpió la casa",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u1-lunedi"
+  },
+  {
+   "id": "eac98ae99f",
+   "es": "Divertido: fue a un partido",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "458ea312c7",
+   "es": "Cansador: trabajó mucho",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "79d3015e14",
+   "es": "Tranquilo: durmió mucho",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d875514b4a",
+   "es": "Chiara dice: «ho letto un libro e ho pulito la casa. Che noia!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u1-lunedi"
+  },
+  {
+   "id": "9c68644af5",
+   "es": "¿Qué hiciste anoche? (Responde que viste el partido.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cosa hai fatto ieri sera?"
+  },
+  {
+   "id": "8030b3e951",
+   "es": "Esta mañana limpié la casa.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Stamattina ho pulito la casa."
+  },
+  {
+   "id": "8987a95973",
+   "es": "Tu fin de semana",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "b6408bc8e2",
+   "es": "Cuenta qué hiciste el fin de semana pasado: qué hiciste cada día y con quién.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "bd9e2abd13",
+   "es": "Usas el passato prossimo con avere (ho dormito, ho fatto…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "ba71df5698",
+   "es": "Dices cuándo (ieri, stamattina, sabato scorso…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "f9aa87442a",
+   "es": "Escribes al menos 4 oraciones",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "3bc2cf878e",
+   "es": "Uso ho + participio (dormito, fatto, letto).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "e2366c2687",
+   "es": "Ubico cada cosa en el tiempo.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "it.stim.a2-u1-como": {
+   "setting": "Sara cuenta en su blog un paseo de domingo.",
+   "lines": [
+    "Domenica scorsa io e i miei amici abbiamo preso il treno per Como.",
+    "Abbiamo mangiato in una trattoria vicino al lago e abbiamo bevuto un buon vino.",
+    "I miei amici hanno parlato tutto il giorno… e io ho dormito sul treno!"
+   ]
+  },
+  "it.stim.a2-u1-messaggio": {
+   "setting": "La mamá de Luca le deja un mensaje.",
+   "lines": [
+    "Ciao Luca, hai già mangiato?",
+    "Stamattina ho fatto la spesa: nel frigo ci sono la pasta e la verdura.",
+    "Ieri sera ha chiamato la nonna: non le hai ancora scritto!",
+    "Un bacio, mamma"
+   ]
+  },
+  "it.stim.a2-u1-lunedi": {
+   "setting": "El lunes en la oficina, Chiara y Davide hablan del fin de semana.",
+   "lines": [
+    "Chiara: Ciao Davide! Com’è andato il fine settimana?",
+    "Davide: Bene! Sabato ho dormito fino alle dieci e poi ho fatto la spesa.",
+    "Chiara: E domenica?",
+    "Davide: Ho visto la partita con mio fratello. E tu?",
+    "Chiara: Io ho letto un libro e ho pulito la casa. Che noia!"
+   ]
+  }
+ }
+}

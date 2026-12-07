@@ -1,0 +1,145 @@
+{
+  "unit": "a1-u10",
+  "strings": {
+    "7d9a2eec46": "The city",
+    "686d13ca32": "Places in the city, asking where something is, going somewhere and giving directions.",
+    "34a2280436": "You can ask dov'è…?, say where you're going with vado a / vado in and understand a destra, a sinistra, sempre dritto, vicino and lontano.",
+    "0fff351dac": "Andare: vado a… / vado in…",
+    "dd70d968b3": "Andare (“to go”) is irregular: vado, vai, va. With cities and with casa, use a: vado a Roma, vado a casa. With many places in town, use in with no article: vado in banca, vado in piazza, vado in centro.",
+    "ab029b11c4": "I'm going to Rome.",
+    "482fc580c7": "I'm going to the bank.",
+    "1186c392f7": "Excuse me, where is the station?",
+    "3838ff1476": "city",
+    "3d01221367": "Rome is a very beautiful city.",
+    "fd498c18ab": "street",
+    "27560a3307": "road",
+    "55deb70848": "The street is long.",
+    "3f65136b95": "square",
+    "1dd00d701e": "The bar is in the square.",
+    "d8f4401053": "station",
+    "5ea6c8e8cf": "Where is the station?",
+    "4bae589ca5": "bank",
+    "8afe3c83de": "hospital",
+    "9b115790a3": "The hospital is near.",
+    "6ebac15514": "restaurant",
+    "90b3efe745": "The restaurant is in the square.",
+    "8d53a3e367": "hotel",
+    "3aa0896e53": "The hotel is near the station.",
+    "cc22b26e63": "supermarket",
+    "7b81738905": "Where is the supermarket?",
+    "a0dfd1fd97": "excuse me (formal)",
+    "29ccb3153c": "pardon me",
+    "8668a98550": "Excuse me, where is the bank?",
+    "67553fd5f3": "I go",
+    "6eb615dbb8": "I'm going home.",
+    "74356fbb67": "you go",
+    "a83c161276": "Where are you going?",
+    "251fb720fd": "on the right",
+    "b10653a1fb": "The bank is on the right.",
+    "c9a14c6519": "on the left",
+    "99300440b6": "The hotel is on the left.",
+    "3c15ce6fa3": "straight ahead",
+    "e0775a2513": "straight on",
+    "b85bf58d95": "",
+    "ce27d1bae2": "Go straight ahead.",
+    "2e2793f16d": "near",
+    "36cffdc353": "The station is near.",
+    "bbd6749e09": "far",
+    "140858678a": "The hospital is far.",
+    "b2e8eb0218": "In città",
+    "c1a476f6be": "Name places in the city.",
+    "5181636032": "Some places look like English: ristorante, supermercato, stazione. Others don't: a hotel is also called albergo, the street is strada and the bank is banca.",
+    "9d72f7a06e": "You name places in the city.",
+    "2cd24179f3": "You know that the bank is banca.",
+    "579c9ed7b1": "What does “strada” mean?",
+    "188dcd5608": "What does “albergo” mean?",
+    "3cf1b000ed": "The station",
+    "c937a65b8f": "The hotel is in the square.",
+    "d46b607b67": "Dov'è…?",
+    "86d17fefa0": "Ask where a place is.",
+    "49415bac2e": "Dov'è…? (dove + è) means “where is…?” With a stranger, use the formal form: scusi (“excuse me”); with a friend, scusa.",
+    "d90ed07810": "You ask where something is with dov'è?",
+    "2be4aab11a": "You speak formally to a stranger with scusi.",
+    "b5b399b028": "What does “dov'è?” mean?",
+    "37c93725eb": "What does “scusi” mean?",
+    "0a7f533c86": "Scusi is formal; with a friend you say scusa.",
+    "0a948b4f94": "Excuse me, where is the hospital?",
+    "0f2c5547c4": "Excuse me, where is the supermarket?",
+    "eece89c982": "Where is the bank?",
+    "895f533b04": "Excuse me, where is the restaurant? (formal)",
+    "9e64152013": "Vado a… Vado in…",
+    "eb29a88828": "Say where you're going.",
+    "25dad02bde": "Vado means “I go” and vai “you go.” With cities and casa, use a: vado a Roma, vado a casa. With places like banca, piazza or centro, use in with no article: vado in banca (“I'm going to the bank”).",
+    "1071c321bf": "Where are you going? I'm going home.",
+    "39e6795443": "You say where you're going with vado.",
+    "d4f4b36be1": "You choose between a (cities, home) and in (places).",
+    "8de41cfd98": "What does “vado” mean?",
+    "c3a3f4fa20": "What does “vai” mean?",
+    "36afb179e8": "With cities, use a: vado a Roma.",
+    "9bc9c78a2a": "With banca, piazza or centro, use in with no article: vado in banca.",
+    "45c98e68b5": "Today I'm going into town.",
+    "adc14c0674": "Where are you going? (Answer that you're going home.)",
+    "d1a9cdfb4a": "A destra, a sinistra",
+    "b4c2133d5e": "Understand and give directions.",
+    "8fa52c41d5": "To give directions: a destra (“on the right”), a sinistra (“on the left”) and sempre dritto (“straight ahead”). Tip: sinistra is related to English “sinister,” which originally meant “left.”",
+    "bfc6fa98ea": "You understand a destra and a sinistra.",
+    "7fe24c8a92": "You give the direction sempre dritto.",
+    "151c5be657": "What does “sempre dritto” mean?",
+    "a91a7d54ad": "The station is on the right.",
+    "97fc5c752b": "Go straight ahead and then right.",
+    "579f96a3fe": "The bank is on the left.",
+    "9f7516f7fd": "Straight ahead and then right.",
+    "1d92a657a6": "Vicino o lontano?",
+    "b5951fbd75": "Say whether a place is near or far.",
+    "c215baf6f8": "Vicino means “near” and lontano “far.” Use them with è: la stazione è vicino. To say near what: vicino a (vicino alla stazione).",
+    "8e94ebe039": "Is the hospital far?",
+    "2a5c61488f": "You say whether something is near or far.",
+    "f687242388": "You ask for and understand full directions.",
+    "bed396a031": "What does “vicino” mean?",
+    "d0f38a5e99": "What does “lontano” mean?",
+    "317aa5ccf9": "The supermarket is near: five minutes away.",
+    "b53eedce8d": "Excuse me, is the hotel far?",
+    "d47aa50661": "Excuse me, where is the station? (Answer that it's on the right.)"
+  },
+  "accepted": {
+    "città": [
+      "town"
+    ],
+    "strada": [
+      "road"
+    ],
+    "piazza": [
+      "plaza",
+      "town square"
+    ],
+    "albergo": [
+      "inn"
+    ],
+    "scusi": [
+      "excuse me",
+      "sorry"
+    ],
+    "vado": [
+      "I'm going"
+    ],
+    "vai": [
+      "you're going"
+    ],
+    "a destra": [
+      "to the right",
+      "right"
+    ],
+    "a sinistra": [
+      "to the left",
+      "left"
+    ],
+    "vicino": [
+      "nearby",
+      "close"
+    ],
+    "lontano": [
+      "far away"
+    ]
+  },
+  "notes": "Intro de «A destra, a sinistra»: el comentario sinistra/«siniestra» se adaptó a sinistra/«sinister». Se agregó «(formal)» en «Excuse me, where is the restaurant?» (respuesta scusi)."
+}

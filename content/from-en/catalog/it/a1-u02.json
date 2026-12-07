@@ -1,0 +1,966 @@
+{
+ "unit": "a1-u02",
+ "level": "A1",
+ "titleTarget": "Chi sei e di dove sei?",
+ "strings": [
+  {
+   "id": "12542aaa8b",
+   "es": "¿Quién eres y de dónde eres?",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Chi sei e di dove sei?"
+  },
+  {
+   "id": "3dd151ef47",
+   "es": "El verbo essere, decir de dónde eres y hablar de otras personas.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "b40cf7ffaf",
+   "es": "Puedes decir quién eres y de dónde eres, preguntarle lo mismo a otra persona y hablar de alguien con lui y lei.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "16d4ba33f3",
+   "es": "Essere (ser) y la concordancia -o / -a",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "987f33b919",
+   "es": "Io sono, tu sei, lui/lei è. Las nacionalidades cambian como en español: italiano / italiana. Para negar, non va antes del verbo: non sono.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "0823206363",
+   "es": "Yo soy argentina.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Io sono argentina."
+  },
+  {
+   "id": "1f061946cc",
+   "es": "Él es italiano.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Lui è italiano."
+  },
+  {
+   "id": "d15651bdbf",
+   "es": "No soy español.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Non sono spagnolo."
+  },
+  {
+   "id": "e676b5103a",
+   "es": "soy",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "sono"
+  },
+  {
+   "id": "4f9d635057",
+   "es": "Soy Marco.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Sono Marco."
+  },
+  {
+   "id": "0710ec7b46",
+   "es": "eres",
+   "kinds": [
+    "word.translation",
+    "word.accepted",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "sei"
+  },
+  {
+   "id": "c0946106b7",
+   "es": "sos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sei"
+  },
+  {
+   "id": "e069a5b017",
+   "es": "¿Eres italiano?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sei italiano?"
+  },
+  {
+   "id": "c0bc1e08f9",
+   "es": "es",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "è"
+  },
+  {
+   "id": "93928fdb56",
+   "es": "Ella es Giulia.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Lei è Giulia."
+  },
+  {
+   "id": "3fa9b1aa5a",
+   "es": "negación (antes del verbo)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "non"
+  },
+  {
+   "id": "4846452141",
+   "es": "No soy italiano.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Non sono italiano."
+  },
+  {
+   "id": "018576b803",
+   "es": "él",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "lui"
+  },
+  {
+   "id": "76d960b681",
+   "es": "Él es Paolo.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Lui è Paolo."
+  },
+  {
+   "id": "fb2cb45b6b",
+   "es": "ella",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "lei"
+  },
+  {
+   "id": "3d502097e3",
+   "es": "Ella es de Roma.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Lei è di Roma."
+  },
+  {
+   "id": "ba0c525ab9",
+   "es": "estudiante (varón)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "studente"
+  },
+  {
+   "id": "b45513fe30",
+   "es": "estudiante",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "studente"
+  },
+  {
+   "id": "86871caec2",
+   "es": "Soy estudiante.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Sono uno studente."
+  },
+  {
+   "id": "877a531caf",
+   "es": "estudiante (mujer)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "studentessa"
+  },
+  {
+   "id": "a8758c9c85",
+   "es": "Anna es estudiante.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Anna è una studentessa."
+  },
+  {
+   "id": "a29bb351ab",
+   "es": "amigo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "amico"
+  },
+  {
+   "id": "2ee48b6c25",
+   "es": "Luca es un amigo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Luca è un amico."
+  },
+  {
+   "id": "d0711972e2",
+   "es": "amiga",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "amica"
+  },
+  {
+   "id": "b362123241",
+   "es": "Sara es mi amiga.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sara è la mia amica."
+  },
+  {
+   "id": "2cb4c2ac57",
+   "es": "italiano",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "italiano"
+  },
+  {
+   "id": "cbaaa8ee73",
+   "es": "Marco es italiano.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Marco è italiano."
+  },
+  {
+   "id": "51ec20c58f",
+   "es": "italiana",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "italiana"
+  },
+  {
+   "id": "0e4af23c88",
+   "es": "Giulia es italiana.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Giulia è italiana."
+  },
+  {
+   "id": "7ad2d966d1",
+   "es": "argentino",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "argentino"
+  },
+  {
+   "id": "6e663ecf1b",
+   "es": "Soy argentino.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sono argentino."
+  },
+  {
+   "id": "3a73954246",
+   "es": "argentina",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "argentina"
+  },
+  {
+   "id": "87f859e977",
+   "es": "Ella es argentina.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Lei è argentina."
+  },
+  {
+   "id": "0c7ab686d8",
+   "es": "español",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "spagnolo"
+  },
+  {
+   "id": "89c5a646ec",
+   "es": "Pablo es español.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Pablo è spagnolo."
+  },
+  {
+   "id": "f71066dbc0",
+   "es": "mexicano",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "messicano"
+  },
+  {
+   "id": "3cce52ba9f",
+   "es": "Carlos es mexicano.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Carlos è messicano."
+  },
+  {
+   "id": "36ba17ceca",
+   "es": "¿de dónde eres?",
+   "kinds": [
+    "word.translation",
+    "word.accepted",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "di dove sei?"
+  },
+  {
+   "id": "2a596d5318",
+   "es": "¿de dónde sos?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "di dove sei?"
+  },
+  {
+   "id": "852bb359d5",
+   "es": "¡Hola! ¿De dónde eres?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ciao! Di dove sei?"
+  },
+  {
+   "id": "19e979bb4f",
+   "es": "soy de",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "sono di"
+  },
+  {
+   "id": "d05d0dda5d",
+   "es": "Soy de Buenos Aires.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Sono di Buenos Aires."
+  },
+  {
+   "id": "219d1904a6",
+   "es": "Io sono…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7a248634bf",
+   "es": "Decir quién eres con sono.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "90a46900c1",
+   "es": "Sono es «soy». En italiano el pronombre io casi siempre se omite, igual que en español: sono Marco. Studente es para un varón y studentessa, para una mujer.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9d4694df1d",
+   "es": "lo dice una mujer",
+   "kinds": [
+    "example.note"
+   ],
+   "target": "Sono una studentessa."
+  },
+  {
+   "id": "affca5adc4",
+   "es": "Dices quién eres con sono.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8fe7371dd5",
+   "es": "Usas studente o studentessa según quién habla.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5e19b7d58c",
+   "es": "¿Qué significa «sono»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "26499eef83",
+   "es": "¿Qué significa «studentessa»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c79d01b676",
+   "es": "Yo soy Marco.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Io sono Marco."
+  },
+  {
+   "id": "2fb99b5457",
+   "es": "Con io (yo) el verbo essere es sono.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sono"
+  },
+  {
+   "id": "74db61b816",
+   "es": "Anna es mujer: studentessa. Studente es para un varón.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "studentessa"
+  },
+  {
+   "id": "9add79442a",
+   "es": "Yo soy estudiante.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Io sono uno studente."
+  },
+  {
+   "id": "5926446928",
+   "es": "Soy estudiante (varón).",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Sono uno studente."
+  },
+  {
+   "id": "b54010caa9",
+   "es": "Delante de st- el artículo es uno: uno studente.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Sono uno studente."
+  },
+  {
+   "id": "cd587ef9a4",
+   "es": "Tu sei, lui è",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a3178f8e5f",
+   "es": "Hablar de ti y de otras personas con sei y è.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b9f71e390c",
+   "es": "Tu sei es «tú eres» y lui è / lei è, «él es / ella es». Ojo: è con tilde es «es»; sin tilde, e significa «y».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4ea1cc4139",
+   "es": "¿Tú eres Luca?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Tu sei Luca?"
+  },
+  {
+   "id": "a469e055dc",
+   "es": "Ella es mi amiga.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Lei è la mia amica."
+  },
+  {
+   "id": "4c25aca2c0",
+   "es": "Usas sei con tu y è con lui o lei.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "279696b43e",
+   "es": "Distingues è (es) de e (y).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b4c78d96e8",
+   "es": "¿Qué significa «lui»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f2192a06f0",
+   "es": "¿Qué significa «lei»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "07636f3f43",
+   "es": "Con tu el verbo es sei.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sei"
+  },
+  {
+   "id": "5487e2b6b0",
+   "es": "È con tilde es el verbo (es). E sin tilde significa «y».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "è"
+  },
+  {
+   "id": "d9a4da48e0",
+   "es": "¿Tú eres Anna?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Tu sei Anna?"
+  },
+  {
+   "id": "ec632c4b0e",
+   "es": "Non sono…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d752da63f8",
+   "es": "Negar y preguntar con essere.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b1f3e7c643",
+   "es": "Para negar, non va antes del verbo: non sono, non è. Una pregunta de sí o no es la misma oración con entonación de pregunta: Sei italiano?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9982b0746b",
+   "es": "¿Eres italiano? — No, no soy italiano.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Sei italiano? — No, non sono italiano."
+  },
+  {
+   "id": "ffd2f6a558",
+   "es": "Él no es un amigo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Lui non è un amico."
+  },
+  {
+   "id": "f547e64b81",
+   "es": "Niegas con non antes del verbo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d54953b33d",
+   "es": "Preguntas con la misma oración y entonación de pregunta.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5b83ccecf8",
+   "es": "¿Qué significa «non»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b7e9ade265",
+   "es": "No, no soy italiano.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "No, non sono italiano."
+  },
+  {
+   "id": "7db486a664",
+   "es": "Antes del verbo va non. No sólo se usa como respuesta suelta: «No, non sono…».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "non"
+  },
+  {
+   "id": "55e1d6bbd5",
+   "es": "Él no es italiano.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Lui non è italiano."
+  },
+  {
+   "id": "d500b37915",
+   "es": "¿Qué significa «amico»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fd3734d133",
+   "es": "¿Eres italiano? (Responde que no.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sei italiano?"
+  },
+  {
+   "id": "e5deb9812a",
+   "es": "Se responde no y después la oración con non: No, non sono italiano.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "No, non sono italiano."
+  },
+  {
+   "id": "816e42f3b7",
+   "es": "No soy estudiante (varón).",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Non sono uno studente."
+  },
+  {
+   "id": "6c20567199",
+   "es": "Ella no es mi amiga.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Lei non è la mia amica."
+  },
+  {
+   "id": "d453166e4e",
+   "es": "Nacionalidades",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "56448e9554",
+   "es": "Decir tu nacionalidad con la terminación correcta.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8f2761a0ba",
+   "es": "Muchas nacionalidades terminan en -o para un varón y en -a para una mujer: italiano / italiana, argentino / argentina. Español es spagnolo y mexicano, messicano.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ddaa290ee7",
+   "es": "Soy argentina.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Sono argentina."
+  },
+  {
+   "id": "941c00ccee",
+   "es": "Dices tu nacionalidad con sono + nacionalidad.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e95445d727",
+   "es": "Cambias -o por -a si hablas de una mujer.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "efb37c0fa6",
+   "es": "¿Qué significa «spagnolo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a961d1e7e6",
+   "es": "Giulia es mujer: italiana, con -a.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "italiana"
+  },
+  {
+   "id": "b290a43765",
+   "es": "Él es español.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Lui è spagnolo."
+  },
+  {
+   "id": "df28cb3ec3",
+   "es": "Di dove sei?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f2b6954b06",
+   "es": "Preguntar y decir de dónde eres.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "bc6a65e5bb",
+   "es": "Di dove sei? es «¿de dónde eres?». Se responde sono di + ciudad: sono di Roma, sono di Buenos Aires.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9047ffcb58",
+   "es": "¿De dónde eres?",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Di dove sei?"
+  },
+  {
+   "id": "01e3bfe632",
+   "es": "Ella también es de Roma.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Anche lei è di Roma."
+  },
+  {
+   "id": "c62cab5897",
+   "es": "Preguntas de dónde es alguien con di dove sei?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "dad947f4eb",
+   "es": "Respondes con sono di + ciudad.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a356e38208",
+   "es": "¿Qué significa «di dove sei?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "270e9d46e6",
+   "es": "Soy de Roma.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sono di Roma."
+  },
+  {
+   "id": "cce0de7e85",
+   "es": "Para la ciudad de origen se usa di: sono di Roma.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "di"
+  },
+  {
+   "id": "0720a9f241",
+   "es": "¡Hola! ¿De dónde eres? (Responde que eres de Córdoba.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ciao! Di dove sei?"
+  },
+  {
+   "id": "f4507e330f",
+   "es": "Mi amigo es de Roma.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Il mio amico è di Roma."
+  },
+  {
+   "id": "aa31b7c854",
+   "es": "Con amico se usa el artículo: il mio amico.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Il mio amico è di Roma."
+  },
+  {
+   "id": "eee9a6695a",
+   "es": "Preséntate",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "55331b8e6f",
+   "es": "Preséntate en italiano (con datos reales o inventados): saluda, di cómo te llamas, de dónde eres y qué eres (studente, studentessa…).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "23299dfac5",
+   "es": "Dices cómo te llamas (mi chiamo…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "5caf3eef98",
+   "es": "Dices de dónde eres (sono di…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "713aac97b9",
+   "es": "Escribes al menos 3 oraciones",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "c44fcadcbe",
+   "es": "Cada oración empieza con mayúscula",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "ff2c119731",
+   "es": "Terminas con punto, signo de exclamación o de pregunta",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "2c9a31fc7f",
+   "es": "Saludo al principio.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "3aec8e48a8",
+   "es": "Uso sono para decir de dónde soy y qué soy.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {}
+}

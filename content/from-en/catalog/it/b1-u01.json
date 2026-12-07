@@ -1,0 +1,1672 @@
+{
+ "unit": "b1-u01",
+ "level": "B1",
+ "titleTarget": "Esperienze di vita",
+ "strings": [
+  {
+   "id": "4f37915cec",
+   "es": "Experiencias de vida",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Esperienze di vita"
+  },
+  {
+   "id": "076859e2cb",
+   "es": "Habla de tus experiencias de vida con el passato prossimo y sus participios irregulares (ho vissuto, ho detto, ho scelto), pregunta ti è mai capitato di…? y di cuándo fue la primera vez.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "8c572ea579",
+   "es": "Puedes hablar de tus experiencias de vida, preguntar a alguien si alguna vez hizo algo y contar cuándo pasó.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "480350562f",
+   "es": "Passato prossimo para experiencias · participios irregulares · mai, già, più volte",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "0056c5d502",
+   "es": "El passato prossimo se forma con avere o essere en presente + el participio: ho visto, sei stata, abbiamo vinto. Muchos verbos frecuentes tienen participio irregular y conviene aprenderlo con ho: vivere → ho vissuto, aprire → ho aperto, mettere → ho messo, dire → ho detto, scegliere → ho scelto, vincere → ho vinto, chiudere → ho chiuso, rompere → ho rotto (ya conoces fatto, letto, scritto, preso, visto). Nascere va con essere: sono nato / sono nata. Para las experiencias: ti è mai capitato di…? (¿alguna vez te pasó…?), hai mai…? (¿alguna vez…?), non ho mai… (nunca…), già (ya), non… ancora (todavía no), più volte (varias veces), per la prima volta (por primera vez). Ojo con el orden: mai, già y ancora van entre el auxiliar y el participio (non ho mai visto, ho già provato, non sono ancora stata). Gran diferencia con el español: en italiano el passato prossimo sirve tanto para la experiencia sin fecha como para el pasado con fecha (nel 2019 sono venuta a Bologna = «en 2019 vine a Bolonia»), así que casi siempre lo traduces con el pretérito: ho vissuto = «viví», ho detto = «dije». Con «è la prima volta che» el italiano usa el presente: è la prima volta che vengo in Italia.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "d4e98a9c43",
+   "es": "¿Alguna vez te pasó perder el tren?",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Ti è mai capitato di perdere il treno?"
+  },
+  {
+   "id": "7c70e38b52",
+   "es": "Nunca vi nada tan lindo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Non ho mai visto niente di così bello."
+  },
+  {
+   "id": "7ecdaf4015",
+   "es": "Estuve en Roma varias veces; la primera vez fue en 2019.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Sono stata a Roma più volte; la prima volta è stata nel 2019."
+  },
+  {
+   "id": "b61e6288bd",
+   "es": "experiencia",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "esperienza"
+  },
+  {
+   "id": "64e5ce8ff4",
+   "es": "la experiencia",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "esperienza"
+  },
+  {
+   "id": "a7e55e0b11",
+   "es": "Vivir en otro país es una experiencia hermosísima.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vivere in un altro paese è un’esperienza bellissima."
+  },
+  {
+   "id": "2596acd5ff",
+   "es": "por primera vez",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "per la prima volta"
+  },
+  {
+   "id": "55f7cef044",
+   "es": "Ayer comí pizza frita por primera vez.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ieri ho mangiato la pizza fritta per la prima volta."
+  },
+  {
+   "id": "f62c40f81c",
+   "es": "varias veces",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "più volte"
+  },
+  {
+   "id": "a97bae0918",
+   "es": "muchas veces",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "più volte"
+  },
+  {
+   "id": "ec56a2c4f1",
+   "es": "Estuve en Bolonia varias veces.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sono stata a Bologna più volte."
+  },
+  {
+   "id": "31a8e8214b",
+   "es": "¿alguna vez te pasó?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ti è mai capitato?"
+  },
+  {
+   "id": "c2fd30acd9",
+   "es": "¿alguna vez te ha pasado?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ti è mai capitato?"
+  },
+  {
+   "id": "9f3ab1df47",
+   "es": "¿te pasó alguna vez?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ti è mai capitato?"
+  },
+  {
+   "id": "06fe5f24d6",
+   "es": "en mi vida",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "nella mia vita"
+  },
+  {
+   "id": "1d2559d6b3",
+   "es": "Nunca vi nada tan lindo en mi vida.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Non ho mai visto niente di così bello nella mia vita."
+  },
+  {
+   "id": "385d55c7a0",
+   "es": "viví",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "ho vissuto"
+  },
+  {
+   "id": "fccc6fc900",
+   "es": "he vivido",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ho vissuto"
+  },
+  {
+   "id": "f9d2d89a58",
+   "es": "Yo viví tres años en Turín.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ho vissuto a Torino per tre anni."
+  },
+  {
+   "id": "9a6c74f2f1",
+   "es": "abrí",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ho aperto"
+  },
+  {
+   "id": "a42d77b291",
+   "es": "he abierto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ho aperto"
+  },
+  {
+   "id": "9ffab33042",
+   "es": "Yo abrí la ventana porque hacía calor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho aperto la finestra perché faceva caldo."
+  },
+  {
+   "id": "5e76f29022",
+   "es": "puse",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ho messo"
+  },
+  {
+   "id": "36fa1f6325",
+   "es": "he puesto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ho messo"
+  },
+  {
+   "id": "97ff72bf28",
+   "es": "¿Dónde pusiste las llaves? — Las puse en la cartera.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Dove hai messo le chiavi? — Le ho messe nella borsa."
+  },
+  {
+   "id": "98d3cd1fef",
+   "es": "dije",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ho detto"
+  },
+  {
+   "id": "2b222829f3",
+   "es": "he dicho",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ho detto"
+  },
+  {
+   "id": "af8ad938ac",
+   "es": "Nunca dije eso.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Non ho mai detto questo."
+  },
+  {
+   "id": "db510377ed",
+   "es": "elegí",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ho scelto"
+  },
+  {
+   "id": "c91dc03e12",
+   "es": "he elegido",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ho scelto"
+  },
+  {
+   "id": "141697d248",
+   "es": "escogí",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ho scelto"
+  },
+  {
+   "id": "8e602fb065",
+   "es": "Yo elegí Bolonia para mi Erasmus.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho scelto Bologna per il mio Erasmus."
+  },
+  {
+   "id": "4d604775ac",
+   "es": "gané",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ho vinto"
+  },
+  {
+   "id": "4b224d5f07",
+   "es": "he ganado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ho vinto"
+  },
+  {
+   "id": "2f8994a3f4",
+   "es": "¡Gané un viaje a Venecia!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho vinto un viaggio a Venezia!"
+  },
+  {
+   "id": "68c10e1ce7",
+   "es": "nací",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "sono nato"
+  },
+  {
+   "id": "2171f575dc",
+   "es": "Nací en Palermo en 1998.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Sono nato a Palermo nel 1998."
+  },
+  {
+   "id": "0a83cc5770",
+   "es": "inolvidable",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "indimenticabile"
+  },
+  {
+   "id": "b4659da760",
+   "es": "Fue un viaje inolvidable.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "È stato un viaggio indimenticabile."
+  },
+  {
+   "id": "06cbd6a669",
+   "es": "idioma",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "lingua"
+  },
+  {
+   "id": "7dbcc3e97c",
+   "es": "lengua",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "lingua"
+  },
+  {
+   "id": "d96a30e26b",
+   "es": "El italiano es el idioma que más me gusta.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "L’italiano è la lingua che mi piace di più."
+  },
+  {
+   "id": "c4bb5e318d",
+   "es": "cumplir un sueño",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "realizzare un sogno"
+  },
+  {
+   "id": "bc16089e3f",
+   "es": "hacer realidad un sueño",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "realizzare un sogno"
+  },
+  {
+   "id": "5850ab509a",
+   "es": "El año pasado cumplí un sueño: vi los Dolomitas.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "L’anno scorso ho realizzato un sogno: ho visto le Dolomiti."
+  },
+  {
+   "id": "e8cc811629",
+   "es": "me sorprendió",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "mi ha sorpreso"
+  },
+  {
+   "id": "41fa4f1afb",
+   "es": "Me sorprendió el tráfico de Nápoles.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi ha sorpreso il traffico di Napoli."
+  },
+  {
+   "id": "e6f2f6cec7",
+   "es": "es la primera vez que",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "è la prima volta che"
+  },
+  {
+   "id": "014b2ba60f",
+   "es": "Es la primera vez que vengo a Italia.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "È la prima volta che vengo in Italia."
+  },
+  {
+   "id": "0e90ce4c1d",
+   "es": "Ti è mai capitato?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3d9a54866c",
+   "es": "Preguntar a alguien si alguna vez hizo algo y contar tus experiencias.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3dc3eeacdb",
+   "es": "Para preguntar por experiencias, el italiano usa el passato prossimo con mai (alguna vez): hai mai mangiato…? o, muy frecuente, ti è mai capitato di + infinitivo? (¿alguna vez te pasó…?). Capitare va con essere, como succedere: mi è capitato, ti è capitato. Para responder: sì, mi è capitato o no, non mi è mai capitato. En la negación, el italiano necesita non antes del verbo y mai entre el auxiliar y el participio: non ho mai visto (nunca vi). Como en español, la doble negación es correcta: non ho mai visto niente (nunca vi nada). Nella mia vita (en mi vida) da énfasis, y l’esperienza es femenina: un’esperienza bellissima.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8d3b4c0459",
+   "es": "¿Alguna vez te pasó perder el tren? — ¡Sí, varias veces!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ti è mai capitato di perdere il treno? — Sì, più volte!"
+  },
+  {
+   "id": "2dfe75a398",
+   "es": "Preguntas por experiencias con ti è mai capitato di…? y hai mai…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "11a2c3ceb5",
+   "es": "Dices nunca con non ho mai + participio y das énfasis con nella mia vita.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0d7358abd0",
+   "es": "¿Qué significa «ti è mai capitato?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cc78aaea90",
+   "es": "¿qué te pasó?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6187196044",
+   "es": "¿alguna vez te gustó?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4b266ded93",
+   "es": "¿nunca te pasa?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4d79fc1885",
+   "es": "Nunca es non… mai, y mai va entre el auxiliar y el participio: non ho mai visto. Già es «ya», ancora «todavía» y sempre «siempre».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mai"
+  },
+  {
+   "id": "62670a92f1",
+   "es": "Capitare va con essere: ti è capitato. Capita es el presente y capitare el infinitivo; capitati sería plural.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "capitato"
+  },
+  {
+   "id": "89357b49b8",
+   "es": "Fue la experiencia más linda de mi vida.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "È stata l’esperienza più bella della mia vita."
+  },
+  {
+   "id": "60dbe68ee6",
+   "es": "En un programa de radio de Roma, Andrea entrevista a Chiara, una viajera de Bari.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u1-radio"
+  },
+  {
+   "id": "253387e862",
+   "es": "Andrea",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.b1-u1-radio"
+  },
+  {
+   "id": "da763e4432",
+   "es": "¿En cuántos países estuvo Chiara?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u1-radio"
+  },
+  {
+   "id": "ec4f404da9",
+   "es": "En unos veinte",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u1-radio"
+  },
+  {
+   "id": "d1b77a92b4",
+   "es": "En diez exactamente",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4500670f54",
+   "es": "Sólo en Italia y Japón",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a66411f001",
+   "es": "En unos treinta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d10df1a96f",
+   "es": "Chiara responde «In venti, più o meno»: en casi toda Europa y también en Japón.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u1-radio"
+  },
+  {
+   "id": "ae865cdb0b",
+   "es": "¿Qué dice Chiara de la aurora boreal?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u1-radio"
+  },
+  {
+   "id": "4fc75369e1",
+   "es": "Que nunca vio nada tan lindo en su vida",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u1-radio"
+  },
+  {
+   "id": "f98ba199c8",
+   "es": "Que todavía no la vio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e4fb51beca",
+   "es": "Que la vio el año pasado con su familia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ebef9e1a22",
+   "es": "Que no le gustó mucho",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7f2f8d7450",
+   "es": "Dice «In Islanda ho visto l’aurora boreale. Non ho mai visto niente di così bello nella mia vita».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u1-radio"
+  },
+  {
+   "id": "a47b850863",
+   "es": "Responde sobre ti con «Sì, mi è capitato…» o «No, non mi è mai capitato».",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ti è mai capitato di parlare italiano in Italia?"
+  },
+  {
+   "id": "9506db8d67",
+   "es": "Ho detto, ho messo, ho scelto",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7db981dab2",
+   "es": "Usar los participios irregulares más frecuentes para contar lo que hiciste.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4a4b9751cf",
+   "es": "Muchos verbos muy usados tienen el participio irregular, y conviene aprenderlo junto con ho: dire → ho detto, mettere → ho messo, aprire → ho aperto, scegliere → ho scelto, vincere → ho vinto. También chiudere → ho chiuso y rompere → ho rotto. Con avere el participio no cambia aunque el sujeto sea femenino o plural: lei ha scelto, abbiamo vinto. Sólo cambia si delante va un pronombre lo / la / li / le: le chiavi? Le ho messe nella borsa. En español los traduces casi siempre con el pretérito: ho detto = «dije», ho messo = «puse».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "781ca64bc4",
+   "es": "¡Ganamos el partido!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Abbiamo vinto la partita!"
+  },
+  {
+   "id": "b40db4afe2",
+   "es": "¿Dónde pusiste las llaves?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Dove hai messo le chiavi?"
+  },
+  {
+   "id": "dc8bce529f",
+   "es": "Usas los participios irregulares detto, messo, aperto, scelto y vinto.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8a969de8fd",
+   "es": "Sabes que con avere el participio no cambia: lei ha scelto, abbiamo vinto.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "66ae3f1e20",
+   "es": "¿Qué significa «ho scelto»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "82350b263b",
+   "es": "Ya se lo dije a Marco: el sábado no puedo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "L’ho già detto a Marco: sabato non posso."
+  },
+  {
+   "id": "e3983d0b72",
+   "es": "El participio de dire es irregular: detto. Dice y dico son presente, y dire es el infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "detto"
+  },
+  {
+   "id": "121b3c7f6b",
+   "es": "El participio de mettere es messo: hai messo. Metti y mette son presente; mettere es el infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "messo"
+  },
+  {
+   "id": "37c00e30bd",
+   "es": "Ayer abrí la ventana porque hacía calor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ieri ho aperto la finestra perché faceva caldo."
+  },
+  {
+   "id": "b205c2a027",
+   "es": "Aprire tiene participio irregular: aperto (como en español «abierto»). Apro y apri son presente.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "aperto"
+  },
+  {
+   "id": "091ee5267d",
+   "es": "Giulia cumple treinta años y escribe una publicación sobre su vida hasta ahora.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u1-lista"
+  },
+  {
+   "id": "aa2f3d10a7",
+   "es": "¿Qué escribió Giulia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u1-lista"
+  },
+  {
+   "id": "64faf56b8a",
+   "es": "Un libro de recetas que nadie compró",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u1-lista"
+  },
+  {
+   "id": "4633967fe7",
+   "es": "Una guía de viaje de Grecia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d4e4f4bcf8",
+   "es": "Una novela sobre Lecce",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "419479e378",
+   "es": "Un blog sobre su familia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "24a9f0b801",
+   "es": "Giulia escribe «Ho scritto un libro di ricette, ma nessuno l’ha comprato!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u1-lista"
+  },
+  {
+   "id": "0e3d1883a0",
+   "es": "¿Qué dice Giulia que nunca hizo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u1-lista"
+  },
+  {
+   "id": "464f41d577",
+   "es": "Decirle que no a una aventura",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u1-lista"
+  },
+  {
+   "id": "c01b5c3d42",
+   "es": "Viajar sola",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a835322e80",
+   "es": "Volver a Lecce",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "48a105ba83",
+   "es": "Vivir en Turín",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "aee4d7624c",
+   "es": "Escribe «Non ho mai detto di no a un’avventura»: non ho mai detto = nunca dije.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u1-lista"
+  },
+  {
+   "id": "273932312c",
+   "es": "Responde con «Sì, ho vinto…» o «No, non ho mai vinto niente».",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hai mai vinto qualcosa?"
+  },
+  {
+   "id": "7ebc2df698",
+   "es": "Più volte, per la prima volta",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f8d13989f9",
+   "es": "Decir cuántas veces hiciste algo y si es la primera vez.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2debd03d88",
+   "es": "Para decir cuántas veces: una volta (una vez), due volte (dos veces), più volte (varias veces), per la prima volta (por primera vez). Volta es femenina: la prima volta. Con «è la prima volta che» el italiano usa el presente, como el español: è la prima volta che vengo a Bologna. Para hablar de idiomas se usa la lingua (la lengua, el idioma): parlo tre lingue. Ojo: conoscere no lleva «a» con personas, como en español: ho conosciuto Matteo (conocí a Matteo).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d556d29823",
+   "es": "Es la primera vez que vengo a Bolonia.",
+   "kinds": [
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "È la prima volta che vengo a Bologna."
+  },
+  {
+   "id": "96e5590fba",
+   "es": "Estuve en Roma varias veces.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Sono stata a Roma più volte."
+  },
+  {
+   "id": "0def47a38a",
+   "es": "Dices cuántas veces con una volta, più volte y per la prima volta.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4257fefed1",
+   "es": "Usas è la prima volta che + presente y hablas de idiomas con la lingua.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cff74da440",
+   "es": "¿Qué significa «lingua»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2381f18059",
+   "es": "palabra",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "600da5ab12",
+   "es": "letra",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ab052cd5f8",
+   "es": "Hablo tres idiomas: español, inglés e italiano.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Parlo tre lingue: spagnolo, inglese e italiano."
+  },
+  {
+   "id": "fb6532b8a8",
+   "es": "Los idiomas son le lingue (plural de la lingua). Volte son «veces» y paesi «países».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "lingue"
+  },
+  {
+   "id": "33e931259f",
+   "es": "Después de è la prima volta che va el presente, y «yo vengo» es vengo. Vieni es tú y viene él / ella.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vengo"
+  },
+  {
+   "id": "627799dc37",
+   "es": "Più volte es «varias veces». Molto no concuerda con volte (sería molte volte), y già / mai no indican cantidad.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "più"
+  },
+  {
+   "id": "0a9a19ceec",
+   "es": "Comí pizza frita por primera vez.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ho mangiato la pizza fritta per la prima volta."
+  },
+  {
+   "id": "ef38089204",
+   "es": "En una fiesta en Bologna, Matteo conoce a Lucía, una estudiante de Erasmus de Sevilla.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u1-festa"
+  },
+  {
+   "id": "e8ca90528f",
+   "es": "Lucía",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.b1-u1-festa"
+  },
+  {
+   "id": "fb776af2fc",
+   "es": "¿Es la primera vez que Lucía va a Bolonia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u1-festa"
+  },
+  {
+   "id": "65761ad271",
+   "es": "No, fue varias veces",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u1-festa"
+  },
+  {
+   "id": "82431d0d06",
+   "es": "Sí, llegó esta semana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "712d671d0d",
+   "es": "Sí, vino con su universidad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e14b221ae4",
+   "es": "No, vive en Bolonia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4dbca95362",
+   "es": "Lucía responde «No, sono venuta più volte. La prima volta è stata nel 2019, con la mia università».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u1-festa"
+  },
+  {
+   "id": "f180243096",
+   "es": "¿Qué no hizo todavía Lucía en Bolonia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u1-festa"
+  },
+  {
+   "id": "4a070f6572",
+   "es": "Subir a la torre degli Asinelli",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u1-festa"
+  },
+  {
+   "id": "7978ca462c",
+   "es": "Comer tortellini in brodo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8d33e962d6",
+   "es": "Conocer gente simpática",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "773877381e",
+   "es": "Hablar italiano",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "30f382d51e",
+   "es": "Dice que sí comió los tortellini («Certo!»), «ma non sono ancora salita sulla torre degli Asinelli».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u1-festa"
+  },
+  {
+   "id": "67d87bee91",
+   "es": "Di cuántos idiomas hablas (Parlo… lingue).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quante lingue parli?"
+  },
+  {
+   "id": "45071a807d",
+   "es": "Sono nato nel…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "08e2b78cb1",
+   "es": "Contar cuándo pasó algo con el passato prossimo y decir qué te sorprendió.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6fe811a0c2",
+   "es": "En italiano el passato prossimo también va con fecha, cuando en español usas el pretérito: sono nato nel 1998 (nací en 1998), nel 2019 ho vissuto a Torino (en 2019 viví en Turín). Para los años se dice nel: nel 1998, nel 2022. Nascere va con essere y concuerda: sono nato (él), sono nata (ella). Mi ha sorpreso (me sorprendió) funciona como mi è piaciuto: lo que sorprende es el sujeto, así que con plural es mi hanno sorpreso i prezzi. Indimenticabile no cambia en femenino: un viaggio indimenticabile, una vacanza indimenticabile.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7f7a7ee561",
+   "es": "Me sorprendió mucho la pizza frita.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mi ha sorpreso molto la pizza fritta."
+  },
+  {
+   "id": "763ccc04c1",
+   "es": "Usas el passato prossimo también con fecha: sono nato nel 1998.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0c652c1cd8",
+   "es": "Dices qué te sorprendió con mi ha sorpreso / mi hanno sorpreso.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "16d39e3e31",
+   "es": "¿Qué significa «indimenticabile»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b94f105936",
+   "es": "increíble",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7bf5a02c16",
+   "es": "imperdonable",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d10dd510c7",
+   "es": "inevitable",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "aab0f03fad",
+   "es": "¿Qué significa «mi ha sorpreso»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5d42adc949",
+   "es": "me asustó",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c234e02807",
+   "es": "me acordé",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3c67459d06",
+   "es": "Nacer es nascere y su participio es nato: sono nato. Sono stato es «estuve», sono andato «fui» y sono tornato «volví».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "nato"
+  },
+  {
+   "id": "908a3649f0",
+   "es": "El participio de vivere es irregular: vissuto. Aunque digas cuánto tiempo, el italiano usa el passato prossimo: ho vissuto.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vissuto"
+  },
+  {
+   "id": "49f0b6abee",
+   "es": "Me sorprendieron los precios de Venecia.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi hanno sorpreso i prezzi di Venezia."
+  },
+  {
+   "id": "372c06023b",
+   "es": "Sorprendere funciona como piacere: lo que sorprende es el sujeto. I prezzi es plural, así que el auxiliar es hanno.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "hanno"
+  },
+  {
+   "id": "b90d7beaa5",
+   "es": "Sofia le escribe a su amiga Marta durante un viaje a Napoli.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u1-email"
+  },
+  {
+   "id": "5d4177f906",
+   "es": "¿Qué le sorprendió a Sofia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u1-email"
+  },
+  {
+   "id": "60d6d795c6",
+   "es": "La pizza frita, que es buenísima",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u1-email"
+  },
+  {
+   "id": "2dea5c6581",
+   "es": "El precio del hotel",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "21b8650b17",
+   "es": "El clima de Nápoles",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "683b9dc919",
+   "es": "El tamaño de Pompeya",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b19c0b1ecd",
+   "es": "Sofia escribe «Mi ha sorpreso molto la pizza fritta: è buonissima».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u1-email"
+  },
+  {
+   "id": "12e9dabf98",
+   "es": "¿Cuándo fue Sofia a Pompeya?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u1-email"
+  },
+  {
+   "id": "9135bba988",
+   "es": "En 2022",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dbe568adbd",
+   "es": "Escribe «Sono arrivata lunedì e martedì sono andata a Pompei con una guida».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u1-email"
+  },
+  {
+   "id": "ed4d4e0091",
+   "es": "Nací en 1995 y viví diez años en Roma.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Sono nato nel 1995 e ho vissuto dieci anni a Roma."
+  },
+  {
+   "id": "9bd298dca5",
+   "es": "Di dónde naciste (Sono nato / nata a…).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Dove sei nato?"
+  },
+  {
+   "id": "500c5ead2e",
+   "es": "Realizzare un sogno",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "0ca2e305f3",
+   "es": "Hablar de tus sueños y de las experiencias que te marcaron, combinando todo lo de la unidad.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f9e544f92c",
+   "es": "Il sogno es el sueño que imaginas (no el de dormir). Il mio sogno è + infinitivo cuenta lo que sueñas hacer: il mio sogno è vivere in Italia. Realizzare un sogno es «cumplir un sueño»: l’anno scorso ho realizzato un sogno. Ahora combinas todo: el passato prossimo para tus experiencias (non sono mai stato…, ho vissuto…, ho scelto…) y también para decir cuándo pasó (nel 2022 ho realizzato un sogno), con mai, già, più volte y per la prima volta.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5d5dea242a",
+   "es": "Mi sueño es vivir en Italia.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Il mio sogno è vivere in Italia."
+  },
+  {
+   "id": "fc9803eeb5",
+   "es": "Hablas de tus sueños con il mio sogno è… y realizzare un sogno.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "40fee5d208",
+   "es": "Combinas el passato prossimo, mai, già y più volte para contar tu vida.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2b59878580",
+   "es": "¿Qué significa «realizzare un sogno»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f1c8e0ae0b",
+   "es": "tener un sueño",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "822c8991da",
+   "es": "dormir bien",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "235f42886f",
+   "es": "olvidar un sueño",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8ad16df6c8",
+   "es": "Il mio sogno è + infinitivo: mi sueño es…",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sogno"
+  },
+  {
+   "id": "09b9681ec1",
+   "es": "Después de ho va el participio: realizzato. L’anno scorso tiene fecha y el italiano igual usa el passato prossimo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "realizzato"
+  },
+  {
+   "id": "6e3383637e",
+   "es": "¿En qué país no estuvo todavía Chiara?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u1-radio"
+  },
+  {
+   "id": "d6a28016be",
+   "es": "En Argentina, pero va a ir el año que viene",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u1-radio"
+  },
+  {
+   "id": "ff5ea5752e",
+   "es": "En Japón",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "08bb305ff8",
+   "es": "En Islandia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bb49f61ae5",
+   "es": "En Italia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5266281002",
+   "es": "Dice «Non sono ancora stata in Argentina, ma ci vado l’anno prossimo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u1-radio"
+  },
+  {
+   "id": "298fbb20fd",
+   "es": "¿Qué le pregunta Sofia a Marta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u1-email"
+  },
+  {
+   "id": "98b1cac27d",
+   "es": "Qué le gustó más cuando estuvo en Nápoles",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u1-email"
+  },
+  {
+   "id": "de3d6e006b",
+   "es": "Cuándo va a ir a Nápoles",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0b9efb4c8c",
+   "es": "Si alguna vez comió pizza frita",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b654ed092c",
+   "es": "Dónde dormir",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "76e8da7f7a",
+   "es": "Sofia escribe «Tu sei stata qui nel 2022, vero? Cosa ti è piaciuto di più?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u1-email"
+  },
+  {
+   "id": "4142759b30",
+   "es": "¿Qué le propone Matteo a Lucía?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u1-festa"
+  },
+  {
+   "id": "747a6edb1c",
+   "es": "Subir juntos a la torre el domingo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u1-festa"
+  },
+  {
+   "id": "617a89a310",
+   "es": "Comer tortellini el domingo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2f2a00ae2a",
+   "es": "Visitar su universidad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e34566598d",
+   "es": "Hablar español juntos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8fc0112e7b",
+   "es": "Matteo dice «Io ci sono salito più volte. Se vuoi, domenica andiamo insieme», y Lucía responde «Volentieri!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u1-festa"
+  },
+  {
+   "id": "4c8a7988c5",
+   "es": "Nunca estuve en Japón, pero es mi sueño.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Non sono mai stato in Giappone, ma è il mio sogno."
+  },
+  {
+   "id": "e8039b3fbb",
+   "es": "Di cuál es tu sueño (Il mio sogno è + infinitivo).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qual è il tuo sogno?"
+  },
+  {
+   "id": "73af4a711d",
+   "es": "Una experiencia inolvidable",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "39d351ded5",
+   "es": "Escribe sobre una experiencia inolvidable (real o inventada). Usa el passato prossimo con participios irregulares (ho vissuto, ho scelto, sono nato…), di si fue la primera vez o cuántas veces lo hiciste y qué te sorprendió.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "a770259bfb",
+   "es": "Usas el passato prossimo (ho scelto, sono stata, ho visto…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "90f2a10d8c",
+   "es": "Dices cuántas veces o si fue la primera (per la prima volta, più volte, mai…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "3890f476b1",
+   "es": "Escribes al menos 5 oraciones",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "b39d0a8f32",
+   "es": "Uso el passato prossimo, también con fecha (nel 2022 ho scelto…).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "ba499e7d40",
+   "es": "Uso participios irregulares: vissuto, scelto, detto, messo, vinto.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "5a9851d241",
+   "es": "Digo cómo me sentí: mi ha sorpreso, è stata indimenticabile.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "it.stim.b1-u1-radio": {
+   "setting": "En un programa de radio de Roma, Andrea entrevista a Chiara, una viajera de Bari.",
+   "lines": [
+    "Andrea: Oggi è con noi Chiara, una viaggiatrice di Bari. Chiara, in quanti paesi sei stata?",
+    "Chiara: In venti, più o meno. Sono stata in quasi tutta l’Europa e anche in Giappone.",
+    "Andrea: Qual è stata l’esperienza più bella della tua vita?",
+    "Chiara: In Islanda ho visto l’aurora boreale. Non ho mai visto niente di così bello nella mia vita.",
+    "Andrea: E il cibo? Ti è mai capitato di mangiare qualcosa di strano?",
+    "Chiara: Sì, in Giappone ho mangiato il pesce crudo a colazione. Mi ha sorpreso, ma era buono!",
+    "Andrea: E in quale paese non sei ancora stata?",
+    "Chiara: Non sono ancora stata in Argentina, ma ci vado l’anno prossimo."
+   ]
+  },
+  "it.stim.b1-u1-lista": {
+   "setting": "Giulia cumple treinta años y escribe una publicación sobre su vida hasta ahora.",
+   "lines": [
+    "Sabato compio trent’anni! Ecco alcune cose che ho fatto.",
+    "Ho vissuto in tre città: Torino, Bologna e Lecce.",
+    "Ho scritto un libro di ricette, ma nessuno l’ha comprato!",
+    "Ho fatto un viaggio da sola in Grecia ed è stato indimenticabile.",
+    "Non ho mai detto di no a un’avventura.",
+    "Sono sempre tornata a Lecce, perché lì c’è la mia famiglia.",
+    "Non ho ancora imparato a guidare. E voi? Cosa avete fatto?"
+   ]
+  },
+  "it.stim.b1-u1-festa": {
+   "setting": "En una fiesta en Bologna, Matteo conoce a Lucía, una estudiante de Erasmus de Sevilla.",
+   "lines": [
+    "Matteo: Ciao, sono Matteo. È la prima volta che vieni a Bologna?",
+    "Lucía: No, sono venuta più volte. La prima volta è stata nel 2019, con la mia università.",
+    "Matteo: Parli molto bene! Quante lingue parli?",
+    "Lucía: Tre: spagnolo, inglese e italiano. L’italiano è la lingua che mi piace di più.",
+    "Matteo: Hai già mangiato i tortellini in brodo?",
+    "Lucía: Certo! Ma non sono ancora salita sulla torre degli Asinelli.",
+    "Matteo: Io ci sono salito più volte. Se vuoi, domenica andiamo insieme.",
+    "Lucía: Volentieri! Qui ho conosciuto persone molto simpatiche."
+   ]
+  },
+  "it.stim.b1-u1-email": {
+   "setting": "Sofia le escribe a su amiga Marta durante un viaje a Napoli.",
+   "lines": [
+    "Cara Marta,",
+    "ti scrivo da Napoli. Questo viaggio è indimenticabile!",
+    "Sono arrivata lunedì e martedì sono andata a Pompei con una guida.",
+    "Mi ha sorpreso molto la pizza fritta: è buonissima.",
+    "Ho già provato tre pizzerie diverse e domani ne provo un’altra.",
+    "Tu sei stata qui nel 2022, vero? Cosa ti è piaciuto di più?",
+    "Torno a Milano domenica. Un abbraccio!"
+   ]
+  }
+ }
+}

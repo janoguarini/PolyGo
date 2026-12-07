@@ -1,0 +1,1604 @@
+{
+ "unit": "a2-u04",
+ "level": "A2",
+ "titleTarget": "Da piccolo",
+ "strings": [
+  {
+   "id": "db63265dc8",
+   "es": "Cuando era chico",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Da piccolo"
+  },
+  {
+   "id": "d1021d6756",
+   "es": "Contar cómo era tu vida de chico con el imperfetto: dónde vivías, qué hacías, qué había y qué te gustaba.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "cfd40c0b65",
+   "es": "Puedes contar cómo eras de chico o chica, dónde vivías, qué hacías por lo general y qué había en tu barrio o tu pueblo, y entender los recuerdos de otra persona.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "844c10652c",
+   "es": "Imperfetto: hábitos y descripciones",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "800de4f69b",
+   "es": "El imperfetto describe cómo eran las cosas y lo que hacías siempre, como nuestro pretérito imperfecto. Regulares: -are → -avo (abitavo), -ere → -evo, -ire → -ivo; con noi, -avamo / -evamo (andavamo). Essere es irregular: ero, eri, era, eravamo, eravate, erano. Avere es regular (avevo) y fare usa la raíz fac- (facevo). C’era / c’erano = «había». Ojo: giocare a calcio, sin artículo (no «al calcio»).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "c7e34fdecf",
+   "es": "De chico vivía en un pueblo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Da piccolo abitavo in un paese."
+  },
+  {
+   "id": "8fc2904868",
+   "es": "Por lo general jugaba al fútbol con mi hermano.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Di solito giocavo a calcio con mio fratello."
+  },
+  {
+   "id": "9e714d51f5",
+   "es": "No había autobús.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Non c'era l'autobus."
+  },
+  {
+   "id": "27744b3b41",
+   "es": "yo era",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ero"
+  },
+  {
+   "id": "a4a7fe3e2f",
+   "es": "yo estaba",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ero"
+  },
+  {
+   "id": "c9acbf001b",
+   "es": "De chico era tímido.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Da piccolo ero timido."
+  },
+  {
+   "id": "608d551938",
+   "es": "era (él / ella)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "era"
+  },
+  {
+   "id": "56750f345a",
+   "es": "La maestra era severa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La maestra era severa."
+  },
+  {
+   "id": "c1aa1f48a7",
+   "es": "éramos",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "eravamo"
+  },
+  {
+   "id": "8327e2e693",
+   "es": "Éramos siete hermanos.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Eravamo sette fratelli."
+  },
+  {
+   "id": "331852c828",
+   "es": "yo tenía",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "avevo"
+  },
+  {
+   "id": "b3823626a1",
+   "es": "Tenía un perro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Avevo un cane."
+  },
+  {
+   "id": "3c85df6c0d",
+   "es": "tenía (él / ella)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "aveva"
+  },
+  {
+   "id": "3ab8905796",
+   "es": "Mi abuelo tenía una casa grande.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mio nonno aveva una casa grande."
+  },
+  {
+   "id": "bd9b2b740e",
+   "es": "yo vivía",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "abitavo"
+  },
+  {
+   "id": "1b4031ebe6",
+   "es": "Vivía en Roma.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Abitavo a Roma."
+  },
+  {
+   "id": "091a9b50f7",
+   "es": "yo jugaba",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "giocavo"
+  },
+  {
+   "id": "ba5d6c9e63",
+   "es": "Jugaba al fútbol.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Giocavo a calcio."
+  },
+  {
+   "id": "daf9db1b87",
+   "es": "yo iba",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "andavo"
+  },
+  {
+   "id": "6bee91668e",
+   "es": "Iba a la escuela a pie.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Andavo a scuola a piedi."
+  },
+  {
+   "id": "cfc756fe04",
+   "es": "yo hacía",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "facevo"
+  },
+  {
+   "id": "281116ab35",
+   "es": "Hacía deporte los sábados.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Facevo sport il sabato."
+  },
+  {
+   "id": "b9cf451418",
+   "es": "había (una cosa)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "c'era"
+  },
+  {
+   "id": "126a329a93",
+   "es": "había",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "c'era"
+  },
+  {
+   "id": "9bbe4d67b7",
+   "es": "Había un cine en la plaza.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "C'era un cinema in piazza."
+  },
+  {
+   "id": "eaa212ab3b",
+   "es": "me gustaba",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "mi piaceva"
+  },
+  {
+   "id": "7786fc2c85",
+   "es": "Me gustaba la escuela.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi piaceva la scuola."
+  },
+  {
+   "id": "97a18df2ee",
+   "es": "de chico",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "da piccolo"
+  },
+  {
+   "id": "64ecf3df42",
+   "es": "de chica",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "da piccolo"
+  },
+  {
+   "id": "132014bedf",
+   "es": "de niño",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "da piccolo"
+  },
+  {
+   "id": "ec101009e1",
+   "es": "de niña",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "da piccolo"
+  },
+  {
+   "id": "9f6d2c3531",
+   "es": "De chico vivía en Roma.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Da piccolo abitavo a Roma."
+  },
+  {
+   "id": "e9a624a83b",
+   "es": "por lo general",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "di solito"
+  },
+  {
+   "id": "6b4f985b58",
+   "es": "normalmente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "di solito"
+  },
+  {
+   "id": "dcc949d5c8",
+   "es": "generalmente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "di solito"
+  },
+  {
+   "id": "2e767047d2",
+   "es": "Por lo general iba al mar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Di solito andavo al mare."
+  },
+  {
+   "id": "d6108ffef0",
+   "es": "niño",
+   "kinds": [
+    "word.translation",
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "bambino"
+  },
+  {
+   "id": "b142d3098f",
+   "es": "niña",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "bambino"
+  },
+  {
+   "id": "b852ca55ec",
+   "es": "nene",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "bambino"
+  },
+  {
+   "id": "a52fe824ba",
+   "es": "nena",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "bambino"
+  },
+  {
+   "id": "5a7e7a8a9b",
+   "es": "chico",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "bambino"
+  },
+  {
+   "id": "057bb44c9d",
+   "es": "chica",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "bambino"
+  },
+  {
+   "id": "1fa95db309",
+   "es": "El niño está en la plaza.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il bambino è in piazza."
+  },
+  {
+   "id": "0eaf6c2b9a",
+   "es": "pueblo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "paese"
+  },
+  {
+   "id": "a5e60c4fcc",
+   "es": "país",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "paese"
+  },
+  {
+   "id": "0e288b88f9",
+   "es": "Vivía en un pueblo chico.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Abitavo in un piccolo paese."
+  },
+  {
+   "id": "b1a593c350",
+   "es": "campo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "campagna"
+  },
+  {
+   "id": "9ef68765e9",
+   "es": "La casa está en el campo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La casa è in campagna."
+  },
+  {
+   "id": "05a9cfb771",
+   "es": "Ero, era, eravamo",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "560da46dc0",
+   "es": "Decir cómo eras con el imperfetto de essere.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f2acb29dfa",
+   "es": "Para describir cómo eran las cosas se usa el imperfetto, como nuestro pretérito imperfecto. Essere: ero (yo era), eri, era (él / ella era), eravamo (éramos). Da piccolo / da piccola es «de chico / de chica».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2d0cad0ce6",
+   "es": "De chica era muy tímida.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Da piccola ero molto timida."
+  },
+  {
+   "id": "e5631b8d0d",
+   "es": "Usas ero, era y eravamo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "eac9d0f823",
+   "es": "Dices da piccolo / da piccola.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "24b09e1bb9",
+   "es": "¿Qué significa «da piccolo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c133cbab0a",
+   "es": "desde lejos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e1aac2eed5",
+   "es": "de grande",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "416b99d88d",
+   "es": "¿Qué significa «ero»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "17e9a61876",
+   "es": "yo soy",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6063f08f4a",
+   "es": "yo seré",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "568b80a9f3",
+   "es": "De chica yo era muy feliz.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Da piccola io ero molto felice."
+  },
+  {
+   "id": "963efe76d3",
+   "es": "Mi abuelo era un niño muy tímido.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mio nonno era un bambino molto timido."
+  },
+  {
+   "id": "d24b48fa5e",
+   "es": "¿Cómo eras de chico? (Responde que eras muy tímido o tímida.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Com’eri da piccolo?"
+  },
+  {
+   "id": "781989f88d",
+   "es": "De chico era muy feliz.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Da piccolo ero molto felice."
+  },
+  {
+   "id": "55891b5765",
+   "es": "Abitavo, giocavo, andavo",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f3878152d9",
+   "es": "Contar lo que hacías siempre.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "de6fc38c16",
+   "es": "Los verbos en -are hacen el imperfetto en -avo: abitavo (vivía), giocavo (jugaba), andavo (iba). Sirve para lo que hacías siempre, a menudo con di solito (por lo general). Ojo: giocare a calcio va sin artículo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ec00fb5247",
+   "es": "Por lo general iba a la escuela a pie.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Di solito andavo a scuola a piedi."
+  },
+  {
+   "id": "3b5a0b5d73",
+   "es": "Jugaba al fútbol con mi hermano.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Giocavo a calcio con mio fratello."
+  },
+  {
+   "id": "222861576b",
+   "es": "Cuentas hábitos con -avo: abitavo, giocavo, andavo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "aad4f63e0f",
+   "es": "Dices di solito y giocare a calcio.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "560d41c965",
+   "es": "¿Qué significa «giocavo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a784f48185",
+   "es": "yo jugué",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7a5947afc3",
+   "es": "yo juego",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9938f56506",
+   "es": "yo jugaré",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2595736b03",
+   "es": "¿Qué significa «di solito»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b3267d63c7",
+   "es": "solamente",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "25f2f6a8d5",
+   "es": "de a uno",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5c8f1a87aa",
+   "es": "una sola vez",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "de2cec39ea",
+   "es": "De chico vivía en Milán.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Da piccolo abitavo a Milano."
+  },
+  {
+   "id": "b0cf4f9fa7",
+   "es": "Todos los veranos iba al mar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ogni estate andavo al mare."
+  },
+  {
+   "id": "ddbece73c4",
+   "es": "Para lo que hacías siempre, imperfetto: andavo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "andavo"
+  },
+  {
+   "id": "4039997016",
+   "es": "En italiano se dice giocare a calcio, sin artículo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "a"
+  },
+  {
+   "id": "f3a0b70155",
+   "es": "Andrea comparte un recuerdo de su infancia.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u4-ricordo"
+  },
+  {
+   "id": "c2a828903b",
+   "es": "¿Adónde iba Andrea en verano?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u4-ricordo"
+  },
+  {
+   "id": "d752e1fbf5",
+   "es": "Al mar, con sus papás",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u4-ricordo"
+  },
+  {
+   "id": "5140d5ff5f",
+   "es": "A la montaña, con sus abuelos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "310a52efef",
+   "es": "Al campo, con su perro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fd2a03040f",
+   "es": "A la plaza, solo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3120f40277",
+   "es": "Andrea escribe: «d’estate andavo sempre al mare con i miei genitori».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u4-ricordo"
+  },
+  {
+   "id": "f6fbf7661d",
+   "es": "¿Con quién jugaba todo el día?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u4-ricordo"
+  },
+  {
+   "id": "963cc2e766",
+   "es": "Con su perro, Bobi",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u4-ricordo"
+  },
+  {
+   "id": "35b2f71a3a",
+   "es": "Con su hermano",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6650b65548",
+   "es": "Con sus papás",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ce7f288589",
+   "es": "Con los chicos de la plaza",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fa2429e197",
+   "es": "Andrea escribe: «Avevo un cane, Bobi, e giocavo con lui tutto il giorno».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u4-ricordo"
+  },
+  {
+   "id": "baa22aad71",
+   "es": "¿Dónde vivías de chico? (Responde que vivías en Rosario.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Dove abitavi da piccolo?"
+  },
+  {
+   "id": "6283034832",
+   "es": "Por lo general jugaba en la plaza.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Di solito giocavo in piazza."
+  },
+  {
+   "id": "723e22e163",
+   "es": "Avevo, facevo, c'era",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ce5850fbc9",
+   "es": "Decir qué tenías, qué hacías y qué había.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "74b68d79b1",
+   "es": "Avere es regular: avevo (tenía), aveva. Fare usa la raíz fac-: facevo (hacía). Para lo que había: c’era (una cosa) y c’erano (varias). Y lo que te gustaba: mi piaceva.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8d24bae440",
+   "es": "De chico yo tenía un gato negro.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Da piccolo io avevo un gatto nero."
+  },
+  {
+   "id": "7b6c79510d",
+   "es": "Me gustaba mucho la escuela.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mi piaceva molto la scuola."
+  },
+  {
+   "id": "2c684c472c",
+   "es": "Usas avevo, facevo y c'era.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4ec6deac75",
+   "es": "Dices lo que te gustaba con mi piaceva.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "01b5dd4958",
+   "es": "¿Qué significa «c'era»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4e30ea25cd",
+   "es": "hay",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eab07f48af",
+   "es": "estaba él",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8f86243cf2",
+   "es": "era cara",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dcd385ca6e",
+   "es": "En mi ciudad no había cine.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Nella mia città non c'era il cinema."
+  },
+  {
+   "id": "e343b107a3",
+   "es": "En el pasado, c’è pasa a c’era.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "c'era"
+  },
+  {
+   "id": "f5270cf631",
+   "es": "Los sábados hacía los deberes con mi hermana.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il sabato facevo i compiti con mia sorella."
+  },
+  {
+   "id": "f708f46411",
+   "es": "Francesca cuenta en un foro cómo era su escuela.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u4-scuola"
+  },
+  {
+   "id": "ef0c588f09",
+   "es": "¿Qué le parecía la escuela a Francesca?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u4-scuola"
+  },
+  {
+   "id": "6ba84782e2",
+   "es": "No le gustaba",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u4-scuola"
+  },
+  {
+   "id": "ede0b2c4ce",
+   "es": "Le gustaba mucho",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6d11002228",
+   "es": "Le daba igual",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e7f97fff02",
+   "es": "Le encantaba la maestra",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4f41f21ac6",
+   "es": "Francesca escribe: «Da piccola non mi piaceva la scuola».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u4-scuola"
+  },
+  {
+   "id": "0af7cda62d",
+   "es": "¿Cómo era la clase?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u4-scuola"
+  },
+  {
+   "id": "d19bf36000",
+   "es": "La maestra era muy severa y eran treinta chicos",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u4-scuola"
+  },
+  {
+   "id": "7542035ff3",
+   "es": "La maestra era simpática y eran pocos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6648b2341e",
+   "es": "Eran trece chicos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cd45667828",
+   "es": "No había maestra",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4e93c7dcbd",
+   "es": "Francesca escribe: «La maestra era molto severa e c’erano trenta bambini in classe».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u4-scuola"
+  },
+  {
+   "id": "46638a59b6",
+   "es": "¿Cuándo era feliz Francesca?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u4-scuola"
+  },
+  {
+   "id": "e39fb4f721",
+   "es": "A la tarde, cuando hacía deporte",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u4-scuola"
+  },
+  {
+   "id": "966a97ec53",
+   "es": "A la mañana, en clase",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "76575a06ae",
+   "es": "Los domingos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "12fcd0c7b7",
+   "es": "Nunca",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a4ddb34ab8",
+   "es": "Francesca escribe: «il pomeriggio facevo sport ed ero felice».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u4-scuola"
+  },
+  {
+   "id": "5316f4bac7",
+   "es": "¿Tenías un animal? (Responde que sí, que tenías un perro.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Avevi un animale?"
+  },
+  {
+   "id": "5639beb3d6",
+   "es": "De chica me gustaba bailar.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Da piccola mi piaceva ballare."
+  },
+  {
+   "id": "a672d5eb59",
+   "es": "Il paese e la campagna",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "77c47adba0",
+   "es": "Hablar del lugar donde vivías y entender un recuerdo largo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "be0b773d7a",
+   "es": "Paese es «país», pero también «pueblo»: abitavo in un piccolo paese. Ojo: la campagna es el campo (no una campaña). Vivir en el campo: abitare in campagna.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2c9f58f378",
+   "es": "Mi abuelo tenía una casa en el campo.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Mio nonno aveva una casa in campagna."
+  },
+  {
+   "id": "551e0a8dcc",
+   "es": "Sabes que campagna es «campo» y paese, «pueblo».",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4941b5d3ca",
+   "es": "Entiendes a alguien mayor que cuenta su infancia.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "143a51d27f",
+   "es": "¿Qué significa «campagna»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c5338ea4fc",
+   "es": "campaña",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "705ac92922",
+   "es": "compañía",
+   "kinds": [
+    "exercise.option",
+    "word.accepted"
+   ]
+  },
+  {
+   "id": "98aaf73c5a",
+   "es": "campamento",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "72b72ae3d3",
+   "es": "Falso amigo: la campagna es el campo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "campagna"
+  },
+  {
+   "id": "96f4e4e667",
+   "es": "¿Qué significa «paese»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8215575ec8",
+   "es": "paisaje",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4dd09b8f65",
+   "es": "paso",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "854dbec8da",
+   "es": "pariente",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0615e3d7e8",
+   "es": "Paese es «país» y también «pueblo»; el contexto te dice cuál.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "paese"
+  },
+  {
+   "id": "9c4271545e",
+   "es": "Una nieta le pregunta a su abuela cómo era su infancia.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u4-nonna"
+  },
+  {
+   "id": "4063e25f36",
+   "es": "Nipote",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.a2-u4-nonna"
+  },
+  {
+   "id": "02fb542d33",
+   "es": "Nonna",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.a2-u4-nonna"
+  },
+  {
+   "id": "17a78058e8",
+   "es": "¿Dónde vivía la abuela de chica?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u4-nonna"
+  },
+  {
+   "id": "4aa35c448d",
+   "es": "En un pueblo del campo, cerca de Lecce",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u4-nonna"
+  },
+  {
+   "id": "e8e022c1ed",
+   "es": "En la ciudad de Lecce",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "73aab508cd",
+   "es": "En un pueblo de la montaña",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e3cd079d65",
+   "es": "Cerca del mar, en Roma",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "12d00eee19",
+   "es": "La abuela dice: «Abitavo in un paese in campagna, vicino a Lecce».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u4-nonna"
+  },
+  {
+   "id": "3268fc7b37",
+   "es": "¿Cuántos hermanos eran?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u4-nonna"
+  },
+  {
+   "id": "c5225e4e7e",
+   "es": "Dos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5305ee4acf",
+   "es": "Diecisiete",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6dc95293df",
+   "es": "Era hija única",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "358643774a",
+   "es": "La abuela dice: «Eravamo sette fratelli!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u4-nonna"
+  },
+  {
+   "id": "cfbfc665d5",
+   "es": "¿Cómo iba a la escuela?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u4-nonna"
+  },
+  {
+   "id": "57f82b2ba4",
+   "es": "A pie, porque no había autobús",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u4-nonna"
+  },
+  {
+   "id": "c70c399b1f",
+   "es": "En la bicicleta de su hermano",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a6e28b34aa",
+   "es": "No iba a la escuela",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b3fbd48c7a",
+   "es": "La abuela dice: «ci andavo a piedi. Non c’era l’autobus».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u4-nonna"
+  },
+  {
+   "id": "18f2ec4dfb",
+   "es": "¿Qué hacían los domingos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u4-nonna"
+  },
+  {
+   "id": "6a77aec37f",
+   "es": "Iban a lo de los abuelos, donde siempre había un gran almuerzo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u4-nonna"
+  },
+  {
+   "id": "27376798d0",
+   "es": "Iban a misa y después al mar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "64ce6504ca",
+   "es": "Se quedaban en casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cdcc896146",
+   "es": "Iban al cine del pueblo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "88691302af",
+   "es": "La abuela dice: «Di solito andavamo dai nonni: c’era sempre un grande pranzo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u4-nonna"
+  },
+  {
+   "id": "aecec3e9dd",
+   "es": "¿Dónde vivía tu abuela? (Responde que vivía en un pueblo, en el campo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Dove abitava tua nonna?"
+  },
+  {
+   "id": "21138358d6",
+   "es": "Quando ero piccolo…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e706af3e41",
+   "es": "Contar un recuerdo de tu infancia.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9bccf32549",
+   "es": "Para contar recuerdos combinas todo: quando ero piccolo (cuando era chico) + lo que hacías (andavo, giocavo, facevo) + lo que había (c’era) + lo que te gustaba (mi piaceva).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "cb65b275d9",
+   "es": "Cuando era chica, vivía en Roma.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Quando ero piccola, abitavo a Roma."
+  },
+  {
+   "id": "84c7139ee8",
+   "es": "Por lo general hacía los deberes en la cocina.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Di solito facevo i compiti in cucina."
+  },
+  {
+   "id": "336ed1c992",
+   "es": "Cuentas un recuerdo con el imperfetto.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b9f8181861",
+   "es": "Combinas quando ero piccolo, di solito y mi piaceva.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "94fc92dc3b",
+   "es": "¿Qué significa «mi piaceva»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b4822cd330",
+   "es": "me gustó mucho",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "81d19c78d1",
+   "es": "¿Qué hacía la familia de Andrea a la noche?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u4-ricordo"
+  },
+  {
+   "id": "5f461cee7b",
+   "es": "Comían helado en la plaza",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u4-ricordo"
+  },
+  {
+   "id": "544c70b947",
+   "es": "Iban al cine",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7dfe095c5c",
+   "es": "Jugaban con el perro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7ed79dfaec",
+   "es": "Cenaban en un restaurante",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "050790566d",
+   "es": "Andrea escribe: «La sera mangiavamo il gelato in piazza. Mi piaceva tantissimo!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u4-ricordo"
+  },
+  {
+   "id": "355a8695da",
+   "es": "De chico jugaba siempre en la plaza.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Da bambino giocavo sempre in piazza."
+  },
+  {
+   "id": "2c53ec0ca3",
+   "es": "¿Qué hacías en verano de chico? (Responde que ibas al mar.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cosa facevi d’estate da piccolo?"
+  },
+  {
+   "id": "ef5b21e8b3",
+   "es": "En mi pueblo había una plaza grande.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Nel mio paese c'era una piazza grande."
+  },
+  {
+   "id": "d2d4090140",
+   "es": "Cuando eras chico",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "26aabaf7a7",
+   "es": "Cuenta cómo era tu vida de chico o chica: dónde vivías, qué hacías por lo general y qué te gustaba.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "41bd8ffe00",
+   "es": "Usas el imperfetto (abitavo, giocavo, avevo, ero…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "0259ede591",
+   "es": "Ubicas el recuerdo (quando ero piccolo, da piccola…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "e924a17f9d",
+   "es": "Uso el imperfetto para lo que hacía siempre.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "95051233ef",
+   "es": "Digo qué había y qué me gustaba.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "it.stim.a2-u4-ricordo": {
+   "setting": "Andrea comparte un recuerdo de su infancia.",
+   "lines": [
+    "Quando ero piccolo, d’estate andavo sempre al mare con i miei genitori.",
+    "Avevo un cane, Bobi, e giocavo con lui tutto il giorno.",
+    "La sera mangiavamo il gelato in piazza. Mi piaceva tantissimo!"
+   ]
+  },
+  "it.stim.a2-u4-scuola": {
+   "setting": "Francesca cuenta en un foro cómo era su escuela.",
+   "lines": [
+    "Da piccola non mi piaceva la scuola.",
+    "La maestra era molto severa e c’erano trenta bambini in classe.",
+    "Ma il pomeriggio facevo sport ed ero felice."
+   ]
+  },
+  "it.stim.a2-u4-nonna": {
+   "setting": "Una nieta le pregunta a su abuela cómo era su infancia.",
+   "lines": [
+    "Nipote: Nonna, com’era la tua vita da piccola?",
+    "Nonna: Abitavo in un paese in campagna, vicino a Lecce. Eravamo sette fratelli!",
+    "Nipote: Sette! E andavi a scuola?",
+    "Nonna: Sì, ci andavo a piedi. Non c’era l’autobus.",
+    "Nipote: E cosa facevate la domenica?",
+    "Nonna: Di solito andavamo dai nonni: c’era sempre un grande pranzo."
+   ]
+  }
+ }
+}

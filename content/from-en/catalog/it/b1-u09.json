@@ -1,0 +1,1721 @@
+{
+ "unit": "b1-u09",
+ "level": "B1",
+ "titleTarget": "Ambiente e società",
+ "strings": [
+  {
+   "id": "25f91afa42",
+   "es": "Medio ambiente y sociedad",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Ambiente e società"
+  },
+  {
+   "id": "757095670a",
+   "es": "Habla del medio ambiente y de tu comunidad: qué se hace con el si impersonal (si ricicla, si vendono), qué fue construido con la voz pasiva y qué piensas con penso che + congiuntivo.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "7ab29de921",
+   "es": "Puedes hablar de problemas del medio ambiente y de tu comunidad, explicar qué se hace para resolverlos y dar una opinión matizada.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "927da224c7",
+   "es": "Si impersonal y pasivo · voz pasiva · penso che / non credo che + congiuntivo",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "b89df89836",
+   "es": "El si impersonal funciona como el «se» del español: si ricicla molto (se recicla mucho). Con un sustantivo, el verbo concuerda con él: si vende frutta (se vende fruta), si vendono le mele (se venden manzanas). La voz pasiva se forma con essere + participio, y el participio concuerda con el sujeto: il ponte è stato costruito (el puente fue construido), la scuola è stata costruita, i parchi sono stati costruiti. Quien hace la acción va con da: è stata costruita dal Comune (por el municipio). En italiano el passato prossimo de la pasiva (è stato costruito) corresponde al «fue construido» del español. Para opinar, penso che y credo che llevan congiuntivo incluso en afirmativo: penso che sia importante (creo que es importante), credo che tu abbia ragione (creo que tienes razón). Es una diferencia clave con el español, donde «creo que» va con indicativo y sólo «no creo que» lleva subjuntivo: non credo che sia vero (no creo que sea verdad). Formas frecuentes del congiuntivo presente: sia (essere), abbia (avere), faccia (fare), vada (andare), possa (potere), debba (dovere). Si la opinión es tuya y el sujeto es el mismo, se usa di + infinitivo: penso di andare.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "99ac42795e",
+   "es": "En Italia se recicla mucho.",
+   "kinds": [
+    "example"
+   ],
+   "target": "In Italia si ricicla molto."
+  },
+  {
+   "id": "b653164d15",
+   "es": "Creo que la separación de residuos es importante.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Penso che la raccolta differenziata sia importante."
+  },
+  {
+   "id": "7ef2de9d1d",
+   "es": "El puente fue construido en 1950.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Il ponte è stato costruito nel 1950."
+  },
+  {
+   "id": "1f183d32df",
+   "es": "medio ambiente",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ambiente"
+  },
+  {
+   "id": "ddd1fc0b7d",
+   "es": "el medio ambiente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ambiente"
+  },
+  {
+   "id": "578ded5bd7",
+   "es": "Tenemos que proteger el medio ambiente.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Dobbiamo proteggere l’ambiente."
+  },
+  {
+   "id": "ebe8ce13dd",
+   "es": "naturaleza",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "natura"
+  },
+  {
+   "id": "ee6e6ea242",
+   "es": "la naturaleza",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "natura"
+  },
+  {
+   "id": "e727e385d3",
+   "es": "La naturaleza aquí es hermosísima.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La natura qui è bellissima."
+  },
+  {
+   "id": "6f32f2d6c7",
+   "es": "reciclar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "riciclare"
+  },
+  {
+   "id": "d5b7bb76c9",
+   "es": "Es importante reciclar el plástico.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "È importante riciclare la plastica."
+  },
+  {
+   "id": "cf5b18b9fb",
+   "es": "residuos",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "rifiuti"
+  },
+  {
+   "id": "801372e2c9",
+   "es": "basura",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "rifiuti"
+  },
+  {
+   "id": "e02eb9e751",
+   "es": "los residuos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "rifiuti"
+  },
+  {
+   "id": "dd14bcaeea",
+   "es": "desechos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "rifiuti"
+  },
+  {
+   "id": "0143667514",
+   "es": "Hay demasiada basura en la calle.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ci sono troppi rifiuti per strada."
+  },
+  {
+   "id": "53c19e8c9b",
+   "es": "separación de residuos",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "raccolta differenziata"
+  },
+  {
+   "id": "e528daabc5",
+   "es": "reciclaje",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "raccolta differenziata"
+  },
+  {
+   "id": "0e11766089",
+   "es": "recolección selectiva",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "raccolta differenziata"
+  },
+  {
+   "id": "700d3e9dda",
+   "es": "la separación de residuos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "raccolta differenziata"
+  },
+  {
+   "id": "bff681f023",
+   "es": "separación de basura",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "raccolta differenziata"
+  },
+  {
+   "id": "2ac416d35c",
+   "es": "En Nápoles la separación de residuos funciona bien.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A Napoli la raccolta differenziata funziona bene."
+  },
+  {
+   "id": "38d70806cc",
+   "es": "contaminación",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "inquinamento"
+  },
+  {
+   "id": "2be20cd35e",
+   "es": "la contaminación",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "inquinamento"
+  },
+  {
+   "id": "095aac18a5",
+   "es": "polución",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "inquinamento"
+  },
+  {
+   "id": "88a8867e16",
+   "es": "La contaminación del aire es un gran problema.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "L’inquinamento dell’aria è un grande problema."
+  },
+  {
+   "id": "aa2235f768",
+   "es": "contaminar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "inquinare"
+  },
+  {
+   "id": "234e48260e",
+   "es": "Los autos contaminan el aire.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Le macchine inquinano l’aria."
+  },
+  {
+   "id": "9792626300",
+   "es": "proteger",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "proteggere"
+  },
+  {
+   "id": "37f2b497a8",
+   "es": "Tenemos que proteger la naturaleza.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Dobbiamo proteggere la natura."
+  },
+  {
+   "id": "7ee2ca577f",
+   "es": "plástico",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "plastica"
+  },
+  {
+   "id": "059044e8f6",
+   "es": "el plástico",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "plastica"
+  },
+  {
+   "id": "7078bb7625",
+   "es": "En el mercado se vende la fruta sin plástico.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Al mercato si vende la frutta senza plastica."
+  },
+  {
+   "id": "e374d73432",
+   "es": "bosque",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "bosco"
+  },
+  {
+   "id": "0c28420db3",
+   "es": "el bosque",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "bosco"
+  },
+  {
+   "id": "50970c544b",
+   "es": "El domingo vamos al bosque.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Domenica andiamo nel bosco."
+  },
+  {
+   "id": "2b5b66f775",
+   "es": "cambio climático",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "cambiamento climatico"
+  },
+  {
+   "id": "143893368c",
+   "es": "el cambio climático",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "cambiamento climatico"
+  },
+  {
+   "id": "6ae57807b5",
+   "es": "El cambio climático es un problema de todos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il cambiamento climatico è un problema di tutti."
+  },
+  {
+   "id": "57839a69b0",
+   "es": "desperdiciar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "sprecare"
+  },
+  {
+   "id": "ca29235b1e",
+   "es": "malgastar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sprecare"
+  },
+  {
+   "id": "22f5835cbb",
+   "es": "derrochar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sprecare"
+  },
+  {
+   "id": "274d59433a",
+   "es": "No hay que desperdiciar el agua.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Non bisogna sprecare l’acqua."
+  },
+  {
+   "id": "1644fdecee",
+   "es": "voluntariado",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "volontariato"
+  },
+  {
+   "id": "363bbd8df4",
+   "es": "el voluntariado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "volontariato"
+  },
+  {
+   "id": "3e3d73ad5f",
+   "es": "Los sábados hago voluntariado en el bosque.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Il sabato faccio volontariato nel bosco."
+  },
+  {
+   "id": "8015f8f55a",
+   "es": "comunidad",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "comunità"
+  },
+  {
+   "id": "93f5d994c0",
+   "es": "la comunidad",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "comunità"
+  },
+  {
+   "id": "c28859920d",
+   "es": "Nuestro pueblo es una pequeña comunidad.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Il nostro paese è una piccola comunità."
+  },
+  {
+   "id": "76739e4e81",
+   "es": "pienso que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "penso che"
+  },
+  {
+   "id": "8ee91a571c",
+   "es": "Creo que es una buena idea.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Penso che sia una buona idea."
+  },
+  {
+   "id": "2445dd63f8",
+   "es": "no creo que",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "non credo che"
+  },
+  {
+   "id": "6cd4c32289",
+   "es": "no pienso que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "non credo che"
+  },
+  {
+   "id": "0aed6cb195",
+   "es": "No creo que sea verdad.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Non credo che sia vero."
+  },
+  {
+   "id": "ae4ea91867",
+   "es": "fue construido",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "è stato costruito"
+  },
+  {
+   "id": "4b76f2e021",
+   "es": "ha sido construido",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "è stato costruito"
+  },
+  {
+   "id": "15bdc57c86",
+   "es": "Proteggere la natura",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "367e4e8648",
+   "es": "Nombrar los problemas del medio ambiente y decir qué hay que proteger.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "31fc68efe3",
+   "es": "Ambiente es «medio ambiente»: proteggere l’ambiente (proteger el medio ambiente). La natura es la naturaleza y il bosco, el bosque. L’inquinamento es la contaminación (del aire, del mar, de los ríos). Para decir qué hay que hacer, usas dobbiamo + infinitivo (tenemos que) o bisogna + infinitivo (hay que): dobbiamo proteggere la natura, bisogna proteggere il bosco. Ojo: en italiano no se dice «medio»: l’ambiente ya es el medio ambiente.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "fbd39faa0f",
+   "es": "La contaminación es un problema para la naturaleza.",
+   "kinds": [
+    "example"
+   ],
+   "target": "L’inquinamento è un problema per la natura."
+  },
+  {
+   "id": "b97069ee41",
+   "es": "Nombras el medio ambiente con ambiente, natura, bosco e inquinamento.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9d1d60945f",
+   "es": "Dices qué hay que hacer con dobbiamo o bisogna + infinitivo (proteggere).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6aba183eee",
+   "es": "¿Qué significa «ambiente»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1a0bd032b9",
+   "es": "ambulancia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "19e14bb77e",
+   "es": "barrio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "72914aa9db",
+   "es": "aire",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "440f9a91c7",
+   "es": "Proteggere la natura es «proteger la naturaleza». Después de dobbiamo va el infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "proteggere"
+  },
+  {
+   "id": "76e221f5bd",
+   "es": "En el bosque hay muchos árboles.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Nel bosco ci sono molti alberi."
+  },
+  {
+   "id": "ca1a83bb16",
+   "es": "Los árboles están en el bosco (bosque). Nel = in + il.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "bosco"
+  },
+  {
+   "id": "b495ea1ca0",
+   "es": "¿Qué significa «inquinamento»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "90ab04103d",
+   "es": "inundación",
+   "kinds": [
+    "exercise.option",
+    "word.translation",
+    "exercise.pair"
+   ]
+  },
+  {
+   "id": "2d14481ac1",
+   "es": "incendio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b2fe672af7",
+   "es": "La contaminación es un problema para el medio ambiente.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "L’inquinamento è un problema per l’ambiente."
+  },
+  {
+   "id": "b93e024a57",
+   "es": "En Bari, dos vecinos, Rosa y Michele, hablan del tráfico del centro.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u9-vicini"
+  },
+  {
+   "id": "75f9577a16",
+   "es": "Rosa",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.b1-u9-vicini"
+  },
+  {
+   "id": "faa0ca8cd0",
+   "es": "Michele",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.b1-u9-vicini"
+  },
+  {
+   "id": "cff7e0bd86",
+   "es": "¿Qué problema ve Michele en el centro de Bari?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u9-vicini"
+  },
+  {
+   "id": "266d7b334f",
+   "es": "El aire está cada vez más contaminado",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u9-vicini"
+  },
+  {
+   "id": "19031031b9",
+   "es": "No hay suficientes negocios",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a980b4d78b",
+   "es": "Las calles están demasiado tranquilas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2292df73f6",
+   "es": "No hay autobuses por la mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a3af63b60f",
+   "es": "Rosa habla del tráfico y Michele responde: «Sì, è terribile. L’aria è sempre più inquinata».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u9-vicini"
+  },
+  {
+   "id": "eceb1c73bb",
+   "es": "Responde si te gusta la naturaleza (Sì, mi piace…).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ti piace la natura?"
+  },
+  {
+   "id": "591257b9cc",
+   "es": "Si ricicla la plastica",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "603fb42ee2",
+   "es": "Explicar qué se hace con los residuos usando el si impersonal y pasivo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "73be092ef5",
+   "es": "Para decir qué se hace en general, el italiano usa si + verbo, como el «se» del español: a Napoli si ricicla molto (en Nápoles se recicla mucho). Si hay un sustantivo, el verbo concuerda con él: la plastica si mette nel bidone giallo (singular), frutta e pasta si vendono senza plastica (plural). La raccolta differenziata es la separación de los rifiuti (residuos, basura) en contenedores de colores: carta (papel), plastica, vetro (vidrio). Sprecare es desperdiciar: non bisogna sprecare l’acqua.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "965048a896",
+   "es": "El plástico se pone en el contenedor amarillo.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "La plastica si mette nel bidone giallo."
+  },
+  {
+   "id": "ce9bb5db43",
+   "es": "Aquí se venden fruta y pasta sin plástico.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Qui si vendono frutta e pasta senza plastica."
+  },
+  {
+   "id": "b7eff158a7",
+   "es": "Explicas qué se hace con si + verbo (si ricicla, si mette, si vendono).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "985489dd19",
+   "es": "Hablas de los residuos con rifiuti, plastica, riciclare, sprecare y raccolta differenziata.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "52db185966",
+   "es": "¿Qué significa «rifiuti»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "12c202b5af",
+   "es": "refugios",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d0215d080f",
+   "es": "regalos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9ffe2d2f30",
+   "es": "ruidos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c9d9567a9d",
+   "es": "La plastica es singular, así que el verbo va en singular: si mette. Si mettono sería con un plural.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mette"
+  },
+  {
+   "id": "2fd08b2628",
+   "es": "En el mercado se venden fruta y pasta sin plástico.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Al mercato si vendono frutta e pasta senza plastica."
+  },
+  {
+   "id": "1446211c84",
+   "es": "Con dos cosas (frutta e pasta), el si pasivo va en plural: si vendono, como «se venden» en español.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vendono"
+  },
+  {
+   "id": "0583698736",
+   "es": "En un programa de radio de Nápoles, Giulia le pregunta a Antonio cómo funciona la separación de residuos.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u9-radio"
+  },
+  {
+   "id": "1f0ca711df",
+   "es": "Antonio",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.b1-u9-radio"
+  },
+  {
+   "id": "5661def772",
+   "es": "¿Dónde va el vidrio en Nápoles?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u9-radio"
+  },
+  {
+   "id": "aee9a38066",
+   "es": "En el contenedor verde",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u9-radio"
+  },
+  {
+   "id": "5768c3dd0c",
+   "es": "En el contenedor azul",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "36a68b0854",
+   "es": "En el contenedor amarillo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "de865e222f",
+   "es": "Se saca los lunes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2f989ef850",
+   "es": "Antonio explica: «la carta si mette nel bidone blu, la plastica nel bidone giallo e il vetro nel bidone verde».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u9-radio"
+  },
+  {
+   "id": "2e9a785755",
+   "es": "¿Qué cambió en Nápoles, según Antonio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u9-radio"
+  },
+  {
+   "id": "abc678746c",
+   "es": "Hace diez años había basura en la calle; ahora se recicla más de la mitad",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u9-radio"
+  },
+  {
+   "id": "ec682d8d2a",
+   "es": "Hace diez años se reciclaba más que ahora",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cf52502c5a",
+   "es": "Ahora se tira todo en el mismo contenedor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2cc6c6deea",
+   "es": "Ahora la basura se saca todos los días",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "19d692a567",
+   "es": "Antonio dice: «Dieci anni fa c’erano rifiuti per strada» y «Adesso si ricicla più della metà dei rifiuti».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u9-radio"
+  },
+  {
+   "id": "ab5e641eeb",
+   "es": "En mi casa se recicla todo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "A casa mia si ricicla tutto."
+  },
+  {
+   "id": "54200b6436",
+   "es": "Responde si separas los residuos (Sì, faccio…).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Fai la raccolta differenziata?"
+  },
+  {
+   "id": "111bcdf7f6",
+   "es": "Penso che sia importante",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "64b65fae70",
+   "es": "Dar tu opinión sobre el medio ambiente con penso che y non credo che + congiuntivo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7d2e1115f8",
+   "es": "En italiano, penso che y credo che llevan congiuntivo aunque la frase sea afirmativa: penso che sia importante = «creo que es importante». En español sólo la negación lleva subjuntivo, y en italiano también: non credo che sia vero (no creo que sea verdad). Las formas más frecuentes son sia (essere), abbia (avere), faccia (fare), vada (andare), possa (potere) y debba (dovere); con loro: siano, abbiano, facciano, possano. Inquinare es contaminar: le macchine inquinano l’aria.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8690fdd8b0",
+   "es": "No creo que el municipio haga lo suficiente.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Non credo che il Comune faccia abbastanza."
+  },
+  {
+   "id": "e87430e779",
+   "es": "Das tu opinión con penso che + congiuntivo (sia, faccia, possa).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b8b8f358b3",
+   "es": "Dices que no estás de acuerdo con non credo che + congiuntivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "252d1efd10",
+   "es": "¿Qué significa «penso che»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "91f29b913d",
+   "es": "pienso en",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7d24f9185d",
+   "es": "dicen que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8274a3aa76",
+   "es": "¿Qué significa «non credo che»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "75ce24381a",
+   "es": "no sé si",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3ef85ccc95",
+   "es": "no digo que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d970cdfb00",
+   "es": "no pienso en",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "914a8d2fa2",
+   "es": "Penso che lleva congiuntivo: sia (de essere). En español decimos «creo que es», pero en italiano se dice penso che sia.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sia"
+  },
+  {
+   "id": "e5d5761999",
+   "es": "Non credo che + congiuntivo: faccia (de fare), como «no creo que haga» en español.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "faccia"
+  },
+  {
+   "id": "78b8c192f2",
+   "es": "Le macchine es plural (loro), así que el verbo es inquinano. Inquina es singular e inquinare, el infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "inquinano"
+  },
+  {
+   "id": "74c2704e1c",
+   "es": "¿Qué propone Rosa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u9-vicini"
+  },
+  {
+   "id": "6410d4c523",
+   "es": "Que el municipio cierre el centro a los autos",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u9-vicini"
+  },
+  {
+   "id": "74907eaf39",
+   "es": "Que se construyan más estacionamientos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8b223b166c",
+   "es": "Que los negocios abran más temprano",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9bec4841f6",
+   "es": "Mudarse a Bolonia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a8bf68fcf2",
+   "es": "Rosa dice: «Secondo me il Comune dovrebbe chiudere il centro alle macchine».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u9-vicini"
+  },
+  {
+   "id": "9da9697611",
+   "es": "¿Por qué no está de acuerdo Michele al principio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u9-vicini"
+  },
+  {
+   "id": "73f6be0b8e",
+   "es": "Porque cree que es un problema para los negocios",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u9-vicini"
+  },
+  {
+   "id": "f2d67ef8f9",
+   "es": "Porque no le gusta caminar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "31af5b2179",
+   "es": "Porque en Bolonia no funcionó",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5c16c4f4d2",
+   "es": "Porque el aire no está contaminado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f05269a5e5",
+   "es": "Michele responde: «Non credo che sia una buona idea: per i negozi è un problema». Después cambia de idea: «Hai ragione».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u9-vicini"
+  },
+  {
+   "id": "c8a6b845a7",
+   "es": "No creo que sea una buena idea.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Non credo che sia una buona idea."
+  },
+  {
+   "id": "8d2bccad11",
+   "es": "Responde con tu opinión: Penso che sia… / Non credo che sia…",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Secondo te, la tua città è pulita?"
+  },
+  {
+   "id": "47e27ed3b6",
+   "es": "È stato costruito",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "fdfadf4da4",
+   "es": "Decir qué fue construido o hecho, y por quién, con la voz pasiva.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "fe9783bfb4",
+   "es": "La voz pasiva se forma con essere + participio: il ponte è stato costruito (el puente fue construido). El participio concuerda con el sujeto: la scuola è stata costruita, i parchi sono stati costruiti, le case sono state costruite. Quien hace la acción va con da (y sus formas dal, dalla): è stata costruita dal Comune (fue construida por el municipio). El italiano usa aquí el passato prossimo (è stato costruito) donde el español usa «fue construido». Il cambiamento climatico es el cambio climático.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "663af86a15",
+   "es": "El parque fue construido hace diez años.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Il parco è stato costruito dieci anni fa."
+  },
+  {
+   "id": "5601322886",
+   "es": "La escuela fue construida por el municipio.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "La scuola è stata costruita dal Comune."
+  },
+  {
+   "id": "1968137be1",
+   "es": "Usas la voz pasiva con essere + participio (è stato costruito, è stata costruita).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ae00d8ec27",
+   "es": "Hablas del cambiamento climatico y de lo que hace la comunidad.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "814f6ed1bd",
+   "es": "¿Qué significa «è stato costruito»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c4005ba6b3",
+   "es": "está construyendo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "54a7b6ddfa",
+   "es": "fue destruido",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0f00e47ac4",
+   "es": "va a construir",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ffe133270a",
+   "es": "¿Qué significa «cambiamento climatico»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d21f58c3f4",
+   "es": "cambio de planes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b0f7c70b28",
+   "es": "estación del año",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1e4e9fe409",
+   "es": "pronóstico del tiempo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f12b61db82",
+   "es": "Il ponte es masculino singular, así que el participio es costruito. Costruita sería para un femenino (la scuola) y costruiti para un plural.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "costruito"
+  },
+  {
+   "id": "2d02a41fce",
+   "es": "La scuola es femenino, así que también stato concuerda: è stata costruita.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "stata"
+  },
+  {
+   "id": "5fc1ad0aeb",
+   "es": "Una página de noticias de Turín publica una nota sobre un puesto del mercado.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u9-mercato"
+  },
+  {
+   "id": "5c75b53ab3",
+   "es": "¿Cuándo abrió el puesto de Chiara?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u9-mercato"
+  },
+  {
+   "id": "7b1fd8f21d",
+   "es": "Hace dos años",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u9-mercato"
+  },
+  {
+   "id": "78a79c2ed3",
+   "es": "El mes pasado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ba41bcf03f",
+   "es": "Cuando Chiara tenía veinte años",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "27e9ab48da",
+   "es": "La nota dice: «Il banco è stato aperto due anni fa». Es la voz pasiva: è stato + participio.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u9-mercato"
+  },
+  {
+   "id": "7b3e15d41c",
+   "es": "El parque fue construido en 1990.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Il parco è stato costruito nel 1990."
+  },
+  {
+   "id": "66479cf67d",
+   "es": "Responde con tu opinión: Sì, penso che sia… / No, non credo che sia…",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Secondo te, il cambiamento climatico è un problema?"
+  },
+  {
+   "id": "1919007360",
+   "es": "Volontariato e comunità",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c2cc96beaf",
+   "es": "Hablar de lo que hace tu comunidad por el medio ambiente y proponer soluciones.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "39e68e32a9",
+   "es": "Fare volontariato es hacer voluntariado: il sabato faccio volontariato nel bosco. La comunità es la comunidad (termina en -tà con acento, como città, y no cambia en plural: le comunità). Ahora combinas todo: qué se hace (si ricicla, si raccolgono i rifiuti), qué fue hecho (è stato costruito) y qué piensas (penso che ognuno possa fare qualcosa). Possa es el congiuntivo de potere; con loro, possano: penso che tutti possano aiutare.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ff25a49eb4",
+   "es": "Creo que todos pueden hacer algo por el medio ambiente.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Penso che tutti possano fare qualcosa per l’ambiente."
+  },
+  {
+   "id": "0ab4fc5289",
+   "es": "Cuentas qué hace tu comunidad con volontariato, comunità y el si impersonal.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8eb79e69c9",
+   "es": "Propones soluciones y das tu opinión con penso che + congiuntivo (possa, possano).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cb8facf808",
+   "es": "¿Qué significa «volontariato»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f3f17f9e14",
+   "es": "voluntad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c1bd80f603",
+   "es": "deporte",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "84bd3d6c13",
+   "es": "¿Qué significa «comunità»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a04fc9dcd3",
+   "es": "comodidad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0c5aba1631",
+   "es": "comunicación",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "13f7dbe8f2",
+   "es": "Los sábados hago voluntariado en una asociación.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il sabato faccio volontariato in un’associazione."
+  },
+  {
+   "id": "7f5b8499ed",
+   "es": "Fare volontariato es «hacer voluntariado», sin artículo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "volontariato"
+  },
+  {
+   "id": "5514f0124d",
+   "es": "La comunità es la comunidad. Lleva acento al final, como città, y es igual en plural.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "comunità"
+  },
+  {
+   "id": "db570a0c5b",
+   "es": "Un cartel en un pueblo de Umbría invita a una jornada de voluntariado.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u9-bosco"
+  },
+  {
+   "id": "0c80d72098",
+   "es": "¿Qué se hace en la jornada de Monte Cucco?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u9-bosco"
+  },
+  {
+   "id": "5253fb0347",
+   "es": "Se junta la basura que hay en el bosque",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u9-bosco"
+  },
+  {
+   "id": "140c3aca3f",
+   "es": "Se plantan árboles en la estación",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "060f0ffd87",
+   "es": "Se hace una carrera por el bosque",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9b9131bffa",
+   "es": "Se vende comida para el municipio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fe71f34487",
+   "es": "El cartel dice: «Si raccolgono la plastica e gli altri rifiuti che si trovano nel bosco».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u9-bosco"
+  },
+  {
+   "id": "fb45dad71d",
+   "es": "¿Qué hace falta para participar?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u9-bosco"
+  },
+  {
+   "id": "d064023976",
+   "es": "Sólo ganas de proteger la naturaleza",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u9-bosco"
+  },
+  {
+   "id": "c15b0e09cc",
+   "es": "Experiencia como voluntario",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2097d895cf",
+   "es": "Guantes y bolsas propios",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "27c168e45d",
+   "es": "Pagar el almuerzo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c426af27c8",
+   "es": "El cartel dice: «Non serve esperienza: basta avere voglia di proteggere la natura». Los guantes y las bolsas los da el Comune.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u9-bosco"
+  },
+  {
+   "id": "63bd1a2e80",
+   "es": "¿Qué piensa Chiara?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u9-mercato"
+  },
+  {
+   "id": "9b0c2cfbb0",
+   "es": "Que cada persona puede hacer algo por el medio ambiente",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u9-mercato"
+  },
+  {
+   "id": "5aa6338fc1",
+   "es": "Que el plástico no es un problema",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "165140d619",
+   "es": "Que sólo el municipio puede cambiar las cosas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1641a5cda5",
+   "es": "Que el mercado es demasiado caro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dd0bdadb4a",
+   "es": "Chiara dice: «Penso che ognuno possa fare qualcosa per l’ambiente». Possa es el congiuntivo de potere después de penso che.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u9-mercato"
+  },
+  {
+   "id": "08566e43e4",
+   "es": "Responde si alguna vez hiciste voluntariado (Sì, ho fatto… / No, non ho mai fatto…).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hai mai fatto volontariato?"
+  },
+  {
+   "id": "2a917417b4",
+   "es": "Tu barrio y el medio ambiente",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "ad92cf70dd",
+   "es": "Escribe sobre tu barrio o tu ciudad y el medio ambiente (con datos reales o inventados): qué se hace con los residuos (si ricicla, si mette…), qué problemas hay y qué piensas que hay que cambiar (penso che / non credo che + congiuntivo).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "2bc26c35bd",
+   "es": "Usas si + verbo para decir qué se hace (si ricicla, si mette, si vendono…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "8098efb2df",
+   "es": "Das tu opinión con penso che / credo che / non credo che",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "baff3b164d",
+   "es": "Explico qué se hace con si + verbo (si ricicla, si mettono).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "8ab8e64d92",
+   "es": "Doy mi opinión con penso che / non credo che + congiuntivo (sia, faccia, possa).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "6357f83c0e",
+   "es": "Propongo una solución para mi barrio.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "it.stim.b1-u9-vicini": {
+   "setting": "En Bari, dos vecinos, Rosa y Michele, hablan del tráfico del centro.",
+   "lines": [
+    "Rosa: Michele, hai visto quanto traffico c’è in centro la mattina?",
+    "Michele: Sì, è terribile. L’aria è sempre più inquinata.",
+    "Rosa: Secondo me il Comune dovrebbe chiudere il centro alle macchine.",
+    "Michele: Non credo che sia una buona idea: per i negozi è un problema.",
+    "Rosa: Ma penso che la gente vada di più a piedi o in bicicletta, se le strade sono tranquille.",
+    "Michele: Hai ragione. A Bologna lo fanno già e funziona.",
+    "Rosa: Allora scriviamo al Comune insieme?",
+    "Michele: D’accordo, ma prima parliamo con gli altri vicini."
+   ]
+  },
+  "it.stim.b1-u9-radio": {
+   "setting": "En un programa de radio de Nápoles, Giulia le pregunta a Antonio cómo funciona la separación de residuos.",
+   "lines": [
+    "Giulia: Buongiorno! Oggi parliamo di raccolta differenziata. Antonio, come si fa a Napoli?",
+    "Antonio: È semplice: la carta si mette nel bidone blu, la plastica nel bidone giallo e il vetro nel bidone verde.",
+    "Giulia: E gli altri rifiuti?",
+    "Antonio: Gli altri rifiuti si portano fuori il lunedì e il giovedì sera.",
+    "Giulia: Secondo lei, a Napoli si ricicla abbastanza?",
+    "Antonio: Penso che la situazione sia migliorata molto. Dieci anni fa c’erano rifiuti per strada.",
+    "Giulia: E adesso?",
+    "Antonio: Adesso si ricicla più della metà dei rifiuti. Ma non credo che basti: bisogna anche sprecare meno."
+   ]
+  },
+  "it.stim.b1-u9-mercato": {
+   "setting": "Una página de noticias de Turín publica una nota sobre un puesto del mercado.",
+   "lines": [
+    "Al mercato di Porta Palazzo, a Torino, c’è un banco diverso dagli altri.",
+    "Qui non si usa la plastica: frutta, pasta e riso si vendono senza sacchetti.",
+    "I clienti portano da casa le loro borse.",
+    "L’idea è di Chiara, una ragazza di 28 anni.",
+    "Il banco è stato aperto due anni fa e adesso ha moltissimi clienti.",
+    "«Penso che ognuno possa fare qualcosa per l’ambiente», dice Chiara."
+   ]
+  },
+  "it.stim.b1-u9-bosco": {
+   "setting": "Un cartel en un pueblo de Umbría invita a una jornada de voluntariado.",
+   "lines": [
+    "Sabato 12 aprile: giornata di volontariato nel bosco di Monte Cucco.",
+    "Ci vediamo alle nove davanti alla stazione di Sigillo.",
+    "Si raccolgono la plastica e gli altri rifiuti che si trovano nel bosco.",
+    "I guanti e i sacchi sono offerti dal Comune.",
+    "Non serve esperienza: basta avere voglia di proteggere la natura.",
+    "Portate acqua e scarpe comode.",
+    "Alle tredici, pranzo insieme per tutti i volontari!"
+   ]
+  }
+ }
+}

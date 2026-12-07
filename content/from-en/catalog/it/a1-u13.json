@@ -1,0 +1,1575 @@
+{
+ "unit": "a1-u13",
+ "level": "A1",
+ "titleTarget": "Lavoro",
+ "strings": [
+  {
+   "id": "5c0491e3c1",
+   "es": "Profesiones y trabajo",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Lavoro"
+  },
+  {
+   "id": "8bb1c73b33",
+   "es": "Noi, voi y loro; essere y los verbos en -are en plural; nostro y nostra; profesiones y lugares de trabajo.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "773d8fd35e",
+   "es": "Puedes decir de qué trabajas tú y otras personas, hablar en plural (noi lavoriamo, loro lavorano) y presentar a tu grupo.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "da62b2707f",
+   "es": "Pronombres plurales · essere y -are en plural",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "0ed98ffe78",
+   "es": "Noi (nosotros), voi (ustedes) y loro (ellos, ellas). Essere: noi siamo, voi siete, loro sono. Ojo: siete no es el número 7 (sette), es «ustedes son». Los verbos en -are: noi lavoriamo, voi lavorate, loro lavorano (el acento va en la-vó-ra-no). La profesión va sin artículo con essere (sono medico) y con artículo con fare (faccio il medico).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "226866caf6",
+   "es": "Somos estudiantes.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Noi siamo studenti."
+  },
+  {
+   "id": "2a3c353c36",
+   "es": "Ellos trabajan en un restaurante.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Loro lavorano in un ristorante."
+  },
+  {
+   "id": "c421d5f6f0",
+   "es": "Soy cocinero.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Faccio il cuoco."
+  },
+  {
+   "id": "fe9467a5ac",
+   "es": "nosotros / nosotras",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "noi"
+  },
+  {
+   "id": "9159402996",
+   "es": "nosotros",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "noi"
+  },
+  {
+   "id": "a3db55ab78",
+   "es": "nosotras",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "noi"
+  },
+  {
+   "id": "e14fdbf57c",
+   "es": "Somos amigos.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Noi siamo amici."
+  },
+  {
+   "id": "b39f8a7e5d",
+   "es": "ustedes",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "voi"
+  },
+  {
+   "id": "e75d456dde",
+   "es": "vosotros",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "voi"
+  },
+  {
+   "id": "845c6923d3",
+   "es": "vosotras",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "voi"
+  },
+  {
+   "id": "1a7af8ee3e",
+   "es": "¿Ustedes son italianos?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Voi siete italiani?"
+  },
+  {
+   "id": "a9b7721d37",
+   "es": "ellos / ellas",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "loro"
+  },
+  {
+   "id": "0d2633608e",
+   "es": "ellos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "loro"
+  },
+  {
+   "id": "c36b195a47",
+   "es": "ellas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "loro"
+  },
+  {
+   "id": "3917576546",
+   "es": "Ellos son de Roma.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Loro sono di Roma."
+  },
+  {
+   "id": "21920e2b52",
+   "es": "somos",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "siamo"
+  },
+  {
+   "id": "49f128fefc",
+   "es": "ustedes son",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "voi siete"
+  },
+  {
+   "id": "a5b8a5d97a",
+   "es": "vosotros sois",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "voi siete"
+  },
+  {
+   "id": "07e13f3bc8",
+   "es": "¿Ustedes son argentinos?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Voi siete argentini?"
+  },
+  {
+   "id": "218fc03f2b",
+   "es": "trabajamos",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "lavoriamo"
+  },
+  {
+   "id": "cd5a5bea87",
+   "es": "Trabajamos a la mañana.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Noi lavoriamo la mattina."
+  },
+  {
+   "id": "0d4dbf0434",
+   "es": "trabajan",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "lavorano"
+  },
+  {
+   "id": "e9c354ec1a",
+   "es": "Ellos trabajan a la noche.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Loro lavorano la sera."
+  },
+  {
+   "id": "cd4766b047",
+   "es": "¿de qué trabajas?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "che lavoro fai?"
+  },
+  {
+   "id": "879fb58134",
+   "es": "¿a qué te dedicás?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "che lavoro fai?"
+  },
+  {
+   "id": "1aea5c98d8",
+   "es": "¿a qué te dedicas?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "che lavoro fai?"
+  },
+  {
+   "id": "8fc1181821",
+   "es": "¿en qué trabajás?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "che lavoro fai?"
+  },
+  {
+   "id": "136f6d7f75",
+   "es": "¿en qué trabajas?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "che lavoro fai?"
+  },
+  {
+   "id": "36f9b6bce3",
+   "es": "¿de qué trabajás?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "che lavoro fai?"
+  },
+  {
+   "id": "2a19278a6c",
+   "es": "¿De qué trabajas? — Soy docente.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Che lavoro fai? — Sono insegnante."
+  },
+  {
+   "id": "44f298fd25",
+   "es": "médico",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "medico"
+  },
+  {
+   "id": "2a819e0c56",
+   "es": "médica",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "medico"
+  },
+  {
+   "id": "72f4be89d6",
+   "es": "doctor",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "medico"
+  },
+  {
+   "id": "2b2f4b3d52",
+   "es": "doctora",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "medico"
+  },
+  {
+   "id": "24a8cf7e36",
+   "es": "Mi papá es médico.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mio padre è medico."
+  },
+  {
+   "id": "e869472124",
+   "es": "enfermero",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "infermiere"
+  },
+  {
+   "id": "9fe1954f4e",
+   "es": "enfermera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "infermiere"
+  },
+  {
+   "id": "3286d0affc",
+   "es": "Ella es enfermera.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Lei è infermiera."
+  },
+  {
+   "id": "115b9a0353",
+   "es": "mesero",
+   "kinds": [
+    "word.translation",
+    "word.accepted"
+   ],
+   "target": "cameriere"
+  },
+  {
+   "id": "b4cdcebea5",
+   "es": "moza",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "cameriere"
+  },
+  {
+   "id": "35de1f4e97",
+   "es": "camarero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "cameriere"
+  },
+  {
+   "id": "d69d2d470a",
+   "es": "camarera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "cameriere"
+  },
+  {
+   "id": "d1168ee263",
+   "es": "mozo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "cameriere"
+  },
+  {
+   "id": "264e248664",
+   "es": "La mesera es italiana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La cameriera è italiana."
+  },
+  {
+   "id": "3377049739",
+   "es": "cocinero",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "cuoco"
+  },
+  {
+   "id": "39005acf5c",
+   "es": "cocinera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "cuoco"
+  },
+  {
+   "id": "2f8aa4f587",
+   "es": "El cocinero está en la cocina.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il cuoco è in cucina."
+  },
+  {
+   "id": "a53dfa154c",
+   "es": "docente",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "insegnante"
+  },
+  {
+   "id": "233e1cded6",
+   "es": "maestro",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "insegnante"
+  },
+  {
+   "id": "51bb2cc5e8",
+   "es": "maestra",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "insegnante"
+  },
+  {
+   "id": "c6c2a45cf8",
+   "es": "Mi hermana es docente.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mia sorella è insegnante."
+  },
+  {
+   "id": "0e6ab0317e",
+   "es": "vendedor (de tienda)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "commesso"
+  },
+  {
+   "id": "e8827f3c0b",
+   "es": "vendedor",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "commesso"
+  },
+  {
+   "id": "f08c1528ea",
+   "es": "vendedora",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "commesso"
+  },
+  {
+   "id": "de0b962a50",
+   "es": "El vendedor trabaja en una tienda.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il commesso lavora in un negozio."
+  },
+  {
+   "id": "1bba666363",
+   "es": "empleado (de oficina)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "impiegato"
+  },
+  {
+   "id": "0baff97ff7",
+   "es": "empleado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "impiegato"
+  },
+  {
+   "id": "2de982a97d",
+   "es": "empleada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "impiegato"
+  },
+  {
+   "id": "ebd8c4d460",
+   "es": "Mi hermano es empleado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mio fratello è impiegato."
+  },
+  {
+   "id": "0aec0b5b86",
+   "es": "oficina",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ufficio"
+  },
+  {
+   "id": "eee7c5d477",
+   "es": "Trabajo en una oficina.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Lavoro in ufficio."
+  },
+  {
+   "id": "cb0d84d0f0",
+   "es": "tienda",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "negozio"
+  },
+  {
+   "id": "25bf8e1a23",
+   "es": "local",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "negozio"
+  },
+  {
+   "id": "7a08e7c507",
+   "es": "comercio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "negozio"
+  },
+  {
+   "id": "3bec4cd83f",
+   "es": "La tienda está cerca.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il negozio è vicino."
+  },
+  {
+   "id": "ac8ebb9420",
+   "es": "nuestro",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "nostro"
+  },
+  {
+   "id": "e318e93bed",
+   "es": "Nuestro perro es negro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il nostro cane è nero."
+  },
+  {
+   "id": "9bb696f56f",
+   "es": "nuestra",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "nostra"
+  },
+  {
+   "id": "04a2e0caad",
+   "es": "Nuestra casa es chica.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La nostra casa è piccola."
+  },
+  {
+   "id": "1db5fbf85f",
+   "es": "Noi, voi, loro",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "625a501ffe",
+   "es": "Hablar de varias personas con essere.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "46982d86cd",
+   "es": "Para hablar de varias personas: noi (nosotros), voi (ustedes) y loro (ellos, ellas). Essere: noi siamo, voi siete, loro sono. Ojo con siete: no es el número 7 (sette), es «ustedes son».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "dd2b198b08",
+   "es": "Usas noi, voi y loro.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e956e7e04f",
+   "es": "Conjugas essere en plural: siamo, siete, sono.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "451e5a6e15",
+   "es": "¿Qué significa «loro»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "538776401c",
+   "es": "¿Qué significa «voi siete»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "95ce7c04b1",
+   "es": "ustedes son siete",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7270a447c3",
+   "es": "ellos son",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "00b92251b8",
+   "es": "Falso amigo: siete es essere con voi («ustedes son»); el número 7 es sette.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "voi siete"
+  },
+  {
+   "id": "71340afdd8",
+   "es": "Somos argentinos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Noi siamo argentini."
+  },
+  {
+   "id": "e1811bea33",
+   "es": "Con noi, essere es siamo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "siamo"
+  },
+  {
+   "id": "e0a6b34365",
+   "es": "Con voi, essere es siete (sette es el número 7).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "siete"
+  },
+  {
+   "id": "226ea256e9",
+   "es": "Marco y Anna son estudiantes.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Marco e Anna sono studenti."
+  },
+  {
+   "id": "cdb0c4d361",
+   "es": "Con loro (o dos personas), essere es sono, igual que con io.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sono"
+  },
+  {
+   "id": "ff1ebe4c9f",
+   "es": "Ellos son de Nápoles.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Loro sono di Napoli."
+  },
+  {
+   "id": "a8cba40d2e",
+   "es": "¿Ustedes son argentinos? (Responde que sí, que son argentinos.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Voi siete argentini?"
+  },
+  {
+   "id": "a9ad288409",
+   "es": "Ellos son amigos.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Loro sono amici."
+  },
+  {
+   "id": "a15b15e47c",
+   "es": "Lavoriamo, lavorano",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "475b7f72bf",
+   "es": "Conjugar los verbos en -are en plural.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8bef3a0dbe",
+   "es": "En plural, los verbos en -are terminan en -iamo (noi), -ate (voi) y -ano (loro): lavoriamo, lavorate, lavorano. En lavorano el acento va atrás: la-vó-ra-no, nunca «lavoranó».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9fd453de4c",
+   "es": "Ellos trabajan en casa.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Loro lavorano a casa."
+  },
+  {
+   "id": "235a3952bd",
+   "es": "Conjugas -are en plural: lavoriamo, lavorate, lavorano.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4b8e9dae87",
+   "es": "Dices cuándo y dónde trabaja un grupo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "37e28a2adf",
+   "es": "¿Qué significa «lavoriamo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b5593a4818",
+   "es": "trabajas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b51a228975",
+   "es": "Trabajamos en un restaurante.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Noi lavoriamo in un ristorante."
+  },
+  {
+   "id": "101d16c16b",
+   "es": "¿Ustedes trabajan hoy?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Voi lavorate oggi?"
+  },
+  {
+   "id": "36043f2438",
+   "es": "Con voi, los verbos en -are terminan en -ate: lavorate.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "lavorate"
+  },
+  {
+   "id": "09fa49c39b",
+   "es": "¿Qué significa «lavorano»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b596223003",
+   "es": "trabaja",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e62c29cfd3",
+   "es": "¿Ustedes trabajan a la noche? (Responde que no, que trabajan a la mañana.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Voi lavorate la sera?"
+  },
+  {
+   "id": "53c890d4ee",
+   "es": "Trabajamos en casa.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Lavoriamo a casa."
+  },
+  {
+   "id": "84bf2e377d",
+   "es": "Che lavoro fai?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5a08bdbc10",
+   "es": "Preguntar y decir de qué trabaja alguien.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1b178c5270",
+   "es": "Che lavoro fai? es «¿de qué trabajas?». Se responde con sono y la profesión sin artículo (sono medico) o con faccio y artículo (faccio il cuoco). En femenino, -o pasa a -a (cuoca) y -iere a -iera (infermiera); insegnante no cambia.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3df892d267",
+   "es": "¿De qué trabajas? — Soy enfermera.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Che lavoro fai? — Sono infermiera."
+  },
+  {
+   "id": "fb53c42f71",
+   "es": "Preguntas la profesión con che lavoro fai?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c4a1c6a9fb",
+   "es": "Dices profesiones con sono o con faccio il / la.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1d02d80f9d",
+   "es": "¿Qué significa «che lavoro fai?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9c521597c2",
+   "es": "¿dónde vives?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f86a5a4951",
+   "es": "Mi mamá es enfermera.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mia madre è infermiera."
+  },
+  {
+   "id": "7fe7e707b7",
+   "es": "Con essere la profesión va sin artículo; en femenino, -iere pasa a -iera.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "infermiera"
+  },
+  {
+   "id": "dd83860b4c",
+   "es": "Con fare la profesión lleva artículo: faccio il cuoco, faccio la cameriera.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "il"
+  },
+  {
+   "id": "222dfbf809",
+   "es": "¿De qué trabajas? (Responde que eres estudiante.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Che lavoro fai?"
+  },
+  {
+   "id": "03514b52fa",
+   "es": "Mi papá es enfermero.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mio padre è infermiere."
+  },
+  {
+   "id": "3c98872e54",
+   "es": "In ufficio, in negozio",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "cb4abeaca9",
+   "es": "Decir dónde trabaja cada uno.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "86abcc9119",
+   "es": "Se dice lavoro in ufficio, in negozio, in ospedale (sin artículo). Ojo: negozio es la tienda, el local; el cameriere (el mesero) no tiene nada que ver con la camera (la habitación).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9bc3b63d1a",
+   "es": "Mi hermano es vendedor en una tienda.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Mio fratello è commesso in un negozio."
+  },
+  {
+   "id": "f5a2ddb1a3",
+   "es": "Dices dónde trabajas: in ufficio, in negozio.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fe24842811",
+   "es": "Nombras trabajos de la tienda y del restaurante.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e5f48dde7f",
+   "es": "¿Qué significa «negozio»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "307ca7a624",
+   "es": "empresa",
+   "kinds": [
+    "exercise.option",
+    "word.translation"
+   ]
+  },
+  {
+   "id": "11488771e1",
+   "es": "mercado",
+   "kinds": [
+    "exercise.option",
+    "word.translation"
+   ]
+  },
+  {
+   "id": "7d70b9cd42",
+   "es": "Negozio es la tienda, el local donde se compra.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "negozio"
+  },
+  {
+   "id": "c16106f8aa",
+   "es": "¿Qué significa «ufficio»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "56e5fa72ae",
+   "es": "escuela",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2dd9f2d15d",
+   "es": "El empleado trabaja en la oficina.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "L'impiegato lavora in ufficio."
+  },
+  {
+   "id": "94473c714f",
+   "es": "Escucha y responde",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3c68ea1eac",
+   "es": "Dos personas se conocen en una fiesta.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a1-u13-festa"
+  },
+  {
+   "id": "dd2d1f0c55",
+   "es": "Giulia",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.a1-u13-festa"
+  },
+  {
+   "id": "ca287dab6f",
+   "es": "Matteo",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.a1-u13-festa"
+  },
+  {
+   "id": "d5a791f60b",
+   "es": "¿Dónde trabaja Matteo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a1-u13-festa"
+  },
+  {
+   "id": "877a2bb480",
+   "es": "En un hospital, a la noche",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a1-u13-festa"
+  },
+  {
+   "id": "6703140ce4",
+   "es": "En un restaurante, a la mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eb7275ed2e",
+   "es": "En una oficina",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d63766da05",
+   "es": "En una tienda",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0ce3293bf1",
+   "es": "Matteo dice: «Sono infermiere. Lavoro in ospedale, la sera».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a1-u13-festa"
+  },
+  {
+   "id": "27caddaa63",
+   "es": "¿Qué tienen en común Giulia y Matteo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a1-u13-festa"
+  },
+  {
+   "id": "971bbd5e3e",
+   "es": "Los dos trabajan a la noche",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a1-u13-festa"
+  },
+  {
+   "id": "f8fb1dff82",
+   "es": "Los dos son enfermeros",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9c0d4ec935",
+   "es": "Los dos trabajan en un restaurante",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6d519391c2",
+   "es": "Los dos son estudiantes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "79daf2716e",
+   "es": "Giulia es moza y dice «Anch’io lavoro la sera!»; Matteo responde «lavoriamo tutti e due la sera!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a1-u13-festa"
+  },
+  {
+   "id": "7867c346ce",
+   "es": "¿Dónde trabajas? (Responde que en una oficina.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Dove lavori?"
+  },
+  {
+   "id": "2a398a757b",
+   "es": "Ella es moza en un restaurante.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Lei è cameriera in un ristorante."
+  },
+  {
+   "id": "b54c176b63",
+   "es": "Il nostro lavoro",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "cb150def60",
+   "es": "Usar nostro y nostra y entender la presentación de un grupo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1ea6071042",
+   "es": "Nostro y nostra son «nuestro» y «nuestra». En italiano llevan artículo: il nostro ristorante, la nostra casa. Concuerdan con la cosa, no con las personas que hablan.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "77864fd470",
+   "es": "Nuestra oficina es chica.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Il nostro ufficio è piccolo."
+  },
+  {
+   "id": "91c2a9495e",
+   "es": "Nuestra familia es grande.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "La nostra famiglia è grande."
+  },
+  {
+   "id": "be4c518fe8",
+   "es": "Usas il nostro y la nostra según la cosa.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f5bddcc3e9",
+   "es": "Entiendes una presentación de un grupo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1a92cbc5b4",
+   "es": "Nuestra casa es grande.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "La nostra casa è grande."
+  },
+  {
+   "id": "5bbcdc3734",
+   "es": "Casa es femenino: la nostra casa.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "nostra"
+  },
+  {
+   "id": "8cf53c5e5f",
+   "es": "Nuestro perro se llama Rex.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il nostro cane si chiama Rex."
+  },
+  {
+   "id": "9e4a27efbc",
+   "es": "Lee y responde",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b76dc18d3e",
+   "es": "Una pareja presenta su restaurante en las redes.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a1-u13-trattoria"
+  },
+  {
+   "id": "10fc249f87",
+   "es": "¿Qué hacen Anna y Pietro en el restaurante?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a1-u13-trattoria"
+  },
+  {
+   "id": "148d11be9d",
+   "es": "Pietro es cocinero y Anna es moza",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a1-u13-trattoria"
+  },
+  {
+   "id": "57fcac0ef0",
+   "es": "Los dos son cocineros",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "08235192e4",
+   "es": "Anna es cocinera y Pietro es mesero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "10a5b75832",
+   "es": "Los dos son meseros",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "166c8c9ee1",
+   "es": "Anna escribe: «Pietro è il cuoco e io sono la cameriera».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a1-u13-trattoria"
+  },
+  {
+   "id": "4305b1a165",
+   "es": "¿Qué día está cerrado el restaurante?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a1-u13-trattoria"
+  },
+  {
+   "id": "ed9cd8c623",
+   "es": "El lunes",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a1-u13-trattoria"
+  },
+  {
+   "id": "36b9065179",
+   "es": "El domingo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e34db89ce7",
+   "es": "Ningún día",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1045b78c70",
+   "es": "El sábado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "26497540ca",
+   "es": "La publicación dice: «aperto ogni giorno, ma non il lunedì».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a1-u13-trattoria"
+  },
+  {
+   "id": "1bb6e64907",
+   "es": "Luca habla de su familia con una compañera de clase.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a1-u13-genitori"
+  },
+  {
+   "id": "53b1fb4462",
+   "es": "Sara",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.a1-u13-genitori"
+  },
+  {
+   "id": "91ce7d8f81",
+   "es": "Luca",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.a1-u13-genitori"
+  },
+  {
+   "id": "961a1c35fb",
+   "es": "¿A qué se dedica el papá de Luca?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a1-u13-genitori"
+  },
+  {
+   "id": "279797c510",
+   "es": "Es vendedor en una tienda",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a1-u13-genitori"
+  },
+  {
+   "id": "b6262b2b8f",
+   "es": "Es médico",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f36d7a18de",
+   "es": "Es docente",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6f776f289f",
+   "es": "Es cocinero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9953cadc63",
+   "es": "Luca dice: «mio padre è commesso in un negozio».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a1-u13-genitori"
+  },
+  {
+   "id": "c4bf9f8c2e",
+   "es": "¿Qué son los hermanos de Luca?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a1-u13-genitori"
+  },
+  {
+   "id": "6473d588e7",
+   "es": "Estudiantes, como Luca y Sara",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a1-u13-genitori"
+  },
+  {
+   "id": "b297d6eeeb",
+   "es": "Médicos, como su mamá",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "32e014c5c8",
+   "es": "Vendedores",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "87d194456c",
+   "es": "Docentes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7bc280d65f",
+   "es": "Luca dice: «Loro sono studenti, come noi».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a1-u13-genitori"
+  },
+  {
+   "id": "b9747cfd90",
+   "es": "¿Trabajan juntos? (Responde que sí, que trabajan en su restaurante.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Lavorate insieme?"
+  },
+  {
+   "id": "551bc4189a",
+   "es": "Tu trabajo y el de tu familia",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "e22907ff9d",
+   "es": "Cuenta de qué trabajas tú (o qué estudias) y de qué trabajan otras personas de tu familia, y dónde.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "b00059f9c1",
+   "es": "Dices una profesión (sono infermiere, faccio il cuoco…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "8f1ba20bfa",
+   "es": "Dices dónde trabaja alguien (lavoro in…, lavorano in…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "a60d58f86e",
+   "es": "Digo la profesión sin artículo con sono.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "5846bc7aba",
+   "es": "Uso lavoriamo / lavorano en plural.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "it.stim.a1-u13-festa": {
+   "setting": "Dos personas se conocen en una fiesta.",
+   "lines": [
+    "Giulia: Ciao, io sono Giulia. Che lavoro fai?",
+    "Matteo: Sono infermiere. Lavoro in ospedale, la sera.",
+    "Giulia: Anch'io lavoro la sera! Sono cameriera in un ristorante.",
+    "Matteo: Allora lavoriamo tutti e due la sera!"
+   ]
+  },
+  "it.stim.a1-u13-trattoria": {
+   "setting": "Una pareja presenta su restaurante en las redes.",
+   "lines": [
+    "Ciao a tutti! Noi siamo Anna e Pietro.",
+    "Abbiamo un piccolo ristorante a Bologna.",
+    "Pietro è il cuoco e io sono la cameriera.",
+    "Il nostro ristorante è aperto ogni giorno, ma non il lunedì."
+   ]
+  },
+  "it.stim.a1-u13-genitori": {
+   "setting": "Luca habla de su familia con una compañera de clase.",
+   "lines": [
+    "Sara: Luca, che lavoro fanno i tuoi genitori?",
+    "Luca: Mia madre è medico e mio padre è commesso in un negozio.",
+    "Sara: E i tuoi fratelli?",
+    "Luca: Loro sono studenti, come noi."
+   ]
+  }
+ }
+}

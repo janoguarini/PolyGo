@@ -1,0 +1,1584 @@
+{
+ "unit": "a2-u05",
+ "level": "A2",
+ "titleTarget": "Cos'è successo?",
+ "strings": [
+  {
+   "id": "05c2086b6e",
+   "es": "¿Qué pasó? Contar un hecho",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Cos'è successo?"
+  },
+  {
+   "id": "6876e2e86e",
+   "es": "Contar algo que te pasó: la escena con el imperfetto (pioveva, stavo leggendo) y el hecho con el passato prossimo (all’improvviso è caduto…).",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "4877497d83",
+   "es": "Puedes contar algo que te pasó (perdiste algo, te robaron, te caíste): describir la escena, decir qué estabas haciendo, qué pasó de repente y cómo terminó.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "43f5df205f",
+   "es": "Imperfetto y passato prossimo · stavo + gerundio",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "ce344a328f",
+   "es": "En un relato, el imperfetto pinta la escena (pioveva, c’era tanta gente) y lo que estaba pasando; el passato prossimo cuenta el hecho que pasó (sono caduto). Para «estaba haciendo»: stare en imperfetto + gerundio (-are → -ando, -ere / -ire → -endo): stavo leggendo. Mentre (mientras) va con imperfetto; all’improvviso (de repente) con el hecho. Conectores: poi, allora, quindi (así que), per fortuna (por suerte).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "aafd5ca3d9",
+   "es": "Mientras estaba leyendo, llegó Marco.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mentre stavo leggendo, è arrivato Marco."
+  },
+  {
+   "id": "18b1732c11",
+   "es": "Llovía y de repente me caí.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Pioveva e all'improvviso sono caduto."
+  },
+  {
+   "id": "7861b17911",
+   "es": "Por suerte encontré las llaves.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Per fortuna ho trovato le chiavi."
+  },
+  {
+   "id": "e94c0074c1",
+   "es": "¿qué pasó?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "cos'è successo?"
+  },
+  {
+   "id": "d5b0b69f7c",
+   "es": "¿Qué pasó ayer?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Cos'è successo ieri?"
+  },
+  {
+   "id": "38300af949",
+   "es": "pasó",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "è successo"
+  },
+  {
+   "id": "913b3c94c8",
+   "es": "ocurrió",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "è successo"
+  },
+  {
+   "id": "db621eea67",
+   "es": "sucedió",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "è successo"
+  },
+  {
+   "id": "153b051938",
+   "es": "Pasó anoche.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "È successo ieri sera."
+  },
+  {
+   "id": "d79f85621f",
+   "es": "perdí",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ho perso"
+  },
+  {
+   "id": "22b6483641",
+   "es": "Perdí las llaves.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho perso le chiavi."
+  },
+  {
+   "id": "5756088664",
+   "es": "encontré",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ho trovato"
+  },
+  {
+   "id": "ea52cf304e",
+   "es": "Encontré la billetera.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho trovato il portafoglio."
+  },
+  {
+   "id": "e951bf4e99",
+   "es": "llamé",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ho chiamato"
+  },
+  {
+   "id": "e70149bb22",
+   "es": "Llamé a mi mamá.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho chiamato mia madre."
+  },
+  {
+   "id": "cb5625468b",
+   "es": "billetera",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "portafoglio"
+  },
+  {
+   "id": "813852d114",
+   "es": "cartera (de bolsillo)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "portafoglio"
+  },
+  {
+   "id": "ce786df3c3",
+   "es": "La billetera está en la cartera.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il portafoglio è nella borsa."
+  },
+  {
+   "id": "6cc3f11d4c",
+   "es": "enseguida",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "subito"
+  },
+  {
+   "id": "fe980cac17",
+   "es": "inmediatamente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "subito"
+  },
+  {
+   "id": "9b6cb7ef88",
+   "es": "ya mismo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "subito"
+  },
+  {
+   "id": "030149b163",
+   "es": "Llamé enseguida.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Ho chiamato subito."
+  },
+  {
+   "id": "6812f45c51",
+   "es": "me robaron",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "mi hanno rubato"
+  },
+  {
+   "id": "8830497b26",
+   "es": "Me robaron la billetera.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi hanno rubato il portafoglio."
+  },
+  {
+   "id": "ebd7b43774",
+   "es": "estaba (haciendo algo)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "stavo"
+  },
+  {
+   "id": "36b0777647",
+   "es": "Estaba leyendo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Stavo leggendo."
+  },
+  {
+   "id": "bd831b0636",
+   "es": "mientras",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "mentre"
+  },
+  {
+   "id": "3299ce0287",
+   "es": "Mientras leía, llegó Marco.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mentre leggevo, è arrivato Marco."
+  },
+  {
+   "id": "124c7e65b0",
+   "es": "de repente",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "all'improvviso"
+  },
+  {
+   "id": "42302eda39",
+   "es": "De repente se cayó un árbol.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "All'improvviso è caduto un albero."
+  },
+  {
+   "id": "36d3799b5e",
+   "es": "por suerte",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "per fortuna"
+  },
+  {
+   "id": "bb797f52ce",
+   "es": "llovía",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "pioveva"
+  },
+  {
+   "id": "3bfb53c650",
+   "es": "Ayer llovía.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ieri pioveva."
+  },
+  {
+   "id": "7f663d56c7",
+   "es": "se cayó",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "è caduto"
+  },
+  {
+   "id": "963a5221e0",
+   "es": "me caí",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "è caduto"
+  },
+  {
+   "id": "1ce4464d46",
+   "es": "cayó",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "è caduto"
+  },
+  {
+   "id": "01cda0b08c",
+   "es": "El niño se cayó.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il bambino è caduto."
+  },
+  {
+   "id": "21d386514c",
+   "es": "avergonzado",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "imbarazzato"
+  },
+  {
+   "id": "183952e971",
+   "es": "avergonzada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "imbarazzato"
+  },
+  {
+   "id": "b2bd625c64",
+   "es": "incómodo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "imbarazzato"
+  },
+  {
+   "id": "1cc19840db",
+   "es": "incómoda",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "imbarazzato"
+  },
+  {
+   "id": "3792eadaac",
+   "es": "Estaba muy avergonzado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ero molto imbarazzato."
+  },
+  {
+   "id": "c38e30ff24",
+   "es": "así que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair",
+    "word.accepted"
+   ],
+   "target": "quindi"
+  },
+  {
+   "id": "9410b07246",
+   "es": "por eso",
+   "kinds": [
+    "word.accepted",
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "quindi"
+  },
+  {
+   "id": "ed0c4cfaf1",
+   "es": "entonces",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "quindi"
+  },
+  {
+   "id": "618f692e56",
+   "es": "Llovía, así que me quedé en casa.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Pioveva, quindi sono rimasto a casa."
+  },
+  {
+   "id": "f84128a0cf",
+   "es": "Cos'è successo?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "34f25621fc",
+   "es": "Preguntar qué pasó y contar que perdiste o encontraste algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "dc2f7e31b3",
+   "es": "Cos’è successo? es «¿qué pasó?». Para contar: ho perso (perdí), ho trovato (encontré), ho chiamato (llamé). Ojo: subito es «enseguida», no «súbitamente».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1c1334e150",
+   "es": "¡Perdí las llaves de casa!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ho perso le chiavi di casa!"
+  },
+  {
+   "id": "4d5e21e4b0",
+   "es": "Preguntas cos'è successo?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a9ad4b432f",
+   "es": "Cuentas que perdiste, encontraste o llamaste.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2e4a577a08",
+   "es": "¿Qué significa «cos'è successo?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "dc68a15f5c",
+   "es": "¿qué es eso?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5ba65f1732",
+   "es": "¿cómo te fue?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "252257c652",
+   "es": "¿Qué significa «subito»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0e630798b8",
+   "es": "súbitamente",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3d9d76375e",
+   "es": "despacio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "af7da9f50c",
+   "es": "Falso amigo: subito es «enseguida». «De repente» es all’improvviso.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "subito"
+  },
+  {
+   "id": "63fb90eff6",
+   "es": "¡Perdí la billetera!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ho perso il portafoglio!"
+  },
+  {
+   "id": "934fd922c1",
+   "es": "Anna no encuentra sus llaves y llama a su hermano Paolo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u5-chiavi"
+  },
+  {
+   "id": "b3a8842db7",
+   "es": "¿Qué perdió Anna?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u5-chiavi"
+  },
+  {
+   "id": "bda52464ee",
+   "es": "Las llaves de su casa",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u5-chiavi"
+  },
+  {
+   "id": "b3eb441c26",
+   "es": "La billetera",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9525dde2ea",
+   "es": "La cartera",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "49bec0d4d8",
+   "es": "El celular",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "340a2fc0e5",
+   "es": "Anna dice: «ho perso le chiavi di casa!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u5-chiavi"
+  },
+  {
+   "id": "bd7ed0a821",
+   "es": "¿Dónde estaban al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u5-chiavi"
+  },
+  {
+   "id": "5370bf2452",
+   "es": "En la cartera, debajo de la billetera",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u5-chiavi"
+  },
+  {
+   "id": "55a21862f6",
+   "es": "En el supermercado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e540ce9f72",
+   "es": "En la casa de Paolo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7294d3b7e2",
+   "es": "Anna dice: «Ho trovato le chiavi! Erano nella borsa, sotto il portafoglio».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u5-chiavi"
+  },
+  {
+   "id": "4547dacdfd",
+   "es": "¿Qué pasó? (Responde que perdiste la billetera.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cos'è successo?"
+  },
+  {
+   "id": "868a4619e4",
+   "es": "Stavo leggendo",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "11885cb0a1",
+   "es": "Decir qué estabas haciendo cuando pasó algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "beb2982d8d",
+   "es": "Para «estaba haciendo» se usa stavo + gerundio: -are → -ando (camminando), -ere / -ire → -endo (leggendo, dormendo). Mentre (mientras) va con lo que estaba pasando: mentre stavo leggendo…",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c1a3e30a29",
+   "es": "Estaba caminando por el centro.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Stavo camminando in centro."
+  },
+  {
+   "id": "945fbf5f1a",
+   "es": "Mientras estaba en el autobús, vi a Marco.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Mentre ero in autobus, ho visto Marco."
+  },
+  {
+   "id": "727e4cd5fa",
+   "es": "Dices qué estabas haciendo: stavo + -ando / -endo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "372237d448",
+   "es": "Usas mentre para la escena.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "dfb17bb42d",
+   "es": "¿Qué significa «mentre»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "60a6c2661d",
+   "es": "antes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3de3c43e37",
+   "es": "Estaba durmiendo cuando llamaste.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Stavo dormendo quando hai chiamato."
+  },
+  {
+   "id": "c64e5fcaf2",
+   "es": "Stavo + gerundio: dormire → dormendo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dormendo"
+  },
+  {
+   "id": "f84112235f",
+   "es": "Mentre va con imperfetto: mentre ero…",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ero"
+  },
+  {
+   "id": "45ce79e13a",
+   "es": "Marta le cuenta a Luca por teléfono lo que le pasó.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u5-autobus"
+  },
+  {
+   "id": "c14d56be84",
+   "es": "Marta",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.a2-u5-autobus"
+  },
+  {
+   "id": "cca37ca20c",
+   "es": "¿Qué le robaron a Marta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u5-autobus"
+  },
+  {
+   "id": "55988a71a3",
+   "es": "Los documentos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "939d3174b2",
+   "es": "Marta dice: «mi hanno rubato il portafoglio!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u5-autobus"
+  },
+  {
+   "id": "c18653267d",
+   "es": "¿Qué estaba haciendo Marta cuando pasó?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u5-autobus"
+  },
+  {
+   "id": "220899a1a2",
+   "es": "Estaba leyendo en el autobús",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u5-autobus"
+  },
+  {
+   "id": "ecbdb0c370",
+   "es": "Estaba durmiendo en el tren",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e45ba8e1ab",
+   "es": "Estaba hablando por teléfono",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "95d6b07702",
+   "es": "Estaba bajando del autobús",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c8e402a02e",
+   "es": "Marta dice: «C’era tanta gente e io stavo leggendo. All’improvviso non c’era più!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u5-autobus"
+  },
+  {
+   "id": "b2e40ddf12",
+   "es": "¿Por qué tuvo suerte Marta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u5-autobus"
+  },
+  {
+   "id": "59dc2d7d2b",
+   "es": "Porque los documentos estaban en casa",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u5-autobus"
+  },
+  {
+   "id": "f9cbef4eee",
+   "es": "Porque encontró la billetera",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "93859011bc",
+   "es": "Porque la policía llegó enseguida",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "69395681f7",
+   "es": "Porque no tenía dinero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ff0a1b0e62",
+   "es": "Marta dice: «Per fortuna i documenti erano a casa».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u5-autobus"
+  },
+  {
+   "id": "a8537b0323",
+   "es": "¿Qué estabas haciendo? (Responde que estabas leyendo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cosa stavi facendo?"
+  },
+  {
+   "id": "a22f040132",
+   "es": "Pioveva e all'improvviso…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "406789f248",
+   "es": "Separar la escena (imperfetto) del hecho (passato prossimo).",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "cee7c838b0",
+   "es": "En un relato, el imperfetto pinta la escena: pioveva, faceva freddo, c’era tanta gente. El passato prossimo cuenta lo que pasó: all’improvviso è caduto un albero. Como en español: «llovía y de repente se cayó».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2203a44f44",
+   "es": "Llovía cuando salí.",
+   "kinds": [
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Pioveva quando sono uscita."
+  },
+  {
+   "id": "a49e39a339",
+   "es": "Usas el imperfetto para la escena y el passato prossimo para el hecho.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "970bd4b7a3",
+   "es": "Usas all'improvviso para el momento clave.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b78a69badb",
+   "es": "¿Qué significa «all'improvviso»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d02243603b",
+   "es": "de a poco",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8f00bcd4c6",
+   "es": "improvisado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "46853bc764",
+   "es": "Llovía y hacía frío.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Pioveva e faceva freddo."
+  },
+  {
+   "id": "74a2c5dab6",
+   "es": "La escena va en imperfetto: pioveva, faceva.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Pioveva"
+  },
+  {
+   "id": "272ad711c5",
+   "es": "El hecho (salir) va en passato prossimo con essere: sono uscita.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sono"
+  },
+  {
+   "id": "e6cf9433b1",
+   "es": "Una noticia breve en la página web de un pueblo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u5-notizia"
+  },
+  {
+   "id": "e570b78539",
+   "es": "¿Qué pasó el sábado a la noche?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u5-notizia"
+  },
+  {
+   "id": "046d7f0492",
+   "es": "Se cayó un árbol grande durante el concierto",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u5-notizia"
+  },
+  {
+   "id": "0671f6777b",
+   "es": "Se suspendió el concierto por la lluvia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bc669a4ca9",
+   "es": "Robaron en la plaza",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "71021740e5",
+   "es": "Se cortó la luz en la plaza",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "aeee9707a1",
+   "es": "La noticia dice: «mentre c’era il concerto in piazza, è caduto un grande albero».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u5-notizia"
+  },
+  {
+   "id": "4dd6206207",
+   "es": "¿Hubo heridos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u5-notizia"
+  },
+  {
+   "id": "4a48029948",
+   "es": "No, por suerte a nadie le pasó nada",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u5-notizia"
+  },
+  {
+   "id": "81f288a178",
+   "es": "Sí, algunos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "80b6ce6e6e",
+   "es": "Sí, el músico",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2916db814e",
+   "es": "La noticia no lo dice",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d26ea03ff8",
+   "es": "La noticia dice: «Per fortuna non è successo niente a nessuno».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u5-notizia"
+  },
+  {
+   "id": "d39b5013c9",
+   "es": "¿Qué pasó con el concierto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u5-notizia"
+  },
+  {
+   "id": "9abbf9479c",
+   "es": "Terminó enseguida",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u5-notizia"
+  },
+  {
+   "id": "f098a99813",
+   "es": "Siguió hasta tarde",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "50b4f11cd8",
+   "es": "Empezó después",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "43adca28d9",
+   "es": "Se hizo al día siguiente",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9aaccfcee7",
+   "es": "La noticia dice: «Il concerto è finito subito dopo» (subito = enseguida).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u5-notizia"
+  },
+  {
+   "id": "b2087293ec",
+   "es": "Llovía y había mucha gente.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Pioveva e c’era tanta gente."
+  },
+  {
+   "id": "9354607b9c",
+   "es": "¿Qué tiempo hacía? (Responde que llovía y hacía frío.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Che tempo faceva?"
+  },
+  {
+   "id": "c196922d13",
+   "es": "Che figura!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9727bb5e92",
+   "es": "Contar un momento incómodo y sus consecuencias.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7a53dbac19",
+   "es": "Ojo con el falso amigo: imbarazzato es «avergonzado» o «incómodo» (embarazada se dice incinta). Quindi es «así que, por eso». Y en italiano «hacer el ridículo» es fare una brutta figura: che figura!",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1c18e9d428",
+   "es": "¡Estaba tan avergonzada!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ero così imbarazzata!"
+  },
+  {
+   "id": "2ee42170a8",
+   "es": "Sabes que imbarazzato es «avergonzado».",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6c537f4b28",
+   "es": "Unes causa y consecuencia con quindi.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0e822dbac0",
+   "es": "¿Qué significa «imbarazzato»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fdc723d2c1",
+   "es": "embarazado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "be0c8a4bff",
+   "es": "enojado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bbca7cb490",
+   "es": "aburrido",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "753a97ce19",
+   "es": "Falso amigo: imbarazzato es «avergonzado» o «incómodo». «Embarazada» es incinta.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "imbarazzato"
+  },
+  {
+   "id": "c99f51863c",
+   "es": "¿Qué significa «quindi»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bca1c5906f",
+   "es": "quizás",
+   "kinds": [
+    "exercise.option",
+    "word.accepted",
+    "word.translation",
+    "exercise.pair"
+   ]
+  },
+  {
+   "id": "1a0729f2a6",
+   "es": "cuando",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f17b60627f",
+   "es": "Mi hermana se cayó de la bici.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mia sorella è caduta dalla bicicletta."
+  },
+  {
+   "id": "6dcdce216c",
+   "es": "Cadere va con essere: el participio concuerda (mia sorella è caduta).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "caduta"
+  },
+  {
+   "id": "119c55e346",
+   "es": "Giorgio cuenta en sus redes un momento incómodo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u5-imbarazzo"
+  },
+  {
+   "id": "40dc8e6ca6",
+   "es": "¿Qué le pasó a Giorgio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u5-imbarazzo"
+  },
+  {
+   "id": "85a8f444df",
+   "es": "Se cayó delante de sus compañeros de trabajo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u5-imbarazzo"
+  },
+  {
+   "id": "ed63581b6c",
+   "es": "Llegó tarde y lo regañaron",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9b0d995b9c",
+   "es": "Perdió la billetera",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "09258df41e",
+   "es": "Se mojó con la lluvia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c7fe08fb4a",
+   "es": "Giorgio escribe: «Mentre correvo verso l’ufficio, sono caduto davanti a tutti i colleghi!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u5-imbarazzo"
+  },
+  {
+   "id": "133d3bb29a",
+   "es": "¿Cómo se sintió?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u5-imbarazzo"
+  },
+  {
+   "id": "99bb4e6b39",
+   "es": "Muy avergonzado",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u5-imbarazzo"
+  },
+  {
+   "id": "8907ece533",
+   "es": "Muy enojado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1e2f594d60",
+   "es": "Tranquilo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d6397d7713",
+   "es": "Enfermo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "24b98777ad",
+   "es": "Giorgio escribe: «Ero così imbarazzato…».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u5-imbarazzo"
+  },
+  {
+   "id": "fb05d3c42e",
+   "es": "¿Cómo terminó la historia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u5-imbarazzo"
+  },
+  {
+   "id": "66726af065",
+   "es": "Un compañero lo ayudó y después se rieron juntos",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u5-imbarazzo"
+  },
+  {
+   "id": "1eb120ab69",
+   "es": "Volvió a su casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f293d56f95",
+   "es": "Nadie lo ayudó",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ed46be4b53",
+   "es": "Llamó a un médico",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fdce6a2ee4",
+   "es": "Giorgio escribe: «un collega mi ha aiutato e poi abbiamo riso insieme».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u5-imbarazzo"
+  },
+  {
+   "id": "b25f1a7621",
+   "es": "¿Estabas avergonzado? (Responde que sí, muy avergonzado o avergonzada.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eri imbarazzato?"
+  },
+  {
+   "id": "7adcc439a1",
+   "es": "Llovía, así que tomé el autobús.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Pioveva, quindi ho preso l'autobus."
+  },
+  {
+   "id": "efe222fcab",
+   "es": "Raccontare un fatto",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5c0578eb55",
+   "es": "Contar de principio a fin algo que te pasó.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "915462c5d2",
+   "es": "Un buen relato: la escena en imperfetto (pioveva, stavo leggendo), el hecho en passato prossimo (all’improvviso è successo…), y el final con un conector: per fortuna, quindi, poi.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5b0067cf91",
+   "es": "Cuentas un hecho con escena, momento clave y final.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a27fcb3785",
+   "es": "Usas mentre, all’improvviso, quindi y per fortuna.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e037009a10",
+   "es": "¿Qué te pasó?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cosa ti è successo?"
+  },
+  {
+   "id": "8de72fc4b2",
+   "es": "¿Qué le propone Paolo a Anna?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u5-chiavi"
+  },
+  {
+   "id": "8a7717cb62",
+   "es": "Llamar al bar",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u5-chiavi"
+  },
+  {
+   "id": "793b5b8a85",
+   "es": "Ir a la policía",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1bb7f6252f",
+   "es": "Volver al supermercado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "76de7d8333",
+   "es": "Esperar en casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d8ef07100d",
+   "es": "Paolo dice: «Allora chiamiamo il bar».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u5-chiavi"
+  },
+  {
+   "id": "57d680c732",
+   "es": "¿Qué pasó ayer? (Responde que te robaron la billetera en el autobús.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cos'è successo ieri?"
+  },
+  {
+   "id": "ad206d6a8b",
+   "es": "Mientras leía, llegó mi hermano.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mentre leggevo, è arrivato mio fratello."
+  },
+  {
+   "id": "e2dc76b813",
+   "es": "Algo que te pasó",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "eb9ecd365c",
+   "es": "Cuenta algo que te pasó: cómo era la escena, qué pasó de repente y cómo terminó.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "977290c9f4",
+   "es": "Describes la escena en imperfetto (pioveva, ero, stavo…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "b5146b6237",
+   "es": "Cuentas el hecho en passato prossimo (è caduto, ho perso…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "10c2b87649",
+   "es": "Usas un conector (mentre, all'improvviso, per fortuna, quindi)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "b0d0b5f377",
+   "es": "La escena en imperfetto, el hecho en passato prossimo.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "b760c47efa",
+   "es": "Uso conectores para ordenar el relato.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "it.stim.a2-u5-chiavi": {
+   "setting": "Anna no encuentra sus llaves y llama a su hermano Paolo.",
+   "lines": [
+    "Anna: Paolo, ho perso le chiavi di casa!",
+    "Paolo: Calma. Dove sei stata stamattina?",
+    "Anna: Al bar e poi al supermercato.",
+    "Paolo: Allora chiamiamo il bar.",
+    "Anna: Aspetta… Ho trovato le chiavi! Erano nella borsa, sotto il portafoglio."
+   ]
+  },
+  "it.stim.a2-u5-autobus": {
+   "setting": "Marta le cuenta a Luca por teléfono lo que le pasó.",
+   "lines": [
+    "Luca: Pronto, Marta? Cos’è successo?",
+    "Marta: Una cosa terribile: mi hanno rubato il portafoglio!",
+    "Luca: No! Dove?",
+    "Marta: In autobus. C’era tanta gente e io stavo leggendo. All’improvviso non c’era più!",
+    "Luca: Hai chiamato la polizia?",
+    "Marta: Sì, subito. Per fortuna i documenti erano a casa."
+   ]
+  },
+  "it.stim.a2-u5-notizia": {
+   "setting": "Una noticia breve en la página web de un pueblo.",
+   "lines": [
+    "Sabato sera, mentre c’era il concerto in piazza, è caduto un grande albero.",
+    "Per fortuna non è successo niente a nessuno.",
+    "Il concerto è finito subito dopo."
+   ]
+  },
+  "it.stim.a2-u5-imbarazzo": {
+   "setting": "Giorgio cuenta en sus redes un momento incómodo.",
+   "lines": [
+    "Ieri mattina pioveva e io ero in ritardo.",
+    "Mentre correvo verso l’ufficio, sono caduto davanti a tutti i colleghi!",
+    "Ero così imbarazzato… Ma un collega mi ha aiutato e poi abbiamo riso insieme."
+   ]
+  }
+ }
+}

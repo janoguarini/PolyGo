@@ -1,0 +1,178 @@
+{
+  "unit": "a1-u12",
+  "strings": {
+    "813e28f25a": "Questions and prices",
+    "df05bd5fba": "Ask who, what, when, why, how and which, and ask how much something costs in a store.",
+    "18b28ba464": "You can ask questions with chi, cosa, quando, perché, come and quale, ask quanto costa? / quanto costano? and say whether something is caro or economico.",
+    "8710b35dbd": "Question words · quanto costa / quanto costano",
+    "604b7180e9": "The question word goes at the start: chi? (who?), cosa? (what?), quando? (when?), perché? (why?), come? (how?), quale? (which?). Perché is also used to answer: “because.” For prices: quanto costa? with one thing and quanto costano? with several.",
+    "9793d5fddf": "When are you leaving? — Tomorrow.",
+    "8f97c05a11": "Why are you studying Italian? — Because I want to travel.",
+    "78387fea72": "How much is the ticket?",
+    "f7a529b6ab": "who?",
+    "848e3930b1": "Who is he? — He's my brother.",
+    "b5822b35bb": "what?",
+    "4be7e2de59": "What are you eating?",
+    "f0d4011135": "what are you doing?",
+    "dd8805fadb": "",
+    "fc653f0dc6": "What are you doing today?",
+    "ce08172fe0": "when?",
+    "92ce664d40": "When are you going to Rome?",
+    "2c1159d809": "why? / because",
+    "7fde2ecf12": "why?",
+    "0ecb91a89d": "because",
+    "6a50a6c9a4": "Why are you studying Italian?",
+    "b8a3b552fe": "how?",
+    "fa565571dd": "How do you get to school?",
+    "a4166f8d2a": "which?",
+    "51da6a128d": "Which one do you prefer?",
+    "3993c269bb": "how much is it?",
+    "2672e63e9c": "how much are they?",
+    "9c441b37ca": "How much are the shoes?",
+    "b54124f069": "euro",
+    "3f4c5abb2e": "euros",
+    "54c557c474": "It costs ten euros.",
+    "2860a0d319": "ticket",
+    "ecc57f0503": "",
+    "72fced00a1": "",
+    "f8de98b7b0": "",
+    "5415f13630": "A ticket to Rome, please.",
+    "d9b7f7bc1c": "T-shirt",
+    "17bc7e94b3": "tee",
+    "4ca3386d7f": "",
+    "3b606822a7": "The T-shirt is red.",
+    "308c058318": "shoes",
+    "549cb4b2a3": "",
+    "19e155e663": "The shoes are black.",
+    "24bf0100e3": "too (much)",
+    "70cdbbe33e": "It's too expensive!",
+    "0426491043": "expensive",
+    "86eda8e2b3": "The restaurant is expensive.",
+    "253ec97368": "cheap",
+    "3e46580cdd": "inexpensive",
+    "16d0175843": "The sandwich is cheap.",
+    "20b2b7ee0d": "OK",
+    "a717c0ee11": "all right",
+    "304528b7f6": "sure",
+    "ddcb01132a": "Ten euros? OK.",
+    "763b46117f": "Chi? Cosa?",
+    "82208e5092": "Ask who and what.",
+    "f6f2f6ef85": "Chi? means “who?” (it's said “kee”: ch sounds like k) and cosa? means “what?” (also che cosa?). Cosa fai? means “what are you doing?”",
+    "34f75b3684": "Who is she? — She's my sister.",
+    "0883643a1f": "You ask who with chi?",
+    "ad2ba6c9c0": "You ask what with cosa?",
+    "6307f43a7e": "What does “chi?” mean?",
+    "37cbcfc31a": "In Italian, ch sounds like k: chi is said “kee.”",
+    "f9b054afca": "What does “cosa?” mean?",
+    "d3d98e5f69": "Who is it? — It's my dad.",
+    "5ad96597fb": "What are you eating? — A sandwich.",
+    "ccd7b52319": "What are you doing today? (Answer that you're working.)",
+    "5b6cda4976": "Who is she?",
+    "658650d58c": "Quando? Perché?",
+    "2ed19ea673": "Ask when and why, and explain.",
+    "e55a692ca6": "Quando? means “when?” Perché is used both to ask (“why?”) and to answer (“because”): Perché studi? — Perché voglio viaggiare.",
+    "c817b2d103": "Why are you studying Italian? — Because I like it.",
+    "c9ad60ae02": "You ask when with quando?",
+    "c016bb02da": "You ask and answer with perché.",
+    "6f4969aa3f": "What does “quando?” mean?",
+    "b31345e64b": "how much?",
+    "899c6d477d": "What does “perché” mean?",
+    "21f6f76184": "what for?",
+    "7e0bb7fc03": "When are you going to the bank? — Tomorrow.",
+    "f249e84e53": "I'm studying Italian because I want to travel.",
+    "f66be4a173": "To answer “because,” you also use perché.",
+    "6e6bcc1a20": "Why don't you want to play?",
+    "c2438aecbb": "When do you work? (Answer: on Monday.)",
+    "b43aee0773": "Why don't you want to sing? (informal)",
+    "0657cd1b05": "Come? Quale?",
+    "eabe1da317": "Ask how and which.",
+    "d9821c703b": "Come? means “how?” (as in come stai?). Quale? means “which?”: before è it drops the e, qual è? (“which is…?” or “what is…?”), with no apostrophe.",
+    "04c988341c": "How do you get to the station?",
+    "f5d5da4823": "What's your number?",
+    "d17d622399": "You ask how with come?",
+    "37bd1aad2d": "You ask which with quale? / qual è?",
+    "c12db5b9ae": "What does “come?” mean?",
+    "9ed79b44dd": "What does “quale?” mean?",
+    "309a6d42ac": "what time?",
+    "72bb68b1c9": "Which one is your book?",
+    "9979cafc70": "Quale + è = qual è, with no apostrophe.",
+    "3dd50dee53": "How do you get home?",
+    "967c78cc30": "Does tomorrow work for you? (Answer yes, that's fine.)",
+    "4967d44d91": "How are you? (informal)",
+    "223257f40f": "Quanto costa?",
+    "7b39ce5257": "Ask about prices.",
+    "7c5b83ed7b": "Quanto costa? means “how much is it?” and quanto costano? “how much are they?” (several things). Euro doesn't change in the plural: dieci euro.",
+    "a84755a256": "How much is the T-shirt? — Fifteen euros.",
+    "2df05da8ed": "You ask the price with quanto costa?",
+    "f2aac4cb0a": "You use quanto costano? with several things.",
+    "ed1529bef9": "Le scarpe is plural: quanto costano?",
+    "784fb68ba7": "How much is the T-shirt?",
+    "be45b955cb": "Troppo caro!",
+    "c0f72e5888": "Give your opinion on a price and close a purchase.",
+    "55e6de1b58": "Caro means “expensive” (it also means “dear”); “cheap” is economico. Troppo means “too”: è troppo caro! To accept: va bene (“OK”).",
+    "6c2f7aa723": "Twenty euros? It's too expensive!",
+    "0f15c6a5d3": "Five euros? OK.",
+    "b753b36e50": "You say whether something is expensive or cheap.",
+    "1c149824fd": "You accept a price with va bene.",
+    "80b2f3a78b": "What does “economico” mean?",
+    "cbe23b08d8": "Cheap is economico; expensive is caro.",
+    "8f231e239a": "What does “troppo” mean?",
+    "b98c6a96e9": "The sandwich costs two euros: it's cheap.",
+    "e9c1a4f699": "The T-shirt is too expensive.",
+    "238522d8e7": "The ticket costs twenty euros. (Answer that it's too expensive.)",
+    "b8af642fba": "OK, thank you."
+  },
+  "accepted": {
+    "chi?": [
+      "who"
+    ],
+    "cosa?": [
+      "what"
+    ],
+    "cosa fai?": [
+      "what do you do?"
+    ],
+    "quando?": [
+      "when"
+    ],
+    "perché": [
+      "why",
+      "because"
+    ],
+    "come?": [
+      "how"
+    ],
+    "quale?": [
+      "which",
+      "what?",
+      "which one?"
+    ],
+    "quanto costa?": [
+      "how much does it cost?"
+    ],
+    "quanto costano?": [
+      "how much do they cost?"
+    ],
+    "maglietta": [
+      "t-shirt",
+      "shirt"
+    ],
+    "troppo": [
+      "too",
+      "too much"
+    ],
+    "economico": [
+      "inexpensive",
+      "affordable"
+    ],
+    "va bene": [
+      "okay",
+      "all right",
+      "fine"
+    ],
+    "biglietto": [
+      "the ticket"
+    ]
+  },
+  "notes": "Pocas variantes rioplatenses/mexicanas (remera, playera, pasaje…) quedaron vacías. Se aclaró que caro también es «dear»."
+}

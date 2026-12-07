@@ -3,6 +3,9 @@ import { FR_B1_WRITING_TASKS } from '../fr/b1';
 import { FR_WRITING_TASKS } from '../fr/writing';
 import { FR_LEVELS } from '../fr-course';
 import { CURRICULUM_PATH } from '../index';
+import { IT_B1_WRITING_TASKS } from '../it/b1';
+import { IT_WRITING_TASKS } from '../it/writing';
+import { IT_LEVELS } from '../it-course';
 import { PT_B1_WRITING_TASKS } from '../pt/b1';
 import { PT_WRITING_TASKS } from '../pt/writing';
 import { PT_LEVELS } from '../pt-course';
@@ -54,6 +57,19 @@ const SOURCES: Partial<Record<FromEnTarget, () => TargetSource>> = {
   fr: () => ({
     units: fromLevels(FR_LEVELS),
     writing: withUnits('fr', [...FR_WRITING_TASKS, ...FR_B1_WRITING_TASKS]),
+  }),
+  // Italiano: como el portugués, A1 U1–U12 del piloto y después content/it-course.ts.
+  it: () => ({
+    units: [
+      ...fromLevels([
+        {
+          level: 'A1',
+          units: CURRICULUM_PATH.filter((p) => p.language === 'it').map((p) => ({ unit: p.unit })),
+        },
+      ]),
+      ...fromLevels(IT_LEVELS),
+    ],
+    writing: withUnits('it', [...IT_WRITING_TASKS, ...IT_B1_WRITING_TASKS]),
   }),
   // Portugués: A1 U1–U12 del piloto (CURRICULUM_PATH) y después A1 U13–U16, A2 y B1 (content/pt-course.ts).
   pt: () => ({

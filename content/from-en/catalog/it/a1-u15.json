@@ -1,0 +1,1503 @@
+{
+ "unit": "a1-u15",
+ "level": "A1",
+ "titleTarget": "Date e tempo",
+ "strings": [
+  {
+   "id": "ccfa57958c",
+   "es": "Fechas, meses y clima",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Date e tempo"
+  },
+  {
+   "id": "f736afcd0f",
+   "es": "Contar hasta cien, decir la fecha y tu cumpleaños, preguntar qué tiempo hace y hablar de las estaciones.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "5dde293306",
+   "es": "Puedes decir la fecha y cuándo es tu cumpleaños, contar hasta cien y decir qué tiempo hace (fa caldo, piove, nevica) en cada estación.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "a4b10c81ec",
+   "es": "La fecha · fare con el clima",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "21998c1b55",
+   "es": "La fecha va con il + número + mes, y los meses en minúscula: il 5 maggio. El día 1 se dice con el ordinal: il primo maggio. «En mayo» es a maggio o in maggio. Para el clima se usa fare: fa caldo, fa freddo; y también piove, nevica, c’è il sole. Ojo: fa caldo es «hace calor» (caldo no es el caldo). L’estate (el verano) es femenino.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "491df7eeaa",
+   "es": "Mi cumpleaños es el 1 de mayo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Il mio compleanno è il primo maggio."
+  },
+  {
+   "id": "1a28adb2ba",
+   "es": "¿Qué tiempo hace? — Llueve y hace frío.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Che tempo fa? — Piove e fa freddo."
+  },
+  {
+   "id": "6698a4399b",
+   "es": "En verano hace calor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "D'estate fa caldo."
+  },
+  {
+   "id": "4a09b38890",
+   "es": "cincuenta",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "cinquanta"
+  },
+  {
+   "id": "eaf7dc3d7b",
+   "es": "Mi papá tiene cincuenta años.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Mio padre ha cinquanta anni."
+  },
+  {
+   "id": "05a3aa49f9",
+   "es": "cien",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "cento"
+  },
+  {
+   "id": "aeb3b917c9",
+   "es": "ciento",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "cento"
+  },
+  {
+   "id": "8d3c6c249c",
+   "es": "El boleto cuesta cien euros.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Il biglietto costa cento euro."
+  },
+  {
+   "id": "f1308241eb",
+   "es": "mes",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "mese"
+  },
+  {
+   "id": "c7c5182cbe",
+   "es": "Enero es un mes frío.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Gennaio è un mese freddo."
+  },
+  {
+   "id": "0710eab930",
+   "es": "enero",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "gennaio"
+  },
+  {
+   "id": "56b4f9871c",
+   "es": "En enero hace frío.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A gennaio fa freddo."
+  },
+  {
+   "id": "74831bf043",
+   "es": "mayo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "maggio"
+  },
+  {
+   "id": "ba65be953d",
+   "es": "El 1 de mayo es feriado.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Il primo maggio è festa."
+  },
+  {
+   "id": "901be86d45",
+   "es": "julio",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "luglio"
+  },
+  {
+   "id": "34de5e055a",
+   "es": "En julio hace calor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A luglio fa caldo."
+  },
+  {
+   "id": "bd9ed22b98",
+   "es": "agosto",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "agosto"
+  },
+  {
+   "id": "cd949e88d6",
+   "es": "El 15 de agosto es Ferragosto.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Il 15 agosto è Ferragosto."
+  },
+  {
+   "id": "a2ee6272e9",
+   "es": "diciembre",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "dicembre"
+  },
+  {
+   "id": "b4a6fea867",
+   "es": "El 25 de diciembre es Navidad.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Il 25 dicembre è Natale."
+  },
+  {
+   "id": "cd99961a52",
+   "es": "cumpleaños",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "compleanno"
+  },
+  {
+   "id": "1d1957e62f",
+   "es": "Mi cumpleaños es en julio.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Il mio compleanno è a luglio."
+  },
+  {
+   "id": "512241e25d",
+   "es": "el primero (del mes)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "il primo"
+  },
+  {
+   "id": "1aeceb527a",
+   "es": "el primero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "il primo"
+  },
+  {
+   "id": "08c73c39ea",
+   "es": "el 1",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "il primo"
+  },
+  {
+   "id": "bf7e909874",
+   "es": "el uno",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "il primo"
+  },
+  {
+   "id": "1022df0f07",
+   "es": "El 1 de enero es feriado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il primo gennaio è festa."
+  },
+  {
+   "id": "ebb8777241",
+   "es": "¿qué tiempo hace?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "che tempo fa?"
+  },
+  {
+   "id": "8ec1a731a2",
+   "es": "¿cómo está el tiempo?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "che tempo fa?"
+  },
+  {
+   "id": "d0b9f2771d",
+   "es": "¿Qué tiempo hace en Roma?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Che tempo fa a Roma?"
+  },
+  {
+   "id": "10a8ba7b58",
+   "es": "hace calor",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "fa caldo"
+  },
+  {
+   "id": "887eaf2b8f",
+   "es": "Hoy hace calor.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Oggi fa caldo."
+  },
+  {
+   "id": "91f7a67ad8",
+   "es": "hace frío",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "fa freddo"
+  },
+  {
+   "id": "9dec0c9028",
+   "es": "llueve",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "piove"
+  },
+  {
+   "id": "109ddf375c",
+   "es": "está lloviendo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "piove"
+  },
+  {
+   "id": "7483f41e03",
+   "es": "Hoy llueve.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Oggi piove."
+  },
+  {
+   "id": "e682caf5b1",
+   "es": "nieva",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "nevica"
+  },
+  {
+   "id": "3df6647190",
+   "es": "está nevando",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "nevica"
+  },
+  {
+   "id": "0d9d2e5508",
+   "es": "En Turín nieva.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A Torino nevica."
+  },
+  {
+   "id": "7e6e2599dd",
+   "es": "hay sol",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "c'è il sole"
+  },
+  {
+   "id": "7cdd4afa80",
+   "es": "está soleado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "c'è il sole"
+  },
+  {
+   "id": "3c150d77c7",
+   "es": "sale el sol",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "c'è il sole"
+  },
+  {
+   "id": "cb65809495",
+   "es": "Hoy hay sol.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Oggi c'è il sole."
+  },
+  {
+   "id": "6402c138aa",
+   "es": "el verano",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "l'estate"
+  },
+  {
+   "id": "50a35e862d",
+   "es": "verano",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "l'estate"
+  },
+  {
+   "id": "a35db1d698",
+   "es": "El verano es lindo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "L'estate è bella."
+  },
+  {
+   "id": "5005796a8c",
+   "es": "el invierno",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "l'inverno"
+  },
+  {
+   "id": "25cab50dac",
+   "es": "invierno",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "l'inverno"
+  },
+  {
+   "id": "8694ee7208",
+   "es": "El invierno es frío.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "L'inverno è freddo."
+  },
+  {
+   "id": "ef4007fa4c",
+   "es": "Trenta, cinquanta, cento",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "99e7784981",
+   "es": "Contar de diez en diez hasta cien.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e06cb2ddb5",
+   "es": "Las decenas: venti, trenta, quaranta, cinquanta… ottanta, cento. Con uno y otto la decena pierde la última vocal: ventuno, trentotto. Cien es cento, sin cambios: cento euro.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8ad3a6deb3",
+   "es": "Cuentas de diez en diez hasta cento.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8ca68c81b5",
+   "es": "Dices edades y precios más grandes.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a03626027c",
+   "es": "¿Qué significa «cinquanta»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9042f02946",
+   "es": "quinientos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c4ac10762e",
+   "es": "¿Qué significa «cento»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5592821008",
+   "es": "mil",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "37468ef39d",
+   "es": "treinta",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "trenta"
+  },
+  {
+   "id": "ecd5ffe5d1",
+   "es": "Mi mamá tiene cincuenta años.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mia madre ha cinquanta anni."
+  },
+  {
+   "id": "673b501614",
+   "es": "¿Cuántos años tiene tu papá? (Responde que tiene cincuenta años.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quanti anni ha tuo padre?"
+  },
+  {
+   "id": "2faf9c7c14",
+   "es": "Cuesta cien euros.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Costa cento euro."
+  },
+  {
+   "id": "1432f4e921",
+   "es": "Il primo maggio",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "28304d81e8",
+   "es": "Decir la fecha y cuándo es tu cumpleaños.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "588114bd1c",
+   "es": "Los meses van en minúscula: gennaio, maggio, luglio, agosto, dicembre. La fecha es il + número + mes: il 12 luglio. El día 1 usa el ordinal: il primo maggio. «En julio» es a luglio o in luglio.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2ab866823f",
+   "es": "Dices la fecha con il + número + mes (il primo para el 1).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a9bd853cef",
+   "es": "Dices en qué mes es algo: a luglio, in luglio.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3fa28cb4a6",
+   "es": "¿Qué significa «gennaio»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2ca1f6ef2c",
+   "es": "junio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4b30181981",
+   "es": "¿Qué significa «compleanno»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "37dce691bc",
+   "es": "aniversario",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5911d0156c",
+   "es": "fiesta",
+   "kinds": [
+    "exercise.option",
+    "word.translation"
+   ]
+  },
+  {
+   "id": "f5b8fbdc12",
+   "es": "año",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8e18c078db",
+   "es": "Mi cumpleaños es el 1 de enero.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il mio compleanno è il primo gennaio."
+  },
+  {
+   "id": "09e66f2ccc",
+   "es": "El día 1 del mes se dice con el ordinal: il primo gennaio.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "primo"
+  },
+  {
+   "id": "a41c08da79",
+   "es": "El cumpleaños de Marco es en agosto.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il compleanno di Marco è in agosto."
+  },
+  {
+   "id": "b5af01a0db",
+   "es": "«En agosto» es in agosto (o ad agosto).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "in"
+  },
+  {
+   "id": "5906310454",
+   "es": "Chiara invita a sus amigos a su cumpleaños.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a1-u15-invito"
+  },
+  {
+   "id": "7f839a324e",
+   "es": "¿Cuándo es la fiesta de Chiara?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a1-u15-invito"
+  },
+  {
+   "id": "7147038145",
+   "es": "El sábado 12 de julio, a las ocho",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a1-u15-invito"
+  },
+  {
+   "id": "fb23ba4c4c",
+   "es": "El domingo 12 de junio, a las ocho",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "41d72c4894",
+   "es": "El sábado 1 de julio, a la una",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "95c68df01b",
+   "es": "El 12 de agosto, a la noche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9f58508174",
+   "es": "Chiara escribe: «Sabato 12 luglio è il mio compleanno» y «alle otto».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a1-u15-invito"
+  },
+  {
+   "id": "8b940ccdcb",
+   "es": "¿Por qué la piscina es una buena idea?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a1-u15-invito"
+  },
+  {
+   "id": "873ccb742a",
+   "es": "Porque hace calor",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a1-u15-invito"
+  },
+  {
+   "id": "9bae537c47",
+   "es": "Porque llueve",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2d971cc4e9",
+   "es": "Porque hace frío",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "45d3b07ba3",
+   "es": "Porque es invierno",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "92743e2e97",
+   "es": "Chiara escribe: «Fa caldo: c’è anche la piscina!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a1-u15-invito"
+  },
+  {
+   "id": "af1de9899f",
+   "es": "¿Cuándo es tu cumpleaños? (Responde que es el 1 de mayo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quando è il tuo compleanno?"
+  },
+  {
+   "id": "f9d9306d7e",
+   "es": "Mi cumpleaños es en enero.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Il mio compleanno è a gennaio."
+  },
+  {
+   "id": "893fb0f2ea",
+   "es": "Che tempo fa?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "73bd992879",
+   "es": "Preguntar y decir qué tiempo hace.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "727e03e1da",
+   "es": "Che tempo fa? es «¿qué tiempo hace?». Con fare: fa caldo, fa freddo. Sin fare: piove (llueve), nevica (nieva), c’è il sole (hay sol). Ojo: fa caldo es «hace calor», no tiene que ver con el caldo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f58f363819",
+   "es": "¿Qué tiempo hace? — Hace calor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Che tempo fa? — Fa caldo."
+  },
+  {
+   "id": "b864f5eadc",
+   "es": "Hoy llueve y hace frío.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Oggi piove e fa freddo."
+  },
+  {
+   "id": "3afa6e8822",
+   "es": "Preguntas che tempo fa?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "99e5bcc8e8",
+   "es": "Dices fa caldo, fa freddo, piove, nevica y c’è il sole.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d1f3bb33c9",
+   "es": "¿Qué significa «che tempo fa?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1935dcc107",
+   "es": "¿cuánto tiempo?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f6f34c9188",
+   "es": "El clima va con fare: fa caldo. Ho caldo es «tengo calor».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fa"
+  },
+  {
+   "id": "a172135aca",
+   "es": "En enero en Turín nieva.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A gennaio a Torino nevica."
+  },
+  {
+   "id": "21dc4b68bb",
+   "es": "El pronóstico del tiempo en una radio italiana.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a1-u15-meteo"
+  },
+  {
+   "id": "2a7dfeb2f2",
+   "es": "Radio",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.a1-u15-meteo"
+  },
+  {
+   "id": "7362689269",
+   "es": "¿Qué tiempo hace hoy en Milán?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a1-u15-meteo"
+  },
+  {
+   "id": "ce23dfb0de",
+   "es": "Llueve y hace frío",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a1-u15-meteo"
+  },
+  {
+   "id": "8da1998fd2",
+   "es": "Hay sol y hace calor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ef14ed7de9",
+   "es": "Nieva",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4a9364995c",
+   "es": "Hay viento y sol",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fe07103e70",
+   "es": "La radio dice: «Oggi a Milano piove e fa freddo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a1-u15-meteo"
+  },
+  {
+   "id": "521f1ff975",
+   "es": "¿Qué tiempo va a hacer mañana en Nápoles?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a1-u15-meteo"
+  },
+  {
+   "id": "05c02ab2ff",
+   "es": "Calor: veinticinco grados",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a1-u15-meteo"
+  },
+  {
+   "id": "670d1754f1",
+   "es": "Frío: cinco grados",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a487c20bd8",
+   "es": "Lluvia y viento",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8f8d9e9e07",
+   "es": "Nieve",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9598f1be8a",
+   "es": "La radio dice: «Domani a Napoli fa caldo: venticinque gradi!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a1-u15-meteo"
+  },
+  {
+   "id": "a5d97648e8",
+   "es": "¿Qué tiempo hace hoy? (Responde que hace frío y llueve.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Che tempo fa oggi?"
+  },
+  {
+   "id": "8b8e0d71f7",
+   "es": "Hace calor y hay sol.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Fa caldo e c'è il sole."
+  },
+  {
+   "id": "6fd03a4d88",
+   "es": "L'estate e l'inverno",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f02dafd1e5",
+   "es": "Hablar de las estaciones y del clima en cada una.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "737b458278",
+   "es": "Las estaciones: la primavera, l'estate (el verano, femenino), l'autunno y l'inverno. «En verano» es d'estate o in estate. Y recuerda: en la Argentina diciembre es verano; en Italia, invierno.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "860c02dd30",
+   "es": "En diciembre en Italia es invierno.",
+   "kinds": [
+    "example"
+   ],
+   "target": "A dicembre in Italia è inverno."
+  },
+  {
+   "id": "292820b3ab",
+   "es": "Nombras l'estate y l'inverno.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0b664a2790",
+   "es": "Comparas el clima de los dos hemisferios.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "02db4ce769",
+   "es": "¿Qué significa «l'estate»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1c5074a5a5",
+   "es": "el estado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e2e2fd0e5c",
+   "es": "la estación",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "77e7d8e7f0",
+   "es": "L'estate es «el verano» y es femenino: l'estate è calda.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "l'estate"
+  },
+  {
+   "id": "c736518985",
+   "es": "¿Qué significa «l'inverno»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "56f9530b2e",
+   "es": "el infierno",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4798aa5f95",
+   "es": "la primavera",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "363618d661",
+   "es": "En Italia en diciembre es invierno.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "In Italia a dicembre è inverno."
+  },
+  {
+   "id": "817bd4830a",
+   "es": "Giulia, en Turín, habla por video con Pablo, en Buenos Aires, en diciembre.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a1-u15-stagioni"
+  },
+  {
+   "id": "c6fcb8c1b2",
+   "es": "Pablo",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.a1-u15-stagioni"
+  },
+  {
+   "id": "d2b2eefc5f",
+   "es": "¿Qué estación es en Buenos Aires?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a1-u15-stagioni"
+  },
+  {
+   "id": "cd20b99e9b",
+   "es": "Verano: hace calor",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a1-u15-stagioni"
+  },
+  {
+   "id": "dae3966b88",
+   "es": "Invierno: hace frío",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6a49f30426",
+   "es": "Primavera: llueve",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6d900a6fa7",
+   "es": "Invierno: nieva",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e8a6bab96a",
+   "es": "Pablo dice: «Fa caldo! A dicembre qui è estate».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a1-u15-stagioni"
+  },
+  {
+   "id": "13a04e8c25",
+   "es": "¿Qué tiempo hace en Turín?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a1-u15-stagioni"
+  },
+  {
+   "id": "cd3c734ccc",
+   "es": "Hace frío y nieva",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a1-u15-stagioni"
+  },
+  {
+   "id": "ba1451261e",
+   "es": "Hace calor y hay sol",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "11e51ffc02",
+   "es": "Llueve, pero no hace frío",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a505b502eb",
+   "es": "Hace calor y llueve",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e310f111e6",
+   "es": "Giulia dice: «Qui a Torino è inverno: fa freddo e nevica!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a1-u15-stagioni"
+  },
+  {
+   "id": "f20b906c94",
+   "es": "¿Qué no pasa nunca en Buenos Aires, según Pablo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a1-u15-stagioni"
+  },
+  {
+   "id": "05472555bf",
+   "es": "No nieva",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a1-u15-stagioni"
+  },
+  {
+   "id": "ee2042f14b",
+   "es": "No llueve",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0636283254",
+   "es": "No hace calor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "34f93119b1",
+   "es": "No hay sol",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ffcc50e277",
+   "es": "Pablo dice: «A Buenos Aires non nevica mai».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a1-u15-stagioni"
+  },
+  {
+   "id": "6571447725",
+   "es": "En julio en la Argentina es invierno.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A luglio in Argentina è inverno."
+  },
+  {
+   "id": "a7e26cad2a",
+   "es": "¿Te gusta el invierno? (Responde que no, que te gusta el verano.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ti piace l'inverno?"
+  },
+  {
+   "id": "870bc1e120",
+   "es": "En invierno hace frío.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "D'inverno fa freddo."
+  },
+  {
+   "id": "2877714d51",
+   "es": "Ferragosto",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2c2f569056",
+   "es": "Entender fechas y avisos de días especiales en Italia.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f903918db0",
+   "es": "Fechas que vas a ver en Italia: il primo maggio, Ferragosto (il 15 agosto, en pleno verano) y Natale (il 25 dicembre). Esos días muchos negocios están cerrados: chiuso.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2f61aa1fe1",
+   "es": "Entiendes un aviso de cierre por un feriado.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4077a562d3",
+   "es": "Dices fechas especiales del año.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c3c8899c1a",
+   "es": "Las fechas llevan il: il 15 agosto, il primo maggio.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Il"
+  },
+  {
+   "id": "ef6d61853c",
+   "es": "¿Qué significa «il primo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "74bb6099e4",
+   "es": "el primo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5c732b82ea",
+   "es": "el último",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a3420268ed",
+   "es": "el segundo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bf3ea0ba45",
+   "es": "Un cartel en la puerta de una tienda de Florencia.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a1-u15-ferragosto"
+  },
+  {
+   "id": "1569ae1171",
+   "es": "¿Por qué está cerrada la tienda?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a1-u15-ferragosto"
+  },
+  {
+   "id": "552c8c6eba",
+   "es": "Porque el 15 de agosto es feriado",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a1-u15-ferragosto"
+  },
+  {
+   "id": "f440d45f80",
+   "es": "Porque es domingo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c366b7f3f5",
+   "es": "Porque es Navidad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7fd2165a3e",
+   "es": "El cartel dice: «Il 15 agosto è Ferragosto. In Italia è festa: il negozio è chiuso».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a1-u15-ferragosto"
+  },
+  {
+   "id": "4c32b1bfe8",
+   "es": "¿Qué tiempo hace en Ferragosto, según el cartel?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a1-u15-ferragosto"
+  },
+  {
+   "id": "0c06307d57",
+   "es": "Mucho calor",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a1-u15-ferragosto"
+  },
+  {
+   "id": "70145e6bdb",
+   "es": "Mucho frío",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "41e6e306de",
+   "es": "Llueve",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "52a5b43cb8",
+   "es": "El cartel dice: «Fa molto caldo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a1-u15-ferragosto"
+  },
+  {
+   "id": "d9996ec46b",
+   "es": "¿Qué hacen muchas familias?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a1-u15-ferragosto"
+  },
+  {
+   "id": "33b2cd3dbe",
+   "es": "Están de vacaciones",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a1-u15-ferragosto"
+  },
+  {
+   "id": "d761eb3b03",
+   "es": "Trabajan en la tienda",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e7e01c25a9",
+   "es": "Van a la escuela",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "32d7d72f46",
+   "es": "Están en casa por la lluvia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "affb64322d",
+   "es": "El cartel dice: «molte famiglie sono in vacanza».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a1-u15-ferragosto"
+  },
+  {
+   "id": "33cb6ef6f1",
+   "es": "¿Qué tiempo hace en Ferragosto? (Responde que hace mucho calor.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Che tempo fa a Ferragosto?"
+  }
+ ],
+ "stimuli": {
+  "it.stim.a1-u15-invito": {
+   "setting": "Chiara invita a sus amigos a su cumpleaños.",
+   "lines": [
+    "Ciao a tutti! Sabato 12 luglio è il mio compleanno.",
+    "Facciamo una festa a casa mia, alle otto.",
+    "Fa caldo: c’è anche la piscina!"
+   ]
+  },
+  "it.stim.a1-u15-meteo": {
+   "setting": "El pronóstico del tiempo en una radio italiana.",
+   "lines": [
+    "Radio: Buongiorno! Oggi a Milano piove e fa freddo.",
+    "Radio: A Roma c’è il sole, ma c’è vento.",
+    "Radio: Domani a Napoli fa caldo: venticinque gradi!"
+   ]
+  },
+  "it.stim.a1-u15-stagioni": {
+   "setting": "Giulia, en Turín, habla por video con Pablo, en Buenos Aires, en diciembre.",
+   "lines": [
+    "Giulia: Ciao Pablo! Che tempo fa a Buenos Aires?",
+    "Pablo: Fa caldo! A dicembre qui è estate.",
+    "Giulia: Qui a Torino è inverno: fa freddo e nevica!",
+    "Pablo: Che bello! A Buenos Aires non nevica mai."
+   ]
+  },
+  "it.stim.a1-u15-ferragosto": {
+   "setting": "Un cartel en la puerta de una tienda de Florencia.",
+   "lines": [
+    "Il 15 agosto è Ferragosto.",
+    "In Italia è festa: il negozio è chiuso.",
+    "Fa molto caldo e molte famiglie sono in vacanza.",
+    "Buone vacanze a tutti!"
+   ]
+  }
+ }
+}

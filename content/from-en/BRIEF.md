@@ -101,3 +101,26 @@ the French examples with these:
   "subjunctive", "future subjunctive", "personal infinitive", "contractions".
 - Validate with `npx tsx scripts/from-en-check.ts pt <your units>`. The French typography rules don't
   apply: use “curly quotes” in English.
+
+## Italian (it) — standard Italian course
+
+The course teaches **standard Italian** (tu for friends, Lei for formal). Everything above applies;
+replace the French examples with these:
+- What is hard for an English speaker: gender and agreement, articles (il/lo/la/i/gli/le, l'),
+  articulated prepositions (del, nella, sul…), essere vs avere as auxiliaries in the passato prossimo
+  (and agreement: sono andata), passato prossimo vs imperfetto, tu vs Lei (formal "you" uses the 3rd
+  person, capital L), dropped subject pronouns, reflexive verbs, the subjunctive (penso che sia),
+  the conditional, ci and ne, piacere ("mi piace" = it pleases me), double consonants (pala/palla,
+  caro/carro), c/g before e/i.
+- False friends from English: libreria ≠ library (biblioteca), attualmente ≠ actually (in realtà),
+  eventualmente ≠ eventually (alla fine), parenti ≠ parents (genitori), camera ≠ camera, fattoria ≠
+  factory (fabbrica), sensibile ≠ sensible, argomento ≠ argument, preservativo ≠ preservative,
+  morbido ≠ morbid, pretendere ≠ pretend, educato ≠ educated, magazzino ≠ magazine, stampa ≠ stamp,
+  confrontare ≠ confront, delusione ≠ delusion, annoiato ≠ annoyed, rumore ≠ rumor.
+- Cues in `exercise.source`: "(informal)" / "(formal)" for tu vs Lei, "(you all)" for voi, "(said by
+  a woman)" for sono stanca / sono andata / grazie mille, cara…, "(a woman)" for amica/professoressa,
+  "(men or a mixed group)" for loro/sono andati when gender matters.
+- Grammar terms: "present tense", "passato prossimo", "imperfetto", "future", "conditional",
+  "subjunctive", "articulated prepositions", "reflexive verbs", "direct/indirect object pronouns".
+- Validate with `npx tsx scripts/from-en-check.ts it <your units>`. The French typography rules don't
+  apply: use “curly quotes” in English.

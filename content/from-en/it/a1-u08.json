@@ -1,0 +1,163 @@
+{
+  "unit": "a1-u08",
+  "strings": {
+    "736dd50fb1": "Daily routine",
+    "fb2a96e85b": "Talk about your day: waking up, having breakfast, working or studying, with -are, -ere and -ire verbs.",
+    "d2fc731de2": "You can say what you do on a normal day with present-tense verbs (parlo, leggo, dormo) and with mi sveglio / mi alzo.",
+    "91d046b993": "Present tense: -are, -ere, -ire and reflexive verbs",
+    "46757395fc": "With io, almost all verbs end in -o: parlo, leggo, dormo. With tu they end in -i: parli, leggi, dormi. With lui / lei they end in -a (-are verbs) or in -e (-ere and -ire verbs): parla, legge, dorme. Reflexive verbs take mi in front, like “myself”: mi sveglio, mi alzo.",
+    "9c618adfd3": "I speak Italian.",
+    "f126859a53": "Do you speak Spanish?",
+    "9a9738d0a9": "In the morning I wake up at seven.",
+    "01e706454c": "I wake up",
+    "6234aad51f": "In the morning I wake up early.",
+    "73790952ae": "I get up",
+    "cd64510760": "I wake up and get up.",
+    "5c4e181ff5": "I have breakfast",
+    "40a8d2668d": "I eat breakfast",
+    "30e5042a2e": "I have breakfast at home.",
+    "b9c28a8ef5": "in the morning",
+    "208b49bfd4": "",
+    "d44715280d": "",
+    "261a474d63": "In the morning I have a coffee.",
+    "ff7ac10e3e": "in the evening",
+    "17e8703178": "at night",
+    "67af79456a": "",
+    "3f63325dfe": "In the evening I read a book.",
+    "a918a975a1": "I speak",
+    "90555be856": "I speak Italian and Spanish.",
+    "a3dd29ba23": "you speak",
+    "c155b471e0": "",
+    "e7d6fcb7cf": "Do you speak Italian?",
+    "c216485ce8": "he/she speaks",
+    "ba0b426bc8": "She speaks very well.",
+    "8535e86c81": "I read",
+    "ea6750e4e9": "I write",
+    "25b516d840": "I write with the pen.",
+    "1cd38de695": "I sleep",
+    "c2543b78a9": "I sleep eight hours.",
+    "1453ef1af5": "I drink",
+    "4134ebf366": "I eat",
+    "ea3dc747f1": "I eat",
+    "e1121e521c": "I'm eating a sandwich.",
+    "96c39f73a9": "I work",
+    "efaa0cd1de": "I work at home.",
+    "4274e500a4": "I study",
+    "8bb56aa5e6": "I study Italian every day.",
+    "d1b6e00f8d": "at home",
+    "6df536c8f6": "every day",
+    "75622e7e4d": "each day",
+    "c2cd01eb2b": "I study every day.",
+    "8d6b69638b": "always",
+    "d1cb4ddc40": "I always have breakfast.",
+    "e73c8c4f3a": "then",
+    "5ac675ba63": "afterwards",
+    "be41ef4074": "I have breakfast, then I work.",
+    "6e038f7dec": "Mi sveglio e mi alzo",
+    "6748ff21ad": "Talk about how your day starts.",
+    "9ac79763ba": "Waking up and getting up are reflexive in Italian: mi sveglio (“I wake up”), mi alzo (“I get up”). The mi works like “myself.” To have breakfast is faccio colazione (literally “I make breakfast”). La mattina means “in the morning.”",
+    "768335ee96": "I get up and have breakfast.",
+    "f166f93161": "You say that you wake up and get up.",
+    "28b2dabc45": "You say that you have breakfast with faccio colazione.",
+    "526768e6ce": "What does “mi alzo” mean?",
+    "0c901166a0": "What does “la mattina” mean?",
+    "ab9b9e8d07": "In the morning I have breakfast.",
+    "e232d70d17": "To have breakfast is fare colazione: io faccio colazione.",
+    "e469e3a14e": "In the morning I wake up and get up.",
+    "d2bf20b248": "Parlo, leggo, dormo",
+    "b640df09d9": "Use -are, -ere and -ire verbs with io.",
+    "45cb9f1eb9": "Italian verbs end in -are (parlare), -ere (leggere) or -ire (dormire). With io, all three end in -o: parlo, leggo, dormo (I speak, I read, I sleep).",
+    "8892e0e108": "I speak Italian.",
+    "66fcedd90c": "In the evening I read and then I sleep.",
+    "50abde0ad3": "You conjugate -are, -ere and -ire verbs with io.",
+    "8b13414343": "You say what you do in the evening.",
+    "185186f67f": "What does “leggo” mean?",
+    "a6d4f914c0": "What does “scrivo” mean?",
+    "3e3e42f415": "With io, the verb ends in -o: parlo.",
+    "d9ea343f72": "Tu parli? Lei parla",
+    "79dc5c3384": "Conjugate verbs with tu and with lui / lei.",
+    "277b3398bb": "With tu, the verb ends in -i: parli, leggi, dormi. With lui or lei it ends in -a for -are verbs (parla) and in -e for the others (legge, dorme). The ending shows who is doing the action, so you can drop the pronoun.",
+    "ff9ebe019d": "You ask questions with tu parli…?",
+    "8efd9d349a": "You talk about someone else with parla.",
+    "b6cbd953fd": "What does “parli” mean?",
+    "69ba834994": "What does “parla” mean?",
+    "6eb8c72388": "With tu, the verb ends in -i: parli.",
+    "2ae39e5639": "He speaks Italian and Spanish.",
+    "ee8c9dd9df": "Do you speak Italian? (Answer yes.)",
+    "ccce88b319": "Lavoro e studio",
+    "0e43777190": "Say what you do during the day.",
+    "61c088ed7e": "Lavoro means “I work” and studio “I study.” A casa means “at home” (and also “home,” as in going home): lavoro a casa. Mangio means “I eat” and bevo “I drink.”",
+    "37efdb07e5": "I study Italian and eat a sandwich.",
+    "3ad50a18be": "You say whether you work or study.",
+    "8adaccc61c": "You say what you eat and drink.",
+    "562e167480": "What does “studio” mean?",
+    "a87c4a22a1": "What does “mangio” mean?",
+    "3d204e4768": "Coffee is something you drink: bevo un caffè.",
+    "b10c0bd892": "Do you work or study? (Answer that you study.)",
+    "32af9847ad": "Ogni giorno",
+    "fcad55689e": "Describe your routine in order.",
+    "fdf9e850b2": "To talk about your day: ogni giorno (“every day”), sempre (“always”) and poi (“then”). Sempre goes after the verb: faccio sempre colazione (in English, “always” goes before it).",
+    "4fc08b973a": "You describe your routine with ogni giorno and poi.",
+    "a23dd94d23": "You put sempre after the verb.",
+    "e8c1300bc4": "What does “ogni giorno” mean?",
+    "0c308c32bb": "What does “poi” mean?",
+    "b4f2a3594c": "I wake up, have breakfast and then I study.",
+    "607c937456": "I always have breakfast at home.",
+    "d850a8d528": "Your routine",
+    "73d65ef4b0": "Describe what you do on a normal day: in the morning, afterwards and in the evening.",
+    "5ac70c17a1": "You use a reflexive verb (mi sveglio, mi alzo)",
+    "6ec8b238d7": "You say when (la mattina, la sera)",
+    "1f50985b6e": "I use mi sveglio and mi alzo.",
+    "9209f4347b": "I put my day in order with la mattina, poi and la sera."
+  },
+  "accepted": {
+    "mi sveglio": [
+      "I'm waking up"
+    ],
+    "mi alzo": [
+      "I'm getting up"
+    ],
+    "faccio colazione": [
+      "I eat breakfast",
+      "I'm having breakfast"
+    ],
+    "parlo": [
+      "I'm speaking",
+      "I talk"
+    ],
+    "parli": [
+      "you talk"
+    ],
+    "parla": [
+      "he speaks",
+      "she speaks",
+      "speaks"
+    ],
+    "leggo": [
+      "I'm reading"
+    ],
+    "mangio": [
+      "I'm eating"
+    ],
+    "bevo": [
+      "I'm drinking"
+    ],
+    "lavoro": [
+      "I'm working"
+    ],
+    "studio": [
+      "I'm studying"
+    ],
+    "dormo": [
+      "I'm sleeping"
+    ],
+    "poi": [
+      "afterwards",
+      "later"
+    ],
+    "la sera": [
+      "at night"
+    ]
+  },
+  "notes": "«como (de comer)» y «como» quedaron ambos «I eat» (el inglés no tiene la ambigüedad del español)."
+}

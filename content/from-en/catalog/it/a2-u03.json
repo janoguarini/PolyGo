@@ -1,0 +1,1589 @@
+{
+ "unit": "a2-u03",
+ "level": "A2",
+ "titleTarget": "Ristorante e albergo",
+ "strings": [
+  {
+   "id": "cca4cce8dd",
+   "es": "Restaurantes y hotel",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Ristorante e albergo"
+  },
+  {
+   "id": "2b51b7b7db",
+   "es": "Reservar una mesa o una habitación, pedir con cortesía (mi porta…?, potrei…?), entender el menú italiano y pagar la cuenta.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "bfa544fd4d",
+   "es": "Puedes reservar una habitación o una mesa, pedir en un restaurante con cortesía tratando de usted (Lei), entender el orden del menú y la cuenta (il coperto, la mancia) y pagar.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "174026f39d",
+   "es": "Pedidos corteses con Lei · potrei, mi porta…?",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "d41c6edfe1",
+   "es": "En el restaurante y en el hotel se trata de Lei (usted), con el verbo en tercera persona: mi porta il conto? (¿me trae la cuenta?), desidera? (¿qué desea?). Para pedir con cortesía: vorrei, potrei avere…? (¿podría tener…?), posso avere…? El menú italiano va en orden: primo (pasta o risotto), secondo (carne o pescado), contorno (la guarnición, aparte) y dolce. En la cuenta suele estar il coperto; la mancia (propina) no es obligatoria.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "efaa77ebba",
+   "es": "Quisiera reservar una habitación doble.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Vorrei prenotare una camera doppia."
+  },
+  {
+   "id": "2a186e4cb2",
+   "es": "¿Me trae la cuenta, por favor?",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Mi porta il conto, per favore?"
+  },
+  {
+   "id": "9bae19537d",
+   "es": "¿Podría tomar un agua?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Potrei avere un’acqua?"
+  },
+  {
+   "id": "2f005a4f22",
+   "es": "reservar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "prenotare"
+  },
+  {
+   "id": "863126b92e",
+   "es": "Quisiera reservar una mesa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vorrei prenotare un tavolo."
+  },
+  {
+   "id": "240da831bc",
+   "es": "reservé",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "ho prenotato"
+  },
+  {
+   "id": "5a8a9cd0e7",
+   "es": "Reservé una habitación.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho prenotato una camera."
+  },
+  {
+   "id": "b9fb66f51b",
+   "es": "habitación doble",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "camera doppia"
+  },
+  {
+   "id": "c3b2086ac0",
+   "es": "Quisiera una habitación doble.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vorrei una camera doppia."
+  },
+  {
+   "id": "bd53689935",
+   "es": "habitación simple",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "camera singola"
+  },
+  {
+   "id": "67530a747d",
+   "es": "habitación individual",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "camera singola"
+  },
+  {
+   "id": "afb5aba81a",
+   "es": "Reservé una habitación simple.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho prenotato una camera singola."
+  },
+  {
+   "id": "d01d3db53c",
+   "es": "incluido",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "compreso"
+  },
+  {
+   "id": "754a4942b6",
+   "es": "incluida",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "compreso"
+  },
+  {
+   "id": "04e1dfc928",
+   "es": "El servicio está incluido.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il servizio è compreso."
+  },
+  {
+   "id": "c2625e2543",
+   "es": "el segundo plato",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "il secondo"
+  },
+  {
+   "id": "90131b255f",
+   "es": "el plato principal",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "il secondo"
+  },
+  {
+   "id": "650d09534e",
+   "es": "De segundo pido el pollo.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Per secondo prendo il pollo."
+  },
+  {
+   "id": "e56d25f8a0",
+   "es": "la guarnición",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "il contorno"
+  },
+  {
+   "id": "537300ec76",
+   "es": "De guarnición, papas.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Come contorno, patate."
+  },
+  {
+   "id": "fa76389eee",
+   "es": "el postre",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "il dolce"
+  },
+  {
+   "id": "73b51b3b8d",
+   "es": "De postre, un tiramisú.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Per dolce, un tiramisù."
+  },
+  {
+   "id": "51b29124f6",
+   "es": "podría",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "potrei"
+  },
+  {
+   "id": "97cfc406fd",
+   "es": "¿Podría tomar un café?",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Potrei avere un caffè?"
+  },
+  {
+   "id": "04cdd600e1",
+   "es": "me trae",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "mi porta"
+  },
+  {
+   "id": "4bf3b48513",
+   "es": "¿me da…?",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "posso avere"
+  },
+  {
+   "id": "93a653189c",
+   "es": "¿puedo tener…?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "posso avere"
+  },
+  {
+   "id": "9538e06a51",
+   "es": "¿me puede dar…?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "posso avere"
+  },
+  {
+   "id": "92c222357e",
+   "es": "¿Me da un agua?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Posso avere un’acqua?"
+  },
+  {
+   "id": "4c42891f70",
+   "es": "mantequilla",
+   "kinds": [
+    "word.translation",
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "burro"
+  },
+  {
+   "id": "fafb36fc8c",
+   "es": "manteca",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "burro"
+  },
+  {
+   "id": "ff1a8cbad4",
+   "es": "Pan y mantequilla, por favor.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Pane e burro, per favore."
+  },
+  {
+   "id": "4e02f5f309",
+   "es": "el cubierto (cargo de mesa)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "il coperto"
+  },
+  {
+   "id": "90940c9dc5",
+   "es": "el cubierto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "il coperto"
+  },
+  {
+   "id": "19f4d3b664",
+   "es": "El cubierto cuesta dos euros.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Il coperto costa due euro."
+  },
+  {
+   "id": "312d60ea1b",
+   "es": "la propina",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "la mancia"
+  },
+  {
+   "id": "6de645e671",
+   "es": "propina",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la mancia"
+  },
+  {
+   "id": "d32718fde5",
+   "es": "La propina no es obligatoria.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La mancia non è obbligatoria."
+  },
+  {
+   "id": "7edfcb6405",
+   "es": "en efectivo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "in contanti"
+  },
+  {
+   "id": "e8d834298a",
+   "es": "Pago en efectivo.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Pago in contanti."
+  },
+  {
+   "id": "2fd9cfac65",
+   "es": "con tarjeta",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "con la carta"
+  },
+  {
+   "id": "de28953b39",
+   "es": "Vorrei prenotare",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5f1b5a64e4",
+   "es": "Reservar una habitación o una mesa.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9035cc3d93",
+   "es": "Prenotare es «reservar»: vorrei prenotare una camera doppia (doble) o singola (simple). Si algo está incluido, es compreso y concuerda: la colazione è compresa.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "93672f2009",
+   "es": "¿El desayuno está incluido?",
+   "kinds": [
+    "example"
+   ],
+   "target": "La colazione è compresa?"
+  },
+  {
+   "id": "608f510b90",
+   "es": "Reservas con vorrei prenotare…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "377e873dd0",
+   "es": "Preguntas qué está compreso.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5e18ca889c",
+   "es": "¿Qué significa «prenotare»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2a54933cbc",
+   "es": "prestar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "34318baaeb",
+   "es": "preguntar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0bd7d5534e",
+   "es": "Reservé una habitación por dos noches.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ho prenotato una camera per due notti."
+  },
+  {
+   "id": "b53f6fef00",
+   "es": "El desayuno está incluido.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "La colazione è compresa."
+  },
+  {
+   "id": "a2404fa20a",
+   "es": "Colazione es femenino singular: compresa.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "compresa"
+  },
+  {
+   "id": "f2d331f47f",
+   "es": "Una clienta llama a un hotel para reservar.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u3-prenotazione"
+  },
+  {
+   "id": "509b3c4e5d",
+   "es": "Hotel",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.a2-u3-prenotazione"
+  },
+  {
+   "id": "f851d9a83a",
+   "es": "Cliente",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.a2-u3-prenotazione"
+  },
+  {
+   "id": "5e8e864586",
+   "es": "¿Qué quiere reservar la clienta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u3-prenotazione"
+  },
+  {
+   "id": "5fce89f991",
+   "es": "Una habitación doble para el viernes y el sábado",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u3-prenotazione"
+  },
+  {
+   "id": "b531d1e4b9",
+   "es": "Una habitación simple para el sábado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8c233c234c",
+   "es": "Una mesa para dos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5cccbf7f4e",
+   "es": "Una habitación doble para una semana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "11a97fed13",
+   "es": "La clienta dice: «Vorrei prenotare una camera doppia per venerdì e sabato».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u3-prenotazione"
+  },
+  {
+   "id": "7792888a67",
+   "es": "¿Cuánto cuesta la habitación y qué incluye?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u3-prenotazione"
+  },
+  {
+   "id": "1a93a2cfef",
+   "es": "Noventa euros por noche, con desayuno",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u3-prenotazione"
+  },
+  {
+   "id": "07f8b5b0aa",
+   "es": "Nueve euros por noche, sin desayuno",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6310eb7c16",
+   "es": "Noventa euros las dos noches",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "11478b0b76",
+   "es": "Noventa euros, con cena",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e2ac16d75f",
+   "es": "En el hotel le dicen: «Sono novanta euro a notte, colazione compresa».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u3-prenotazione"
+  },
+  {
+   "id": "57ab8d7bb5",
+   "es": "¿Tiene reserva? (Responde que sí, que reservaste una habitación simple.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ha prenotato?"
+  },
+  {
+   "id": "86a45a0d81",
+   "es": "Il primo, il secondo",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9d3fcc6493",
+   "es": "Entender el orden del menú italiano.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "77a450d6cb",
+   "es": "El menú italiano va en orden: antipasto, primo (pasta o risotto), secondo (carne o pescado), contorno (la guarnición, que se pide aparte) y dolce (el postre). Muchos comen sólo un primo o un secondo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "09744783ad",
+   "es": "Lees un menú: primi, secondi, contorni, dolci.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d7e65f4755",
+   "es": "Pides un plato de cada parte.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "358f36230d",
+   "es": "¿Qué significa «il contorno»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ed2da21077",
+   "es": "el entorno",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "88d4763fc6",
+   "es": "la entrada",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7fc984c7a7",
+   "es": "Il contorno es la guarnición (papas, ensalada), que se pide aparte del secondo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "il contorno"
+  },
+  {
+   "id": "c3c7fa2950",
+   "es": "¿Qué significa «il dolce»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6d93074184",
+   "es": "el dulce de leche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "369879b804",
+   "es": "el azúcar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "205fedd031",
+   "es": "pasta o risotto",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "il primo"
+  },
+  {
+   "id": "03fa2ecd11",
+   "es": "carne o pescado",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "il secondo"
+  },
+  {
+   "id": "7181b789b6",
+   "es": "De guarnición pido papas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Come contorno prendo le patate."
+  },
+  {
+   "id": "85f0f618cf",
+   "es": "La carta de una trattoria de Bolonia.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u3-menu"
+  },
+  {
+   "id": "d527967aa2",
+   "es": "¿Qué hay de primer plato?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u3-menu"
+  },
+  {
+   "id": "33c6638c3f",
+   "es": "Espaguetis con tomate o risotto con hongos",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u3-menu"
+  },
+  {
+   "id": "f738b77c37",
+   "es": "Pollo al horno o pescado del día",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "58194dac4f",
+   "es": "Papas o ensalada",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b14f0a538d",
+   "es": "Tiramisú o panna cotta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "aa8084d611",
+   "es": "La carta dice: «Primi: spaghetti al pomodoro, risotto ai funghi».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u3-menu"
+  },
+  {
+   "id": "b7d71822b2",
+   "es": "¿Qué dice la carta del cubierto y del servicio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u3-menu"
+  },
+  {
+   "id": "ec7cec812e",
+   "es": "El cubierto cuesta 2 euros y el servicio está incluido",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u3-menu"
+  },
+  {
+   "id": "c4f6f902a9",
+   "es": "No hay cubierto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0832014b98",
+   "es": "El servicio cuesta 2 euros aparte",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1de97d0b31",
+   "es": "El cubierto está incluido en el postre",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9b9ae28b55",
+   "es": "La carta dice: «Coperto: 2 euro. Servizio compreso».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u3-menu"
+  },
+  {
+   "id": "bc948064b5",
+   "es": "¿Va a pedir postre? (Responde que sí, un tiramisú.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Prende un dolce?"
+  },
+  {
+   "id": "10de225790",
+   "es": "De postre, un helado.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Per dolce, un gelato."
+  },
+  {
+   "id": "168c4afa37",
+   "es": "Mi porta…? Potrei…?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1e56a183b9",
+   "es": "Pedir con cortesía tratando de usted.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ba814904e4",
+   "es": "Al mesero se le habla de Lei (usted), con el verbo en tercera persona: mi porta il conto? (¿me trae la cuenta?). Para pedir con cortesía: potrei avere…? o posso avere…? Y ojo: il burro es la mantequilla; el burro, el animal, es l’asino.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a777fc5acb",
+   "es": "Pides con mi porta…?, potrei avere…? y posso avere…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5288e22b42",
+   "es": "Sabes que burro es «mantequilla».",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "16bf979390",
+   "es": "¿Qué significa «burro»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4e05a32d02",
+   "es": "burro (el animal)",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a00d52243f",
+   "es": "queso",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "00e37ffae0",
+   "es": "pan",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a30eef4abe",
+   "es": "Falso amigo: il burro es la mantequilla.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "burro"
+  },
+  {
+   "id": "127bb611c9",
+   "es": "¿Qué significa «potrei»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "556c0a3e79",
+   "es": "pude",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "acf50c9a7b",
+   "es": "Una pareja llega a la trattoria y pide.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u3-tavolo"
+  },
+  {
+   "id": "57f4b9feb9",
+   "es": "Cameriere",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.a2-u3-tavolo"
+  },
+  {
+   "id": "d2cf135f98",
+   "es": "¿Qué pide la clienta para comer?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u3-tavolo"
+  },
+  {
+   "id": "05e2bf708d",
+   "es": "Un primer plato: espaguetis",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u3-tavolo"
+  },
+  {
+   "id": "53530ca2c6",
+   "es": "Un segundo: pollo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "582a7febc3",
+   "es": "Sólo pan y mantequilla",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6cd5bd6957",
+   "es": "Un postre",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "109ae54a99",
+   "es": "La clienta dice: «Per me un primo, gli spaghetti».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u3-tavolo"
+  },
+  {
+   "id": "3c506f7f0d",
+   "es": "¿Qué más le pide al mesero?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u3-tavolo"
+  },
+  {
+   "id": "cb2951be84",
+   "es": "Un poco de pan y mantequilla",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u3-tavolo"
+  },
+  {
+   "id": "35479e31f4",
+   "es": "La cuenta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7ad04eae26",
+   "es": "Más espaguetis",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9209ffd78e",
+   "es": "Un burro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "05ffd8179a",
+   "es": "La clienta dice: «mi porta anche un po’ di pane e burro?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u3-tavolo"
+  },
+  {
+   "id": "5e282d05f4",
+   "es": "¿Qué quiere tomar?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u3-tavolo"
+  },
+  {
+   "id": "591a4c0f6c",
+   "es": "Agua con gas",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u3-tavolo"
+  },
+  {
+   "id": "0012b4ad42",
+   "es": "Agua sin gas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e8b46fded5",
+   "es": "Vino",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e6e20bfa14",
+   "es": "Un café",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f526ac908c",
+   "es": "La clienta pregunta: «Potrei avere un’acqua frizzante?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u3-tavolo"
+  },
+  {
+   "id": "5d0f2c4c21",
+   "es": "¿Qué desea? (Pídele la cuenta al mesero con cortesía.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Desidera?"
+  },
+  {
+   "id": "3be60f80f7",
+   "es": "Il coperto e la mancia",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1caf6ff272",
+   "es": "Entender la cuenta y pagar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b85bba6805",
+   "es": "En la cuenta italiana suele aparecer il coperto, un cargo fijo por persona (como el cubierto en la Argentina). La mancia (propina) no es obligatoria. Se paga in contanti (en efectivo) o con la carta (con tarjeta).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d63add4565",
+   "es": "Entiendes il coperto y la mancia.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f94338c847",
+   "es": "Dices cómo pagas: in contanti, con la carta.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ab654fa770",
+   "es": "¿Qué significa «la mancia»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3d8393f8d6",
+   "es": "la mancha",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3e862f027a",
+   "es": "la manga",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "44cf70ab02",
+   "es": "¿Qué significa «in contanti»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5303bb3db3",
+   "es": "en cuotas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "452be53d36",
+   "es": "a crédito",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e784ae0b7e",
+   "es": "En la cuenta está también el cubierto.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Nel conto c’è anche il coperto."
+  },
+  {
+   "id": "6b850db6bc",
+   "es": "Una reseña de la trattoria en una aplicación de restaurantes.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u3-recensione"
+  },
+  {
+   "id": "4806ab2ff5",
+   "es": "¿Qué opina Valeria de la comida y del mesero?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u3-recensione"
+  },
+  {
+   "id": "423667692f",
+   "es": "La comida, riquísima; el mesero, muy simpático",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u3-recensione"
+  },
+  {
+   "id": "f65c96433b",
+   "es": "La comida, cara; el mesero, antipático",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "50f1ca37fd",
+   "es": "La comida, normal; el mesero, lento",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "be2834962c",
+   "es": "No habla de la comida",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "863eba1afc",
+   "es": "Valeria escribe: «Il cibo è buonissimo e il cameriere è molto simpatico».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u3-recensione"
+  },
+  {
+   "id": "e7a49fa50f",
+   "es": "¿Qué dice de la propina?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u3-recensione"
+  },
+  {
+   "id": "7cf4b1832f",
+   "es": "Que en Italia no es obligatoria, pero ellos la dejaron",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u3-recensione"
+  },
+  {
+   "id": "d501b05e06",
+   "es": "Que es obligatoria y la dejaron",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bbe017bb62",
+   "es": "Que no la dejaron",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2713102a08",
+   "es": "Que está incluida en el cubierto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f188895a28",
+   "es": "Valeria escribe: «La mancia? In Italia non è obbligatoria, ma noi l’abbiamo lasciata!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u3-recensione"
+  },
+  {
+   "id": "5e96f391c8",
+   "es": "¿Cómo quiere pagar la clienta del hotel?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u3-prenotazione"
+  },
+  {
+   "id": "2292b37af3",
+   "es": "Con tarjeta",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u3-prenotazione"
+  },
+  {
+   "id": "27dc98513a",
+   "es": "En efectivo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "442c22acd9",
+   "es": "Por transferencia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0be8237180",
+   "es": "Todavía no sabe",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b12f4deb16",
+   "es": "La clienta pregunta: «Posso pagare con la carta?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u3-prenotazione"
+  },
+  {
+   "id": "63254d9398",
+   "es": "¿Paga en efectivo? (Responde que no, que con tarjeta.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Paga in contanti?"
+  },
+  {
+   "id": "ddad19e3db",
+   "es": "¿Puedo pagar en efectivo?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Posso pagare in contanti?"
+  },
+  {
+   "id": "968727fd5a",
+   "es": "In albergo e al ristorante",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6a0c7c6f16",
+   "es": "Resolver una reserva y una comida de principio a fin.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8fb337dbfc",
+   "es": "Repasa todo el recorrido: reservar (ho prenotato un tavolo), pedir (per me un primo, mi porta…?), y pagar (il conto, con la carta). En el hotel: una camera singola o doppia, con la colazione compresa.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c6942e336a",
+   "es": "Reservé una mesa para dos.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Ho prenotato un tavolo per due."
+  },
+  {
+   "id": "374bda8495",
+   "es": "Quisiera una habitación simple, por favor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Vorrei una camera singola, per favore."
+  },
+  {
+   "id": "37ab5ed39c",
+   "es": "Haces una reserva completa.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5c257e671c",
+   "es": "Entiendes una reseña de un restaurante.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "54a5977974",
+   "es": "Quisiera una habitación simple para una persona.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vorrei una camera singola per una persona."
+  },
+  {
+   "id": "39441f9e70",
+   "es": "¿Qué significa «compreso»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "22e19cd545",
+   "es": "comprado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4f7d36232d",
+   "es": "comprendido (entendido)",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "553a9a3be1",
+   "es": "¿Cuánto pagaron Valeria y su acompañante?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u3-recensione"
+  },
+  {
+   "id": "cfa52021e6",
+   "es": "60 euros entre los dos, con el cubierto",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u3-recensione"
+  },
+  {
+   "id": "e148e23be5",
+   "es": "60 euros cada uno",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "890e13df61",
+   "es": "60 euros más el cubierto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e698f3145f",
+   "es": "16 euros en total",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "63971d437e",
+   "es": "Valeria escribe: «Il conto: 60 euro in due, con il coperto».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u3-recensione"
+  },
+  {
+   "id": "5fdf3bbedf",
+   "es": "¿Qué tiene de especial la habitación del hotel?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u3-prenotazione"
+  },
+  {
+   "id": "aed9782a98",
+   "es": "Tiene vista al mar",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u3-prenotazione"
+  },
+  {
+   "id": "544b5b0d80",
+   "es": "Es simple",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f2a772918b",
+   "es": "Tiene cocina",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "109ff219d7",
+   "es": "Es la más barata",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1946614513",
+   "es": "En el hotel dicen: «abbiamo una camera con vista sul mare».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u3-prenotazione"
+  },
+  {
+   "id": "f344569d1e",
+   "es": "¿El desayuno está incluido en el precio?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "La colazione è compresa nel prezzo?"
+  },
+  {
+   "id": "c718e4609f",
+   "es": "¿Cuántas noches? (Responde que dos noches, viernes y sábado.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quante notti?"
+  },
+  {
+   "id": "629af6cb16",
+   "es": "Un correo para reservar",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "1b347c03e2",
+   "es": "Escríbele a un hotel para reservar una habitación: qué habitación quieres, para qué días, y pregunta algo con cortesía.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "6975de5617",
+   "es": "Pides la reserva con vorrei prenotare…",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "5e191bfb3a",
+   "es": "Dices qué habitación (camera doppia / singola)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "260a31f549",
+   "es": "Saludo y pido con cortesía (vorrei, posso…?).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "0e4052fd47",
+   "es": "Digo qué habitación y para qué días.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "it.stim.a2-u3-prenotazione": {
+   "setting": "Una clienta llama a un hotel para reservar.",
+   "lines": [
+    "Hotel: Hotel Bellavista, buongiorno. Desidera?",
+    "Cliente: Buongiorno. Vorrei prenotare una camera doppia per venerdì e sabato.",
+    "Hotel: Sì, abbiamo una camera con vista sul mare. Sono novanta euro a notte, colazione compresa.",
+    "Cliente: Perfetto. Posso pagare con la carta?",
+    "Hotel: Certo. Mi dice il suo nome, per favore?"
+   ]
+  },
+  "it.stim.a2-u3-menu": {
+   "setting": "La carta de una trattoria de Bolonia.",
+   "lines": [
+    "Primi: spaghetti al pomodoro, risotto ai funghi.",
+    "Secondi: pollo arrosto, pesce del giorno.",
+    "Contorni: patate, insalata.",
+    "Dolci: tiramisù, panna cotta.",
+    "Coperto: 2 euro. Servizio compreso."
+   ]
+  },
+  "it.stim.a2-u3-tavolo": {
+   "setting": "Una pareja llega a la trattoria y pide.",
+   "lines": [
+    "Cameriere: Buonasera! Avete prenotato?",
+    "Cliente: Sì, un tavolo per due, a nome Rossi.",
+    "Cameriere: Prego, da questa parte. Cosa prendete?",
+    "Cliente: Per me un primo, gli spaghetti. E mi porta anche un po’ di pane e burro?",
+    "Cameriere: Certo! E da bere?",
+    "Cliente: Potrei avere un’acqua frizzante?"
+   ]
+  },
+  "it.stim.a2-u3-recensione": {
+   "setting": "Una reseña de la trattoria en una aplicación de restaurantes.",
+   "lines": [
+    "Siamo stati alla Trattoria da Gino sabato scorso.",
+    "Il cibo è buonissimo e il cameriere è molto simpatico.",
+    "Il conto: 60 euro in due, con il coperto.",
+    "La mancia? In Italia non è obbligatoria, ma noi l’abbiamo lasciata!"
+   ]
+  }
+ }
+}

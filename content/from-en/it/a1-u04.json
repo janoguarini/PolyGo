@@ -1,0 +1,162 @@
+{
+  "unit": "a1-u04",
+  "strings": {
+    "2634562768": "son",
+    "90a8f76cc1": "The family",
+    "35b0281fc8": "Name your family members, say how many brothers and sisters you have and what their names are.",
+    "93ef75e851": "You can introduce your family, say how many brothers and sisters you have and what your relatives are called.",
+    "ea556c06de": "Mio, mia and the article",
+    "854527f8ab": "Mio goes with masculine words and mia with feminine ones: it agrees with the person or thing you have, not with you. With one family member there's no article (mia madre), but there is one in the plural (i miei genitori) and with most other words (il mio amico).",
+    "a39811ab97": "My mom's name is Laura.",
+    "c63e4a0041": "My brother is ten years old.",
+    "70d5587f72": "My parents are from Rome.",
+    "d368c2ac7f": "family",
+    "5647efa911": "My family is small.",
+    "d99468a541": "mother",
+    "162e30509e": "mom",
+    "ad9b35ace0": "My mother is Italian.",
+    "26709765e7": "father",
+    "d193df4aee": "dad",
+    "7bb62879fb": "My father is Argentine.",
+    "beba3542d5": "parents (mom and dad)",
+    "6c40651d46": "parents",
+    "f04ce5c9de": "brother",
+    "020e857bd3": "I have a brother.",
+    "1fb08b3be9": "sister",
+    "567b4706cc": "My sister is fifteen years old.",
+    "a0e195ed18": "grandfather",
+    "6489433cfc": "My grandfather is eighty years old.",
+    "58c8652ae5": "grandmother",
+    "79fbe6e181": "My grandmother is from Naples.",
+    "646748a223": "I have a son.",
+    "3863120baa": "daughter",
+    "63d7cc607d": "She is my daughter.",
+    "07c5b2d2f7": "my (masculine)",
+    "eee1c1ade6": "my",
+    "6d8b96772f": "My brother is tall.",
+    "506c7d0bc0": "my (feminine)",
+    "a763f32712": "My sister is here.",
+    "c1b8cb30b0": "his/her name is",
+    "ec28323632": "My mother's name is Laura.",
+    "68bca10eea": "a (masculine)",
+    "161f0e5ed4": "a (feminine)",
+    "efb9098aef": "I have a sister.",
+    "9bf4699c9b": "only child",
+    "0806d2cb12": "I'm an only child.",
+    "2e1bb05051": "Madre e padre",
+    "8c225b7b14": "Name your close family.",
+    "2aa304bf9f": "Madre means “mother” and padre means “father.” Careful: genitori means “parents” (mom and dad). Parenti is a false friend: it means “relatives,” not “parents.”",
+    "e17e432d2a": "You name your mother, your father and your parents.",
+    "16a313551d": "You know that genitori means your parents.",
+    "de8afa88b2": "What does “famiglia” mean?",
+    "eda1d1414d": "What does “genitori” mean?",
+    "9b09ddd87a": "relatives",
+    "ad75374299": "siblings",
+    "77aa31ac8e": "grandparents",
+    "ace699a433": "Genitori are your father and mother. Relatives are parenti.",
+    "ee3d80cbf3": "My family",
+    "ad1512831f": "Famiglia takes the article: la mia famiglia.",
+    "797f107c7e": "My parents",
+    "0ebb85408d": "In the plural, the possessive takes the article: i miei genitori.",
+    "b631df6a1a": "Fratelli e sorelle",
+    "7d80ca4891": "Talk about your brothers and sisters.",
+    "e773529340": "Fratello means “brother” and sorella means “sister.” Use ho (I have) to say how many you have: ho un fratello, ho due sorelle. If you have no brothers or sisters: sono figlio unico (or figlia unica, for a woman).",
+    "e686c8adeb": "I have a brother and a sister.",
+    "8b6052996b": "I'm an only child. (said by a woman)",
+    "b42763a18a": "You say how many brothers and sisters you have with ho.",
+    "ad30dedbf9": "You say you're an only child with figlio unico.",
+    "03e1081b4e": "What does “fratello” mean?",
+    "2beab4577c": "What does “sorella” mean?",
+    "bed7d176f0": "Fratello is masculine: un fratello. With a feminine word, it's una: una sorella.",
+    "3296d9b987": "I have two sisters.",
+    "a3fd186c09": "The plural of sorella is sorelle (-a → -e).",
+    "0c1ae76229": "Nonni e figli",
+    "cff313afda": "Talk about grandparents and children.",
+    "ed39676575": "Nonno and nonna are your grandparents; figlio and figlia, your son and daughter. Since almost everything in Italian switches between -o and -a, you can guess many feminine forms.",
+    "723e36bfbb": "You name your grandparents and your children.",
+    "8386983c9f": "You change -o to -a for the feminine.",
+    "c7851bd932": "What does “figlia” mean?",
+    "64179b3559": "My grandmother",
+    "4ed017cf90": "With one family member there's no article: mia nonna, not “la mia nonna.”",
+    "9d361f0fc7": "Mio, mia",
+    "de071eedff": "Use mio and mia with your family.",
+    "8e7fdb246d": "Mio goes with masculine words (mio padre, mio fratello) and mia with feminine ones (mia madre, mia sorella). With one family member, you don't use an article.",
+    "99bece63e3": "My sister is a student.",
+    "0e09e05250": "You choose mio or mia depending on the word.",
+    "aee98efc2e": "You don't use an article with one family member.",
+    "b84c703713": "What does “mia” mean?",
+    "764c4c7b78": "your",
+    "f0c2214718": "Fratello is masculine: mio fratello. No article, because it's one family member.",
+    "c5e71f9365": "my father",
+    "2fc3212b77": "my mother",
+    "bab55aeb64": "my brother",
+    "a332a12782": "my sister",
+    "b9fe0d110d": "No article (mia sorella), and age goes with ha.",
+    "263c3740f7": "Si chiama…",
+    "f527ce9e6c": "Say what your family members are called.",
+    "8f76fda06c": "To say someone else's name: si chiama + name. To ask: come si chiama tuo fratello?",
+    "ca9d9b3d3d": "What's your brother's name?",
+    "c80aa1d2ba": "You say someone's name with si chiama.",
+    "1d7d03c83d": "You introduce your family with names and ages.",
+    "915c619ff7": "What does “si chiama” mean?",
+    "522c7111ae": "For someone else: si chiama. Mi chiamo is only for yourself.",
+    "4c6d1abbb9": "My grandfather's name is Pietro.",
+    "64665d4e55": "What's your mother's name? (Answer that her name is Ana.)",
+    "7d79ebde53": "My brother's name is Luca.",
+    "94d51e2747": "In the feminine: figlia unica.",
+    "1beda43ddd": "Your family",
+    "d5dabc50e5": "Describe your family: who they are and what their names are. Use mio and mia.",
+    "69f5b2adf9": "You use mio or mia (mio padre, mia sorella…)",
+    "7dc0840ecb": "You say someone's name (si chiama…)",
+    "7fb6f38260": "I use mia with women and mio with men.",
+    "46aaab213a": "I say each person's name."
+  },
+  "accepted": {
+    "madre": [
+      "mom"
+    ],
+    "padre": [
+      "dad"
+    ],
+    "genitori": [
+      "mom and dad"
+    ],
+    "nonno": [
+      "grandpa"
+    ],
+    "nonna": [
+      "grandma"
+    ],
+    "figlio": [
+      "child"
+    ],
+    "figlia": [
+      "child"
+    ],
+    "mio": [
+      "my"
+    ],
+    "mia": [
+      "my"
+    ],
+    "si chiama": [
+      "is called",
+      "he is called",
+      "she is called"
+    ],
+    "un": [
+      "a",
+      "an",
+      "one"
+    ],
+    "una": [
+      "a",
+      "an",
+      "one"
+    ],
+    "famiglia": [
+      "the family"
+    ]
+  },
+  "notes": "Se agregó el falso amigo parenti ≠ parents en la intro y la explicación. «hermanos» como opción → «siblings»."
+}

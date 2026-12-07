@@ -1,0 +1,1610 @@
+{
+ "unit": "b1-u02",
+ "level": "B1",
+ "titleTarget": "Abitudini e passatempi",
+ "strings": [
+  {
+   "id": "2b5c916e9f",
+   "es": "Hábitos y pasatiempos",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Abitudini e passatempi"
+  },
+  {
+   "id": "9bcef178ca",
+   "es": "Habla de tus costumbres y pasatiempos, di desde cuándo haces algo (da quanto tempo?), qué empezaste o dejaste de hacer (ho cominciato a, ho smesso di) y cuánto tiempo se necesita (ci vuole, ci vogliono).",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "b4e3fa38f4",
+   "es": "Puedes hablar de tus costumbres y pasatiempos, decir desde cuándo haces algo y qué dejaste o empezaste a hacer.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "89014dee73",
+   "es": "Verbo + a / di + infinitivo · da + presente · ci vuole / ci vogliono",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "a6a25b781a",
+   "es": "Muchos verbos van con una preposición antes del infinitivo, y conviene aprenderlos juntos: cominciare a (empezar a), continuare a (seguir + gerundio: continuo a correre = sigo corriendo), imparare a (aprender a), tornare a (volver a: sono tornato a suonare), pero smettere di (dejar de: ho smesso di fumare). Para decir desde cuándo haces algo que todavía sigue, el italiano usa el presente + da, donde el español usa «llevar» o «hace… que»: studio italiano da due anni (llevo dos años estudiando italiano), da quanto tempo corri? (¿desde hace cuánto corres?). Si ya terminó, va el passato prossimo + per o fa: ho corso per due anni, ho smesso due anni fa. Ci vuole / ci vogliono expresan el tiempo o lo que hace falta: ci vuole un’ora (se tarda una hora), ci vogliono due mesi (se necesitan dos meses); el verbo concuerda con lo que se necesita. Stare per + infinitivo es «estar a punto de»: sto per uscire. Los reflexivos del tiempo libre (allenarsi, rilassarsi, annoiarsi, iscriversi) llevan el pronombre (mi alleno, ti annoi) y en pasado van con essere: mi sono iscritta.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "8c689fcb55",
+   "es": "Llevo dos años estudiando italiano.",
+   "kinds": [
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Studio italiano da due anni."
+  },
+  {
+   "id": "033b471cda",
+   "es": "Dejé de fumar en enero.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ho smesso di fumare a gennaio."
+  },
+  {
+   "id": "bb6f3a6e4f",
+   "es": "Para aprender a nadar se necesitan dos o tres meses.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Per imparare a nuotare ci vogliono due o tre mesi."
+  },
+  {
+   "id": "311fb18489",
+   "es": "pasatiempo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "passatempo"
+  },
+  {
+   "id": "0834a044f5",
+   "es": "hobby",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "passatempo"
+  },
+  {
+   "id": "4e0c5f35dc",
+   "es": "el pasatiempo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "passatempo"
+  },
+  {
+   "id": "00246c2fa7",
+   "es": "Mi pasatiempo favorito es pintar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il mio passatempo preferito è dipingere."
+  },
+  {
+   "id": "89505d8652",
+   "es": "empecé a",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ho cominciato a"
+  },
+  {
+   "id": "8d4f1ef431",
+   "es": "comencé a",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ho cominciato a"
+  },
+  {
+   "id": "cb8275d9ad",
+   "es": "Empecé a correr después de la universidad.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho cominciato a correre dopo l’università."
+  },
+  {
+   "id": "5750ae797d",
+   "es": "dejé de",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ho smesso di"
+  },
+  {
+   "id": "675397be75",
+   "es": "Dejé de mirar la tele a la noche.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Ho smesso di guardare la TV la sera."
+  },
+  {
+   "id": "1c41da9dac",
+   "es": "sigo (+ gerundio)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "continuo a"
+  },
+  {
+   "id": "e93247c8fc",
+   "es": "sigo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "continuo a"
+  },
+  {
+   "id": "e791d6bac6",
+   "es": "continúo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "continuo a"
+  },
+  {
+   "id": "a866165982",
+   "es": "Sigo corriendo aunque llueva.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Continuo a correre anche quando piove."
+  },
+  {
+   "id": "0fdb11821b",
+   "es": "¿desde hace cuánto?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "da quanto tempo?"
+  },
+  {
+   "id": "af9e30f3a0",
+   "es": "¿hace cuánto tiempo?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "da quanto tempo?"
+  },
+  {
+   "id": "ba3eebf5ea",
+   "es": "¿desde cuándo?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "da quanto tempo?"
+  },
+  {
+   "id": "006b552d5e",
+   "es": "¿Desde hace cuánto estudias italiano?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Da quanto tempo studi italiano?"
+  },
+  {
+   "id": "916994a80a",
+   "es": "se necesita (se tarda)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "ci vuole"
+  },
+  {
+   "id": "d39c85b7f6",
+   "es": "se necesita",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ci vuole"
+  },
+  {
+   "id": "61e7400a74",
+   "es": "se tarda",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ci vuole"
+  },
+  {
+   "id": "005d315ecd",
+   "es": "hace falta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ci vuole"
+  },
+  {
+   "id": "e56463f56b",
+   "es": "Se tarda una hora en llegar a Turín.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ci vuole un’ora per arrivare a Torino."
+  },
+  {
+   "id": "aa106d9635",
+   "es": "se necesitan",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ci vogliono"
+  },
+  {
+   "id": "2256b54bde",
+   "es": "hacen falta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ci vogliono"
+  },
+  {
+   "id": "38f7dab4f0",
+   "es": "Se necesitan dos meses para aprender a nadar.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Ci vogliono due mesi per imparare a nuotare."
+  },
+  {
+   "id": "fb1e9c0a61",
+   "es": "entrenar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "allenarsi"
+  },
+  {
+   "id": "11a739f9ab",
+   "es": "entrenarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "allenarsi"
+  },
+  {
+   "id": "14de1a8973",
+   "es": "Entreno tres veces por semana.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Mi alleno tre volte a settimana."
+  },
+  {
+   "id": "8980bb138a",
+   "es": "gimnasio",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "palestra"
+  },
+  {
+   "id": "2e9bddbae5",
+   "es": "el gimnasio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "palestra"
+  },
+  {
+   "id": "3602c8182a",
+   "es": "Voy al gimnasio después del trabajo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vado in palestra dopo il lavoro."
+  },
+  {
+   "id": "4533eba61a",
+   "es": "correr",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "correre"
+  },
+  {
+   "id": "6fe59e9507",
+   "es": "Los domingos voy a correr al parque.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La domenica vado a correre al parco."
+  },
+  {
+   "id": "3f5c5d6ba9",
+   "es": "nadar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "nuotare"
+  },
+  {
+   "id": "2c7583a422",
+   "es": "En verano me gusta nadar en el mar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "D’estate mi piace nuotare al mare."
+  },
+  {
+   "id": "5474f3b03f",
+   "es": "pintar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "dipingere"
+  },
+  {
+   "id": "b871bbfb29",
+   "es": "Empecé a pintar en marzo.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ho cominciato a dipingere a marzo."
+  },
+  {
+   "id": "41930ce4d1",
+   "es": "costumbre",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "word.accepted"
+   ],
+   "target": "abitudine"
+  },
+  {
+   "id": "d69b696dc8",
+   "es": "hábito",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "abitudine"
+  },
+  {
+   "id": "9356fa85f9",
+   "es": "la costumbre",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "abitudine"
+  },
+  {
+   "id": "e182893da7",
+   "es": "Correr a la mañana es una buena costumbre.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Correre la mattina è una buona abitudine."
+  },
+  {
+   "id": "d6a4c80d04",
+   "es": "aburrirse",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "annoiarsi"
+  },
+  {
+   "id": "91699c1d83",
+   "es": "En el gimnasio me aburro demasiado.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "In palestra mi annoio troppo."
+  },
+  {
+   "id": "29a8b25521",
+   "es": "relajarse",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "rilassarsi"
+  },
+  {
+   "id": "47c11791f7",
+   "es": "Cuando pinto me relajo muchísimo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Quando dipingo mi rilasso moltissimo."
+  },
+  {
+   "id": "824d95ce2d",
+   "es": "equipo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "squadra"
+  },
+  {
+   "id": "dda2730a7c",
+   "es": "el equipo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "squadra"
+  },
+  {
+   "id": "c7d8e54d5c",
+   "es": "Juego en un equipo de vóley.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Gioco in una squadra di pallavolo."
+  },
+  {
+   "id": "9aa3ac447d",
+   "es": "inscribirse",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "iscriversi"
+  },
+  {
+   "id": "4d36df6c04",
+   "es": "Me inscribí en un curso de natación.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Mi sono iscritta a un corso di nuoto."
+  },
+  {
+   "id": "a52cc66e00",
+   "es": "Da quanto tempo?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2b6b92144c",
+   "es": "Preguntar y decir desde cuándo haces algo y hablar de tus pasatiempos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2ec2564275",
+   "es": "Para algo que empezó en el pasado y sigue, el italiano usa el presente + da: studio italiano da due anni (llevo dos años estudiando italiano), vado in palestra da sei mesi. La pregunta es da quanto tempo? + presente: da quanto tempo corri? (¿desde hace cuánto corres?). No digas «ho studiato da due anni»: si la acción sigue, va el presente. Il passatempo es el pasatiempo y l’abitudine la costumbre o el hábito (es femenina: una buona abitudine, le abitudini).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8ad5621968",
+   "es": "¿Desde hace cuánto vas al gimnasio? — Desde hace seis meses.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Da quanto tempo vai in palestra? — Da sei mesi."
+  },
+  {
+   "id": "0a614390a3",
+   "es": "Mi pasatiempo favorito es correr.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Il mio passatempo preferito è correre."
+  },
+  {
+   "id": "f97fd4610c",
+   "es": "Preguntas da quanto tempo…? y respondes con el presente + da (corro da dieci anni).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "993f11242a",
+   "es": "Hablas de tus pasatiempos y costumbres con il passatempo y l’abitudine.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d744c61554",
+   "es": "¿Qué significa «da quanto tempo?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9f8db0cbad",
+   "es": "¿cuántas veces?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6814d7e9f4",
+   "es": "Si la acción sigue, presente + da: studio da due anni. Fa es «hace» para algo terminado (due anni fa) y tra es «dentro de».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "da"
+  },
+  {
+   "id": "91c7292d4a",
+   "es": "¿Desde hace cuánto vas al gimnasio?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Da quanto tempo vai in palestra?"
+  },
+  {
+   "id": "db5475612a",
+   "es": "Con da quanto tempo? se pregunta por algo que sigue, así que va el presente con tú: vai. Sei andato habla de algo terminado; vado es yo y andiamo nosotros.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vai"
+  },
+  {
+   "id": "dfff69f5cf",
+   "es": "Dos amigos de Torino, Davide y Elena, hablan del gimnasio.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u2-palestra"
+  },
+  {
+   "id": "63704e5863",
+   "es": "Elena",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.b1-u2-palestra"
+  },
+  {
+   "id": "f0d55a3c50",
+   "es": "¿Desde hace cuánto va Elena al gimnasio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u2-palestra"
+  },
+  {
+   "id": "87bf407411",
+   "es": "Desde hace seis meses",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u2-palestra"
+  },
+  {
+   "id": "607d33586a",
+   "es": "Desde hace un año",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2c7e56639b",
+   "es": "Desde hace tres meses",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "614ed8c739",
+   "es": "Ya no va",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "aca6f38cbe",
+   "es": "Elena responde «Da sei mesi. Ho cominciato a gennaio».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u2-palestra"
+  },
+  {
+   "id": "04dd4b031f",
+   "es": "Un periodista entrevista a Valentina antes de la maratón de Roma.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u2-maratona"
+  },
+  {
+   "id": "c09213cf20",
+   "es": "Valentina",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.b1-u2-maratona"
+  },
+  {
+   "id": "1d0d2f48f0",
+   "es": "¿Desde hace cuánto corre Valentina?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u2-maratona"
+  },
+  {
+   "id": "ddc54c0be1",
+   "es": "Desde hace diez años, después de la universidad",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u2-maratona"
+  },
+  {
+   "id": "b1ea9b8c4a",
+   "es": "Desde hace dos años",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "94f59c3c6c",
+   "es": "Desde que era niña",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "217b11446c",
+   "es": "Empezó este año",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a6b20dbb94",
+   "es": "Valentina dice «Corro da dieci anni. Ho cominciato a correre dopo l’università».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u2-maratona"
+  },
+  {
+   "id": "ace00d1e3e",
+   "es": "Di desde hace cuánto estudias italiano (Studio italiano da…).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Da quanto tempo studi italiano?"
+  },
+  {
+   "id": "49a533e85d",
+   "es": "Ho cominciato a, ho smesso di",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5e0be1da06",
+   "es": "Decir qué empezaste, dejaste, sigues o volviste a hacer.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2120bbcdcd",
+   "es": "Estos verbos llevan preposición antes del infinitivo: cominciare a (empezar a), continuare a (seguir haciendo: continuo a correre = sigo corriendo), tornare a (volver a: sono tornato a suonare), pero smettere di (dejar de: ho smesso di guardare la TV). En pasado, cominciare y smettere van con avere: ho cominciato, ho smesso (participio irregular de smettere, como messo). Ojo: el español «seguir» + gerundio en italiano es continuare a + infinitivo, no «seguo correndo».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2e394665dc",
+   "es": "Dices qué empezaste o dejaste con ho cominciato a y ho smesso di + infinitivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "dbe26e6cba",
+   "es": "Usas continuo a + infinitivo para «sigo + gerundio» y tornare a para «volver a».",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bed903b50a",
+   "es": "¿Qué significa «ho smesso di»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "792bdba591",
+   "es": "volví a",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "54ef2d2f86",
+   "es": "traté de",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0a878ca841",
+   "es": "Smettere va con di: ho smesso di guardare. Cominciare y continuare van con a.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "di"
+  },
+  {
+   "id": "1cd6154ddf",
+   "es": "Cominciare va con a, como en español: ho cominciato a dipingere.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "a"
+  },
+  {
+   "id": "e4e00aaedc",
+   "es": "Después de continuare a va el infinitivo: continuo a correre. El español usa el gerundio (sigo corriendo), el italiano no.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "correre"
+  },
+  {
+   "id": "1b3581234f",
+   "es": "En un foro, varias personas cuentan qué pasatiempo empezaron este año.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u2-forum"
+  },
+  {
+   "id": "0c92b4aaee",
+   "es": "¿Qué dejó de hacer Luca?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u2-forum"
+  },
+  {
+   "id": "82b13ec365",
+   "es": "Mirar la tele a la noche",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u2-forum"
+  },
+  {
+   "id": "4b6891dcc2",
+   "es": "Leer antes de dormir",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3adff10ff4",
+   "es": "Tocar la guitarra",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "98fc4ebe45",
+   "es": "Ir al gimnasio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e129c454e0",
+   "es": "Luca escribe «Ho smesso di guardare la TV la sera: adesso leggo un libro prima di dormire».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u2-forum"
+  },
+  {
+   "id": "326346212e",
+   "es": "¿Qué volvió a hacer Giorgio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u2-forum"
+  },
+  {
+   "id": "6638b2b56f",
+   "es": "Tocar la guitarra, después de veinte años",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u2-forum"
+  },
+  {
+   "id": "0e4f5ddd5c",
+   "es": "Pintar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bf4919d641",
+   "es": "Jugar al vóley",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f7e0091916",
+   "es": "Cocinar postres",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d811e141b3",
+   "es": "Giorgio escribe «Sono tornato a suonare la chitarra dopo vent’anni!»: tornare a = volver a.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u2-forum"
+  },
+  {
+   "id": "51f3f4e828",
+   "es": "Di qué empezaste a hacer este año (Ho cominciato a + infinitivo).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Che cosa hai cominciato a fare quest’anno?"
+  },
+  {
+   "id": "63e9660ce6",
+   "es": "Mi alleno, mi rilasso",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "35eaa47bfc",
+   "es": "Hablar del gimnasio y de cómo te sientes en tu tiempo libre con verbos reflexivos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a8268cf811",
+   "es": "Muchos verbos del tiempo libre son reflexivos y llevan mi, ti, si, ci, vi, si: allenarsi (entrenar: mi alleno), rilassarsi (relajarse: mi rilasso), annoiarsi (aburrirse: ti annoi?), iscriversi (inscribirse: mi iscrivo a un corso). Ojo: el italiano dice iscriversi a un corso (con a), el español «en un curso». En el passato prossimo van con essere y el participio concuerda: mi sono iscritta (ella), ci siamo allenati. Con un infinitivo, el pronombre se pega al final: puoi iscriverti, devo allenarmi. La palestra es el gimnasio (¡no la «palestra» de los debates!).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1e40ae4ee5",
+   "es": "Entreno en el gimnasio tres veces por semana.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mi alleno in palestra tre volte a settimana."
+  },
+  {
+   "id": "0d91e85a65",
+   "es": "Usas los reflexivos allenarsi, rilassarsi, annoiarsi e iscriversi con mi, ti, si…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4b2593cf4b",
+   "es": "Dices mi sono iscritto / iscritta a… en el pasado, con essere.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d3b019f894",
+   "es": "¿Qué significa «annoiarsi»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "50a11d1d70",
+   "es": "enojarse",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0b8c8f7c06",
+   "es": "cansarse",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cc5ab36046",
+   "es": "divertirse",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "349637dbbc",
+   "es": "Con io, el pronombre reflexivo es mi: mi alleno. Ti es tú, si él / ella y ci nosotros.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Mi"
+  },
+  {
+   "id": "06053102ce",
+   "es": "Iscriversi va con essere en el passato prossimo y el participio concuerda: mi sono iscritta (ella) o iscritto (él).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "iscritta"
+  },
+  {
+   "id": "df3f167a82",
+   "es": "¿Qué le recomienda Elena a Davide?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u2-palestra"
+  },
+  {
+   "id": "67be961c02",
+   "es": "Nadar e inscribirse a un curso a la noche",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u2-palestra"
+  },
+  {
+   "id": "00ce0d6d4d",
+   "es": "Correr en el parque",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5515f4d9f4",
+   "es": "Volver al gimnasio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a3efc469f5",
+   "es": "Jugar en un equipo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b81c1ca806",
+   "es": "Elena dice «Perché non provi a nuotare? In piscina mi rilasso moltissimo» y «Puoi iscriverti a un corso la sera».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u2-palestra"
+  },
+  {
+   "id": "90993b09bc",
+   "es": "Di qué haces para relajarte (Per rilassarmi…).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cosa fai per rilassarti?"
+  },
+  {
+   "id": "8879b52faf",
+   "es": "Correre, nuotare, dipingere",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2c15e4ead8",
+   "es": "Hablar de deportes y actividades, de tu equipo y de cuándo las haces.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "25e8a55d00",
+   "es": "Correre (correr), nuotare (nadar) y dipingere (pintar) son verbos de pasatiempo muy frecuentes. Dipingere es irregular en el participio: ho dipinto. Con correre se dice andare a correre (ir a correr). Con los días, el artículo indica costumbre: il lunedì nuoto (los lunes nado); sin artículo, un día concreto: lunedì nuoto (este lunes nado). La squadra es el equipo: gioco in una squadra di pallavolo, la mia squadra ha vinto. Para preguntar por la frecuencia: quante volte a settimana? (¿cuántas veces por semana?).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "21aa0e4991",
+   "es": "Los lunes nado y los viernes descanso.",
+   "kinds": [
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Il lunedì nuoto e il venerdì mi riposo."
+  },
+  {
+   "id": "ab8773e49b",
+   "es": "Hablas de deportes y pasatiempos con correre, nuotare y dipingere.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a68252ec39",
+   "es": "Usas il lunedì, il venerdì… para las costumbres y la squadra para tu equipo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5e73ccc09a",
+   "es": "¿Qué significa «dipingere»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "00abcbd19a",
+   "es": "dibujar en la computadora",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0d6f33a298",
+   "es": "escribir",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "30b154baed",
+   "es": "Para una costumbre, el día va con artículo: il lunedì (los lunes). Al, nel y del no se usan aquí.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Il"
+  },
+  {
+   "id": "8f51284643",
+   "es": "El equipo es la squadra. La palestra es el gimnasio y la piscina, la piscina.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "squadra"
+  },
+  {
+   "id": "e9e1610c15",
+   "es": "Cartel de un centro cultural de Perugia con los cursos del año.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u2-centro"
+  },
+  {
+   "id": "40a126a644",
+   "es": "¿Qué día es el curso de pintura?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u2-centro"
+  },
+  {
+   "id": "e3a2fdb5dc",
+   "es": "Los lunes, de 18 a 20",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u2-centro"
+  },
+  {
+   "id": "1e927a8f14",
+   "es": "Los miércoles y los viernes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "245c7c0135",
+   "es": "Los sábados a la mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6a64c00e27",
+   "es": "El cartel dice «Pittura: impara a dipingere con i colori a olio. Il lunedì dalle 18 alle 20».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u2-centro"
+  },
+  {
+   "id": "5f698914e7",
+   "es": "¿Qué dice el cartel del curso de teatro?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u2-centro"
+  },
+  {
+   "id": "5816917cd0",
+   "es": "Que no hace falta experiencia",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u2-centro"
+  },
+  {
+   "id": "96fd6709e8",
+   "es": "Que es sólo para niños",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "82bc0057e3",
+   "es": "Que es en la piscina",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bd820c14cc",
+   "es": "Que cuesta mucho",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d681b5a635",
+   "es": "Dice «cerchiamo persone per una nuova squadra di attori. Non ci vuole esperienza!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u2-centro"
+  },
+  {
+   "id": "271ab25c09",
+   "es": "¿Qué hace Anna este año?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u2-forum"
+  },
+  {
+   "id": "ec85b23399",
+   "es": "Juega en un equipo de vóley y entrena dos veces por semana",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u2-forum"
+  },
+  {
+   "id": "e5018c877e",
+   "es": "Pinta los fines de semana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b00b34ac90",
+   "es": "Hace yoga",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "65c87ed723",
+   "es": "Cocina postres",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a2b3be3c3d",
+   "es": "Anna escribe «Io mi sono iscritta a una squadra di pallavolo. Ci alleniamo il martedì e il giovedì».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u2-forum"
+  },
+  {
+   "id": "3cfc6ef1f3",
+   "es": "Di qué deporte te gusta más (Mi piace di più + infinitivo).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quale sport ti piace di più?"
+  },
+  {
+   "id": "fbc81a3b6c",
+   "es": "Ci vuole tempo",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f6940a3433",
+   "es": "Decir cuánto tiempo o qué se necesita para hacer algo y contar tus costumbres.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "60dd372f32",
+   "es": "Ci vuole y ci vogliono dicen el tiempo o lo que se necesita: ci vuole un’ora (se tarda una hora), ci vuole pazienza (hace falta paciencia), ci vogliono due mesi (se necesitan dos meses). El verbo concuerda con lo que se necesita: singular → ci vuole, plural → ci vogliono. Para decir a quién, se agrega el pronombre: mi ci vuole un’ora, ti ci vogliono quattro ore. Ahora combinas todo: da + presente para lo que sigue, ho cominciato a / ho smesso di para los cambios y continuo a para lo que no cambió.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "35f4ec7119",
+   "es": "Dices cuánto tiempo o qué se necesita con ci vuole (singular) y ci vogliono (plural).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "533e44fdc0",
+   "es": "Combinas da + presente, ho cominciato a, ho smesso di y continuo a para hablar de tus costumbres.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b59272fbaf",
+   "es": "¿Qué significa «ci vogliono»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ec8d05c060",
+   "es": "nos quieren",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "32a3c9a8b5",
+   "es": "Para aprender a nadar se necesitan dos meses.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Per imparare a nuotare ci vogliono due mesi."
+  },
+  {
+   "id": "2121ab0f75",
+   "es": "Due mesi es plural, así que es ci vogliono. Con singular sería ci vuole (ci vuole un mese).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vogliono"
+  },
+  {
+   "id": "8dc451d804",
+   "es": "Un’ora es singular: ci vuole. Voglio y vuoi son «quiero» y «quieres».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vuole"
+  },
+  {
+   "id": "f296eca2e9",
+   "es": "Para pintar hace falta paciencia.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Per dipingere ci vuole pazienza."
+  },
+  {
+   "id": "5e05e672de",
+   "es": "Pazienza es singular, así que es ci vuole. Sin ci, vuole significa «quiere».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ci vuole"
+  },
+  {
+   "id": "afc6f05baf",
+   "es": "¿Cuánto tarda Valentina en terminar la maratón?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u2-maratona"
+  },
+  {
+   "id": "2fb72448db",
+   "es": "Casi cuatro horas",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u2-maratona"
+  },
+  {
+   "id": "188feb3cab",
+   "es": "Dos horas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9f80d6d75b",
+   "es": "Más de cinco horas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f43e34963b",
+   "es": "Una hora",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1b3939bcf1",
+   "es": "El periodista pregunta «Quante ore ti ci vogliono…?» y Valentina responde «Quasi quattro ore».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u2-maratona"
+  },
+  {
+   "id": "804f4011f6",
+   "es": "¿Qué hace Valentina cuando llueve?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u2-maratona"
+  },
+  {
+   "id": "8cbb82b9c0",
+   "es": "Sigue corriendo igual",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u2-maratona"
+  },
+  {
+   "id": "e586c52271",
+   "es": "Descansa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f0c6346486",
+   "es": "Nada en la piscina",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "679d2c7700",
+   "es": "Dice «Correre è la mia abitudine preferita: continuo a farlo anche quando piove».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u2-maratona"
+  },
+  {
+   "id": "8fdb4b74f9",
+   "es": "¿Cuánto tiempo se necesita para aprender a nadar, según Elena?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u2-palestra"
+  },
+  {
+   "id": "a6a5c10447",
+   "es": "Dos o tres meses",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u2-palestra"
+  },
+  {
+   "id": "95917176cc",
+   "es": "Un año",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8bcd33155e",
+   "es": "Una semana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b364d9220b",
+   "es": "Seis meses",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "921467e701",
+   "es": "Davide pregunta «Ci vuole molto tempo per imparare?» y Elena responde «No, ci vogliono due o tre mesi».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u2-palestra"
+  },
+  {
+   "id": "0481bce5e7",
+   "es": "Di cuánto tardas (Ci vuole… / Ci vogliono…).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quanto tempo ci vuole per arrivare a casa tua dal lavoro?"
+  },
+  {
+   "id": "c0c088a1dd",
+   "es": "Mi pasatiempo",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "8d29a40d74",
+   "es": "Escribe sobre tu pasatiempo favorito (real o inventado): desde cuándo lo haces (da + tiempo), cómo empezaste, cada cuánto lo haces y cuánto tiempo o qué se necesita (ci vuole / ci vogliono).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "5b1ccdccdb",
+   "es": "Dices desde cuándo con da + tiempo (da due anni, da sei mesi…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "3994175636",
+   "es": "Usas cominciare a, smettere di o continuare a",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "1c9c65bc6d",
+   "es": "Dices qué se necesita con ci vuole o ci vogliono",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "b99b121f67",
+   "es": "Uso da + tiempo con el presente para lo que todavía hago.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "2cb49beacb",
+   "es": "Uso cominciare a, smettere di o continuare a + infinitivo.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "caa868d4dc",
+   "es": "Digo qué se necesita con ci vuole / ci vogliono.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "it.stim.b1-u2-palestra": {
+   "setting": "Dos amigos de Torino, Davide y Elena, hablan del gimnasio.",
+   "lines": [
+    "Davide: Elena, da quanto tempo vai in palestra?",
+    "Elena: Da sei mesi. Ho cominciato a gennaio e adesso mi alleno tre volte a settimana.",
+    "Davide: Io ho smesso di andarci l’anno scorso. Mi annoiavo troppo.",
+    "Elena: Perché non provi a nuotare? In piscina mi rilasso moltissimo.",
+    "Davide: Non so nuotare bene… Ci vuole molto tempo per imparare?",
+    "Elena: No, ci vogliono due o tre mesi. Puoi iscriverti a un corso la sera.",
+    "Davide: Va bene, ci provo! Ma continuo a correre la domenica al parco del Valentino.",
+    "Elena: Bravo! Così non smetti di fare sport."
+   ]
+  },
+  "it.stim.b1-u2-maratona": {
+   "setting": "Un periodista entrevista a Valentina antes de la maratón de Roma.",
+   "lines": [
+    "Giornalista: Valentina, da quanto tempo corri?",
+    "Valentina: Corro da dieci anni. Ho cominciato a correre dopo l’università.",
+    "Giornalista: Quante ore ti ci vogliono per finire la maratona?",
+    "Valentina: Quasi quattro ore. Non sono velocissima!",
+    "Giornalista: Ti alleni ogni giorno?",
+    "Valentina: No, mi alleno quattro volte a settimana. Il lunedì nuoto e il venerdì mi riposo.",
+    "Giornalista: E non ti annoi mai?",
+    "Valentina: Mai! Correre è la mia abitudine preferita: continuo a farlo anche quando piove."
+   ]
+  },
+  "it.stim.b1-u2-forum": {
+   "setting": "En un foro, varias personas cuentan qué pasatiempo empezaron este año.",
+   "lines": [
+    "Paolo: Ho cominciato a dipingere a marzo. Dipingo il fine settimana e mi rilasso moltissimo.",
+    "Anna: Io mi sono iscritta a una squadra di pallavolo. Ci alleniamo il martedì e il giovedì.",
+    "Luca: Ho smesso di guardare la TV la sera: adesso leggo un libro prima di dormire.",
+    "Marta: Continuo a fare yoga, ma ho cominciato anche a cucinare dolci. Ci vuole pazienza!",
+    "Giorgio: Sono tornato a suonare la chitarra dopo vent’anni!"
+   ]
+  },
+  "it.stim.b1-u2-centro": {
+   "setting": "Cartel de un centro cultural de Perugia con los cursos del año.",
+   "lines": [
+    "Corsi per adulti da ottobre a maggio.",
+    "Pittura: impara a dipingere con i colori a olio. Il lunedì dalle 18 alle 20.",
+    "Nuoto: corsi per tutti nella piscina comunale, il mercoledì e il venerdì.",
+    "Teatro: cerchiamo persone per una nuova squadra di attori. Non ci vuole esperienza!",
+    "Per iscriversi basta venire in segreteria a settembre.",
+    "Il primo incontro è gratis."
+   ]
+  }
+ }
+}

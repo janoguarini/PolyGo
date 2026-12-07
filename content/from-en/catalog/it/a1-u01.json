@@ -1,0 +1,1054 @@
+{
+ "unit": "a1-u01",
+ "level": "A1",
+ "titleTarget": "Saluti e presentazioni",
+ "strings": [
+  {
+   "id": "f09b2f0644",
+   "es": "Saludos y presentaciones",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Saluti e presentazioni"
+  },
+  {
+   "id": "caf7603fc1",
+   "es": "Saludar según la hora, despedirte, ser amable y presentarte.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "260f1a0548",
+   "es": "Puedes saludar según el momento del día, presentarte, preguntar cómo está alguien y responder con cortesía.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "cc1e1bdd7c",
+   "es": "Mi chiamo… (me llamo)",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "a3acef4389",
+   "es": "Para decir tu nombre se usa chiamarsi, igual que «llamarse»: mi chiamo Ana. Para preguntar el nombre a alguien de confianza: come ti chiami?",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "4cfdb5576f",
+   "es": "Me llamo Marco.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Mi chiamo Marco."
+  },
+  {
+   "id": "8da98da9a0",
+   "es": "¿Cómo te llamas?",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Come ti chiami?"
+  },
+  {
+   "id": "b21616f5f2",
+   "es": "hola (informal)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ciao"
+  },
+  {
+   "id": "b221d9dbb0",
+   "es": "hola",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "ciao"
+  },
+  {
+   "id": "2274631b81",
+   "es": "chau",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ciao"
+  },
+  {
+   "id": "266dd25dac",
+   "es": "chao",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ciao"
+  },
+  {
+   "id": "10bfac460b",
+   "es": "¡Hola, Marco!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ciao, Marco!"
+  },
+  {
+   "id": "b21b0777c6",
+   "es": "adiós",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "arrivederci"
+  },
+  {
+   "id": "2e3a688f44",
+   "es": "¡Adiós, señora!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Arrivederci, signora!"
+  },
+  {
+   "id": "c7079cc39a",
+   "es": "hasta pronto",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "a presto"
+  },
+  {
+   "id": "21673828ee",
+   "es": "¡Chao, hasta pronto!",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ciao, a presto!"
+  },
+  {
+   "id": "4f87498b67",
+   "es": "sí",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "sì"
+  },
+  {
+   "id": "b17b73ff16",
+   "es": "Sí, gracias.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sì, grazie."
+  },
+  {
+   "id": "9390298f3f",
+   "es": "no",
+   "kinds": [
+    "word.translation",
+    "word.accepted"
+   ],
+   "target": "no"
+  },
+  {
+   "id": "1b2d883c35",
+   "es": "No, gracias.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "No, grazie."
+  },
+  {
+   "id": "5ab4d7f1fc",
+   "es": "buenos días",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "buongiorno"
+  },
+  {
+   "id": "6fe7cefbdd",
+   "es": "¡Buenos días, profesor!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Buongiorno, professore!"
+  },
+  {
+   "id": "d3081631d7",
+   "es": "buenas tardes (al saludar)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "buonasera"
+  },
+  {
+   "id": "0de6a7102e",
+   "es": "buenas tardes",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "buonasera"
+  },
+  {
+   "id": "8cbbc6554f",
+   "es": "buenas noches",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "buonasera"
+  },
+  {
+   "id": "9b2dc3976d",
+   "es": "Buenas tardes, señora Rossi.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Buonasera, signora Rossi."
+  },
+  {
+   "id": "24a9c154f0",
+   "es": "buenas noches (al despedirse)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "buonanotte"
+  },
+  {
+   "id": "6ad59f5088",
+   "es": "¡Buenas noches, mamá!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Buonanotte, mamma!"
+  },
+  {
+   "id": "87d73033cc",
+   "es": "por favor",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "per favore"
+  },
+  {
+   "id": "9166164031",
+   "es": "Un café, por favor.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Un caffè, per favore."
+  },
+  {
+   "id": "3f8852329b",
+   "es": "gracias",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "grazie"
+  },
+  {
+   "id": "de16f48a13",
+   "es": "¡Gracias, Luca!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Grazie, Luca!"
+  },
+  {
+   "id": "847c9e5d00",
+   "es": "de nada",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "prego"
+  },
+  {
+   "id": "557d0044e9",
+   "es": "¡Gracias! — De nada.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Grazie! — Prego."
+  },
+  {
+   "id": "9126e47be7",
+   "es": "perdón (informal)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "scusa"
+  },
+  {
+   "id": "7864ddcc9f",
+   "es": "perdón",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "scusa"
+  },
+  {
+   "id": "dac13e7f94",
+   "es": "disculpá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "scusa"
+  },
+  {
+   "id": "147d195cf8",
+   "es": "disculpa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "scusa"
+  },
+  {
+   "id": "097fdf7493",
+   "es": "¡Perdón, Marta!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Scusa, Marta!"
+  },
+  {
+   "id": "cf64fa769b",
+   "es": "me llamo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "mi chiamo"
+  },
+  {
+   "id": "92f3bc50db",
+   "es": "Me llamo Giulia.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Mi chiamo Giulia."
+  },
+  {
+   "id": "90e09d730f",
+   "es": "¿cómo te llamas?",
+   "kinds": [
+    "word.translation",
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "come ti chiami?"
+  },
+  {
+   "id": "a89fe306bb",
+   "es": "¿cómo te llamás?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "come ti chiami?"
+  },
+  {
+   "id": "561a0d1d9c",
+   "es": "¡Hola! ¿Cómo te llamas?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ciao! Come ti chiami?"
+  },
+  {
+   "id": "4d17c35987",
+   "es": "mucho gusto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "piacere"
+  },
+  {
+   "id": "7ba55c25e9",
+   "es": "encantado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "piacere"
+  },
+  {
+   "id": "5b308c2d7d",
+   "es": "encantada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "piacere"
+  },
+  {
+   "id": "db73f80aa5",
+   "es": "Mucho gusto, yo soy Paolo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Piacere, io sono Paolo."
+  },
+  {
+   "id": "e9058ab198",
+   "es": "yo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "io"
+  },
+  {
+   "id": "6a1edcf228",
+   "es": "Yo me llamo Sara.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Io mi chiamo Sara."
+  },
+  {
+   "id": "bbeffe60c3",
+   "es": "¿cómo estás?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "come stai?"
+  },
+  {
+   "id": "3eaf2b8666",
+   "es": "¡Hola, Anna! ¿Cómo estás?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ciao, Anna! Come stai?"
+  },
+  {
+   "id": "48b3f8392f",
+   "es": "bien",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "bene"
+  },
+  {
+   "id": "b67505b071",
+   "es": "Estoy bien, gracias.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Sto bene, grazie."
+  },
+  {
+   "id": "6e52ce99f4",
+   "es": "muy",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "molto"
+  },
+  {
+   "id": "154e1e867e",
+   "es": "¡Muy bien!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Molto bene!"
+  },
+  {
+   "id": "9ba8596b81",
+   "es": "¿y tú?",
+   "kinds": [
+    "word.translation",
+    "word.accepted",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "e tu?"
+  },
+  {
+   "id": "3575616558",
+   "es": "y vos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "e tu?"
+  },
+  {
+   "id": "afbe146146",
+   "es": "y tú",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "e tu?"
+  },
+  {
+   "id": "675f3a86c4",
+   "es": "¿y vos?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "e tu?"
+  },
+  {
+   "id": "6003e56069",
+   "es": "Bien, gracias. ¿Y tú?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Bene, grazie. E tu?"
+  },
+  {
+   "id": "20af4511c7",
+   "es": "también",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "anche"
+  },
+  {
+   "id": "c62ca994ad",
+   "es": "Yo también estoy bien.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Anch’io sto bene."
+  },
+  {
+   "id": "c128e30b79",
+   "es": "Ciao y arrivederci",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "441bd07079",
+   "es": "Saludar y despedirte; decir sí y no.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f9107cf40e",
+   "es": "Ciao sirve para saludar y para despedirte entre amigos. Con alguien que no conoces, para despedirte usa arrivederci.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b6c01331d5",
+   "es": "Saludas y te despides con ciao.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e1ea8ada8e",
+   "es": "Te despides con arrivederci de alguien que no conoces.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "728d84468a",
+   "es": "Dices sì (con tilde) y no.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "017bd56748",
+   "es": "¿Qué significa «ciao»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d2406c38fa",
+   "es": "¿Qué muestra la imagen?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5311109144",
+   "es": "Sì lleva tilde, pero hacia el otro lado que en español: sì.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sì"
+  },
+  {
+   "id": "c20f2db3aa",
+   "es": "Escucha y elige lo que oyes",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fae62217be",
+   "es": "Une cada palabra con su significado",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "68e1933344",
+   "es": "Completa la frase",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "09a9207356",
+   "es": "Traduce al italiano",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "28f2690061",
+   "es": "Hasta pronto",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "a presto"
+  },
+  {
+   "id": "229892b5bf",
+   "es": "Adiós",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "arrivederci"
+  },
+  {
+   "id": "73fb2d8d74",
+   "es": "Arrivederci es la despedida neutra; ciao, la informal.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "arrivederci"
+  },
+  {
+   "id": "6690f60bf6",
+   "es": "Buongiorno y buonasera",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ca28df72e4",
+   "es": "Saludar según el momento del día.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "56ffaf850d",
+   "es": "Buongiorno se dice a la mañana y hasta media tarde. Desde la tarde se saluda con buonasera. Buonanotte es sólo para despedirte a la noche o antes de dormir.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b9e0493e19",
+   "es": "al irte a dormir",
+   "kinds": [
+    "example.note"
+   ],
+   "target": "Buonanotte, mamma!"
+  },
+  {
+   "id": "32e858ca1b",
+   "es": "Saludas con buongiorno a la mañana y con buonasera desde la tarde.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "341692700c",
+   "es": "Usas buonanotte sólo para despedirte a la noche.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0c80aeb52c",
+   "es": "¿Qué significa «buonasera»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b7806613a8",
+   "es": "Buenas tardes, señora Rossi. ¿Cómo está?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Buonasera, signora Rossi. Come sta?"
+  },
+  {
+   "id": "8152a1cf50",
+   "es": "Para saludar a la tarde o a la noche se usa buonasera; buonanotte es para despedirse.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Buonasera"
+  },
+  {
+   "id": "21aebc4838",
+   "es": "Buenos días",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "buongiorno"
+  },
+  {
+   "id": "ab586ba831",
+   "es": "Te vas a dormir: «¡Buenas noches, mamá!»",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Buonanotte, mamma!"
+  },
+  {
+   "id": "f8526f44b8",
+   "es": "Para despedirte a la noche se usa buonanotte; buonasera es para saludar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Buonanotte, mamma!"
+  },
+  {
+   "id": "5c939b70df",
+   "es": "Per favore y grazie",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3972d3719e",
+   "es": "Pedir por favor, agradecer y disculparte.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1f284de80f",
+   "es": "Grazie es gracias y prego, de nada. Scusa sirve para pedir perdón o llamar la atención de alguien de confianza.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a59aee93ad",
+   "es": "Pides algo con per favore.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6d1143f93f",
+   "es": "Agradeces con grazie y respondes prego.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e7ef8607c3",
+   "es": "Te disculpas con scusa.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e46b081dfe",
+   "es": "¿Qué significa «grazie»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1f5962dfc3",
+   "es": "¿Qué significa «prego»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c9a7c19dc4",
+   "es": "Prego se parece a «ruego», pero aquí significa «de nada».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "prego"
+  },
+  {
+   "id": "8e5116fbb7",
+   "es": "A: ¡Gracias! B: De nada.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A: Grazie! B: Prego."
+  },
+  {
+   "id": "3d03f6acd5",
+   "es": "Gracias",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "grazie"
+  },
+  {
+   "id": "6b433792c8",
+   "es": "De nada",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "prego"
+  },
+  {
+   "id": "3ab2b4a300",
+   "es": "Mi chiamo…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2c7d078336",
+   "es": "Decir tu nombre y preguntar el de otra persona.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4e2ba4a74d",
+   "es": "Mi chiamo + nombre es «me llamo». Para preguntar: come ti chiami? Al conocer a alguien se responde piacere.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "cdad59b249",
+   "es": "¡Mucho gusto!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Piacere!"
+  },
+  {
+   "id": "c83ed905db",
+   "es": "Te presentas con mi chiamo + tu nombre.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "39d9934d15",
+   "es": "Preguntas el nombre con come ti chiami?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1339b90e37",
+   "es": "Al conocer a alguien dices piacere.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2aa303fb3b",
+   "es": "¿Qué significa «mi chiamo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6edac05bba",
+   "es": "Se dice mi chiamo, como «me llamo». Io chiamo sería «yo llamo (a alguien)».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Mi"
+  },
+  {
+   "id": "ea74947052",
+   "es": "Ordena las palabras",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9153b8978b",
+   "es": "¿Qué significa «piacere»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "58e16ac24d",
+   "es": "Piacere significa «placer»: se usa como «mucho gusto».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "piacere"
+  },
+  {
+   "id": "81601f52b6",
+   "es": "Responde en italiano",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d1d0b6dc13",
+   "es": "¡Hola! ¿Cómo te llamas? (Responde que te llamas Ana.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ciao! Come ti chiami?"
+  },
+  {
+   "id": "38d7695e31",
+   "es": "También puedes decir sono Ana («soy Ana»).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Mi chiamo Ana."
+  },
+  {
+   "id": "8b7a3cba58",
+   "es": "Come stai?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "10562fcbf9",
+   "es": "Preguntar y responder cómo está alguien.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "35d578b3f1",
+   "es": "Come stai? es «¿cómo estás?» entre personas de confianza. Se responde bene (bien) o molto bene (muy bien), y se devuelve la pregunta con e tu?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "96a3e49d45",
+   "es": "Preguntas come stai? y respondes bene o molto bene.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b3f7fe6d61",
+   "es": "Devuelves la pregunta con e tu?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b8f0bfbd7d",
+   "es": "Dices «también» con anche.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "17199e47f5",
+   "es": "¿Qué significa «come stai?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "60197adbe3",
+   "es": "¿Qué significa «anche»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6beb90b5c2",
+   "es": "Muy bien, gracias.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Molto bene, grazie."
+  },
+  {
+   "id": "4cc65cecc9",
+   "es": "¡Hola! ¿Cómo estás?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ciao! Come stai?"
+  },
+  {
+   "id": "3fbb54f243",
+   "es": "Muy bien, ¿y tú?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Molto bene, e tu?"
+  }
+ ],
+ "stimuli": {}
+}

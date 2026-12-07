@@ -1,0 +1,1640 @@
+{
+ "unit": "b1-u11",
+ "level": "B1",
+ "titleTarget": "Opinioni e relazioni",
+ "strings": [
+  {
+   "id": "a42eddee79",
+   "es": "Opiniones y relaciones",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Opinioni e relazioni"
+  },
+  {
+   "id": "14322a3013",
+   "es": "Da tu opinión con argumentos (da un lato… dall’altro, sono contrario), convence a alguien, habla de la amistad y la confianza, e imagina situaciones con se avessi, se potessi, se fossi + andrei, comprerei.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "2a4cb92715",
+   "es": "Puedes dar una opinión con argumentos, aceptar o rechazar la de otra persona con cortesía e imaginar situaciones hipotéticas.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "131e441368",
+   "es": "Periodo ipotetico della possibilità · argumentar una opinión",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "c592d2f5a1",
+   "es": "Para imaginar algo posible pero poco probable, el italiano usa la misma estructura que el español: se + congiuntivo imperfetto + condizionale, como «si tuviera, iría». El congiuntivo imperfetto se forma con -assi, -essi, -issi (comprare → se comprassi, vincere → se vincessi, partire → se partissi), y los irregulares más frecuentes son avere → se avessi, potere → se potessi, essere → se fossi, fare → se facessi. En la otra parte va el condizionale: andare → andrei, comprare → comprerei, fare → farei, essere → sarei / sarebbe. El orden puede cambiar (andrei in Giappone, se avessi tempo). Error típico: nunca va condizionale después de se (*se avrei tempo), igual que en español no se dice «si tendría». Se fossi in te… es «yo que tú…». Compara con la condición real (A2): se piove, resto a casa (es probable); se avessi una barca, andrei in Sardegna (es imaginado). Para argumentar: secondo me (repaso), da un lato… dall’altro (por un lado… por otro), il vantaggio / lo svantaggio, sono contrario / contraria (estoy en contra), e invece o però para contrastar. Ojo con dos verbos: convincere qualcuno a fare qualcosa (ho convinto Marco a venire, sin «a» delante de la persona) y fidarsi di qualcuno (mi fido di te = confío en ti). Discutere es debatir o conversar sobre un tema; pelearse es litigare.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "ad9ea6295a",
+   "es": "Si tuviera tiempo, iría a Sicilia.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Se avessi tempo, andrei in Sicilia."
+  },
+  {
+   "id": "64b58a0601",
+   "es": "Yo que tú, hablaría con ella.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Se fossi in te, parlerei con lei."
+  },
+  {
+   "id": "db1c84802f",
+   "es": "Por un lado la ciudad es cómoda; por otro, es demasiado cara.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Da un lato la città è comoda, dall'altro è troppo cara."
+  },
+  {
+   "id": "554ffa395f",
+   "es": "la opinión",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "opinione"
+  },
+  {
+   "id": "e899b297eb",
+   "es": "parecer",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "opinione"
+  },
+  {
+   "id": "fa368cafc2",
+   "es": "¿Cuál es tu opinión?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Qual è la tua opinione?"
+  },
+  {
+   "id": "da85544205",
+   "es": "discutir",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "discutere"
+  },
+  {
+   "id": "0b614a3e2c",
+   "es": "debatir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "discutere"
+  },
+  {
+   "id": "0b11480c92",
+   "es": "hablar de un tema",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "discutere"
+  },
+  {
+   "id": "4b92056a4d",
+   "es": "Esta noche discutimos de política con los amigos.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Stasera discutiamo di politica con gli amici."
+  },
+  {
+   "id": "c139576c98",
+   "es": "pelearse",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "litigare"
+  },
+  {
+   "id": "7770280844",
+   "es": "pelear",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "litigare"
+  },
+  {
+   "id": "799a6a5304",
+   "es": "discutir fuerte",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "litigare"
+  },
+  {
+   "id": "07b69d20a3",
+   "es": "Mi hermana y yo nos peleamos ayer.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Io e mia sorella abbiamo litigato ieri."
+  },
+  {
+   "id": "e832263a65",
+   "es": "convencer",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "convincere"
+  },
+  {
+   "id": "a74db47108",
+   "es": "Quiero convencer a mi papá de venir a la fiesta.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Voglio convincere mio padre a venire alla festa."
+  },
+  {
+   "id": "73d78a0dd2",
+   "es": "ventaja",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "vantaggio"
+  },
+  {
+   "id": "8b6af852f9",
+   "es": "la ventaja",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "vantaggio"
+  },
+  {
+   "id": "e85c76724c",
+   "es": "El trabajo desde casa tiene muchas ventajas.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Il lavoro da casa ha molti vantaggi."
+  },
+  {
+   "id": "c47bfe6bd4",
+   "es": "desventaja",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "svantaggio"
+  },
+  {
+   "id": "737f03689b",
+   "es": "la desventaja",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "svantaggio"
+  },
+  {
+   "id": "45bd35581f",
+   "es": "Una desventaja de la ciudad es el tráfico.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Uno svantaggio della città è il traffico."
+  },
+  {
+   "id": "fe9b48009f",
+   "es": "estoy en contra",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "sono contrario"
+  },
+  {
+   "id": "a824f1d721",
+   "es": "Estoy en contra del trabajo desde casa.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Sono contrario al lavoro da casa."
+  },
+  {
+   "id": "8c0858af6b",
+   "es": "por un lado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "da un lato"
+  },
+  {
+   "id": "8b1d5faaea",
+   "es": "Por un lado la ciudad es cómoda; por otro, es cara.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Da un lato la città è comoda, dall'altro è cara."
+  },
+  {
+   "id": "3cb0b60b56",
+   "es": "por otro lado",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "dall'altro"
+  },
+  {
+   "id": "dc82e8a35f",
+   "es": "por otro",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "dall'altro"
+  },
+  {
+   "id": "1ad88306e7",
+   "es": "Por un lado tienes razón; por otro, no.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Da un lato hai ragione, dall'altro no."
+  },
+  {
+   "id": "68076fa6a1",
+   "es": "si tuviera",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "se avessi"
+  },
+  {
+   "id": "85107c58d1",
+   "es": "si pudiera",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "se potessi"
+  },
+  {
+   "id": "52218a036e",
+   "es": "Si pudiera, me iría a vivir a Nápoles.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Se potessi, andrei a vivere a Napoli."
+  },
+  {
+   "id": "02c8ddbe6a",
+   "es": "si fuera",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "se fossi"
+  },
+  {
+   "id": "071e3f2811",
+   "es": "si yo fuera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "se fossi"
+  },
+  {
+   "id": "24c7bada5c",
+   "es": "si tú fueras",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "se fossi"
+  },
+  {
+   "id": "9289756a92",
+   "es": "iría",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "andrei"
+  },
+  {
+   "id": "96b480643f",
+   "es": "yo iría",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "andrei"
+  },
+  {
+   "id": "6a0a13a609",
+   "es": "Si pudiera, iría a Japón.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Se potessi, andrei in Giappone."
+  },
+  {
+   "id": "ba74108016",
+   "es": "compraría",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "comprerei"
+  },
+  {
+   "id": "a7d40a089a",
+   "es": "yo compraría",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "comprerei"
+  },
+  {
+   "id": "66b44b719b",
+   "es": "Si tuviera mucho dinero, me compraría una casa en el mar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Se avessi tanti soldi, comprerei una casa al mare."
+  },
+  {
+   "id": "05878d591b",
+   "es": "amistad",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "amicizia"
+  },
+  {
+   "id": "57217b3dce",
+   "es": "la amistad",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "amicizia"
+  },
+  {
+   "id": "09543470b3",
+   "es": "La amistad es muy importante para mí.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "L'amicizia è molto importante per me."
+  },
+  {
+   "id": "6ca772ed75",
+   "es": "confiar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "fidarsi"
+  },
+  {
+   "id": "eb7be9666e",
+   "es": "tener confianza",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "fidarsi"
+  },
+  {
+   "id": "3888f17ff1",
+   "es": "Confío en ti.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Mi fido di te."
+  },
+  {
+   "id": "0e5ceb38d0",
+   "es": "respeto",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "rispetto"
+  },
+  {
+   "id": "2db00c4976",
+   "es": "el respeto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "rispetto"
+  },
+  {
+   "id": "315188096e",
+   "es": "Para mí, el respeto es lo más importante.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Per me il rispetto è la cosa più importante."
+  },
+  {
+   "id": "29a5747ce2",
+   "es": "Qual è la tua opinione?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f3fefdcabf",
+   "es": "Pedir y dar una opinión y hablar de ventajas y desventajas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3e4ff024ae",
+   "es": "Para pedir una opinión: qual è la tua opinione? (con Lei: qual è la Sua opinione?). Opinione es femenino: la mia opinione, le nostre opinioni. Para hablar de pros y contras: il vantaggio (la ventaja) y lo svantaggio (la desventaja), con plural vantaggi / svantaggi. Discutere significa debatir o conversar sobre un tema (discutiamo di politica), no necesariamente pelear. Para decir que estás en contra: sono contrario (o contraria, si eres mujer), con a + lo que rechazas: sono contrario al lavoro da casa. Lo contrario es sono favorevole (estoy a favor).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4208003ac6",
+   "es": "Pides y das una opinión (qual è la tua opinione? secondo me…) y hablas de vantaggi y svantaggi.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e7dfe82abe",
+   "es": "Dices que estás en contra con sono contrario / contraria a…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8b48900191",
+   "es": "¿Qué significa «opinione»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2c267c1691",
+   "es": "opción",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0e65916785",
+   "es": "operación",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "69b24c5b7a",
+   "es": "oposición",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "416d25d047",
+   "es": "¿Qué significa «svantaggio»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ebb6281e6a",
+   "es": "desventura",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "38d0b0a12a",
+   "es": "El trabajo desde casa tiene muchas ventajas: no pierdo tiempo en el tren.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il lavoro da casa ha molti vantaggi: non perdo tempo sul treno."
+  },
+  {
+   "id": "33d6d3b609",
+   "es": "No perder tiempo en el tren es algo bueno: un vantaggio. Después de molti va el plural: vantaggi.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vantaggi"
+  },
+  {
+   "id": "54eddd3ac0",
+   "es": "Mi hermana está en contra del trabajo desde casa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mia sorella è contraria al lavoro da casa."
+  },
+  {
+   "id": "ce274e1a98",
+   "es": "Contrario concuerda con la persona: mia sorella es femenino singular, así que contraria. Contrari y contrarie son plurales.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "contraria"
+  },
+  {
+   "id": "c3fce0e960",
+   "es": "Con noi el presente termina en -iamo: discutiamo. Discutere di qualcosa es hablar o debatir sobre un tema.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "discutiamo"
+  },
+  {
+   "id": "2024a920dc",
+   "es": "Para mí, el trabajo desde casa tiene muchas ventajas.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Secondo me il lavoro da casa ha molti vantaggi."
+  },
+  {
+   "id": "50b2b162f2",
+   "es": "Di una desventaja de la ciudad (Uno svantaggio è…).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qual è uno svantaggio della città?"
+  },
+  {
+   "id": "e619e960aa",
+   "es": "Da un lato… dall'altro",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5a4cf57780",
+   "es": "Comparar dos aspectos de un tema y convencer a alguien.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "85b7c0caaf",
+   "es": "Para ordenar un argumento con dos caras: da un lato… dall’altro (lato) = por un lado… por otro (lado). Dall’altro es la contracción da + l’altro, igual que en dall’ufficio. Para contrastar también sirven però, invece y comunque (repaso). Convincere es convencer; el participio es irregular: ho convinto. Ojo: delante de la persona no va «a» (ho convinto Marco, como invitare Marco), y lo que la persona hace va con a + infinitivo: ho convinto Marco a venire (lo convencí de venir).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "dfc658c6bb",
+   "es": "Ordenas un argumento con da un lato… dall’altro.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bd522a195f",
+   "es": "Convences a alguien con convincere qualcuno a + infinitivo, sin «a» delante de la persona.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7ca1c46b22",
+   "es": "¿Qué significa «da un lato»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "00957bfab2",
+   "es": "al lado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3b85fe8e6e",
+   "es": "de un lado a otro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5113b96811",
+   "es": "Por un lado es cómodo; por otro, es caro.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Da un lato è comodo, dall'altro è caro."
+  },
+  {
+   "id": "de31cd096f",
+   "es": "Da un lato se cierra con dall’altro (da + l’altro). Dell’altro (di + l’altro) y all’altro (a + l’altro) llevan otra preposición.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dall'altro"
+  },
+  {
+   "id": "b3202f24e8",
+   "es": "Después de voglio va el infinitivo: convincere. Fíjate: no hay «a» delante de mio padre, pero sí delante de lo que tiene que hacer (a venire).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "convincere"
+  },
+  {
+   "id": "1d454c1eb4",
+   "es": "En una clase de italiano en Bologna, la profesora Chiara modera un debate sobre trabajar desde casa.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u11-dibattito"
+  },
+  {
+   "id": "aafe393ff1",
+   "es": "¿Qué ventajas del trabajo desde casa menciona Giulia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u11-dibattito"
+  },
+  {
+   "id": "64173222a3",
+   "es": "No pierdes tiempo en el tren y organizas mejor el día",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u11-dibattito"
+  },
+  {
+   "id": "68b95bce3c",
+   "es": "Ganas más dinero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b687914fa2",
+   "es": "Ves más a tus colegas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "540891903c",
+   "es": "Duermes más horas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0f94e003bf",
+   "es": "Giulia dice: «Da un lato non perdi tempo sul treno, dall’altro puoi organizzare meglio la giornata».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u11-dibattito"
+  },
+  {
+   "id": "c7e76178d2",
+   "es": "¿Por qué Matteo está en contra?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u11-dibattito"
+  },
+  {
+   "id": "2b8f4e021d",
+   "es": "Porque en casa está siempre solo y no habla con sus colegas",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u11-dibattito"
+  },
+  {
+   "id": "b7adc43708",
+   "es": "Porque su casa es muy pequeña",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7d11341b07",
+   "es": "Porque no tiene computadora",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6b203b194e",
+   "es": "Porque prefiere viajar en tren",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d14cbf8485",
+   "es": "Matteo dice: «Io invece sono contrario. A casa sono sempre solo e non parlo con i colleghi».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u11-dibattito"
+  },
+  {
+   "id": "f3607f2a16",
+   "es": "Me convenciste: voy yo también.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi hai convinto: vengo anche io."
+  },
+  {
+   "id": "ba996cbd01",
+   "es": "Por un lado tienes razón; por otro, es demasiado caro.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Da un lato hai ragione, dall'altro è troppo caro."
+  },
+  {
+   "id": "21d0c7e584",
+   "es": "Responde si estás en contra o no (Sì, sono contrario… / No, non sono contrario…).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sei contrario al lavoro da casa?"
+  },
+  {
+   "id": "ba04fcca2b",
+   "es": "Se avessi tempo…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "07e6206a70",
+   "es": "Imaginar qué harías con se avessi / se potessi + condizionale.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6edb534915",
+   "es": "Para imaginar algo posible pero poco probable: se + congiuntivo imperfetto, y en la otra parte el condizionale. Es la misma estructura que en español: se avessi tempo, andrei in Sicilia = si tuviera tiempo, iría a Sicilia. Avere → se avessi (si tuviera), potere → se potessi (si pudiera), vincere → se vincessi (si ganara). El condizionale de los verbos en -are cambia la a por e: comprare → comprerei; andare es irregular: andrei. Nunca pongas condizionale después de se: *se avrei es tan incorrecto como «si tendría».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d2a8cbf874",
+   "es": "Si pudiera, me compraría una casa en el mar.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Se potessi, comprerei una casa al mare."
+  },
+  {
+   "id": "d56e3b0ceb",
+   "es": "Imaginas con se + congiuntivo imperfetto (se avessi, se potessi) + condizionale (andrei, comprerei).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "09282f3e45",
+   "es": "Nunca usas el condizionale después de se.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d6b7ae7164",
+   "es": "¿Qué significa «se avessi»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "83cd91e5f3",
+   "es": "si tengo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "505690d92c",
+   "es": "si tuve",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "81f94609b2",
+   "es": "si tendré",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d6c67b0415",
+   "es": "¿Qué significa «comprerei»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c87f5a3f15",
+   "es": "compraré",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1dd30ddb18",
+   "es": "compré",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cdf51b8807",
+   "es": "compraba",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "315eb647aa",
+   "es": "Si tuviera más dinero, me compraría un auto nuevo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Se avessi più soldi, comprerei una macchina nuova."
+  },
+  {
+   "id": "15af49945a",
+   "es": "Después de se, en una hipótesis, va el congiuntivo imperfetto: avessi. Avrei es condizionale y nunca va después de se.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "avessi"
+  },
+  {
+   "id": "b51570df93",
+   "es": "Con se potessi la otra parte va en condizionale: andrei (iría). Andrò es futuro y vado presente.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "andrei"
+  },
+  {
+   "id": "9da75c9d35",
+   "es": "A la hora del aperitivo en Napoli, tres amigos imaginan qué harían si ganaran la lotería.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u11-lotteria"
+  },
+  {
+   "id": "77551b3558",
+   "es": "¿Qué compraría Luca si ganara la lotería?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u11-lotteria"
+  },
+  {
+   "id": "326f0f100a",
+   "es": "Una casa frente al mar, en Amalfi",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u11-lotteria"
+  },
+  {
+   "id": "bd42052659",
+   "es": "Un auto deportivo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "aaf6929ece",
+   "es": "Un restaurante en Napoli",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "11a6d4985e",
+   "es": "Un boleto para Japón",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "db4fd4d668",
+   "es": "Luca dice: «Se vincessi alla lotteria, comprerei una casa sul mare, ad Amalfi».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u11-lotteria"
+  },
+  {
+   "id": "02ded97e15",
+   "es": "¿Qué haría Anna con mucho dinero?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u11-lotteria"
+  },
+  {
+   "id": "ded7a131a0",
+   "es": "Se iría a vivir un año a Japón",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u11-lotteria"
+  },
+  {
+   "id": "535bcc35c0",
+   "es": "Abriría un restaurante",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b4c3786fa6",
+   "es": "Se compraría una casa en Amalfi",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1932be7eaa",
+   "es": "Ayudaría a su familia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c1d85b3815",
+   "es": "Anna dice: «Se avessi tanti soldi, andrei a vivere in Giappone per un anno».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u11-lotteria"
+  },
+  {
+   "id": "c863084ad7",
+   "es": "Si pudiera, iría a Roma mañana.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Se potessi, andrei a Roma domani."
+  },
+  {
+   "id": "25395bca4c",
+   "es": "Di qué te comprarías (Se avessi tanti soldi, comprerei…).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cosa compreresti se avessi tanti soldi?"
+  },
+  {
+   "id": "ee5741ded4",
+   "es": "Se fossi in te",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "065a7c272d",
+   "es": "Dar consejos con se fossi in te y distinguir lo real de lo imaginado.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4b7b359b87",
+   "es": "Essere hace se fossi (si fuera): se fossi ricco, non lavorerei. Se fossi in te… es la forma de decir «yo que tú» o «yo en tu lugar»: se fossi in te, parlerei con lei. Compara las dos condiciones. Si es real o probable, se + presente (A2): se piove, resto a casa. Si es imaginada o poco probable, se + congiuntivo imperfetto + condizionale: se fossi ricco, andrei in vacanza ogni mese. El condizionale de lavorare es lavorerei, el de parlare, parlerei: igual que comprerei.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c9c1868ce6",
+   "es": "Si fuera rico, no trabajaría más.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Se fossi ricco, non lavorerei più."
+  },
+  {
+   "id": "ba45893fe2",
+   "es": "Das consejos con se fossi in te + condizionale.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "baf3fcb9d1",
+   "es": "Distingues la condición real (se piove, resto) de la imaginada (se fossi ricco, andrei).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "40439fbb8c",
+   "es": "¿Qué significa «se fossi»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "61e9c02d60",
+   "es": "si fui",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d9e6c3a60a",
+   "es": "si soy",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ba03ae6f89",
+   "es": "si sería",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "84d0182227",
+   "es": "Yo que tú, la llamaría enseguida.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Se fossi in te, la chiamerei subito."
+  },
+  {
+   "id": "ea0914a3af",
+   "es": "Se fossi in te es «yo que tú». Después de se va el congiuntivo imperfetto fossi; sarei es condizionale.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fossi"
+  },
+  {
+   "id": "51e8359741",
+   "es": "En la hipótesis, la parte sin se va en condizionale: lavorerei (trabajaría). Lavorerò es futuro.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "lavorerei"
+  },
+  {
+   "id": "3d064efc8b",
+   "es": "¿Qué le responde Giulia a Matteo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u11-dibattito"
+  },
+  {
+   "id": "524e7f8f17",
+   "es": "Que puede ir a la oficina una o dos veces por semana",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u11-dibattito"
+  },
+  {
+   "id": "4e963e1854",
+   "es": "Que tiene razón y que ella también está en contra",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bb9e4eba11",
+   "es": "Que debe cambiar de trabajo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b284baa70d",
+   "es": "Que en casa nunca está solo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "786b8b90c8",
+   "es": "Giulia contesta: «Capisco, ma puoi andare in ufficio una o due volte alla settimana».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u11-dibattito"
+  },
+  {
+   "id": "ba0858cc0b",
+   "es": "¿Qué haría Marco si pudiera?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u11-lotteria"
+  },
+  {
+   "id": "6fdd1e9742",
+   "es": "Abriría un restaurante con su hermana",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u11-lotteria"
+  },
+  {
+   "id": "0129a87e76",
+   "es": "Viviría en Japón",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e2c6a172fb",
+   "es": "Dejaría su trabajo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7ba17690e2",
+   "es": "Marco dice: «Io invece aiuterei la mia famiglia. E se potessi, aprirei un ristorante con mia sorella».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u11-lotteria"
+  },
+  {
+   "id": "7b7cf3e7d5",
+   "es": "En un foro, varias personas discuten si es mejor vivir en la ciudad o en el campo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u11-forum"
+  },
+  {
+   "id": "3409f2914d",
+   "es": "¿Dónde viviría Federica si pudiera?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u11-forum"
+  },
+  {
+   "id": "06daf85289",
+   "es": "En un pueblo de las Marcas",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u11-forum"
+  },
+  {
+   "id": "09f4441652",
+   "es": "En el centro de Milano",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "23d25d4eb0",
+   "es": "En un apartamento en Roma",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ce803edb35",
+   "es": "Cerca del mar, en Sicilia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a1a8669fd4",
+   "es": "Federica escribe: «Se potessi, andrei a vivere in un paese delle Marche». Paese aquí es «pueblo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u11-forum"
+  },
+  {
+   "id": "b9763cdeeb",
+   "es": "Yo que tú, hablaría con él.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Parlerei con lui se fossi in te."
+  },
+  {
+   "id": "807bfd5a39",
+   "es": "Yo que tú, no compraría ese auto.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Se fossi in te, non comprerei quella macchina."
+  },
+  {
+   "id": "c86091defd",
+   "es": "Di adónde irías (Se fossi in Italia, andrei a…).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Se fossi in Italia adesso, dove andresti?"
+  },
+  {
+   "id": "50fa6f54eb",
+   "es": "Amicizia e rispetto",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5506d330e7",
+   "es": "Hablar de la amistad, la confianza y las peleas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8511dc2fa9",
+   "es": "L’amicizia es la amistad (femenino, como en español). Fidarsi di qualcuno es confiar en alguien: es reflexivo y lleva di, no in: mi fido di te (confío en ti), non si fida di nessuno. Litigare es pelearse o discutir fuerte (abbiamo litigato = nos peleamos), mientras que discutere puede ser sólo conversar sobre un tema. Il rispetto es el respeto: con rispetto, avere rispetto per qualcuno.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1613827b57",
+   "es": "Hablas de la amistad con amicizia, fidarsi di y rispetto.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "753a5b315a",
+   "es": "Distingues litigare (pelearse) de discutere (debatir).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "70b65b3ea5",
+   "es": "¿Qué significa «amicizia»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b895fc25b1",
+   "es": "enemistad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5618d7bb0d",
+   "es": "No confío en él.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Non mi fido di lui."
+  },
+  {
+   "id": "7f7e1e559f",
+   "es": "Fidarsi va con di: mi fido di te, non mi fido di lui. En español es «confiar en», pero en italiano nunca *fidarsi in.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "di"
+  },
+  {
+   "id": "cce38ce96d",
+   "es": "Ayer mi hermana y yo nos peleamos por una tontería.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ieri io e mia sorella abbiamo litigato per una cosa stupida."
+  },
+  {
+   "id": "858cd0ba44",
+   "es": "Después de abbiamo va el participio, no el infinitivo: litigato. Litigare se conjuga con avere: abbiamo litigato (nos peleamos).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "litigato"
+  },
+  {
+   "id": "4a25878e23",
+   "es": "Sofia le escribe a Paola, que responde una columna de consejos en una revista.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u11-lettera"
+  },
+  {
+   "id": "ec27bb536f",
+   "es": "¿Por qué Sofia y Elena no se hablan?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u11-lettera"
+  },
+  {
+   "id": "9008c929e9",
+   "es": "Se pelearon la semana pasada por una tontería",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u11-lettera"
+  },
+  {
+   "id": "705928f5f8",
+   "es": "Elena se mudó a otra ciudad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "38f28c5ff6",
+   "es": "Sofia se olvidó de su cumpleaños",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1082751895",
+   "es": "Elena tiene un trabajo nuevo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ce5c217560",
+   "es": "Sofia escribe: «La settimana scorsa abbiamo litigato per una cosa stupida e adesso non ci parliamo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u11-lettera"
+  },
+  {
+   "id": "b3c0dec56d",
+   "es": "¿Qué haría Sofia si fuera más valiente?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u11-lettera"
+  },
+  {
+   "id": "871bcd10f1",
+   "es": "La llamaría enseguida",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u11-lettera"
+  },
+  {
+   "id": "70a9473ea7",
+   "es": "Le escribiría una carta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "74f8d4d47f",
+   "es": "Iría a su casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f709af2762",
+   "es": "Le pediría ayuda a Paola",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b8a51860d3",
+   "es": "Sofia escribe: «Se fossi più coraggiosa, la chiamerei subito. Ma ho paura».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u11-lettera"
+  },
+  {
+   "id": "c1bf8d2d79",
+   "es": "¿Qué dice Irene de la vida en un pueblo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u11-forum"
+  },
+  {
+   "id": "03eb3281d9",
+   "es": "Es más lenta y la gente confía en ti",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u11-forum"
+  },
+  {
+   "id": "70c0ab2d39",
+   "es": "Es aburrida y cara",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "900bf53a4b",
+   "es": "No hay trabajo para nadie",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6755292bf5",
+   "es": "Sin auto no puedes hacer nada",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "306e403bbc",
+   "es": "Irene escribe: «la vita è più lenta e la gente si fida di te». Lo del auto lo dice Davide.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u11-forum"
+  },
+  {
+   "id": "0573c72c7c",
+   "es": "Confío en mis amigos.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mi fido dei miei amici."
+  },
+  {
+   "id": "0b5f1d8092",
+   "es": "Responde con una frase (Per me è importante il rispetto…).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Per te, cosa è più importante in un'amicizia?"
+  },
+  {
+   "id": "28b79a8e9a",
+   "es": "Da tu opinión sobre un tema (trabajar desde casa, vivir en la ciudad o en el campo…). Presenta una ventaja y una desventaja con da un lato… dall’altro, y di qué harías tú si pudieras elegir (se potessi…, se avessi…, + andrei, comprerei…).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "8bd302d6dd",
+   "es": "Das tu opinión (secondo me, per me, sono contrario…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "4252cbadc3",
+   "es": "Comparas dos aspectos con da un lato… dall'altro",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "fc33e0a60d",
+   "es": "Imaginas con se + avessi / potessi / fossi",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "f9caca72e1",
+   "es": "Doy mi opinión con secondo me o sono contrario / contraria.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "ac852d868d",
+   "es": "Comparo con da un lato… dall’altro y hablo de vantaggi y svantaggi.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "f7913e4524",
+   "es": "Después de se uso avessi, potessi o fossi, y en la otra parte el condizionale (andrei, farei).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "it.stim.b1-u11-dibattito": {
+   "setting": "En una clase de italiano en Bologna, la profesora Chiara modera un debate sobre trabajar desde casa.",
+   "lines": [
+    "Chiara: Oggi discutiamo una domanda: lavorare da casa è meglio? Qual è la vostra opinione?",
+    "Giulia: Secondo me ci sono molti vantaggi. Da un lato non perdi tempo sul treno, dall'altro puoi organizzare meglio la giornata.",
+    "Matteo: Io invece sono contrario. A casa sono sempre solo e non parlo con i colleghi.",
+    "Giulia: Capisco, ma puoi andare in ufficio una o due volte alla settimana.",
+    "Matteo: È vero, però per me lo svantaggio più grande è un altro: a casa lavoro sempre, anche la sera.",
+    "Chiara: Bene! Avete opinioni diverse. Grazie a tutti e due."
+   ]
+  },
+  "it.stim.b1-u11-lotteria": {
+   "setting": "A la hora del aperitivo en Napoli, tres amigos imaginan qué harían si ganaran la lotería.",
+   "lines": [
+    "Luca: Se vincessi alla lotteria, comprerei una casa sul mare, ad Amalfi.",
+    "Anna: Io no. Se avessi tanti soldi, andrei a vivere in Giappone per un anno.",
+    "Luca: E il lavoro?",
+    "Anna: Lo lascerei subito!",
+    "Marco: Io invece aiuterei la mia famiglia. E se potessi, aprirei un ristorante con mia sorella.",
+    "Anna: Che bello! Ma ti piace cucinare?",
+    "Marco: Moltissimo! E mia sorella è cuoca."
+   ]
+  },
+  "it.stim.b1-u11-forum": {
+   "setting": "En un foro, varias personas discuten si es mejor vivir en la ciudad o en el campo.",
+   "lines": [
+    "Federica: Da un lato la città offre tante cose, dall'altro è troppo cara e c'è troppo traffico.",
+    "Federica: Se potessi, andrei a vivere in un paese delle Marche.",
+    "Davide: Io sono contrario! In campagna mi annoierei, e senza macchina non puoi fare niente.",
+    "Irene: Io ho vissuto cinque anni in un paese vicino a Perugia: la vita è più lenta e la gente si fida di te.",
+    "Davide: Hai ragione, ma per il lavoro la città ha più vantaggi."
+   ]
+  },
+  "it.stim.b1-u11-lettera": {
+   "setting": "Sofia le escribe a Paola, que responde una columna de consejos en una revista.",
+   "lines": [
+    "Cara Paola,",
+    "ho un problema con la mia migliore amica, Elena: siamo amiche da quindici anni.",
+    "La settimana scorsa abbiamo litigato per una cosa stupida e adesso non ci sentiamo più.",
+    "Lei dice che non mi fido di lei, ma non è vero.",
+    "Se fossi più coraggiosa, la chiamerei subito. Ma ho paura.",
+    "Secondo te, un’amicizia così lunga può finire per una cosa così?"
+   ]
+  }
+ }
+}

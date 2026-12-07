@@ -1,11 +1,11 @@
 # Cursos para angloparlantes: francés, italiano, portugués, chino, alemán y japonés desde inglés
 
-Estado (2026-12-07): **francés y portugués listos en local** (traducidos, validados y con la carga
+Estado (2026-12-07): **francés, portugués e italiano listos en local** (traducidos, validados y con la carga
 probada en PGlite). Nada aplicado en producción. Los cursos están **ocultos**: salen con la versión
 nueva de la app, cuando el dueño lo decida.
 
 Archivos del francés:
-- Alta de cursos: `supabase/migrations/20270313120000_from_en_courses.sql` (fr-from-en y pt-from-en ocultos).
+- Alta de cursos: `supabase/migrations/20270313120000_from_en_courses.sql` (fr-from-en, pt-from-en e it-from-en ocultos).
 - Carga: `supabase/migrations/20270313120100_fr_from_en.sql` (9,9 MB: 42 unidades · 480 lecciones ·
   752 palabras · 4.198 ejercicios · 3.371 ítems, todo sin publicar). Se aplica por psql.
 - Publicación: `supabase/pending/20270313120200_publish_fr_from_en.sql` (no se aplica hasta la versión nueva).
@@ -17,7 +17,16 @@ Archivos del portugués: carga `supabase/migrations/20270313120300_pt_from_en.sq
 más content/pt-course.ts. Las notas en español dentro de un ejemplo («(lo dice Pedro)») pasan a
 «(said by Pedro)» (`targetNotes`; la voz no lee los paréntesis).
 
-Orden para aplicar (con autorización): 20270313120000 → 20270313120100 → 20270313120300 (psql, superan
+Archivos del italiano: carga `supabase/migrations/20270313120500_it_from_en.sql` (8,9 MB: 40 unidades ·
+460 lecciones · 700 palabras · 3.827 ejercicios · 2.742 ítems activos y 293 en draft) y publicación
+`supabase/pending/20270313120600_publish_it_from_en.sql`. Fuente: A1 U1–U12 del piloto más content/it-course.ts.
+El validador ignora los nombres propios del texto italiano («Martín», «Lucía»). Errores de la fuente que
+anotaron los traductores, en las `notes` de cada unidad (no corregidos en el curso desde español):
+«la veo» aceptado para lo vedo y «lo llamo» para la chiamo (A2 U10), «novia/prometida» para fidanzato
+(A2 U11), «me caí» para è caduto (A2 U5), «31 de junio» (A2 U9), «adesso non ci parliamo» que no está en
+el texto (B1 U11), «En 2022» para Pompeya (B1 U1), nel/nella con habitaciones contra «in cucina» (A1 U6).
+
+Orden para aplicar (con autorización): 20270313120000 → 20270313120100 → 20270313120300 → 20270313120500 (psql, superan
 el límite de la API). Las publicaciones, recién con la versión nueva de la app.
 
 **Decisión del dueño (2026-12-07):** «poner todos los idiomas que están en español en el inglés», para
@@ -28,7 +37,7 @@ Toda escritura en producción, despliegue o build pide autorización aparte.
 | Curso        | Prefijo | Niveles | Estado en la app |
 | ------------ | ------- | ------- | ---------------- |
 | `fr-from-en` | `fre`   | A1–B1   | oculto; listo en local |
-| `it-from-en` | `ite`   | A1–B1   | pendiente        |
+| `it-from-en` | `ite`   | A1–B1   | oculto; listo en local |
 | `pt-from-en` | `pte`   | A1–B1   | oculto; listo en local |
 | `zh-from-en` | `zhe`   | A1–B1   | pendiente        |
 | `de-from-en` | `dee`   | A1–B1   | pendiente (el alemán sigue oculto) |

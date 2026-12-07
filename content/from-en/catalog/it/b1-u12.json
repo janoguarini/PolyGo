@@ -1,0 +1,1789 @@
+{
+ "unit": "b1-u12",
+ "level": "B1",
+ "titleTarget": "Problemi e soluzioni",
+ "strings": [
+  {
+   "id": "40cb2b2d28",
+   "es": "Problemas y soluciones",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Problemi e soluzioni"
+  },
+  {
+   "id": "620f94bca9",
+   "es": "Explica un problema con conectores (anche se, perciò, dato che, nonostante), di qué es probable (forse, probabilmente), resuelve una avería con la garantía y el servicio al cliente, escribe un reclamo formal y ofrécete a ayudar con ci penso io.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "e9cdece5d5",
+   "es": "Puedes explicar un problema, presentar un reclamo formal y negociar una solución.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "31e3edf48d",
+   "es": "Conectores · probabilidad · ci y ne · el reclamo formal",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "b695bbc6a9",
+   "es": "Conectores para argumentar: dato che (ya que) da la causa y suele ir al principio: dato che è tardi, torno a casa. Perciò (por eso) da la consecuencia, como quindi (A2). Anche se (aunque) va SIEMPRE con indicativo: anche se piove, esco, mientras que en español es frecuente el subjuntivo («aunque llueva»). Nonostante es «a pesar de» delante de un sustantivo: nonostante il traffico, sono arrivato in tempo (con un verbo pide congiuntivo: nonostante sia tardi; aquí sólo lo reconoces). Probabilidad: forse (quizás) y probabilmente también van con indicativo (forse arriva domani = quizás llegue mañana); magari (A2) es más coloquial. Ci y ne reemplazan un complemento: ci = a eso / en eso (ci penso io = yo me encargo, literalmente «lo pienso yo»), ne = de eso (ne ho parlato con il capo = hablé de eso con el jefe). Para un reclamo formal se usa Lei: Gentile…, Le scrivo per segnalare un problema…, chiedo il rimborso / una soluzione, Cordiali saluti. Ojo con el falso amigo guasto: no es «gastado», sino «averiado»; danneggiato es «dañado» por un golpe.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "685be8d549",
+   "es": "Aunque llueva, salgo.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Anche se piove, esco."
+  },
+  {
+   "id": "a35d2eab59",
+   "es": "Ya que todavía está en garantía, quisiera el reembolso.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Dato che è ancora in garanzia, vorrei il rimborso."
+  },
+  {
+   "id": "b2fe7bb1ce",
+   "es": "Le escribo para informarle de un problema.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Le scrivo per segnalare un problema."
+  },
+  {
+   "id": "83b5f381c8",
+   "es": "aunque",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "anche se"
+  },
+  {
+   "id": "c9dde664cf",
+   "es": "incluso si",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "anche se"
+  },
+  {
+   "id": "a595289916",
+   "es": "El tren está retrasado, por eso llego tarde.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Il treno è in ritardo, perciò arrivo tardi."
+  },
+  {
+   "id": "2b26fc86ef",
+   "es": "ya que",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "dato che"
+  },
+  {
+   "id": "5db4206ea0",
+   "es": "puesto que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "dato che"
+  },
+  {
+   "id": "44e93e449c",
+   "es": "dado que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "dato che"
+  },
+  {
+   "id": "4367b531dc",
+   "es": "Ya que es tarde, vuelvo a casa.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Dato che è tardi, torno a casa."
+  },
+  {
+   "id": "1c389cb155",
+   "es": "a pesar de",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "nonostante"
+  },
+  {
+   "id": "40301526de",
+   "es": "A pesar del tráfico, llegué a tiempo.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Nonostante il traffico, sono arrivato in tempo."
+  },
+  {
+   "id": "7689da0297",
+   "es": "tal vez",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "forse"
+  },
+  {
+   "id": "b140b42f6c",
+   "es": "quizá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "forse"
+  },
+  {
+   "id": "0a9a7f2373",
+   "es": "No está aquí: quizás todavía está en una reunión.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Non è qui: forse è ancora in riunione."
+  },
+  {
+   "id": "e9588514ac",
+   "es": "probablemente",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "probabilmente"
+  },
+  {
+   "id": "1a1321dec8",
+   "es": "Probablemente llegan mañana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Probabilmente arrivano domani."
+  },
+  {
+   "id": "7aea994169",
+   "es": "queja",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "lamentela"
+  },
+  {
+   "id": "56c620ec51",
+   "es": "la queja",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "lamentela"
+  },
+  {
+   "id": "5160a8a433",
+   "es": "reclamo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "lamentela"
+  },
+  {
+   "id": "bce0d8941a",
+   "es": "Le escribí una queja al hotel.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho scritto una lamentela all’albergo."
+  },
+  {
+   "id": "47d32cc55c",
+   "es": "quejarse",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "lamentarsi"
+  },
+  {
+   "id": "c6940e0fb6",
+   "es": "Mi papá siempre se queja.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mio padre si lamenta sempre."
+  },
+  {
+   "id": "1f850fe872",
+   "es": "avisar (de un problema)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "segnalare"
+  },
+  {
+   "id": "6b446a6914",
+   "es": "avisar",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "segnalare"
+  },
+  {
+   "id": "21a26ca17f",
+   "es": "informar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "segnalare"
+  },
+  {
+   "id": "a1363e835d",
+   "es": "reportar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "segnalare"
+  },
+  {
+   "id": "207657a9aa",
+   "es": "averiado",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "guasto"
+  },
+  {
+   "id": "6a75fd81bb",
+   "es": "descompuesto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "guasto"
+  },
+  {
+   "id": "13e93fdf6f",
+   "es": "avería",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "guasto"
+  },
+  {
+   "id": "6b77f38cfb",
+   "es": "La lavadora está averiada.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "La lavatrice è guasta."
+  },
+  {
+   "id": "4d6fb6eae3",
+   "es": "dañado",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "danneggiato"
+  },
+  {
+   "id": "22733a2bde",
+   "es": "La computadora portátil llegó dañada.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il portatile è arrivato danneggiato."
+  },
+  {
+   "id": "00283e6c4c",
+   "es": "garantía",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "garanzia"
+  },
+  {
+   "id": "706250bc2b",
+   "es": "la garantía",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "garanzia"
+  },
+  {
+   "id": "8de16b0645",
+   "es": "La computadora portátil todavía está en garantía.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Il portatile è ancora in garanzia."
+  },
+  {
+   "id": "df348514de",
+   "es": "arreglar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "riparare"
+  },
+  {
+   "id": "1275f7f105",
+   "es": "reparar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "riparare"
+  },
+  {
+   "id": "096d189806",
+   "es": "Viene un técnico a arreglar la lavadora.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Viene un tecnico a riparare la lavatrice."
+  },
+  {
+   "id": "439c363507",
+   "es": "resolver",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "risolvere"
+  },
+  {
+   "id": "89ade739ff",
+   "es": "solucionar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "risolvere"
+  },
+  {
+   "id": "a83e12b47c",
+   "es": "Tenemos que resolver el problema.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Dobbiamo risolvere il problema."
+  },
+  {
+   "id": "e5283322c8",
+   "es": "servicio al cliente",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "assistenza clienti"
+  },
+  {
+   "id": "eac1a2fdea",
+   "es": "atención al cliente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "assistenza clienti"
+  },
+  {
+   "id": "7e1f3fa8b7",
+   "es": "Tengo que llamar al servicio al cliente.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Devo chiamare l'assistenza clienti."
+  },
+  {
+   "id": "5efb6fefae",
+   "es": "yo me encargo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ci penso io"
+  },
+  {
+   "id": "6bed37789b",
+   "es": "de eso me ocupo yo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ci penso io"
+  },
+  {
+   "id": "500bf0e428",
+   "es": "me ocupo yo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ci penso io"
+  },
+  {
+   "id": "a5c5e87a87",
+   "es": "Está bien, yo me encargo.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Va bene, ci penso io."
+  },
+  {
+   "id": "a99dd496f8",
+   "es": "hablé de eso",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ne ho parlato"
+  },
+  {
+   "id": "4341d43890",
+   "es": "lo hablé",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ne ho parlato"
+  },
+  {
+   "id": "a89705f367",
+   "es": "Hablé de eso con el jefe.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ne ho parlato con il capo."
+  },
+  {
+   "id": "1b6e96af5c",
+   "es": "Anche se piove",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3a259db0be",
+   "es": "Unir ideas con anche se, perciò y dato che.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4cf6dde40d",
+   "es": "Tres conectores para explicar un problema. Dato che (ya que) da la causa y suele ir al principio: dato che è tardi, torno a casa. Perciò (por eso) da la consecuencia, como quindi: il treno è in ritardo, perciò arrivo tardi. Anche se (aunque) presenta un obstáculo que no cambia nada, y va siempre con indicativo: anche se piove, esco. En español es frecuente el subjuntivo («aunque llueva»), pero en italiano no: nunca digas *anche se piova. Ojo: perché es «porque» (causa) y perciò, «por eso» (consecuencia).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7e5e7e4f29",
+   "es": "Das la causa con dato che y la consecuencia con perciò.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "903ec3f67a",
+   "es": "Usas anche se siempre con indicativo (anche se piove).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "aef2878643",
+   "es": "¿Qué significa «anche se»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d97d0133c0",
+   "es": "también si",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9f5f712fa8",
+   "es": "además",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c5482f55ba",
+   "es": "aun así",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9d25fb4fea",
+   "es": "¿Qué significa «perciò»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "45bbc6806c",
+   "es": "por qué",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c41b5c3149",
+   "es": "para eso",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e98bc86c88",
+   "es": "sin embargo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0c87853f67",
+   "es": "Aunque llueva, voy a correr.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Anche se piove, vado a correre."
+  },
+  {
+   "id": "ac6bbf4295",
+   "es": "Anche se presenta un obstáculo: llueve, pero igual voy a correr. Va con indicativo (piove), aunque en español digas «aunque llueva».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Anche se"
+  },
+  {
+   "id": "8c6d262847",
+   "es": "Llegar tarde es la consecuencia del retraso: perciò (por eso). Perché y dato che dan la causa, no la consecuencia.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "perciò"
+  },
+  {
+   "id": "a3ee7f3b86",
+   "es": "Dato che (ya que) da la causa al principio de la frase: es tarde, y por eso vuelvo a casa.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Dato che"
+  },
+  {
+   "id": "2fc04d8f3f",
+   "es": "Salgo aunque llueva.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Esco anche se piove."
+  },
+  {
+   "id": "04592eda87",
+   "es": "Aunque está cansada, trabaja hasta tarde.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Anche se è stanca, lavora fino a tardi."
+  },
+  {
+   "id": "e61df12f44",
+   "es": "Responde con anche se o con dato che (Sì, esco anche se piove / No, dato che piove…).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Esci anche se piove?"
+  },
+  {
+   "id": "3d6de0f8cf",
+   "es": "Forse, probabilmente",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9078494143",
+   "es": "Decir qué es probable y presentar un obstáculo con nonostante.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a537dceb3f",
+   "es": "Para hablar de lo probable: forse (quizás, tal vez) y probabilmente. En italiano van con indicativo: forse arriva domani (quizás llegue mañana). Magari (A2) es más coloquial y también puede ser «ojalá». Nonostante es «a pesar de» y va delante de un sustantivo: nonostante il traffico, sono arrivato in tempo. Compara: anche se + verbo (anche se c’è traffico…), nonostante + sustantivo (nonostante il traffico…).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0b0de87737",
+   "es": "Quizás todavía está en una reunión.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Forse è ancora in riunione."
+  },
+  {
+   "id": "d679cd335c",
+   "es": "Dices qué es probable con forse y probabilmente (con indicativo).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bbbd06f5c0",
+   "es": "Presentas un obstáculo con nonostante + sustantivo o anche se + verbo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "22105d219c",
+   "es": "¿Qué significa «forse»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e3dde84b8b",
+   "es": "fuerza",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5f14a26bd0",
+   "es": "pronto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "15f1ca1ce1",
+   "es": "¿Qué significa «nonostante»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "18d0184f71",
+   "es": "gracias a",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "187b0e497c",
+   "es": "además de",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "aa16cad018",
+   "es": "en lugar de",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2c944c4776",
+   "es": "Delante de un sustantivo (il traffico) va nonostante. Anche se necesita un verbo: anche se c’è traffico.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Nonostante"
+  },
+  {
+   "id": "da7c0eb680",
+   "es": "No sabemos dónde está: es una suposición, así que forse (quizás). Fíjate en que sigue el indicativo: è.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "forse"
+  },
+  {
+   "id": "17943dc0cd",
+   "es": "Marta le escribe a su colega Enrico desde el tren.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u12-messaggi"
+  },
+  {
+   "id": "241b9616d8",
+   "es": "¿Por qué Marta llega tarde a la reunión?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u12-messaggi"
+  },
+  {
+   "id": "c522e1af9e",
+   "es": "Porque su tren a Bologna tiene cuarenta minutos de retraso",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u12-messaggi"
+  },
+  {
+   "id": "f80bb4d9f0",
+   "es": "Porque perdió el tren",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ffbf1b1865",
+   "es": "Porque está enferma",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "76caec4881",
+   "es": "Porque olvidó los documentos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bf3ee79f45",
+   "es": "Marta escribe: «Il treno per Bologna è in ritardo di quaranta minuti, perciò arrivo tardi alla riunione».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u12-messaggi"
+  },
+  {
+   "id": "a706e8c2c8",
+   "es": "¿Qué propone Enrico?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u12-messaggi"
+  },
+  {
+   "id": "c4165812f1",
+   "es": "Pasar la reunión a las once",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u12-messaggi"
+  },
+  {
+   "id": "4f4231f061",
+   "es": "Cancelar la reunión",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "90ee3bc3e6",
+   "es": "Empezar sin los documentos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0c4b7ab4b0",
+   "es": "Hacer la reunión por videollamada",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bc7e351486",
+   "es": "Enrico escribe: «Forse è meglio spostare la riunione alle undici».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u12-messaggi"
+  },
+  {
+   "id": "4a72dede25",
+   "es": "Quizás el jefe también llega tarde.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Forse anche il capo arriva tardi."
+  },
+  {
+   "id": "8b8e52d5a3",
+   "es": "Responde con forse o probabilmente.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Domani piove?"
+  },
+  {
+   "id": "267020bdc9",
+   "es": "È guasta!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "904b6def45",
+   "es": "Explicar que algo está averiado o dañado y pedir que lo arreglen.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a445bff07f",
+   "es": "Guasto es un falso amigo: no significa «gastado», sino averiado, que no funciona (la lavatrice è guasta). Danneggiato es dañado por un golpe o un accidente (il pacco è arrivato danneggiato); rotto (A2) es roto. Si el aparato está in garanzia, lo arreglan gratis: riparare es arreglar o reparar. Para eso llamas a l’assistenza clienti (el servicio al cliente), que a menudo manda un tecnico (un técnico).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "eabd10c8b7",
+   "es": "Explicas una avería con guasto, danneggiato y non funziona.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1c8c821d29",
+   "es": "Pides ayuda a l’assistenza clienti y preguntas por la garanzia.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b17b57e8c7",
+   "es": "¿Qué significa «guasto»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d970369acb",
+   "es": "gastado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cfbbedae74",
+   "es": "sabroso",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "89d88a19b6",
+   "es": "La lavadora está averiada: ya no funciona.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "La lavatrice è guasta: non funziona più."
+  },
+  {
+   "id": "dce5413b21",
+   "es": "Guasto concuerda con lo que está averiado: la lavatrice es femenino singular, así que guasta.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "guasta"
+  },
+  {
+   "id": "0ed376833c",
+   "es": "Todavía está en garantía, así que no pago nada.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "È ancora in garanzia, quindi non pago niente."
+  },
+  {
+   "id": "799379f3db",
+   "es": "Essere in garanzia es estar en garantía: la reparación es gratis.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "garanzia"
+  },
+  {
+   "id": "ddda07a76e",
+   "es": "Giorgia llama al servicio al cliente porque su lavadora nueva está averiada.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u12-lavatrice"
+  },
+  {
+   "id": "c84ef980de",
+   "es": "¿Qué problema tiene Giorgia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u12-lavatrice"
+  },
+  {
+   "id": "c36cfb40a7",
+   "es": "Su lavadora tiene un mes y ya está averiada",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u12-lavatrice"
+  },
+  {
+   "id": "fd85e40a4a",
+   "es": "La lavadora llegó dañada",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "08b4589afc",
+   "es": "No tiene el ticket",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cea4239ad3",
+   "es": "La garantía terminó hace un mes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "95d7b666d0",
+   "es": "Giorgia dice: «Ho comprato una lavatrice un mese fa, ma è già guasta: non funziona più».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u12-lavatrice"
+  },
+  {
+   "id": "3e453bb26d",
+   "es": "¿Qué le dice el operador?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u12-lavatrice"
+  },
+  {
+   "id": "0fb5d5b62f",
+   "es": "Que primero tiene que ir un técnico, porque quizás se puede arreglar",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u12-lavatrice"
+  },
+  {
+   "id": "2841dd8ba4",
+   "es": "Que le cambian la lavadora enseguida",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6392003633",
+   "es": "Que la garantía no cubre el problema",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7f01183264",
+   "es": "Que tiene que llevar la lavadora a la tienda",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c0e8fd7b4a",
+   "es": "El operador dice: «Prima però deve venire un tecnico: forse si può riparare».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u12-lavatrice"
+  },
+  {
+   "id": "b08ae222a2",
+   "es": "Una tienda de electrónica de Bari le responde a un cliente que se quejó.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u12-negozio"
+  },
+  {
+   "id": "61703d1e87",
+   "es": "¿Qué le pasó a la computadora portátil del señor Rossi?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u12-negozio"
+  },
+  {
+   "id": "ad353211ff",
+   "es": "Llegó dañada, probablemente porque se cayó durante el transporte",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u12-negozio"
+  },
+  {
+   "id": "cae3f4127b",
+   "es": "Se rompió después de un año",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b84141890f",
+   "es": "Nunca llegó",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f53787c114",
+   "es": "Llegó sin batería",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0b2620c6ea",
+   "es": "La tienda escribe: «Il portatile che ha comprato è arrivato danneggiato: probabilmente è caduto durante il trasporto».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u12-negozio"
+  },
+  {
+   "id": "6fa466a802",
+   "es": "Di qué haces (Chiamo l’assistenza clienti…).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il tuo portatile è guasto. Cosa fai?"
+  },
+  {
+   "id": "1e864b9bee",
+   "es": "Le scrivo per segnalare…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1a933193f3",
+   "es": "Quejarte por escrito con un reclamo formal.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "fd3d864290",
+   "es": "En un reclamo formal se usa Lei: Gentile Direzione, Le scrivo per segnalare un problema… (le escribo para informarle de un problema), y al final Cordiali saluti. Segnalare es avisar o informar de un problema. Lamentarsi es quejarse; es reflexivo y lleva di: mi lamento del rumore, si lamenta sempre. La queja es la lamentela. Risolvere (resolver) tiene participio irregular: nessuno ha risolto il problema.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "62013cd16e",
+   "es": "Nadie resolvió el problema.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Nessuno ha risolto il problema."
+  },
+  {
+   "id": "66d84455a5",
+   "es": "Empiezas un reclamo formal con Gentile… Le scrivo per segnalare…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bd23f4de53",
+   "es": "Te quejas con lamentarsi di y cuentas lo que (no) se ha risolto.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "df18638730",
+   "es": "Le escribo para informarle de un problema con la habitación.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Le scrivo per segnalare un problema con la camera."
+  },
+  {
+   "id": "f651530a3a",
+   "es": "Después de per va un infinitivo: segnalare (avisar, informar). Segnalato es el participio.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "segnalare"
+  },
+  {
+   "id": "5f1bedd7d8",
+   "es": "Mi papá siempre se queja del tráfico.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mio padre si lamenta sempre del traffico."
+  },
+  {
+   "id": "66d554ace3",
+   "es": "Lamentarsi es reflexivo: (lui) si lamenta. Lamentela es el sustantivo (la queja) y lamento es la forma de io.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "lamenta"
+  },
+  {
+   "id": "cd5a2b17d0",
+   "es": "Después de ha va el participio, y el de risolvere es irregular: risolto.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "risolto"
+  },
+  {
+   "id": "0a8647c358",
+   "es": "¿Cuándo va a ir probablemente el técnico?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u12-lavatrice"
+  },
+  {
+   "id": "7eb9a5d76e",
+   "es": "El jueves por la mañana",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u12-lavatrice"
+  },
+  {
+   "id": "0145bed11b",
+   "es": "Hoy por la tarde",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a073367601",
+   "es": "Dentro de dos semanas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b335338386",
+   "es": "El operador dice: «Probabilmente giovedì mattina. Le scrivo un messaggio per confermare».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u12-lavatrice"
+  },
+  {
+   "id": "c55f2db9e0",
+   "es": "Lorenzo le escribe una queja formal a un hotel de Positano, en la costa amalfitana.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u12-albergo"
+  },
+  {
+   "id": "9b8606b1ef",
+   "es": "¿De qué se queja Lorenzo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u12-albergo"
+  },
+  {
+   "id": "cdcdee5854",
+   "es": "La habitación estaba sucia y el aire acondicionado no funcionaba",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u12-albergo"
+  },
+  {
+   "id": "08f1e8d832",
+   "es": "El hotel estaba lejos del mar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b5bd7068f7",
+   "es": "El personal fue maleducado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7bf0e01351",
+   "es": "No había desayuno",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "151201bf9a",
+   "es": "Lorenzo escribe: «Nonostante il prezzo alto, la camera era sporca e l’aria condizionata era guasta». Del personal dice que fue gentile.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u12-albergo"
+  },
+  {
+   "id": "cfa3ceec60",
+   "es": "¿Qué pide Lorenzo al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u12-albergo"
+  },
+  {
+   "id": "3fd91147bc",
+   "es": "Un reembolso parcial",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u12-albergo"
+  },
+  {
+   "id": "6182316f95",
+   "es": "Una habitación nueva",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "26ef4940b7",
+   "es": "Una disculpa por escrito",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6280283af7",
+   "es": "Una noche gratis",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "22de4c1749",
+   "es": "Lorenzo termina: «Perciò chiedo un rimborso parziale», porque «nessuno ha risolto il problema».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u12-albergo"
+  },
+  {
+   "id": "18b5d7275e",
+   "es": "Nadie resolvió el problema, por eso me quejo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Nessuno ha risolto il problema, perciò mi lamento."
+  },
+  {
+   "id": "f5a24255f9",
+   "es": "Escribe la primera frase de una queja formal (Le scrivo per segnalare…).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cosa scrivi all’inizio di una lamentela formale?"
+  },
+  {
+   "id": "57f77d91c6",
+   "es": "Ci penso io",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9756b2cb14",
+   "es": "Ofrecerte a resolver algo con ci penso io y contar con quién hablaste con ne.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2eb24c2963",
+   "es": "Ci y ne reemplazan algo que ya se dijo. Ci = a eso, en eso: ci penso io (yo me encargo, literalmente «pienso en eso yo»), como ci vado (A2). Ne = de eso: ne ho parlato con il capo (hablé de eso con el jefe), como ne prendo tre (A2). Van delante del verbo: ne ho parlato, no *ho parlato ne. Ci penso io es la frase perfecta para ofrecer ayuda y cerrar un problema.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "80db1a5d11",
+   "es": "Te ofreces a resolver algo con ci penso io.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fceb04e315",
+   "es": "Dices de qué hablaste con ne ho parlato (ne = de eso).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fa109975cf",
+   "es": "¿Qué significa «ci penso io»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "44dd8ee70a",
+   "es": "yo pienso así",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f10d055535",
+   "es": "no lo pienso",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f56bbce2b9",
+   "es": "lo pienso después",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f8145f1975",
+   "es": "¿Qué significa «ne ho parlato»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c0017a6939",
+   "es": "no hablé",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0e61fb7550",
+   "es": "hablé con él",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "112ebfcbcf",
+   "es": "lo dije",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d333d63643",
+   "es": "¿El problema? Hablé de eso con el jefe.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il problema? Ne ho parlato con il capo."
+  },
+  {
+   "id": "e3a9a05d8b",
+   "es": "Parlare di qualcosa: el «de eso» se reemplaza con ne. Ci sería «a eso / en eso».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Ne"
+  },
+  {
+   "id": "c6751821c2",
+   "es": "Ci penso io (yo me encargo): el verbo concuerda con io, así que penso.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "penso"
+  },
+  {
+   "id": "2c27c2250e",
+   "es": "Dos vecinos de un edificio en Torino buscan una solución al ruido.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u12-rumore"
+  },
+  {
+   "id": "b961aa367d",
+   "es": "¿Por qué había música hasta la una?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u12-rumore"
+  },
+  {
+   "id": "4035933ea0",
+   "es": "Era el cumpleaños de la hija de Paolo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u12-rumore"
+  },
+  {
+   "id": "7bba29f464",
+   "es": "Paolo tenía una fiesta de trabajo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b03971fbb0",
+   "es": "Silvia estaba de vacaciones",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6f21d04597",
+   "es": "Había un concierto en la calle",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9958f4125d",
+   "es": "Paolo dice: «Hai ragione, mi dispiace. Era il compleanno di mia figlia».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u12-rumore"
+  },
+  {
+   "id": "f2e0bfcfa3",
+   "es": "¿Qué solución propone Paolo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u12-rumore"
+  },
+  {
+   "id": "12353e6fc8",
+   "es": "Nada de música después de las once; él se lo dice a los chicos",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u12-rumore"
+  },
+  {
+   "id": "f9a96a3b1e",
+   "es": "Hablar con el administrador",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b92ec25b42",
+   "es": "Poner la música más baja hasta la una",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8bc1535535",
+   "es": "Hacer las fiestas en otro lugar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0ef3a12665",
+   "es": "Paolo dice: «dopo le undici niente musica. Ci penso io a dirlo ai ragazzi».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u12-rumore"
+  },
+  {
+   "id": "b30e02cc5b",
+   "es": "¿Qué soluciones ofrece la tienda?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u12-negozio"
+  },
+  {
+   "id": "3427a1c8f1",
+   "es": "Una computadora portátil nueva en cinco días o el reembolso completo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u12-negozio"
+  },
+  {
+   "id": "75f909d21d",
+   "es": "Arreglar la computadora gratis",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bf2a2c3447",
+   "es": "Un descuento para la próxima compra",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d10cd32c7a",
+   "es": "Cambiarla por un celular",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "df637dae65",
+   "es": "La tienda escribe: «Le offriamo due soluzioni: un portatile nuovo entro cinque giorni oppure il rimborso completo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u12-negozio"
+  },
+  {
+   "id": "a703386f12",
+   "es": "Hablé de eso con mi hermana.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ne ho parlato con mia sorella."
+  },
+  {
+   "id": "91ffb502c0",
+   "es": "Ofrécete a encargarte (Ci penso io).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Chi chiama il ristorante?"
+  },
+  {
+   "id": "2f144a3190",
+   "es": "Un reclamo formal",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "c9082cee02",
+   "es": "Escribe un reclamo formal (real o inventado) por un aparato averiado, un hotel o un servicio. Usa Lei: empieza con Gentile… y Le scrivo per segnalare…, explica el problema con conectores (dato che, anche se, nonostante, perciò) y pide una solución (el reembolso, que lo arreglen…). Termina con Cordiali saluti.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "ab9669e8f9",
+   "es": "Escribes en registro formal (Le scrivo per…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "f2453b66f1",
+   "es": "Usas al menos un conector (dato che, anche se, nonostante, perciò)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "78de7b01bd",
+   "es": "Pides una solución (il rimborso, riparare, cambiare…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "1885956fbd",
+   "es": "Uso Lei y las fórmulas Gentile…, Le scrivo per segnalare…, Cordiali saluti.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "1a9f132e97",
+   "es": "Explico el problema con dato che, anche se (con indicativo), nonostante o perciò.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "1ca63a1791",
+   "es": "Pido una solución concreta: il rimborso, riparare, cambiare.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "9fd93cb422",
+   "es": "Escritura libre: un problema que resolviste",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "a367180085",
+   "es": "Cuenta un problema que tuviste (en casa, en un viaje, en el trabajo o con algo que compraste) y cómo lo resolviste. Explica las causas y las consecuencias con conectores y di qué aprendiste. No hay una respuesta correcta: compara tu texto con el modelo y repasa la lista.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "8a33411b11",
+   "es": "Consejo: une las ideas con dato che, anche se, nonostante, perciò",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "3332fd5c6b",
+   "es": "Consejo: di cómo se resolvió (risolto, riparato, alla fine…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "a94bce3e6b",
+   "es": "Consejo: unas 80 palabras",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "52828f95ee",
+   "es": "Cuento el problema en orden con el passato prossimo y el imperfetto.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "5d02763510",
+   "es": "Uno las ideas con dato che, anche se, nonostante y perciò.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "d98ac4c1c6",
+   "es": "Digo cómo se resolvió y qué aprendí.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "it.stim.b1-u12-messaggi": {
+   "setting": "Marta le escribe a su colega Enrico desde el tren.",
+   "lines": [
+    "Marta: Il treno per Bologna è in ritardo di quaranta minuti, perciò arrivo tardi alla riunione.",
+    "Marta: Dato che non ci sono all’inizio, puoi cominciare tu?",
+    "Enrico: Certo, nessun problema.",
+    "Enrico: Forse è meglio spostare la riunione alle undici.",
+    "Marta: Sì, grazie! Anche se arrivo tardi, porto io i documenti.",
+    "Enrico: Perfetto. Probabilmente anche il capo arriva tardi!"
+   ]
+  },
+  "it.stim.b1-u12-lavatrice": {
+   "setting": "Giorgia llama al servicio al cliente porque su lavadora nueva está averiada.",
+   "lines": [
+    "Operatore: Assistenza clienti, buongiorno. Come posso aiutarLa?",
+    "Giorgia: Buongiorno. Ho comprato una lavatrice un mese fa, ma è già guasta: non funziona più.",
+    "Operatore: Mi dispiace. La lavatrice è ancora in garanzia?",
+    "Giorgia: Sì, la garanzia è di due anni. Dato che è nuova, vorrei una lavatrice nuova.",
+    "Operatore: Capisco. Prima però deve venire un tecnico: forse si può riparare.",
+    "Giorgia: Va bene, ma quando? Ho due bambini e tanti vestiti da lavare!",
+    "Operatore: Probabilmente giovedì mattina. Le scrivo un messaggio per confermare."
+   ]
+  },
+  "it.stim.b1-u12-negozio": {
+   "setting": "Una tienda de electrónica de Bari le responde a un cliente que se quejó.",
+   "lines": [
+    "Gentile signor Rossi,",
+    "grazie per la Sua segnalazione: ci scusiamo per il problema.",
+    "Il portatile che ha comprato è arrivato danneggiato: probabilmente è caduto durante il trasporto.",
+    "Dato che il prodotto è ancora in garanzia, Le offriamo due soluzioni:",
+    "un portatile nuovo entro cinque giorni oppure il rimborso completo.",
+    "Ci faccia sapere che cosa preferisce.",
+    "Cordiali saluti, l’assistenza clienti"
+   ]
+  },
+  "it.stim.b1-u12-albergo": {
+   "setting": "Lorenzo le escribe una queja formal a un hotel de Positano, en la costa amalfitana.",
+   "lines": [
+    "Gentile Direzione,",
+    "Le scrivo per segnalare alcuni problemi durante il mio soggiorno a Positano, dal 3 al 6 agosto.",
+    "Nonostante il prezzo alto, la camera era sporca e l’aria condizionata era guasta.",
+    "Ho chiamato la reception tre volte, ma nessuno ha risolto il problema.",
+    "Anche se il personale è stato gentile, la vacanza è stata rovinata.",
+    "Perciò chiedo un rimborso parziale.",
+    "Cordiali saluti, Lorenzo"
+   ]
+  },
+  "it.stim.b1-u12-rumore": {
+   "setting": "Dos vecinos de un edificio en Torino buscan una solución al ruido.",
+   "lines": [
+    "Silvia: Scusa, Paolo, posso parlarti un momento? Ieri sera c’era musica fino all’una.",
+    "Paolo: Hai ragione, mi dispiace. Era il compleanno di mia figlia.",
+    "Silvia: Capisco, ma anche la settimana scorsa… Io mi alzo alle sei per lavorare.",
+    "Paolo: Non lo sapevo! Perché non me l’hai detto prima?",
+    "Silvia: Ne ho parlato con l’amministratore, ma non volevo lamentarmi con te.",
+    "Paolo: Allora facciamo così: dopo le undici niente musica. Ci penso io a dirlo ai ragazzi.",
+    "Silvia: Grazie, sei molto gentile!"
+   ]
+  }
+ }
+}

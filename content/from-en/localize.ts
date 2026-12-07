@@ -89,12 +89,23 @@ export function localizeFromEn(target: FromEnTarget, only?: readonly string[]): 
       u.unit.words.flatMap((w) => w.text.toLowerCase().split(/[\s'’]+/)),
     ),
   );
+  // Nombres propios del texto en el idioma de destino (personajes: «Martín», «Lucía»).
+  const names = new Set(
+    catalogs
+      .flatMap((c) => [
+        ...c.strings.map((s) => s.target ?? ''),
+        ...Object.values(c.stimuli).flatMap((s) => s.lines),
+      ])
+      .flatMap((x) => x.match(/\p{Lu}\p{Ll}+/gu) ?? []),
+  );
   const residue = (v: string, context = '') => {
     // Palabras del texto en el idioma de destino que acompaña (nombres: «Córdoba»).
     const near = new Set(context.toLowerCase().split(/[^\p{L}]+/u));
     const text = unquoted(v)
       .split(/(?<![-\p{L}])|(?![-\p{L}])/u)
-      .filter((t) => !targetWords.has(t.toLowerCase()) && !near.has(t.toLowerCase()))
+      .filter(
+        (t) => !targetWords.has(t.toLowerCase()) && !near.has(t.toLowerCase()) && !names.has(t),
+      )
       .join('');
     return SPANISH[target].exec(text)?.[0];
   };

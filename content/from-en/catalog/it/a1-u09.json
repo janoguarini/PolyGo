@@ -1,0 +1,816 @@
+{
+ "unit": "a1-u09",
+ "level": "A1",
+ "titleTarget": "Ore e giorni",
+ "strings": [
+  {
+   "id": "a2304575e6",
+   "es": "Horas y días",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Ore e giorni"
+  },
+  {
+   "id": "d2ef58cb0c",
+   "es": "Decir y preguntar la hora, a qué hora haces algo y los días de la semana.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "2ad8452b73",
+   "es": "Puedes preguntar y decir la hora (che ore sono? sono le otto), decir a qué hora haces algo (alle nove) y nombrar los días.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "33eef57709",
+   "es": "Sono le… / è l’una / alle…",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "684d0092ea",
+   "es": "Para la hora se usa sono le + número (sono le otto), salvo la una: è l'una. Para decir a qué hora pasa algo: alle + número (alle nove) y all'una. Media es e mezza y cuarto es e un quarto.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "664c906bbb",
+   "es": "¿Qué hora es? Son las ocho.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Che ore sono? Sono le otto."
+  },
+  {
+   "id": "673c0785a8",
+   "es": "Es la una y media.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "È l'una e mezza."
+  },
+  {
+   "id": "092bca3c07",
+   "es": "Trabajo a las nueve.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Lavoro alle nove."
+  },
+  {
+   "id": "f2f527b438",
+   "es": "¿qué hora es?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "che ore sono?"
+  },
+  {
+   "id": "d07a61f284",
+   "es": "Perdón, ¿qué hora es?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Scusa, che ore sono?"
+  },
+  {
+   "id": "99946b120f",
+   "es": "son las",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "sono le"
+  },
+  {
+   "id": "3e77215b4c",
+   "es": "Son las ocho.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Sono le otto."
+  },
+  {
+   "id": "d8dd23ebd1",
+   "es": "es la una",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "è l'una"
+  },
+  {
+   "id": "82a8a10e7c",
+   "es": "y media",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "e mezza"
+  },
+  {
+   "id": "c16e55a0d1",
+   "es": "Son las tres y media.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Sono le tre e mezza."
+  },
+  {
+   "id": "3abcf14d13",
+   "es": "y cuarto",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "e un quarto"
+  },
+  {
+   "id": "513e2774a3",
+   "es": "Son las seis y cuarto.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sono le sei e un quarto."
+  },
+  {
+   "id": "200651a8b2",
+   "es": "once",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "undici"
+  },
+  {
+   "id": "5428923fb1",
+   "es": "Son las once.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sono le undici."
+  },
+  {
+   "id": "dfc34170bb",
+   "es": "doce",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "dodici"
+  },
+  {
+   "id": "a798d76cbf",
+   "es": "Son las doce.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sono le dodici."
+  },
+  {
+   "id": "a7f1b51be5",
+   "es": "mediodía",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "mezzogiorno"
+  },
+  {
+   "id": "2863ca78f2",
+   "es": "Como al mediodía.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Mangio a mezzogiorno."
+  },
+  {
+   "id": "3d80da8002",
+   "es": "¿a qué hora?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "a che ora?"
+  },
+  {
+   "id": "90e19ecbc4",
+   "es": "¿A qué hora trabajas?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "A che ora lavori?"
+  },
+  {
+   "id": "ad932b8aeb",
+   "es": "a las",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "alle"
+  },
+  {
+   "id": "b40f9b6bd6",
+   "es": "hoy",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "oggi"
+  },
+  {
+   "id": "fe8094e67c",
+   "es": "Hoy es lunes.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Oggi è lunedì."
+  },
+  {
+   "id": "15e48e9dfa",
+   "es": "mañana (el día siguiente)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "domani"
+  },
+  {
+   "id": "ff87c6b08e",
+   "es": "Mañana es sábado.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Domani è sabato."
+  },
+  {
+   "id": "6020ac9750",
+   "es": "lunes",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "lunedì"
+  },
+  {
+   "id": "bd539dd597",
+   "es": "martes",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "martedì"
+  },
+  {
+   "id": "4e3e5551f9",
+   "es": "El martes estudio italiano.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Martedì studio italiano."
+  },
+  {
+   "id": "ba08108cd6",
+   "es": "miércoles",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "mercoledì"
+  },
+  {
+   "id": "d7037d13cd",
+   "es": "El miércoles trabajo en casa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mercoledì lavoro a casa."
+  },
+  {
+   "id": "15b84102a7",
+   "es": "jueves",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "giovedì"
+  },
+  {
+   "id": "d8e8ac6fec",
+   "es": "El jueves leo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Giovedì leggo."
+  },
+  {
+   "id": "5b456b3ff1",
+   "es": "viernes",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "venerdì"
+  },
+  {
+   "id": "2a82fc0d28",
+   "es": "El viernes a la noche como una pizza.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Venerdì sera mangio una pizza."
+  },
+  {
+   "id": "04bc66d1db",
+   "es": "sábado",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "sabato"
+  },
+  {
+   "id": "7800630f3d",
+   "es": "domingo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "domenica"
+  },
+  {
+   "id": "41fcc43f33",
+   "es": "Los domingos duermo mucho.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La domenica dormo molto."
+  },
+  {
+   "id": "cb37729cfa",
+   "es": "el fin de semana",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "il fine settimana"
+  },
+  {
+   "id": "6a244fcb47",
+   "es": "El fin de semana duermo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il fine settimana dormo."
+  },
+  {
+   "id": "a6c2fb4cf1",
+   "es": "Che ore sono?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d642d5fbad",
+   "es": "Preguntar y decir la hora en punto.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7696f6523d",
+   "es": "Para preguntar la hora: che ore sono? Se responde con sono le + número, en plural como en español: sono le otto. La una es la excepción: è l'una.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "79ae8f5fc9",
+   "es": "Es la una.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "È l'una."
+  },
+  {
+   "id": "769858b3ca",
+   "es": "Preguntas la hora con che ore sono?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "494305369b",
+   "es": "Dices la hora con sono le… y è l'una.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3ab40fab78",
+   "es": "¿Qué significa «che ore sono?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3f5aa38a63",
+   "es": "¿dónde está?",
+   "kinds": [
+    "exercise.option",
+    "word.translation"
+   ]
+  },
+  {
+   "id": "7f2bb6b208",
+   "es": "Son las diez.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sono le dieci."
+  },
+  {
+   "id": "bd60418fa0",
+   "es": "Para la hora se usa sono le (plural), salvo la una.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Sono"
+  },
+  {
+   "id": "d0f35973f3",
+   "es": "La una va en singular: è l'una.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "È"
+  },
+  {
+   "id": "3fe3943091",
+   "es": "son las siete",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "sono le sette"
+  },
+  {
+   "id": "66f3297b9b",
+   "es": "son las cinco",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "sono le cinque"
+  },
+  {
+   "id": "ffa62fcdd8",
+   "es": "son las nueve",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "sono le nove"
+  },
+  {
+   "id": "286c70408a",
+   "es": "¿Qué hora es? (Responde que son las cuatro.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Che ore sono?"
+  },
+  {
+   "id": "4cfda9e2b4",
+   "es": "E mezza, e un quarto",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "db94048b48",
+   "es": "Decir la hora con minutos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "855245a007",
+   "es": "Como en español: y media es e mezza, y cuarto es e un quarto. Las 11 y las 12 son undici y dodici; a las 12 del día también se le dice mezzogiorno («mediodía»).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5939a091aa",
+   "es": "Son las once y cuarto.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Sono le undici e un quarto."
+  },
+  {
+   "id": "a14a85e173",
+   "es": "Dices y media y y cuarto.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8a8d3cf531",
+   "es": "Cuentas hasta las doce y dices mediodía.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "58ad7d1016",
+   "es": "¿Qué significa «e mezza»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e93526ca45",
+   "es": "¿Qué significa «undici»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "15a83c03b2",
+   "es": "Son las seis y media.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sono le sei e mezza."
+  },
+  {
+   "id": "b434d83829",
+   "es": "Son las doce y cuarto.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Sono le dodici e un quarto."
+  },
+  {
+   "id": "43a1111f33",
+   "es": "A che ora?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "866fb37203",
+   "es": "Decir a qué hora haces algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8b742675c0",
+   "es": "Para preguntar cuándo pasa algo: a che ora? Se responde con alle + número: alle nove («a las nueve»). Con la una: all'una. Y a mezzogiorno: «al mediodía».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d7352e07b7",
+   "es": "Me despierto a las siete.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mi sveglio alle sette."
+  },
+  {
+   "id": "e432e27536",
+   "es": "Preguntas a che ora…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4f8d1325c9",
+   "es": "Dices a qué hora haces algo con alle.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3bbb254a31",
+   "es": "¿Qué significa «alle»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f724cd496c",
+   "es": "¿Qué significa «a che ora?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e3726aef79",
+   "es": "¿dónde?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "97d506fdce",
+   "es": "¿A qué hora desayunas?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A che ora fai colazione?"
+  },
+  {
+   "id": "91c4932b15",
+   "es": "¿A qué hora te despiertas? (Responde que a las siete.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A che ora ti svegli?"
+  },
+  {
+   "id": "8645328a09",
+   "es": "I giorni",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "cf027935a8",
+   "es": "Nombrar los días de lunes a viernes.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0de952bbd8",
+   "es": "Los días de lunes a viernes terminan en -dì y llevan tilde: lunedì, martedì, mercoledì, giovedì, venerdì. Se escriben con minúscula. «El lunes estudio» es simplemente lunedì studio, sin artículo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "bf04410fdf",
+   "es": "Nombras los días de lunes a viernes.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "691473b91d",
+   "es": "Dices qué haces un día sin artículo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "86bb2b42a8",
+   "es": "¿Qué significa «lunedì»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "38fec10614",
+   "es": "¿Qué significa «giovedì»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b35f987113",
+   "es": "Hoy es viernes.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Oggi è venerdì."
+  },
+  {
+   "id": "d682244c3f",
+   "es": "El jueves trabajo en casa.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Giovedì lavoro a casa."
+  },
+  {
+   "id": "dfca560d59",
+   "es": "Oggi, domani",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5914f1453f",
+   "es": "Hablar de hoy, mañana y el fin de semana.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f115687f93",
+   "es": "Oggi es «hoy» y domani «mañana» (el día siguiente; «a la mañana» es la mattina). Sabato y domenica no llevan tilde. Con artículo indican costumbre: la domenica = «los domingos».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b3ceb452c1",
+   "es": "El fin de semana duermo mucho.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Il fine settimana dormo molto."
+  },
+  {
+   "id": "ef923ed5e3",
+   "es": "Distingues domani y la mattina.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fffd8ab276",
+   "es": "Hablas del fin de semana.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "95503e2eea",
+   "es": "¿Qué significa «domani»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8d40b23ccb",
+   "es": "Domani es el día siguiente; «a la mañana» es la mattina.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "domani"
+  },
+  {
+   "id": "057b1485f6",
+   "es": "¿Qué significa «domenica»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "538700b509",
+   "es": "Hoy es viernes y mañana es sábado.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Oggi è venerdì e domani è sabato."
+  },
+  {
+   "id": "c31f15deaf",
+   "es": "¿Qué día es hoy? (Responde que hoy es domingo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Che giorno è oggi?"
+  },
+  {
+   "id": "72cc69faf8",
+   "es": "Mañana es domingo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Domani è domenica."
+  }
+ ],
+ "stimuli": {}
+}
