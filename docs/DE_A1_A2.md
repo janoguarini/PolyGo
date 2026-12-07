@@ -1,6 +1,6 @@
 # Alemán A1 y A2
 
-Estado (2026-12-07): **30 unidades escritas y validadas, local, sin commit** (0 problemas en `scripts/de-check.ts`; 1500 ejercicios escritos con id, 2398 ítems en `content/ids.lock.json`; `content/__tests__/de.test.ts`). Faltan audios, carga y el resto de §4. Pedido del dueño: sumar idiomas que salgan en una versión
+Estado (2026-12-07): **30 unidades escritas y validadas; audios y carga sin publicar EN PRODUCCIÓN** (0 problemas en `scripts/de-check.ts`; 1500 ejercicios escritos con id, 2398 ítems en `content/ids.lock.json`; `content/__tests__/de.test.ts`). Audios de-DE subidos (2.193). Carga `20270306120000_de_a1_a2` aplicada en prod por psql el 2026-12-07 (historial 236): idioma `de` y curso `de-from-es` en `hidden`, todo sin publicar, ítems en draft. Falta el resto de §4. Pedido del dueño: sumar idiomas que salgan en una versión
 futura de la app, sin mostrarlos en las builds que ya están en las tiendas. Nada aplicado en producción.
 
 Enfoque: el del francés ([FR_A1_A2.md](FR_A1_A2.md)), que tampoco tenía piloto. PolyGo enseña, no
@@ -100,8 +100,10 @@ suyas y su apoyo.**
 - Registro: `DE_PATH` en `ITEM_REGISTRY_PATH` / catálogo (`content/comprehension.ts`), tareas de escritura
   (`content/de/writing.ts` → `content/writing.ts`), `npm run content:ids`.
 - Pruebas: `content/__tests__/de.test.ts` y `supabase/tests/deContent.test.mjs` (como `fr`).
-- Carga y publicación: `scripts/build-de-sql.ts` / `build-de-publish-sql.ts` (copias del francés),
-  migración de carga sin publicar y publicación en `supabase/pending/`.
+- ~~Carga~~ HECHA (2026-12-07, `supabase/migrations/20270306120000_de_a1_a2.sql`, probada en
+  `supabase/tests/deContent.test.mjs`). Publicación lista en `supabase/pending/20270307120000_publish_de_a1_a2.sql`
+  (aplicarla, moverla a migrations/ y pasar `languages.content_status` / `courses.status` a `available`
+  recién con la build que habilite el alemán).
 - Audios (`scripts/build-tts.ts`, voz de-DE), banco de nivelación (`content/placement`), Word Rush y banco
   de Ranked (cuando se habilite Ranked), nombres del idioma en `src/i18n/languages.ts`, fondo de Aprender
   (`assets/languages/de.webp`), skin de idioma, Coach (patrones de error de-es).
