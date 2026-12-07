@@ -5,7 +5,7 @@ import {
   defaultCourseFor,
   selectableCoursesFor,
 } from '@shared/courses';
-import { LANGUAGES } from '@shared/languages';
+import { VISIBLE_LANGUAGES } from '@shared/languages';
 
 import {
   courseForLanguage,
@@ -37,7 +37,10 @@ describe('catálogo de cursos (shared/courses.ts)', () => {
       'en-from-it',
       'en-from-fr',
     ]);
-    expect(new Set(COURSES.map((c) => c.target))).toEqual(new Set(LANGUAGES.map((l) => l.code)));
+    // Los idiomas ocultos (en preparación, p. ej. el alemán) todavía no tienen curso.
+    expect(new Set(COURSES.map((c) => c.target))).toEqual(
+      new Set(VISIBLE_LANGUAGES.map((l) => l.code)),
+    );
     expect(courseByCode('es-from-en')).toMatchObject({ target: 'es', source: 'en' });
   });
 

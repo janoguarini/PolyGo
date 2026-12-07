@@ -3,6 +3,7 @@ import { A2_EXPANSION_PATH } from './a2-expansion';
 import { B1_PATH } from './b1';
 import { B2_PATH } from './b2';
 import { ES_B1_PATH, ES_PATH } from './es-course';
+import { DE_PATH } from './de-course';
 import { FR_B1_PATH, FR_PATH } from './fr-course';
 import { IT_B1_PATH, IT_PATH } from './it-course';
 import { PT_B1_PATH, PT_PATH } from './pt-course';
@@ -144,6 +145,8 @@ export const ITEM_REGISTRY_PATH: PathUnit[] = [
   ...ES_B1_PATH,
   ...PT_B1_PATH,
   ...ZH_B1_PATH,
+  // Alemán A1 / A2 (content/de-course.ts): oculto en la app hasta una versión futura.
+  ...DE_PATH,
 ];
 
 /**
@@ -170,6 +173,7 @@ export function registryCatalog(base: Catalog = buildCatalog(CURRICULUM_PATH)): 
     buildCatalog(ES_B1_PATH),
     buildCatalog(PT_B1_PATH),
     buildCatalog(ZH_B1_PATH),
+    buildCatalog(DE_PATH),
   ];
   const items = [...base.items, ...extras.flatMap((e) => e.items)];
   const seen = new Set<string>();

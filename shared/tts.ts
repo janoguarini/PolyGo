@@ -88,6 +88,13 @@ export const TTS_VOICES: Record<string, TtsVoiceConfig> = {
     voices: { a: 'es-US-Chirp3-HD-Zephyr', b: 'es-US-Chirp3-HD-Orus' },
     revision: 5,
   },
+  // Alemán (docs/DE_A1_A2.md, 2026-12-06): idioma oculto hasta una versión futura. Arranca en la
+  // tanda 5 para salir con el mismo pulido y volumen que los demás (el crudo queda en -r2).
+  de: {
+    googleLocale: 'de-DE',
+    voices: { a: 'de-DE-Chirp3-HD-Kore', b: 'de-DE-Chirp3-HD-Puck' },
+    revision: 5,
+  },
 };
 
 /** Índice de un idioma: qué claves hay generadas por hablante. */

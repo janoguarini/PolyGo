@@ -131,6 +131,23 @@ export const LANGUAGES: readonly LanguageConfig[] = [
     levels: ['A1', 'A2', 'B1'],
     support: { code: 'en', targetName: 'Spanish' },
   },
+  {
+    // Alemán A1 U1–U17 y A2 U1–U13 en preparación (docs/DE_A1_A2.md), para una versión futura de
+    // la app: oculto hasta que el curso esté completo, cargado y publicado. Sin curso en
+    // shared/courses.ts ni Ranked todavía. Para habilitarlo: status 'available', levels ['A1', 'A2'],
+    // 'de' en el ORDER de shared/courses.ts y la fila en public.languages / public.courses.
+    code: 'de',
+    name: 'Alemán',
+    inName: 'en alemán',
+    alName: 'al alemán',
+    flag: '🇩🇪',
+    status: 'hidden',
+    ranked: false,
+    speechLocale: 'de-DE',
+    script: 'latin',
+    variant: 'Alemán estándar de Alemania',
+    levels: [],
+  },
 ];
 
 export const DEFAULT_LANGUAGE = LANGUAGES[0]!;
