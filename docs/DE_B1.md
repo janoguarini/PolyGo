@@ -1,6 +1,6 @@
 # Alemán B1 (alemán para hispanohablantes)
 
-Estado (2026-12-07): **12 unidades escritas y validadas** (0 problemas en `scripts/de-check.ts`, escritura incluida; 600 ejercicios escritos, 960 ítems en `content/ids.lock.json`; `content/__tests__/de.test.ts`). Carga sin publicar `supabase/migrations/20270309120000_de_b1.sql` y publicación `supabase/pending/20270309120100_publish_de_b1.sql`, probadas en PGlite (`supabase/tests/deB1Content.test.mjs`, 8/8: juega las 120 lecciones). **Nada aplicado en producción todavía**, audios sin generar. Sigue al A1 y al A2 ([DE_A1_A2.md](DE_A1_A2.md)), que ya están
+Estado (2026-12-07): **12 unidades escritas y validadas** (0 problemas en `scripts/de-check.ts`, escritura incluida; 600 ejercicios escritos, 960 ítems en `content/ids.lock.json`; `content/__tests__/de.test.ts`). Carga sin publicar `supabase/migrations/20270309120000_de_b1.sql` y publicación `supabase/pending/20270309120100_publish_de_b1.sql`, probadas en PGlite (`supabase/tests/deB1Content.test.mjs`, 8/8: juega las 120 lecciones). **Carga APLICADA en producción 2026-12-07** (psql, historial 238; oculta y sin publicar) y **audios generados y subidos** (1.010 nuevos). Sigue al A1 y al A2 ([DE_A1_A2.md](DE_A1_A2.md)), que ya están
 cargados en producción sin publicar. Como todo el alemán, queda **oculto** hasta una versión futura de la
 app (`shared/languages.ts`: `status: 'hidden'`). Enfoque: el del francés B1 ([FR_B1.md](FR_B1.md)).
 PolyGo enseña, no certifica; el MCER (y el Goethe-Zertifikat B1) es una guía de nivel.
@@ -83,6 +83,6 @@ Konkurrenz_ = «la competencia», _sensibel_ = «sensible (emocional)», _bekomm
 ## 4. Pendiente
 
 - ~~Integración~~ HECHA 2026-12-07 (registro, catálogo, escritura en `content/writing.ts`, ids, tests, SQL).
-- Aplicar la carga sin publicar en producción (psql, como el A1/A2) y generar/subir los audios B1.
+- ~~Aplicar la carga y los audios~~ HECHO 2026-12-07.
 - Habilitarlo en la app junto con el A1/A2 (`levels: ['A1', 'A2', 'B1']`).
 - Revisión de hablantes nativos (dudas en el `review.notes` de cada unidad).
