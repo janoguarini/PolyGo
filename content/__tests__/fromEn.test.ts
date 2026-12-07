@@ -3,6 +3,7 @@ import { join } from 'node:path';
 
 import { ALL_COURSES, COURSES, courseLanguageConfig } from '../../shared/courses';
 import { fromEnCourse, fromEnWritingTasks } from '../from-en/course';
+import { DE_FROM_EN_WRITING_TASKS } from '../from-en/generated/writing-de';
 import { FR_FROM_EN_WRITING_TASKS } from '../from-en/generated/writing-fr';
 import { IT_FROM_EN_WRITING_TASKS } from '../from-en/generated/writing-it';
 import { PT_FROM_EN_WRITING_TASKS } from '../from-en/generated/writing-pt';
@@ -54,6 +55,14 @@ const CASES: {
     name: 'Chinese',
     migration: '20270313120700_zh_from_en.sql',
     writing: ZH_FROM_EN_WRITING_TASKS,
+  },
+  {
+    target: 'de',
+    ns: 'dee',
+    units: 42,
+    name: 'German',
+    migration: '20270313120900_de_from_en.sql',
+    writing: DE_FROM_EN_WRITING_TASKS,
   },
 ];
 
@@ -140,6 +149,8 @@ describe('cursos desde inglés en la app', () => {
       expect(COURSES.some((x) => x.code === code)).toBe(false);
       expect(courseLanguageConfig(c).support?.code).toBe('en');
     }
+    // El alemán sigue sin cursos en la app (content/__tests__/de.test.ts): de-from-en sólo en la base.
+    expect(ALL_COURSES.some((x) => x.code === 'de-from-en')).toBe(false);
     // Los cursos de siempre no cambian.
     const frEs = ALL_COURSES.find((x) => x.code === 'fr-from-es')!;
     expect(courseLanguageConfig(frEs).support).toBeUndefined();

@@ -1,0 +1,1268 @@
+{
+ "unit": "a1-u16",
+ "level": "A1",
+ "titleTarget": "Wie ist das Wetter?",
+ "strings": [
+  {
+   "id": "30ecf0c72d",
+   "es": "El clima y las estaciones",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Wie ist das Wetter?"
+  },
+  {
+   "id": "63ebbe5c21",
+   "es": "Wie ist das Wetter?, es ist kalt, es regnet, es schneit, los grados y las estaciones: im Sommer, im Winter.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "82044730f9",
+   "es": "Puedes preguntar y decir qué tiempo hace, decir la temperatura, nombrar las estaciones y explicar que en el hemisferio norte van al revés.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "a9b419a4ed",
+   "es": "Es ist kalt · es regnet · im Sommer",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "23f1e6c46f",
+   "es": "Para el clima, el alemán usa es con sein: es ist kalt (hace frío), es ist warm (hace calor), es ist bewölkt (está nublado). Llover y nevar son verbos con es obligatorio: es regnet, es schneit; en español no hay sujeto. Si la frase empieza con otra palabra, es va detrás del verbo: heute regnet es. La temperatura: es sind zwanzig Grad. Las estaciones son masculinas y, como los meses, van con im: im Sommer, im Winter.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "58042abbc1",
+   "es": "¿Qué tiempo hace? — Hace frío.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Wie ist das Wetter? — Es ist kalt."
+  },
+  {
+   "id": "7483f41e03",
+   "es": "Hoy llueve.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Heute regnet es."
+  },
+  {
+   "id": "3d3b890e30",
+   "es": "En verano hace mucho calor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Im Sommer ist es heiß."
+  },
+  {
+   "id": "fdddc858da",
+   "es": "el tiempo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Wetter"
+  },
+  {
+   "id": "f0de95bc30",
+   "es": "el clima",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "das Wetter"
+  },
+  {
+   "id": "4c3851b3cc",
+   "es": "Hoy hace buen tiempo.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Das Wetter ist heute schön."
+  },
+  {
+   "id": "ebb8777241",
+   "es": "¿qué tiempo hace?",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "wie ist das Wetter?"
+  },
+  {
+   "id": "b4c6844a9f",
+   "es": "¿cómo está el clima?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "wie ist das Wetter?"
+  },
+  {
+   "id": "8ec1a731a2",
+   "es": "¿cómo está el tiempo?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "wie ist das Wetter?"
+  },
+  {
+   "id": "82c8df77da",
+   "es": "¿Qué tiempo hace en Berlín?",
+   "kinds": [
+    "word.example",
+    "context.question"
+   ],
+   "target": "Wie ist das Wetter in Berlin?"
+  },
+  {
+   "id": "9dec0c9028",
+   "es": "llueve",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "es regnet"
+  },
+  {
+   "id": "109ddf375c",
+   "es": "está lloviendo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "es regnet"
+  },
+  {
+   "id": "e682caf5b1",
+   "es": "nieva",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "es schneit"
+  },
+  {
+   "id": "3df6647190",
+   "es": "está nevando",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "es schneit"
+  },
+  {
+   "id": "5243bee916",
+   "es": "En invierno nieva.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Im Winter schneit es."
+  },
+  {
+   "id": "f72899a4ee",
+   "es": "la lluvia",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Regen"
+  },
+  {
+   "id": "60dbe2d858",
+   "es": "La lluvia está fría.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Der Regen ist kalt."
+  },
+  {
+   "id": "4e721af7d1",
+   "es": "la nieve",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Schnee"
+  },
+  {
+   "id": "5ed0cb4ae1",
+   "es": "La nieve es blanca.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Der Schnee ist weiß."
+  },
+  {
+   "id": "8e9bc28696",
+   "es": "el sol",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Sonne"
+  },
+  {
+   "id": "b37b3535ca",
+   "es": "Hay sol.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Die Sonne scheint."
+  },
+  {
+   "id": "605d22f2c1",
+   "es": "el viento",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Wind"
+  },
+  {
+   "id": "f8db7ff379",
+   "es": "Hoy hay mucho viento.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Heute gibt es viel Wind."
+  },
+  {
+   "id": "c499744d81",
+   "es": "cálido",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "warm"
+  },
+  {
+   "id": "b1288d70db",
+   "es": "templado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "warm"
+  },
+  {
+   "id": "cf4ccfb2bb",
+   "es": "caluroso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "warm"
+  },
+  {
+   "id": "2be454e3c9",
+   "es": "En mayo hace calor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Im Mai ist es warm."
+  },
+  {
+   "id": "fa54a38a73",
+   "es": "frío",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "kalt"
+  },
+  {
+   "id": "57424dfbe6",
+   "es": "fría",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "kalt"
+  },
+  {
+   "id": "56b4f9871c",
+   "es": "En enero hace frío.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Im Januar ist es kalt."
+  },
+  {
+   "id": "da908cfdad",
+   "es": "muy caluroso",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "heiß"
+  },
+  {
+   "id": "8bd3ae2dfa",
+   "es": "caliente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "heiß"
+  },
+  {
+   "id": "bcf269d63a",
+   "es": "muy caliente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "heiß"
+  },
+  {
+   "id": "a1f92ebd41",
+   "es": "En agosto hace mucho calor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Im August ist es heiß."
+  },
+  {
+   "id": "0191cafdfc",
+   "es": "nublado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "bewölkt"
+  },
+  {
+   "id": "82fb78ffb5",
+   "es": "Hoy está nublado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Heute ist es bewölkt."
+  },
+  {
+   "id": "4798aa5f95",
+   "es": "la primavera",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Frühling"
+  },
+  {
+   "id": "66bdb2db7e",
+   "es": "En primavera hace buen tiempo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Im Frühling ist das Wetter schön."
+  },
+  {
+   "id": "6402c138aa",
+   "es": "el verano",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Sommer"
+  },
+  {
+   "id": "52288ce702",
+   "es": "En verano nado a menudo.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Im Sommer schwimme ich oft."
+  },
+  {
+   "id": "2e7daf8ab0",
+   "es": "el otoño",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Herbst"
+  },
+  {
+   "id": "8264c1006f",
+   "es": "En otoño llueve a menudo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Im Herbst regnet es oft."
+  },
+  {
+   "id": "5005796a8c",
+   "es": "el invierno",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Winter"
+  },
+  {
+   "id": "870bc1e120",
+   "es": "En invierno hace frío.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Im Winter ist es kalt."
+  },
+  {
+   "id": "729212636c",
+   "es": "Wie ist das Wetter?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d177446efe",
+   "es": "Preguntar qué tiempo hace y decir si hace calor o frío.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2dd42ea0ab",
+   "es": "Para preguntar por el clima: wie ist das Wetter? (¿qué tiempo hace?). Se responde con es ist + adjetivo: es ist warm, es ist kalt. En español «hace calor»; en alemán «es ist warm», con sein. Die Sonne (el sol) es femenina y der Mond (la luna), masculino: al revés que en español. Para decir que hay sol: die Sonne scheint.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f58f363819",
+   "es": "¿Qué tiempo hace? — Hace calor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Wie ist das Wetter? — Es ist warm."
+  },
+  {
+   "id": "a9fb8004c3",
+   "es": "Hoy hace frío.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Heute ist es kalt."
+  },
+  {
+   "id": "15ac748aca",
+   "es": "Preguntas wie ist das Wetter? y respondes es ist warm o es ist kalt.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8fe9ac4a81",
+   "es": "Die Sonne es femenina: die Sonne scheint.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0074bc1753",
+   "es": "¿Qué significa «das Wetter»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f67802fd39",
+   "es": "Das Wetter es el tiempo atmosférico, el clima del día.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "das Wetter"
+  },
+  {
+   "id": "4b65c5a6f6",
+   "es": "¿Qué significa «kalt»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "887eaf2b8f",
+   "es": "Hoy hace calor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Heute ist es warm."
+  },
+  {
+   "id": "5b326363f4",
+   "es": "Para el clima se usa sein: es ist warm. Con heute al principio, el verbo va segundo: heute ist es warm.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ist"
+  },
+  {
+   "id": "5c03ce81fb",
+   "es": "Sonne es femenina en alemán: die Sonne. En español, el sol es masculino.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Die"
+  },
+  {
+   "id": "b47e7897ea",
+   "es": "¿Qué tiempo hace hoy? (Responde que hace calor y hay sol.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wie ist das Wetter heute?"
+  },
+  {
+   "id": "33759d1d26",
+   "es": "Es regnet, es schneit",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b836712088",
+   "es": "Decir que llueve o nieva.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4654e91f7d",
+   "es": "Llover y nevar van siempre con es: es regnet (llueve), es schneit (nieva). En español no hay sujeto; en alemán el es es obligatorio. Si la frase empieza con heute, es va detrás del verbo: heute regnet es. El sustantivo es der Regen (la lluvia) y der Schnee (la nieve). Ei suena «ai»: schneit se dice «shnait».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c890c32ba9",
+   "es": "En enero nieva a menudo.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Im Januar schneit es oft."
+  },
+  {
+   "id": "acb737557f",
+   "es": "Dices llueve y nieva con es regnet y es schneit; el es no se omite.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "86cc215e7b",
+   "es": "Der Regen es la lluvia y der Schnee, la nieve.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "78c2fc70d1",
+   "es": "¿Qué significa «es regnet»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "91f7a67ad8",
+   "es": "hace frío",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7e6e2599dd",
+   "es": "hay sol",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "360b621148",
+   "es": "¿Qué significa «der Schnee»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "072f8b388d",
+   "es": "Es es obligatorio. Con heute al principio va después del verbo: heute regnet es.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es"
+  },
+  {
+   "id": "4b60a82b99",
+   "es": "Nieva es es schneit. Der Schnee es el sustantivo, la nieve.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "schneit"
+  },
+  {
+   "id": "29e6ae114a",
+   "es": "Carlos, en Madrid, llama por teléfono a Sophie, que vive en Berlín.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u16-anruf"
+  },
+  {
+   "id": "01670008ee",
+   "es": "Hace frío y llueve.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u16-anruf"
+  },
+  {
+   "id": "8b8e0d71f7",
+   "es": "Hace calor y hay sol.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7a99264079",
+   "es": "Nieva y hay viento.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8099bbbb32",
+   "es": "Está nublado, pero no llueve.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8c53d4a524",
+   "es": "Sophie dice «Es ist kalt und es regnet».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u16-anruf"
+  },
+  {
+   "id": "125f472bce",
+   "es": "¿Qué tiempo va a hacer mañana en Berlín?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u16-anruf"
+  },
+  {
+   "id": "54678f280e",
+   "es": "Va a nevar.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u16-anruf"
+  },
+  {
+   "id": "8b8f8ad557",
+   "es": "Va a llover.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0dd941a7cd",
+   "es": "Va a hacer calor.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3199a3fdbc",
+   "es": "Va a haber sol.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7f23581ed3",
+   "es": "Sophie dice «Und morgen schneit es hier!»: mañana nieva.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u16-anruf"
+  },
+  {
+   "id": "b864f5eadc",
+   "es": "Hoy llueve y hace frío.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Heute regnet es und es ist kalt."
+  },
+  {
+   "id": "607f10b8aa",
+   "es": "¿Nieva hoy? (Responde que no, que llueve.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Schneit es heute?"
+  },
+  {
+   "id": "f16d3a0168",
+   "es": "Heiß, bewölkt, zwanzig Grad",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8ae90691c9",
+   "es": "Decir si hace mucho calor, si está nublado o hay viento, y la temperatura.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4787ac7930",
+   "es": "Heiß es mucho calor, más que warm: im August ist es heiß. Cuidado con la pronunciación: heiß (caluroso) se dice «jais» y ich heiße (me llamo), «jaise». Bewölkt es nublado y para el viento se dice es gibt Wind (hay viento). La temperatura se da en grados Celsius y Grad no cambia en plural: es sind zwanzig Grad.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b7dd1c8271",
+   "es": "Hoy hace mucho calor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Heute ist es heiß."
+  },
+  {
+   "id": "80363485c1",
+   "es": "Está nublado y hay mucho viento.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Es ist bewölkt und es gibt viel Wind."
+  },
+  {
+   "id": "16b3255494",
+   "es": "Dices heiß (mucho calor), bewölkt (nublado) y es gibt Wind (hay viento).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1370b2e7f5",
+   "es": "Dices la temperatura con es sind … Grad.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8dd362eb99",
+   "es": "¿Qué significa «heiß»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "92255894ee",
+   "es": "Heiß es mucho calor; warm, un calor agradable.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "heiß"
+  },
+  {
+   "id": "77e43ceaab",
+   "es": "¿Qué significa «bewölkt»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fd4fecd90e",
+   "es": "soleado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "659de0e1e9",
+   "es": "lluvioso",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5db0fda90a",
+   "es": "Heiß termina en s; heiße, en «se».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Heute ist es heiß."
+  },
+  {
+   "id": "32db4b0250",
+   "es": "Hace calor. Hay veinte grados.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Es ist warm. Es sind zwanzig Grad."
+  },
+  {
+   "id": "3b93ef33d2",
+   "es": "La temperatura se dice con Grad, que no cambia en plural: zwanzig Grad.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Grad"
+  },
+  {
+   "id": "865f743232",
+   "es": "Hay mucho viento.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Es gibt viel Wind."
+  },
+  {
+   "id": "24b7916437",
+   "es": "El pronóstico del tiempo de hoy en tres ciudades alemanas.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u16-wetterbericht"
+  },
+  {
+   "id": "fe1d58c5b0",
+   "es": "¿Dónde hace más calor hoy?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u16-wetterbericht"
+  },
+  {
+   "id": "3f337f991a",
+   "es": "En Hamburgo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1239ed16eb",
+   "es": "En las tres ciudades igual.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1e8c5c3b47",
+   "es": "En München hay «Sonne, zwanzig Grad. Es ist warm!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u16-wetterbericht"
+  },
+  {
+   "id": "e45d85cff1",
+   "es": "¿Qué tiempo hace en Hamburgo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u16-wetterbericht"
+  },
+  {
+   "id": "3ebc85c094",
+   "es": "Llueve y hay mucho viento.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u16-wetterbericht"
+  },
+  {
+   "id": "733226b9f0",
+   "es": "Está nublado y hace calor.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cdbc95bac7",
+   "es": "Hay sol y poco viento.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fe23a05e5b",
+   "es": "Nieva.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "165227a7bf",
+   "es": "Para Hamburg el pronóstico dice «Regen und viel Wind».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u16-wetterbericht"
+  },
+  {
+   "id": "3d6b0c62bd",
+   "es": "Hoy está nublado, pero no hace frío.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Heute ist es bewölkt, aber es ist nicht kalt."
+  },
+  {
+   "id": "dca858e132",
+   "es": "¿Qué tiempo hace en Madrid? (Responde que hace mucho calor y hay sol.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wie ist das Wetter in Madrid?"
+  },
+  {
+   "id": "c9020e3185",
+   "es": "Frühling, Sommer, Herbst, Winter",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c4d5034b2e",
+   "es": "Nombrar las estaciones y decir qué tiempo hace en cada una.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "097af41fe1",
+   "es": "Las estaciones son todas masculinas: der Frühling, der Sommer, der Herbst, der Winter. Ojo: la primavera es femenina en español, pero der Frühling es masculino. «En verano» se dice im Sommer, igual que im Juli. Frühling lleva ü: labios redondos y di i.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6698a4399b",
+   "es": "En verano hace calor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Im Sommer ist es warm."
+  },
+  {
+   "id": "9a0fcebbfb",
+   "es": "Dices las estaciones: der Frühling, der Sommer, der Herbst, der Winter.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6720965208",
+   "es": "«En verano» es im Sommer, con im como los meses.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "54308e6452",
+   "es": "¿Qué significa «der Herbst»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "240b35dcce",
+   "es": "¿Qué significa «der Frühling»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a0d0262ad4",
+   "es": "Der Frühling es masculino; la primavera, femenina.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "der Frühling"
+  },
+  {
+   "id": "c8af61d15a",
+   "es": "Con las estaciones, como con los meses: im Sommer.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Im"
+  },
+  {
+   "id": "08105bd4ea",
+   "es": "En primavera juego al fútbol.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Im Frühling spiele ich Fußball."
+  },
+  {
+   "id": "2bf4b45bb7",
+   "es": "¿Qué significa «der Sommer»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "55d9dd7cc3",
+   "es": "En invierno hace frío y nieva.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Im Winter ist es kalt und es schneit."
+  },
+  {
+   "id": "8957f3d6c2",
+   "es": "¿Qué tiempo hace en verano? (Responde que hace calor y hay sol.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wie ist das Wetter im Sommer?"
+  },
+  {
+   "id": "ca43cbe906",
+   "es": "Julio: ¿verano o invierno?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7c15f1ea4c",
+   "es": "Comparar el clima del hemisferio norte y el del sur.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "897adfdac9",
+   "es": "Alemania está en el hemisferio norte: im Dezember ist Winter, im Juli ist Sommer. En Argentina, Chile o Uruguay es al revés: im Juli ist dort Winter. Por eso en Alemania la Navidad es con frío y a veces con nieve. Cuando la frase empieza con otra palabra, el es de «es ist Winter» puede desaparecer: in Deutschland ist im Dezember Winter.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "58b462ba50",
+   "es": "En Alemania, en diciembre es invierno.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "In Deutschland ist im Dezember Winter."
+  },
+  {
+   "id": "2122a70e86",
+   "es": "En Argentina, en julio es invierno.",
+   "kinds": [
+    "example"
+   ],
+   "target": "In Argentinien ist im Juli Winter."
+  },
+  {
+   "id": "9d175dfea4",
+   "es": "Explicas que en el hemisferio norte las estaciones van al revés: im Juli ist Sommer.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "98f3c7ee46",
+   "es": "Describes el clima de cada estación con es ist, es regnet y es schneit.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7e7722f19e",
+   "es": "Lukas le escribe a su abuela desde Argentina.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u16-postkarte"
+  },
+  {
+   "id": "b61d064d39",
+   "es": "¿Qué estación es en julio en Argentina?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u16-postkarte"
+  },
+  {
+   "id": "80058a9b1f",
+   "es": "Invierno.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u16-postkarte"
+  },
+  {
+   "id": "204ca96511",
+   "es": "Verano.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "35b04c5634",
+   "es": "Primavera.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "523add98bf",
+   "es": "Otoño.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a256fd3da9",
+   "es": "Lukas escribe «Hier ist im Juli Winter!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u16-postkarte"
+  },
+  {
+   "id": "0e9035d5b4",
+   "es": "¿Cómo es diciembre en Argentina, según Lukas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u16-postkarte"
+  },
+  {
+   "id": "5b071f3ef0",
+   "es": "Hace mucho calor.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u16-postkarte"
+  },
+  {
+   "id": "54bad9cbf4",
+   "es": "Hace frío y nieva.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e97e207208",
+   "es": "Llueve mucho.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bd6563449c",
+   "es": "Hace diez grados.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9958524720",
+   "es": "La postal dice «Im Dezember ist es hier heiß».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u16-postkarte"
+  },
+  {
+   "id": "b8177efbe2",
+   "es": "En verano en España hace mucho calor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Im Sommer ist es in Spanien sehr heiß."
+  },
+  {
+   "id": "d205567cb8",
+   "es": "En otoño suele estar nublado.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Im Herbst ist es oft bewölkt."
+  },
+  {
+   "id": "43ad24b024",
+   "es": "En Alemania, en agosto hace calor.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "In Deutschland ist es im August warm."
+  },
+  {
+   "id": "c4507ec024",
+   "es": "¿Qué tiempo hace en invierno en Alemania? (Responde que hace frío y nieva.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wie ist das Wetter im Winter in Deutschland?"
+  }
+ ],
+ "stimuli": {
+  "de.stim.a1-u16-anruf": {
+   "setting": "Carlos, en Madrid, llama por teléfono a Sophie, que vive en Berlín.",
+   "lines": [
+    "Carlos: Hallo, Sophie! Wie ist das Wetter in Berlin?",
+    "Sophie: Nicht gut. Es ist kalt und es regnet.",
+    "Carlos: Hier in Madrid ist es warm und die Sonne scheint.",
+    "Sophie: Schön! Und morgen schneit es hier!"
+   ]
+  },
+  "de.stim.a1-u16-wetterbericht": {
+   "setting": "El pronóstico del tiempo de hoy en tres ciudades alemanas.",
+   "lines": [
+    "Berlin: bewölkt, zwölf Grad.",
+    "Hamburg: Regen und viel Wind, zehn Grad.",
+    "München: Sonne, zwanzig Grad. Es ist warm!"
+   ]
+  },
+  "de.stim.a1-u16-postkarte": {
+   "setting": "Lukas le escribe a su abuela desde Argentina.",
+   "lines": [
+    "Hallo, Oma!",
+    "Ich bin jetzt in Argentinien.",
+    "Hier ist im Juli Winter!",
+    "Es ist kalt und bewölkt, zehn Grad.",
+    "Im Dezember ist es hier heiß.",
+    "Bis bald!",
+    "Lukas"
+   ]
+  }
+ }
+}

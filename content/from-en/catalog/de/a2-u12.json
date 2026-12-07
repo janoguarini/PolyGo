@@ -1,0 +1,1297 @@
+{
+ "unit": "a2-u12",
+ "level": "A2",
+ "titleTarget": "Meiner Meinung nach…",
+ "strings": [
+  {
+   "id": "c94470af14",
+   "es": "Opiniones, problemas y soluciones",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Meiner Meinung nach…"
+  },
+  {
+   "id": "1507cff063",
+   "es": "Dar tu opinión (ich finde, dass…; meiner Meinung nach), estar de acuerdo o no, conectar ideas con deshalb y trotzdem, y dar consejos con du solltest e ich würde.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "3e62338813",
+   "es": "Puedes dar tu opinión, decir si estás de acuerdo, contar un problema y proponer una solución o un consejo.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "bb8632ffe5",
+   "es": "Ich finde, dass… · deshalb, trotzdem · du solltest, ich würde",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "08dc2b304e",
+   "es": "Con ich finde / ich glaube + dass, el verbo va al final: ich glaube, dass er krank ist. Sin dass, el orden es normal: ich finde, Berlin ist schön. Meiner Meinung nach (en mi opinión) ocupa el primer lugar, así que el verbo va justo después: meiner Meinung nach ist das falsch. Lo mismo con deshalb (por eso), trotzdem (aun así) y außerdem (además): deshalb gehe ich nach Hause. Para aconsejar: du solltest (deberías) + infinitivo al final; para el condicional del español (yo iría, yo compraría): ich würde + infinitivo.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "567b122d8f",
+   "es": "Creo que está enfermo.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ich glaube, dass er krank ist."
+  },
+  {
+   "id": "e48643e2e8",
+   "es": "Estoy cansado, por eso me voy a casa.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ich bin müde, deshalb gehe ich nach Hause."
+  },
+  {
+   "id": "6ab89423fa",
+   "es": "Yo en tu lugar iría al médico.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "An deiner Stelle würde ich zum Arzt gehen."
+  },
+  {
+   "id": "05092b6fa1",
+   "es": "me parece",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ich finde"
+  },
+  {
+   "id": "4746599d9e",
+   "es": "opino",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ich finde"
+  },
+  {
+   "id": "8b8f8487a8",
+   "es": "encuentro",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ich finde"
+  },
+  {
+   "id": "de89e3648f",
+   "es": "Me parece que Berlín es muy lindo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich finde, dass Berlin sehr schön ist."
+  },
+  {
+   "id": "e342f3f3ee",
+   "es": "creo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ich glaube"
+  },
+  {
+   "id": "059b4944bc",
+   "es": "yo creo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ich glaube"
+  },
+  {
+   "id": "9ff87eb5d4",
+   "es": "pienso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ich glaube"
+  },
+  {
+   "id": "275c4a95d3",
+   "es": "en mi opinión",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "meiner Meinung nach"
+  },
+  {
+   "id": "08bf689a6f",
+   "es": "para mí",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "meiner Meinung nach"
+  },
+  {
+   "id": "dcb7453fc3",
+   "es": "según mi opinión",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "meiner Meinung nach"
+  },
+  {
+   "id": "c3ee0d4609",
+   "es": "En mi opinión, eso es incorrecto.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Meiner Meinung nach ist das falsch."
+  },
+  {
+   "id": "1879dc5190",
+   "es": "es cierto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das stimmt"
+  },
+  {
+   "id": "5659aa0152",
+   "es": "es verdad",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "das stimmt"
+  },
+  {
+   "id": "23cd86542c",
+   "es": "así es",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "das stimmt"
+  },
+  {
+   "id": "1f76d6ac23",
+   "es": "Sí, es cierto.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ja, das stimmt."
+  },
+  {
+   "id": "a717c0ee11",
+   "es": "de acuerdo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "einverstanden"
+  },
+  {
+   "id": "cf6bf9031a",
+   "es": "Nos encontramos a las ocho. ¿De acuerdo?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Wir treffen uns um acht. Einverstanden?"
+  },
+  {
+   "id": "9410b07246",
+   "es": "por eso",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "deshalb"
+  },
+  {
+   "id": "a8f8b18794",
+   "es": "por lo tanto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "deshalb"
+  },
+  {
+   "id": "eed0ede56f",
+   "es": "por esa razón",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "deshalb"
+  },
+  {
+   "id": "c5482f55ba",
+   "es": "aun así",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "trotzdem"
+  },
+  {
+   "id": "45d6eb230f",
+   "es": "de todos modos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "trotzdem"
+  },
+  {
+   "id": "e98bc86c88",
+   "es": "sin embargo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "trotzdem"
+  },
+  {
+   "id": "9fa85dce69",
+   "es": "Llueve. Aun así, vamos al parque.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Es regnet. Trotzdem gehen wir in den Park."
+  },
+  {
+   "id": "9f5f712fa8",
+   "es": "además",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "außerdem"
+  },
+  {
+   "id": "d3d58b3f51",
+   "es": "El apartamento es lindo. Además, es barato.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Die Wohnung ist schön. Außerdem ist sie billig."
+  },
+  {
+   "id": "62f2650a40",
+   "es": "deberías",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "du solltest"
+  },
+  {
+   "id": "74488f006f",
+   "es": "tú deberías",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "du solltest"
+  },
+  {
+   "id": "e3695ee256",
+   "es": "Deberías dormir más.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Du solltest mehr schlafen."
+  },
+  {
+   "id": "705c2b1806",
+   "es": "yo haría",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "ich würde"
+  },
+  {
+   "id": "96b480643f",
+   "es": "yo iría",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "ich würde"
+  },
+  {
+   "id": "d640e91a47",
+   "es": "el problema",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "das Problem"
+  },
+  {
+   "id": "7bb97eedd1",
+   "es": "Tengo un problema: mi celular está roto.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Ich habe ein Problem: Mein Handy ist kaputt."
+  },
+  {
+   "id": "da2b8031ea",
+   "es": "la solución",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "die Lösung"
+  },
+  {
+   "id": "b6ba78f13e",
+   "es": "¡Es una buena solución!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das ist eine gute Lösung!"
+  },
+  {
+   "id": "7edb947870",
+   "es": "importante",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "wichtig"
+  },
+  {
+   "id": "759ddd253f",
+   "es": "La familia es muy importante.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Familie ist sehr wichtig."
+  },
+  {
+   "id": "b6ca173f84",
+   "es": "correcto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "richtig"
+  },
+  {
+   "id": "ed8ef05501",
+   "es": "Eso es correcto.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das ist richtig."
+  },
+  {
+   "id": "bb2e13d5fa",
+   "es": "incorrecto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "falsch"
+  },
+  {
+   "id": "ec57b94e3a",
+   "es": "falso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "falsch"
+  },
+  {
+   "id": "5a7381c075",
+   "es": "equivocado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "falsch"
+  },
+  {
+   "id": "c52d6a0a95",
+   "es": "No, eso es incorrecto.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Nein, das ist falsch."
+  },
+  {
+   "id": "918d313c3a",
+   "es": "Ich finde, ich glaube",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "09edca6f25",
+   "es": "Dar tu opinión con ich finde e ich glaube.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6c2e751842",
+   "es": "Ich finde es «me parece» (opinión sobre algo que conoces: ich finde Berlin schön); ich glaube, «creo» (algo que supones). Con dass, el verbo va al final: ich glaube, dass er krank ist. Sin dass, el orden es el de siempre: ich finde, Berlin ist schön. Para preguntar la opinión: wie findest du…? (¿qué te parece…?).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "efbcf8c2b7",
+   "es": "Me parece que Berlín es lindo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich finde, Berlin ist schön."
+  },
+  {
+   "id": "1ebd6c183b",
+   "es": "Das tu opinión con ich finde e ich glaube.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d4ae5ebffe",
+   "es": "Después de dass pones el verbo al final.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "16b816b7c2",
+   "es": "¿Qué significa «ich finde»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4508af2929",
+   "es": "¿Qué significa «ich glaube»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7fcfac1638",
+   "es": "¿Qué significa «wichtig»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1428920265",
+   "es": "Dass manda el verbo al final: …, dass er krank ist.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ist"
+  },
+  {
+   "id": "f42c2f0a02",
+   "es": "¿Qué te parece el vestido? — ¡Muy lindo!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wie findest du das Kleid? — Sehr schön!"
+  },
+  {
+   "id": "cdf8e7d3d3",
+   "es": "Con du: wie findest du…? (¿qué te parece…?).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "findest"
+  },
+  {
+   "id": "15855fb28f",
+   "es": "muy importante",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "sehr wichtig"
+  },
+  {
+   "id": "ba0233b065",
+   "es": "no es importante",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "nicht wichtig"
+  },
+  {
+   "id": "784cb21aa3",
+   "es": "El fútbol me parece muy importante.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich finde Fußball sehr wichtig."
+  },
+  {
+   "id": "374fc8295a",
+   "es": "Creo que es importante.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich glaube, dass es wichtig ist."
+  },
+  {
+   "id": "82e074cc5c",
+   "es": "¿Qué te parece Berlín? (Responde que te parece muy lindo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wie findest du Berlin?"
+  },
+  {
+   "id": "4c9283ae56",
+   "es": "Das stimmt!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "452adc8b07",
+   "es": "Decir si estás de acuerdo y si algo es correcto o incorrecto.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e877d66dc3",
+   "es": "Meiner Meinung nach es «en mi opinión»; cuenta como primer lugar, así que el verbo va justo después: meiner Meinung nach ist das falsch (no «meiner Meinung nach das ist»). Para estar de acuerdo: das stimmt (es cierto) o einverstanden (de acuerdo); para no estarlo: das stimmt nicht. Richtig es correcto y falsch, incorrecto o falso.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a23806557f",
+   "es": "¡Es cierto! De acuerdo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Das stimmt! Einverstanden."
+  },
+  {
+   "id": "95fbc56fa5",
+   "es": "Das tu opinión con meiner Meinung nach + verbo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3e36ae8e3e",
+   "es": "Dices si estás de acuerdo con das stimmt, einverstanden, richtig o falsch.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0b96265b89",
+   "es": "¿Qué significa «meiner Meinung nach»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6f3d27f396",
+   "es": "Meiner Meinung nach ocupa el primer lugar: el verbo (ist) va justo después.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ist"
+  },
+  {
+   "id": "1a2aae66e9",
+   "es": "Berlín está en España. — ¡No, eso es falso!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Berlin ist in Spanien. — Nein, das ist falsch!"
+  },
+  {
+   "id": "c3a6aef9b4",
+   "es": "En mi opinión, el apartamento es demasiado caro.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Meiner Meinung nach ist die Wohnung zu teuer."
+  },
+  {
+   "id": "9fe8b59365",
+   "es": "Jonas responde en un foro a la pregunta «¿Ciudad o pueblo?».",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u12-forum"
+  },
+  {
+   "id": "2df53d0ba1",
+   "es": "¿Dónde prefiere vivir Jonas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u12-forum"
+  },
+  {
+   "id": "3a4c86b575",
+   "es": "En un pueblo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u12-forum"
+  },
+  {
+   "id": "1d6f99c527",
+   "es": "En una ciudad grande.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7c9766a858",
+   "es": "Escribe «Meiner Meinung nach ist ein Dorf schöner als eine Stadt».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u12-forum"
+  },
+  {
+   "id": "2f58f3bae8",
+   "es": "¿Qué opina Jonas de lo que cree su amigo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u12-forum"
+  },
+  {
+   "id": "4a0f0a58c1",
+   "es": "Que no es cierto: en el pueblo él trabaja desde casa.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u12-forum"
+  },
+  {
+   "id": "afd7c5829d",
+   "es": "Que es cierto: en el pueblo no hay trabajo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "870113d19e",
+   "es": "Que está de acuerdo con él.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e11fbfd114",
+   "es": "Que la ciudad es más barata.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8175eb344a",
+   "es": "El amigo cree que en un pueblo no hay trabajo; Jonas responde «Das stimmt nicht!» y cuenta que trabaja en casa.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u12-forum"
+  },
+  {
+   "id": "058d61a610",
+   "es": "Es cierto. Estoy de acuerdo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Das stimmt. Ich bin einverstanden."
+  },
+  {
+   "id": "79a06efce7",
+   "es": "Nos encontramos a las ocho delante del cine. ¿De acuerdo? (Responde que sí, que estás de acuerdo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wir treffen uns um acht vor dem Kino. Einverstanden?"
+  },
+  {
+   "id": "ec6334dca8",
+   "es": "Deshalb, trotzdem, außerdem",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "72ca612a2e",
+   "es": "Unir ideas con por eso, aun así y además.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "fb1e6f19cb",
+   "es": "Deshalb (por eso), trotzdem (aun así) y außerdem (además) ocupan el primer lugar de su frase, así que el verbo va justo después y el sujeto, detrás: deshalb gehe ich, trotzdem gehen wir. En español el orden no cambia; en alemán, sí. Si no tienes ß en el teclado, puedes escribir ausserdem.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c4b7dd2f30",
+   "es": "Unes ideas con deshalb, trotzdem y außerdem.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9b5086ca38",
+   "es": "Después de estas palabras pones primero el verbo y luego el sujeto.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7542ee5062",
+   "es": "¿Qué significa «deshalb»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0bde4d7d5b",
+   "es": "¿Qué significa «trotzdem»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1c447f6842",
+   "es": "¿Qué significa «außerdem»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bcc621707d",
+   "es": "Después de deshalb va el verbo conjugado (gehe) y luego el sujeto (ich).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "gehe"
+  },
+  {
+   "id": "f66f9e1af0",
+   "es": "Además, el apartamento es muy caro.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Außerdem ist die Wohnung sehr teuer."
+  },
+  {
+   "id": "81d1a77e53",
+   "es": "Estoy enfermo, por eso hoy no trabajo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich bin krank, deshalb arbeite ich heute nicht."
+  },
+  {
+   "id": "45e75c184f",
+   "es": "Hace frío. Aun así, vamos al parque.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Es ist kalt. Trotzdem gehen wir in den Park."
+  },
+  {
+   "id": "764755cab5",
+   "es": "Du solltest…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a968b9b28a",
+   "es": "Contar un problema y dar un consejo con du solltest.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "fab6eaa7bc",
+   "es": "Para contar un problema: ich habe ein Problem. Para aconsejar a un amigo: du solltest (deberías) + infinitivo al final: du solltest mehr schlafen. Es más suave que du musst (tienes que). Die Lösung es la solución: das ist eine gute Lösung!",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "20f030b778",
+   "es": "Cuentas un problema con ich habe ein Problem.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cb0042fa7b",
+   "es": "Das un consejo con du solltest + infinitivo al final.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "22449cc4ec",
+   "es": "¿Qué significa «die Lösung»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "554ffa395f",
+   "es": "la opinión",
+   "kinds": [
+    "exercise.option",
+    "word.accepted"
+   ]
+  },
+  {
+   "id": "073f5e48ef",
+   "es": "la pregunta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d17062d979",
+   "es": "¿Qué significa «du solltest»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6fd2ea04f7",
+   "es": "Du solltest es un consejo (deberías); du musst es una obligación (tienes que).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "du solltest"
+  },
+  {
+   "id": "b903e05f81",
+   "es": "Estás enfermo. Deberías ir al médico.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Du bist krank. Du solltest zum Arzt gehen."
+  },
+  {
+   "id": "844eed444a",
+   "es": "Después de du solltest, el verbo va en infinitivo y al final.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "schlafen"
+  },
+  {
+   "id": "7dff005789",
+   "es": "Tom le cuenta un problema a su amiga Mia.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u12-problem"
+  },
+  {
+   "id": "11a89e7fd0",
+   "es": "¿Cuál es el problema de Tom?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u12-problem"
+  },
+  {
+   "id": "0e976a5be7",
+   "es": "Su vecino pone música todas las noches y él no puede dormir.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u12-problem"
+  },
+  {
+   "id": "fc642620aa",
+   "es": "Su celular está roto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7c22acd31d",
+   "es": "Tiene un examen y está enfermo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "544e7e9b3c",
+   "es": "Su vecino nunca está en casa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "36215a7ed1",
+   "es": "Tom dice «Mein Nachbar spielt immer abends Musik. Ich kann nicht schlafen».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u12-problem"
+  },
+  {
+   "id": "f2cc4a9d0f",
+   "es": "¿Qué le aconseja Mia al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u12-problem"
+  },
+  {
+   "id": "96dfe03b82",
+   "es": "Invitar a comer al vecino.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u12-problem"
+  },
+  {
+   "id": "ad44ffa6bc",
+   "es": "Hablar con el vecino.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1c8719733f",
+   "es": "Mudarse a otro apartamento.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "085002ef16",
+   "es": "Escuchar música él también.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ba4262c864",
+   "es": "Hablar con él ya no funcionó; al final Mia dice «Dann solltest du ihn zum Essen einladen».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u12-problem"
+  },
+  {
+   "id": "213d6448f6",
+   "es": "Siempre estoy cansado. (Aconséjale que debería dormir más.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich bin immer müde."
+  },
+  {
+   "id": "644f7f5622",
+   "es": "An deiner Stelle würde ich…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c35dd1bf41",
+   "es": "Dar consejos con ich würde y repasar la unidad.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "896a50718d",
+   "es": "El condicional del español (yo iría, yo compraría) se arma en alemán con würde + infinitivo al final: ich würde zum Arzt gehen. Para aconsejar: an deiner Stelle würde ich… (yo en tu lugar…). Para preguntar: was würdest du machen? (¿qué harías?).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c55cbee4fb",
+   "es": "Yo hablaría con el jefe.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ich würde mit dem Chef sprechen."
+  },
+  {
+   "id": "58b97ceac7",
+   "es": "Dices qué harías con ich würde + infinitivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "11a6280f4c",
+   "es": "Aconsejas con an deiner Stelle würde ich… o du solltest…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ee3d015659",
+   "es": "Sophie llama a su amiga Lena para pedirle un consejo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u12-rat"
+  },
+  {
+   "id": "0ce272f4c1",
+   "es": "¿Qué haría Lena en lugar de Sophie?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u12-rat"
+  },
+  {
+   "id": "5fabb73988",
+   "es": "Iría hoy al médico.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u12-rat"
+  },
+  {
+   "id": "fbf889e21b",
+   "es": "No haría el examen.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f529849f3e",
+   "es": "Estudiaría toda la noche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2df753f486",
+   "es": "Llamaría al profesor.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ab72d6389b",
+   "es": "Lena dice «An deiner Stelle würde ich heute zum Arzt gehen».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u12-rat"
+  },
+  {
+   "id": "6d83d2beb5",
+   "es": "¿Qué decide Sophie sobre el examen?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u12-rat"
+  },
+  {
+   "id": "0427aea6e1",
+   "es": "Quiere hacerlo de todos modos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u12-rat"
+  },
+  {
+   "id": "0b3ac2e342",
+   "es": "No va a hacerlo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2d6f4012ac",
+   "es": "Lo hace la semana que viene.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "efe3413346",
+   "es": "Sophie dice «Trotzdem möchte ich morgen die Prüfung machen».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u12-rat"
+  },
+  {
+   "id": "112583ac8f",
+   "es": "¿Qué significa «ich würde kaufen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a7d40a089a",
+   "es": "yo compraría",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ich würde kaufen"
+  },
+  {
+   "id": "046d554f51",
+   "es": "yo compro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3b92790dd6",
+   "es": "yo compré",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9edf7df708",
+   "es": "yo voy a comprar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cbbb017968",
+   "es": "Würde + infinitivo es el condicional del español: compraría.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ich würde kaufen"
+  },
+  {
+   "id": "f66c2ca548",
+   "es": "Yo en tu lugar hablaría con el jefe.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "An deiner Stelle würde ich mit dem Chef sprechen."
+  },
+  {
+   "id": "6adc334968",
+   "es": "Hablaría (condicional) = würde + sprechen.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "würde"
+  },
+  {
+   "id": "6b6429e3ee",
+   "es": "Yo compraría un celular nuevo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich würde ein neues Handy kaufen."
+  },
+  {
+   "id": "b18d4cb05f",
+   "es": "Con würde, el otro verbo va en infinitivo y al final.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "kaufen"
+  },
+  {
+   "id": "31856da7ae",
+   "es": "Yo en tu lugar compraría un celular nuevo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "An deiner Stelle würde ich ein neues Handy kaufen."
+  },
+  {
+   "id": "a1e9ae71b3",
+   "es": "Mi computadora está rota. ¿Qué harías? (Responde que comprarías una computadora nueva.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mein Computer ist kaputt. Was würdest du machen?"
+  }
+ ],
+ "stimuli": {
+  "de.stim.a2-u12-forum": {
+   "setting": "Jonas responde en un foro a la pregunta «¿Ciudad o pueblo?».",
+   "lines": [
+    "Ich wohne seit fünf Jahren in einem Dorf.",
+    "Meiner Meinung nach ist ein Dorf schöner als eine Stadt.",
+    "Es gibt einen Garten, und die Wohnungen sind billiger.",
+    "Mein Freund glaubt, dass es in einem Dorf keine Arbeit gibt. Das stimmt nicht!",
+    "Ich arbeite zu Hause, am Computer."
+   ]
+  },
+  "de.stim.a2-u12-problem": {
+   "setting": "Tom le cuenta un problema a su amiga Mia.",
+   "lines": [
+    "Mia: Tom, was ist passiert?",
+    "Tom: Ich habe ein Problem. Mein Nachbar spielt immer abends Musik. Ich kann nicht schlafen.",
+    "Mia: Du solltest mit ihm sprechen.",
+    "Tom: Das habe ich schon gemacht, aber er spielt trotzdem Musik.",
+    "Mia: Dann solltest du ihn zum Essen einladen. Vielleicht ist er dann nett!",
+    "Tom: Das ist eine gute Lösung!"
+   ]
+  },
+  "de.stim.a2-u12-rat": {
+   "setting": "Sophie llama a su amiga Lena para pedirle un consejo.",
+   "lines": [
+    "Sophie: Lena, ich habe ein Problem. Morgen habe ich eine Prüfung, aber ich bin krank.",
+    "Lena: Hast du Fieber?",
+    "Sophie: Ja, ein bisschen. Was würdest du machen?",
+    "Lena: An deiner Stelle würde ich heute zum Arzt gehen.",
+    "Sophie: Das stimmt. Trotzdem möchte ich morgen die Prüfung machen.",
+    "Lena: Dann solltest du heute viel schlafen. Gute Besserung!"
+   ]
+  }
+ }
+}

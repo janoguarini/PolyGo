@@ -150,3 +150,31 @@ above applies; replace the French examples with these:
 - Grammar terms: "measure word (classifier)", "aspect particle 了 / 过", "tone", "tone change",
   "pinyin", "characters (hanzi)", "question particle 吗", "the 把 construction", "the passive 被".
 - Validate with `npx tsx scripts/from-en-check.ts zh <your units>`. Use “curly quotes” in English.
+
+## German (de) — standard German (Germany)
+
+The course teaches **standard German** (du for friends, Sie for formal). Everything above applies;
+replace the French examples with these:
+- German words and sentences stay exactly as given (umlauts, ß, capitalized nouns).
+- What is hard for an English speaker: three genders (der/die/das) and their plurals, the four cases
+  (Nominativ, Akkusativ, Dativ, Genitiv) and how they change articles and adjective endings, verb
+  second (V2) word order and the verb at the end of subordinate clauses (weil, dass, wenn) and with
+  modal verbs / Perfekt, separable verbs (ich stehe um 7 Uhr auf), haben vs sein in the Perfekt, du vs
+  Sie vs ihr, two-way prepositions (in den Park / im Park), the Konjunktiv II (ich würde, ich hätte),
+  noun capitalization, ü/ö/ä and ch.
+- What is EASY and worth saying: many cognates (Haus/house, Wasser/water, trinken/drink, Buch/book),
+  word order in simple main clauses is close to English, the Perfekt looks like "have + past participle".
+- False friends from English: bekommen ≠ become (= get), Gift ≠ gift (= poison), Chef ≠ chef (= boss),
+  aktuell ≠ actual (= current), eventuell ≠ eventually (= maybe), also ≠ also (= so), bald ≠ bald (=
+  soon), Handy = cell phone, Rat ≠ rat (= advice), sensibel ≠ sensible (= sensitive), spenden ≠ spend,
+  wer ≠ where (= who), wo = where, will ≠ will (= want), Kind ≠ kind (= child), Brief ≠ brief (= letter),
+  Mist, Fabrik ≠ fabric, Art ≠ art (= kind/type), arm ≠ arm (= poor; the arm is der Arm), Rente ≠ rent.
+- Cues in `exercise.source`: "(informal)" for du, "(formal)" for Sie, "(you all)" for ihr, "(said by a
+  woman)" when the answer is Studentin / Lehrerin / Ärztin…, "(a woman)" for die Freundin, "(she)"
+  when English "it" would hide die/sie. Add "(use haben)" / "(use sein)" only if the English could
+  reasonably lead to either.
+- Grammar terms: "case (nominative, accusative, dative, genitive)", "gender (masculine, feminine,
+  neuter)", "Perfekt (present perfect)", "Präteritum (simple past)", "separable verbs", "modal verbs",
+  "word order: verb second / verb at the end", "Konjunktiv II", "two-way prepositions".
+- Validate with `npx tsx scripts/from-en-check.ts de <your units>`. Use “curly quotes” in English;
+  German quotes „…“ inside the German stay as they are.

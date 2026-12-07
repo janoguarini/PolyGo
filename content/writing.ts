@@ -6,6 +6,7 @@ import { EN_B2_WRITING_TASKS } from './en/b2/writing';
 import { EN_FROM_FR_WRITING_TASKS } from './en-src/generated/writing-fr';
 import { EN_FROM_IT_WRITING_TASKS } from './en-src/generated/writing-it';
 import { EN_FROM_PT_WRITING_TASKS } from './en-src/generated/writing-pt';
+import { DE_FROM_EN_WRITING_TASKS } from './from-en/generated/writing-de';
 import { FR_FROM_EN_WRITING_TASKS } from './from-en/generated/writing-fr';
 import { IT_FROM_EN_WRITING_TASKS } from './from-en/generated/writing-it';
 import { PT_FROM_EN_WRITING_TASKS } from './from-en/generated/writing-pt';
@@ -51,11 +52,12 @@ export const WRITING_TASKS: readonly WritingTaskDef[] = [
   ...EN_FROM_PT_WRITING_TASKS,
   ...EN_FROM_IT_WRITING_TASKS,
   ...EN_FROM_FR_WRITING_TASKS,
-  // Francés, portugués, italiano y chino para angloparlantes (docs/FROM_EN.md), generadas: cursos ocultos hasta publicarlos.
+  // Francés, portugués, italiano, chino y alemán para angloparlantes (docs/FROM_EN.md), generadas: cursos ocultos hasta publicarlos.
   ...FR_FROM_EN_WRITING_TASKS,
   ...PT_FROM_EN_WRITING_TASKS,
   ...IT_FROM_EN_WRITING_TASKS,
   ...ZH_FROM_EN_WRITING_TASKS,
+  ...DE_FROM_EN_WRITING_TASKS,
   // Alemán B1 (docs/DE_B1.md): oculto en la app hasta una versión futura (nadie llega a esas lecciones).
   ...DE_B1_WRITING_TASKS,
 ];

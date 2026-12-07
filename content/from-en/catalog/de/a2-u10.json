@@ -1,0 +1,1220 @@
+{
+ "unit": "a2-u10",
+ "level": "A2",
+ "titleTarget": "Technik und Kommunikation",
+ "strings": [
+  {
+   "id": "37930ae887",
+   "es": "Tecnología y comunicación",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Technik und Kommunikation"
+  },
+  {
+   "id": "c6c4c84449",
+   "es": "Mich, dich, ihn (acusativo) y mir, dir, ihm (dativo) con anrufen, antworten y schicken. Mensajes, correos, la computadora, contraseñas y apps.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "06b6cdb0e7",
+   "es": "Puedes hablar de llamadas, mensajes y correos, decir a quién llamas o le escribes con pronombres, y explicar un problema simple con el celular o la computadora.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "2a8a950390",
+   "es": "Mich / mir, dich / dir, ihn / ihm",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "9b34ed4d17",
+   "es": "Los pronombres cambian según el caso. Acusativo (el objeto directo, como «lo» o «me»): mich, dich, ihn; va con verbos como anrufen, sehen o con für: ich rufe dich an (te llamo). Dativo (la persona que recibe, como «le»): mir, dir, ihm; va con antworten, helfen y con schicken / geben para la persona: ich schicke dir eine Nachricht (te mando un mensaje), ich antworte ihm (le respondo). En español «te» sirve para los dos; en alemán hay que elegir: dich (te llamo) frente a dir (te escribo). Ihn y ihm también reemplazan a cosas masculinas: der Computer → ich brauche ihn.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "94e4269e2e",
+   "es": "Te llamo mañana.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich rufe dich morgen an."
+  },
+  {
+   "id": "57ab4e5639",
+   "es": "Te mando un correo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich schicke dir eine E-Mail."
+  },
+  {
+   "id": "ab2e231794",
+   "es": "Max me escribe, y yo le respondo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Max schreibt mir, und ich antworte ihm."
+  },
+  {
+   "id": "fbd3fb1beb",
+   "es": "me (acusativo)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "mich"
+  },
+  {
+   "id": "cc4094891b",
+   "es": "¡Llámame mañana!",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Ruf mich morgen an!"
+  },
+  {
+   "id": "a49ae1c14b",
+   "es": "te (acusativo)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "dich"
+  },
+  {
+   "id": "c6289fbcb3",
+   "es": "Te llamo esta noche.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich rufe dich heute Abend an."
+  },
+  {
+   "id": "3d5a59d696",
+   "es": "lo (a él)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ihn"
+  },
+  {
+   "id": "dd8aab8cca",
+   "es": "La computadora es nueva. La necesito para el trabajo.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Der Computer ist neu. Ich brauche ihn für die Arbeit."
+  },
+  {
+   "id": "6238a40483",
+   "es": "a mí",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "mir"
+  },
+  {
+   "id": "3c767d5490",
+   "es": "¿Puedes mandarme un mensaje?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Kannst du mir eine Nachricht schicken?"
+  },
+  {
+   "id": "9fd20cc000",
+   "es": "le (a él)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ihm"
+  },
+  {
+   "id": "74a3a92479",
+   "es": "Le mando un correo.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ich schicke ihm eine E-Mail."
+  },
+  {
+   "id": "4ed33f9103",
+   "es": "enviar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "schicken"
+  },
+  {
+   "id": "287aff41e1",
+   "es": "mandar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "schicken"
+  },
+  {
+   "id": "042e8c4a76",
+   "es": "Te envío un mensaje.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich schicke dir eine Nachricht."
+  },
+  {
+   "id": "e63ae892e0",
+   "es": "llamar (por teléfono)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "anrufen"
+  },
+  {
+   "id": "d03cc4286e",
+   "es": "Llamo a mi mamá todos los domingos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich rufe meine Mutter jeden Sonntag an."
+  },
+  {
+   "id": "6dcde155f1",
+   "es": "responder",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "antworten"
+  },
+  {
+   "id": "f7eeb26c66",
+   "es": "contestar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "antworten"
+  },
+  {
+   "id": "1395b10a75",
+   "es": "¡Por favor, respóndeme hoy!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Bitte antworte mir heute!"
+  },
+  {
+   "id": "6de31e3ae7",
+   "es": "el mensaje",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "die Nachricht"
+  },
+  {
+   "id": "f5bd77d90c",
+   "es": "la noticia",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Nachricht"
+  },
+  {
+   "id": "50f37d6bf3",
+   "es": "Tengo un mensaje de Anna.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich habe eine Nachricht von Anna."
+  },
+  {
+   "id": "fcc3319446",
+   "es": "el correo electrónico",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "die E-Mail"
+  },
+  {
+   "id": "eba116311c",
+   "es": "el mail",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die E-Mail"
+  },
+  {
+   "id": "856971f8e1",
+   "es": "Le escribo un correo electrónico al jefe.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich schreibe dem Chef eine E-Mail."
+  },
+  {
+   "id": "de0c6bcf6a",
+   "es": "la computadora",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "der Computer"
+  },
+  {
+   "id": "4c72cd9047",
+   "es": "el ordenador",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Computer"
+  },
+  {
+   "id": "345785ae4c",
+   "es": "Mi computadora es vieja, pero funciona.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mein Computer ist alt, aber er funktioniert."
+  },
+  {
+   "id": "f3ffeb2819",
+   "es": "descargar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "herunterladen"
+  },
+  {
+   "id": "502f70bb67",
+   "es": "bajar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "herunterladen"
+  },
+  {
+   "id": "760f72cb3f",
+   "es": "Descargo la app.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ich lade die App herunter."
+  },
+  {
+   "id": "e82f9328c5",
+   "es": "la contraseña",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "das Passwort"
+  },
+  {
+   "id": "3f560a6298",
+   "es": "la clave",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "das Passwort"
+  },
+  {
+   "id": "8fc0517154",
+   "es": "Olvidé la contraseña.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Ich habe das Passwort vergessen."
+  },
+  {
+   "id": "2b99601ba4",
+   "es": "funcionar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "funktionieren"
+  },
+  {
+   "id": "d84d918cc1",
+   "es": "El wifi no funciona.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.option"
+   ],
+   "target": "Das WLAN funktioniert nicht."
+  },
+  {
+   "id": "add0320bf9",
+   "es": "roto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "kaputt"
+  },
+  {
+   "id": "6a75fd81bb",
+   "es": "descompuesto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "kaputt"
+  },
+  {
+   "id": "207657a9aa",
+   "es": "averiado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "kaputt"
+  },
+  {
+   "id": "da60d7e758",
+   "es": "Mi celular está roto.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Mein Handy ist kaputt."
+  },
+  {
+   "id": "224eb76ef0",
+   "es": "Ich schicke dir eine Nachricht",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c56e2cdbee",
+   "es": "Hablar de mensajes y correos, y decir a quién se los mandas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "11b6a21438",
+   "es": "Schicken es enviar o mandar. La persona que recibe va en dativo: mir (a mí), dir (a ti). Ich schicke dir eine Nachricht = te mando un mensaje. Kannst du mir eine E-Mail schicken? = ¿puedes mandarme un correo? Con modales (kann, will, muss), schicken va al final. Die Nachricht es el mensaje (también la noticia) y die E-Mail, el correo electrónico: las dos son femeninas.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "08f235f32e",
+   "es": "Te mando un mensaje.",
+   "kinds": [
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Ich schicke dir eine Nachricht."
+  },
+  {
+   "id": "efe6baadc3",
+   "es": "¿Puedes mandarme un correo?",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Kannst du mir eine E-Mail schicken?"
+  },
+  {
+   "id": "c233de37c6",
+   "es": "Mandas mensajes y correos con schicken.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "129aa7827b",
+   "es": "Dices a quién con mir y dir: ich schicke dir eine E-Mail.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "34c580d959",
+   "es": "¿Qué significa «schicken»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3a97c4470a",
+   "es": "La persona que recibe va en dativo: mir (a mí).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mir"
+  },
+  {
+   "id": "9d61ae4971",
+   "es": "Mañana te mando un correo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich schicke dir morgen eine E-Mail."
+  },
+  {
+   "id": "9abe56ad8f",
+   "es": "Con ich, el verbo termina en -e: ich schicke.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "schicke"
+  },
+  {
+   "id": "125a41b23e",
+   "es": "Ruf mich an!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f139efbe0c",
+   "es": "Hablar de llamadas y respuestas con mich, dich, mir y dir.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2b0d5660bd",
+   "es": "Anrufen (llamar por teléfono) es separable: ich rufe dich an, y la persona va en acusativo: mich, dich. Antworten (responder) va con dativo: ich antworte dir, antworte mir! En español decimos «te llamo» y «te respondo» con el mismo «te»; en alemán cambia: dich anrufen, pero dir antworten. El imperativo con du: ruf mich an!, antworte mir!",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e01b654306",
+   "es": "Te respondo esta noche.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ich antworte dir heute Abend."
+  },
+  {
+   "id": "cefad815d1",
+   "es": "Dices que llamas a alguien con anrufen + mich / dich.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7cb67c12f8",
+   "es": "Dices que le respondes a alguien con antworten + mir / dir.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8ca157f0a8",
+   "es": "¿Qué significa «anrufen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0d6f33a298",
+   "es": "escribir",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6165f4c66b",
+   "es": "¿Qué significa «antworten»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "34318baaeb",
+   "es": "preguntar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4394bb5198",
+   "es": "¡Llámame, por favor!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ruf mich bitte an!"
+  },
+  {
+   "id": "6ef4ce1b27",
+   "es": "Anrufen va con acusativo: ruf mich an (no mir).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mich"
+  },
+  {
+   "id": "20a5d88e98",
+   "es": "Antworten va con dativo: ich antworte dir (no dich).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dir"
+  },
+  {
+   "id": "44fae87949",
+   "es": "Lena le escribe a su amigo Max desde la computadora.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u10-lena"
+  },
+  {
+   "id": "49c9eac6ba",
+   "es": "¿Por qué Lena no puede llamar a Max hoy?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u10-lena"
+  },
+  {
+   "id": "67f3947c3c",
+   "es": "Porque su celular está roto.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u10-lena"
+  },
+  {
+   "id": "222ec8bfb8",
+   "es": "Porque no tiene su número.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "364bf00d8f",
+   "es": "Porque trabaja hasta tarde.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4cdaeb4c21",
+   "es": "Porque su computadora no funciona.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ee47beaf4f",
+   "es": "Escribe «Mein Handy ist kaputt» y «Ich kann dich heute leider nicht anrufen».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u10-lena"
+  },
+  {
+   "id": "88fa5b2b9d",
+   "es": "¿Qué le pide Lena a Max?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u10-lena"
+  },
+  {
+   "id": "96adf2fd05",
+   "es": "Que le mande un correo y no un mensaje al celular.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u10-lena"
+  },
+  {
+   "id": "36e2159f69",
+   "es": "Que la llame esta noche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b39cec8f07",
+   "es": "Que le compre un celular nuevo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f2651d7fa7",
+   "es": "Que le responda mañana por teléfono.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9f7ffe944b",
+   "es": "Escribe «Bitte schick mir eine E-Mail und nicht eine Nachricht aufs Handy!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u10-lena"
+  },
+  {
+   "id": "88c8c3bb54",
+   "es": "¿Cuándo me llamas? (Responde que llamas esta noche: «heute Abend».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wann rufst du mich an?"
+  },
+  {
+   "id": "49587d8c48",
+   "es": "Ihn oder ihm?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "cbff77cc7d",
+   "es": "Hablar de otra persona con ihn (acusativo) e ihm (dativo).",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8dc2ae8c27",
+   "es": "Para «él» como objeto: ihn en acusativo (ich rufe ihn an, ich sehe ihn, für ihn) e ihm en dativo (ich antworte ihm, ich schicke ihm eine Nachricht). Es como «lo» y «le» en español: lo llamo / le mando un mensaje. Ihn también reemplaza a un sustantivo masculino: Der Computer? Ich brauche ihn. En el oído se parecen: ihn termina en n e ihm, en m.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d9d253ce82",
+   "es": "Max cumple años. Lo llamo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Max hat Geburtstag. Ich rufe ihn an."
+  },
+  {
+   "id": "b7c54bcead",
+   "es": "Le mando un mensaje.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Ich schicke ihm eine Nachricht."
+  },
+  {
+   "id": "9d9f11ff23",
+   "es": "Usas ihn con anrufen, für y el objeto directo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c2c8418147",
+   "es": "Usas ihm con antworten y para la persona que recibe algo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "868c5f3da9",
+   "es": "¿Qué significa «ihn»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "43f0094011",
+   "es": "¿Qué significa «ihm»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d45b9c5caa",
+   "es": "Ihn termina en n: con anrufen va el acusativo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Ich rufe ihn morgen an."
+  },
+  {
+   "id": "76ee78aeff",
+   "es": "Paul me escribe un mensaje. Le respondo mañana.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Paul schreibt mir eine Nachricht. Ich antworte ihm morgen."
+  },
+  {
+   "id": "3f9ab146f4",
+   "es": "Antworten va con dativo: ich antworte ihm.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ihm"
+  },
+  {
+   "id": "2f86104621",
+   "es": "Der Computer es masculino, así que el pronombre de objeto directo es ihn (aunque en español digamos «la»).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ihn"
+  },
+  {
+   "id": "1b7312c819",
+   "es": "Anna y Paul hablan del cumpleaños de su amigo Max.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u10-geburtstag"
+  },
+  {
+   "id": "4866ebb433",
+   "es": "¿Qué hace Paul para el cumpleaños de Max?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u10-geburtstag"
+  },
+  {
+   "id": "5f315ebcaf",
+   "es": "Lo llama mañana por la noche y cocina para él el sábado.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u10-geburtstag"
+  },
+  {
+   "id": "aa9f42506b",
+   "es": "Le manda un mensaje y le compra un libro.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9928903fa5",
+   "es": "Le manda un correo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4a9b1a065c",
+   "es": "Lo visita mañana por la mañana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8ed20c4488",
+   "es": "Paul dice «ich rufe ihn morgen Abend an» y «ich koche für ihn am Samstag».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u10-geburtstag"
+  },
+  {
+   "id": "023bb39fc8",
+   "es": "¿Por qué Anna le compra un libro a Max?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u10-geburtstag"
+  },
+  {
+   "id": "878baccfa3",
+   "es": "Porque a Max le gusta leer.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u10-geburtstag"
+  },
+  {
+   "id": "5aa5becc4b",
+   "es": "Porque es barato.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8c9442fd5e",
+   "es": "Porque Max se lo pidió.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "15e9b789de",
+   "es": "Porque Paul no tiene tiempo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1b09e0591a",
+   "es": "Anna dice «ich kaufe ihm ein Buch: er liest gern».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u10-geburtstag"
+  },
+  {
+   "id": "eee94af086",
+   "es": "Lo llamo esta noche.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich rufe ihn heute Abend an."
+  },
+  {
+   "id": "21484dabe2",
+   "es": "Der Computer ist kaputt",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "11c0d92515",
+   "es": "Explicar que algo no funciona o está roto.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c1aa3856a9",
+   "es": "Para un problema con la tecnología: das funktioniert nicht (no funciona) o das ist kaputt (está roto). Kaputt se usa mucho más que en español: un celular, una computadora o una puerta pueden estar kaputt. Der Computer es masculino, así que se reemplaza con er o ihn: Mein Computer ist kaputt. Ich brauche ihn! El WLAN (el wifi) se pronuncia «ve-lan».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c15507da00",
+   "es": "Mi computadora está rota.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mein Computer ist kaputt."
+  },
+  {
+   "id": "1547cb54ec",
+   "es": "Dices que algo no funciona con funktioniert nicht.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b935a59d17",
+   "es": "Dices que algo está roto con kaputt.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cae5808fd9",
+   "es": "¿Qué significa «kaputt»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "557e621e77",
+   "es": "lento",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eed1c7a442",
+   "es": "Mi celular no funciona.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mein Handy funktioniert nicht."
+  },
+  {
+   "id": "31710727eb",
+   "es": "Con das Handy (es), el verbo termina en -t: es funktioniert.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "funktioniert"
+  },
+  {
+   "id": "0585d6e98f",
+   "es": "La computadora es vieja, pero funciona.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Der Computer ist alt, aber er funktioniert."
+  },
+  {
+   "id": "657474d9e1",
+   "es": "Der Computer es masculino: se reemplaza con er.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "er"
+  },
+  {
+   "id": "71c1a32980",
+   "es": "El celular no funciona.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Das Handy funktioniert nicht."
+  },
+  {
+   "id": "e0b124c033",
+   "es": "¿Funciona tu computadora? (Responde que no, que está rota.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Funktioniert dein Computer?"
+  },
+  {
+   "id": "b1a8eb508b",
+   "es": "Das Passwort",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ee0ec2919e",
+   "es": "Hablar de apps, descargas y contraseñas, y ayudar con un problema.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1e15ce6d32",
+   "es": "Herunterladen (descargar) es separable, como anrufen: ich lade die App herunter. Das Passwort es la contraseña. Cultura: en Alemania el Datenschutz (la protección de datos) es un tema serio: muchas personas no comparten fotos de otros sin permiso, revisan qué datos pide una app y nunca dicen su contraseña. Para pedir ayuda: Kannst du mir helfen? (helfen va con dativo: mir, dir, ihm).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "66c2709150",
+   "es": "Dices que descargas algo con herunterladen: ich lade … herunter.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ca4731e794",
+   "es": "Hablas de contraseñas y pides ayuda con Kannst du mir helfen?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5a52a4ca34",
+   "es": "¿Qué significa «das Passwort»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "90911afb24",
+   "es": "¿Qué significa «herunterladen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f334e87c59",
+   "es": "Herunterladen es separable: herunter va al final, como an en anrufen.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "herunter"
+  },
+  {
+   "id": "283d3a3ab4",
+   "es": "¿Puedes ayudarme? Mi computadora no funciona.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Kannst du mir helfen? Mein Computer funktioniert nicht."
+  },
+  {
+   "id": "d69309b03f",
+   "es": "Helfen va con dativo: kannst du mir helfen? (no mich).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mir"
+  },
+  {
+   "id": "2ff8feffd0",
+   "es": "La abuela de Jonas tiene un problema con la computadora.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u10-oma"
+  },
+  {
+   "id": "43e3277a46",
+   "es": "¿Cuál es el problema de la abuela?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u10-oma"
+  },
+  {
+   "id": "0e4a8b04e8",
+   "es": "Olvidó la contraseña y no puede leer sus correos; la computadora no está rota.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u10-oma"
+  },
+  {
+   "id": "41667fda57",
+   "es": "La computadora está rota y es vieja.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0d5e7459c4",
+   "es": "No sabe descargar una app.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cb8f999185",
+   "es": "Dice «er ist neu», «ich kann meine E-Mails nicht lesen» y, sobre el Passwort, «Ja, leider!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u10-oma"
+  },
+  {
+   "id": "aa8bd86140",
+   "es": "¿Qué le aconseja Jonas a su abuela?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u10-oma"
+  },
+  {
+   "id": "d1f0b4bf61",
+   "es": "No escribir la contraseña nueva en un papel.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u10-oma"
+  },
+  {
+   "id": "d00f1bd4ab",
+   "es": "Comprar una computadora nueva.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2d2dff58bc",
+   "es": "Llamarlo cada vez que olvide la contraseña.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3f7c02d44b",
+   "es": "Mandarle la contraseña por correo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "570c3daecb",
+   "es": "Jonas dice «Wir machen ein neues Passwort. Und schreib es nicht auf einen Zettel!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u10-oma"
+  },
+  {
+   "id": "44dc2d644f",
+   "es": "¿Qué haces con la app? (Responde que la descargas: «Ich lade sie…».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was machst du mit der App?"
+  }
+ ],
+ "stimuli": {
+  "de.stim.a2-u10-lena": {
+   "setting": "Lena le escribe a su amigo Max desde la computadora.",
+   "lines": [
+    "Hallo, Max!",
+    "Mein Handy ist kaputt, ich schreibe dir mit dem Computer.",
+    "Ich kann dich heute leider nicht anrufen.",
+    "Bitte schick mir eine E-Mail und nicht eine Nachricht aufs Handy!",
+    "Morgen kaufe ich ein neues Handy. Dann rufe ich dich an.",
+    "Lena"
+   ]
+  },
+  "de.stim.a2-u10-geburtstag": {
+   "setting": "Anna y Paul hablan del cumpleaños de su amigo Max.",
+   "lines": [
+    "Anna: Max hat morgen Geburtstag! Rufst du ihn an?",
+    "Paul: Ja, ich rufe ihn morgen Abend an.",
+    "Anna: Ich schicke ihm morgen eine Nachricht. Und ich kaufe ihm ein Buch: er liest gern.",
+    "Paul: Schön! Und ich koche für ihn am Samstag.",
+    "Anna: Lecker! Dann feiern wir mit ihm am Samstag."
+   ]
+  },
+  "de.stim.a2-u10-oma": {
+   "setting": "La abuela de Jonas tiene un problema con la computadora.",
+   "lines": [
+    "Oma: Jonas, kannst du mir helfen? Mein Computer funktioniert nicht.",
+    "Jonas: Ist er kaputt?",
+    "Oma: Nein, er ist neu. Aber ich kann meine E-Mails nicht lesen.",
+    "Jonas: Hast du das Passwort vergessen?",
+    "Oma: Ja, leider!",
+    "Jonas: Ich helfe dir. Wir machen ein neues Passwort. Und schreib es nicht auf einen Zettel!",
+    "Oma: Danke, Jonas! Du bist sehr nett."
+   ]
+  }
+ }
+}

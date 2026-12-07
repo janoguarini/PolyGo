@@ -1,11 +1,11 @@
 # Cursos para angloparlantes: francés, italiano, portugués, chino, alemán y japonés desde inglés
 
-Estado (2026-12-07): **francés, portugués, italiano y chino listos en local** (traducidos, validados y con la carga
+Estado (2026-12-07): **francés, portugués, italiano, chino y alemán listos en local** (traducidos, validados y con la carga
 probada en PGlite). Nada aplicado en producción. Los cursos están **ocultos**: salen con la versión
 nueva de la app, cuando el dueño lo decida.
 
 Archivos del francés:
-- Alta de cursos: `supabase/migrations/20270313120000_from_en_courses.sql` (fr-from-en, pt-from-en, it-from-en y zh-from-en ocultos).
+- Alta de cursos: `supabase/migrations/20270313120000_from_en_courses.sql` (fr-from-en, pt-from-en, it-from-en, zh-from-en y de-from-en ocultos).
 - Carga: `supabase/migrations/20270313120100_fr_from_en.sql` (9,9 MB: 42 unidades · 480 lecciones ·
   752 palabras · 4.198 ejercicios · 3.371 ítems, todo sin publicar). Se aplica por psql.
 - Publicación: `supabase/pending/20270313120200_publish_fr_from_en.sql` (no se aplica hasta la versión nueva).
@@ -36,7 +36,16 @@ para 台风 (B1 U10), «¿cuánto pagas?» con respuesta afirmativa y «muy gran
 de 有空 usa 没有时间 (A2 U6), y en B1 U10 la explicación dice que en el discurso indirecto no cambian los
 pronombres (sí cambian).
 
-Orden para aplicar (con autorización): 20270313120000 → 20270313120100 → 20270313120300 → 20270313120500 → 20270313120700 (psql, superan
+Archivos del alemán: carga `supabase/migrations/20270313120900_de_from_en.sql` (9,7 MB: 42 unidades ·
+480 lecciones · 705 palabras · 4.199 ejercicios · 3.064 ítems activos y 301 en draft) y publicación
+`supabase/pending/20270313121000_publish_de_from_en.sql`. Fuente: content/de-course.ts (sin piloto). Como el
+alemán desde español, **de-from-en no está en shared/courses.ts**: el idioma entero sale con una versión
+futura (content/__tests__/de.test.ts); se agregan juntos. Parejas generadas: si el inglés hace que dos
+repasos elijan las mismas 4 palabras, se repite el orden de la primera vez (un conjunto = un ítem).
+Errores de la fuente en las `notes`: «ella tiene» aceptado para er hat (A1 U4), «¿Cómo está?» para Wie
+geht's? (A1 U1), «Me alegra mucho» sin sehr (A2 U11), falta la coma en «Ich weiß nicht wo…» (B1 U5).
+
+Orden para aplicar (con autorización): 20270313120000 → 20270313120100 → 20270313120300 → 20270313120500 → 20270313120700 → 20270313120900 (psql, superan
 el límite de la API). Las publicaciones, recién con la versión nueva de la app.
 
 **Decisión del dueño (2026-12-07):** «poner todos los idiomas que están en español en el inglés», para
@@ -50,7 +59,7 @@ Toda escritura en producción, despliegue o build pide autorización aparte.
 | `it-from-en` | `ite`   | A1–B1   | oculto; listo en local |
 | `pt-from-en` | `pte`   | A1–B1   | oculto; listo en local |
 | `zh-from-en` | `zhe`   | A1–B1   | oculto; listo en local |
-| `de-from-en` | `dee`   | A1–B1   | pendiente (el alemán sigue oculto) |
+| `de-from-en` | `dee`   | A1–B1   | listo en local; sin curso en la app (el alemán sigue oculto) |
 | `ja-from-en` | `jae`   | A1–B1   | pendiente (el japonés sigue oculto) |
 
 ## 1. Enfoque: localizar, no reescribir

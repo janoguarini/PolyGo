@@ -1,4 +1,7 @@
 import type { WritingTaskDef } from '../../shared/writing';
+import { DE_B1_WRITING_TASKS } from '../de/b1';
+import { DE_WRITING_TASKS } from '../de/writing';
+import { DE_LEVELS } from '../de-course';
 import { FR_B1_WRITING_TASKS } from '../fr/b1';
 import { FR_WRITING_TASKS } from '../fr/writing';
 import { FR_LEVELS } from '../fr-course';
@@ -86,6 +89,11 @@ const SOURCES: Partial<Record<FromEnTarget, () => TargetSource>> = {
       ...fromLevels(PT_LEVELS),
     ],
     writing: withUnits('pt', [...PT_WRITING_TASKS, ...PT_B1_WRITING_TASKS]),
+  }),
+  // Alemán: como el francés, sin piloto (content/de-course.ts).
+  de: () => ({
+    units: fromLevels(DE_LEVELS),
+    writing: withUnits('de', [...DE_WRITING_TASKS, ...DE_B1_WRITING_TASKS]),
   }),
   // Chino: A1 U1–U12 del piloto y después A1 U13–U16, A2 y B1 (content/zh-course.ts).
   zh: () => ({

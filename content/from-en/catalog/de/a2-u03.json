@@ -1,0 +1,1257 @@
+{
+ "unit": "a2-u03",
+ "level": "A2",
+ "titleTarget": "Im Restaurant und im Hotel",
+ "strings": [
+  {
+   "id": "867790bd61",
+   "es": "Restaurante y hotel",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Im Restaurant und im Hotel"
+  },
+  {
+   "id": "f999f2991a",
+   "es": "Pedir con ich hätte gern y könnten Sie…?, la carta (Vorspeise, Hauptgericht, Nachtisch), pagar getrennt o zusammen, el Trinkgeld y reservar un Einzelzimmer o un Doppelzimmer.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "fd5e3ce697",
+   "es": "Puedes pedir la carta y la comida con cortesía, pagar juntos o por separado y dejar propina, y reservar una habitación por teléfono.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "29d2199a43",
+   "es": "Ich hätte gern · könnten Sie…?",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "673d63eae5",
+   "es": "Para pedir con cortesía se usa ich hätte gern + acusativo (es nuestro «quisiera»): ich hätte gern einen Kaffee, eine Suppe, ein Wasser. Ich möchte también sirve. Para pedirle algo a otra persona, könnten Sie…? («¿podría…?»), con el infinitivo al final: Könnten Sie bitte die Rechnung bringen? Al pagar, el mesero pregunta zusammen oder getrennt? (¿juntos o por separado?): en Alemania es muy normal que cada uno pague lo suyo. La propina se da al pagar: se dice el total que quieres pagar o stimmt so (quédese con el cambio).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "9aeea8b282",
+   "es": "¿Podría traer la cuenta, por favor?",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Könnten Sie bitte die Rechnung bringen?"
+  },
+  {
+   "id": "8c7b04d881",
+   "es": "¿Juntos o por separado?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Zusammen oder getrennt?"
+  },
+  {
+   "id": "4b5521b1fc",
+   "es": "¿podría usted…?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "könnten Sie"
+  },
+  {
+   "id": "51b29124f6",
+   "es": "podría",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "könnten Sie"
+  },
+  {
+   "id": "284d412b35",
+   "es": "la carta",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Speisekarte"
+  },
+  {
+   "id": "615013fa1b",
+   "es": "el menú",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Speisekarte"
+  },
+  {
+   "id": "5ea34293a7",
+   "es": "¡La carta, por favor!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Die Speisekarte, bitte!"
+  },
+  {
+   "id": "63f04f9c90",
+   "es": "pedir (en un restaurante)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "bestellen"
+  },
+  {
+   "id": "dd58189110",
+   "es": "ordenar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "bestellen"
+  },
+  {
+   "id": "c033ed7814",
+   "es": "¿Quiere pedir?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Möchten Sie bestellen?"
+  },
+  {
+   "id": "88d4763fc6",
+   "es": "la entrada",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Vorspeise"
+  },
+  {
+   "id": "316aeeea41",
+   "es": "el primer plato",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Vorspeise"
+  },
+  {
+   "id": "22de2604c1",
+   "es": "La entrada es una sopa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Vorspeise ist eine Suppe."
+  },
+  {
+   "id": "90131b255f",
+   "es": "el plato principal",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Hauptgericht"
+  },
+  {
+   "id": "015658b59f",
+   "es": "el plato fuerte",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "das Hauptgericht"
+  },
+  {
+   "id": "04e919e24b",
+   "es": "El plato principal es escalope con ensalada.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das Hauptgericht ist Schnitzel mit Salat."
+  },
+  {
+   "id": "fa76389eee",
+   "es": "el postre",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Nachtisch"
+  },
+  {
+   "id": "31023c9178",
+   "es": "De postre quisiera un helado.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Zum Nachtisch hätte ich gern ein Eis."
+  },
+  {
+   "id": "312d60ea1b",
+   "es": "la propina",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Trinkgeld"
+  },
+  {
+   "id": "20de7e05a7",
+   "es": "La propina es para el mesero.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das Trinkgeld ist für den Kellner."
+  },
+  {
+   "id": "b564035f28",
+   "es": "por separado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "getrennt"
+  },
+  {
+   "id": "91dcea8066",
+   "es": "Pagamos por separado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Wir zahlen getrennt."
+  },
+  {
+   "id": "83e64e03c4",
+   "es": "quédese con el cambio",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "stimmt so"
+  },
+  {
+   "id": "2b0794e592",
+   "es": "así está bien",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "stimmt so"
+  },
+  {
+   "id": "728a481af0",
+   "es": "Doce euros. ¡Quédese con el cambio!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Zwölf Euro. Stimmt so!"
+  },
+  {
+   "id": "2f005a4f22",
+   "es": "reservar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "reservieren"
+  },
+  {
+   "id": "863126b92e",
+   "es": "Quisiera reservar una mesa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich möchte einen Tisch reservieren."
+  },
+  {
+   "id": "f6e03e0967",
+   "es": "la habitación individual",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Einzelzimmer"
+  },
+  {
+   "id": "6f82baeba2",
+   "es": "Quisiera una habitación individual.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich hätte gern ein Einzelzimmer."
+  },
+  {
+   "id": "905b3aad5f",
+   "es": "la habitación doble",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Doppelzimmer"
+  },
+  {
+   "id": "8adeaaba68",
+   "es": "Queremos reservar una habitación doble.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Wir möchten ein Doppelzimmer reservieren."
+  },
+  {
+   "id": "047f618beb",
+   "es": "la noche",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Nacht"
+  },
+  {
+   "id": "853c81acab",
+   "es": "¿Cuánto cuesta una noche?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Was kostet eine Nacht?"
+  },
+  {
+   "id": "78253216f7",
+   "es": "libre",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "frei"
+  },
+  {
+   "id": "f5c2876f2d",
+   "es": "desocupado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "frei"
+  },
+  {
+   "id": "904deb17fc",
+   "es": "¿Está libre esta mesa?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ist der Tisch hier frei?"
+  },
+  {
+   "id": "7a8ffad759",
+   "es": "Ich hätte gern…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9f12a27ed8",
+   "es": "Pedir la carta y la bebida con cortesía.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "02fbe3609d",
+   "es": "En un restaurante puedes decir ich möchte, pero ich hätte gern es más amable: es nuestro «quisiera». Lo que pides va en acusativo: ich hätte gern einen Kaffee (der Kaffee), eine Suppe, ein Wasser. Para pedir la carta: die Speisekarte, bitte. El mesero pregunta: Möchten Sie bestellen? (¿Quiere pedir?).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9218edf347",
+   "es": "Pides con cortesía con ich hätte gern + einen, eine o ein.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "95d5eb3865",
+   "es": "Pides la carta y entiendes Möchten Sie bestellen?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "72a58d3e3f",
+   "es": "¿Qué significa «die Speisekarte»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "88379c8ded",
+   "es": "¿Qué significa «ich hätte gern»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "36dedb2bc3",
+   "es": "pagué",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bb394135ea",
+   "es": "Ich hätte gern es la forma más cortés de pedir: «quisiera».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ich hätte gern"
+  },
+  {
+   "id": "f611c05773",
+   "es": "der Kaffee es masculino: lo que pides va en acusativo, einen Kaffee.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "einen"
+  },
+  {
+   "id": "d36b92fbbd",
+   "es": "¿Quiere pedir ahora?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Möchten Sie jetzt bestellen?"
+  },
+  {
+   "id": "fa493d1485",
+   "es": "Después de möchten va el infinitivo al final: Möchten Sie bestellen?",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "bestellen"
+  },
+  {
+   "id": "a7c3d0c9f6",
+   "es": "Quisiera la carta.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich hätte gern die Speisekarte."
+  },
+  {
+   "id": "d431d179b6",
+   "es": "¿Qué significa «bestellen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9a3e2b999a",
+   "es": "Quisiera un té, por favor.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich hätte gern einen Tee, bitte."
+  },
+  {
+   "id": "c5e3cf81a6",
+   "es": "¿Qué quiere tomar? (Pide un jugo con ich hätte gern.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was möchten Sie trinken?"
+  },
+  {
+   "id": "e0f08b3bf2",
+   "es": "Vorspeise, Hauptgericht, Nachtisch",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "cc2c34d07a",
+   "es": "Pedir los platos de la carta y pedir algo con könnten Sie…?",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ca3c7d20d8",
+   "es": "La carta se ordena en die Vorspeise (la entrada), das Hauptgericht (el plato principal) y der Nachtisch (el postre). «De postre» se dice zum Nachtisch. Para pedirle algo al mesero con cortesía: könnten Sie…? («¿podría…?»), con el infinitivo al final, como con möchten: Könnten Sie bitte die Speisekarte bringen?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8ad837751d",
+   "es": "¿Podría traer la carta, por favor?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Könnten Sie bitte die Speisekarte bringen?"
+  },
+  {
+   "id": "167adf07c3",
+   "es": "Nombras los platos: Vorspeise, Hauptgericht y Nachtisch.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b74d58dad6",
+   "es": "Pides algo con könnten Sie…? y el infinitivo al final.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "62c390ca46",
+   "es": "¿Qué significa «der Nachtisch»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "032813e60d",
+   "es": "¿Qué significa «könnten Sie…?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d494f5d4f6",
+   "es": "¿quiere usted…?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9d58dc5088",
+   "es": "¿tiene usted…?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "052a9fa3e5",
+   "es": "¿es usted…?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2de82f62d0",
+   "es": "podría usted",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "könnten Sie"
+  },
+  {
+   "id": "c10f3d217f",
+   "es": "Con Sie: Könnten Sie…? y el infinitivo (bringen) al final.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Könnten"
+  },
+  {
+   "id": "85f9dd9423",
+   "es": "¿Qué significa «das Hauptgericht»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "175e9296fa",
+   "es": "¿Quiere una entrada? (Responde que sí, que quisieras una sopa.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Möchten Sie eine Vorspeise?"
+  },
+  {
+   "id": "cd8c67b90f",
+   "es": "Zusammen oder getrennt?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5d44f68966",
+   "es": "Pagar juntos o por separado y dejar propina.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "15750fb2ef",
+   "es": "Para pagar: die Rechnung, bitte o simplemente zahlen, bitte. El mesero suele preguntar zusammen oder getrennt? (¿juntos o por separado?): en Alemania es muy normal que cada uno pague lo suyo. La propina (das Trinkgeld) es de alrededor del 5 al 10 % y no se deja en la mesa: al pagar dices el total que quieres dar o stimmt so (quédese con el cambio).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "32506045c9",
+   "es": "¿Juntos o por separado? — Por separado, por favor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Zusammen oder getrennt? — Getrennt, bitte."
+  },
+  {
+   "id": "8c956b5f8f",
+   "es": "Respondes zusammen o getrennt cuando pagas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "09fe975294",
+   "es": "Das la propina diciendo el total o stimmt so.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9a0952835a",
+   "es": "¿Qué significa «das Trinkgeld»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4e6b715705",
+   "es": "¿Qué significa «getrennt»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "504e11e5c3",
+   "es": "gratis",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9fb4e41930",
+   "es": "Son once euros. — ¡Doce, quédese con el cambio!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Das sind elf Euro. — Zwölf, stimmt so!"
+  },
+  {
+   "id": "6c3b95d665",
+   "es": "Stimmt so: el mesero se queda con el cambio como propina.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "stimmt"
+  },
+  {
+   "id": "de15abf8df",
+   "es": "Pagamos por separado, por favor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wir zahlen getrennt, bitte."
+  },
+  {
+   "id": "570d3a0be1",
+   "es": "Anna y Max terminan de comer en un restaurante.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u3-zahlen"
+  },
+  {
+   "id": "e84a3e7dbb",
+   "es": "Kellner",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.a2-u3-zahlen"
+  },
+  {
+   "id": "e639c3bb41",
+   "es": "¿Cómo pagan Anna y Max?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u3-zahlen"
+  },
+  {
+   "id": "0725e6c6f9",
+   "es": "Por separado.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u3-zahlen"
+  },
+  {
+   "id": "3adbac2aba",
+   "es": "Juntos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1703738b9f",
+   "es": "Paga Anna todo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b386d2b53c",
+   "es": "Paga Max todo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a67957a146",
+   "es": "El mesero pregunta «Zusammen oder getrennt?» y Anna responde «Getrennt, bitte».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u3-zahlen"
+  },
+  {
+   "id": "7b877600b1",
+   "es": "¿Quién deja propina?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u3-zahlen"
+  },
+  {
+   "id": "3c317ec206",
+   "es": "Anna: un euro.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u3-zahlen"
+  },
+  {
+   "id": "152a0cc238",
+   "es": "Max: un euro.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "af1e128ac5",
+   "es": "Los dos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d1bc8b0fb2",
+   "es": "La cuenta de Anna es de nueve euros; ella da diez y dice «Stimmt so!». Max paga justo doce.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u3-zahlen"
+  },
+  {
+   "id": "3dacfb61ad",
+   "es": "La cuenta, por favor. Pagamos juntos.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Die Rechnung, bitte. Wir zahlen zusammen."
+  },
+  {
+   "id": "164cd6300c",
+   "es": "¿Juntos o por separado? (Responde que por separado.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Zusammen oder getrennt?"
+  },
+  {
+   "id": "5f18f369c6",
+   "es": "Ein Doppelzimmer, bitte",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3edb3a059d",
+   "es": "Reservar una habitación de hotel por teléfono.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "95fabf62ed",
+   "es": "Das Einzelzimmer es la habitación individual y das Doppelzimmer, la doble. Para reservar: Ich möchte ein Doppelzimmer reservieren (el infinitivo va al final). Cuántas noches: für eine Nacht, für zwei Nächte (el plural lleva diéresis). Los verbos en -ieren hacen el participio sin ge-: ich habe reserviert.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "efaa77ebba",
+   "es": "Quisiera reservar una habitación doble.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich möchte ein Doppelzimmer reservieren."
+  },
+  {
+   "id": "d546abd61f",
+   "es": "Reservé una habitación individual por dos noches.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich habe ein Einzelzimmer für zwei Nächte reserviert."
+  },
+  {
+   "id": "1d68496c68",
+   "es": "Reservas un Einzelzimmer o un Doppelzimmer für … Nächte.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9590726541",
+   "es": "Usas reserviert, sin ge-, en el Perfekt.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a4859f1518",
+   "es": "¿Qué significa «das Einzelzimmer»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bf4ca911f3",
+   "es": "¿Qué significa «die Nacht»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "82b8be9908",
+   "es": "la mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c91a9309d2",
+   "es": "Reservé una habitación por tres noches.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich habe ein Zimmer für drei Nächte reserviert."
+  },
+  {
+   "id": "0667d15918",
+   "es": "El plural de die Nacht es die Nächte: für drei Nächte.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Nächte"
+  },
+  {
+   "id": "377aa2e50a",
+   "es": "Reservamos una mesa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wir haben einen Tisch reserviert."
+  },
+  {
+   "id": "3f11ac980d",
+   "es": "Los verbos en -ieren no llevan ge-: reservieren → reserviert.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "reserviert"
+  },
+  {
+   "id": "701b5e3700",
+   "es": "El señor Costa llama por teléfono a un hotel.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u3-hotel"
+  },
+  {
+   "id": "a5e7465d6c",
+   "es": "Rezeption",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.a2-u3-hotel"
+  },
+  {
+   "id": "948a965a69",
+   "es": "Herr Costa",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.a2-u3-hotel"
+  },
+  {
+   "id": "f206a13136",
+   "es": "¿Qué reserva el señor Costa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u3-hotel"
+  },
+  {
+   "id": "44e51af1b1",
+   "es": "Una habitación doble por dos noches.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u3-hotel"
+  },
+  {
+   "id": "b6a4582d6a",
+   "es": "Una habitación individual por una noche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "16285e8861",
+   "es": "Una habitación doble por una semana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d965228a97",
+   "es": "Una mesa para el viernes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "00d844f9c6",
+   "es": "Dice «Ein Doppelzimmer, bitte. Für zwei Nächte».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u3-hotel"
+  },
+  {
+   "id": "71218648ae",
+   "es": "¿Qué incluye el precio de 90 euros?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u3-hotel"
+  },
+  {
+   "id": "00f568cdde",
+   "es": "El desayuno.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u3-hotel"
+  },
+  {
+   "id": "0b941c252e",
+   "es": "La cena.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c5bb863b5d",
+   "es": "El taxi.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3dd1cf203b",
+   "es": "La recepcionista responde «90 Euro, mit Frühstück».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u3-hotel"
+  },
+  {
+   "id": "fb5986819d",
+   "es": "Quisiera reservar una habitación individual.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich möchte ein Einzelzimmer reservieren."
+  },
+  {
+   "id": "2b83aa8e6c",
+   "es": "¿Por cuántas noches? (Responde: por dos noches.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Für wie viele Nächte?"
+  },
+  {
+   "id": "439988be3f",
+   "es": "Ist hier noch frei?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "395a2faa03",
+   "es": "Preguntar si hay lugar libre y repasar el restaurante y el hotel.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ba527d3ffa",
+   "es": "Frei es «libre» (desocupado), no «gratis»: Ist der Tisch hier frei? (¿Está libre esta mesa?), Haben Sie noch ein Zimmer frei? (¿Le queda una habitación libre?). En un café alemán es normal sentarse a una mesa con desconocidos si preguntas antes. Recuerda: ich hätte gern para pedir y könnten Sie…? para pedirle algo a alguien.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a08ba41949",
+   "es": "¿Le queda una habitación libre?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Haben Sie noch ein Zimmer frei?"
+  },
+  {
+   "id": "b56ef2198c",
+   "es": "Preguntas si un lugar está libre con frei.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "23753b6bd1",
+   "es": "Pides, pagas y reservas con cortesía.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ae5d1262ef",
+   "es": "La carta de un restaurante de Múnich.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u3-karte"
+  },
+  {
+   "id": "69e25a972c",
+   "es": "¿Qué hay de postre?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u3-karte"
+  },
+  {
+   "id": "44e7e26040",
+   "es": "Helado o pastel.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u3-karte"
+  },
+  {
+   "id": "601f865dcc",
+   "es": "Sopa o ensalada.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4c50a611e6",
+   "es": "Escalope o pescado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d65b47d429",
+   "es": "Café o té.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3d8c601b54",
+   "es": "La carta dice «Nachtisch: Eis oder Kuchen».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u3-karte"
+  },
+  {
+   "id": "9fd07aeed8",
+   "es": "¿Qué pide el restaurante para el fin de semana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u3-karte"
+  },
+  {
+   "id": "d96ab066aa",
+   "es": "Que reserves.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u3-karte"
+  },
+  {
+   "id": "e7af180b5d",
+   "es": "Que pagues por separado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "61e96de840",
+   "es": "Que dejes propina.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "87fdcda237",
+   "es": "Que pidas entrada.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "122e10af53",
+   "es": "Al final dice «Am Wochenende bitte reservieren!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u3-karte"
+  },
+  {
+   "id": "916c792572",
+   "es": "¿Qué significa «frei»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2eec2806ab",
+   "es": "lleno",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ff8dab040a",
+   "es": "Frei es libre o desocupado; no significa gratis.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "frei"
+  },
+  {
+   "id": "70d13e8148",
+   "es": "Quisiera la sopa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich hätte gern die Suppe."
+  },
+  {
+   "id": "f7a1539c25",
+   "es": "«Quisiera» es ich hätte gern; ich habe gern sería «me gusta tener».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "hätte"
+  },
+  {
+   "id": "693aae2860",
+   "es": "¿Podría pedir un taxi, por favor?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Könnten Sie bitte ein Taxi bestellen?"
+  },
+  {
+   "id": "d6b6b05c0a",
+   "es": "¡Buenas noches! ¿Qué desea? (Pide la carta con ich hätte gern.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Guten Abend! Was möchten Sie?"
+  }
+ ],
+ "stimuli": {
+  "de.stim.a2-u3-zahlen": {
+   "setting": "Anna y Max terminan de comer en un restaurante.",
+   "lines": [
+    "Kellner: Möchten Sie zahlen? Zusammen oder getrennt?",
+    "Anna: Getrennt, bitte. Ich zahle die Suppe und den Tee.",
+    "Kellner: Das sind neun Euro.",
+    "Anna: Zehn Euro. Stimmt so!",
+    "Kellner: Danke schön! Und Sie?",
+    "Max: Ich zahle das Schnitzel und den Saft.",
+    "Kellner: Das sind zwölf Euro.",
+    "Max: Hier, bitte. Zwölf Euro."
+   ]
+  },
+  "de.stim.a2-u3-hotel": {
+   "setting": "El señor Costa llama por teléfono a un hotel.",
+   "lines": [
+    "Rezeption: Hotel Sonne, guten Tag!",
+    "Herr Costa: Guten Tag! Ich möchte ein Zimmer für Freitag reservieren.",
+    "Rezeption: Gern. Ein Einzelzimmer oder ein Doppelzimmer?",
+    "Herr Costa: Ein Doppelzimmer, bitte. Für zwei Nächte. Was kostet eine Nacht?",
+    "Rezeption: 90 Euro, mit Frühstück.",
+    "Herr Costa: Gut. Ich heiße Carlos Costa."
+   ]
+  },
+  "de.stim.a2-u3-karte": {
+   "setting": "La carta de un restaurante de Múnich.",
+   "lines": [
+    "Vorspeise: Suppe oder Salat",
+    "Hauptgericht: Schnitzel mit Salat oder Fisch",
+    "Nachtisch: Eis oder Kuchen",
+    "Kaffee oder Tee",
+    "Am Wochenende bitte reservieren!"
+   ]
+  }
+ }
+}

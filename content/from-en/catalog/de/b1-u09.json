@@ -1,0 +1,1454 @@
+{
+ "unit": "b1-u09",
+ "level": "B1",
+ "titleTarget": "Umwelt",
+ "strings": [
+  {
+   "id": "59ac2caf31",
+   "es": "Medio ambiente",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Umwelt"
+  },
+  {
+   "id": "719dc7654f",
+   "es": "Separar la basura, las botellas retornables, ahorrar electricidad y el cambio climático. Conectores dobles (sowohl … als auch, weder … noch, entweder … oder) y damit (para que).",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "00a174c150",
+   "es": "Puedes explicar cómo separas la basura, hablar del consumo de electricidad y agua y del cambio climático, y decir qué haces para cuidar el medio ambiente y para qué.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "585283124c",
+   "es": "sowohl … als auch · weder … noch · entweder … oder · damit",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "cef4f639af",
+   "es": "Los conectores dobles unen dos partes: sowohl … als auch (tanto … como), weder … noch (ni … ni; ya es negativo, sin nicht ni kein) y entweder … oder (o … o, para elegir). Damit (para que) une dos oraciones y manda el verbo al final: …, damit die Luft sauber bleibt. Si el sujeto es el mismo en las dos partes, también se usa um … zu (…, um Strom zu sparen).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "b63c1d78dc",
+   "es": "Separo tanto el papel como el vidrio.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ich trenne sowohl Papier als auch Glas."
+  },
+  {
+   "id": "5eaab2b17c",
+   "es": "Voy o en bicicleta o en autobús.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Ich fahre entweder mit dem Fahrrad oder mit dem Bus."
+  },
+  {
+   "id": "9053490cc8",
+   "es": "Voy en bicicleta para que el aire siga limpio.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ich fahre mit dem Fahrrad, damit die Luft sauber bleibt."
+  },
+  {
+   "id": "ddd1fc0b7d",
+   "es": "el medio ambiente",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "die Umwelt"
+  },
+  {
+   "id": "9b742036db",
+   "es": "el ambiente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Umwelt"
+  },
+  {
+   "id": "578ded5bd7",
+   "es": "Tenemos que proteger el medio ambiente.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Wir müssen die Umwelt schützen."
+  },
+  {
+   "id": "9792626300",
+   "es": "proteger",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "schützen"
+  },
+  {
+   "id": "63188461f3",
+   "es": "cuidar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "schützen"
+  },
+  {
+   "id": "bc78c181cf",
+   "es": "¿Cómo se puede proteger el clima?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Wie kann man das Klima schützen?"
+  },
+  {
+   "id": "612853979a",
+   "es": "la basura",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Müll"
+  },
+  {
+   "id": "e02eb9e751",
+   "es": "los residuos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Müll"
+  },
+  {
+   "id": "618cfec773",
+   "es": "En Alemania separamos la basura.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "In Deutschland trennen wir den Müll."
+  },
+  {
+   "id": "3dc4b7bdac",
+   "es": "separar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "trennen"
+  },
+  {
+   "id": "d61040be84",
+   "es": "clasificar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "trennen"
+  },
+  {
+   "id": "644ef6f455",
+   "es": "Separo el papel y el plástico.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich trenne Papier und Plastik."
+  },
+  {
+   "id": "57839a69b0",
+   "es": "desperdiciar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "verschwenden"
+  },
+  {
+   "id": "ca29235b1e",
+   "es": "malgastar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "verschwenden"
+  },
+  {
+   "id": "22f5835cbb",
+   "es": "derrochar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "verschwenden"
+  },
+  {
+   "id": "47a7d923a9",
+   "es": "No habría que desperdiciar agua.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Man sollte kein Wasser verschwenden."
+  },
+  {
+   "id": "2eacf5cff3",
+   "es": "consumir",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "verbrauchen"
+  },
+  {
+   "id": "ec8871bda9",
+   "es": "Consumimos demasiada electricidad.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Wir verbrauchen zu viel Strom."
+  },
+  {
+   "id": "143893368c",
+   "es": "el cambio climático",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Klimawandel"
+  },
+  {
+   "id": "6dece283b1",
+   "es": "El cambio climático es un gran problema.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Der Klimawandel ist ein großes Problem."
+  },
+  {
+   "id": "f6b60ba7c8",
+   "es": "el envase",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Verpackung"
+  },
+  {
+   "id": "bd78beebf8",
+   "es": "el embalaje",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Verpackung"
+  },
+  {
+   "id": "4322cd96fd",
+   "es": "el envoltorio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Verpackung"
+  },
+  {
+   "id": "6c1f05def1",
+   "es": "El envase va en el contenedor amarillo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Verpackung kommt in die gelbe Tonne."
+  },
+  {
+   "id": "f277af6f50",
+   "es": "sostenible",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "nachhaltig"
+  },
+  {
+   "id": "b1c6ff9faa",
+   "es": "sustentable",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "nachhaltig"
+  },
+  {
+   "id": "15a204d69d",
+   "es": "Necesitamos una solución sostenible.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Wir brauchen eine nachhaltige Lösung."
+  },
+  {
+   "id": "1bffd26322",
+   "es": "ecológico",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "umweltfreundlich"
+  },
+  {
+   "id": "3b019798c5",
+   "es": "ecológica",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "umweltfreundlich"
+  },
+  {
+   "id": "11b3192b79",
+   "es": "que no contamina",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "umweltfreundlich"
+  },
+  {
+   "id": "cfaa381f01",
+   "es": "La bicicleta es ecológica.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Das Fahrrad ist umweltfreundlich."
+  },
+  {
+   "id": "9f8136c772",
+   "es": "el aire",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Luft"
+  },
+  {
+   "id": "5817eaac70",
+   "es": "En la montaña el aire es limpio.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "In den Bergen ist die Luft sauber."
+  },
+  {
+   "id": "9f09df9a52",
+   "es": "la electricidad",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "der Strom"
+  },
+  {
+   "id": "9127f0a3a1",
+   "es": "la luz",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Strom"
+  },
+  {
+   "id": "be1773560f",
+   "es": "la corriente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Strom"
+  },
+  {
+   "id": "bfb1f1f4c5",
+   "es": "La computadora necesita mucha electricidad.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Der Computer braucht viel Strom."
+  },
+  {
+   "id": "d0cc37b7f8",
+   "es": "la botella retornable",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "die Pfandflasche"
+  },
+  {
+   "id": "359450ae4a",
+   "es": "la botella con depósito",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Pfandflasche"
+  },
+  {
+   "id": "fd3958bfa7",
+   "es": "el envase retornable",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Pfandflasche"
+  },
+  {
+   "id": "7299a7878e",
+   "es": "La botella retornable la llevo al supermercado.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Die Pfandflasche bringe ich in den Supermarkt."
+  },
+  {
+   "id": "94f363d097",
+   "es": "tanto … como",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "sowohl"
+  },
+  {
+   "id": "d5a42a8cec",
+   "es": "ni … ni",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "weder"
+  },
+  {
+   "id": "4db03a277c",
+   "es": "ni",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "weder"
+  },
+  {
+   "id": "6d4f9035e8",
+   "es": "No tiene ni auto ni bicicleta.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Er hat weder ein Auto noch ein Fahrrad."
+  },
+  {
+   "id": "dd379eb2e9",
+   "es": "o … o",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "entweder"
+  },
+  {
+   "id": "7da0e31862",
+   "es": "para que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "damit"
+  },
+  {
+   "id": "42d317b605",
+   "es": "Den Müll trennen",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "44395ba690",
+   "es": "Explicar cómo se separa la basura en Alemania.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7c47560d73",
+   "es": "Die Umwelt es el medio ambiente; schützen, proteger (die Umwelt schützen). En Alemania se separa la basura (den Müll trennen): el papel va en la blaue Tonne, los envases (die Verpackung) en la gelbe Tonne, y las botellas retornables (die Pfandflasche) vuelven al supermercado, que te devuelve el depósito. Der Müll va en singular: viel Müll.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "35a3e3f7e1",
+   "es": "Hablas de la basura y del medio ambiente: der Müll, die Verpackung, die Umwelt.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ceb4f1a33f",
+   "es": "Explicas cómo se separa la basura en Alemania (den Müll trennen).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8fbc174c12",
+   "es": "¿Qué significa «der Müll»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6018936a0a",
+   "es": "¿Qué significa «schützen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "86b76b1b5c",
+   "es": "El envase de la leche va en el contenedor amarillo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Die Verpackung von der Milch kommt in die gelbe Tonne."
+  },
+  {
+   "id": "630ab967fe",
+   "es": "En un departamento compartido de Friburgo, Marie le explica a Carlos, un estudiante de Perú, cómo se separa la basura.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u9-wg"
+  },
+  {
+   "id": "ba64eb8b05",
+   "es": "Marie",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.b1-u9-wg"
+  },
+  {
+   "id": "f9d827453b",
+   "es": "¿Dónde va el envase de la leche?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u9-wg"
+  },
+  {
+   "id": "52a6d58f71",
+   "es": "En el contenedor amarillo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u9-wg"
+  },
+  {
+   "id": "f3d0675596",
+   "es": "En el contenedor azul.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1e1f96f8be",
+   "es": "En el supermercado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "475f911eb2",
+   "es": "En cualquier contenedor.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f2bce57767",
+   "es": "Marie responde «In die gelbe Tonne»; el papel, en cambio, va en la blaue Tonne.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u9-wg"
+  },
+  {
+   "id": "ecd6cf2900",
+   "es": "¿Qué se hace con las botellas retornables?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u9-wg"
+  },
+  {
+   "id": "9964d1be07",
+   "es": "Se llevan al supermercado y te devuelven dinero.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u9-wg"
+  },
+  {
+   "id": "b23fe11a9d",
+   "es": "Van al contenedor azul.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6542ab9957",
+   "es": "Se tiran con el resto de la basura.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "928c32fcb4",
+   "es": "Se llevan a Perú.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4407e884f2",
+   "es": "Marie dice «Die bringst du in den Supermarkt, und du bekommst Geld zurück».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u9-wg"
+  },
+  {
+   "id": "6868175124",
+   "es": "¿Separas la basura? (Responde que sí, siempre.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Trennst du den Müll?"
+  },
+  {
+   "id": "efc5274975",
+   "es": "Nicht verschwenden",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "39e4f7bb21",
+   "es": "Hablar del consumo de electricidad y agua y de lo que es ecológico.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e1029e3f5a",
+   "es": "Verbrauchen es consumir o gastar (Strom, Wasser): wir verbrauchen zu viel Strom. Verschwenden es desperdiciar: Wasser verschwenden, Essen verschwenden. Los dos llevan el prefijo inseparable ver-, así que el participio no lleva ge-: verbraucht, verschwendet. Umweltfreundlich (ecológico, que no daña el ambiente) y nachhaltig (sostenible, que dura en el tiempo) son adjetivos: eine nachhaltige Lösung.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "205951ba61",
+   "es": "Hablas del consumo con verbrauchen, verschwenden y der Strom.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "568af673cf",
+   "es": "Describes algo con umweltfreundlich y nachhaltig.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0fa2876106",
+   "es": "¿Qué significa «verschwenden»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6387f7a399",
+   "es": "¿Qué significa «der Strom»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "017d60c4cd",
+   "es": "No habría que desperdiciar comida.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Man sollte kein Essen verschwenden."
+  },
+  {
+   "id": "c18e185efd",
+   "es": "La bicicleta es muy ecológica: no necesita electricidad.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Das Fahrrad ist sehr umweltfreundlich: Es braucht keinen Strom."
+  },
+  {
+   "id": "1c5e74cc25",
+   "es": "¿Cuánta electricidad consumieron el mes pasado?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wie viel Strom habt ihr letzten Monat verbraucht?"
+  },
+  {
+   "id": "641260ea7a",
+   "es": "Ver- es inseparable: el participio es verbraucht, sin ge-.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "verbraucht"
+  },
+  {
+   "id": "6343e3a440",
+   "es": "¿El auto es ecológico? (Responde que no: la bicicleta es más ecológica.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ist das Auto umweltfreundlich?"
+  },
+  {
+   "id": "8810c4113a",
+   "es": "Sowohl … als auch, weder … noch",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "95128658e2",
+   "es": "Sumar y negar dos cosas con conectores dobles.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3bcfc040ba",
+   "es": "Los conectores dobles unen dos partes de la oración: sowohl … als auch es «tanto … como» (sowohl Papier als auch Glas); weder … noch es «ni … ni» (weder Plastik noch Glas). Weder ya es negativo: no lleva nicht ni kein. Si unen dos sujetos, el verbo suele ir en plural: sowohl Paul als auch Emma trennen den Müll.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "289248fdaa",
+   "es": "Sumas dos cosas con sowohl … als auch (tanto … como).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "eab870a093",
+   "es": "Niegas dos cosas con weder … noch (ni … ni), sin nicht.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e0d27e7088",
+   "es": "¿Qué significa «sowohl … als auch»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "742e1bc7ef",
+   "es": "¿Qué significa «weder … noch»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fc51a6e3aa",
+   "es": "Sowohl va siempre con als auch: sowohl … als auch.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "als"
+  },
+  {
+   "id": "44c8fc3723",
+   "es": "Weder va con noch: weder … noch (ni … ni).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "noch"
+  },
+  {
+   "id": "30bf887bea",
+   "es": "No tomo ni café ni té.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich trinke weder Kaffee noch Tee."
+  },
+  {
+   "id": "182c1250a3",
+   "es": "Weder … noch ya niega las dos cosas: no hace falta nicht ni kein.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "weder"
+  },
+  {
+   "id": "6c716e7a20",
+   "es": "Un cartel en un supermercado de Dresde explica cómo devolver las botellas retornables.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u9-pfand"
+  },
+  {
+   "id": "db55b897d4",
+   "es": "¿Cuánto te devuelven por una botella retornable de plástico?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u9-pfand"
+  },
+  {
+   "id": "5acda3f47e",
+   "es": "25 céntimos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u9-pfand"
+  },
+  {
+   "id": "3d0f3a60cf",
+   "es": "15 céntimos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bc9d5ca39a",
+   "es": "Un euro.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5aaf75981d",
+   "es": "El cartel dice «Für Pfandflaschen aus Plastik bekommen Sie 25 Cent zurück».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u9-pfand"
+  },
+  {
+   "id": "d99c32ce14",
+   "es": "Según el cartel, ¿qué no se desperdicia con este sistema?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u9-pfand"
+  },
+  {
+   "id": "2f51059872",
+   "es": "Ni plástico ni vidrio.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u9-pfand"
+  },
+  {
+   "id": "ceb26dedb6",
+   "es": "Ni agua ni electricidad.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4d20e77047",
+   "es": "Ni papel ni comida.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "32d0b694e7",
+   "es": "Nada de dinero.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c232591d4f",
+   "es": "«So verschwenden wir weder Plastik noch Glas»: weder … noch es «ni … ni».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u9-pfand"
+  },
+  {
+   "id": "b88a2d9c8d",
+   "es": "No tengo ni auto ni bicicleta.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich habe weder ein Auto noch ein Fahrrad."
+  },
+  {
+   "id": "00ab455894",
+   "es": "¿Qué separas? (Responde que separas tanto el papel como el vidrio.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was trennst du?"
+  },
+  {
+   "id": "ce72620708",
+   "es": "Der Klimawandel",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "16bbfb6b19",
+   "es": "Hablar del cambio climático y elegir entre dos opciones.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9375fe3b4b",
+   "es": "Der Klimawandel es el cambio climático; die Luft, el aire (die Luft ist sauber, el aire está limpio). Entweder … oder es «o … o», para elegir entre dos opciones: entweder mit dem Fahrrad oder mit dem Bus. Oder no cambia el orden de la oración; entweder puede ir en cualquier lugar delante de la primera opción.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b777fd8b54",
+   "es": "Hablas del cambio climático y del aire: der Klimawandel, die Luft.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5a03d66bf6",
+   "es": "Das dos opciones con entweder … oder (o … o).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f690c36668",
+   "es": "¿Qué significa «der Klimawandel»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9df21b5325",
+   "es": "¿Qué significa «entweder … oder»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "58ca71c685",
+   "es": "Vamos o en tren o en autobús.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wir fahren entweder mit dem Zug oder mit dem Bus."
+  },
+  {
+   "id": "913aaf729d",
+   "es": "Entweder va con oder: entweder … oder (o … o).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "oder"
+  },
+  {
+   "id": "7b97b50cd8",
+   "es": "En la ciudad el aire es malo: hay demasiados autos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "In der Stadt ist die Luft schlecht: Es gibt zu viele Autos."
+  },
+  {
+   "id": "e5cdf151a9",
+   "es": "Una revista suiza habla del cambio climático en los Alpes.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u9-klima"
+  },
+  {
+   "id": "6fbae7c414",
+   "es": "¿Qué les pasa a los glaciares de los Alpes?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u9-klima"
+  },
+  {
+   "id": "815577be92",
+   "es": "Cada año son más chicos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u9-klima"
+  },
+  {
+   "id": "7b2c2116bc",
+   "es": "Cada año son más grandes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d3b6d1a91b",
+   "es": "No cambian.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f910825bf7",
+   "es": "En verano tienen más nieve.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3e577f97d1",
+   "es": "El artículo dice «Die Gletscher in den Alpen werden jedes Jahr kleiner».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u9-klima"
+  },
+  {
+   "id": "1a182ef69b",
+   "es": "¿Cómo se mueve mucha gente en Zúrich?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u9-klima"
+  },
+  {
+   "id": "c184797b40",
+   "es": "O en bicicleta o en autobús.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u9-klima"
+  },
+  {
+   "id": "3ed90da133",
+   "es": "En auto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f3d1ede47f",
+   "es": "Sólo a pie.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "458399a125",
+   "es": "Como el aire está peor, «fahren in Zürich viele Leute entweder mit dem Fahrrad oder mit dem Bus».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u9-klima"
+  },
+  {
+   "id": "51689404ae",
+   "es": "¿Cómo vas al trabajo? (Responde que vas o en bicicleta o en autobús.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wie fährst du zur Arbeit?"
+  },
+  {
+   "id": "72bd65cbe9",
+   "es": "Damit die Luft sauber bleibt",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ececb735f4",
+   "es": "Decir para qué haces algo con damit y repasar la unidad.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e7a66e3267",
+   "es": "Damit (para que) expresa finalidad y manda el verbo al final: ich fahre mit dem Fahrrad, damit die Luft sauber bleibt. Si el sujeto de las dos partes es el mismo, también puedes usar um … zu: ich mache den Computer aus, um Strom zu sparen. No confundas damit con deshalb (por eso), que no manda el verbo al final.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "da26f0fa70",
+   "es": "Apagamos la computadora para ahorrar electricidad.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Wir machen den Computer aus, damit wir Strom sparen."
+  },
+  {
+   "id": "3880be88f0",
+   "es": "Expresas finalidad con damit + verbo al final (para que).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0a7d489cc0",
+   "es": "Das razones y propuestas para cuidar el medio ambiente.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0fcfa41b31",
+   "es": "¿Qué significa «damit»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "83b5f381c8",
+   "es": "aunque",
+   "kinds": [
+    "exercise.option",
+    "word.translation",
+    "exercise.pair"
+   ]
+  },
+  {
+   "id": "4b0e121cdf",
+   "es": "En Salzburgo, Emma y su hermano Paul miran la factura de la luz.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u9-strom"
+  },
+  {
+   "id": "6c5a4f98ce",
+   "es": "¿Por qué están preocupados Emma y Paul?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u9-strom"
+  },
+  {
+   "id": "2a659455a6",
+   "es": "Porque la factura de la electricidad es muy alta.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u9-strom"
+  },
+  {
+   "id": "d195a39a68",
+   "es": "Porque no hay agua caliente.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4f7623c1e4",
+   "es": "Porque la computadora está rota.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c3b608c462",
+   "es": "Porque el baño está sucio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9f17fe6bf3",
+   "es": "Emma dice «die Rechnung für den Strom ist so hoch!» y Paul responde «wir verbrauchen zu viel».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u9-strom"
+  },
+  {
+   "id": "42b27dd732",
+   "es": "¿Para qué van a apagar la computadora a la noche?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u9-strom"
+  },
+  {
+   "id": "b8d287c94c",
+   "es": "Para ahorrar electricidad.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u9-strom"
+  },
+  {
+   "id": "0e4cd8acbd",
+   "es": "Para dormir mejor.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cd86b780d9",
+   "es": "Para que Emma pueda usarla.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "42bcad68c5",
+   "es": "Para no gastar agua.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8ecc2d3b7e",
+   "es": "Paul dice «ab heute machen wir den Computer abends aus, damit wir Strom sparen».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u9-strom"
+  },
+  {
+   "id": "29cdd88f34",
+   "es": "Según Emma, ¿para quién es bueno ahorrar?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u9-strom"
+  },
+  {
+   "id": "e11b1804b6",
+   "es": "Tanto para el medio ambiente como para su dinero.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u9-strom"
+  },
+  {
+   "id": "7b628100b4",
+   "es": "Sólo para el medio ambiente.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9d5cb79e60",
+   "es": "Sólo para su dinero.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5e59deea31",
+   "es": "Ni para el ambiente ni para ellos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bb68523b45",
+   "es": "Emma termina con «Sowohl für die Umwelt als auch für unser Geld!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u9-strom"
+  },
+  {
+   "id": "9c85e88f13",
+   "es": "Después de damit el verbo va al final y concuerda con su sujeto: die Luft → bleibt.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "bleibt"
+  },
+  {
+   "id": "deb1212a51",
+   "es": "Separamos la basura para que el medio ambiente esté protegido.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wir trennen den Müll, damit die Umwelt geschützt wird."
+  },
+  {
+   "id": "f0b7efd177",
+   "es": "Para que = damit, con el verbo al final (… geschützt wird).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "damit"
+  },
+  {
+   "id": "59ffd47c4b",
+   "es": "Apago la computadora para ahorrar electricidad.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich mache den Computer aus, damit ich Strom spare."
+  },
+  {
+   "id": "cf8f4eba21",
+   "es": "¿Por qué vas en bicicleta? (Responde: para que el aire siga limpio.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Warum fährst du mit dem Fahrrad?"
+  },
+  {
+   "id": "f680971f3e",
+   "es": "Lo que haces por el medio ambiente",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "3be13ab6b7",
+   "es": "Cuenta qué haces (o podrías hacer) por el medio ambiente: cómo separas la basura, cómo te mueves por la ciudad y cómo ahorras electricidad o agua. Usa al menos un conector doble (sowohl … als auch, weder … noch, entweder … oder) y di para qué lo haces con damit.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "034e5dd286",
+   "es": "Usas un conector doble (sowohl … als auch, weder … noch, entweder … oder)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "da75574956",
+   "es": "Dices para qué con damit (…, damit die Luft sauber bleibt)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "2796c5c2f7",
+   "es": "Usas palabras de la unidad (der Müll, trennen, der Strom, verbrauchen, die Umwelt…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "8508500732",
+   "es": "Uso un conector doble completo: sowohl … als auch, weder … noch o entweder … oder.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "5a20ddc4b5",
+   "es": "Después de damit pongo el verbo al final (…, damit die Luft sauber bleibt).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "15613218fa",
+   "es": "Con weder … noch no agrego nicht ni kein.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "de.stim.b1-u9-wg": {
+   "setting": "En un departamento compartido de Friburgo, Marie le explica a Carlos, un estudiante de Perú, cómo se separa la basura.",
+   "lines": [
+    "Carlos: Marie, wohin kommt die Verpackung von der Milch?",
+    "Marie: In die gelbe Tonne. In Deutschland trennen wir den Müll. Papier kommt in die blaue Tonne.",
+    "Carlos: Und die Flaschen hier? Die sind aus Plastik.",
+    "Marie: Das sind Pfandflaschen! Die bringst du in den Supermarkt, und du bekommst Geld zurück.",
+    "Carlos: Das ist kompliziert! Bei uns in Peru gibt es nur eine Tonne.",
+    "Marie: Am Anfang ist es schwer, aber so schützen wir die Umwelt."
+   ]
+  },
+  "de.stim.b1-u9-pfand": {
+   "setting": "Un cartel en un supermercado de Dresde explica cómo devolver las botellas retornables.",
+   "lines": [
+    "Für Pfandflaschen aus Plastik bekommen Sie 25 Cent zurück.",
+    "Der Automat ist am Eingang.",
+    "Die Flaschen dürfen nicht kaputt sein.",
+    "Bitte bringen Sie keine anderen Verpackungen.",
+    "So verschwenden wir weder Plastik noch Glas.",
+    "Mit Pfandflaschen schützen Sie sowohl die Umwelt als auch das Klima.",
+    "Vielen Dank!"
+   ]
+  },
+  "de.stim.b1-u9-klima": {
+   "setting": "Una revista suiza habla del cambio climático en los Alpes.",
+   "lines": [
+    "Der Klimawandel ist auch in der Schweiz ein großes Problem.",
+    "Die Gletscher in den Alpen werden jedes Jahr kleiner.",
+    "Im Sommer ist es oft sehr heiß, und es regnet nicht viel.",
+    "Auch die Luft in den Städten wird schlechter.",
+    "Deshalb fahren in Zürich viele Leute entweder mit dem Fahrrad oder mit dem Bus.",
+    "In Zukunft sollen die Häuser weniger Strom verbrauchen."
+   ]
+  },
+  "de.stim.b1-u9-strom": {
+   "setting": "En Salzburgo, Emma y su hermano Paul miran la factura de la luz.",
+   "lines": [
+    "Emma: Paul, die Rechnung für den Strom ist so hoch!",
+    "Paul: Ja, wir verbrauchen zu viel. Der Computer ist immer an.",
+    "Emma: Und im Bad ist auch immer das Licht an.",
+    "Paul: Gut, ab heute machen wir den Computer abends aus, damit wir Strom sparen.",
+    "Emma: Und wir sollten weder so lange duschen noch so viel Wasser verschwenden.",
+    "Paul: Einverstanden. Das ist gut für die Umwelt.",
+    "Emma: Sowohl für die Umwelt als auch für unser Geld!"
+   ]
+  }
+ }
+}

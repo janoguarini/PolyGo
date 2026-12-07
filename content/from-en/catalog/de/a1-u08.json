@@ -1,0 +1,1284 @@
+{
+ "unit": "a1-u08",
+ "level": "A1",
+ "titleTarget": "Mein Tag",
+ "strings": [
+  {
+   "id": "c93397b6db",
+   "es": "Un día normal",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Mein Tag"
+  },
+  {
+   "id": "e899c75365",
+   "es": "La rutina: aufstehen, arbeiten, kochen, schlafen. Verbos separables, el verbo en segundo lugar, immer, oft y nie.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "7ebc42db30",
+   "es": "Puedes contar qué haces en un día normal, en qué momento del día y con qué frecuencia.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "1bff1b5c9e",
+   "es": "Verbos separables · el verbo en segundo lugar",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "3145ade2a3",
+   "es": "Los verbos regulares cambian la terminación: ich lerne, du lernst, er lernt, wir lernen (arbeiten agrega una e: du arbeitest, er arbeitet). Algunos verbos se separan: aufstehen → ich stehe auf; einkaufen → ich kaufe ein; fernsehen → ich sehe fern (du siehst, er sieht). La parte corta (auf, ein, fern) va al final. Y la regla de oro: el verbo va siempre en segundo lugar. Si empiezas con morgens o dann, el sujeto pasa detrás del verbo: Morgens stehe ich auf.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "199c818c7c",
+   "es": "Me levanto.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ich stehe auf."
+  },
+  {
+   "id": "42bc01758b",
+   "es": "Por la mañana me levanto.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Morgens stehe ich auf."
+  },
+  {
+   "id": "c92a1437a1",
+   "es": "Por la noche veo televisión.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Abends sehe ich fern."
+  },
+  {
+   "id": "c30a1ee17f",
+   "es": "levantarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "aufstehen"
+  },
+  {
+   "id": "43cda2170c",
+   "es": "desayunar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "frühstücken"
+  },
+  {
+   "id": "30e5042a2e",
+   "es": "Desayuno en casa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich frühstücke zu Hause."
+  },
+  {
+   "id": "b0a4d86b9c",
+   "es": "trabajar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "arbeiten"
+  },
+  {
+   "id": "01f3cc64e2",
+   "es": "Anna trabaja en casa.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Anna arbeitet zu Hause."
+  },
+  {
+   "id": "bb4eb4cc81",
+   "es": "aprender",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "lernen"
+  },
+  {
+   "id": "efaed1fbd9",
+   "es": "estudiar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "lernen"
+  },
+  {
+   "id": "feda00b00d",
+   "es": "Aprendo alemán.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ich lerne Deutsch."
+  },
+  {
+   "id": "7057dc0f3b",
+   "es": "cocinar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "kochen"
+  },
+  {
+   "id": "7399e3a77f",
+   "es": "Por la noche cocino.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Abends koche ich."
+  },
+  {
+   "id": "931bd8c8cc",
+   "es": "dormir",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "schlafen"
+  },
+  {
+   "id": "10e841dc82",
+   "es": "Max siempre duerme bien.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Max schläft immer gut."
+  },
+  {
+   "id": "34f3cd6d40",
+   "es": "ver televisión",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "fernsehen"
+  },
+  {
+   "id": "f034e386d9",
+   "es": "ver la tele",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "fernsehen"
+  },
+  {
+   "id": "eec952b8e6",
+   "es": "ver tele",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "fernsehen"
+  },
+  {
+   "id": "34a1d17420",
+   "es": "ver la televisión",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "fernsehen"
+  },
+  {
+   "id": "436aeb3ec0",
+   "es": "hacer las compras",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "einkaufen"
+  },
+  {
+   "id": "4944c4e76c",
+   "es": "ir de compras",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "einkaufen"
+  },
+  {
+   "id": "5ccc05b085",
+   "es": "hacer la compra",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "einkaufen"
+  },
+  {
+   "id": "0f1fccf7d0",
+   "es": "Al mediodía hago las compras.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Mittags kaufe ich ein."
+  },
+  {
+   "id": "208b49bfd4",
+   "es": "por la mañana",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "morgens"
+  },
+  {
+   "id": "11a1b7e23f",
+   "es": "en la mañana",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "morgens"
+  },
+  {
+   "id": "b9c28a8ef5",
+   "es": "a la mañana",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "morgens"
+  },
+  {
+   "id": "519036b2fd",
+   "es": "Por la mañana tomo café.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Morgens trinke ich Kaffee."
+  },
+  {
+   "id": "6e6b1fd450",
+   "es": "al mediodía",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "mittags"
+  },
+  {
+   "id": "c180153931",
+   "es": "Al mediodía como pan.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mittags esse ich Brot."
+  },
+  {
+   "id": "17e8703178",
+   "es": "por la noche",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "abends"
+  },
+  {
+   "id": "6c25135fb7",
+   "es": "en la noche",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "abends"
+  },
+  {
+   "id": "ff7ac10e3e",
+   "es": "a la noche",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "abends"
+  },
+  {
+   "id": "65a19e4a8b",
+   "es": "Por la noche estoy en casa.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Abends bin ich zu Hause."
+  },
+  {
+   "id": "5ac675ba63",
+   "es": "luego",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair",
+    "word.accepted"
+   ],
+   "target": "dann"
+  },
+  {
+   "id": "e73c8c4f3a",
+   "es": "después",
+   "kinds": [
+    "word.accepted",
+    "exercise.option",
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "dann"
+  },
+  {
+   "id": "ed0c4cfaf1",
+   "es": "entonces",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "dann"
+  },
+  {
+   "id": "e33712b3c6",
+   "es": "Luego voy al trabajo.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Dann gehe ich zur Arbeit."
+  },
+  {
+   "id": "8d6b69638b",
+   "es": "siempre",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "immer"
+  },
+  {
+   "id": "d1cb4ddc40",
+   "es": "Siempre desayuno.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich frühstücke immer."
+  },
+  {
+   "id": "505511e9c3",
+   "es": "a menudo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "oft"
+  },
+  {
+   "id": "1fc9374e66",
+   "es": "seguido",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "oft"
+  },
+  {
+   "id": "a97bae0918",
+   "es": "muchas veces",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "oft"
+  },
+  {
+   "id": "cac1e53258",
+   "es": "con frecuencia",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "oft"
+  },
+  {
+   "id": "4fd078fc94",
+   "es": "Cocino a menudo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich koche oft."
+  },
+  {
+   "id": "f2ca158b12",
+   "es": "nunca",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "nie"
+  },
+  {
+   "id": "d5ac732c8a",
+   "es": "Nunca tomo leche.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich trinke nie Milch."
+  },
+  {
+   "id": "d1b6e00f8d",
+   "es": "en casa",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "zu Hause"
+  },
+  {
+   "id": "8e2e079d19",
+   "es": "Estoy en casa.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ich bin zu Hause."
+  },
+  {
+   "id": "321a61f272",
+   "es": "el trabajo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Arbeit"
+  },
+  {
+   "id": "430c68c709",
+   "es": "Voy al trabajo.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Ich gehe zur Arbeit."
+  },
+  {
+   "id": "08c85bd37c",
+   "es": "ir",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "gehen"
+  },
+  {
+   "id": "bc349ea357",
+   "es": "ir a pie",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "gehen"
+  },
+  {
+   "id": "6fb8d4c85a",
+   "es": "Vamos a casa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Wir gehen nach Hause."
+  },
+  {
+   "id": "e1bf030a19",
+   "es": "Morgens stehe ich auf",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6748ff21ad",
+   "es": "Contar cómo empieza tu día.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5b37ac0d6d",
+   "es": "Aufstehen (levantarse) es un verbo separable: en la frase, auf se separa y va al final: ich stehe auf. Frühstücken (desayunar) es un verbo normal: ich frühstücke. En alemán el verbo va siempre en segundo lugar: si empiezas con morgens (por la mañana) o dann (luego), el sujeto va después del verbo: Morgens stehe ich auf. Dann frühstücke ich.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "771b2b6458",
+   "es": "Por la mañana desayuno.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Morgens frühstücke ich."
+  },
+  {
+   "id": "0b0b148103",
+   "es": "Separas aufstehen: ich stehe auf, du stehst auf.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "43437601f3",
+   "es": "Con morgens o dann al principio, el verbo va segundo: Dann frühstücke ich.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1b6799b7c1",
+   "es": "¿Qué significa «aufstehen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "adaa62ad04",
+   "es": "¿Qué significa «morgens»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e8e9a0f814",
+   "es": "Morgens viene de der Morgen (la mañana), como en guten Morgen.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "morgens"
+  },
+  {
+   "id": "edbfd20705",
+   "es": "Aufstehen se separa: ich stehe auf. Auf va al final de la frase.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "auf"
+  },
+  {
+   "id": "77ef4d7ae0",
+   "es": "El verbo va segundo y concuerda con ich, aunque ich venga después: Morgens frühstücke ich.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "frühstücke"
+  },
+  {
+   "id": "d030591bc9",
+   "es": "Por la mañana me levanto y luego desayuno.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Morgens stehe ich auf und dann frühstücke ich."
+  },
+  {
+   "id": "4e5033c130",
+   "es": "¿Desayunas por la mañana? (Responde que sí.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Frühstückst du morgens?"
+  },
+  {
+   "id": "f8b765feba",
+   "es": "Ich arbeite und lerne",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "311f8a2ecc",
+   "es": "Decir dónde trabajas y qué estudias.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f943bdb79f",
+   "es": "Arbeiten (trabajar) agrega una e para poder pronunciarse: ich arbeite, du arbeitest, er arbeitet. Lernen es aprender o estudiar: ich lerne Deutsch. Gehen es ir (caminando): ich gehe zur Arbeit (al trabajo). Ojo con la casa: zu Hause es «en casa» (dónde estás) y nach Hause, «a casa» (adónde vas).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "964c871753",
+   "es": "Conjugas arbeiten y lernen: du arbeitest, er lernt.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1a7cd6d437",
+   "es": "Distingues zu Hause (en casa) de nach Hause (a casa).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "afa99b0c13",
+   "es": "¿Qué significa «arbeiten»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fc7c93c81a",
+   "es": "¿Qué significa «zu Hause»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fa4bf5ea9c",
+   "es": "a casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7df79ccd29",
+   "es": "Zu Hause es «en casa» (dónde estás); «a casa» se dice nach Hause.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zu Hause"
+  },
+  {
+   "id": "15061f5d8b",
+   "es": "Trabajas en casa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Du arbeitest zu Hause."
+  },
+  {
+   "id": "152a9d4fbf",
+   "es": "Arbeiten agrega una e antes de -st y -t: du arbeitest, er arbeitet.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "arbeitest"
+  },
+  {
+   "id": "1c28136ccd",
+   "es": "Jonas se encuentra con Anna por la mañana.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u8-arbeit"
+  },
+  {
+   "id": "83c9e6e96b",
+   "es": "¿Dónde trabaja Anna?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u8-arbeit"
+  },
+  {
+   "id": "44555ce07e",
+   "es": "En casa.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u8-arbeit"
+  },
+  {
+   "id": "0ebc07887f",
+   "es": "En una oficina.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b4980e4b70",
+   "es": "No trabaja.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e23a8d8145",
+   "es": "Anna dice «Nein, ich arbeite zu Hause».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u8-arbeit"
+  },
+  {
+   "id": "4cf06b27ce",
+   "es": "¿Qué hace Anna después de trabajar?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u8-arbeit"
+  },
+  {
+   "id": "767a0f13d3",
+   "es": "Estudia alemán.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u8-arbeit"
+  },
+  {
+   "id": "94d7722821",
+   "es": "Va al trabajo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b7866edb5b",
+   "es": "Cocina.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "51f338b0fb",
+   "es": "Duerme.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0c640ddc77",
+   "es": "Dice «Morgens arbeite ich, dann lerne ich Deutsch».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u8-arbeit"
+  },
+  {
+   "id": "5cfa4026e8",
+   "es": "¿Dónde trabajas? (Responde que trabajas en casa.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wo arbeitest du?"
+  },
+  {
+   "id": "1410c9fb06",
+   "es": "Abends sehe ich fern",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "647cfa564d",
+   "es": "Contar qué haces al mediodía y por la noche.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8409f96592",
+   "es": "Einkaufen (hacer las compras) y fernsehen (ver televisión) también se separan: ich kaufe ein, ich sehe fern. Fernsehen cambia la vocal con du y er: du siehst fern, er sieht fern. Mittags es al mediodía y abends, por la noche. Al terminar la jornada, los alemanes celebran el Feierabend: el momento en que se acaba el trabajo y empieza el tiempo propio.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "01b61aab18",
+   "es": "Separas einkaufen y fernsehen: ich kaufe ein, er sieht fern.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "81da993865",
+   "es": "Dices el momento del día con mittags y abends.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9d83fdab62",
+   "es": "¿Qué significa «fernsehen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "663055aad1",
+   "es": "¿Qué significa «einkaufen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "54ed84b739",
+   "es": "Einkaufen se separa: ich kaufe ein. Ein va al final.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ein"
+  },
+  {
+   "id": "ba04b1f683",
+   "es": "Él ve televisión por la noche.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Er sieht abends fern."
+  },
+  {
+   "id": "34900415e3",
+   "es": "Fernsehen cambia la vocal con er: er sieht fern (ich sehe fern).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sieht"
+  },
+  {
+   "id": "47f22292f2",
+   "es": "Veo televisión por la noche.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich sehe abends fern."
+  },
+  {
+   "id": "00edc0fdd6",
+   "es": "Por la noche cocino y luego veo televisión.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Abends koche ich und dann sehe ich fern."
+  },
+  {
+   "id": "a4261b73af",
+   "es": "¿Qué haces al mediodía? (Responde que al mediodía haces las compras.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was machst du mittags?"
+  },
+  {
+   "id": "5fd0939405",
+   "es": "Immer, oft, nie",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "113dfbb25c",
+   "es": "Decir con qué frecuencia haces algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f1c4902e56",
+   "es": "Immer es siempre, oft es a menudo y nie es nunca. Van después del verbo: ich koche oft. Ojo: nie va solo. En español decimos «no cocino nunca», pero en alemán no se agrega nicht: ich koche nie. Schlafen (dormir) cambia la vocal con du y er: du schläfst, er schläft.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6401e27e34",
+   "es": "No cocino nunca.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich koche nie."
+  },
+  {
+   "id": "bad8c4009c",
+   "es": "Dices la frecuencia con immer, oft o nie, después del verbo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "df8f6c301b",
+   "es": "Usas nie sin nicht: ich koche nie.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c6e1d56257",
+   "es": "¿Qué significa «nie»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "054cb03ee0",
+   "es": "¿Qué significa «oft»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "55b8381f35",
+   "es": "Él siempre duerme bien.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Er schläft immer gut."
+  },
+  {
+   "id": "cabe0b5a17",
+   "es": "Schlafen cambia la vocal con du y er: du schläfst, er schläft.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "schläft"
+  },
+  {
+   "id": "d8d2b14eec",
+   "es": "Nunca tomo café.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich trinke nie Kaffee."
+  },
+  {
+   "id": "ccc252e736",
+   "es": "Nunca = nie, sin nicht: ich trinke nie Kaffee.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "nie"
+  },
+  {
+   "id": "04116c5515",
+   "es": "Lena le pregunta a Max por sus costumbres.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u8-oft"
+  },
+  {
+   "id": "f8febf6ca6",
+   "es": "¿Max cocina?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u8-oft"
+  },
+  {
+   "id": "687b643b7b",
+   "es": "No, nunca.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u8-oft"
+  },
+  {
+   "id": "bef48a39ce",
+   "es": "Sí, siempre.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0b7921f0ac",
+   "es": "Sí, a menudo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "64d4d03e07",
+   "es": "Sólo por la noche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "006fd7d746",
+   "es": "Max dice «Nein, ich koche nie».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u8-oft"
+  },
+  {
+   "id": "2f38272ec8",
+   "es": "¿Qué hace Max a menudo por la noche?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u8-oft"
+  },
+  {
+   "id": "9156ce7e12",
+   "es": "Ve televisión.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u8-oft"
+  },
+  {
+   "id": "7cd465ddc8",
+   "es": "Hace las compras.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0d34b8d0d5",
+   "es": "Trabaja.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "537c863c6a",
+   "es": "Max dice «Abends sehe ich oft fern».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u8-oft"
+  },
+  {
+   "id": "607c937456",
+   "es": "Siempre desayuno en casa.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich frühstücke immer zu Hause."
+  },
+  {
+   "id": "a5cb41695c",
+   "es": "¿Cocinas a menudo? (Responde que no, que nunca cocinas.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Kochst du oft?"
+  },
+  {
+   "id": "64166099d3",
+   "es": "Mein Tag",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "4a7dd98310",
+   "es": "Contar un día completo, de la mañana a la noche.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "059d9218fe",
+   "es": "Para contar tu día, ordena con morgens, mittags, abends y dann, y recuerda que el verbo va segundo: Morgens stehe ich auf. Dann gehe ich zur Arbeit. Abends bin ich zu Hause. Si vas a casa, nach Hause; si ya estás, zu Hause.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "71c867cdde",
+   "es": "Cuentas tu día con morgens, mittags, abends y dann.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7c2ff1d4ec",
+   "es": "Mantienes el verbo en segundo lugar en cada frase.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "66f260277e",
+   "es": "Lukas cuenta cómo es un día normal para él.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u8-tag"
+  },
+  {
+   "id": "1c769be0e5",
+   "es": "¿Dónde almuerza Lukas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u8-tag"
+  },
+  {
+   "id": "9b8e04016f",
+   "es": "Nunca en casa.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u8-tag"
+  },
+  {
+   "id": "ef2ac7f085",
+   "es": "Siempre en casa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "35a7b53429",
+   "es": "A menudo en casa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9ec0c3f6eb",
+   "es": "Lukas escribe «Mittags esse ich nie zu Hause».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u8-tag"
+  },
+  {
+   "id": "f56fcf9e21",
+   "es": "¿Qué hace Lukas por la noche?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u8-tag"
+  },
+  {
+   "id": "cf783e2773",
+   "es": "Cocina, ve televisión y duerme.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u8-tag"
+  },
+  {
+   "id": "3e21a80514",
+   "es": "Trabaja y estudia.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f94f426f66",
+   "es": "Desayuna.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "15bc220a82",
+   "es": "Escribe «Abends koche ich oft. Dann sehe ich fern und schlafe».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u8-tag"
+  },
+  {
+   "id": "cc862ff9a8",
+   "es": "¿Qué significa «abends»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f63975049c",
+   "es": "¿Qué significa «lernen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "da078d9987",
+   "es": "Por la noche siempre estoy en casa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Abends bin ich immer zu Hause."
+  },
+  {
+   "id": "4c877b1e23",
+   "es": "Zu Hause = en casa (dónde estás); nach Hause = a casa (adónde vas).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zu"
+  },
+  {
+   "id": "532104b319",
+   "es": "Por la mañana trabajo y por la noche estudio alemán.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Morgens arbeite ich und abends lerne ich Deutsch."
+  },
+  {
+   "id": "74df44d572",
+   "es": "¿Qué haces por la noche? (Responde que ves televisión.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was machst du abends?"
+  }
+ ],
+ "stimuli": {
+  "de.stim.a1-u8-arbeit": {
+   "setting": "Jonas se encuentra con Anna por la mañana.",
+   "lines": [
+    "Jonas: Hallo, Anna! Gehst du zur Arbeit?",
+    "Anna: Nein, ich arbeite zu Hause.",
+    "Jonas: Zu Hause? Und lernst du auch Deutsch?",
+    "Anna: Ja! Morgens arbeite ich, dann lerne ich Deutsch."
+   ]
+  },
+  "de.stim.a1-u8-oft": {
+   "setting": "Lena le pregunta a Max por sus costumbres.",
+   "lines": [
+    "Lena: Max, kochst du oft?",
+    "Max: Nein, ich koche nie. Aber ich kaufe immer ein.",
+    "Lena: Und abends?",
+    "Max: Abends sehe ich oft fern. Dann schlafe ich."
+   ]
+  },
+  "de.stim.a1-u8-tag": {
+   "setting": "Lukas cuenta cómo es un día normal para él.",
+   "lines": [
+    "Morgens stehe ich auf und frühstücke.",
+    "Dann gehe ich zur Arbeit.",
+    "Mittags esse ich nie zu Hause.",
+    "Abends koche ich oft.",
+    "Dann sehe ich fern und schlafe."
+   ]
+  }
+ }
+}

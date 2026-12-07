@@ -1,0 +1,1310 @@
+{
+ "unit": "a2-u08",
+ "level": "A2",
+ "titleTarget": "Gesundheit",
+ "strings": [
+  {
+   "id": "bb90cb0e05",
+   "es": "Salud",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Gesundheit"
+  },
+  {
+   "id": "1fc24be9ed",
+   "es": "Las partes del cuerpo, mir tut … weh, ich habe Schmerzen, resfrío y fiebre; el imperativo (nimm, nehmen Sie) y du sollst. En la farmacia y en el médico.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "8a8e5f0a5f",
+   "es": "Puedes decir qué te duele y desde cuándo, explicar en el médico y en la farmacia lo que tienes, entender consejos y dar indicaciones con el imperativo.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "23b44dc09d",
+   "es": "Mir tut … weh · el imperativo · sollen",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "7c47e49674",
+   "es": "Para decir qué te duele se usa mir tut + parte del cuerpo + weh, muy parecido al español «me duele…»: mir tut der Kopf weh. Si son varias partes, el verbo va en plural, como «me duelen»: mir tun die Beine weh. Weh va al final de la frase. Otra forma: ich habe Schmerzen, y en alemán se arman palabras compuestas: Kopf + Schmerzen = Kopfschmerzen. El imperativo con du pierde la terminación: du nimmst → nimm!, du trinkst → trink!, du bleibst → bleib!; con Sie se usa la forma de Sie con el verbo delante: nehmen Sie!, bleiben Sie! Para repetir un consejo de otra persona se usa sollen: der Arzt sagt, du sollst im Bett bleiben.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "cfff26e228",
+   "es": "Me duele la cabeza.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Mir tut der Kopf weh."
+  },
+  {
+   "id": "16a0b36b82",
+   "es": "¡Toma una pastilla!",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Nimm eine Tablette!"
+  },
+  {
+   "id": "def90cfb3b",
+   "es": "Debes tomar mucho té.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Du sollst viel Tee trinken."
+  },
+  {
+   "id": "e55ac9a842",
+   "es": "la barriga",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Bauch"
+  },
+  {
+   "id": "09cb00de74",
+   "es": "el vientre",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Bauch"
+  },
+  {
+   "id": "f235106548",
+   "es": "la panza",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Bauch"
+  },
+  {
+   "id": "a2b49fd66c",
+   "es": "Me duele la barriga: comí demasiado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mir tut der Bauch weh: ich habe zu viel gegessen."
+  },
+  {
+   "id": "6553743124",
+   "es": "la garganta",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Hals"
+  },
+  {
+   "id": "75de63308d",
+   "es": "el cuello",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Hals"
+  },
+  {
+   "id": "f49ea3fca0",
+   "es": "Me duele la garganta.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mir tut der Hals weh."
+  },
+  {
+   "id": "eab5ff0eb7",
+   "es": "la espalda",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "der Rücken"
+  },
+  {
+   "id": "a1a550f697",
+   "es": "Mi papá tiene dolores en la espalda.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mein Vater hat Schmerzen im Rücken."
+  },
+  {
+   "id": "f9d0deeb38",
+   "es": "la pierna",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Bein"
+  },
+  {
+   "id": "3d3b5ccb7d",
+   "es": "Después del fútbol me duelen las piernas.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Nach dem Fußball tun mir die Beine weh."
+  },
+  {
+   "id": "51d97e46b8",
+   "es": "el brazo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Arm"
+  },
+  {
+   "id": "9a902c71aa",
+   "es": "Me duele el brazo.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Mir tut der Arm weh."
+  },
+  {
+   "id": "1889236da2",
+   "es": "duele",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "tut weh"
+  },
+  {
+   "id": "161d6b774d",
+   "es": "me duele",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tut weh"
+  },
+  {
+   "id": "0f389349c7",
+   "es": "¿Qué te duele?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Was tut dir weh?"
+  },
+  {
+   "id": "f731695164",
+   "es": "los dolores",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Schmerzen"
+  },
+  {
+   "id": "e93b4517fb",
+   "es": "el dolor",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Schmerzen"
+  },
+  {
+   "id": "07d05bf2f1",
+   "es": "Tengo dolores en la pierna.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich habe Schmerzen im Bein."
+  },
+  {
+   "id": "9e0757682f",
+   "es": "el resfriado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Erkältung"
+  },
+  {
+   "id": "44be3f92c2",
+   "es": "el resfrío",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Erkältung"
+  },
+  {
+   "id": "c740cd29ba",
+   "es": "el catarro",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Erkältung"
+  },
+  {
+   "id": "cbbbbfd816",
+   "es": "Tengo un resfriado.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ich habe eine Erkältung."
+  },
+  {
+   "id": "314a06be3c",
+   "es": "la fiebre",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Fieber"
+  },
+  {
+   "id": "ff76706677",
+   "es": "El niño tiene fiebre.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das Kind hat Fieber."
+  },
+  {
+   "id": "0d2a63e77c",
+   "es": "la pastilla",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Tablette"
+  },
+  {
+   "id": "c6ce734efd",
+   "es": "el comprimido",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Tablette"
+  },
+  {
+   "id": "12571e52ac",
+   "es": "Toma una pastilla después de comer.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Nimm eine Tablette nach dem Essen."
+  },
+  {
+   "id": "bbbb81a808",
+   "es": "el medicamento",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Medikament"
+  },
+  {
+   "id": "49bc8e3c87",
+   "es": "el remedio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "das Medikament"
+  },
+  {
+   "id": "fc64145a07",
+   "es": "El medicamento se compra en la farmacia.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das Medikament gibt es in der Apotheke."
+  },
+  {
+   "id": "3f6280aced",
+   "es": "toma (tú)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "nimm"
+  },
+  {
+   "id": "5fd9ae0358",
+   "es": "¡Toma el medicamento!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Nimm das Medikament!"
+  },
+  {
+   "id": "64aa30d9a9",
+   "es": "debes (te lo dicen)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "du sollst"
+  },
+  {
+   "id": "c710562ca6",
+   "es": "Debes tomar mucha agua.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Du sollst viel Wasser trinken."
+  },
+  {
+   "id": "82154942cb",
+   "es": "que te mejores",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "gute Besserung"
+  },
+  {
+   "id": "2f42850324",
+   "es": "que se mejore",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "gute Besserung"
+  },
+  {
+   "id": "57a0f5eb99",
+   "es": "mejórate",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "gute Besserung"
+  },
+  {
+   "id": "ccceef5ecd",
+   "es": "¿Estás enfermo? ¡Que te mejores!",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Du bist krank? Gute Besserung!"
+  },
+  {
+   "id": "5a843843dc",
+   "es": "Der Kopf, der Bauch, das Bein",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "39d5483132",
+   "es": "Nombrar las partes del cuerpo con su género.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a0f5b9426a",
+   "es": "Las partes del cuerpo se aprenden con su artículo, porque el género no coincide con el español: der Kopf (la cabeza), der Hals (la garganta, también el cuello), der Rücken (la espalda), der Bauch (la barriga) y der Arm (el brazo) son masculinos; das Bein (la pierna) es neutro. El plural de Bein es die Beine y el de Arm, die Arme. Ojo: ü en Rücken se pronuncia con los labios redondeados, como una «i» con boca de «u».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "195ae0a2a6",
+   "es": "Esta es la cabeza.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Das ist der Kopf."
+  },
+  {
+   "id": "a362639846",
+   "es": "El niño tiene piernas largas.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Das Kind hat lange Beine."
+  },
+  {
+   "id": "327a8e3d62",
+   "es": "Nombras la cabeza, la garganta, la espalda, la barriga, el brazo y la pierna en alemán.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "439d5eb58d",
+   "es": "Recuerdas el artículo: der Kopf, der Rücken, das Bein.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "200fb03b8d",
+   "es": "¿Qué significa «der Kopf»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8d6d9bc7d6",
+   "es": "¿Qué significa «der Rücken»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2d4e200d98",
+   "es": "La pierna es larga.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Das Bein ist lang."
+  },
+  {
+   "id": "eee0d7e9a4",
+   "es": "Bein es neutro: das Bein, aunque «pierna» sea femenino en español.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Das"
+  },
+  {
+   "id": "2a2c4e7cf9",
+   "es": "La cabeza es grande.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Der Kopf ist groß."
+  },
+  {
+   "id": "14b376f058",
+   "es": "Kopf es masculino: der Kopf, aunque en español sea «la cabeza».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Der"
+  },
+  {
+   "id": "f231ecfc99",
+   "es": "La espalda y la barriga.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Der Rücken und der Bauch."
+  },
+  {
+   "id": "dcc1094b31",
+   "es": "Mir tut der Kopf weh",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5721b0b2c3",
+   "es": "Decir qué te duele con mir tut … weh e ich habe Schmerzen.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3abb7457db",
+   "es": "Mir tut der Kopf weh funciona como «me duele la cabeza»: mir es «a mí» y la parte del cuerpo es el sujeto. Si son varias, el verbo va en plural: mir tun die Beine weh (me duelen las piernas). Weh siempre va al final. Para preguntar a un amigo: was tut dir weh? (¿qué te duele?). También puedes decir ich habe Schmerzen (tengo dolores) o usar una palabra compuesta: Kopfschmerzen, Halsschmerzen. En alemán, las compuestas se escriben juntas y el artículo es el de la última parte: die Schmerzen → die Kopfschmerzen.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5521d4738a",
+   "es": "Me duele la barriga.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mir tut der Bauch weh."
+  },
+  {
+   "id": "70721ea37f",
+   "es": "Tengo dolor de cabeza.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich habe Kopfschmerzen."
+  },
+  {
+   "id": "eb65003593",
+   "es": "Dices qué te duele con mir tut … weh, y con plural mir tun … weh.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ea82b4a46f",
+   "es": "Dices ich habe Schmerzen o usas compuestas como Kopfschmerzen.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cfd3274697",
+   "es": "¿Qué significa «tut weh»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "58d31222a2",
+   "es": "tengo fiebre",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "861ef6e67f",
+   "es": "toma",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1c175b4bed",
+   "es": "¿Qué significa «die Schmerzen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "330830022a",
+   "es": "las pastillas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0666c584e3",
+   "es": "Me duelen las piernas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mir tun die Beine weh."
+  },
+  {
+   "id": "b27bf3d29d",
+   "es": "Die Beine es plural, así que el verbo va en plural: tun (como «duelen»).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tun"
+  },
+  {
+   "id": "195a4b3d82",
+   "es": "Me duele la espalda.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mir tut der Rücken weh."
+  },
+  {
+   "id": "9f48b8df21",
+   "es": "Weh va al final de la frase: mir tut der Rücken weh.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "weh"
+  },
+  {
+   "id": "f92d1e5801",
+   "es": "¿Qué te duele? — La barriga.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was tut dir weh? — Der Bauch."
+  },
+  {
+   "id": "be0888d0ab",
+   "es": "Con weh tun se dice mir (a mí) y dir (a ti), no ich ni du.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dir"
+  },
+  {
+   "id": "51aa6e6c47",
+   "es": "¿Qué te duele? (Responde que te duelen las piernas.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was tut dir weh?"
+  },
+  {
+   "id": "211e9f18d5",
+   "es": "Ich habe eine Erkältung",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "41dd26316b",
+   "es": "Decir que estás resfriado o con fiebre y desear que alguien se mejore.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0cf7cdce6a",
+   "es": "Igual que en español, en alemán se «tiene» la enfermedad: ich habe eine Erkältung (tengo un resfriado), ich habe Fieber (tengo fiebre, sin artículo). A alguien enfermo se le dice gute Besserung (que te mejores), sirve con du y con Sie. Cultura: si no puedes ir a trabajar, avisas temprano y el médico te da una Krankmeldung, el certificado de enfermedad para el trabajo; en Alemania hace falta desde el tercer o cuarto día (algunas empresas lo piden desde el primero).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e4a0edf834",
+   "es": "Tengo un resfriado y fiebre.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Ich habe eine Erkältung und Fieber."
+  },
+  {
+   "id": "50428446e3",
+   "es": "Dices ich habe eine Erkältung o ich habe Fieber.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "972fe6b21d",
+   "es": "Le deseas a alguien que se mejore con gute Besserung.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "82a695f18a",
+   "es": "¿Qué significa «die Erkältung»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "779be63211",
+   "es": "¿Qué significa «gute Besserung»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "87f4df1ce1",
+   "es": "Eine va con un sustantivo femenino: die Erkältung → eine Erkältung.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Erkältung"
+  },
+  {
+   "id": "aa1c1170c2",
+   "es": "Jonas le escribe a su compañera de trabajo Lena por la mañana.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u8-nachricht"
+  },
+  {
+   "id": "a49c099960",
+   "es": "¿Por qué no va Jonas a trabajar?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u8-nachricht"
+  },
+  {
+   "id": "42299aa075",
+   "es": "Porque tiene un resfriado, dolor de garganta y un poco de fiebre.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u8-nachricht"
+  },
+  {
+   "id": "dcc58a531d",
+   "es": "Porque le duele la espalda.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4f8b077a0d",
+   "es": "Porque tiene una cita en el banco.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f9437cbcc3",
+   "es": "Escribe «Ich habe eine Erkältung: Mir tut der Hals weh und ich habe ein bisschen Fieber».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u8-nachricht"
+  },
+  {
+   "id": "b4bda67d39",
+   "es": "¿Qué le pide Jonas a Lena?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u8-nachricht"
+  },
+  {
+   "id": "dd1edd2ff7",
+   "es": "Que se lo diga al jefe.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u8-nachricht"
+  },
+  {
+   "id": "e7d3c97180",
+   "es": "Que lo lleve al médico.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "adc073337f",
+   "es": "Que le compre pastillas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e530af1cf4",
+   "es": "Que trabaje por él.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d2c9b7e9b3",
+   "es": "Escribe «Kannst du das bitte dem Chef sagen?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u8-nachricht"
+  },
+  {
+   "id": "89171d6fbe",
+   "es": "Estoy enfermo, tengo fiebre. (Responde: «¡Que te mejores!».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich bin krank, ich habe Fieber."
+  },
+  {
+   "id": "4cf4fdadb4",
+   "es": "In der Apotheke",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "838f3d99aa",
+   "es": "Pedir algo en la farmacia y dar indicaciones con el imperativo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5665cf7f82",
+   "es": "En Alemania los medicamentos, incluso los más comunes, se compran en la Apotheke (la farmacia, con una A roja en la puerta), no en el supermercado. Para pedir: Haben Sie etwas gegen Kopfschmerzen? (¿tiene algo para el dolor de cabeza?): en alemán se dice «contra» (gegen), no «para». Para dar una indicación se usa el imperativo. Con du, el verbo pierde -st: du nimmst → nimm, du trinkst → trink. Con Sie, el verbo va primero y Sie después: Nehmen Sie eine Tablette! Nimm es irregular: el infinitivo es nehmen.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "911a6c3774",
+   "es": "¡Toma una pastilla después de comer!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Nimm eine Tablette nach dem Essen!"
+  },
+  {
+   "id": "a4c41767ae",
+   "es": "Tome el medicamento dos veces al día.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Nehmen Sie das Medikament zweimal am Tag."
+  },
+  {
+   "id": "f3f1b859dd",
+   "es": "Pides en la farmacia con Haben Sie etwas gegen …?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "79e2846418",
+   "es": "Das indicaciones con el imperativo: nimm! con du y nehmen Sie! con Sie.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "47a42a6541",
+   "es": "¿Qué significa «die Tablette»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2eae6eaefe",
+   "es": "¿Qué significa «nimm»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3b9bf0fc6d",
+   "es": "Nimm es el imperativo de nehmen con du: ¡toma!",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "nimm"
+  },
+  {
+   "id": "c57e847348",
+   "es": "¡Toma el medicamento, Max!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Nimm das Medikament, Max!"
+  },
+  {
+   "id": "8322350369",
+   "es": "Con du, el imperativo de nehmen es nimm (sin -st y sin du).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Nimm"
+  },
+  {
+   "id": "9a543a1cf3",
+   "es": "¡Tome mucha agua, señora Weber!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Trinken Sie viel Wasser, Frau Weber!"
+  },
+  {
+   "id": "e299ffc5fd",
+   "es": "Con Sie, el imperativo lleva el verbo primero y Sie después: trinken Sie!",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Sie"
+  },
+  {
+   "id": "305963187b",
+   "es": "Anna entra en una farmacia de Berlín.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u8-apotheke"
+  },
+  {
+   "id": "14f8b9e95e",
+   "es": "Apothekerin",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.a2-u8-apotheke"
+  },
+  {
+   "id": "327985f1ca",
+   "es": "¿Qué busca Anna en la farmacia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u8-apotheke"
+  },
+  {
+   "id": "56f8f4dee3",
+   "es": "Algo para el dolor de cabeza.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u8-apotheke"
+  },
+  {
+   "id": "844f4253ed",
+   "es": "Algo para la fiebre.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "89d95b3e30",
+   "es": "Algo para el dolor de espalda.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "84fa196d0e",
+   "es": "Un medicamento para un niño.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cff1a977f4",
+   "es": "Pregunta «Haben Sie etwas gegen Kopfschmerzen?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u8-apotheke"
+  },
+  {
+   "id": "e0ad5fc67c",
+   "es": "¿Cómo tiene que tomar las pastillas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u8-apotheke"
+  },
+  {
+   "id": "6e7322f35c",
+   "es": "Una después de comer, tres veces al día.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u8-apotheke"
+  },
+  {
+   "id": "e97b5bdd7b",
+   "es": "Dos antes de dormir.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9e464dab76",
+   "es": "Una por la mañana, nada más.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bb5ea84d10",
+   "es": "Tres juntas, después de comer.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2adf72a662",
+   "es": "La farmacéutica dice «Nehmen Sie eine Tablette nach dem Essen, dreimal am Tag».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u8-apotheke"
+  },
+  {
+   "id": "bc13f478be",
+   "es": "¿Tiene algo para el dolor de cabeza?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Haben Sie etwas gegen Kopfschmerzen?"
+  },
+  {
+   "id": "044f7c2427",
+   "es": "Du sollst im Bett bleiben",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2b6af5a78c",
+   "es": "Entender y repetir los consejos del médico con sollen.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "853edc7e55",
+   "es": "Sollen es «deber» cuando otra persona te lo indica (el médico, tu jefe, tu mamá): der Arzt sagt, du sollst im Bett bleiben (el médico dice que debes quedarte en cama). No es lo mismo que müssen (tener que, por necesidad). Las formas: ich soll, du sollst, er / sie soll, Sie sollen. Como los demás modales, el segundo verbo va al final en infinitivo. Con Sie, el médico también aconseja con el imperativo: Bleiben Sie zu Hause!",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "57ab03ca66",
+   "es": "Debes quedarte en cama.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Du sollst im Bett bleiben."
+  },
+  {
+   "id": "f0b573cee9",
+   "es": "Debo tomar mucha agua (me lo dijeron).",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich soll viel Wasser trinken."
+  },
+  {
+   "id": "7df1a3a61b",
+   "es": "Repites un consejo con sollen: du sollst, ich soll.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c04743c6be",
+   "es": "Entiendes al médico cuando te pregunta qué te duele y te da indicaciones.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c0d7ab655d",
+   "es": "¿Qué significa «du sollst»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "98660ce935",
+   "es": "Du sollst: debes, porque otra persona (el médico, tu jefe) lo dice.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "du sollst"
+  },
+  {
+   "id": "f347c94f8a",
+   "es": "El médico dice que debes tomar mucho té.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Der Arzt sagt, du sollst viel Tee trinken."
+  },
+  {
+   "id": "a00af36d2b",
+   "es": "Con du, sollen termina en -st: du sollst.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sollst"
+  },
+  {
+   "id": "a67b04f00f",
+   "es": "Debo tomar el medicamento dos veces al día.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich soll das Medikament zweimal am Tag nehmen."
+  },
+  {
+   "id": "43258765f1",
+   "es": "Con ich: ich soll (sin terminación), y nehmen al final.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "soll"
+  },
+  {
+   "id": "55b8a82cdf",
+   "es": "No debes trabajar tanto.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Du sollst nicht so viel arbeiten."
+  },
+  {
+   "id": "7f08f6f533",
+   "es": "El señor Weber, en el consultorio de la doctora Müller.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u8-praxis"
+  },
+  {
+   "id": "bdec83086a",
+   "es": "Herr Weber",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.a2-u8-praxis"
+  },
+  {
+   "id": "3bae3794fd",
+   "es": "¿Qué le pasa al señor Weber?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u8-praxis"
+  },
+  {
+   "id": "1322324db2",
+   "es": "Le duele la espalda desde hace tres días y está muy cansado.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u8-praxis"
+  },
+  {
+   "id": "66c489835d",
+   "es": "Tiene fiebre desde ayer.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c2571dbbf3",
+   "es": "Le duele la barriga después de comer.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3857f2638d",
+   "es": "Le duelen las piernas desde hace una semana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cc5174948e",
+   "es": "Dice «Mir tut der Rücken weh und ich bin sehr müde» y «Seit drei Tagen».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u8-praxis"
+  },
+  {
+   "id": "0bcf06b106",
+   "es": "¿Qué le aconseja la doctora?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u8-praxis"
+  },
+  {
+   "id": "9184706af1",
+   "es": "Caminar todos los días, no estar tanto sentado y tomar el medicamento dos veces al día.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u8-praxis"
+  },
+  {
+   "id": "7b2ff41f7f",
+   "es": "Quedarse en cama tres días.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c882f21b07",
+   "es": "Tomar mucho té y no trabajar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a3fb98175a",
+   "es": "Ir a la farmacia a comprar pastillas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dd10883115",
+   "es": "Dice «Sitzen Sie nicht so viel. Gehen Sie jeden Tag zu Fuß» y «nehmen Sie das Medikament zweimal am Tag»; él repite «Ich soll jeden Tag zu Fuß gehen?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u8-praxis"
+  },
+  {
+   "id": "11a0298b1c",
+   "es": "Debes quedarte en casa.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Du sollst zu Hause bleiben."
+  },
+  {
+   "id": "1e5b05306b",
+   "es": "¿Qué dice el médico? (Responde que debes tomar mucha agua: «Ich soll…».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was sagt der Arzt?"
+  }
+ ],
+ "stimuli": {
+  "de.stim.a2-u8-nachricht": {
+   "setting": "Jonas le escribe a su compañera de trabajo Lena por la mañana.",
+   "lines": [
+    "Hallo, Lena!",
+    "Heute kann ich leider nicht arbeiten.",
+    "Ich habe eine Erkältung: Mir tut der Hals weh und ich habe ein bisschen Fieber.",
+    "Ich gehe heute Nachmittag zum Arzt.",
+    "Kannst du das bitte dem Chef sagen?",
+    "Danke und bis bald!",
+    "Jonas"
+   ]
+  },
+  "de.stim.a2-u8-apotheke": {
+   "setting": "Anna entra en una farmacia de Berlín.",
+   "lines": [
+    "Apothekerin: Guten Tag! Was möchten Sie?",
+    "Anna: Guten Tag. Haben Sie etwas gegen Kopfschmerzen?",
+    "Apothekerin: Ja, natürlich. Hier, diese Tabletten sind gut.",
+    "Anna: Wie oft soll ich sie nehmen?",
+    "Apothekerin: Nehmen Sie eine Tablette nach dem Essen, dreimal am Tag.",
+    "Anna: Danke! Was kostet das?",
+    "Apothekerin: Sechs Euro, bitte. Gute Besserung!"
+   ]
+  },
+  "de.stim.a2-u8-praxis": {
+   "setting": "El señor Weber, en el consultorio de la doctora Müller.",
+   "lines": [
+    "Frau Müller: Guten Tag, Herr Weber. Wie geht es Ihnen?",
+    "Herr Weber: Nicht gut. Mir tut der Rücken weh und ich bin sehr müde.",
+    "Frau Müller: Seit wann haben Sie die Schmerzen?",
+    "Herr Weber: Seit drei Tagen. Ich sitze immer im Büro.",
+    "Frau Müller: Sitzen Sie nicht so viel. Gehen Sie jeden Tag zu Fuß.",
+    "Herr Weber: Ich soll jeden Tag zu Fuß gehen?",
+    "Frau Müller: Ja. Und nehmen Sie das Medikament zweimal am Tag.",
+    "Herr Weber: Danke, Frau Müller!"
+   ]
+  }
+ }
+}

@@ -1,0 +1,1436 @@
+{
+ "unit": "a1-u02",
+ "level": "A1",
+ "titleTarget": "Woher kommst du?",
+ "strings": [
+  {
+   "id": "2d9e4bb82e",
+   "es": "Origen e idiomas",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Woher kommst du?"
+  },
+  {
+   "id": "8147662f7b",
+   "es": "El verbo sein, ich komme aus, ich wohne in, ich spreche y nicht. Cómo suenan w, sch y eu.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "ea1a781143",
+   "es": "Puedes decir quién eres, de dónde eres, dónde vives y qué idiomas hablas, y preguntárselo a otra persona con du o con Sie.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "6c29802da1",
+   "es": "Sein · kommen aus · wohnen in · nicht",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "b68143dcee",
+   "es": "Sein (ser y estar) es irregular: ich bin, du bist, er ist, sie ist, wir sind, Sie sind. En alemán el pronombre no se omite: «soy Anna» es Ich bin Anna. Sie con mayúscula es usted; sie con minúscula, ella. Para el origen: ich komme aus + país (aus = de, procedencia); para dónde vives: ich wohne in + ciudad. Sprechen cambia la vocal con du y er / sie: du sprichst, er spricht. Los países casi siempre van sin artículo y los idiomas, con mayúscula: Deutsch, Spanisch. Nicht niega: ich wohne nicht in Berlin.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "e8d6ab440e",
+   "es": "Soy Pablo. Soy de España.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich bin Pablo. Ich komme aus Spanien."
+  },
+  {
+   "id": "706a517a03",
+   "es": "¿Dónde vives? — Vivo en Berlín.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Wo wohnst du? — Ich wohne in Berlin."
+  },
+  {
+   "id": "500ab455d8",
+   "es": "Hablo español y alemán.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Ich spreche Spanisch und Deutsch."
+  },
+  {
+   "id": "e676b5103a",
+   "es": "soy",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ich bin"
+  },
+  {
+   "id": "44ceae1acc",
+   "es": "estoy",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ich bin"
+  },
+  {
+   "id": "17e9a61876",
+   "es": "yo soy",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "ich bin"
+  },
+  {
+   "id": "22107dbc1c",
+   "es": "Soy Anna.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ich bin Anna."
+  },
+  {
+   "id": "0710ec7b46",
+   "es": "eres",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "du bist"
+  },
+  {
+   "id": "9803d068a9",
+   "es": "estás",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "du bist"
+  },
+  {
+   "id": "7459d60ef0",
+   "es": "tú eres",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "du bist"
+  },
+  {
+   "id": "7dcc9975b6",
+   "es": "¿Eres Max?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Bist du Max?"
+  },
+  {
+   "id": "050b72d307",
+   "es": "él es",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "er ist"
+  },
+  {
+   "id": "efd8cda014",
+   "es": "él está",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "er ist"
+  },
+  {
+   "id": "72dea07c21",
+   "es": "Él es Lukas.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Er ist Lukas."
+  },
+  {
+   "id": "b38c99caeb",
+   "es": "ella es",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "sie ist"
+  },
+  {
+   "id": "70d14b4d82",
+   "es": "ella está",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sie ist"
+  },
+  {
+   "id": "1a47d20e73",
+   "es": "Ella es Lena.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sie ist Lena."
+  },
+  {
+   "id": "21920e2b52",
+   "es": "somos",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "wir sind"
+  },
+  {
+   "id": "908dbf0353",
+   "es": "estamos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "wir sind"
+  },
+  {
+   "id": "e5b724a03b",
+   "es": "nosotros somos",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "wir sind"
+  },
+  {
+   "id": "04526e62be",
+   "es": "Somos Anna y Max.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Wir sind Anna und Max."
+  },
+  {
+   "id": "057ec88549",
+   "es": "usted es",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "Sie sind"
+  },
+  {
+   "id": "50dd4e2593",
+   "es": "usted está",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "Sie sind"
+  },
+  {
+   "id": "49f128fefc",
+   "es": "ustedes son",
+   "kinds": [
+    "word.accepted",
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "Sie sind"
+  },
+  {
+   "id": "324a90d608",
+   "es": "¿Es usted la señora Weber?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sind Sie Frau Weber?"
+  },
+  {
+   "id": "36ba17ceca",
+   "es": "¿de dónde eres?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "woher kommst du?"
+  },
+  {
+   "id": "32d3c017b5",
+   "es": "¿de dónde vienes?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "woher kommst du?"
+  },
+  {
+   "id": "85e4d205f7",
+   "es": "¡Hola, Lena! ¿De dónde eres?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hallo, Lena! Woher kommst du?"
+  },
+  {
+   "id": "19e979bb4f",
+   "es": "soy de",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ich komme aus"
+  },
+  {
+   "id": "d43d1f6cd2",
+   "es": "vengo de",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ich komme aus"
+  },
+  {
+   "id": "b4f444d399",
+   "es": "Soy de España.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ich komme aus Spanien."
+  },
+  {
+   "id": "7630decd1a",
+   "es": "Alemania",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "Deutschland"
+  },
+  {
+   "id": "7f154b62c0",
+   "es": "Vivo en Alemania.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich wohne in Deutschland."
+  },
+  {
+   "id": "f85c9fe369",
+   "es": "España",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "Spanien"
+  },
+  {
+   "id": "6211446047",
+   "es": "Pablo es de España.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Pablo kommt aus Spanien."
+  },
+  {
+   "id": "ea0b937ea3",
+   "es": "Argentina",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "Argentinien"
+  },
+  {
+   "id": "7b59034ae5",
+   "es": "Soy de Argentina.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich komme aus Argentinien."
+  },
+  {
+   "id": "aa36736098",
+   "es": "alemán (idioma)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "Deutsch"
+  },
+  {
+   "id": "02259c8329",
+   "es": "el alemán",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "Deutsch"
+  },
+  {
+   "id": "b3fb43f2a2",
+   "es": "Hablo alemán.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich spreche Deutsch."
+  },
+  {
+   "id": "3ca739f22f",
+   "es": "español (idioma)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "Spanisch"
+  },
+  {
+   "id": "1902e65dd4",
+   "es": "el español",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "Spanisch"
+  },
+  {
+   "id": "6ea1f9b501",
+   "es": "castellano",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "Spanisch"
+  },
+  {
+   "id": "7d2323bece",
+   "es": "¿Hablas español?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sprichst du Spanisch?"
+  },
+  {
+   "id": "a918a975a1",
+   "es": "hablo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ich spreche"
+  },
+  {
+   "id": "2b29b0f819",
+   "es": "yo hablo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ich spreche"
+  },
+  {
+   "id": "9c521597c2",
+   "es": "¿dónde vives?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "wo wohnst du?"
+  },
+  {
+   "id": "2b1031b0d2",
+   "es": "¿Dónde vives, Max?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Wo wohnst du, Max?"
+  },
+  {
+   "id": "d2dfc2639b",
+   "es": "vivo en",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "ich wohne in"
+  },
+  {
+   "id": "1d3895f19b",
+   "es": "Vivo en Berlín.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich wohne in Berlin."
+  },
+  {
+   "id": "20af4511c7",
+   "es": "también",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "auch"
+  },
+  {
+   "id": "f6c568a09a",
+   "es": "También hablo alemán.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich spreche auch Deutsch."
+  },
+  {
+   "id": "95e29a0c4e",
+   "es": "no (niega)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "nicht"
+  },
+  {
+   "id": "de7ba590d7",
+   "es": "No vivo en Berlín.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich wohne nicht in Berlin."
+  },
+  {
+   "id": "0db9df7d8e",
+   "es": "pero",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "aber"
+  },
+  {
+   "id": "0f4f010959",
+   "es": "Soy de España, pero vivo en Alemania.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ich komme aus Spanien, aber ich wohne in Deutschland."
+  },
+  {
+   "id": "50b4ed41a7",
+   "es": "Ich bin…, du bist…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3d9151132b",
+   "es": "Decir quién eres y quién es otra persona con el verbo sein.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c820db0f5b",
+   "es": "Sein es ser y también estar, y es irregular como en español: ich bin (soy), du bist (eres), er ist (él es), sie ist (ella es). En alemán el pronombre no se omite: «soy Anna» es Ich bin Anna, nunca «Bin Anna». En la pregunta el verbo va primero: Bist du Max? (¿Eres Max?). Ojo: sie con minúscula es ella.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "94fa2d33eb",
+   "es": "Él es Max y ella es Lena.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Er ist Max und sie ist Lena."
+  },
+  {
+   "id": "9958ec942e",
+   "es": "Dices quién eres con ich bin y quién es otra persona con er ist / sie ist.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0d7c10c909",
+   "es": "Preguntas con el verbo primero: Bist du…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d15b1b8bbe",
+   "es": "¿Qué significa «ich bin»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2312a59290",
+   "es": "¿Qué significa «du bist»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "efdcb5569c",
+   "es": "Soy Lukas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich bin Lukas."
+  },
+  {
+   "id": "1bda3ec2b9",
+   "es": "Con ich va bin: ich bin.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "bin"
+  },
+  {
+   "id": "4915a65714",
+   "es": "¿Eres Sophie?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Bist du Sophie?"
+  },
+  {
+   "id": "bddbae3cec",
+   "es": "Con du va bist. En la pregunta el verbo va primero: Bist du…?",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Bist"
+  },
+  {
+   "id": "c5cfd7b1fe",
+   "es": "Ella es Lena. Él es Jonas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sie ist Lena. Er ist Jonas."
+  },
+  {
+   "id": "e3e76de50f",
+   "es": "Lena es una chica: sie ist. Con ich y du el verbo sería bin y bist.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Sie"
+  },
+  {
+   "id": "20776e9765",
+   "es": "Soy Carlos.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich bin Carlos."
+  },
+  {
+   "id": "76b4702f62",
+   "es": "¿Eres Max? (Responde que no, que eres Paul.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Bist du Max?"
+  },
+  {
+   "id": "3f22e95182",
+   "es": "Woher kommst du?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f1ea3fc5a1",
+   "es": "Preguntar y decir de dónde es alguien.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "25427bedb2",
+   "es": "Para preguntar el origen: woher kommst du? a un amigo y woher kommen Sie? de usted. Se responde ich komme aus + país o ciudad: aus es «de» cuando hablas de procedencia. Los países casi siempre van sin artículo: Deutschland (Alemania), Spanien (España), Argentinien (Argentina). Wir sind es somos y Sie sind, usted es: Sie con mayúscula es usted.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a514ede35b",
+   "es": "¿De dónde eres? — Soy de España.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Woher kommst du? — Ich komme aus Spanien."
+  },
+  {
+   "id": "6b6a58cce7",
+   "es": "Somos Anna y Max. Somos de Alemania.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Wir sind Anna und Max. Wir kommen aus Deutschland."
+  },
+  {
+   "id": "3a3a40e480",
+   "es": "Preguntas woher kommst du? y respondes ich komme aus + país.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9486f50fae",
+   "es": "Usas wir sind para «somos» y Sie sind para «usted es».",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8ef2fb534a",
+   "es": "¿Qué significa «woher kommst du?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "efc6c4dae8",
+   "es": "¿eres Max?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dea6add5b7",
+   "es": "La procedencia se dice con kommen aus: ich komme aus Spanien.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "aus"
+  },
+  {
+   "id": "9047ffcb58",
+   "es": "¿De dónde eres?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Woher kommst du?"
+  },
+  {
+   "id": "4136af39c9",
+   "es": "Con du el verbo termina en -st: du kommst (ich komme, wir kommen).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "kommst"
+  },
+  {
+   "id": "f9e9f858b1",
+   "es": "Con wir (nosotros) va sind: wir sind.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sind"
+  },
+  {
+   "id": "264d3c17e1",
+   "es": "Dos estudiantes se conocen en un café de Berlín.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u2-cafe"
+  },
+  {
+   "id": "e8ca90528f",
+   "es": "Lucía",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.a1-u2-cafe"
+  },
+  {
+   "id": "aac09a648f",
+   "es": "Tim",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.a1-u2-cafe"
+  },
+  {
+   "id": "1a847d7d45",
+   "es": "¿De dónde es Lucía?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u2-cafe"
+  },
+  {
+   "id": "09f018587a",
+   "es": "De España, de Madrid.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u2-cafe"
+  },
+  {
+   "id": "dda6702bc4",
+   "es": "De Alemania.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a2f5c5333e",
+   "es": "De Argentina.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b27c6d51e3",
+   "es": "De Hamburgo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1363ce7c90",
+   "es": "Lucía dice «Ich komme aus Spanien, aus Madrid».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u2-cafe"
+  },
+  {
+   "id": "0b0b1a6bd9",
+   "es": "¿De qué ciudad es Tim?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u2-cafe"
+  },
+  {
+   "id": "2f49d7c0f4",
+   "es": "De Madrid.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "09c0818791",
+   "es": "De Berlín.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "aa2922893b",
+   "es": "Tim dice «Ich komme aus Deutschland, aus Hamburg».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u2-cafe"
+  },
+  {
+   "id": "d19aa14c48",
+   "es": "Somos Ana y Carlos. Somos de Argentina.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Wir sind Ana und Carlos. Wir kommen aus Argentinien."
+  },
+  {
+   "id": "2f7a86aad2",
+   "es": "¿De dónde eres? (Responde que eres de Argentina.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Woher kommst du?"
+  },
+  {
+   "id": "06cb97107c",
+   "es": "Ich spreche Deutsch",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7648706e4b",
+   "es": "Decir qué idiomas hablas y preguntarlo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "559c92f485",
+   "es": "Sprechen (hablar) cambia la e por i con du y con er / sie: ich spreche, du sprichst, er spricht. Los idiomas van con mayúscula y sin artículo: ich spreche Deutsch. Deutsch es el idioma y Deutschland, el país (eu suena «oi»: «doich»). Auch (también) va después del verbo: ich spreche auch Spanisch.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "fce1c31e68",
+   "es": "¿También hablas inglés?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Sprichst du auch Englisch?"
+  },
+  {
+   "id": "323b7719a3",
+   "es": "Dices qué idiomas hablas con ich spreche + idioma, con mayúscula.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "edaba86508",
+   "es": "Usas du sprichst y er / sie spricht, y auch para «también».",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4ef2565f53",
+   "es": "¿Qué significa «ich spreche»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0db3851e18",
+   "es": "¿Qué significa «auch»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "41b795c0d4",
+   "es": "Deutsch y Spanisch son los idiomas; Deutschland y Spanien, los países.",
+   "kinds": [
+    "exercise.explanation"
+   ]
+  },
+  {
+   "id": "25dfb72cd3",
+   "es": "Hablas alemán.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Du sprichst Deutsch."
+  },
+  {
+   "id": "a43d865a52",
+   "es": "Con du, sprechen cambia la e por i: du sprichst.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sprichst"
+  },
+  {
+   "id": "9a38f332ea",
+   "es": "Lena habla español.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Lena spricht Spanisch."
+  },
+  {
+   "id": "581c3d57f4",
+   "es": "Con er / sie (o un nombre): spricht, sin -s.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "spricht"
+  },
+  {
+   "id": "4cef86ee81",
+   "es": "Hablo alemán. También hablo español.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich spreche Deutsch. Ich spreche auch Spanisch."
+  },
+  {
+   "id": "a68f19257e",
+   "es": "Auch (también) va después del verbo: ich spreche auch Spanisch.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "auch"
+  },
+  {
+   "id": "0a2a4c3754",
+   "es": "¿Hablas alemán? (Responde que sí y que también hablas español.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sprichst du Deutsch?"
+  },
+  {
+   "id": "f13f25a375",
+   "es": "Wo wohnst du?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e01b603f0c",
+   "es": "Decir dónde vives, negar con nicht y unir dos ideas con aber.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c66ed01619",
+   "es": "Wo? es ¿dónde? y woher?, ¿de dónde? Para decir dónde vives: ich wohne in + ciudad o país. La w alemana suena como una v: wo se dice «vo». Nicht niega el verbo o lo que sigue: ich wohne nicht in Berlin. A una pregunta se responde nein; dentro de la frase se niega con nicht. Aber (pero) une dos frases.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "bce9c8280a",
+   "es": "Soy de Argentina, pero vivo en Múnich.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich komme aus Argentinien, aber ich wohne in München."
+  },
+  {
+   "id": "0274221e24",
+   "es": "Preguntas wo wohnst du? y respondes ich wohne in + ciudad.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "66b8656529",
+   "es": "Niegas con nicht (nein sólo responde) y unes ideas con aber.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3c677772e9",
+   "es": "¿Qué significa «wo wohnst du?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "331176f307",
+   "es": "Wo? es ¿dónde?; woher?, ¿de dónde?",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "wo wohnst du?"
+  },
+  {
+   "id": "73b021a83f",
+   "es": "¿Qué significa «aber»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "16f662f684",
+   "es": "Vivo en Madrid.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich wohne in Madrid."
+  },
+  {
+   "id": "74f3afb03e",
+   "es": "Dónde vives: wohnen in. De dónde eres: kommen aus.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "in"
+  },
+  {
+   "id": "d890eac3b2",
+   "es": "Aber es pero.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "aber"
+  },
+  {
+   "id": "0dec71ea45",
+   "es": "No vivo en Berlín. Vivo en Múnich.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich wohne nicht in Berlin. Ich wohne in München."
+  },
+  {
+   "id": "1b93624c09",
+   "es": "Nein responde a una pregunta; dentro de la frase se niega con nicht.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "nicht"
+  },
+  {
+   "id": "fd9fb0a67d",
+   "es": "No vivo en España.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich wohne nicht in Spanien."
+  },
+  {
+   "id": "c93fb256a7",
+   "es": "Vivo en Berlín, pero soy de Argentina.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich wohne in Berlin, aber ich komme aus Argentinien."
+  },
+  {
+   "id": "d92d682b11",
+   "es": "¿Vives en Madrid? (Responde que no, que vives en Sevilla.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wohnst du in Madrid?"
+  },
+  {
+   "id": "cc415444a5",
+   "es": "¿De dónde eres y qué hablas?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2f1523a7ee",
+   "es": "Presentarte con origen, ciudad e idiomas, con du o con Sie.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "02074f4d19",
+   "es": "Ya puedes presentarte completo: nombre (ich bin / ich heiße), origen (ich komme aus), ciudad (ich wohne in) e idiomas (ich spreche). Con un desconocido, el verbo va con Sie: Woher kommen Sie? Wo wohnen Sie? Sprechen Sie Deutsch? Con Sie el verbo es igual que con wir: wir kommen, Sie kommen.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ef8aeac88a",
+   "es": "¿De dónde es usted, señora Weber?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Woher kommen Sie, Frau Weber?"
+  },
+  {
+   "id": "3edd9af726",
+   "es": "Soy Elena. Vivo en Múnich.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich bin Elena. Ich wohne in München."
+  },
+  {
+   "id": "dfc8652800",
+   "es": "Te presentas con nombre, origen, ciudad e idiomas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5cdc5baffd",
+   "es": "Haces las mismas preguntas con du (kommst, wohnst) o con Sie (kommen, wohnen).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4af928a834",
+   "es": "Elena se presenta en un foro de estudiantes de alemán.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u2-profil"
+  },
+  {
+   "id": "d34e2efa85",
+   "es": "¿Dónde vive Elena?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u2-profil"
+  },
+  {
+   "id": "f98239d87c",
+   "es": "En Múnich.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u2-profil"
+  },
+  {
+   "id": "792276578a",
+   "es": "En Córdoba.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "91d24719f7",
+   "es": "En Berlín.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7718003ac7",
+   "es": "En Argentina.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "01742db202",
+   "es": "Escribe «Ich wohne in München». Córdoba es su ciudad de origen.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u2-profil"
+  },
+  {
+   "id": "f54ca5ed3f",
+   "es": "¿Qué dice Elena del inglés?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u2-profil"
+  },
+  {
+   "id": "154e6c0aa4",
+   "es": "Que lo habla, pero no bien.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u2-profil"
+  },
+  {
+   "id": "c791c79aef",
+   "es": "Que no lo habla.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "093bdfec48",
+   "es": "Que lo habla muy bien.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0b94c0492f",
+   "es": "No dice nada del inglés.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bfcfe3360f",
+   "es": "Escribe «Ich spreche auch Englisch, aber nicht gut»: también, pero no bien.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u2-profil"
+  },
+  {
+   "id": "cc403130ee",
+   "es": "Primer día de un curso de alemán: la profesora habla con un alumno nuevo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u2-kurs"
+  },
+  {
+   "id": "8ce6f08917",
+   "es": "Frau Schmidt",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.a1-u2-kurs"
+  },
+  {
+   "id": "c6fcb8c1b2",
+   "es": "Pablo",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.a1-u2-kurs"
+  },
+  {
+   "id": "a858a2a0d2",
+   "es": "¿De dónde es Pablo y dónde vive?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u2-kurs"
+  },
+  {
+   "id": "1f2802ea4f",
+   "es": "Es de España y vive en Berlín.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u2-kurs"
+  },
+  {
+   "id": "77f031649d",
+   "es": "Es de Alemania y vive en Madrid.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "11888a80d1",
+   "es": "Es de Argentina y vive en Berlín.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ae0e4e8f4b",
+   "es": "Es de Berlín.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "53d9195b5d",
+   "es": "Pablo dice «Ich komme aus Spanien, aber ich wohne in Berlin».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u2-kurs"
+  },
+  {
+   "id": "01f9d02a27",
+   "es": "¿Cómo se tratan Pablo y la señora Schmidt?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u2-kurs"
+  },
+  {
+   "id": "e65002009c",
+   "es": "De usted (Sie).",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u2-kurs"
+  },
+  {
+   "id": "9a522ff885",
+   "es": "De tú (du).",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a132822535",
+   "es": "Ella pregunta «Woher kommen Sie?» y «Sprechen Sie Deutsch?»: es el registro formal.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u2-kurs"
+  },
+  {
+   "id": "6698a9eb5e",
+   "es": "¿Es usted la señora Müller?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sind Sie Frau Müller?"
+  },
+  {
+   "id": "b9f5224a44",
+   "es": "Con Sie (usted) va sind, igual que con wir.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Sind"
+  },
+  {
+   "id": "2b06107877",
+   "es": "¿Qué significa «Spanisch»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "67aca093da",
+   "es": "También hablamos alemán.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wir sprechen auch Deutsch."
+  },
+  {
+   "id": "7a17e4f307",
+   "es": "Soy Carlos. Soy de Argentina y vivo en Madrid.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich bin Carlos. Ich komme aus Argentinien und ich wohne in Madrid."
+  },
+  {
+   "id": "f22b5c7ea8",
+   "es": "¿De dónde es usted? ¿Dónde vive? (Responde que eres de España y vives en Alemania.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Woher kommen Sie? Wo wohnen Sie?"
+  }
+ ],
+ "stimuli": {
+  "de.stim.a1-u2-cafe": {
+   "setting": "Dos estudiantes se conocen en un café de Berlín.",
+   "lines": [
+    "Lucía: Hallo! Ich bin Lucía. Und du?",
+    "Tim: Ich bin Tim. Woher kommst du?",
+    "Lucía: Ich komme aus Spanien, aus Madrid. Und du?",
+    "Tim: Ich komme aus Deutschland, aus Hamburg."
+   ]
+  },
+  "de.stim.a1-u2-profil": {
+   "setting": "Elena se presenta en un foro de estudiantes de alemán.",
+   "lines": [
+    "Hallo! Ich bin Elena.",
+    "Ich komme aus Argentinien, aus Córdoba.",
+    "Ich wohne in München.",
+    "Ich spreche Spanisch und Deutsch.",
+    "Ich spreche auch Englisch, aber nicht gut."
+   ]
+  },
+  "de.stim.a1-u2-kurs": {
+   "setting": "Primer día de un curso de alemán: la profesora habla con un alumno nuevo.",
+   "lines": [
+    "Frau Schmidt: Guten Tag! Ich bin Frau Schmidt. Wie heißen Sie?",
+    "Pablo: Guten Tag! Ich heiße Pablo.",
+    "Frau Schmidt: Woher kommen Sie, Pablo?",
+    "Pablo: Ich komme aus Spanien, aber ich wohne in Berlin.",
+    "Frau Schmidt: Sprechen Sie Deutsch?",
+    "Pablo: Ja, ich spreche Deutsch."
+   ]
+  }
+ }
+}

@@ -1,0 +1,1219 @@
+{
+ "unit": "a1-u03",
+ "level": "A1",
+ "titleTarget": "Eins, zwei, drei",
+ "strings": [
+  {
+   "id": "605d6fabef",
+   "es": "Números y edad",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Eins, zwei, drei"
+  },
+  {
+   "id": "382e3fe214",
+   "es": "Del 0 al 20, las decenas, -zehn y -zig, la edad con sein (ich bin 20 Jahre alt) y haben (ich habe, du hast).",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "94f9eb7d11",
+   "es": "Puedes contar hasta 20 y por decenas, decir y preguntar la edad, y decir cuántos puntos tienes.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "6aa51de2b6",
+   "es": "Números · ich bin … Jahre alt · haben",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "69d9e7ee1b",
+   "es": "Del 13 al 19 se dice la unidad + zehn (dreizehn, vierzehn), con dos cambios: sechzehn y siebzehn. Las decenas terminan en -zig (zwanzig, vierzig, fünfzig), salvo dreißig (30). Desde el 21 se dice primero la unidad: einundzwanzig, «uno y veinte». La edad va con sein, no con haben: ich bin zwanzig Jahre alt (literalmente «soy veinte años viejo»). Haben (tener) se usa para lo que tienes: ich habe, du hast.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "0357f95072",
+   "es": "Tengo veinte años.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.option",
+    "exercise.translation"
+   ],
+   "target": "Ich bin zwanzig Jahre alt."
+  },
+  {
+   "id": "1119060939",
+   "es": "¿Cuántos años tienes? — Tengo dieciocho.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Wie alt bist du? — Ich bin achtzehn."
+  },
+  {
+   "id": "6870e76140",
+   "es": "Tengo doce puntos. ¿Y tú?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich habe zwölf Punkte. Und du?"
+  },
+  {
+   "id": "976393f9a9",
+   "es": "cero",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "null"
+  },
+  {
+   "id": "094a043df4",
+   "es": "Cero, uno, dos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Null, eins, zwei."
+  },
+  {
+   "id": "bf0ec3694e",
+   "es": "uno",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "eins"
+  },
+  {
+   "id": "3da42748c7",
+   "es": "¡Uno, dos, tres!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eins, zwei, drei!"
+  },
+  {
+   "id": "c1299854f2",
+   "es": "dos",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "zwei"
+  },
+  {
+   "id": "f44e6f6a42",
+   "es": "Tengo dos puntos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich habe zwei Punkte."
+  },
+  {
+   "id": "3d5f1d095f",
+   "es": "tres",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "drei"
+  },
+  {
+   "id": "e112d7d528",
+   "es": "Dos más uno son tres.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Zwei und eins ist drei."
+  },
+  {
+   "id": "0b701c8a16",
+   "es": "cuatro",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "vier"
+  },
+  {
+   "id": "9f0ec897fb",
+   "es": "Tengo cuatro puntos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich habe vier Punkte."
+  },
+  {
+   "id": "216e1e3f8f",
+   "es": "cinco",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "fünf"
+  },
+  {
+   "id": "72d7b3050c",
+   "es": "Dos más tres son cinco.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Zwei und drei ist fünf."
+  },
+  {
+   "id": "061b38e441",
+   "es": "seis",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "sechs"
+  },
+  {
+   "id": "432b500dfc",
+   "es": "Lena tiene seis años.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Lena ist sechs Jahre alt."
+  },
+  {
+   "id": "f9d87cb669",
+   "es": "siete",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "sieben"
+  },
+  {
+   "id": "cea03afda3",
+   "es": "Max tiene siete años.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Max ist sieben Jahre alt."
+  },
+  {
+   "id": "7812878c84",
+   "es": "ocho",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "acht"
+  },
+  {
+   "id": "cc3d8b8333",
+   "es": "Tengo ocho puntos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich habe acht Punkte."
+  },
+  {
+   "id": "2dd0926fc0",
+   "es": "nueve",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "neun"
+  },
+  {
+   "id": "4b70b99cbd",
+   "es": "Él tiene nueve años.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Er ist neun Jahre alt."
+  },
+  {
+   "id": "c1f77d7c22",
+   "es": "diez",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "zehn"
+  },
+  {
+   "id": "0feb499b85",
+   "es": "Cinco más cinco son diez.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Fünf und fünf ist zehn."
+  },
+  {
+   "id": "200651a8b2",
+   "es": "once",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "elf"
+  },
+  {
+   "id": "549140b53e",
+   "es": "Lukas tiene once años.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Lukas ist elf Jahre alt."
+  },
+  {
+   "id": "dfc34170bb",
+   "es": "doce",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "zwölf"
+  },
+  {
+   "id": "ef85c2819a",
+   "es": "Tengo doce puntos.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ich habe zwölf Punkte."
+  },
+  {
+   "id": "4f67642c07",
+   "es": "quince",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "fünfzehn"
+  },
+  {
+   "id": "a3f3273f17",
+   "es": "Ella tiene quince años.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sie ist fünfzehn Jahre alt."
+  },
+  {
+   "id": "5a60571c09",
+   "es": "veinte",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "zwanzig"
+  },
+  {
+   "id": "37468ef39d",
+   "es": "treinta",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "dreißig"
+  },
+  {
+   "id": "ae0b8ea0c4",
+   "es": "La señora Weber tiene treinta años.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Frau Weber ist dreißig Jahre alt."
+  },
+  {
+   "id": "01305e0243",
+   "es": "¿cuántos años tienes?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "wie alt bist du?"
+  },
+  {
+   "id": "b4804c7e7e",
+   "es": "¿qué edad tienes?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "wie alt bist du?"
+  },
+  {
+   "id": "4c5bb42823",
+   "es": "¡Hola, Max! ¿Cuántos años tienes?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hallo, Max! Wie alt bist du?"
+  },
+  {
+   "id": "155187a190",
+   "es": "años (de edad)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "Jahre alt"
+  },
+  {
+   "id": "df89535b97",
+   "es": "Tengo doce años.",
+   "kinds": [
+    "word.example",
+    "exercise.option"
+   ],
+   "target": "Ich bin zwölf Jahre alt."
+  },
+  {
+   "id": "34f2bd9e1e",
+   "es": "tengo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ich habe"
+  },
+  {
+   "id": "ef8eb241be",
+   "es": "Tengo diez puntos.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ich habe zehn Punkte."
+  },
+  {
+   "id": "07ecd75fc2",
+   "es": "tienes",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "du hast"
+  },
+  {
+   "id": "d1286e0ca5",
+   "es": "¡Tienes veinte puntos!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Du hast zwanzig Punkte!"
+  },
+  {
+   "id": "126258eaa2",
+   "es": "Null, eins, zwei, drei",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c4e12c20ab",
+   "es": "Contar del 0 al 5.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "557f93eb42",
+   "es": "Del 0 al 5: null, eins, zwei, drei, vier, fünf. Ei suena «ai» (eins, zwei, drei), ie suena como una i (vier se dice «fir») y la z suena «ts»: zwei se dice «tsvai». La ü de fünf se dice con los labios redondeados como para una u, pero pensando en una i. Para sumar, en el habla de todos los días se usa und: zwei und drei ist fünf.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c7ec719825",
+   "es": "0, 1, 2, 3, 4, 5.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Null, eins, zwei, drei, vier, fünf."
+  },
+  {
+   "id": "e760a609b6",
+   "es": "Cuentas del 0 al 5: null, eins, zwei, drei, vier, fünf.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0583e58c0c",
+   "es": "Pronuncias z como «ts» y ei como «ai».",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "320831261d",
+   "es": "¿Qué significa «drei»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "68989da240",
+   "es": "¿Qué significa «zwei»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8797ee0755",
+   "es": "Zwei (2) se dice «tsvai»; drei (3), «drai».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zwei"
+  },
+  {
+   "id": "2194c50b51",
+   "es": "Uno, dos, tres, cuatro, cinco.",
+   "kinds": [
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Eins, zwei, drei, vier, fünf."
+  },
+  {
+   "id": "ce7ee82c66",
+   "es": "Dos más dos son cuatro.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Zwei und zwei ist vier."
+  },
+  {
+   "id": "d2406c38fa",
+   "es": "¿Qué muestra la imagen?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b9a4d2c097",
+   "es": "Tres más dos son… (Responde con el número en letras.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Drei und zwei ist…?"
+  },
+  {
+   "id": "e7093c2c91",
+   "es": "Sechs bis zwölf",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "0efc83a683",
+   "es": "Contar del 6 al 12.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b78bc5a313",
+   "es": "Del 6 al 12: sechs, sieben, acht, neun, zehn, elf, zwölf. Sechs se dice «seks»; la ch de acht es áspera, como la j de «ajo»; la s delante de vocal suena como una s zumbada: sieben. Elf (11) y zwölf (12) son irregulares, como once y doce. Ojo: elf es un número, no un duende.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "30ff1b4bd8",
+   "es": "6, 7, 8, 9, 10.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Sechs, sieben, acht, neun, zehn."
+  },
+  {
+   "id": "b256eb9f99",
+   "es": "Once más uno son doce.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Elf und eins ist zwölf."
+  },
+  {
+   "id": "f248838098",
+   "es": "Cuentas del 6 al 12: sechs, sieben, acht, neun, zehn, elf, zwölf.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "960621b4a2",
+   "es": "Elf y zwölf son irregulares, como once y doce.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "69e8a71fc8",
+   "es": "¿Qué significa «acht»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "01103d8c38",
+   "es": "¿Qué significa «elf»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b34c02e925",
+   "es": "Seis, siete, ocho, nueve.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sechs, sieben, acht, neun."
+  },
+  {
+   "id": "f48543b0ac",
+   "es": "Diez más dos son doce.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Zehn und zwei ist zwölf."
+  },
+  {
+   "id": "a55e547659",
+   "es": "Seis más seis son doce.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Sechs und sechs ist zwölf."
+  },
+  {
+   "id": "a7c67b1378",
+   "es": "Cuatro más cuatro son… (Responde con el número en letras.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vier und vier ist…?"
+  },
+  {
+   "id": "c20780385c",
+   "es": "Fünfzehn, zwanzig, dreißig",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a884687675",
+   "es": "Contar del 13 al 20 y por decenas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "22a4f2db1c",
+   "es": "Del 13 al 19 se dice la unidad + zehn: dreizehn (13), vierzehn (14), fünfzehn (15). Dos cambian un poco: sechzehn (16, pierde la s) y siebzehn (17, pierde el -en). Las decenas terminan en -zig: zwanzig (20), vierzig (40), fünfzig (50); sólo 30 es distinto: dreißig, con ß. Desde el 21 se dice primero la unidad: einundzwanzig es «uno y veinte».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1998530b80",
+   "es": "13, 14, 15.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Dreizehn, vierzehn, fünfzehn."
+  },
+  {
+   "id": "4f1de2c03e",
+   "es": "20, 30, 40.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Zwanzig, dreißig, vierzig."
+  },
+  {
+   "id": "12b903eb1a",
+   "es": "Formas del 13 al 19 con -zehn y las decenas con -zig (salvo dreißig).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "48a27880e8",
+   "es": "Desde el 21 dices primero la unidad: einundzwanzig.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "772d024683",
+   "es": "¿Qué significa «fünfzehn»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4a09b38890",
+   "es": "cincuenta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a47e8406c4",
+   "es": "catorce",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "10902abd27",
+   "es": "Fünf + zehn: 5 + 10 = 15. Cincuenta es fünfzig.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fünfzehn"
+  },
+  {
+   "id": "dbe901d190",
+   "es": "¿Qué significa «zwanzig»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "55aaf20cb6",
+   "es": "Sechzehn (16) pierde la s de sechs.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sechzehn"
+  },
+  {
+   "id": "35943a339b",
+   "es": "Diez más cinco son quince.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Zehn und fünf ist fünfzehn."
+  },
+  {
+   "id": "284e7e24d6",
+   "es": "15 es fünfzehn; 50, fünfzig.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fünfzehn"
+  },
+  {
+   "id": "a1fa1b53b8",
+   "es": "Diez más diez son veinte.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Zehn und zehn ist zwanzig."
+  },
+  {
+   "id": "a219c6738d",
+   "es": "Quince más quince son treinta.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Fünfzehn und fünfzehn ist dreißig."
+  },
+  {
+   "id": "82f3ad5914",
+   "es": "Treinta es dreißig, con ß: es la única decena que no termina en -zig.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dreißig"
+  },
+  {
+   "id": "88acc22c74",
+   "es": "Diez, quince, veinte, treinta.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Zehn, fünfzehn, zwanzig, dreißig."
+  },
+  {
+   "id": "143e9bbbef",
+   "es": "Diez más veinte son… (Responde con el número en letras.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Zehn und zwanzig ist…?"
+  },
+  {
+   "id": "60708c5ce0",
+   "es": "Ich habe zwölf Punkte",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ae709ffadf",
+   "es": "Decir cuántos puntos tienes y preguntarlo con haben.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7295fb5c0a",
+   "es": "Haben es tener: ich habe (tengo), du hast (tienes). Como con sein, el pronombre no se omite y en la pregunta el verbo va primero: Hast du…? En un juego dirás ich habe zwölf Punkte: Punkte es el plural de Punkt (punto). Con du el verbo pierde la b: du hast, no «du habst».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0df898d932",
+   "es": "¿Tienes veinte puntos?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Hast du zwanzig Punkte?"
+  },
+  {
+   "id": "edf844df7d",
+   "es": "Dices lo que tienes con ich habe y preguntas con hast du…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a619cad853",
+   "es": "Usas los números para contar puntos: ich habe zehn Punkte.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "07747a3b08",
+   "es": "¿Qué significa «ich habe»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3458ee61d4",
+   "es": "¿Qué significa «du hast»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bcdddfaff8",
+   "es": "vives",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5fcdd4310b",
+   "es": "Con ich: ich habe. Con du: du hast.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "habe"
+  },
+  {
+   "id": "18c03343aa",
+   "es": "¿Tienes ocho puntos?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hast du acht Punkte?"
+  },
+  {
+   "id": "cb4d53b5f1",
+   "es": "Con du va hast; en la pregunta, primero: Hast du…?",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Hast"
+  },
+  {
+   "id": "ac74a7c284",
+   "es": "Dos amigos comparan sus puntos después de jugar.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u3-spiel"
+  },
+  {
+   "id": "9b07a1d0d5",
+   "es": "¿Cuántos puntos tiene Jonas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u3-spiel"
+  },
+  {
+   "id": "7b2d3fe053",
+   "es": "18.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u3-spiel"
+  },
+  {
+   "id": "84a510185c",
+   "es": "20.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6ce012fd10",
+   "es": "8.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d25f3c7c71",
+   "es": "Jonas dice «Ich habe achtzehn Punkte»: acht + zehn = 18.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u3-spiel"
+  },
+  {
+   "id": "0d7fc552b5",
+   "es": "¿Quién tiene más puntos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u3-spiel"
+  },
+  {
+   "id": "441586bec5",
+   "es": "Lena, con 20.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u3-spiel"
+  },
+  {
+   "id": "9fb199ff47",
+   "es": "Jonas, con 18.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f1a0b78e26",
+   "es": "Tienen los mismos puntos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5e1f98181d",
+   "es": "Lena dice «Ich habe zwanzig Punkte» y Jonas tiene achtzehn (18).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u3-spiel"
+  },
+  {
+   "id": "8d6ec5bd18",
+   "es": "Tengo quince puntos.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich habe fünfzehn Punkte."
+  },
+  {
+   "id": "e67c2ab5c8",
+   "es": "¿Tienes diez puntos? (Responde que no, que tienes doce puntos.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hast du zehn Punkte?"
+  },
+  {
+   "id": "4000ddf9f1",
+   "es": "Wie alt bist du?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6cd5148e62",
+   "es": "Preguntar y decir la edad.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0425c1d8f2",
+   "es": "La edad en alemán va con sein, no con haben: ich bin zwanzig Jahre alt, literalmente «soy veinte años viejo». Decir «ich habe zwanzig Jahre» es el error típico de quien habla español. Se pregunta wie alt bist du? (o wie alt sind Sie? de usted) y se puede responder sólo con el número: ich bin achtzehn.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "44d495526b",
+   "es": "Él tiene doce años.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Er ist zwölf Jahre alt."
+  },
+  {
+   "id": "ac0853c79a",
+   "es": "Preguntas la edad con wie alt bist du? (o wie alt sind Sie?).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9ed8ec7ea1",
+   "es": "Dices la edad con sein: ich bin … Jahre alt, nunca con haben.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bf86d45fe0",
+   "es": "¿Qué significa «wie alt bist du?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cfe6d0d7a1",
+   "es": "¿tienes doce puntos?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "545fd2200c",
+   "es": "¿Qué significa «Ich bin zwanzig Jahre alt.»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9f3e05a03d",
+   "es": "Tengo treinta años.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bd894e87d9",
+   "es": "Tengo veinte puntos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d87597332c",
+   "es": "En alemán la edad se dice con sein: ich bin… Jahre alt.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Ich bin zwanzig Jahre alt."
+  },
+  {
+   "id": "34d4d7ebd3",
+   "es": "Aunque en español «tengo» veinte años, en alemán la edad va con sein: ich bin zwanzig Jahre alt.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "bin"
+  },
+  {
+   "id": "62643cc0e8",
+   "es": "¿Cuántos años tiene usted, señor Weber?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wie alt sind Sie, Herr Weber?"
+  },
+  {
+   "id": "3b02d44ba8",
+   "es": "Con Sie (usted) va sind: wie alt sind Sie?",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sind"
+  },
+  {
+   "id": "0a51e0f38a",
+   "es": "En una fiesta, Sophie conversa con Paul.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u3-party"
+  },
+  {
+   "id": "5d243f6096",
+   "es": "Sophie",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.a1-u3-party"
+  },
+  {
+   "id": "818b5cc5f2",
+   "es": "Paul",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.a1-u3-party"
+  },
+  {
+   "id": "63037b43ca",
+   "es": "¿Cuántos años tiene Paul?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u3-party"
+  },
+  {
+   "id": "92c62d38ad",
+   "es": "21.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u3-party"
+  },
+  {
+   "id": "186b7f1202",
+   "es": "19.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "25602777ce",
+   "es": "12.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1c55c49108",
+   "es": "30.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3428a32e12",
+   "es": "Paul dice «Ich bin einundzwanzig»: uno y veinte, 21.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u3-party"
+  },
+  {
+   "id": "f6b089c0c9",
+   "es": "¿Quién tiene 30 años?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u3-party"
+  },
+  {
+   "id": "0845fec8bb",
+   "es": "Lukas.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u3-party"
+  },
+  {
+   "id": "84877ace87",
+   "es": "Sophie.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f3ec13bce4",
+   "es": "Nadie.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "abb68a4a89",
+   "es": "Sophie dice «Lukas ist dreißig». Ella tiene neunzehn (19).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u3-party"
+  },
+  {
+   "id": "1409814f5c",
+   "es": "Él tiene once años.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Er ist elf Jahre alt."
+  },
+  {
+   "id": "01bcd38124",
+   "es": "Tengo dieciocho años.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich bin achtzehn Jahre alt."
+  },
+  {
+   "id": "e2afcfb836",
+   "es": "¿Cuántos años tienes? (Responde que tienes veinte años.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wie alt bist du?"
+  }
+ ],
+ "stimuli": {
+  "de.stim.a1-u3-spiel": {
+   "setting": "Dos amigos comparan sus puntos después de jugar.",
+   "lines": [
+    "Jonas: Hallo, Lena! Ich habe achtzehn Punkte. Und du?",
+    "Lena: Ich habe zwanzig Punkte.",
+    "Jonas: Zwanzig? Gut, Lena! Bis bald!"
+   ]
+  },
+  "de.stim.a1-u3-party": {
+   "setting": "En una fiesta, Sophie conversa con Paul.",
+   "lines": [
+    "Sophie: Hallo! Ich bin Sophie. Wie alt bist du?",
+    "Paul: Ich bin einundzwanzig. Und du?",
+    "Sophie: Ich bin neunzehn Jahre alt.",
+    "Paul: Und Lukas? Wie alt ist er?",
+    "Sophie: Lukas ist dreißig."
+   ]
+  }
+ }
+}

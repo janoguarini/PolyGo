@@ -1,5 +1,5 @@
 // Cursos para angloparlantes (docs/FROM_EN.md): 20270313120000_from_en_courses.sql y las cargas
-// 20270313120100_fr_from_en.sql, 20270313120300_pt_from_en.sql, 20270313120500_it_from_en.sql y 20270313120700_zh_from_en.sql. Cada curso queda completo, oculto,
+// 20270313120100_fr_from_en.sql, 20270313120300_pt_from_en.sql, 20270313120500_it_from_en.sql, 20270313120700_zh_from_en.sql y 20270313120900_de_from_en.sql. Cada curso queda completo, oculto,
 // sin publicar y en su curso (por el prefijo); el curso desde español no cambia y nadie de siempre ve
 // nada.
 import { test, describe, before } from 'node:test';
@@ -54,6 +54,17 @@ const COURSES = [
     exercises: 3824,
     word: ['zhe-xie-xie', /thank/i],
     publish: '20270313120800_publish_zh_from_en.sql',
+  },
+  {
+    code: 'de-from-en',
+    target: 'de',
+    prefix: 'dee',
+    levels: [['A1', 17], ['A2', 13], ['B1', 12]],
+    lessons: 480,
+    words: 705,
+    exercises: 4199,
+    word: ['dee-danke', /thank/i],
+    publish: '20270313121000_publish_de_from_en.sql',
   },
 ];
 

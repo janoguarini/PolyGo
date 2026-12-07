@@ -1,0 +1,228 @@
+{
+  "unit": "a1-u04",
+  "strings": {
+    "1258327071": "What's your mother's name?",
+    "90a8f76cc1": "Family",
+    "ac8e50a23e": "Parents, siblings, children, partners and grandparents with their articles; mein / meine, dein / deine; er hat and wir haben; family plurals.",
+    "c9e2a8c019": "You can introduce your family, say their names, how old they are and where they live, and ask about someone else's family.",
+    "5f9ca5aeb6": "Mein / meine · er hat · wir haben",
+    "4201c01dd2": "English has one “the”; German has three. Every noun has its article: der (masculine), die (feminine), das (neuter); die is also the plural article. Mein (my) and dein (your) add -e with feminine and plural nouns: mein Vater, meine Mutter, meine Eltern. Haben is irregular with er / sie: er hat; with wir: wir haben. Family plurals change: Brüder (with ü), Schwestern, Kinder, Söhne, Töchter. Watch the gender: das Kind is neuter.",
+    "f42e749eca": "My father's name is Paul.",
+    "a6756d807e": "My parents live in Hamburg.",
+    "0de04434a0": "We have two children.",
+    "f233cbc91c": "the family",
+    "93a475f12b": "My family lives in Berlin.",
+    "623555d4f5": "the mother",
+    "c8db4ff686": "mom",
+    "be2dc44b39": "My mother's name is Anna.",
+    "3baef21b5d": "the father",
+    "a31c14aca6": "dad",
+    "7adcd270ac": "My father is from Spain.",
+    "4184e68671": "the parents",
+    "4190bfab22": "the brother",
+    "afc6cc42ea": "I have two brothers.",
+    "30b1ec65de": "the sister",
+    "8f642a65fd": "My sister is twelve years old.",
+    "35ef75cc91": "the siblings (brothers and sisters)",
+    "5222cf49c5": "Do you have any siblings?",
+    "3f9ffe939f": "the son",
+    "2ca170f54b": "My son's name is Max.",
+    "375e8fddcf": "the daughter",
+    "706cde85a6": "My daughter speaks German.",
+    "67203e4769": "the child",
+    "22f7ef7928": "the girl",
+    "0bcc1d7c2f": "the son or daughter",
+    "83f7ac877e": "We have three children.",
+    "be6a6f8f0f": "the husband",
+    "20ec21200a": "",
+    "2e45a2eff9": "My husband's name is Jonas.",
+    "ee144dbdbf": "the wife",
+    "47861d7468": "",
+    "f7905595fd": "My wife is from Argentina.",
+    "226e511b75": "the grandma",
+    "38bf5c515e": "My grandma lives in Munich.",
+    "f4a43dfe40": "the grandpa",
+    "84096f3a8d": "My grandpa speaks Spanish.",
+    "eee1c1ade6": "my",
+    "764c4c7b78": "your (informal)",
+    "ea862a54fa": "married",
+    "07e09c24fb": "",
+    "70a731f641": "I'm married.",
+    "3a984c5295": "he has",
+    "66bcacdf34": "",
+    "afe20d6b23": "He has two children.",
+    "0274465c7b": "we have",
+    "d85666bca2": "We have a daughter.",
+    "2b6e5f48dc": "Meine Familie",
+    "b4bb9f9d68": "Name your parents and use mein / dein.",
+    "c39d92dd72": "Learn every noun with its article: der Vater (masculine), die Mutter (feminine); die is also the plural: die Eltern. Mein (my) and dein (your) add -e with feminine and plural nouns: mein Vater, meine Mutter, meine Eltern; dein Vater, deine Mutter. Note: die Eltern means the parents, mom and dad together; der Vater is just the father.",
+    "44bc626773": "You name your family with their articles: der Vater, die Mutter, die Eltern.",
+    "e24ed88630": "You use mein / dein with masculine nouns and meine / deine with feminine and plural nouns.",
+    "80cdf8f22a": "What does “die Mutter” mean?",
+    "6840af6fd5": "What does “die Eltern” mean?",
+    "a0526fa197": "Die Eltern are mom and dad together. Just the father is der Vater.",
+    "514a4a6e0e": "Vater is masculine (der Vater): mein Vater, no -e.",
+    "548c36cdd7": "My mother is from Spain.",
+    "90eda8ced0": "Mutter is feminine (die Mutter): meine Mutter, with -e.",
+    "294878aa48": "My parents live in Berlin.",
+    "78dd167558": "Wohnen (plural form) needs a plural subject: meine Eltern wohnen.",
+    "6518a718d4": "My family lives in Hamburg.",
+    "9153fe38fb": "My mother's name is Lena.",
+    "64665d4e55": "What's your mother's name? (Say her name is Ana.)",
+    "a7277c6188": "Hast du Geschwister?",
+    "8fe7f272f2": "Talk about brothers and sisters, with er hat.",
+    "878742eea9": "Die Geschwister means siblings, brothers and sisters together; der Bruder is the brother and die Schwester is the sister. The plurals change: zwei Brüder (with ü), zwei Schwestern. With er / sie, haben is irregular: er hat, sie hat. For “a” you say einen Bruder and eine Schwester (you'll see this in detail in unit 5).",
+    "159d8cfec6": "Do you have any siblings? — Yes, I have two brothers.",
+    "98182b05fc": "Lena has a sister.",
+    "48464870c6": "You ask hast du Geschwister? and answer with Brüder or Schwestern.",
+    "fa0a38d3c0": "You use er / sie hat for “he / she has”.",
+    "0f8fa07afc": "What does “die Geschwister” mean?",
+    "56e269fa19": "the sisters",
+    "43247e261a": "the grandparents",
+    "df5efc9812": "What does “die Schwester” mean?",
+    "bb853dd2e7": "To ask about brothers and sisters at once: Geschwister (siblings).",
+    "7b90c7be57": "Max has a sister.",
+    "a560865018": "With er / sie (or a name): hat.",
+    "598d8824a6": "I have two brothers.",
+    "e777420603": "With zwei you use the plural: der Bruder → zwei Brüder, with an umlaut.",
+    "0db869c7c2": "She has a brother.",
+    "e686c8adeb": "I have a brother and a sister.",
+    "462d338345": "Do you have any siblings? (Say yes, you have two sisters.)",
+    "b8bcdb04f3": "Söhne, Töchter, Kinder",
+    "bae9319912": "Talk about sons and daughters, with wir haben.",
+    "105b625864": "Das Kind (the child; also the son or daughter) is neuter, with das, and its plural is die Kinder: wir haben zwei Kinder (we have two children). Careful: Kind has nothing to do with English “kind”. Der Sohn (the son) and die Tochter (the daughter) change in the plural: Söhne, Töchter. Wir haben means “we have”. Fun fact: English borrowed “kindergarten” from German: Kinder + Garten, a “children's garden”.",
+    "a255384693": "My son is ten years old.",
+    "5e19cf7aa9": "You talk about your children with der Sohn, die Tochter and die Kinder.",
+    "f7b6feffe1": "You say what you and others have with wir haben.",
+    "0935245c3e": "What does “die Tochter” mean?",
+    "70c812ba26": "What does “das Kind” mean?",
+    "e3f0e4aafa": "Das Kind is neuter: a boy or a girl, and also a son or a daughter.",
+    "65f64fd026": "We have two daughters.",
+    "24c7a539f3": "With wir: wir haben.",
+    "b6c9083f61": "My son is twelve years old.",
+    "e042e8ce98": "Mein without -e goes with a masculine noun: der Sohn → mein Sohn.",
+    "61d30fef64": "Mrs. Müller has three children.",
+    "353f4f1b19": "The plural of das Kind is die Kinder.",
+    "5e1ede5e15": "We have a son and a daughter.",
+    "0eb6919b5e": "Do you have children? (Say yes, you have a son.)",
+    "265689127b": "Ich bin verheiratet",
+    "17337018a1": "Talk about your partner and say whether you're married.",
+    "e64c4f951d": "Verheiratet means married, for a man or a woman: it doesn't change (ich bin verheiratet). Der Ehemann is the husband and die Ehefrau is the wife; in everyday speech people usually say mein Mann and meine Frau (Frau means woman, wife and Mrs.). Asking Bist du verheiratet? is personal: better not with someone you've just met.",
+    "cd9573bd4d": "You say whether you're married with ich bin (nicht) verheiratet.",
+    "19266a13fc": "You introduce your partner with mein Ehemann / meine Ehefrau.",
+    "10204cd958": "What does “verheiratet” mean?",
+    "f04ce5c9de": "brother",
+    "26709765e7": "father",
+    "d6108ffef0": "child",
+    "157e3df709": "What does “die Ehefrau” mean?",
+    "7b5f964bff": "I'm married. My wife's name is Lena.",
+    "99cb2f0778": "My husband is from Germany.",
+    "4936a0339d": "Mein without -e goes with a masculine noun: der Ehemann → mein Ehemann.",
+    "d3f46ae3aa": "Max introduces his family on social media.",
+    "e24ba0099d": "What is Max's wife's name?",
+    "6ddc2e59a0": "Anna.",
+    "4856209b34": "Max writes “Meine Ehefrau heißt Sophie”. Lena is his daughter.",
+    "f603344133": "How old is Lena?",
+    "23f663630e": "4.",
+    "a50aa8b9a9": "7.",
+    "45d873d4bf": "14.",
+    "205f7bda7a": "Max writes “Paul ist sieben und Lena ist vier”.",
+    "cd299c6ff4": "I'm married. My husband's name is Paul.",
+    "3c136e1616": "Are you married? (Say yes, and that your wife's name is Anna.)",
+    "10581592ba": "Oma und Opa",
+    "a901745560": "Talk about your grandparents and review the family.",
+    "68eff4c675": "Die Oma (grandma) and der Opa (grandpa) are the everyday words; Großmutter and Großvater sound more formal, like grandmother and grandfather. Review: mein / dein with masculine nouns (mein Opa), meine / deine with feminine and plural nouns (meine Oma, deine Eltern), and haben: ich habe, du hast, er / sie hat, wir haben.",
+    "95f68b84ff": "My grandpa speaks German and Spanish.",
+    "42aea25c6e": "You talk about your grandparents with die Oma and der Opa.",
+    "d3cd13224a": "You introduce your whole family with mein / meine and haben.",
+    "11cc7fd9c0": "What does “die Oma” mean?",
+    "e0a9436191": "Lukas asks Ana about her family.",
+    "9bc9e34875": "Lukas",
+    "dea210f058": "Ana",
+    "45737b0ce4": "Where do Ana's grandparents live?",
+    "dd8319012d": "In Buenos Aires.",
+    "15ecedac6a": "In Madrid.",
+    "bb7d98d15e": "Ana says “Sie wohnen in Buenos Aires”. Her parents live in Madrid.",
+    "07a25299c3": "How old is Ana's grandpa?",
+    "3da0f3f9c0": "90.",
+    "d621b8e989": "80.",
+    "99a1b84b98": "9.",
+    "6b7ffa7fdc": "Ana says “Mein Opa ist neunzig”: neun + -zig, 90. Her grandma is achtzig (80).",
+    "cf23634120": "What's your grandma's name?",
+    "c2e444b365": "Oma is feminine (die Oma): deine Oma, with -e.",
+    "34a1c75746": "My grandpa has three children.",
+    "f7ce762622": "Mein Opa is “he” (er): er hat.",
+    "ae45743413": "My grandma speaks German.",
+    "e23c2fd244": "My grandpa's name is Paul and my grandma's name is Anna.",
+    "35a1b53266": "Where does your grandma live? (Say she lives in Berlin.)"
+  },
+  "accepted": {
+    "die Familie": [
+      "family"
+    ],
+    "die Mutter": [
+      "mother",
+      "mom",
+      "mum"
+    ],
+    "der Vater": [
+      "father",
+      "dad"
+    ],
+    "die Eltern": [
+      "parents"
+    ],
+    "der Bruder": [
+      "brother"
+    ],
+    "die Schwester": [
+      "sister"
+    ],
+    "die Geschwister": [
+      "siblings",
+      "brothers and sisters"
+    ],
+    "der Sohn": [
+      "son"
+    ],
+    "die Tochter": [
+      "daughter"
+    ],
+    "das Kind": [
+      "child",
+      "kid"
+    ],
+    "der Ehemann": [
+      "husband"
+    ],
+    "die Ehefrau": [
+      "wife"
+    ],
+    "die Oma": [
+      "grandma",
+      "grandmother"
+    ],
+    "der Opa": [
+      "grandpa",
+      "grandfather"
+    ],
+    "mein": [
+      "my"
+    ],
+    "dein": [
+      "your"
+    ],
+    "verheiratet": [
+      "married"
+    ],
+    "er hat": [
+      "he has",
+      "he's got"
+    ],
+    "wir haben": [
+      "we have",
+      "we've got"
+    ]
+  },
+  "notes": "ERROR EN LA FUENTE: 66bcacdf34 acepta «ella tiene» como traducción de «er hat» (debería ser «sie hat»); se dejó vacío en vez de «she has». Variantes sólo del español vacías: «la mamá/el papá» se tradujeron mom/dad, «casada» vacía (married no cambia), «la niña»/«el hijo o la hija» quedan en accepted como girl/son or daughter. Se agregó el falso amigo Kind ≠ kind y que el inglés tomó «kindergarten» del alemán. «Tienes hermanos» = «siblings»."
+}

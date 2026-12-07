@@ -69,6 +69,19 @@ export function fromEnCourse(target: FromEnTarget) {
   // B1, con todo el curso.
   const known = (level: string) =>
     renamed.filter((u) => level === 'B1' || u.level !== 'B1').flatMap((u) => u.unit.words);
+  // Un conjunto de parejas generado es un solo ítem (catalog.ts, generatedSetItemId): si el inglés hace
+  // que dos repasos elijan las mismas palabras en otro orden, se repite el orden de la primera vez.
+  const pairSets = new Map<string, ExerciseDef>();
+  const samePairs = (e: ExerciseDef): ExerciseDef => {
+    if (e.type !== 'match_pairs' || e.id !== undefined) return e;
+    const key = [...e.words].sort().join('+');
+    const first = pairSets.get(key);
+    if (!first) {
+      pairSets.set(key, e);
+      return e;
+    }
+    return { ...e, payload: first.payload, words: first.words };
+  };
   const path: PathUnit[] = renamed.map(({ level, unit }) => {
     const lessons = unitPath(
       unit,
@@ -76,7 +89,7 @@ export function fromEnCourse(target: FromEnTarget) {
       `${ns}-${level.toLowerCase()}-u${String(unit.position).padStart(2, '0')}`,
       ns,
       { unitWordsOnly: true },
-    );
+    ).map((l) => ({ ...l, exercises: l.exercises.map(samePairs) }));
     const parts = SHORT_PARTS[level];
     return { language: ns, level, unit, lessons: parts ? shortLessons(lessons, parts) : lessons };
   });

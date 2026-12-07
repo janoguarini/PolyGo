@@ -1,0 +1,1312 @@
+{
+ "unit": "a1-u12",
+ "level": "A1",
+ "titleTarget": "Was kostet das?",
+ "strings": [
+  {
+   "id": "304d70de1e",
+   "es": "Preguntas y compras",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Was kostet das?"
+  },
+  {
+   "id": "8590dd79d6",
+   "es": "Wer y wann, la ropa con su artículo, brauchen y kaufen, wie viel kostet das?, teuer y billig, ich nehme den Pullover (du nimmst).",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "7beabef337",
+   "es": "Puedes hacer preguntas con wer y wann, nombrar la ropa, decir qué necesitas, preguntar el precio, decir si algo es caro o barato y elegir qué te llevas.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "2d0e15fa12",
+   "es": "Wer, wann, wie viel · ich nehme den Pullover",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "38f3462539",
+   "es": "Las preguntas con palabra W llevan el verbo en segundo lugar: Wer kauft das Brot? Wann gehst du einkaufen? Ojo: wer es «quién», no «dónde» (wo). Para el precio: wie viel kostet das?, y en plural wie viel kosten die Schuhe? Con brauchen, kaufen y nehmen, el masculino cambia: der Pullover → ich brauche einen Pullover, ich nehme den Pullover. Die, das y el plural no cambian. Nehmen es irregular con du: du nimmst.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "d5e913bd67",
+   "es": "¿Quién compra el pan?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Wer kauft das Brot?"
+  },
+  {
+   "id": "316d41c78f",
+   "es": "¿Cuánto cuesta? — Diez euros.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Wie viel kostet das? — Zehn Euro."
+  },
+  {
+   "id": "8d9d3cda36",
+   "es": "Me llevo el suéter.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ich nehme den Pullover."
+  },
+  {
+   "id": "fbc7949ffd",
+   "es": "quién",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "wer"
+  },
+  {
+   "id": "b87a6718b6",
+   "es": "¿Quién es? — Es mi hermano.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Wer ist das? — Das ist mein Bruder."
+  },
+  {
+   "id": "e311c57df6",
+   "es": "cuándo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "wann"
+  },
+  {
+   "id": "5ec1f160a3",
+   "es": "¿Cuándo vas de compras?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Wann gehst du einkaufen?"
+  },
+  {
+   "id": "3993c269bb",
+   "es": "¿cuánto cuesta?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "wie viel kostet das?"
+  },
+  {
+   "id": "457197b14f",
+   "es": "¿cuánto vale?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "wie viel kostet das?"
+  },
+  {
+   "id": "4987e923c6",
+   "es": "¿cuánto cuesta esto?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "wie viel kostet das?"
+  },
+  {
+   "id": "0426491043",
+   "es": "caro",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "teuer"
+  },
+  {
+   "id": "f61f5c5e22",
+   "es": "cara",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "teuer"
+  },
+  {
+   "id": "6aa058e33d",
+   "es": "La chaqueta es demasiado cara.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Die Jacke ist zu teuer."
+  },
+  {
+   "id": "253ec97368",
+   "es": "barato",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "billig"
+  },
+  {
+   "id": "397737c5fe",
+   "es": "barata",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "billig"
+  },
+  {
+   "id": "1e38dc12c9",
+   "es": "La camisa es barata.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das Hemd ist billig."
+  },
+  {
+   "id": "37e4f313e9",
+   "es": "comprar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "kaufen"
+  },
+  {
+   "id": "cf3fa27d8b",
+   "es": "Hoy compro pan.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich kaufe heute Brot."
+  },
+  {
+   "id": "18f940660e",
+   "es": "necesitar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "brauchen"
+  },
+  {
+   "id": "96019ee840",
+   "es": "Necesito un suéter.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ich brauche einen Pullover."
+  },
+  {
+   "id": "966e3682aa",
+   "es": "el pantalón",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "die Hose"
+  },
+  {
+   "id": "c501073a0a",
+   "es": "los pantalones",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Hose"
+  },
+  {
+   "id": "87457be939",
+   "es": "El pantalón es negro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Hose ist schwarz."
+  },
+  {
+   "id": "d283a91356",
+   "es": "la camisa",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "das Hemd"
+  },
+  {
+   "id": "7ad764a3cd",
+   "es": "La camisa es blanca.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Das Hemd ist weiß."
+  },
+  {
+   "id": "5fc35c22f2",
+   "es": "la chaqueta",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "die Jacke"
+  },
+  {
+   "id": "2fc40c0363",
+   "es": "la campera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Jacke"
+  },
+  {
+   "id": "4c3edb0b80",
+   "es": "la chamarra",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Jacke"
+  },
+  {
+   "id": "1309dca321",
+   "es": "Necesito una chaqueta.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ich brauche eine Jacke."
+  },
+  {
+   "id": "59271928b5",
+   "es": "los zapatos",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "die Schuhe"
+  },
+  {
+   "id": "68e10c3d36",
+   "es": "Los zapatos son nuevos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Schuhe sind neu."
+  },
+  {
+   "id": "aeaa17aab9",
+   "es": "el vestido",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Kleid"
+  },
+  {
+   "id": "f85cd49703",
+   "es": "El vestido es muy lindo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das Kleid ist sehr schön."
+  },
+  {
+   "id": "2eed4bbe86",
+   "es": "el suéter",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "der Pullover"
+  },
+  {
+   "id": "4c42359721",
+   "es": "el jersey",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Pullover"
+  },
+  {
+   "id": "14fe2024e5",
+   "es": "el pulóver",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Pullover"
+  },
+  {
+   "id": "a25d8f1af3",
+   "es": "el buzo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Pullover"
+  },
+  {
+   "id": "209bd75e32",
+   "es": "El suéter es azul.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Der Pullover ist blau."
+  },
+  {
+   "id": "73f57d47c4",
+   "es": "la talla",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Größe"
+  },
+  {
+   "id": "f34f1088f7",
+   "es": "el talle",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Größe"
+  },
+  {
+   "id": "6e2aca1367",
+   "es": "¿Qué talla tiene?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Welche Größe haben Sie?"
+  },
+  {
+   "id": "71edf8f22d",
+   "es": "la tienda",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Geschäft"
+  },
+  {
+   "id": "da1160e28b",
+   "es": "el negocio",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "das Geschäft"
+  },
+  {
+   "id": "dbae7fe6ad",
+   "es": "Los domingos la tienda está cerrada.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Sonntags ist das Geschäft zu."
+  },
+  {
+   "id": "618840bcc0",
+   "es": "me llevo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ich nehme"
+  },
+  {
+   "id": "fdfbbfde84",
+   "es": "yo tomo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ich nehme"
+  },
+  {
+   "id": "230c46d81a",
+   "es": "Me llevo la chaqueta.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich nehme die Jacke."
+  },
+  {
+   "id": "2c3bebe5ad",
+   "es": "Wer? Wann?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2292be9a48",
+   "es": "Preguntar quién y cuándo, y decir qué compras y qué necesitas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "03d555f4e6",
+   "es": "Las preguntas con palabra W ponen el verbo en segundo lugar: Wer kauft das Brot? Wann gehst du einkaufen? Cuidado: wer es «quién» (no «dónde», que es wo). Kaufen es comprar y einkaufen, hacer las compras. Brauchen es necesitar: ich brauche, du brauchst.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ffb363fa69",
+   "es": "Preguntas con wer (quién) y wann (cuándo), con el verbo en segundo lugar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "dd3cc7205a",
+   "es": "Dices qué compras y qué necesitas con kaufen y brauchen.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e8c8947eb2",
+   "es": "¿Qué significa «wer»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9030c4df6a",
+   "es": "qué",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1ed4c01e3f",
+   "es": "Wer es quién; dónde es wo. No lo confundas con el inglés where.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "wer"
+  },
+  {
+   "id": "0a78016ceb",
+   "es": "¿Qué significa «wann»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "13f05111f2",
+   "es": "cuánto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b47e27d9bf",
+   "es": "¿Cuándo vas de compras? — Esta noche.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wann gehst du einkaufen? — Heute Abend."
+  },
+  {
+   "id": "792f5d0c29",
+   "es": "Necesito una mesa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich brauche einen Tisch."
+  },
+  {
+   "id": "1a4edbf02e",
+   "es": "Con ich: ich brauche. Tisch es der, así que después de brauchen va einen Tisch.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "brauche"
+  },
+  {
+   "id": "8c97e48c1e",
+   "es": "¿Qué significa «kaufen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f32c00158e",
+   "es": "¿Quién compra la leche?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Wer kauft die Milch?"
+  },
+  {
+   "id": "1cd66ae6b6",
+   "es": "¿Cuándo compras el pan? (Responde que lo compras hoy.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wann kaufst du das Brot?"
+  },
+  {
+   "id": "8dc8b8f1c4",
+   "es": "Die Hose, das Hemd, die Jacke",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "135614f95e",
+   "es": "Nombrar la ropa con su artículo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d9f7803dee",
+   "es": "La ropa también se aprende con su artículo, y no siempre coincide con el español: die Hose (el pantalón) es femenino y singular, das Hemd (la camisa) es neutro. Die Schuhe (los zapatos) es plural: en plural el artículo es siempre die y el verbo va en plural (die Schuhe sind…). Hemd se dice con una e corta y la d final suena como t.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "19e155e663",
+   "es": "Los zapatos son negros.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Die Schuhe sind schwarz."
+  },
+  {
+   "id": "62f9f127d9",
+   "es": "Nombras la ropa con su artículo: die Hose, das Hemd, die Jacke, die Schuhe.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c1d1111e70",
+   "es": "Con el plural usas die y sind: die Schuhe sind neu.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "93805f8a58",
+   "es": "Hemd es neutro: das Hemd.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Hemd"
+  },
+  {
+   "id": "0d695a3923",
+   "es": "Die Schuhe es plural: die Schuhe sind.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sind"
+  },
+  {
+   "id": "a09922d52e",
+   "es": "¿Qué significa «die Hose»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "02f35937e0",
+   "es": "Die Hose es femenino y singular: un pantalón es eine Hose.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "die Hose"
+  },
+  {
+   "id": "eddb050820",
+   "es": "Necesito zapatos.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich brauche Schuhe."
+  },
+  {
+   "id": "88824d4aeb",
+   "es": "¿Qué necesitas? (Responde que necesitas una chaqueta.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was brauchst du?"
+  },
+  {
+   "id": "52602248bf",
+   "es": "Das Kleid, der Pullover, die Größe",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c0d2053b11",
+   "es": "Pedir ropa en una tienda y hablar de la talla.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "05efb2de6a",
+   "es": "En una tienda (das Geschäft) te preguntan Kann ich Ihnen helfen? (¿puedo ayudarle?) y Welche Größe haben Sie? (¿qué talla tiene?). Pullover es masculino, así que con brauchen y kaufen cambia: ich brauche einen Pullover. Cultura: en Alemania casi todas las tiendas cierran los domingos; en la calle se dice que están zu (cerradas).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ef91f1e367",
+   "es": "¿Puedo ayudarle? — Sí, necesito un suéter.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Kann ich Ihnen helfen? — Ja, ich brauche einen Pullover."
+  },
+  {
+   "id": "27894c584b",
+   "es": "Nombras das Kleid, der Pullover, die Größe y das Geschäft.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6ab6bdf328",
+   "es": "Pides lo que necesitas con ich brauche einen / eine / ein…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "995ecea4ad",
+   "es": "¿Qué significa «die Größe»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3f068ddce4",
+   "es": "Pullover es masculino: con brauchen, ein → einen.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "einen"
+  },
+  {
+   "id": "caf28d5ba1",
+   "es": "En Alemania casi todas las tiendas cierran los domingos. En el habla de todos los días, zu es «cerrado».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Geschäft"
+  },
+  {
+   "id": "fd581d3b8b",
+   "es": "Lukas entra a una tienda de ropa y lo atiende la señora Müller.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u12-geschaeft"
+  },
+  {
+   "id": "b53b9b67f2",
+   "es": "Frau Müller",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.a1-u12-geschaeft"
+  },
+  {
+   "id": "cf53e6a10f",
+   "es": "¿Qué necesita Lukas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u12-geschaeft"
+  },
+  {
+   "id": "a343abdee9",
+   "es": "Un suéter.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u12-geschaeft"
+  },
+  {
+   "id": "51c1bb36ea",
+   "es": "Una chaqueta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2fdc04242a",
+   "es": "Un pantalón.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fb74e14491",
+   "es": "Una camisa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ab7eb25267",
+   "es": "Lukas dice «Ich brauche einen Pullover».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u12-geschaeft"
+  },
+  {
+   "id": "1594477c03",
+   "es": "¿Qué problema tiene el primer suéter?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u12-geschaeft"
+  },
+  {
+   "id": "37b244de3d",
+   "es": "Es pequeño.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u12-geschaeft"
+  },
+  {
+   "id": "6993b05a81",
+   "es": "Es caro.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3e13e3c5de",
+   "es": "No le gusta el color.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ee5904e46a",
+   "es": "Es grande.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "42ef93816b",
+   "es": "Lukas dice «der Pullover ist klein» y la señora Müller le trae otra talla (eine andere Größe).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u12-geschaeft"
+  },
+  {
+   "id": "34f7d08c60",
+   "es": "El vestido es rojo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Das Kleid ist rot."
+  },
+  {
+   "id": "6280c44321",
+   "es": "¿Puedo ayudarle? (Responde que sí, que necesitas un suéter.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Kann ich Ihnen helfen?"
+  },
+  {
+   "id": "2381e95cb7",
+   "es": "Wie viel kostet das?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "81b6eef707",
+   "es": "Preguntar el precio y decir si algo es caro o barato.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b628119f24",
+   "es": "Para preguntar el precio: wie viel kostet das? (también, más corto, was kostet das?). Con plural, kosten: wie viel kosten die Schuhe? Euro se pronuncia «óiro». Teuer es caro y billig, barato; zu teuer es «demasiado caro». Ojo: el mismo zu significa también «cerrado», y está en zu Hause; el contexto lo aclara.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8f5534690f",
+   "es": "¿Cuánto cuesta? — Veinte euros.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Wie viel kostet das? — Zwanzig Euro."
+  },
+  {
+   "id": "efb938a70c",
+   "es": "Preguntas el precio con wie viel kostet das? / wie viel kosten…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "76de0bacb8",
+   "es": "Dices si algo es teuer, zu teuer o billig.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "84cd8aa44c",
+   "es": "¿Qué significa «wie viel kostet das?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2db5700a2d",
+   "es": "¿quién es?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6462d239b6",
+   "es": "¿cuándo es?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "205fcb8b8a",
+   "es": "¿Qué significa «teuer»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a7ef4b2ef6",
+   "es": "¿Qué significa «billig»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9c441b37ca",
+   "es": "¿Cuánto cuestan los zapatos?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wie viel kosten die Schuhe?"
+  },
+  {
+   "id": "dd9861cca0",
+   "es": "Con plural: die Schuhe kosten.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "kosten"
+  },
+  {
+   "id": "6c2f7aa723",
+   "es": "¿Veinte euros? ¡Es demasiado caro!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Zwanzig Euro? Das ist zu teuer!"
+  },
+  {
+   "id": "7a1c23e6be",
+   "es": "Anna mira ropa usada en un mercado de pulgas.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u12-markt"
+  },
+  {
+   "id": "36bceb08e1",
+   "es": "¿Por qué Anna no compra la chaqueta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u12-markt"
+  },
+  {
+   "id": "56b066a0c1",
+   "es": "Porque es demasiado cara.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u12-markt"
+  },
+  {
+   "id": "c09de925ac",
+   "es": "Porque es pequeña.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f3fc642763",
+   "es": "Porque no le gusta el color.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9b79bee3c9",
+   "es": "Porque no hay su talla.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fef729d0e8",
+   "es": "Anna dice «Zwanzig Euro? Das ist zu teuer!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u12-markt"
+  },
+  {
+   "id": "ac7a1a26b2",
+   "es": "¿Cuánto cuesta el vestido y qué opina Anna?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u12-markt"
+  },
+  {
+   "id": "e46b42c98f",
+   "es": "Ocho euros, y le parece barato.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u12-markt"
+  },
+  {
+   "id": "8b0799a1da",
+   "es": "Veinte euros, y le parece caro.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f88c0dd55a",
+   "es": "Ocho euros, y le parece caro.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "655e60bfcc",
+   "es": "Doce euros, y le parece barato.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4e2c7a0f32",
+   "es": "Herr Schmidt dice «Es kostet acht Euro» y Anna responde «Das ist billig!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u12-markt"
+  },
+  {
+   "id": "d88a8ca6e0",
+   "es": "El pantalón es barato.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Die Hose ist billig."
+  },
+  {
+   "id": "dce201cf7e",
+   "es": "¿Cuánto cuesta la camisa? (Responde que cuesta diez euros.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wie viel kostet das Hemd?"
+  },
+  {
+   "id": "4215c07170",
+   "es": "Ich nehme den Pullover",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "0c706bacdc",
+   "es": "Decir qué te llevas y entender un cartel de precios.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "836e18fd7e",
+   "es": "En la tienda, para decidir: ich nehme… (me llevo…). Nehmen cambia con du: du nimmst. Después de nehmen el masculino cambia: der Pullover → ich nehme den Pullover (o einen Pullover). Die, das y el plural no cambian: ich nehme die Jacke, das Hemd, die Schuhe.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f5145fd6f0",
+   "es": "¿Te llevas la chaqueta?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Nimmst du die Jacke?"
+  },
+  {
+   "id": "bb4d7a9b55",
+   "es": "Dices qué te llevas con ich nehme + den / die / das.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "76fb62f168",
+   "es": "Usas du nimmst para preguntarle a un amigo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c58aafcdb8",
+   "es": "Un cartel en la puerta de una tienda de ropa.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u12-schild"
+  },
+  {
+   "id": "bc444d1653",
+   "es": "¿Qué es lo más caro de la tienda?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u12-schild"
+  },
+  {
+   "id": "656a71143d",
+   "es": "Las chaquetas.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u12-schild"
+  },
+  {
+   "id": "1b80200c81",
+   "es": "Las camisas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cccba0e04a",
+   "es": "Los zapatos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "db863071dc",
+   "es": "Los vestidos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7b76990426",
+   "es": "Las Jacken cuestan zwanzig Euro; lo demás cuesta entre ocho y doce euros.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u12-schild"
+  },
+  {
+   "id": "634141d154",
+   "es": "¿Cuándo no puedes comprar en esa tienda?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u12-schild"
+  },
+  {
+   "id": "9bbf7730df",
+   "es": "Los domingos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u12-schild"
+  },
+  {
+   "id": "f844c7842b",
+   "es": "Los sábados.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5705ef8f48",
+   "es": "Los lunes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e3e4f0efe0",
+   "es": "Por la mañana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2243447c01",
+   "es": "El cartel dice «Sonntags ist das Geschäft zu».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u12-schild"
+  },
+  {
+   "id": "dc3a7b557e",
+   "es": "¿Qué significa «ich nehme»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "315da70d41",
+   "es": "compro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8dc394c8c7",
+   "es": "necesito",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3ad7fef99b",
+   "es": "cuesta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "50a16c50f8",
+   "es": "Pullover es masculino: después de nehmen, der → den.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "den"
+  },
+  {
+   "id": "cab250e979",
+   "es": "Con du, nehmen cambia: du nimmst.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Nimmst"
+  },
+  {
+   "id": "3a3aa698c6",
+   "es": "El vestido me lo llevo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Das Kleid nehme ich."
+  },
+  {
+   "id": "21f7eaa19f",
+   "es": "Me llevo el suéter y la chaqueta.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich nehme den Pullover und die Jacke."
+  },
+  {
+   "id": "5dfc0edfc8",
+   "es": "La camisa cuesta diez euros. ¿Se la lleva? (Responde que sí, que te llevas la camisa.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Das Hemd kostet zehn Euro. Nehmen Sie das Hemd?"
+  }
+ ],
+ "stimuli": {
+  "de.stim.a1-u12-geschaeft": {
+   "setting": "Lukas entra a una tienda de ropa y lo atiende la señora Müller.",
+   "lines": [
+    "Frau Müller: Guten Tag! Kann ich Ihnen helfen?",
+    "Lukas: Ja, bitte. Ich brauche einen Pullover.",
+    "Frau Müller: Wir haben Pullover in Blau, Grün und Schwarz.",
+    "Lukas: Ich mag Blau. Aber der Pullover ist klein.",
+    "Frau Müller: Hier ist eine andere Größe.",
+    "Lukas: Danke, die Größe ist gut!"
+   ]
+  },
+  "de.stim.a1-u12-markt": {
+   "setting": "Anna mira ropa usada en un mercado de pulgas.",
+   "lines": [
+    "Anna: Entschuldigung, wie viel kostet die Jacke?",
+    "Herr Schmidt: Die Jacke kostet zwanzig Euro.",
+    "Anna: Zwanzig Euro? Das ist zu teuer!",
+    "Herr Schmidt: Und das Kleid? Es kostet acht Euro.",
+    "Anna: Acht Euro? Das ist billig!"
+   ]
+  },
+  "de.stim.a1-u12-schild": {
+   "setting": "Un cartel en la puerta de una tienda de ropa.",
+   "lines": [
+    "Jacken: zwanzig Euro",
+    "Hemden: zehn Euro",
+    "Schuhe: zwölf Euro",
+    "Kleider: acht Euro",
+    "Sonntags ist das Geschäft zu."
+   ]
+  }
+ }
+}
