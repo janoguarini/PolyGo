@@ -126,3 +126,16 @@ export const JA_PATH: PathUnit[] = JA_LEVELS.flatMap(({ language, level, units }
     };
   }),
 );
+
+/**
+ * Lecturas con kanji que no son palabras del banco (nombres, lugares, apoyo), sin números: las usa el
+ * teclado japonés de la app (src/features/learning/jaExtraReadings.generated.ts).
+ */
+export function jaExtraReadings(): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const l of JA_COURSE)
+    for (const u of l.units)
+      for (const [text, romaji] of Object.entries(u.readings))
+        if (HAN.test(text) && !/\d/.test(text)) out[text] ??= romaji;
+  return Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));
+}

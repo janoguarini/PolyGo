@@ -6,6 +6,7 @@ import { readingDictionary } from '@shared/readings';
 import { deviceStorage } from '@/lib/secureStorage';
 
 import { useStudyLanguage, useWordPool } from './hooks';
+import { JA_EXTRA_READINGS } from './jaExtraReadings.generated';
 import { SessionLanguageContext } from './readings';
 import { useSpeechLanguage } from './speech';
 
@@ -45,14 +46,28 @@ export function SessionLanguageProvider({ children }: { children: ReactNode }) {
     () => (language.script === 'han' ? readingDictionary(pool.data ?? []) : null),
     [language.script, pool.data],
   );
+  // Japonés: el banco de palabras (texto → romaji) para el teclado japonés.
+  const jaWords = useMemo(
+    () =>
+      language.script === 'ja'
+        ? new Map([
+            ...JA_EXTRA_READINGS,
+            ...(pool.data ?? []).flatMap((w) =>
+              w.romanization ? [[w.text, w.romanization] as const] : [],
+            ),
+          ])
+        : null,
+    [language.script, pool.data],
+  );
   const value = useMemo(
     () => ({
       language,
       readings,
+      jaWords,
       showReadings: pref.data ?? true,
       setShowReadings: (show: boolean) => save.mutate(show),
     }),
-    [language, readings, pref.data, save],
+    [language, readings, jaWords, pref.data, save],
   );
   return (
     <SessionLanguageContext.Provider value={value}>{children}</SessionLanguageContext.Provider>

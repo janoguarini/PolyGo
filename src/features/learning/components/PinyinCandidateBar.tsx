@@ -12,13 +12,15 @@ interface Props {
   typing: string;
   onPick: (candidate: ImeCandidate) => void;
   disabled?: boolean;
+  /** Japonés: textos de la barra del teclado japonés. */
+  japanese?: boolean;
 }
 
 /**
  * Fila de caracteres debajo del campo (justo encima del teclado): cada uno con su pinyin abajo, para
  * que se vea qué dice. Alto fijo: no salta la pantalla al aparecer y desaparecer candidatos.
  */
-export function PinyinCandidateBar({ candidates, typing, onPick, disabled }: Props) {
+export function PinyinCandidateBar({ candidates, typing, onPick, disabled, japanese }: Props) {
   const styles = useStyles();
   const t = useStrings(answerInputStrings);
   return (
@@ -54,7 +56,13 @@ export function PinyinCandidateBar({ candidates, typing, onPick, disabled }: Pro
         </ScrollView>
       ) : (
         <Text variant="caption" align="center" style={styles.hint}>
-          {typing ? t.imeNoMatch(typing) : t.imeHint}
+          {japanese
+            ? typing
+              ? t.jaImeNoMatch(typing)
+              : t.jaImeHint
+            : typing
+              ? t.imeNoMatch(typing)
+              : t.imeHint}
         </Text>
       )}
     </View>

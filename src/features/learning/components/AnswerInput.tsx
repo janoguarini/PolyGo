@@ -17,6 +17,12 @@ import { useStrings } from '@/i18n';
 import { useTapBoard } from '@/lib/useTapBoard';
 
 import { shuffle, shuffleDifferent } from '../random';
+import {
+  applyJaCandidate,
+  buildJaImeIndex,
+  jaComposition,
+  jaImeCandidates,
+} from '../japaneseIme';
 import { applyCandidate, buildImeIndex, composition, imeCandidates } from '../pinyinIme';
 import { TargetText, useSessionLanguage } from '../readings';
 import { prefetchSpeech, speak } from '../speech';
@@ -163,7 +169,7 @@ function ChoiceInput({
 
 function TextInputAnswer({ exercise, disabled, onSubmit }: Props) {
   const styles = useStyles();
-  const { language, readings } = useSessionLanguage();
+  const { language, readings, jaWords } = useSessionLanguage();
   const t = useStrings(answerInputStrings);
   const [value, setValue] = useState('');
   // En chino se escribe el pinyin sin tonos y se eligen los caracteres en la barra de abajo (como
@@ -175,8 +181,19 @@ function TextInputAnswer({ exercise, disabled, onSubmit }: Props) {
         : null,
     [language.script, readings, exercise.type],
   );
-  const typing = ime ? composition(value).text : '';
-  const candidates = useMemo(() => (ime ? imeCandidates(ime, typing) : []), [ime, typing]);
+  // En japonés, igual: se escribe en romaji y se eligen las palabras (kanji, hiragana o katakana).
+  const jaIme = useMemo(
+    () =>
+      language.script === 'ja' && jaWords && exercise.type !== 'complete_word'
+        ? buildJaImeIndex(jaWords)
+        : null,
+    [language.script, jaWords, exercise.type],
+  );
+  const typing = ime ? composition(value).text : jaIme ? jaComposition(value).text : '';
+  const candidates = useMemo(
+    () => (ime ? imeCandidates(ime, typing) : jaIme ? jaImeCandidates(jaIme, typing) : []),
+    [ime, jaIme, typing],
+  );
   const submit = () => value.trim() && onSubmit({ kind: 'text', value });
   return (
     <AnswerLayout
@@ -206,7 +223,13 @@ function TextInputAnswer({ exercise, disabled, onSubmit }: Props) {
         returnKeyType="done"
         onSubmitEditing={submit}
         placeholder={
-          ime ? t.imePlaceholder : language.script === 'han' ? t.pinyinPlaceholder : t.placeholder
+          ime
+            ? t.imePlaceholder
+            : jaIme
+              ? t.jaImePlaceholder
+              : language.script === 'han'
+                ? t.pinyinPlaceholder
+                : t.placeholder
         }
         style={
           exercise.type === 'complete_word'
@@ -222,6 +245,14 @@ function TextInputAnswer({ exercise, disabled, onSubmit }: Props) {
           typing={typing.trim()}
           disabled={disabled}
           onPick={(c) => setValue((v) => applyCandidate(v, c))}
+        />
+      ) : jaIme ? (
+        <PinyinCandidateBar
+          japanese
+          candidates={candidates}
+          typing={typing.trim()}
+          disabled={disabled}
+          onPick={(c) => setValue((v) => applyJaCandidate(v, c))}
         />
       ) : null}
     </AnswerLayout>

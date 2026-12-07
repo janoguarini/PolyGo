@@ -181,3 +181,100 @@ export const jaSame = (a: string, b: string) => {
   const fa = jaFold(a);
   return fa.length > 0 && fa === jaFold(b);
 };
+
+/**
+ * Romaji → kana, como un teclado japonés (lo que se escribe con el teclado normal): «tabemashita» →
+ * たべました. Hepburn y wapuro: si / shi, tu / tsu, ti / chi, hu / fu, wo = を; consonante doble = っ
+ * («kitte», «matcha»); n antes de consonante, al final, «nn» o «n'» = ん; «-» = ー. Con `katakana`, una
+ * vocal repetida se alarga con ー («koohii» → コーヒー). null si queda algo que no es kana (una
+ * consonante suelta a medio escribir).
+ */
+export function romajiToKana(romaji: string, katakana = false): string | null {
+  const s = romaji
+    .normalize('NFC')
+    .toLowerCase()
+    .replace(/[\s　]+/g, '')
+    .replace(/[āâ]/g, katakana ? 'a-' : 'aa')
+    .replace(/[īî]/g, katakana ? 'i-' : 'ii')
+    .replace(/[ūû]/g, katakana ? 'u-' : 'uu')
+    .replace(/[ēê]/g, katakana ? 'e-' : 'ee')
+    .replace(/[ōô]/g, katakana ? 'o-' : 'ou');
+  if (!s) return null;
+  let out = '';
+  let lastVowel = '';
+  for (let i = 0; i < s.length; ) {
+    const c = s[i]!;
+    if (c === '-' || c === 'ー') {
+      out += 'ー';
+      i++;
+      continue;
+    }
+    if (c === "'" || c === '’') {
+      i++;
+      continue;
+    }
+    // ん: n al final, antes de consonante (no y) o «nn» al final / antes de consonante.
+    if (c === 'n') {
+      const next = s[i + 1];
+      if (next === undefined || next === "'" || next === '’' || (!/[aiueoy]/.test(next) && next !== 'n')) {
+        out += 'ん';
+        lastVowel = '';
+        i++;
+        continue;
+      }
+      if (next === 'n') {
+        out += 'ん';
+        lastVowel = '';
+        // «nn» + vocal: la segunda n empieza sílaba (konnichiwa); si no, las dos son la ん.
+        i += s[i + 2] !== undefined && /[aiueoy]/.test(s[i + 2]!) ? 1 : 2;
+        continue;
+      }
+    }
+    // Consonante doble (no n): っ. «tch» también.
+    if (/[bcdfghjklmpqrstvwxyz]/.test(c) && (s[i + 1] === c || (c === 't' && s[i + 1] === 'c'))) {
+      out += 'っ';
+      lastVowel = '';
+      i++;
+      continue;
+    }
+    let matched = false;
+    for (const len of [4, 3, 2, 1]) {
+      if (i + len > s.length) continue;
+      const kana = ROMAJI_KANA[s.slice(i, i + len)];
+      if (kana === undefined) continue;
+      const vowel = s[i + len - 1]!;
+      if (katakana && len === 1 && vowel === lastVowel && /[aiueo]/.test(vowel)) out += 'ー';
+      else out += kana;
+      lastVowel = /[aiueo]/.test(vowel) ? vowel : '';
+      i += len;
+      matched = true;
+      break;
+    }
+    if (!matched) return null;
+  }
+  return katakana ? toKatakana(out) : out;
+}
+
+/** Hiragana → katakana (ー queda). */
+export const toKatakana = (s: string) =>
+  s.replace(/[ぁ-ゖ]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60));
+
+const ROMAJI_KANA: Record<string, string> = (() => {
+  const map: Record<string, string> = {};
+  for (const [kana, romaji] of Object.entries(BASE))
+    if (!/[ぁぃぅぇぉゎゐゑをんぢづ]/.test(kana)) map[romaji] ??= kana;
+  for (const [kana, romaji] of Object.entries(DIGRAPH)) if (!/[ぢ]/.test(kana)) map[romaji] ??= kana;
+  Object.assign(map, {
+    // Wapuro / Kunrei y lo que escriben los teclados japoneses.
+    si: 'し', ti: 'ち', tu: 'つ', hu: 'ふ', zi: 'じ', di: 'ぢ', du: 'づ', wo: 'を',
+    sya: 'しゃ', syu: 'しゅ', syo: 'しょ', tya: 'ちゃ', tyu: 'ちゅ', tyo: 'ちょ',
+    cya: 'ちゃ', cyu: 'ちゅ', cyo: 'ちょ', zya: 'じゃ', zyu: 'じゅ', zyo: 'じょ',
+    jya: 'じゃ', jyu: 'じゅ', jyo: 'じょ', dya: 'ぢゃ', dyu: 'ぢゅ', dyo: 'ぢょ',
+    thi: 'てぃ', dhi: 'でぃ', twu: 'とぅ', dwu: 'どぅ',
+    ca: 'か', cu: 'く', co: 'こ', qa: 'くぁ', la: 'ぁ', li: 'ぃ', lu: 'ぅ', le: 'ぇ', lo: 'ぉ',
+    xa: 'ぁ', xi: 'ぃ', xu: 'ぅ', xe: 'ぇ', xo: 'ぉ', xtu: 'っ', ltu: 'っ', xtsu: 'っ', ltsu: 'っ',
+    xya: 'ゃ', xyu: 'ゅ', xyo: 'ょ', lya: 'ゃ', lyu: 'ゅ', lyo: 'ょ',
+    va: 'ゔぁ', vi: 'ゔぃ', vu: 'ゔ', ve: 'ゔぇ', vo: 'ゔぉ',
+  });
+  return map;
+})();

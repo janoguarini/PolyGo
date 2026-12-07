@@ -138,7 +138,8 @@
     "functions:build": "tsx scripts/build-functions.ts",
     "env:check": "tsx scripts/check-env.ts",
     "tts": "tsx --env-file=.env scripts/build-tts.ts",
-    "maintenance": "tsx scripts/maintenance.ts"
+    "maintenance": "tsx scripts/maintenance.ts",
+    "content:ja-ime": "tsx scripts/build-ja-ime-readings.ts"
   },
   "private": true,
   "jest": {

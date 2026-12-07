@@ -1,6 +1,6 @@
 # Japonés A1 y A2
 
-Estado (2026-12-07): **28 unidades escritas y validadas (A1 U1–U16, A2 U1–U12; `npx tsx scripts/ja-check.ts` → 0 problemas).** 280 lecciones, 456 palabras, 2.741 ejercicios, 2.154 ítems. Carga generada en `supabase/migrations/20270310120000_ja_a1_a2.sql` (oculta, sin publicar) y publicación en `supabase/pending/20270310120100_publish_ja_a1_a2.sql`; Zorro Japonés en `20270311120000_japanese_fox_skin.sql`. Prueba PGlite 9/9. **Nada aplicado en producción; audios sin generar.** Dudas para revisión nativa: en las notas `review.notes` de cada unidad.
+Estado (2026-12-07): **28 unidades escritas y validadas (A1 U1–U16, A2 U1–U12; `npx tsx scripts/ja-check.ts` → 0 problemas).** 280 lecciones, 456 palabras, 2.741 ejercicios, 2.154 ítems. **Carga APLICADA en producción 2026-12-07** (psql, historial 239; idioma y curso ocultos, nada publicado), **Zorro Japonés APLICADO** (historial 240) y **2.712 audios ja-JP generados y subidos**. Publicación en `supabase/pending/20270310120100_publish_ja_a1_a2.sql`, para aplicar con la build que habilite el japonés. Teclado japonés en la app (romaji → kanji, hiragana o katakana; `src/features/learning/japaneseIme.ts`). Dudas para revisión nativa: en `review.notes` de cada unidad.
 Pedido del dueño: sumar el japonés para hispanohablantes para una versión futura de la app, sin
 mostrarlo en las builds que ya están en las tiendas (como el alemán, [DE_A1_A2.md](DE_A1_A2.md)).
 
@@ -127,12 +127,20 @@ de cada unidad.
 | 11 | Regalos y favores (プレゼントを もらいました) | あげます / もらいます / くれます; て あげます, て もらいます, て くれます; かします / かります / かえします | あげます (agemasu), もらいます (moraimasu), くれます (kuremasu), プレゼント (purezento), はな (hana), おかし (okashi), ケーキ (kēki), かします (kashimasu), かります (karimasu), かえします (kaeshimasu), おくります (okurimasu), うれしい (ureshii), おれい (orei), クリスマス (kurisumasu), おめでとう (omedetō), だれか (dareka) |
 | 12 | Si y cuando (あめが ふったら) | 〜たら (si, cuando); 〜とき; forma diccionario + まえに; た + あとで; もし; すぐ | とき (toki), あと (ato), もし (moshi), じかん (jikan), つきます (tsukimasu), でます (demasu), おわります (owarimasu), はじまります (hajimarimasu), わすれます (wasuremasu), おぼえます (oboemasu), しんぱい (shinpai), ちこく (chikoku), まにあいます (maniaimasu), すぐ (sugu), ようい (yōi), れんらく (renraku) |
 
-## 5. Integración pendiente (cuando estén las 28 unidades)
+## 5. Integración (HECHA 2026-12-07)
 
-- Registro: `JA_PATH` en `ITEM_REGISTRY_PATH` / catálogo (`content/comprehension.ts`), `scripts/build-tts.ts`,
-  `npm run content:ids`, pruebas (`content/__tests__/ja.test.ts`, `supabase/tests/jaContent.test.mjs`).
-- Carga sin publicar (`scripts/build-ja-sql.ts`) y publicación en `supabase/pending/`.
-- Audios ja-JP (`ja-JP-Chirp3-HD-Kore` / `Puck`), fondo de Aprender y Zorro Japonés.
+- Registro, `content:ids`, pruebas (`content/__tests__/ja.test.ts`, `supabase/tests/jaContent.test.mjs` 9/9).
+- Carga sin publicar aplicada en producción (historial 239) y Zorro Japonés (historial 240); publicación en
+  `supabase/pending/`.
+- Audios ja-JP (`ja-JP-Chirp3-HD-Kore` / `Puck`): 2.712 subidos. Si cambia el texto de una unidad, volver a
+  correr `npm run tts -- --generate --lang=ja` y `--upload --lang=ja` (incremental).
+- **Teclado japonés** (`src/features/learning/japaneseIme.ts`, barra `PinyinCandidateBar` con `japanese`): se
+  escribe en romaji con el teclado normal y arriba salen las opciones: la palabra del banco (kanji o
+  katakana), el hiragana y el katakana de lo escrito, palabras que empiezan así y lo que usa sólo el
+  principio (食べました = 食 + べました: el kanji de cada palabra se indexa con su lectura). Nombres y
+  lugares con kanji salen de `jaExtraReadings.generated.ts` (`npm run content:ja-ime` al cambiar las
+  unidades; el test avisa). El test comprueba que cada palabra de las respuestas escritas se arma con la
+  barra (salvo número + contador, que vale en hiragana o romaji).
 - Sin tareas de escritura en esta etapa (la escritura guiada por patrones todavía no separa japonés).
 
 ## 6. Para habilitarlo en una build futura
@@ -143,6 +151,6 @@ de cada unidad.
   hoy sólo leen chino (`script === 'han'`). Falta: con `script === 'ja'`, poner el romaji de `jaReading`
   encima de cada palabra (diccionario: las palabras del banco con su `romanization` y sus formas,
   `content/ja-forms.ts`, más las lecturas de las unidades); el interruptor «mostrar pinyin» como «mostrar
-  romaji»; placeholder «Escribe en japonés o romaji».
+  romaji».
 - Desplegar learning-session con el corrector 1.3.0 (`ops/learning-session/v11` regenerada).
 - Banco de nivelación, Coach (patrones ja-es), Word Rush / Ranked: después.

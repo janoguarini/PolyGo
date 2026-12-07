@@ -9,7 +9,7 @@
 -- local, shared/cosmetics.ts) y nadie puede completar Japonés A2 mientras el curso no esté publicado.
 -- Las builds nuevas la ocultan mientras el idioma esté en 'hidden' (visibleCosmetics).
 --
--- ESTADO: NO aplicada en producción.
+-- ESTADO: APLICADA en producción 2026-12-07 por psql (historial 240).
 
 insert into public.cosmetic_items (id, kind, rarity, price, source, position, is_available) values
   ('skin-japanese', 'skin', 'exclusive', null, 'course', 49, true)

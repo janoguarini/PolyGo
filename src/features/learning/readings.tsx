@@ -18,6 +18,8 @@ export interface SessionLanguage {
   language: LanguageConfig;
   /** Diccionario de lecturas; null si el idioma no usa caracteres chinos. */
   readings: ReadingDictionary | null;
+  /** Japonés: palabras del banco (texto → romaji) para el teclado japonés (japaneseIme.ts). */
+  jaWords?: ReadonlyMap<string, string> | null;
   showReadings: boolean;
   setShowReadings: (show: boolean) => void;
 }
