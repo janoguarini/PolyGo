@@ -76,7 +76,7 @@ import { FramedAvatar } from '@/features/cosmetics/FramedAvatar';
 import { ChallengeDifficultyPicker } from '@/features/friends/components/ChallengeDifficultyPicker';
 import { ChallengeLanguagePicker } from '@/features/friends/components/ChallengeLanguagePicker';
 import { SessionLanguageProvider } from '@/features/learning/SessionLanguageProvider';
-import { setSpeechLanguage } from '@/features/learning/speech';
+import { useSpeechLanguage } from '@/features/learning/speech';
 import { useMyProfile, usePublicProfile } from '@/features/profile/hooks';
 import { trackSmartLinkCreated } from '@/features/referrals/smartLinks';
 import { useXp, type XpState } from '@/features/xp/api';
@@ -269,11 +269,9 @@ function BattleView({
   // Amistoso en otro idioma: mientras dura, la voz habla ese idioma; al salir, vuelve al del perfil.
   const battleLanguage = state.languageCode;
   const profileLanguage = myProfile?.target_language;
-  useEffect(() => {
-    if (!battleLanguage || battleLanguage === profileLanguage) return;
-    setSpeechLanguage(battleLanguage);
-    return () => setSpeechLanguage(profileLanguage);
-  }, [battleLanguage, profileLanguage]);
+  // Siempre el de la partida (aunque sea el del perfil): otra pantalla pudo dejar la voz en otro
+  // idioma, y entonces el italiano sonaba con la voz del teléfono en inglés.
+  useSpeechLanguage(battleLanguage ?? profileLanguage);
   // XP de antes de cada partida (para mostrar cuánto se ganó en el resultado). Se toma mientras se
   // juega; el servidor la acredita al liquidar.
   const xp = useXp();

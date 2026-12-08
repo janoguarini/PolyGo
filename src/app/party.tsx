@@ -28,7 +28,7 @@ import {
 import { isInBattle, remainingMs } from '@/features/battle/state';
 import { useBattleStore } from '@/features/battle/store';
 import { useBattleSession, useNow } from '@/features/battle/useBattleSession';
-import { setSpeechLanguage } from '@/features/learning/speech';
+import { useSpeechLanguage } from '@/features/learning/speech';
 import { useMyProfile } from '@/features/profile/hooks';
 import { trackSmartLinkCreated } from '@/features/referrals/smartLinks';
 import { getStrings, useStrings } from '@/i18n';
@@ -78,11 +78,8 @@ export default function PartyScreen() {
   // Código de invitación de quien comparte: el enlace lo lleva para atribuir a quien se instale.
   const myRef = myProfile?.public_code ?? null;
   const roomLanguage = state.languageCode;
-  useEffect(() => {
-    if (!roomLanguage || roomLanguage === profileLanguage) return;
-    setSpeechLanguage(roomLanguage);
-    return () => setSpeechLanguage(profileLanguage);
-  }, [roomLanguage, profileLanguage]);
+  // Siempre el de la sala (aunque sea el del perfil): otra pantalla pudo dejar la voz en otro idioma.
+  useSpeechLanguage(roomLanguage ?? profileLanguage);
 
   // Una partida cancelada antes de empezar (se fueron todos): de vuelta a la sala.
   const { partyBack } = session;

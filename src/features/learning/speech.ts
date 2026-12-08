@@ -87,9 +87,19 @@ export function setSpeechLanguage(code: string | null | undefined) {
 /** Velocidad de «lento» con voz neural (el tono no cambia). */
 export const NEURAL_SLOW_RATE = 0.7;
 
-/** Mantiene la voz en el idioma del perfil (se monta en el layout raíz). */
+/**
+ * Mantiene la voz en un idioma mientras la pantalla está montada (layout raíz: el del perfil; lección,
+ * nivelación, amistoso o sala: el suyo). Al salir vuelve al que había: si no, una nivelación de otro
+ * idioma dejaba la voz en ese idioma y un amistoso en el idioma del perfil buscaba los audios en el
+ * idioma equivocado y caía en la voz del teléfono (italiano leído con acento inglés).
+ */
 export function useSpeechLanguage(code: string | null | undefined) {
-  useEffect(() => setSpeechLanguage(code), [code]);
+  useEffect(() => {
+    if (!code) return;
+    const previous = currentLanguage;
+    setSpeechLanguage(code);
+    return () => setSpeechLanguage(previous);
+  }, [code]);
 }
 
 /**

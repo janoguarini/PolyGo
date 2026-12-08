@@ -1,7 +1,8 @@
+import { renderHook } from '@testing-library/react-native';
 import * as Speech from 'expo-speech';
 
 import { __setNeuralIndex, hasNeuralClip, loadNeuralVoices } from '../neuralVoice';
-import { setSpeechLanguage, speak, speakDialogue } from '../speech';
+import { setSpeechLanguage, speak, speakDialogue, useSpeechLanguage } from '../speech';
 
 import { ttsKey } from '@shared/tts';
 
@@ -94,6 +95,36 @@ describe('voz neural', () => {
     await flush();
     expect(onVoices).toHaveBeenCalledWith({ available: true, distinct: true });
     expect(mockPlayer.play).toHaveBeenCalled();
+  });
+});
+
+describe('idioma de la voz por pantalla', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+    __setNeuralIndex('it', { a: [ttsKey('ciao')], b: [] });
+    __setNeuralIndex('de', { a: [ttsKey('hallo')], b: [] });
+  });
+
+  it('al salir de una pantalla en otro idioma, la voz vuelve al que había', async () => {
+    setSpeechLanguage('it');
+    const placement = await renderHook(() => useSpeechLanguage('de'));
+    await placement.unmount();
+    speak('ciao');
+    await flush();
+    expect(mockPlayer.play).toHaveBeenCalled();
+    expect(Speech.speak).not.toHaveBeenCalled();
+  });
+
+  it('un amistoso en el idioma del perfil fija la voz aunque otra pantalla la cambió', async () => {
+    setSpeechLanguage('de');
+    // El amistoso de italiano (perfil en italiano): antes no cambiaba nada y el italiano iba a la
+    // voz del teléfono en alemán/inglés.
+    const battle = await renderHook(() => useSpeechLanguage('it'));
+    speak('ciao');
+    await flush();
+    expect(mockPlayer.play).toHaveBeenCalled();
+    expect(Speech.speak).not.toHaveBeenCalled();
+    await battle.unmount();
   });
 });
 
