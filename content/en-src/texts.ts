@@ -36,7 +36,13 @@ export interface PathTexts {
 const curly = (t: string) => `“${t}”`;
 const guillemets = (t: string) => `« ${t} »`;
 
-const PROMPTS: Record<EnSrcNamespace, PromptTexts> = {
+/**
+ * Otros cursos localizados con consignas generadas propias (content/from-en/namespaces.ts
+ * OTHER_LOCALIZED): esf = español para francófonos.
+ */
+type Namespace = EnSrcNamespace | 'esf';
+
+const PROMPTS: Record<Namespace, PromptTexts> = {
   ept: {
     image: 'O que a imagem mostra?',
     meaning: (w) => `O que significa ${curly(w)}?`,
@@ -70,9 +76,32 @@ const PROMPTS: Record<EnSrcNamespace, PromptTexts> = {
     match: 'Associe chaque mot à sa signification',
     answer: 'Réponds en anglais',
   },
+  esf: {
+    image: 'Que montre l’image ?',
+    meaning: (w) => `Que veut dire ${guillemets(w)} ?`,
+    translate: 'Traduis en espagnol',
+    complete: 'Écris le mot en entier',
+    fill: 'Complète la phrase',
+    order: 'Remets les mots dans l’ordre',
+    listen: 'Écoute et choisis ce que tu entends',
+    match: 'Associe chaque mot à sa signification',
+    answer: 'Réponds en espagnol',
+  },
 };
 
-const PATH: Record<EnSrcNamespace, PathTexts> = {
+/** Títulos de las lecciones generadas en francés (inglés y español para francófonos). */
+const FR_PATH: PathTexts = {
+  review: (n) => `Révision ${n}`,
+  reviewObjective: (titles) => `Consolider ${titles.map(guillemets).join(' et ')}.`,
+  listening: 'Entraînement à l’écoute',
+  listeningObjective: 'Reconnaître à l’oral les mots et les phrases de l’unité.',
+  words: 'Mots de l’unité',
+  wordsObjective: 'Fixer le vocabulaire de l’unité : le reconnaître et l’écrire.',
+  final: 'Révision finale',
+  finalObjective: (title) => `Montrer tout ce que tu as appris dans ${guillemets(title)}.`,
+};
+
+const PATH: Record<Namespace, PathTexts> = {
   ept: {
     review: (n) => `Revisão ${n}`,
     reviewObjective: (titles) => `Consolidar ${titles.map(curly).join(' e ')}.`,
@@ -93,19 +122,11 @@ const PATH: Record<EnSrcNamespace, PathTexts> = {
     final: 'Ripasso finale',
     finalObjective: (title) => `Dimostrare tutto quello che hai imparato in ${curly(title)}.`,
   },
-  efr: {
-    review: (n) => `Révision ${n}`,
-    reviewObjective: (titles) => `Consolider ${titles.map(guillemets).join(' et ')}.`,
-    listening: 'Entraînement à l’écoute',
-    listeningObjective: 'Reconnaître à l’oral les mots et les phrases de l’unité.',
-    words: 'Mots de l’unité',
-    wordsObjective: 'Fixer le vocabulaire de l’unité : le reconnaître et l’écrire.',
-    final: 'Révision finale',
-    finalObjective: (title) => `Montrer tout ce que tu as appris dans ${guillemets(title)}.`,
-  },
+  efr: FR_PATH,
+  esf: FR_PATH,
 };
 
-const isNamespace = (language: string): language is EnSrcNamespace => language in PROMPTS;
+const isNamespace = (language: string): language is Namespace => language in PROMPTS;
 
 export const enSrcPrompts = (language: string): PromptTexts | undefined =>
   isNamespace(language) ? PROMPTS[language] : undefined;

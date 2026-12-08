@@ -77,6 +77,19 @@ const COURSES = [
     word: ['jae-arigatou-gozaimasu', /thank/i],
     publish: '20270313121200_publish_ja_from_en.sql',
   },
+  // Español para francófonos (20270314120000_es_from_fr_course.sql): mismo mecanismo, apoyo en francés.
+  {
+    code: 'es-from-fr',
+    target: 'es',
+    source: 'fr',
+    prefix: 'esf',
+    levels: [['A1', 17], ['A2', 12], ['B1', 12]],
+    lessons: 470,
+    words: 737,
+    exercises: 4091,
+    word: ['esf-hola', /salut|bonjour/i],
+    publish: '20270314120200_publish_es_from_fr.sql',
+  },
 ];
 
 async function levelsOf(db, { code, target, prefix }) {
@@ -105,7 +118,7 @@ describe('cargas de los cursos desde inglés', () => {
       );
       assert.deepEqual(rows[0], {
         target_language: c.target,
-        source_language: 'en',
+        source_language: c.source ?? 'en',
         is_default: false,
         status: 'hidden',
         content_prefix: c.prefix,
@@ -146,7 +159,7 @@ describe('cargas de los cursos desde inglés', () => {
       );
     });
 
-    test(`${c.code}: el apoyo está en inglés`, async () => {
+    test(`${c.code}: el apoyo está en el idioma del curso`, async () => {
       const { rows } = await db.query(
         `select translation_es as translation from public.words where id = $1`,
         [c.word[0]],

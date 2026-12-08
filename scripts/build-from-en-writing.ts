@@ -7,16 +7,20 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { fromEnWritingTasks } from '../content/from-en/course';
-import type { FromEnTarget } from '../content/from-en/namespaces';
+import { courseSpec, type CourseKey } from '../content/from-en/namespaces';
 import { FROM_EN_READY } from '../content/from-en/sources';
 
-const target = process.argv[2] as FromEnTarget;
+const target = process.argv[2] as CourseKey;
 if (!FROM_EN_READY.includes(target)) {
   console.error(`Uso: npx tsx scripts/build-from-en-writing.ts <${FROM_EN_READY.join('|')}>`);
   process.exit(1);
 }
 const tasks = fromEnWritingTasks(target);
-const name = `${target.toUpperCase()}_FROM_EN_WRITING_TASKS`;
+const spec = courseSpec(target);
+const name =
+  spec.support === 'en'
+    ? `${target.toUpperCase()}_FROM_EN_WRITING_TASKS`
+    : `${spec.target.toUpperCase()}_FROM_${spec.support.toUpperCase()}_WRITING_TASKS`;
 const dir = join(__dirname, '..', 'content', 'from-en', 'generated');
 mkdirSync(dir, { recursive: true });
 const file = join(dir, `writing-${target}.ts`);

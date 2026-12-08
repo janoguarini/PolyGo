@@ -1,0 +1,1470 @@
+{
+ "unit": "a2-u09",
+ "level": "A2",
+ "titleTarget": "De compras",
+ "strings": [
+  {
+   "id": "3c803ee813",
+   "es": "Shopping and services",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "De compras"
+  },
+  {
+   "id": "e97d712d3f",
+   "es": "Compare clothes and prices (más… que, tan… como, mejor, peor), say what is the cheapest or really expensive, try clothes on, ask for your size and pay by card or in cash.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "921fd2591b",
+   "es": "You can compare clothes and prices, ask for your size and try something on, say you’ll take it and choose how to pay in a shop.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "6889e45840",
+   "es": "Comparisons · superlatives · lo, la",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "3a5389905e",
+   "es": "To compare: más + adjective + que (more … than), menos + adjective + que (less … than) and tan + adjective + como (as … as). Bueno and malo have their own forms: mejor (better) and peor (worse). To say the most: el, la, los or las + noun + más + adjective + de: la chaqueta más barata del negocio (de, not en). To say really or extremely, add -ísimo to the adjective: caro → carísimo, barato → baratísimo; the stress always falls on that í, which always carries an accent mark. Lo, la, los and las replace a noun you already mentioned (el pantalón → lo, la camisa → la). They go before the conjugated verb: me lo llevo (I’ll take it), ¿me la puedo probar? (can I try it on?).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "9442dbe829",
+   "es": "The black jacket is better than the blue one.",
+   "kinds": [
+    "example"
+   ],
+   "target": "La chaqueta negra es mejor que la azul."
+  },
+  {
+   "id": "ba51db9a36",
+   "es": "They’re the cheapest trousers in the shop.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Es el pantalón más barato del negocio."
+  },
+  {
+   "id": "b39af18ff2",
+   "es": "I like this dress. Can I try it on?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Me gusta este vestido. ¿Me lo puedo probar?"
+  },
+  {
+   "id": "d7d5dcc369",
+   "es": "better",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "mejor"
+  },
+  {
+   "id": "0256e2673f",
+   "es": "This jacket is better than the blue one.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Esta chaqueta es mejor que la azul."
+  },
+  {
+   "id": "e760bdbe0b",
+   "es": "worse",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "peor"
+  },
+  {
+   "id": "d8eeed6a26",
+   "es": "These trousers are worse than the black ones.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Este pantalón es peor que el negro."
+  },
+  {
+   "id": "e0b5708524",
+   "es": "the most",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el más"
+  },
+  {
+   "id": "f76b5c62d3",
+   "es": "It’s the prettiest dress in the shop.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Es el vestido más lindo del negocio."
+  },
+  {
+   "id": "99070c9620",
+   "es": "really expensive",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "carísimo"
+  },
+  {
+   "id": "d3ec2fb321",
+   "es": "very expensive",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "carísimo"
+  },
+  {
+   "id": "38691394a6",
+   "es": "The sneakers are really expensive!",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "¡Los tenis son carísimos!"
+  },
+  {
+   "id": "a4b7e9e1c2",
+   "es": "the size (clothes)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la talla"
+  },
+  {
+   "id": "f2851d4bfe",
+   "es": "What size do you wear?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Qué talla usas?"
+  },
+  {
+   "id": "4532d44f29",
+   "es": "the shoe size",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el número"
+  },
+  {
+   "id": "e65ff49dab",
+   "es": "the number",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el número"
+  },
+  {
+   "id": "07b64da437",
+   "es": "Do you have these sneakers in size forty?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "¿Tiene estos tenis en el número cuarenta?"
+  },
+  {
+   "id": "37b0a94732",
+   "es": "to try on",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "probarse"
+  },
+  {
+   "id": "8a5e94f8ed",
+   "es": "I want to try on this dress.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Quiero probarme este vestido."
+  },
+  {
+   "id": "a55efb7d12",
+   "es": "the fitting room",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el probador"
+  },
+  {
+   "id": "c2107db569",
+   "es": "the changing room",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el probador"
+  },
+  {
+   "id": "fb7cf72d04",
+   "es": "The fitting room is next to the door.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "El probador está al lado de la puerta."
+  },
+  {
+   "id": "a6a6e847ac",
+   "es": "the sale",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la liquidación"
+  },
+  {
+   "id": "74d999b474",
+   "es": "the clearance sale",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la liquidación"
+  },
+  {
+   "id": "ac5df46103",
+   "es": "There’s a sale: everything is cheaper.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hay liquidación: todo es más barato."
+  },
+  {
+   "id": "aa9c91f538",
+   "es": "the shirt",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "la camisa"
+  },
+  {
+   "id": "3f69c4288f",
+   "es": "I’m looking for a white shirt.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Busco una camisa blanca."
+  },
+  {
+   "id": "3a55a4440e",
+   "es": "the trousers",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "el pantalón"
+  },
+  {
+   "id": "007a709eba",
+   "es": "the pants",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el pantalón"
+  },
+  {
+   "id": "00a6f353af",
+   "es": "These trousers are too long.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Este pantalón es muy largo."
+  },
+  {
+   "id": "45cb7e4aaf",
+   "es": "the dress",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "el vestido"
+  },
+  {
+   "id": "5d702ad72e",
+   "es": "The red dress is really expensive.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El vestido rojo es carísimo."
+  },
+  {
+   "id": "e649881c4f",
+   "es": "the sneakers",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "los tenis"
+  },
+  {
+   "id": "6af38e6618",
+   "es": "the trainers",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "los tenis"
+  },
+  {
+   "id": "841a2d8967",
+   "es": "the tennis shoes",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "los tenis"
+  },
+  {
+   "id": "f2e57c6df8",
+   "es": "I want some white sneakers.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Quiero unos tenis blancos."
+  },
+  {
+   "id": "31b9cfc386",
+   "es": "the jacket",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la chaqueta"
+  },
+  {
+   "id": "51cf7c8b30",
+   "es": "I’m looking for a jacket for the winter.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Busco una chaqueta para el invierno."
+  },
+  {
+   "id": "050a065057",
+   "es": "by card",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "con tarjeta"
+  },
+  {
+   "id": "9485a5d06a",
+   "es": "with a card",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "con tarjeta"
+  },
+  {
+   "id": "73a8c75d9f",
+   "es": "Can I pay by card?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "¿Puedo pagar con tarjeta?"
+  },
+  {
+   "id": "ffcc9c725a",
+   "es": "in cash",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "en efectivo"
+  },
+  {
+   "id": "ab0fcec08e",
+   "es": "cash",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "en efectivo"
+  },
+  {
+   "id": "fbcbd77906",
+   "es": "I’ll pay in cash.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Pago en efectivo."
+  },
+  {
+   "id": "818b5c063d",
+   "es": "I'll take it",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "me lo llevo"
+  },
+  {
+   "id": "eee7ccad9b",
+   "es": "I like these trousers. I’ll take them.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Me gusta este pantalón. Me lo llevo."
+  },
+  {
+   "id": "2858bf9a9c",
+   "es": "Mejor, peor, más caro",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "15cee4f768",
+   "es": "Compare clothes and prices.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "db8d5ef1a6",
+   "es": "To compare, use más + adjective + que (more … than), menos + adjective + que (less … than) or tan + adjective + como (as … as). The adjective agrees with the noun: la camisa es más cara. Bueno and malo have their own forms: mejor (better) and peor (worse). Watch out for a false friend: largo means long, not large. El pantalón is singular in Spanish, but in English you say trousers.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "88bab2415d",
+   "es": "The shirt is more expensive than the trousers.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "La camisa es más cara que el pantalón."
+  },
+  {
+   "id": "4cca7e074e",
+   "es": "This dress is better than the red one.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Este vestido es mejor que el rojo."
+  },
+  {
+   "id": "69c5872ae3",
+   "es": "You say better and worse with mejor and peor.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ce4614af42",
+   "es": "What does “mejor” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "187897ce0a",
+   "es": "more",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4d8d93bf88",
+   "es": "Más + adjective goes with que: más cara que. Tan goes with como.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "que"
+  },
+  {
+   "id": "8358166ff4",
+   "es": "Better is mejor, never más bueno for things. Peor is worse.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mejor"
+  },
+  {
+   "id": "1d0b47e1fb",
+   "es": "The black trousers are as expensive as the blue ones.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "El pantalón negro es tan caro como el azul."
+  },
+  {
+   "id": "ab8aff62da",
+   "es": "As … as is tan … como: tan caro como.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "como"
+  },
+  {
+   "id": "63428da445",
+   "es": "What does “el pantalón” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "35b4504f18",
+   "es": "This shirt is better than the white one.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Esta camisa es mejor que la blanca."
+  },
+  {
+   "id": "0fb98a5f73",
+   "es": "The dress is cheaper than the shirt.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "El vestido es más barato que la camisa."
+  },
+  {
+   "id": "bc35789f6b",
+   "es": "Say the blue one is better (start with «La azul»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cuál es mejor, la camisa azul o la blanca?"
+  },
+  {
+   "id": "c563951edf",
+   "es": "El más barato, carísimo",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a37b59326c",
+   "es": "Say what is the cheapest, the best or really expensive.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "585f89b151",
+   "es": "To say the most: el, la, los or las + noun + más + adjective + de: la chaqueta más barata del negocio (the cheapest jacket in the shop; Spanish uses de, not en). To say really, add -ísimo: caro → carísimo, barato → baratísimo. The stress always falls on the í of -ísimo, and it always has an accent mark. A jacket is una chaqueta, and in much of Latin America sneakers are los tenis (the same word as the sport, and it never changes: un tenis, dos tenis). In Argentina, Peru and Spain you will also hear las zapatillas.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1734e84a7a",
+   "es": "They’re the cheapest sneakers in the shop.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Son los tenis más baratos del negocio."
+  },
+  {
+   "id": "8ea53703dd",
+   "es": "This jacket is really expensive!",
+   "kinds": [
+    "example"
+   ],
+   "target": "¡Esta chaqueta es carísima!"
+  },
+  {
+   "id": "4baa3eb6af",
+   "es": "You say the most with el más or la más + adjective + de.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7d23a15e17",
+   "es": "You say really expensive with carísimo, stressed on the í.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b6883ec01d",
+   "es": "What does “carísimo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ec65d2f6a7",
+   "es": "really cheap",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b91d10ddc0",
+   "es": "more expensive",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "75dbfe6585",
+   "es": "the cheapest",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8f1ace0050",
+   "es": "It’s the cheapest jacket in the shop.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Es la chaqueta más barata del negocio."
+  },
+  {
+   "id": "ab20037578",
+   "es": "After a superlative Spanish uses de (de + el = del), not en: la más barata del negocio.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "del"
+  },
+  {
+   "id": "fe429aa8cb",
+   "es": "Los tenis is masculine plural, so the adjective is too: carísimos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "carísimos"
+  },
+  {
+   "id": "ea2f1d42eb",
+   "es": "These sneakers are the nicest in the shop.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Estos tenis son los más lindos del negocio."
+  },
+  {
+   "id": "bda3f0d88a",
+   "es": "The article agrees with the noun: los tenis → los más lindos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "los"
+  },
+  {
+   "id": "423c026e07",
+   "es": "What does “la chaqueta” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1b1b40b545",
+   "es": "This jacket is really cheap!",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "¡Esta chaqueta es baratísima!"
+  },
+  {
+   "id": "4b15f3ca1f",
+   "es": "Say they are really expensive (use -ísimo).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cómo son los tenis?"
+  },
+  {
+   "id": "6b3af24fc2",
+   "es": "¿Me lo puedo probar?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "fcf9b3584c",
+   "es": "Ask for your size and try clothes on.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a7ec2c692d",
+   "es": "Clothes come in tallas (sizes) and shoes in números. The ll of talla sounds like the y in yes. Probarse means to try on. To avoid repeating the noun, use lo for a masculine thing (el pantalón → lo) and la for a feminine one (la camisa → la); los and las for plurals. The pronoun goes before the conjugated verb: ¿me lo puedo probar? (can I try it on?). Try clothes on in el probador.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "77cb154ff0",
+   "es": "I like these trousers. Can I try them on?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Me gusta este pantalón. ¿Me lo puedo probar?"
+  },
+  {
+   "id": "530b75a906",
+   "es": "You ask for your size with talla (clothes) and número (shoes).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "aa76804152",
+   "es": "You ask to try something on with ¿me lo puedo probar? or ¿me la puedo probar?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8f2a484b75",
+   "es": "What does “la talla” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "310ea5c2de",
+   "es": "I like this shirt. Can I try it on?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Me gusta esta camisa. ¿Me la puedo probar?"
+  },
+  {
+   "id": "91eef6c89d",
+   "es": "La camisa is feminine singular, so the pronoun is la: ¿me la puedo probar?",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "la"
+  },
+  {
+   "id": "418db1b258",
+   "es": "El pantalón is masculine singular in Spanish, so the pronoun is lo, even though English says them.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "lo"
+  },
+  {
+   "id": "a154bbf281",
+   "es": "El probador is the fitting room, where you try clothes on (probarse).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "probador"
+  },
+  {
+   "id": "e1ff189751",
+   "es": "What does “probarse” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7e2ed393d5",
+   "es": "to buy",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "df230510e3",
+   "es": "to look for",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a450beb13a",
+   "es": "I want to try on the blue dress.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quiero probarme el vestido azul."
+  },
+  {
+   "id": "b73f4501cc",
+   "es": "Do you have these sneakers in size forty? (formal)",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "¿Tiene estos tenis en el número cuarenta?"
+  },
+  {
+   "id": "d5bd69200b",
+   "es": "Say you wear size forty (start with «Uso»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué talla usas?"
+  },
+  {
+   "id": "e631750998",
+   "es": "Me lo llevo",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "05f689c8b5",
+   "es": "Say you’ll buy something and choose how to pay.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2483833696",
+   "es": "To say you’ll buy something: me lo llevo (I’ll take it), me la llevo for a feminine thing, me los llevo or me las llevo for plurals. If something fits or suits you: me queda bien. You pay con tarjeta (by card) or en efectivo (in cash). A liquidación is a sale: many shops have big sales at the end of each season (you will also hear las rebajas and las ofertas).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d69d2b6703",
+   "es": "I like it. I’ll take it.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Me gusta. Me lo llevo."
+  },
+  {
+   "id": "d08c561436",
+   "es": "You say you’ll buy something with me lo llevo or me la llevo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f68ae66027",
+   "es": "You pay con tarjeta or en efectivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e68e745e65",
+   "es": "What does “me lo llevo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "72177d5033",
+   "es": "I'll try it on",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "68594064b3",
+   "es": "I like it",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ac39354ab9",
+   "es": "I'm looking for it",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3336333ad1",
+   "es": "I like the sneakers. I’ll take them.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Me gustan los tenis. Me los llevo."
+  },
+  {
+   "id": "f2af9931f5",
+   "es": "Los tenis is masculine plural, so the pronoun is los: me los llevo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "los"
+  },
+  {
+   "id": "5cf21d7f75",
+   "es": "Sofía is shopping for a jacket. Camila works in the clothes shop.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a2-u9-negocio"
+  },
+  {
+   "id": "1540ded713",
+   "es": "What is Sofía looking for?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u9-negocio"
+  },
+  {
+   "id": "db192ecd42",
+   "es": "A jacket for the winter",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u9-negocio"
+  },
+  {
+   "id": "f1c6bd56a5",
+   "es": "A dress for a party",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b986fef0b6",
+   "es": "Sneakers",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cac20282c2",
+   "es": "A white shirt",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c1658f3bd9",
+   "es": "Sofía says “Busco una chaqueta para el invierno”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u9-negocio"
+  },
+  {
+   "id": "a571be2365",
+   "es": "What does Camila say about the black jacket?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u9-negocio"
+  },
+  {
+   "id": "78aba30628",
+   "es": "It is more expensive, but better",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u9-negocio"
+  },
+  {
+   "id": "564c2d19c8",
+   "es": "It is cheaper and better",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4e08462077",
+   "es": "It is the cheapest in the shop",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b83ffbfc21",
+   "es": "It is worse than the blue one",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "05e2563af8",
+   "es": "Camila says “La negra es más cara, pero es mejor”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u9-negocio"
+  },
+  {
+   "id": "e42ba30a9a",
+   "es": "Where is the fitting room?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u9-negocio"
+  },
+  {
+   "id": "fcab19b582",
+   "es": "Next to the window",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u9-negocio"
+  },
+  {
+   "id": "f3bbcf6ad0",
+   "es": "Next to the door",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9582916c4b",
+   "es": "Upstairs",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "71cc10544e",
+   "es": "Opposite the window",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fa0da23110",
+   "es": "Camila says “El probador está al lado de la ventana”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u9-negocio"
+  },
+  {
+   "id": "7e5e018c07",
+   "es": "What does Sofía decide?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u9-negocio"
+  },
+  {
+   "id": "61538c2a99",
+   "es": "To buy the jacket and pay by card",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u9-negocio"
+  },
+  {
+   "id": "688edc241b",
+   "es": "To buy it and pay in cash",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "790d9a81ba",
+   "es": "To try on another size",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "36eae40099",
+   "es": "Not to buy anything",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3240046f31",
+   "es": "She says “Me la llevo. ¿Puedo pagar con tarjeta?”, and Camila says yes.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u9-negocio"
+  },
+  {
+   "id": "b5daab8e67",
+   "es": "You are in a shop. Say yes and that you’ll take it (use «me la llevo»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Le gusta la camisa?"
+  },
+  {
+   "id": "fe24db3762",
+   "es": "¡Liquidación!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "737dc29f0d",
+   "es": "Understand a sale ad and talk about the best prices.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "868ffab90e",
+   "es": "Sale ads use comparisons and superlatives: los tenis más baratos de la ciudad. El mejor and la mejor + noun mean the best: la mejor chaqueta del negocio. Some shops give a discount if you pay en efectivo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b9af179077",
+   "es": "The cheapest sneakers in town.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Los tenis más baratos de la ciudad."
+  },
+  {
+   "id": "eab4f4f1f1",
+   "es": "It’s the best jacket in the shop.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Es la mejor chaqueta del negocio."
+  },
+  {
+   "id": "dd992dbdf0",
+   "es": "You understand the offers in a sale ad.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b22088b249",
+   "es": "You say the best with el mejor or la mejor + noun.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "44c31ab6a7",
+   "es": "An ad in the window of a clothes shop.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a2-u9-aviso"
+  },
+  {
+   "id": "edf3fb5145",
+   "es": "What does the ad offer on jackets, trousers and dresses?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u9-aviso"
+  },
+  {
+   "id": "72278842a5",
+   "es": "Up to fifty percent off",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u9-aviso"
+  },
+  {
+   "id": "0cbf01b6ec",
+   "es": "Two for the price of one",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b68cd82bfb",
+   "es": "Free sneakers",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "afbbe6aa82",
+   "es": "Thirty percent off",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d6d7de3fc9",
+   "es": "The ad says “Chaquetas, pantalones y vestidos: hasta cincuenta por ciento menos”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u9-aviso"
+  },
+  {
+   "id": "dd341a2c1d",
+   "es": "What does the ad say about the sneakers?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u9-aviso"
+  },
+  {
+   "id": "44c8146e4f",
+   "es": "They are the cheapest in the city",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u9-aviso"
+  },
+  {
+   "id": "98e2e40ab1",
+   "es": "They are really expensive",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2813c82634",
+   "es": "They are only for children",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ec13314d63",
+   "es": "They are two for one",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0b144e12f5",
+   "es": "It says “Los tenis más baratos de la ciudad”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u9-aviso"
+  },
+  {
+   "id": "9c3cc67501",
+   "es": "What is the offer on shirts?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u9-aviso"
+  },
+  {
+   "id": "da65808865",
+   "es": "Half price",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e001af3bdd",
+   "es": "Free with a jacket",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "30a0700170",
+   "es": "There is no offer",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7bb4a3a583",
+   "es": "The ad says “Camisas: dos por el precio de una”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u9-aviso"
+  },
+  {
+   "id": "38296802fb",
+   "es": "How do you get the lowest price?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u9-aviso"
+  },
+  {
+   "id": "9d39a84267",
+   "es": "By paying in cash",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u9-aviso"
+  },
+  {
+   "id": "734c0eaa44",
+   "es": "By paying by card",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d5cf63d933",
+   "es": "By buying two jackets",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "34356d914c",
+   "es": "By coming on Saturday",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e055e3d739",
+   "es": "The ad says “En efectivo, ¡más barato todavía!”: in cash, even cheaper.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u9-aviso"
+  },
+  {
+   "id": "d038a0871b",
+   "es": "With the sale, everything is cheaper.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Con la liquidación, todo es más barato."
+  },
+  {
+   "id": "469df94467",
+   "es": "La liquidación is the sale. It ends in -ión, so the stress falls on the last syllable.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "liquidación"
+  },
+  {
+   "id": "b8c43081b0",
+   "es": "What does “en efectivo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cefd7da7e2",
+   "es": "on sale",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a7a83c2d25",
+   "es": "The sneakers are cheaper in cash.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Los tenis son más baratos en efectivo."
+  },
+  {
+   "id": "040674f3dd",
+   "es": "Say you’ll pay by card (start with «Con»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Paga con tarjeta o en efectivo?"
+  },
+  {
+   "id": "5a8336745b",
+   "es": "Compare before you buy",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "a6041eb290",
+   "es": "Write about shopping for clothes: compare two items (price, quality), say which one you choose and how you pay.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "42caf9b72c",
+   "es": "You compare (más… que, menos… que, mejor, peor, el más…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "517eb05ad0",
+   "es": "You use a shopping word (la talla, probarse, con tarjeta, en efectivo…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "1cae27344e",
+   "es": "I compare with más / menos + adjective + que.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "53a98d15f1",
+   "es": "I use mejor and peor, not más bueno or más malo.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "es.stim.a2-u9-negocio": {
+   "setting": "Sofía is shopping for a jacket. Camila works in the clothes shop.",
+   "lines": [
+    "Sofía: Buenas tardes. Busco una chaqueta para el invierno.",
+    "Camila: Tenemos esta azul y esta negra. La negra es más cara, pero es mejor.",
+    "Sofía: Me gusta la negra. ¿Me la puedo probar? Uso talla cuarenta.",
+    "Camila: Sí, claro. El probador está al lado de la ventana.",
+    "Sofía: Me queda muy bien. Me la llevo. ¿Puedo pagar con tarjeta?",
+    "Camila: Sí, claro. Con tarjeta o en efectivo."
+   ]
+  },
+  "es.stim.a2-u9-aviso": {
+   "setting": "An ad in the window of a clothes shop.",
+   "lines": [
+    "¡Liquidación de invierno!",
+    "Chaquetas, pantalones y vestidos: hasta cincuenta por ciento menos.",
+    "Los tenis más baratos de la ciudad.",
+    "Camisas: dos por el precio de una.",
+    "Puedes pagar con tarjeta o en efectivo. En efectivo, ¡más barato todavía!",
+    "Probadores: en el piso de arriba."
+   ]
+  }
+ }
+}

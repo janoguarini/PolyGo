@@ -1,0 +1,1470 @@
+{
+ "unit": "a1-u02",
+ "level": "A1",
+ "titleTarget": "¿De dónde eres?",
+ "strings": [
+  {
+   "id": "63265a7977",
+   "es": "Where are you from?",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "¿De dónde eres?"
+  },
+  {
+   "id": "6fc47a8e4c",
+   "es": "Say who you are with ser (yo soy, tú eres, él / ella / usted es), your nationality, where you are from, where you live and which languages you speak.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "ac27d3b763",
+   "es": "You can say who you are, your nationality, where you are from, where you live and which languages you speak, and ask other people the same.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "053913d64d",
+   "es": "Ser in the singular · nationalities · no",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "cf1bc8257d",
+   "es": "Ser (to be) in the singular: yo soy, tú eres, él es, ella es, usted es. Ser is irregular, so learn the forms as a set. Usted takes the same form as él and ella: usted es. Spanish often drops the pronoun, because the verb already tells you who: soy estudiante, eres estudiante — and notice there is no word for “a” before a job or role. In Argentina, Uruguay and parts of Central America you’ll also hear vos (vos sos = tú eres); you only need to understand it. Nationalities are not capitalized and change for women: mexicano → mexicana, italiano → italiana, inglés → inglesa, francés → francesa (the accent disappears because the stress no longer falls on the last syllable). Words ending in -e stay the same: estadounidense. To say no, put no before the verb: no hablo francés. The c in ciudad and francés sounds like an s.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "530a23a329",
+   "es": "I am a student. Are you a student too?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Yo soy estudiante. ¿Tú también eres estudiante?"
+  },
+  {
+   "id": "e491e55b6c",
+   "es": "He is Argentine and she is English.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Él es argentino y ella es inglesa."
+  },
+  {
+   "id": "4f60d537bb",
+   "es": "You are from Rosario. (The vos form, heard in Argentina and Uruguay.)",
+   "kinds": [
+    "example"
+   ],
+   "target": "Tú eres de Rosario. (Vos sos de Rosario.)"
+  },
+  {
+   "id": "afa497455f",
+   "es": "I am",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "yo soy"
+  },
+  {
+   "id": "c9d7ed34ba",
+   "es": "I'm",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "yo soy"
+  },
+  {
+   "id": "0c00f6707d",
+   "es": "I am a student.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Yo soy estudiante."
+  },
+  {
+   "id": "dced2cb53f",
+   "es": "you are, informal",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "tú eres"
+  },
+  {
+   "id": "3a82a7b6a5",
+   "es": "you're, informal",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tú eres"
+  },
+  {
+   "id": "c1509ede7d",
+   "es": "I’m Lucía. Are you Martín?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Yo soy Lucía. ¿Tú eres Martín?"
+  },
+  {
+   "id": "0d6a06f29c",
+   "es": "he is",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "él es"
+  },
+  {
+   "id": "ac88c595ce",
+   "es": "he's",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "él es"
+  },
+  {
+   "id": "5048c77e5d",
+   "es": "He is Argentine.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Él es argentino."
+  },
+  {
+   "id": "b55fbd131a",
+   "es": "she is",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ella es"
+  },
+  {
+   "id": "aff7dd7216",
+   "es": "she's",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ella es"
+  },
+  {
+   "id": "9a76077394",
+   "es": "She is Italian.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ella es italiana."
+  },
+  {
+   "id": "b1350d00f9",
+   "es": "you are, formal",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "usted es"
+  },
+  {
+   "id": "b5df5efdaa",
+   "es": "you're, formal",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "usted es"
+  },
+  {
+   "id": "2d26bebc55",
+   "es": "Are you from Rosario?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Usted es de Rosario?"
+  },
+  {
+   "id": "89d3584fcc",
+   "es": "Argentine",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "argentino"
+  },
+  {
+   "id": "17c4dd4489",
+   "es": "Argentinian",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "argentino"
+  },
+  {
+   "id": "ff3b3b53f4",
+   "es": "I’m Argentine, from Buenos Aires.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Soy argentino, de Buenos Aires."
+  },
+  {
+   "id": "d108dfd1df",
+   "es": "Mexican",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "mexicano"
+  },
+  {
+   "id": "ba7f8a492a",
+   "es": "Lucía is Mexican, from Guadalajara.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Lucía es mexicana, de Guadalajara."
+  },
+  {
+   "id": "ba118bf7fc",
+   "es": "English",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "inglés"
+  },
+  {
+   "id": "dfe131e54c",
+   "es": "Emma is English and speaks English.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Emma es inglesa y habla inglés."
+  },
+  {
+   "id": "0baaf6f25d",
+   "es": "American",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "estadounidense"
+  },
+  {
+   "id": "1878239b28",
+   "es": "from the US",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "estadounidense"
+  },
+  {
+   "id": "d4271a5282",
+   "es": "Kevin is American.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Kevin es estadounidense."
+  },
+  {
+   "id": "ab5e99c1fe",
+   "es": "Brazilian",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "brasileño"
+  },
+  {
+   "id": "bf8e1b16d7",
+   "es": "Thiago is Brazilian and speaks Portuguese.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Thiago es brasileño y habla portugués."
+  },
+  {
+   "id": "fe1d9c7db3",
+   "es": "Italian",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "italiano"
+  },
+  {
+   "id": "68e050a0ce",
+   "es": "Marco is Italian, from Rome.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Marco es italiano, de Roma."
+  },
+  {
+   "id": "7458199fe9",
+   "es": "French",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "francés"
+  },
+  {
+   "id": "08192ad707",
+   "es": "Claire is French, from Paris.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Claire es francesa, de París."
+  },
+  {
+   "id": "708d2d6df7",
+   "es": "where are you from?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "¿de dónde eres?"
+  },
+  {
+   "id": "f35041564e",
+   "es": "Hi! Where are you from?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¡Hola! ¿De dónde eres?"
+  },
+  {
+   "id": "a9f4678eb0",
+   "es": "I'm from",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "soy de"
+  },
+  {
+   "id": "44397341b3",
+   "es": "I am from",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "soy de"
+  },
+  {
+   "id": "bf24ddbfdc",
+   "es": "I’m from Mendoza.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Soy de Mendoza."
+  },
+  {
+   "id": "0e083cbcd2",
+   "es": "I live in",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "vivo en"
+  },
+  {
+   "id": "615208aadf",
+   "es": "I live in Lima.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vivo en Lima."
+  },
+  {
+   "id": "4a4f2d3ff7",
+   "es": "I speak",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "hablo"
+  },
+  {
+   "id": "3339198ef0",
+   "es": "I speak English and Spanish.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hablo inglés y español."
+  },
+  {
+   "id": "19f7d4d8bd",
+   "es": "the country",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "el país"
+  },
+  {
+   "id": "aff64e4fd5",
+   "es": "country",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "el país"
+  },
+  {
+   "id": "e00d356770",
+   "es": "What country are you from?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿De qué país eres?"
+  },
+  {
+   "id": "0f53fb3533",
+   "es": "the city",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "la ciudad"
+  },
+  {
+   "id": "11a62c2341",
+   "es": "city",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la ciudad"
+  },
+  {
+   "id": "4e121fdbfd",
+   "es": "Rosario is an Argentine city.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Rosario es una ciudad argentina."
+  },
+  {
+   "id": "bb8c8605c5",
+   "es": "also",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "también"
+  },
+  {
+   "id": "94c05f1c45",
+   "es": "too",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "también"
+  },
+  {
+   "id": "eb637c6116",
+   "es": "I’m a student too.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Yo también soy estudiante."
+  },
+  {
+   "id": "264c8c381b",
+   "es": "student",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "estudiante"
+  },
+  {
+   "id": "a1c56580d2",
+   "es": "I’m a student.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Soy estudiante."
+  },
+  {
+   "id": "ab45e55f6d",
+   "es": "Yo soy, tú eres",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "08fbd8cc4d",
+   "es": "Say who you are and who other people are with ser.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f988a22705",
+   "es": "Ser means to be, and it is irregular: yo soy (I am), tú eres (you are, to a friend), él es (he is), ella es (she is) and usted es (you are, formal). Spanish usually drops the pronoun: soy estudiante, ¿eres estudiante? And there is no “a” before a role: soy estudiante = I am a student.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6f8693a50a",
+   "es": "She is Lucía. He is Diego.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ella es Lucía. Él es Diego."
+  },
+  {
+   "id": "e8a74f206c",
+   "es": "You use yo soy, tú eres, él es, ella es and usted es.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "61888fee16",
+   "es": "You say soy estudiante without a word for “a”.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "32b2c4fc92",
+   "es": "What does “yo soy” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "952afcda44",
+   "es": "What does “tú eres” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b445be1b33",
+   "es": "With yo the verb is soy. Eres goes with tú and es with él, ella or usted. Notice: no word for “a” before estudiante.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "soy"
+  },
+  {
+   "id": "d90ab6a650",
+   "es": "Good morning, madam. Are you Lucía?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Buenos días, señora. ¿Usted es Lucía?"
+  },
+  {
+   "id": "1e189422c6",
+   "es": "Usted takes the same verb as él and ella: usted es. Eres is for tú, a friend.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es"
+  },
+  {
+   "id": "dcb17fba5b",
+   "es": "What does “usted es” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4b6499246f",
+   "es": "She is a student.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ella es estudiante."
+  },
+  {
+   "id": "14919691ee",
+   "es": "He is a student.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Él es estudiante."
+  },
+  {
+   "id": "a4e4d78cf3",
+   "es": "Answer yes and say you are a student (e.g. «Sí, soy estudiante»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Eres estudiante?"
+  },
+  {
+   "id": "9eb932127e",
+   "es": "Mexicano, mexicana",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ba5b94056e",
+   "es": "Say your nationality and other people’s, for a man or a woman.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a5e6c0f5d8",
+   "es": "Nationalities are written with a small letter and change for women: mexicano → mexicana, argentino → argentina, italiano → italiana, brasileño → brasileña. Inglés and francés lose their accent in the feminine: inglesa, francesa. The written accent marks the stressed syllable: in-GLÉS, fran-CÉS. Estadounidense (from the US) is the same for men and women. The c in francés sounds like an s.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "49ee0e4a16",
+   "es": "Martín is Argentine. Lucía is Mexican.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Martín es argentino. Lucía es mexicana."
+  },
+  {
+   "id": "af09acc428",
+   "es": "Emma is English.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Emma es inglesa."
+  },
+  {
+   "id": "dd3b939c8e",
+   "es": "You change -o to -a for a woman: italiano, italiana.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2773ecea87",
+   "es": "You write inglesa and francesa without an accent.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bf46236d64",
+   "es": "What does “argentino” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a8eb64287d",
+   "es": "Lucía is Mexican.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Lucía es mexicana."
+  },
+  {
+   "id": "8d2055ba60",
+   "es": "Lucía is a woman, so mexicano becomes mexicana.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mexicana"
+  },
+  {
+   "id": "c7c3493f99",
+   "es": "For a woman: inglesa. The accent of inglés disappears because the stress no longer falls on the last syllable.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "inglesa"
+  },
+  {
+   "id": "24d49c03f2",
+   "es": "What does “estadounidense” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "05c9ad0a2b",
+   "es": "She is American, from New York.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ella es estadounidense, de Nueva York."
+  },
+  {
+   "id": "b25deaea7e",
+   "es": "Someone from the US is estadounidense, for a man or a woman: words ending in -e do not change.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "estadounidense"
+  },
+  {
+   "id": "afb4ae0ce8",
+   "es": "Marco is Italian and Claire is French.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Marco es italiano y Claire es francesa."
+  },
+  {
+   "id": "9d461ea96e",
+   "es": "She is Brazilian.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ella es brasileña."
+  },
+  {
+   "id": "d183a162d5",
+   "es": "Answer yes (e.g. «Sí, es argentino»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Martín es argentino?"
+  },
+  {
+   "id": "9047ffcb58",
+   "es": "¿De dónde eres?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "0a1bd66e53",
+   "es": "Ask where someone is from and say your country and city.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c0621357b6",
+   "es": "To ask a friend: ¿de dónde eres? With usted: ¿de dónde es usted? To answer: soy de + place. El país (the country) is masculine and la ciudad (the city) is feminine: the article tells you the gender. In país the stress falls on the í, and in ciudad the c sounds like an s.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1210de0af2",
+   "es": "Where are you from? — I’m from Bogotá.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿De dónde eres? — Soy de Bogotá."
+  },
+  {
+   "id": "314e103151",
+   "es": "Where are you from, sir?",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿De dónde es usted, señor?"
+  },
+  {
+   "id": "46ebc88f15",
+   "es": "You ask ¿de dónde eres? and answer soy de…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "52cf9edd46",
+   "es": "You say el país and la ciudad.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7b864675ef",
+   "es": "What does “¿de dónde eres?” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5bff3bf2ee",
+   "es": "Where are you from? — I’m from Mendoza.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿De dónde eres? — Soy de Mendoza."
+  },
+  {
+   "id": "cc6cc8a5dd",
+   "es": "To ask where a friend is from, use ser: ¿de dónde eres? Estás is for how someone is.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "eres"
+  },
+  {
+   "id": "fa40c9a871",
+   "es": "Rosario is a city: una ciudad. Notice the adjective comes after the noun: una ciudad argentina.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ciudad"
+  },
+  {
+   "id": "90bb5d9592",
+   "es": "Brazil is a country.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Brasil es un país."
+  },
+  {
+   "id": "481c887323",
+   "es": "País is masculine (el país), so “a country” is un país. Ciudad is feminine: una ciudad.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "un"
+  },
+  {
+   "id": "960e456a84",
+   "es": "Two students meet on the first day of a Spanish class in Mexico City.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u2-clase"
+  },
+  {
+   "id": "0e4dd66217",
+   "es": "Kevin",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.a1-u2-clase"
+  },
+  {
+   "id": "dd62b12516",
+   "es": "Where is Kevin from?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u2-clase"
+  },
+  {
+   "id": "815eca977c",
+   "es": "New York",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u2-clase"
+  },
+  {
+   "id": "5b3fd9d48d",
+   "es": "Mexico City",
+   "kinds": [
+    "exercise.option",
+    "writing.glossary"
+   ]
+  },
+  {
+   "id": "0a23474745",
+   "es": "Guadalajara",
+   "kinds": [
+    "exercise.option",
+    "writing.glossary"
+   ]
+  },
+  {
+   "id": "ecc0e7dc08",
+   "es": "London",
+   "kinds": [
+    "exercise.option",
+    "writing.glossary"
+   ]
+  },
+  {
+   "id": "821015c12b",
+   "es": "Kevin says “Soy estadounidense, de Nueva York”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u2-clase"
+  },
+  {
+   "id": "e5994cdd70",
+   "es": "Is Lucía from Mexico City?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u2-clase"
+  },
+  {
+   "id": "bb68fc20f1",
+   "es": "No, she is from Guadalajara",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u2-clase"
+  },
+  {
+   "id": "bbed105f3c",
+   "es": "Yes, she is",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a770e1653d",
+   "es": "No, she is from New York",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9ae0c23664",
+   "es": "No, she is from Bogotá",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "aca45c604c",
+   "es": "Lucía answers “No, soy de Guadalajara, una ciudad de México”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u2-clase"
+  },
+  {
+   "id": "662ac591c3",
+   "es": "I'm from Buenos Aires.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Soy de Buenos Aires."
+  },
+  {
+   "id": "5f13f847ac",
+   "es": "Say you are from Mendoza (start with «Soy de»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿De dónde eres?"
+  },
+  {
+   "id": "3d48694f19",
+   "es": "Vivo en…, hablo…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8f86cebf24",
+   "es": "Say where you live and which languages you speak, and say no.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "97ef41225f",
+   "es": "Vivo en + place: I live in. Hablo + language: I speak. Languages are not capitalized: inglés, español, italiano. To say no, put no before the verb: no hablo francés. También means also or too: yo también hablo inglés. Careful with the endings: vivo is I live, vive is he or she lives; hablo is I speak, habla is he or she speaks.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a28807d281",
+   "es": "I live in Bogotá. I speak English and Spanish.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Vivo en Bogotá. Hablo inglés y español."
+  },
+  {
+   "id": "2a09ae1f7e",
+   "es": "I don’t speak French.",
+   "kinds": [
+    "example"
+   ],
+   "target": "No hablo francés."
+  },
+  {
+   "id": "406aa7b5ca",
+   "es": "You say where you live with vivo en and your languages with hablo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "efe264dbe2",
+   "es": "You make a sentence negative with no before the verb.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e87eec48d1",
+   "es": "What does “vivo en” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "976008b6f6",
+   "es": "What does “hablo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f3698e3e84",
+   "es": "I live in Córdoba.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vivo en Córdoba."
+  },
+  {
+   "id": "06ecd7f140",
+   "es": "I live is vivo. Vive means he or she lives. Soy en is not correct.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Vivo"
+  },
+  {
+   "id": "14ab9b4fd9",
+   "es": "Emma speaks English and Spanish.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Emma habla inglés y español."
+  },
+  {
+   "id": "aef2cc0ccd",
+   "es": "With Emma (she) the verb ends in -a: habla. Hablo is I speak and hablas is you speak (tú).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "habla"
+  },
+  {
+   "id": "c138b57af0",
+   "es": "I’m Argentine, but I don’t live in Argentina.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Soy argentina, pero no vivo en Argentina."
+  },
+  {
+   "id": "92e54eddf4",
+   "es": "To say no, put no right before the verb: no vivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "no"
+  },
+  {
+   "id": "36aab1331a",
+   "es": "I speak Italian too.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Yo también hablo italiano."
+  },
+  {
+   "id": "ef990e16b7",
+   "es": "I don't speak Italian.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "No hablo italiano."
+  },
+  {
+   "id": "44bab201e6",
+   "es": "Say yes, and that you also speak Spanish (e.g. «Sí, y también hablo español»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Hablas inglés?"
+  },
+  {
+   "id": "a1898da075",
+   "es": "¿De dónde es Marco?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "413348c942",
+   "es": "Understand a short introduction and a profile, and introduce yourself.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "bc65dda38f",
+   "es": "Cities like Mexico City, Bogotá and Buenos Aires have many foreign students, and on a language exchange app people introduce themselves like this: name, nationality, city and languages. Remember: un poco de español means a little Spanish.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "47ebc8723a",
+   "es": "My name is Marco and I’m Italian, from Rome.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Me llamo Marco y soy italiano, de Roma."
+  },
+  {
+   "id": "92e4d172dd",
+   "es": "I speak English and a little Spanish.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Hablo inglés y un poco de español."
+  },
+  {
+   "id": "fe93ae5104",
+   "es": "You understand a short profile with name, nationality, city and languages.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "34063fce4f",
+   "es": "You introduce yourself in two or three sentences.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2e4a052251",
+   "es": "Marco’s profile on a language exchange app.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u2-perfil"
+  },
+  {
+   "id": "30150252ba",
+   "es": "Where is Marco from?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u2-perfil"
+  },
+  {
+   "id": "e9e09dd6bc",
+   "es": "Rome, in Italy",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u2-perfil"
+  },
+  {
+   "id": "e5640e0407",
+   "es": "Bogotá",
+   "kinds": [
+    "exercise.option",
+    "writing.glossary"
+   ]
+  },
+  {
+   "id": "0a4646aac9",
+   "es": "Paris, in France",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bfe79c461d",
+   "es": "Marco writes “soy italiano, de Roma”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u2-perfil"
+  },
+  {
+   "id": "c027dc9367",
+   "es": "Where does Marco live?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u2-perfil"
+  },
+  {
+   "id": "caf420aba6",
+   "es": "In Bogotá",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u2-perfil"
+  },
+  {
+   "id": "a4b2447884",
+   "es": "In Rome",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bab4803010",
+   "es": "In Paris",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "402d8a9b88",
+   "es": "In Lima",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a83f7091b2",
+   "es": "He writes “Vivo en Bogotá”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u2-perfil"
+  },
+  {
+   "id": "a40c4232a7",
+   "es": "Which language does Marco NOT speak?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u2-perfil"
+  },
+  {
+   "id": "3411059cb8",
+   "es": "Spanish",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4428461da8",
+   "es": "He writes “No hablo francés”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u2-perfil"
+  },
+  {
+   "id": "5771f832a1",
+   "es": "What does Marco do?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u2-perfil"
+  },
+  {
+   "id": "12038dbc60",
+   "es": "He is a student",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u2-perfil"
+  },
+  {
+   "id": "8317553e48",
+   "es": "He is a teacher",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "75ea54cb17",
+   "es": "He is a tourist",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "af5360fc41",
+   "es": "He doesn’t say",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4aecacc5aa",
+   "es": "He writes “soy estudiante”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u2-perfil"
+  },
+  {
+   "id": "67d3ba22ca",
+   "es": "What nationality is Kevin?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u2-clase"
+  },
+  {
+   "id": "78c19ef6a5",
+   "es": "Kevin says “Soy estadounidense”: he is from the US.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u2-clase"
+  },
+  {
+   "id": "66f7acbbb9",
+   "es": "Kevin is from New York. He is American.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Kevin es de Nueva York. Es estadounidense."
+  },
+  {
+   "id": "51f9311d1a",
+   "es": "Spanish often drops él: es estadounidense = he is American. Está is not used for nationality.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Es"
+  },
+  {
+   "id": "9cd3528d28",
+   "es": "My name is Marco. I am Italian and I live in Bogotá.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Me llamo Marco. Soy italiano y vivo en Bogotá."
+  },
+  {
+   "id": "509a670bcf",
+   "es": "Someone asks you formally. Say you are from London (start with «Soy de»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿De dónde es usted?"
+  },
+  {
+   "id": "d0247b12d9",
+   "es": "Introduce yourself",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "3106319e28",
+   "es": "Introduce yourself in Spanish (real or invented details): say hello, your name, your nationality, where you live and what language you speak.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "0f5d983d20",
+   "es": "Chicago",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "Chicago"
+  },
+  {
+   "id": "78f91a32ab",
+   "es": "You say your name (me llamo…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "129f1c6596",
+   "es": "You say where you are from or where you live (soy de… / vivo en…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "7faeadfbe4",
+   "es": "You write at least 3 sentences",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "4c1ec00a49",
+   "es": "Each sentence starts with a capital letter",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "134fdf8051",
+   "es": "You end with a full stop, an exclamation mark or a question mark",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "17c16fa5f3",
+   "es": "I start with a greeting.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "7e5c9e2ad0",
+   "es": "I use soy for my nationality and vivo en for my city.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "2a4abbd3a2",
+   "es": "Nationalities change for women: italiano → italiana.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "es.stim.a1-u2-clase": {
+   "setting": "Two students meet on the first day of a Spanish class in Mexico City.",
+   "lines": [
+    "Lucía: ¡Hola! Me llamo Lucía. ¿Y tú?",
+    "Kevin: Me llamo Kevin. Mucho gusto.",
+    "Lucía: ¿De dónde eres, Kevin?",
+    "Kevin: Soy estadounidense, de Nueva York. ¿Eres de la Ciudad de México?",
+    "Lucía: No, soy de Guadalajara, una ciudad de México."
+   ]
+  },
+  "es.stim.a1-u2-perfil": {
+   "setting": "Marco’s profile on a language exchange app.",
+   "lines": [
+    "¡Hola! Me llamo Marco y soy italiano, de Roma.",
+    "Vivo en Bogotá y soy estudiante.",
+    "Hablo italiano, inglés y un poco de español.",
+    "No hablo francés."
+   ]
+  }
+ }
+}

@@ -8,9 +8,9 @@ import { join } from 'node:path';
 
 import { FROM_EN_READY } from '../content/from-en/sources';
 import { buildFromEnCatalog } from '../content/from-en/strings';
-import type { FromEnTarget } from '../content/from-en/namespaces';
+import type { CourseKey } from '../content/from-en/namespaces';
 
-const target = process.argv[2] as FromEnTarget;
+const target = process.argv[2] as CourseKey;
 if (!FROM_EN_READY.includes(target)) {
   console.error(`Uso: npx tsx scripts/from-en-catalog.ts <${FROM_EN_READY.join('|')}>`);
   process.exit(1);

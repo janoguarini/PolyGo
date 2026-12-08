@@ -1,0 +1,1366 @@
+{
+ "unit": "a1-u07",
+ "level": "A1",
+ "titleTarget": "Comer y tomar",
+ "strings": [
+  {
+   "id": "4e262a7ebd",
+   "es": "Food and drinks",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Comer y tomar"
+  },
+  {
+   "id": "de32a123e8",
+   "es": "Order in a café or a bakery with quiero, quisiera and ¿me das…?, say what you eat and drink, and talk about quantities with mucho and un poco de.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "ecc2d626ae",
+   "es": "You can order food and drinks politely, say what you eat and drink, and ask for a lot or a little of something.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "b645badd68",
+   "es": "Quiero / quisiera · como, tomo · mucho, un poco de",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "85c09bb8e8",
+   "es": "To order: quiero (I want) is direct; quisiera (I would like) is more polite, and among friends people say ¿me das…? (can you give me…?). To ask a friend, use the tú form: ¿qué quieres? Querer changes its stem: yo quiero, tú quieres (e → ie). A waiter speaks to you with usted: ¿qué quiere? To eat is comer: yo como, tú comes. To drink you can say tomar (yo tomo, tú tomas) or beber (yo bebo, tú bebes). Both are understood everywhere; in Latin America tomar is the everyday choice for drinks: tomo café, ¿tomas té? Spanish has no word for “some”: quiero pan, no como carne. Mucho agrees with the noun (mucho café, mucha leche), while un poco de never changes (un poco de agua). Agua is feminine, but because it starts with a stressed a it takes el: el agua.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "e9b7e2d1ab",
+   "es": "I’d like a coffee with milk, please.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Quisiera un café con leche, por favor."
+  },
+  {
+   "id": "d53447d7f2",
+   "es": "I eat meat. Do you eat fish?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Yo como carne. ¿Tú comes pescado?"
+  },
+  {
+   "id": "8be5a805e3",
+   "es": "Do you drink coffee? — No, I drink a little tea.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Tomas café? — No, bebo un poco de té."
+  },
+  {
+   "id": "dc99d0cc38",
+   "es": "the bread",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "el pan"
+  },
+  {
+   "id": "985604c2b6",
+   "es": "bread",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el pan"
+  },
+  {
+   "id": "399bb07bc6",
+   "es": "I want bread with cheese.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Quiero pan con queso."
+  },
+  {
+   "id": "d26de2b3eb",
+   "es": "the coffee",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el café"
+  },
+  {
+   "id": "37290d74ac",
+   "es": "coffee",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el café"
+  },
+  {
+   "id": "afaec54074",
+   "es": "A coffee with milk, please.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Un café con leche, por favor."
+  },
+  {
+   "id": "f4ff7c20e8",
+   "es": "the tea",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el té"
+  },
+  {
+   "id": "a9f74d1ec3",
+   "es": "tea",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el té"
+  },
+  {
+   "id": "5ace08272f",
+   "es": "I drink tea with milk.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tomo té con leche."
+  },
+  {
+   "id": "d5f7011486",
+   "es": "the milk",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la leche"
+  },
+  {
+   "id": "8825e76530",
+   "es": "milk",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la leche"
+  },
+  {
+   "id": "7a7e39d3a0",
+   "es": "A little milk, please.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Un poco de leche, por favor."
+  },
+  {
+   "id": "5cb43bb216",
+   "es": "the water",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el agua"
+  },
+  {
+   "id": "0f4168490e",
+   "es": "water",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el agua"
+  },
+  {
+   "id": "2cb6a9c7a9",
+   "es": "I’d like some water, please.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Quisiera agua, por favor."
+  },
+  {
+   "id": "a6ad49dbd1",
+   "es": "the cheese",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el queso"
+  },
+  {
+   "id": "873ac9ffea",
+   "es": "cheese",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el queso"
+  },
+  {
+   "id": "d97f892bb7",
+   "es": "Bread with cheese.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Pan con queso."
+  },
+  {
+   "id": "e384a57e5c",
+   "es": "the croissant",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "el croissant"
+  },
+  {
+   "id": "fbb1eeb89d",
+   "es": "croissant",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el croissant"
+  },
+  {
+   "id": "0ee69e6c75",
+   "es": "A coffee with milk and two croissants.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Un café con leche y dos croissants."
+  },
+  {
+   "id": "68faf16ae8",
+   "es": "the apple",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la manzana"
+  },
+  {
+   "id": "3a7bd3e236",
+   "es": "apple",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la manzana"
+  },
+  {
+   "id": "0b5f5c3228",
+   "es": "I eat an apple.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Como una manzana."
+  },
+  {
+   "id": "98ca5e798d",
+   "es": "the wine",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el vino"
+  },
+  {
+   "id": "32c4feed99",
+   "es": "wine",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el vino"
+  },
+  {
+   "id": "8fea36de54",
+   "es": "I drink a little wine.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tomo un poco de vino."
+  },
+  {
+   "id": "15cb953c8d",
+   "es": "the meat",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "la carne"
+  },
+  {
+   "id": "59d6d61431",
+   "es": "meat",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la carne"
+  },
+  {
+   "id": "aa415c4e88",
+   "es": "beef",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la carne"
+  },
+  {
+   "id": "414da29ca0",
+   "es": "I eat a lot of meat.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Yo como mucha carne."
+  },
+  {
+   "id": "2d3208e60a",
+   "es": "the fish (to eat)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "el pescado"
+  },
+  {
+   "id": "b474a99a27",
+   "es": "fish",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el pescado"
+  },
+  {
+   "id": "9402611066",
+   "es": "I don’t eat fish.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "No como pescado."
+  },
+  {
+   "id": "a6c4d00f38",
+   "es": "the vegetables",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "las verduras"
+  },
+  {
+   "id": "1a6c1efa28",
+   "es": "vegetables",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "las verduras"
+  },
+  {
+   "id": "2cf817bc9f",
+   "es": "I eat meat and vegetables.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Como carne y verduras."
+  },
+  {
+   "id": "70ab804de1",
+   "es": "I want",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "quiero"
+  },
+  {
+   "id": "c854c2b9f5",
+   "es": "I want a tea, please.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Quiero un té, por favor."
+  },
+  {
+   "id": "31060ba1be",
+   "es": "I'd like",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "quisiera"
+  },
+  {
+   "id": "caf40b5647",
+   "es": "I would like",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "quisiera"
+  },
+  {
+   "id": "d4b1c667b4",
+   "es": "I’d like a coffee, please.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Quisiera un café, por favor."
+  },
+  {
+   "id": "846466d793",
+   "es": "I eat",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "yo como"
+  },
+  {
+   "id": "2e10531f87",
+   "es": "I eat bread and cheese.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Yo como pan y queso."
+  },
+  {
+   "id": "fff354bc3b",
+   "es": "I drink",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "tomo"
+  },
+  {
+   "id": "36e26f003e",
+   "es": "I drink a lot of coffee.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tomo mucho café."
+  },
+  {
+   "id": "9abe0fce36",
+   "es": "a little",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "un poco de"
+  },
+  {
+   "id": "b2361bd297",
+   "es": "a bit of",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "un poco de"
+  },
+  {
+   "id": "5b4fdce592",
+   "es": "A little water, please.",
+   "kinds": [
+    "word.example",
+    "exercise.source",
+    "example"
+   ],
+   "target": "Un poco de agua, por favor."
+  },
+  {
+   "id": "f2f0174164",
+   "es": "a lot of",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "mucho"
+  },
+  {
+   "id": "543b1c4bd4",
+   "es": "much",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "mucho"
+  },
+  {
+   "id": "1137b15c77",
+   "es": "many",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "mucho"
+  },
+  {
+   "id": "44fe759736",
+   "es": "I eat a lot of bread.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Como mucho pan."
+  },
+  {
+   "id": "8dc7547aa0",
+   "es": "the juice",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "el jugo"
+  },
+  {
+   "id": "a5ad895656",
+   "es": "juice",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el jugo"
+  },
+  {
+   "id": "1c402ba220",
+   "es": "Do you drink juice? — Yes, thanks.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Tomas jugo? — Sí, gracias."
+  },
+  {
+   "id": "9fdc19ab24",
+   "es": "Café con leche",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "fc1ca3b4d7",
+   "es": "Name breakfast foods and drinks and ask for them.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9897473b75",
+   "es": "Breakfast changes from country to country: eggs and pan dulce in Mexico, arepas in Colombia, café con leche (coffee with milk) and a croissant in cafés almost everywhere. Con means with. Agua is feminine, but because it starts with a stressed a it takes el: el agua. The g in agua is soft, much softer than the English g, and the ch in leche sounds like the ch in chair.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "dd3fb36abe",
+   "es": "Tea with milk and bread.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Té con leche y pan."
+  },
+  {
+   "id": "9f840ede58",
+   "es": "You ask for breakfast with por favor: un café con leche, por favor.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d4f96df445",
+   "es": "You say el agua, even though agua is feminine.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4a9cc48332",
+   "es": "What does “el pan” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "723f97b7d4",
+   "es": "What does “el croissant” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fb6abdc378",
+   "es": "The water, please.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "El agua, por favor."
+  },
+  {
+   "id": "72acf623a0",
+   "es": "Agua is feminine, but it starts with a stressed a, so in the singular it takes el: el agua.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "El"
+  },
+  {
+   "id": "1995fbe9c3",
+   "es": "A coffee with milk.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Un café con leche."
+  },
+  {
+   "id": "ea7daaead7",
+   "es": "Café con leche is coffee with milk, a classic breakfast drink all over the Spanish-speaking world.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "leche"
+  },
+  {
+   "id": "12f9b1f5c5",
+   "es": "I have bread and milk.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tengo pan y leche."
+  },
+  {
+   "id": "ff669cccac",
+   "es": "A tea with milk, please.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Un té con leche, por favor."
+  },
+  {
+   "id": "bbbd23b3d8",
+   "es": "Two croissants and a coffee, please.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Dos croissants y un café, por favor."
+  },
+  {
+   "id": "0efe56485e",
+   "es": "Yo como carne",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a53371080a",
+   "es": "Say what you eat and ask what someone else eats.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d0d5d429b6",
+   "es": "To say what you eat: yo como; to ask a friend: ¿tú comes…? The -o of yo becomes -es for tú: como, comes. You can usually drop tú, because the ending already says who: ¿comes carne? Carne is meat; in Argentina and Uruguay it often means beef grilled at an asado with the family, while in Mexico you may find it in tacos. El pescado is fish as food. Spanish has no word for “some”, and with food in general you drop the article: como carne, no como pescado.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "59de591e4d",
+   "es": "Do you eat fish? — No, I don’t eat fish.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Tú comes pescado? — No, no como pescado."
+  },
+  {
+   "id": "0b964bcf4f",
+   "es": "You say yo como and ask a friend ¿comes…? (tú comes).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "15a20dd289",
+   "es": "You talk about food in general without an article: como carne.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "035d3c5612",
+   "es": "What does “la carne” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5a07a7ba86",
+   "es": "the fish",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "el pescado"
+  },
+  {
+   "id": "d73d18ba69",
+   "es": "What does “el vino” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "80891dbf2b",
+   "es": "I eat meat.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Yo como carne."
+  },
+  {
+   "id": "74d80d6224",
+   "es": "With yo the verb comer is como. Comes goes with tú.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "como"
+  },
+  {
+   "id": "e5801c5d2f",
+   "es": "Do you eat fish?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Tú comes pescado?"
+  },
+  {
+   "id": "d1bc200263",
+   "es": "With tú: comes (yo como, tú comes). Comer is the infinitive, the form you find in the dictionary.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "comes"
+  },
+  {
+   "id": "750a6b1b75",
+   "es": "Spanish has no partitive: no como pescado, quiero pan. Never “del pescado”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pescado"
+  },
+  {
+   "id": "34b7759f13",
+   "es": "I eat cheese and bread.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Yo como queso y pan."
+  },
+  {
+   "id": "986ff10e60",
+   "es": "Say yes, you eat meat (e.g. «Sí, como…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Comes carne?"
+  },
+  {
+   "id": "1a641a3b97",
+   "es": "I don’t eat meat. I eat fish and vegetables.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "No como carne. Como pescado y verduras."
+  },
+  {
+   "id": "0c78602d70",
+   "es": "Quiero, quisiera",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1f47aa5cb0",
+   "es": "Order politely in a café or a bakery.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "df0d56a380",
+   "es": "Quiero means I want. In a café or a shop it sounds nicer to say quisiera (I would like) or to add por favor: quisiera un café, por favor. Among friends, people often say ¿me das…? (can you give me…?). To ask a friend what they want, use tú: ¿qué quieres? Querer changes its stem with tú: yo quiero, tú quieres (e → ie). Remember: no word for “some”: quiero pan.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8076895924",
+   "es": "I’d like a tea, please.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Quisiera un té, por favor."
+  },
+  {
+   "id": "cfdcae3193",
+   "es": "What do you want? — I want an apple.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Qué quieres? — Quiero una manzana."
+  },
+  {
+   "id": "feac01de24",
+   "es": "You order politely with quisiera… por favor.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "58c4f0710b",
+   "es": "You ask a friend ¿qué quieres? (quiero → quieres) or ¿me das…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a6f7685070",
+   "es": "What does “quiero” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "14ea5628a8",
+   "es": "What does “quisiera” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "72165246f7",
+   "es": "Quisiera is I would like, the polite way to order.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Quisiera"
+  },
+  {
+   "id": "fa6e6e40e4",
+   "es": "And you? What do you want?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Y tú? ¿Qué quieres?"
+  },
+  {
+   "id": "dff5c8de1b",
+   "es": "With tú: quieres. The stem changes from e to ie: yo quiero, tú quieres. Quiero is for yo (I want).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "quieres"
+  },
+  {
+   "id": "40a06a6106",
+   "es": "Can you give me a croissant?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Me das un croissant?"
+  },
+  {
+   "id": "47e283e996",
+   "es": "¿Me das…? is an informal way of asking for something among friends.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "das"
+  },
+  {
+   "id": "7fe7929820",
+   "es": "You are at a bakery. Ask for bread, please (use «Quiero» or «Quisiera»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué quieres?"
+  },
+  {
+   "id": "3ccabe153d",
+   "es": "Tomo café",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6fb525357a",
+   "es": "Say what you drink and how much.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b3bf216497",
+   "es": "To drink you can use tomar or beber. In Latin America tomar is the everyday verb for drinks: tomo café, tomo agua; beber (yo bebo, tú bebes) is understood everywhere and is very common in Spain. With tú: ¿tomas café? ¿bebes agua? In Argentina, Uruguay and Paraguay people also share el mate, a herbal tea drunk from a gourd through a metal straw and passed round the group. Mucho agrees with the noun: mucho café, mucha agua (agua is feminine). Un poco de (a little) never changes: un poco de leche. Compare the soft g in agua with the strong j in jugo (juice), like a strong h.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8056ce2082",
+   "es": "Do you drink coffee? — Yes, I drink a lot of coffee.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Tomas café? — Sí, tomo mucho café."
+  },
+  {
+   "id": "4b0b676877",
+   "es": "I drink a little milk.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Bebo un poco de leche."
+  },
+  {
+   "id": "512f7a4977",
+   "es": "You say tomo (or bebo) for I drink and ask a friend ¿tomas…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "eb62e9e38d",
+   "es": "You use mucho / mucha and un poco de for quantities.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c07802ba12",
+   "es": "What does “tomo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9e6aed5337",
+   "es": "What does “el jugo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "43bfab789d",
+   "es": "I drink a lot of water.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tomo mucha agua."
+  },
+  {
+   "id": "a0d147dfe6",
+   "es": "Agua is feminine (even with el), so it is mucha agua.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mucha"
+  },
+  {
+   "id": "e2e6b9c416",
+   "es": "Un poco de is a little and never changes: un poco de leche, un poco de pan.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "poco"
+  },
+  {
+   "id": "9812adfc7c",
+   "es": "Do you drink coffee?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Tú tomas café?"
+  },
+  {
+   "id": "6a1d4966a3",
+   "es": "With tú: tomas (yo tomo, tú tomas). Tomo is for yo. With beber it would be ¿bebes café?",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tomas"
+  },
+  {
+   "id": "d05254d60a",
+   "es": "I drink a lot of juice.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Tomo mucho jugo."
+  },
+  {
+   "id": "ff4b8e535b",
+   "es": "En el café",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "979931431c",
+   "es": "Understand an order in a café and a breakfast menu.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0876e7f58d",
+   "es": "In Latin America the waiter is el mesero or la mesera (el camarero in Spain). Order with quisiera… por favor. Meal times vary: in Spain and Argentina dinner is late, often after nine; in Mexico la comida, around two or three, is the big meal of the day. A waiter usually speaks to you with usted: ¿qué quiere tomar? (quiere, not quieres).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "648f39989d",
+   "es": "I’d like a coffee with milk and two croissants.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Quisiera un café con leche y dos croissants."
+  },
+  {
+   "id": "66ec6a99a7",
+   "es": "You understand a short order in a café.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e2edf07a4b",
+   "es": "You read a simple breakfast menu.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ddde855fbc",
+   "es": "A customer orders at a café in Bogotá. The waiter speaks to her formally.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u7-cafe"
+  },
+  {
+   "id": "a1eff3d3a1",
+   "es": "Mesero",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.a1-u7-cafe"
+  },
+  {
+   "id": "8081d8cabe",
+   "es": "What does Camila order to drink?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u7-cafe"
+  },
+  {
+   "id": "37194ba336",
+   "es": "A coffee with milk",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u7-cafe"
+  },
+  {
+   "id": "412b6844b1",
+   "es": "A tea with milk",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "631fa1e934",
+   "es": "A glass of wine",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8e988ff773",
+   "es": "A juice",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d335eb82ec",
+   "es": "Camila says “Quisiera un café con leche, por favor”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u7-cafe"
+  },
+  {
+   "id": "ceca6b7928",
+   "es": "What does she order to eat?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u7-cafe"
+  },
+  {
+   "id": "6c3a2b2701",
+   "es": "Two croissants",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u7-cafe"
+  },
+  {
+   "id": "8f693b5a24",
+   "es": "Bread with cheese",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d4c559cc6c",
+   "es": "An apple",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "90c49e1bae",
+   "es": "Three croissants",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5091915482",
+   "es": "When the waiter asks “¿Y para comer?”, she answers “Dos croissants”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u7-cafe"
+  },
+  {
+   "id": "399d8fcb33",
+   "es": "What else does Camila ask for?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u7-cafe"
+  },
+  {
+   "id": "2ed99902bb",
+   "es": "A little water",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u7-cafe"
+  },
+  {
+   "id": "aac591a456",
+   "es": "A lot of milk",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f330ebf7f9",
+   "es": "Some wine",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0225ee4b7e",
+   "es": "More coffee",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bbaab7fc32",
+   "es": "She adds “Y un poco de agua, por favor”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u7-cafe"
+  },
+  {
+   "id": "739e7942e3",
+   "es": "How does the waiter speak to Camila?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u7-cafe"
+  },
+  {
+   "id": "f799174555",
+   "es": "He doesn’t speak to her",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "278e265578",
+   "es": "In English",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a27123ec66",
+   "es": "He asks “¿Qué quiere tomar?”: quiere, without the final s of quieres, is the usted form.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u7-cafe"
+  },
+  {
+   "id": "fc96e7c9f9",
+   "es": "The breakfast menu of a café in Lima.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u7-menu"
+  },
+  {
+   "id": "49ae15806f",
+   "es": "What comes with the tea?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u7-menu"
+  },
+  {
+   "id": "e4b0614670",
+   "es": "The menu says “Té con leche y pan con queso”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u7-menu"
+  },
+  {
+   "id": "ac912224b7",
+   "es": "What is free?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u7-menu"
+  },
+  {
+   "id": "31e89eb26c",
+   "es": "The water",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u7-menu"
+  },
+  {
+   "id": "01d1db8848",
+   "es": "The coffee",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "969cc5accf",
+   "es": "The croissants",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ec2eb497ed",
+   "es": "The apple",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f60bfa4e4a",
+   "es": "The last line says “El agua es gratis”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u7-menu"
+  },
+  {
+   "id": "f46099a853",
+   "es": "I’d like two croissants, please.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quisiera dos croissants, por favor."
+  },
+  {
+   "id": "5c8134ab56",
+   "es": "Dos is two; doce is twelve. When you order, you don’t need an article.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dos"
+  },
+  {
+   "id": "d491fa933c",
+   "es": "The waiter asks you. Order a coffee politely (use «Quisiera»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué quiere tomar?"
+  },
+  {
+   "id": "045287e8a7",
+   "es": "I want two croissants and a little cheese.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Quiero dos croissants y un poco de queso."
+  }
+ ],
+ "stimuli": {
+  "es.stim.a1-u7-cafe": {
+   "setting": "A customer orders at a café in Bogotá. The waiter speaks to her formally.",
+   "lines": [
+    "Mesero: Buenas tardes. ¿Qué quiere tomar?",
+    "Camila: Quisiera un café con leche, por favor.",
+    "Mesero: Muy bien. ¿Y para comer?",
+    "Camila: Dos croissants. Y un poco de agua, por favor.",
+    "Mesero: ¡Muy bien!"
+   ]
+  },
+  "es.stim.a1-u7-menu": {
+   "setting": "The breakfast menu of a café in Lima.",
+   "lines": [
+    "Café con leche y dos croissants",
+    "Té con leche y pan con queso",
+    "Una manzana y un jugo",
+    "El agua es gratis."
+   ]
+  }
+ }
+}

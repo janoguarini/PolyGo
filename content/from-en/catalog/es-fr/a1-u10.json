@@ -1,0 +1,1434 @@
+{
+ "unit": "a1-u10",
+ "level": "A1",
+ "titleTarget": "La ciudad",
+ "strings": [
+  {
+   "id": "c784dedd57",
+   "es": "Around town",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "La ciudad"
+  },
+  {
+   "id": "615daac030",
+   "es": "Say where you are going with ir (voy, vas, va, vamos, van), name places in town, ask where something is and give and follow simple directions.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "0c0fe598e5",
+   "es": "You can say where you and others are going, ask where a place is, say if it is near or far, and give and understand simple directions.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "d7a8927f1c",
+   "es": "Ir a + place · al · dobla, sigue",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "f82577d9e6",
+   "es": "Ir (to go) is irregular: yo voy, tú vas, él / ella / usted va, nosotros vamos, ustedes / ellos van. Vamos also means let’s go. To say where: ir a + place. A + el always becomes al: voy al cine; with la nothing changes: voy a la farmacia. In the same way, de + el becomes del: cerca del banco. To ask where a place is, use está: ¿dónde está la estación? To give directions to a friend, use the tú command, which looks like the él / ella form of the present: dobla (turn), sigue (keep going), toma (take). Seguir changes e to i: sigo, sigues, sigue, so the command is sigue. With usted the vowel swaps: doble, siga, tome. Derecho means straight ahead; derecha means right: sigue derecho y dobla a la derecha. Pronunciation: the single r in derecha is a quick tap, like the tt in American butter; rr, as in perro or barrio, is a strong trill. The z in izquierda sounds like an s.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "036cbde919",
+   "es": "I’m going to the cinema and you’re going to the museum.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Voy al cine y tú vas al museo."
+  },
+  {
+   "id": "1d1c584671",
+   "es": "We’re going to the bakery.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Nosotros vamos a la panadería."
+  },
+  {
+   "id": "e4565e48d1",
+   "es": "Go straight ahead and turn right.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Sigue derecho y dobla a la derecha."
+  },
+  {
+   "id": "553bb7dd41",
+   "es": "I go",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "voy"
+  },
+  {
+   "id": "323edfbe54",
+   "es": "I'm going",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "voy"
+  },
+  {
+   "id": "2fda4e8466",
+   "es": "I’m going to the supermarket.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Voy al supermercado."
+  },
+  {
+   "id": "0cdac06aa1",
+   "es": "you go, informal",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "vas"
+  },
+  {
+   "id": "1d915afded",
+   "es": "you're going, informal",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "vas"
+  },
+  {
+   "id": "956a1405cf",
+   "es": "Are you going to the cinema today?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Vas al cine hoy?"
+  },
+  {
+   "id": "445c243399",
+   "es": "he goes",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "va"
+  },
+  {
+   "id": "d092ab0628",
+   "es": "she goes",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "va"
+  },
+  {
+   "id": "c06dc3004f",
+   "es": "you go, formal",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "va"
+  },
+  {
+   "id": "545af3e944",
+   "es": "My mum goes to the bank.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi mamá va al banco."
+  },
+  {
+   "id": "d89f15f5d0",
+   "es": "we go",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "vamos"
+  },
+  {
+   "id": "4cb98d0668",
+   "es": "let's go",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "vamos"
+  },
+  {
+   "id": "fe05f25901",
+   "es": "Let’s go to the bakery!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¡Vamos a la panadería!"
+  },
+  {
+   "id": "e8b7217e7f",
+   "es": "they go",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "van"
+  },
+  {
+   "id": "88a986209f",
+   "es": "you all go",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "van"
+  },
+  {
+   "id": "53996b96d4",
+   "es": "They go to the museum on Sundays.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ellos van al museo los domingos."
+  },
+  {
+   "id": "f09daf02cd",
+   "es": "the station",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la estación"
+  },
+  {
+   "id": "285f3d5e12",
+   "es": "The station is nearby.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La estación está cerca."
+  },
+  {
+   "id": "b3d0b18e01",
+   "es": "the bank",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el banco"
+  },
+  {
+   "id": "a30d544f52",
+   "es": "The bank is on Bolívar Street.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "El banco está en la calle Bolívar."
+  },
+  {
+   "id": "e1d28e1620",
+   "es": "the pharmacy",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la farmacia"
+  },
+  {
+   "id": "87cc209110",
+   "es": "the drugstore",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la farmacia"
+  },
+  {
+   "id": "41d2024c68",
+   "es": "the chemist’s",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la farmacia"
+  },
+  {
+   "id": "a339a9263c",
+   "es": "The pharmacy is next to the bank.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La farmacia está al lado del banco."
+  },
+  {
+   "id": "43efa3f2a9",
+   "es": "the supermarket",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el supermercado"
+  },
+  {
+   "id": "a9ad0cecc7",
+   "es": "On Saturdays I go to the supermarket.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Los sábados voy al supermercado."
+  },
+  {
+   "id": "b5329817a2",
+   "es": "the cinema",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el cine"
+  },
+  {
+   "id": "11d0793109",
+   "es": "the movies",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el cine"
+  },
+  {
+   "id": "0a038fd54f",
+   "es": "the movie theater",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el cine"
+  },
+  {
+   "id": "50907252ca",
+   "es": "The cinema is far.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El cine está lejos."
+  },
+  {
+   "id": "4b83686664",
+   "es": "the bakery",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la panadería"
+  },
+  {
+   "id": "f95fbe23b5",
+   "es": "There is bread and there are croissants at the bakery.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "En la panadería hay pan y croissants."
+  },
+  {
+   "id": "5673a98e48",
+   "es": "the museum",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el museo"
+  },
+  {
+   "id": "00bfc72be3",
+   "es": "The museum is opposite the station.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El museo está enfrente de la estación."
+  },
+  {
+   "id": "279ab3396c",
+   "es": "the street",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "la calle"
+  },
+  {
+   "id": "0b39e011cc",
+   "es": "My house is on this street.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi casa está en esta calle."
+  },
+  {
+   "id": "f1bb1361c9",
+   "es": "straight ahead",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "derecho"
+  },
+  {
+   "id": "c0db204a82",
+   "es": "straight on",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "derecho"
+  },
+  {
+   "id": "ec9e53a33e",
+   "es": "Go straight ahead for two blocks.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sigue derecho dos cuadras."
+  },
+  {
+   "id": "78da4441d0",
+   "es": "on the left",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "a la izquierda"
+  },
+  {
+   "id": "74c78b287c",
+   "es": "to the left",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "a la izquierda"
+  },
+  {
+   "id": "360f840359",
+   "es": "left",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "a la izquierda"
+  },
+  {
+   "id": "1cb6bd72cd",
+   "es": "The bank is on the left.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El banco está a la izquierda."
+  },
+  {
+   "id": "08c9d18c9e",
+   "es": "on the right",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "a la derecha"
+  },
+  {
+   "id": "97b876ad9f",
+   "es": "to the right",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "a la derecha"
+  },
+  {
+   "id": "27042f4e6e",
+   "es": "right",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "a la derecha"
+  },
+  {
+   "id": "f36d2ac4c3",
+   "es": "Turn right.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Dobla a la derecha."
+  },
+  {
+   "id": "512eea46ce",
+   "es": "far",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "lejos"
+  },
+  {
+   "id": "0a08c630fa",
+   "es": "far away",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "lejos"
+  },
+  {
+   "id": "af95c2c2e1",
+   "es": "The museum is very far away.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El museo está muy lejos."
+  },
+  {
+   "id": "46ba34770b",
+   "es": "near",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "cerca de"
+  },
+  {
+   "id": "32b311d789",
+   "es": "close to",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "cerca de"
+  },
+  {
+   "id": "a6fc2ea1ca",
+   "es": "I live near the station.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vivo cerca de la estación."
+  },
+  {
+   "id": "75cf116595",
+   "es": "turn, informal",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "dobla"
+  },
+  {
+   "id": "8345569b1a",
+   "es": "Turn left on Juárez Street.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Dobla a la izquierda en la calle Juárez."
+  },
+  {
+   "id": "6e7ecf1008",
+   "es": "keep going",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "sigue"
+  },
+  {
+   "id": "26c2808fe7",
+   "es": "carry on",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sigue"
+  },
+  {
+   "id": "ae15e90fe7",
+   "es": "Keep going straight ahead to the station.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sigue derecho hasta la estación."
+  },
+  {
+   "id": "6dfcffe1b9",
+   "es": "Voy, vas, va",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "0ef5886250",
+   "es": "Say where you, a friend or someone else is going.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8ac555a8c7",
+   "es": "Ir (to go) is irregular: yo voy, tú vas, él, ella or usted va. To say where, use a + place. A + el always becomes al: voy al cine, voy al museo. With la it stays the same: voy a la farmacia. The same verb works for “I go” and “I’m going”: voy al cine can mean both. The v in voy and vas sounds just like a b.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "464e8acb8b",
+   "es": "I’m going to the cinema.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Voy al cine."
+  },
+  {
+   "id": "f8ad352036",
+   "es": "Are you going to the museum? — No, I’m going to the cinema.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Vas al museo? — No, voy al cine."
+  },
+  {
+   "id": "923903683a",
+   "es": "You say voy, vas and va + a + place.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ead3b4558f",
+   "es": "You join a + el into al: voy al cine.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "07771aa1e0",
+   "es": "What does “voy” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "00dc829964",
+   "es": "With yo, ir is voy. Vas is for tú and va for él, ella or usted.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "voy"
+  },
+  {
+   "id": "639b20e030",
+   "es": "What does “el cine” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a7c8c70436",
+   "es": "Lucía goes to the museum.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Lucía va al museo."
+  },
+  {
+   "id": "578b572e44",
+   "es": "With ella (Lucía), ir is va.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "va"
+  },
+  {
+   "id": "47030bb97a",
+   "es": "Today I’m going to the cinema.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hoy voy al cine."
+  },
+  {
+   "id": "6b8e067515",
+   "es": "You go a a place, and a + el becomes al: voy al cine.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "al"
+  },
+  {
+   "id": "a4cdf12fdb",
+   "es": "Today I’m going to the museum.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hoy voy al museo."
+  },
+  {
+   "id": "fa950f699f",
+   "es": "Say you’re going to the cinema (start with «Voy»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Adónde vas?"
+  },
+  {
+   "id": "9bd5bd95a7",
+   "es": "Are you going to the museum? (to a friend)",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "¿Vas al museo?"
+  },
+  {
+   "id": "3ac70adfc2",
+   "es": "Vamos, van",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d0bc5a33db",
+   "es": "Say where we, you all and they are going: the bakery, the supermarket, the bank.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6fa67f56f3",
+   "es": "In the plural: nosotros vamos, ustedes and ellos van. In Latin America ustedes is the only plural “you” (in Spain friends say vosotros, which you only need to recognise). Vamos also means let’s go: ¡vamos al cine! In your barrio (neighbourhood) you go to la panadería for bread, to el supermercado for everything else and to el banco for money matters.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a04ba786ad",
+   "es": "They’re going to the supermarket.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ellos van al supermercado."
+  },
+  {
+   "id": "320fb8e62a",
+   "es": "You say vamos for we and van for ustedes, ellos and ellas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c61830677d",
+   "es": "You name la panadería, el supermercado and el banco.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "79a8f5540b",
+   "es": "What does “vamos” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3c0925b8d4",
+   "es": "What does “la panadería” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a6834ef559",
+   "es": "With nosotros, ir is vamos. Van is for ustedes or ellos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vamos"
+  },
+  {
+   "id": "487384cecd",
+   "es": "Are you all going to the bank?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Ustedes van al banco?"
+  },
+  {
+   "id": "42bbdc9430",
+   "es": "Ustedes takes the same form as ellos: van.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "van"
+  },
+  {
+   "id": "e0fb87ab73",
+   "es": "On Saturdays we go to the supermarket.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Los sábados vamos al supermercado."
+  },
+  {
+   "id": "1fa2808a9b",
+   "es": "Let’s go to the bakery! I want bread.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¡Vamos a la panadería! Quiero pan."
+  },
+  {
+   "id": "effe0f23c5",
+   "es": "Vamos is we go, and also let’s go.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Vamos"
+  },
+  {
+   "id": "4b1f9c0812",
+   "es": "Say you (all) are going to the bank (start with «Vamos»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Adónde van ustedes?"
+  },
+  {
+   "id": "cc8413b79c",
+   "es": "They go to the supermarket on Saturdays.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ellos van al supermercado los sábados."
+  },
+  {
+   "id": "5dfa4e64e3",
+   "es": "¿Dónde está la farmacia?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3ea3e5c4b7",
+   "es": "Ask where a place is and say if it is near or far.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2f41948494",
+   "es": "To ask for a place, use está, as in unit 6: ¿dónde está la farmacia? Answer está cerca (it’s near) or está lejos (it’s far); to say near what: cerca de la estación. De + el becomes del: cerca del banco. With a stranger, start with disculpe (excuse me, formal) or perdón. In many Latin American cities distances are given in cuadras (blocks): está a dos cuadras.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8a467b5ded",
+   "es": "Excuse me, where is the pharmacy?",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Disculpe, ¿dónde está la farmacia?"
+  },
+  {
+   "id": "b8cf87a94b",
+   "es": "The station is near the bank.",
+   "kinds": [
+    "example"
+   ],
+   "target": "La estación está cerca del banco."
+  },
+  {
+   "id": "306e6f9eeb",
+   "es": "You ask ¿dónde está…? and answer with cerca or lejos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b4fa9d92f1",
+   "es": "You join de + el into del: cerca del banco.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "079435bd99",
+   "es": "What does “la farmacia” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3982b481cf",
+   "es": "What does “lejos” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0cef29715a",
+   "es": "The pharmacy is near the bank.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "La farmacia está cerca del banco."
+  },
+  {
+   "id": "1267b40aa3",
+   "es": "Cerca de + el banco becomes cerca del banco (de + el = del).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "del"
+  },
+  {
+   "id": "7fa743afcb",
+   "es": "Excuse me, where is the station?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Disculpe, ¿dónde está la estación?"
+  },
+  {
+   "id": "021aa33871",
+   "es": "To say where something is, Spanish uses estar: ¿dónde está…?",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "está"
+  },
+  {
+   "id": "2116ab2caa",
+   "es": "The museum is very far. Let’s go by bus.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "El museo está muy lejos. Vamos en autobús."
+  },
+  {
+   "id": "5f9b2edf19",
+   "es": "Lejos is far, the opposite of cerca. The city bus is el autobús (in Mexico also el camión, in Argentina el colectivo).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "lejos"
+  },
+  {
+   "id": "5e798e56e8",
+   "es": "Answer that no, it’s near (start with «No, está»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿La estación está lejos?"
+  },
+  {
+   "id": "198f1484fa",
+   "es": "Dobla a la derecha",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "add5d58c34",
+   "es": "Give and follow simple directions with tú and usted.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5bb1ec14d3",
+   "es": "To give directions to a friend, use the tú command. For most verbs it is the same as the él / ella form of the present: él dobla → ¡dobla! (turn). Seguir (to keep going) changes e to i (sigo, sigues, sigue), so the command is sigue. With usted the vowel swaps: doble, siga. You will also hear gira (turn). A la derecha is on the right, a la izquierda on the left, and derecho (or todo derecho) is straight ahead: don’t mix up derecho (straight) and derecha (right). Pronunciation: the single r in derecha is a quick tap, like the tt in American butter, while rr, as in perro or barrio, is a strong trill. The z in izquierda sounds like an s.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4c78c4fe8d",
+   "es": "Go straight ahead and turn left.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Sigue derecho y dobla a la izquierda."
+  },
+  {
+   "id": "3a6c13a462",
+   "es": "Turn right, madam.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Doble a la derecha, señora."
+  },
+  {
+   "id": "62a958c006",
+   "es": "You give directions with dobla and sigue (tú), and doble and siga with usted.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e26a6f01e1",
+   "es": "You say a la derecha, a la izquierda and derecho.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8f123e646e",
+   "es": "What does “a la derecha” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "66a670b0f1",
+   "es": "Turn right on Bolívar Street.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Dobla a la derecha en la calle Bolívar."
+  },
+  {
+   "id": "f5f32b4e1f",
+   "es": "Dobla is turn (tú). Sigue is keep going.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Dobla"
+  },
+  {
+   "id": "37d1af29a7",
+   "es": "Keep going straight ahead and the station is on the left.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sigue derecho y la estación está a la izquierda."
+  },
+  {
+   "id": "69a46849da",
+   "es": "Derecho (with o) means straight ahead; derecha (with a) means right.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "derecho"
+  },
+  {
+   "id": "4590ed8095",
+   "es": "What does “sigue” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4e27774ca7",
+   "es": "Madam, keep going straight ahead for two blocks.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Señora, siga derecho dos cuadras."
+  },
+  {
+   "id": "c808f7bd6a",
+   "es": "With usted (señora) the command is siga. Sigue is for a friend you call tú.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "siga"
+  },
+  {
+   "id": "3aab531534",
+   "es": "Turn left and keep going straight ahead. (to a friend)",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Dobla a la izquierda y sigue derecho."
+  },
+  {
+   "id": "11c091144d",
+   "es": "Tell a friend to turn right (start with «Dobla»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Dónde está el banco?"
+  },
+  {
+   "id": "506cbdca7f",
+   "es": "En el barrio",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a6dd0eede2",
+   "es": "Understand directions and plans in a conversation and a message.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e5d743725a",
+   "es": "Now put it all together: where you are going (voy al cine), where a place is (cerca de la estación, enfrente del banco) and how to get there (sigue derecho, dobla a la izquierda). Remember from unit 6: al lado de (next to) and enfrente de (opposite).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "304fadeb61",
+   "es": "The local pharmacy is nearby.",
+   "kinds": [
+    "example"
+   ],
+   "target": "La farmacia del barrio está cerca."
+  },
+  {
+   "id": "17923edb25",
+   "es": "The cinema is opposite the museum.",
+   "kinds": [
+    "example"
+   ],
+   "target": "El cine está enfrente del museo."
+  },
+  {
+   "id": "8470381c68",
+   "es": "You understand simple directions in a conversation.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e0cfb1cc69",
+   "es": "You say where you are going and where a place is.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b4cb6746da",
+   "es": "A young man asks a young woman in the street in Lima for directions.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u10-estacion"
+  },
+  {
+   "id": "a078c6f413",
+   "es": "Where does Juan want to go?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u10-estacion"
+  },
+  {
+   "id": "0f4306c989",
+   "es": "To the station",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u10-estacion"
+  },
+  {
+   "id": "f4905fae24",
+   "es": "To the bank",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f90bbc3cfb",
+   "es": "To the cinema",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f936a95ffd",
+   "es": "To the pharmacy",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "806c66ef02",
+   "es": "Juan asks “¿Dónde está la estación?”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u10-estacion"
+  },
+  {
+   "id": "272400d969",
+   "es": "What directions does Camila give?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u10-estacion"
+  },
+  {
+   "id": "a939852745",
+   "es": "Straight ahead for two blocks, then left",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u10-estacion"
+  },
+  {
+   "id": "4e95d84899",
+   "es": "Straight ahead for two blocks, then right",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "91e9c77271",
+   "es": "Turn left, then straight ahead for twelve blocks",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "033fd25818",
+   "es": "It’s far: take the bus",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3dded12d8c",
+   "es": "Camila says “Sigue derecho dos cuadras y dobla a la izquierda”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u10-estacion"
+  },
+  {
+   "id": "143c343f0c",
+   "es": "Where is the station?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u10-estacion"
+  },
+  {
+   "id": "6cbca6850d",
+   "es": "Opposite the bank",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u10-estacion"
+  },
+  {
+   "id": "2ae4a35250",
+   "es": "Next to the bank",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "881b520174",
+   "es": "Behind the bank",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bef2eb23e6",
+   "es": "Far from the bank",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8ac994150d",
+   "es": "Juan asks if it is “al lado del banco” and Camila answers “No, está enfrente del banco”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u10-estacion"
+  },
+  {
+   "id": "be7cdc8dee",
+   "es": "A text message from Sofía to her friend Martín.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u10-cine"
+  },
+  {
+   "id": "8e7547bc03",
+   "es": "Where are Sofía and Lucía going today?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u10-cine"
+  },
+  {
+   "id": "e466c40a57",
+   "es": "To the museum",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "98e7c1d596",
+   "es": "To the supermarket",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9d30fdc21a",
+   "es": "Sofía writes “Hoy vamos al cine con Lucía”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u10-cine"
+  },
+  {
+   "id": "700346ea27",
+   "es": "Where is the cinema?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u10-cine"
+  },
+  {
+   "id": "4aa6894687",
+   "es": "On Juárez Street, near the station",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u10-cine"
+  },
+  {
+   "id": "34f36a7037",
+   "es": "On Juárez Street, far from the station",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "445d90308f",
+   "es": "On Bolívar Street, near the bank",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d7a1b652d8",
+   "es": "Next to the bakery",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0f5951660c",
+   "es": "She writes “El cine está en la calle Juárez, cerca de la estación”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u10-cine"
+  },
+  {
+   "id": "6124f0a667",
+   "es": "What does Sofía do before the film?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u10-cine"
+  },
+  {
+   "id": "9136936110",
+   "es": "She goes to the bakery",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u10-cine"
+  },
+  {
+   "id": "3c9c9473a3",
+   "es": "She goes to the bank",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fd14955238",
+   "es": "She goes to the pharmacy",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "92cbe50c53",
+   "es": "She goes to Martín’s house",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "26a462397c",
+   "es": "She writes “Primero voy a la panadería y después voy al cine”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u10-cine"
+  },
+  {
+   "id": "67e5c0c25e",
+   "es": "The bakery is near the station.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "La panadería está cerca de la estación."
+  },
+  {
+   "id": "68fb19a16f",
+   "es": "Answer yes, you’re going (start with «Sí, voy»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Vas con nosotros al cine?"
+  }
+ ],
+ "stimuli": {
+  "es.stim.a1-u10-estacion": {
+   "setting": "A young man asks a young woman in the street in Lima for directions.",
+   "lines": [
+    "Juan: Perdón, ¿dónde está la estación?",
+    "Camila: Está cerca. Sigue derecho dos cuadras y dobla a la izquierda.",
+    "Juan: ¿Está al lado del banco?",
+    "Camila: No, está enfrente del banco.",
+    "Juan: ¡Muchas gracias!"
+   ]
+  },
+  "es.stim.a1-u10-cine": {
+   "setting": "A text message from Sofía to her friend Martín.",
+   "lines": [
+    "¡Hola, Martín!",
+    "Hoy vamos al cine con Lucía.",
+    "El cine está en la calle Juárez, cerca de la estación.",
+    "Primero voy a la panadería y después voy al cine.",
+    "¿Vas con nosotros?"
+   ]
+  }
+ }
+}

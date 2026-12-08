@@ -1,0 +1,1366 @@
+{
+ "unit": "a1-u16",
+ "level": "A1",
+ "titleTarget": "El clima",
+ "strings": [
+  {
+   "id": "25bf488ae0",
+   "es": "Weather and seasons",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "El clima"
+  },
+  {
+   "id": "90deeb79bf",
+   "es": "Talk about the weather with hace, llueve and hay sol, name the seasons (and see why they depend on the hemisphere) and compare places with más… que and menos… que.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "9bfab5d967",
+   "es": "You can ask and say what the weather is like, name the seasons, say what you prefer (the sea or the mountains) and compare places with más… que and menos… que.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "5c67cb02c9",
+   "es": "Hace calor · más… que",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "28881ba6f7",
+   "es": "For most weather Spanish uses hace (literally “it makes”): hace calor (it’s hot), hace frío (it’s cold), hace buen tiempo (the weather is nice). Calor and frío are nouns, so “very” is mucho: hace mucho frío. Rain and snow have their own verbs: llueve, nieva. For sun and wind use hay: hay sol, hay viento. To ask: ¿qué tiempo hace? (in many countries also ¿cómo está el clima?). Seasons take the article (el verano, el invierno, la primavera, el otoño), but after en you can drop it: en verano. Seasons depend on the hemisphere: in Mexico and Spain julio is summer and diciembre is winter; in Chile and Argentina it is the other way round. Near the equator (Colombia, Ecuador) the temperature hardly changes during the year, and people talk about rainy and dry seasons instead. To compare: más + adjective or noun + que (more… than), menos… que (less… than) and tan… como (as… as).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "904da0dffa",
+   "es": "What’s the weather like? — It’s cold and raining.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Qué tiempo hace? — Hace frío y llueve."
+  },
+  {
+   "id": "69bb295685",
+   "es": "In July it’s winter in Chile and summer in Mexico.",
+   "kinds": [
+    "example"
+   ],
+   "target": "En julio es invierno en Chile y verano en México."
+  },
+  {
+   "id": "aa7100c365",
+   "es": "It’s colder in Bariloche than in Buenos Aires.",
+   "kinds": [
+    "example"
+   ],
+   "target": "En Bariloche hace más frío que en Buenos Aires."
+  },
+  {
+   "id": "7bba84d59e",
+   "es": "what's the weather like?",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "¿qué tiempo hace?"
+  },
+  {
+   "id": "dff35238a8",
+   "es": "what is the weather like?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "¿qué tiempo hace?"
+  },
+  {
+   "id": "719b55c55c",
+   "es": "how's the weather?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "¿qué tiempo hace?"
+  },
+  {
+   "id": "3fec23e352",
+   "es": "What’s the weather like in Bogotá?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Qué tiempo hace en Bogotá?"
+  },
+  {
+   "id": "e316d5ab70",
+   "es": "it's hot",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "hace calor"
+  },
+  {
+   "id": "ced4e4898a",
+   "es": "it is hot",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "hace calor"
+  },
+  {
+   "id": "bf40e8b204",
+   "es": "It’s very hot at the beach.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "En la playa hace mucho calor."
+  },
+  {
+   "id": "22452c60e3",
+   "es": "it's cold",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "hace frío"
+  },
+  {
+   "id": "453856a23a",
+   "es": "it is cold",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "hace frío"
+  },
+  {
+   "id": "1f13d91210",
+   "es": "It’s cold in winter.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "En invierno hace frío."
+  },
+  {
+   "id": "d35c35bde3",
+   "es": "the weather is nice",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "hace buen tiempo"
+  },
+  {
+   "id": "12cbaa339c",
+   "es": "it's nice out",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "hace buen tiempo"
+  },
+  {
+   "id": "848a5667ca",
+   "es": "the weather is good",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "hace buen tiempo"
+  },
+  {
+   "id": "ebba00ac67",
+   "es": "The weather is nice today.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Hoy hace buen tiempo."
+  },
+  {
+   "id": "85da33b7dd",
+   "es": "it's raining",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "llueve"
+  },
+  {
+   "id": "5f4f8ae97f",
+   "es": "it rains",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "llueve"
+  },
+  {
+   "id": "36cefaa5c1",
+   "es": "It’s raining a lot today.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Hoy llueve mucho."
+  },
+  {
+   "id": "f559953367",
+   "es": "it's snowing",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "nieva"
+  },
+  {
+   "id": "ff3584845e",
+   "es": "it snows",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "nieva"
+  },
+  {
+   "id": "4f7fcbddad",
+   "es": "It snows in Bariloche in winter.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "En Bariloche nieva en invierno."
+  },
+  {
+   "id": "f99f996daf",
+   "es": "the sun",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "el sol"
+  },
+  {
+   "id": "27756f050e",
+   "es": "sun",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el sol"
+  },
+  {
+   "id": "9aaebdcad0",
+   "es": "It’s sunny today.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Hoy hay sol."
+  },
+  {
+   "id": "a6df811be3",
+   "es": "the wind",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el viento"
+  },
+  {
+   "id": "9b58e68145",
+   "es": "wind",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el viento"
+  },
+  {
+   "id": "afc2e637c3",
+   "es": "It’s very windy at the beach.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hay mucho viento en la playa."
+  },
+  {
+   "id": "f4727418f9",
+   "es": "the rain",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "la lluvia"
+  },
+  {
+   "id": "319b44c570",
+   "es": "rain",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la lluvia"
+  },
+  {
+   "id": "2c5b245b19",
+   "es": "I like the rain.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Me gusta la lluvia."
+  },
+  {
+   "id": "622a494d3e",
+   "es": "spring",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la primavera"
+  },
+  {
+   "id": "ef73457598",
+   "es": "the spring",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la primavera"
+  },
+  {
+   "id": "7d47e358c6",
+   "es": "The weather is nice in spring.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "En primavera hace buen tiempo."
+  },
+  {
+   "id": "e83664255c",
+   "es": "summer",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el verano"
+  },
+  {
+   "id": "0134ddff53",
+   "es": "the summer",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el verano"
+  },
+  {
+   "id": "f27c0ca918",
+   "es": "In Chile, January is summer.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "En Chile, enero es verano."
+  },
+  {
+   "id": "defae04158",
+   "es": "autumn",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el otoño"
+  },
+  {
+   "id": "2dc46af1b7",
+   "es": "fall",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el otoño"
+  },
+  {
+   "id": "5cc46cdba6",
+   "es": "the autumn",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el otoño"
+  },
+  {
+   "id": "55ed111fb8",
+   "es": "It rains a lot in autumn.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "En otoño llueve mucho."
+  },
+  {
+   "id": "30c5461fc2",
+   "es": "winter",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el invierno"
+  },
+  {
+   "id": "9da0971668",
+   "es": "the winter",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el invierno"
+  },
+  {
+   "id": "6cf60da4ce",
+   "es": "In winter I go to the mountains.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "En invierno voy a la montaña."
+  },
+  {
+   "id": "5567133725",
+   "es": "the sea",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el mar"
+  },
+  {
+   "id": "d8c5d79d03",
+   "es": "the ocean",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el mar"
+  },
+  {
+   "id": "f975e331cf",
+   "es": "I love the sea.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Me encanta el mar."
+  },
+  {
+   "id": "eb4a53240c",
+   "es": "the mountains",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la montaña"
+  },
+  {
+   "id": "aadf9c0db6",
+   "es": "the mountain",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la montaña"
+  },
+  {
+   "id": "595da2a2e1",
+   "es": "I prefer the mountains.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Prefiero la montaña."
+  },
+  {
+   "id": "832f012ac3",
+   "es": "the beach",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la playa"
+  },
+  {
+   "id": "c5df14e13a",
+   "es": "We go to the beach in summer.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vamos a la playa en verano."
+  },
+  {
+   "id": "573cc056a6",
+   "es": "more… than",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "más… que"
+  },
+  {
+   "id": "771d379e00",
+   "es": "It’s colder in Bogotá than in Cartagena.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "En Bogotá hace más frío que en Cartagena."
+  },
+  {
+   "id": "4bfe06c7a5",
+   "es": "less… than",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "menos… que"
+  },
+  {
+   "id": "6ec8447444",
+   "es": "fewer… than",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "menos… que"
+  },
+  {
+   "id": "42696a6cf2",
+   "es": "My dog is less cute than your cat.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi perro es menos lindo que tu gato."
+  },
+  {
+   "id": "df1c3efc33",
+   "es": "¿Qué tiempo hace?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "84a7c3d99c",
+   "es": "Ask about the weather and say if it is hot, cold or nice.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a550d38e2b",
+   "es": "For the weather Spanish uses hace: hace calor (it’s hot), hace frío (it’s cold), hace buen tiempo (the weather is nice). To ask: ¿qué tiempo hace? Calor and frío are nouns, so you say hace mucho calor (not muy). In an exclamation like ¡qué calor! the voice starts high and falls. Careful with the vowels: calor (heat) is not color.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f480c966ba",
+   "es": "What’s the weather like today? — It’s hot.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Qué tiempo hace hoy? — Hace calor."
+  },
+  {
+   "id": "d60466e0eb",
+   "es": "So cold! It’s very cold.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¡Qué frío! Hace mucho frío."
+  },
+  {
+   "id": "2d84c585f5",
+   "es": "You ask ¿qué tiempo hace? and answer with hace calor, hace frío or hace buen tiempo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "724bdcc41e",
+   "es": "You say “very hot” with mucho: hace mucho calor.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5748efdf1e",
+   "es": "What does “hace calor” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b7e1ae276a",
+   "es": "Spanish vowels never change: ca-lor has an a, co-lor has an o, and caro has no l.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "calor"
+  },
+  {
+   "id": "3f398bbe2a",
+   "es": "It’s very cold today.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hoy hace mucho frío."
+  },
+  {
+   "id": "566f4f854a",
+   "es": "Cold is frío: hace mucho frío.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "frío"
+  },
+  {
+   "id": "23694328b8",
+   "es": "It’s very hot.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hace mucho calor."
+  },
+  {
+   "id": "79c89f2e45",
+   "es": "Calor is a masculine noun, so you say mucho calor, not muy calor (muy goes with adjectives).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mucho"
+  },
+  {
+   "id": "1bed698cf4",
+   "es": "What’s the weather like today?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué tiempo hace hoy?"
+  },
+  {
+   "id": "e7967f8bee",
+   "es": "Weather questions use hacer: ¿qué tiempo hace?",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "hace"
+  },
+  {
+   "id": "28e5196828",
+   "es": "It's very cold today.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Hoy hace mucho frío."
+  },
+  {
+   "id": "a59eb35bcd",
+   "es": "Say it is hot (use «Hace…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué tiempo hace hoy?"
+  },
+  {
+   "id": "0097ade069",
+   "es": "Llueve, hay sol",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9eeac00ff8",
+   "es": "Talk about rain, snow, sun and wind.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "99c30b901c",
+   "es": "Rain and snow have their own verbs: llueve (it’s raining), nieva (it’s snowing). For sun and wind use hay: hay sol, hay viento (you’ll also hear hace sol). La lluvia is the rain. The ll of llueve and lluvia sounds like the y in English yes. Spanish has an even rhythm: every syllable gets about the same time, llue-ve, llu-via.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "dada26d52e",
+   "es": "It’s sunny, but it’s cold.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Hay sol, pero hace frío."
+  },
+  {
+   "id": "8b3180e425",
+   "es": "You say llueve and nieva for rain and snow.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "798e71d598",
+   "es": "You say hay sol and hay viento for sun and wind.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e7c9078858",
+   "es": "What does “llueve” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d6927ba34b",
+   "es": "Hay sol = it’s sunny (literally “there is sun”). You can also say hace sol.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "hay"
+  },
+  {
+   "id": "52cb1b12ef",
+   "es": "What does “la lluvia” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "25895830d2",
+   "es": "It snows a lot in Bariloche.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "En Bariloche nieva mucho."
+  },
+  {
+   "id": "9ca2e0efc0",
+   "es": "Nieva is it snows; llueve is it rains.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "nieva"
+  },
+  {
+   "id": "6d25175958",
+   "es": "I don’t like the rain.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "No me gusta la lluvia."
+  },
+  {
+   "id": "4e0376e7ec",
+   "es": "It's sunny, but it's cold.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Hay sol, pero hace frío."
+  },
+  {
+   "id": "931b3e85c7",
+   "es": "Say it is raining and windy (use «Llueve y hay…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué tiempo hace hoy?"
+  },
+  {
+   "id": "4f6e6d1144",
+   "es": "Las estaciones",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "21b823ecfc",
+   "es": "Name the seasons and say when they are in different countries.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "85fa00fa93",
+   "es": "The seasons take the article: el verano, el otoño, el invierno, la primavera. After en you can drop it: en verano, en invierno. The seasons depend on the hemisphere. In the north (Mexico, Spain, the US) enero is winter and julio is summer. In the south (Chile, Argentina, Uruguay) it is the other way round: enero is summer and julio is winter, so spring starts in septiembre. Near the equator, in Colombia or Ecuador, people talk more about the rainy and the dry season. The ñ in otoño sounds like the ny in canyon.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2235379c1c",
+   "es": "In January it’s summer in Chile.",
+   "kinds": [
+    "example"
+   ],
+   "target": "En enero es verano en Chile."
+  },
+  {
+   "id": "10b08e0656",
+   "es": "You know the four seasons with their article.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f33d4ab891",
+   "es": "You know that the seasons depend on the hemisphere: enero is summer in Chile and winter in Mexico.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "71562cd129",
+   "es": "What does “el invierno” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "364323c4e7",
+   "es": "In Santiago (Chile), January is summer.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "En Santiago, enero es verano."
+  },
+  {
+   "id": "9a71b5da10",
+   "es": "Santiago de Chile is in the southern hemisphere, so January is summer and July is winter. In Mexico City it would be invierno.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "verano"
+  },
+  {
+   "id": "b14aec7707",
+   "es": "What does “el otoño” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "eef5ec3184",
+   "es": "I like spring.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Me gusta la primavera."
+  },
+  {
+   "id": "435e1d8c02",
+   "es": "Primavera is feminine: la primavera. The other seasons are masculine.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "la"
+  },
+  {
+   "id": "fdc0a7b014",
+   "es": "In July it is winter in Chile.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "En julio es invierno en Chile."
+  },
+  {
+   "id": "4bc5c3e592",
+   "es": "Say no, you prefer summer (use «No, prefiero…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Te gusta el invierno?"
+  },
+  {
+   "id": "1618bb74ac",
+   "es": "Más… que, menos… que",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "44456b2072",
+   "es": "Compare places and say where you prefer to go.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "35612ef392",
+   "es": "To compare: más + word + que (more… than) and menos + word + que (less… than): en Bogotá hace más frío que en Cartagena (Bogotá is high in the mountains; Cartagena is on the Caribbean coast). To say two things are equal: tan + adjective + como (as… as). To ask a friend what they prefer: ¿prefieres el mar o la montaña? (preferir changes e to ie: prefiero, prefieres). Listen to the ends of mar (sea), mal (bad) and más (more).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6b099fe7e3",
+   "es": "The beach is as nice as the mountains.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "La playa es tan linda como la montaña."
+  },
+  {
+   "id": "03d7d69fbf",
+   "es": "You compare with más… que, menos… que and tan… como.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "85061c94f0",
+   "es": "You talk about the sea, the beach and the mountains.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "141c6e92da",
+   "es": "What does “la playa” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "497693fd33",
+   "es": "Colder than = más frío que. Menos frío que would be less cold.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "más"
+  },
+  {
+   "id": "fec4194fa5",
+   "es": "Mar ends in a tapped r, mal in an l and más in an s.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mar"
+  },
+  {
+   "id": "7b4a4f4d61",
+   "es": "It’s less cold in the north than in the south.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "En el norte hace menos frío que en el sur."
+  },
+  {
+   "id": "61d454642d",
+   "es": "Less… than = menos… que. In Chile or Argentina the south is colder than the north (in Mexico or Spain it is usually the other way round).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "menos"
+  },
+  {
+   "id": "56b489c4a4",
+   "es": "As… as = tan… como. With más or menos you need que, not como.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tan"
+  },
+  {
+   "id": "18e16eb11e",
+   "es": "The sea is nicer than the city.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "El mar es más lindo que la ciudad."
+  },
+  {
+   "id": "3601bbb5fd",
+   "es": "Say you prefer the sea (use «Prefiero…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Prefieres el mar o la montaña?"
+  },
+  {
+   "id": "562550a24f",
+   "es": "¿Cómo está el clima?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "dff66d9ba1",
+   "es": "Understand the weather in a phone call and a postcard.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e6f4214449",
+   "es": "In much of Latin America you’ll also hear ¿cómo está el clima? for “what’s the weather like?” (strictly, el clima is the climate and el tiempo the weather). Put it together: hace calor or frío, llueve, nieva, hay sol, and compare places with más… que. Remember: when it is summer in Mexico or Spain, it is winter in Chile and Argentina.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "04a13365e1",
+   "es": "In Cartagena it’s hot and sunny.",
+   "kinds": [
+    "example"
+   ],
+   "target": "En Cartagena hace calor y hay sol."
+  },
+  {
+   "id": "fea011cb68",
+   "es": "It snows more in Bariloche than in Santiago.",
+   "kinds": [
+    "example"
+   ],
+   "target": "En Bariloche nieva más que en Santiago."
+  },
+  {
+   "id": "e56324173e",
+   "es": "You understand the weather in a conversation and a postcard.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ead1aabf58",
+   "es": "You describe the day and compare two places.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e685a02fe6",
+   "es": "In January, Camila sends a postcard to her friend Diego from the seaside in Chile.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u16-postal"
+  },
+  {
+   "id": "70e4e87ec9",
+   "es": "Where is Camila?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u16-postal"
+  },
+  {
+   "id": "8685b03ca2",
+   "es": "At the beach in Viña del Mar, with her family",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u16-postal"
+  },
+  {
+   "id": "bb4ecc79e4",
+   "es": "In the mountains in Bariloche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "67ec42e322",
+   "es": "At home in Santiago",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2f829729ba",
+   "es": "In the city, at work",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "121813a760",
+   "es": "She writes “Estoy en Viña del Mar con mi familia” and “vamos a la playa”. In January it is summer in Chile.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u16-postal"
+  },
+  {
+   "id": "31d09ce485",
+   "es": "What is the weather like?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u16-postal"
+  },
+  {
+   "id": "f65e9921ed",
+   "es": "Very hot and sunny",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u16-postal"
+  },
+  {
+   "id": "df9f6fd115",
+   "es": "Cold and rainy",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "54f3dc5cf6",
+   "es": "Windy and cold",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1e4e516dd2",
+   "es": "It’s snowing",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b2ff6bca3c",
+   "es": "She writes “hace mucho calor” and “Hay sol todos los días”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u16-postal"
+  },
+  {
+   "id": "91fef8c67b",
+   "es": "What does Camila think of the sea?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u16-postal"
+  },
+  {
+   "id": "bfc07f040f",
+   "es": "It is nicer than the city",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u16-postal"
+  },
+  {
+   "id": "6c270d5ab3",
+   "es": "It is less nice than the city",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9c01582025",
+   "es": "It is too cold",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7c9c9d4e73",
+   "es": "She doesn’t like it",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b80d9884f0",
+   "es": "She writes “¡El mar es más lindo que la ciudad!”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u16-postal"
+  },
+  {
+   "id": "c864dd60fa",
+   "es": "In July, Martín, who lives in Mexico City, calls his friend Valentina, who is on holiday in Bariloche, in the south of Argentina.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u16-llamada"
+  },
+  {
+   "id": "13dd06d107",
+   "es": "What is the weather like in Bariloche?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u16-llamada"
+  },
+  {
+   "id": "b2c97b9ea9",
+   "es": "Very cold, and it’s snowing",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u16-llamada"
+  },
+  {
+   "id": "6339e0409c",
+   "es": "Hot and sunny",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "35aba59428",
+   "es": "It’s raining",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "93ec8a2924",
+   "es": "Nice and warm",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "65f6ba3d93",
+   "es": "Valentina says “¡Hace mucho frío! Hoy nieva”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u16-llamada"
+  },
+  {
+   "id": "89fe9d4141",
+   "es": "What is the weather like in Mexico City?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u16-llamada"
+  },
+  {
+   "id": "7280e768ba",
+   "es": "It’s very cold",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "902abbc7bd",
+   "es": "It’s windy",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e248052f7a",
+   "es": "Martín says “Acá es verano, pero llueve mucho”: July is summer, and the rainy season, in Mexico City.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u16-llamada"
+  },
+  {
+   "id": "5014519604",
+   "es": "Where is it colder?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u16-llamada"
+  },
+  {
+   "id": "2a01e42326",
+   "es": "In Bariloche",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u16-llamada"
+  },
+  {
+   "id": "e6c8c6d01e",
+   "es": "In Mexico City",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d23d502965",
+   "es": "It’s the same",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7db1892bae",
+   "es": "Martín says “hace menos frío que en Bariloche”: Mexico City is less cold.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u16-llamada"
+  },
+  {
+   "id": "c60f912236",
+   "es": "It’s so hot today! It’s very sunny.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¡Qué calor hace hoy! Hay mucho sol."
+  },
+  {
+   "id": "e7081a9dbc",
+   "es": "¡Qué calor hace! = it’s so hot! In an exclamation the voice falls at the end.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "calor"
+  },
+  {
+   "id": "68564a65cf",
+   "es": "It's colder in the mountains than at the beach.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "En la montaña hace más frío que en la playa."
+  },
+  {
+   "id": "64669e77f8",
+   "es": "Say the weather is nice and sunny (use «Hace buen tiempo y…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cómo está el clima?"
+  }
+ ],
+ "stimuli": {
+  "es.stim.a1-u16-postal": {
+   "setting": "In January, Camila sends a postcard to her friend Diego from the seaside in Chile.",
+   "lines": [
+    "¡Hola, Diego!",
+    "Estoy en Viña del Mar con mi familia.",
+    "Es enero y hace mucho calor.",
+    "Hay sol todos los días.",
+    "Por la mañana vamos a la playa.",
+    "¡El mar es más lindo que la ciudad!",
+    "Hasta luego, Camila"
+   ]
+  },
+  "es.stim.a1-u16-llamada": {
+   "setting": "In July, Martín, who lives in Mexico City, calls his friend Valentina, who is on holiday in Bariloche, in the south of Argentina.",
+   "lines": [
+    "Martín: ¡Hola, Valentina! ¿Qué tiempo hace en Bariloche?",
+    "Valentina: ¡Hace mucho frío! Hoy nieva. ¿Y en México?",
+    "Martín: Acá es verano, pero llueve mucho.",
+    "Valentina: ¿Y hace frío?",
+    "Martín: Un poco, pero hace menos frío que en Bariloche.",
+    "Valentina: ¡Me encanta el invierno en la montaña!"
+   ]
+  }
+ }
+}

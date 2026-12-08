@@ -1,0 +1,1423 @@
+{
+ "unit": "a2-u03",
+ "level": "A2",
+ "titleTarget": "Restaurante y hotel",
+ "strings": [
+  {
+   "id": "87ac21b46b",
+   "es": "Restaurant and hotel",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Restaurante y hotel"
+  },
+  {
+   "id": "483cdb0663",
+   "es": "Book a table or a hotel room, order politely with me gustaría, ¿podría…? and ¿me trae…?, understand the menu and the set menu, say how you want your steak and ask for the bill.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "67b93f5804",
+   "es": "You can book a hotel room or a table, ask what is included, order a meal politely in a restaurant, say how you like your meat and ask for the bill.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "489ba21924",
+   "es": "Polite requests: me gustaría, ¿podría…?, ¿me trae…?",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "8db77c314d",
+   "es": "With waiters and hotel staff you usually speak politely, with usted (some young people use tú with a waiter, but usted is always safe). Me gustaría (I would like) is the conditional of me gusta and goes with an infinitive or a noun: me gustaría reservar una mesa, me gustaría un café. ¿Podría…? (could you…?, usted) goes with an infinitive: ¿podría traer agua? A pronoun can join the end of the infinitive: ¿podría traerme la cuenta? (bring me). In a restaurant people very often order with a simple present question: ¿me trae…? (literally “do you bring me…?”). Quisiera, which you already know, works too. Say these requests softly, with the voice rising at the end: that intonation is part of being polite in Spanish.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "cb648d88d9",
+   "es": "I would like to book a double room.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Me gustaría reservar una habitación doble."
+  },
+  {
+   "id": "eef5f0cb3e",
+   "es": "Could you bring me the bill, please?",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "¿Podría traerme la cuenta, por favor?"
+  },
+  {
+   "id": "786cd6d3e1",
+   "es": "Could you bring me the menu, please?",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "¿Me trae la carta, por favor?"
+  },
+  {
+   "id": "b54309d3aa",
+   "es": "to book",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "reservar"
+  },
+  {
+   "id": "667ecf4e97",
+   "es": "to reserve",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "reservar"
+  },
+  {
+   "id": "87a15d5060",
+   "es": "I want to book a table for two.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Quiero reservar una mesa para dos."
+  },
+  {
+   "id": "cc1fd265dd",
+   "es": "the double room",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la habitación doble"
+  },
+  {
+   "id": "a029a325c1",
+   "es": "I’d like a double room, please.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Quisiera una habitación doble, por favor."
+  },
+  {
+   "id": "85e5ec1612",
+   "es": "per night",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "por noche"
+  },
+  {
+   "id": "4cc12e1c9b",
+   "es": "a night",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "por noche"
+  },
+  {
+   "id": "7c04e9bf50",
+   "es": "The room costs 70,000 pesos per night.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "La habitación cuesta 70.000 pesos por noche."
+  },
+  {
+   "id": "7f0f70e643",
+   "es": "included",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "incluido"
+  },
+  {
+   "id": "95353a509d",
+   "es": "Breakfast is included.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "El desayuno está incluido."
+  },
+  {
+   "id": "b24ccab702",
+   "es": "the menu",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la carta"
+  },
+  {
+   "id": "ccd4e042df",
+   "es": "the set menu",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el menú del día"
+  },
+  {
+   "id": "d9326d2872",
+   "es": "the daily special",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el menú del día"
+  },
+  {
+   "id": "0f3178e4fd",
+   "es": "The set menu has a starter, a main course and a dessert.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "El menú del día tiene entrada, plato principal y postre."
+  },
+  {
+   "id": "f650f5e605",
+   "es": "the starter",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "la entrada"
+  },
+  {
+   "id": "7bce87fbb2",
+   "es": "the appetizer",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la entrada"
+  },
+  {
+   "id": "8aef1495b2",
+   "es": "As a starter, I’d like an empanada.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "De entrada, quisiera una empanada."
+  },
+  {
+   "id": "a5e8a33e4a",
+   "es": "the main course",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "el plato principal"
+  },
+  {
+   "id": "dab11f1898",
+   "es": "the main dish",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el plato principal"
+  },
+  {
+   "id": "183fe69fc6",
+   "es": "For the main course, fish with vegetables.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "De plato principal, pescado con verduras."
+  },
+  {
+   "id": "3f4614df31",
+   "es": "the dessert",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "el postre"
+  },
+  {
+   "id": "6084392347",
+   "es": "dessert",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el postre"
+  },
+  {
+   "id": "9ea7218e14",
+   "es": "For dessert I want a flan with dulce de leche.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "De postre quiero un flan con dulce de leche."
+  },
+  {
+   "id": "4d39aea773",
+   "es": "the bill",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "la cuenta"
+  },
+  {
+   "id": "807201f678",
+   "es": "the check",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la cuenta"
+  },
+  {
+   "id": "31b7ae75f7",
+   "es": "The bill, please.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La cuenta, por favor."
+  },
+  {
+   "id": "0637d50b07",
+   "es": "the tip",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la propina"
+  },
+  {
+   "id": "9d7c1bbce2",
+   "es": "The tip isn’t included.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "La propina no está incluida."
+  },
+  {
+   "id": "08b7578f08",
+   "es": "I would like to",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "me gustaría"
+  },
+  {
+   "id": "9741b7268d",
+   "es": "I would like to book a table.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Me gustaría reservar una mesa."
+  },
+  {
+   "id": "eb8de150ab",
+   "es": "could you…?, formal",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "¿podría…?"
+  },
+  {
+   "id": "a40b285192",
+   "es": "Could you bring some water, please?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Podría traer agua, por favor?"
+  },
+  {
+   "id": "5fd118db74",
+   "es": "could you bring me…?, formal",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "¿me trae…?"
+  },
+  {
+   "id": "92e9dbfff6",
+   "es": "Could you bring me a coffee, please?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Me trae un café, por favor?"
+  },
+  {
+   "id": "68c3316999",
+   "es": "the elevator",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "el ascensor"
+  },
+  {
+   "id": "5c14a83390",
+   "es": "the lift",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el ascensor"
+  },
+  {
+   "id": "d508300840",
+   "es": "The elevator is on the right.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El ascensor está a la derecha."
+  },
+  {
+   "id": "0181233838",
+   "es": "the floor",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "el piso"
+  },
+  {
+   "id": "b2809cb45e",
+   "es": "the storey",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el piso"
+  },
+  {
+   "id": "5219c10d35",
+   "es": "My room is on the fourth floor.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Mi habitación está en el cuarto piso."
+  },
+  {
+   "id": "4b9b322057",
+   "es": "medium (steak)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "término medio"
+  },
+  {
+   "id": "36bd08496a",
+   "es": "I want the meat medium.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Quiero la carne término medio."
+  },
+  {
+   "id": "7f12b1e701",
+   "es": "well done (steak)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "bien cocido"
+  },
+  {
+   "id": "854b4dd520",
+   "es": "The steak well done, please.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El bistec bien cocido, por favor."
+  },
+  {
+   "id": "42432a8ef2",
+   "es": "Me gustaría…, ¿podría…?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c256d361dd",
+   "es": "Make polite requests in a restaurant or a hotel.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e23b956efa",
+   "es": "Three polite ways to ask for something: me gustaría + infinitive or noun (I would like): me gustaría reservar una mesa; ¿podría + infinitive? (could you…?, with usted): ¿podría traer agua?; and ¿me trae…? (could you bring me…?), the everyday way to order: ¿me trae un café? Me gusta is I like in general; me gustaría is a request. Reservar is to book. Say requests softly, with the voice rising at the end; the single r in podría and traer is a quick tap, like the tt in American butter.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6243b44f8c",
+   "es": "I would like to book a table for two.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Me gustaría reservar una mesa para dos."
+  },
+  {
+   "id": "84a1eb2a59",
+   "es": "You ask politely with me gustaría, ¿podría…? and ¿me trae…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "85796ba7c2",
+   "es": "You book a table with reservar and ask for la cuenta.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b7d281d4bf",
+   "es": "What does “me gustaría” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9d87dc831f",
+   "es": "I would like to book a table for Saturday.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Me gustaría reservar una mesa para el sábado."
+  },
+  {
+   "id": "27fc30db62",
+   "es": "Me gustaría (I would like) is a polite request. Me gusta is I like, in general; me encanta is I love.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "gustaría"
+  },
+  {
+   "id": "991e316d6e",
+   "es": "Could you bring a little water, please?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Podría traer un poco de agua, por favor?"
+  },
+  {
+   "id": "a7f207760b",
+   "es": "¿Podría + infinitive? asks someone (usted) to do something: could you…? Quiero and me gustaría talk about what you want to do yourself.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Podría"
+  },
+  {
+   "id": "4dd81764ee",
+   "es": "What does “reservar” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "13ba1fdd81",
+   "es": "to pay",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cf63fb9eb7",
+   "es": "to order",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1d26d9e883",
+   "es": "Ask the waiter politely to bring you a coffee (start with «¿Me trae»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Buenas noches. ¿Qué quiere tomar?"
+  },
+  {
+   "id": "1964098d2c",
+   "es": "Una habitación doble",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "131f87b3c8",
+   "es": "Book a hotel room and ask about the price, what is included and the floor.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f96c5959e2",
+   "es": "At a hotel you ask for una habitación doble (a double room). Prices are given por noche (per night). Incluido agrees like any adjective: el desayuno está incluido, la bebida está incluida. Floors are pisos: el primer piso, el tercer piso; the ground floor is la planta baja. El ascensor is the elevator. Habitación has a silent h, and the stress falls on the last syllable: -ción.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "81c5d6c18f",
+   "es": "You book a room and ask about the price por noche.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "199445c7cc",
+   "es": "You ask whether something is incluido and on which piso the room is.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7e00fb7cb0",
+   "es": "What does “la habitación doble” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a12ee4013d",
+   "es": "Per night is por noche. In the same way: por persona, por día.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "por"
+  },
+  {
+   "id": "021b957952",
+   "es": "Juan phones a hotel in Santiago, Chile, to book a room.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a2-u3-reserva"
+  },
+  {
+   "id": "fc5bb80d7e",
+   "es": "What does Juan want to book?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u3-reserva"
+  },
+  {
+   "id": "a9d3861570",
+   "es": "A double room for Friday and Saturday",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u3-reserva"
+  },
+  {
+   "id": "2c86503664",
+   "es": "A double room for Saturday and Sunday",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7fb9ccac7b",
+   "es": "A single room for Friday",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3f6af7b95b",
+   "es": "A table for two on Friday",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c66acfe746",
+   "es": "Juan says “Me gustaría reservar una habitación doble para el viernes y el sábado”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u3-reserva"
+  },
+  {
+   "id": "94cef13269",
+   "es": "Is breakfast included?",
+   "kinds": [
+    "context.question",
+    "exercise.source"
+   ],
+   "target": "es.stim.a2-u3-reserva"
+  },
+  {
+   "id": "d57d772238",
+   "es": "Yes, it is included",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u3-reserva"
+  },
+  {
+   "id": "9cbc78842c",
+   "es": "No, it costs extra",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0847bab3f0",
+   "es": "Only on Saturday",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "53eff17ad7",
+   "es": "The receptionist doesn’t know",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2f27c4fd82",
+   "es": "The receptionist answers “Sí, el desayuno está incluido”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u3-reserva"
+  },
+  {
+   "id": "5e9c691d24",
+   "es": "Where is the room?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u3-reserva"
+  },
+  {
+   "id": "b927733d7b",
+   "es": "On the third floor, next to the elevator",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u3-reserva"
+  },
+  {
+   "id": "3419aac20a",
+   "es": "On the third floor, opposite the elevator",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b4b83eaf58",
+   "es": "On the first floor, next to the elevator",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e645b2a571",
+   "es": "On the ground floor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7afb10a130",
+   "es": "She says “La habitación está en el tercer piso, al lado del ascensor”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u3-reserva"
+  },
+  {
+   "id": "7d0bb271b3",
+   "es": "El piso is the floor (level) of a building: el cuarto piso, the fourth floor.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "piso"
+  },
+  {
+   "id": "a3d6278e8d",
+   "es": "Say you would like to book a double room (start with «Me gustaría»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hotel Los Andes, buenas tardes."
+  },
+  {
+   "id": "a58968d2ab",
+   "es": "La carta y el menú del día",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "741e3e6906",
+   "es": "Understand the menu and order a starter, a main course and a dessert.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "22256e2e1b",
+   "es": "La carta is the full menu. El menú del día is a set menu at a fixed price, very common at lunchtime: una entrada (a starter; careful, entrada also means entrance or ticket), un plato principal and un postre. To order each course: de entrada…, de plato principal…, de postre… Classics across Latin America: empanadas as a starter and flan for dessert (in Argentina and Uruguay, flan con dulce de leche). Note the written accent of menú: the stress falls on the last syllable.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "fbacf1f159",
+   "es": "As a starter, an empanada.",
+   "kinds": [
+    "example"
+   ],
+   "target": "De entrada, una empanada."
+  },
+  {
+   "id": "b1ff01025c",
+   "es": "For dessert, a flan with dulce de leche.",
+   "kinds": [
+    "example"
+   ],
+   "target": "De postre, un flan con dulce de leche."
+  },
+  {
+   "id": "c153d766b0",
+   "es": "You tell la carta from el menú del día.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "008d11f87e",
+   "es": "You order each course with de entrada, de plato principal and de postre.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "56cf1b8c6f",
+   "es": "What does “la carta” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "42a75d3974",
+   "es": "For dessert, I’d like a flan with dulce de leche.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "De postre, quisiera un flan con dulce de leche."
+  },
+  {
+   "id": "283c36da80",
+   "es": "Flan is a dessert: de postre. La entrada is the starter; la carta, the menu.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "postre"
+  },
+  {
+   "id": "a536a844bc",
+   "es": "El menú del día is the set menu, with several courses at a fixed price.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "menú"
+  },
+  {
+   "id": "e86f038da5",
+   "es": "What does “la entrada” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f9523a7c86",
+   "es": "For the main course I want fish with vegetables.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "De plato principal quiero pescado con verduras."
+  },
+  {
+   "id": "4f28cb8dca",
+   "es": "Order an empanada as a starter (start with «De entrada»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué quiere de entrada?"
+  },
+  {
+   "id": "a4f79de3c4",
+   "es": "I would like the set menu, please.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Me gustaría el menú del día, por favor."
+  },
+  {
+   "id": "5d71a000f0",
+   "es": "Término medio o bien cocido",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "47896c217d",
+   "es": "Say how you want your meat and understand what is included and the tip.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4fc82cbc8f",
+   "es": "When you order meat, the waiter asks how you want it: término medio (medium, pink inside) or bien cocido (well done); for rare, say poco cocido. Cocido agrees with the noun: el bistec bien cocido, la carne bien cocida, but término medio never changes. In Spain and Argentina you will also hear a punto for medium. La propina (the tip) is often not included in la cuenta; around 10 % is usual in much of Latin America (in Mexico, 10 to 15 %).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8156d25ac0",
+   "es": "The steak medium, please.",
+   "kinds": [
+    "example"
+   ],
+   "target": "El bistec término medio, por favor."
+  },
+  {
+   "id": "0a32b9bffb",
+   "es": "You order your meat término medio or bien cocido.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "915d4143f5",
+   "es": "You know that la propina is not usually included.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "73401dc7f0",
+   "es": "What does “término medio” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "13cc8c3267",
+   "es": "rare (steak)",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e272deecde",
+   "es": "cold",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d2228b971b",
+   "es": "I want the steak medium, not too well done.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quiero el bistec término medio, no muy cocido."
+  },
+  {
+   "id": "94f34eca23",
+   "es": "Término medio is medium, pink inside; bien cocido is well done, the opposite of what this person wants.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "término medio"
+  },
+  {
+   "id": "b3fdae0714",
+   "es": "The set lunch menu on the board of a small restaurant in Bogotá.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a2-u3-menu"
+  },
+  {
+   "id": "b051fcb266",
+   "es": "What drinks come with the set menu?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u3-menu"
+  },
+  {
+   "id": "c053d3faf4",
+   "es": "Water or wine",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u3-menu"
+  },
+  {
+   "id": "7126dc0c7c",
+   "es": "Only water",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e20ddae5d4",
+   "es": "Coffee or tea",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d1d279484f",
+   "es": "None: drinks are extra",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f075191e87",
+   "es": "The menu says “Pan y bebida incluidos: agua o vino”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u3-menu"
+  },
+  {
+   "id": "a3ceaa133b",
+   "es": "What do you have to pay on top of the menu price?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u3-menu"
+  },
+  {
+   "id": "0a1d0a9e49",
+   "es": "The tip",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u3-menu"
+  },
+  {
+   "id": "95d11ec0e7",
+   "es": "The bread",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a402bb4c78",
+   "es": "The dessert",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "99f3dbebce",
+   "es": "The drink",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "648ebcdad4",
+   "es": "The last line says “La propina no está incluida”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u3-menu"
+  },
+  {
+   "id": "15f118df95",
+   "es": "In Chile, the tip is about ten per cent.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "En Chile, la propina es más o menos el diez por ciento."
+  },
+  {
+   "id": "0bd87c459e",
+   "es": "La propina is the tip, usually around 10 % of la cuenta (the bill).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "propina"
+  },
+  {
+   "id": "e1472d88e9",
+   "es": "What does “la propina” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "020b4636e8",
+   "es": "Say you want it medium (start with «Término medio»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cómo quiere la carne?"
+  },
+  {
+   "id": "8dc91a59e0",
+   "es": "Is the tip included?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "¿La propina está incluida?"
+  },
+  {
+   "id": "d78aabf5a3",
+   "es": "En el restaurante",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7853e6b871",
+   "es": "Follow a conversation with a waiter and order a whole meal.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "eee650d7df",
+   "es": "Dinner times vary: in Mexico City or Bogotá many people have dinner around eight, while in Buenos Aires or Madrid restaurants fill up after nine or ten. The waiter is el mesero or la mesera (in Spain, el camarero); to call them, make eye contact, raise your hand or say disculpe. A typical order: a steak (un bistec) with fries (papas fritas), a drink (agua con gas or sin gas, or wine) and a dessert. Finish with ¿podría traerme la cuenta?, said softly and rising at the end.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a511408bcb",
+   "es": "Could you bring me a still water?",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Me trae un agua sin gas?"
+  },
+  {
+   "id": "2a918d285a",
+   "es": "Could you bring me the bill?",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Podría traerme la cuenta?"
+  },
+  {
+   "id": "de0520635e",
+   "es": "You follow a waiter’s questions and answer them politely.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a74b79b8aa",
+   "es": "You order a full meal and ask for the bill.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "de9d239493",
+   "es": "Martín orders dinner at a restaurant in Mexico City.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a2-u3-parrilla"
+  },
+  {
+   "id": "c7eb77ffd7",
+   "es": "How does Martín want his steak?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u3-parrilla"
+  },
+  {
+   "id": "8e588cd187",
+   "es": "Medium",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u3-parrilla"
+  },
+  {
+   "id": "291d2a9756",
+   "es": "Rare",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bd4c2cbfd0",
+   "es": "Well done",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ed3a7cbd45",
+   "es": "The waiter asks “¿Término medio o bien cocida?” and Martín answers “Término medio, por favor”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u3-parrilla"
+  },
+  {
+   "id": "92b463a8ec",
+   "es": "What does Martín ask for to drink?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u3-parrilla"
+  },
+  {
+   "id": "a4ddd80855",
+   "es": "Still water",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u3-parrilla"
+  },
+  {
+   "id": "bb1955db12",
+   "es": "Sparkling water",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fa95335efc",
+   "es": "Red wine",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b8ba27fbab",
+   "es": "A coffee",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2a947ab551",
+   "es": "He says “¿Me trae también un agua sin gas?”: sin gas means still.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u3-parrilla"
+  },
+  {
+   "id": "ab8417d7ce",
+   "es": "What does Martín ask for at the end?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u3-parrilla"
+  },
+  {
+   "id": "21ecbafd2f",
+   "es": "The bill",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u3-parrilla"
+  },
+  {
+   "id": "29a40e92c6",
+   "es": "The menu",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3ca70db631",
+   "es": "Another dessert",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "58d3ee5fe7",
+   "es": "After the dessert he asks “¿podría traerme la cuenta?”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u3-parrilla"
+  },
+  {
+   "id": "1193cec4ec",
+   "es": "Could you bring me a still water, please?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Me trae un agua sin gas, por favor?"
+  },
+  {
+   "id": "b3f497ffe0",
+   "es": "¿Me trae…? (could you bring me…?) is the usual way to order with usted.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "trae"
+  },
+  {
+   "id": "cdf6850abf",
+   "es": "How would you like the meat: medium or well done?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cómo quiere la carne: término medio o bien cocida?"
+  },
+  {
+   "id": "6ac9322785",
+   "es": "Bien cocida (well done) agrees with la carne, so it ends in -a; cocido goes with el bistec. Incluida means included.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "cocida"
+  },
+  {
+   "id": "21709cec84",
+   "es": "What does “¿podría…?” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f71d00137b",
+   "es": "Say yes, a flan with dulce de leche, please (start with «Sí»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Quiere postre?"
+  },
+  {
+   "id": "c78c322f1d",
+   "es": "Good evening. I would like to book a table for two for tonight.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Buenas noches. Me gustaría reservar una mesa para dos para esta noche."
+  },
+  {
+   "id": "8d00f1e297",
+   "es": "Book a hotel room",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "b91f708cd3",
+   "es": "Write to a hotel to book a room: for how many nights, what kind of room and one polite question. Use usted.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "1854064907",
+   "es": "You ask politely (me gustaría, quisiera, ¿podría…?)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "5d63db62cb",
+   "es": "You say what you want to book (reservar una habitación…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "32f327870e",
+   "es": "I use usted forms: ¿podría…?",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "d54bb59dcf",
+   "es": "I use me gustaría or quisiera to ask politely.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "es.stim.a2-u3-reserva": {
+   "setting": "Juan phones a hotel in Santiago, Chile, to book a room.",
+   "lines": [
+    "Valentina: Hotel Los Andes, buenas tardes.",
+    "Juan: Buenas tardes. Me gustaría reservar una habitación doble para el viernes y el sábado.",
+    "Valentina: ¡Cómo no! Son 70.000 pesos por noche.",
+    "Juan: ¿El desayuno está incluido?",
+    "Valentina: Sí, el desayuno está incluido. La habitación está en el tercer piso, al lado del ascensor.",
+    "Juan: Muy bien, gracias. Me llamo Juan Pérez."
+   ]
+  },
+  "es.stim.a2-u3-menu": {
+   "setting": "The set lunch menu on the board of a small restaurant in Bogotá.",
+   "lines": [
+    "Menú del día: $15.000",
+    "Entrada: empanada de carne o ensalada.",
+    "Plato principal: bistec con papas fritas o pescado con verduras.",
+    "Postre: flan o helado.",
+    "Pan y bebida incluidos: agua o vino.",
+    "La propina no está incluida."
+   ]
+  },
+  "es.stim.a2-u3-parrilla": {
+   "setting": "Martín orders dinner at a restaurant in Mexico City.",
+   "lines": [
+    "Mesero: Buenas noches. ¿Quiere la carta o el menú del día?",
+    "Martín: La carta, por favor. Me gustaría un bistec con papas fritas.",
+    "Mesero: ¿Cómo quiere la carne? ¿Término medio o bien cocida?",
+    "Martín: Término medio, por favor. ¿Me trae también un agua sin gas?",
+    "Mesero: ¡Cómo no! ¿Y de postre?",
+    "Martín: Un flan con dulce de leche. Y después, ¿podría traerme la cuenta?"
+   ]
+  }
+ }
+}

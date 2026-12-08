@@ -1,0 +1,1397 @@
+{
+ "unit": "a2-u08",
+ "level": "A2",
+ "titleTarget": "La salud",
+ "strings": [
+  {
+   "id": "55898449eb",
+   "es": "Health",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "La salud"
+  },
+  {
+   "id": "6f37c24d98",
+   "es": "Say what hurts (me duele, me duelen), how you feel and that you are sick, understand a doctor, give advice with the imperative (descansa, no tomes) and wish someone well.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "6a428c5d2e",
+   "es": "You can say what hurts and how you feel, understand a doctor’s questions and instructions, give a friend simple health advice and wish someone a quick recovery.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "4e938ab09e",
+   "es": "Me duele / me duelen · the imperative",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "1b441eef3e",
+   "es": "Doler works like gustar: the thing that hurts is the subject, so it is me duele with one thing and me duelen with more than one (me duele la cabeza, me duelen los dientes). Spanish uses the article, not my, with parts of the body: me duele la espalda. To give advice to a friend, use the tú imperative. For regular verbs it looks just like the él / ella form of the present: descansar → descansa, tomar → toma, beber → bebe. The negative uses a different form, with the “opposite” vowel: -ar verbs take -es (no tomes, no descanses) and -er / -ir verbs take -as (no comas); some verbs keep the irregular stem of yo (salgo → no salgas). With usted, the vowel also swaps: tome, descanse, beba, no tome.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "a92677163b",
+   "es": "I have a headache and my teeth hurt.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Me duele la cabeza y me duelen los dientes."
+  },
+  {
+   "id": "9e60c7d131",
+   "es": "Rest and drink lots of water.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Descansa y toma mucha agua."
+  },
+  {
+   "id": "778fb90572",
+   "es": "Don’t go out today: you have a fever.",
+   "kinds": [
+    "example"
+   ],
+   "target": "No salgas hoy: tienes fiebre."
+  },
+  {
+   "id": "db31235829",
+   "es": "it hurts",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "me duele"
+  },
+  {
+   "id": "be666a0358",
+   "es": "my… hurts",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "me duele"
+  },
+  {
+   "id": "0303528602",
+   "es": "I have a headache.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Me duele la cabeza."
+  },
+  {
+   "id": "ea5a63c9ab",
+   "es": "the head",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "la cabeza"
+  },
+  {
+   "id": "718b4e060f",
+   "es": "Does your head hurt?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Te duele la cabeza?"
+  },
+  {
+   "id": "662c7d144d",
+   "es": "the back",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "la espalda"
+  },
+  {
+   "id": "037e67d667",
+   "es": "My back hurts a lot.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Me duele mucho la espalda."
+  },
+  {
+   "id": "182924fc58",
+   "es": "the stomach",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "el estómago"
+  },
+  {
+   "id": "3fd551bff4",
+   "es": "My stomach hurts: I ate too much.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Me duele el estómago: comí mucho."
+  },
+  {
+   "id": "011a847cf2",
+   "es": "the throat",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "la garganta"
+  },
+  {
+   "id": "6e1ae8bb6c",
+   "es": "My throat hurts and I can’t talk.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Me duele la garganta y no puedo hablar."
+  },
+  {
+   "id": "c978c6d616",
+   "es": "the teeth",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "los dientes"
+  },
+  {
+   "id": "761ec60d51",
+   "es": "My teeth hurt.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Me duelen los dientes."
+  },
+  {
+   "id": "3876ed67a0",
+   "es": "the leg",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "la pierna"
+  },
+  {
+   "id": "e64e7c93f1",
+   "es": "My right leg hurts.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Me duele la pierna derecha."
+  },
+  {
+   "id": "d4e8b0520d",
+   "es": "the arm",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "el brazo"
+  },
+  {
+   "id": "7fc84cc71a",
+   "es": "My arms hurt.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Me duelen los brazos."
+  },
+  {
+   "id": "1e44a1c453",
+   "es": "fever",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la fiebre"
+  },
+  {
+   "id": "03feda55d5",
+   "es": "a temperature",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la fiebre"
+  },
+  {
+   "id": "1191ba32b4",
+   "es": "a fever",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la fiebre"
+  },
+  {
+   "id": "393d131643",
+   "es": "I’ve had a fever since yesterday.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Tengo fiebre desde ayer."
+  },
+  {
+   "id": "50ebc57a23",
+   "es": "a cold",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "el resfriado"
+  },
+  {
+   "id": "49fa902353",
+   "es": "the cold (illness)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el resfriado"
+  },
+  {
+   "id": "44115385fd",
+   "es": "I have a cold and my throat hurts.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tengo un resfriado y me duele la garganta."
+  },
+  {
+   "id": "42397fd26b",
+   "es": "the medicine",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "el remedio"
+  },
+  {
+   "id": "105ad12a00",
+   "es": "I take the medicine three times a day.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tomo el remedio tres veces al día."
+  },
+  {
+   "id": "eb93a2ad53",
+   "es": "the prescription",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la receta"
+  },
+  {
+   "id": "ede6acc97c",
+   "es": "Here is your prescription.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Acá tiene la receta."
+  },
+  {
+   "id": "2fb76b3f67",
+   "es": "I feel",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "me siento"
+  },
+  {
+   "id": "d62e8d49da",
+   "es": "I feel bad today.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hoy me siento mal."
+  },
+  {
+   "id": "3b04837881",
+   "es": "sick",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "enfermo"
+  },
+  {
+   "id": "c426a5fe61",
+   "es": "ill",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "enfermo"
+  },
+  {
+   "id": "3994bf41ab",
+   "es": "I’m sick: I can’t go to work.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Estoy enfermo: no puedo ir a trabajar."
+  },
+  {
+   "id": "4bef0fb1b9",
+   "es": "rest, informal",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "descansa"
+  },
+  {
+   "id": "1667f0745a",
+   "es": "You’re very tired: get some rest.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Estás muy cansado: descansa."
+  },
+  {
+   "id": "d1023d621d",
+   "es": "don't take, informal",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "no tomes"
+  },
+  {
+   "id": "c833b6f403",
+   "es": "don't drink",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "no tomes"
+  },
+  {
+   "id": "adc693e9cf",
+   "es": "Don’t drink coffee at night.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "No tomes café por la noche."
+  },
+  {
+   "id": "5836473080",
+   "es": "get well soon!",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "¡que te mejores!"
+  },
+  {
+   "id": "0b21a6e70e",
+   "es": "Are you sick? Get well soon!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "¿Estás enfermo? ¡Que te mejores!"
+  },
+  {
+   "id": "50f583abe4",
+   "es": "Me duele la cabeza",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "869fda4c09",
+   "es": "Say what hurts with me duele and me duelen.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "cc6e53b580",
+   "es": "To say something hurts, Spanish turns the sentence around, like gustar: me duele la cabeza is literally “the head hurts me”. Use duele with one thing and duelen with more than one: me duelen los dientes. With parts of the body Spanish uses the article, not my: me duele la cabeza, not mi cabeza. To ask a friend: ¿te duele…?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1918df3d3a",
+   "es": "Do your teeth hurt?",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Te duelen los dientes?"
+  },
+  {
+   "id": "1321193b4b",
+   "es": "You say what hurts with me duele + one thing and me duelen + several.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "664a122cc4",
+   "es": "You use la, el or los with parts of the body, not mi.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "457b9e5025",
+   "es": "What does “me duele” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b89a432c5c",
+   "es": "Los dientes is plural, so the verb is plural too: me duelen los dientes. With one thing: me duele.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "duelen"
+  },
+  {
+   "id": "86ded1c10f",
+   "es": "My back hurts.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Me duele la espalda."
+  },
+  {
+   "id": "f15d4e8a6a",
+   "es": "With parts of the body Spanish uses the article: me duele la espalda. The me already says whose back it is.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "la"
+  },
+  {
+   "id": "81dc9bf6c9",
+   "es": "What does “el estómago” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5d3da567f8",
+   "es": "My stomach hurts a lot.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Me duele mucho el estómago."
+  },
+  {
+   "id": "8a3fa4c35f",
+   "es": "My head hurts.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Me duele la cabeza."
+  },
+  {
+   "id": "405548a22d",
+   "es": "Say your teeth hurt (start with «Me»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué te duele?"
+  },
+  {
+   "id": "4bd2e04c60",
+   "es": "¿Cómo te sientes?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1d08e233ea",
+   "es": "Say how you feel and that you are sick.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c4118aa983",
+   "es": "Me siento + bien, mal or cansado means I feel… Sentirse changes e to ie: me siento, te sientes, se siente. To ask a friend: ¿cómo te sientes? (to usted: ¿cómo se siente?). Estoy enfermo or estoy enferma (I’m sick) uses estar, because it is a state, not who you are. In garganta, the g before a, o or u is hard, like the g in go.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f5c71a17af",
+   "es": "How do you feel? — I feel bad.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Cómo te sientes? — Me siento mal."
+  },
+  {
+   "id": "55baada693",
+   "es": "I’m sick: my throat hurts.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Estoy enferma: me duele la garganta."
+  },
+  {
+   "id": "e36ec9d5e4",
+   "es": "You say how you feel with me siento bien or me siento mal.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a02599d9a8",
+   "es": "You say you are sick with estoy enfermo or estoy enferma.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "967adf3c69",
+   "es": "What does “me siento” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "89f0c3e2b8",
+   "es": "Today I feel bad: I have a headache.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hoy me siento mal: me duele la cabeza."
+  },
+  {
+   "id": "a5f8d74c9b",
+   "es": "Mal is bad, the opposite of bien. With a headache you feel mal.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mal"
+  },
+  {
+   "id": "573131ca22",
+   "es": "What does “enfermo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a5526aae52",
+   "es": "My sister is sick.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi hermana está enferma."
+  },
+  {
+   "id": "1338920c14",
+   "es": "Being sick is a state, so Spanish uses estar: está enferma. And enferma ends in -a because it describes a woman.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "está"
+  },
+  {
+   "id": "40dce7eac1",
+   "es": "I feel bad and my throat hurts.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Me siento mal y me duele la garganta."
+  },
+  {
+   "id": "3f5c161160",
+   "es": "My arm hurts and I feel bad.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Me duele el brazo y me siento mal."
+  },
+  {
+   "id": "8b976abe8a",
+   "es": "Say you are sick (estoy + enfermo or enferma).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cómo te sientes?"
+  },
+  {
+   "id": "bae7af3359",
+   "es": "En el médico",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2a660418e0",
+   "es": "Understand a doctor’s questions and instructions.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "49deef0af5",
+   "es": "At the doctor’s, people speak with usted: ¿qué le pasa?, ¿le duele…? The doctor gives instructions with the usted imperative: tome este remedio, descanse. A cold is el resfriado (in Argentina and Chile you will also hear el resfrío). For medicine you will hear both el remedio and la medicina. La receta is the prescription (the same word means recipe). Tener fiebre, to have a fever, has no article.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6b142b1358",
+   "es": "Take the medicine three times a day.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Tome el remedio tres veces al día."
+  },
+  {
+   "id": "347bd1ce08",
+   "es": "You understand ¿qué le pasa? and instructions like tome and descanse.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "45899669c2",
+   "es": "You talk about a fever, a cold, medicine and a prescription.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "79509c8d70",
+   "es": "Tener fiebre is to have a fever, with no article. Since yesterday: desde ayer.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fiebre"
+  },
+  {
+   "id": "661997e4f9",
+   "es": "Tomás goes to see Elena, a doctor. They speak formally, with usted.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a2-u8-consultorio"
+  },
+  {
+   "id": "63704e5863",
+   "es": "Elena",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.a2-u8-consultorio"
+  },
+  {
+   "id": "4095e179ba",
+   "es": "What is wrong with Tomás?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u8-consultorio"
+  },
+  {
+   "id": "0843995740",
+   "es": "He has a headache and a fever",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u8-consultorio"
+  },
+  {
+   "id": "2576bcfa07",
+   "es": "His leg hurts",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bc574ebb78",
+   "es": "He has a stomachache",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e0f5d00629",
+   "es": "His teeth hurt",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4bb4ac0819",
+   "es": "Tomás says “Me duele la cabeza y tengo fiebre desde ayer”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u8-consultorio"
+  },
+  {
+   "id": "1b63e5daa8",
+   "es": "What else hurts?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u8-consultorio"
+  },
+  {
+   "id": "3e7b97a9d5",
+   "es": "His throat a little, and his arms",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u8-consultorio"
+  },
+  {
+   "id": "2ed6c7e226",
+   "es": "His back",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "26a2ab331b",
+   "es": "His legs",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2e1f9c38ed",
+   "es": "Nothing else",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1ee9908362",
+   "es": "He answers “Sí, un poco” about his throat and adds “me duelen los brazos”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u8-consultorio"
+  },
+  {
+   "id": "e9420835c1",
+   "es": "What does the doctor say he has?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u8-consultorio"
+  },
+  {
+   "id": "df64b34bfd",
+   "es": "A cold",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u8-consultorio"
+  },
+  {
+   "id": "8b9e9dcac0",
+   "es": "Nothing serious, just tiredness",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "47859ed8e0",
+   "es": "A stomach problem",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "023f80058c",
+   "es": "An accident",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "60b3efc03d",
+   "es": "Elena says “Es un resfriado”: it’s a cold.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u8-consultorio"
+  },
+  {
+   "id": "f5fa3c45bf",
+   "es": "How often does he have to take the medicine?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u8-consultorio"
+  },
+  {
+   "id": "5524f944db",
+   "es": "Three times a day",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u8-consultorio"
+  },
+  {
+   "id": "6c126a03ea",
+   "es": "Once a day",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ad2ca06221",
+   "es": "Twice a day",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2df7483aa1",
+   "es": "Only at night",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c33932be01",
+   "es": "The doctor says “Tome este remedio tres veces al día”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u8-consultorio"
+  },
+  {
+   "id": "c64f39828e",
+   "es": "Can Tomás go to work tomorrow?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u8-consultorio"
+  },
+  {
+   "id": "ad0446cfa3",
+   "es": "No, he has to stay at home for two days",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u8-consultorio"
+  },
+  {
+   "id": "dd94a70b1c",
+   "es": "Yes, in the afternoon",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "65e16c7e35",
+   "es": "Yes, with the medicine",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bb4e2a6bb9",
+   "es": "Only if his fever goes down",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "55bdc14d50",
+   "es": "Elena answers “No, tiene que quedarse en casa dos días” and gives him the prescription: “Acá tiene la receta”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u8-consultorio"
+  },
+  {
+   "id": "d2358e6dd7",
+   "es": "I have a cold.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Tengo un resfriado."
+  },
+  {
+   "id": "b6329a87bd",
+   "es": "You are at the doctor’s. Say you have a fever (start with «Tengo»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué le pasa?"
+  },
+  {
+   "id": "0961a411ff",
+   "es": "Descansa, no tomes café",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a63b28b6b4",
+   "es": "Give a friend health advice with the imperative.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b26733259d",
+   "es": "To give a friend (tú) advice, use the same form as él or ella in the present: descansa (rest!), toma (take! or drink!), bebe (drink!). In Latin America tomar is the everyday verb for drinking. For negative advice the vowel swaps: -ar verbs take -es and -er / -ir verbs take -as: no tomes, no descanses, no comas. With usted the vowel also swaps: tome, descanse, no tome. Listen to the last vowel: toma (take!, to a friend), tomo (I take) and tome (take!, to usted) are three different words.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a54aa0db1c",
+   "es": "You give advice to a friend with descansa or toma, the same form as él / ella.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "12e9d2605b",
+   "es": "You say what not to do with no tomes, no comas: the vowel swaps.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "dc8340c031",
+   "es": "What does “descansa” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "353a0d237b",
+   "es": "I rest",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9f6eaff61a",
+   "es": "What does “no tomes” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "28f00609c4",
+   "es": "take, informal",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "65d1b247ab",
+   "es": "I don't take",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2ba1948918",
+   "es": "You’re very tired: rest a little. (to a friend)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Estás muy cansado: descansa un poco."
+  },
+  {
+   "id": "76364484d6",
+   "es": "With tú the imperative looks like the él / ella form: descansa. Descanse is for usted, and descansar is the infinitive.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "descansa"
+  },
+  {
+   "id": "14895ee17e",
+   "es": "Don’t drink coffee: your stomach hurts. (to a friend)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "No tomes café: te duele el estómago."
+  },
+  {
+   "id": "c081fa2098",
+   "es": "The negative imperative swaps the vowel: toma → no tomes. No toma would mean he or she doesn’t drink.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "No tomes"
+  },
+  {
+   "id": "c7dcb1d82f",
+   "es": "Sir, take this medicine three times a day.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Señor, tome este remedio tres veces al día."
+  },
+  {
+   "id": "3c7f054264",
+   "es": "With usted (señor, señora) the imperative is tome. Toma is for tú and tomo means I take.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tome"
+  },
+  {
+   "id": "17b1ddd61a",
+   "es": "Don’t drink coffee at night. (to a friend)",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "No tomes café por la noche."
+  },
+  {
+   "id": "3b567057c4",
+   "es": "Give your friend advice: tell him to rest (use tú).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Estoy muy cansado."
+  },
+  {
+   "id": "ccaa7c84e7",
+   "es": "¡Que te mejores!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2a431027d1",
+   "es": "Understand a message to a sick friend and wish someone well.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b82ceeb7bb",
+   "es": "When a friend is sick, say ¡que te mejores! (get well soon!); with usted it is ¡que se mejore! It uses a verb form you will learn later, the subjunctive (the same one as in no tomes): for now, learn it as a fixed expression. And all over the Spanish-speaking world, when someone sneezes, people say ¡salud!",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d53aecd510",
+   "es": "Get lots of rest. Get well soon!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Descansa mucho. ¡Que te mejores!"
+  },
+  {
+   "id": "f860b01818",
+   "es": "You wish a friend well with ¡que te mejores!",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3ac15fc533",
+   "es": "You understand advice in a message to someone who is sick.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b5ae82ea80",
+   "es": "What does “¡que te mejores!” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7b6f93d8e9",
+   "es": "A message from Valentina to her friend Tomás.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a2-u8-mensaje"
+  },
+  {
+   "id": "4cfd0d0198",
+   "es": "Why does Valentina write to Tomás?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u8-mensaje"
+  },
+  {
+   "id": "067eccdbd2",
+   "es": "Because he is sick",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u8-mensaje"
+  },
+  {
+   "id": "8ecfaa62df",
+   "es": "Because it is his birthday",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d6796734f6",
+   "es": "Because he has an exam",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "285fd8ffac",
+   "es": "Because he is on a trip",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "20a17d8423",
+   "es": "She writes “Martín dice que estás enfermo”: Martín says you are sick.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u8-mensaje"
+  },
+  {
+   "id": "a883df00d3",
+   "es": "What advice does Valentina give?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u8-mensaje"
+  },
+  {
+   "id": "6077e5a7f7",
+   "es": "To rest and drink lots of water",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u8-mensaje"
+  },
+  {
+   "id": "a65e45da74",
+   "es": "To go to the doctor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "81336ad9a0",
+   "es": "To go out a little",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "46702c27e3",
+   "es": "To eat a lot",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "db7eb4163b",
+   "es": "She writes “Descansa mucho y toma mucha agua”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u8-mensaje"
+  },
+  {
+   "id": "5835758723",
+   "es": "What should Tomás not drink, and why?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u8-mensaje"
+  },
+  {
+   "id": "26f1994c22",
+   "es": "Coffee, because it is bad for his throat",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u8-mensaje"
+  },
+  {
+   "id": "b1c0cf4bbb",
+   "es": "Water, because it is cold",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f0280af752",
+   "es": "Milk, because it is late",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "090883384c",
+   "es": "Tea, because he has a fever",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "851b0d238d",
+   "es": "She writes “No tomes café: no es bueno para la garganta”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u8-mensaje"
+  },
+  {
+   "id": "c4cc0a6ffc",
+   "es": "My arms and my back hurt.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Me duelen los brazos y la espalda."
+  },
+  {
+   "id": "04b3eede7e",
+   "es": "Two things hurt (los brazos y la espalda), so the verb is plural: me duelen.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "duelen"
+  },
+  {
+   "id": "8199fbf007",
+   "es": "What does “la garganta” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d274622968",
+   "es": "My leg hurts and I have a fever.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Me duele la pierna y tengo fiebre."
+  },
+  {
+   "id": "49b5f14b81",
+   "es": "Are you sick? Get lots of rest. Get well soon!",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "¿Estás enfermo? Descansa mucho. ¡Que te mejores!"
+  },
+  {
+   "id": "66c92c8560",
+   "es": "Your friend is sick. Wish them a quick recovery.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Me duele mucho la garganta."
+  },
+  {
+   "id": "47e3d20d0f",
+   "es": "You are sick",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "045671b7af",
+   "es": "Write to a coworker to say you can’t come to work: what hurts, how you feel and what you are going to do.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "a4e1069ea7",
+   "es": "You say what hurts (me duele la cabeza, me duelen…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "7e1c5f82e9",
+   "es": "You say how you feel (me siento…, estoy enfermo…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "9deffd0c01",
+   "es": "I use me duele + singular and me duelen + plural, with el / la (not mi).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "4f88848dff",
+   "es": "Adjectives agree: enfermo, enferma.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "es.stim.a2-u8-consultorio": {
+   "setting": "Tomás goes to see Elena, a doctor. They speak formally, with usted.",
+   "lines": [
+    "Elena: Buenas tardes. ¿Qué le pasa?",
+    "Tomás: Me siento muy mal. Me duele la cabeza y tengo fiebre desde ayer.",
+    "Elena: ¿Le duele la garganta también?",
+    "Tomás: Sí, un poco. Y me duelen los brazos.",
+    "Elena: Es un resfriado. Tome este remedio tres veces al día y descanse.",
+    "Tomás: ¿Puedo ir a trabajar mañana?",
+    "Elena: No, tiene que quedarse en casa dos días. Acá tiene la receta."
+   ]
+  },
+  "es.stim.a2-u8-mensaje": {
+   "setting": "A message from Valentina to her friend Tomás.",
+   "lines": [
+    "¡Hola, Tomás!",
+    "Martín dice que estás enfermo. ¿Cómo te sientes?",
+    "Descansa mucho y toma mucha agua.",
+    "No tomes café: no es bueno para la garganta.",
+    "Mañana voy a tu casa con sopa.",
+    "¡Que te mejores!",
+    "Valentina"
+   ]
+  }
+ }
+}

@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { supportId } from '../en-src/strings';
 import { mapSupport } from '../en-src/support';
 import type { ExampleDef, UnitDef } from '../types';
-import type { FromEnTarget } from './namespaces';
+import type { CourseKey } from './namespaces';
 import { targetSource, type SourceUnit } from './sources';
 import { buildFromEnCatalog } from './strings';
 
@@ -22,7 +22,7 @@ export interface UnitTranslation {
 }
 
 export function readFromEnTranslation(
-  target: FromEnTarget,
+  target: CourseKey,
   unit: string,
 ): UnitTranslation | undefined {
   const file = join(__dirname, target, `${unit}.json`);
@@ -37,7 +37,15 @@ const BASE =
   'el|los|las|usted|ustedes|tú|muy|pero|también|hola|gracias|puedes|usas|dices|hay|palabra|oración|español|cuando';
 const residueRe = (chars: string, extra: string) =>
   new RegExp(`[${chars}]|(?<![-\\p{L}])(${BASE}|${extra})(?![-\\p{L}])`, 'iu');
-const SPANISH: Record<FromEnTarget, RegExp> = {
+/**
+ * Restos del inglés en el francés (es-fr): palabras que no existen en francés. «a», «on», «or», «son»
+ * quedan fuera a propósito.
+ */
+const ENGLISH = new RegExp(
+  String.raw`(?<![-\p{L}])(the|and|you|your|with|what|this|that|which|is|are|means|mean|word|words|sentence|spanish|when|how|also|very|please|thank|thanks|hello|of|it's|don't|say|said|for|from|here|there|then|they|we|she|his|her|have|to|in|into|answer|translate|write|listen)(?![-\p{L}])`,
+  'iu',
+);
+const SPANISH: Record<CourseKey, RegExp> = {
   fr: residueRe('ñ¿¡áíóú', 'significa|para|porque|está'),
   it: residueRe('ñ¿¡áíú', 'y|para|porque|está'),
   pt: residueRe('ñ¿¡', 'y'),
@@ -45,6 +53,7 @@ const SPANISH: Record<FromEnTarget, RegExp> = {
   zh: residueRe('ñ¿¡', 'y|para|porque|está|significa|qué|cómo|también'),
   de: residueRe('ñ¿¡áéíóú', 'y|para|porque|está|significa'),
   ja: residueRe('ñ¿¡áéíóú', 'y|para|porque|está|significa'),
+  'es-fr': ENGLISH,
 };
 
 /**
@@ -79,7 +88,7 @@ export interface Localized {
   missing: string[];
 }
 
-export function localizeFromEn(target: FromEnTarget, only?: readonly string[]): Localized {
+export function localizeFromEn(target: CourseKey, only?: readonly string[]): Localized {
   const catalogs = buildFromEnCatalog(target);
   const all = new Map<string, string>();
   const problems: string[] = [];
@@ -142,10 +151,13 @@ export function localizeFromEn(target: FromEnTarget, only?: readonly string[]): 
     .units.filter((u) => !missing.includes(u.source) && (!only || only.includes(u.source)))
     .map((u) => {
       const accepted = readFromEnTranslation(target, u.source)?.accepted ?? {};
-      const unit = withTargetNotes(mapSupport(u.unit, (text) => all.get(supportId(text)) ?? text));
+      const mapped = mapSupport(u.unit, (text) => all.get(supportId(text)) ?? text);
+      // Las notas «(lo dice …)» son del contenido desde español; el español (es-fr) no las tiene.
+      const unit = target === 'es-fr' ? mapped : withTargetNotes(mapped);
       unit.words = unit.words.map((w) => {
-        const list = [...new Set([...(w.acceptedTranslations ?? []), ...(accepted[w.text] ?? [])])]
-          .filter((x) => x !== '' && x !== w.translation);
+        const list = [
+          ...new Set([...(w.acceptedTranslations ?? []), ...(accepted[w.text] ?? [])]),
+        ].filter((x) => x !== '' && x !== w.translation);
         return { ...w, acceptedTranslations: list.length ? list : undefined };
       });
       for (const [i, l] of unit.lessons.entries()) {

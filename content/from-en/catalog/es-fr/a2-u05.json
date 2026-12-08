@@ -1,0 +1,1462 @@
+{
+ "unit": "a2-u05",
+ "level": "A2",
+ "titleTarget": "¿Qué pasó?",
+ "strings": [
+  {
+   "id": "c4dc542b51",
+   "es": "What happened?",
+   "kinds": [
+    "unit.title",
+    "writing.title"
+   ],
+   "target": "¿Qué pasó?"
+  },
+  {
+   "id": "e9083ac3c2",
+   "es": "Tell what happened: set the scene with the imperfect and estaba + -ando / -iendo, tell the events with the preterite, link them with de repente, entonces or por suerte, and say what you have just done with acabo de.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "61cb729453",
+   "es": "You can tell a short story about something that happened to you (a theft, an accident, a missed train), describing the scene, the events and how it ended.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "4d5d108fc4",
+   "es": "Telling a story: imperfect for the scene, preterite for the events",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "81f121b829",
+   "es": "A story in Spanish uses two past tenses. The imperfect sets the scene: the weather, the place, what was going on (llovía, había poca luz, yo estaba en casa). For an action in progress use estaba + gerund: estaba caminando (I was walking), estaba comiendo. The gerund ends in -ando for -ar verbs and -iendo for -er / -ir verbs. The preterite tells what happened, the events that move the story forward: de repente, alguien me robó la billetera; entonces llamé a la policía. Él / ella forms of the preterite: -ar → -ó (pasó, robó, llegó), -er / -ir → -ió (perdió). Notice: Spanish says me robó la billetera (it stole the wallet from me), not mi billetera. To say you have just done something, use acabar de + infinitive: acabo de llegar.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "289035202b",
+   "es": "It was raining and I was walking down the street.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Llovía y yo estaba caminando por la calle."
+  },
+  {
+   "id": "16e85620df",
+   "es": "Suddenly, someone stole my wallet.",
+   "kinds": [
+    "example"
+   ],
+   "target": "De repente, alguien me robó la billetera."
+  },
+  {
+   "id": "c27e4d6007",
+   "es": "I’ve just got home.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Acabo de llegar a casa."
+  },
+  {
+   "id": "e36d5a8ffb",
+   "es": "what happened?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "¿qué pasó?"
+  },
+  {
+   "id": "43dd97c41b",
+   "es": "What happened? You look very serious.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Qué pasó? Estás muy serio."
+  },
+  {
+   "id": "1820497499",
+   "es": "suddenly",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "de repente"
+  },
+  {
+   "id": "0ea54c7dff",
+   "es": "all of a sudden",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "de repente"
+  },
+  {
+   "id": "9c05731d84",
+   "es": "Suddenly I heard a noise.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "De repente, escuché un ruido."
+  },
+  {
+   "id": "07a8750738",
+   "es": "while",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "mientras"
+  },
+  {
+   "id": "907b749e9c",
+   "es": "While I was eating, I was watching TV.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mientras comía, miraba la tele."
+  },
+  {
+   "id": "f95b5ecb54",
+   "es": "I was (in the middle of)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "estaba"
+  },
+  {
+   "id": "0782fdb084",
+   "es": "I was walking down the street.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Estaba caminando por la calle."
+  },
+  {
+   "id": "a1d9890884",
+   "es": "so",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "entonces"
+  },
+  {
+   "id": "46b7197a5b",
+   "es": "I missed the bus, so I walked.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Perdí el autobús, entonces fui a pie."
+  },
+  {
+   "id": "c4276593c6",
+   "es": "luckily",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "por suerte"
+  },
+  {
+   "id": "1959ddcb66",
+   "es": "fortunately",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "por suerte"
+  },
+  {
+   "id": "aee633ea91",
+   "es": "Luckily, I was fine.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Por suerte, estaba bien."
+  },
+  {
+   "id": "c9113f82ea",
+   "es": "unfortunately",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "lamentablemente"
+  },
+  {
+   "id": "6674b1e589",
+   "es": "Unfortunately, I missed the train.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Lamentablemente, perdí el tren."
+  },
+  {
+   "id": "61c8f6a56f",
+   "es": "the accident",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "el accidente"
+  },
+  {
+   "id": "d4aea96789",
+   "es": "Yesterday I saw an accident in the street.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ayer vi un accidente en la calle."
+  },
+  {
+   "id": "269bbc1e79",
+   "es": "to lose",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "perder"
+  },
+  {
+   "id": "86292dfaf8",
+   "es": "to miss",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "perder"
+  },
+  {
+   "id": "d7ac9a9522",
+   "es": "I don’t want to miss the train.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "No quiero perder el tren."
+  },
+  {
+   "id": "e9ec585b07",
+   "es": "to steal",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "robar"
+  },
+  {
+   "id": "c2afa67399",
+   "es": "to rob",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "robar"
+  },
+  {
+   "id": "5d4e8712e6",
+   "es": "Someone stole my phone.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Alguien me robó el celular."
+  },
+  {
+   "id": "0d1de17ae0",
+   "es": "the wallet",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "la billetera"
+  },
+  {
+   "id": "79b49d4d44",
+   "es": "I lost my wallet on the bus.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Perdí la billetera en el autobús."
+  },
+  {
+   "id": "e16ee83df6",
+   "es": "the police",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la policía"
+  },
+  {
+   "id": "ead03765b4",
+   "es": "I called the police.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Llamé a la policía."
+  },
+  {
+   "id": "0bfd8687cd",
+   "es": "it was raining",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "llovía"
+  },
+  {
+   "id": "6767939a40",
+   "es": "Yesterday it rained all day.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ayer llovía todo el día."
+  },
+  {
+   "id": "2a59d59e38",
+   "es": "someone",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "alguien"
+  },
+  {
+   "id": "729d7d638c",
+   "es": "somebody",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "alguien"
+  },
+  {
+   "id": "5b3344bfeb",
+   "es": "Is anyone home?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Hay alguien en casa?"
+  },
+  {
+   "id": "473417ab6b",
+   "es": "to be scared",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "tener miedo"
+  },
+  {
+   "id": "cb0204bc02",
+   "es": "to be afraid",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tener miedo"
+  },
+  {
+   "id": "4b6adba6d3",
+   "es": "My brother is scared of dogs.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi hermano tiene miedo de los perros."
+  },
+  {
+   "id": "dcfdc9e7ca",
+   "es": "the neighbor",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "el vecino"
+  },
+  {
+   "id": "4dd36fbb0b",
+   "es": "My neighbor is very friendly.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi vecina es muy simpática."
+  },
+  {
+   "id": "b67280ae4c",
+   "es": "I have just",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "acabo de"
+  },
+  {
+   "id": "1ef1c39d06",
+   "es": "I've just",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "acabo de"
+  },
+  {
+   "id": "e32a7647f1",
+   "es": "I’ve just arrived.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Acabo de llegar."
+  },
+  {
+   "id": "a1711f29bb",
+   "es": "¿Qué pasó?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3bf0967862",
+   "es": "Ask what happened and say that something was stolen.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "431603ba9d",
+   "es": "¿Qué pasó? means what happened? In the preterite, -ar verbs end in -é for yo (llamé, llegué) and in -ó for él / ella (pasó, robó, llegó). Alguien is someone. When you don’t know who did it, you can also say me robaron (they stole from me). Your wallet is la billetera (in some countries also la cartera, which in others means a handbag). Notice: me robó la billetera, not mi billetera.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7a22d18efb",
+   "es": "What happened? — Someone stole my wallet.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Qué pasó? — Alguien me robó la billetera."
+  },
+  {
+   "id": "15239715e9",
+   "es": "You ask ¿qué pasó? and answer with the preterite (pasó, robó).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b1217049b0",
+   "es": "You say what was stolen with alguien me robó… or me robaron…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3a93549a76",
+   "es": "What does “¿qué pasó?” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8c18aaa1e3",
+   "es": "What does “alguien” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6382b3cc88",
+   "es": "nobody",
+   "kinds": [
+    "exercise.option",
+    "word.translation"
+   ]
+  },
+  {
+   "id": "5d67991ae9",
+   "es": "everyone",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bcbbe25c08",
+   "es": "Someone stole my wallet.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Alguien me robó la billetera."
+  },
+  {
+   "id": "1fd520ec2b",
+   "es": "For él / ella (here alguien) the preterite of -ar verbs ends in -ó: robó. Robar is the infinitive.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "robó"
+  },
+  {
+   "id": "0b49ca9763",
+   "es": "La policía is the police. The í has an accent: po-li-cí-a, four syllables.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "policía"
+  },
+  {
+   "id": "dc6f007186",
+   "es": "What happened? Someone stole my wallet.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "¿Qué pasó? Alguien me robó la billetera."
+  },
+  {
+   "id": "7511eb2f65",
+   "es": "Say that someone stole your phone (start with «Alguien me…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué pasó?"
+  },
+  {
+   "id": "44b53db7d3",
+   "es": "Mientras estaba…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "542ed46bc6",
+   "es": "Describe the scene: the weather and what was going on.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "af2f5a426e",
+   "es": "The background of a story goes in the imperfect: llovía (it was raining), había poca luz. For an action in progress use estaba + gerund: estaba caminando, estaba comiendo. The gerund ends in -ando (-ar verbs) or -iendo (-er and -ir verbs), and the stress always falls on an or ien: ca-mi-nan-do, co-mien-do (ie is one syllable). Mientras means while. In llovía, the ll sounds like the y in yes.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e0dff66c06",
+   "es": "While I was eating, my brother arrived.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mientras estaba comiendo, llegó mi hermano."
+  },
+  {
+   "id": "cd1617fd80",
+   "es": "You describe the scene with the imperfect: llovía, había, estaba.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bd631a0aba",
+   "es": "You say what was going on with estaba + -ando / -iendo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9c244e6716",
+   "es": "What does “llovía” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d8352f5e3e",
+   "es": "it was cold",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d2243aff6b",
+   "es": "it was snowing",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ed219fb25e",
+   "es": "What does “mientras” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "15eaa75240",
+   "es": "when",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d6fb32f543",
+   "es": "Yesterday it was raining a lot and I didn’t go out.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ayer llovía mucho y no salí."
+  },
+  {
+   "id": "8b5ee08c91",
+   "es": "Llovía is the imperfect of llover: it describes the weather in the past. Llueve is the present.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "llovía"
+  },
+  {
+   "id": "1fe069b372",
+   "es": "I was watching TV.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Yo estaba mirando la tele."
+  },
+  {
+   "id": "f80bcf75ec",
+   "es": "An action in progress in the past: estaba + gerund. Estoy mirando is now; era is ser, not estar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "estaba"
+  },
+  {
+   "id": "3d2827a766",
+   "es": "I was at home while it was raining.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Yo estaba en casa mientras llovía."
+  },
+  {
+   "id": "36900c3cdf",
+   "es": "I was eating when my brother arrived.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Estaba comiendo cuando llegó mi hermano."
+  },
+  {
+   "id": "950b700e9e",
+   "es": "Say that you were watching TV (start with «Estaba…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué estabas haciendo?"
+  },
+  {
+   "id": "5344a262f5",
+   "es": "De repente…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7570e7c638",
+   "es": "Tell the events of a story with de repente, entonces, por suerte and lamentablemente.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ac6ce1b817",
+   "es": "After the scene comes the event: de repente (suddenly) + preterite. Entonces (then, so) introduces the next step, and the story ends with por suerte (luckily) or lamentablemente (unfortunately). In accidente the first c sounds like k and the second like s (seseo): ak-si-den-te. Fue (it was) is the preterite of ser, for one finished event: fue un accidente.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "08e8a3d736",
+   "es": "I was in the street and suddenly I saw an accident.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Estaba en la calle y, de repente, vi un accidente."
+  },
+  {
+   "id": "4e65c1ebd6",
+   "es": "Luckily, the police arrived on time.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Por suerte, la policía llegó a tiempo."
+  },
+  {
+   "id": "741c3694b4",
+   "es": "You introduce the event with de repente and the next step with entonces.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5f5bfd2230",
+   "es": "You end a story with por suerte or lamentablemente.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "59a53c2500",
+   "es": "What does “de repente” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fbfe3b031b",
+   "es": "I was at home and suddenly I heard a noise.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Estaba en casa y, de repente, escuché un ruido."
+  },
+  {
+   "id": "07d2aaa6bd",
+   "es": "De repente (suddenly) introduces the unexpected event, which goes in the preterite: escuché.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de repente"
+  },
+  {
+   "id": "ce6e2bdfc3",
+   "es": "Ana writes to her neighbor Mateo about something that happened in their street.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a2-u5-noticia"
+  },
+  {
+   "id": "7cfe15f437",
+   "es": "What was the weather like last night?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u5-noticia"
+  },
+  {
+   "id": "6678fe161e",
+   "es": "It was raining a lot",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u5-noticia"
+  },
+  {
+   "id": "eb0503af21",
+   "es": "It was very hot",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "999a16433b",
+   "es": "It was snowing",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "33c1455f74",
+   "es": "It was sunny",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "92ebe954a2",
+   "es": "Ana writes “Llovía mucho y había poca luz”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u5-noticia"
+  },
+  {
+   "id": "dbb6b907fd",
+   "es": "What was Ana doing when she heard the noise?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u5-noticia"
+  },
+  {
+   "id": "50ba522c8d",
+   "es": "Watching TV",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u5-noticia"
+  },
+  {
+   "id": "12ff393b06",
+   "es": "Sleeping",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "146c88a33b",
+   "es": "Walking in the street",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "aa78f896b3",
+   "es": "Driving her car",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0dcf7a6d02",
+   "es": "“Mientras yo estaba mirando la tele, escuché un ruido muy fuerte.”",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u5-noticia"
+  },
+  {
+   "id": "f5c65d6888",
+   "es": "I had an accident. Then I called the police.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tuve un accidente. Entonces, llamé a la policía."
+  },
+  {
+   "id": "ab6b5f8a54",
+   "es": "Entonces (then, so) introduces the next step in a story.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Entonces"
+  },
+  {
+   "id": "d58ec45dc3",
+   "es": "How was the man in the car?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u5-noticia"
+  },
+  {
+   "id": "c8dcd44b01",
+   "es": "He was fine",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u5-noticia"
+  },
+  {
+   "id": "d1f336c8d1",
+   "es": "He was badly hurt",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "05ecb8a5f3",
+   "es": "He ran away",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e9ac0e1969",
+   "es": "He called Ana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "43c068514b",
+   "es": "“Fue un accidente… Por suerte, el señor del carro estaba bien.”",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u5-noticia"
+  },
+  {
+   "id": "c405e56b8d",
+   "es": "Unfortunately, I arrived late.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Lamentablemente, llegué tarde."
+  },
+  {
+   "id": "b367f11824",
+   "es": "Say that suddenly you saw an accident (start with «De repente…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué pasó en la calle?"
+  },
+  {
+   "id": "748c10f2bd",
+   "es": "Tuve miedo",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e92410b45a",
+   "es": "Say how you felt and what you lost.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "758b1a5c61",
+   "es": "To be scared is tener miedo, literally to have fear (like tener frío or tener calor). In a story: tenía miedo describes how you felt, tuve miedo is the moment you got scared. Miedo is a noun, so you say mucho miedo, not muy miedo. Perder means to lose (perdí la billetera) and also to miss a train or a bus (perdí el autobús). Your neighbor is el vecino or la vecina.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f9bdad1990",
+   "es": "I was very scared.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Tuve mucho miedo."
+  },
+  {
+   "id": "48bc8c0e2c",
+   "es": "You say you were scared with tuve miedo or tenía miedo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3c5f2c8e88",
+   "es": "You say what you lost or missed with perdí.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9957365392",
+   "es": "What does “perder” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "74df331c46",
+   "es": "to find",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "743283ca17",
+   "es": "to leave",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1791713c0e",
+   "es": "What does “el vecino” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "748673cdf7",
+   "es": "the friend",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fa8e208500",
+   "es": "the police officer",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "499b63ac82",
+   "es": "Miedo is a masculine noun, so it takes mucho. Muy goes with adjectives (muy cansado).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mucho"
+  },
+  {
+   "id": "e492b7c758",
+   "es": "Diego meets his friend Sofía, who looks upset.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a2-u5-billetera"
+  },
+  {
+   "id": "c544b3a18c",
+   "es": "When did someone steal Sofía’s wallet?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u5-billetera"
+  },
+  {
+   "id": "db23089067",
+   "es": "While she was going home on the bus",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u5-billetera"
+  },
+  {
+   "id": "9011d9bb81",
+   "es": "While she was at work",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "76c4ceb27c",
+   "es": "While she was having a coffee",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8f0bd39653",
+   "es": "In the morning, on the subway",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "82ad964bd5",
+   "es": "Sofía says “mientras volvía a casa en el autobús, alguien me robó la billetera”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u5-billetera"
+  },
+  {
+   "id": "c3fe111851",
+   "es": "What did Sofía do after the theft?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u5-billetera"
+  },
+  {
+   "id": "6aaf3e21df",
+   "es": "She called the police",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u5-billetera"
+  },
+  {
+   "id": "dd2aa8c6d5",
+   "es": "She went home on foot",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "92b5bdc477",
+   "es": "She called Diego",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eb7f259223",
+   "es": "She bought a new wallet",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d6d0605c2c",
+   "es": "“Tuve mucho miedo. Entonces llamé a la policía.”",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u5-billetera"
+  },
+  {
+   "id": "8bbd2dea78",
+   "es": "What was the good news?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u5-billetera"
+  },
+  {
+   "id": "84f2967098",
+   "es": "She still had her phone",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u5-billetera"
+  },
+  {
+   "id": "8ecee0bb20",
+   "es": "The police found her wallet",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "03aab6c97a",
+   "es": "She wasn’t scared",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "368870e6ea",
+   "es": "Diego found her wallet",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "07f5a5442c",
+   "es": "The wallet wasn’t found (“lamentablemente no”), but “por suerte tenía el celular en la mochila”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u5-billetera"
+  },
+  {
+   "id": "92df618c2d",
+   "es": "My neighbor lost the house key.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi vecina perdió la llave de la casa."
+  },
+  {
+   "id": "090fa006fc",
+   "es": "My neighbor was scared.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mi vecino tenía miedo."
+  },
+  {
+   "id": "9d6f9dac3e",
+   "es": "Say that you lost your keys (start with «Perdí…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué perdiste?"
+  },
+  {
+   "id": "4102425040",
+   "es": "Acabo de llegar",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "84f41e2baa",
+   "es": "Say what you have just done and understand a complete short story.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3f0b8d5ffd",
+   "es": "Acabar de + infinitive means to have just done something: acabo de llegar (I’ve just arrived). Only acabar changes: tú acabas de comer, ella acaba de salir, ustedes acaban de llegar. In Latin America this is the usual way to say I’ve just…; the present perfect (he llegado) is less common there than in Spain. A story has a rhythm: the scene in the imperfect (estaba, llovía), the event with de repente + preterite, the next step with entonces, and the end with por suerte or lamentablemente.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "87afffbed8",
+   "es": "My sister has just gone out.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mi hermana acaba de salir."
+  },
+  {
+   "id": "a972fcf454",
+   "es": "You say what you have just done with acabo de + infinitive.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c52c243145",
+   "es": "You understand a story told with the imperfect, the preterite and connectors.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "28dcfb3a53",
+   "es": "What does “acabo de” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8e6a029378",
+   "es": "I used to",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "696858f2ef",
+   "es": "I was",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2df9875d9b",
+   "es": "I’ve just arrived at the station.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Acabo de llegar a la estación."
+  },
+  {
+   "id": "83a792f706",
+   "es": "The structure is acabar de + infinitive: acabo de llegar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de"
+  },
+  {
+   "id": "2e74f05a5d",
+   "es": "Lucía’s mother calls her in the morning.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a2-u5-llamada"
+  },
+  {
+   "id": "fa92fc0595",
+   "es": "Mamá",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.a2-u5-llamada"
+  },
+  {
+   "id": "bcb7dd0fdc",
+   "es": "Where is Lucía now?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u5-llamada"
+  },
+  {
+   "id": "9db960c730",
+   "es": "At the station",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u5-llamada"
+  },
+  {
+   "id": "123973e661",
+   "es": "On the train",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "160340bedd",
+   "es": "At a café",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "491ee8e244",
+   "es": "She says “Acabo de llegar a la estación”: she has just arrived at the station.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u5-llamada"
+  },
+  {
+   "id": "868acdc4c3",
+   "es": "Why did Lucía miss the eight o’clock train?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u5-llamada"
+  },
+  {
+   "id": "8853dd5829",
+   "es": "She was having a coffee and lost track of time",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u5-llamada"
+  },
+  {
+   "id": "777094c602",
+   "es": "Someone stole her wallet",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2568344705",
+   "es": "The train left early",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d6f4e8bfff",
+   "es": "“Estaba tomando un café y, de repente, vi la hora. ¡Era muy tarde!”",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u5-llamada"
+  },
+  {
+   "id": "1588871f03",
+   "es": "I was on the bus when someone stole my phone.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Estaba en el autobús cuando alguien me robó el celular."
+  },
+  {
+   "id": "9954c748a5",
+   "es": "Estaba describes the scene (imperfect); the event that interrupts it goes in the preterite: robó.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "robó"
+  },
+  {
+   "id": "5f953ebef2",
+   "es": "I’ve just eaten.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Acabo de comer."
+  },
+  {
+   "id": "7f01243b31",
+   "es": "Say that you missed the bus (start with «Perdí…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué pasó? ¿Por qué llegaste tarde?"
+  },
+  {
+   "id": "887ab75fa8",
+   "es": "Tell something that happened to you: describe the scene with the imperfect and the events with the simple past. Use a connector like de repente.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "477c6ed8fa",
+   "es": "You describe the scene with the imperfect (llovía, estaba…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "7ea3d57b96",
+   "es": "You tell the event in the simple past (alguien me robó…, perdí…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "4b82408da9",
+   "es": "You use a connector (de repente, mientras, entonces, por suerte…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "e773e8efc3",
+   "es": "The scene goes in the imperfect and the events in the simple past.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "e57a184e53",
+   "es": "I connect the story with de repente, entonces and por suerte.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "es.stim.a2-u5-noticia": {
+   "setting": "Ana writes to her neighbor Mateo about something that happened in their street.",
+   "lines": [
+    "Hola, Mateo. ¿Viste qué pasó anoche en la calle?",
+    "Llovía mucho y había poca luz.",
+    "Mientras yo estaba mirando la tele, escuché un ruido muy fuerte.",
+    "Fue un accidente: un carro chocó con un árbol.",
+    "Por suerte, el señor del carro estaba bien.",
+    "La policía llegó a los diez minutos."
+   ]
+  },
+  "es.stim.a2-u5-billetera": {
+   "setting": "Diego meets his friend Sofía, who looks upset.",
+   "lines": [
+    "Diego: ¡Sofía! ¿Qué pasó? Estás muy seria.",
+    "Sofía: Ayer, mientras volvía a casa en el autobús, alguien me robó la billetera.",
+    "Diego: ¡Qué mal! ¿Y qué hiciste?",
+    "Sofía: Tuve mucho miedo. Entonces llamé a la policía.",
+    "Diego: ¿Y la encontraron?",
+    "Sofía: No, lamentablemente no. Pero por suerte tenía el celular en la mochila."
+   ]
+  },
+  "es.stim.a2-u5-llamada": {
+   "setting": "Lucía’s mother calls her in the morning.",
+   "lines": [
+    "Mamá: Hola, Lucía. ¿Dónde estás?",
+    "Lucía: Acabo de llegar a la estación, mamá. Perdí el tren de las ocho.",
+    "Mamá: ¿Por qué? ¿Qué pasó?",
+    "Lucía: Estaba tomando un café y, de repente, vi la hora. ¡Era muy tarde!",
+    "Mamá: Bueno, no pasa nada. ¿Hay otro tren?",
+    "Lucía: Sí, a las nueve."
+   ]
+  }
+ }
+}

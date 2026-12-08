@@ -1,0 +1,1376 @@
+{
+ "unit": "a2-u10",
+ "level": "A2",
+ "titleTarget": "Tecnología",
+ "strings": [
+  {
+   "id": "3169ce6442",
+   "es": "Technology",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Tecnología"
+  },
+  {
+   "id": "786f00abcd",
+   "es": "Talk about computers, phones, messages and emails, and use object pronouns: lo llamo, la veo, le escribo, les hablo, se lo mando.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "d4d84274b4",
+   "es": "You can talk about your computer and phone, say that something isn’t working, send and receive messages and emails, and avoid repeating nouns with lo, la, le, les and se lo.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "83a7e737f0",
+   "es": "Object pronouns: lo, la, le, les · se lo",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "5dbceb4693",
+   "es": "To avoid repeating a noun, Spanish uses object pronouns. For the person or thing that receives the action directly: lo (him, it, masculine), la (her, it, feminine), los and las (them). For the person something is sent, written or said to: le (to him, to her, to you with usted) and les (to them, to ustedes). With a conjugated verb, the pronoun goes BEFORE it, unlike English: lo llamo (I call him), no la veo (I don’t see her), le escribo (I write to him). Spanish usually keeps the person too: le escribo a Diego. When le meets lo or la, le becomes se: se lo mando (I send it to him), never “le lo”. With an infinitive the pronoun can also be attached to the end: voy a llamarlo = lo voy a llamar. For devices, the verb is funcionar: la compu no funciona (the computer isn’t working); in Argentina and some other countries you will also hear no anda.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "1524a68135",
+   "es": "What about Martín? — I’ll call him now.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Y Martín? — Lo llamo ahora."
+  },
+  {
+   "id": "99a7eace1f",
+   "es": "I’m writing an email to the teacher.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Le escribo un mail a la profesora."
+  },
+  {
+   "id": "7de1f5f068",
+   "es": "The email for Juan? I’ll send it to him today.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿El mail para Juan? Se lo mando hoy."
+  },
+  {
+   "id": "da52d93a48",
+   "es": "the computer",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "la computadora"
+  },
+  {
+   "id": "f350037698",
+   "es": "I work on the computer every day.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Trabajo con la computadora todos los días."
+  },
+  {
+   "id": "1044b2d7aa",
+   "es": "to send",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "mandar"
+  },
+  {
+   "id": "eca3009815",
+   "es": "I’ll send you a message tonight.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Te mando un mensaje esta noche."
+  },
+  {
+   "id": "b04ac4047d",
+   "es": "to receive",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "recibir"
+  },
+  {
+   "id": "6dfced69d7",
+   "es": "to get",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "recibir"
+  },
+  {
+   "id": "78fed940c5",
+   "es": "Did you get my email?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Recibiste mi mail?"
+  },
+  {
+   "id": "c9946a075f",
+   "es": "the message",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "el mensaje"
+  },
+  {
+   "id": "41a1f654dc",
+   "es": "the text",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el mensaje"
+  },
+  {
+   "id": "226efbd37d",
+   "es": "My mom sends me messages every day.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi mamá me manda mensajes todos los días."
+  },
+  {
+   "id": "cb92a33c53",
+   "es": "the email",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "el mail"
+  },
+  {
+   "id": "faee864996",
+   "es": "the e-mail",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el mail"
+  },
+  {
+   "id": "4a7984df79",
+   "es": "to call",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "llamar"
+  },
+  {
+   "id": "7338c4b042",
+   "es": "to phone",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "llamar"
+  },
+  {
+   "id": "e2623fe052",
+   "es": "I’m going to call my grandmother.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Voy a llamar a mi abuela."
+  },
+  {
+   "id": "9b8ebcc60f",
+   "es": "to download",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "bajar"
+  },
+  {
+   "id": "25331f56f0",
+   "es": "Yesterday I downloaded the bank app.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ayer bajé la app del banco."
+  },
+  {
+   "id": "ecf6410c21",
+   "es": "the app",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la app"
+  },
+  {
+   "id": "4e83317f8a",
+   "es": "The bank app isn’t working.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La app del banco no funciona."
+  },
+  {
+   "id": "7c9c894a8f",
+   "es": "the password",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la contraseña"
+  },
+  {
+   "id": "f57f15f4c6",
+   "es": "I forgot the password.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Olvidé la contraseña."
+  },
+  {
+   "id": "f6fc84c9f2",
+   "es": "online",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "conectado"
+  },
+  {
+   "id": "12a7bd86e0",
+   "es": "connected",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "conectado"
+  },
+  {
+   "id": "f496b1bf5c",
+   "es": "Are you online? — Yes, I’m on the computer.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "¿Estás conectada? — Sí, estoy en la computadora."
+  },
+  {
+   "id": "59328e0cb8",
+   "es": "the screen",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "la pantalla"
+  },
+  {
+   "id": "c513057052",
+   "es": "The phone screen is very small.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "La pantalla del celular es muy chica."
+  },
+  {
+   "id": "a8bd7f240f",
+   "es": "to work (a device)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "funcionar"
+  },
+  {
+   "id": "d51a9ad064",
+   "es": "The phone isn’t working.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "El celular no funciona."
+  },
+  {
+   "id": "a6f0163cca",
+   "es": "I call him",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "lo llamo"
+  },
+  {
+   "id": "d2878e66c7",
+   "es": "I'll call him",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "lo llamo"
+  },
+  {
+   "id": "900ca52310",
+   "es": "Martín isn’t here. I’ll call him tomorrow.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Martín no está. Lo llamo mañana."
+  },
+  {
+   "id": "ea5b08f724",
+   "es": "I see her",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "la veo"
+  },
+  {
+   "id": "a0e625b700",
+   "es": "What about Sofía? — I’m seeing her today at college.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Y Sofía? — La veo hoy en la facultad."
+  },
+  {
+   "id": "f33d7f0019",
+   "es": "I write to him",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "le escribo"
+  },
+  {
+   "id": "6202c1d2d0",
+   "es": "I write to her",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le escribo"
+  },
+  {
+   "id": "9111f12626",
+   "es": "I’m writing Diego a message.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le escribo un mensaje a Diego."
+  },
+  {
+   "id": "f926945960",
+   "es": "I talk to them",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "les hablo"
+  },
+  {
+   "id": "a4f97e9ff7",
+   "es": "I speak to them",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "les hablo"
+  },
+  {
+   "id": "c9628691b3",
+   "es": "I talk to the students in English.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Les hablo a los estudiantes en inglés."
+  },
+  {
+   "id": "aecc5f223f",
+   "es": "I send it to him",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "se lo mando"
+  },
+  {
+   "id": "6351814e23",
+   "es": "I'll send it to her",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "se lo mando"
+  },
+  {
+   "id": "ae3f65a4d7",
+   "es": "The email for Juan? I’ll send it to him right away.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "¿El mail para Juan? Ya se lo mando."
+  },
+  {
+   "id": "5b78acade3",
+   "es": "La compu y el celular",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3dc5abab0b",
+   "es": "Name the parts of your digital life: computer, screen, app, password, messages.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3165ea86cb",
+   "es": "In Latin America a computer is la computadora (informally la compu; in Spain, el ordenador) and a mobile phone is el celular (in Spain, el móvil). An email is el mail, borrowed from English, or el correo, and an app is la app. Watch the gender: la pantalla and la contraseña are feminine, el mensaje is masculine even though it ends in -e. The ñ of contraseña sounds like the ny in canyon. Conectado means online; for a woman, conectada.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c9769d3259",
+   "es": "The computer screen is big.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "La pantalla de la computadora es grande."
+  },
+  {
+   "id": "b4f14e3961",
+   "es": "You name the computer, the screen, the app, the password, messages and emails.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "485b6a1ee0",
+   "es": "You say someone is online with conectado or conectada.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "28846ec122",
+   "es": "What does “la computadora” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "17829ceabb",
+   "es": "What does “la pantalla” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "50e52093e7",
+   "es": "La pantalla is the screen. Spanish says “the screen of the phone”: la pantalla del celular. The ll sounds like the y in yes.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pantalla"
+  },
+  {
+   "id": "5f33047195",
+   "es": "What does “conectado” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c9bc072f4f",
+   "es": "busy",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f2149bc68c",
+   "es": "Conectado means online. It goes with estar, like cansado or contento, and changes for a woman: conectada.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "conectado"
+  },
+  {
+   "id": "1fe60bd7a2",
+   "es": "My mom’s message is long.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "El mensaje de mi mamá es largo."
+  },
+  {
+   "id": "c34f8bfd0f",
+   "es": "Mensaje is masculine (el mensaje) even though it ends in -e. Pantalla and contraseña are feminine.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "El"
+  },
+  {
+   "id": "765d5116b8",
+   "es": "I have a message from my mom.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Tengo un mensaje de mi mamá."
+  },
+  {
+   "id": "958ecd7828",
+   "es": "Mandar, recibir, bajar",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6f40d79029",
+   "es": "Say what you send, receive, download and call, and say a device isn’t working.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2a624303e9",
+   "es": "Mandar (to send), llamar (to call) and bajar (to download) are regular -ar verbs: in the past, mandé, llamé, bajé (yo) and mandaste, llamaste, bajaste (tú). Recibir (to receive) is an -ir verb: recibí, recibiste. Bajar literally means to go down; in everyday speech it also means to download (the standard word is descargar). With a person, llamar needs a: llamo a mi abuela. For devices, use funcionar: el celular no funciona (the phone isn’t working). In Argentina and some other countries people also say no anda.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2ec05ab711",
+   "es": "You use mandar, recibir, llamar and bajar in the present and the past.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "51f6c3f410",
+   "es": "You say a device isn’t working with no funciona.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "79d464d8f4",
+   "es": "What does “mandar” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "88a551ccd0",
+   "es": "What does “recibir” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "988744cd84",
+   "es": "Ayer asks for the past, and “I” for the yo form: bajé. Bajaste is the tú form (you downloaded).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "bajé"
+  },
+  {
+   "id": "ab46f30b2c",
+   "es": "The computer isn’t working.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "La computadora no funciona."
+  },
+  {
+   "id": "8c9a20dfd3",
+   "es": "Funcionar is the verb for machines and devices: no funciona means it isn’t working. In Argentina you will also hear no anda.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "funciona"
+  },
+  {
+   "id": "810cf1f23b",
+   "es": "Did you get my message? — Yes, thanks.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Recibiste mi mensaje? — Sí, gracias."
+  },
+  {
+   "id": "8bdec206c8",
+   "es": "Asking a friend (tú) about the past: recibiste. Recibí is “I received”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Recibiste"
+  },
+  {
+   "id": "15221f71ee",
+   "es": "I received a message from Camila.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Recibí un mensaje de Camila."
+  },
+  {
+   "id": "3efe99fd8c",
+   "es": "Lo llamo, la veo",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b365941220",
+   "es": "Replace a person or a thing with lo, la, los, las.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c95fb416cc",
+   "es": "Lo, la, los and las replace the person or thing that receives the action: lo for a man or a masculine noun, la for a woman or a feminine noun, los and las for plurals. Unlike English, they go before the conjugated verb: lo llamo (I call him), la veo (I see her). With no, the order is no + pronoun + verb: no lo tengo. The ll of llamo sounds like the y in yes.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0c504dfb94",
+   "es": "The app? I downloaded it yesterday.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿La app? La bajé ayer."
+  },
+  {
+   "id": "cc0a0df3d3",
+   "es": "You put lo, la, los and las before the conjugated verb.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ffbea240b5",
+   "es": "You choose the pronoun by gender and number: lo, la, los, las.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3253e75f9e",
+   "es": "What does “lo llamo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "48201d36d6",
+   "es": "What does “la veo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "36ab833cbe",
+   "es": "I see him",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c775797abc",
+   "es": "I call her",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "407abc4f9a",
+   "es": "What about Sofía? — I’ll see her tomorrow.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Y Sofía? — La veo mañana."
+  },
+  {
+   "id": "f359fa867c",
+   "es": "Sofía is a woman, one person: la. Lo would be him; los and las, them.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "La"
+  },
+  {
+   "id": "a46f3bd2b6",
+   "es": "The phone? I don’t have it.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿El celular? No lo tengo."
+  },
+  {
+   "id": "90902bb5f9",
+   "es": "El celular is masculine and singular: lo. The order is no + pronoun + verb: no lo tengo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "lo"
+  },
+  {
+   "id": "f6320897b3",
+   "es": "I’ll call him tonight.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Lo llamo esta noche."
+  },
+  {
+   "id": "158b8b3b70",
+   "es": "Marta calls her grandson Nico because her computer has a problem.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a2-u10-compu"
+  },
+  {
+   "id": "c14d56be84",
+   "es": "Marta",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.a2-u10-compu"
+  },
+  {
+   "id": "6e5f371283",
+   "es": "Nico",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.a2-u10-compu"
+  },
+  {
+   "id": "e9f77b8e30",
+   "es": "What is wrong with Marta’s computer?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u10-compu"
+  },
+  {
+   "id": "e69988c046",
+   "es": "It isn’t working and the screen is black",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u10-compu"
+  },
+  {
+   "id": "afd4689202",
+   "es": "It is very old",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0faad3f72d",
+   "es": "It has no apps",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "085febaf6c",
+   "es": "Someone stole it",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cbe8d7e3b1",
+   "es": "Marta says “La computadora no funciona” (it isn’t working) and the screen “está negra” (is black).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u10-compu"
+  },
+  {
+   "id": "666acd0cb7",
+   "es": "Who is Nico going to call?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u10-compu"
+  },
+  {
+   "id": "b646ad9d9b",
+   "es": "His mom",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u10-compu"
+  },
+  {
+   "id": "f07a08bbe7",
+   "es": "His grandmother",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d2659f3925",
+   "es": "His dad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6c274d2b23",
+   "es": "A friend",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "14d74c3347",
+   "es": "Marta asks “¿Llamo a tu mamá?” and Nico answers “Yo la llamo ahora”: la means her, his mom.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u10-compu"
+  },
+  {
+   "id": "41872c065a",
+   "es": "My grandmother? I see her on Sundays.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "¿Mi abuela? La veo los domingos."
+  },
+  {
+   "id": "89997543ce",
+   "es": "Answer yes, using a pronoun instead of tu papá (e.g. «Sí, lo llamo hoy»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Llamas a tu papá hoy?"
+  },
+  {
+   "id": "30091fbb89",
+   "es": "Le escribo, se lo mando",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9abea4278a",
+   "es": "Say who you write, talk or send things to, with le, les and se lo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f4fb013951",
+   "es": "Le and les mark the person who gets something: le escribo (I write to him or to her), les hablo (I talk to them). Spanish usually keeps the person as well: le escribo a Diego, les hablo a los estudiantes. When le or les meets lo, la, los or las, it changes to se: se lo mando (I send it to him), never “le lo”. The order is always person first, then thing: se lo, te la, me lo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "037339adee",
+   "es": "You use le and les for the person who receives something.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8d5a22e0d6",
+   "es": "You turn le lo into se lo: se lo mando.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e1537f648b",
+   "es": "What does “le escribo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ef0da7ac38",
+   "es": "I’m writing a message to my sister.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Le escribo un mensaje a mi hermana."
+  },
+  {
+   "id": "f55dee10da",
+   "es": "My sister receives the message, so she gets le (to her). La would mean that you write her, as if she were the message.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Le"
+  },
+  {
+   "id": "e36e225823",
+   "es": "Los estudiantes are several people who hear you: les (to them). Le is for one person.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Les"
+  },
+  {
+   "id": "a33d7aee57",
+   "es": "Le + lo becomes se lo; “le lo” does not exist. The person goes first, then the thing: se lo. El mail is masculine, so lo, not la.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "se lo"
+  },
+  {
+   "id": "6170c6ff1d",
+   "es": "I’ll send it to him tomorrow.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Se lo mando mañana."
+  },
+  {
+   "id": "3ff2504ab6",
+   "es": "A text message from Valentina (Valen) to her dad.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a2-u10-facultad"
+  },
+  {
+   "id": "e9456d8cfb",
+   "es": "What is Valentina sending her dad?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u10-facultad"
+  },
+  {
+   "id": "09c89fe4a3",
+   "es": "An email from her college",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u10-facultad"
+  },
+  {
+   "id": "358dcd1373",
+   "es": "Photos of a trip",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6abb75a8c7",
+   "es": "The password of her phone",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ba4d840c0f",
+   "es": "A new app",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bdb3742086",
+   "es": "She writes “Te mando el mail de la facultad”: I’m sending you the email from the college.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u10-facultad"
+  },
+  {
+   "id": "f1371da37e",
+   "es": "How is she going to send him the password?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u10-facultad"
+  },
+  {
+   "id": "58f649d82c",
+   "es": "By text message",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u10-facultad"
+  },
+  {
+   "id": "d42302edcb",
+   "es": "By email",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5cf02dbb1e",
+   "es": "In person",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1d3991fae8",
+   "es": "In a phone call",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d0d633b6e2",
+   "es": "She writes “La contraseña te la mando por mensaje”: I’ll send you the password by message.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u10-facultad"
+  },
+  {
+   "id": "0d029c629f",
+   "es": "Answer yes, replacing both el mail and Diego with pronouns (start with «Sí, se…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Le mandas el mail a Diego?"
+  },
+  {
+   "id": "c4bc0291bf",
+   "es": "Voy a llamarlo",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7a75e91089",
+   "es": "Understand messages about technology and use pronouns with infinitives.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "cace31a996",
+   "es": "With an infinitive (llamar, leer, bajar) the pronoun has two possible places: before the conjugated verb or attached to the end of the infinitive, as one word. Lo voy a llamar = voy a llamarlo; tienes que leerlo. Never use both at once. With an affirmative tú command it is also attached: llámame (call me). The stress stays where it was: lla-MAR-lo, LLA-ma-me. That is why llámame needs a written accent: the stress is now three syllables from the end.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ab2c396991",
+   "es": "I’m going to call him tonight.",
+   "kinds": [
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Voy a llamarlo esta noche."
+  },
+  {
+   "id": "4fe5820c7d",
+   "es": "You put the pronoun before voy a or at the end of the infinitive: lo voy a llamar = voy a llamarlo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b1eff271bb",
+   "es": "You understand a message or a call about a device that isn’t working.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ca337e3e09",
+   "es": "What did Marta do yesterday?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u10-compu"
+  },
+  {
+   "id": "8267cb4d08",
+   "es": "She changed her password",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u10-compu"
+  },
+  {
+   "id": "06e0ef813f",
+   "es": "She downloaded an app",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b6c520e778",
+   "es": "She sent an email",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "613d83a9d3",
+   "es": "She bought a computer",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9ca9d6fa93",
+   "es": "Marta says “ayer cambié la contraseña, pero olvidé la nueva”: she changed it and forgot the new one.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u10-compu"
+  },
+  {
+   "id": "4dd21abca5",
+   "es": "When is Nico going to Marta’s house?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u10-compu"
+  },
+  {
+   "id": "810bdcb004",
+   "es": "This afternoon",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u10-compu"
+  },
+  {
+   "id": "ea64c9f1aa",
+   "es": "Tomorrow morning",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a297a390d3",
+   "es": "Right now",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d3251c23f2",
+   "es": "Nico says “Esta tarde voy a tu casa”: this afternoon.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u10-compu"
+  },
+  {
+   "id": "af701a0ec3",
+   "es": "What does her dad have to do to read the email?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u10-facultad"
+  },
+  {
+   "id": "781608ced9",
+   "es": "Download the college app",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u10-facultad"
+  },
+  {
+   "id": "01189c242e",
+   "es": "Call the college",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e1c3f7d6d2",
+   "es": "Change his password",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1295c367f9",
+   "es": "Buy a new computer",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f0b8f2b872",
+   "es": "She writes “Para leerlo, tienes que bajar la app de la facultad”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u10-facultad"
+  },
+  {
+   "id": "1f6afbe13c",
+   "es": "What should he do if it doesn’t work?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u10-facultad"
+  },
+  {
+   "id": "f6fa03c344",
+   "es": "Call her tonight",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u10-facultad"
+  },
+  {
+   "id": "c5b126e98a",
+   "es": "Write to her tomorrow",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6c2f364395",
+   "es": "Go to the college",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f624a0dd2b",
+   "es": "Send her an email",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3d78c2d55c",
+   "es": "She writes “¿No funciona? Llámame esta noche”: if it isn’t working, call me tonight.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u10-facultad"
+  },
+  {
+   "id": "ee144a82c2",
+   "es": "The pronoun lo is already before voy a, so the infinitive stays bare: lo voy a llamar. Llamarlo here would repeat the pronoun.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "llamar"
+  },
+  {
+   "id": "ba87c4f7a3",
+   "es": "The app isn’t working. Are you online?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "La app no funciona. ¿Estás conectado?"
+  },
+  {
+   "id": "8f6dff1f91",
+   "es": "A problem with technology",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "1941500cc9",
+   "es": "Write to a friend: say what is wrong with your computer or phone and how you will get in touch. Use an object pronoun (lo, la, le, les).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "472ea10bb6",
+   "es": "You use a pronoun before the verb (lo llamo, la veo, le escribo, se lo mando…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "d82e47de5d",
+   "es": "You mention technology (la computadora, el celular, la contraseña…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "e28b142b21",
+   "es": "The pronoun goes before the conjugated verb: te llamo, lo mando.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "38df77a372",
+   "es": "I say no funciona for “it doesn’t work” (in Argentina you will also hear no anda).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "es.stim.a2-u10-compu": {
+   "setting": "Marta calls her grandson Nico because her computer has a problem.",
+   "lines": [
+    "Marta: ¡Hola, Nico! La computadora no funciona y no puedo leer los mails.",
+    "Nico: Hola, abuela. ¿Qué pasó con la pantalla?",
+    "Marta: Está negra. Y ayer cambié la contraseña, pero olvidé la nueva.",
+    "Nico: Tranquila, abuela. Esta tarde voy a tu casa y lo vemos.",
+    "Marta: ¡Gracias! ¿Llamo a tu mamá?",
+    "Nico: No, yo la llamo ahora."
+   ]
+  },
+  "es.stim.a2-u10-facultad": {
+   "setting": "A text message from Valentina (Valen) to her dad.",
+   "lines": [
+    "¡Hola, papá!",
+    "Te mando el mail de la facultad con el horario de los exámenes. ¿Lo recibiste?",
+    "Para leerlo, tienes que bajar la app de la facultad.",
+    "La contraseña te la mando por mensaje.",
+    "¿No funciona? Llámame esta noche.",
+    "Besos, Valen"
+   ]
+  }
+ }
+}

@@ -2,7 +2,7 @@ import type { ContextStimulus } from '../../shared/exercises';
 import { supportId } from '../en-src/strings';
 import { mapSupport, type SupportKind } from '../en-src/support';
 import { mapWritingSupport } from '../en-src/writing';
-import type { FromEnTarget } from './namespaces';
+import type { CourseKey } from './namespaces';
 import { targetSource, type SourceUnit } from './sources';
 
 /**
@@ -15,6 +15,7 @@ import { targetSource, type SourceUnit } from './sources';
 
 export interface CatalogString {
   id: string;
+  /** El texto de apoyo del curso de origen: español (desde inglés) o inglés (es-fr). */
   es: string;
   kinds: SupportKind[];
   /** El texto en el idioma de destino que acompaña (o el id del estímulo, en comprensión). */
@@ -46,7 +47,7 @@ function stimuliOf(u: SourceUnit) {
   return out;
 }
 
-export function buildFromEnCatalog(target: FromEnTarget): UnitCatalog[] {
+export function buildFromEnCatalog(target: CourseKey): UnitCatalog[] {
   const { units, writing } = targetSource(target);
   const seen = new Map<string, CatalogString>();
   return units.map((u) => {

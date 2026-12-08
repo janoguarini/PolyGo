@@ -1,0 +1,1776 @@
+{
+ "unit": "b1-u12",
+ "level": "B1",
+ "titleTarget": "Problemas y soluciones",
+ "strings": [
+  {
+   "id": "0d9163d413",
+   "es": "Problems and solutions",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Problemas y soluciones"
+  },
+  {
+   "id": "176ecf6570",
+   "es": "Explain a problem with connectors of cause, consequence and concession, guess what is happening with a lo mejor, quizás and seguramente, make a formal complaint and negotiate a solution with customer service or a neighbor.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "ce2f831259",
+   "es": "You can explain a problem and its causes, make a formal complaint politely and firmly, ask for a refund or a repair and negotiate a solution.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "361c8fb447",
+   "es": "Ya que · por lo tanto · aunque / a pesar de · a lo mejor, quizás, seguramente",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "514ce231c5",
+   "es": "Connectors make a problem easy to follow. Cause: ya que (since, because) gives a reason the listener knows or can accept and often opens the sentence (ya que tiene garantía, el técnico va a arreglarla); porque is more neutral and usually comes after the main idea. Consequence: por lo tanto (therefore) is more formal than por eso and typical of emails and complaints; in the middle of a sentence it goes between a semicolon or comma and a comma. Concession: aunque + indicative admits a real fact that does not change the result (aunque es nueva, no funciona); a pesar de (in spite of, despite) is followed by a noun or an infinitive, never a conjugated verb (a pesar de la lluvia, a pesar de tener una reserva), and de + el contracts: a pesar del precio. Aunque + subjunctive (“even if”: aunque llueva) comes at the next level. Probability: a lo mejor (maybe) always takes the indicative (a lo mejor es el vecino); quizás (perhaps, also written quizá) usually takes the subjunctive when it comes before the verb (quizás pueda, quizás sea él), although the indicative is also heard; seguramente looks like “surely” but means probably, most likely, and takes the indicative (seguramente está en la oficina). In a formal complaint, use usted / ustedes and set phrases: Estimados señores: (Dear Sir or Madam), Les escribo para quejarme de… (I am writing to complain about…), Solicito un reembolso (I request a refund), Atentamente (Yours faithfully / Sincerely). Quejarse is reflexive and takes de: me quejo del ruido.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "f5af221e54",
+   "es": "Although the washing machine is new, it doesn’t work.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Aunque la lavadora es nueva, no funciona."
+  },
+  {
+   "id": "010f6afb18",
+   "es": "Maybe the technician is coming tomorrow.",
+   "kinds": [
+    "example"
+   ],
+   "target": "A lo mejor el técnico viene mañana."
+  },
+  {
+   "id": "6089bb28eb",
+   "es": "The washing machine arrived damaged; therefore, I request a refund.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "La lavadora llegó dañada; por lo tanto, solicito un reembolso."
+  },
+  {
+   "id": "2e1d76579d",
+   "es": "although",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "aunque"
+  },
+  {
+   "id": "4d462926fa",
+   "es": "even though",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "aunque"
+  },
+  {
+   "id": "1b5b1af6cd",
+   "es": "Although I’m tired, I’m going to the party.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Aunque estoy cansado, voy a la fiesta."
+  },
+  {
+   "id": "bae0db1829",
+   "es": "therefore",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "por lo tanto"
+  },
+  {
+   "id": "e830d223e2",
+   "es": "consequently",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "por lo tanto"
+  },
+  {
+   "id": "7329b0e67e",
+   "es": "I don’t have a warranty; therefore, I have to pay.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "No tengo garantía; por lo tanto, tengo que pagar."
+  },
+  {
+   "id": "812c5ecfa0",
+   "es": "since, because",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ya que"
+  },
+  {
+   "id": "f4bf9f7fcb",
+   "es": "as",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ya que"
+  },
+  {
+   "id": "42bdb8736e",
+   "es": "Since it’s raining, we’re staying at home.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ya que llueve, nos quedamos en casa."
+  },
+  {
+   "id": "2f140e1223",
+   "es": "in spite of",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "a pesar de"
+  },
+  {
+   "id": "6dbefb4fe0",
+   "es": "despite",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "a pesar de"
+  },
+  {
+   "id": "6929af670b",
+   "es": "In spite of the rain, we went out.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "A pesar de la lluvia, salimos."
+  },
+  {
+   "id": "dcfff5eb40",
+   "es": "maybe",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "a lo mejor"
+  },
+  {
+   "id": "9a30899e4f",
+   "es": "Maybe it will rain tomorrow.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "A lo mejor llueve mañana."
+  },
+  {
+   "id": "1ba2ebb275",
+   "es": "perhaps",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "quizás"
+  },
+  {
+   "id": "86d6e9dbcb",
+   "es": "Perhaps I can go on Saturday.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Quizás pueda ir el sábado."
+  },
+  {
+   "id": "31ef884511",
+   "es": "probably, surely",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "seguramente"
+  },
+  {
+   "id": "a8ef01283d",
+   "es": "probably",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "seguramente"
+  },
+  {
+   "id": "14be9ca6ca",
+   "es": "most likely",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "seguramente"
+  },
+  {
+   "id": "acd050a624",
+   "es": "She’s probably at the office.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Seguramente está en la oficina."
+  },
+  {
+   "id": "5d08b02d67",
+   "es": "complaint",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la queja"
+  },
+  {
+   "id": "91a7c8ba7e",
+   "es": "the complaint",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la queja"
+  },
+  {
+   "id": "6c05489673",
+   "es": "My neighbor has a complaint: there is a lot of noise.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi vecino tiene una queja: hay mucho ruido."
+  },
+  {
+   "id": "0827004bcc",
+   "es": "My grandfather always complains about the weather.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi abuelo siempre se queja del clima."
+  },
+  {
+   "id": "1c4259f7ed",
+   "es": "to claim, to complain",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "reclamar"
+  },
+  {
+   "id": "0ae4d57bb4",
+   "es": "to claim",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "reclamar"
+  },
+  {
+   "id": "6a541ec866",
+   "es": "to demand",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "reclamar"
+  },
+  {
+   "id": "046215f490",
+   "es": "I’m going to claim my money back.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Voy a reclamar mi dinero."
+  },
+  {
+   "id": "1d63012710",
+   "es": "refund",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el reembolso"
+  },
+  {
+   "id": "66b6e187f4",
+   "es": "the refund",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el reembolso"
+  },
+  {
+   "id": "9bed6321b2",
+   "es": "I request a refund.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Solicito un reembolso."
+  },
+  {
+   "id": "9ba5d957f2",
+   "es": "warranty",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la garantía"
+  },
+  {
+   "id": "47032622e2",
+   "es": "guarantee",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la garantía"
+  },
+  {
+   "id": "ddb7aa23c7",
+   "es": "the warranty",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la garantía"
+  },
+  {
+   "id": "5f77ccb77d",
+   "es": "The warranty lasts one year.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La garantía es de un año."
+  },
+  {
+   "id": "e8f585eec9",
+   "es": "to fix",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "arreglar"
+  },
+  {
+   "id": "a7c297428c",
+   "es": "to repair",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "arreglar"
+  },
+  {
+   "id": "cf39f1855d",
+   "es": "The technician is going to fix the washing machine.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El técnico va a arreglar la lavadora."
+  },
+  {
+   "id": "125c26df1c",
+   "es": "to solve",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "resolver"
+  },
+  {
+   "id": "afcc429979",
+   "es": "to resolve",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "resolver"
+  },
+  {
+   "id": "edf11c337c",
+   "es": "to sort out",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "resolver"
+  },
+  {
+   "id": "c85c22a81f",
+   "es": "I want to solve the problem.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Quiero resolver el problema."
+  },
+  {
+   "id": "29ba9d9cef",
+   "es": "technician",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "el técnico"
+  },
+  {
+   "id": "fc520e0350",
+   "es": "the technician",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el técnico"
+  },
+  {
+   "id": "6229e300db",
+   "es": "repairman",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el técnico"
+  },
+  {
+   "id": "a15f6948a8",
+   "es": "The technician is coming on Thursday.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El técnico viene el jueves."
+  },
+  {
+   "id": "41f0c27c00",
+   "es": "damaged",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "dañado"
+  },
+  {
+   "id": "6525c56749",
+   "es": "My cell phone is damaged.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi celular está dañado."
+  },
+  {
+   "id": "349543c182",
+   "es": "customer service",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "el servicio al cliente"
+  },
+  {
+   "id": "1b5c54e21d",
+   "es": "I called customer service.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Llamé al servicio al cliente."
+  },
+  {
+   "id": "20f9c69d5d",
+   "es": "Ya que · por lo tanto",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ed6e787986",
+   "es": "Explain the cause and the consequence of a problem.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6e6bc54518",
+   "es": "Ya que (since, because) introduces a cause the listener knows or can accept, and it often opens the sentence: ya que llueve, nos quedamos en casa. Porque does a similar job but usually comes after the main idea. Por lo tanto (therefore) introduces the consequence; it is more formal than por eso and very common in emails and complaints. In the middle of a sentence, put a semicolon or a comma before it and a comma after it: está dañado; por lo tanto, no funciona. Dañado (damaged) agrees like any adjective: el celular está dañado, la puerta está dañada. Arreglar means to fix or repair; in Mexico you will also hear componer.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3fcb858757",
+   "es": "Since the computer is damaged, I can’t work.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ya que la computadora está dañada, no puedo trabajar."
+  },
+  {
+   "id": "21eaf8c1e0",
+   "es": "The car is damaged; therefore, I’m going by bus.",
+   "kinds": [
+    "example"
+   ],
+   "target": "El carro está dañado; por lo tanto, voy en autobús."
+  },
+  {
+   "id": "05c4f59e73",
+   "es": "You explain a cause with ya que and a consequence with por lo tanto.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8303b42ec1",
+   "es": "You say that something is dañado and needs to be fixed (arreglar).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "14b46f9a61",
+   "es": "What does “ya que” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "12e48f0e60",
+   "es": "What does “arreglar” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "baf904e688",
+   "es": "to break",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9354a7d0e4",
+   "es": "The door is damaged.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "La puerta está dañada."
+  },
+  {
+   "id": "4d50053c8a",
+   "es": "Dañado is an adjective, so it agrees with the noun: la puerta is feminine and singular, so dañada.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dañada"
+  },
+  {
+   "id": "ddb9e4e041",
+   "es": "Ya que (since) introduces a cause and often opens the sentence. Si would be a condition and doesn’t take que.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Ya"
+  },
+  {
+   "id": "06860c0e49",
+   "es": "I don’t have any money; therefore, I’m not going on vacation.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "No tengo dinero; por lo tanto, no voy de vacaciones."
+  },
+  {
+   "id": "34602b23c8",
+   "es": "The second part is the consequence, so you need por lo tanto (therefore). Ya que and porque introduce a cause.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "por lo tanto"
+  },
+  {
+   "id": "7c347f7a4a",
+   "es": "My brother can fix your bike.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi hermano puede arreglar tu bicicleta."
+  },
+  {
+   "id": "cf5d5038e0",
+   "es": "Since my cell phone is damaged, I can’t call you.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ya que mi celular está dañado, no te puedo llamar."
+  },
+  {
+   "id": "4d8e321211",
+   "es": "Say that you are going to fix it (use «voy a arreglar…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu computadora está dañada. ¿Qué vas a hacer?"
+  },
+  {
+   "id": "1b62f53ce6",
+   "es": "Aunque · a pesar de",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "02054253ef",
+   "es": "Admit a fact that doesn’t change the result, and talk about warranties and repairs.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "de099f667d",
+   "es": "Aunque (although) + indicative admits a real fact that does not change the result: aunque es nueva, la lavadora no funciona. The aunque part can go first or second: no funciona, aunque es nueva. A pesar de (in spite of, despite) is followed by a noun or an infinitive, never by a conjugated verb: a pesar de la lluvia, a pesar de tener garantía. De + el contracts here too: a pesar del precio. El técnico (la técnica for a woman) is the person who repairs appliances, computers or phones. La garantía is the warranty: tiene un año de garantía, la garantía no incluye la pantalla (the warranty doesn’t cover the screen). Pronunciation: garantía has a hard g, as in go (g before a, o, u), and the written accent puts the stress on the í: ga-ran-TÍ-a. Técnico is stressed on the first syllable: TÉC-ni-co.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "940f775c42",
+   "es": "Although it’s new, the washing machine doesn’t work.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Aunque es nueva, la lavadora no funciona."
+  },
+  {
+   "id": "7f13e8de55",
+   "es": "In spite of the warranty, I have to pay.",
+   "kinds": [
+    "example"
+   ],
+   "target": "A pesar de la garantía, tengo que pagar."
+  },
+  {
+   "id": "48e5e7dd24",
+   "es": "You admit a fact that doesn’t change the result with aunque + indicative.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "89c547d6a5",
+   "es": "You use a pesar de + a noun or an infinitive, and talk about el técnico and la garantía.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "739b94a4c3",
+   "es": "What does “aunque” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b6a5ef7c31",
+   "es": "What does “la garantía” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6f32860910",
+   "es": "receipt",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "56a6a93691",
+   "es": "Being tired is a reason not to go, but you go anyway: that’s a concession, so aunque. Ya que would give a cause, and por lo tanto a consequence.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Aunque"
+  },
+  {
+   "id": "601ed7efa7",
+   "es": "In spite of the price, I bought the computer.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A pesar del precio, compré la computadora."
+  },
+  {
+   "id": "ffdcf55a1f",
+   "es": "A pesar de + el precio contracts to a pesar del precio. “A pesar que” without de is heard in speech, but it isn’t standard.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "del"
+  },
+  {
+   "id": "c04dbf0981",
+   "es": "Sofía sends a message to her friend Nico about her phone.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u12-celular"
+  },
+  {
+   "id": "4dc4e3131d",
+   "es": "What happened to Sofía’s phone?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u12-celular"
+  },
+  {
+   "id": "2c4c85e61b",
+   "es": "She dropped it and the screen is damaged",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u12-celular"
+  },
+  {
+   "id": "e79207b610",
+   "es": "The battery stopped working",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cf93bc2a94",
+   "es": "She lost it on the bus",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bb468ef904",
+   "es": "Sofía writes “Ayer se me cayó el celular y ahora la pantalla está dañada”: se me cayó means I dropped it (by accident).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u12-celular"
+  },
+  {
+   "id": "650b9975c8",
+   "es": "Why does Sofía have to pay to fix her phone?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u12-celular"
+  },
+  {
+   "id": "933d1a048b",
+   "es": "The warranty doesn’t cover the screen",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u12-celular"
+  },
+  {
+   "id": "7b91806340",
+   "es": "The warranty is over",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cc42a14666",
+   "es": "The technician was rude",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ebc1b00468",
+   "es": "She bought the phone in another store",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e95e9e63cb",
+   "es": "She writes “me dijo que la garantía no incluye la pantalla. Por lo tanto, tengo que pagar mil pesos”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u12-celular"
+  },
+  {
+   "id": "7aa21a6fb6",
+   "es": "Say yes, it has a one-year warranty (use «tiene un año de garantía»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Tu celular tiene garantía?"
+  },
+  {
+   "id": "394cb7bee7",
+   "es": "A lo mejor, quizás, seguramente",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "38936ce1d1",
+   "es": "Guess the cause of a problem and say how likely a solution is.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a1cda8789c",
+   "es": "To guess, Spanish has several options. A lo mejor (maybe) is very common in conversation and always takes the indicative: a lo mejor es el vecino. Quizás (perhaps; also written quizá) usually takes the subjunctive when it comes before the verb: quizás pueda (perhaps I can), quizás sea el vecino (perhaps it’s the neighbor), although you will also hear the indicative. Seguramente looks like “surely”, but it really means probably, most likely: seguramente es la música (it’s probably the music). Resolver (to solve) changes o to ue in the present (resuelvo, resuelves, resuelve) and has a regular preterite: resolvió. A lo mejor is said as one unit, with the stress at the end: a-lo-me-JOR.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3a7711fe70",
+   "es": "Maybe it’s the neighbor’s music.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "A lo mejor es la música del vecino."
+  },
+  {
+   "id": "60012c79f1",
+   "es": "The technician can probably solve the problem.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Seguramente el técnico puede resolver el problema."
+  },
+  {
+   "id": "9d7ac23d63",
+   "es": "You guess with a lo mejor (+ indicative), quizás (+ subjunctive) and seguramente.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "651db70443",
+   "es": "You talk about how to resolver un problema.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "571c6af3cb",
+   "es": "What does “seguramente” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0e2ab8c840",
+   "es": "certainly not",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a64c41ae73",
+   "es": "A lo mejor always takes the indicative: a lo mejor es… The subjunctive sea goes with quizás (quizás sea…), and fuera is for unreal conditions (si fuera…).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es"
+  },
+  {
+   "id": "ab90ac6ea0",
+   "es": "Perhaps I can go to your party on Saturday.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quizás pueda ir a tu fiesta el sábado."
+  },
+  {
+   "id": "b66416ef0a",
+   "es": "Before the verb, quizás usually takes the subjunctive: puedo → pueda (yo). Puedes is “you can” and poder is the infinitive.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pueda"
+  },
+  {
+   "id": "67208f03ea",
+   "es": "The technician is probably going to solve the problem.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Seguramente el técnico va a resolver el problema."
+  },
+  {
+   "id": "2afdccfc37",
+   "es": "After va a, use the infinitive: va a resolver. Resolvió is the preterite (he solved) and resuelvo the yo form of the present, with o → ue.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "resolver"
+  },
+  {
+   "id": "65b0bf0a2c",
+   "es": "Jorge knocks on his neighbor Marta’s door to talk about a problem.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u12-vecinos"
+  },
+  {
+   "id": "c4eeb1cfde",
+   "es": "According to Marta, what might be causing the noise?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u12-vecinos"
+  },
+  {
+   "id": "ebd9a2e495",
+   "es": "Her son playing the guitar",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u12-vecinos"
+  },
+  {
+   "id": "1cece0c521",
+   "es": "A party next door",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2455b9607c",
+   "es": "The neighbor’s dog",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b8fc1e24e7",
+   "es": "The television",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dc339933c3",
+   "es": "Marta guesses “A lo mejor es la música de mi hijo. Toca la guitarra todas las noches”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u12-vecinos"
+  },
+  {
+   "id": "b212547ab9",
+   "es": "Why is the noise a problem for Jorge?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u12-vecinos"
+  },
+  {
+   "id": "a10c21608f",
+   "es": "He works very early, so he goes to bed at ten",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u12-vecinos"
+  },
+  {
+   "id": "d258c0e8ff",
+   "es": "He works from home at night",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e2db74132d",
+   "es": "He is studying for an exam",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "162f21f550",
+   "es": "Jorge says “Ya que trabajo muy temprano, me acuesto a las diez. Por lo tanto, la guitarra es un problema para mí”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u12-vecinos"
+  },
+  {
+   "id": "0cacccdda4",
+   "es": "Guess a reason with «a lo mejor» (for example, he is sick).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Por qué no vino el técnico?"
+  },
+  {
+   "id": "eb21a72d2e",
+   "es": "Les escribo para quejarme",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8c9652bc4e",
+   "es": "Make a formal complaint and ask for a refund.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5b3040a341",
+   "es": "Quejarse (to complain) is reflexive and takes de: me quejo, te quejas, se queja del ruido; with an infinitive, the pronoun goes at the end: para quejarme. In a formal email or call, use usted (one person) or ustedes (a company, a hotel) and fixed phrases: Estimados señores: (Dear Sir or Madam), Les escribo para quejarme de… (I am writing to complain about…), Solicito un reembolso (I request a refund) and Atentamente (Sincerely) before your name. La queja is the complaint itself. Reclamar means to claim what you are owed (reclamar un reembolso, reclamar el dinero) and, in many countries, to complain formally; you usually do it at el servicio al cliente (customer service). Be firm but polite: give the facts, the cause (ya que…) and what you want (por lo tanto, solicito…).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "09ad219142",
+   "es": "I am writing to complain about the service.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Les escribo para quejarme del servicio."
+  },
+  {
+   "id": "f64123f2f4",
+   "es": "I request a refund, since the washing machine arrived damaged.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Solicito un reembolso, ya que la lavadora llegó dañada."
+  },
+  {
+   "id": "84d6f00624",
+   "es": "You make a formal complaint with usted and the set phrases of a complaint email.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0a6e2fe335",
+   "es": "You ask for un reembolso and deal with el servicio al cliente.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ad93d549b5",
+   "es": "If the washing machine is damaged, you can claim a refund.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Si la lavadora está dañada, puedes reclamar un reembolso."
+  },
+  {
+   "id": "8b868dc0d7",
+   "es": "You reclamar something you are owed: reclamar un reembolso. Quejarse doesn’t take a direct object (and with tú it would be quejarte), and you arreglar a machine, not a refund.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "reclamar"
+  },
+  {
+   "id": "cb1c0dc62e",
+   "es": "The pronoun matches the person: I am complaining, so quejarme (me attached to the infinitive). Quejarse is for él / ella / usted, and la queja is the noun.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "quejarme"
+  },
+  {
+   "id": "90790a430d",
+   "es": "My neighbor always complains about the noise.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi vecino siempre se queja del ruido."
+  },
+  {
+   "id": "79d3f00155",
+   "es": "Se queja is the él / ella form of quejarse (it looks just like the noun la queja). Me quejo is yo and te quejas is tú.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "queja"
+  },
+  {
+   "id": "1785419774",
+   "es": "Elena calls a store’s customer service about a washing machine.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u12-llamada"
+  },
+  {
+   "id": "1e068f0819",
+   "es": "Agente",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.b1-u12-llamada"
+  },
+  {
+   "id": "695a1e9b26",
+   "es": "What is wrong with Elena’s washing machine?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u12-llamada"
+  },
+  {
+   "id": "ae7ca3b12d",
+   "es": "The door is damaged and there is water on the floor",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u12-llamada"
+  },
+  {
+   "id": "905a72656d",
+   "es": "It makes a lot of noise",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8f31b13451",
+   "es": "It is the wrong color",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "22ae64c776",
+   "es": "It never arrived",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8ad16eb1f8",
+   "es": "Elena says “La puerta está dañada y hay agua en el piso”. In Latin America, el piso is the floor.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u12-llamada"
+  },
+  {
+   "id": "139b0bab34",
+   "es": "Laura writes to a hotel after her stay.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u12-hotel"
+  },
+  {
+   "id": "79308066e3",
+   "es": "Why is Laura writing to the hotel?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u12-hotel"
+  },
+  {
+   "id": "69523c10b8",
+   "es": "To complain about her stay",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u12-hotel"
+  },
+  {
+   "id": "8343795918",
+   "es": "To make a new reservation",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6e5c264596",
+   "es": "To thank the staff",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6867867701",
+   "es": "To ask about prices",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3c308435ad",
+   "es": "The subject is “Queja por mi estadía”, and she writes “Les escribo para quejarme de mi estadía”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u12-hotel"
+  },
+  {
+   "id": "642e73a9b5",
+   "es": "What does Laura ask for?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u12-hotel"
+  },
+  {
+   "id": "649e0c3520",
+   "es": "A refund for the first night",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u12-hotel"
+  },
+  {
+   "id": "0e7aa6b353",
+   "es": "A free night",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "27f39d0cea",
+   "es": "A bigger room",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ab3fde3022",
+   "es": "A new reservation in May",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ee549cddd4",
+   "es": "She ends with “Por lo tanto, solicito un reembolso de la primera noche”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u12-hotel"
+  },
+  {
+   "id": "441a064933",
+   "es": "Say that you are calling to complain about a damaged washing machine (use «quejarme»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Servicio al cliente, buenas tardes. ¿En qué le puedo ayudar?"
+  },
+  {
+   "id": "da10880723",
+   "es": "Negociar una solución",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "dc1220f0c2",
+   "es": "Explain a problem, negotiate a solution and reach an agreement politely.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d2b2a518d4",
+   "es": "To negotiate, describe the problem (llegó dañado, no funciona), give the reason for your request (ya que…), admit what is fair (aunque…, a pesar de…) and say what you want (por lo tanto, solicito… / prefiero…). Listen to the other side and guess or propose politely: a lo mejor…, quizás…, seguramente podemos… Customer service usually speaks to you with usted, and you should answer the same way; with a neighbor or a friend, use tú. A soft opening (perdón, disculpe, ¿tiene un momento?) makes the conversation easier, and you already know how to accept a proposal: de acuerdo, perfecto, tienes razón.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b31b9ac6ef",
+   "es": "Although it has a warranty, I prefer a refund.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Aunque tiene garantía, prefiero un reembolso."
+  },
+  {
+   "id": "55c66d78da",
+   "es": "Maybe we can find a solution.",
+   "kinds": [
+    "example"
+   ],
+   "target": "A lo mejor podemos encontrar una solución."
+  },
+  {
+   "id": "2a9885b1c7",
+   "es": "You explain a problem and negotiate a solution with connectors.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "28b5c7ff87",
+   "es": "You choose usted or tú, and guess or propose politely.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "061f55d8f8",
+   "es": "Why doesn’t Elena accept the technician’s visit?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u12-llamada"
+  },
+  {
+   "id": "f06c5fcc67",
+   "es": "She works on Thursday and prefers a new machine or a refund",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u12-llamada"
+  },
+  {
+   "id": "cbb4012d9f",
+   "es": "The technician can only come next month",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7f323a9bfa",
+   "es": "She doesn’t trust the technician",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ef6f53e5c1",
+   "es": "Elena says “El jueves trabajo. Prefiero una lavadora nueva o un reembolso, ya que la compré hace muy poco”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u12-llamada"
+  },
+  {
+   "id": "1b8177f0b9",
+   "es": "The store answers Elena some days after her call.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u12-tienda"
+  },
+  {
+   "id": "db8eb3fa41",
+   "es": "What did the technician say about the washing machine?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u12-tienda"
+  },
+  {
+   "id": "4f51589157",
+   "es": "It can’t be fixed",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u12-tienda"
+  },
+  {
+   "id": "959c841e52",
+   "es": "It is easy to fix",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "954161e83f",
+   "es": "It isn’t damaged",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2bee4d8afb",
+   "es": "It only needs a new door",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b95cdb41b7",
+   "es": "The store writes “El técnico vio la lavadora el lunes y nos dijo que no se puede arreglar”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u12-tienda"
+  },
+  {
+   "id": "fca0d667c0",
+   "es": "How will Elena get her money back?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u12-tienda"
+  },
+  {
+   "id": "2208393609",
+   "es": "On her card, in five days",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u12-tienda"
+  },
+  {
+   "id": "3a9f1c7a5f",
+   "es": "In cash at the store",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ed7113d932",
+   "es": "In one month",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "251fcccdd6",
+   "es": "As a discount on a new washing machine",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f5452d0096",
+   "es": "The store writes “Va a recibir el reembolso en su tarjeta en cinco días”, because the machine has a warranty (ya que…).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u12-tienda"
+  },
+  {
+   "id": "2e1e39c05e",
+   "es": "What solution do Jorge and Marta agree on?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u12-vecinos"
+  },
+  {
+   "id": "48f7e09ac8",
+   "es": "Her son will play only until half past nine",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u12-vecinos"
+  },
+  {
+   "id": "1f9f35f599",
+   "es": "Her son will stop playing the guitar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f52f791cf9",
+   "es": "Jorge will move to another room",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bc11dbda3e",
+   "es": "Her son will play only on weekends",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "00c29440aa",
+   "es": "Marta proposes “¿hasta las nueve y media está bien?” and Jorge answers “¡Perfecto!”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u12-vecinos"
+  },
+  {
+   "id": "677320bc69",
+   "es": "What happened even though Laura had a reservation?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u12-hotel"
+  },
+  {
+   "id": "aab583f3e3",
+   "es": "She had to wait three hours for her room",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u12-hotel"
+  },
+  {
+   "id": "687f8801a4",
+   "es": "She had to pay twice",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d0fc4e3270",
+   "es": "She got a smaller room",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "230aeac3b5",
+   "es": "She had to change hotels",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eb71d7d2bc",
+   "es": "Laura writes “A pesar de tener una reserva, tuve que esperar tres horas por mi habitación”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u12-hotel"
+  },
+  {
+   "id": "605411a611",
+   "es": "Aunque is followed by a conjugated verb: aunque es nueva. A pesar de needs a noun or an infinitive (a pesar de ser nueva), and por lo tanto introduces a consequence.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Aunque"
+  },
+  {
+   "id": "a4f72ab3f3",
+   "es": "The technician is probably coming tomorrow.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Seguramente el técnico viene mañana."
+  },
+  {
+   "id": "fc2925afc2",
+   "es": "Say that you prefer a refund, since you can’t wait (use «ya que» and «esperar»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "El técnico no puede ir hasta el lunes. ¿Qué prefiere usted?"
+  },
+  {
+   "id": "566ccf3383",
+   "es": "A formal complaint",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "2afd4009ca",
+   "es": "Write a formal complaint to a store, a hotel or a company (invent the details; no real names, addresses or contact data). Use usted / ustedes, explain the problem and why it happened, admit a fact with aunque or a pesar de, and say what you want.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "4a989932ab",
+   "es": "You open formally (Estimados señores:, Estimada señora…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "e9863f9d6f",
+   "es": "You say why you are writing (les escribo para quejarme de…, una queja…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "c3d191014d",
+   "es": "You give a cause or a consequence (ya que, por lo tanto)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "c51b10f0ed",
+   "es": "You admit a fact with aunque or a pesar de",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "c50936ed24",
+   "es": "You say what you want (solicito un reembolso, prefiero…, quisiera…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "95d82137bd",
+   "es": "I use usted / ustedes all the way through (les escribo, su tienda).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "de7fec9b05",
+   "es": "I open with Estimados señores: and can close with Atentamente before my name.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "2758a2c311",
+   "es": "I use aunque + a conjugated verb, and a pesar de + a noun or an infinitive.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "bc8ab7f46a",
+   "es": "Free writing: a problem you solved",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "3568b29f6f",
+   "es": "Write about a problem you had (with a purchase, a trip, a neighbor, at work…): what happened, why, what you did and how it was solved in the end. There is no right answer: compare your text with the model and go through the checklist.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "60f38eb7eb",
+   "es": "Tip: link your ideas (ya que, por lo tanto, aunque, a pesar de)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "40c768020a",
+   "es": "Tip: guess a cause (a lo mejor, quizás, seguramente)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "9b89a93afa",
+   "es": "I tell the events in the preterite and describe the situation in the imperfect.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "ddeda74c28",
+   "es": "I explain causes and consequences with ya que and por lo tanto.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "5cac78f870",
+   "es": "I end by saying how the problem was solved and what I learned.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "es.stim.b1-u12-celular": {
+   "setting": "Sofía sends a message to her friend Nico about her phone.",
+   "lines": [
+    "¡Hola, Nico! Ayer se me cayó el celular y ahora la pantalla está dañada.",
+    "Ya que tiene garantía, fui a la tienda.",
+    "Aunque el técnico fue muy simpático, me dijo que la garantía no incluye la pantalla.",
+    "Por lo tanto, tengo que pagar mil pesos para arreglar la pantalla.",
+    "A pesar de eso, estoy contenta: ¡no perdí nada!"
+   ]
+  },
+  "es.stim.b1-u12-vecinos": {
+   "setting": "Jorge knocks on his neighbor Marta’s door to talk about a problem.",
+   "lines": [
+    "Jorge: Hola, Marta. Perdón, ¿tienes un momento? Quiero hablar contigo del ruido.",
+    "Marta: ¿El ruido? A lo mejor es la música de mi hijo. Toca la guitarra todas las noches.",
+    "Jorge: Sí. Ya que trabajo muy temprano, me acuesto a las diez. Por lo tanto, la guitarra es un problema para mí.",
+    "Marta: Lo siento mucho. Quizás pueda tocar en la sala, que está más lejos de tu cuarto.",
+    "Jorge: Gracias. Aunque toca muy bien, a las diez ya estoy en la cama.",
+    "Marta: Tienes razón. Seguramente podemos encontrar una solución: ¿hasta las nueve y media está bien?",
+    "Jorge: ¡Perfecto! Muchas gracias, Marta."
+   ]
+  },
+  "es.stim.b1-u12-llamada": {
+   "setting": "Elena calls a store’s customer service about a washing machine.",
+   "lines": [
+    "Agente: Servicio al cliente, buenas tardes. ¿En qué le puedo ayudar?",
+    "Elena: Buenas tardes. Llamo porque compré una lavadora hace dos semanas y llegó dañada.",
+    "Agente: Lo siento mucho. ¿Qué problema tiene?",
+    "Elena: La puerta está dañada y hay agua en el piso. Aunque es nueva, no funciona.",
+    "Agente: Entiendo. Ya que tiene garantía, un técnico puede ir a su casa el jueves para arreglar la puerta.",
+    "Elena: El jueves trabajo. Prefiero una lavadora nueva o un reembolso, ya que la compré hace muy poco.",
+    "Agente: De acuerdo. Seguramente le podemos mandar una lavadora nueva esta semana.",
+    "Elena: Perfecto, muchas gracias."
+   ]
+  },
+  "es.stim.b1-u12-hotel": {
+   "setting": "Laura writes to a hotel after her stay.",
+   "lines": [
+    "Estimados señores:",
+    "Les escribo para quejarme de mi estadía en su hotel de Mérida del 3 al 5 de mayo.",
+    "No había agua caliente en el baño y la ventana de la habitación estaba dañada.",
+    "Aunque llamé tres veces, nadie resolvió el problema.",
+    "A pesar de tener una reserva, tuve que esperar tres horas por mi habitación.",
+    "Por lo tanto, solicito un reembolso de la primera noche.",
+    "Atentamente,"
+   ]
+  },
+  "es.stim.b1-u12-tienda": {
+   "setting": "The store answers Elena some days after her call.",
+   "lines": [
+    "Estimada Elena:",
+    "Gracias por su mensaje y disculpe el problema con su lavadora.",
+    "El técnico vio la lavadora el lunes y nos dijo que no se puede arreglar.",
+    "Ya que la lavadora tiene garantía, le vamos a devolver todo el dinero.",
+    "Va a recibir el reembolso en su tarjeta en cinco días.",
+    "Si prefiere una lavadora nueva, puede llamar al servicio al cliente.",
+    "Atentamente,"
+   ]
+  }
+ }
+}

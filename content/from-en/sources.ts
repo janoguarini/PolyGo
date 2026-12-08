@@ -2,6 +2,9 @@ import type { WritingTaskDef } from '../../shared/writing';
 import { DE_B1_WRITING_TASKS } from '../de/b1';
 import { DE_WRITING_TASKS } from '../de/writing';
 import { DE_LEVELS } from '../de-course';
+import { ES_B1_WRITING_TASKS } from '../es/b1';
+import { ES_WRITING_TASKS } from '../es/writing';
+import { ES_LEVELS } from '../es-course';
 import { FR_B1_WRITING_TASKS } from '../fr/b1';
 import { FR_WRITING_TASKS } from '../fr/writing';
 import { FR_LEVELS } from '../fr-course';
@@ -17,7 +20,7 @@ import type { Level, UnitDef } from '../types';
 import { ZH_B1_WRITING_TASKS } from '../zh/b1';
 import { ZH_WRITING_TASKS } from '../zh/writing';
 import { ZH_LEVELS } from '../zh-course';
-import type { FromEnTarget } from './namespaces';
+import type { CourseKey } from './namespaces';
 
 /**
  * El curso de siempre (desde español) de cada idioma, unidad por unidad: lo que se localiza al inglés
@@ -60,7 +63,7 @@ function withUnits(target: string, tasks: readonly WritingTaskDef[]) {
   });
 }
 
-const SOURCES: Partial<Record<FromEnTarget, () => TargetSource>> = {
+const SOURCES: Partial<Record<CourseKey, () => TargetSource>> = {
   fr: () => ({
     units: fromLevels(FR_LEVELS),
     writing: withUnits('fr', [...FR_WRITING_TASKS, ...FR_B1_WRITING_TASKS]),
@@ -112,16 +115,21 @@ const SOURCES: Partial<Record<FromEnTarget, () => TargetSource>> = {
     ],
     writing: withUnits('zh', [...ZH_WRITING_TASKS, ...ZH_B1_WRITING_TASKS]),
   }),
+  // Español para francófonos: el curso de español (apoyo en inglés) A1, A2 y B1 (content/es-course.ts).
+  'es-fr': () => ({
+    units: fromLevels(ES_LEVELS),
+    writing: withUnits('es', [...ES_WRITING_TASKS, ...ES_B1_WRITING_TASKS]),
+  }),
 };
 
-const cache = new Map<FromEnTarget, TargetSource>();
+const cache = new Map<CourseKey, TargetSource>();
 
-export function targetSource(target: FromEnTarget): TargetSource {
+export function targetSource(target: CourseKey): TargetSource {
   const make = SOURCES[target];
-  if (!make) throw new Error(`${target}: todavía sin curso desde inglés`);
+  if (!make) throw new Error(`${target}: todavía sin curso localizado`);
   let s = cache.get(target);
   if (!s) cache.set(target, (s = make()));
   return s;
 }
 
-export const FROM_EN_READY = Object.keys(SOURCES) as FromEnTarget[];
+export const FROM_EN_READY = Object.keys(SOURCES) as CourseKey[];

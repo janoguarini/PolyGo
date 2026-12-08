@@ -38,7 +38,7 @@ export interface LanguageConfig {
    * comprensión. Sin el campo, español (todos los cursos salvo el de español, que se enseña desde el
    * inglés). `targetName`: el idioma que se aprende, dicho en el idioma de apoyo («Spanish»).
    */
-  support?: { code: 'en'; targetName: string };
+  support?: { code: 'en' | 'fr'; targetName: string };
 }
 
 export const LANGUAGES: readonly LanguageConfig[] = [

@@ -1,5 +1,7 @@
 # Cursos para angloparlantes: francés, italiano, portugués, chino, alemán y japonés desde inglés
 
+(Y con el mismo mecanismo, español para francófonos: §6.)
+
 Estado (2026-12-07): **los seis cursos listos en local** (francés, portugués, italiano, chino, alemán y japonés) (traducidos, validados y con la carga
 probada en PGlite). Nada aplicado en producción. Los cursos están **ocultos**: salen con la versión
 nueva de la app, cuando el dueño lo decida.
@@ -120,3 +122,32 @@ prefijos y da de alta `fr-from-en` **oculto** (posición 12). Rollback en `supab
 - Test de nivel (content/placement/select.ts) para `fr-from-en` al publicarlo.
 - Revisión nativa de las notas de cada unidad.
 - Visto de paso: las cargas de alemán B1 y japonés B1 (ocultas) no pasaron por las lecciones cortas.
+
+## 6. Español para francófonos (es-from-fr)
+
+Estado (2026-12-08): **listo en local**, oculto, nada aplicado en producción. Mismo mecanismo con
+otro idioma de apoyo: el curso de español de siempre (apoyo en inglés) con la capa de apoyo en
+**francés**.
+
+- Clave `es-fr` en `content/from-en/namespaces.ts` (`OTHER_LOCALIZED`, `courseSpec`): destino `es`,
+  espacio de ids `esf` (esf-a1-u01, esf-hola, esf.ex.…), apoyo `fr`. `contentLanguage('esf')` da el
+  español con apoyo en francés; las consignas y títulos generados en francés están en
+  `content/en-src/texts.ts` («Traduis en espagnol», «Révision 1»).
+- Fuente: `ES_LEVELS` (A1 17, A2 12, B1 12) y las tareas de escritura del español.
+- Catálogo `content/from-en/catalog/es-fr/` (7.649 textos; el campo `es` lleva el INGLÉS de origen) y
+  traducciones `content/from-en/es-fr/`, según `content/from-en/BRIEF_ES_FR.md`. El validador busca
+  restos de inglés (`ENGLISH` en localize.ts).
+- Alta: `supabase/migrations/20270314120000_es_from_fr_course.sql` (prefijo esf, es-from-fr oculto,
+  posición 18; requiere 20270313120000). Carga: `20270314120100_es_from_fr.sql` (9,8 MB: 41 unidades ·
+  470 lecciones · 737 palabras · 4.091 ejercicios · 3.301 ítems, sin publicar). Publicación:
+  `supabase/pending/20270314120200_publish_es_from_fr.sql`. Orden: 120000 → 120100.
+- App: `es-from-fr` oculto en shared/courses.ts; `courseLanguageConfig` le da apoyo en francés;
+  escritura en `content/from-en/generated/writing-es-fr.ts` (39 tareas).
+- Pruebas: `content/__tests__/esFromFr.test.ts`, `supabase/tests/fromEnContent.test.mjs`.
+- Pendiente al publicarlo: Ranked compartido (traducciones al francés del banco de Word Rush del
+  español), test de nivel, y revisar lo que la app deduce del idioma `es` sin mirar el curso
+  (`src/features/battle/strings.ts` supone apoyo en inglés para el español).
+- Notas de los traductores para la revisión nativa: pisos (en parte de Latinoamérica el «primer
+  piso» es la planta baja), comidas en Bélgica/Suiza/Québec (déjeuner/dîner/souper), cuadras =
+  « rues » / « pâtés de maisons », algunas consignas con « (pretérito perfecto) » para que no se
+  responda con el indefinido.

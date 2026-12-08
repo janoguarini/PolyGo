@@ -1,0 +1,1287 @@
+{
+ "unit": "a1-u05",
+ "level": "A1",
+ "titleTarget": "Objetos y colores",
+ "strings": [
+  {
+   "id": "2b1e800f01",
+   "es": "Things and colors",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Objetos y colores"
+  },
+  {
+   "id": "401c7f7823",
+   "es": "Name everyday things with el / la and un / una, make plurals, ask ¿qué es esto?, and describe things by color and size with este / esta.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "2bea235845",
+   "es": "You can name everyday objects, ask what something is, say how many there are and describe them by color and size.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "fc891da887",
+   "es": "Gender and number · adjectives after the noun · este / esta",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "6607b56743",
+   "es": "Every Spanish noun is masculine or feminine. Most nouns in -o are masculine (el libro, un cuaderno) and most nouns in -a are feminine (la mochila, una silla); learn each noun with its article. Plurals add -s after a vowel (sillas) and -es after a consonant (celulares, colores), and the articles change too: el → los, la → las, un → unos, una → unas. Adjectives usually come after the noun and agree with it: una mochila roja, unos libros negros. Colors in -o have four forms (rojo, roja, rojos, rojas); verde, azul and grande only change in the plural (verdes, azules, grandes). Este (this) agrees as well: este libro, esta mochila, estos libros, estas mochilas. Chico means small in much of Latin America; pequeño is also very common.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "da3dd1bb1f",
+   "es": "What is this? — It’s a pen.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "¿Qué es esto? — Es un bolígrafo."
+  },
+  {
+   "id": "608297bc07",
+   "es": "I have a red backpack and two black books.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Tengo una mochila roja y dos libros negros."
+  },
+  {
+   "id": "9c2d9ad259",
+   "es": "These chairs are big.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Estas sillas son grandes."
+  },
+  {
+   "id": "d7ceda28c0",
+   "es": "what is this?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "¿qué es esto?"
+  },
+  {
+   "id": "e3b7de3a8d",
+   "es": "what's this?",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "¿qué es esto?"
+  },
+  {
+   "id": "4400eb0ed6",
+   "es": "What is this? — It’s a book.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "¿Qué es esto? — Es un libro."
+  },
+  {
+   "id": "1eb7960241",
+   "es": "this",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "este"
+  },
+  {
+   "id": "cc055ae501",
+   "es": "This book is big.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Este libro es grande."
+  },
+  {
+   "id": "2feb0b19d7",
+   "es": "the book",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el libro"
+  },
+  {
+   "id": "bd9bffd56b",
+   "es": "It’s a red book.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Es un libro rojo."
+  },
+  {
+   "id": "b55633ad83",
+   "es": "the notebook",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el cuaderno"
+  },
+  {
+   "id": "8e91c04b11",
+   "es": "My notebook is blue.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi cuaderno es azul."
+  },
+  {
+   "id": "8f5697c420",
+   "es": "the pen",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el bolígrafo"
+  },
+  {
+   "id": "81835aa82b",
+   "es": "Do you have a pen?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Tienes un bolígrafo?"
+  },
+  {
+   "id": "5fd423341c",
+   "es": "the backpack",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la mochila"
+  },
+  {
+   "id": "118ee703ee",
+   "es": "the bag",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la mochila"
+  },
+  {
+   "id": "0156ba5573",
+   "es": "The backpack is black.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La mochila es negra."
+  },
+  {
+   "id": "fa8e3fd97b",
+   "es": "the table",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la mesa"
+  },
+  {
+   "id": "2e17d970a1",
+   "es": "The table is big.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La mesa es grande."
+  },
+  {
+   "id": "8861d70b2b",
+   "es": "the chair",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la silla"
+  },
+  {
+   "id": "0581d5b2c8",
+   "es": "I have two white chairs.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tengo dos sillas blancas."
+  },
+  {
+   "id": "5db878d5ef",
+   "es": "the cell phone",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el celular"
+  },
+  {
+   "id": "4667cbd2af",
+   "es": "the mobile phone",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el celular"
+  },
+  {
+   "id": "d0add12e66",
+   "es": "the phone",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el celular"
+  },
+  {
+   "id": "8da1814bc7",
+   "es": "My phone is black.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi celular es negro."
+  },
+  {
+   "id": "3a0aac4483",
+   "es": "the key",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la llave"
+  },
+  {
+   "id": "6d2be7b545",
+   "es": "Is it your key? — Yes, thanks.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Es tu llave? — Sí, gracias."
+  },
+  {
+   "id": "18fb483407",
+   "es": "the color",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "el color"
+  },
+  {
+   "id": "0189ea0b6b",
+   "es": "the colour",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el color"
+  },
+  {
+   "id": "b052b24a63",
+   "es": "What color is it?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿De qué color es?"
+  },
+  {
+   "id": "b1f51a511f",
+   "es": "red",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "rojo"
+  },
+  {
+   "id": "8bc1e38090",
+   "es": "A red backpack.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Una mochila roja."
+  },
+  {
+   "id": "16477688c0",
+   "es": "blue",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "azul"
+  },
+  {
+   "id": "e1178e9644",
+   "es": "I have a blue notebook.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tengo un cuaderno azul."
+  },
+  {
+   "id": "ba4788b226",
+   "es": "green",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "verde"
+  },
+  {
+   "id": "ca004cbe1d",
+   "es": "The chair is green.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La silla es verde."
+  },
+  {
+   "id": "c006c7e3ab",
+   "es": "black",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "negro"
+  },
+  {
+   "id": "f8ca3f0c40",
+   "es": "A black cat.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Un gato negro."
+  },
+  {
+   "id": "018fa96a44",
+   "es": "white",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "blanco"
+  },
+  {
+   "id": "0d046baa0f",
+   "es": "The dog is white.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El perro es blanco."
+  },
+  {
+   "id": "c685a2c9ba",
+   "es": "yellow",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "amarillo"
+  },
+  {
+   "id": "51f6bca316",
+   "es": "A yellow pen.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Un bolígrafo amarillo."
+  },
+  {
+   "id": "81db8ebbbb",
+   "es": "small",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "chico"
+  },
+  {
+   "id": "180ca01b95",
+   "es": "little",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "chico"
+  },
+  {
+   "id": "a407b1c0d8",
+   "es": "My dog is small.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi perro es chico."
+  },
+  {
+   "id": "2a21fe6d59",
+   "es": "big",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "grande"
+  },
+  {
+   "id": "d35c416a85",
+   "es": "large",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "grande"
+  },
+  {
+   "id": "40892838ee",
+   "es": "My family is big.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi familia es grande."
+  },
+  {
+   "id": "01ce2ba790",
+   "es": "¿Qué es esto?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a54dd92a1b",
+   "es": "Name school things with un / una and ask what something is.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7d576f50e0",
+   "es": "Every Spanish noun is masculine or feminine. Nouns in -o are usually masculine and take el (the) or un (a): el libro, un cuaderno. Nouns in -a are usually feminine and take la or una: la mochila, una silla. To ask about a thing, say ¿qué es esto? and answer es un… or es una… A pen is un bolígrafo (in Mexico you will also hear una pluma). The ch in mochila sounds like the ch in English chair.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e9551588f6",
+   "es": "It’s a backpack.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Es una mochila."
+  },
+  {
+   "id": "dbf80123d0",
+   "es": "You ask ¿qué es esto? and answer es un… or es una…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1c3a00baa4",
+   "es": "You learn each noun with its article: el libro, la mochila.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b6f64350e6",
+   "es": "What does “el libro” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a543ef597c",
+   "es": "What does “el bolígrafo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9f642db910",
+   "es": "Mochila ends in -a and is feminine, so “a backpack” is una mochila. Un goes with masculine nouns: un libro.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "una"
+  },
+  {
+   "id": "0b12ba39ab",
+   "es": "What is this?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué es esto?"
+  },
+  {
+   "id": "a71c5f8c93",
+   "es": "Qué is what. Cómo is how, dónde is where and cuántos is how many. Question words carry an accent.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Qué"
+  },
+  {
+   "id": "83a30d3fbd",
+   "es": "This is a book.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Esto es un libro."
+  },
+  {
+   "id": "3b119984a7",
+   "es": "Someone points at a backpack. Answer (e.g. «Es una…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué es esto?"
+  },
+  {
+   "id": "a91b1b1e5f",
+   "es": "Unos libros, unas sillas",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "fe09465855",
+   "es": "Make plurals and say how many things there are.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c2db09c665",
+   "es": "To make a plural, add -s after a vowel (la silla → las sillas) and -es after a consonant (el celular → los celulares). The articles change too: el → los, la → las, un → unos, una → unas. For one thing you say es; for more than one, son: es una llave, son dos llaves. The ll in silla and llave sounds like the y in yes: SI-ya, YA-ve.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d990263e01",
+   "es": "It’s a chair. — They’re two chairs.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Es una silla. — Son dos sillas."
+  },
+  {
+   "id": "99127296f5",
+   "es": "They are some keys.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Son unas llaves."
+  },
+  {
+   "id": "12cdf4102d",
+   "es": "You add -s or -es to make a plural, and the article changes too.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "88405de957",
+   "es": "You use es for one thing and son for more than one.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "95dbd42343",
+   "es": "What does “la mesa” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b5ff3e7b10",
+   "es": "What does “la llave” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f40fc2bf91",
+   "es": "They are two chairs.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Son dos sillas."
+  },
+  {
+   "id": "fe514ca1fc",
+   "es": "After dos the noun is plural: silla → sillas.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sillas"
+  },
+  {
+   "id": "293fdb573c",
+   "es": "I have two cell phones.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tengo dos celulares."
+  },
+  {
+   "id": "9e1f36f0f4",
+   "es": "Celular ends in a consonant, so the plural adds -es: celulares. Only nouns ending in a vowel just add -s.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "celulares"
+  },
+  {
+   "id": "ce62ae9e0c",
+   "es": "Llave is feminine (la llave), so in the plural it takes unas. Unos is for masculine nouns: unos libros.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "unas"
+  },
+  {
+   "id": "9a4dea816a",
+   "es": "I have two keys.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Tengo dos llaves."
+  },
+  {
+   "id": "fa37e2dab8",
+   "es": "They are some chairs and a table.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Son unas sillas y una mesa."
+  },
+  {
+   "id": "70f6d9c8ba",
+   "es": "Los colores",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8b6ceccff2",
+   "es": "Say what color things are.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3860e48a05",
+   "es": "In Spanish the color comes after the noun: un libro rojo (a red book). Colors ending in -o agree with the noun: rojo, roja, rojos, rojas. Colors ending in -e or in a consonant only change in the plural: verde → verdes, azul → azules. To ask about color: ¿de qué color es? The j in rojo is a strong h sound, from the back of the throat.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f4db2d0c56",
+   "es": "What color is the backpack? — It’s red.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿De qué color es la mochila? — Es roja."
+  },
+  {
+   "id": "68cb443c97",
+   "es": "A blue book and a green pen.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Un libro azul y un bolígrafo verde."
+  },
+  {
+   "id": "283c51c56a",
+   "es": "You put the color after the noun: una mochila roja.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "483a1d441b",
+   "es": "You make colors in -o agree: rojo, roja, rojos, rojas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "aebd277aed",
+   "es": "What does “rojo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6e74ceca33",
+   "es": "What does “amarillo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "282d8fe535",
+   "es": "Mochila is feminine and singular, so the color is too: una mochila roja.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "roja"
+  },
+  {
+   "id": "78d655f16f",
+   "es": "What does “el color” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4eb9757756",
+   "es": "Two classmates talk just before a class starts.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u5-aula"
+  },
+  {
+   "id": "51d01bba25",
+   "es": "Which pen does Tomás take?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u5-aula"
+  },
+  {
+   "id": "94d50f1b96",
+   "es": "The blue one",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u5-aula"
+  },
+  {
+   "id": "30b997bf7d",
+   "es": "The red one",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "33ee3eb12b",
+   "es": "The green one",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0f49af4985",
+   "es": "Both pens",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9af9ed8295",
+   "es": "Ana has “uno azul y uno rojo”, and Tomás says “El azul, por favor”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u5-aula"
+  },
+  {
+   "id": "9fe90d2b29",
+   "es": "What color is Tomás’s notebook?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u5-aula"
+  },
+  {
+   "id": "d486dfbd5f",
+   "es": "Green",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u5-aula"
+  },
+  {
+   "id": "ec7d56a016",
+   "es": "Blue",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ba19e9c3d5",
+   "es": "Red",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "19dd83f117",
+   "es": "Yellow",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3ddee5a4ac",
+   "es": "Tomás says “No, mi cuaderno es verde”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u5-aula"
+  },
+  {
+   "id": "0bb0e23b04",
+   "es": "The backpack is black. Answer (e.g. «Es…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿De qué color es la mochila?"
+  },
+  {
+   "id": "f1a33bc8b6",
+   "es": "A white table and two red chairs.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Una mesa blanca y dos sillas rojas."
+  },
+  {
+   "id": "1e41fabbe5",
+   "es": "Este libro es grande",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a7c2c95ba2",
+   "es": "Point at things with este / esta and say if they are big or small.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f265420ce5",
+   "es": "Este (this) agrees with the noun: este libro, esta mochila, estos libros, estas mochilas. In much of Latin America chico means small (you will also hear pequeño). Grande does not change for feminine: un libro grande, una mesa grande. The ch in chico sounds like the ch in chair, and the ll in silla, llave and amarillo sounds like the y in yes.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "228efbbce2",
+   "es": "This backpack is small.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Esta mochila es chica."
+  },
+  {
+   "id": "aa74235e20",
+   "es": "You use este, esta, estos or estas depending on the noun.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3385dae626",
+   "es": "You say chico for small and grande for big.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cac5b434cf",
+   "es": "What does “grande” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cc43056f2d",
+   "es": "What does “chico” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6af6318ab2",
+   "es": "Mochila is feminine and singular: esta mochila. Este goes with masculine nouns.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Esta"
+  },
+  {
+   "id": "691589d938",
+   "es": "These books are big.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Estos libros son grandes."
+  },
+  {
+   "id": "81b0680043",
+   "es": "Libros is masculine and plural: estos libros. Estas is for feminine plurals.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Estos"
+  },
+  {
+   "id": "fe787e08dc",
+   "es": "This table is big.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Esta mesa es grande."
+  },
+  {
+   "id": "81399166ae",
+   "es": "This key is small.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Esta llave es chica."
+  },
+  {
+   "id": "414b0ed51b",
+   "es": "Mi mochila es negra",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7ac99b9a02",
+   "es": "Describe your things and understand a short notice about a lost object.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0508c39b90",
+   "es": "Now you can describe your things: what they are, how many there are, their color and their size. Put it all together with tengo or with es / son: tengo una mochila negra; mi celular es chico y blanco. Remember: the article agrees with the noun, and the adjective comes after it.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "52bcc72898",
+   "es": "I have a black backpack.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Tengo una mochila negra."
+  },
+  {
+   "id": "170bbedc99",
+   "es": "My phone is small and white.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Mi celular es chico y blanco."
+  },
+  {
+   "id": "69452a6590",
+   "es": "You describe a thing by its color and size.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b34ae587ec",
+   "es": "You understand a short notice about a lost backpack.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "29c002aee1",
+   "es": "A lost-and-found notice on the board of a language school.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u5-aviso"
+  },
+  {
+   "id": "8baa86b03c",
+   "es": "What is the backpack like?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u5-aviso"
+  },
+  {
+   "id": "d4e79a2650",
+   "es": "Black and small",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u5-aviso"
+  },
+  {
+   "id": "89fb21c1cd",
+   "es": "Black and big",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "308d8f9cd4",
+   "es": "Red and small",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a31046c333",
+   "es": "Yellow and big",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "42efc149d7",
+   "es": "The notice says “Es una mochila negra y chica”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u5-aviso"
+  },
+  {
+   "id": "ac36846b73",
+   "es": "What is in the backpack?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u5-aviso"
+  },
+  {
+   "id": "e961d776cb",
+   "es": "A book, two notebooks and a key",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u5-aviso"
+  },
+  {
+   "id": "fe42e484eb",
+   "es": "Two books and a pen",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "779db7e0dd",
+   "es": "A phone and a key",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "47c00c2ede",
+   "es": "A notebook and two pens",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a5f881e426",
+   "es": "It says “Tiene un libro rojo, dos cuadernos y una llave amarilla”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u5-aviso"
+  },
+  {
+   "id": "4fb675db57",
+   "es": "What color is the key?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u5-aviso"
+  },
+  {
+   "id": "c6cfe6e4f1",
+   "es": "Black",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3495e75785",
+   "es": "White",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ba29238725",
+   "es": "The notice mentions “una llave amarilla”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u5-aviso"
+  },
+  {
+   "id": "66650db89b",
+   "es": "Who has the backpack now?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u5-aviso"
+  },
+  {
+   "id": "7bfe3cae6d",
+   "es": "The owner",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2097342636",
+   "es": "Nobody knows",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "771fe134b1",
+   "es": "The last line says “Lucía tiene la mochila”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u5-aviso"
+  },
+  {
+   "id": "64becf5fac",
+   "es": "What does Tomás ask Ana for?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u5-aula"
+  },
+  {
+   "id": "ccbb2c7484",
+   "es": "A pen",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u5-aula"
+  },
+  {
+   "id": "83a6382b19",
+   "es": "A notebook",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b95b5e4579",
+   "es": "A book",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "70d348a434",
+   "es": "A key",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fea8e38c6f",
+   "es": "Tomás asks “¿Tienes un bolígrafo?”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u5-aula"
+  },
+  {
+   "id": "d6e65adf3e",
+   "es": "Celular is masculine and singular, so you say chico (and blanco).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "chico"
+  },
+  {
+   "id": "85d2d28690",
+   "es": "I have a red book.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tengo un libro rojo."
+  },
+  {
+   "id": "38bb4839ea",
+   "es": "Say your phone is black (start with «Mi celular es…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿De qué color es tu celular?"
+  },
+  {
+   "id": "8e35187fe0",
+   "es": "My backpack is big and red.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mi mochila es grande y roja."
+  }
+ ],
+ "stimuli": {
+  "es.stim.a1-u5-aula": {
+   "setting": "Two classmates talk just before a class starts.",
+   "lines": [
+    "Tomás: ¡Hola, Ana! ¿Tienes un bolígrafo?",
+    "Ana: Sí, tengo dos: uno azul y uno rojo.",
+    "Tomás: El azul, por favor. ¡Gracias!",
+    "Ana: De nada. ¿Y esto? ¿Es tu cuaderno?",
+    "Tomás: No, mi cuaderno es verde."
+   ]
+  },
+  "es.stim.a1-u5-aviso": {
+   "setting": "A lost-and-found notice on the board of a language school.",
+   "lines": [
+    "¿Es tu mochila?",
+    "Es una mochila negra y chica.",
+    "Tiene un libro rojo, dos cuadernos y una llave amarilla.",
+    "Lucía tiene la mochila."
+   ]
+  }
+ }
+}

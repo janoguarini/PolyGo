@@ -1,0 +1,1481 @@
+{
+ "unit": "a2-u07",
+ "level": "A2",
+ "titleTarget": "Trabajo y estudios",
+ "strings": [
+  {
+   "id": "ac2bd9394a",
+   "es": "Say what you have to do and what you can or can’t do (tengo que, hay que, puedo), say how long you have been doing something (desde hace, desde, durante) and get through a job interview.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "e8a689c70f",
+   "es": "You can talk about obligations and what you can or can’t do at work or at university, say how long you have been working or studying somewhere, and answer simple questions in a job interview.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "e1ac251255",
+   "es": "Tener que, hay que, poder · desde hace",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "0ae2068504",
+   "es": "Tener que + infinitive is a personal obligation: tengo que, tienes que (tú), tiene que (usted, él, ella), tenemos que, tienen que (ustedes, ellos). Tener is irregular: yo tengo, but tú tienes. Never drop the que: tengo que trabajar. Hay que + infinitive is impersonal, a general rule with no subject: en la oficina hay que llegar a tiempo. Poder + infinitive is can: puedo, puedes, puede, podemos, pueden (the o becomes ue in every form except nosotros); no puedo is I can’t. To say how long something has been going on, Spanish uses the present tense: trabajo acá desde hace tres años means I have been working here for three years. Desde hace goes with a period of time, desde alone with a starting point (desde marzo), and durante means during (durante la semana).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "31ad6edff7",
+   "es": "I have to send my CV today.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Tengo que mandar el currículum hoy."
+  },
+  {
+   "id": "b5bcb39185",
+   "es": "At university you have to study a lot.",
+   "kinds": [
+    "example"
+   ],
+   "target": "En la universidad hay que estudiar mucho."
+  },
+  {
+   "id": "646715292c",
+   "es": "I’ve been working in this office for three years.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Trabajo en esta oficina desde hace tres años."
+  },
+  {
+   "id": "45575ac528",
+   "es": "I have to",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "tengo que"
+  },
+  {
+   "id": "4b9c3350d1",
+   "es": "I must",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tengo que"
+  },
+  {
+   "id": "08d21e886e",
+   "es": "I have to work tomorrow.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mañana tengo que trabajar."
+  },
+  {
+   "id": "aa1d2b1384",
+   "es": "I can",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "puedo"
+  },
+  {
+   "id": "cbfb032bdd",
+   "es": "I'm able to",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "puedo"
+  },
+  {
+   "id": "76104dafdb",
+   "es": "I can work on Saturdays.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Puedo trabajar los sábados."
+  },
+  {
+   "id": "ef7fa76e91",
+   "es": "one has to",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "hay que"
+  },
+  {
+   "id": "271bf49639",
+   "es": "you have to",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "hay que"
+  },
+  {
+   "id": "0bb7ba4b8d",
+   "es": "it's necessary to",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "hay que"
+  },
+  {
+   "id": "a09ae9f864",
+   "es": "At the office you have to be on time.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "En la oficina hay que llegar a tiempo."
+  },
+  {
+   "id": "274bbfc6ff",
+   "es": "for (a period of time)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "desde hace"
+  },
+  {
+   "id": "9cf8062dc8",
+   "es": "I’ve been working here for three years.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Trabajo acá desde hace tres años."
+  },
+  {
+   "id": "6b5a3ded01",
+   "es": "since",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair",
+    "word.accepted"
+   ],
+   "target": "desde"
+  },
+  {
+   "id": "75857a4589",
+   "es": "from",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "desde"
+  },
+  {
+   "id": "abb5e75c22",
+   "es": "I’ve been studying English since March.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Estudio inglés desde marzo."
+  },
+  {
+   "id": "76678e40cf",
+   "es": "during",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "durante"
+  },
+  {
+   "id": "3ed11a6b07",
+   "es": "During the week I work in an office.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Durante la semana trabajo en una oficina."
+  },
+  {
+   "id": "678fcb7b12",
+   "es": "the interview",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la entrevista"
+  },
+  {
+   "id": "35b4575014",
+   "es": "Tomorrow I have a job interview.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Mañana tengo una entrevista de trabajo."
+  },
+  {
+   "id": "c43c8e42de",
+   "es": "the internship",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la pasantía"
+  },
+  {
+   "id": "5cf81dec71",
+   "es": "My sister is doing an internship at a bank.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Mi hermana hace una pasantía en un banco."
+  },
+  {
+   "id": "565eee926a",
+   "es": "the CV",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "el currículum"
+  },
+  {
+   "id": "191cd19646",
+   "es": "the résumé",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el currículum"
+  },
+  {
+   "id": "73c0ce5068",
+   "es": "Could you bring me your CV, please?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "¿Me trae su currículum, por favor?"
+  },
+  {
+   "id": "4d60ccd92c",
+   "es": "the salary",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el sueldo"
+  },
+  {
+   "id": "e46390966f",
+   "es": "the pay",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el sueldo"
+  },
+  {
+   "id": "c27e1de7ee",
+   "es": "The salary isn’t very high.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El sueldo no es muy alto."
+  },
+  {
+   "id": "70a0bbf104",
+   "es": "the coworker",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "el compañero de trabajo"
+  },
+  {
+   "id": "a0cd820ced",
+   "es": "the colleague",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el compañero de trabajo"
+  },
+  {
+   "id": "07a92fb3fa",
+   "es": "Martín is my coworker.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Martín es mi compañero de trabajo."
+  },
+  {
+   "id": "87159c7db2",
+   "es": "the meeting",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "la reunión"
+  },
+  {
+   "id": "e92d905632",
+   "es": "The meeting is at ten.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La reunión es a las diez."
+  },
+  {
+   "id": "7502c5a720",
+   "es": "the university",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la universidad"
+  },
+  {
+   "id": "63b0b9988e",
+   "es": "My brother studies at university.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi hermano estudia en la universidad."
+  },
+  {
+   "id": "4580b5f132",
+   "es": "the exam",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "el examen"
+  },
+  {
+   "id": "ad6afd6e8d",
+   "es": "the test",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el examen"
+  },
+  {
+   "id": "b35cf003b2",
+   "es": "Tomorrow I have an English exam.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Mañana tengo un examen de inglés."
+  },
+  {
+   "id": "b350f63e33",
+   "es": "to pass (an exam)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "aprobar"
+  },
+  {
+   "id": "02a4050077",
+   "es": "I have to pass the exam.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Tengo que aprobar el examen."
+  },
+  {
+   "id": "1a1437de7d",
+   "es": "the degree",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "word.accepted"
+   ],
+   "target": "el título"
+  },
+  {
+   "id": "3d39e8c9d2",
+   "es": "the diploma",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el título"
+  },
+  {
+   "id": "7eab956674",
+   "es": "I already have my engineering degree.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ya tengo el título de ingeniera."
+  },
+  {
+   "id": "0b22f40bb7",
+   "es": "employment",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "el empleo"
+  },
+  {
+   "id": "cec0dd2093",
+   "es": "a job",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el empleo"
+  },
+  {
+   "id": "9acc9736da",
+   "es": "I’m looking for work in Lima.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Busco empleo en Lima."
+  },
+  {
+   "id": "79dc7a20ca",
+   "es": "Tengo que…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f24319e116",
+   "es": "Say what you have to do and what one has to do at work.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3669a290fc",
+   "es": "Tener que + infinitive means to have to: tengo que, tienes que (tú), tiene que (usted, él, ella), tenemos que, tienen que (ustedes, ellos). Notice the change in tienes and tiene: the e becomes ie, but yo tengo has a g. The que is never dropped: tengo que trabajar. Hay que + infinitive has no subject: it is a general rule, like “you have to” or “one has to” in English. Reunión ends in -ión, so the stress falls on the last syllable and it carries an accent.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c9fb5f80aa",
+   "es": "Today I have to work late.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Hoy tengo que trabajar hasta tarde."
+  },
+  {
+   "id": "f37921ec64",
+   "es": "You say what you have to do with tengo que + infinitive.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d63c65f233",
+   "es": "You state a general rule with hay que + infinitive.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2ddf40b0a9",
+   "es": "What does “tengo que” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "41dd6a482e",
+   "es": "For I, the form is tengo que. Tienes que is for tú, tiene que for usted, él or ella, and hay que is a general rule.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tengo"
+  },
+  {
+   "id": "5aca909278",
+   "es": "What does “hay que” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2424b49b90",
+   "es": "At the office you have to be on time (a general rule).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "En la oficina hay que llegar a tiempo."
+  },
+  {
+   "id": "6d444ee944",
+   "es": "Hay que + infinitive states a general rule with no subject. On its own, hay means there is.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "hay"
+  },
+  {
+   "id": "c588c3cd1f",
+   "es": "I have to go to the meeting.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tengo que ir a la reunión."
+  },
+  {
+   "id": "c35cc50bc7",
+   "es": "My coworker has to work on Saturday.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mi compañero de trabajo tiene que trabajar el sábado."
+  },
+  {
+   "id": "8ad10b5c94",
+   "es": "Say you have to go to a meeting (start with «Tengo que»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué tienes que hacer hoy?"
+  },
+  {
+   "id": "735328767f",
+   "es": "¿Puedo…?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d96aebd6a5",
+   "es": "Say what you can and can’t do, and talk about exams.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8352484fb6",
+   "es": "Poder + infinitive means can: puedo, puedes (tú), puede (usted, él, ella), podemos, pueden (ustedes, ellos). The o becomes ue in puedo, puedes, puede and pueden, but not in podemos. No puedo is I can’t. Aprobar un examen means to pass an exam (it does not mean to approve). In several Latin American countries, such as Mexico and Argentina, public universities are free or almost free.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4b3685657c",
+   "es": "Can you come tomorrow? — No, I can’t.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Puedes venir mañana? — No, no puedo."
+  },
+  {
+   "id": "c93145815d",
+   "es": "You say what you can or can’t do with puedo and no puedo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4005c5b3bf",
+   "es": "You talk about exams and university with el examen, aprobar and la universidad.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3acdc2d9cb",
+   "es": "What does “puedo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f694801eb8",
+   "es": "Can you come to the meeting tomorrow? (to a friend)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Puedes venir a la reunión mañana?"
+  },
+  {
+   "id": "a3f82381c8",
+   "es": "With tú the form is puedes, with ue like puedo. Tienes needs que: ¿tienes que venir?",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Puedes"
+  },
+  {
+   "id": "1b2f603292",
+   "es": "What does “aprobar” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9d43986113",
+   "es": "to study",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9effd94f05",
+   "es": "to fail",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "41731c21e0",
+   "es": "El examen is the exam. The x sounds like ks. In the plural the stress stays on the same syllable, so it needs an accent mark: los exámenes.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "examen"
+  },
+  {
+   "id": "262e050fe4",
+   "es": "My sister can study at the university in Lima.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi hermana puede estudiar en la universidad de Lima."
+  },
+  {
+   "id": "cc73031911",
+   "es": "For él or ella the form is puede. Puedes is for tú, puedo for yo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "puede"
+  },
+  {
+   "id": "01ec70ab0f",
+   "es": "You have to study to pass the exam.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hay que estudiar para aprobar el examen."
+  },
+  {
+   "id": "83cdb89501",
+   "es": "I can’t go: I have an exam.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "No puedo ir: tengo un examen."
+  },
+  {
+   "id": "0fdf14ee43",
+   "es": "A friend asks you. Say yes, you can (start with «Sí»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Puedes venir el sábado?"
+  },
+  {
+   "id": "3f2495695f",
+   "es": "Desde hace tres años",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e37f37868a",
+   "es": "Say how long and since when you have been working or studying.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "632959175b",
+   "es": "To say how long something has been going on, Spanish uses the present tense, not a past form: trabajo acá desde hace tres años means I have been working here for three years. Use desde hace with a period of time (dos meses, un año) and desde alone with a starting point (desde marzo). Durante means during: durante la semana. To ask: ¿desde cuándo…?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "89ec931640",
+   "es": "I’ve been studying English for two years.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Estudio inglés desde hace dos años."
+  },
+  {
+   "id": "43869e0066",
+   "es": "I’ve lived in Bogotá since January.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Vivo en Bogotá desde enero."
+  },
+  {
+   "id": "cc067bbcdc",
+   "es": "You say how long with the present tense + desde hace.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "df0a29a66f",
+   "es": "You use desde with a starting point and durante for during.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fcb2675f9b",
+   "es": "What does “desde hace” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1d8e08fd63",
+   "es": "ago",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0c44b30735",
+   "es": "Desde hace + a period of time, with the verb in the present: trabajo acá desde hace tres años.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "desde"
+  },
+  {
+   "id": "f1a5ec7d94",
+   "es": "Desde alone goes with a starting point, like a month: desde enero. A period of time needs desde hace: desde hace dos años.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "enero"
+  },
+  {
+   "id": "ec11cdd670",
+   "es": "What does “durante” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4d92b514d9",
+   "es": "Durante means during: durante la semana, durante las vacaciones.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Durante"
+  },
+  {
+   "id": "5ee5cbde1b",
+   "es": "I’ve had my degree for a year.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tengo el título desde hace un año."
+  },
+  {
+   "id": "742626016a",
+   "es": "I’ve been working in Lima for two years.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Trabajo en Lima desde hace dos años."
+  },
+  {
+   "id": "e92ddd071c",
+   "es": "Say you have been studying English since March (use «desde»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Desde cuándo estudias inglés?"
+  },
+  {
+   "id": "a32a4f218d",
+   "es": "La entrevista",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "353f1edec6",
+   "es": "Understand and answer questions in a job interview.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "bca44311ee",
+   "es": "In a job interview people usually speak with usted: ¿me trae su currículum?, ¿puede trabajar los sábados? With your coworkers you usually switch to tú. A pasantía is an internship for students, often paid (in Mexico people also say las prácticas). Pronunciation: c before a, o or u sounds like k (currículum, compañero), and before e or i like s (oficina, cine). The rr of currículum is trilled.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a9b8d71a97",
+   "es": "You understand the typical questions of a job interview with usted.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f9864ef26a",
+   "es": "You talk about the CV, the salary, a job and an internship.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4c353f80ed",
+   "es": "What does “la entrevista” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "791607a987",
+   "es": "I’m looking for work in an office in Lima.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Busco empleo en una oficina de Lima."
+  },
+  {
+   "id": "f54878168f",
+   "es": "El empleo is employment, a job. Busco empleo is what you say when you are looking for work.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "empleo"
+  },
+  {
+   "id": "367538d96e",
+   "es": "A job interview at a company in Bogotá. The interviewer and the candidate use usted.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a2-u7-entrevista"
+  },
+  {
+   "id": "f0b8649dbd",
+   "es": "Laura",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.a2-u7-entrevista"
+  },
+  {
+   "id": "0b0e794138",
+   "es": "How long has Diego been working at the hotel?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u7-entrevista"
+  },
+  {
+   "id": "17aa7d5b17",
+   "es": "For two years",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u7-entrevista"
+  },
+  {
+   "id": "5ec550656b",
+   "es": "Since Monday",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "676b5b6c5f",
+   "es": "For a week",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c6536d0a60",
+   "es": "He doesn’t work there yet",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "534492cbba",
+   "es": "Diego says “Trabajo en un hotel de Bogotá desde hace dos años”: he has been working there for two years.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u7-entrevista"
+  },
+  {
+   "id": "d0c6d319fd",
+   "es": "What is a rule at this job?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u7-entrevista"
+  },
+  {
+   "id": "9944e5900a",
+   "es": "You have to work on Saturdays",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u7-entrevista"
+  },
+  {
+   "id": "95d695129a",
+   "es": "You have to speak English",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "169892e0fe",
+   "es": "You can’t study",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "06021e6c07",
+   "es": "You have to work at night",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d078b6ae3a",
+   "es": "Laura says “Acá hay que trabajar los sábados”: here you have to work on Saturdays.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u7-entrevista"
+  },
+  {
+   "id": "94c1e818b0",
+   "es": "What does Diego have to do on Monday mornings?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u7-entrevista"
+  },
+  {
+   "id": "70bbe59079",
+   "es": "Go to college",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u7-entrevista"
+  },
+  {
+   "id": "adec2623cf",
+   "es": "Work at the hotel",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b91847794c",
+   "es": "Bring his CV",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b6a4a87cb4",
+   "es": "Take an exam",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5cfc821825",
+   "es": "Diego says “los lunes tengo que ir a la facultad por la mañana”. La facultad is the school or faculty of a university.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u7-entrevista"
+  },
+  {
+   "id": "574c93c71a",
+   "es": "Why do Laura and Diego use usted?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u7-entrevista"
+  },
+  {
+   "id": "0660129ba0",
+   "es": "Because it is a job interview",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u7-entrevista"
+  },
+  {
+   "id": "1af3f21f27",
+   "es": "Because they are old friends",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "aba196e011",
+   "es": "Because they are family",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "99d0d2fbd4",
+   "es": "Because Diego is a child",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2c2835ed7c",
+   "es": "They say “¿Dónde trabaja?” and “¿Puede?”, the usted forms, as people usually do in an interview.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u7-entrevista"
+  },
+  {
+   "id": "4cf50ca5ce",
+   "es": "You are in a job interview. Say yes, you can (start with «Sí»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Puede trabajar los sábados?"
+  },
+  {
+   "id": "051d753171",
+   "es": "Un aviso y un mensaje",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b9259ec998",
+   "es": "Understand a job ad and a message about work and studies.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f2f2792377",
+   "es": "A job ad tells you what you have to do (hay que…) and what the job offers. Si means if: si apruebo means if I pass. Words in -ión like reunión lose the accent mark in the plural (reuniones) but keep the stress in the same place.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "94af46d646",
+   "es": "You have to send your CV before Friday.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Hay que mandar el currículum antes del viernes."
+  },
+  {
+   "id": "c0e7b8edde",
+   "es": "If I pass the exam, I get my degree.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Si apruebo el examen, tengo el título."
+  },
+  {
+   "id": "a4bb290002",
+   "es": "You understand the requirements in a job ad.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "490f933bef",
+   "es": "You talk about meetings, exams and your degree.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1762dfa9bf",
+   "es": "An ad on a university notice board.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a2-u7-aviso"
+  },
+  {
+   "id": "249b36944b",
+   "es": "Who is the internship for?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u7-aviso"
+  },
+  {
+   "id": "71bab7dc9e",
+   "es": "University students",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u7-aviso"
+  },
+  {
+   "id": "33c512c6ee",
+   "es": "Teachers",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5b2292396f",
+   "es": "Engineers with a degree",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3583a358a5",
+   "es": "Children",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f13f7a6d46",
+   "es": "The ad says “Buscamos estudiantes de la universidad para una pasantía”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u7-aviso"
+  },
+  {
+   "id": "e7320795e0",
+   "es": "What do you need for the internship?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u7-aviso"
+  },
+  {
+   "id": "9a11459b09",
+   "es": "To speak English",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u7-aviso"
+  },
+  {
+   "id": "81035c6f7a",
+   "es": "To have a car",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f52ca641cc",
+   "es": "To work on Saturdays",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b0860c23a6",
+   "es": "To live in Lima",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "00e9a75ede",
+   "es": "The ad says “Hay que hablar inglés”: you have to speak English.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u7-aviso"
+  },
+  {
+   "id": "be3addc5e1",
+   "es": "Is the internship paid?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u7-aviso"
+  },
+  {
+   "id": "8dd14b7ed3",
+   "es": "Yes, it has a salary",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u7-aviso"
+  },
+  {
+   "id": "eccd8371a7",
+   "es": "No, it isn’t paid",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "637206d791",
+   "es": "Only on Fridays",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a85502b0ea",
+   "es": "The ad doesn’t say",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "314285184a",
+   "es": "The ad says “tiene sueldo”: it comes with a salary.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u7-aviso"
+  },
+  {
+   "id": "b4f53734a3",
+   "es": "A message from Sofía to her coworker Martín.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a2-u7-mensaje"
+  },
+  {
+   "id": "f869c2f4bd",
+   "es": "Why can’t Sofía go to the meeting?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u7-mensaje"
+  },
+  {
+   "id": "08e56a0ec2",
+   "es": "She has an exam at college",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u7-mensaje"
+  },
+  {
+   "id": "0c7ca227f8",
+   "es": "She is sick",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e0ad0d2e8d",
+   "es": "She has a job interview",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "87b977b576",
+   "es": "She is on holiday",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c8a3250ba9",
+   "es": "Sofía writes “Hoy no puedo ir a la reunión de las cinco: tengo un examen en la facultad”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u7-mensaje"
+  },
+  {
+   "id": "3fbb2c3149",
+   "es": "What happens if Sofía passes?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u7-mensaje"
+  },
+  {
+   "id": "b027f00fec",
+   "es": "She gets her degree",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u7-mensaje"
+  },
+  {
+   "id": "e8b61577af",
+   "es": "She gets a new job",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5ce630c1b7",
+   "es": "She starts an internship",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "599527bf68",
+   "es": "She goes to the meeting",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d0211513b5",
+   "es": "She writes “Si apruebo, ¡ya tengo el título!”: if I pass, I have my degree.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u7-mensaje"
+  },
+  {
+   "id": "cf66bb4fff",
+   "es": "Aprobar changes o to ue like poder: yo apruebo. The infinitive aprobar is used after tengo que or hay que.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "apruebo"
+  },
+  {
+   "id": "7a579c2856",
+   "es": "You have to speak English for the internship.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hay que hablar inglés para la pasantía."
+  },
+  {
+   "id": "e5d61dcb49",
+   "es": "I have to send my CV before Friday.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Tengo que mandar el currículum antes del viernes."
+  },
+  {
+   "id": "25647f8455",
+   "es": "Say you have been working here for three years (use «desde hace»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Desde cuándo trabajas acá?"
+  },
+  {
+   "id": "b16ea41389",
+   "es": "Ask for an internship",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "9a233b03ec",
+   "es": "Write to a company to ask for an internship: introduce yourself, say what you study and for how long, and what you can do. Use usted.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "3d5082b18a",
+   "es": "You use tener que, poder or hay que (tengo que, puedo…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "d05018155a",
+   "es": "You say for how long or since when (desde hace…, desde…, durante…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "990e543a6b",
+   "es": "I use usted with a company: su empresa, le mando.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "4c78c2e9c7",
+   "es": "I use desde hace + time for something that is still going on.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "es.stim.a2-u7-entrevista": {
+   "setting": "A job interview at a company in Bogotá. The interviewer and the candidate use usted.",
+   "lines": [
+    "Laura: Buenas tardes, Diego. ¿Dónde trabaja ahora?",
+    "Diego: Buenas tardes. Trabajo en un hotel de Bogotá desde hace dos años.",
+    "Laura: ¿Y también estudia?",
+    "Diego: Sí, estudio en la universidad durante la semana. Termino el año que viene.",
+    "Laura: Bien. Acá hay que trabajar los sábados. ¿Puede?",
+    "Diego: Sí, puedo. Pero los lunes tengo que ir a la facultad por la mañana.",
+    "Laura: No hay problema. ¿Me trae su currículum mañana?"
+   ]
+  },
+  "es.stim.a2-u7-aviso": {
+   "setting": "An ad on a university notice board.",
+   "lines": [
+    "Buscamos estudiantes de la universidad para una pasantía de seis meses en una empresa de Buenos Aires.",
+    "Hay que hablar inglés y tener tiempo libre por la tarde.",
+    "La pasantía es de lunes a viernes, durante cuatro horas por día, y tiene sueldo.",
+    "Si te interesa, manda tu currículum antes del viernes."
+   ]
+  },
+  "es.stim.a2-u7-mensaje": {
+   "setting": "A message from Sofía to her coworker Martín.",
+   "lines": [
+    "¡Hola, Martín!",
+    "Hoy no puedo ir a la reunión de las cinco: tengo un examen en la facultad.",
+    "Si apruebo, ¡ya tengo el título!",
+    "¿Me cuentas después qué pasó en la reunión?",
+    "Gracias. Sofía"
+   ]
+  }
+ }
+}

@@ -8,7 +8,7 @@ import { withAuthoredCopies } from '../ja-course';
 import { shortLessons, unitPath } from '../path';
 import type { ExerciseDef, UnitDef, WordDef } from '../types';
 import { localizeFromEn, readFromEnTranslation } from './localize';
-import { FROM_EN_NAMESPACES, type FromEnTarget } from './namespaces';
+import { courseSpec, type CourseKey } from './namespaces';
 import { targetSource } from './sources';
 
 /**
@@ -33,10 +33,11 @@ function itemSuffix(seed: string): string {
 /** Partes por lección escrita (como SHORT_LESSON_PARTS de scripts/build-short-lessons-sql.ts). */
 const SHORT_PARTS: Partial<Record<string, number>> = { B1: 2, B2: 3 };
 
-export function fromEnCourse(target: FromEnTarget) {
-  const ns = FROM_EN_NAMESPACES[target];
-  /** fr-bonjour → fre-bonjour; fr.stim.x → fre.stim.x. Sólo ids, nunca texto. */
-  const rename = (id: string) => id.replace(new RegExp(`^${target}(?=[.-])`), ns);
+export function fromEnCourse(key: CourseKey) {
+  const spec = courseSpec(key);
+  const ns = spec.namespace;
+  /** fr-bonjour → fre-bonjour; es.stim.x → esf.stim.x. Sólo ids, nunca texto. */
+  const rename = (id: string) => id.replace(new RegExp(`^${spec.target}(?=[.-])`), ns);
 
   const exercise = (e: ExerciseDef, location: string): ExerciseDef => ({
     ...e,
@@ -61,7 +62,7 @@ export function fromEnCourse(target: FromEnTarget) {
     })),
   });
 
-  const { units, problems, missing } = localizeFromEn(target);
+  const { units, problems, missing } = localizeFromEn(key);
   const renamed = units.map((u) => ({
     level: u.level,
     unit: renameUnit(`${ns}-${u.source}`, u.unit),
@@ -93,14 +94,14 @@ export function fromEnCourse(target: FromEnTarget) {
     );
     // Japonés: un repaso igual a un ejercicio escrito usa el escrito, y los generados suman el romaji
     // (content/ja-course.ts), como el curso desde español.
-    const lessons = (target === 'ja' ? withAuthoredCopies(unit, generated) : generated).map((l) => ({
+    const lessons = (key === 'ja' ? withAuthoredCopies(unit, generated) : generated).map((l) => ({
       ...l,
       exercises: l.exercises.map(samePairs),
     }));
     const parts = SHORT_PARTS[level];
     return { language: ns, level, unit, lessons: parts ? shortLessons(lessons, parts) : lessons };
   });
-  return { target, namespace: ns, code: `${target}-from-en`, path, problems, missing };
+  return { key, target: spec.target, namespace: ns, code: spec.code, path, problems, missing };
 }
 
 export type FromEnCourse = ReturnType<typeof fromEnCourse>;
@@ -109,12 +110,12 @@ export type FromEnCourse = ReturnType<typeof fromEnCourse>;
  * Tareas de escritura del curso: las del curso desde español con la capa de apoyo traducida, la
  * lección del curso (fr-a1-u02-l05 → fre-a1-u02-l05) y el id en su espacio (fr.a1.wt.x → fre.a1.wt.x).
  */
-export function fromEnWritingTasks(target: FromEnTarget): WritingTaskDef[] {
-  const ns = FROM_EN_NAMESPACES[target];
+export function fromEnWritingTasks(key: CourseKey): WritingTaskDef[] {
+  const { target, namespace: ns } = courseSpec(key);
   const rename = (id: string) => id.replace(new RegExp(`^${target}(?=[.-])`), ns);
-  const { units, writing } = targetSource(target);
+  const { units, writing } = targetSource(key);
   const all: Record<string, string> = {};
-  for (const u of units) Object.assign(all, readFromEnTranslation(target, u.source)?.strings ?? {});
+  for (const u of units) Object.assign(all, readFromEnTranslation(key, u.source)?.strings ?? {});
   const lookup = (text: string) => {
     const v = all[supportId(text)];
     if (v === undefined) throw new Error(`${target}: falta la traducción de «${text}»`);

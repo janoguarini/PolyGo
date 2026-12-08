@@ -1,0 +1,1373 @@
+{
+ "unit": "a2-u01",
+ "level": "A2",
+ "titleTarget": "¿Qué hiciste el finde?",
+ "strings": [
+  {
+   "id": "ad4645ecf5",
+   "es": "What did you do on the weekend?",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "¿Qué hiciste el finde?"
+  },
+  {
+   "id": "ec1cbde88a",
+   "es": "Talk about yesterday, last night and last weekend with the simple past (regular verbs and hacer, ir, ser, ver), and use ya and todavía no with housework.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "a782b79eb2",
+   "es": "You can say what you did yesterday, last night and last weekend, ask a friend what they did, and say what you have already done or not done yet.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "2f90249798",
+   "es": "The simple past (pretérito indefinido)",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "8edfb2ec72",
+   "es": "To talk about finished actions, Latin Americans use the simple past, even for things that happened today (hoy comí, ya terminé); the form he comido exists, but in Latin America it is much less common than in Spain. Regular -ar verbs: hablé, hablaste (tú), habló (él, ella, usted), hablamos, hablaron. Regular -er and -ir verbs: comí, comiste, comió, comimos, comieron. The yo and él forms carry a written accent on the last syllable, and that stress is the whole difference between hablo (I speak, now) and habló (he spoke). Three very common verbs are irregular and have no accent: hacer → hice, hiciste, hizo; ir → fui, fuiste, fue (ser has the same forms: fue muy lindo, it was really nice); ver → vi, viste, vio. Ya means already and todavía no means not yet: where English says “Have you eaten yet?”, Latin Americans say ¿Ya comiste?",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "c5f3245b32",
+   "es": "Yesterday I talked to my mom.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Ayer hablé con mi mamá."
+  },
+  {
+   "id": "9a52ec20f7",
+   "es": "What did you eat last night? — I ate fish.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Qué comiste anoche? — Comí pescado."
+  },
+  {
+   "id": "e89bf198a2",
+   "es": "Have you done the shopping yet? — No, not yet.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Ya hiciste las compras? — No, todavía no."
+  },
+  {
+   "id": "9523d9fbe7",
+   "es": "yesterday",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ayer"
+  },
+  {
+   "id": "965156225d",
+   "es": "Yesterday I ate with my family.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ayer comí con mi familia."
+  },
+  {
+   "id": "4cb45e6511",
+   "es": "last weekend",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "el fin de semana pasado"
+  },
+  {
+   "id": "2a9e0ba3cb",
+   "es": "Last weekend I went to Lima.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El fin de semana pasado fui a Lima."
+  },
+  {
+   "id": "8b64be9d59",
+   "es": "last night",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "anoche"
+  },
+  {
+   "id": "371948f4c9",
+   "es": "Last night I slept very well.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Anoche dormí muy bien."
+  },
+  {
+   "id": "dd67a8d9c3",
+   "es": "I ate",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "comí"
+  },
+  {
+   "id": "e40547aa27",
+   "es": "Today I ate fish with vegetables.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hoy comí pescado con verduras."
+  },
+  {
+   "id": "12444b8012",
+   "es": "I spoke",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "hablé"
+  },
+  {
+   "id": "b553375489",
+   "es": "I talked",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "hablé"
+  },
+  {
+   "id": "f1607ad27d",
+   "es": "I watched",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "miré"
+  },
+  {
+   "id": "e0fed1573c",
+   "es": "I looked at",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "miré"
+  },
+  {
+   "id": "e7ce73e273",
+   "es": "Last night I watched a film.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Anoche miré una película."
+  },
+  {
+   "id": "7c629584ae",
+   "es": "I finished",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "terminé"
+  },
+  {
+   "id": "eaa2a55c74",
+   "es": "I’ve already finished the work.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ya terminé el trabajo."
+  },
+  {
+   "id": "61c933b868",
+   "es": "I slept",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "dormí"
+  },
+  {
+   "id": "ba8d38d97c",
+   "es": "On Sunday I slept all afternoon.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El domingo dormí toda la tarde."
+  },
+  {
+   "id": "03c1a9ce04",
+   "es": "I did",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "hice"
+  },
+  {
+   "id": "385bc77bcf",
+   "es": "I made",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "hice"
+  },
+  {
+   "id": "7113e33996",
+   "es": "On Saturday I didn’t do anything.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "El sábado no hice nada."
+  },
+  {
+   "id": "d71405ab90",
+   "es": "I saw",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "vi"
+  },
+  {
+   "id": "c5432f6cf5",
+   "es": "Yesterday I saw Martín at the cinema.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Ayer vi a Martín en el cine."
+  },
+  {
+   "id": "acd1856a8a",
+   "es": "I drank",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "tomé"
+  },
+  {
+   "id": "864d856652",
+   "es": "I took",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tomé"
+  },
+  {
+   "id": "4e973c024f",
+   "es": "This morning I had a coffee with milk.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Esta mañana tomé un café con leche."
+  },
+  {
+   "id": "6150733c37",
+   "es": "I read (in the past)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "leí"
+  },
+  {
+   "id": "d6665f6304",
+   "es": "Last summer I read a very long book.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El verano pasado leí un libro muy largo."
+  },
+  {
+   "id": "9c8700ee6d",
+   "es": "I went",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "fui"
+  },
+  {
+   "id": "92af94093f",
+   "es": "Last night I went to the cinema with Sofía.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Anoche fui al cine con Sofía."
+  },
+  {
+   "id": "ea53396cae",
+   "es": "already",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ya"
+  },
+  {
+   "id": "075c624553",
+   "es": "Have you eaten yet? — Yes, I’ve already eaten.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Ya comiste? — Sí, ya comí."
+  },
+  {
+   "id": "3b82aae1ed",
+   "es": "not yet",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "todavía no"
+  },
+  {
+   "id": "5a93855605",
+   "es": "Have you finished yet? — No, not yet.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Ya terminaste? — No, todavía no."
+  },
+  {
+   "id": "634929299e",
+   "es": "to tidy up",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ordenar"
+  },
+  {
+   "id": "9e414c480d",
+   "es": "to tidy",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ordenar"
+  },
+  {
+   "id": "b14bba4851",
+   "es": "On Saturday I want to tidy up the house.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El sábado quiero ordenar la casa."
+  },
+  {
+   "id": "2718cae5a4",
+   "es": "to do the shopping",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "hacer las compras"
+  },
+  {
+   "id": "b5e341b00c",
+   "es": "to go grocery shopping",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "hacer las compras"
+  },
+  {
+   "id": "b203b51f72",
+   "es": "Tomorrow I’m going to do the shopping.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mañana voy a hacer las compras."
+  },
+  {
+   "id": "60212a0a22",
+   "es": "to clean",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "limpiar"
+  },
+  {
+   "id": "cd9df06030",
+   "es": "I hate cleaning the bathroom.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Odio limpiar el baño."
+  },
+  {
+   "id": "4391c81ad0",
+   "es": "Ayer, anoche, el finde pasado",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9f1f0c391d",
+   "es": "Say what you did yesterday with regular -ar verbs.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ed3ff897d3",
+   "es": "For a finished action in the past, -ar verbs take -é in the yo form, with the stress on the last syllable: hablar → hablé, mirar → miré, tomar → tomé, terminar → terminé. Useful time words: ayer (yesterday), anoche (last night) and el fin de semana pasado (last weekend, or el finde pasado). Listen to the stress: hablo (I speak) is stressed on the first syllable; hablé (I spoke) and habló (he spoke) on the last one.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8aba6df37c",
+   "es": "Last night I watched football.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Anoche miré fútbol."
+  },
+  {
+   "id": "9a45523888",
+   "es": "You form the past of -ar verbs with -é: hablé, miré, tomé, terminé.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "68575b699b",
+   "es": "You place actions in the past with ayer, anoche and el fin de semana pasado.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1be0057c36",
+   "es": "What does “ayer” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "25b5194fb2",
+   "es": "Yesterday I talked to my dad.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ayer hablé con mi papá."
+  },
+  {
+   "id": "031ca9aa4c",
+   "es": "Ayer places the action in the past, so you need hablé (stress on the last syllable). Hablo is the present: I speak.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "hablé"
+  },
+  {
+   "id": "8b3542b677",
+   "es": "What does “el fin de semana pasado” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6d0d333a90",
+   "es": "Tomé is the past of tomar (to drink, to have). Latin Americans use the simple past for things that happened earlier today too: esta mañana tomé…",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tomé"
+  },
+  {
+   "id": "0987425206",
+   "es": "Yesterday I finished the work.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ayer terminé el trabajo."
+  },
+  {
+   "id": "b8db7c4885",
+   "es": "Last night I talked to Lucía.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Anoche hablé con Lucía."
+  },
+  {
+   "id": "86cd7f6a61",
+   "es": "Last weekend I watched football.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "El fin de semana pasado miré fútbol."
+  },
+  {
+   "id": "e965a36536",
+   "es": "Comí, dormí, leí",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "09b2bee9ea",
+   "es": "Talk about the past with -er and -ir verbs and ask a friend with tú.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c42e0d9379",
+   "es": "With -er and -ir verbs, yo ends in -í: comer → comí, dormir → dormí, leer → leí. To ask a friend (tú), add -aste to -ar verbs and -iste to -er and -ir verbs: ¿hablaste?, ¿comiste?, ¿dormiste? Careful: in the present the tú form ends in -s (hablas, comes), but in the past it does not (you may hear comistes, but it is not standard). For él, ella and usted: habló, comió, and dormir changes its vowel: durmió.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "eb61567f0c",
+   "es": "What did you eat yesterday? — I ate fish.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Qué comiste ayer? — Comí pescado."
+  },
+  {
+   "id": "0c6699c3bc",
+   "es": "Did you sleep well? — Yes, I slept a lot.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "¿Dormiste bien? — Sí, dormí mucho."
+  },
+  {
+   "id": "8e80d3b240",
+   "es": "You say comí, dormí, leí and ask ¿comiste?, ¿dormiste?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "aec51af976",
+   "es": "You use habló, comió for él, ella and usted.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2491818132",
+   "es": "What does “comí” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ac0bf61f20",
+   "es": "Last night I slept very well: ten hours!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Anoche dormí muy bien: ¡diez horas!"
+  },
+  {
+   "id": "4ecd5a0597",
+   "es": "Dormí is I slept. Dormiste is the tú form: you slept.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dormí"
+  },
+  {
+   "id": "769faa7953",
+   "es": "Yesterday Lucía talked to her mom.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ayer Lucía habló con su mamá."
+  },
+  {
+   "id": "9ebc5a194f",
+   "es": "With él, ella and usted the past of -ar verbs ends in a stressed -ó: habló. Hablé is yo; hablaste is tú.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "habló"
+  },
+  {
+   "id": "f2f7e0e572",
+   "es": "Did you sleep well last night?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Y tú, ¿dormiste bien anoche?"
+  },
+  {
+   "id": "48aab4bc87",
+   "es": "With tú, -er and -ir verbs take -iste in the past: dormiste, comiste, leíste. Durmió is él, ella or usted.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dormiste"
+  },
+  {
+   "id": "ce362126dc",
+   "es": "What does “leí” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7b6659794c",
+   "es": "Last night I read a very funny book.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Anoche leí un libro muy divertido."
+  },
+  {
+   "id": "6ed6ad0ed0",
+   "es": "Say you ate meat yesterday (start with «Ayer comí»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué comiste ayer?"
+  },
+  {
+   "id": "9c27332575",
+   "es": "Hice, fui, vi",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8041c32ab7",
+   "es": "Use the irregular pasts of hacer, ir, ser and ver.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "fac4797cbd",
+   "es": "Some of the most common verbs are irregular in the past and have no written accent. Hacer (to do, to make): hice, hiciste, hizo. Ir (to go): fui, fuiste, fue; ser (to be) has exactly the same forms, so fue muy lindo means it was really nice. Ver (to see): vi, viste, vio. The classic Monday question is ¿Qué hiciste el finde? Notice the double negative: no hice nada (I didn’t do anything).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3c7530c001",
+   "es": "What did you do at the weekend? — I went to the cinema.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Qué hiciste el finde? — Fui al cine."
+  },
+  {
+   "id": "24cf8e0278",
+   "es": "I saw a really funny film.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Vi una película muy divertida."
+  },
+  {
+   "id": "ba4501635b",
+   "es": "You use hice, fui and vi, and ask ¿qué hiciste?, ¿fuiste?, ¿viste?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5e65b0ebd6",
+   "es": "You say no hice nada with two negatives.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9d95d1b4d2",
+   "es": "What does “hice” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4e3d8a02ab",
+   "es": "On Saturday I went to the cinema with Sofía.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "El sábado fui al cine con Sofía."
+  },
+  {
+   "id": "142f3eaf51",
+   "es": "Fui is I went (ir). Fue is he or she went; vi is I saw.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fui"
+  },
+  {
+   "id": "3e63661e7b",
+   "es": "Last night I saw an Argentine film.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Anoche vi una película argentina."
+  },
+  {
+   "id": "385ca326dc",
+   "es": "Vi is I saw (ver). Vio is he or she saw.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vi"
+  },
+  {
+   "id": "b506a93ca3",
+   "es": "Did you go to Cancún last summer?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Y tú, ¿fuiste a Cancún el verano pasado?"
+  },
+  {
+   "id": "96ba57032e",
+   "es": "With tú: fuiste. Fui is yo and fue is él, ella or usted.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fuiste"
+  },
+  {
+   "id": "9778e0f89c",
+   "es": "What did you do last weekend?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "¿Qué hiciste el fin de semana pasado?"
+  },
+  {
+   "id": "e13cf56aa3",
+   "es": "¿Ya limpiaste?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "60399d1e04",
+   "es": "Talk about housework and say what you have already done or not done yet.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "765a60e34d",
+   "es": "Ya + past means already: ya limpié (I’ve already cleaned). Todavía no + past means not yet: todavía no terminé. Where English uses the present perfect (Have you cleaned yet?), Latin Americans use the simple past: ¿Ya limpiaste? (In Spain you will often hear ¿Ya has limpiado?) Housework: limpiar (to clean), ordenar (to tidy up) and hacer las compras (to do the food shopping; in the past, hice las compras). After quiero, odio or voy a, the verb stays in the infinitive: quiero ordenar.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6c73393dfa",
+   "es": "Have you cleaned the kitchen yet? — Yes, I already did.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Ya limpiaste la cocina? — Sí, ya limpié."
+  },
+  {
+   "id": "4734d23857",
+   "es": "You say ya for already and todavía no for not yet, with the simple past.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ed9bd962de",
+   "es": "You talk about housework with limpiar, ordenar and hacer las compras.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "329db0024f",
+   "es": "What does “todavía no” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bf973b1680",
+   "es": "Have you eaten yet? — Yes, I ate at twelve.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Ya comiste? — Sí, comí a las doce."
+  },
+  {
+   "id": "2c25b6535f",
+   "es": "¿Ya comiste? asks if something has already happened. Todavía on its own does not work here; you need todavía no (not yet).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Ya"
+  },
+  {
+   "id": "77dab7bb63",
+   "es": "On Saturday I did the shopping at the supermarket.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "El sábado hice las compras en el supermercado."
+  },
+  {
+   "id": "b132e3b58f",
+   "es": "Hacer las compras in the past: hice las compras (yo). Hizo is él or ella.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "hice"
+  },
+  {
+   "id": "9af1819ecb",
+   "es": "Saturday afternoon. Ana asks her son Mateo about the housework.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a2-u1-casa"
+  },
+  {
+   "id": "d01f9c3b78",
+   "es": "What hasn’t Mateo done yet?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u1-casa"
+  },
+  {
+   "id": "8fff844a69",
+   "es": "Tidied up his bedroom",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u1-casa"
+  },
+  {
+   "id": "d14f5cf3f2",
+   "es": "Cleaned the bathroom",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "55e9d107da",
+   "es": "Cleaned the kitchen",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b027ed9c0d",
+   "es": "Done the shopping",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1062208196",
+   "es": "When his mother asks “¿Y ya ordenaste tu dormitorio?”, Mateo answers “No, todavía no”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u1-casa"
+  },
+  {
+   "id": "57472a3560",
+   "es": "What did Mateo buy?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u1-casa"
+  },
+  {
+   "id": "87e2a0c6fe",
+   "es": "Bread, cheese and milk",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u1-casa"
+  },
+  {
+   "id": "22833c08e6",
+   "es": "Bread, cheese and wine",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a79d0e0a69",
+   "es": "Meat and vegetables",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9224fc47bb",
+   "es": "Coffee and milk",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4d7b538a63",
+   "es": "Mateo says “compré pan, queso y leche”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u1-casa"
+  },
+  {
+   "id": "5cc88a679a",
+   "es": "Today I want to tidy up my bedroom.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hoy quiero ordenar mi dormitorio."
+  },
+  {
+   "id": "5a44eff5d2",
+   "es": "Say no, not yet (start with «No, todavía no»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Ya hiciste las compras?"
+  },
+  {
+   "id": "6ef31bdbe2",
+   "es": "I have already cleaned the kitchen.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ya limpié la cocina."
+  },
+  {
+   "id": "a93f5c701c",
+   "es": "¿Qué hiciste el finde?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "077bfe1171",
+   "es": "Understand people telling you about their weekend and tell them about yours.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1cdcd313d9",
+   "es": "On Monday, everyone asks ¿Qué hiciste el fin de semana? (or, informally, ¿Qué hiciste el finde?, a short form heard in many countries). In much of Latin America, Sunday means a long lunch with the family (in Argentina and Uruguay, often an asado, a barbecue) and football in the afternoon. To tell a story, list the days and join the actions with y and después. To sum it up: fue muy lindo (it was really nice).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3f629131d7",
+   "es": "On Saturday I went to the cinema and on Sunday I had an asado.",
+   "kinds": [
+    "example"
+   ],
+   "target": "El sábado fui al cine y el domingo comí un asado."
+  },
+  {
+   "id": "9e609aa287",
+   "es": "It was really nice.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Fue muy lindo."
+  },
+  {
+   "id": "3a12cc104d",
+   "es": "You understand a story about the weekend told in the simple past.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c430a94359",
+   "es": "You tell what you did on different days with the simple past.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "33a1a0c21f",
+   "es": "Monday morning at the office. Two coworkers talk about their weekend.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a2-u1-lunes"
+  },
+  {
+   "id": "e90bc42fbd",
+   "es": "Where did Lucía go on Saturday?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u1-lunes"
+  },
+  {
+   "id": "bdbf408cb5",
+   "es": "To the cinema with her sister",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u1-lunes"
+  },
+  {
+   "id": "381eebec68",
+   "es": "To the cinema with a friend",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "97e6264ea3",
+   "es": "To a football match",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1b9dc0e4fc",
+   "es": "To her grandparents’ house",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4b00a82aa2",
+   "es": "Lucía says “El sábado fui al cine con mi hermana”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u1-lunes"
+  },
+  {
+   "id": "d61a63f94a",
+   "es": "What did Martín eat on Sunday?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u1-lunes"
+  },
+  {
+   "id": "5f82db66e9",
+   "es": "An asado with his family",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u1-lunes"
+  },
+  {
+   "id": "93677edc7e",
+   "es": "Pizza with some friends",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a6d2a904f0",
+   "es": "Fish with vegetables",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "51b6ced6f9",
+   "es": "Nothing at all",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "168eff18d2",
+   "es": "Martín says “El domingo comí un asado con mi familia”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u1-lunes"
+  },
+  {
+   "id": "18af3ca5b0",
+   "es": "Has Martín finished the work for today?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u1-lunes"
+  },
+  {
+   "id": "92d732161b",
+   "es": "No, not yet",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u1-lunes"
+  },
+  {
+   "id": "266a495def",
+   "es": "Yes, he finished it on Saturday",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8669873e77",
+   "es": "Yes, he finished it last night",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "95fd48df21",
+   "es": "Lucía asks “¿Y ya terminaste el trabajo para hoy?” and Martín answers “No, todavía no”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u1-lunes"
+  },
+  {
+   "id": "24269bb1ea",
+   "es": "A message from Sofía to her friend Tomás on Monday.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a2-u1-mensaje"
+  },
+  {
+   "id": "ccdeccbe37",
+   "es": "Where did Sofía go last weekend?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u1-mensaje"
+  },
+  {
+   "id": "a4b3f75b17",
+   "es": "To Puebla, to visit her grandparents",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u1-mensaje"
+  },
+  {
+   "id": "cde5a41951",
+   "es": "To Lima, to visit her parents",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6d6270515a",
+   "es": "To Puebla, to visit her sister",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b5bffda180",
+   "es": "To the cinema with Tomás",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1f3b5c6945",
+   "es": "Sofía writes “El fin de semana pasado fui a Puebla a visitar a mis abuelos”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u1-mensaje"
+  },
+  {
+   "id": "13d5ed31f8",
+   "es": "What did Sofía do with her grandfather?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u1-mensaje"
+  },
+  {
+   "id": "408ba538b5",
+   "es": "She drank coffee with him",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u1-mensaje"
+  },
+  {
+   "id": "1c191561b3",
+   "es": "She talked a lot with him",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0530762963",
+   "es": "She watched football with him",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e922f0e866",
+   "es": "She ate an asado with him",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9a396b906d",
+   "es": "She writes “tomé café con mi abuelo”; she talked a lot with her grandmother.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u1-mensaje"
+  },
+  {
+   "id": "152b01faf0",
+   "es": "Saturday was a lot of fun.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "El sábado fue muy divertido."
+  },
+  {
+   "id": "282c747735",
+   "es": "Fue is the past of ser as well as ir: el sábado fue muy divertido (Saturday was a lot of fun).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fue"
+  },
+  {
+   "id": "759886b7b9",
+   "es": "Say that on Saturday you went to the cinema (start with «El sábado fui»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué hiciste el finde?"
+  },
+  {
+   "id": "b20437613e",
+   "es": "Last night I watched a film and I slept a lot.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Anoche miré una película y dormí mucho."
+  },
+  {
+   "id": "22dcead8ba",
+   "es": "Your weekend",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "5333997226",
+   "es": "Write about last weekend: what you did each day and who with. Use the simple past (comí, hice, fui…).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "0b38bdcd12",
+   "es": "You use the simple past (comí, hice, fui, vi…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "3133572d7f",
+   "es": "You say when (ayer, el sábado, anoche, el fin de semana pasado…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "66f8c5cd78",
+   "es": "I use the simple past: hice, fui, vi, comí.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "0be803e11f",
+   "es": "In Latin America ya / todavía no usually go with the simple past: todavía no terminé (in Spain you will also hear todavía no he terminado).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "es.stim.a2-u1-casa": {
+   "setting": "Saturday afternoon. Ana asks her son Mateo about the housework.",
+   "lines": [
+    "Ana: Mateo, ¿ya limpiaste el baño?",
+    "Mateo: Sí, ya limpié el baño y la cocina.",
+    "Ana: ¡Muy bien! ¿Y ya ordenaste tu dormitorio?",
+    "Mateo: No, todavía no. Primero hice las compras.",
+    "Ana: ¿Compraste pan?",
+    "Mateo: Sí, compré pan, queso y leche. Ahora voy a ordenar mi dormitorio."
+   ]
+  },
+  "es.stim.a2-u1-lunes": {
+   "setting": "Monday morning at the office. Two coworkers talk about their weekend.",
+   "lines": [
+    "Martín: ¡Hola, Lucía! ¿Qué hiciste el finde?",
+    "Lucía: El sábado fui al cine con mi hermana. Vimos una película argentina muy divertida. ¿Y tú?",
+    "Martín: Yo no hice nada. Dormí mucho y leí un libro. El domingo comí un asado con mi familia.",
+    "Lucía: ¡Qué lindo! ¿Y ya terminaste el trabajo para hoy?",
+    "Martín: No, todavía no. ¡Anoche miré fútbol!"
+   ]
+  },
+  "es.stim.a2-u1-mensaje": {
+   "setting": "A message from Sofía to her friend Tomás on Monday.",
+   "lines": [
+    "¡Hola, Tomás! ¿Cómo estás?",
+    "El fin de semana pasado fui a Puebla a visitar a mis abuelos.",
+    "El sábado hablé mucho con mi abuela y tomé café con mi abuelo.",
+    "El domingo comimos en familia.",
+    "Anoche dormí diez horas. ¡Estoy muy contenta!",
+    "Sofía"
+   ]
+  }
+ }
+}

@@ -1,0 +1,1819 @@
+{
+ "unit": "b1-u01",
+ "level": "B1",
+ "titleTarget": "Experiencias de vida",
+ "strings": [
+  {
+   "id": "2c7a5b66a3",
+   "es": "Life experiences",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Experiencias de vida"
+  },
+  {
+   "id": "f87bdddb36",
+   "es": "Talk about your life experiences with the present perfect (he visto, he hecho, he probado), ask ¿alguna vez has…?, say never with nunca and jamás, and switch to the preterite when you say when something happened.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "3fe3288877",
+   "es": "You can talk about your life experiences, ask someone if they have ever done something, and tell when and how it happened.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "fe610adc74",
+   "es": "The present perfect for experiences · irregular participles · perfect vs preterite",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "d5721898c6",
+   "es": "The present perfect is formed with the present of haber + a participle: he, has, ha, hemos, han + probado. Regular participles end in -ado for -ar verbs (probar → probado, viajar → viajado) and -ido for -er / -ir verbs (comer → comido, vivir → vivido, conocer → conocido). Some very common verbs are irregular: hacer → hecho, decir → dicho, ver → visto, escribir → escrito, volver → vuelto, poner → puesto, abrir → abierto, romper → roto. The participle never changes (ella ha probado, ellos han probado) and nothing goes between haber and the participle: object pronouns go before (lo he visto), and so do nunca and jamás (nunca he visto…). In Latin America the present perfect is mainly used for life experiences with no specific time: ¿alguna vez has probado el mole? (have you ever…?), nunca he estado en Oaxaca, he estado en Bogotá varias veces, todavía no he visto el mar. As soon as you say when it happened (en 2023, el año pasado, hace dos años, ayer), use the preterite: fui a Oaxaca en 2023. A typical conversation asks with the perfect and tells the details with the preterite: ¿Has estado en Oaxaca? — Sí, fui en 2023 y me encantó. For everyday finished actions Latin Americans also prefer the preterite (hoy comí, ¿ya comiste?), and many people ask ¿alguna vez probaste…? too; in Spain you will hear the perfect much more often (hoy he comido).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "c28780ae99",
+   "es": "Have you ever tried mole?",
+   "kinds": [
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "¿Alguna vez has probado el mole?"
+  },
+  {
+   "id": "f86f676d14",
+   "es": "I’ve never been to Oaxaca.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Nunca he estado en Oaxaca."
+  },
+  {
+   "id": "59daa1191d",
+   "es": "I’ve been to Bogotá several times; the first time I went in 2023.",
+   "kinds": [
+    "example"
+   ],
+   "target": "He estado en Bogotá varias veces; la primera vez fui en 2023."
+  },
+  {
+   "id": "53e5e7c5a8",
+   "es": "experience",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la experiencia"
+  },
+  {
+   "id": "2f8c10e3b6",
+   "es": "the experience",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la experiencia"
+  },
+  {
+   "id": "4d1aedeaec",
+   "es": "Living in another country is an incredible experience.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vivir en otro país es una experiencia increíble."
+  },
+  {
+   "id": "ed968eb1e1",
+   "es": "for the first time",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "por primera vez"
+  },
+  {
+   "id": "029397d9fd",
+   "es": "Yesterday I ate mole for the first time.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ayer comí mole por primera vez."
+  },
+  {
+   "id": "4db6f25ac9",
+   "es": "several times",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "varias veces"
+  },
+  {
+   "id": "37e111581a",
+   "es": "I’ve been to Guadalajara several times.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "He estado en Guadalajara varias veces."
+  },
+  {
+   "id": "6453266517",
+   "es": "in my life",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "en mi vida"
+  },
+  {
+   "id": "73d828a521",
+   "es": "I’ve never seen such a beautiful place in my life.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Nunca he visto un lugar tan bonito en mi vida."
+  },
+  {
+   "id": "0fd956efe5",
+   "es": "never (ever)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "jamás"
+  },
+  {
+   "id": "7ec0641f5f",
+   "es": "never ever",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "jamás"
+  },
+  {
+   "id": "bf3f3305dd",
+   "es": "I have never ever been to Europe.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Jamás he estado en Europa."
+  },
+  {
+   "id": "3d6efaefac",
+   "es": "I have seen",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "he visto"
+  },
+  {
+   "id": "6dd7fd22e2",
+   "es": "The film? I’ve already seen it twice.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿La película? Ya la he visto dos veces."
+  },
+  {
+   "id": "39004777a0",
+   "es": "I have done",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "he hecho"
+  },
+  {
+   "id": "d90754a6f8",
+   "es": "I have made",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "he hecho"
+  },
+  {
+   "id": "994567afcc",
+   "es": "This year I have taken a lot of trips.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Este año he hecho muchos viajes."
+  },
+  {
+   "id": "5a9703e60e",
+   "es": "I have said",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "he dicho"
+  },
+  {
+   "id": "63ba6720cf",
+   "es": "I have told",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "he dicho"
+  },
+  {
+   "id": "f40d282522",
+   "es": "I’ve already told you: I can’t on Saturday.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ya te lo he dicho: el sábado no puedo."
+  },
+  {
+   "id": "23d9b4fe68",
+   "es": "I have written",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "he escrito"
+  },
+  {
+   "id": "a764c32e71",
+   "es": "I have written an email to my teacher.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "He escrito un correo a mi profesora."
+  },
+  {
+   "id": "6d827e5f93",
+   "es": "I have come back",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "he vuelto"
+  },
+  {
+   "id": "c8ec53545d",
+   "es": "I have returned",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "he vuelto"
+  },
+  {
+   "id": "a2a22ef0a0",
+   "es": "I have been back",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "he vuelto"
+  },
+  {
+   "id": "48dd088a70",
+   "es": "I have been back to Oaxaca three times.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "He vuelto a Oaxaca tres veces."
+  },
+  {
+   "id": "82d6b3cf46",
+   "es": "I have tried",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "he probado"
+  },
+  {
+   "id": "265eea290a",
+   "es": "I have tasted",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "he probado"
+  },
+  {
+   "id": "f4f103af86",
+   "es": "I have never tried grasshoppers.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Nunca he probado los chapulines."
+  },
+  {
+   "id": "b97cfdf778",
+   "es": "I have met",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "he conocido"
+  },
+  {
+   "id": "645a42c71f",
+   "es": "I have got to know",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "he conocido"
+  },
+  {
+   "id": "65fbeac91d",
+   "es": "On this trip I have met some very nice people.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "En este viaje he conocido a gente muy simpática."
+  },
+  {
+   "id": "305b00e96c",
+   "es": "unforgettable",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "inolvidable"
+  },
+  {
+   "id": "ceaf3caac9",
+   "es": "It was an unforgettable trip.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Fue un viaje inolvidable."
+  },
+  {
+   "id": "a4ef304ba4",
+   "es": "language",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el idioma"
+  },
+  {
+   "id": "2541366ae4",
+   "es": "the language",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el idioma"
+  },
+  {
+   "id": "e574704dcb",
+   "es": "Spanish is a very beautiful language.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El español es un idioma muy bonito."
+  },
+  {
+   "id": "30fde358b3",
+   "es": "dream",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "el sueño"
+  },
+  {
+   "id": "86342fded6",
+   "es": "the dream",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el sueño"
+  },
+  {
+   "id": "b503d08765",
+   "es": "My dream is to travel all over the world.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi sueño es viajar por todo el mundo."
+  },
+  {
+   "id": "c09da24b2e",
+   "es": "to make a dream come true",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "cumplir un sueño"
+  },
+  {
+   "id": "bc6e21feba",
+   "es": "to fulfill a dream",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "cumplir un sueño"
+  },
+  {
+   "id": "1c36b9136f",
+   "es": "to fulfil a dream",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "cumplir un sueño"
+  },
+  {
+   "id": "7608cabdd0",
+   "es": "Last year I made a dream come true: I saw the sea for the first time.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "El año pasado cumplí un sueño: vi el mar por primera vez."
+  },
+  {
+   "id": "ae09be91f2",
+   "es": "it surprised me",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "me sorprendió"
+  },
+  {
+   "id": "457c33ac9e",
+   "es": "I was surprised by",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "me sorprendió"
+  },
+  {
+   "id": "61080f7ed4",
+   "es": "The traffic in Mexico City surprised me.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Me sorprendió el tráfico de la Ciudad de México."
+  },
+  {
+   "id": "5bfaa37302",
+   "es": "¿Alguna vez has…?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f18adedac2",
+   "es": "Ask someone if they have ever done something and answer about your own experiences.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e26efc761c",
+   "es": "The present perfect is haber in the present + a participle. Haber goes: (yo) he, (tú) has, (él / ella / usted) ha, (nosotros) hemos, (ellos / ustedes) han. The h is silent, so he sounds like the English “eh”. Regular participles end in -ado (probar → probado, visitar → visitado) or -ido (comer → comido, vivir → vivido). Ver is irregular: visto. Use this tense for life experiences when you don’t say when: ¿Alguna vez has probado…? means “Have you ever tried…?”. Answer Sí, he probado… or No, nunca he probado… (nunca goes before he). En mi vida (in my life) adds emphasis: nunca he visto nada tan bonito en mi vida. Notice the double negative: nunca… nada is correct Spanish.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d54dab0574",
+   "es": "Have you ever tried mole? — Yes, I’ve tried it in Puebla.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Alguna vez has probado el mole? — Sí, lo he probado en Puebla."
+  },
+  {
+   "id": "69f22661bd",
+   "es": "I’ve never seen the sea.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Nunca he visto el mar."
+  },
+  {
+   "id": "c84392626a",
+   "es": "You form the present perfect with he, has, ha, hemos, han + a participle (probado, vivido, visto).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "48aecbb168",
+   "es": "You ask about experiences with ¿Alguna vez has…? and answer with Sí, he… or No, nunca he…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7cf5264e81",
+   "es": "What does “he probado” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d1723025be",
+   "es": "I have to try",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9f41d1613f",
+   "es": "I would try",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "91fc737939",
+   "es": "With tú, haber is has: ¿alguna vez has probado…? He is yo, ha is él / ella / usted and hemos is nosotros.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "has"
+  },
+  {
+   "id": "4c8e5ad97b",
+   "es": "The participle of ver is irregular: visto. Vi (I saw) is the preterite and veo (I see) the present; neither can follow he.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "visto"
+  },
+  {
+   "id": "154ef3c4ab",
+   "es": "I’ve never seen anything so beautiful in my life.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Nunca he visto nada tan bonito en mi vida."
+  },
+  {
+   "id": "4a080cae9e",
+   "es": "On a radio show in Mexico City, Andrés interviews Valeria, a traveler from Puebla.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u1-radio"
+  },
+  {
+   "id": "00787708c0",
+   "es": "Andrés",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.b1-u1-radio"
+  },
+  {
+   "id": "69a6f8fa8a",
+   "es": "Valeria",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.b1-u1-radio"
+  },
+  {
+   "id": "a33d36d9ef",
+   "es": "How many countries has Valeria been to?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u1-radio"
+  },
+  {
+   "id": "d3b4c7b896",
+   "es": "About twenty",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u1-radio"
+  },
+  {
+   "id": "4f1ad14634",
+   "es": "Exactly ten",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "81695a2809",
+   "es": "Only Mexico and Japan",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8a3580a7e8",
+   "es": "About thirty",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5fa1f6bd21",
+   "es": "Valeria answers “En veinte, más o menos”: about twenty, in almost all of Latin America and in Japan.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u1-radio"
+  },
+  {
+   "id": "dd9e751912",
+   "es": "What does Valeria say about Machu Picchu?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u1-radio"
+  },
+  {
+   "id": "0ed7eadb81",
+   "es": "She has never seen anything so beautiful in her life",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u1-radio"
+  },
+  {
+   "id": "c9f50b7d76",
+   "es": "She went there last year with her family",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0de71f7d0f",
+   "es": "It was too crowded at sunrise",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3acf3d3b35",
+   "es": "She says “En Perú vi Machu Picchu al amanecer. Nunca he visto nada tan bonito en mi vida.”",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u1-radio"
+  },
+  {
+   "id": "58ff87c58d",
+   "es": "Answer about yourself with «Sí, he visto…» or «No, nunca he visto…».",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Alguna vez has visto una película en español?"
+  },
+  {
+   "id": "05d0e46ff8",
+   "es": "Hecho, dicho, escrito, vuelto",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ad911d53fd",
+   "es": "Use the most common irregular participles to talk about what you have done.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c16fb96189",
+   "es": "Some of the most frequent verbs have irregular participles, and it is best to learn them together with he: hacer → he hecho, decir → he dicho, escribir → he escrito, volver → he vuelto, ver → he visto. You will also meet puesto (poner), abierto (abrir) and roto (romper). The participle is the same for every person: yo he hecho, ellos han hecho. Hecho is used both for “done” and “made”: he hecho un viaje (I have taken a trip), he hecho un pastel. Jamás means never, but it is stronger than nunca, a bit like “never ever”: jamás he dicho eso. Like nunca, it can go before the verb or after it with no: no he dicho eso jamás.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "066a67f2d8",
+   "es": "This year I have taken three trips.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Este año he hecho tres viajes."
+  },
+  {
+   "id": "0363b6c760",
+   "es": "I have never said that.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Jamás he dicho eso."
+  },
+  {
+   "id": "cab86127ab",
+   "es": "You use the irregular participles hecho, dicho, escrito and vuelto (and visto, abierto, roto).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "570b372ca9",
+   "es": "You say never with nunca or with the stronger jamás.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a2e62d2da4",
+   "es": "What does “he escrito” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7c53cd907b",
+   "es": "I have read",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7a421c0eae",
+   "es": "I am writing",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5ce2f5fe1c",
+   "es": "The participle of decir is irregular: dicho. Dijo (he said) is the preterite and dice (he says) the present.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dicho"
+  },
+  {
+   "id": "7525b05e81",
+   "es": "The participle of hacer is hecho. Hacer un viaje means to take a trip, so he hecho muchos viajes is “I have taken a lot of trips”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "hecho"
+  },
+  {
+   "id": "8acd66b7c6",
+   "es": "My parents have gone back to Mérida.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mis padres han vuelto a Mérida."
+  },
+  {
+   "id": "68fb333d0c",
+   "es": "Mis padres is ellos, so haber is han: han vuelto. The participle vuelto does not change.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "han"
+  },
+  {
+   "id": "4100629581",
+   "es": "Paola is turning thirty and writes a post about her life so far.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u1-lista"
+  },
+  {
+   "id": "5e8d6c340f",
+   "es": "What has Paola written?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u1-lista"
+  },
+  {
+   "id": "e33f0317f0",
+   "es": "A recipe book that nobody bought",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u1-lista"
+  },
+  {
+   "id": "ed1de81d91",
+   "es": "A travel guide to Colombia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2a83130d2e",
+   "es": "A novel about Puebla",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ce8e7659c5",
+   "es": "A blog about her family",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "858180196a",
+   "es": "Paola writes “He escrito un libro de recetas, ¡pero nadie lo compró!”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u1-lista"
+  },
+  {
+   "id": "3a3fc0b602",
+   "es": "What does Paola say she has never done?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u1-lista"
+  },
+  {
+   "id": "a424623c1f",
+   "es": "Said no to an adventure",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u1-lista"
+  },
+  {
+   "id": "8c4d7d980a",
+   "es": "Travelled alone",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "93ecb19c24",
+   "es": "Gone back to Puebla",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e8f6176535",
+   "es": "Lived in Monterrey",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7ad01c7d8a",
+   "es": "She writes “Jamás he dicho que no a una aventura”. Jamás is a strong never.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u1-lista"
+  },
+  {
+   "id": "ef089d89ea",
+   "es": "Answer with «Sí, he escrito…» or «No, nunca he escrito…».",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Alguna vez has escrito un poema?"
+  },
+  {
+   "id": "b5908f9dc4",
+   "es": "Ya, todavía no, varias veces",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8b882d29a2",
+   "es": "Say how many times you have done something and what you have or haven’t done yet.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "df2759c89d",
+   "es": "To say how often: una vez (once), dos veces (twice), varias veces (several times), muchas veces, por primera vez (for the first time). Vez is feminine, so it is la primera vez. Ya (already, yet) and todavía no (not yet) often go with the present perfect: ¿Ya has probado la birria? — Todavía no. Conocer means to meet a person or to get to know a place. With a person Spanish adds a: he conocido a mucha gente; with a place, no a: todavía no he conocido Mérida. El idioma (language) is masculine although it ends in -a, like el problema: los idiomas.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f6a99a2340",
+   "es": "Have you tried birria yet? — Not yet.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Ya has probado la birria? — Todavía no."
+  },
+  {
+   "id": "ad695c9d0d",
+   "es": "I’ve been to Bogotá several times.",
+   "kinds": [
+    "example"
+   ],
+   "target": "He estado en Bogotá varias veces."
+  },
+  {
+   "id": "f2a31c3bec",
+   "es": "You say how many times with una vez, varias veces and por primera vez.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9575eba04a",
+   "es": "You use ya and todavía no with the present perfect, and conocer a with people.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "78fddce766",
+   "es": "What does “el idioma” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "15626af7ab",
+   "es": "idiom",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "98c1eb4ee9",
+   "es": "word",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "db0093f1d8",
+   "es": "I speak three languages: Spanish, English and French.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hablo tres idiomas: español, inglés y francés."
+  },
+  {
+   "id": "a79e8f98ad",
+   "es": "Languages are idiomas. El idioma is masculine although it ends in -a: el idioma, los idiomas.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "idiomas"
+  },
+  {
+   "id": "83526484f8",
+   "es": "On this trip I have met a lot of people.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "En este viaje he conocido a mucha gente."
+  },
+  {
+   "id": "fc9e20a51c",
+   "es": "When the object of conocer is a person, Spanish adds a: he conocido a mucha gente. With a place there is no a: he conocido Mérida.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "a"
+  },
+  {
+   "id": "509765b6a1",
+   "es": "I went to Mérida for the first time in 2021.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Fui a Mérida por primera vez en 2021."
+  },
+  {
+   "id": "62d64247cf",
+   "es": "Vez is feminine, so it is primera vez. Notice the preterite fui: the sentence gives a date (en 2021).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "primera"
+  },
+  {
+   "id": "347e0e9fad",
+   "es": "What hasn’t Paola learned yet?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u1-lista"
+  },
+  {
+   "id": "5f3351e7f0",
+   "es": "To drive",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u1-lista"
+  },
+  {
+   "id": "8b137fac6f",
+   "es": "To cook",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "63da8d9a37",
+   "es": "To travel alone",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6a425fc331",
+   "es": "She writes “Todavía no he aprendido a manejar”: todavía no means not yet.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u1-lista"
+  },
+  {
+   "id": "6f777c28de",
+   "es": "At a party in Guadalajara, Rodrigo meets Emma, a student from Chicago.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u1-fiesta"
+  },
+  {
+   "id": "d7202b1530",
+   "es": "Rodrigo",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.b1-u1-fiesta"
+  },
+  {
+   "id": "d9dacb3ee1",
+   "es": "Emma",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.b1-u1-fiesta"
+  },
+  {
+   "id": "95bb09a6d0",
+   "es": "Is it Emma’s first time in Guadalajara?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u1-fiesta"
+  },
+  {
+   "id": "4dfbc3121e",
+   "es": "No, she has been there several times",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u1-fiesta"
+  },
+  {
+   "id": "a16b626e4f",
+   "es": "Yes, she arrived this week",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6df09f0a00",
+   "es": "Yes, she came with her university",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eb44b0bbd6",
+   "es": "No, she lives in Guadalajara",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "da8b0aebe5",
+   "es": "Emma says “No, he venido varias veces. La primera vez fue en 2019, con mi universidad.”",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u1-fiesta"
+  },
+  {
+   "id": "6ca9e01a2e",
+   "es": "What hasn’t Emma done yet in Guadalajara?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u1-fiesta"
+  },
+  {
+   "id": "bf18def9c1",
+   "es": "Gone to a Chivas football match",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u1-fiesta"
+  },
+  {
+   "id": "d14f2fe6fe",
+   "es": "Tried birria",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1243302934",
+   "es": "Met friendly people",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1b5f6490a3",
+   "es": "Spoken Spanish",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6a8f27d1fd",
+   "es": "She says she has tried birria (“¡Claro!”), “pero todavía no he ido a un partido de las Chivas”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u1-fiesta"
+  },
+  {
+   "id": "0df37575a2",
+   "es": "I have met a lot of people here.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "He conocido a mucha gente aquí."
+  },
+  {
+   "id": "d6c82c3418",
+   "es": "Answer with «Sí, ya la he probado…» or «No, todavía no».",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Ya has probado la comida mexicana?"
+  },
+  {
+   "id": "97c9e6a5cb",
+   "es": "¿Cuándo fue?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "93e358fe07",
+   "es": "Say when an experience happened, switching to the preterite as soon as you give a time.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9689c4f27a",
+   "es": "The present perfect talks about an experience without a date: he estado en Oaxaca. As soon as you say when (en 2023, el año pasado, hace dos años, en julio), Spanish uses the preterite: fui a Oaxaca en 2023. So a typical conversation asks with the perfect and continues with the preterite: ¿Has estado en Oaxaca? — Sí, fui en 2023 y me encantó. Me sorprendió (it surprised me) works like me gustó: the thing that surprises you is the subject, so with a plural it is me sorprendieron los precios. Inolvidable (unforgettable) is the same for masculine and feminine: un viaje inolvidable, una experiencia inolvidable.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ec452c8b30",
+   "es": "I’ve been to Oaxaca. I went in 2023 with my sister.",
+   "kinds": [
+    "example"
+   ],
+   "target": "He estado en Oaxaca. Fui en 2023 con mi hermana."
+  },
+  {
+   "id": "1d393c6a82",
+   "es": "The mole surprised me: it’s sweet and spicy.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Me sorprendió el mole: es dulce y picante."
+  },
+  {
+   "id": "82ed60094b",
+   "es": "You use the present perfect for an experience without a date and the preterite when you say when.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "27a99f6997",
+   "es": "You say what surprised you with me sorprendió and describe an inolvidable experience.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3a62faaedd",
+   "es": "What does “inolvidable” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a90a207374",
+   "es": "unbelievable",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b24e35eec5",
+   "es": "unforgivable",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dd69347038",
+   "es": "unusual",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7f5be1773f",
+   "es": "What does “me sorprendió” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1ea37276b9",
+   "es": "I liked it",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "309e9659ed",
+   "es": "it scared me",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0531838fa6",
+   "es": "I remembered it",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dbed0d2ca8",
+   "es": "I’ve been to Oaxaca several times; the first time I went in 2023.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "He estado en Oaxaca varias veces; la primera vez fui en 2023."
+  },
+  {
+   "id": "e4c0bd466c",
+   "es": "With a specific date (en 2023), use the preterite: fui. He ido would talk about the experience without a date.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fui"
+  },
+  {
+   "id": "0fa729bc36",
+   "es": "Last year I took an unforgettable trip to Peru.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "El año pasado hice un viaje inolvidable a Perú."
+  },
+  {
+   "id": "e0a18afbfb",
+   "es": "El año pasado is a finished time, so Spanish uses the preterite hice, not he hecho.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "hice"
+  },
+  {
+   "id": "4e64120394",
+   "es": "The prices in New York surprised me.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Me sorprendieron los precios de Nueva York."
+  },
+  {
+   "id": "beae81bbee",
+   "es": "Sorprender works like gustar: the thing that surprises you is the subject. Los precios is plural, so the verb is sorprendieron.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sorprendieron"
+  },
+  {
+   "id": "3bb57fed59",
+   "es": "Lucía writes to her friend Marta during a trip to Oaxaca.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u1-correo"
+  },
+  {
+   "id": "086566f7ce",
+   "es": "What surprised Lucía?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u1-correo"
+  },
+  {
+   "id": "5bf5c765ae",
+   "es": "The black mole, which is sweet and spicy at the same time",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u1-correo"
+  },
+  {
+   "id": "b7d6622997",
+   "es": "The price of the hotel",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5b11897d9b",
+   "es": "The weather in Oaxaca",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "291a170c82",
+   "es": "The size of Monte Albán",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "670e979c0e",
+   "es": "Lucía writes “Me sorprendió mucho el mole negro: es dulce y picante a la vez”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u1-correo"
+  },
+  {
+   "id": "2a0b26ccfd",
+   "es": "When did Lucía go to Monte Albán?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u1-correo"
+  },
+  {
+   "id": "fd0ccea8f7",
+   "es": "On Tuesday",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u1-correo"
+  },
+  {
+   "id": "aace37504d",
+   "es": "On Monday",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "98747df142",
+   "es": "On Sunday",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d5874370a6",
+   "es": "In 2022",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c100a15efe",
+   "es": "She writes “Llegué el lunes y el martes fui a Monte Albán”: she gives the day, so she uses the preterite fui.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u1-correo"
+  },
+  {
+   "id": "95c0c29413",
+   "es": "I have been to Mexico several times. The first time I went in 2019.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "He estado en México varias veces. La primera vez fui en 2019."
+  },
+  {
+   "id": "c4d8a25fa6",
+   "es": "Say it was an unforgettable trip (use «inolvidable»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Fuiste a Oaxaca el año pasado, ¿no? ¿Cómo fue?"
+  },
+  {
+   "id": "a4f3fca3f7",
+   "es": "Cumplir un sueño",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "fde5fde38b",
+   "es": "Talk about your dreams and the experiences that changed you, combining both past tenses.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9303b37082",
+   "es": "El sueño means dream (it also means sleepiness: tengo sueño, I’m sleepy). Mi sueño es + infinitive tells what you dream of doing: mi sueño es vivir en otro país. Cumplir un sueño is “to make a dream come true”: with a date, use the preterite (el año pasado cumplí un sueño); without one, the perfect (he cumplido un sueño). Now combine everything from this unit: the perfect for your experiences (he estado, he probado, nunca he visto…), and the preterite to tell when and how they happened (fui en 2022, me sorprendió…).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5a73cf896e",
+   "es": "My dream is to live in another country.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Mi sueño es vivir en otro país."
+  },
+  {
+   "id": "3746cf6841",
+   "es": "Last year I made a dream come true: I went to Japan.",
+   "kinds": [
+    "example"
+   ],
+   "target": "El año pasado cumplí un sueño: fui a Japón."
+  },
+  {
+   "id": "a89ca43d54",
+   "es": "You talk about dreams with el sueño and cumplir un sueño.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "eba4bf195b",
+   "es": "You combine the present perfect (your experiences) and the preterite (when and how) to talk about your life.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cabb4a7142",
+   "es": "What does “cumplir un sueño” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "18567a54fa",
+   "es": "to have a dream",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6b098d259e",
+   "es": "to sleep well",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "671361a959",
+   "es": "to forget a dream",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "17b637a3d3",
+   "es": "Mi sueño es + infinitive: my dream is to… El sueño also means sleepiness (tengo sueño).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sueño"
+  },
+  {
+   "id": "929cd96487",
+   "es": "El año pasado is a finished time, so the preterite cumplí is used. He cumplido would be for an experience without a date.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "cumplí"
+  },
+  {
+   "id": "647bef0dd4",
+   "es": "Which country hasn’t Valeria visited yet?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u1-radio"
+  },
+  {
+   "id": "e09ae2b6bb",
+   "es": "Argentina, but she is going next year",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u1-radio"
+  },
+  {
+   "id": "647294383b",
+   "es": "Japan",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "508731a3c5",
+   "es": "Peru",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a7d355b26b",
+   "es": "Mexico",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f87af5e849",
+   "es": "She says “Todavía no he visitado Argentina, pero voy a ir el próximo año”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u1-radio"
+  },
+  {
+   "id": "867de7c780",
+   "es": "What does Lucía ask Marta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u1-correo"
+  },
+  {
+   "id": "32c3666537",
+   "es": "What she liked most when she was in Oaxaca",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u1-correo"
+  },
+  {
+   "id": "be4f83fc60",
+   "es": "When she is coming to Oaxaca",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3656449d63",
+   "es": "If she has ever tried mole",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "00e1a11930",
+   "es": "Where she should stay",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8bcb976d82",
+   "es": "Lucía writes “Tú estuviste aquí en 2022, ¿verdad? ¿Qué te gustó más?”. Estuviste is preterite because there is a date.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u1-correo"
+  },
+  {
+   "id": "5dc0c44380",
+   "es": "What does Rodrigo suggest to Emma?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u1-fiesta"
+  },
+  {
+   "id": "0db2889646",
+   "es": "Going to a Chivas match together on Sunday",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u1-fiesta"
+  },
+  {
+   "id": "64197257cb",
+   "es": "Trying birria on Sunday",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "787deb5051",
+   "es": "Visiting his university",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0752793fa1",
+   "es": "Speaking French together",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7d8da9decb",
+   "es": "Rodrigo says “Yo he ido muchas veces. Si quieres, el domingo vamos juntos”, and Emma answers “¡Me encantaría!”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u1-fiesta"
+  },
+  {
+   "id": "204d70b9cd",
+   "es": "I have never been to Japan, but it is my dream.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Nunca he estado en Japón, pero es mi sueño."
+  },
+  {
+   "id": "34f3422b14",
+   "es": "Say what your dream is (Mi sueño es + infinitive).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cuál es tu sueño?"
+  },
+  {
+   "id": "eff6c90f40",
+   "es": "An unforgettable experience",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "08c914f51c",
+   "es": "Write about an unforgettable experience (real or invented). Use the present perfect for your experiences without a date (he estado, nunca he visto…), then tell when it happened and what it was like with the preterite and a time expression (en 2022, el año pasado…).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "cb53131e64",
+   "es": "guinea pig (a traditional dish in Peru)",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "cuy"
+  },
+  {
+   "id": "1efa911d60",
+   "es": "You use the present perfect (he visto, he hecho, he estado…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "c23224550a",
+   "es": "You use the preterite to tell what happened (fui, vi, comí…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "877eb101fb",
+   "es": "You say when it happened (en 2022, el año pasado, hace dos años, en julio…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "a41341b525",
+   "es": "You write at least 5 sentences",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "84c8f5a809",
+   "es": "I use the present perfect (he visto, he hecho, nunca he…) for experiences without a date.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "6228b6a5ec",
+   "es": "When I say when (en 2022, el año pasado), I switch to the preterite: fui, vi, comí.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "780bf3a39e",
+   "es": "I say how I felt: me sorprendió, fue inolvidable, me encantó.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "es.stim.b1-u1-radio": {
+   "setting": "On a radio show in Mexico City, Andrés interviews Valeria, a traveler from Puebla.",
+   "lines": [
+    "Andrés: Hoy está con nosotros Valeria, una viajera de Puebla. Valeria, ¿en cuántos países has estado?",
+    "Valeria: En veinte, más o menos. He estado en casi toda Latinoamérica y también en Japón.",
+    "Andrés: ¡Qué bien! ¿Y cuál ha sido la experiencia más increíble de tu vida?",
+    "Valeria: En Perú vi Machu Picchu al amanecer. Nunca he visto nada tan bonito en mi vida.",
+    "Andrés: ¿Y la comida? ¿Alguna vez has probado algo muy raro?",
+    "Valeria: Sí, en Oaxaca he probado los chapulines. ¡Y me encantan!",
+    "Andrés: ¿Y qué país todavía no has visitado?",
+    "Valeria: Todavía no he visitado Argentina, pero voy a ir el próximo año."
+   ]
+  },
+  "es.stim.b1-u1-lista": {
+   "setting": "Paola is turning thirty and writes a post about her life so far.",
+   "lines": [
+    "El sábado es mi cumpleaños: ¡30 años! Estas son algunas cosas que he hecho.",
+    "He vivido en tres ciudades: Monterrey, Puebla y Mérida.",
+    "He escrito un libro de recetas, ¡pero nadie lo compró!",
+    "He hecho un viaje sola por Colombia y fue increíble.",
+    "Jamás he dicho que no a una aventura.",
+    "Siempre he vuelto a Puebla, porque allá está mi familia.",
+    "Todavía no he aprendido a manejar. ¿Y ustedes? ¿Qué cosas han hecho?"
+   ]
+  },
+  "es.stim.b1-u1-fiesta": {
+   "setting": "At a party in Guadalajara, Rodrigo meets Emma, a student from Chicago.",
+   "lines": [
+    "Rodrigo: Hola, soy Rodrigo. ¿Es la primera vez que vienes a Guadalajara?",
+    "Emma: No, he venido varias veces. La primera vez fue en 2019, con mi universidad.",
+    "Rodrigo: ¡Hablas muy bien! ¿Cuántos idiomas hablas?",
+    "Emma: Tres: inglés, español y un poco de francés. El español es el idioma que más me gusta.",
+    "Rodrigo: ¿Y ya has probado la birria?",
+    "Emma: ¡Claro! Pero todavía no he ido a un partido de las Chivas.",
+    "Rodrigo: Yo he ido muchas veces. Si quieres, el domingo vamos juntos.",
+    "Emma: ¡Me encantaría! He conocido a gente muy simpática aquí."
+   ]
+  },
+  "es.stim.b1-u1-correo": {
+   "setting": "Lucía writes to her friend Marta during a trip to Oaxaca.",
+   "lines": [
+    "Querida Marta:",
+    "Te escribo desde Oaxaca. ¡Este viaje es inolvidable!",
+    "Llegué el lunes y el martes fui a Monte Albán con un guía.",
+    "Me sorprendió mucho el mole negro: es dulce y picante a la vez.",
+    "Ya he probado tres moles diferentes y todavía quiero probar más.",
+    "Tú estuviste aquí en 2022, ¿verdad? ¿Qué te gustó más?",
+    "Vuelvo a Monterrey el domingo. ¡Besos!"
+   ]
+  }
+ }
+}

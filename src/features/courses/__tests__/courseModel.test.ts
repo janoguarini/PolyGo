@@ -73,7 +73,9 @@ describe('varios cursos por idioma (shared/courses.ts)', () => {
   });
 
   it('inglés para hablantes de portugués, italiano y francés: publicados, no por defecto, A1–B2', () => {
-    expect(ALL_COURSES.filter((c) => !c.isDefault).map((c) => c.code)).toEqual(NEW);
+    expect(ALL_COURSES.filter((c) => !c.isDefault && c.target === 'en').map((c) => c.code)).toEqual(
+      NEW,
+    );
     for (const code of NEW) {
       const c = courseByCode(code)!;
       expect(c).toMatchObject({ target: 'en', isDefault: false, status: 'available' });

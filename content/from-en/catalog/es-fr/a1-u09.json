@@ -1,0 +1,1218 @@
+{
+ "unit": "a1-u09",
+ "level": "A1",
+ "titleTarget": "La hora y los días",
+ "strings": [
+  {
+   "id": "77353383c0",
+   "es": "Time and days",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "La hora y los días"
+  },
+  {
+   "id": "ebb6f53b7a",
+   "es": "Ask and tell the time, say when something happens, name the days of the week and the weekend, and tell today from tomorrow.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "9cf872bc76",
+   "es": "You can ask and say what time it is, say at what time you do things and talk about the days of the week, today and tomorrow.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "d7c6fba232",
+   "es": "Es la una / son las dos · el lunes, los lunes",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "1d6963e350",
+   "es": "To ask the time: ¿qué hora es? Answer es la una for one o’clock and son las + number for every other hour: son las dos, son las diez (la and las refer to la hora). Add minutes with y: y cuarto (quarter past), y media (half past), y diez; take them away with menos: menos cuarto (quarter to). To say when something happens, use a: a la una, a las ocho, al mediodía (a + el = al); ask ¿a qué hora? Add de la mañana, de la tarde or de la noche to make it clear. The days of the week are masculine and written in lower case. El lunes means on Monday (one day), los lunes on Mondays (every week); there is no word for “on”. Hoy is today and mañana is tomorrow, but la mañana is the morning: mañana por la mañana is tomorrow morning. Intonation: a yes/no question rises at the end (¿Es la una?); a question that starts with qué or a qué hora usually falls (¿Qué hora es?).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "28b114b877",
+   "es": "What time is it? — It’s half past three.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Qué hora es? — Son las tres y media."
+  },
+  {
+   "id": "916aeb894a",
+   "es": "It’s quarter to one.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Es la una menos cuarto."
+  },
+  {
+   "id": "4887f84702",
+   "es": "On Saturdays I get up late.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Los sábados me levanto tarde."
+  },
+  {
+   "id": "482bbb9128",
+   "es": "what time is it?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "¿qué hora es?"
+  },
+  {
+   "id": "132dfd2270",
+   "es": "What time is it? — It’s two o’clock.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Qué hora es? — Son las dos."
+  },
+  {
+   "id": "ee4337f11f",
+   "es": "the time",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "la hora"
+  },
+  {
+   "id": "bd36fae3c1",
+   "es": "the hour",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la hora"
+  },
+  {
+   "id": "e2f1cefdd7",
+   "es": "Do you have the time?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "¿Tienes la hora?"
+  },
+  {
+   "id": "2858207e8a",
+   "es": "half past",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "y media"
+  },
+  {
+   "id": "ae889c856e",
+   "es": "It’s half past eight.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Son las ocho y media."
+  },
+  {
+   "id": "b8f8180646",
+   "es": "quarter past",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "y cuarto"
+  },
+  {
+   "id": "ed3c35d0ab",
+   "es": "It’s quarter past one.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Es la una y cuarto."
+  },
+  {
+   "id": "30ab4c39cd",
+   "es": "quarter to",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "menos cuarto"
+  },
+  {
+   "id": "32ac5c413b",
+   "es": "It’s quarter to ten.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Son las diez menos cuarto."
+  },
+  {
+   "id": "b198f3cd8e",
+   "es": "noon",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el mediodía"
+  },
+  {
+   "id": "13d8e677e4",
+   "es": "midday",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el mediodía"
+  },
+  {
+   "id": "47994f7deb",
+   "es": "I have lunch at noon.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Almuerzo al mediodía."
+  },
+  {
+   "id": "35af25f5a5",
+   "es": "midnight",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la medianoche"
+  },
+  {
+   "id": "87a02d8beb",
+   "es": "I go to bed at midnight.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Me acuesto a la medianoche."
+  },
+  {
+   "id": "6a00dfc1dc",
+   "es": "Monday",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "lunes"
+  },
+  {
+   "id": "623ba1c8d3",
+   "es": "On Monday I work at home.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "El lunes trabajo en casa."
+  },
+  {
+   "id": "7d8af1de12",
+   "es": "Tuesday",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "martes"
+  },
+  {
+   "id": "af548c9f2e",
+   "es": "On Tuesdays I have class.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Los martes tengo clase."
+  },
+  {
+   "id": "c0a6cc829c",
+   "es": "Wednesday",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "miércoles"
+  },
+  {
+   "id": "24bbded221",
+   "es": "Today is Wednesday.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hoy es miércoles."
+  },
+  {
+   "id": "fc2662062f",
+   "es": "Thursday",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "jueves"
+  },
+  {
+   "id": "473d20f188",
+   "es": "On Thursdays I eat with my grandmother.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Los jueves como con mi abuela."
+  },
+  {
+   "id": "e21f3f372a",
+   "es": "Friday",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "viernes"
+  },
+  {
+   "id": "f66f76684c",
+   "es": "On Friday I have dinner with my parents.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El viernes ceno con mis padres."
+  },
+  {
+   "id": "dbe35c7363",
+   "es": "Saturday",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "sábado"
+  },
+  {
+   "id": "606fb0501c",
+   "es": "On Saturday I get up late.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "El sábado me levanto tarde."
+  },
+  {
+   "id": "873fef760e",
+   "es": "Sunday",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "domingo"
+  },
+  {
+   "id": "2884c7a5f5",
+   "es": "On Sundays I eat with my family.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Los domingos como con mi familia."
+  },
+  {
+   "id": "1defeb57d3",
+   "es": "the week",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la semana"
+  },
+  {
+   "id": "a119fb07ff",
+   "es": "I work five days a week.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Trabajo cinco días a la semana."
+  },
+  {
+   "id": "df77f2e66d",
+   "es": "the weekend",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "el fin de semana"
+  },
+  {
+   "id": "7dc445b833",
+   "es": "At the weekend I watch movies.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El fin de semana miro películas."
+  },
+  {
+   "id": "e0f4f767ac",
+   "es": "today",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "hoy"
+  },
+  {
+   "id": "4404140b59",
+   "es": "Today is Friday.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Hoy es viernes."
+  },
+  {
+   "id": "bafd151a86",
+   "es": "tomorrow",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "mañana"
+  },
+  {
+   "id": "786f30d93b",
+   "es": "Tomorrow is Saturday.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mañana es sábado."
+  },
+  {
+   "id": "2c88348f81",
+   "es": "at what time?",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "¿a qué hora?"
+  },
+  {
+   "id": "03d3aa3475",
+   "es": "what time?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "¿a qué hora?"
+  },
+  {
+   "id": "09800c05bf",
+   "es": "What time do you have dinner?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "¿A qué hora cenas?"
+  },
+  {
+   "id": "08d07a783a",
+   "es": "¿Qué hora es?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "79ce0f9c12",
+   "es": "Ask the time and say it with o’clock, quarter past and half past.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "cd5c7cd619",
+   "es": "¿Qué hora es? asks the time. For one o’clock say es la una; for every other hour, son las + number: son las dos, son las ocho. The la and las are there because they refer to la hora (the time). Add y cuarto for quarter past and y media for half past: son las ocho y media. To ask someone informally: ¿tienes la hora? (tener: yo tengo, tú tienes); to a stranger, with usted: ¿tiene la hora? Careful with dos (two) and doce (twelve): listen for the c.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b7c92000f3",
+   "es": "What time is it? — It’s one o’clock.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "¿Qué hora es? — Es la una."
+  },
+  {
+   "id": "f50b7daedf",
+   "es": "You ask ¿qué hora es? and answer es la una or son las dos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b4a2219b1b",
+   "es": "You add y cuarto and y media.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "add3972e5e",
+   "es": "What does “¿qué hora es?” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8ff5007765",
+   "es": "La hora is the time. ¿Tienes la hora? (or, with usted, ¿tiene la hora?) is a common way to ask the time.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "hora"
+  },
+  {
+   "id": "1e1b8263d9",
+   "es": "It’s quarter past two.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Son las dos y cuarto."
+  },
+  {
+   "id": "9855c61bd0",
+   "es": "For every hour except one o’clock you use son las: son las dos. Only one o’clock is singular: es la una.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Son"
+  },
+  {
+   "id": "4e9c272315",
+   "es": "It’s half past one.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Es la una y media."
+  },
+  {
+   "id": "e9eea24908",
+   "es": "One o’clock is singular: es la una, es la una y media.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Es"
+  },
+  {
+   "id": "03e26726e4",
+   "es": "It’s quarter past eight.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Son las ocho y cuarto."
+  },
+  {
+   "id": "98cf1ca9bd",
+   "es": "Say it’s half past three (start with «Son las»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué hora es?"
+  },
+  {
+   "id": "80bbef801f",
+   "es": "A las ocho",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "4fa2071709",
+   "es": "Say at what time you do things, with quarter to, noon and midnight.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f760d86c1a",
+   "es": "After half past, count back with menos: son las nueve menos cuarto (quarter to nine). Twelve o’clock is el mediodía (noon) or la medianoche (midnight). To ask when something happens: ¿a qué hora…? The answer uses a: a la una, a las ocho, al mediodía (a + el becomes al). Add de la mañana, de la tarde or de la noche to be clear: a las diez de la noche.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c14152fba3",
+   "es": "What time do you get up? — At seven.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿A qué hora te levantas? — A las siete."
+  },
+  {
+   "id": "1a2e2c0da3",
+   "es": "You ask ¿a qué hora? and answer a la una or a las ocho.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8b5a920e32",
+   "es": "You use menos cuarto, el mediodía and la medianoche.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "caa7dc4994",
+   "es": "What does “menos cuarto” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9c9ed7efac",
+   "es": "It’s quarter to nine.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Son las nueve menos cuarto."
+  },
+  {
+   "id": "a63bc62ab6",
+   "es": "Quarter to is menos cuarto (literally “minus a quarter”). Y cuarto would be quarter past.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "menos"
+  },
+  {
+   "id": "391514b901",
+   "es": "What does “el mediodía” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2d51dcdf58",
+   "es": "To ask when something happens, Spanish needs a: ¿a qué hora…?",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "A"
+  },
+  {
+   "id": "d5b9e508ce",
+   "es": "A + el always becomes al: a + el mediodía = al mediodía.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "al"
+  },
+  {
+   "id": "a57f6eaff1",
+   "es": "Say you get up at seven (start with «Me levanto»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿A qué hora te levantas?"
+  },
+  {
+   "id": "065485fb38",
+   "es": "Lunes, martes, miércoles",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b910159cdc",
+   "es": "Name the weekdays and say on which day you do something.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4a32a76b0a",
+   "es": "The days of the week are masculine and written in lower case: lunes, martes, miércoles, jueves. Use el for one specific day (el lunes = on Monday) and los for something you do every week (los lunes = on Mondays); there is no word for “on”. These days don’t change in the plural: el martes, los martes. De lunes a jueves means from Monday to Thursday. La semana is the week. Miércoles carries an accent because the stress falls on mié.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4e9bb3ca8f",
+   "es": "You name the days from lunes to jueves.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "46ccac27c2",
+   "es": "You say el lunes for one day and los lunes for every week.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c1ae496bad",
+   "es": "What does “lunes” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c9e29cbe41",
+   "es": "On Mondays I have coffee with my grandmother.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Los lunes tomo café con mi abuela."
+  },
+  {
+   "id": "31da44578c",
+   "es": "Every Monday is los lunes. El lunes would be one Monday. Days are masculine, so never la or las.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Los"
+  },
+  {
+   "id": "0c8a4b26e6",
+   "es": "What does “la semana” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "edf3346849",
+   "es": "A la semana means a week, per week: cinco días a la semana.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "semana"
+  },
+  {
+   "id": "065a0924a7",
+   "es": "On Thursdays I work at home.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Los jueves trabajo en casa."
+  },
+  {
+   "id": "98d3d1e3c0",
+   "es": "Say you work from Monday to Thursday (start with «Trabajo de»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué días trabajas?"
+  },
+  {
+   "id": "defedbd13a",
+   "es": "I have class on Tuesdays and Thursdays.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Tengo clase los martes y los jueves."
+  },
+  {
+   "id": "b3571d3da1",
+   "es": "El fin de semana",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8836b39c95",
+   "es": "Talk about Friday and the weekend and read a timetable.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "985af883a6",
+   "es": "Viernes is Friday, and the weekend, el fin de semana, is sábado and domingo. In Spain and Argentina people often shorten it to el finde (informal). Sábado and domingo add an s in the plural: los sábados, los domingos. In many Spanish-speaking countries Sunday is a family day, often with a long lunch.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e9e2ee8122",
+   "es": "You name viernes, sábado and domingo and say el fin de semana.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "49579837ba",
+   "es": "You understand days and times in a timetable.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4a8ee14856",
+   "es": "What does “viernes” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c9df667340",
+   "es": "Sunday is domingo; on Sundays, los domingos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "domingos"
+  },
+  {
+   "id": "f0622a6c7c",
+   "es": "The timetable of an English school, on the door.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u9-clases"
+  },
+  {
+   "id": "caddf36f02",
+   "es": "At what time are the classes on Mondays and Wednesdays?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u9-clases"
+  },
+  {
+   "id": "f103d65a9f",
+   "es": "At ten in the morning",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u9-clases"
+  },
+  {
+   "id": "f3b8f4bc0b",
+   "es": "At seven in the evening",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "28aee4527a",
+   "es": "At eleven",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ae176663ef",
+   "es": "At two in the afternoon",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "718fc52a73",
+   "es": "The timetable says “Lunes y miércoles: a las diez de la mañana”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u9-clases"
+  },
+  {
+   "id": "0249aaad18",
+   "es": "Is there a class on Friday?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u9-clases"
+  },
+  {
+   "id": "5e65f45767",
+   "es": "No, there isn’t",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u9-clases"
+  },
+  {
+   "id": "32f2209870",
+   "es": "Yes, in the morning",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0ae1187d36",
+   "es": "Yes, in the evening",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e82c14199b",
+   "es": "Only at the weekend",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4ab2f198d1",
+   "es": "It says “Viernes: no hay clase”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u9-clases"
+  },
+  {
+   "id": "360fed1796",
+   "es": "When is the weekend class?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u9-clases"
+  },
+  {
+   "id": "cb7e3692b1",
+   "es": "On Saturdays at eleven",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u9-clases"
+  },
+  {
+   "id": "309046158b",
+   "es": "On Sundays at eleven",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5b1bbf36d3",
+   "es": "On Saturdays at seven",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4d71402ddf",
+   "es": "There is no class at the weekend",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a1e3e26ac3",
+   "es": "It says “Fin de semana: los sábados a las once”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u9-clases"
+  },
+  {
+   "id": "92d69c560c",
+   "es": "At the weekend I don’t work.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "El fin de semana no trabajo."
+  },
+  {
+   "id": "a5649eebb7",
+   "es": "The weekend is el fin de semana (in Spain and Argentina, informally, el finde).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fin"
+  },
+  {
+   "id": "2024a1f7d4",
+   "es": "Say that at the weekend you watch movies (start with «El fin de semana»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué haces el fin de semana?"
+  },
+  {
+   "id": "2b9b49bf98",
+   "es": "Hoy y mañana",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2c0a725ef3",
+   "es": "Say what day it is today and tomorrow, and follow a short conversation about times.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3413bb2b87",
+   "es": "Hoy is today and mañana is tomorrow. Don’t mix up mañana (tomorrow) and la mañana (the morning): mañana por la mañana is tomorrow morning. Listen to the melody of questions: a yes/no question goes up at the end (¿Hoy trabajas?), while a question with qué or a qué hora usually goes down (¿A qué hora trabajas?).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "207f2ed0ff",
+   "es": "Tomorrow morning I work.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Mañana por la mañana trabajo."
+  },
+  {
+   "id": "6b51249202",
+   "es": "You say hoy es… and mañana es…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "44be6ddcbe",
+   "es": "You tell mañana (tomorrow) apart from la mañana (the morning).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "15df89ffa5",
+   "es": "What does “hoy” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bdb7ad57c6",
+   "es": "What does “mañana” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "76f767e1d6",
+   "es": "Two students meet in the street.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u9-hora"
+  },
+  {
+   "id": "f536fb10ec",
+   "es": "Diego",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.a1-u9-hora"
+  },
+  {
+   "id": "cd61bf0cc6",
+   "es": "What time is it?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u9-hora"
+  },
+  {
+   "id": "aad1072688",
+   "es": "Half past twelve",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u9-hora"
+  },
+  {
+   "id": "e1e8a1f8c4",
+   "es": "Half past two",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2f36c13210",
+   "es": "One o’clock",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "175d8b6dd7",
+   "es": "Quarter past twelve",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e948e40ab3",
+   "es": "Lucía answers “Son las doce y media”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u9-hora"
+  },
+  {
+   "id": "ef45dfa8ec",
+   "es": "When is Diego’s class today?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u9-hora"
+  },
+  {
+   "id": "60ec57c235",
+   "es": "At one o’clock",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u9-hora"
+  },
+  {
+   "id": "e590d31907",
+   "es": "At twelve",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b81d3973a7",
+   "es": "At half past twelve",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "28867ddd89",
+   "es": "He has no class today",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b5e869da98",
+   "es": "Diego says “Tengo clase a la una”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u9-hora"
+  },
+  {
+   "id": "433faaed7d",
+   "es": "Why doesn’t Diego have class tomorrow?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u9-hora"
+  },
+  {
+   "id": "59cb6af494",
+   "es": "Because it is Saturday",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u9-hora"
+  },
+  {
+   "id": "4bd1d1fc6a",
+   "es": "Because it is Sunday",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "38e425b497",
+   "es": "Because the class is at midnight",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "34d80d120c",
+   "es": "Because he is ill",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5f04627ca7",
+   "es": "Diego says “Mañana es sábado. ¡No tengo clase!”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u9-hora"
+  },
+  {
+   "id": "dda7046772",
+   "es": "Today is Thursday and tomorrow is Friday.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hoy es jueves y mañana es viernes."
+  },
+  {
+   "id": "1fd2c8faf0",
+   "es": "Tomorrow is mañana, with no article. La mañana means the morning.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mañana"
+  },
+  {
+   "id": "be388174d6",
+   "es": "Say today is Wednesday (start with «Hoy es»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué día es hoy?"
+  }
+ ],
+ "stimuli": {
+  "es.stim.a1-u9-clases": {
+   "setting": "The timetable of an English school, on the door.",
+   "lines": [
+    "Lunes y miércoles: a las diez de la mañana.",
+    "Martes y jueves: a las siete de la tarde.",
+    "Viernes: no hay clase.",
+    "Fin de semana: los sábados a las once."
+   ]
+  },
+  "es.stim.a1-u9-hora": {
+   "setting": "Two students meet in the street.",
+   "lines": [
+    "Diego: Hola, Lucía. ¿Qué hora es?",
+    "Lucía: Son las doce y media.",
+    "Diego: Tengo clase a la una.",
+    "Lucía: ¿Y mañana? ¿A qué hora tienes clase?",
+    "Diego: Mañana es sábado. ¡No tengo clase!"
+   ]
+  }
+ }
+}

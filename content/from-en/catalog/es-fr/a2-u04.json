@@ -1,0 +1,1405 @@
+{
+ "unit": "a2-u04",
+ "level": "A2",
+ "titleTarget": "Cuando era niño",
+ "strings": [
+  {
+   "id": "4306b30372",
+   "es": "When I was a kid",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Cuando era niño"
+  },
+  {
+   "id": "9121c0caad",
+   "es": "Describe your childhood and past habits with the imperfect (era, tenía, vivía, jugaba, había, iba), and compare antes with ahora.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "f096df47f1",
+   "es": "You can describe where you lived, what you were like and what you used to do as a child, and compare the past with the present.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "f1c1925302",
+   "es": "The imperfect: era, tenía, vivía, jugaba, había",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "82bebfb54e",
+   "es": "To describe how things were and what you used to do, Spanish uses the imperfect (pretérito imperfecto). Verbs in -ar take -aba (jugar → jugaba, mirar → miraba); verbs in -er and -ir take -ía (tener → tenía, vivir → vivía). The yo form and the él / ella form are the same: era can mean I was or he / she was. With tú, add -s: jugabas, tenías, eras (¿Dónde vivías?); with ustedes, ellos and ellas, add -n: jugaban, vivían. For we: jugábamos, teníamos. Only three verbs are irregular: ser → era, ir → iba, ver → veía. Había is the past of hay (there was / there were) and never changes: había un cine, había muchos niños. The imperfect describes the background and habits (cuando era niño, generalmente, cada verano); for one finished event you already know the preterite (crecí en Lima, fui a Cusco).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "fc64261312",
+   "es": "When I was little, I lived in a village.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Cuando era niño, vivía en un pueblo."
+  },
+  {
+   "id": "692056febc",
+   "es": "There was no cinema in the village.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "En el pueblo no había cine."
+  },
+  {
+   "id": "d93219b843",
+   "es": "I used to live in the countryside; now I live in the city.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Antes vivía en el campo; ahora vivo en la ciudad."
+  },
+  {
+   "id": "2e48eca94e",
+   "es": "I was (back then)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "era"
+  },
+  {
+   "id": "9994e4243d",
+   "es": "it was",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "era"
+  },
+  {
+   "id": "ca6c647e79",
+   "es": "he was",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "era"
+  },
+  {
+   "id": "9109315ca0",
+   "es": "she was",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "era"
+  },
+  {
+   "id": "6884eb1cd5",
+   "es": "As a kid, I was very shy.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "De niño, era muy tímido."
+  },
+  {
+   "id": "b8df3ba5c5",
+   "es": "I had (back then)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "tenía"
+  },
+  {
+   "id": "4d17fe9705",
+   "es": "I used to have",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tenía"
+  },
+  {
+   "id": "a0d3f38d73",
+   "es": "When I was little, I had a dog.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Cuando era niño, tenía un perro."
+  },
+  {
+   "id": "4e90aeb910",
+   "es": "I used to live",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "vivía"
+  },
+  {
+   "id": "20dd326782",
+   "es": "I lived",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "vivía"
+  },
+  {
+   "id": "7864528f88",
+   "es": "I used to live in the countryside.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Antes vivía en el campo."
+  },
+  {
+   "id": "7919e2057e",
+   "es": "I used to play",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "jugaba"
+  },
+  {
+   "id": "ec038c87e7",
+   "es": "I played",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "jugaba"
+  },
+  {
+   "id": "a9b887e84b",
+   "es": "As a girl, I used to play football.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "De niña, jugaba al fútbol."
+  },
+  {
+   "id": "1b57f5233c",
+   "es": "there was",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "había"
+  },
+  {
+   "id": "faabba6788",
+   "es": "there were",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "había"
+  },
+  {
+   "id": "a5358266d8",
+   "es": "There was a cinema in the village.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "En el pueblo había un cine."
+  },
+  {
+   "id": "e45def1d7b",
+   "es": "as a kid",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "de niño"
+  },
+  {
+   "id": "f1b5114966",
+   "es": "as a child",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "de niño"
+  },
+  {
+   "id": "f288a0c8b0",
+   "es": "As a kid, I lived in Bogotá.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "De niño, vivía en Bogotá."
+  },
+  {
+   "id": "0aebc91416",
+   "es": "when I was little",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "cuando era niño"
+  },
+  {
+   "id": "c6668db3d9",
+   "es": "when I was a kid",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "cuando era niño"
+  },
+  {
+   "id": "6e33636049",
+   "es": "When I was little, I used to play in the street.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Cuando era niño, jugaba en la calle."
+  },
+  {
+   "id": "6db7d803e7",
+   "es": "before",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "antes"
+  },
+  {
+   "id": "54fc0bf0aa",
+   "es": "in the past",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "antes"
+  },
+  {
+   "id": "7120270761",
+   "es": "I used to live in a village; now I live in the city.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Antes vivía en un pueblo; ahora vivo en la ciudad."
+  },
+  {
+   "id": "f2d1ba57dd",
+   "es": "childhood",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la infancia"
+  },
+  {
+   "id": "c00e8c0f6d",
+   "es": "I have lots of memories of my childhood.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Tengo muchos recuerdos de mi infancia."
+  },
+  {
+   "id": "0e843d5af3",
+   "es": "the village",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "el pueblo"
+  },
+  {
+   "id": "4aab2ecff8",
+   "es": "the small town",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el pueblo"
+  },
+  {
+   "id": "b88c786949",
+   "es": "My grandmother lives in a small village.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi abuela vive en un pueblo chico."
+  },
+  {
+   "id": "40911ba682",
+   "es": "the countryside",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "el campo"
+  },
+  {
+   "id": "d804e3e46c",
+   "es": "My grandparents had a house in the countryside.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mis abuelos tenían una casa en el campo."
+  },
+  {
+   "id": "1d35e965c8",
+   "es": "the toy",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el juguete"
+  },
+  {
+   "id": "35605f9531",
+   "es": "As a kid, I had few toys.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "De niño, tenía pocos juguetes."
+  },
+  {
+   "id": "c5552170b6",
+   "es": "primary school",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la primaria"
+  },
+  {
+   "id": "2d7848080c",
+   "es": "elementary school",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la primaria"
+  },
+  {
+   "id": "294f96875c",
+   "es": "I used to walk to primary school.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Iba a la primaria a pie."
+  },
+  {
+   "id": "bec1687971",
+   "es": "each",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "cada"
+  },
+  {
+   "id": "66a424a9a9",
+   "es": "every",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "cada"
+  },
+  {
+   "id": "1a5057edce",
+   "es": "Every summer we went to the beach.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Cada verano íbamos a la playa."
+  },
+  {
+   "id": "cf892c158f",
+   "es": "the memory",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "el recuerdo"
+  },
+  {
+   "id": "1b2a4a2452",
+   "es": "It’s a lovely memory.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Es un recuerdo muy lindo."
+  },
+  {
+   "id": "28dbd628bb",
+   "es": "to grow up",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "crecer"
+  },
+  {
+   "id": "0a202c1f4b",
+   "es": "I grew up in the countryside.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Crecí en el campo."
+  },
+  {
+   "id": "ceb1e2514a",
+   "es": "usually",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "generalmente"
+  },
+  {
+   "id": "f885b8a1b9",
+   "es": "normally",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "generalmente"
+  },
+  {
+   "id": "35022995ca",
+   "es": "I usually ate at my grandmother’s house.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Generalmente comía en la casa de mi abuela."
+  },
+  {
+   "id": "57e1a0e650",
+   "es": "Cuando era niño…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c6bd54e4c4",
+   "es": "Say where you lived and what you were like as a child.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6aa8573341",
+   "es": "To talk about your childhood, start with cuando era niño (a girl says cuando era niña) or the shorter de niño / de niña (in Argentina you will also hear de chico, and in Spain de pequeño). Then use the imperfect: era (I was), vivía (I used to live). Vivir → vivía: the í has an accent, so the i and the a are two separate syllables: vi-ví-a. The same form works for he and she: Lucía vivía en Lima. To ask a friend, add -s: ¿Dónde vivías?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "36dd0d6e40",
+   "es": "As a girl, I was very shy.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "De niña, era muy tímida."
+  },
+  {
+   "id": "52dd377b6b",
+   "es": "You start a childhood memory with cuando era niño or de niño.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9b3297ca39",
+   "es": "You say where you lived with vivía and what you were like with era.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "77a7950e14",
+   "es": "What does “era” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f45d4bbaac",
+   "es": "What does “vivía” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3ab1619975",
+   "es": "I live",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b8fee185ab",
+   "es": "I grew up",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "00b9d1e4e3",
+   "es": "When I was little, I lived in the countryside.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cuando era niño, vivía en el campo."
+  },
+  {
+   "id": "e88f4c176f",
+   "es": "To describe how life used to be, use the imperfect: vivía. Vivo is the present (I live now).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vivía"
+  },
+  {
+   "id": "78a0b79a87",
+   "es": "Era is the imperfect of ser, used to describe what someone was like in the past. Soy is the present.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "era"
+  },
+  {
+   "id": "5ef9e1d99c",
+   "es": "As a kid, I lived in the countryside.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "De niño vivía en el campo."
+  },
+  {
+   "id": "9d4d206e2f",
+   "es": "Answer that you lived in the countryside (start with «Vivía…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Dónde vivías de niño?"
+  },
+  {
+   "id": "688a76f069",
+   "es": "Tenía, había, jugaba",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c995b8f7a4",
+   "es": "Talk about what you had, what there was and what you played as a child.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0d14bf2a0b",
+   "es": "Verbs in -ar take -aba: jugar → jugaba (I used to play). Verbs in -er take -ía: tener → tenía (I used to have). Había is the past of hay: there was or there were, always the same form (había un cine, había dos escuelas). You play a sport with jugar a: jugaba al fútbol (in Mexico you will also hear jugaba fútbol). La primaria is primary school, and in jugaba the b between vowels is soft, almost like a v.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "eaee5f8066",
+   "es": "There was a cinema in my village.",
+   "kinds": [
+    "example"
+   ],
+   "target": "En mi pueblo había un cine."
+  },
+  {
+   "id": "712a6f7eff",
+   "es": "As a kid, I had a dog and I used to play with it.",
+   "kinds": [
+    "example"
+   ],
+   "target": "De niño, tenía un perro y jugaba con él."
+  },
+  {
+   "id": "7ce880c99a",
+   "es": "You say what you had with tenía and what there was with había.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "56a7774bb9",
+   "es": "You say what you used to play with jugaba.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f9d2dbd40f",
+   "es": "What does “había” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f1cb1b4988",
+   "es": "What does “el juguete” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f98c5e2bb1",
+   "es": "the ball",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5f2dcd0bb5",
+   "es": "Había is the past of hay: there was. Hay is the present (there is). Tenía means I had.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "había"
+  },
+  {
+   "id": "5d94201ba4",
+   "es": "As a kid, I used to play football in the street.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "De niño, jugaba al fútbol en la calle."
+  },
+  {
+   "id": "5b9b2103c4",
+   "es": "For a past habit, -ar verbs take -aba: jugar → jugaba. Juego is the present; jugar is the infinitive.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "jugaba"
+  },
+  {
+   "id": "c81fd54a16",
+   "es": "My brother had a red toy.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi hermano tenía un juguete rojo."
+  },
+  {
+   "id": "fafc4acfb4",
+   "es": "In primary school, I used to play football.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "En la primaria, jugaba al fútbol."
+  },
+  {
+   "id": "090258f78d",
+   "es": "Answer yes: you had a lot of toys (start with «Sí, tenía…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Tenías juguetes de niño?"
+  },
+  {
+   "id": "db81a38a6d",
+   "es": "Generalmente, cada verano",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a25e69b88b",
+   "es": "Describe habits and routines in the past.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "26fb5dacbd",
+   "es": "The imperfect is also for things you did again and again: generalmente (usually), siempre, a veces, todos los días, cada verano (every summer). Cada never changes and goes with a singular noun: cada verano, cada domingo. Two useful irregular verbs: ir → iba (I used to go), ver → veía (I used to see). For we: íbamos, with an accent on the first í.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3d17b966ca",
+   "es": "I usually saw my grandparents on Sundays.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Generalmente veía a mis abuelos los domingos."
+  },
+  {
+   "id": "1de6380c99",
+   "es": "You describe past habits with generalmente, siempre or cada + the imperfect.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "13d8878222",
+   "es": "You use iba and veía, the imperfect of ir and ver.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "08ebaca97f",
+   "es": "What does “generalmente” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "eb7d0fa783",
+   "es": "Cada + a singular noun: cada verano. With todos you need the plural: todos los veranos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Cada"
+  },
+  {
+   "id": "f25318fb9f",
+   "es": "A repeated action in the past takes the imperfect: veía. Vi (preterite) is for one specific time.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "veía"
+  },
+  {
+   "id": "a1d790be34",
+   "es": "Valentina shares an old photo of her village on social media.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a2-u4-recuerdo"
+  },
+  {
+   "id": "1c8a4b27a7",
+   "es": "Where did Valentina live as a child?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u4-recuerdo"
+  },
+  {
+   "id": "063ff25c43",
+   "es": "In a village in the countryside",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u4-recuerdo"
+  },
+  {
+   "id": "5e2dbf453c",
+   "es": "In the center of Oaxaca",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b7630a8a5c",
+   "es": "In a big city by the sea",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "37fee36d50",
+   "es": "She writes “vivía en un pueblo en el campo, cerca de Oaxaca”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u4-recuerdo"
+  },
+  {
+   "id": "af0cb9769b",
+   "es": "What was there NOT in her village?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u4-recuerdo"
+  },
+  {
+   "id": "992804319a",
+   "es": "A cinema",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u4-recuerdo"
+  },
+  {
+   "id": "2856cc14ec",
+   "es": "A school",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e87ba1e162",
+   "es": "Streets to play in",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "33cba49e3f",
+   "es": "Houses with dogs",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8490626e4f",
+   "es": "“En el pueblo no había cine”: there was no cinema. There was a school: “había una escuela primaria muy linda”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u4-recuerdo"
+  },
+  {
+   "id": "3b9ce7e4b4",
+   "es": "I usually played in the street with my brothers and sisters.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Generalmente jugaba en la calle con mis hermanos."
+  },
+  {
+   "id": "d1b1c71813",
+   "es": "What does Valentina do every summer now?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u4-recuerdo"
+  },
+  {
+   "id": "915c6071a0",
+   "es": "She goes back to the village",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u4-recuerdo"
+  },
+  {
+   "id": "2438bb349a",
+   "es": "She goes to the beach",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "da8aa59e5d",
+   "es": "She visits Mexico City",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f75fd923ad",
+   "es": "She works at the school",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a9036c53c6",
+   "es": "She lives in Mexico City now, “pero cada verano vuelvo al pueblo”: every summer I go back to the village.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u4-recuerdo"
+  },
+  {
+   "id": "adc220c7bf",
+   "es": "Every summer we went to the countryside.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Cada verano íbamos al campo."
+  },
+  {
+   "id": "86ef0e183b",
+   "es": "Say that you usually went to the beach (start with «Generalmente…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué hacías los fines de semana?"
+  },
+  {
+   "id": "f218f60767",
+   "es": "Antes y ahora",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "79bb366d10",
+   "es": "Compare the past with the present and talk about growing up.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "013285cf38",
+   "es": "Antes (before, in the past) goes with the imperfect; ahora (now) goes with the present: antes vivía en el campo; ahora vivo en la ciudad. To say where you grew up, use the preterite of crecer: crecí en Cusco (the whole period, seen as finished). Careful: un recuerdo is a memory (or a souvenir), and recordar means to remember, not to record.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4dc4870b3c",
+   "es": "I grew up in a small village.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Crecí en un pueblo chico."
+  },
+  {
+   "id": "0f320616f0",
+   "es": "You contrast antes + imperfect with ahora + present.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3b073a7495",
+   "es": "You say where you grew up with crecí en.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8623642f64",
+   "es": "What does “antes” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "14d56f71c5",
+   "es": "Antes goes with the imperfect (vivía); ahora goes with the present (vivo).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vivía"
+  },
+  {
+   "id": "1011a60a29",
+   "es": "Tomás asks his grandfather about his childhood.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a2-u4-abuelo"
+  },
+  {
+   "id": "a432d817e8",
+   "es": "Pedro",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.a2-u4-abuelo"
+  },
+  {
+   "id": "27bea1f346",
+   "es": "How did the grandfather get to school?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u4-abuelo"
+  },
+  {
+   "id": "62836345c1",
+   "es": "On foot, with his brothers",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u4-abuelo"
+  },
+  {
+   "id": "3715e593b9",
+   "es": "By bike, on his own",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b74a511eda",
+   "es": "He says “Iba a pie con mis hermanos”. They had no car: “no teníamos carro”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u4-abuelo"
+  },
+  {
+   "id": "0bc8373fa8",
+   "es": "What did he play with?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u4-abuelo"
+  },
+  {
+   "id": "7631552f5a",
+   "es": "An old ball",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u4-abuelo"
+  },
+  {
+   "id": "875c5c9ed3",
+   "es": "Lots of toys",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "80b8c141a5",
+   "es": "A radio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "55eecd0b45",
+   "es": "His dog",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f8981b0647",
+   "es": "He had few toys (“Pocos”) and “Jugaba al fútbol con una pelota vieja”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u4-abuelo"
+  },
+  {
+   "id": "47504ba754",
+   "es": "What did his family do in the evenings?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u4-abuelo"
+  },
+  {
+   "id": "2b8a4077b7",
+   "es": "They listened to the radio",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u4-abuelo"
+  },
+  {
+   "id": "af61472209",
+   "es": "They watched TV",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3a3d783d55",
+   "es": "They played football",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "148d6dffc6",
+   "es": "They went to the cinema",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a0acf151fa",
+   "es": "“¡No había tele! De noche escuchábamos la radio.”",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u4-abuelo"
+  },
+  {
+   "id": "ee9dc32a32",
+   "es": "Say that you used to live in Lima and now you live in Bogotá (use «antes» and «ahora»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Dónde vivías antes?"
+  },
+  {
+   "id": "6158e81725",
+   "es": "Mis recuerdos",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "072539dd07",
+   "es": "Understand and tell short memories of your childhood.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c2c590a6cc",
+   "es": "A childhood memory usually mixes the imperfect for the scene and the habits (vivía, había, jugábamos) with a time expression (cuando era niña, cada verano). Listen to the stress: había, tenía and vivía have three syllables because the accent on í separates it from the a (ha-bí-a), while in familia the i and the a are said together. With ellos the imperfect ends in -aban or -ían: mis abuelos vivían en el campo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "878c84ebd1",
+   "es": "When I was little, there was a cinema near my house.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Cuando era niña, había un cine cerca de mi casa."
+  },
+  {
+   "id": "24bfa333c3",
+   "es": "My grandparents lived in the countryside.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Mis abuelos vivían en el campo."
+  },
+  {
+   "id": "3fb647bf4a",
+   "es": "You understand a short story about someone’s childhood.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ef8859722c",
+   "es": "You tell a memory with cuando era niño and the imperfect.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cb761831f2",
+   "es": "Two friends talk about where they grew up.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a2-u4-antes-ahora"
+  },
+  {
+   "id": "fc9a9fe029",
+   "es": "Where did Lucía grow up?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u4-antes-ahora"
+  },
+  {
+   "id": "fbc72f197a",
+   "es": "In the countryside",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f6d8ef1b90",
+   "es": "Lucía says “No, crecí en Cusco”: she grew up in Cusco, in a small apartment.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u4-antes-ahora"
+  },
+  {
+   "id": "d3950f0631",
+   "es": "What did Lucía’s family usually do at the weekend?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u4-antes-ahora"
+  },
+  {
+   "id": "467ca78192",
+   "es": "They went to the mountains",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u4-antes-ahora"
+  },
+  {
+   "id": "2f1f992179",
+   "es": "They watched TV all day",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d8050ec6bb",
+   "es": "They went to the beach",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "22d5e6f618",
+   "es": "They stayed at home",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4d3e85d482",
+   "es": "“Generalmente íbamos a la montaña. ¡Me encantaba!” Martín is the one who watched TV.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u4-antes-ahora"
+  },
+  {
+   "id": "cf1f38b5a1",
+   "es": "With ellos (mis abuelos) the imperfect ends in -ían: vivían. Vivía is for yo or él / ella; vivíamos is for nosotros.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vivían"
+  },
+  {
+   "id": "b5d0d5ca86",
+   "es": "As kids, my brother and I used to play in the street.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "De niños, mi hermano y yo jugábamos en la calle."
+  },
+  {
+   "id": "493a0190b3",
+   "es": "Mi hermano y yo = nosotros, so the verb ends in -ábamos: jugábamos (with an accent).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "jugábamos"
+  },
+  {
+   "id": "564ab99783",
+   "es": "What does “el recuerdo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "92076f09ce",
+   "es": "the record",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2e3943bde1",
+   "es": "When I was little, my family had a house in the countryside.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Cuando era niño, mi familia tenía una casa en el campo."
+  },
+  {
+   "id": "901138cf26",
+   "es": "Describe yourself as a child: say you were very shy (start with «De niño, era…» or «De niña, era…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cómo eras de niño?"
+  },
+  {
+   "id": "9828f34f7e",
+   "es": "When you were a kid",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "f92a716fb8",
+   "es": "Describe your life when you were a child: where you lived, what the place was like and what you used to do. Use the imperfect.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "828bdb15eb",
+   "es": "You use the imperfect (era, tenía, vivía, jugaba, había…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "3fcfb4a441",
+   "es": "You mark habits (de chico, cuando era chico, generalmente, cada…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "fadfd2cdee",
+   "es": "I describe the past and my habits with the imperfect.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "ff453c5ee2",
+   "es": "I use cuando era chico / de chica, generalmente and cada.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "es.stim.a2-u4-recuerdo": {
+   "setting": "Valentina shares an old photo of her village on social media.",
+   "lines": [
+    "Cuando era niña, vivía en un pueblo en el campo, cerca de Oaxaca.",
+    "Mi familia tenía una casa grande y dos perros.",
+    "En el pueblo no había cine, pero había una escuela primaria muy linda.",
+    "Generalmente jugaba en la calle con mis hermanos.",
+    "Ahora vivo en la Ciudad de México, pero cada verano vuelvo al pueblo."
+   ]
+  },
+  "es.stim.a2-u4-abuelo": {
+   "setting": "Tomás asks his grandfather about his childhood.",
+   "lines": [
+    "Tomás: Abuelo, ¿cómo era tu infancia?",
+    "Pedro: Muy diferente. Antes vivíamos en el campo y no teníamos carro.",
+    "Tomás: ¿Y cómo ibas a la escuela?",
+    "Pedro: Iba a pie con mis hermanos, todos los días.",
+    "Tomás: ¿Tenías juguetes?",
+    "Pedro: Pocos. Jugaba al fútbol con una pelota vieja.",
+    "Tomás: ¿Y mirabas la tele?",
+    "Pedro: ¡No había tele! De noche escuchábamos la radio."
+   ]
+  },
+  "es.stim.a2-u4-antes-ahora": {
+   "setting": "Two friends talk about where they grew up.",
+   "lines": [
+    "Martín: Lucía, ¿de niña vivías en Lima?",
+    "Lucía: No, crecí en Cusco. Vivía en un apartamento chico con mis padres.",
+    "Martín: ¿Y qué hacías los fines de semana?",
+    "Lucía: Generalmente íbamos a la montaña. ¡Me encantaba! ¿Y tú?",
+    "Martín: Yo, de niño, miraba la tele todo el día."
+   ]
+  }
+ }
+}

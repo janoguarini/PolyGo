@@ -17,12 +17,19 @@
 import { writeFileSync } from 'node:fs';
 
 import { fromEnCourse } from '../content/from-en/course';
-import type { FromEnTarget } from '../content/from-en/namespaces';
+import { courseSpec, type CourseKey } from '../content/from-en/namespaces';
 import { FROM_EN_READY } from '../content/from-en/sources';
 import { plannedUnitsSql } from './planned-units-sql';
 
-export function fromEnSql(target: FromEnTarget) {
-  const course = fromEnCourse(target);
+/** Migración del curso que crea las filas de public.courses de cada clave. */
+const COURSES_MIGRATION = (key: CourseKey) =>
+  courseSpec(key).support === 'en'
+    ? '20270313120000_from_en_courses.sql'
+    : '20270314120000_es_from_fr_course.sql';
+
+export function fromEnSql(key: CourseKey) {
+  const course = fromEnCourse(key);
+  const target = course.target;
   const { sql, document } = plannedUnitsSql(course.path, []);
   const start = sql.indexOf('do $polygo_content$');
   if (start < 0) throw new Error('plantilla inesperada: falta el bloque do');
@@ -31,13 +38,14 @@ export function fromEnSql(target: FromEnTarget) {
     .slice(start)
     .replaceAll(`"language_code":"${ns}"`, `"language_code":"${target}"`)
     .replaceAll("'planned_units: ", `'${ns}_load: `);
-  if (body.includes(`"language_code":"${ns}"`)) throw new Error('quedó un language_code del espacio de ids');
+  if (body.includes(`"language_code":"${ns}"`))
+    throw new Error('quedó un language_code del espacio de ids');
   const { units, words, lessons, exercises, catalog } = document;
   const header = `-- =====================================================================
 -- ${course.code} (docs/FROM_EN.md): ${units.length} unidades (${units[0]?.id} … ${units.at(-1)?.id}),
--- generadas por scripts/build-from-en-sql.ts. NO editar a mano: editar content/from-en/${target}/*.json,
+-- generadas por scripts/build-from-en-sql.ts. NO editar a mano: editar content/from-en/${key}/*.json,
 -- correr el validador (scripts/from-en-check.ts) y regenerar.
--- Requiere 20270313120000_from_en_courses.sql (curso ${course.code}, prefijo ${ns}-).
+-- Requiere ${COURSES_MIGRATION(key)} (curso ${course.code}, prefijo ${ns}-).
 -- Sin cambios de esquema. Sólo agrega; si algo ya cargado difiere, aborta. No publica nada.
 -- B1 en lecciones cortas (2 partes por lección escrita).
 -- ${units.length} unidades · ${lessons.length} lecciones · ${words.length} palabras · ${exercises.length} ejercicios (sin publicar)
@@ -52,11 +60,13 @@ export function fromEnSql(target: FromEnTarget) {
 
 if (require.main === module) {
   const [target, out] = process.argv.slice(2);
-  if (!FROM_EN_READY.includes(target as FromEnTarget) || !out) {
-    console.error(`Uso: npx tsx scripts/build-from-en-sql.ts <${FROM_EN_READY.join('|')}> <archivo.sql>`);
+  if (!FROM_EN_READY.includes(target as CourseKey) || !out) {
+    console.error(
+      `Uso: npx tsx scripts/build-from-en-sql.ts <${FROM_EN_READY.join('|')}> <archivo.sql>`,
+    );
     process.exit(1);
   }
-  const { sql, course } = fromEnSql(target as FromEnTarget);
+  const { sql, course } = fromEnSql(target as CourseKey);
   if (course.missing.length || course.problems.length) {
     for (const p of course.problems) console.error(`- ${p}`);
     console.error(`Faltan ${course.missing.length} unidades: ${course.missing.join(', ')}`);

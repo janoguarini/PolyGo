@@ -1,0 +1,1729 @@
+{
+ "unit": "b1-u09",
+ "level": "B1",
+ "titleTarget": "Medio ambiente y sociedad",
+ "strings": [
+  {
+   "id": "a6cbeb8bbf",
+   "es": "Environment and society",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Medio ambiente y sociedad"
+  },
+  {
+   "id": "ce5552663b",
+   "es": "Talk about the environment and your community: say what is done with se (se recicla, se venden), use the passive with ser + participle (fue creado por…) and give a nuanced opinion with no creo que and dudo que + subjunctive.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "a95a590741",
+   "es": "You can talk about environmental and community problems, explain what is done to solve them and give a nuanced opinion, saying what you think, what you don’t think and what you doubt.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "f1e93ee96d",
+   "es": "Se recicla, se venden · fue creado por · no creo que + subjunctive",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "8f59814829",
+   "es": "Spanish often says what is done without saying who does it with se + a verb in the third person. When there is a noun, the verb agrees with it: se recicla el papel (paper is recycled), but se reciclan las botellas (bottles are recycled); se vende fruta, se venden bolsas. This is the “passive se”, and it is the most natural way to translate English passives like “is recycled” or “are sold”. Without a noun, se + a singular verb means “people / you / one” in general: aquí se vive bien (people live well here), ¿cómo se dice…? There is also a passive like the English one, with ser + participle + por (by): el mercado fue creado por los vecinos (the market was created by the neighbors). The participle agrees like an adjective: el bosque fue limpiado, la plaza fue limpiada, los árboles fueron plantados. This passive sounds more formal and is typical of news and written texts; in conversation, people prefer se or an active sentence (los vecinos crearon el mercado). Opinions: creo que is followed by the normal verb (the indicative): creo que es la fábrica. But when you deny or doubt something, Spanish switches to the subjunctive: no creo que sea la fábrica (I don’t think it’s the factory), dudo que la ciudad haga algo (I doubt the city will do anything). Present subjunctive endings swap the vowel: -ar verbs take -e (reciclar → recicle, cambiar → cambie), -er / -ir verbs take -a (hacer → haga, tener → tenga); ser → sea and haber → haya are irregular. Note: the subjunctive after dudo que often translates as “will” in English: dudo que cambie = I doubt it will change.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "58f3db24a3",
+   "es": "In my neighborhood, paper is recycled and bottles are recycled.",
+   "kinds": [
+    "example"
+   ],
+   "target": "En mi barrio se recicla el papel y se reciclan las botellas."
+  },
+  {
+   "id": "721219a467",
+   "es": "The market was created by the people of the neighborhood.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "El mercado fue creado por los vecinos del barrio."
+  },
+  {
+   "id": "5f6ebcb6d5",
+   "es": "I think the factory pollutes, but I don’t think it’s the biggest problem.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Creo que la fábrica contamina, pero no creo que sea el problema más grande."
+  },
+  {
+   "id": "5ab0f8eeff",
+   "es": "the environment",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "el medio ambiente"
+  },
+  {
+   "id": "ba5285161b",
+   "es": "environment",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el medio ambiente"
+  },
+  {
+   "id": "62db0eee72",
+   "es": "We can all do something to protect the environment.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Todos podemos hacer algo para proteger el medio ambiente."
+  },
+  {
+   "id": "5697abca7a",
+   "es": "nature",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la naturaleza"
+  },
+  {
+   "id": "d924ded8e7",
+   "es": "I love walking in nature on Sundays.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Me encanta caminar en la naturaleza los domingos."
+  },
+  {
+   "id": "ad4da2f217",
+   "es": "to recycle",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "reciclar"
+  },
+  {
+   "id": "32dda6dbf2",
+   "es": "At home we want to recycle all the paper.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "En mi casa queremos reciclar todo el papel."
+  },
+  {
+   "id": "e06da30434",
+   "es": "trash",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la basura"
+  },
+  {
+   "id": "71ca7d932e",
+   "es": "rubbish",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la basura"
+  },
+  {
+   "id": "795b6904e5",
+   "es": "garbage",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la basura"
+  },
+  {
+   "id": "c81589cc39",
+   "es": "the trash",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la basura"
+  },
+  {
+   "id": "92a4f57591",
+   "es": "There’s a lot of trash in the river again.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hay mucha basura en el río otra vez."
+  },
+  {
+   "id": "de2c2dcff9",
+   "es": "pollution",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la contaminación"
+  },
+  {
+   "id": "7965620ec1",
+   "es": "the pollution",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la contaminación"
+  },
+  {
+   "id": "cc5c991d06",
+   "es": "Air pollution is a problem in big cities.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La contaminación del aire es un problema en las ciudades grandes."
+  },
+  {
+   "id": "306b4b0790",
+   "es": "to pollute",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "contaminar"
+  },
+  {
+   "id": "aaee1a019c",
+   "es": "Cars pollute the city’s air.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Los carros contaminan el aire de la ciudad."
+  },
+  {
+   "id": "f60cbb9cd2",
+   "es": "to protect",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "proteger"
+  },
+  {
+   "id": "b145aa8d14",
+   "es": "We have to protect nature.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Tenemos que proteger la naturaleza."
+  },
+  {
+   "id": "381cfb6e1e",
+   "es": "energy",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la energía"
+  },
+  {
+   "id": "38db785c6e",
+   "es": "the energy",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la energía"
+  },
+  {
+   "id": "dbe91952ae",
+   "es": "At home we use less energy than before.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "En casa gastamos menos energía que antes."
+  },
+  {
+   "id": "72f7c894ad",
+   "es": "plastic",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el plástico"
+  },
+  {
+   "id": "e51850f129",
+   "es": "the plastic",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el plástico"
+  },
+  {
+   "id": "572cda10c3",
+   "es": "No plastic is used in this market.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "En este mercado no se usa plástico."
+  },
+  {
+   "id": "619a2ccf12",
+   "es": "forest",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "el bosque"
+  },
+  {
+   "id": "afa5482128",
+   "es": "the forest",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el bosque"
+  },
+  {
+   "id": "d97b2a20a6",
+   "es": "woods",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el bosque"
+  },
+  {
+   "id": "f967328379",
+   "es": "There’s a very beautiful forest near my house.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Cerca de mi casa hay un bosque muy bonito."
+  },
+  {
+   "id": "f28d567cf5",
+   "es": "climate change",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el cambio climático"
+  },
+  {
+   "id": "596e069071",
+   "es": "I think climate change is everyone’s problem.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Creo que el cambio climático es un problema de todos."
+  },
+  {
+   "id": "9c9a744a6a",
+   "es": "to use up",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "gastar"
+  },
+  {
+   "id": "33e531fd16",
+   "es": "to waste",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "gastar"
+  },
+  {
+   "id": "ddc9b0a85f",
+   "es": "We have to use less water and less energy.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tenemos que gastar menos agua y menos energía."
+  },
+  {
+   "id": "dcbb0f3caf",
+   "es": "volunteer",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el voluntario"
+  },
+  {
+   "id": "ceade53e9c",
+   "es": "the volunteer",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el voluntario"
+  },
+  {
+   "id": "c32be5d29f",
+   "es": "On Saturday I was a volunteer in the forest.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El sábado fui voluntario en el bosque."
+  },
+  {
+   "id": "f354ee99e2",
+   "es": "community",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la comunidad"
+  },
+  {
+   "id": "3c1ea1c4e9",
+   "es": "the community",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la comunidad"
+  },
+  {
+   "id": "383e724ab5",
+   "es": "The neighborhood community had a party for everyone.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La comunidad del barrio hizo una fiesta para todos."
+  },
+  {
+   "id": "b410660567",
+   "es": "I don't think that",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "no creo que"
+  },
+  {
+   "id": "f570c79fb0",
+   "es": "I don’t think it’s the factory.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "No creo que sea la fábrica."
+  },
+  {
+   "id": "df1c2343bd",
+   "es": "I doubt that",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "dudo que"
+  },
+  {
+   "id": "30fad3c2aa",
+   "es": "I doubt the city will do anything soon.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Dudo que la ciudad haga algo pronto."
+  },
+  {
+   "id": "5217577262",
+   "es": "recycling",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el reciclaje"
+  },
+  {
+   "id": "6f200a7c72",
+   "es": "the recycling",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el reciclaje"
+  },
+  {
+   "id": "b82f044a31",
+   "es": "Recycling is easier when trash is separated at home.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El reciclaje es más fácil cuando se separa la basura en casa."
+  },
+  {
+   "id": "b59bfea7d7",
+   "es": "El medio ambiente",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ff11060156",
+   "es": "Talk about nature and the main environmental problems.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ee3f4e2e0b",
+   "es": "El medio ambiente (the environment) is two words and always takes the article el: proteger el medio ambiente. La naturaleza is nature in general, and el bosque a forest. La contaminación (pollution) comes from contaminar (to pollute), a regular -ar verb: los carros contaminan el aire. Words in -ción are always feminine and lose the accent in the plural: la contaminación. Climate change is el cambio climático: in Spanish the adjective goes after the noun. Proteger (to protect) changes g to j only before o and a: protejo (I protect), but proteges, protege, protegemos. Pronunciation: contaminación is stressed on the last syllable (con-ta-mi-na-CIÓN), and the c before i sounds like s in Latin America.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "24a101c09a",
+   "es": "You name nature and the environment: el medio ambiente, la naturaleza, el bosque.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "31f2e6d9f1",
+   "es": "You talk about problems like la contaminación and el cambio climático.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8eb5ebe8d4",
+   "es": "What does “el medio ambiente” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b200091cf5",
+   "es": "The subject is los carros (plural), so the verb is plural: contaminan. Contamina is singular (la fábrica contamina) and la contaminación is the noun (pollution).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "contaminan"
+  },
+  {
+   "id": "bf07f2c93b",
+   "es": "Paula writes a post about nature in her city.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u9-xalapa"
+  },
+  {
+   "id": "89e9d19fa0",
+   "es": "Why does Paula think it is hotter every year?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u9-xalapa"
+  },
+  {
+   "id": "52cb39bbc3",
+   "es": "Because of climate change",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u9-xalapa"
+  },
+  {
+   "id": "8db5ee1a2b",
+   "es": "Because of the factories",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "81db366fe7",
+   "es": "Because there is no forest",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8db603067e",
+   "es": "Because it rains a lot",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "238c1d82ae",
+   "es": "Paula writes “cada año hace más calor y llueve menos. Creo que es por el cambio climático”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u9-xalapa"
+  },
+  {
+   "id": "1730754b37",
+   "es": "What does Paula do to help the environment?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u9-xalapa"
+  },
+  {
+   "id": "8449bef8a4",
+   "es": "She cycles to work",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u9-xalapa"
+  },
+  {
+   "id": "76d46c93f9",
+   "es": "She walks in the forest every day",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5d457cf478",
+   "es": "She sold her car last year",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8746715835",
+   "es": "She works in a factory",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "98cb63f865",
+   "es": "She writes “desde hace un año voy al trabajo en bicicleta”, because cars and factories pollute the air.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u9-xalapa"
+  },
+  {
+   "id": "1648f92fa4",
+   "es": "Climate change is everyone’s problem.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "El cambio climático es un problema de todos."
+  },
+  {
+   "id": "2ec8b6319b",
+   "es": "Pollution is a big problem in my city.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "La contaminación es un gran problema en mi ciudad."
+  },
+  {
+   "id": "5b621cea77",
+   "es": "Say one thing you do (e.g. you go to work by bike: voy al trabajo en bicicleta).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué haces para proteger el medio ambiente?"
+  },
+  {
+   "id": "ca71d1e8ab",
+   "es": "Se recicla",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5c69fd27e1",
+   "es": "Say what is done, in general, with se + verb: se recicla, se separan.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6adecc99fd",
+   "es": "To say what is done without saying who does it, Spanish uses se + a verb in the third person. If the noun is singular, the verb is singular: se recicla el papel (paper is recycled). If the noun is plural, the verb is plural: se reciclan las botellas, se separan las bolsas. Without a noun, se + verb means “people / you” in general: en mi barrio se recicla mucho (people recycle a lot in my neighborhood). La basura is uncountable, like trash: la basura (never “las basuras” for “trash”). In Mexico the trash can is el bote de basura. Pronunciation: in reciclaje, the c before i sounds like s (re-si-CLA-je) and the j is like a strong English h. Many Mexican neighborhoods now separate trash into organic (orgánica) and inorganic (inorgánica).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4d2152ede7",
+   "es": "People recycle much more than before in my neighborhood.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "En mi barrio se recicla mucho más que antes."
+  },
+  {
+   "id": "2d1fa1d0e2",
+   "es": "Paper and plastic are recycled here.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Acá se reciclan el papel y el plástico."
+  },
+  {
+   "id": "a8eb2e6aa5",
+   "es": "You say what is done with se + verb: se recicla el papel, se reciclan las botellas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "38f78699ee",
+   "es": "You talk about trash and recycling: la basura, el plástico, el reciclaje.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d52ed56c04",
+   "es": "What does “el reciclaje” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "109c1c8dd4",
+   "es": "At home, plastic bottles are recycled.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "En mi casa se reciclan las botellas de plástico."
+  },
+  {
+   "id": "8a6a99f188",
+   "es": "With se, the verb agrees with the noun: las botellas is plural, so se reciclan. Se recicla goes with a singular noun (se recicla el papel).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "reciclan"
+  },
+  {
+   "id": "02ae41dfdc",
+   "es": "Here trash is separated into three bags.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Acá se separa la basura en tres bolsas."
+  },
+  {
+   "id": "617638a63d",
+   "es": "Se + verb says what is done without saying who does it: se separa la basura (trash is separated).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "se"
+  },
+  {
+   "id": "6c3b64732a",
+   "es": "A radio presenter in Monterrey talks to a man who organizes recycling in his neighborhood.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u9-radio"
+  },
+  {
+   "id": "b554d1a66d",
+   "es": "Diana",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.b1-u9-radio"
+  },
+  {
+   "id": "725eb1a597",
+   "es": "How is trash separated in Rodrigo’s neighborhood?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u9-radio"
+  },
+  {
+   "id": "8a4679ccfe",
+   "es": "At home, in different bags for paper, glass and plastic",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u9-radio"
+  },
+  {
+   "id": "7dbf2c20cd",
+   "es": "At the recycling center, by a truck driver",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8c60887a35",
+   "es": "In the square, only on Sundays",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a18f7fdd3d",
+   "es": "It isn’t separated at all",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3d5c2dfcc7",
+   "es": "Rodrigo says “Se separa la basura en casa: el papel, el vidrio y el plástico van en bolsas diferentes”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u9-radio"
+  },
+  {
+   "id": "aa65f6c0cd",
+   "es": "According to Rodrigo, what is the most difficult moment for recycling?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u9-radio"
+  },
+  {
+   "id": "07a68ada07",
+   "es": "Parties, because a lot of plastic is used and nobody separates it",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u9-radio"
+  },
+  {
+   "id": "60a48e0c13",
+   "es": "Saturdays, because the truck is late",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a309d4b775",
+   "es": "Winter, because it rains",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "63e417453a",
+   "es": "Mondays, because there is too much paper",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "036d958ab2",
+   "es": "He answers “Las fiestas. Se usa mucho plástico y la gente no separa nada”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u9-radio"
+  },
+  {
+   "id": "0731a1afd3",
+   "es": "Plastic is recycled here.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Acá el plástico se recicla."
+  },
+  {
+   "id": "8995d75783",
+   "es": "Say what is recycled at home (e.g. paper and plastic: se reciclan el papel y el plástico).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué se recicla en tu casa?"
+  },
+  {
+   "id": "f38154149b",
+   "es": "Fue creado por…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "59e9224245",
+   "es": "Use the passive with ser + participle and talk about volunteering.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "517edafa42",
+   "es": "Spanish also has a passive like the English one: ser + participle + por (by). Fue (was) is the preterite of ser: el bosque fue limpiado por 200 voluntarios. The participle agrees like an adjective: el mercado fue creado, la plaza fue limpiada, los árboles fueron plantados. This passive is more typical of news, posters and written texts; in conversation people usually say se plantaron 300 árboles or los voluntarios plantaron 300 árboles. A volunteer is el voluntario or la voluntaria, and la comunidad is the community. Gastar means to spend money, but also to use up water or energy: gastar menos energía. La energía has a stressed í: e-ner-GÍ-a.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "89d7d46568",
+   "es": "The forest was cleaned by 200 volunteers.",
+   "kinds": [
+    "example"
+   ],
+   "target": "El bosque fue limpiado por 200 voluntarios."
+  },
+  {
+   "id": "83d5497d5e",
+   "es": "You use the passive with fue / fueron + participle + por.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "76b63b241e",
+   "es": "You talk about volunteers, the community and using less energy.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "84133d5332",
+   "es": "What does “el voluntario” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c65f1ed1c4",
+   "es": "neighbor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a5e7c00244",
+   "es": "boss",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ba1c566a4b",
+   "es": "witness",
+   "kinds": [
+    "exercise.option",
+    "word.translation",
+    "exercise.pair"
+   ]
+  },
+  {
+   "id": "d25bc40d5e",
+   "es": "In the passive, the participle agrees with the subject: el mercado is masculine singular, so fue creado. La plaza fue creada; los mercados fueron creados.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "creado"
+  },
+  {
+   "id": "b892e0fd57",
+   "es": "The streets were cleaned by the volunteers.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Las calles fueron limpiadas por los voluntarios."
+  },
+  {
+   "id": "105f767ee5",
+   "es": "Las calles is plural, so the preterite of ser is fueron (were): fueron limpiadas. Fue is singular: la calle fue limpiada.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fueron"
+  },
+  {
+   "id": "164af12636",
+   "es": "Gastar is used for money, but also for water and energy: gastar energía = to use energy. We: gastamos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "gastamos"
+  },
+  {
+   "id": "489a832169",
+   "es": "A poster at a community center in Puebla.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u9-jornada"
+  },
+  {
+   "id": "64c44023c5",
+   "es": "What happened in the forest last year?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u9-jornada"
+  },
+  {
+   "id": "58a699b09c",
+   "es": "Volunteers cleaned it and planted trees",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u9-jornada"
+  },
+  {
+   "id": "28754e3ddf",
+   "es": "There was a big fire",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "057c587800",
+   "es": "A new market was opened",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fa416596e2",
+   "es": "Nobody came to help",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "15bbb7baae",
+   "es": "The poster says “El año pasado, el bosque fue limpiado por 200 voluntarios y se plantaron 300 árboles”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u9-jornada"
+  },
+  {
+   "id": "a78022d50d",
+   "es": "What are people asked to bring, and why?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u9-jornada"
+  },
+  {
+   "id": "64102a5532",
+   "es": "Their own bottle of water, because no plastic is used in the forest",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u9-jornada"
+  },
+  {
+   "id": "56d9bb202f",
+   "es": "Plastic bags, to collect the trash",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2c48a1012f",
+   "es": "Food for the volunteers",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "05c502edd3",
+   "es": "A tree, because there are no trees",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d997337b74",
+   "es": "The poster says “Por favor, trae tu botella de agua: en el bosque no se usa plástico”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u9-jornada"
+  },
+  {
+   "id": "e60c6104b8",
+   "es": "The street was cleaned by the community.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "La calle fue limpiada por la comunidad."
+  },
+  {
+   "id": "8c5630e462",
+   "es": "We have to use less energy.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Tenemos que gastar menos energía."
+  },
+  {
+   "id": "76a805490f",
+   "es": "No creo que sea…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1621df2332",
+   "es": "Give a nuanced opinion: creo que + indicative, no creo que and dudo que + subjunctive.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2b28622666",
+   "es": "Creo que (I think that) is followed by the normal verb, the indicative: creo que es la fábrica. When you deny or doubt something, Spanish uses the subjunctive: no creo que sea la fábrica (I don’t think it’s the factory), dudo que la ciudad haga algo (I doubt the city will do anything). The present subjunctive swaps the typical vowel: -ar verbs take e (cambiar → cambie, reciclar → recicle), -er / -ir verbs take a (hacer → haga, tener → tenga, poder → pueda). Ser → sea and haber → haya are irregular. A useful way to think about it: creo que states something as true, while no creo que and dudo que talk about something you do not accept as true. To sound polite in a discussion, start softly: Mmm, no creo que…",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3fcd7a3a6c",
+   "es": "I think it’s the factory.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Creo que es la fábrica."
+  },
+  {
+   "id": "670349e4a8",
+   "es": "You say what you think with creo que + indicative (creo que es).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "282ae6e0cf",
+   "es": "You say what you don’t think or doubt with no creo que / dudo que + subjunctive (no creo que sea).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bd8bcca325",
+   "es": "What does “dudo que” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ed4a4b6eec",
+   "es": "I don’t think that",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e96241caa0",
+   "es": "No creo que is followed by the subjunctive: sea (from ser). With creo que, use the indicative: creo que es la fábrica.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sea"
+  },
+  {
+   "id": "e168eba7fe",
+   "es": "I think the factory pollutes the river water.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Creo que la fábrica contamina el agua del río."
+  },
+  {
+   "id": "776f83c5d6",
+   "es": "Creo que states something as true, so it takes the indicative: contamina. With no creo que you would use the subjunctive: no creo que la fábrica contamine el agua.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "contamina"
+  },
+  {
+   "id": "7c4701883d",
+   "es": "Dudo que + subjunctive: haga (from hacer). In English it often translates with “will”: I doubt it will do anything.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "haga"
+  },
+  {
+   "id": "ccc92c408c",
+   "es": "Two neighbors in Mexico City talk about the river near their street.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u9-vecinos"
+  },
+  {
+   "id": "ba2eb379b6",
+   "es": "What does Valeria think is polluting the river?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u9-vecinos"
+  },
+  {
+   "id": "faa5536bc4",
+   "es": "Trash from the streets that the rain carries to the river",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u9-vecinos"
+  },
+  {
+   "id": "797fc8a0fd",
+   "es": "The factory on the corner",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a1d7651513",
+   "es": "The neighbors on the corner",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "14cfdaf096",
+   "es": "A truck from the city",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0dfdc33bc8",
+   "es": "Valeria says “no creo que sea la fábrica. Creo que es la basura de las calles: cuando llueve, llega al río”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u9-vecinos"
+  },
+  {
+   "id": "5df4da1e77",
+   "es": "What does Andrés doubt?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u9-vecinos"
+  },
+  {
+   "id": "1563809295",
+   "es": "That the city will do something soon",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u9-vecinos"
+  },
+  {
+   "id": "37b458363d",
+   "es": "That the factory pollutes the water",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e9c877e30f",
+   "es": "That the neighbors will help",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8dd9591323",
+   "es": "That the river is dirty",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c8b725187a",
+   "es": "Andrés says “dudo que la ciudad haga algo pronto”: dudo que + subjunctive (haga).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u9-vecinos"
+  },
+  {
+   "id": "ab8d523e40",
+   "es": "An article in a local newspaper in Bogotá.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u9-mercado"
+  },
+  {
+   "id": "e7a85d1282",
+   "es": "What does Marta think about the prices of the market?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u9-mercado"
+  },
+  {
+   "id": "11b9c25a7b",
+   "es": "She doesn’t think it is more expensive",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u9-mercado"
+  },
+  {
+   "id": "3088ce16fc",
+   "es": "She thinks the prices are too high",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3b29bb7480",
+   "es": "She doesn’t know the prices",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "64fc0486dc",
+   "es": "She thinks it is cheaper than other markets",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f831329887",
+   "es": "Marta says “No creo que sea más caro. Solo es diferente”. It is some customers who think the prices are high.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u9-mercado"
+  },
+  {
+   "id": "5aa606795e",
+   "es": "I don’t think it’s a big problem.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "No creo que sea un gran problema."
+  },
+  {
+   "id": "2e7025b739",
+   "es": "Answer with «no creo que» or «dudo que» + subjunctive (e.g. no creo que recicle lo suficiente).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Crees que la gente recicla lo suficiente?"
+  },
+  {
+   "id": "fae5eb90c8",
+   "es": "Mi barrio y el medio ambiente",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7748a1453d",
+   "es": "Describe what is done in your neighborhood and give a nuanced opinion about it.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "23cfebe1fa",
+   "es": "To describe your neighborhood, combine everything: what is done (se recicla, se venden, no se usa plástico), what was done (fue creado por…, se plantaron árboles) and your opinion (creo que…, no creo que…, dudo que…). Connectors help you build a short argument: también (also), sin embargo (however), por eso (that’s why). A balanced opinion often has two halves: creo que es una buena idea, pero dudo que sea suficiente.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a95a3bd9cf",
+   "es": "People recycle in my neighborhood, but I don’t think it’s enough.",
+   "kinds": [
+    "example"
+   ],
+   "target": "En mi barrio se recicla, pero no creo que sea suficiente."
+  },
+  {
+   "id": "8dac5b8f6a",
+   "es": "The street was also cleaned by the volunteers.",
+   "kinds": [
+    "example"
+   ],
+   "target": "La calle también fue limpiada por los voluntarios."
+  },
+  {
+   "id": "2612fba089",
+   "es": "You describe what is done in your neighborhood with se and the passive.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8c10b11e5d",
+   "es": "You give a balanced opinion with creo que, no creo que and dudo que.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a7cd1b6e5e",
+   "es": "What is special about the market in Bogotá?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u9-mercado"
+  },
+  {
+   "id": "24641ed238",
+   "es": "No plastic is used and customers bring their own bags",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u9-mercado"
+  },
+  {
+   "id": "f3610421fe",
+   "es": "Everything is cheaper than in other markets",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "190b8925ac",
+   "es": "It only sells coffee",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "40f210ec69",
+   "es": "It was created by the city",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "adb6e3261c",
+   "es": "The article says “acá no se usa plástico” and “no se venden bolsas: cada cliente trae sus bolsas y sus botellas”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u9-mercado"
+  },
+  {
+   "id": "2ca6603225",
+   "es": "Why are the neighbors happy?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u9-mercado"
+  },
+  {
+   "id": "e9d8212b06",
+   "es": "There is much less trash in the neighborhood",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u9-mercado"
+  },
+  {
+   "id": "ece50cc354",
+   "es": "Prices are lower",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b20d90a215",
+   "es": "There are three new markets",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bccf725af0",
+   "es": "The city created the market",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3bdcc526e5",
+   "es": "The article says “Los vecinos están contentos: ahora hay mucha menos basura en el barrio”. The community wants to open two more markets, but they don’t exist yet.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u9-mercado"
+  },
+  {
+   "id": "4e31ea4c16",
+   "es": "What happens on Saturdays in Rodrigo’s neighborhood?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u9-radio"
+  },
+  {
+   "id": "8019b6e7be",
+   "es": "The neighbors take the bags to the square and a truck takes them away",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u9-radio"
+  },
+  {
+   "id": "529da739e7",
+   "es": "There is a party in the square",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e72cef408d",
+   "es": "The neighbors separate the trash at home",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a9fee866a4",
+   "es": "Rodrigo talks about recycling on the radio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "19ffad4b6c",
+   "es": "Rodrigo says “Los sábados, los vecinos llevan las bolsas a la plaza y un camión se las lleva”. The trash is separated at home; on Saturdays the bags are taken to the square.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u9-radio"
+  },
+  {
+   "id": "3180639abc",
+   "es": "Who organizes the day in the forest?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u9-jornada"
+  },
+  {
+   "id": "239d16bad6",
+   "es": "The neighborhood community",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u9-jornada"
+  },
+  {
+   "id": "f29b05cee9",
+   "es": "The city",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a78f50c293",
+   "es": "A group of children",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1f207b13ad",
+   "es": "The poster ends with “Organiza la comunidad del barrio”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u9-jornada"
+  },
+  {
+   "id": "83b4de31e7",
+   "es": "Plastic bags are not sold in this market.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "En este mercado no se venden bolsas de plástico."
+  },
+  {
+   "id": "6101eb71f6",
+   "es": "Bolsas is plural, so the verb with se is plural too: no se venden bolsas. Se vende and se usa go with a singular noun (se usa plástico).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "venden"
+  },
+  {
+   "id": "1cee68b70a",
+   "es": "I think it’s good, but I doubt it’s enough.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Creo que es bueno pero dudo que sea suficiente."
+  },
+  {
+   "id": "17db86fcfd",
+   "es": "I don’t think the city will protect the forest.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "No creo que la ciudad proteja el bosque."
+  },
+  {
+   "id": "a41a91b1b5",
+   "es": "Say what is done with se + verb (e.g. se recicla la basura, se plantan árboles).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué se hace en tu barrio para proteger el medio ambiente?"
+  },
+  {
+   "id": "ce85f673e9",
+   "es": "Your neighborhood and the environment",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "37c7827f5a",
+   "es": "Write about your neighborhood (real or invented) and the environment: what problems there are, what is done to solve them (se recicla, se separa…) and what you think about it. Include one thing you think and one thing you don’t think or doubt (no creo que / dudo que + subjunctive).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "ac9464bfea",
+   "es": "You say what is done with se + verb (se recicla, se separa, se venden…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "25839e351c",
+   "es": "You say what you don’t think or doubt (no creo que… / dudo que…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "b202ced50f",
+   "es": "You use a subjunctive after it (sea, haya, cambie, recicle, haga…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "30d8775001",
+   "es": "You use environment words (la basura, el reciclaje, la contaminación, el plástico…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "61df1786c0",
+   "es": "I use se + verb, and the verb agrees with the noun: se recicla el papel, se reciclan las botellas.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "45e46a0e42",
+   "es": "After creo que I use the indicative (es); after no creo que / dudo que, the subjunctive (sea, haga).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "c38adf9795",
+   "es": "I link my ideas with también, sin embargo and por eso.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "es.stim.b1-u9-xalapa": {
+   "setting": "Paula writes a post about nature in her city.",
+   "lines": [
+    "Vivo en Xalapa, una ciudad de Veracruz con mucha naturaleza.",
+    "Cerca de mi casa hay un bosque muy bonito, donde me gusta caminar los domingos.",
+    "Sin embargo, cada año hace más calor y llueve menos.",
+    "Creo que es por el cambio climático.",
+    "También los carros y las fábricas contaminan el aire de la ciudad.",
+    "Por eso, desde hace un año voy al trabajo en bicicleta.",
+    "Es poco, pero todos podemos hacer algo para proteger el medio ambiente."
+   ]
+  },
+  "es.stim.b1-u9-radio": {
+   "setting": "A radio presenter in Monterrey talks to a man who organizes recycling in his neighborhood.",
+   "lines": [
+    "Diana: Buenos días, Monterrey. Hoy hablamos del reciclaje. Está con nosotros Rodrigo, que organiza el reciclaje en su barrio.",
+    "Rodrigo: Gracias, Diana. En mi barrio se recicla mucho más que hace dos años.",
+    "Diana: ¿Y cómo se hace? ¿Qué se recicla?",
+    "Rodrigo: Se separa la basura en casa: el papel, el vidrio y el plástico van en bolsas diferentes.",
+    "Diana: ¿Y quién lleva todo eso a reciclar?",
+    "Rodrigo: Los sábados, los vecinos llevan las bolsas a la plaza y un camión se las lleva.",
+    "Diana: ¿Qué es lo más difícil?",
+    "Rodrigo: Las fiestas. Se usa mucho plástico y la gente no separa nada. Tenemos que reciclar también ese día."
+   ]
+  },
+  "es.stim.b1-u9-jornada": {
+   "setting": "A poster at a community center in Puebla.",
+   "lines": [
+    "¡El bosque necesita voluntarios!",
+    "El sábado 14 de marzo, de 8 a 13 horas, vamos a limpiar el bosque del barrio.",
+    "El año pasado, el bosque fue limpiado por 200 voluntarios y se plantaron 300 árboles.",
+    "Este año se van a plantar 500 árboles más.",
+    "Puede venir toda la familia: los niños van con sus papás.",
+    "Por favor, trae tu botella de agua: en el bosque no se usa plástico.",
+    "Organiza la comunidad del barrio. ¡Te esperamos!"
+   ]
+  },
+  "es.stim.b1-u9-vecinos": {
+   "setting": "Two neighbors in Mexico City talk about the river near their street.",
+   "lines": [
+    "Valeria: Oye, Andrés, ¿viste el río? Hay mucha basura otra vez.",
+    "Andrés: Sí, ¡qué mal! Creo que la fábrica de la esquina contamina el agua.",
+    "Valeria: No sé, no creo que sea la fábrica. Creo que es la basura de las calles: cuando llueve, llega al río.",
+    "Andrés: Puede ser. Pero dudo que la ciudad haga algo pronto.",
+    "Valeria: Entonces, ¿por qué no vamos a limpiar el río el domingo con los vecinos?",
+    "Andrés: Me parece bien. Y la calle necesita más botes de basura.",
+    "Valeria: Perfecto. Yo hablo con los vecinos de la esquina."
+   ]
+  },
+  "es.stim.b1-u9-mercado": {
+   "setting": "An article in a local newspaper in Bogotá.",
+   "lines": [
+    "En un barrio de Bogotá hay un mercado diferente: acá no se usa plástico.",
+    "El mercado fue creado hace tres años por los vecinos del barrio.",
+    "No se venden bolsas: cada cliente trae sus bolsas y sus botellas.",
+    "El café, el pan y el queso se venden sin plástico.",
+    "Los vecinos están contentos: ahora hay mucha menos basura en el barrio.",
+    "Sin embargo, para algunos clientes, los precios son altos.",
+    "«No creo que sea más caro. Solo es diferente», dice Marta, una vecina.",
+    "Ahora la comunidad quiere abrir dos mercados más en la ciudad."
+   ]
+  }
+ }
+}

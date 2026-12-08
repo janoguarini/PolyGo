@@ -40,11 +40,65 @@ export function fromEnTargetOf(namespace: string): FromEnTarget | undefined {
 }
 
 /**
+ * Cursos localizados a un idioma de apoyo que no es el inglés, con el mismo mecanismo (docs/FROM_EN.md
+ * §6): el español de siempre (apoyo en inglés) con la capa de apoyo en francés.
+ */
+export const OTHER_LOCALIZED = {
+  'es-fr': { target: 'es', namespace: 'esf', support: 'fr', targetName: 'espagnol' },
+} as const;
+
+type OtherKey = keyof typeof OTHER_LOCALIZED;
+
+/** Clave de un curso localizado: el destino (fr, it…: desde inglés) o destino-apoyo (es-fr). */
+export type CourseKey = FromEnTarget | OtherKey;
+
+export interface CourseSpec {
+  key: CourseKey;
+  /** Idioma que se enseña: language_code de lo cargado y prefijo de los ids del curso de origen. */
+  target: string;
+  /** Espacio de ids del curso (fre, esf…). */
+  namespace: string;
+  /** Idioma de la capa de apoyo localizada. */
+  support: 'en' | 'fr';
+  /** fr-from-en, es-from-fr. */
+  code: string;
+}
+
+export const COURSE_KEYS: readonly CourseKey[] = [
+  ...(Object.keys(FROM_EN_NAMESPACES) as FromEnTarget[]),
+  ...(Object.keys(OTHER_LOCALIZED) as OtherKey[]),
+];
+
+export const isCourseKey = (key: string): key is CourseKey =>
+  (COURSE_KEYS as readonly string[]).includes(key);
+
+export function courseSpec(key: CourseKey): CourseSpec {
+  if (key in OTHER_LOCALIZED) {
+    const o = OTHER_LOCALIZED[key as OtherKey];
+    return {
+      key,
+      target: o.target,
+      namespace: o.namespace,
+      support: o.support,
+      code: `${o.target}-from-${o.support}`,
+    };
+  }
+  const t = key as FromEnTarget;
+  return { key, target: t, namespace: FROM_EN_NAMESPACES[t], support: 'en', code: `${t}-from-en` };
+}
+
+/**
  * Configuración del idioma con el que se generan repasos y consignas: para un espacio de ids «desde
- * inglés», la del idioma de destino con apoyo en inglés (como el curso de español); si no, la de
- * siempre (languageConfig).
+ * inglés», la del idioma de destino con apoyo en inglés (como el curso de español); para esf, la del
+ * español con apoyo en francés; si no, la de siempre (languageConfig).
  */
 export function contentLanguage(language: string): LanguageConfig {
+  const other = Object.values(OTHER_LOCALIZED).find((o) => o.namespace === language);
+  if (other)
+    return {
+      ...languageConfig(other.target),
+      support: { code: other.support, targetName: other.targetName },
+    };
   const target = fromEnTargetOf(language);
   if (!target) return languageConfig(language);
   return { ...languageConfig(target), support: { code: 'en', targetName: TARGET_NAMES[target] } };

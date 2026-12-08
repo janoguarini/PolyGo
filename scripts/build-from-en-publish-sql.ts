@@ -13,13 +13,14 @@
  */
 import { writeFileSync } from 'node:fs';
 
-import type { FromEnTarget } from '../content/from-en/namespaces';
+import type { CourseKey } from '../content/from-en/namespaces';
 import { FROM_EN_READY } from '../content/from-en/sources';
 import { fromEnSql } from './build-from-en-sql';
 import { assertNoDelimiters } from './content-sql';
 
-export function fromEnPublishSql(target: FromEnTarget) {
-  const { document, course } = fromEnSql(target);
+export function fromEnPublishSql(key: CourseKey) {
+  const { document, course } = fromEnSql(key);
+  const target = course.target;
   const code = course.code;
   const tag = `${course.namespace}_publish`;
   const levelFilter = '';
@@ -37,7 +38,7 @@ export function fromEnPublishSql(target: FromEnTarget) {
   const sql = `-- =====================================================================
 -- Publicación de ${code} (docs/FROM_EN.md), generada por
 -- scripts/build-from-en-publish-sql.ts. NO editar a mano: regenerar.
--- Requiere la carga sin publicar de estas filas y 20270313120000_from_en_courses.sql.
+-- Requiere la carga sin publicar de estas filas y ${course.code === `${target}-from-en` ? '20270313120000_from_en_courses.sql' : '20270314120000_es_from_fr_course.sql'}.
 -- Publica: ${ids.units.length} unidades · ${ids.words.length} palabras (y sus conceptos) · ${ids.lessons.length} lecciones · ${ids.exercises.length} ejercicios.
 -- Activa ${ids.items.length} ítems para los repasos; ${ids.draft_items.length} context_choice siguen en draft (D4).
 -- Abre el curso: courses.status = 'available'. No toca otros cursos, rutas, RLS ni funciones. Idempotente.
@@ -155,11 +156,13 @@ $polygo_publish$;
 
 if (require.main === module) {
   const [target, out] = process.argv.slice(2);
-  if (!FROM_EN_READY.includes(target as FromEnTarget) || !out) {
-    console.error(`Uso: npx tsx scripts/build-from-en-publish-sql.ts <${FROM_EN_READY.join('|')}> <archivo.sql>`);
+  if (!FROM_EN_READY.includes(target as CourseKey) || !out) {
+    console.error(
+      `Uso: npx tsx scripts/build-from-en-publish-sql.ts <${FROM_EN_READY.join('|')}> <archivo.sql>`,
+    );
     process.exit(1);
   }
-  const { sql, ids, code } = fromEnPublishSql(target as FromEnTarget);
+  const { sql, ids, code } = fromEnPublishSql(target as CourseKey);
   writeFileSync(out, sql, 'utf8');
   console.log(
     `${out} (${code}): ${ids.units.length} unidades · ${ids.words.length} palabras · ${ids.lessons.length} lecciones · ${ids.exercises.length} ejercicios · ${ids.items.length} ítems activos · ${ids.draft_items.length} en draft`,
