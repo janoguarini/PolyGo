@@ -1,0 +1,194 @@
+{
+  "unit": "a1-u06",
+  "strings": {
+    "3537269008": "Dire ce qu’il y a dans une pièce.",
+    "051652a1c8": "La maison",
+    "ea883416d6": "Les pièces de la maison, les meubles, dire ce qu’il y a et où se trouve chaque chose.",
+    "35d1ae70e6": "Tu sais décrire ta maison avec c'è et ci sono, et dire où se trouve une chose avec in, nel / nella et sul / sulla.",
+    "e784dc9bd8": "C'è / ci sono et les prépositions articulées",
+    "19ba5281b4": "C'è veut dire « il y a » avec une seule chose, et ci sono avec plusieurs. In et su se combinent avec l’article : in + il = nel, in + la = nella, su + il = sul, su + la = sulla. Avec les pièces de la maison, on utilise in sans article : in cucina.",
+    "712a1f829d": "Dans la chambre, il y a un lit.",
+    "21101681de": "Il y a deux chaises.",
+    "26f15ecf4b": "Le livre est sur la table.",
+    "b61071ff60": "la chambre",
+    "cbb0e40889": "la chambre à coucher",
+    "b1d9f25b1b": "",
+    "4e7bb84c19": "Ma chambre est petite.",
+    "91ca29a365": "la cuisine",
+    "e85ce3b4e2": "Je suis dans la cuisine.",
+    "cffd67ea70": "la salle de bain",
+    "7eef9f7570": "La salle de bain est ici.",
+    "d3cb0b473d": "le salon",
+    "e0c7f694ff": "la salle de séjour",
+    "d34291d20c": "le séjour",
+    "a93fcdf7db": "",
+    "9db4e00fb5": "Ma mère est dans le salon.",
+    "73e29454bd": "la table",
+    "80d7e5aa33": "la chaise",
+    "8edc043893": "le lit",
+    "a6c654be62": "le canapé",
+    "dca08d15c7": "le sofa",
+    "e79a24d46f": "Le canapé est grand.",
+    "67a6ddae1c": "la fenêtre",
+    "d5a74f259c": "La fenêtre est ouverte.",
+    "5bdd32b21b": "la porte",
+    "4846d52bfd": "La porte est blanche.",
+    "c5fa8aba36": "le sac",
+    "87d3b9ce32": "le sac à main",
+    "b082ec6f02": "Le téléphone est dans le sac.",
+    "fac62aa044": "le tiroir",
+    "7de2664d18": "Les clés sont dans le tiroir.",
+    "9a283ba075": "il y a (une chose)",
+    "0c3960450e": "Il y a un canapé.",
+    "4acfbae839": "il y a (plusieurs choses)",
+    "b68ad20fac": "Il y a trois chaises.",
+    "dbd3a49d0d": "dans",
+    "a18f3f83e7": "dans le (in + il)",
+    "70cb1b5132": "dans la (in + la)",
+    "ee4dd5b8d1": "sur le (su + il)",
+    "c2b58397b6": "sur la (su + la)",
+    "cee6883f6d": "Le stylo est sur la chaise.",
+    "cd8781997b": "où",
+    "79e6218227": "Où sont les clés ?",
+    "fa8d033279": "Le stanze",
+    "1e397f061d": "Nommer les pièces de la maison.",
+    "9fac7476dc": "Pour dire dans quelle pièce de la maison tu es, on utilise in sans article : in cucina, in bagno, in camera. Attention : camera, c’est la chambre, pas une caméra ni un appareil photo.",
+    "4c63f185f4": "Tu nommes les pièces de la maison.",
+    "e7769bca06": "Tu dis où tu es avec in + pièce.",
+    "f89f614dc7": "Que veut dire « cucina » ?",
+    "e9cddd3118": "Que veut dire « camera » ?",
+    "74ccc151d5": "Camera, c’est la chambre. L’appareil photo se dit macchina fotografica.",
+    "ab3edc226e": "Je suis dans la salle de bain.",
+    "4de6d28b85": "Avec les pièces de la maison, on met in sans article : in bagno.",
+    "c17e4607f9": "Sono veut dire « je suis », comme en français.",
+    "ff316254bc": "Mon père est dans le salon.",
+    "443f71e543": "I mobili",
+    "5a711a4265": "Nommer les meubles et les éléments d’une pièce.",
+    "dd4658a611": "Tavolo, c’est la table ; sedia, la chaise ; letto, le lit ; divano, le canapé. Attention au genre : il tavolo est masculin, alors que « la table » est féminin. Finestra (fenêtre) et porta (porte) sont féminins, comme en français.",
+    "5900b3cae3": "Le lit est grand.",
+    "1c4734f43e": "Tu nommes six meubles et éléments de la maison.",
+    "d773bc1cee": "Tu sais que tavolo, c’est la table.",
+    "47302895c5": "Que veut dire « tavolo » ?",
+    "60fc6cfcca": "La chaise",
+    "1510b633d8": "La porte et la fenêtre",
+    "cf7a65be40": "C'è, ci sono",
+    "4c5fe84396": "C'è veut dire « il y a » avec une chose, et ci sono avec plusieurs : c'è un divano, ci sono due sedie. Pour poser la question, il suffit du point d’interrogation : c'è un bagno?",
+    "551b324430": "Dans la cuisine, il y a quatre chaises.",
+    "212073bb06": "Tu dis ce qu’il y a avec c'è et ci sono.",
+    "dd32dcfa1f": "Tu demandes s’il y a quelque chose : c'è…?",
+    "d928f41fa5": "Que veut dire « c'è » ?",
+    "ca04b25079": "Dans le salon, il y a un canapé.",
+    "e29b34b75b": "Dans la cuisine, il y a deux fenêtres.",
+    "fad74b4278": "Avec plusieurs choses : ci sono.",
+    "be1b1bfb81": "Il y a une table.",
+    "a3ea7c6c70": "Tavolo est masculin : un tavolo (même si « table » est féminin en français).",
+    "9e32351899": "Il y a deux lits.",
+    "1fa3dbb34a": "Letto → letti au pluriel.",
+    "a81d1c6f5e": "Nel, nella",
+    "9ff066a92d": "Dire dans quoi se trouve une chose.",
+    "85df94f0fa": "Avec un objet précis, in se combine avec l’article, un peu comme à + le = « au » en français : in + il = nel, in + la = nella (et in + lo = nello). Avec les pièces, in suffit : in cucina.",
+    "bec9bcca12": "Tu dis où se trouve une chose avec nel et nella.",
+    "99ebcb8179": "Tu utilises in seul avec les pièces.",
+    "df1e52edc9": "Que veut dire « borsa » ?",
+    "fd1c4fdf86": "Que veut dire « cassetto » ?",
+    "bfc1878e7a": "Le livre est dans le sac.",
+    "4a3fdb900e": "Borsa est féminin (même si « sac » est masculin) : in + la = nella.",
+    "432fa8b2b7": "Cassetto est masculin : in + il = nel.",
+    "e9e9cb6950": "nel",
+    "dac46552c7": "nella",
+    "1a4fb3933b": "nello",
+    "c97665a401": "nell'",
+    "0760643b89": "Ici, sono veut dire « (elles) sont » : le même mot sert pour « je suis » et pour « ils / elles sont ».",
+    "2b5101db31": "La clé est dans le sac.",
+    "24135852d3": "Sul, sulla. Dove?",
+    "1438a6b165": "Demander où se trouve une chose et dire qu’elle est sur une autre.",
+    "4377a08eb5": "Su veut dire « sur » et se combine aussi avec l’article : su + il = sul, su + la = sulla. Pour demander où se trouve une chose : dov'è…? (dove + è) ; avec plusieurs choses, dove sono…?",
+    "ee4860d35b": "Où est la clé ? Elle est sur la chaise.",
+    "eabed68feb": "Tu demandes où se trouve une chose avec dov'è…?",
+    "9e7e242c88": "Tu dis qu’une chose est sur une autre avec sul et sulla.",
+    "4fbeff37d5": "Que veut dire « dove » ?",
+    "9030c4df6a": "quoi",
+    "e311c57df6": "quand",
+    "a429cf1061": "comment",
+    "e2bf2919a2": "Tavolo est masculin : su + il = sul.",
+    "9319301756": "Sedia est féminin : su + la = sulla.",
+    "fa1c218d32": "sur le",
+    "7ca127448e": "sur la",
+    "d3e6fdb6af": "dans le",
+    "df16fa15dd": "dans la",
+    "a0a973789f": "Où est le livre ? (Réponds qu’il est sur la table.)",
+    "8be9bf454a": "Le téléphone est sur le lit.",
+    "b350632d9d": "Ta maison",
+    "13b6221f3f": "Décris ta maison ou ton appartement : quelles pièces il y a et ce qu’il y a dans chacune.",
+    "b2d621cc48": "Tu dis ce qu’il y a avec c'è ou ci sono",
+    "aa852a7cd1": "Tu nommes une pièce avec nel / nella (nel soggiorno, nella cucina…)",
+    "da84bfd4b4": "J’utilise c'è avec une chose et ci sono avec plusieurs.",
+    "a3c12e11bf": "J’utilise nel et nella avec les pièces."
+  },
+  "accepted": {
+    "camera": [
+      "chambre",
+      "la pièce"
+    ],
+    "cucina": [
+      "cuisine"
+    ],
+    "bagno": [
+      "salle de bain",
+      "la salle de bains"
+    ],
+    "soggiorno": [
+      "salon",
+      "le séjour"
+    ],
+    "tavolo": [
+      "table"
+    ],
+    "sedia": [
+      "chaise"
+    ],
+    "letto": [
+      "lit"
+    ],
+    "divano": [
+      "canapé",
+      "le sofa"
+    ],
+    "finestra": [
+      "fenêtre"
+    ],
+    "porta": [
+      "porte"
+    ],
+    "borsa": [
+      "sac",
+      "le sac à main"
+    ],
+    "cassetto": [
+      "tiroir"
+    ],
+    "c'è": [
+      "il y a"
+    ],
+    "ci sono": [
+      "il y a"
+    ],
+    "in": [
+      "en",
+      "à"
+    ],
+    "nel": [
+      "dans le"
+    ],
+    "nella": [
+      "dans la"
+    ],
+    "sul": [
+      "sur le"
+    ],
+    "sulla": [
+      "sur la"
+    ]
+  },
+  "notes": "En la escritura (aa852a7cd1, a3c12e11bf) el español pide «nel / nella con las habitaciones» (nel soggiorno, nella cucina), pero las lecciones enseñan in sin artículo con las habitaciones (in cucina) y «in solo con las habitaciones»: contradicción del original, traducida tal cual. Se quitó la aclaración «sono = soy y también estoy» (en francés «je suis» ya cubre ambos). Se agregó la diferencia de género il tavolo / la table y la borsa / le sac."
+}

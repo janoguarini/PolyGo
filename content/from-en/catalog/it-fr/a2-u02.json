@@ -1,0 +1,1425 @@
+{
+ "unit": "a2-u02",
+ "level": "A2",
+ "titleTarget": "Viaggi",
+ "strings": [
+  {
+   "id": "f9d45bddd7",
+   "es": "Viajes",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Viaggi"
+  },
+  {
+   "id": "23ee6ce45d",
+   "es": "Contar un viaje con el passato prossimo con essere (sono partito, siamo arrivati), entender el aeropuerto y decir hace cuánto pasó algo.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "2566243547",
+   "es": "Puedes contar un viaje (cuándo saliste y llegaste, dónde estuviste y cuánto te quedaste), entender anuncios del aeropuerto y decir hace cuánto pasó algo (due anni fa).",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "494747d8c4",
+   "es": "Passato prossimo con essere",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "f2b9e00e5b",
+   "es": "Los verbos de movimiento y de cambio de lugar forman el passato prossimo con essere: andare, partire, arrivare, tornare, uscire, salire, scendere, rimanere. Con essere el participio concuerda como un adjetivo: sono arrivato (él), sono arrivata (ella), siamo arrivati, siamo arrivate. Essere y stare comparten participio: sono stato = «estuve» o «fui». Ojo: salire es «subir» y uscire es «salir». Fa después del tiempo es «hace»: due anni fa.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "9a9a860f40",
+   "es": "Salí de Buenos Aires a las diez.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Sono partita da Buenos Aires alle dieci."
+  },
+  {
+   "id": "dae809bdbe",
+   "es": "Estuvimos en el mar todos los días.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Siamo stati al mare tutti i giorni."
+  },
+  {
+   "id": "8666b49294",
+   "es": "Subí al tren hace dos horas.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Sono salito sul treno due ore fa."
+  },
+  {
+   "id": "81b26fadd1",
+   "es": "partí",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "sono partito"
+  },
+  {
+   "id": "a4ba592368",
+   "es": "Partí a las diez.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sono partito alle dieci."
+  },
+  {
+   "id": "5b1463aade",
+   "es": "llegué",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "sono arrivato"
+  },
+  {
+   "id": "c2489b0fa1",
+   "es": "Llegué a Roma ayer.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Sono arrivato a Roma ieri."
+  },
+  {
+   "id": "f6c56ffbc4",
+   "es": "volví",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "sono tornato"
+  },
+  {
+   "id": "81d62821de",
+   "es": "regresé",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sono tornato"
+  },
+  {
+   "id": "8639402546",
+   "es": "Volví a casa a las once.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sono tornato a casa alle undici."
+  },
+  {
+   "id": "8d7161d7ec",
+   "es": "fuimos",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "siamo andati"
+  },
+  {
+   "id": "d48c87f621",
+   "es": "Fuimos al mar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Siamo andati al mare."
+  },
+  {
+   "id": "89da15a63c",
+   "es": "estuve",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "sono stato"
+  },
+  {
+   "id": "38cf2e6e5b",
+   "es": "Estuve en Florencia.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sono stato a Firenze."
+  },
+  {
+   "id": "b4e483047a",
+   "es": "me quedé",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "sono rimasto"
+  },
+  {
+   "id": "d50fc2834f",
+   "es": "Me quedé en casa.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Sono rimasto a casa."
+  },
+  {
+   "id": "f96029b273",
+   "es": "salí",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "sono uscito"
+  },
+  {
+   "id": "834a173f0b",
+   "es": "Salí con Sara.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sono uscito con Sara."
+  },
+  {
+   "id": "0aeafa4561",
+   "es": "subí",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "sono salito"
+  },
+  {
+   "id": "bd6a7225f0",
+   "es": "Subí al tren.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sono salito sul treno."
+  },
+  {
+   "id": "6ebb037b9c",
+   "es": "bajé",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "sono sceso"
+  },
+  {
+   "id": "7f028e82ad",
+   "es": "me bajé",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sono sceso"
+  },
+  {
+   "id": "2affa3dbda",
+   "es": "Bajé en la plaza.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sono sceso in piazza."
+  },
+  {
+   "id": "990bfdda5c",
+   "es": "viaje",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "viaggio"
+  },
+  {
+   "id": "690e03a352",
+   "es": "El viaje es largo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il viaggio è lungo."
+  },
+  {
+   "id": "f8d4774c04",
+   "es": "maleta",
+   "kinds": [
+    "word.translation",
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "valigia"
+  },
+  {
+   "id": "572266cc64",
+   "es": "valija",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "valigia"
+  },
+  {
+   "id": "6538fa8efc",
+   "es": "Mi maleta es roja.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "La mia valigia è rossa."
+  },
+  {
+   "id": "3a7c5b16ac",
+   "es": "avión",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "aereo"
+  },
+  {
+   "id": "68d9d43a71",
+   "es": "Voy a Roma en avión.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vado a Roma in aereo."
+  },
+  {
+   "id": "a191b1334e",
+   "es": "aeropuerto",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "aeroporto"
+  },
+  {
+   "id": "1dd2bce98e",
+   "es": "El aeropuerto está lejos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "L’aeroporto è lontano."
+  },
+  {
+   "id": "96fc6b4832",
+   "es": "vuelo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "volo"
+  },
+  {
+   "id": "f4459b9b3e",
+   "es": "El vuelo sale a las diez.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il volo parte alle dieci."
+  },
+  {
+   "id": "94633901c3",
+   "es": "vacaciones",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "vacanza"
+  },
+  {
+   "id": "42fd2f8e24",
+   "es": "Estoy de vacaciones.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sono in vacanza."
+  },
+  {
+   "id": "97f8082367",
+   "es": "hace (… tiempo)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "fa"
+  },
+  {
+   "id": "bdef2a7f65",
+   "es": "hace",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "fa"
+  },
+  {
+   "id": "18b110c7e4",
+   "es": "Llegué hace dos días.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sono arrivato due giorni fa."
+  },
+  {
+   "id": "547f86f92f",
+   "es": "Sono partito, sono arrivato",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "eee02629a2",
+   "es": "Contar salidas y llegadas con essere.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6de080b828",
+   "es": "Con los verbos de movimiento (andare, partire, arrivare, tornare) el passato prossimo va con essere, y el participio concuerda como un adjetivo: sono arrivato (él), sono arrivata (ella), siamo arrivati.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "041fd60ce9",
+   "es": "Fuimos a Nápoles en tren.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Siamo andati a Napoli in treno."
+  },
+  {
+   "id": "1fa42d16cc",
+   "es": "Usas essere con partire, arrivare, tornare y andare.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "72a9ca9f89",
+   "es": "Haces concordar el participio: arrivato, arrivata, arrivati.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e84ab5854f",
+   "es": "¿Qué significa «sono arrivato»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5703cf556e",
+   "es": "Giulia llegó ayer.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Giulia è arrivata ieri."
+  },
+  {
+   "id": "3f52bca741",
+   "es": "Con essere el participio concuerda: Giulia è arrivata.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "arrivata"
+  },
+  {
+   "id": "86f53ab007",
+   "es": "Ayer volví a casa a las once.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ieri sono tornato a casa alle undici."
+  },
+  {
+   "id": "3c2c96ef48",
+   "es": "Tornare forma el pasado con essere: sono tornato.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sono"
+  },
+  {
+   "id": "cd653e0e47",
+   "es": "Partí a las diez de la noche.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sono partito alle dieci di sera."
+  },
+  {
+   "id": "bd9b73e1a5",
+   "es": "¿Cuándo llegaste? (Responde que llegaste ayer.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quando sei arrivato?"
+  },
+  {
+   "id": "10abce72d3",
+   "es": "Volvimos a casa en tren.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Siamo tornati a casa in treno."
+  },
+  {
+   "id": "de4286d679",
+   "es": "Il viaggio, l'aeroporto",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d158d6efb5",
+   "es": "Usar el vocabulario del viaje y entender anuncios del aeropuerto.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2818e04b49",
+   "es": "Para viajar: il viaggio, la valigia (la maleta), l’aereo, l’aeroporto y il volo (el vuelo). En los anuncios vas a oír parte (sale) y in ritardo (demorado).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "64908bb182",
+   "es": "El vuelo sale a las once.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Il volo parte alle undici."
+  },
+  {
+   "id": "0c76e6014f",
+   "es": "Nombras el aereo, la valigia y il volo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a4e05ad0e1",
+   "es": "Entiendes un anuncio de salida o de demora.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "788083c44c",
+   "es": "Tomé el avión a Roma.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ho preso l'aereo per Roma."
+  },
+  {
+   "id": "48fc981dee",
+   "es": "Anuncios por los altavoces de un aeropuerto italiano.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u2-aeroporto"
+  },
+  {
+   "id": "79801aaa84",
+   "es": "Altoparlante",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.a2-u2-aeroporto"
+  },
+  {
+   "id": "0f1dbcc439",
+   "es": "¿A qué hora sale el vuelo a Madrid?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u2-aeroporto"
+  },
+  {
+   "id": "0eacc830f0",
+   "es": "A las once y media",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u2-aeroporto"
+  },
+  {
+   "id": "f9747df16b",
+   "es": "A las doce",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fa0f55a1b7",
+   "es": "A las once y cuarto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1930c9a003",
+   "es": "Con una hora de demora",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "88fd30daf9",
+   "es": "El anuncio dice: «Il volo per Madrid parte alle undici e mezza».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u2-aeroporto"
+  },
+  {
+   "id": "13e213c6e0",
+   "es": "¿Qué pasa con el vuelo a Londres?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u2-aeroporto"
+  },
+  {
+   "id": "df6557aad8",
+   "es": "Está demorado una hora",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u2-aeroporto"
+  },
+  {
+   "id": "5ecb4d9b2d",
+   "es": "Sale a las once",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c4df013d5a",
+   "es": "Está cancelado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d59a72a5b3",
+   "es": "Sale por la puerta doce",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2586c641a4",
+   "es": "El anuncio dice: «Il volo per Londra è in ritardo di un’ora».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u2-aeroporto"
+  },
+  {
+   "id": "75bca6284b",
+   "es": "¿Cómo fuiste a Roma? (Responde que fuiste en avión.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Come sei andato a Roma?"
+  },
+  {
+   "id": "067c398713",
+   "es": "Sono stato, sono rimasto",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c1e680df6c",
+   "es": "Decir dónde estuviste y cuánto te quedaste.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "dce61bf1d7",
+   "es": "Essere y stare comparten participio: sono stato es «estuve» o «fui» (sono stato a Firenze). Rimanere (quedarse) da rimasto: sono rimasto a casa. Los dos van con essere.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "61906c4411",
+   "es": "Estuvimos de vacaciones en Sicilia.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Siamo stati in vacanza in Sicilia."
+  },
+  {
+   "id": "786f8dae20",
+   "es": "El domingo me quedé en casa.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Domenica sono rimasta a casa."
+  },
+  {
+   "id": "91b441ab08",
+   "es": "Dices dónde estuviste: sono stato / stata.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "104d4cd4d9",
+   "es": "Dices que te quedaste: sono rimasto / rimasta.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "326cac7e68",
+   "es": "¿Qué significa «sono stato»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "44ceae1acc",
+   "es": "estoy",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "49eaab7e75",
+   "es": "era",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bb6ee1595f",
+   "es": "¿Qué significa «sono rimasto»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4d39de1069",
+   "es": "Marco estuvo tres semanas en Florencia.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Marco è stato a Firenze tre settimane."
+  },
+  {
+   "id": "4795ad5170",
+   "es": "El domingo Paolo se quedó en casa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Domenica Paolo è rimasto a casa."
+  },
+  {
+   "id": "1a3e04da59",
+   "es": "Giulia acaba de llegar a Roma y Paolo la llama.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u2-viaggio"
+  },
+  {
+   "id": "715159bcf5",
+   "es": "¿Cómo fue el viaje de Giulia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u2-viaggio"
+  },
+  {
+   "id": "28bccf11ad",
+   "es": "Largo: salió de Buenos Aires a las diez de la noche",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u2-viaggio"
+  },
+  {
+   "id": "65e7babc4a",
+   "es": "Corto y tranquilo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c405446397",
+   "es": "Largo: salió de Roma a las cinco",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0a5cf2ecb7",
+   "es": "Cómodo: llegó la misma noche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9ecc5a00dd",
+   "es": "Giulia dice: «Lungo! Sono partita da Buenos Aires alle dieci di sera».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u2-viaggio"
+  },
+  {
+   "id": "d953206bf7",
+   "es": "¿Qué problema tuvo Giulia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u2-viaggio"
+  },
+  {
+   "id": "a9fc1c2cd4",
+   "es": "Su maleta llegó dos días después",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u2-viaggio"
+  },
+  {
+   "id": "1cd30af02d",
+   "es": "Perdió el vuelo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0af93889e6",
+   "es": "Llegó dos días tarde",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3220ea5ccd",
+   "es": "Se quedó en Buenos Aires",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ac568eb1bb",
+   "es": "Giulia dice: «la mia valigia è arrivata due giorni dopo!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u2-viaggio"
+  },
+  {
+   "id": "dc81754c29",
+   "es": "Estuvimos de vacaciones en el mar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Siamo stati in vacanza al mare."
+  },
+  {
+   "id": "ccd8d03590",
+   "es": "¿Dónde estuviste de vacaciones? (Responde que estuviste en Sicilia.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Dove sei stato in vacanza?"
+  },
+  {
+   "id": "4e13298831",
+   "es": "Salire, scendere, uscire",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b1cdffb3a7",
+   "es": "No confundir salire con «salir».",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6e7f4adf77",
+   "es": "Ojo con el falso amigo: salire es «subir» (sono salito sul treno) y scendere es «bajar» (sono sceso dall’autobus). «Salir» es uscire: sono uscito con gli amici. Todos van con essere.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5581020335",
+   "es": "Subí al tren en Milán.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Sono salito sul treno a Milano."
+  },
+  {
+   "id": "8618114b16",
+   "es": "Anoche salí con Sara.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ieri sera sono uscita con Sara."
+  },
+  {
+   "id": "f24e899aae",
+   "es": "Sabes que salire es «subir».",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "807bf0b8ae",
+   "es": "Dices «salí» con sono uscito / uscita.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f8b4fb39f6",
+   "es": "¿Qué significa «sono salito»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f95eaadf54",
+   "es": "Falso amigo: salire es «subir». «Salir» es uscire.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sono salito"
+  },
+  {
+   "id": "17dd7bb03a",
+   "es": "¿Qué significa «sono uscito»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5daa153b54",
+   "es": "Me bajé del autobús en la plaza.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sono sceso dall'autobus in piazza."
+  },
+  {
+   "id": "bef0e30ff1",
+   "es": "Marta e Ivan le mandan una postal a una amiga desde Sicilia.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u2-cartolina"
+  },
+  {
+   "id": "15538bef16",
+   "es": "¿Qué hicieron Marta e Ivan ayer?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u2-cartolina"
+  },
+  {
+   "id": "6aee0a284d",
+   "es": "Subieron al Etna",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u2-cartolina"
+  },
+  {
+   "id": "dfa3e6fdc5",
+   "es": "Salieron del Etna",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f74a96e641",
+   "es": "Bajaron al mar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "61240c8c39",
+   "es": "Volvieron a casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d494b2370a",
+   "es": "Escriben: «ieri siamo saliti sull’Etna!» (salire = subir).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u2-cartolina"
+  },
+  {
+   "id": "c846833c67",
+   "es": "¿Dónde estuvieron todos los días?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u2-cartolina"
+  },
+  {
+   "id": "58754de1f1",
+   "es": "En el mar",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u2-cartolina"
+  },
+  {
+   "id": "b3f2953768",
+   "es": "En el Etna",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ccab189fef",
+   "es": "En la casa de Laura",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "55f17f081c",
+   "es": "En Palermo, en el hotel",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b58d41f8fb",
+   "es": "Escriben: «Siamo stati al mare tutti i giorni».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u2-cartolina"
+  },
+  {
+   "id": "e8ae570e17",
+   "es": "¿Cuándo vuelven a casa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u2-cartolina"
+  },
+  {
+   "id": "502e9055ab",
+   "es": "El martes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "63d2779423",
+   "es": "Mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "502a8bdd0a",
+   "es": "Dentro de un mes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c134a2272a",
+   "es": "Escriben: «Torniamo a casa domenica».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u2-cartolina"
+  },
+  {
+   "id": "c5156f7cd3",
+   "es": "¿Saliste anoche? (Responde que no, que te quedaste en casa.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sei uscito ieri sera?"
+  },
+  {
+   "id": "9fff6ef151",
+   "es": "Subimos a la montaña.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Siamo saliti in montagna."
+  },
+  {
+   "id": "c88260a45b",
+   "es": "Dieci anni fa",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f4baea53ce",
+   "es": "Decir hace cuánto pasó algo y entender el relato de un viaje.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "036aa3efae",
+   "es": "Fa, después de una cantidad de tiempo, es «hace»: due anni fa (hace dos años), una settimana fa (hace una semana). Va al final: sono arrivato tre giorni fa.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4b6500c981",
+   "es": "Fui a Italia hace diez años.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Sono andato in Italia dieci anni fa."
+  },
+  {
+   "id": "530fec35e6",
+   "es": "Partimos hace dos días.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Siamo partiti due giorni fa."
+  },
+  {
+   "id": "28e59e5ca5",
+   "es": "Dices hace cuánto con … fa.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "965a584bae",
+   "es": "Entiendes un relato de viaje en pasado.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6b060386f5",
+   "es": "¿Qué significa «due anni fa»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e5c18a3e1c",
+   "es": "hace dos años",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "due anni fa"
+  },
+  {
+   "id": "a6703019e0",
+   "es": "dentro de dos años",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "54bbd95d98",
+   "es": "dos años después",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1c346aab39",
+   "es": "tiene dos años",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "223c7b8a91",
+   "es": "Fui a Italia hace tres años.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sono andato in Italia tre anni fa."
+  },
+  {
+   "id": "8d681ce591",
+   "es": "«Hace tres años» es tre anni fa: fa va al final.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fa"
+  },
+  {
+   "id": "2a10157a6e",
+   "es": "Diego recuerda en un foro de viajeros su primer viaje.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u2-primo-viaggio"
+  },
+  {
+   "id": "bc2890609a",
+   "es": "¿Cuándo fue Diego a Italia por primera vez?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u2-primo-viaggio"
+  },
+  {
+   "id": "43bc43015e",
+   "es": "Hace diez años",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u2-primo-viaggio"
+  },
+  {
+   "id": "bf4c3f5c5b",
+   "es": "El año pasado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "37c869e2b3",
+   "es": "Hace tres semanas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "381254096a",
+   "es": "Dentro de diez años",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "967233a550",
+   "es": "Diego escribe: «Dieci anni fa sono andato in Italia per la prima volta».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u2-primo-viaggio"
+  },
+  {
+   "id": "631bb11498",
+   "es": "¿Dónde se quedó?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u2-primo-viaggio"
+  },
+  {
+   "id": "5316dcd473",
+   "es": "En Florencia, en la casa de su tía, tres semanas",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u2-primo-viaggio"
+  },
+  {
+   "id": "02c0cdfddd",
+   "es": "En un hotel de Florencia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "892245be8c",
+   "es": "En Roma, tres días",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "779ec663ee",
+   "es": "Diego escribe: «Sono rimasto tre settimane a Firenze, da mia zia».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u2-primo-viaggio"
+  },
+  {
+   "id": "a683e0f2a9",
+   "es": "¿Qué se trajo Diego de ese viaje?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u2-primo-viaggio"
+  },
+  {
+   "id": "4f37d31de6",
+   "es": "Muchos amigos nuevos",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u2-primo-viaggio"
+  },
+  {
+   "id": "def926fbea",
+   "es": "Una maleta nueva",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b48f44f310",
+   "es": "Muchos libros",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1cb772bea2",
+   "es": "Nada: no salió nunca",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "27f52343d0",
+   "es": "Diego escribe: «Sono uscito tutte le sere e sono tornato a casa con tanti amici nuovi».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u2-primo-viaggio"
+  },
+  {
+   "id": "7f18ca4bf2",
+   "es": "¿Cuándo llegaste a Italia? (Responde que llegaste hace dos semanas.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quando sei arrivato in Italia?"
+  },
+  {
+   "id": "83d9223580",
+   "es": "Volví hace una semana.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Sono tornato una settimana fa."
+  },
+  {
+   "id": "2bfa177ecc",
+   "es": "Un viaje",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "7ba9e39cef",
+   "es": "Cuenta un viaje: adónde fuiste, cuándo, cuánto te quedaste y cuándo volviste.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "b7b1edb723",
+   "es": "Usas el passato prossimo con essere (sono andata, siamo partiti…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "3cb1ee2516",
+   "es": "Dices hace cuánto con fa (due anni fa…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "70e802fa77",
+   "es": "Uso essere con andare, partire, tornare.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "0b6225a883",
+   "es": "Hago concordar el participio (andata, partite).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "it.stim.a2-u2-aeroporto": {
+   "setting": "Anuncios por los altavoces de un aeropuerto italiano.",
+   "lines": [
+    "Altoparlante: Attenzione, prego. Il volo per Madrid parte alle undici e mezza.",
+    "Altoparlante: Il volo per Londra è in ritardo di un’ora.",
+    "Altoparlante: I passeggeri del volo per Palermo devono andare al gate dodici."
+   ]
+  },
+  "it.stim.a2-u2-viaggio": {
+   "setting": "Giulia acaba de llegar a Roma y Paolo la llama.",
+   "lines": [
+    "Paolo: Allora, com’è stato il viaggio?",
+    "Giulia: Lungo! Sono partita da Buenos Aires alle dieci di sera.",
+    "Paolo: E quando sei arrivata a Roma?",
+    "Giulia: Il giorno dopo, alle cinque. Ma la mia valigia è arrivata due giorni dopo!",
+    "Paolo: Che sfortuna!"
+   ]
+  },
+  "it.stim.a2-u2-cartolina": {
+   "setting": "Marta e Ivan le mandan una postal a una amiga desde Sicilia.",
+   "lines": [
+    "Cara Laura, siamo arrivati a Palermo martedì.",
+    "Siamo stati al mare tutti i giorni e ieri siamo saliti sull’Etna!",
+    "Il cibo è buonissimo. Torniamo a casa domenica.",
+    "Baci, Marta e Ivan"
+   ]
+  },
+  "it.stim.a2-u2-primo-viaggio": {
+   "setting": "Diego recuerda en un foro de viajeros su primer viaje.",
+   "lines": [
+    "Dieci anni fa sono andato in Italia per la prima volta.",
+    "Sono rimasto tre settimane a Firenze, da mia zia.",
+    "Sono uscito tutte le sere e sono tornato a casa con tanti amici nuovi."
+   ]
+  }
+ }
+}

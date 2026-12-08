@@ -1,0 +1,163 @@
+{
+  "unit": "a1-u07",
+  "strings": {
+    "4049164653": "Un caffè!",
+    "28feb42e8e": "Au bar",
+    "ac9873b347": "Commander à boire et à manger dans un bar italien, avec ou sans sucre, et demander l’addition.",
+    "b87a75d67d": "Tu sais commander dans un bar avec vorrei, prendo ou per me, dire avec ou sans quoi tu le veux et demander l’addition.",
+    "18b87ccf17": "Commander avec vorrei, prendo et per me",
+    "ad9a40e64b": "Vorrei (« je voudrais ») est la façon polie de commander. Prendo (« je prends ») est tout aussi courant entre amis ou au comptoir. Per me… (« pour moi… ») permet de commander sans verbe.",
+    "34966cfda8": "Je voudrais un cappuccino, s’il vous plaît.",
+    "abe84bf2a0": "Moi, je prends un café.",
+    "7ad488f6f5": "Pour moi, une glace.",
+    "850f7dc439": "le café",
+    "96b9e956a1": "le cappuccino",
+    "1fadcb9b78": "Un cappuccino et un croissant.",
+    "7e6e466f7e": "le thé",
+    "6b03220461": "Un thé sans sucre.",
+    "25e4131c13": "le lait",
+    "8b78bd0b37": "Un café au lait.",
+    "5f1da0912e": "l’eau",
+    "cdc1144a11": "Je voudrais une eau.",
+    "fff4133fd0": "le jus d’orange",
+    "68becc2186": "Je voudrais un jus d’orange.",
+    "0a8a29ef68": "le sucre",
+    "127ce47679": "Sans sucre, merci.",
+    "fbb1eeb89d": "le croissant",
+    "02cb4af577": "",
+    "b849d65f01": "le sandwich",
+    "15332067c6": "",
+    "8f5c570f55": "le petit pain",
+    "a9d31ca25f": "Je voudrais un sandwich.",
+    "ae81073ffc": "la glace",
+    "f02915974d": "je voudrais",
+    "d6a5c28d73": "j’aimerais",
+    "ff97f5ace9": "Je voudrais un sandwich, s’il vous plaît.",
+    "c412286dff": "je prends",
+    "05053182f8": "je commande",
+    "0af1c77ef1": "je vais prendre",
+    "08bf689a6f": "pour moi",
+    "dcd306f2e0": "Pour moi, un cappuccino.",
+    "cccc68c792": "sans",
+    "360c1c6fc1": "Un café sans sucre.",
+    "1d281b3306": "bon",
+    "3ea7bee855": "délicieux",
+    "2917f91a40": "La glace est très bonne !",
+    "d7d37e8943": "l’addition",
+    "dce9095fb3": "L’addition, s’il vous plaît.",
+    "e5502df274": "voici",
+    "4d3c92eeab": "tiens",
+    "4ed3164abc": "voilà",
+    "94a7ef37d6": "tenez",
+    "7c71075a6b": "Voici votre café.",
+    "b042cde294": "Nommer ce qu’on boit dans un bar italien.",
+    "5d1afa9139": "En Italie, un caffè, c’est un petit expresso. Le cappuccino contient du lait et se boit le matin avec un cornetto. Attention : latte veut dire « lait » ; si tu commandes « un latte », on te sert un verre de lait.",
+    "5206c7d3b2": "Tu nommes ce qu’on boit dans un bar.",
+    "9fe8620620": "Tu sais que latte veut dire « lait ».",
+    "7cfb7ad150": "Que veut dire « latte » ?",
+    "c2b110ecef": "Latte, c’est le lait. Le café au lait se dit caffellatte.",
+    "1347d1f5c3": "Un thé, s’il vous plaît.",
+    "fe0dd21266": "Un cappuccino et un croissant",
+    "1c8cf5e1f1": "Cornetto est masculin : un cornetto.",
+    "99776e2794": "Vorrei…",
+    "b2c6567469": "Commander poliment.",
+    "cc55ffe642": "Vorrei veut dire « je voudrais » : c’est la façon polie de commander. Vorrei un panino, per favore. Acqua est féminin et commence par une voyelle : un'acqua.",
+    "2525cae24d": "Tu commandes avec vorrei.",
+    "17fa151f82": "Tu nommes l’eau, le jus et le sandwich.",
+    "d9eed7ba7d": "Que veut dire « vorrei » ?",
+    "218a001658": "Que veut dire « acqua » ?",
+    "2cccebc1ef": "Je voudrais un jus d’orange, s’il vous plaît.",
+    "ab7f7a6eb6": "Acqua est féminin et commence par une voyelle : un'acqua.",
+    "6eb04a542b": "Prendo… Per me…",
+    "437f9a585e": "Commander avec prendo et per me.",
+    "82d5dd9e12": "Prendo (« je prends ») est une autre façon très courante de commander, comme en français : io prendo un caffè. Per me… (« pour moi… ») permet de commander sans verbe, comme en français.",
+    "59ce0ef27d": "Moi, je prends une glace.",
+    "a729092553": "Tu commandes avec prendo.",
+    "60b969e6a7": "Tu commandes avec per me…, sans verbe.",
+    "adec075ab9": "Que veut dire « prendo » ?",
+    "ec1e620ea0": "Que veut dire « per me » ?",
+    "5e199e7fd5": "pour toi",
+    "76f1375679": "Pour moi, un cappuccino et un croissant.",
+    "5801aa321f": "Tu prends quoi ? (Réponds que tu prends une glace.)",
+    "19b3ca8216": "Pour moi, un café.",
+    "2a26f33381": "Con o senza?",
+    "ff7ab72593": "Dire avec ou sans quoi tu le veux, et si c’est bon.",
+    "4a9e217e62": "Senza veut dire « sans », et « avec » se dit con. Pour la nourriture, « bon » se dit buono : il gelato è buono. Bene veut dire « bien » (sto bene) : on ne l’utilise pas pour la nourriture.",
+    "bebebaa9ea": "Tu commandes avec con ou senza.",
+    "b804533c4c": "Tu dis que quelque chose est bon avec buono.",
+    "7a884a364c": "Que veut dire « senza » ?",
+    "1143da2bc5": "avec",
+    "c7ddcb6bb1": "Que veut dire « zucchero » ?",
+    "da607ca3e9": "Le croissant est très bon !",
+    "9b2dd97885": "Pour la nourriture, on utilise buono, et cornetto est masculin : buono. Bene veut dire « bien ».",
+    "6de572b6a7": "Un thé sans sucre, s’il vous plaît.",
+    "5ed0267a21": "Il conto, per favore",
+    "83bfcf88f9": "Demander l’addition et comprendre quand on te donne quelque chose.",
+    "877ac36853": "Pour payer : il conto, per favore. Quand on te tend quelque chose, on te dit ecco (« voici »). Dans beaucoup de bars italiens, on paie d’abord à la caisse, puis on commande au comptoir.",
+    "677c4bd3a6": "Tu demandes l’addition.",
+    "1c41ab8138": "Tu comprends ecco quand on te donne quelque chose.",
+    "a199638ed1": "Que veut dire « il conto » ?",
+    "44eaf92e41": "le conte",
+    "81a31906a2": "le repas",
+    "e36ce962c8": "le numéro",
+    "8703432609": "Conto, c’est l’addition, pas « le conte » : un conte se dit racconto ou fiaba.",
+    "84094d2800": "Que veut dire « ecco » ?",
+    "1b0a45a74e": "Voici le cappuccino.",
+    "6b0ddaeb8e": "Vous désirez ? (Commande un café et une eau.)"
+  },
+  "accepted": {
+    "caffè": [
+      "café",
+      "un expresso"
+    ],
+    "cappuccino": [
+      "cappuccino"
+    ],
+    "tè": [
+      "thé"
+    ],
+    "latte": [
+      "lait"
+    ],
+    "acqua": [
+      "eau"
+    ],
+    "succo d'arancia": [
+      "jus d’orange"
+    ],
+    "zucchero": [
+      "sucre"
+    ],
+    "cornetto": [
+      "croissant"
+    ],
+    "panino": [
+      "sandwich",
+      "le petit pain"
+    ],
+    "gelato": [
+      "glace",
+      "la crème glacée"
+    ],
+    "vorrei": [
+      "j’aimerais"
+    ],
+    "prendo": [
+      "je commande"
+    ],
+    "buono": [
+      "délicieux",
+      "bonne"
+    ],
+    "il conto": [
+      "addition",
+      "la note"
+    ],
+    "ecco": [
+      "voilà",
+      "tenez",
+      "tiens"
+    ]
+  },
+  "notes": "«medialuna» y «sánguche» (variantes rioplatenses) quedaron vacías. «me pido» → «je vais prendre», «pido» → «je commande». 8703432609: el original dice que «el cuento» es racconto; en francés «le conte» es más bien fiaba, así que se puso «racconto ou fiaba» — revisar. «aquí tiene / acá tenés / aquí tienes / acá tiene» → voici / tiens / voilà / tenez."
+}

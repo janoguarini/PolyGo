@@ -15,7 +15,7 @@ import { writeFileSync } from 'node:fs';
 
 import type { CourseKey } from '../content/from-en/namespaces';
 import { FROM_EN_READY } from '../content/from-en/sources';
-import { fromEnSql } from './build-from-en-sql';
+import { COURSES_MIGRATION, fromEnSql } from './build-from-en-sql';
 import { assertNoDelimiters } from './content-sql';
 
 export function fromEnPublishSql(key: CourseKey) {
@@ -38,7 +38,7 @@ export function fromEnPublishSql(key: CourseKey) {
   const sql = `-- =====================================================================
 -- Publicación de ${code} (docs/FROM_EN.md), generada por
 -- scripts/build-from-en-publish-sql.ts. NO editar a mano: regenerar.
--- Requiere la carga sin publicar de estas filas y ${course.code === `${target}-from-en` ? '20270313120000_from_en_courses.sql' : '20270314120000_es_from_fr_course.sql'}.
+-- Requiere la carga sin publicar de estas filas y ${COURSES_MIGRATION(key)}.
 -- Publica: ${ids.units.length} unidades · ${ids.words.length} palabras (y sus conceptos) · ${ids.lessons.length} lecciones · ${ids.exercises.length} ejercicios.
 -- Activa ${ids.items.length} ítems para los repasos; ${ids.draft_items.length} context_choice siguen en draft (D4).
 -- Abre el curso: courses.status = 'available'. No toca otros cursos, rutas, RLS ni funciones. Idempotente.

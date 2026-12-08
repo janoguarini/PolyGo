@@ -90,6 +90,19 @@ const COURSES = [
     word: ['esf-hola', /salut|bonjour/i],
     publish: '20270314120200_publish_es_from_fr.sql',
   },
+  // Italiano para francófonos (20270315120000_it_from_fr_course.sql).
+  {
+    code: 'it-from-fr',
+    target: 'it',
+    source: 'fr',
+    prefix: 'itf',
+    levels: [['A1', 16], ['A2', 12], ['B1', 12]],
+    lessons: 460,
+    words: 700,
+    exercises: 3827,
+    word: ['itf-grazie', /merci/i],
+    publish: '20270315120200_publish_it_from_fr.sql',
+  },
 ];
 
 async function levelsOf(db, { code, target, prefix }) {
@@ -176,7 +189,7 @@ describe('cargas de los cursos desde inglés', () => {
     });
 
     test(`${c.code}: quien estudia ${c.target} desde español no ve nada del curso nuevo`, async () => {
-      const user = await createUser(db, `${c.target}-learner@example.com`);
+      const user = await createUser(db, `${c.code}-learner@example.com`);
       await db.query(
         `update public.profiles set target_language = $2, onboarding_completed_at = now() where id = $1`,
         [user, c.target],

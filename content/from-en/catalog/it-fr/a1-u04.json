@@ -1,0 +1,878 @@
+{
+ "unit": "a1-u04",
+ "level": "A1",
+ "titleTarget": "La famiglia",
+ "strings": [
+  {
+   "id": "90a8f76cc1",
+   "es": "La familia",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "La famiglia"
+  },
+  {
+   "id": "35b0281fc8",
+   "es": "Nombrar a tu familia, decir cuántos hermanos tienes y cómo se llaman.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "93ef75e851",
+   "es": "Puedes presentar a tu familia, decir cuántos hermanos tienes y cómo se llaman tus familiares.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "ea556c06de",
+   "es": "Mio, mia y el artículo",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "854527f8ab",
+   "es": "Mio va con palabras masculinas y mia con femeninas. Con un familiar en singular no se pone artículo (mia madre), pero sí en plural (i miei genitori) y con la mayoría de las demás palabras (il mio amico).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "a39811ab97",
+   "es": "Mi mamá se llama Laura.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mia madre si chiama Laura."
+  },
+  {
+   "id": "c63e4a0041",
+   "es": "Mi hermano tiene diez años.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Mio fratello ha dieci anni."
+  },
+  {
+   "id": "70d5587f72",
+   "es": "Mis padres son de Roma.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "I miei genitori sono di Roma."
+  },
+  {
+   "id": "d368c2ac7f",
+   "es": "familia",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "famiglia"
+  },
+  {
+   "id": "5647efa911",
+   "es": "Mi familia es chica.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "La mia famiglia è piccola."
+  },
+  {
+   "id": "d99468a541",
+   "es": "madre",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "madre"
+  },
+  {
+   "id": "162e30509e",
+   "es": "mamá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "madre"
+  },
+  {
+   "id": "ad9b35ace0",
+   "es": "Mi madre es italiana.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Mia madre è italiana."
+  },
+  {
+   "id": "26709765e7",
+   "es": "padre",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "padre"
+  },
+  {
+   "id": "d193df4aee",
+   "es": "papá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "padre"
+  },
+  {
+   "id": "7bb62879fb",
+   "es": "Mi padre es argentino.",
+   "kinds": [
+    "word.example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Mio padre è argentino."
+  },
+  {
+   "id": "beba3542d5",
+   "es": "padres (mamá y papá)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "genitori"
+  },
+  {
+   "id": "6c40651d46",
+   "es": "padres",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "genitori"
+  },
+  {
+   "id": "f04ce5c9de",
+   "es": "hermano",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "fratello"
+  },
+  {
+   "id": "020e857bd3",
+   "es": "Tengo un hermano.",
+   "kinds": [
+    "word.example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Ho un fratello."
+  },
+  {
+   "id": "1fb08b3be9",
+   "es": "hermana",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "sorella"
+  },
+  {
+   "id": "567b4706cc",
+   "es": "Mi hermana tiene quince años.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Mia sorella ha quindici anni."
+  },
+  {
+   "id": "a0e195ed18",
+   "es": "abuelo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "nonno"
+  },
+  {
+   "id": "6489433cfc",
+   "es": "Mi abuelo tiene ochenta años.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mio nonno ha ottanta anni."
+  },
+  {
+   "id": "58c8652ae5",
+   "es": "abuela",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "nonna"
+  },
+  {
+   "id": "79fbe6e181",
+   "es": "Mi abuela es de Nápoles.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Mia nonna è di Napoli."
+  },
+  {
+   "id": "2634562768",
+   "es": "hijo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "figlio"
+  },
+  {
+   "id": "646748a223",
+   "es": "Tengo un hijo.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Ho un figlio."
+  },
+  {
+   "id": "3863120baa",
+   "es": "hija",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "figlia"
+  },
+  {
+   "id": "63d7cc607d",
+   "es": "Ella es mi hija.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Lei è mia figlia."
+  },
+  {
+   "id": "07c5b2d2f7",
+   "es": "mi (masculino)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "mio"
+  },
+  {
+   "id": "eee1c1ade6",
+   "es": "mi",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "mio"
+  },
+  {
+   "id": "6d8b96772f",
+   "es": "Mi hermano es alto.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mio fratello è alto."
+  },
+  {
+   "id": "506c7d0bc0",
+   "es": "mi (femenino)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "mia"
+  },
+  {
+   "id": "a763f32712",
+   "es": "Mi hermana está aquí.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mia sorella è qui."
+  },
+  {
+   "id": "c1b8cb30b0",
+   "es": "se llama",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "si chiama"
+  },
+  {
+   "id": "ec28323632",
+   "es": "Mi madre se llama Laura.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Mia madre si chiama Laura."
+  },
+  {
+   "id": "68bca10eea",
+   "es": "un",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "un"
+  },
+  {
+   "id": "161f0e5ed4",
+   "es": "una",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "una"
+  },
+  {
+   "id": "efb9098aef",
+   "es": "Tengo una hermana.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ho una sorella."
+  },
+  {
+   "id": "9bf4699c9b",
+   "es": "hijo único",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "figlio unico"
+  },
+  {
+   "id": "0806d2cb12",
+   "es": "Soy hijo único.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Sono figlio unico."
+  },
+  {
+   "id": "2e1bb05051",
+   "es": "Madre e padre",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8c225b7b14",
+   "es": "Nombrar a tu familia cercana.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2aa304bf9f",
+   "es": "Madre y padre se escriben igual que en español. Ojo: genitori significa «padres» (mamá y papá); parenti, en cambio, son los parientes.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e17e432d2a",
+   "es": "Nombras a tu madre, tu padre y tus padres.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "16a313551d",
+   "es": "Sabes que genitori son tus padres.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "de8afa88b2",
+   "es": "¿Qué significa «famiglia»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "eda1d1414d",
+   "es": "¿Qué significa «genitori»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9b09ddd87a",
+   "es": "parientes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ad75374299",
+   "es": "hermanos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "77aa31ac8e",
+   "es": "abuelos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ace699a433",
+   "es": "Genitori son el padre y la madre. Los parientes son parenti.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "genitori"
+  },
+  {
+   "id": "ee3d80cbf3",
+   "es": "Mi familia",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "la mia famiglia"
+  },
+  {
+   "id": "ad1512831f",
+   "es": "Famiglia lleva artículo: la mia famiglia.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "la mia famiglia"
+  },
+  {
+   "id": "797f107c7e",
+   "es": "Mis padres",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "i miei genitori"
+  },
+  {
+   "id": "0ebb85408d",
+   "es": "En plural, el posesivo lleva artículo: i miei genitori.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "i miei genitori"
+  },
+  {
+   "id": "b631df6a1a",
+   "es": "Fratelli e sorelle",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7d80ca4891",
+   "es": "Hablar de tus hermanos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e773529340",
+   "es": "Fratello es hermano y sorella, hermana. Con ho (tengo) dices cuántos tienes: ho un fratello, ho due sorelle. Si no tienes hermanos: sono figlio unico (o figlia unica).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e686c8adeb",
+   "es": "Tengo un hermano y una hermana.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ho un fratello e una sorella."
+  },
+  {
+   "id": "8b6052996b",
+   "es": "Soy hija única.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Sono figlia unica."
+  },
+  {
+   "id": "b42763a18a",
+   "es": "Dices cuántos hermanos tienes con ho.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ad30dedbf9",
+   "es": "Dices que eres hijo único con figlio unico.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "03e1081b4e",
+   "es": "¿Qué significa «fratello»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2beab4577c",
+   "es": "¿Qué significa «sorella»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bed7d176f0",
+   "es": "Fratello es masculino: un fratello. Con una palabra femenina es una: una sorella.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "un"
+  },
+  {
+   "id": "3296d9b987",
+   "es": "Tengo dos hermanas.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ho due sorelle."
+  },
+  {
+   "id": "a3fd186c09",
+   "es": "Sorella en plural es sorelle (-a → -e).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Ho due sorelle."
+  },
+  {
+   "id": "0c1ae76229",
+   "es": "Nonni e figli",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "cff313afda",
+   "es": "Hablar de abuelos e hijos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ed39676575",
+   "es": "Nonno y nonna son los abuelos; figlio y figlia, los hijos. Como en italiano casi todo cambia -o / -a, puedes adivinar muchos femeninos.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "723e36bfbb",
+   "es": "Nombras a tus abuelos y a tus hijos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8386983c9f",
+   "es": "Cambias -o por -a para el femenino.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c7851bd932",
+   "es": "¿Qué significa «figlia»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "64179b3559",
+   "es": "Mi abuela",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "mia nonna"
+  },
+  {
+   "id": "4ed017cf90",
+   "es": "Con un familiar en singular no va artículo: mia nonna, no «la mia nonna».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mia nonna"
+  },
+  {
+   "id": "9d361f0fc7",
+   "es": "Mio, mia",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "de071eedff",
+   "es": "Usar mio y mia con tu familia.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8e7fdb246d",
+   "es": "Mio va con palabras masculinas (mio padre, mio fratello) y mia con femeninas (mia madre, mia sorella). Con un familiar en singular no se usa artículo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "99bece63e3",
+   "es": "Mi hermana es estudiante.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Mia sorella è una studentessa."
+  },
+  {
+   "id": "0e09e05250",
+   "es": "Eliges mio o mia según la palabra.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "aee98efc2e",
+   "es": "No pones artículo con un familiar en singular.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b84c703713",
+   "es": "¿Qué significa «mia»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "764c4c7b78",
+   "es": "tu",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f0c2214718",
+   "es": "Fratello es masculino: mio fratello. Sin artículo porque es un familiar en singular.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Mio"
+  },
+  {
+   "id": "c5e71f9365",
+   "es": "mi padre",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "mio padre"
+  },
+  {
+   "id": "2fc3212b77",
+   "es": "mi madre",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "mia madre"
+  },
+  {
+   "id": "bab55aeb64",
+   "es": "mi hermano",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "mio fratello"
+  },
+  {
+   "id": "a332a12782",
+   "es": "mi hermana",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "mia sorella"
+  },
+  {
+   "id": "b9fe0d110d",
+   "es": "Sin artículo (mia sorella) y la edad con ha.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Mia sorella ha quindici anni."
+  },
+  {
+   "id": "263c3740f7",
+   "es": "Si chiama…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f527ce9e6c",
+   "es": "Decir cómo se llaman tus familiares.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8f76fda06c",
+   "es": "Para decir cómo se llama otra persona: si chiama + nombre. Para preguntar: come si chiama tuo fratello?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ca9d9b3d3d",
+   "es": "¿Cómo se llama tu hermano?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Come si chiama tuo fratello?"
+  },
+  {
+   "id": "c80aa1d2ba",
+   "es": "Dices cómo se llama alguien con si chiama.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1d7d03c83d",
+   "es": "Presentas a tu familia con nombre y edad.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "915c619ff7",
+   "es": "¿Qué significa «si chiama»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "522c7111ae",
+   "es": "Para otra persona: si chiama. Mi chiamo es sólo para ti mismo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "si chiama"
+  },
+  {
+   "id": "4c6d1abbb9",
+   "es": "Mi abuelo se llama Pietro.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mio nonno si chiama Pietro."
+  },
+  {
+   "id": "64665d4e55",
+   "es": "¿Cómo se llama tu madre? (Responde que se llama Ana.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Come si chiama tua madre?"
+  },
+  {
+   "id": "7d79ebde53",
+   "es": "Mi hermano se llama Luca.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mio fratello si chiama Luca."
+  },
+  {
+   "id": "94d51e2747",
+   "es": "En femenino: figlia unica.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Sono figlia unica."
+  },
+  {
+   "id": "1beda43ddd",
+   "es": "Tu familia",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "d5dabc50e5",
+   "es": "Describe a tu familia: quiénes son y cómo se llaman. Usa mio y mia.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "69f5b2adf9",
+   "es": "Usas mio o mia (mio padre, mia sorella…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "7dc0840ecb",
+   "es": "Dices cómo se llama alguien (si chiama…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "7fb6f38260",
+   "es": "Uso mia con mujeres y mio con hombres.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "46aaab213a",
+   "es": "Digo cómo se llama cada uno.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {}
+}

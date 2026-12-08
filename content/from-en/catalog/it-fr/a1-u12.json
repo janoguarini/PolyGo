@@ -1,0 +1,958 @@
+{
+ "unit": "a1-u12",
+ "level": "A1",
+ "titleTarget": "Domande",
+ "strings": [
+  {
+   "id": "813e28f25a",
+   "es": "Preguntas y precios",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Domande"
+  },
+  {
+   "id": "df05bd5fba",
+   "es": "Preguntar quién, qué, cuándo, por qué, cómo y cuál, y preguntar cuánto cuesta algo en un negocio.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "18b28ba464",
+   "es": "Puedes hacer preguntas con chi, cosa, quando, perché, come y quale, preguntar quanto costa? / quanto costano? y decir si algo es caro o economico.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "8710b35dbd",
+   "es": "Palabras para preguntar · quanto costa / quanto costano",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "604b7180e9",
+   "es": "La palabra de pregunta va al principio: chi? (¿quién?), cosa? (¿qué?), quando? (¿cuándo?), perché? (¿por qué?), come? (¿cómo?), quale? (¿cuál?). Perché sirve también para responder: «porque». Para el precio: quanto costa? con una cosa y quanto costano? con varias.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "9793d5fddf",
+   "es": "¿Cuándo te vas? — Mañana.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Quando parti? — Domani."
+  },
+  {
+   "id": "8f97c05a11",
+   "es": "¿Por qué estudias italiano? — Porque quiero viajar.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Perché studi italiano? — Perché voglio viaggiare."
+  },
+  {
+   "id": "78387fea72",
+   "es": "¿Cuánto cuesta el boleto?",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Quanto costa il biglietto?"
+  },
+  {
+   "id": "f7a529b6ab",
+   "es": "¿quién?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "chi?"
+  },
+  {
+   "id": "848e3930b1",
+   "es": "¿Quién es él? — Es mi hermano.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Chi è lui? — È mio fratello."
+  },
+  {
+   "id": "b5822b35bb",
+   "es": "¿qué?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "cosa?"
+  },
+  {
+   "id": "4be7e2de59",
+   "es": "¿Qué comes?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Cosa mangi?"
+  },
+  {
+   "id": "f0d4011135",
+   "es": "¿qué haces?",
+   "kinds": [
+    "word.translation",
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "cosa fai?"
+  },
+  {
+   "id": "dd8805fadb",
+   "es": "¿qué hacés?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "cosa fai?"
+  },
+  {
+   "id": "fc653f0dc6",
+   "es": "¿Qué haces hoy?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Cosa fai oggi?"
+  },
+  {
+   "id": "ce08172fe0",
+   "es": "¿cuándo?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "quando?"
+  },
+  {
+   "id": "92ce664d40",
+   "es": "¿Cuándo vas a Roma?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Quando vai a Roma?"
+  },
+  {
+   "id": "2c1159d809",
+   "es": "¿por qué? / porque",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "perché"
+  },
+  {
+   "id": "7fde2ecf12",
+   "es": "¿por qué?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "perché"
+  },
+  {
+   "id": "0ecb91a89d",
+   "es": "porque",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "perché"
+  },
+  {
+   "id": "6a50a6c9a4",
+   "es": "¿Por qué estudias italiano?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Perché studi italiano?"
+  },
+  {
+   "id": "b8a3b552fe",
+   "es": "¿cómo?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "come?"
+  },
+  {
+   "id": "fa565571dd",
+   "es": "¿Cómo vas a la escuela?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Come vai a scuola?"
+  },
+  {
+   "id": "a4166f8d2a",
+   "es": "¿cuál?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "quale?"
+  },
+  {
+   "id": "51da6a128d",
+   "es": "¿Cuál prefieres?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Quale preferisci?"
+  },
+  {
+   "id": "3993c269bb",
+   "es": "¿cuánto cuesta?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "quanto costa?"
+  },
+  {
+   "id": "2672e63e9c",
+   "es": "¿cuánto cuestan?",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "quanto costano?"
+  },
+  {
+   "id": "9c441b37ca",
+   "es": "¿Cuánto cuestan los zapatos?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Quanto costano le scarpe?"
+  },
+  {
+   "id": "b54124f069",
+   "es": "euro",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "euro"
+  },
+  {
+   "id": "3f4c5abb2e",
+   "es": "euros",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "euro"
+  },
+  {
+   "id": "54c557c474",
+   "es": "Cuesta diez euros.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Costa dieci euro."
+  },
+  {
+   "id": "2860a0d319",
+   "es": "boleto",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "biglietto"
+  },
+  {
+   "id": "ecc57f0503",
+   "es": "billete",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "biglietto"
+  },
+  {
+   "id": "72fced00a1",
+   "es": "pasaje",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "biglietto"
+  },
+  {
+   "id": "f8de98b7b0",
+   "es": "entrada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "biglietto"
+  },
+  {
+   "id": "5415f13630",
+   "es": "Un boleto para Roma, por favor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Un biglietto per Roma, per favore."
+  },
+  {
+   "id": "d9b7f7bc1c",
+   "es": "camiseta",
+   "kinds": [
+    "word.translation",
+    "word.accepted"
+   ],
+   "target": "maglietta"
+  },
+  {
+   "id": "17bc7e94b3",
+   "es": "playera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "maglietta"
+  },
+  {
+   "id": "4ca3386d7f",
+   "es": "remera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "maglietta"
+  },
+  {
+   "id": "3b606822a7",
+   "es": "La camiseta es roja.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La maglietta è rossa."
+  },
+  {
+   "id": "308c058318",
+   "es": "zapatos",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "scarpe"
+  },
+  {
+   "id": "549cb4b2a3",
+   "es": "zapatillas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "scarpe"
+  },
+  {
+   "id": "19e155e663",
+   "es": "Los zapatos son negros.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le scarpe sono nere."
+  },
+  {
+   "id": "24bf0100e3",
+   "es": "demasiado",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "troppo"
+  },
+  {
+   "id": "70cdbbe33e",
+   "es": "¡Es demasiado caro!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "È troppo caro!"
+  },
+  {
+   "id": "0426491043",
+   "es": "caro",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "caro"
+  },
+  {
+   "id": "86eda8e2b3",
+   "es": "El restaurante es caro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il ristorante è caro."
+  },
+  {
+   "id": "253ec97368",
+   "es": "barato",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "economico"
+  },
+  {
+   "id": "3e46580cdd",
+   "es": "económico",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "economico"
+  },
+  {
+   "id": "16d0175843",
+   "es": "El sándwich es barato.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il panino è economico."
+  },
+  {
+   "id": "20b2b7ee0d",
+   "es": "está bien",
+   "kinds": [
+    "word.translation",
+    "word.accepted"
+   ],
+   "target": "va bene"
+  },
+  {
+   "id": "a717c0ee11",
+   "es": "de acuerdo",
+   "kinds": [
+    "word.accepted",
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "va bene"
+  },
+  {
+   "id": "304528b7f6",
+   "es": "dale",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "va bene"
+  },
+  {
+   "id": "ddcb01132a",
+   "es": "¿Diez euros? Está bien.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Dieci euro? Va bene."
+  },
+  {
+   "id": "763b46117f",
+   "es": "Chi? Cosa?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "82208e5092",
+   "es": "Preguntar quién y qué.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f6f2f6ef85",
+   "es": "Chi? es «¿quién?» (se lee «qui»: ch suena como k) y cosa? es «¿qué?» (también che cosa?). Cosa fai? es «¿qué haces?».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "34f75b3684",
+   "es": "¿Quién es ella? — Es mi hermana.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Chi è lei? — È mia sorella."
+  },
+  {
+   "id": "0883643a1f",
+   "es": "Preguntas quién con chi?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ad2ba6c9c0",
+   "es": "Preguntas qué con cosa?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6307f43a7e",
+   "es": "¿Qué significa «chi?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "37cbcfc31a",
+   "es": "Ch en italiano suena como k: chi se lee «qui».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "chi?"
+  },
+  {
+   "id": "f9b054afca",
+   "es": "¿Qué significa «cosa?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d3d98e5f69",
+   "es": "¿Quién es? — Es mi papá.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Chi è? — È mio padre."
+  },
+  {
+   "id": "5ad96597fb",
+   "es": "¿Qué comes? — Un sándwich.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cosa mangi? — Un panino."
+  },
+  {
+   "id": "ccd7b52319",
+   "es": "¿Qué haces hoy? (Responde que trabajas.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cosa fai oggi?"
+  },
+  {
+   "id": "5b6cda4976",
+   "es": "¿Quién es ella?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Chi è lei?"
+  },
+  {
+   "id": "658650d58c",
+   "es": "Quando? Perché?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2ed19ea673",
+   "es": "Preguntar cuándo y por qué, y explicar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e55a692ca6",
+   "es": "Quando? es «¿cuándo?». Perché sirve para preguntar («¿por qué?») y para responder («porque»), igual pero sin signos: Perché studi? — Perché voglio viaggiare.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c817b2d103",
+   "es": "¿Por qué estudias italiano? — Porque me gusta.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Perché studi italiano? — Perché mi piace."
+  },
+  {
+   "id": "c9ad60ae02",
+   "es": "Preguntas cuándo con quando?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c016bb02da",
+   "es": "Preguntas y respondes con perché.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6f4969aa3f",
+   "es": "¿Qué significa «quando?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b31345e64b",
+   "es": "¿cuánto?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "899c6d477d",
+   "es": "¿Qué significa «perché»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "21f6f76184",
+   "es": "¿para qué?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7e0bb7fc03",
+   "es": "¿Cuándo vas al banco? — Mañana.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quando vai in banca? — Domani."
+  },
+  {
+   "id": "f249e84e53",
+   "es": "Estudio italiano porque quiero viajar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Studio italiano perché voglio viaggiare."
+  },
+  {
+   "id": "f66be4a173",
+   "es": "Para responder «porque» también se usa perché.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "perché"
+  },
+  {
+   "id": "6e6bcc1a20",
+   "es": "¿Por qué no quieres jugar?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Perché non vuoi giocare?"
+  },
+  {
+   "id": "c2438aecbb",
+   "es": "¿Cuándo trabajas? (Responde que el lunes.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quando lavori?"
+  },
+  {
+   "id": "b43aee0773",
+   "es": "¿Por qué no quieres cantar?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Perché non vuoi cantare?"
+  },
+  {
+   "id": "0657cd1b05",
+   "es": "Come? Quale?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "eabe1da317",
+   "es": "Preguntar cómo y cuál.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d9821c703b",
+   "es": "Come? es «¿cómo?» (como en come stai?). Quale? es «¿cuál?»: delante de è pierde la e, qual è? («¿cuál es?»), sin apóstrofo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "04c988341c",
+   "es": "¿Cómo vas a la estación?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Come vai alla stazione?"
+  },
+  {
+   "id": "f5d5da4823",
+   "es": "¿Cuál es tu número?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Qual è il tuo numero?"
+  },
+  {
+   "id": "d17d622399",
+   "es": "Preguntas cómo con come?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "37bd1aad2d",
+   "es": "Preguntas cuál con quale? / qual è?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c12db5b9ae",
+   "es": "¿Qué significa «come?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9ed79b44dd",
+   "es": "¿Qué significa «quale?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "309a6d42ac",
+   "es": "¿qué hora?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "72bb68b1c9",
+   "es": "¿Cuál es tu libro?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qual è il tuo libro?"
+  },
+  {
+   "id": "9979cafc70",
+   "es": "Quale + è = qual è, sin apóstrofo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "è"
+  },
+  {
+   "id": "3dd50dee53",
+   "es": "¿Cómo vas a casa?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Come vai a casa?"
+  },
+  {
+   "id": "967c78cc30",
+   "es": "¿Te viene bien mañana? (Responde que sí, está bien.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Va bene domani?"
+  },
+  {
+   "id": "4967d44d91",
+   "es": "¿Cómo estás?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Come stai?"
+  },
+  {
+   "id": "223257f40f",
+   "es": "Quanto costa?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7b39ce5257",
+   "es": "Preguntar precios.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7c5b83ed7b",
+   "es": "Quanto costa? es «¿cuánto cuesta?» y quanto costano? «¿cuánto cuestan?» (varias cosas). Euro no cambia en plural: dieci euro.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a84755a256",
+   "es": "¿Cuánto cuesta la camiseta? — Quince euros.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Quanto costa la maglietta? — Quindici euro."
+  },
+  {
+   "id": "2df05da8ed",
+   "es": "Preguntas el precio con quanto costa?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f2aac4cb0a",
+   "es": "Usas quanto costano? con varias cosas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ed1529bef9",
+   "es": "Le scarpe es plural: quanto costano?",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "costano"
+  },
+  {
+   "id": "784fb68ba7",
+   "es": "¿Cuánto cuesta la camiseta?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quanto costa la maglietta?"
+  },
+  {
+   "id": "be45b955cb",
+   "es": "Troppo caro!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c0f72e5888",
+   "es": "Opinar sobre un precio y cerrar una compra.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "55e6de1b58",
+   "es": "Caro es igual que en español; «barato» se dice economico. Troppo es «demasiado»: è troppo caro! Para aceptar: va bene («está bien»).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6c2f7aa723",
+   "es": "¿Veinte euros? ¡Es demasiado caro!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Venti euro? È troppo caro!"
+  },
+  {
+   "id": "0f15c6a5d3",
+   "es": "¿Cinco euros? Está bien.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Cinque euro? Va bene."
+  },
+  {
+   "id": "b753b36e50",
+   "es": "Dices si algo es caro o barato.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1c149824fd",
+   "es": "Aceptas un precio con va bene.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "80b2f3a78b",
+   "es": "¿Qué significa «economico»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cbe23b08d8",
+   "es": "Barato es economico; caro es igual que en español.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "economico"
+  },
+  {
+   "id": "8f231e239a",
+   "es": "¿Qué significa «troppo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b98c6a96e9",
+   "es": "El sándwich cuesta dos euros: es barato.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il panino costa due euro: è economico."
+  },
+  {
+   "id": "e9c1a4f699",
+   "es": "La camiseta es demasiado cara.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "La maglietta è troppo cara."
+  },
+  {
+   "id": "238522d8e7",
+   "es": "El boleto cuesta veinte euros. (Responde que es demasiado caro.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il biglietto costa venti euro."
+  },
+  {
+   "id": "b8af642fba",
+   "es": "Está bien, gracias.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Va bene, grazie."
+  }
+ ],
+ "stimuli": {}
+}

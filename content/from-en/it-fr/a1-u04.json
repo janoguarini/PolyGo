@@ -1,0 +1,159 @@
+{
+  "unit": "a1-u04",
+  "strings": {
+    "2634562768": "le fils",
+    "90a8f76cc1": "La famille",
+    "35b0281fc8": "Nommer ta famille, dire combien de frères et sœurs tu as et comment ils s’appellent.",
+    "93ef75e851": "Tu sais présenter ta famille, dire combien de frères et sœurs tu as et comment s’appellent les membres de ta famille.",
+    "ea556c06de": "Mio, mia et l’article",
+    "854527f8ab": "Mio va avec les mots masculins et mia avec les féminins, comme « mon » et « ma ». Avec un membre de la famille au singulier, pas d’article (mia madre), mais au pluriel, si (i miei genitori), et avec la plupart des autres mots aussi (il mio amico).",
+    "a39811ab97": "Ma mère s’appelle Laura.",
+    "c63e4a0041": "Mon frère a dix ans.",
+    "70d5587f72": "Mes parents sont de Rome.",
+    "d368c2ac7f": "la famille",
+    "5647efa911": "Ma famille est petite.",
+    "d99468a541": "la mère",
+    "162e30509e": "maman",
+    "ad9b35ace0": "Ma mère est italienne.",
+    "26709765e7": "le père",
+    "d193df4aee": "papa",
+    "7bb62879fb": "Mon père est argentin.",
+    "beba3542d5": "les parents (père et mère)",
+    "6c40651d46": "les parents",
+    "f04ce5c9de": "le frère",
+    "020e857bd3": "J’ai un frère.",
+    "1fb08b3be9": "la sœur",
+    "567b4706cc": "Ma sœur a quinze ans.",
+    "a0e195ed18": "le grand-père",
+    "6489433cfc": "Mon grand-père a quatre-vingts ans.",
+    "58c8652ae5": "la grand-mère",
+    "79fbe6e181": "Ma grand-mère est de Naples.",
+    "646748a223": "J’ai un fils.",
+    "3863120baa": "la fille",
+    "63d7cc607d": "Elle, c’est ma fille.",
+    "07c5b2d2f7": "mon",
+    "eee1c1ade6": "mon",
+    "6d8b96772f": "Mon frère est grand.",
+    "506c7d0bc0": "ma",
+    "a763f32712": "Ma sœur est ici.",
+    "c1b8cb30b0": "il/elle s’appelle",
+    "ec28323632": "Ma mère s’appelle Laura.",
+    "68bca10eea": "un",
+    "161f0e5ed4": "une",
+    "efb9098aef": "J’ai une sœur.",
+    "9bf4699c9b": "fils unique",
+    "0806d2cb12": "Je suis fils unique.",
+    "2e1bb05051": "Madre e padre",
+    "8c225b7b14": "Nommer ta famille proche.",
+    "2aa304bf9f": "Madre et padre ressemblent à « mère » et « père ». Attention : genitori veut dire « parents » (père et mère) ; les parenti, ce sont les autres membres de la famille (oncles, cousins…).",
+    "e17e432d2a": "Tu nommes ta mère, ton père et tes parents.",
+    "16a313551d": "Tu sais que genitori, ce sont tes parents (père et mère).",
+    "de8afa88b2": "Que veut dire « famiglia » ?",
+    "eda1d1414d": "Que veut dire « genitori » ?",
+    "9b09ddd87a": "les membres de la famille",
+    "ad75374299": "les frères et sœurs",
+    "77aa31ac8e": "les grands-parents",
+    "ace699a433": "Genitori, ce sont le père et la mère. Les autres membres de la famille, ce sont les parenti.",
+    "ee3d80cbf3": "Ma famille",
+    "ad1512831f": "Famiglia prend l’article : la mia famiglia.",
+    "797f107c7e": "Mes parents",
+    "0ebb85408d": "Au pluriel, le possessif prend l’article : i miei genitori.",
+    "b631df6a1a": "Fratelli e sorelle",
+    "7d80ca4891": "Parler de tes frères et sœurs.",
+    "e773529340": "Fratello, c’est « frère », et sorella, « sœur ». Avec ho (j’ai), tu dis combien tu en as : ho un fratello, ho due sorelle. Si tu n’as ni frère ni sœur : sono figlio unico (ou figlia unica).",
+    "e686c8adeb": "J’ai un frère et une sœur.",
+    "8b6052996b": "Je suis fille unique.",
+    "b42763a18a": "Tu dis combien de frères et sœurs tu as avec ho.",
+    "ad30dedbf9": "Tu dis que tu es enfant unique avec figlio unico.",
+    "03e1081b4e": "Que veut dire « fratello » ?",
+    "2beab4577c": "Que veut dire « sorella » ?",
+    "bed7d176f0": "Fratello est masculin : un fratello. Avec un mot féminin, c’est una : una sorella.",
+    "3296d9b987": "J’ai deux sœurs.",
+    "a3fd186c09": "Au pluriel, sorella devient sorelle (-a → -e).",
+    "0c1ae76229": "Nonni e figli",
+    "cff313afda": "Parler des grands-parents et des enfants.",
+    "ed39676575": "Nonno et nonna, ce sont les grands-parents ; figlio et figlia, le fils et la fille. Comme presque tout alterne entre -o et -a en italien, tu peux deviner beaucoup de féminins.",
+    "723e36bfbb": "Tu nommes tes grands-parents et tes enfants.",
+    "8386983c9f": "Tu changes -o en -a pour le féminin.",
+    "c7851bd932": "Que veut dire « figlia » ?",
+    "64179b3559": "Ma grand-mère",
+    "4ed017cf90": "Avec un membre de la famille au singulier, pas d’article : mia nonna, et non « la mia nonna ».",
+    "9d361f0fc7": "Mio, mia",
+    "de071eedff": "Utiliser mio et mia avec ta famille.",
+    "8e7fdb246d": "Mio va avec les mots masculins (mio padre, mio fratello) et mia avec les féminins (mia madre, mia sorella). Avec un membre de la famille au singulier, on ne met pas d’article.",
+    "99bece63e3": "Ma sœur est étudiante.",
+    "0e09e05250": "Tu choisis mio ou mia selon le mot.",
+    "aee98efc2e": "Tu ne mets pas d’article avec un membre de la famille au singulier.",
+    "b84c703713": "Que veut dire « mia » ?",
+    "764c4c7b78": "ton, ta",
+    "f0c2214718": "Fratello est masculin : mio fratello. Pas d’article, car c’est un membre de la famille au singulier.",
+    "c5e71f9365": "mon père",
+    "2fc3212b77": "ma mère",
+    "bab55aeb64": "mon frère",
+    "a332a12782": "ma sœur",
+    "b9fe0d110d": "Pas d’article (mia sorella), et l’âge se dit avec ha.",
+    "263c3740f7": "Si chiama…",
+    "f527ce9e6c": "Dire comment s’appellent les membres de ta famille.",
+    "8f76fda06c": "Pour dire comment s’appelle une autre personne : si chiama + prénom. Pour demander : come si chiama tuo fratello?",
+    "ca9d9b3d3d": "Comment s’appelle ton frère ?",
+    "c80aa1d2ba": "Tu dis comment s’appelle quelqu’un avec si chiama.",
+    "1d7d03c83d": "Tu présentes ta famille avec les prénoms et les âges.",
+    "915c619ff7": "Que veut dire « si chiama » ?",
+    "522c7111ae": "Pour une autre personne : si chiama. Mi chiamo, c’est seulement pour toi.",
+    "4c6d1abbb9": "Mon grand-père s’appelle Pietro.",
+    "64665d4e55": "Comment s’appelle ta mère ? (Réponds qu’elle s’appelle Ana.)",
+    "7d79ebde53": "Mon frère s’appelle Luca.",
+    "94d51e2747": "Au féminin : figlia unica.",
+    "1beda43ddd": "Ta famille",
+    "d5dabc50e5": "Décris ta famille : qui sont ses membres et comment ils s’appellent. Utilise mio et mia.",
+    "69f5b2adf9": "Tu utilises mio ou mia (mio padre, mia sorella…)",
+    "7dc0840ecb": "Tu dis comment s’appelle quelqu’un (si chiama…)",
+    "7fb6f38260": "J’utilise mia avec les femmes et mio avec les hommes.",
+    "46aaab213a": "Je dis comment s’appelle chacun."
+  },
+  "accepted": {
+    "famiglia": [
+      "famille"
+    ],
+    "madre": [
+      "mère",
+      "maman"
+    ],
+    "padre": [
+      "père",
+      "papa"
+    ],
+    "genitori": [
+      "parents"
+    ],
+    "fratello": [
+      "frère"
+    ],
+    "sorella": [
+      "sœur"
+    ],
+    "nonno": [
+      "grand-père",
+      "papi"
+    ],
+    "nonna": [
+      "grand-mère",
+      "mamie"
+    ],
+    "figlio": [
+      "fils",
+      "enfant"
+    ],
+    "figlia": [
+      "fille"
+    ],
+    "si chiama": [
+      "il s’appelle",
+      "elle s’appelle"
+    ],
+    "figlio unico": [
+      "enfant unique"
+    ]
+  },
+  "notes": "En francés «parents» significa a la vez genitori y parenti; por eso traduje la opción «parientes» como «les membres de la famille» y en la intro expliqué que parenti son los demás familiares. «Mio fratello è alto»: traduje «grand» (alto de estatura). «Mi familia es chica»: «petite»."
+}

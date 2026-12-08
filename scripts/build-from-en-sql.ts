@@ -22,10 +22,14 @@ import { FROM_EN_READY } from '../content/from-en/sources';
 import { plannedUnitsSql } from './planned-units-sql';
 
 /** Migración del curso que crea las filas de public.courses de cada clave. */
-const COURSES_MIGRATION = (key: CourseKey) =>
+const OTHER_COURSE_MIGRATIONS: Partial<Record<CourseKey, string>> = {
+  'es-fr': '20270314120000_es_from_fr_course.sql',
+  'it-fr': '20270315120000_it_from_fr_course.sql',
+};
+export const COURSES_MIGRATION = (key: CourseKey) =>
   courseSpec(key).support === 'en'
     ? '20270313120000_from_en_courses.sql'
-    : '20270314120000_es_from_fr_course.sql';
+    : OTHER_COURSE_MIGRATIONS[key]!;
 
 export function fromEnSql(key: CourseKey) {
   const course = fromEnCourse(key);

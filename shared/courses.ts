@@ -135,6 +135,16 @@ const EXTRA_COURSES: CourseDef[] = [
     status: 'hidden',
     levels: ['A1', 'A2', 'B1'],
   },
+  /** Italiano para francófonos (docs/FROM_EN.md §6; prefijo itf). Oculto hasta cargarlo y publicarlo. */
+  {
+    code: 'it-from-fr',
+    target: 'it',
+    source: 'fr',
+    isDefault: false,
+    position: 19,
+    status: 'hidden',
+    levels: ['A1', 'A2', 'B1'],
+  },
 ];
 
 /** Todos los cursos, también los ocultos (para reconocer un curso activo o inscripto). */
@@ -155,7 +165,7 @@ const ENGLISH_NAMES: Record<string, string> = {
 };
 
 /** Nombre en francés del idioma de destino (curso con apoyo en francés: es-from-fr). */
-const FRENCH_NAMES: Record<string, string> = { es: 'espagnol' };
+const FRENCH_NAMES: Record<string, string> = { es: 'espagnol', it: 'italien' };
 
 /**
  * Configuración del idioma que se estudia en un curso: la del destino y, si el curso se enseña desde
@@ -164,7 +174,7 @@ const FRENCH_NAMES: Record<string, string> = { es: 'espagnol' };
  */
 export function courseLanguageConfig(course: CourseDef | undefined): LanguageConfig {
   const language = languageConfig(course?.target);
-  if (course?.source === 'fr' && language.support && language.support.code !== 'fr')
+  if (course?.source === 'fr' && course.target in FRENCH_NAMES && language.support?.code !== 'fr')
     return {
       ...language,
       support: { code: 'fr', targetName: FRENCH_NAMES[language.code] ?? language.code },

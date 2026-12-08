@@ -1,0 +1,1549 @@
+{
+ "unit": "a2-u09",
+ "level": "A2",
+ "titleTarget": "Negozi e servizi",
+ "strings": [
+  {
+   "id": "4de452e46f",
+   "es": "Compras y servicios",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Negozi e servizi"
+  },
+  {
+   "id": "df842d28c4",
+   "es": "Comparar productos y precios, elegir el mejor, comprar ropa (tallas, probador, descuentos) y hacer las compras en el mercado.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "010cad2f9d",
+   "es": "Puedes comparar (più caro di, meno caro), decir cuál es el mejor o el peor, comprar ropa preguntando la talla y el descuento, y pedir cantidades en el mercado (un etto, ne vorrei tre).",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "c764d736ce",
+   "es": "Comparativos y superlativos · ne",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "307cdb752e",
+   "es": "Para comparar: più / meno + adjetivo + di (Roma è più grande di Firenze). Mejor y peor como adjetivo: migliore, peggiore (il migliore del mercato). El superlativo: il più caro del negozio, o con -issimo (bellissimo, carissimo). Ne reemplaza una cantidad de algo que ya se nombró: Quante mele vuole? — Ne prendo tre. En el mercado se pide por chilo y por etto (100 gramos). Ojo: i saldi son las liquidaciones.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "4b0d49c64d",
+   "es": "El mercado es menos caro que el súper.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Il mercato è meno caro del supermercato."
+  },
+  {
+   "id": "22e7528b6f",
+   "es": "Es el mejor restaurante de la ciudad.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "È il ristorante migliore della città."
+  },
+  {
+   "id": "ed9a610e30",
+   "es": "¿Cuántas manzanas quiere? — Llevo tres.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Quante mele vuole? — Ne prendo tre."
+  },
+  {
+   "id": "5abe317bcd",
+   "es": "más",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "più"
+  },
+  {
+   "id": "749e35f5f0",
+   "es": "Roma es más grande que Florencia.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Roma è più grande di Firenze."
+  },
+  {
+   "id": "0705e4d613",
+   "es": "menos",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "meno"
+  },
+  {
+   "id": "cd5e201004",
+   "es": "El mercado es menos caro.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Il mercato è meno caro."
+  },
+  {
+   "id": "212294c383",
+   "es": "Hago las compras en el mercado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Faccio la spesa al mercato."
+  },
+  {
+   "id": "a90993251e",
+   "es": "mejor (adjetivo)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "migliore"
+  },
+  {
+   "id": "a922247821",
+   "es": "mejor",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "migliore"
+  },
+  {
+   "id": "3f0c168e0d",
+   "es": "Es el mejor café de la ciudad.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "È il caffè migliore della città."
+  },
+  {
+   "id": "edaf909abd",
+   "es": "peor",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "peggiore"
+  },
+  {
+   "id": "518e6dd9d0",
+   "es": "Es el peor café del bar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "È il caffè peggiore del bar."
+  },
+  {
+   "id": "6bf3455094",
+   "es": "el más",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "il più"
+  },
+  {
+   "id": "869383a195",
+   "es": "la más",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "il più"
+  },
+  {
+   "id": "4fada91c9b",
+   "es": "Es la tienda más barata.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "È il negozio più economico."
+  },
+  {
+   "id": "8bb46f6d03",
+   "es": "hermosísimo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "bellissimo"
+  },
+  {
+   "id": "501dfb75a8",
+   "es": "lindísimo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "bellissimo"
+  },
+  {
+   "id": "f7e59bf894",
+   "es": "lindísima",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "bellissimo"
+  },
+  {
+   "id": "9d17508f63",
+   "es": "hermosísima",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "bellissimo"
+  },
+  {
+   "id": "864d3e577a",
+   "es": "El mar es hermosísimo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il mare è bellissimo."
+  },
+  {
+   "id": "38dc2ff198",
+   "es": "chaqueta",
+   "kinds": [
+    "word.translation",
+    "word.accepted"
+   ],
+   "target": "giacca"
+  },
+  {
+   "id": "4f6a04691e",
+   "es": "saco",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "giacca"
+  },
+  {
+   "id": "b67fceff2e",
+   "es": "campera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "giacca"
+  },
+  {
+   "id": "a6bd29389e",
+   "es": "La chaqueta es negra.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La giacca è nera."
+  },
+  {
+   "id": "3e15c11478",
+   "es": "pantalón",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "pantaloni"
+  },
+  {
+   "id": "b9a352a319",
+   "es": "pantalones",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "pantaloni"
+  },
+  {
+   "id": "42f5ec8111",
+   "es": "¿Puedo probarme este pantalón?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Posso provare questi pantaloni?"
+  },
+  {
+   "id": "1a2bf4b26a",
+   "es": "probar",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "provare"
+  },
+  {
+   "id": "4a5fd17708",
+   "es": "probarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "provare"
+  },
+  {
+   "id": "7bca9216a4",
+   "es": "¿Puedo probarme la chaqueta?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Posso provare la giacca?"
+  },
+  {
+   "id": "48c96bd517",
+   "es": "talla",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "taglia"
+  },
+  {
+   "id": "3d5070a08f",
+   "es": "talle",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "taglia"
+  },
+  {
+   "id": "4dee476c0a",
+   "es": "¿Qué talla usa?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Che taglia porta?"
+  },
+  {
+   "id": "b1feae57e2",
+   "es": "probador",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "camerino"
+  },
+  {
+   "id": "c027978b8e",
+   "es": "El probador está ahí.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il camerino è lì."
+  },
+  {
+   "id": "84725a39ef",
+   "es": "descuento",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "sconto"
+  },
+  {
+   "id": "609339de32",
+   "es": "Hay un descuento del veinte por ciento.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "C’è lo sconto del venti per cento."
+  },
+  {
+   "id": "a2c95cc47e",
+   "es": "liquidación",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "saldi"
+  },
+  {
+   "id": "f2875c00b1",
+   "es": "liquidaciones",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "saldi"
+  },
+  {
+   "id": "bf9772cb5a",
+   "es": "rebajas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "saldi"
+  },
+  {
+   "id": "e3f6a9e938",
+   "es": "En julio hay liquidaciones.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "A luglio ci sono i saldi."
+  },
+  {
+   "id": "fb51fd828f",
+   "es": "de eso (una cantidad)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "ne"
+  },
+  {
+   "id": "681947cd41",
+   "es": "Llevo tres.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ne prendo tre."
+  },
+  {
+   "id": "243a952dff",
+   "es": "un kilo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "un chilo"
+  },
+  {
+   "id": "390b3173cf",
+   "es": "Un kilo de tomates, por favor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Un chilo di pomodori, per favore."
+  },
+  {
+   "id": "fa15175c5f",
+   "es": "cien gramos",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "un etto"
+  },
+  {
+   "id": "2bade82e88",
+   "es": "Cien gramos de jamón, por favor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Un etto di prosciutto, per favore."
+  },
+  {
+   "id": "c964a5024a",
+   "es": "Più caro, meno caro",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6c6096ee42",
+   "es": "Comparar con più y meno.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c943e78050",
+   "es": "Para comparar: più (más) o meno (menos) + adjetivo + di: Roma è più grande di Firenze. Di se une al artículo: meno caro del supermercato (di + il).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d97dae0a51",
+   "es": "Comparas con più / meno … di.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e09996d87f",
+   "es": "Unes di con el artículo: del, della.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fe41140287",
+   "es": "¿Qué significa «meno»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fbbdb904f2",
+   "es": "El «que» de la comparación es di delante de un nombre: più grande di Firenze.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "di"
+  },
+  {
+   "id": "8890a8cca3",
+   "es": "Rosa compara el mercado y el supermercado en su blog de cocina.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u9-confronto"
+  },
+  {
+   "id": "848806e82d",
+   "es": "¿Qué tiene de bueno el mercado, según Rosa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u9-confronto"
+  },
+  {
+   "id": "2181569e93",
+   "es": "La fruta es más rica y más barata",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u9-confronto"
+  },
+  {
+   "id": "9132a648e8",
+   "es": "Abre también a la noche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "31f8effb26",
+   "es": "Es más cómodo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "06ce3a6150",
+   "es": "Tiene más productos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d1816495e6",
+   "es": "Rosa escribe: «Al mercato la frutta è più buona e meno cara».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u9-confronto"
+  },
+  {
+   "id": "6535165155",
+   "es": "¿Y el supermercado?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u9-confronto"
+  },
+  {
+   "id": "4fab777c78",
+   "es": "Es más cómodo: abre también a la noche",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u9-confronto"
+  },
+  {
+   "id": "29c4c47641",
+   "es": "Es más barato",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8220e87401",
+   "es": "Tiene la fruta más rica",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c8f9f12976",
+   "es": "Está cerca de su casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9694fdf816",
+   "es": "Rosa escribe: «Il supermercato è più comodo: è aperto anche la sera».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u9-confronto"
+  },
+  {
+   "id": "ddd92ab64a",
+   "es": "Mi hermano es más alto que yo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mio fratello è più alto di me."
+  },
+  {
+   "id": "2ac7b4be6e",
+   "es": "¿Qué ciudad es más grande, Roma o Florencia? (Responde que Roma es más grande que Florencia.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "È più grande Roma o Firenze?"
+  },
+  {
+   "id": "85d5e79c9e",
+   "es": "Il migliore, bellissimo",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "89a127eac2",
+   "es": "Decir cuál es el mejor, el peor o el más.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "033a1d7cc3",
+   "es": "Mejor y peor como adjetivo: migliore y peggiore (il caffè migliore della città). Para «el más»: il più / la più + adjetivo (la città più bella). Y para «muy, muy»: -issimo (bellissimo, carissimo).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "313ebc522b",
+   "es": "¡La chaqueta es hermosísima!",
+   "kinds": [
+    "example"
+   ],
+   "target": "La giacca è bellissima!"
+  },
+  {
+   "id": "a888fb0677",
+   "es": "Usas migliore y peggiore.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c230945b41",
+   "es": "Dices il più… y -issimo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7fea0353d0",
+   "es": "¿Qué significa «migliore»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "58316036ba",
+   "es": "menor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bdb27e6f76",
+   "es": "Con un nombre, «mejor» es migliore; meglio acompaña a un verbo (sto meglio).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "migliore"
+  },
+  {
+   "id": "d89476eb4b",
+   "es": "Es la ciudad más linda del mundo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "È la città più bella del mondo."
+  },
+  {
+   "id": "a7bd7b063a",
+   "es": "¿Qué significa «bellissimo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8c5ca00fe6",
+   "es": "más lindo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1e81a1ccdb",
+   "es": "el más lindo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "05f6c3743d",
+   "es": "¿Por qué el mercado es el mejor para Rosa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u9-confronto"
+  },
+  {
+   "id": "84f684ff08",
+   "es": "Porque ahí está la gente más simpática del barrio",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u9-confronto"
+  },
+  {
+   "id": "2e48490b64",
+   "es": "Porque es el más barato de la ciudad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "12d9f8a611",
+   "es": "Porque abre los domingos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d3d48b9dc0",
+   "es": "Porque queda cerca",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2c7eb2958a",
+   "es": "Rosa escribe: «il mercato è il migliore: ci sono le persone più simpatiche del quartiere!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u9-confronto"
+  },
+  {
+   "id": "044113efce",
+   "es": "¿Cómo es la chaqueta? (Responde que es hermosísima.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Com’è la giacca?"
+  },
+  {
+   "id": "1b8df71be5",
+   "es": "Es el peor café de la ciudad.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "È il caffè peggiore della città."
+  },
+  {
+   "id": "70513d6b39",
+   "es": "Posso provare?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9cf8fc8679",
+   "es": "Comprar ropa: talla y probador.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d20ba4c920",
+   "es": "En una tienda de ropa: posso provare…? (¿puedo probarme…?), che taglia porta? (¿qué talla usa?) e il camerino (el probador). I pantaloni va en plural, como en español «los pantalones».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "cca2436301",
+   "es": "El probador está ahí, a la derecha.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Il camerino è lì, a destra."
+  },
+  {
+   "id": "ffcdaa7dce",
+   "es": "Pides probarte algo con posso provare…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d58323684a",
+   "es": "Entiendes che taglia porta?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d11e7ed1ca",
+   "es": "¿Qué significa «taglia»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "10dd15286e",
+   "es": "tajada",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "67a207be10",
+   "es": "corte",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b771de6c9c",
+   "es": "tela",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ab75ab0168",
+   "es": "Una clienta en una tienda de ropa.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u9-negozio"
+  },
+  {
+   "id": "16b3c419a0",
+   "es": "Commessa",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.a2-u9-negozio"
+  },
+  {
+   "id": "40a1187e5d",
+   "es": "¿Qué busca la clienta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u9-negozio"
+  },
+  {
+   "id": "3a828ffdb7",
+   "es": "Una chaqueta",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u9-negozio"
+  },
+  {
+   "id": "451195d661",
+   "es": "Un pantalón",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "744e18c13f",
+   "es": "Zapatos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "82673223ff",
+   "es": "Una camiseta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e3d4e6f0d4",
+   "es": "La clienta dice: «cerco una giacca. Questa nera è bellissima».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u9-negozio"
+  },
+  {
+   "id": "67cb6f56bb",
+   "es": "¿Qué problema tiene con la primera chaqueta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u9-negozio"
+  },
+  {
+   "id": "5b3a6b3e76",
+   "es": "Le queda un poco ajustada y pide una talla más grande",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u9-negozio"
+  },
+  {
+   "id": "928132a7ec",
+   "es": "No le gusta el color",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1fe14803dd",
+   "es": "Es demasiado cara",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "77e87eeac5",
+   "es": "Le queda grande",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "21497b557c",
+   "es": "La clienta dice: «è un po’ stretta. Avete una taglia più grande?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u9-negozio"
+  },
+  {
+   "id": "6096c4e3ce",
+   "es": "¿Qué talla usa? (Responde que usas el 40.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Che taglia porta?"
+  },
+  {
+   "id": "386f10ac5e",
+   "es": "¿Puedo probarme el pantalón?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Posso provare i pantaloni?"
+  },
+  {
+   "id": "5b9ada3a1b",
+   "es": "Sconti e saldi",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1833be1fbc",
+   "es": "Entender descuentos y liquidaciones.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6b3be1a41c",
+   "es": "Lo sconto es el descuento: lo sconto del venti per cento. I saldi son las liquidaciones de fin de temporada (en Italia, en enero y en julio). Ojo: no tienen nada que ver con el saldo de una cuenta.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "aa17057859",
+   "es": "Hoy hay un descuento del veinte por ciento.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Oggi c’è lo sconto del venti per cento."
+  },
+  {
+   "id": "a3e583ce74",
+   "es": "Entiendes lo sconto y i saldi.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4dcbfb4281",
+   "es": "Lees un cartel de liquidación.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "930815df09",
+   "es": "¿Qué significa «saldi»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cd6bb7c979",
+   "es": "saldo (de una cuenta)",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ffe2d77f8f",
+   "es": "sal",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9134e9c501",
+   "es": "sueldos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bdbd80f673",
+   "es": "I saldi son las liquidaciones de temporada.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "saldi"
+  },
+  {
+   "id": "56a2b82cb4",
+   "es": "¿Qué significa «sconto»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2e69ecb0f9",
+   "es": "cuenta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "515d1023c8",
+   "es": "escondite",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7947d35dc7",
+   "es": "cobro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3ef528385f",
+   "es": "Un cartel en la vidriera de una tienda.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u9-saldi"
+  },
+  {
+   "id": "06c69d75c2",
+   "es": "¿Hasta cuándo dura la liquidación?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u9-saldi"
+  },
+  {
+   "id": "2304c005d6",
+   "es": "Hasta el 31 de julio",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u9-saldi"
+  },
+  {
+   "id": "453c67366e",
+   "es": "Hasta el 31 de junio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "10f93b5d52",
+   "es": "Todo el verano",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "17a2fef3e2",
+   "es": "Sólo hoy",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "312ffefa10",
+   "es": "El cartel dice: «Saldi d’estate! Fino al 31 luglio».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u9-saldi"
+  },
+  {
+   "id": "0bd05408c0",
+   "es": "¿Cuánto descuento tienen los zapatos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u9-saldi"
+  },
+  {
+   "id": "75a64e970e",
+   "es": "El cincuenta por ciento",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u9-saldi"
+  },
+  {
+   "id": "ea187bf0c4",
+   "es": "El treinta por ciento",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3733273b82",
+   "es": "El veinte por ciento",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8252a2c9b6",
+   "es": "No tienen descuento",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "532fb2447a",
+   "es": "El cartel dice: «Scarpe: meno cinquanta per cento!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u9-saldi"
+  },
+  {
+   "id": "dbcc1e8ad2",
+   "es": "¿Qué descuento hay hoy en la tienda de ropa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u9-negozio"
+  },
+  {
+   "id": "9e3fc69d0d",
+   "es": "Ninguno",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d8abbb40a3",
+   "es": "El cuarenta y cuatro por ciento",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2df98c4b15",
+   "es": "La vendedora dice: «oggi c’è lo sconto del venti per cento!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u9-negozio"
+  },
+  {
+   "id": "b0bf9aec0c",
+   "es": "Con el descuento los zapatos son menos caros.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Con lo sconto le scarpe sono meno care."
+  },
+  {
+   "id": "08c19ca84f",
+   "es": "¿Hay descuento? (Responde que sí, del treinta por ciento.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "C’è uno sconto?"
+  },
+  {
+   "id": "9e40cfda7e",
+   "es": "Hay liquidaciones en el centro.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ci sono i saldi in centro."
+  },
+  {
+   "id": "7e465d57e7",
+   "es": "Al mercato: ne prendo tre",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "47c7e46087",
+   "es": "Pedir cantidades en el mercado y usar ne.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8c13f1bbc0",
+   "es": "En el mercado se pide un chilo (un kilo) o un etto (cien gramos): due etti di prosciutto. Ne reemplaza una cantidad de algo que ya se nombró: Quante mele vuole? — Ne prendo tre (llevo tres). También: Quanti anni hai? — Ne ho venti.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4c48d361bd",
+   "es": "Quisiera un kilo de tomates.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Vorrei un chilo di pomodori."
+  },
+  {
+   "id": "bcfafa4aef",
+   "es": "Pides por chilo y por etto.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "727273f7c4",
+   "es": "Usas ne con una cantidad.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "988d45f1e7",
+   "es": "¿Qué significa «un etto»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0817a6c19c",
+   "es": "medio kilo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b3b1449fcf",
+   "es": "un litro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8e341755d6",
+   "es": "Un etto son cien gramos: due etti = doscientos gramos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "un etto"
+  },
+  {
+   "id": "6be003e608",
+   "es": "Ne reemplaza «de las manzanas» con una cantidad: ne prendo tre.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Ne"
+  },
+  {
+   "id": "c05a0dd7ec",
+   "es": "Una señora hace las compras en un puesto del mercado.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u9-mercato"
+  },
+  {
+   "id": "4be609e228",
+   "es": "Venditore",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.a2-u9-mercato"
+  },
+  {
+   "id": "22fbb9cf09",
+   "es": "Signora",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.a2-u9-mercato"
+  },
+  {
+   "id": "afcd3d184b",
+   "es": "¿Qué pide primero la señora?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u9-mercato"
+  },
+  {
+   "id": "5948a1ae16",
+   "es": "Un kilo de tomates y doscientos gramos de jamón",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u9-mercato"
+  },
+  {
+   "id": "ec82eba23e",
+   "es": "Dos kilos de tomates y un poco de jamón",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f9eef2853b",
+   "es": "Tres manzanas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bd127c714d",
+   "es": "Doscientos gramos de tomates",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fd19024b52",
+   "es": "La señora dice: «Vorrei un chilo di pomodori e due etti di prosciutto».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u9-mercato"
+  },
+  {
+   "id": "2e6222250b",
+   "es": "¿Cuántas manzanas lleva?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u9-mercato"
+  },
+  {
+   "id": "ad9a508930",
+   "es": "Un kilo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "265a022263",
+   "es": "Ninguna",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "41d79f81ca",
+   "es": "Doce",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "121d7ac646",
+   "es": "El vendedor dice que son las mejores y ella responde: «Sì, ne prendo tre».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u9-mercato"
+  },
+  {
+   "id": "737b70d8e1",
+   "es": "¿Cuánto paga en total?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u9-mercato"
+  },
+  {
+   "id": "2a82bb2bc8",
+   "es": "Doce euros",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u9-mercato"
+  },
+  {
+   "id": "f1af69ce86",
+   "es": "Dos euros",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a6f4ea3a82",
+   "es": "Veinte euros",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c7b7b5866b",
+   "es": "Tres euros",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0e92af12e7",
+   "es": "El vendedor dice: «sono dodici euro».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u9-mercato"
+  },
+  {
+   "id": "7f942b64f9",
+   "es": "¿Cuántos años tienes? (Responde con ne que tienes veinte.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quanti anni hai?"
+  },
+  {
+   "id": "604b4881d4",
+   "es": "Quisiera cien gramos de jamón.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Vorrei un etto di prosciutto."
+  },
+  {
+   "id": "24072cae57",
+   "es": "Recomendar una tienda",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "092fd9e775",
+   "es": "Recomiéndale a un amigo una tienda o un mercado: compáralo con otro lugar y di por qué es el mejor.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "67cf9e3797",
+   "es": "Comparas con più / meno (più buona, meno cara…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "ca9c16d33f",
+   "es": "Dices cuál es el mejor (il migliore, la più…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "96c90a02f5",
+   "es": "Comparo con più / meno … di.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "d1935bd023",
+   "es": "Digo cuál es el mejor y por qué.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "it.stim.a2-u9-confronto": {
+   "setting": "Rosa compara el mercado y el supermercado en su blog de cocina.",
+   "lines": [
+    "Al mercato la frutta è più buona e meno cara.",
+    "Il supermercato è più comodo: è aperto anche la sera.",
+    "Ma per me il mercato è il migliore: ci sono le persone più simpatiche del quartiere!"
+   ]
+  },
+  "it.stim.a2-u9-negozio": {
+   "setting": "Una clienta en una tienda de ropa.",
+   "lines": [
+    "Commessa: Buongiorno! Posso aiutarla?",
+    "Cliente: Sì, cerco una giacca. Questa nera è bellissima. Posso provarla?",
+    "Commessa: Certo, il camerino è lì. Che taglia porta?",
+    "Cliente: La 42… Mi dispiace, è un po’ stretta. Avete una taglia più grande?",
+    "Commessa: Sì, ecco la 44. E oggi c’è lo sconto del venti per cento!"
+   ]
+  },
+  "it.stim.a2-u9-saldi": {
+   "setting": "Un cartel en la vidriera de una tienda.",
+   "lines": [
+    "Saldi d’estate! Fino al 31 luglio.",
+    "Magliette e pantaloni: meno trenta per cento.",
+    "Scarpe: meno cinquanta per cento!",
+    "Il negozio più economico del centro."
+   ]
+  },
+  "it.stim.a2-u9-mercato": {
+   "setting": "Una señora hace las compras en un puesto del mercado.",
+   "lines": [
+    "Venditore: Buongiorno, signora! Cosa le do?",
+    "Signora: Vorrei un chilo di pomodori e due etti di prosciutto.",
+    "Venditore: Ecco. Vuole anche delle mele? Sono le migliori del mercato!",
+    "Signora: Sì, ne prendo tre.",
+    "Venditore: Perfetto: sono dodici euro."
+   ]
+  }
+ }
+}

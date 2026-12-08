@@ -1,0 +1,1862 @@
+{
+ "unit": "b1-u06",
+ "level": "B1",
+ "titleTarget": "Viaggi e cultura",
+ "strings": [
+  {
+   "id": "8177900fb9",
+   "es": "Viajes y cultura",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Viaggi e cultura"
+  },
+  {
+   "id": "f7900e746f",
+   "es": "Da consejos a un visitante (ti consiglio di, è meglio che), usa se + presente para recomendar, el imperativo con pronombres (provalo, dimmi) y resuelve un retraso o una cancelación en la estación.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "5738e80c63",
+   "es": "Puedes recomendar lugares y costumbres a un visitante, resolver un retraso o una cancelación y comportarte con cortesía en otra cultura.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "a3b073030e",
+   "es": "Aconsejar · se + presente · imperativo con pronombres",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "43e686422d",
+   "es": "Para aconsejar a alguien: ti consiglio di + infinitivo (ti consiglio di partire presto = te aconsejo salir temprano); con Lei, Le consiglio di… Con è meglio hay dos posibilidades: è meglio + infinitivo para un consejo general (è meglio prenotare) y è meglio che + congiuntivo para una persona concreta (è meglio che tu prenoti, è meglio che Lei vada). Para recomendar con una condición: se + presente y después presente, futuro o imperativo (se vai a Matera, prova il pane; se hai tempo, visiterai i Sassi). Atención: en italiano no se usa el futuro después de se en estas frases de consejo, como en español «si vas…». Con el imperativo de tú los pronombres van pegados al final, como en español: prova + lo → provalo (pruébalo), compra + la → comprala. Con los imperativos cortos di’, fa’, da’ la consonante se dobla: dimmi (dime), fammi sapere (avísame), dammi. En negativo el pronombre puede ir pegado al infinitivo: non perderlo (no lo pierdas).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "d58bb1108b",
+   "es": "Te aconsejo visitar Matera en primavera.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Ti consiglio di visitare Matera in primavera."
+  },
+  {
+   "id": "78e161ddf0",
+   "es": "Es mejor que reserves el alojamiento con anticipación.",
+   "kinds": [
+    "example"
+   ],
+   "target": "È meglio che tu prenoti l’alloggio in anticipo."
+  },
+  {
+   "id": "fe9214fbdc",
+   "es": "Si vas a Matera, prueba el pan: ¡pruébalo, es riquísimo!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Se vai a Matera, prova il pane: provalo, è buonissimo!"
+  },
+  {
+   "id": "61a61382b1",
+   "es": "te aconsejo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ti consiglio di"
+  },
+  {
+   "id": "cd4d40c570",
+   "es": "te recomiendo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ti consiglio di"
+  },
+  {
+   "id": "5de63b8437",
+   "es": "es mejor que",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "è meglio che"
+  },
+  {
+   "id": "eb3930730a",
+   "es": "Es mejor que reserves con anticipación.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "È meglio che tu prenoti in anticipo."
+  },
+  {
+   "id": "bb4bcca0b7",
+   "es": "tradición",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "tradizione"
+  },
+  {
+   "id": "5fad1520d6",
+   "es": "la tradición",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tradizione"
+  },
+  {
+   "id": "067e9e2c3c",
+   "es": "El Palio de Siena es una tradición muy antigua.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Il Palio di Siena è una tradizione molto antica."
+  },
+  {
+   "id": "a4a8049fe6",
+   "es": "destino (del viaje)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "meta"
+  },
+  {
+   "id": "81f0418a6c",
+   "es": "destino",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "meta"
+  },
+  {
+   "id": "802291223f",
+   "es": "el destino",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "meta"
+  },
+  {
+   "id": "432c8cc923",
+   "es": "Matera es un destino perfecto para un fin de semana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Matera è una meta perfetta per un fine settimana."
+  },
+  {
+   "id": "1e31530cd7",
+   "es": "alojamiento",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "alloggio"
+  },
+  {
+   "id": "fd549faa67",
+   "es": "el alojamiento",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "alloggio"
+  },
+  {
+   "id": "3f479c747b",
+   "es": "hospedaje",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "alloggio"
+  },
+  {
+   "id": "0615cad559",
+   "es": "Encontramos un alojamiento barato cerca del mar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Abbiamo trovato un alloggio economico vicino al mare."
+  },
+  {
+   "id": "364b2cdeec",
+   "es": "recorrido",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "giro"
+  },
+  {
+   "id": "0756e4d270",
+   "es": "vuelta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "giro"
+  },
+  {
+   "id": "68a32dd6b2",
+   "es": "paseo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "giro"
+  },
+  {
+   "id": "073b22f7de",
+   "es": "el recorrido",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "giro"
+  },
+  {
+   "id": "c01dce823e",
+   "es": "¿Hacemos un recorrido por la ciudad a pie?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Facciamo un giro della città a piedi?"
+  },
+  {
+   "id": "73d7a3aaf7",
+   "es": "retraso",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ritardo"
+  },
+  {
+   "id": "8839549629",
+   "es": "demora",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ritardo"
+  },
+  {
+   "id": "60eb136ab2",
+   "es": "atraso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ritardo"
+  },
+  {
+   "id": "16ffe47451",
+   "es": "el retraso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ritardo"
+  },
+  {
+   "id": "8b66fe26c8",
+   "es": "El tren tiene veinte minutos de retraso.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Il treno è in ritardo di venti minuti."
+  },
+  {
+   "id": "3f1b1d5978",
+   "es": "cancelar",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "cancellare"
+  },
+  {
+   "id": "221624c5b8",
+   "es": "anular",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "cancellare"
+  },
+  {
+   "id": "2795253ef0",
+   "es": "Cancelaron el vuelo por la huelga.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Hanno cancellato il volo per lo sciopero."
+  },
+  {
+   "id": "a2d5331ede",
+   "es": "reserva",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "prenotazione"
+  },
+  {
+   "id": "09de31ceb9",
+   "es": "la reserva",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "prenotazione"
+  },
+  {
+   "id": "2ba29dfc47",
+   "es": "reservación",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "prenotazione"
+  },
+  {
+   "id": "dd99295e42",
+   "es": "Tengo una reserva a nombre de Rossi.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho una prenotazione a nome Rossi."
+  },
+  {
+   "id": "51f46c9a09",
+   "es": "con anticipación",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "in anticipo"
+  },
+  {
+   "id": "3c4c6ce85b",
+   "es": "con tiempo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "in anticipo"
+  },
+  {
+   "id": "e726e14864",
+   "es": "antes de tiempo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "in anticipo"
+  },
+  {
+   "id": "4e3518034c",
+   "es": "Es mejor reservar el tren con anticipación.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "È meglio prenotare il treno in anticipo."
+  },
+  {
+   "id": "f88f7be827",
+   "es": "artesanía",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "artigianato"
+  },
+  {
+   "id": "c0aa396828",
+   "es": "artesanías",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "artigianato"
+  },
+  {
+   "id": "f23b85d82a",
+   "es": "la artesanía",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "artigianato"
+  },
+  {
+   "id": "3ca92ea081",
+   "es": "En Matera hay muchas tiendas de artesanía.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A Matera ci sono molti negozi di artigianato."
+  },
+  {
+   "id": "c8ab4999f3",
+   "es": "lleno de gente",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "affollato"
+  },
+  {
+   "id": "d85cf3ef47",
+   "es": "abarrotado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "affollato"
+  },
+  {
+   "id": "57cad0e6f4",
+   "es": "concurrido",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "affollato"
+  },
+  {
+   "id": "b4f75fa278",
+   "es": "repleto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "affollato"
+  },
+  {
+   "id": "0a2214f73c",
+   "es": "En agosto las playas están llenas de gente.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ad agosto le spiagge sono molto affollate."
+  },
+  {
+   "id": "6664626421",
+   "es": "cortés",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "educato"
+  },
+  {
+   "id": "5aa67a97d2",
+   "es": "educado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "educato"
+  },
+  {
+   "id": "573f69ff90",
+   "es": "de buenos modales",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "educato"
+  },
+  {
+   "id": "ce468fb1d4",
+   "es": "Marco es muy cortés: siempre saluda.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Marco è molto educato: saluta sempre."
+  },
+  {
+   "id": "e70086cdb0",
+   "es": "maleducado",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "maleducato"
+  },
+  {
+   "id": "0a737dcc4c",
+   "es": "grosero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "maleducato"
+  },
+  {
+   "id": "35643c02a6",
+   "es": "descortés",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "maleducato"
+  },
+  {
+   "id": "973b724fdc",
+   "es": "No saludar es de maleducados.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Non salutare è maleducato."
+  },
+  {
+   "id": "a30d2484fd",
+   "es": "saludar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "salutare"
+  },
+  {
+   "id": "0b680e4146",
+   "es": "En Italia los amigos se saludan con dos besos.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "In Italia gli amici si salutano con due baci."
+  },
+  {
+   "id": "ae69340145",
+   "es": "pruébalo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "provalo"
+  },
+  {
+   "id": "b38eec9830",
+   "es": "Este pan está riquísimo: ¡pruébalo!",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Questo pane è buonissimo: provalo!"
+  },
+  {
+   "id": "e4f72e459c",
+   "es": "dime",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "dimmi"
+  },
+  {
+   "id": "8fa32fc2fb",
+   "es": "Dime la verdad: ¿te gusta Matera?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Dimmi la verità: ti piace Matera?"
+  },
+  {
+   "id": "e961a2d00d",
+   "es": "Ti consiglio di…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1e8e614479",
+   "es": "Aconsejar a un visitante con ti consiglio di y è meglio che.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "98a025f004",
+   "es": "Para dar un consejo: ti consiglio di + infinitivo, como el español «te aconsejo + infinitivo»: ti consiglio di visitare Matera. Con Lei se dice Le consiglio di… Con è meglio hay dos formas: è meglio + infinitivo para un consejo general (è meglio partire presto) y è meglio che + congiuntivo cuando hablas de una persona concreta (è meglio che tu parta presto). La meta, en un viaje, es el destino: Matera è una meta perfetta. Una tradizione es una tradición: il Palio di Siena è una tradizione antica.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "787f0ad271",
+   "es": "Es mejor que salgas temprano.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "È meglio che tu parta presto."
+  },
+  {
+   "id": "e2263da3fd",
+   "es": "Aconsejas con ti consiglio di + infinitivo y è meglio che + congiuntivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3dd156d379",
+   "es": "Hablas del destino de un viaje (la meta) y de las tradiciones de un lugar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "848000d2fc",
+   "es": "¿Qué significa «ti consiglio di»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fc094ab2d5",
+   "es": "te pido que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a5cb587f4f",
+   "es": "te digo que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9034625a83",
+   "es": "te invito a",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2793c09932",
+   "es": "¿Qué significa «meta»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d22f559988",
+   "es": "mitad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2738e1f7f1",
+   "es": "mapa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e1472da12e",
+   "es": "En un viaje, la meta es el destino: Matera è una meta perfetta. La mitad es la metà.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "meta"
+  },
+  {
+   "id": "910dc8b0ec",
+   "es": "Te aconsejo visitar Matera.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ti consiglio di visitare Matera."
+  },
+  {
+   "id": "003765a5dd",
+   "es": "Consigliare va con di + infinitivo: ti consiglio di visitare. Con che haría falta otra persona y el congiuntivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "di"
+  },
+  {
+   "id": "bba3a9b13c",
+   "es": "Con è meglio che y una persona concreta va el congiuntivo: partire → che tu parta. Parti es el presente.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "parta"
+  },
+  {
+   "id": "6bd1cf2962",
+   "es": "Una tradición es una tradizione (en plural, tradizioni). ",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tradizione"
+  },
+  {
+   "id": "4f39e9c31b",
+   "es": "Una guía en línea da consejos para visitar Matera, en el sur de Italia.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u6-matera"
+  },
+  {
+   "id": "e59b4e5689",
+   "es": "¿Qué te aconseja la guía para dormir en Matera?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u6-matera"
+  },
+  {
+   "id": "71c09b858d",
+   "es": "Un alojamiento en los Sassi, las casas antiguas en la roca",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u6-matera"
+  },
+  {
+   "id": "2f1925bb76",
+   "es": "Un hotel grande cerca de la estación",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b00f5cd3aa",
+   "es": "Una casa en el campo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a2b857a710",
+   "es": "Un albergue en el centro moderno",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f05ce01559",
+   "es": "La guía dice: «Ti consiglio di dormire in un alloggio nei Sassi, le vecchie case nella roccia».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u6-matera"
+  },
+  {
+   "id": "cc8472c1cd",
+   "es": "Aconséjale ir en mayo (Ti consiglio di…).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vado a Matera ad agosto. Cosa mi consigli?"
+  },
+  {
+   "id": "6a09fd264b",
+   "es": "Se vai a Matera…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2e1058f330",
+   "es": "Recomendar con se + presente y organizar el alojamiento y los recorridos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "dc9f32778e",
+   "es": "Para recomendar con una condición: se + presente, y después presente, futuro o imperativo: se vai a Matera, fai un giro nei Sassi; se hai tempo, visiterai anche Bari. Como en español «si vas…», después de se va el presente. Para organizar el viaje: l’alloggio (el alojamiento), il giro (el recorrido o la vuelta: fare un giro = dar una vuelta), prenotare in anticipo (reservar con anticipación). Affollato quiere decir lleno de gente: concuerda como un adjetivo (una spiaggia affollata, treni affollati).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a9aedb6b53",
+   "es": "Si vas a Matera, haz un recorrido por los Sassi.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Se vai a Matera, fai un giro nei Sassi."
+  },
+  {
+   "id": "040df00cad",
+   "es": "Recomiendas con se + presente + imperativo o futuro.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "376e80f2be",
+   "es": "Hablas del alloggio, del giro y de reservar in anticipo para evitar los lugares affollati.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ca2de5f743",
+   "es": "¿Qué significa «affollato»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7c2cebd108",
+   "es": "vacío",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cbc7a5cc3f",
+   "es": "tranquilo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e53ed75c15",
+   "es": "cerrado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f42d734542",
+   "es": "Después de se, para un consejo, va el presente: se vai. En español también: «si vas».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vai"
+  },
+  {
+   "id": "1355a51ba0",
+   "es": "Affollato concuerda con le spiagge, femenino plural: affollate.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "affollate"
+  },
+  {
+   "id": "0a2351fa86",
+   "es": "Es mejor reservar el alojamiento con anticipación.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "È meglio prenotare l’alloggio in anticipo."
+  },
+  {
+   "id": "0a24cbe27b",
+   "es": "In anticipo es con anticipación. In ritardo es lo contrario: tarde, con retraso.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "anticipo"
+  },
+  {
+   "id": "b41029362c",
+   "es": "¿Por qué la guía aconseja ir en mayo o en septiembre?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u6-matera"
+  },
+  {
+   "id": "9798519eb7",
+   "es": "Porque en agosto la ciudad está muy llena de gente",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u6-matera"
+  },
+  {
+   "id": "3fec7dc015",
+   "es": "Porque en agosto hace frío",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "83e4912b7f",
+   "es": "Porque en agosto cierran los negocios",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "121153755d",
+   "es": "Porque en mayo hay una fiesta tradicional",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3a31607e23",
+   "es": "La guía dice: «Ad agosto la città è molto affollata, quindi è meglio partire a maggio o a settembre».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u6-matera"
+  },
+  {
+   "id": "f2146c1db6",
+   "es": "¿Qué hay que hacer para el recorrido con guía?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u6-matera"
+  },
+  {
+   "id": "920e471a11",
+   "es": "Reservarlo con anticipación",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u6-matera"
+  },
+  {
+   "id": "5db38a9f94",
+   "es": "Pagarlo en efectivo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f92456d2f2",
+   "es": "Ir solo por la mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7f5e5da14b",
+   "es": "Llevar un plato de cerámica",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b534184359",
+   "es": "La guía dice: «fai un giro a piedi con una guida: è meglio che tu prenoti in anticipo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u6-matera"
+  },
+  {
+   "id": "fda0974d97",
+   "es": "Si vas a Venecia, haz un recorrido en barco.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Se vai a Venezia, fai un giro in barca."
+  },
+  {
+   "id": "f70d9b8f95",
+   "es": "Responde que sí, que lo reservaste con anticipación (in anticipo).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hai già prenotato l’alloggio?"
+  },
+  {
+   "id": "b40d27a698",
+   "es": "Il treno è in ritardo",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8e21d06c7d",
+   "es": "Resolver un retraso o una cancelación en la estación o el aeropuerto.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a3c2ee2fee",
+   "es": "Cuando algo sale mal en un viaje: il treno è in ritardo (el tren está retrasado), ha venti minuti di ritardo (tiene veinte minutos de retraso). Cancellare es cancelar: hanno cancellato il volo (cancelaron el vuelo); ojo, también quiere decir borrar. La prenotazione es la reserva: ho una prenotazione a nome Rossi. En Italia a veces hay uno sciopero (una huelga) de trenes o de aviones: se anuncia con anticipación. Para pedir ayuda en la estación se usa Lei: Scusi, posso cambiare il biglietto?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "48f428cf16",
+   "es": "Hablas de un ritardo y de un viaje cancellato.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "53e536e9ff",
+   "es": "Explicas que tienes una prenotazione y pides ayuda con Lei.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f45b805f00",
+   "es": "¿Qué significa «ritardo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8f839170a1",
+   "es": "regreso",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "667f2a9353",
+   "es": "retrato",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b539dc0c70",
+   "es": "recuerdo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ea00c09e0a",
+   "es": "¿Qué significa «prenotazione»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0bfefb5f4c",
+   "es": "preocupación",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f480c3e5d3",
+   "es": "pregunta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4d5138cb48",
+   "es": "promoción",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6f06cf2caa",
+   "es": "El retraso es il ritardo: essere in ritardo, avere venti minuti di ritardo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ritardo"
+  },
+  {
+   "id": "9ee8f2f68c",
+   "es": "Passato prossimo con avere: hanno cancellato. Con avere el participio no concuerda con il volo aquí.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "cancellato"
+  },
+  {
+   "id": "0157b1a079",
+   "es": "Anna, una turista, habla con un empleado en la estación de Firenze.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u6-stazione"
+  },
+  {
+   "id": "a39b2b3f56",
+   "es": "Impiegato",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.b1-u6-stazione"
+  },
+  {
+   "id": "28acb4b53a",
+   "es": "¿Qué pasó con el Frecciarossa de las diez?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u6-stazione"
+  },
+  {
+   "id": "1769ba8fd9",
+   "es": "Lo cancelaron porque hay una huelga",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u6-stazione"
+  },
+  {
+   "id": "c1ef7805ed",
+   "es": "Tiene veinte minutos de retraso",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "78339d294b",
+   "es": "Salió antes de tiempo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1e9d8d7f3e",
+   "es": "Cambió de andén por una obra",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7763871dd8",
+   "es": "El empleado dice: «Purtroppo l’hanno cancellato: oggi c’è uno sciopero».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u6-stazione"
+  },
+  {
+   "id": "719b829b51",
+   "es": "¿Qué le aconseja el empleado a Anna?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u6-stazione"
+  },
+  {
+   "id": "ed576a5015",
+   "es": "Tomar el tren de las once y cambiar el boleto en la boletería",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u6-stazione"
+  },
+  {
+   "id": "64cd98579d",
+   "es": "Volver mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "59e0ced1ad",
+   "es": "Tomar un autobús a Roma",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "36932e80be",
+   "es": "Comprar un boleto nuevo en internet",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b25ac6e9a9",
+   "es": "El empleado dice: «Le consiglio di prendere il treno delle undici» y «è meglio che Lei vada in biglietteria a cambiarlo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u6-stazione"
+  },
+  {
+   "id": "fa9db336a6",
+   "es": "Una publicación en un blog de viajes con consejos para turistas en Italia.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u6-cinque"
+  },
+  {
+   "id": "0aa3a40b03",
+   "es": "¿Qué hay que hacer con el boleto del tren regional?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u6-cinque"
+  },
+  {
+   "id": "a9c47bfed7",
+   "es": "Validarlo antes de subir",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u6-cinque"
+  },
+  {
+   "id": "285c9db18d",
+   "es": "Imprimirlo en casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "699f7e32ec",
+   "es": "Mostrarlo en la boletería",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "92892467df",
+   "es": "Comprarlo en el tren",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4536ec57ec",
+   "es": "El blog dice: «Non dimenticare di convalidare il biglietto del treno regionale prima di salire!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u6-cinque"
+  },
+  {
+   "id": "d2d4fc6428",
+   "es": "Cancelaron mi vuelo y tengo una reserva en Roma.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Hanno cancellato il mio volo e ho una prenotazione a Roma."
+  },
+  {
+   "id": "ffc24e6346",
+   "es": "Responde que no, que tiene veinte minutos de retraso.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il treno è in orario?"
+  },
+  {
+   "id": "212ea2f8f9",
+   "es": "Provalo! Dimmi!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "65f69e7b3d",
+   "es": "Usar el imperativo con pronombres para animar a alguien a probar algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8c3899a7f6",
+   "es": "Con el imperativo de tú, los pronombres van pegados al final, como en español: prova + lo → provalo (pruébalo), prova + la → provala, compra + li → comprali. Con los imperativos cortos di’ (decir), fa’ (hacer) y da’ (dar), la consonante del pronombre se dobla: dimmi (dime), fammi sapere (avísame), dammi (dame). En negativo se usa non + infinitivo y el pronombre puede ir pegado: non perderlo (no lo pierdas). L’artigianato es la artesanía: a Matera e in Sicilia c’è molto artigianato di ceramica.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "32777b2c65",
+   "es": "Pegas los pronombres al imperativo: provalo, comprala, dimmi.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "987b55e5b6",
+   "es": "Doblas la consonante con di’, fa’ y da’: dimmi, fammi, dammi.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "58694de1b4",
+   "es": "¿Qué significa «provalo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d46cf34cd2",
+   "es": "lo probé",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "91e306d4cb",
+   "es": "pruébala",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "347c46b3e7",
+   "es": "lo pruebo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "50c123b77d",
+   "es": "¿Qué significa «artigianato»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "82eda9ce3e",
+   "es": "artista",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3474028f77",
+   "es": "arte moderno",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "243ceeb32d",
+   "es": "herramienta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b1c373e3da",
+   "es": "El pan de Matera está riquísimo: ¡pruébalo!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il pane di Matera è buonissimo: provalo!"
+  },
+  {
+   "id": "3b3f678be8",
+   "es": "Il pane es masculino: lo. Con el imperativo de tú el pronombre va pegado: provalo. Provala sería para una cosa femenina.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "provalo"
+  },
+  {
+   "id": "ebc8f3dc81",
+   "es": "Di’ (imperativo de dire) + mi = dimmi, con doble m. Dirmi es el infinitivo y dico, «digo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Dimmi"
+  },
+  {
+   "id": "9b1792a10d",
+   "es": "Martín, un estudiante de Buenos Aires, le pregunta a su amiga Giorgia, de Palermo, por las costumbres italianas.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u6-usanze"
+  },
+  {
+   "id": "6311e2faf0",
+   "es": "Martín",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.b1-u6-usanze"
+  },
+  {
+   "id": "8c5ffc40cc",
+   "es": "Giorgia",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.b1-u6-usanze"
+  },
+  {
+   "id": "a2018d6ee7",
+   "es": "¿Qué le pide Martín a Giorgia al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u6-usanze"
+  },
+  {
+   "id": "6835e0cfc9",
+   "es": "Que le diga si se equivoca",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u6-usanze"
+  },
+  {
+   "id": "df2909cc52",
+   "es": "Que le pruebe el café",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "603033a276",
+   "es": "Que lo lleve a Palermo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2bf7800f39",
+   "es": "Que le preste dinero para el café",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b79f9097fd",
+   "es": "Martín dice: «domani lo provo. E se sbaglio, dimmelo!» (dímelo).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u6-usanze"
+  },
+  {
+   "id": "0efdb5139d",
+   "es": "¿Qué es mejor llevar para entrar en una iglesia, según el blog?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u6-cinque"
+  },
+  {
+   "id": "942acb4d59",
+   "es": "Una chaqueta o una bufanda",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u6-cinque"
+  },
+  {
+   "id": "68a0d7e807",
+   "es": "Un sombrero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "631444dd19",
+   "es": "Pantalones cortos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "089ed461eb",
+   "es": "Un boleto de tren",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3ec8dd790b",
+   "es": "El blog dice: «Non entrare in una chiesa con i pantaloncini: è meglio che tu porti una giacca o una sciarpa».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u6-cinque"
+  },
+  {
+   "id": "1771850e19",
+   "es": "Esta pizza está riquísima: ¡pruébala!",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Questa pizza è buonissima: provala!"
+  },
+  {
+   "id": "ff7641a5a4",
+   "es": "Pídele que te lo diga: «Dime…» (usa dimmi).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ho una cosa da dirti…"
+  },
+  {
+   "id": "70ce7d966a",
+   "es": "Educato o maleducato?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a54869fdd2",
+   "es": "Hablar de costumbres y comportarte con cortesía en Italia.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2c7b0e27ce",
+   "es": "Educato es un falso amigo a medias: quiere decir cortés, con buenos modales (Marco è educato: saluta sempre), no «que estudió». Lo contrario es maleducato. Salutare es saludar: en Italia, entre amigos, ci si saluta con due baci (dos besos); con alguien que no conoces se da la mano. Con una persona mayor o en un negocio es más educato decir buongiorno o buonasera que ciao. Cada lugar tiene sus tradizioni: paese che vai, usanza che trovi (adonde fueres, haz lo que vieres).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7deca6dbe6",
+   "es": "Dices qué es educato y qué es maleducato en otra cultura.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6c849319d4",
+   "es": "Sabes cómo salutare en Italia: dos besos con amigos, la mano y buongiorno con desconocidos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c357db5e25",
+   "es": "¿Qué significa «educato»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "01afcb9dda",
+   "es": "estudiado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0c06edf359",
+   "es": "callado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "59fab578b1",
+   "es": "elegante",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a01a29d228",
+   "es": "Educato es cortés, de buenos modales (también «educado» en ese sentido). No quiere decir que alguien estudió mucho.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "educato"
+  },
+  {
+   "id": "767d954028",
+   "es": "Gli amici es loro: si salutano (se saludan), como un verbo recíproco.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "salutano"
+  },
+  {
+   "id": "3bb56dd7fe",
+   "es": "Cortar los espaguetis en la mesa es de maleducados.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tagliare gli spaghetti a tavola è maleducato."
+  },
+  {
+   "id": "b44c5f2518",
+   "es": "En Italia se considera de mala educación cortar los espaguetis: è maleducato.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "maleducato"
+  },
+  {
+   "id": "29a15b1565",
+   "es": "¿Cómo se saluda en Italia a una persona que no conoces, según Giorgia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u6-usanze"
+  },
+  {
+   "id": "ab65f5fc07",
+   "es": "Con un apretón de manos",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u6-usanze"
+  },
+  {
+   "id": "7fc777c7bf",
+   "es": "Con dos besos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8e56f67e58",
+   "es": "Con un beso",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f4a063ab17",
+   "es": "Con un abrazo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "73d86c04f0",
+   "es": "Giorgia dice: «con una persona che non conosci è meglio darle la mano».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u6-usanze"
+  },
+  {
+   "id": "27c860ede2",
+   "es": "¿Qué es de maleducados en la mesa, según Giorgia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u6-usanze"
+  },
+  {
+   "id": "fe588aa9aa",
+   "es": "Cortar los espaguetis",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u6-usanze"
+  },
+  {
+   "id": "76900ac97c",
+   "es": "Pedir un capuchino después del almuerzo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "51123f19fa",
+   "es": "Tomar el café en la barra",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "04eb2eb807",
+   "es": "Saludar con dos besos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9ff83e574d",
+   "es": "Giorgia dice: «a tavola non tagliare mai gli spaghetti, è maleducato!». El capuchino después del almuerzo «non è maleducato, è solo strano».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u6-usanze"
+  },
+  {
+   "id": "11bafda3b8",
+   "es": "¿Cómo es más cortés saludar a una persona mayor que no conoces?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u6-cinque"
+  },
+  {
+   "id": "720b0bad0c",
+   "es": "Con «buongiorno» y no con «ciao»",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u6-cinque"
+  },
+  {
+   "id": "c01a6dbadf",
+   "es": "Con «ciao» y una sonrisa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e87ae9f0b9",
+   "es": "Con su nombre de pila",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f3d06d4301",
+   "es": "El blog dice: «Non salutare con “ciao” una persona anziana che non conosci: è più educato dire “buongiorno”».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u6-cinque"
+  },
+  {
+   "id": "f6e10a5071",
+   "es": "En Italia es cortés saludar con «buongiorno».",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "In Italia è educato salutare con «buongiorno»."
+  },
+  {
+   "id": "2219f9b35f",
+   "es": "Responde que se saludan con dos besos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Come si salutano gli amici in Italia?"
+  },
+  {
+   "id": "821192cb97",
+   "es": "Consejos para un visitante",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "f7d300656a",
+   "es": "Un amigo va a visitar una ciudad que conoces (en Italia o donde vives). Escríbele un mensaje con consejos: qué ver, dónde dormir, cuándo ir y una costumbre del lugar. Usa ti consiglio di + infinitivo, è meglio che + congiuntivo y una frase con se + presente.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "6448e783d1",
+   "es": "tallarines (pasta típica de Bologna)",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "tagliatelle"
+  },
+  {
+   "id": "6ae2c27676",
+   "es": "recuerda",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "ricorda"
+  },
+  {
+   "id": "9370e1b9bf",
+   "es": "Aconsejas con ti consiglio di… (o Le consiglio di…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "c5816f43d7",
+   "es": "Usas è meglio che + congiuntivo (è meglio che tu prenoti…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "9774540d7f",
+   "es": "Recomiendas con se + presente (se vai…, se hai tempo…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "355e82b473",
+   "es": "Aconsejo con ti consiglio di + infinitivo y è meglio che + congiuntivo (prenoti, vada, parta).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "e439596eeb",
+   "es": "Uso se + presente para recomendar: se vai…, se hai tempo…",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "3e410e701a",
+   "es": "Cuento una costumbre del lugar: qué es educato y qué es maleducato.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "it.stim.b1-u6-matera": {
+   "setting": "Una guía en línea da consejos para visitar Matera, en el sur de Italia.",
+   "lines": [
+    "Matera è una meta perfetta per un fine settimana.",
+    "Ti consiglio di dormire in un alloggio nei Sassi, le vecchie case nella roccia.",
+    "Il primo giorno fai un giro a piedi con una guida: è meglio che tu prenoti in anticipo.",
+    "Ad agosto la città è molto affollata, quindi è meglio partire a maggio o a settembre.",
+    "Se hai tempo, visita i negozi di artigianato e compra un piatto di ceramica.",
+    "E prova il pane di Matera: è buonissimo!"
+   ]
+  },
+  "it.stim.b1-u6-stazione": {
+   "setting": "Anna, una turista, habla con un empleado en la estación de Firenze.",
+   "lines": [
+    "Anna: Scusi, il Frecciarossa delle dieci per Roma è in ritardo?",
+    "Impiegato: Purtroppo l’hanno cancellato: oggi c’è uno sciopero.",
+    "Anna: Uno sciopero? E adesso? Ho una prenotazione per i Musei Vaticani alle due!",
+    "Impiegato: Le consiglio di prendere il treno delle undici. Ha venti minuti di ritardo, ma parte.",
+    "Anna: E il mio biglietto? Posso usarlo?",
+    "Impiegato: Sì, ma è meglio che Lei vada in biglietteria a cambiarlo. Non costa niente.",
+    "Anna: Grazie mille. Mi scusi, dov’è la biglietteria?",
+    "Impiegato: Lì, a destra. Buon viaggio!"
+   ]
+  },
+  "it.stim.b1-u6-cinque": {
+   "setting": "Una publicación en un blog de viajes con consejos para turistas en Italia.",
+   "lines": [
+    "Non entrare in una chiesa con i pantaloncini: è meglio che tu porti una giacca o una sciarpa.",
+    "Non salutare con «ciao» una persona anziana che non conosci: è più educato dire «buongiorno».",
+    "Non arrivare alla stazione all’ultimo minuto: i treni regionali sono spesso affollati e a volte in ritardo.",
+    "Non dimenticare di convalidare il biglietto del treno regionale prima di salire!",
+    "E non chiedere il cappuccino a cena: puoi farlo, ma il cameriere sorride."
+   ]
+  },
+  "it.stim.b1-u6-usanze": {
+   "setting": "Martín, un estudiante de Buenos Aires, le pregunta a su amiga Giorgia, de Palermo, por las costumbres italianas.",
+   "lines": [
+    "Martín: Giorgia, dimmi una cosa: in Italia vi salutate sempre con due baci?",
+    "Giorgia: Con gli amici sì, due baci. Ma con una persona che non conosci è meglio darle la mano.",
+    "Martín: In Argentina diamo un bacio solo, anche tra uomini!",
+    "Giorgia: Qui è più raro. E un’altra cosa: a tavola non tagliare mai gli spaghetti, è maleducato!",
+    "Martín: Davvero? E il cappuccino dopo pranzo?",
+    "Giorgia: Quello non è maleducato, è solo strano. Ma ti consiglio di provare l’espresso al banco, come i palermitani.",
+    "Martín: Va bene, domani lo provo. E se sbaglio, dimmelo!"
+   ]
+  }
+ }
+}

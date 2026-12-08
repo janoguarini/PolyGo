@@ -1,6 +1,6 @@
 # Cursos para angloparlantes: francés, italiano, portugués, chino, alemán y japonés desde inglés
 
-(Y con el mismo mecanismo, español para francófonos: §6.)
+(Y con el mismo mecanismo, español e italiano para francófonos: §6.)
 
 Estado (2026-12-07): **los seis cursos listos en local** (francés, portugués, italiano, chino, alemán y japonés) (traducidos, validados y con la carga
 probada en PGlite). Nada aplicado en producción. Los cursos están **ocultos**: salen con la versión
@@ -123,7 +123,7 @@ prefijos y da de alta `fr-from-en` **oculto** (posición 12). Rollback en `supab
 - Revisión nativa de las notas de cada unidad.
 - Visto de paso: las cargas de alemán B1 y japonés B1 (ocultas) no pasaron por las lecciones cortas.
 
-## 6. Español para francófonos (es-from-fr)
+## 6. Cursos para francófonos: español (es-from-fr) e italiano (it-from-fr)
 
 Estado (2026-12-08): **listo en local**, oculto, nada aplicado en producción. Mismo mecanismo con
 otro idioma de apoyo: el curso de español de siempre (apoyo en inglés) con la capa de apoyo en
@@ -151,3 +151,24 @@ otro idioma de apoyo: el curso de español de siempre (apoyo en inglés) con la 
   piso» es la planta baja), comidas en Bélgica/Suiza/Québec (déjeuner/dîner/souper), cuadras =
   « rues » / « pâtés de maisons », algunas consignas con « (pretérito perfecto) » para que no se
   responda con el indefinido.
+
+### Italiano para francófonos (it-from-fr)
+
+Estado (2026-12-08): **listo en local**, oculto, nada aplicado en producción. El italiano de siempre
+(desde español: el mismo origen que it-from-en) con la capa de apoyo traducida del **español** al
+francés.
+
+- Clave `it-fr`, espacio de ids `itf`; consignas generadas en francés («Traduis en italien»).
+- Catálogo `content/from-en/catalog/it-fr/` (7.114 textos, mismos ids que el catálogo `it`) y
+  traducciones `content/from-en/it-fr/`, según `content/from-en/BRIEF_IT_FR.md`. El validador busca
+  restos de español; las notas «(lo dice …)» pasan a «(dit par …)».
+- Alta: `supabase/migrations/20270315120000_it_from_fr_course.sql` (prefijo itf, posición 19; requiere
+  20270314120000). Carga: `20270315120100_it_from_fr.sql` (8,9 MB: 40 unidades · 460 lecciones · 700
+  palabras · 3.827 ejercicios · 3.049 ítems). Publicación: `supabase/pending/20270315120200_publish_it_from_fr.sql`.
+- App: `it-from-fr` oculto; escritura en `content/from-en/generated/writing-it-fr.ts` (36 tareas).
+- Pruebas: `content/__tests__/fromFr.test.ts` (los dos cursos para francófonos), `supabase/tests/fromEnContent.test.mjs`.
+- Visto en el curso de italiano desde español (en producción, sin tocar): la tarea de escritura de A1 U6
+  pide «nel / nella» con habitaciones mientras la lección enseña «in cucina»; en B1 U11 una explicación
+  cita «adesso non ci parliamo» y el audio dice «non ci sentiamo più»; en B1 U10 una explicación
+  confusa sobre el género de temporale / alluvione.
+- Arreglado de paso en it-from-en (sin aplicar): el par de *buonanotte* decía «good evening» → «good night».

@@ -115,6 +115,8 @@ const SOURCES: Partial<Record<CourseKey, () => TargetSource>> = {
     ],
     writing: withUnits('zh', [...ZH_WRITING_TASKS, ...ZH_B1_WRITING_TASKS]),
   }),
+  // Italiano para francófonos: el mismo origen que el italiano para angloparlantes.
+  'it-fr': () => SOURCES.it!(),
   // Español para francófonos: el curso de español (apoyo en inglés) A1, A2 y B1 (content/es-course.ts).
   'es-fr': () => ({
     units: fromLevels(ES_LEVELS),

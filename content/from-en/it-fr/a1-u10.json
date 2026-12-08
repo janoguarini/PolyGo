@@ -1,0 +1,157 @@
+{
+  "unit": "a1-u10",
+  "strings": {
+    "7d9a2eec46": "La ville",
+    "686d13ca32": "Les lieux de la ville, demander où se trouve quelque chose, aller quelque part et indiquer le chemin.",
+    "34a2280436": "Tu sais demander dov'è…?, dire où tu vas avec vado a / vado in et comprendre a destra, a sinistra, sempre dritto, vicino et lontano.",
+    "0fff351dac": "Andare : vado a… / vado in…",
+    "dd70d968b3": "Andare (« aller ») est irrégulier : vado, vai, va. Avec les villes et avec casa, on utilise a : vado a Roma, vado a casa. Avec beaucoup de lieux de la ville, on utilise in sans article : vado in banca, vado in piazza, vado in centro.",
+    "ab029b11c4": "Je vais à Rome.",
+    "482fc580c7": "Je vais à la banque.",
+    "1186c392f7": "Excusez-moi, où est la gare ?",
+    "3838ff1476": "la ville",
+    "3d01221367": "Rome est une très belle ville.",
+    "fd498c18ab": "la rue",
+    "27560a3307": "la route",
+    "55deb70848": "La rue est longue.",
+    "3f65136b95": "la place",
+    "1dd00d701e": "Le bar est sur la place.",
+    "d8f4401053": "la gare",
+    "5ea6c8e8cf": "Où est la gare ?",
+    "4bae589ca5": "la banque",
+    "8afe3c83de": "l’hôpital",
+    "9b115790a3": "L’hôpital est tout près.",
+    "6ebac15514": "le restaurant",
+    "90b3efe745": "Le restaurant est sur la place.",
+    "8d53a3e367": "l’hôtel",
+    "3aa0896e53": "L’hôtel est près de la gare.",
+    "cc22b26e63": "le supermarché",
+    "7b81738905": "Où est le supermarché ?",
+    "a0dfd1fd97": "excusez-moi",
+    "29ccb3153c": "pardon",
+    "8668a98550": "Excusez-moi, où est la banque ?",
+    "67553fd5f3": "je vais",
+    "6eb615dbb8": "Je rentre à la maison.",
+    "74356fbb67": "tu vas",
+    "a83c161276": "Où vas-tu ?",
+    "251fb720fd": "à droite",
+    "b10653a1fb": "La banque est à droite.",
+    "c9a14c6519": "à gauche",
+    "99300440b6": "L’hôtel est à gauche.",
+    "3c15ce6fa3": "tout droit",
+    "e0775a2513": "",
+    "b85bf58d95": "toujours tout droit",
+    "ce27d1bae2": "Va tout droit.",
+    "2e2793f16d": "près",
+    "36cffdc353": "La gare est tout près.",
+    "bbd6749e09": "loin",
+    "140858678a": "L’hôpital est loin.",
+    "b2e8eb0218": "In città",
+    "c1a476f6be": "Nommer des lieux de la ville.",
+    "5181636032": "Certains lieux ressemblent au français : ristorante, supermercato, stazione (la gare). D’autres non : l’hôtel se dit aussi albergo, la rue, c’est strada, et la banque, banca.",
+    "9d72f7a06e": "Tu nommes des lieux de la ville.",
+    "2cd24179f3": "Tu sais que la banque se dit banca.",
+    "579c9ed7b1": "Que veut dire « strada » ?",
+    "188dcd5608": "Que veut dire « albergo » ?",
+    "3cf1b000ed": "La gare",
+    "c937a65b8f": "L’hôtel est sur la place.",
+    "d46b607b67": "Dov'è…?",
+    "86d17fefa0": "Demander où se trouve un lieu.",
+    "49415bac2e": "Dov'è…? (dove + è) veut dire « où est… ? ». Un inconnu, on le vouvoie avec Lei : scusi (« excusez-moi ») ; à un ami, on dit scusa (« excuse-moi »).",
+    "d90ed07810": "Tu demandes où se trouve quelque chose avec dov'è?",
+    "2be4aab11a": "Tu vouvoies un inconnu avec scusi.",
+    "b5b399b028": "Que veut dire « dov'è? » ?",
+    "37c93725eb": "Que veut dire « scusi » ?",
+    "0a7f533c86": "Scusi, c’est pour vouvoyer ; à un ami, on dit scusa.",
+    "0a948b4f94": "Excusez-moi, où est l’hôpital ?",
+    "0f2c5547c4": "Excusez-moi, où est le supermarché ?",
+    "eece89c982": "Où est la banque ?",
+    "895f533b04": "Excusez-moi (une personne), où est le restaurant ?",
+    "9e64152013": "Vado a… Vado in…",
+    "eb29a88828": "Dire où tu vas.",
+    "25dad02bde": "Vado veut dire « je vais » et vai « tu vas ». Avec les villes et avec casa, on met a : vado a Roma, vado a casa. Avec des lieux comme banca, piazza ou centro, on met in, sans article : vado in banca (« je vais à la banque »).",
+    "1071c321bf": "Où vas-tu ? Je rentre à la maison.",
+    "39e6795443": "Tu dis où tu vas avec vado.",
+    "d4f4b36be1": "Tu choisis entre a (villes, maison) et in (lieux).",
+    "8de41cfd98": "Que veut dire « vado » ?",
+    "c3a3f4fa20": "Que veut dire « vai » ?",
+    "36afb179e8": "Avec les villes, on utilise a : vado a Roma.",
+    "9bc9c78a2a": "Avec banca, piazza ou centro, on utilise in sans article : vado in banca.",
+    "45c98e68b5": "Aujourd’hui, je vais en ville.",
+    "adc14c0674": "Où vas-tu ? (Réponds que tu rentres à la maison.)",
+    "d1a9cdfb4a": "A destra, a sinistra",
+    "b4c2133d5e": "Comprendre et indiquer le chemin.",
+    "8fa52c41d5": "Pour indiquer le chemin : a destra (« à droite »), a sinistra (« à gauche ») et sempre dritto (« tout droit »). Attention : dritto, c’est « tout droit » ; « à droite », c’est a destra.",
+    "bfc6fa98ea": "Tu comprends a destra et a sinistra.",
+    "7fe24c8a92": "Tu donnes l’indication sempre dritto.",
+    "151c5be657": "Que veut dire « sempre dritto » ?",
+    "a91a7d54ad": "La gare est à droite.",
+    "97fc5c752b": "Va tout droit, puis à droite.",
+    "579f96a3fe": "La banque est à gauche.",
+    "9f7516f7fd": "Tout droit, puis à droite.",
+    "1d92a657a6": "Vicino o lontano?",
+    "b5951fbd75": "Dire si un lieu est près ou loin.",
+    "c215baf6f8": "Vicino veut dire « près » et lontano « loin ». On les utilise avec è : la stazione è vicino. Pour dire près de quoi : vicino a (vicino alla stazione, « près de la gare »).",
+    "8e94ebe039": "L’hôpital est loin ?",
+    "2a5c61488f": "Tu dis si quelque chose est près ou loin.",
+    "f687242388": "Tu poses des questions et tu comprends des indications complètes.",
+    "bed396a031": "Que veut dire « vicino » ?",
+    "d0f38a5e99": "Que veut dire « lontano » ?",
+    "317aa5ccf9": "Le supermarché est tout près : cinq minutes.",
+    "b53eedce8d": "Excusez-moi, l’hôtel est loin ?",
+    "d47aa50661": "Excusez-moi, où est la gare ? (Réponds qu’elle est à droite.)"
+  },
+  "accepted": {
+    "città": [
+      "ville"
+    ],
+    "strada": [
+      "rue",
+      "la route"
+    ],
+    "piazza": [
+      "place"
+    ],
+    "stazione": [
+      "gare",
+      "la station"
+    ],
+    "banca": [
+      "banque"
+    ],
+    "ospedale": [
+      "hôpital"
+    ],
+    "ristorante": [
+      "restaurant"
+    ],
+    "albergo": [
+      "hôtel"
+    ],
+    "supermercato": [
+      "supermarché"
+    ],
+    "scusi": [
+      "pardon",
+      "excusez-moi"
+    ],
+    "vado": [
+      "je vais"
+    ],
+    "vai": [
+      "tu vas"
+    ],
+    "sempre dritto": [
+      "toujours tout droit"
+    ],
+    "vicino": [
+      "près",
+      "proche",
+      "tout près"
+    ],
+    "lontano": [
+      "loin"
+    ]
+  },
+  "notes": "En las oraciones en francés «Roma» se escribió «Rome» (nombre francés de la ciudad); en el italiano quedó Roma. Se quitó «(de dinero)» de banca (en francés banque no es ambiguo). La nota sobre «sinistra ≈ siniestra» se reemplazó por una advertencia útil para francófonos: dritto = tout droit, no «à droite». «Vado a casa» se tradujo «Je rentre à la maison» (más natural). 895f533b04 lleva «(une personne)» porque «Excusez-moi» podría ser scusate. «todo recto» quedó vacío (mismo sentido que «tout droit»)."
+}

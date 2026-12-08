@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { supportId } from '../en-src/strings';
 import { mapSupport } from '../en-src/support';
 import type { ExampleDef, UnitDef } from '../types';
-import type { CourseKey } from './namespaces';
+import { courseSpec, type CourseKey } from './namespaces';
 import { targetSource, type SourceUnit } from './sources';
 import { buildFromEnCatalog } from './strings';
 
@@ -54,6 +54,8 @@ const SPANISH: Record<CourseKey, RegExp> = {
   de: residueRe('ñ¿¡áéíóú', 'y|para|porque|está|significa'),
   ja: residueRe('ñ¿¡áéíóú', 'y|para|porque|está|significa'),
   'es-fr': ENGLISH,
+  // Restos del español en el francés: el francés no usa á í ó ú ni ñ ¿ ¡ (la «y» es francesa).
+  'it-fr': residueRe('ñ¿¡áíóú', 'para|porque|está|significa|qué|cómo|una|pero|muy'),
 };
 
 /**
@@ -67,11 +69,15 @@ const unquoted = (s: string) => s.replace(/\*[^*]*\*|“[^”]*”|«[^»]*»|"[
  * mismo.
  */
 const WHO: Record<string, string> = { 'un hombre': 'a man', 'una mujer': 'a woman' };
-export const targetNotes = (text: string) =>
-  text.replace(/\((?:lo|la) dice ([^)]+)\)/g, (_, who: string) => `(said by ${WHO[who] ?? who})`);
+const WHO_FR: Record<string, string> = { 'un hombre': 'un homme', 'una mujer': 'une femme' };
+export const targetNotes = (text: string, support: 'en' | 'fr' = 'en') =>
+  text.replace(/\((?:lo|la) dice ([^)]+)\)/g, (_, who: string) =>
+    support === 'fr' ? `(dit par ${WHO_FR[who] ?? who})` : `(said by ${WHO[who] ?? who})`,
+  );
 
-const withTargetNotes = (u: UnitDef): UnitDef => {
-  const ex = (list: ExampleDef[]) => list.map((e) => ({ ...e, target: targetNotes(e.target) }));
+const withTargetNotes = (u: UnitDef, support: 'en' | 'fr'): UnitDef => {
+  const ex = (list: ExampleDef[]) =>
+    list.map((e) => ({ ...e, target: targetNotes(e.target, support) }));
   return {
     ...u,
     ...(u.grammar ? { grammar: { ...u.grammar, examples: ex(u.grammar.examples) } } : {}),
@@ -108,9 +114,13 @@ export function localizeFromEn(target: CourseKey, only?: readonly string[]): Loc
       ])
       .flatMap((x) => x.match(/\p{Lu}\p{Ll}+/gu) ?? []),
   );
-  const residue = (v: string, context = '') => {
-    // Palabras del texto en el idioma de destino que acompaña (nombres: «Córdoba»).
-    const near = new Set(context.toLowerCase().split(/[^\p{L}]+/u));
+  const residue = (v: string, context = '', source = '') => {
+    // Palabras del texto en el idioma de destino que acompaña (nombres: «Córdoba»), y nombres propios
+    // del texto de origen que no están al principio de una oración.
+    const near = new Set([
+      ...context.toLowerCase().split(/[^\p{L}]+/u),
+      ...(source.match(/(?<=[\p{Ll},] )\p{Lu}\p{Ll}+/gu) ?? []).map((x) => x.toLowerCase()),
+    ]);
     const text = unquoted(v)
       .split(/(?<![-\p{L}])|(?![-\p{L}])/u)
       .filter(
@@ -139,7 +149,7 @@ export function localizeFromEn(target: CourseKey, only?: readonly string[]): Loc
         problems.push(`${unit} ${s.id}: falta la traducción de «${s.es}»`);
         continue;
       }
-      const left = v !== s.es ? residue(v, s.target) : undefined;
+      const left = v !== s.es ? residue(v, s.target, s.es) : undefined;
       if (left) problems.push(`${unit} ${s.id}: ¿queda español («${left}»)? «${v}»`);
       all.set(s.id, v);
     }
@@ -153,7 +163,8 @@ export function localizeFromEn(target: CourseKey, only?: readonly string[]): Loc
       const accepted = readFromEnTranslation(target, u.source)?.accepted ?? {};
       const mapped = mapSupport(u.unit, (text) => all.get(supportId(text)) ?? text);
       // Las notas «(lo dice …)» son del contenido desde español; el español (es-fr) no las tiene.
-      const unit = target === 'es-fr' ? mapped : withTargetNotes(mapped);
+      const unit =
+        target === 'es-fr' ? mapped : withTargetNotes(mapped, courseSpec(target).support);
       unit.words = unit.words.map((w) => {
         const list = [
           ...new Set([...(w.acceptedTranslations ?? []), ...(accepted[w.text] ?? [])]),

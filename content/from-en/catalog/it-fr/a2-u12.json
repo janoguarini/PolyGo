@@ -1,0 +1,1846 @@
+{
+ "unit": "a2-u12",
+ "level": "A2",
+ "titleTarget": "Opinioni e problemi",
+ "strings": [
+  {
+   "id": "c94470af14",
+   "es": "Opiniones, problemas y soluciones",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Opinioni e problemi"
+  },
+  {
+   "id": "9ee6a43b78",
+   "es": "Dar tu opinión y estar o no de acuerdo, expresar deseos y dar consejos con el condicional, y resolver un problema en una tienda.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "1b4586ef42",
+   "es": "Puedes dar tu opinión (secondo me…), decir si estás de acuerdo, expresar deseos y consejos (mi piacerebbe, dovresti) y resolver un problema con algo que compraste (non funziona, vorrei il rimborso).",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "59b51b88c5",
+   "es": "Opiniones · condizionale presente · conectores",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "3df08f2b01",
+   "es": "Para opinar: secondo me (para mí), penso di sì / di no (creo que sí / que no), sono d’accordo / non sono d’accordo. El condizionale suaviza: deseos (mi piacerebbe, preferirei, vorrei), consejos (dovresti riposare) y propuestas (sarebbe meglio…). Se forma con -erei / -irei (preferirei); irregulares frecuentes: vorrei, potrei, dovrei / dovresti, sarei / sarebbe. Conectores: invece (en cambio), comunque (de todos modos), purtroppo (lamentablemente). Ojo: con una cosa rota el participio concuerda: si è rotto il telefono, si è rotta la lavatrice.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "694898778d",
+   "es": "Para mí es una buena idea.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Secondo me è una bella idea."
+  },
+  {
+   "id": "b2c0785a05",
+   "es": "Deberías hablar con el jefe.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Dovresti parlare con il capo."
+  },
+  {
+   "id": "03fd5dc95d",
+   "es": "El celular no anda: quisiera el reembolso.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Il cellulare non funziona: vorrei il rimborso."
+  },
+  {
+   "id": "275c4a95d3",
+   "es": "en mi opinión",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "secondo me"
+  },
+  {
+   "id": "5c382904d8",
+   "es": "a mi parecer",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "secondo me"
+  },
+  {
+   "id": "501c9077da",
+   "es": "creo que sí",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "penso di sì"
+  },
+  {
+   "id": "74f2ca4208",
+   "es": "pienso que sí",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "penso di sì"
+  },
+  {
+   "id": "25b2ddd70b",
+   "es": "¿Viene también Marco? — Creo que sí.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Viene anche Marco? — Penso di sì."
+  },
+  {
+   "id": "ce27501f06",
+   "es": "estoy de acuerdo",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "sono d'accordo"
+  },
+  {
+   "id": "38a5a82769",
+   "es": "Estoy de acuerdo contigo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sono d'accordo con te."
+  },
+  {
+   "id": "2584a0170b",
+   "es": "en cambio",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "invece"
+  },
+  {
+   "id": "a1ce45172e",
+   "es": "Yo tomo un café; ella, en cambio, un té.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Io prendo un caffè, invece lei prende un tè."
+  },
+  {
+   "id": "143350bb14",
+   "es": "Me gustaría vivir en Italia.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Mi piacerebbe vivere in Italia."
+  },
+  {
+   "id": "063fecd6ff",
+   "es": "preferiría",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "preferirei"
+  },
+  {
+   "id": "2523d0adf6",
+   "es": "Preferiría una ciudad chica.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Preferirei una città piccola."
+  },
+  {
+   "id": "7a45fef779",
+   "es": "sería",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "sarebbe"
+  },
+  {
+   "id": "0b502dcbc5",
+   "es": "Sería mejor salir temprano.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sarebbe meglio partire presto."
+  },
+  {
+   "id": "d57bd114ad",
+   "es": "lamentablemente",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "purtroppo"
+  },
+  {
+   "id": "0ca588cda7",
+   "es": "por desgracia",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "purtroppo"
+  },
+  {
+   "id": "9b82d93e94",
+   "es": "Lamentablemente no puedo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Purtroppo non posso."
+  },
+  {
+   "id": "62f2650a40",
+   "es": "deberías",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "dovresti"
+  },
+  {
+   "id": "358eff0fcc",
+   "es": "Deberías descansar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Dovresti riposare."
+  },
+  {
+   "id": "166e1cc67c",
+   "es": "sensible",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "sensibile"
+  },
+  {
+   "id": "fa5af0d8b9",
+   "es": "Mi hermana es muy sensible.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mia sorella è molto sensibile."
+  },
+  {
+   "id": "45d6eb230f",
+   "es": "de todos modos",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "comunque"
+  },
+  {
+   "id": "af5d4bb635",
+   "es": "igual",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "comunque"
+  },
+  {
+   "id": "881e656a5d",
+   "es": "de todas formas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "comunque"
+  },
+  {
+   "id": "9cc61f2273",
+   "es": "¡De todos modos, prueba!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Comunque prova!"
+  },
+  {
+   "id": "972d9b3126",
+   "es": "no funciona",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "non funziona"
+  },
+  {
+   "id": "452b9e4156",
+   "es": "no anda",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "non funziona"
+  },
+  {
+   "id": "431ea3e58d",
+   "es": "El celular no anda.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il cellulare non funziona."
+  },
+  {
+   "id": "e6c6d2e123",
+   "es": "se rompió",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "si è rotto"
+  },
+  {
+   "id": "db0057c826",
+   "es": "Se rompió la notebook.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il portatile si è rotto."
+  },
+  {
+   "id": "835b578bd5",
+   "es": "problema",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "problema"
+  },
+  {
+   "id": "f89243b393",
+   "es": "¿Cuál es el problema?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Qual è il problema?"
+  },
+  {
+   "id": "d3fd787ac1",
+   "es": "cambiar",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "cambiare"
+  },
+  {
+   "id": "18183bc1c2",
+   "es": "Quisiera cambiar la chaqueta.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Vorrei cambiare la giacca."
+  },
+  {
+   "id": "edd1c1b439",
+   "es": "ticket (de compra)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "scontrino"
+  },
+  {
+   "id": "1406942915",
+   "es": "ticket",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "scontrino"
+  },
+  {
+   "id": "a6b3e0ef2b",
+   "es": "comprobante",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "scontrino"
+  },
+  {
+   "id": "2a84af3444",
+   "es": "¿Tiene el ticket?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ha lo scontrino?"
+  },
+  {
+   "id": "d07ebd1054",
+   "es": "reembolso",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "rimborso"
+  },
+  {
+   "id": "3d5fbaba63",
+   "es": "devolución del dinero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "rimborso"
+  },
+  {
+   "id": "18d84a12e9",
+   "es": "Quisiera el reembolso.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vorrei il rimborso."
+  },
+  {
+   "id": "d001cac4ca",
+   "es": "Secondo me",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f8c71b6f43",
+   "es": "Dar tu opinión y decir si estás de acuerdo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "11e51b965c",
+   "es": "Para opinar: secondo me (para mí), penso di sì / penso di no (creo que sí / que no). Para responder: sono d’accordo o non sono d’accordo. Invece es «en cambio».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e41c3e0b24",
+   "es": "No estoy de acuerdo contigo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Non sono d'accordo con te."
+  },
+  {
+   "id": "33901405e0",
+   "es": "Opinas con secondo me y penso di sì.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "de79acb077",
+   "es": "Dices sono d'accordo / non sono d'accordo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "710f3f9b92",
+   "es": "¿Qué significa «secondo me»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cb89b8c72c",
+   "es": "después de mí",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "72a6021893",
+   "es": "conmigo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "57ad9c40f9",
+   "es": "a mi lado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7b1a07d975",
+   "es": "Secondo me es «para mí, en mi opinión».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "secondo me"
+  },
+  {
+   "id": "1931130936",
+   "es": "¿Qué significa «penso di sì»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e60bb48cac",
+   "es": "creo que no",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5859add5e6",
+   "es": "pienso en mí",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c4b3f00913",
+   "es": "no sé",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f0b033772d",
+   "es": "Para mí, es una buena idea.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Secondo me, è una bella idea."
+  },
+  {
+   "id": "da34c165ec",
+   "es": "Un foro de viajeros discute una costumbre italiana.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u12-cappuccino"
+  },
+  {
+   "id": "f4977038e8",
+   "es": "¿Qué opina Marco del capuchino después del almuerzo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u12-cappuccino"
+  },
+  {
+   "id": "8ca8c17228",
+   "es": "Que es una regla vieja: si le gusta, lo toma a cualquier hora",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u12-cappuccino"
+  },
+  {
+   "id": "931ce4e289",
+   "es": "Que es de mala educación",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "80e8d1dad8",
+   "es": "Que sólo se toma a la mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d15bca200a",
+   "es": "Que en el bar no lo sirven",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "381f1f0ff0",
+   "es": "Marco escribe: «Secondo me è una regola vecchia. Se mi piace, lo prendo anche alle tre!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u12-cappuccino"
+  },
+  {
+   "id": "f6e891d406",
+   "es": "¿Y Giovanna?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u12-cappuccino"
+  },
+  {
+   "id": "9a599c1fc8",
+   "es": "No está de acuerdo: el capuchino es de la mañana y después del almuerzo, un café",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u12-cappuccino"
+  },
+  {
+   "id": "4987023b08",
+   "es": "Está de acuerdo con Marco",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0f669fb6db",
+   "es": "Dice que da igual",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "554800e3bc",
+   "es": "Dice que nunca toma café",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ba0cc8faf6",
+   "es": "Giovanna escribe: «Non sono d’accordo… il cappuccino si beve la mattina, invece dopo pranzo si prende un espresso».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u12-cappuccino"
+  },
+  {
+   "id": "fa87897e00",
+   "es": "¿Estás de acuerdo? (Responde que sí, que estás de acuerdo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sei d'accordo?"
+  },
+  {
+   "id": "54c68efc84",
+   "es": "Para mí, Roma es la ciudad más linda.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Secondo me, Roma è la città più bella."
+  },
+  {
+   "id": "9e4857c970",
+   "es": "Mi piacerebbe, preferirei",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c7fd6ffc87",
+   "es": "Expresar deseos con el condizionale.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "05f74f2f8c",
+   "es": "El condizionale expresa deseos de forma suave: mi piacerebbe (me gustaría), preferirei (preferiría), vorrei (quisiera), sarebbe (sería). Purtroppo (lamentablemente) es lo contrario de per fortuna.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1f61304f5e",
+   "es": "Lamentablemente ahora no puedo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Purtroppo adesso non posso."
+  },
+  {
+   "id": "5f1d70d981",
+   "es": "Expresas deseos con mi piacerebbe y preferirei.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0ab0611640",
+   "es": "Usas purtroppo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3a409d5489",
+   "es": "¿Qué significa «mi piacerebbe»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2dd8634a9d",
+   "es": "me gustó",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ab7dca939c",
+   "es": "¿Qué significa «purtroppo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a8f8b18794",
+   "es": "por lo tanto",
+   "kinds": [
+    "exercise.option",
+    "word.accepted"
+   ]
+  },
+  {
+   "id": "fe0a88c78e",
+   "es": "por todos lados",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e5f30dfe34",
+   "es": "Purtroppo es «lamentablemente», lo contrario de per fortuna.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "purtroppo"
+  },
+  {
+   "id": "a11a36ef12",
+   "es": "Valentina escribe sobre un sueño en su blog.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u12-desideri"
+  },
+  {
+   "id": "51e776a618",
+   "es": "¿Qué le gustaría a Valentina?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u12-desideri"
+  },
+  {
+   "id": "be1aeaf7d4",
+   "es": "Vivir un año en Italia",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u12-desideri"
+  },
+  {
+   "id": "791f9ce15b",
+   "es": "Estudiar en Roma",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1b9068a910",
+   "es": "Trabajar en Milán",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e7e73aa004",
+   "es": "Visitar Italia un mes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "978969b036",
+   "es": "Valentina escribe: «Mi piacerebbe vivere un anno in Italia».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u12-desideri"
+  },
+  {
+   "id": "c06ce140a7",
+   "es": "¿Qué tipo de ciudad preferiría?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u12-desideri"
+  },
+  {
+   "id": "7bfa363bab",
+   "es": "Una ciudad chica, como Lucca",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u12-desideri"
+  },
+  {
+   "id": "18b46e3eda",
+   "es": "Una ciudad grande, como Roma",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dc41d05d0c",
+   "es": "Milán",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6339a23750",
+   "es": "Un pueblo en el campo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "093a5e70a0",
+   "es": "Valentina escribe: «Preferirei una città piccola, come Lucca, invece di Roma o Milano».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u12-desideri"
+  },
+  {
+   "id": "b0c2f2337e",
+   "es": "¿Por qué no lo hace ahora?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u12-desideri"
+  },
+  {
+   "id": "fde0445106",
+   "es": "Lamentablemente ahora no puede",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u12-desideri"
+  },
+  {
+   "id": "8130964996",
+   "es": "Porque no le gusta Italia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "143af7d8a0",
+   "es": "Porque ya vivió allá",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "aca0e59b72",
+   "es": "Porque se va mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6c885d7755",
+   "es": "Valentina escribe: «Purtroppo adesso non posso, ma tra due anni… chissà!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u12-desideri"
+  },
+  {
+   "id": "fee1053d15",
+   "es": "¿Qué te gustaría hacer? (Responde que te gustaría viajar a Italia.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cosa ti piacerebbe fare?"
+  },
+  {
+   "id": "1ecb0c7c93",
+   "es": "Me gustaría aprender italiano.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mi piacerebbe imparare l'italiano."
+  },
+  {
+   "id": "c7123de656",
+   "es": "Dovresti…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5e5dd229d0",
+   "es": "Dar consejos con dovresti y sarebbe meglio.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3b834bdec6",
+   "es": "Para aconsejar con suavidad: dovresti + infinitivo (deberías) o sarebbe meglio + infinitivo (sería mejor). Comunque es «de todos modos, igual». Sensibile es como en español: una persona sensibile se ofende o se emociona fácil.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a01101177d",
+   "es": "Para mí deberías hablar con el jefe.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Secondo me dovresti parlare con il capo."
+  },
+  {
+   "id": "b4ad594154",
+   "es": "¡Igual prueba!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Comunque prova!"
+  },
+  {
+   "id": "825c10004a",
+   "es": "Aconsejas con dovresti y sarebbe meglio.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7d59ad3cfa",
+   "es": "Usas comunque.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f985cefd39",
+   "es": "¿Qué significa «dovresti»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cc57a71a1f",
+   "es": "debiste",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2450c2a63a",
+   "es": "debía",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cb55f45d59",
+   "es": "¿Qué significa «comunque»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2ba46e1f04",
+   "es": "como siempre",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5a8d974c28",
+   "es": "comúnmente",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d42306f02b",
+   "es": "con todos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b445ff349a",
+   "es": "Estás cansado: deberías descansar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sei stanco: dovresti riposare."
+  },
+  {
+   "id": "ec35e782da",
+   "es": "¿Qué significa «sensibile»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "72f92eebbb",
+   "es": "sensato",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "55e0c1cc1a",
+   "es": "sencillo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6872ac00e1",
+   "es": "sereno",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dba2636e46",
+   "es": "Sensibile es «sensible», como en español; «sensato» en italiano es sensato o assennato.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sensibile"
+  },
+  {
+   "id": "0f788ec6e2",
+   "es": "Sara le cuenta un problema del trabajo a su amigo Paolo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u12-consiglio"
+  },
+  {
+   "id": "5f878decb1",
+   "es": "¿Qué le pasa a Sara?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u12-consiglio"
+  },
+  {
+   "id": "a5974e4545",
+   "es": "Está un poco triste porque su jefe nunca la escucha",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u12-consiglio"
+  },
+  {
+   "id": "9b430aa66c",
+   "es": "Está enferma",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8f8a0a203a",
+   "es": "Perdió el trabajo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ebed35072a",
+   "es": "Se peleó con Paolo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0d45e19f68",
+   "es": "Sara dice: «Sono un po’ triste: il mio capo non mi ascolta mai».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u12-consiglio"
+  },
+  {
+   "id": "e89861d564",
+   "es": "¿Qué le aconseja Paolo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u12-consiglio"
+  },
+  {
+   "id": "c041ff4b84",
+   "es": "Hablar con el jefe y decirle todo con calma",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u12-consiglio"
+  },
+  {
+   "id": "0eda221619",
+   "es": "Cambiar de trabajo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "75c37ab1e8",
+   "es": "No decir nada",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "306b04c91a",
+   "es": "Escribirle un mail enojada",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eba0ebff44",
+   "es": "Paolo dice: «dovresti parlargli. Sarebbe meglio dire tutto con calma».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u12-consiglio"
+  },
+  {
+   "id": "3afd095e66",
+   "es": "¿Por qué a Sara le parece difícil?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u12-consiglio"
+  },
+  {
+   "id": "c3ff3baec7",
+   "es": "Porque el jefe es muy sensible a las críticas",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u12-consiglio"
+  },
+  {
+   "id": "b558f66a9a",
+   "es": "Porque el jefe nunca está",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2446518b4f",
+   "es": "Porque ella es tímida",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b12017cc1e",
+   "es": "Porque Paolo no la ayuda",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0f7a2cf8ed",
+   "es": "Sara dice: «Purtroppo è molto sensibile alle critiche…», y Paolo: «Comunque prova!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u12-consiglio"
+  },
+  {
+   "id": "cbcd960bc1",
+   "es": "Me duele la cabeza hace tres días. (Aconsejale que vaya al médico.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ho mal di testa da tre giorni."
+  },
+  {
+   "id": "e3695ee256",
+   "es": "Deberías dormir más.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Dovresti dormire di più."
+  },
+  {
+   "id": "2e8d441b7e",
+   "es": "Non funziona!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e2919b2b7e",
+   "es": "Explicar un problema con algo que compraste.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "583e408ad3",
+   "es": "Para un problema: non funziona (no anda), si è rotto / si è rotta (se rompió; el participio concuerda con la cosa). Para pedir una solución: vorrei cambiare… (quisiera cambiar…).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "abbf3826d5",
+   "es": "Se me rompió el celular.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Il mio cellulare si è rotto."
+  },
+  {
+   "id": "ad8b6b393a",
+   "es": "Dices non funziona y si è rotto / rotta.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e273d99672",
+   "es": "Pides cambiar algo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "774a605533",
+   "es": "¿Qué significa «non funziona»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8a0d269294",
+   "es": "no termina",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7da5ee52f3",
+   "es": "no fuma",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "66a8358d85",
+   "es": "no se encuentra",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "144e708afc",
+   "es": "¿Qué significa «si è rotto»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "04d3f7ed0f",
+   "es": "se rió",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b746a2eae7",
+   "es": "se robó",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6f8f0177b5",
+   "es": "se cansó",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4da103c292",
+   "es": "La notebook no funciona.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il portatile non funziona."
+  },
+  {
+   "id": "90e5f3af20",
+   "es": "Se rompió el lavarropas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "La lavatrice si è rotta."
+  },
+  {
+   "id": "316027a74b",
+   "es": "Lavatrice es femenino: si è rotta.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "rotta"
+  },
+  {
+   "id": "5031e8f14c",
+   "es": "Una clienta vuelve a una tienda de electrónica.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u12-reclamo"
+  },
+  {
+   "id": "9d3307557c",
+   "es": "Commesso",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.a2-u12-reclamo"
+  },
+  {
+   "id": "a28cebcaf2",
+   "es": "¿Qué problema tiene la clienta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u12-reclamo"
+  },
+  {
+   "id": "c18216ac20",
+   "es": "Los auriculares que compró ayer no funcionan",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u12-reclamo"
+  },
+  {
+   "id": "539e27c4e5",
+   "es": "Le cobraron de más",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "028ac6bc30",
+   "es": "Los auriculares son muy caros",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3732724899",
+   "es": "Se los robaron",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "46d7145474",
+   "es": "La clienta dice: «Ho comprato queste cuffie ieri, ma non funzionano».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u12-reclamo"
+  },
+  {
+   "id": "53734a8353",
+   "es": "¿Qué le pide primero el vendedor?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u12-reclamo"
+  },
+  {
+   "id": "df6c9ccc06",
+   "es": "El ticket de compra",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u12-reclamo"
+  },
+  {
+   "id": "2b00d584ac",
+   "es": "El documento",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eb2417c2c5",
+   "es": "Que vuelva mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "58dd124246",
+   "es": "La tarjeta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ee666ba9b5",
+   "es": "El vendedor pregunta: «Ha lo scontrino?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u12-reclamo"
+  },
+  {
+   "id": "a4d6fd0bbc",
+   "es": "¿Cuál es el problema? (Responde que el celular no funciona.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qual è il problema?"
+  },
+  {
+   "id": "27601f16c8",
+   "es": "Lo scontrino e il rimborso",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "da253e745e",
+   "es": "Resolver un reclamo y opinar sobre costumbres.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3e660bc8ab",
+   "es": "Lo scontrino es el ticket de compra (no un «descuento», que es lo sconto). Con el ticket puedes pedir il rimborso (que te devuelvan el dinero) o cambiare il prodotto. Para elegir con cortesía: preferirei…",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7d6065db40",
+   "es": "Preferiría el reembolso, gracias.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Preferirei il rimborso, grazie."
+  },
+  {
+   "id": "280d21d902",
+   "es": "Pides il rimborso o cambiar algo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "efa5ecf0b6",
+   "es": "Distingues lo scontrino de lo sconto.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "007457426b",
+   "es": "¿Qué significa «scontrino»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8b8f8487a8",
+   "es": "encuentro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a36b12f40f",
+   "es": "escritorio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8fd1f97be1",
+   "es": "Lo scontrino es el ticket; el descuento es lo sconto.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "scontrino"
+  },
+  {
+   "id": "a3ee469400",
+   "es": "¿Qué significa «rimborso»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f747bcc59c",
+   "es": "rebote",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ee2c0d3902",
+   "es": "recargo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "157f5f5c2e",
+   "es": "repuesto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "55418494e2",
+   "es": "¿Tiene el ticket? Sin él no puedo cambiarle la chaqueta.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ha lo scontrino? Senza non posso cambiare la giacca."
+  },
+  {
+   "id": "93f7f6c60d",
+   "es": "¿Qué le ofrece el vendedor?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u12-reclamo"
+  },
+  {
+   "id": "6db7e3d917",
+   "es": "Cambiar los auriculares o devolverle el dinero",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u12-reclamo"
+  },
+  {
+   "id": "2038ffde1c",
+   "es": "Arreglarlos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d3edc5db2d",
+   "es": "Un descuento",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4842b7981f",
+   "es": "Nada, porque no tiene ticket",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f7e6cb1018",
+   "es": "El vendedor pregunta: «Preferisce cambiarle o vuole il rimborso?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u12-reclamo"
+  },
+  {
+   "id": "dd4ab876b4",
+   "es": "¿Qué elige la clienta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u12-reclamo"
+  },
+  {
+   "id": "189c6f17b6",
+   "es": "El reembolso",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u12-reclamo"
+  },
+  {
+   "id": "d172bd2513",
+   "es": "Cambiarlos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b8fc2849b3",
+   "es": "Otros auriculares más caros",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e98cdb401b",
+   "es": "Volver otro día",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3e4580acb5",
+   "es": "La clienta dice: «Preferirei il rimborso, grazie».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u12-reclamo"
+  },
+  {
+   "id": "185626e3d4",
+   "es": "¿Qué dice Luca de lo que pasa en los bares?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u12-cappuccino"
+  },
+  {
+   "id": "2fae945810",
+   "es": "Que nadie dice nada, pero algunos meseros sonríen",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u12-cappuccino"
+  },
+  {
+   "id": "4af03bf168",
+   "es": "Que no te sirven el capuchino a la tarde",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "43a5d683a2",
+   "es": "Que los meseros se enojan",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2049efe4df",
+   "es": "Que es más caro a la tarde",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9342d07d76",
+   "es": "Luca escribe: «Comunque al bar nessuno dice niente… ma qualche cameriere sorride!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u12-cappuccino"
+  },
+  {
+   "id": "2040c931b8",
+   "es": "Lamentablemente se rompió el celular.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Purtroppo il cellulare si è rotto."
+  },
+  {
+   "id": "491c434861",
+   "es": "¿Prefiere cambiarlos o quiere el reembolso? (Responde que preferirías el reembolso.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Preferisce cambiarle o vuole il rimborso?"
+  },
+  {
+   "id": "fa8526ab0d",
+   "es": "Lamentablemente no tengo el ticket.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Purtroppo non ho lo scontrino."
+  },
+  {
+   "id": "3d0db8e222",
+   "es": "Tu opinión",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "1607d0fd18",
+   "es": "Opina sobre una costumbre italiana (el capuchino después del almuerzo, el aperitivo…): qué piensas tú y qué piensa otra persona.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "c855003ddb",
+   "es": "Das tu opinión (secondo me, penso di…, per me)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "416ffab162",
+   "es": "Usas un conector (invece, comunque, purtroppo, ma)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "d0190ef45d",
+   "es": "Usas el condizionale (sarebbe, dovresti, preferirei…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "4b66d7792c",
+   "es": "Doy mi opinión y la de otra persona.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "05f1c01765",
+   "es": "Uso un conector y el condizionale.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "3bf3c64de5",
+   "es": "Texto libre: un día que no olvidas",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "8966245b7e",
+   "es": "Cuenta un día especial de tu vida: dónde estabas, cómo era todo, qué pasó y qué piensas hoy de ese día. No hay respuesta correcta: compara con el modelo y revisa la lista.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "7db5007359",
+   "es": "el Coliseo",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "Colosseo"
+  },
+  {
+   "id": "fedf5de8e2",
+   "es": "Pista: la escena en imperfetto (pioveva, ero…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "60278bc369",
+   "es": "Pista: tu opinión de hoy (secondo me…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "42640bcea2",
+   "es": "Pista: unas 70 palabras",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "02e2d214fd",
+   "es": "Describo la escena en imperfetto y cuento los hechos en passato prossimo.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "26546cad3b",
+   "es": "Uso conectores (mentre, all’improvviso, per fortuna).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "1dfb7d601a",
+   "es": "Termino con mi opinión de hoy.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "it.stim.a2-u12-cappuccino": {
+   "setting": "Un foro de viajeros discute una costumbre italiana.",
+   "lines": [
+    "Marco: Secondo me è una regola vecchia. Se mi piace, lo prendo anche alle tre!",
+    "Giovanna: Non sono d’accordo. In Italia il cappuccino si beve la mattina, invece dopo pranzo si prende un espresso.",
+    "Luca: Comunque al bar nessuno dice niente… ma qualche cameriere sorride!"
+   ]
+  },
+  "it.stim.a2-u12-desideri": {
+   "setting": "Valentina escribe sobre un sueño en su blog.",
+   "lines": [
+    "Mi piacerebbe vivere un anno in Italia.",
+    "Preferirei una città piccola, come Lucca, invece di Roma o Milano.",
+    "Purtroppo adesso non posso, ma tra due anni… chissà!"
+   ]
+  },
+  "it.stim.a2-u12-consiglio": {
+   "setting": "Sara le cuenta un problema del trabajo a su amigo Paolo.",
+   "lines": [
+    "Sara: Sono un po’ triste: il mio capo non mi ascolta mai.",
+    "Paolo: Secondo me dovresti parlargli. Sarebbe meglio dire tutto con calma.",
+    "Sara: Hai ragione. Purtroppo è molto sensibile alle critiche…",
+    "Paolo: Comunque prova! Magari va bene."
+   ]
+  },
+  "it.stim.a2-u12-reclamo": {
+   "setting": "Una clienta vuelve a una tienda de electrónica.",
+   "lines": [
+    "Cliente: Buongiorno. Ho comprato queste cuffie ieri, ma non funzionano.",
+    "Commesso: Mi dispiace. Ha lo scontrino?",
+    "Cliente: Sì, eccolo.",
+    "Commesso: Preferisce cambiarle o vuole il rimborso?",
+    "Cliente: Preferirei il rimborso, grazie."
+   ]
+  }
+ }
+}

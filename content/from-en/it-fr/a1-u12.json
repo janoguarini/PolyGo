@@ -1,0 +1,186 @@
+{
+  "unit": "a1-u12",
+  "strings": {
+    "813e28f25a": "Questions et prix",
+    "df05bd5fba": "Demander qui, quoi, quand, pourquoi, comment et lequel, et demander combien coûte quelque chose dans un magasin.",
+    "18b28ba464": "Tu sais poser des questions avec chi, cosa, quando, perché, come et quale, demander quanto costa? / quanto costano? et dire si quelque chose est caro ou economico.",
+    "8710b35dbd": "Les mots interrogatifs · quanto costa / quanto costano",
+    "604b7180e9": "Le mot interrogatif se met au début : chi? (qui ?), cosa? (quoi ?), quando? (quand ?), perché? (pourquoi ?), come? (comment ?), quale? (lequel ?). Perché sert aussi à répondre : « parce que ». Pour le prix : quanto costa? avec une chose et quanto costano? avec plusieurs.",
+    "9793d5fddf": "Tu pars quand ? — Demain.",
+    "8f97c05a11": "Pourquoi tu étudies l’italien ? — Parce que je veux voyager.",
+    "78387fea72": "Combien coûte le billet ?",
+    "f7a529b6ab": "qui ?",
+    "848e3930b1": "Qui est-il ? — C’est mon frère.",
+    "b5822b35bb": "quoi ?",
+    "4be7e2de59": "Tu manges quoi ?",
+    "f0d4011135": "tu fais quoi ?",
+    "dd8805fadb": "qu’est-ce que tu fais ?",
+    "fc653f0dc6": "Tu fais quoi aujourd’hui ?",
+    "ce08172fe0": "quand ?",
+    "92ce664d40": "Tu vas à Rome quand ?",
+    "2c1159d809": "pourquoi ? / parce que",
+    "7fde2ecf12": "pourquoi ?",
+    "0ecb91a89d": "parce que",
+    "6a50a6c9a4": "Pourquoi tu étudies l’italien ?",
+    "b8a3b552fe": "comment ?",
+    "fa565571dd": "Comment tu vas à l’école ?",
+    "a4166f8d2a": "lequel ?",
+    "51da6a128d": "Lequel tu préfères ?",
+    "3993c269bb": "combien ça coûte ?",
+    "2672e63e9c": "combien ils coûtent ?",
+    "9c441b37ca": "Combien coûtent les chaussures ?",
+    "b54124f069": "euro",
+    "3f4c5abb2e": "euros",
+    "54c557c474": "Ça coûte dix euros.",
+    "2860a0d319": "billet",
+    "ecc57f0503": "",
+    "72fced00a1": "",
+    "f8de98b7b0": "ticket",
+    "5415f13630": "Un billet pour Rome, s’il vous plaît.",
+    "d9b7f7bc1c": "tee-shirt",
+    "17bc7e94b3": "t-shirt",
+    "4ca3386d7f": "",
+    "3b606822a7": "Le tee-shirt est rouge.",
+    "308c058318": "chaussures",
+    "549cb4b2a3": "",
+    "19e155e663": "Les chaussures sont noires.",
+    "24bf0100e3": "trop",
+    "70cdbbe33e": "C’est trop cher !",
+    "0426491043": "cher",
+    "86eda8e2b3": "Le restaurant est cher.",
+    "253ec97368": "pas cher",
+    "3e46580cdd": "bon marché",
+    "16d0175843": "Le sandwich n’est pas cher.",
+    "20b2b7ee0d": "ça marche",
+    "a717c0ee11": "d’accord",
+    "304528b7f6": "OK",
+    "ddcb01132a": "Dix euros ? D’accord.",
+    "763b46117f": "Chi? Cosa?",
+    "82208e5092": "Demander qui et quoi.",
+    "f6f2f6ef85": "Chi? veut dire « qui ? » et se prononce comme « qui » en français : ch se prononce k. Cosa? veut dire « quoi ? » (on dit aussi che cosa?). Cosa fai? veut dire « tu fais quoi ? ».",
+    "34f75b3684": "Qui est-ce ? — C’est ma sœur.",
+    "0883643a1f": "Tu demandes qui avec chi?",
+    "ad2ba6c9c0": "Tu demandes quoi avec cosa?",
+    "6307f43a7e": "Que veut dire « chi? » ?",
+    "37cbcfc31a": "En italien, ch se prononce k : chi se prononce comme « qui ».",
+    "f9b054afca": "Que veut dire « cosa? » ?",
+    "d3d98e5f69": "Qui est-ce ? — C’est mon père.",
+    "5ad96597fb": "Tu manges quoi ? — Un sandwich.",
+    "ccd7b52319": "Tu fais quoi aujourd’hui ? (Réponds que tu travailles.)",
+    "5b6cda4976": "Qui est-elle ?",
+    "658650d58c": "Quando? Perché?",
+    "2ed19ea673": "Demander quand et pourquoi, et expliquer.",
+    "e55a692ca6": "Quando? veut dire « quand ? ». Perché sert à demander (« pourquoi ? ») et à répondre (« parce que ») : c’est le même mot. Perché studi? — Perché voglio viaggiare.",
+    "c817b2d103": "Pourquoi tu étudies l’italien ? — Parce que j’aime ça.",
+    "c9ad60ae02": "Tu demandes quand avec quando?",
+    "c016bb02da": "Tu demandes et tu réponds avec perché.",
+    "6f4969aa3f": "Que veut dire « quando? » ?",
+    "b31345e64b": "combien ?",
+    "899c6d477d": "Que veut dire « perché » ?",
+    "21f6f76184": "pour quoi faire ?",
+    "7e0bb7fc03": "Tu vas à la banque quand ? — Demain.",
+    "f249e84e53": "J’étudie l’italien parce que je veux voyager.",
+    "f66be4a173": "Pour répondre « parce que », on utilise aussi perché.",
+    "6e6bcc1a20": "Pourquoi tu ne veux pas jouer ?",
+    "c2438aecbb": "Tu travailles quand ? (Réponds : lundi.)",
+    "b43aee0773": "Pourquoi tu ne veux pas chanter ?",
+    "0657cd1b05": "Come? Quale?",
+    "eabe1da317": "Demander comment et lequel.",
+    "d9821c703b": "Come? veut dire « comment ? » (comme dans come stai?). Quale? veut dire « lequel ? » ou « quel ? » : devant è, il perd son e, qual è? (« quel est… ? »), sans apostrophe.",
+    "04c988341c": "Comment tu vas à la gare ?",
+    "f5d5da4823": "Quel est ton numéro ?",
+    "d17d622399": "Tu demandes comment avec come?",
+    "37bd1aad2d": "Tu demandes lequel avec quale? / qual è?",
+    "c12db5b9ae": "Que veut dire « come? » ?",
+    "9ed79b44dd": "Que veut dire « quale? » ?",
+    "309a6d42ac": "quelle heure ?",
+    "72bb68b1c9": "Quel est ton livre ?",
+    "9979cafc70": "Quale + è = qual è, sans apostrophe.",
+    "3dd50dee53": "Comment tu rentres à la maison ?",
+    "967c78cc30": "Demain, ça te va ? (Réponds que oui, d’accord.)",
+    "4967d44d91": "Comment tu vas ?",
+    "223257f40f": "Quanto costa?",
+    "7b39ce5257": "Demander les prix.",
+    "7c5b83ed7b": "Quanto costa? veut dire « combien ça coûte ? » et quanto costano? « combien ils coûtent ? » (plusieurs choses). Euro ne change pas au pluriel : dieci euro.",
+    "a84755a256": "Combien coûte le tee-shirt ? — Quinze euros.",
+    "2df05da8ed": "Tu demandes le prix avec quanto costa?",
+    "f2aac4cb0a": "Tu utilises quanto costano? avec plusieurs choses.",
+    "ed1529bef9": "Le scarpe est au pluriel : quanto costano?",
+    "784fb68ba7": "Combien coûte le tee-shirt ?",
+    "be45b955cb": "Troppo caro!",
+    "c0f72e5888": "Donner ton avis sur un prix et conclure un achat.",
+    "55e6de1b58": "Caro veut dire « cher », comme en français ; « pas cher » se dit economico. Troppo veut dire « trop » : è troppo caro! Pour accepter : va bene (« d’accord »).",
+    "6c2f7aa723": "Vingt euros ? C’est trop cher !",
+    "0f15c6a5d3": "Cinq euros ? D’accord.",
+    "b753b36e50": "Tu dis si quelque chose est cher ou pas cher.",
+    "1c149824fd": "Tu acceptes un prix avec va bene.",
+    "80b2f3a78b": "Que veut dire « economico » ?",
+    "cbe23b08d8": "« Pas cher » se dit economico ; « cher » se dit caro.",
+    "8f231e239a": "Que veut dire « troppo » ?",
+    "b98c6a96e9": "Le sandwich coûte deux euros : il n’est pas cher.",
+    "e9c1a4f699": "Le tee-shirt est trop cher.",
+    "238522d8e7": "Le billet coûte vingt euros. (Réponds que c’est trop cher.)",
+    "b8af642fba": "D’accord, merci."
+  },
+  "accepted": {
+    "chi?": [
+      "qui"
+    ],
+    "cosa?": [
+      "quoi",
+      "qu’est-ce que ?"
+    ],
+    "cosa fai?": [
+      "qu’est-ce que tu fais ?"
+    ],
+    "quando?": [
+      "quand"
+    ],
+    "perché": [
+      "pourquoi",
+      "pourquoi ?",
+      "parce que"
+    ],
+    "come?": [
+      "comment"
+    ],
+    "quale?": [
+      "laquelle ?",
+      "quel ?",
+      "quelle ?"
+    ],
+    "quanto costa?": [
+      "ça coûte combien ?",
+      "c’est combien ?"
+    ],
+    "quanto costano?": [
+      "combien coûtent-ils ?",
+      "combien elles coûtent ?",
+      "ils coûtent combien ?"
+    ],
+    "biglietto": [
+      "le billet",
+      "ticket"
+    ],
+    "maglietta": [
+      "t-shirt",
+      "tee-shirt"
+    ],
+    "troppo": [
+      "trop de"
+    ],
+    "caro": [
+      "chère"
+    ],
+    "economico": [
+      "économique",
+      "bon marché"
+    ],
+    "va bene": [
+      "d’accord",
+      "ça va",
+      "OK"
+    ]
+  },
+  "notes": "Variantes regionales sin equivalente francés (billete, pasaje, remera, zapatillas) quedaron vacías; «entrada» → «ticket». «¿cuál?» → «lequel ?» (quel/laquelle en accepted). «está bien» y «de acuerdo» (ambas para va bene) → «ça marche» / «d’accord» para que sigan distintas. «Chi è lui?» / «Chi è lei?» → «Qui est-il ?» / «Qui est-elle ?». Ch = k: se aprovechó que «qui» francés suena igual que chi. La maglietta (f) → le tee-shirt (m)."
+}

@@ -1,0 +1,873 @@
+{
+ "unit": "a1-u08",
+ "level": "A1",
+ "titleTarget": "La routine",
+ "strings": [
+  {
+   "id": "736dd50fb1",
+   "es": "La rutina",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "La routine"
+  },
+  {
+   "id": "fb2a96e85b",
+   "es": "Contar tu día: despertarte, desayunar, trabajar o estudiar, con verbos en -are, -ere e -ire.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "d2fc731de2",
+   "es": "Puedes contar qué haces en un día normal con verbos en presente (parlo, leggo, dormo) y con mi sveglio / mi alzo.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "91d046b993",
+   "es": "Presente: -are, -ere, -ire y verbos reflexivos",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "46757395fc",
+   "es": "Con io casi todos los verbos terminan en -o: parlo, leggo, dormo. Con tu terminan en -i: parli, leggi, dormi. Con lui / lei, en -a (los de -are) o en -e (los de -ere e -ire): parla, legge, dorme. Los reflexivos llevan mi delante, como en español: mi sveglio, mi alzo.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "9c618adfd3",
+   "es": "Yo hablo italiano.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Io parlo italiano."
+  },
+  {
+   "id": "f126859a53",
+   "es": "¿Tú hablas español?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Tu parli spagnolo?"
+  },
+  {
+   "id": "9a9738d0a9",
+   "es": "A la mañana me despierto a las siete.",
+   "kinds": [
+    "example"
+   ],
+   "target": "La mattina mi sveglio alle sette."
+  },
+  {
+   "id": "01e706454c",
+   "es": "me despierto",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "mi sveglio"
+  },
+  {
+   "id": "6234aad51f",
+   "es": "A la mañana me despierto temprano.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "La mattina mi sveglio presto."
+  },
+  {
+   "id": "73790952ae",
+   "es": "me levanto",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "mi alzo"
+  },
+  {
+   "id": "cd64510760",
+   "es": "Me despierto y me levanto.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Mi sveglio e mi alzo."
+  },
+  {
+   "id": "5c4e181ff5",
+   "es": "desayuno (tomo el desayuno)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "faccio colazione"
+  },
+  {
+   "id": "40a8d2668d",
+   "es": "tomo el desayuno",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "faccio colazione"
+  },
+  {
+   "id": "30e5042a2e",
+   "es": "Desayuno en casa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Faccio colazione a casa."
+  },
+  {
+   "id": "b9c28a8ef5",
+   "es": "a la mañana",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "la mattina"
+  },
+  {
+   "id": "208b49bfd4",
+   "es": "por la mañana",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la mattina"
+  },
+  {
+   "id": "d44715280d",
+   "es": "de mañana",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la mattina"
+  },
+  {
+   "id": "261a474d63",
+   "es": "A la mañana tomo un café.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "La mattina bevo un caffè."
+  },
+  {
+   "id": "ff7ac10e3e",
+   "es": "a la noche",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "la sera"
+  },
+  {
+   "id": "17e8703178",
+   "es": "por la noche",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la sera"
+  },
+  {
+   "id": "67af79456a",
+   "es": "de noche",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la sera"
+  },
+  {
+   "id": "3f63325dfe",
+   "es": "A la noche leo un libro.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "La sera leggo un libro."
+  },
+  {
+   "id": "a918a975a1",
+   "es": "hablo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "parlo"
+  },
+  {
+   "id": "90555be856",
+   "es": "Hablo italiano y español.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Parlo italiano e spagnolo."
+  },
+  {
+   "id": "a3dd29ba23",
+   "es": "hablas",
+   "kinds": [
+    "word.translation",
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "parli"
+  },
+  {
+   "id": "c155b471e0",
+   "es": "hablás",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "parli"
+  },
+  {
+   "id": "e7d6fcb7cf",
+   "es": "¿Tú hablas italiano?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tu parli italiano?"
+  },
+  {
+   "id": "c216485ce8",
+   "es": "habla",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "parla"
+  },
+  {
+   "id": "ba0b426bc8",
+   "es": "Ella habla muy bien.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Lei parla molto bene."
+  },
+  {
+   "id": "8535e86c81",
+   "es": "leo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "leggo"
+  },
+  {
+   "id": "ea6750e4e9",
+   "es": "escribo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "scrivo"
+  },
+  {
+   "id": "25b516d840",
+   "es": "Escribo con el bolígrafo.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Scrivo con la penna."
+  },
+  {
+   "id": "1cd38de695",
+   "es": "duermo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "dormo"
+  },
+  {
+   "id": "c2543b78a9",
+   "es": "Duermo ocho horas.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Dormo otto ore."
+  },
+  {
+   "id": "1453ef1af5",
+   "es": "bebo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "bevo"
+  },
+  {
+   "id": "4134ebf366",
+   "es": "como (de comer)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "mangio"
+  },
+  {
+   "id": "ea3dc747f1",
+   "es": "como",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "mangio"
+  },
+  {
+   "id": "e1121e521c",
+   "es": "Como un sándwich.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mangio un panino."
+  },
+  {
+   "id": "96c39f73a9",
+   "es": "trabajo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "lavoro"
+  },
+  {
+   "id": "efaa0cd1de",
+   "es": "Trabajo en casa.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Lavoro a casa."
+  },
+  {
+   "id": "4274e500a4",
+   "es": "estudio",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "studio"
+  },
+  {
+   "id": "8bb56aa5e6",
+   "es": "Estudio italiano todos los días.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Studio italiano ogni giorno."
+  },
+  {
+   "id": "d1b6e00f8d",
+   "es": "en casa",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "a casa"
+  },
+  {
+   "id": "6df536c8f6",
+   "es": "todos los días",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ogni giorno"
+  },
+  {
+   "id": "75622e7e4d",
+   "es": "cada día",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ogni giorno"
+  },
+  {
+   "id": "c2cd01eb2b",
+   "es": "Estudio todos los días.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Studio ogni giorno."
+  },
+  {
+   "id": "8d6b69638b",
+   "es": "siempre",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "sempre"
+  },
+  {
+   "id": "d1cb4ddc40",
+   "es": "Siempre desayuno.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Faccio sempre colazione."
+  },
+  {
+   "id": "e73c8c4f3a",
+   "es": "después",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "poi"
+  },
+  {
+   "id": "5ac675ba63",
+   "es": "luego",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "poi"
+  },
+  {
+   "id": "be41ef4074",
+   "es": "Desayuno, después trabajo.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Faccio colazione, poi lavoro."
+  },
+  {
+   "id": "6e038f7dec",
+   "es": "Mi sveglio e mi alzo",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6748ff21ad",
+   "es": "Contar cómo empieza tu día.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9ac79763ba",
+   "es": "Despertarse y levantarse son reflexivos, como en español: mi sveglio («me despierto»), mi alzo («me levanto»). Desayunar se dice faccio colazione («hago desayuno»). La mattina es «a la mañana».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "768335ee96",
+   "es": "Me levanto y desayuno.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mi alzo e faccio colazione."
+  },
+  {
+   "id": "f166f93161",
+   "es": "Dices que te despiertas y te levantas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "28b2dabc45",
+   "es": "Dices que desayunas con faccio colazione.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "526768e6ce",
+   "es": "¿Qué significa «mi alzo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0c901166a0",
+   "es": "¿Qué significa «la mattina»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ab9b9e8d07",
+   "es": "A la mañana desayuno.",
+   "kinds": [
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "La mattina faccio colazione."
+  },
+  {
+   "id": "e232d70d17",
+   "es": "Desayunar es fare colazione: io faccio colazione.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "faccio"
+  },
+  {
+   "id": "e469e3a14e",
+   "es": "A la mañana me despierto y me levanto.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "La mattina mi sveglio e mi alzo."
+  },
+  {
+   "id": "d2bf20b248",
+   "es": "Parlo, leggo, dormo",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b640df09d9",
+   "es": "Usar verbos en -are, -ere e -ire con io.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "45cb9f1eb9",
+   "es": "Los verbos italianos terminan en -are (parlare), -ere (leggere) o -ire (dormire). Con io, los tres terminan en -o: parlo, leggo, dormo. Igual que en español: hablo, leo, duermo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8892e0e108",
+   "es": "Hablo italiano.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Parlo italiano."
+  },
+  {
+   "id": "66fcedd90c",
+   "es": "A la noche leo y después duermo.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "La sera leggo e poi dormo."
+  },
+  {
+   "id": "50abde0ad3",
+   "es": "Conjugas verbos en -are, -ere e -ire con io.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8b13414343",
+   "es": "Dices qué haces a la noche.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "185186f67f",
+   "es": "¿Qué significa «leggo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a6d4f914c0",
+   "es": "¿Qué significa «scrivo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3e3e42f415",
+   "es": "Con io el verbo termina en -o: parlo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "parlo"
+  },
+  {
+   "id": "d9ea343f72",
+   "es": "Tu parli? Lei parla",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "79dc5c3384",
+   "es": "Conjugar con tu y con lui / lei.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "277b3398bb",
+   "es": "Con tu el verbo termina en -i: parli, leggi, dormi. Con lui o lei termina en -a en los verbos de -are (parla) y en -e en los demás (legge, dorme). Como en español, el pronombre se puede omitir.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ff9ebe019d",
+   "es": "Preguntas con tu parli…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8efd9d349a",
+   "es": "Hablas de otra persona con parla.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b6cbd953fd",
+   "es": "¿Qué significa «parli»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "69ba834994",
+   "es": "¿Qué significa «parla»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6eb8c72388",
+   "es": "Con tu el verbo termina en -i: parli.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "parli"
+  },
+  {
+   "id": "2ae39e5639",
+   "es": "Él habla italiano y español.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Lui parla italiano e spagnolo."
+  },
+  {
+   "id": "ee8c9dd9df",
+   "es": "¿Hablas italiano? (Responde que sí.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Parli italiano?"
+  },
+  {
+   "id": "ccce88b319",
+   "es": "Lavoro e studio",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "0e43777190",
+   "es": "Decir qué haces durante el día.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "61c088ed7e",
+   "es": "Lavoro es «trabajo» y studio «estudio». A casa es «en casa» (y también «a casa»): lavoro a casa. Mangio es «como» y bevo «tomo, bebo».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "37efdb07e5",
+   "es": "Estudio italiano y como un sándwich.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Studio italiano e mangio un panino."
+  },
+  {
+   "id": "3ad50a18be",
+   "es": "Dices si trabajas o estudias.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8adaccc61c",
+   "es": "Dices qué comes y qué tomas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "562e167480",
+   "es": "¿Qué significa «studio»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a87c4a22a1",
+   "es": "¿Qué significa «mangio»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3d204e4768",
+   "es": "El café se toma: bevo un caffè.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "bevo"
+  },
+  {
+   "id": "b10c0bd892",
+   "es": "¿Trabajas o estudias? (Responde que estudias.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Lavori o studi?"
+  },
+  {
+   "id": "32af9847ad",
+   "es": "Ogni giorno",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "fcad55689e",
+   "es": "Contar tu rutina en orden.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "fdf9e850b2",
+   "es": "Para contar tu día: ogni giorno («todos los días»), sempre («siempre») y poi («después»). Sempre va después del verbo: faccio sempre colazione.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4fc08b973a",
+   "es": "Cuentas tu rutina con ogni giorno y poi.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a23dd94d23",
+   "es": "Ubicas sempre después del verbo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e8c1300bc4",
+   "es": "¿Qué significa «ogni giorno»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0c308c32bb",
+   "es": "¿Qué significa «poi»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b4f2a3594c",
+   "es": "Me despierto, desayuno y después estudio.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi sveglio, faccio colazione e poi studio."
+  },
+  {
+   "id": "607c937456",
+   "es": "Siempre desayuno en casa.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Faccio sempre colazione a casa."
+  },
+  {
+   "id": "d850a8d528",
+   "es": "Tu rutina",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "73d65ef4b0",
+   "es": "Cuenta qué haces en un día normal: a la mañana, después y a la noche.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "5ac70c17a1",
+   "es": "Usas un verbo reflexivo (mi sveglio, mi alzo)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "6ec8b238d7",
+   "es": "Dices cuándo (la mattina, la sera)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "1f50985b6e",
+   "es": "Uso mi sveglio y mi alzo.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "9209f4347b",
+   "es": "Ordeno el día con la mattina, poi y la sera.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {}
+}

@@ -1,0 +1,798 @@
+{
+ "unit": "a1-u10",
+ "level": "A1",
+ "titleTarget": "La città",
+ "strings": [
+  {
+   "id": "7d9a2eec46",
+   "es": "La ciudad",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "La città"
+  },
+  {
+   "id": "686d13ca32",
+   "es": "Lugares de la ciudad, preguntar dónde está algo, ir a un lugar y dar direcciones.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "34a2280436",
+   "es": "Puedes preguntar dov'è…?, decir adónde vas con vado a / vado in y entender a destra, a sinistra, sempre dritto, vicino y lontano.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "0fff351dac",
+   "es": "Andare: vado a… / vado in…",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "dd70d968b3",
+   "es": "Andare («ir») es irregular: vado, vai, va. Con ciudades y con casa se usa a: vado a Roma, vado a casa. Con muchos lugares de la ciudad se usa in sin artículo: vado in banca, vado in piazza, vado in centro.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "ab029b11c4",
+   "es": "Voy a Roma.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Vado a Roma."
+  },
+  {
+   "id": "482fc580c7",
+   "es": "Voy al banco.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Vado in banca."
+  },
+  {
+   "id": "1186c392f7",
+   "es": "Disculpe, ¿dónde está la estación?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Scusi, dov'è la stazione?"
+  },
+  {
+   "id": "3838ff1476",
+   "es": "ciudad",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "città"
+  },
+  {
+   "id": "3d01221367",
+   "es": "Roma es una ciudad muy linda.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Roma è una città molto bella."
+  },
+  {
+   "id": "fd498c18ab",
+   "es": "calle",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "strada"
+  },
+  {
+   "id": "27560a3307",
+   "es": "camino",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "strada"
+  },
+  {
+   "id": "55deb70848",
+   "es": "La calle es larga.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La strada è lunga."
+  },
+  {
+   "id": "3f65136b95",
+   "es": "plaza",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "piazza"
+  },
+  {
+   "id": "1dd00d701e",
+   "es": "El bar está en la plaza.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il bar è in piazza."
+  },
+  {
+   "id": "d8f4401053",
+   "es": "estación",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "stazione"
+  },
+  {
+   "id": "5ea6c8e8cf",
+   "es": "¿Dónde está la estación?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Dov'è la stazione?"
+  },
+  {
+   "id": "4bae589ca5",
+   "es": "banco (de dinero)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "banca"
+  },
+  {
+   "id": "8afe3c83de",
+   "es": "hospital",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ospedale"
+  },
+  {
+   "id": "9b115790a3",
+   "es": "El hospital está cerca.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "L'ospedale è vicino."
+  },
+  {
+   "id": "6ebac15514",
+   "es": "restaurante",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ristorante"
+  },
+  {
+   "id": "90b3efe745",
+   "es": "El restaurante está en la plaza.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Il ristorante è in piazza."
+  },
+  {
+   "id": "8d53a3e367",
+   "es": "hotel",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "albergo"
+  },
+  {
+   "id": "3aa0896e53",
+   "es": "El hotel está cerca de la estación.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "L'albergo è vicino alla stazione."
+  },
+  {
+   "id": "cc22b26e63",
+   "es": "supermercado",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "supermercato"
+  },
+  {
+   "id": "7b81738905",
+   "es": "¿Dónde está el supermercado?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Dov'è il supermercato?"
+  },
+  {
+   "id": "a0dfd1fd97",
+   "es": "disculpe",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "scusi"
+  },
+  {
+   "id": "29ccb3153c",
+   "es": "perdone",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "scusi"
+  },
+  {
+   "id": "8668a98550",
+   "es": "Disculpe, ¿dónde está el banco?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Scusi, dov'è la banca?"
+  },
+  {
+   "id": "67553fd5f3",
+   "es": "voy",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "word.accepted"
+   ],
+   "target": "vado"
+  },
+  {
+   "id": "6eb615dbb8",
+   "es": "Voy a casa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vado a casa."
+  },
+  {
+   "id": "74356fbb67",
+   "es": "vas",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "vai"
+  },
+  {
+   "id": "a83c161276",
+   "es": "¿Adónde vas?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Dove vai?"
+  },
+  {
+   "id": "251fb720fd",
+   "es": "a la derecha",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "a destra"
+  },
+  {
+   "id": "b10653a1fb",
+   "es": "El banco está a la derecha.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "La banca è a destra."
+  },
+  {
+   "id": "c9a14c6519",
+   "es": "a la izquierda",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "a sinistra"
+  },
+  {
+   "id": "99300440b6",
+   "es": "El hotel está a la izquierda.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "L'albergo è a sinistra."
+  },
+  {
+   "id": "3c15ce6fa3",
+   "es": "todo derecho",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "sempre dritto"
+  },
+  {
+   "id": "e0775a2513",
+   "es": "todo recto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sempre dritto"
+  },
+  {
+   "id": "b85bf58d95",
+   "es": "siempre derecho",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sempre dritto"
+  },
+  {
+   "id": "ce27d1bae2",
+   "es": "Ve todo derecho.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Vai sempre dritto."
+  },
+  {
+   "id": "2e2793f16d",
+   "es": "cerca",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "vicino"
+  },
+  {
+   "id": "36cffdc353",
+   "es": "La estación está cerca.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "La stazione è vicino."
+  },
+  {
+   "id": "bbd6749e09",
+   "es": "lejos",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "lontano"
+  },
+  {
+   "id": "140858678a",
+   "es": "El hospital está lejos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "L'ospedale è lontano."
+  },
+  {
+   "id": "b2e8eb0218",
+   "es": "In città",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c1a476f6be",
+   "es": "Nombrar lugares de la ciudad.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5181636032",
+   "es": "Algunos lugares se parecen al español: ristorante, supermercato, stazione. Otros no: el hotel también se dice albergo, la calle es strada y el banco (de dinero) es banca.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9d72f7a06e",
+   "es": "Nombras lugares de la ciudad.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2cd24179f3",
+   "es": "Sabes que el banco es banca.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "579c9ed7b1",
+   "es": "¿Qué significa «strada»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "188dcd5608",
+   "es": "¿Qué significa «albergo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3cf1b000ed",
+   "es": "La estación",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "la stazione"
+  },
+  {
+   "id": "c937a65b8f",
+   "es": "El hotel está en la plaza.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "L'albergo è in piazza."
+  },
+  {
+   "id": "d46b607b67",
+   "es": "Dov'è…?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "86d17fefa0",
+   "es": "Preguntar dónde está un lugar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "49415bac2e",
+   "es": "Dov'è…? (dove + è) es «¿dónde está…?». A un desconocido se le habla de usted: scusi («disculpe»); a un amigo, scusa.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d90ed07810",
+   "es": "Preguntas dónde está algo con dov'è?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2be4aab11a",
+   "es": "Le hablas de usted a un desconocido con scusi.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b5b399b028",
+   "es": "¿Qué significa «dov'è?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "37c93725eb",
+   "es": "¿Qué significa «scusi»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0a7f533c86",
+   "es": "Scusi es de usted; a un amigo se le dice scusa.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "scusi"
+  },
+  {
+   "id": "0a948b4f94",
+   "es": "Disculpe, ¿dónde está el hospital?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Scusi, dov'è l'ospedale?"
+  },
+  {
+   "id": "0f2c5547c4",
+   "es": "Disculpe, ¿dónde está el supermercado?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Scusi, dov'è il supermercato?"
+  },
+  {
+   "id": "eece89c982",
+   "es": "¿Dónde está el banco?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Dov'è la banca?"
+  },
+  {
+   "id": "895f533b04",
+   "es": "Disculpe, ¿dónde está el restaurante?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Scusi, dov'è il ristorante?"
+  },
+  {
+   "id": "9e64152013",
+   "es": "Vado a… Vado in…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "eb29a88828",
+   "es": "Decir adónde vas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "25dad02bde",
+   "es": "Vado es «voy» y vai «vas». Con ciudades y con casa va a: vado a Roma, vado a casa. Con lugares como banca, piazza o centro va in, sin artículo: vado in banca («voy al banco»).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1071c321bf",
+   "es": "¿Adónde vas? Voy a casa.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Dove vai? Vado a casa."
+  },
+  {
+   "id": "39e6795443",
+   "es": "Dices adónde vas con vado.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d4f4b36be1",
+   "es": "Eliges entre a (ciudades, casa) e in (lugares).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8de41cfd98",
+   "es": "¿Qué significa «vado»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c3a3f4fa20",
+   "es": "¿Qué significa «vai»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "36afb179e8",
+   "es": "Con ciudades se usa a: vado a Roma.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "a"
+  },
+  {
+   "id": "9bc9c78a2a",
+   "es": "Con banca, piazza o centro se usa in sin artículo: vado in banca.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "in"
+  },
+  {
+   "id": "45c98e68b5",
+   "es": "Hoy voy a la ciudad.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Oggi vado in città."
+  },
+  {
+   "id": "adc14c0674",
+   "es": "¿Adónde vas? (Responde que vas a casa.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Dove vai?"
+  },
+  {
+   "id": "d1a9cdfb4a",
+   "es": "A destra, a sinistra",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b4c2133d5e",
+   "es": "Entender y dar direcciones.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8fa52c41d5",
+   "es": "Para dar direcciones: a destra («a la derecha»), a sinistra («a la izquierda») y sempre dritto («todo derecho»). Ojo: sinistra se parece a «siniestra», que en español también quiere decir izquierda.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "bfc6fa98ea",
+   "es": "Entiendes a destra y a sinistra.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7fe24c8a92",
+   "es": "Das la indicación sempre dritto.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "151c5be657",
+   "es": "¿Qué significa «sempre dritto»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a91a7d54ad",
+   "es": "La estación está a la derecha.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "La stazione è a destra."
+  },
+  {
+   "id": "97fc5c752b",
+   "es": "Ve todo derecho y después a la derecha.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vai sempre dritto e poi a destra."
+  },
+  {
+   "id": "579f96a3fe",
+   "es": "El banco está a la izquierda.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "La banca è a sinistra."
+  },
+  {
+   "id": "9f7516f7fd",
+   "es": "Todo derecho y después a la derecha.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Sempre dritto e poi a destra."
+  },
+  {
+   "id": "1d92a657a6",
+   "es": "Vicino o lontano?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b5951fbd75",
+   "es": "Decir si un lugar está cerca o lejos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c215baf6f8",
+   "es": "Vicino es «cerca» y lontano «lejos». Se usan con è: la stazione è vicino. Para decir cerca de qué: vicino a (vicino alla stazione).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8e94ebe039",
+   "es": "¿El hospital está lejos?",
+   "kinds": [
+    "example"
+   ],
+   "target": "L'ospedale è lontano?"
+  },
+  {
+   "id": "2a5c61488f",
+   "es": "Dices si algo está cerca o lejos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f687242388",
+   "es": "Preguntas y entiendes indicaciones completas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bed396a031",
+   "es": "¿Qué significa «vicino»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d0f38a5e99",
+   "es": "¿Qué significa «lontano»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "317aa5ccf9",
+   "es": "El supermercado está cerca: cinco minutos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il supermercato è vicino: cinque minuti."
+  },
+  {
+   "id": "b53eedce8d",
+   "es": "Disculpe, ¿el hotel está lejos?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Scusi, l'albergo è lontano?"
+  },
+  {
+   "id": "d47aa50661",
+   "es": "Disculpe, ¿dónde está la estación? (Responde que está a la derecha.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Scusi, dov'è la stazione?"
+  }
+ ],
+ "stimuli": {}
+}

@@ -1,0 +1,1682 @@
+{
+ "unit": "a2-u06",
+ "level": "A2",
+ "titleTarget": "Inviti e programmi",
+ "strings": [
+  {
+   "id": "7b24fb06bb",
+   "es": "Planes e invitaciones",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Inviti e programmi"
+  },
+  {
+   "id": "905d9799d2",
+   "es": "Invitar, aceptar y rechazar con amabilidad, ponerse de acuerdo para salir y contar planes con el futuro (andrò, farò, sarà).",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "de7a3d8554",
+   "es": "Puedes invitar a alguien (ti va di…?, che ne dici di…?), aceptar o rechazar con amabilidad, arreglar día y hora, y contar tus planes con el futuro.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "e51b46c92d",
+   "es": "Invitar y responder · futuro semplice",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "883db8bb6a",
+   "es": "Para invitar: ti va di + infinitivo? (¿tienes ganas de…?) o che ne dici di…? (¿qué te parece…?). Aceptar: volentieri!, d’accordo. Rechazar: mi dispiace, non posso: devo lavorare. El futuro: -are / -ere → -erò, -ire → -irò; irregulares frecuentes: andrò, farò, sarò / sarà, verrò. Para planes cercanos alcanza el presente: domani vado al mare. Tra due giorni es «dentro de dos días». Ojo: magari es «¡ojalá!» o «quizás».",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "a5ef661888",
+   "es": "¿Tienes ganas de venir a la fiesta?",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Ti va di venire alla festa?"
+  },
+  {
+   "id": "76db267816",
+   "es": "Lo siento, no puedo: tengo que trabajar.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Mi dispiace, non posso: devo lavorare."
+  },
+  {
+   "id": "31bf0eb368",
+   "es": "El verano que viene voy a ir a Puglia.",
+   "kinds": [
+    "example"
+   ],
+   "target": "L’estate prossima andrò in Puglia."
+  },
+  {
+   "id": "5073fa4b78",
+   "es": "¿tienes ganas de…?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ti va di…?"
+  },
+  {
+   "id": "3664660660",
+   "es": "¿te pinta…?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ti va di…?"
+  },
+  {
+   "id": "0c0b5b84d1",
+   "es": "¿querés…?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ti va di…?"
+  },
+  {
+   "id": "2f5bcb2a8e",
+   "es": "¿quieres…?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ti va di…?"
+  },
+  {
+   "id": "cad26f7a00",
+   "es": "¿tenés ganas de…?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ti va di…?"
+  },
+  {
+   "id": "cf3dfa5e33",
+   "es": "¿Tienes ganas de venir al cine?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ti va di venire al cinema?"
+  },
+  {
+   "id": "067afaf3ff",
+   "es": "¿qué te parece?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "che ne dici?"
+  },
+  {
+   "id": "b14d423420",
+   "es": "¿Qué te parece un aperitivo?",
+   "kinds": [
+    "word.example",
+    "exercise.translation",
+    "example"
+   ],
+   "target": "Che ne dici di un aperitivo?"
+  },
+  {
+   "id": "770eae3bd2",
+   "es": "invitar",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "invitare"
+  },
+  {
+   "id": "94cb725e08",
+   "es": "Quiero invitar a Marco.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Voglio invitare Marco."
+  },
+  {
+   "id": "110fbfab7a",
+   "es": "El sábado hago una fiesta.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sabato faccio una festa."
+  },
+  {
+   "id": "3277d01b87",
+   "es": "con gusto",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "volentieri"
+  },
+  {
+   "id": "7344e3b58e",
+   "es": "con mucho gusto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "volentieri"
+  },
+  {
+   "id": "256871b832",
+   "es": "¡Con gusto, gracias!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Volentieri, grazie!"
+  },
+  {
+   "id": "df63e6da8c",
+   "es": "lo siento",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "mi dispiace"
+  },
+  {
+   "id": "38e32b6821",
+   "es": "qué lástima",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "mi dispiace"
+  },
+  {
+   "id": "335d371500",
+   "es": "Lo siento, no puedo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi dispiace, non posso."
+  },
+  {
+   "id": "579ec09765",
+   "es": "tengo que",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "devo"
+  },
+  {
+   "id": "b2cf7db7a5",
+   "es": "debo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "devo"
+  },
+  {
+   "id": "e6f27e084e",
+   "es": "Tengo que trabajar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Devo lavorare."
+  },
+  {
+   "id": "ba6cac3a57",
+   "es": "ojalá",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "magari"
+  },
+  {
+   "id": "39f3fe3fb1",
+   "es": "a lo mejor",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "magari"
+  },
+  {
+   "id": "c24769a7ef",
+   "es": "¡Ojalá! Pero no puedo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Magari! Ma non posso."
+  },
+  {
+   "id": "5e9278a110",
+   "es": "¡De acuerdo, hasta mañana!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "D'accordo, a domani!"
+  },
+  {
+   "id": "12fd25d505",
+   "es": "nos vemos",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ci vediamo"
+  },
+  {
+   "id": "09240cc118",
+   "es": "Nos vemos a las siete.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ci vediamo alle sette."
+  },
+  {
+   "id": "ae38a73e5f",
+   "es": "que viene",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "prossimo"
+  },
+  {
+   "id": "8759f75c26",
+   "es": "próximo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "prossimo"
+  },
+  {
+   "id": "5d11a5854b",
+   "es": "próxima",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "prossimo"
+  },
+  {
+   "id": "0c05a0ffb7",
+   "es": "El sábado que viene voy al mar.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Sabato prossimo vado al mare."
+  },
+  {
+   "id": "6eaefc6d2f",
+   "es": "dentro de (… tiempo)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "tra"
+  },
+  {
+   "id": "c58756cb25",
+   "es": "dentro de",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "tra"
+  },
+  {
+   "id": "586dc30fdf",
+   "es": "Me voy dentro de dos días.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Parto tra due giorni."
+  },
+  {
+   "id": "b1f9292c6d",
+   "es": "iré",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "andrò"
+  },
+  {
+   "id": "eef6327c77",
+   "es": "voy a ir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "andrò"
+  },
+  {
+   "id": "6be2b3be0d",
+   "es": "Mañana voy a ir al mar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Domani andrò al mare."
+  },
+  {
+   "id": "d0fa5df3a2",
+   "es": "haré",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "farò"
+  },
+  {
+   "id": "77333cb2ff",
+   "es": "voy a hacer",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "farò"
+  },
+  {
+   "id": "3905f0e231",
+   "es": "Voy a hacer un viaje.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Farò un viaggio."
+  },
+  {
+   "id": "71fd8b9ebb",
+   "es": "será",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "sarà"
+  },
+  {
+   "id": "ed51459335",
+   "es": "va a ser",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sarà"
+  },
+  {
+   "id": "b0f966555d",
+   "es": "Va a ser una linda fiesta.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Sarà una bella festa."
+  },
+  {
+   "id": "e311102d11",
+   "es": "vendré",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "verrò"
+  },
+  {
+   "id": "61a354145e",
+   "es": "voy a venir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "verrò"
+  },
+  {
+   "id": "3002269a17",
+   "es": "Voy a ir con Sara.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Verrò con Sara."
+  },
+  {
+   "id": "ff0c3c1627",
+   "es": "aperitivo",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "aperitivo"
+  },
+  {
+   "id": "621f60de50",
+   "es": "¿Tomamos un aperitivo?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Prendiamo un aperitivo?"
+  },
+  {
+   "id": "af47733d0a",
+   "es": "Ti va di…?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c2960e5038",
+   "es": "Invitar a alguien y aceptar una invitación.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6f10858324",
+   "es": "Para invitar: ti va di + infinitivo? (¿tienes ganas de…?) o che ne dici di…? (¿qué te parece…?). Para aceptar: volentieri! (¡con gusto!). Ojo: «invitar a Marco» es invitare Marco, sin a.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "726197f3b3",
+   "es": "Invitas con ti va di…? y che ne dici di…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9f7d4b29aa",
+   "es": "Aceptas con volentieri.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d9fe96b0ff",
+   "es": "¿Qué significa «ti va di…?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e0dba98692",
+   "es": "¿te vas de…?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bd08d8a452",
+   "es": "¿te gusta…?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ef27117742",
+   "es": "¿vas a…?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bc5ed27aa5",
+   "es": "¿Qué significa «che ne dici?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b183c76f94",
+   "es": "¿cuántos tienes?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "53ea86e2fb",
+   "es": "¿de qué hablas?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f639f74baa",
+   "es": "El sábado hago una fiesta en mi casa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sabato faccio una festa a casa mia."
+  },
+  {
+   "id": "7e4caf62fa",
+   "es": "Chiara le deja un mensaje de voz a Marco.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u6-invito"
+  },
+  {
+   "id": "6b1b4985ab",
+   "es": "¿Para qué llama Chiara a Marco?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u6-invito"
+  },
+  {
+   "id": "d76d1e38aa",
+   "es": "Para invitarlo a su fiesta de cumpleaños el sábado",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u6-invito"
+  },
+  {
+   "id": "c38d0aaba0",
+   "es": "Para pedirle ayuda con una fiesta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "934a86608f",
+   "es": "Para cancelar la fiesta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "15376681e7",
+   "es": "Para invitarlo a cenar el domingo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "30cca5972d",
+   "es": "Chiara dice: «Sabato prossimo faccio una festa per il mio compleanno. Ti va di venire?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u6-invito"
+  },
+  {
+   "id": "859cc91fa2",
+   "es": "¿Dónde y a qué hora es la fiesta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u6-invito"
+  },
+  {
+   "id": "32db30c399",
+   "es": "En la casa de Chiara, a las nueve",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u6-invito"
+  },
+  {
+   "id": "9f4b084403",
+   "es": "En un bar, a las nueve",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cd345ea08f",
+   "es": "En la casa de Sara, a las ocho",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2af9601cf8",
+   "es": "En la casa de Marco, a las diez",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4f886ec254",
+   "es": "Chiara dice: «Sarà a casa mia, alle nove».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u6-invito"
+  },
+  {
+   "id": "b2d88e9150",
+   "es": "¿Tienes ganas de ir al cine? (Responde que sí, con gusto.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ti va di andare al cinema?"
+  },
+  {
+   "id": "b2f282ed21",
+   "es": "Volentieri! Mi dispiace…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f79c48ad7c",
+   "es": "Aceptar y rechazar con amabilidad.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ff88739a6e",
+   "es": "Para aceptar: d’accordo (de acuerdo, vale). Para rechazar: mi dispiace (lo siento), non posso, devo lavorare (tengo que trabajar). Ojo: magari! es «¡ojalá!» (y magari solo, «quizás»).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "fa776f6f56",
+   "es": "¡Ojalá! Pero estoy en Turín.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Magari! Ma sono a Torino."
+  },
+  {
+   "id": "cb45e775b5",
+   "es": "Rechazas con mi dispiace y devo…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9ab9800fc6",
+   "es": "Sabes que magari es «ojalá».",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1af97134d6",
+   "es": "¿Qué significa «magari»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "961229bafa",
+   "es": "mágicamente",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2913ba04e2",
+   "es": "a veces",
+   "kinds": [
+    "exercise.option",
+    "word.translation"
+   ]
+  },
+  {
+   "id": "876dd37626",
+   "es": "Falso amigo: magari! es «¡ojalá!»; magari vengo es «quizás vengo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "magari"
+  },
+  {
+   "id": "2507cd01ca",
+   "es": "¿Qué significa «mi dispiace»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "346034f965",
+   "es": "me disgusta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "575bd91597",
+   "es": "me da igual",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "865b01cbc7",
+   "es": "Mi dispiace es «lo siento» o «qué lástima», no «me disgusta».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mi dispiace"
+  },
+  {
+   "id": "c867b4b0db",
+   "es": "Las respuestas en el grupo de amigos de Chiara.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u6-risposte"
+  },
+  {
+   "id": "e9f7effd58",
+   "es": "¿Quién no puede ir y por qué?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u6-risposte"
+  },
+  {
+   "id": "3cbe81e177",
+   "es": "Luca, porque tiene que trabajar",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u6-risposte"
+  },
+  {
+   "id": "05f31b91ad",
+   "es": "Marco, porque está con Sara",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cb70e4c8d3",
+   "es": "Giulia, porque está enferma",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a0ab02963a",
+   "es": "Luca, porque no le gustan las fiestas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9fb3d3a053",
+   "es": "Luca escribe: «Mi dispiace, sabato non posso: devo lavorare».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u6-risposte"
+  },
+  {
+   "id": "8739613ba3",
+   "es": "¿Qué quiere decir Giulia con «Magari!»?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u6-risposte"
+  },
+  {
+   "id": "f29d928ed4",
+   "es": "Que le encantaría ir, pero está en Turín",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u6-risposte"
+  },
+  {
+   "id": "dd226c5f20",
+   "es": "Que tal vez vaya",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4d183d01b0",
+   "es": "Que no tiene ganas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4c589b100e",
+   "es": "Que va a llegar tarde",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "79e4acdfde",
+   "es": "Giulia escribe: «Magari! Ma sono a Torino fino a domenica…».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u6-risposte"
+  },
+  {
+   "id": "3daaaf24f6",
+   "es": "¿Qué ofrece llevar Marco?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u6-risposte"
+  },
+  {
+   "id": "9604f012f1",
+   "es": "El postre",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u6-risposte"
+  },
+  {
+   "id": "0d60cc62d6",
+   "es": "Las bebidas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0e0cc1a93f",
+   "es": "Música",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b74e081363",
+   "es": "Nada",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "48bcb301e8",
+   "es": "Marco escribe: «Verrò con Sara. Porto il dolce?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u6-risposte"
+  },
+  {
+   "id": "1efcfa168b",
+   "es": "¿Vienes a la fiesta el sábado? (Di que lo sientes, que no puedes porque tienes que trabajar.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vieni alla festa sabato?"
+  },
+  {
+   "id": "3e1db6353e",
+   "es": "Lo siento, tengo que estudiar.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mi dispiace, devo studiare."
+  },
+  {
+   "id": "b3b14167da",
+   "es": "Sabato prossimo, tra due giorni",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ce28f6fc5f",
+   "es": "Arreglar día y hora para encontrarse.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c8948a8ac6",
+   "es": "Prossimo es «que viene»: sabato prossimo, la settimana prossima. Tra (o fra) + tiempo es «dentro de»: tra due giorni. Para despedirse con una cita: ci vediamo alle sette (nos vemos a las siete).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8b03c921d2",
+   "es": "Nos vemos el sábado que viene.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ci vediamo sabato prossimo."
+  },
+  {
+   "id": "6a4eddeae1",
+   "es": "Dices sabato prossimo y tra due giorni.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c8b26f42ad",
+   "es": "Arreglas una cita con ci vediamo…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4252894d1f",
+   "es": "¿Qué significa «tra due giorni»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e999f18023",
+   "es": "dentro de dos días",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "tra due giorni"
+  },
+  {
+   "id": "3081e003a9",
+   "es": "hace dos días",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8878c1cca1",
+   "es": "cada dos días",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "61b56a13b3",
+   "es": "entre dos días",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "12f7dc87c4",
+   "es": "Tra + tiempo mira al futuro: «dentro de». Hace dos días es due giorni fa.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tra due giorni"
+  },
+  {
+   "id": "5902b1fcdf",
+   "es": "La semana que viene voy a Roma.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "La settimana prossima vado a Roma."
+  },
+  {
+   "id": "50625f72dd",
+   "es": "Settimana es femenino: la settimana prossima.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "prossima"
+  },
+  {
+   "id": "4d85dfaddc",
+   "es": "Dos compañeros de trabajo de Roma arreglan para salir.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u6-aperitivo"
+  },
+  {
+   "id": "dc95c068c8",
+   "es": "Valerio",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.a2-u6-aperitivo"
+  },
+  {
+   "id": "06d6f85c05",
+   "es": "Francesca",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.a2-u6-aperitivo"
+  },
+  {
+   "id": "c33775d52a",
+   "es": "¿Qué propone Valerio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u6-aperitivo"
+  },
+  {
+   "id": "cb0e151e18",
+   "es": "Tomar un aperitivo después del trabajo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u6-aperitivo"
+  },
+  {
+   "id": "3f15d8e6e8",
+   "es": "Cenar en su casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f2a8546999",
+   "es": "Ir al cine",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a153bfc57e",
+   "es": "Almorzar en la plaza",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "72c53ec30e",
+   "es": "Valerio dice: «Che ne dici di un aperitivo dopo il lavoro?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u6-aperitivo"
+  },
+  {
+   "id": "abea20141f",
+   "es": "¿Qué significa «Daje» en lo que dice Valerio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u6-aperitivo"
+  },
+  {
+   "id": "1208589a0b",
+   "es": "«¡Vamos!», una expresión típica de Roma",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u6-aperitivo"
+  },
+  {
+   "id": "aebe8743ae",
+   "es": "«Déjalo»",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "42e5484f68",
+   "es": "«Te doy»",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9bce415caf",
+   "es": "«Despacio»",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5e8613f9ee",
+   "es": "Valerio dice «Daje, andiamo lì!»: daje es una expresión romana para animar, como «¡vamos!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u6-aperitivo"
+  },
+  {
+   "id": "4247cd0ce0",
+   "es": "¿A qué hora se encuentran al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u6-aperitivo"
+  },
+  {
+   "id": "ac740b7cf5",
+   "es": "A las siete y media",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u6-aperitivo"
+  },
+  {
+   "id": "cdcb2eb1a2",
+   "es": "A las siete",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "80bbef801f",
+   "es": "A las ocho",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ee07022fe7",
+   "es": "A las seis y media",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8948d4dfdd",
+   "es": "Valerio propone: «Alle sette e mezza, va bene?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u6-aperitivo"
+  },
+  {
+   "id": "4c15d896f3",
+   "es": "¿Cuándo nos vemos? (Responde que el sábado que viene.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quando ci vediamo?"
+  },
+  {
+   "id": "76baca5844",
+   "es": "Nos vemos dentro de una semana.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ci vediamo tra una settimana."
+  },
+  {
+   "id": "f115896b77",
+   "es": "Andrò, farò, sarà",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b7f2ce096e",
+   "es": "Contar planes con el futuro.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "61f62b4041",
+   "es": "El futuro semplice: -are / -ere → -erò (parlerò), -ire → -irò (partirò); con noi, -emo (andremo, partiremo). Irregulares frecuentes: andrò, farò, sarò / sarà, verrò. Para planes cercanos también sirve el presente: domani vado al mare.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b886fcd347",
+   "es": "Usas andrò, farò, sarà y verrò.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c90ce97f8f",
+   "es": "Cuentas planes de las vacaciones.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5fb3d49769",
+   "es": "¿Qué significa «farò»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "513392b9b0",
+   "es": "hago",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4527a4caf1",
+   "es": "hacía",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c7939bac75",
+   "es": "Mañana va a ser un lindo día.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Domani sarà una bella giornata."
+  },
+  {
+   "id": "5de5e192af",
+   "es": "El sábado voy a ir a la fiesta con Sara.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sabato andrò alla festa con Sara."
+  },
+  {
+   "id": "c3a8bcc2af",
+   "es": "Sofia cuenta sus planes para el verano.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u6-programmi"
+  },
+  {
+   "id": "b396dc3f4f",
+   "es": "¿Qué va a hacer Sofia el verano que viene?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u6-programmi"
+  },
+  {
+   "id": "0e14ac177e",
+   "es": "Un viaje a Puglia con sus amigos",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u6-programmi"
+  },
+  {
+   "id": "13dd34e200",
+   "es": "Un viaje a Sicilia con su familia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b746445436",
+   "es": "Trabajar en la playa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1cff9df495",
+   "es": "Quedarse en casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0ee35fc23f",
+   "es": "Sofia escribe: «L’estate prossima farò un viaggio in Puglia con i miei amici».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u6-programmi"
+  },
+  {
+   "id": "c17022e88a",
+   "es": "¿Cuándo se van?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u6-programmi"
+  },
+  {
+   "id": "8f95e8c859",
+   "es": "Dentro de dos meses",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u6-programmi"
+  },
+  {
+   "id": "3341996b88",
+   "es": "Hace dos meses",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "201095f645",
+   "es": "En dos semanas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4239fd7430",
+   "es": "El mes que viene",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "945b6e3b0f",
+   "es": "Sofia escribe: «Partiremo tra due mesi».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u6-programmi"
+  },
+  {
+   "id": "d7ab48abb1",
+   "es": "¿Qué quiere decir «non vedo l’ora»?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u6-programmi"
+  },
+  {
+   "id": "0e12110062",
+   "es": "Que tiene muchas ganas (como «no veo la hora»)",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u6-programmi"
+  },
+  {
+   "id": "def172b0bf",
+   "es": "Que no sabe la hora",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "43d1b9d54d",
+   "es": "Que no tiene tiempo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8e64fcea58",
+   "es": "Que llega tarde",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a2a217c6f2",
+   "es": "«Non vedo l’ora» es igual que nuestro «no veo la hora»: tiene muchas ganas.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u6-programmi"
+  },
+  {
+   "id": "60d57d1521",
+   "es": "¿Qué vas a hacer mañana? (Responde que vas a ir al mar.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cosa farai domani?"
+  },
+  {
+   "id": "1fca6521f4",
+   "es": "Mañana voy a hacer las compras.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Domani farò la spesa."
+  },
+  {
+   "id": "3350da63b7",
+   "es": "Un aperitivo? D'accordo!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c30f101eff",
+   "es": "Organizar una salida de principio a fin.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b7dd156678",
+   "es": "En Italia, l’aperitivo es una costumbre: después del trabajo se toma algo con picoteo antes de cenar, como nuestra previa. Para organizar: propones (che ne dici…?), arreglas (ci vediamo alle…) y confirmas (d’accordo!).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "10f4e2f62f",
+   "es": "¡De acuerdo, a las siete!",
+   "kinds": [
+    "example"
+   ],
+   "target": "D'accordo, alle sette!"
+  },
+  {
+   "id": "b3c8292ec3",
+   "es": "Organizas una salida: propones, arreglas y confirmas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ab8b84add9",
+   "es": "Conoces la costumbre del aperitivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "829c38d8fa",
+   "es": "¿Tienes ganas de tomar un aperitivo después del trabajo?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ti va di prendere un aperitivo dopo il lavoro?"
+  },
+  {
+   "id": "f1e6c38798",
+   "es": "¿A quién más invita Chiara?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u6-invito"
+  },
+  {
+   "id": "2e998b339d",
+   "es": "A Sara, si quiere ir",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u6-invito"
+  },
+  {
+   "id": "3130f58a19",
+   "es": "A Luca y a Giulia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b6807e6723",
+   "es": "A toda la familia de Marco",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6486b8a5dc",
+   "es": "A nadie más",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0152170eaf",
+   "es": "Chiara dice: «Porta anche Sara, se vuole!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u6-invito"
+  },
+  {
+   "id": "69649924bb",
+   "es": "Va a ser una fiesta buenísima.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sarà una festa bellissima."
+  },
+  {
+   "id": "4a9171e1db",
+   "es": "¿Qué te parece un aperitivo? (Acepta y propón las siete.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Che ne dici di un aperitivo?"
+  },
+  {
+   "id": "f7f77be9e3",
+   "es": "Invitar y responder",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "e00f870582",
+   "es": "Escribe dos mensajes: en uno invitas a un amigo a algo (fiesta, cine, aperitivo) y en el otro tu amigo responde que sí o que no puede.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "75f5e7602b",
+   "es": "Invitas con ti va di…? o che ne dici di…?",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "001a574263",
+   "es": "Respondes con volentieri, d'accordo o mi dispiace",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "12d305ad28",
+   "es": "Invito con día, hora y lugar.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "5bf1787acd",
+   "es": "Respondo con amabilidad, aunque no pueda.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "61dbd35615",
+   "es": "Texto libre: organizar un viaje",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "a3a5109382",
+   "es": "Escríbele a un amigo para organizar un viaje juntos: adónde van a ir, cómo, dónde se van a quedar y qué van a hacer. No hay respuesta correcta: compara con el modelo y revisa la lista.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "931b2c7a53",
+   "es": "Pista: usa el futuro (andremo, partiremo, sarà…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "1e19ed9907",
+   "es": "Pista: di dónde se van a quedar (albergo, camera…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "8e7bcf4c5c",
+   "es": "Pista: unas 60 palabras",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "57ec1e790b",
+   "es": "Uso el futuro para los planes.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "a6a3118e3e",
+   "es": "Digo cómo vamos, dónde nos quedamos y qué hacemos.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "34c4e1e4f5",
+   "es": "Termino con una pregunta a mi amigo.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "it.stim.a2-u6-invito": {
+   "setting": "Chiara le deja un mensaje de voz a Marco.",
+   "lines": [
+    "Chiara: Ciao Marco, sono Chiara! Sabato prossimo faccio una festa per il mio compleanno.",
+    "Chiara: Ti va di venire? Sarà a casa mia, alle nove. Porta anche Sara, se vuole!",
+    "Chiara: Fammi sapere. Ciao!"
+   ]
+  },
+  "it.stim.a2-u6-risposte": {
+   "setting": "Las respuestas en el grupo de amigos de Chiara.",
+   "lines": [
+    "Marco: Volentieri! Verrò con Sara. Porto il dolce?",
+    "Luca: Mi dispiace, sabato non posso: devo lavorare.",
+    "Giulia: Magari! Ma sono a Torino fino a domenica…",
+    "Chiara: Che peccato! Allora ci vediamo la prossima volta."
+   ]
+  },
+  "it.stim.a2-u6-aperitivo": {
+   "setting": "Dos compañeros de trabajo de Roma arreglan para salir.",
+   "lines": [
+    "Valerio: Che ne dici di un aperitivo dopo il lavoro?",
+    "Francesca: D’accordo! Dove andiamo?",
+    "Valerio: C’è un bar nuovo in piazza Navona. Daje, andiamo lì!",
+    "Francesca: Perfetto. Ci vediamo alle sette?",
+    "Valerio: Alle sette e mezza, va bene?"
+   ]
+  },
+  "it.stim.a2-u6-programmi": {
+   "setting": "Sofia cuenta sus planes para el verano.",
+   "lines": [
+    "L’estate prossima farò un viaggio in Puglia con i miei amici.",
+    "Andremo al mare tutti i giorni e mangeremo tanto pesce.",
+    "Partiremo tra due mesi: non vedo l’ora!"
+   ]
+  }
+ }
+}

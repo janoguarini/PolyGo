@@ -1,0 +1,1477 @@
+{
+ "unit": "a2-u11",
+ "level": "A2",
+ "titleTarget": "Routine e relazioni",
+ "strings": [
+  {
+   "id": "a097fdffff",
+   "es": "Rutina y relaciones",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Routine e relazioni"
+  },
+  {
+   "id": "f00d562c2a",
+   "es": "Contar tu rutina con los reflexivos en presente y en pasado, decir con qué frecuencia haces algo y hablar de pareja y familia.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "c3ff0ba6c9",
+   "es": "Puedes contar tu rutina y la de otros (si alza, ci alziamo), lo que hiciste esta mañana (mi sono alzata tardi), cada cuánto haces algo y cómo se conocieron dos personas.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "fe08bec474",
+   "es": "Reflexivos y recíprocos · ci de lugar · frecuencia",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "df048b18ca",
+   "es": "Los reflexivos llevan mi, ti, si, ci, vi, si antes del verbo: mi alzo, ti alzi, si alza, ci alziamo. En pasado van con essere y el participio concuerda: mi sono alzato / alzata, ci siamo alzati. Con ci / si también se dice lo que hacen dos personas entre sí: ci siamo conosciuti (nos conocimos), si sono sposati (se casaron), ci sentiamo (hablamos). Ci reemplaza un lugar: Vai in palestra? — Sì, ci vado. Frecuencia: sempre, spesso (seguido), qualche volta (a veces), non… mai (nunca).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "e978c88055",
+   "es": "Mi papá se levanta a las seis.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Mio padre si alza alle sei."
+  },
+  {
+   "id": "738af7a04c",
+   "es": "Esta mañana me levanté tarde.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Stamattina mi sono alzata tardi."
+  },
+  {
+   "id": "cd75f208f2",
+   "es": "¿Vas al gimnasio? — Sí, voy seguido.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Vai in palestra? — Sì, ci vado spesso."
+  },
+  {
+   "id": "2aa9630acf",
+   "es": "te levantas",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ti alzi"
+  },
+  {
+   "id": "2e05d3691b",
+   "es": "te levantás",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ti alzi"
+  },
+  {
+   "id": "329c7d0958",
+   "es": "¿A qué hora te levantas?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "A che ora ti alzi?"
+  },
+  {
+   "id": "a52da8747a",
+   "es": "se levanta",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "si alza"
+  },
+  {
+   "id": "6c321c05be",
+   "es": "nos levantamos",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ci alziamo"
+  },
+  {
+   "id": "bd1ad0dcb5",
+   "es": "Nos levantamos temprano.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ci alziamo presto."
+  },
+  {
+   "id": "44dd7e9d9f",
+   "es": "me lavo",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "mi lavo"
+  },
+  {
+   "id": "11f16ff202",
+   "es": "Me lavo y me visto.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Mi lavo e mi vesto."
+  },
+  {
+   "id": "2a220622ee",
+   "es": "me visto",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "mi vesto"
+  },
+  {
+   "id": "211578763c",
+   "es": "Me visto en cinco minutos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi vesto in cinque minuti."
+  },
+  {
+   "id": "c4301ea823",
+   "es": "temprano",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "presto"
+  },
+  {
+   "id": "364b00cba5",
+   "es": "Me levanto temprano.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi alzo presto."
+  },
+  {
+   "id": "dfc02909a3",
+   "es": "tarde",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "tardi"
+  },
+  {
+   "id": "7afa79ff0b",
+   "es": "Vuelvo tarde a casa.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Torno a casa tardi."
+  },
+  {
+   "id": "1fc9374e66",
+   "es": "seguido",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "spesso"
+  },
+  {
+   "id": "505511e9c3",
+   "es": "a menudo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "spesso"
+  },
+  {
+   "id": "443c700936",
+   "es": "frecuentemente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "spesso"
+  },
+  {
+   "id": "15d23adf3c",
+   "es": "Voy seguido al cine.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vado spesso al cinema."
+  },
+  {
+   "id": "53e99cffdd",
+   "es": "algunas veces",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "qualche volta"
+  },
+  {
+   "id": "65c3864e5f",
+   "es": "A veces voy al mar.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Qualche volta vado al mare."
+  },
+  {
+   "id": "cec7e473e3",
+   "es": "marido",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "marito"
+  },
+  {
+   "id": "449af8a0bd",
+   "es": "esposo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "marito"
+  },
+  {
+   "id": "1d2ce62e9c",
+   "es": "Mi marido es médico.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mio marito è medico."
+  },
+  {
+   "id": "74a78766f0",
+   "es": "esposa",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "moglie"
+  },
+  {
+   "id": "b4c0115ed2",
+   "es": "mujer",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "moglie"
+  },
+  {
+   "id": "00a72ccbdd",
+   "es": "Su esposa es italiana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sua moglie è italiana."
+  },
+  {
+   "id": "58afdab390",
+   "es": "Me levanté tarde.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi sono alzato tardi."
+  },
+  {
+   "id": "01b088193f",
+   "es": "novio",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "fidanzato"
+  },
+  {
+   "id": "1c73c4125a",
+   "es": "novia",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "fidanzato"
+  },
+  {
+   "id": "6c69d5c21f",
+   "es": "prometido",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "fidanzato"
+  },
+  {
+   "id": "7f5cb417b8",
+   "es": "prometida",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "fidanzato"
+  },
+  {
+   "id": "afff61d0c3",
+   "es": "Mi novio se llama Luca.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il mio fidanzato si chiama Luca."
+  },
+  {
+   "id": "2c3fd0efbb",
+   "es": "nos conocimos",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "ci siamo conosciuti"
+  },
+  {
+   "id": "477600f174",
+   "es": "Nos conocimos en una fiesta.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ci siamo conosciuti a una festa."
+  },
+  {
+   "id": "72e89edc90",
+   "es": "se casaron",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "si sono sposati"
+  },
+  {
+   "id": "e9cce6b902",
+   "es": "Mis papás se casaron en Roma.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "I miei genitori si sono sposati a Roma."
+  },
+  {
+   "id": "c1811a083e",
+   "es": "hablamos (más tarde)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "ci sentiamo"
+  },
+  {
+   "id": "321d90499f",
+   "es": "hablamos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ci sentiamo"
+  },
+  {
+   "id": "1143764cd5",
+   "es": "nos hablamos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ci sentiamo"
+  },
+  {
+   "id": "ad22d2c1c3",
+   "es": "¡Hablamos esta noche!",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ci sentiamo stasera!"
+  },
+  {
+   "id": "bc921ea912",
+   "es": "voy (ahí)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ci vado"
+  },
+  {
+   "id": "5b61d3ae90",
+   "es": "Voy todos los días.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ci vado ogni giorno."
+  },
+  {
+   "id": "79d20a6c5d",
+   "es": "Ti alzi, si alza",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "827340ebb2",
+   "es": "Conjugar los reflexivos para contar la rutina de otros.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "bbec6e25d6",
+   "es": "Los reflexivos cambian el pronombre con cada persona: mi alzo, ti alzi, si alza, ci alziamo, vi alzate, si alzano. Igual con lavarsi y vestirsi: mi lavo, mi vesto.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c97e4d034d",
+   "es": "Conjugas los reflexivos: ti alzi, si alza, ci alziamo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2aad616170",
+   "es": "Cuentas la rutina de la mañana.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5c139dd8ea",
+   "es": "¿Qué significa «si alza»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9feb148b81",
+   "es": "se lava",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "58d52ebb10",
+   "es": "Nos levantamos a las siete.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Noi ci alziamo alle sette."
+  },
+  {
+   "id": "50a559de7c",
+   "es": "Una radio entrevista a Lucia, cocinera de un restaurante.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u11-giornata"
+  },
+  {
+   "id": "6314ded32f",
+   "es": "Giornalista",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.a2-u11-giornata"
+  },
+  {
+   "id": "0c8a54523c",
+   "es": "Lucia",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.a2-u11-giornata"
+  },
+  {
+   "id": "5661db6e5a",
+   "es": "¿A qué hora se levanta Lucia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u11-giornata"
+  },
+  {
+   "id": "293bd5c213",
+   "es": "Temprano, a las seis",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u11-giornata"
+  },
+  {
+   "id": "e12c465146",
+   "es": "Tarde, a las diez",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4e670b1366",
+   "es": "A medianoche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9690922392",
+   "es": "Lucia dice: «Presto, alle sei».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u11-giornata"
+  },
+  {
+   "id": "aabec4cb32",
+   "es": "¿Qué hace Lucia antes de ir al mercado?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u11-giornata"
+  },
+  {
+   "id": "c735006350",
+   "es": "Se lava y se viste",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u11-giornata"
+  },
+  {
+   "id": "2740d62230",
+   "es": "Desayuna con su marido",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1a9ab7bda0",
+   "es": "Va al gimnasio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1982968b25",
+   "es": "Cocina",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c1b3b31ac1",
+   "es": "Lucia dice: «Mi lavo, mi vesto e vado al mercato».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u11-giornata"
+  },
+  {
+   "id": "ca9b3980f2",
+   "es": "¿A qué hora te levantas? (Responde que a las siete.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A che ora ti alzi?"
+  },
+  {
+   "id": "8c26495b3d",
+   "es": "Presto, tardi, spesso",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2a8cd33bd6",
+   "es": "Decir cuándo y cada cuánto haces algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e7e1fcc3e9",
+   "es": "Presto es «temprano» (y a presto, «hasta pronto»); tardi, «tarde». Para la frecuencia: sempre, spesso (seguido; no «espeso»), qualche volta (a veces), non… mai (nunca): non vado mai al cinema.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "809dfb2d0c",
+   "es": "Dices presto y tardi.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0d793f655a",
+   "es": "Dices cada cuánto: sempre, spesso, qualche volta, mai.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ef27fb368f",
+   "es": "¿Qué significa «presto»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4b4523c57d",
+   "es": "préstamo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b3fe9d944f",
+   "es": "Presto es «temprano» (y en a presto, «pronto»).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "presto"
+  },
+  {
+   "id": "b5a992bb4d",
+   "es": "¿Qué significa «spesso»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3d5f4d5465",
+   "es": "espeso",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "54c4616daa",
+   "es": "Falso amigo: spesso es «seguido, a menudo». «Espeso» es denso.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "spesso"
+  },
+  {
+   "id": "6aa049df5e",
+   "es": "Vuelvo a casa tarde, a medianoche.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Torno a casa tardi, a mezzanotte."
+  },
+  {
+   "id": "1548efd94c",
+   "es": "No voy nunca al cine.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Non vado mai al cinema."
+  },
+  {
+   "id": "4f4b92614c",
+   "es": "«Nunca» es non… mai: el non va antes del verbo y mai, después.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mai"
+  },
+  {
+   "id": "b2322aaf8f",
+   "es": "¿Cómo termina el día de Lucia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u11-giornata"
+  },
+  {
+   "id": "f315f3e11f",
+   "es": "Vuelve tarde y su marido la espera con un té",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u11-giornata"
+  },
+  {
+   "id": "a2ee64c638",
+   "es": "Vuelve temprano y cocina para su marido",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a400df3bd8",
+   "es": "Se queda en el restaurante",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "34f9414fed",
+   "es": "Lucia dice: «Torno a casa tardi, a mezzanotte. Mio marito mi aspetta sempre con un tè».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u11-giornata"
+  },
+  {
+   "id": "3d3f050c60",
+   "es": "¿Va seguido de vacaciones?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u11-giornata"
+  },
+  {
+   "id": "abffe56c70",
+   "es": "A veces, en verano",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u11-giornata"
+  },
+  {
+   "id": "5c7ada8621",
+   "es": "Sí, todos los meses",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e449007e5a",
+   "es": "Siempre en invierno",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7465f1cdb3",
+   "es": "Lucia dice: «Qualche volta, d’estate».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u11-giornata"
+  },
+  {
+   "id": "d7619c92c1",
+   "es": "¿Vas seguido al cine? (Responde que a veces.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vai spesso al cinema?"
+  },
+  {
+   "id": "5a953d9d8d",
+   "es": "Mi marido se levanta temprano.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mio marito si alza presto."
+  },
+  {
+   "id": "d38385a475",
+   "es": "Mi sono alzata tardi",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3cff147db4",
+   "es": "Contar tu mañana con los reflexivos en pasado.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f40f63080a",
+   "es": "Los reflexivos forman el pasado con essere, y el participio concuerda: mi sono alzato (él), mi sono alzata (ella), ci siamo alzati. Mi sono vestito, si è lavata…",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b497db0bd5",
+   "es": "Nos levantamos a las ocho.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ci siamo alzati alle otto."
+  },
+  {
+   "id": "540aa90502",
+   "es": "Cuentas tu mañana: mi sono alzato / alzata.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fb229a6e74",
+   "es": "Haces concordar el participio.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "35c785b834",
+   "es": "¿Qué significa «mi sono alzato»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6f22dc9a37",
+   "es": "me acosté",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "24656f4460",
+   "es": "Esta mañana me levanté tarde. (Habla una mujer.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Stamattina mi sono alzata tardi."
+  },
+  {
+   "id": "e58aae7866",
+   "es": "Con essere el participio concuerda: una mujer dice mi sono alzata.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "alzata"
+  },
+  {
+   "id": "cd26f91e2e",
+   "es": "Ayer me vestí rápido.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ieri mi sono vestito in fretta."
+  },
+  {
+   "id": "264733f851",
+   "es": "¿Qué significa «moglie»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e54e2cd3d6",
+   "es": "muela",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b4c05b7f9c",
+   "es": "Laura le escribe a su marido a media mañana.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u11-messaggio"
+  },
+  {
+   "id": "b851adaef1",
+   "es": "¿Qué le pasó a Laura esta mañana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u11-messaggio"
+  },
+  {
+   "id": "c59305c58a",
+   "es": "Se levantó tarde y salió corriendo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u11-messaggio"
+  },
+  {
+   "id": "4d34fefbae",
+   "es": "Se levantó temprano y fue al gimnasio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5fa1df11ec",
+   "es": "No salió de casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5e6abbc943",
+   "es": "Se quedó dormida en el autobús",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a3bcd7a6ba",
+   "es": "Laura escribe: «stamattina mi sono alzata tardi e sono uscita di corsa».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u11-messaggio"
+  },
+  {
+   "id": "7e63a8316c",
+   "es": "¿Qué planes tienen a la noche?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u11-messaggio"
+  },
+  {
+   "id": "a9e98cf721",
+   "es": "Cenar en lo de los padres de Laura",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u11-messaggio"
+  },
+  {
+   "id": "26dd7c0a9f",
+   "es": "Cenar en un restaurante",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0066479166",
+   "es": "Laura escribe: «Stasera ceniamo dai miei genitori, ti ricordi?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u11-messaggio"
+  },
+  {
+   "id": "f831381869",
+   "es": "¿A qué hora te levantaste? (Responde que a las nueve.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A che ora ti sei alzato?"
+  },
+  {
+   "id": "3254be0bf6",
+   "es": "Ayer me levanté temprano.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ieri mi sono alzato presto."
+  },
+  {
+   "id": "0f5aa90726",
+   "es": "Ci siamo conosciuti",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f294a90d70",
+   "es": "Contar cómo se conoció una pareja.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "532e34033b",
+   "es": "Con ci y si se dice lo que hacen dos personas entre sí: ci siamo conosciuti (nos conocimos), si sono sposati (se casaron). Il fidanzato / la fidanzata es el novio o la novia (también el prometido); il marito y la moglie, el marido y la esposa.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4f3302c755",
+   "es": "Cuentas cómo se conocieron: ci siamo conosciuti.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "739ecfbc2f",
+   "es": "Nombras fidanzato, marito y moglie.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1a20ede790",
+   "es": "¿Qué significa «fidanzato»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "451743437a",
+   "es": "fiador",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6fd2b1d8d6",
+   "es": "vecino",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5846306e78",
+   "es": "Mis papás se casaron en 1990.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "I miei genitori si sono sposati nel 1990."
+  },
+  {
+   "id": "6c6c6064d7",
+   "es": "Elisa cuenta en sus redes cómo conoció a su marido.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u11-storia"
+  },
+  {
+   "id": "143b760efd",
+   "es": "¿Dónde y cuándo se conocieron Elisa y Marco?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u11-storia"
+  },
+  {
+   "id": "d70bb630a4",
+   "es": "En una fiesta, hace diez años",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u11-storia"
+  },
+  {
+   "id": "cfbf62bf3b",
+   "es": "En la universidad, hace dos años",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ad19298ca8",
+   "es": "En Verona, hace diez años",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a127f47bf6",
+   "es": "En el trabajo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "183b7d4138",
+   "es": "Elisa escribe: «ci siamo conosciuti dieci anni fa a una festa».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u11-storia"
+  },
+  {
+   "id": "73eb50cfc5",
+   "es": "¿Dónde se casaron?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u11-storia"
+  },
+  {
+   "id": "855a7efa6e",
+   "es": "En Verona",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u11-storia"
+  },
+  {
+   "id": "420616660e",
+   "es": "En Roma",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e9e2a2056a",
+   "es": "En la fiesta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e13431ef16",
+   "es": "Todavía no se casaron",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a0a82cab63",
+   "es": "Elisa escribe: «Ci siamo sposati a Verona».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u11-storia"
+  },
+  {
+   "id": "b7d07296e7",
+   "es": "¿Por qué es especial esa ciudad?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u11-storia"
+  },
+  {
+   "id": "a60cf341e0",
+   "es": "Es la ciudad de Romeo y Julieta",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u11-storia"
+  },
+  {
+   "id": "c1b090b4bb",
+   "es": "Es la ciudad de Marco",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "08c2207fde",
+   "es": "Es donde se conocieron",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "99acaa367d",
+   "es": "Es la capital de Italia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "143b47ac9d",
+   "es": "Elisa escribe: «Verona, la città di Romeo e Giulietta!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u11-storia"
+  },
+  {
+   "id": "4d30de6e34",
+   "es": "¿Dónde se conocieron? (Responde que se conocieron en la universidad.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Dove vi siete conosciuti?"
+  },
+  {
+   "id": "6a914ecae6",
+   "es": "Nos conocimos en Roma.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ci siamo conosciuti a Roma."
+  },
+  {
+   "id": "597f143429",
+   "es": "Ci vado spesso",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "82ebccc686",
+   "es": "Usar ci para no repetir un lugar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f799b09a13",
+   "es": "Ci reemplaza un lugar ya nombrado: Vai in palestra? — Sì, ci vado tre volte a settimana. Y con amigos: ci sentiamo (hablamos más tarde) y ci vediamo (nos vemos).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0ed8b83bf5",
+   "es": "Usas ci en vez de repetir el lugar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fe108cab77",
+   "es": "Te despides con ci sentiamo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "26a9cb3b4e",
+   "es": "¿Qué significa «ci vado»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "04004920da",
+   "es": "nos vamos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e79263442d",
+   "es": "me voy",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0730df0b60",
+   "es": "¿Vas al gimnasio? — Sí, voy todos los días.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vai in palestra? — Sì, ci vado ogni giorno."
+  },
+  {
+   "id": "79a3ae4446",
+   "es": "Ci reemplaza el lugar (in palestra): ci vado.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ci"
+  },
+  {
+   "id": "9e2f58c33e",
+   "es": "Anna y Davide hablan del gimnasio.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u11-palestra"
+  },
+  {
+   "id": "9308b2fb5a",
+   "es": "¿Cada cuánto va Davide al gimnasio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u11-palestra"
+  },
+  {
+   "id": "18a1f0227a",
+   "es": "Tres veces por semana",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u11-palestra"
+  },
+  {
+   "id": "3da90a7818",
+   "es": "Todos los días",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "42ab492fe4",
+   "es": "Pocas veces",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9af49c82ef",
+   "es": "Una vez al mes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f83b21d943",
+   "es": "Davide dice: «Sì, ci vado tre volte a settimana».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u11-palestra"
+  },
+  {
+   "id": "5e9b1790f0",
+   "es": "¿Qué propone Anna?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u11-palestra"
+  },
+  {
+   "id": "6d48bfba58",
+   "es": "Ir juntos mañana",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u11-palestra"
+  },
+  {
+   "id": "0ee04f9516",
+   "es": "Ir esta noche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "66b4a76cdf",
+   "es": "Dejar el gimnasio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c70eb77dda",
+   "es": "Hablar mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e7bd8cbc4f",
+   "es": "Anna dice: «Io ci vado raramente… Ci andiamo insieme domani?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u11-palestra"
+  },
+  {
+   "id": "cbead893f2",
+   "es": "¿Cuándo van a arreglar el horario?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u11-palestra"
+  },
+  {
+   "id": "2221be018d",
+   "es": "Esta noche, por teléfono o mensaje",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u11-palestra"
+  },
+  {
+   "id": "9472268dc4",
+   "es": "Mañana en el gimnasio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b3571d3da1",
+   "es": "El fin de semana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bf2ccf7aee",
+   "es": "Davide dice: «Ci sentiamo stasera per l’orario».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u11-palestra"
+  },
+  {
+   "id": "5607ac13df",
+   "es": "¿Vas seguido al mar? (Responde que sí, que vas todos los veranos.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vai spesso al mare?"
+  },
+  {
+   "id": "a0f08d79ff",
+   "es": "Mañana voy (ahí).",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ci vado domani."
+  }
+ ],
+ "stimuli": {
+  "it.stim.a2-u11-giornata": {
+   "setting": "Una radio entrevista a Lucia, cocinera de un restaurante.",
+   "lines": [
+    "Giornalista: Lucia, a che ora ti alzi la mattina?",
+    "Lucia: Presto, alle sei. Mi lavo, mi vesto e vado al mercato.",
+    "Giornalista: E la sera?",
+    "Lucia: Torno a casa tardi, a mezzanotte. Mio marito mi aspetta sempre con un tè.",
+    "Giornalista: Vai spesso in vacanza?",
+    "Lucia: Qualche volta, d’estate. Ma non mi riposo mai!"
+   ]
+  },
+  "it.stim.a2-u11-messaggio": {
+   "setting": "Laura le escribe a su marido a media mañana.",
+   "lines": [
+    "Amore, stamattina mi sono alzata tardi e sono uscita di corsa.",
+    "Stasera ceniamo dai miei genitori, ti ricordi?",
+    "Ci vediamo alle otto. Baci!"
+   ]
+  },
+  "it.stim.a2-u11-storia": {
+   "setting": "Elisa cuenta en sus redes cómo conoció a su marido.",
+   "lines": [
+    "Io e Marco ci siamo conosciuti dieci anni fa a una festa.",
+    "Poi ci siamo visti spesso e dopo due anni ci siamo fidanzati.",
+    "Ci siamo sposati a Verona, la città di Romeo e Giulietta!"
+   ]
+  },
+  "it.stim.a2-u11-palestra": {
+   "setting": "Anna y Davide hablan del gimnasio.",
+   "lines": [
+    "Anna: Vai ancora in palestra?",
+    "Davide: Sì, ci vado tre volte a settimana.",
+    "Anna: Io ci vado raramente… Ci andiamo insieme domani?",
+    "Davide: D’accordo! Ci sentiamo stasera per l’orario."
+   ]
+  }
+ }
+}

@@ -41,10 +41,13 @@ export function fromEnTargetOf(namespace: string): FromEnTarget | undefined {
 
 /**
  * Cursos localizados a un idioma de apoyo que no es el inglés, con el mismo mecanismo (docs/FROM_EN.md
- * §6): el español de siempre (apoyo en inglés) con la capa de apoyo en francés.
+ * §6): el español de siempre (apoyo en inglés) y el italiano (apoyo en español), con la capa de apoyo en
+ * francés.
  */
 export const OTHER_LOCALIZED = {
   'es-fr': { target: 'es', namespace: 'esf', support: 'fr', targetName: 'espagnol' },
+  // Italiano para francófonos: el italiano desde español (apoyo en español) con el apoyo en francés.
+  'it-fr': { target: 'it', namespace: 'itf', support: 'fr', targetName: 'italien' },
 } as const;
 
 type OtherKey = keyof typeof OTHER_LOCALIZED;
