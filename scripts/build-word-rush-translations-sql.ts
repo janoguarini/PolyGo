@@ -7,9 +7,16 @@
  */
 import { writeFileSync } from 'node:fs';
 
-import { wordRushSentenceTranslationsSql } from '../content/word-rush/sql';
+import { esWordRushFrenchSql, wordRushSentenceTranslationsSql } from '../content/word-rush/sql';
 
-const out =
-  process.argv[2] ?? 'supabase/pending/20270110120100_word_rush_sentence_translations.sql';
-writeFileSync(out, wordRushSentenceTranslationsSql(), 'utf8');
-console.log(`Escrito ${out}`);
+if (process.argv.includes('--es-fr')) {
+  // Francófonos (es-from-fr): sólo las consignas en francés del banco de español.
+  const out = 'supabase/pending/20270321120100_word_rush_es_fr.sql';
+  writeFileSync(out, esWordRushFrenchSql(), 'utf8');
+  console.log(`Escrito ${out}`);
+} else {
+  const out =
+    process.argv[2] ?? 'supabase/pending/20270110120100_word_rush_sentence_translations.sql';
+  writeFileSync(out, wordRushSentenceTranslationsSql(), 'utf8');
+  console.log(`Escrito ${out}`);
+}

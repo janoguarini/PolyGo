@@ -73,3 +73,13 @@ export type BankSentenceRow = readonly [
   fr: string,
   accepted?: readonly string[],
 ];
+
+/**
+ * Traducciones a otro idioma de apoyo que no está en las columnas de las filas (cursos para
+ * angloparlantes y francófonos: fr-from-en, it-from-fr…): texto exacto de la fila → traducción. Mismas
+ * reglas que las columnas: la equivalencia más común (1–4 palabras en las palabras), a lo sumo una
+ * alternativa con « / », sin paréntesis ni explicaciones; en los dichos, el dicho equivalente si existe.
+ * Inglés de EE. UU.; francés de Francia con espacios normales (el generador pone el espacio fino).
+ * Las frases se traducen enteras, con su puntuación final.
+ */
+export type BankSupport = Readonly<Record<string, string>>;

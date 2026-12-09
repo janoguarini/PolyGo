@@ -10,6 +10,7 @@ import {
   type WordRushSupportLanguage,
 } from './en-support';
 import { bankSentence, WORD_RUSH_BANKS, WORD_RUSH_LANGUAGES, type WordRushLanguage } from './index';
+import { ES_WORD_RUSH_SUPPORT_FR } from './es-support';
 
 const HAN = /\p{Script=Han}/u;
 
@@ -258,4 +259,30 @@ export function wordRushSentenceTranslationsSql(): string {
   }
   lines.push('', '');
   return lines.join('\n');
+}
+
+/**
+ * SQL de la consigna en francés de las frases del banco de español (es-from-fr): misma tabla que las
+ * del inglés (public.word_rush_sentence_translations), on conflict do update; no borra.
+ */
+export function esWordRushFrenchSql(): string {
+  const known = new Set(WORD_RUSH_BANKS.es.sentences.map((s) => s.id));
+  for (const id of ES_WORD_RUSH_SUPPORT_FR.keys()) {
+    if (!known.has(id)) throw new Error(`${id}: consigna de una frase que no está en el banco`);
+  }
+  const rows = WORD_RUSH_BANKS.es.sentences.map((def) => {
+    const fr = ES_WORD_RUSH_SUPPORT_FR.get(def.id);
+    if (!fr?.trim()) throw new Error(`${def.id}: falta la consigna en francés (es-support.ts)`);
+    return `  (${lit(def.id)}, 'fr', ${lit(fr)})`;
+  });
+  return [
+    '-- Ranked compartido para francófonos (es-from-fr): consigna en francés de las frases del banco de',
+    '-- Word Rush del español. GENERADO por scripts/build-word-rush-translations-sql.ts --es-fr desde',
+    '-- content/word-rush/es-support.ts: no editar a mano. Requiere 20270110120100 (la tabla) y el banco.',
+    `-- Filas: ${rows.length}. Idempotente; no borra.`,
+    'insert into public.word_rush_sentence_translations (sentence_id, source_language, translation) values',
+    rows.join(',\n'),
+    'on conflict (sentence_id, source_language) do update set translation = excluded.translation;',
+    '',
+  ].join('\n');
 }

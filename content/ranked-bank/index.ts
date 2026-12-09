@@ -42,8 +42,17 @@ import {
   EN_BANK_SOURCES,
   ES_BANK_SOURCES,
   FROM_ES_BANK_SOURCES,
+  type BankSupport,
   type RankedBankLevel,
 } from './types';
+import { ES_BANK_FR } from './es/support-fr';
+import { FR_BANK_EN } from './fr/support-en';
+import { IT_BANK_EN } from './it/support-en';
+import { IT_BANK_FR } from './it/support-fr';
+import { PT_BANK_EN } from './pt/support-en';
+import { PT_BANK_FR } from './pt/support-fr';
+import { ZH_BANK_EN } from './zh/support-en';
+import { ZH_BANK_FR } from './zh/support-fr';
 import { ZH_B1_WORDS, ZH_B2_WORDS } from './zh/b-words';
 import { ZH_C1_WORDS, ZH_IDIOMS } from './zh/c-words';
 import {
@@ -58,8 +67,8 @@ export type { RankedBankLevel } from './types';
 export const RANKED_BANK_LANGUAGES = ['en', 'es', 'fr', 'it', 'pt', 'zh'] as const;
 export type RankedBankLanguage = (typeof RANKED_BANK_LANGUAGES)[number];
 
-/** Idiomas de apoyo de los cursos de cada idioma (orden de las columnas de traducción). */
-export const RANKED_BANK_SOURCES: Record<RankedBankLanguage, readonly string[]> = {
+/** Idiomas de apoyo que vienen en las columnas de las filas (en ese orden). */
+const ROW_SOURCES: Record<RankedBankLanguage, readonly string[]> = {
   en: EN_BANK_SOURCES,
   es: ES_BANK_SOURCES,
   fr: FROM_ES_BANK_SOURCES,
@@ -67,6 +76,38 @@ export const RANKED_BANK_SOURCES: Record<RankedBankLanguage, readonly string[]> 
   pt: FROM_ES_BANK_SOURCES,
   zh: FROM_ES_BANK_SOURCES,
 };
+
+/**
+ * Idiomas de apoyo que van aparte (support-<idioma>.ts, texto → traducción): los de los cursos para
+ * angloparlantes y francófonos (es-from-fr, fr-from-en, it/pt/zh-from-en y -from-fr).
+ */
+const EXTRA_SUPPORT: Record<RankedBankLanguage, Readonly<Record<string, BankSupport>>> = {
+  en: {},
+  es: { fr: ES_BANK_FR },
+  fr: { en: FR_BANK_EN },
+  it: { en: IT_BANK_EN, fr: IT_BANK_FR },
+  pt: { en: PT_BANK_EN, fr: PT_BANK_FR },
+  zh: { en: ZH_BANK_EN, fr: ZH_BANK_FR },
+};
+
+/** Idiomas de apoyo de los cursos de cada idioma: los de las columnas y después los de support-*.ts. */
+export const RANKED_BANK_SOURCES: Record<RankedBankLanguage, readonly string[]> =
+  Object.fromEntries(
+    (Object.keys(ROW_SOURCES) as RankedBankLanguage[]).map((l) => [
+      l,
+      [...ROW_SOURCES[l], ...Object.keys(EXTRA_SUPPORT[l])],
+    ]),
+  ) as unknown as Record<RankedBankLanguage, readonly string[]>;
+
+/** Las traducciones de support-*.ts de un texto (vacías si falta: checks.ts lo marca). */
+function extraTranslations(language: RankedBankLanguage, text: string): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(EXTRA_SUPPORT[language]).map(([source, map]) => {
+      const value = (map[text.trim()] ?? '').trim();
+      return [source, source === 'fr' ? frenchSpacing(value) : value];
+    }),
+  );
+}
 
 const HAN = /\p{Script=Han}/u;
 
@@ -192,7 +233,10 @@ function words(
     language,
     level,
     text: text.trim(),
-    translations: translationsOf(RANKED_BANK_SOURCES[language], rest),
+    translations: {
+      ...translationsOf(ROW_SOURCES[language], rest),
+      ...extraTranslations(language, text),
+    },
   }));
 }
 
@@ -201,7 +245,7 @@ function sentences(
   level: RankedBankLevel,
   rows: readonly SentenceRow[],
 ): RankedBankSentence[] {
-  const n = RANKED_BANK_SOURCES[language].length;
+  const n = ROW_SOURCES[language].length;
   return rows.map((row) => {
     const sentence = String(row[0] ?? '');
     const accepted = row[1 + n];
@@ -215,10 +259,14 @@ function sentences(
       tokens: tokensOf(sentence),
       answer: answerOf(sentence),
       acceptedAnswers: (Array.isArray(accepted) ? accepted : []).map((a) => answerOf(String(a))),
-      translations: translationsOf(
-        RANKED_BANK_SOURCES[language],
-        row.slice(1, 1 + n).map((t) => String(t ?? '')),
-      ),
+      translations: {
+        ...translationsOf(
+          ROW_SOURCES[language],
+          row.slice(1, 1 + n).map((t) => String(t ?? '')),
+        ),
+        // Clave de las frases: la respuesta (en chino, sin los espacios entre fichas).
+        ...extraTranslations(language, answerOf(sentence)),
+      },
     };
   });
 }
