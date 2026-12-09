@@ -7,6 +7,7 @@ export const nativeAds: AdsNativeAdapter = {
   supported: false,
   gatherConsent: unsupported,
   getConsentInfo: unsupported,
+  trackingConsented: () => Promise.resolve(false),
   showPrivacyOptionsForm: unsupported,
   initialize: unsupported,
   createInterstitial: () => {

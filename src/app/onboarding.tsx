@@ -8,6 +8,7 @@ import {
   DAILY_GOALS,
   START_LEVELS,
   nextStartLevel,
+  randomUsernames,
   usernameSchema,
   type DailyGoalMinutes,
 } from '@shared/profile';
@@ -30,6 +31,7 @@ import {
 import { languageBackground } from '@/design-system/languageImages';
 import { SKIN_IMAGES } from '@/design-system/skinImages';
 import { WarmImages } from '@/features/perf/WarmImages';
+import { trackingAllowedByAdsConsent } from '@/features/ads';
 import { signOut } from '@/features/auth/api';
 import { FormMessage } from '@/features/auth/FormMessage';
 import { MascotBubble } from '@/features/onboarding/signup/MascotBubble';
@@ -128,6 +130,9 @@ export default function OnboardingScreen() {
   // En vivo mientras escribís: tilde verde si está libre, 3 parecidos si ya existe.
   const nameCheck = useUsernameCheck(username);
   const [usedSuggestion, setUsedSuggestion] = useState(false);
+  // Nombre elegido al azar (y libre) antes de llegar al último paso: se puede terminar el registro
+  // sin escribir nada. App Store 4: tras Sign in with Apple no se piden más datos.
+  const [autoName, setAutoName] = useState<string | null>(null);
   const avatar = STARTER_SKIN;
   const screenSize = useWindowDimensions();
   const scene = languageBackground(courseByCode(courseCode)?.target);
@@ -155,8 +160,39 @@ export default function OnboardingScreen() {
         pose: POSES[step],
         title: t.bubbles[step],
         hint:
-          step === 'level' ? t.bubbles.levelHint : step === 'goal' ? t.bubbles.goalHint : undefined,
+          step === 'level'
+            ? t.bubbles.levelHint
+            : step === 'goal'
+              ? t.bubbles.goalHint
+              : step === 'username' && autoName !== null && username === autoName
+                ? t.bubbles.usernameHint
+                : undefined,
       };
+
+  // Desde el paso del look se busca un nombre libre al azar; si la red falla, queda vacío y se
+  // escribe a mano como antes. Nunca pisa lo que la persona ya escribió.
+  const wantsAutoName = stepIndex >= STEPS.indexOf('avatar');
+  useEffect(() => {
+    if (!wantsAutoName || autoName !== null) return;
+    let cancelled = false;
+    void (async () => {
+      for (const candidate of randomUsernames(5)) {
+        try {
+          if (await isUsernameAvailable(candidate)) {
+            if (cancelled) return;
+            setAutoName(candidate);
+            setUsername((current) => (current === '' ? candidate : current));
+            return;
+          }
+        } catch {
+          return;
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [wantsAutoName, autoName]);
 
   // Embudo del registro: en qué paso se va la gente.
   useEffect(() => {
@@ -207,11 +243,16 @@ export default function OnboardingScreen() {
               level,
               daily_goal_minutes: goal,
               suggested_username: usedSuggestion,
+              auto_username: parsed.data === autoName,
               interface_language: ui,
             });
-            // Meta Ads: cuenta creada, y en iOS el aviso de rastreo (una vez, ya dentro de la app).
+            // Meta Ads: cuenta creada, y en iOS el aviso de rastreo (una vez, ya dentro de la app):
+            // recién cuando el formulario de GDPR de los anuncios se resolvió y sólo si ahí aceptó
+            // (App Store 5.1.1(iv): nunca preguntar por el rastreo a quien ya dijo que no).
             void metaRegistration();
-            setTimeout(() => void requestTracking(), 1500);
+            void trackingAllowedByAdsConsent().then((allowed) => {
+              if (allowed) setTimeout(() => void requestTracking(), 1500);
+            });
             // El idioma de la app queda en el perfil: así el servidor escribe los push en ese idioma.
             // Si falla (sin conexión, o pt-BR / it sin la migración), queda pendiente y se reintenta.
             void chooseLanguage(ui);

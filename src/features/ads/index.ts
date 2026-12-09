@@ -18,6 +18,7 @@ import { nativeAds } from './native';
 import { createAdPacer, inAdGrace, type AdActivity } from './pacing';
 import { createRewardedService } from './rewarded';
 import { adsCanServe, createAdsStore, type AdsState } from './state';
+import { trackingAllowedAfterConsent } from './trackingGate';
 
 export const adsEnabled = ADS_MODE !== 'off' && AD_UNITS !== null && nativeAds.supported;
 
@@ -101,6 +102,13 @@ export const adsController = createAdsController({
     rewardedSkinAd.discard();
   },
 });
+
+/**
+ * Espera a que el consentimiento de anuncios (UMP / GDPR) quede resuelto y dice si se puede pedir el
+ * aviso de rastreo de Apple. Ver trackingGate.ts.
+ */
+export const trackingAllowedByAdsConsent = (): Promise<boolean> =>
+  trackingAllowedAfterConsent({ store: adsStore, adapter: nativeAds, enabled: adsEnabled });
 
 /** Ad Inspector de Google (panel Superadmin). Falla si el teléfono no es de prueba en AdMob. */
 export const openAdInspector = (): Promise<void> => nativeAds.openAdInspector();

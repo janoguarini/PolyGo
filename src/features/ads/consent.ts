@@ -5,7 +5,8 @@ import type { AdsNativeAdapter, ConsentState } from './types';
  * pueden pedir anuncios, `canRequestAds` queda en false.
  *
  * UMP no es ATT: decide el consentimiento para publicidad (GDPR y regulaciones de EE. UU.).
- * PolyGo no pide ATT en iOS (decisión de producto), así que no hay IDFA.
+ * El aviso de ATT (para Meta) se pide recién cuando UMP terminó y sólo si lo permite
+ * (trackingAllowedAfterConsent en index.ts); si ATT ya está negado, no se muestra el formulario.
  */
 export const NO_CONSENT: ConsentState = {
   canRequestAds: false,

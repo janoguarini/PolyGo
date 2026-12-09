@@ -36,6 +36,11 @@ export interface AdsNativeAdapter {
   readonly supported: boolean;
   /** Actualiza la información de consentimiento y muestra el formulario de UMP si hace falta. */
   gatherConsent(): Promise<ConsentState>;
+  /**
+   * ¿Se puede pedir el aviso de rastreo de Apple (ATT)? Sí si GDPR no aplica o si en el formulario de
+   * UMP aceptó anuncios personalizados. Apple 5.1.1(iv): primero GDPR, después ATT, nunca al revés.
+   */
+  trackingConsented(): Promise<boolean>;
   /** Último estado conocido de UMP, sin pedir nada a la red. */
   getConsentInfo(): Promise<ConsentState>;
   /** Formulario de opciones de privacidad de UMP. */

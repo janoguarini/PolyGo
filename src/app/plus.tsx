@@ -500,10 +500,10 @@ export default function PlusScreen() {
                       selected={selectedId === 'annual'}
                       title={t.annual}
                       badge={savings ? t.saveBadge(savings.percent) : undefined}
-                      price={
-                        annualPerMonth ? t.perMonth(annualPerMonth) : t.perYear(annual.priceString)
-                      }
-                      detail={annualPerMonth ? t.billedYearly(annual.priceString) : t.annualNote}
+                      // Apple 3.1.2(c): lo que se cobra (el precio anual) va grande; el equivalente
+                      // por mes, chico y debajo.
+                      price={t.perYear(annual.priceString)}
+                      detail={annualPerMonth ? `≈ ${t.perMonth(annualPerMonth)}` : t.annualNote}
                       onPress={() => setPlan('annual')}
                     />
                   ) : null}

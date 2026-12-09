@@ -23,6 +23,11 @@ export interface AdsState {
   canRequestAds: boolean;
   privacyOptionsRequired: boolean;
   consentStatus: string | null;
+  /**
+   * Sesión iniciada y onboarding terminado según el perfil (AdsBootstrap). La elegibilidad ya es la
+   * definitiva para esa cuenta: trackingGate.ts no pide ATT antes de que UMP tenga su turno.
+   */
+  accountReady: boolean;
   /** Último error (código corto), sólo para diagnóstico. */
   lastError: string | null;
 }
@@ -33,6 +38,7 @@ export const initialAdsState = (enabled: boolean): AdsState => ({
   canRequestAds: false,
   privacyOptionsRequired: false,
   consentStatus: null,
+  accountReady: false,
   lastError: null,
 });
 

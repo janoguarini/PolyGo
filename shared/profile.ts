@@ -12,6 +12,23 @@ export const usernameSchema = z
   .toLowerCase()
   .regex(USERNAME_REGEX, 'Usa de 3 a 20 caracteres: letras minúsculas, números o "_".');
 
+const RANDOM_BASES = ['polyfox', 'foxy', 'polyglot', 'wordfox', 'linguist', 'polygo'] as const;
+
+/**
+ * Nombres de jugador al azar (p. ej. «wordfox4821») para dejar el registro ya completo: quien entra
+ * con Apple no tiene que escribir nada (App Store 4: no pedir datos tras Sign in with Apple). Nunca
+ * usan el nombre real. `random` es inyectable para los tests.
+ */
+export function randomUsernames(count = 5, random: () => number = Math.random): string[] {
+  const out = new Set<string>();
+  for (let i = 0; out.size < count && i < count * 4; i++) {
+    const base = RANDOM_BASES[Math.floor(random() * RANDOM_BASES.length)]!;
+    const name = `${base}${1000 + Math.floor(random() * 9000)}`;
+    if (USERNAME_REGEX.test(name)) out.add(name);
+  }
+  return [...out];
+}
+
 /**
  * Nombres parecidos a `raw` para sugerir cuando el elegido ya existe: el mismo nombre normalizado
  * (sin tildes ni símbolos) con números o un toque de juego (_pro, the_…, _fox). Todos cumplen

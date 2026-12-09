@@ -7,7 +7,7 @@ import { useEntitlements } from '@/features/plus/entitlements';
 import { useMyProfile } from '@/features/profile/hooks';
 
 import { resolveAdsEligibility } from './eligibility';
-import { adsController, adsEnabled, setAdsLessonsCompleted, setAdsUser } from './index';
+import { adsController, adsEnabled, adsStore, setAdsLessonsCompleted, setAdsUser } from './index';
 
 /**
  * Conecta la elegibilidad del usuario con el ciclo de anuncios. No dibuja nada.
@@ -37,9 +37,13 @@ export function AdsBootstrap() {
     adFree: signedIn ? adFree : undefined,
   });
 
+  // En este orden: primero la elegibilidad (arranca UMP) y después «cuenta lista», así quien espera
+  // para pedir ATT (trackingGate.ts) nunca ve la cuenta lista con la elegibilidad vieja.
+  const accountReady = signedIn && onboarded === true;
   useEffect(() => {
     void adsController.setEligibility(eligibility);
-  }, [eligibility]);
+    if (adsStore.getState().accountReady !== accountReady) adsStore.setState({ accountReady });
+  }, [eligibility, accountReady]);
 
   // La cuenta va en el pedido del video recompensado (verificación del servidor, admob-ssv).
   const userId = session?.user.id ?? null;

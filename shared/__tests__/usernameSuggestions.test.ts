@@ -1,4 +1,4 @@
-import { USERNAME_REGEX, suggestUsernames } from '../profile';
+import { USERNAME_REGEX, randomUsernames, suggestUsernames } from '../profile';
 
 /** Azar fijo: los tests no dependen de Math.random. */
 const fixed = () => 0.5;
@@ -30,5 +30,18 @@ describe('sugerencias de nombre de usuario', () => {
 
   it('con un nombre muy corto igual arma sugerencias válidas', () => {
     for (const s of suggestUsernames('jo', fixed)) expect(s).toMatch(USERNAME_REGEX);
+  });
+});
+
+describe('nombres al azar del registro', () => {
+  it('devuelve los pedidos, válidos y sin repetir', () => {
+    const out = randomUsernames(5);
+    expect(out).toHaveLength(5);
+    expect(new Set(out).size).toBe(5);
+    for (const s of out) expect(s).toMatch(USERNAME_REGEX);
+  });
+
+  it('con un azar fijo no se cuelga: devuelve lo que pudo', () => {
+    expect(randomUsernames(5, fixed)).toEqual(['wordfox5500']);
   });
 });

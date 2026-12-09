@@ -14,6 +14,7 @@ import mobileAds, {
   type AdsConsentInfo,
   type AdsConsentInfoOptions,
 } from 'react-native-google-mobile-ads';
+import { Platform } from 'react-native';
 import { RevenueCatAdMob } from 'react-native-purchases-admob';
 
 import { CONSENT_DEBUG } from './consentDebug';
@@ -27,6 +28,19 @@ function toConsentState(info: AdsConsentInfo): ConsentState {
       info.privacyOptionsRequirementStatus === AdsConsentPrivacyOptionsRequirementStatus.REQUIRED,
     status: String(info.status),
   };
+}
+
+/** iOS: ¿la persona (o el sistema) ya negó el rastreo de Apple? Sin el módulo, no. */
+async function iosTrackingRefused(): Promise<boolean> {
+  if (Platform.OS !== 'ios') return false;
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const att = require('expo-tracking-transparency') as typeof import('expo-tracking-transparency');
+    const { status, canAskAgain } = await att.getTrackingPermissionsAsync();
+    return status === 'denied' && !canAskAgain;
+  } catch {
+    return false;
+  }
 }
 
 function consentOptions(): AdsConsentInfoOptions {
@@ -105,7 +119,15 @@ export const googleAds: AdsNativeAdapter = {
   supported: true,
   async gatherConsent() {
     await AdsConsent.requestInfoUpdate(consentOptions());
+    // Apple 5.1.1(iv): si ya le dijo que no al rastreo (ATT), no se le muestra el formulario de GDPR,
+    // que vuelve a pedir rastrear. Vale lo que UMP ya sabía (sin consentimiento, sin anuncios en el EEE).
+    if (await iosTrackingRefused()) return toConsentState(await AdsConsent.getConsentInfo());
     return toConsentState(await AdsConsent.loadAndShowConsentFormIfRequired());
+  },
+  async trackingConsented() {
+    if (!(await AdsConsent.getGdprApplies())) return true;
+    const choices = await AdsConsent.getUserChoices();
+    return choices.storeAndAccessInformationOnDevice && choices.selectPersonalisedAds;
   },
   async getConsentInfo() {
     return toConsentState(await AdsConsent.getConsentInfo());

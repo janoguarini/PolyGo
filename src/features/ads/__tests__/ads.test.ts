@@ -178,6 +178,7 @@ function fakeAdapter(consent: Partial<ConsentState> = {}, opts: { failConsent?: 
       return state;
     },
     getConsentInfo: async () => ({ ...state, canRequestAds: false }),
+    trackingConsented: async () => true,
     showPrivacyOptionsForm: async () => state,
     initialize: async () => {
       calls.init += 1;
