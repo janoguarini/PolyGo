@@ -236,6 +236,16 @@ const EXTRA_COURSES: CourseDef[] = [
     status: 'hidden',
     levels: ['A1', 'A2', 'B1'],
   },
+  /** Francés para lusófonos (docs/FROM_EN.md §7; prefijo frp). Oculto hasta la próxima versión. */
+  {
+    code: 'fr-from-pt',
+    target: 'fr',
+    source: 'pt',
+    isDefault: false,
+    position: 25,
+    status: 'hidden',
+    levels: ['A1', 'A2', 'B1'],
+  },
 ];
 
 /** Todos los cursos, también los ocultos (para reconocer un curso activo o inscripto). */
@@ -271,6 +281,7 @@ const FRENCH_NAMES: Record<string, string> = {
 /** Nombre en portugués del idioma de destino (curso con apoyo en portugués: es-from-pt). */
 const PORTUGUESE_NAMES: Record<string, string> = {
   es: 'espanhol',
+  fr: 'francês',
 };
 
 /**

@@ -1,0 +1,1679 @@
+{
+ "unit": "b1-u02",
+ "level": "B1",
+ "titleTarget": "Habitudes et loisirs",
+ "strings": [
+  {
+   "id": "2b5c916e9f",
+   "es": "Hábitos y pasatiempos",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Habitudes et loisirs"
+  },
+  {
+   "id": "634e010969",
+   "es": "Habla de tus costumbres y pasatiempos con avoir l'habitude de, di cuánto hace que haces algo con ça fait… que, cuenta qué dejaste o empezaste a hacer (arrêter de, se mettre à, continuer à, venir de) y responde con en: j'en fais tous les jours.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "dd76ea6bbb",
+   "es": "Puedes hablar de tus costumbres y pasatiempos, decir cuánto tiempo hace que haces algo y contar qué dejaste o empezaste a hacer.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "876d964287",
+   "es": "Avoir l'habitude de · ça fait… que · arrêter de, se mettre à, continuer à, venir de · en",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "ee79c0d538",
+   "es": "Para una costumbre: avoir l'habitude de + infinitivo (soler, acostumbrar): j'ai l'habitude de courir le matin. No la confundas con d'habitude (normalmente): d'habitude, je cours le matin. Para decir cuánto hace que haces algo: ça fait + tiempo + que + presente, igual que «hace… que»: ça fait trois mois que je m'entraîne (= je m'entraîne depuis trois mois). Para los cambios, verbo + preposición + infinitivo: arrêter de (dejar de: j'ai arrêté de nager), se mettre à (empezar a, con être en passé composé: je me suis mis à peindre, je me suis mise à peindre), continuer à (seguir: je continue à jouer; en español va gerundio, en francés infinitivo) y venir de (acabar de, pasado reciente: je viens de m'inscrire). Con actividades, en reemplaza a du / de la / des + sustantivo y va delante del verbo: Du sport? J'en fais tous les jours. Je n'en fais plus.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "183feb475c",
+   "es": "Suelo correr por la mañana.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "J'ai l'habitude de courir le matin."
+  },
+  {
+   "id": "2e8e480f2d",
+   "es": "Hace tres meses que entreno.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ça fait trois mois que je m'entraîne."
+  },
+  {
+   "id": "d0b4a1d456",
+   "es": "¿Deporte? Hago todos los días, pero dejé de nadar.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Du sport? J'en fais tous les jours, mais j'ai arrêté de nager."
+  },
+  {
+   "id": "4e0c5f35dc",
+   "es": "el pasatiempo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le loisir"
+  },
+  {
+   "id": "f3f1f5e3e0",
+   "es": "el hobby",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le loisir"
+  },
+  {
+   "id": "e736bf9489",
+   "es": "Mi pasatiempo favorito es la música.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mon loisir préféré, c'est la musique."
+  },
+  {
+   "id": "9f18a08196",
+   "es": "acostumbrar",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "avoir l'habitude de"
+  },
+  {
+   "id": "7e8d0abb5a",
+   "es": "soler",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "avoir l'habitude de"
+  },
+  {
+   "id": "00c7df1a12",
+   "es": "tener la costumbre de",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "avoir l'habitude de"
+  },
+  {
+   "id": "eefd13f444",
+   "es": "Suelo leer por la noche.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'ai l'habitude de lire le soir."
+  },
+  {
+   "id": "0343460db2",
+   "es": "hace… que",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ça fait… que"
+  },
+  {
+   "id": "ea1022099d",
+   "es": "Hace dos años que vivo en Toulouse.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ça fait deux ans que j'habite à Toulouse."
+  },
+  {
+   "id": "5750ae797d",
+   "es": "dejé de",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "j'ai arrêté de"
+  },
+  {
+   "id": "a8aa17d6a7",
+   "es": "he dejado de",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "j'ai arrêté de"
+  },
+  {
+   "id": "0c7a0859d1",
+   "es": "yo dejé de",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "j'ai arrêté de"
+  },
+  {
+   "id": "7858bcc99d",
+   "es": "Dejé de tomar café.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "J'ai arrêté de boire du café."
+  },
+  {
+   "id": "89505d8652",
+   "es": "empecé a",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "je me suis mis à"
+  },
+  {
+   "id": "5b96b87d42",
+   "es": "me puse a",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je me suis mis à"
+  },
+  {
+   "id": "0a8abfd20a",
+   "es": "he empezado a",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je me suis mis à"
+  },
+  {
+   "id": "daa36d97e5",
+   "es": "Empecé a pintar en enero.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Je me suis mis à peindre en janvier."
+  },
+  {
+   "id": "e93247c8fc",
+   "es": "sigo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "je continue à"
+  },
+  {
+   "id": "e791d6bac6",
+   "es": "continúo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je continue à"
+  },
+  {
+   "id": "1617f883fe",
+   "es": "Sigo tocando la guitarra.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je continue à jouer de la guitare."
+  },
+  {
+   "id": "b9556b4b03",
+   "es": "acabo de",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "je viens de"
+  },
+  {
+   "id": "eecc3e6f86",
+   "es": "Acabo de volver del gimnasio.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je viens de rentrer de la salle de sport."
+  },
+  {
+   "id": "fb1e9c0a61",
+   "es": "entrenar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "s'entraîner"
+  },
+  {
+   "id": "11a739f9ab",
+   "es": "entrenarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "s'entraîner"
+  },
+  {
+   "id": "14de1a8973",
+   "es": "Entreno tres veces por semana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je m'entraîne trois fois par semaine."
+  },
+  {
+   "id": "2e9bddbae5",
+   "es": "el gimnasio",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la salle de sport"
+  },
+  {
+   "id": "65592f0cab",
+   "es": "El gimnasio abre a las seis.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La salle de sport ouvre à six heures."
+  },
+  {
+   "id": "4533eba61a",
+   "es": "correr",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "courir"
+  },
+  {
+   "id": "5d0526f57c",
+   "es": "Me gusta correr a lo largo del mar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'aime courir le long de la mer."
+  },
+  {
+   "id": "3f5c5d6ba9",
+   "es": "nadar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "nager"
+  },
+  {
+   "id": "47cddcf124",
+   "es": "¿Sabes nadar?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tu sais nager?"
+  },
+  {
+   "id": "5474f3b03f",
+   "es": "pintar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "peindre"
+  },
+  {
+   "id": "93ed977b33",
+   "es": "A mi abuela le encanta pintar el mar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ma grand-mère adore peindre la mer."
+  },
+  {
+   "id": "c29485280e",
+   "es": "el senderismo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la randonnée"
+  },
+  {
+   "id": "0e4db7c6e8",
+   "es": "la caminata",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la randonnée"
+  },
+  {
+   "id": "d0e7654c61",
+   "es": "Hacemos senderismo en la montaña.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "On fait de la randonnée à la montagne."
+  },
+  {
+   "id": "d6a4c80d04",
+   "es": "aburrirse",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "s'ennuyer"
+  },
+  {
+   "id": "0564bf61e0",
+   "es": "Nunca me aburro los fines de semana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je ne m'ennuie jamais le week-end."
+  },
+  {
+   "id": "29a8b25521",
+   "es": "relajarse",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "se détendre"
+  },
+  {
+   "id": "95fc4e56d0",
+   "es": "Por la noche miro una película para relajarme.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Le soir, je regarde un film pour me détendre."
+  },
+  {
+   "id": "dda2730a7c",
+   "es": "el equipo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "l'équipe"
+  },
+  {
+   "id": "6a178704ea",
+   "es": "Mi hermano juega en un equipo de fútbol.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mon frère joue dans une équipe de foot."
+  },
+  {
+   "id": "9aa3ac447d",
+   "es": "inscribirse",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "s'inscrire"
+  },
+  {
+   "id": "46b71622bc",
+   "es": "anotarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "s'inscrire"
+  },
+  {
+   "id": "0aea4fefff",
+   "es": "Me voy a inscribir en un curso de baile.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je vais m'inscrire à un cours de danse."
+  },
+  {
+   "id": "22a1d91842",
+   "es": "Avoir l'habitude de",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2bfd3a8ea5",
+   "es": "Hablar de tus pasatiempos y de lo que sueles hacer con avoir l'habitude de + infinitivo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "06e8ba341d",
+   "es": "Avoir l'habitude de + infinitivo es «soler» o «acostumbrar»: j'ai l'habitude de courir le matin (suelo correr por la mañana). Se conjuga avoir: tu as l'habitude de, elle a l'habitude de. No lo confundas con d'habitude (normalmente), que ya conoces: d'habitude, je nage le samedi. Courir es irregular: je cours, tu cours, il court (la s y la t finales no suenan). Nager es regular, pero nous nageons lleva e para que la g suene suave. Le loisir es el pasatiempo (les loisirs: el ocio) y la salle de sport, el gimnasio.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c04c752f25",
+   "es": "Normalmente voy al gimnasio los lunes.",
+   "kinds": [
+    "example"
+   ],
+   "target": "D'habitude, je vais à la salle de sport le lundi."
+  },
+  {
+   "id": "a42582d0e4",
+   "es": "Cuentas lo que sueles hacer con avoir l'habitude de + infinitivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2c08a9309d",
+   "es": "Nombras pasatiempos con le loisir, courir, nager y la salle de sport.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c6d104c3c3",
+   "es": "¿Qué significa «le loisir»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "22bb6e1c2c",
+   "es": "el lujo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f2a0234e87",
+   "es": "la ley",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1b921c1d00",
+   "es": "Soler + infinitivo es avoir l'habitude de + infinitivo. «L'heure» (la hora) y «l'avis» (la opinión) no funcionan con de + infinitivo aquí.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "habitude"
+  },
+  {
+   "id": "c9feee12f1",
+   "es": "Todas las mañanas corre una hora.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tous les matins, il court une heure."
+  },
+  {
+   "id": "bd13dc1536",
+   "es": "Courir es irregular: je cours, tu cours, il court. Después de il no va el infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "court"
+  },
+  {
+   "id": "cddebe59d1",
+   "es": "Nager (nadar) y manger (comer) sólo se distinguen por la m inicial: escucha bien. «D'habitude, je nage» es normalmente nado.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "J'ai l'habitude de nager le matin."
+  },
+  {
+   "id": "8d1a7d0533",
+   "es": "Voy al gimnasio los lunes.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je vais à la salle de sport le lundi."
+  },
+  {
+   "id": "47dd829bd4",
+   "es": "Un anuncio de la Maison de la culture de Nantes.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u2-maison"
+  },
+  {
+   "id": "d72fb04abf",
+   "es": "¿Qué ofrece la Maison de la culture?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u2-maison"
+  },
+  {
+   "id": "702e67d871",
+   "es": "Clases de pintura y de natación, y salir a correr juntos",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u2-maison"
+  },
+  {
+   "id": "6473088bce",
+   "es": "Sólo clases de cocina",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f784b3e0a7",
+   "es": "Viajes a la montaña",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f4d45b0183",
+   "es": "Partidos de fútbol los sábados",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "65640adfe5",
+   "es": "El anuncio habla de «Cours de peinture», «Cours de natation» y «Le dimanche matin, on court ensemble le long de la Loire».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u2-maison"
+  },
+  {
+   "id": "d4d6780e38",
+   "es": "¿Qué días son las clases de natación?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u2-maison"
+  },
+  {
+   "id": "cea17c0914",
+   "es": "Lunes, miércoles y viernes",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u2-maison"
+  },
+  {
+   "id": "8284175ae8",
+   "es": "Martes y jueves",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b617b8b49e",
+   "es": "Domingo por la mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3da90a7818",
+   "es": "Todos los días",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e67c7fd928",
+   "es": "El anuncio dice «Cours de natation… le lundi, le mercredi et le vendredi». Martes y jueves son los días de pintura.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u2-maison"
+  },
+  {
+   "id": "2087dcd8b9",
+   "es": "Suelo correr los domingos.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "J'ai l'habitude de courir le dimanche."
+  },
+  {
+   "id": "08831246fa",
+   "es": "¿Cuál es tu pasatiempo favorito? Responde con «Mon loisir préféré, c'est…» + infinitivo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quel est ton loisir préféré?"
+  },
+  {
+   "id": "318f5c4486",
+   "es": "Ça fait… que",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a79e8aefff",
+   "es": "Decir cuánto tiempo hace que haces algo con ça fait… que y depuis, y hablar de tu entrenamiento.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7d4570906e",
+   "es": "Ça fait + tiempo + que + presente es «hace + tiempo + que»: ça fait trois mois que je m'entraîne (hace tres meses que entreno). Significa lo mismo que depuis: je m'entraîne depuis trois mois. Como en español, el verbo va en presente porque la acción sigue. Para preguntar: ça fait combien de temps que tu…? S'entraîner es pronominal: je m'entraîne, tu t'entraînes, elle s'entraîne. L'équipe es femenino: une équipe, mon équipe (mon delante de vocal).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "fb4131e331",
+   "es": "Juego en un equipo de fútbol desde hace dos años.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je joue dans une équipe de foot depuis deux ans."
+  },
+  {
+   "id": "5908ec476e",
+   "es": "Dices cuánto hace que haces algo con ça fait… que + presente o con depuis.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c28edd2da0",
+   "es": "Hablas de tu entrenamiento con s'entraîner, l'équipe y la salle de sport.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4c83499367",
+   "es": "¿Qué significa «s'entraîner»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ff24436dc6",
+   "es": "entrar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "126ceacb02",
+   "es": "enseñar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e3ecd142c1",
+   "es": "entregar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f37bbc3c57",
+   "es": "Hace tres años que juego al fútbol.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ça fait trois ans que je joue au foot."
+  },
+  {
+   "id": "043fd85bbb",
+   "es": "Ça fait + tiempo + que, igual que «hace… que». Depuis va sin ça fait: je joue au foot depuis trois ans.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "que"
+  },
+  {
+   "id": "cbc44febf3",
+   "es": "Entreno desde hace tres meses.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je m'entraîne depuis trois mois."
+  },
+  {
+   "id": "69591cd0b7",
+   "es": "Desde hace + tiempo es depuis: je m'entraîne depuis trois mois (= ça fait trois mois que je m'entraîne).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "depuis"
+  },
+  {
+   "id": "c628b61ce1",
+   "es": "Juega en un equipo de fútbol.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Elle joue dans une équipe de foot."
+  },
+  {
+   "id": "055b49e735",
+   "es": "Se juega en un equipo: une équipe de foot. L'équipe es femenino.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "équipe"
+  },
+  {
+   "id": "dc381fda4a",
+   "es": "Deux ans se pronuncia con liaison («deu-z-an»); douze ans tiene una u larga y una z clara: escucha la vocal.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Ça fait deux ans que je m'entraîne."
+  },
+  {
+   "id": "023714121d",
+   "es": "Théo se encuentra con su amiga Chloé en un gimnasio de Toulouse.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u2-salle"
+  },
+  {
+   "id": "42078f34d2",
+   "es": "Théo",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.b1-u2-salle"
+  },
+  {
+   "id": "e411e12d1b",
+   "es": "¿Hace cuánto que Chloé entrena en ese gimnasio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u2-salle"
+  },
+  {
+   "id": "f4eefcfc2c",
+   "es": "Tres meses",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u2-salle"
+  },
+  {
+   "id": "e180f9a43f",
+   "es": "Tres años",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8bcd33155e",
+   "es": "Una semana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b364d9220b",
+   "es": "Seis meses",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "deb105de75",
+   "es": "Chloé dice «ça fait trois mois que je m'entraîne ici».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u2-salle"
+  },
+  {
+   "id": "7eafb4313e",
+   "es": "¿Por qué Théo no corre en verano?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u2-salle"
+  },
+  {
+   "id": "1fcedc9fd1",
+   "es": "Porque hace demasiado calor",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u2-salle"
+  },
+  {
+   "id": "e074cb0d42",
+   "es": "Porque no tiene tiempo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "76a59afee2",
+   "es": "Porque le duele la espalda",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d2a4d7eb5a",
+   "es": "Porque prefiere nadar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6c9180e904",
+   "es": "Théo dice «d'habitude, je cours le matin, mais en été, il fait trop chaud!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u2-salle"
+  },
+  {
+   "id": "4af4ea3556",
+   "es": "Hace dos años que juego en un equipo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ça fait deux ans que je joue dans une équipe."
+  },
+  {
+   "id": "22daea15cc",
+   "es": "¿Hace cuánto que estudias francés? Responde con «Ça fait… que…».",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ça fait combien de temps que tu étudies le français?"
+  },
+  {
+   "id": "35b5ed285e",
+   "es": "Arrêter de, se mettre à",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "effa0e26cf",
+   "es": "Contar qué dejaste de hacer, qué empezaste a hacer y qué sigues haciendo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "03fbba008e",
+   "es": "Para los cambios de costumbre, verbo + preposición + infinitivo: arrêter de (dejar de): j'ai arrêté de boire du café; se mettre à (empezar a, ponerse a): je me suis mis à peindre. Se mettre à es pronominal, así que en passé composé va con être y concuerda: une femme dit «je me suis mise à peindre». Continuer à (seguir) va con infinitivo, no con gerundio como en español: je continue à nager = sigo nadando. Peindre (pintar) es irregular: je peins, il peint.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ce88615692",
+   "es": "Cuentas lo que dejaste o empezaste a hacer con j'ai arrêté de y je me suis mis(e) à.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "051e9d7360",
+   "es": "Dices lo que sigues haciendo con je continue à + infinitivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7f8391e804",
+   "es": "¿Qué significa «je me suis mis à»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a387f04a18",
+   "es": "me puse",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c4c1c06d8e",
+   "es": "Dejar de es arrêter de + infinitivo, como en español.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de"
+  },
+  {
+   "id": "176aac43cc",
+   "es": "Sigo nadando los sábados.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je continue à nager le samedi."
+  },
+  {
+   "id": "0000f9b84e",
+   "es": "Seguir + gerundio es continuer à + infinitivo: je continue à nager. (También existe continuer de, menos frecuente.)",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "à"
+  },
+  {
+   "id": "7f713e5b83",
+   "es": "El año pasado empecé a pintar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "L'année dernière, je me suis mis à peindre."
+  },
+  {
+   "id": "25de1bb26d",
+   "es": "Se mettre à en passé composé: je me suis mis à (una mujer: je me suis mise à). Después de suis va el participio mis.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mis"
+  },
+  {
+   "id": "c00bf3662c",
+   "es": "Sigo pintando los domingos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je continue à peindre le dimanche."
+  },
+  {
+   "id": "5e8477a1df",
+   "es": "¿Qué dejó de hacer Théo hace años?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u2-salle"
+  },
+  {
+   "id": "36a9f15b41",
+   "es": "Nadar",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u2-salle"
+  },
+  {
+   "id": "b4d5be3a17",
+   "es": "Correr por la mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "89dd5e97d4",
+   "es": "Trabajar los lunes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b89b0c8310",
+   "es": "Ir a la playa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eea8166a1d",
+   "es": "Théo dice «ça fait des années que je ne nage plus»: ne… plus es «ya no». Sigue corriendo por la mañana.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u2-salle"
+  },
+  {
+   "id": "81c7958bd6",
+   "es": "Dejé de mirar la tele por la noche.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "J'ai arrêté de regarder la télé le soir."
+  },
+  {
+   "id": "3870c97077",
+   "es": "¿Tienes un pasatiempo nuevo? Responde con «Oui, je me suis mis(e) à…» + infinitivo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu as un nouveau loisir?"
+  },
+  {
+   "id": "9342feef70",
+   "es": "Je viens de…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6a57b76bbd",
+   "es": "Contar lo que acabas de hacer con venir de, y hablar de inscribirte y relajarte.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "332e5f6e4f",
+   "es": "Venir de + infinitivo es «acabar de»: je viens de manger (acabo de comer), il vient de partir. Ojo: venir de también significa venir de un lugar (je viens de Lyon); con un infinitivo detrás, siempre es el pasado reciente. S'inscrire (inscribirse) es pronominal: je vais m'inscrire, je me suis inscrit(e) à un cours, dans une équipe. Se détendre (relajarse) también: je me détends, pour me détendre. Delante de vocal, me se vuelve m': je viens de m'inscrire.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2d8ed040d4",
+   "es": "Acabo de inscribirme en un curso de pintura.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je viens de m'inscrire à un cours de peinture."
+  },
+  {
+   "id": "d3d3591e97",
+   "es": "Cuentas lo que acabas de hacer con je viens de + infinitivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7675e24e01",
+   "es": "Usas s'inscrire y se détendre con el pronombre correcto (m', te, se).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e8c7b55769",
+   "es": "¿Qué significa «je viens de»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8fbb9d5a08",
+   "es": "empiezo a",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "078863b16f",
+   "es": "Acabo de inscribirme en un equipo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je viens de m'inscrire dans une équipe."
+  },
+  {
+   "id": "b461770734",
+   "es": "Acabar de es venir de + infinitivo: je viens de m'inscrire.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de"
+  },
+  {
+   "id": "e62270dc05",
+   "es": "Relajarse es se détendre: pour me détendre. «Me inscrire» tendría que ser m'inscrire, y courir no es pronominal.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "détendre"
+  },
+  {
+   "id": "ff5e854712",
+   "es": "Je viens de (acabo de) es pasado reciente; je vais (voy a) es futuro y je veux (quiero) es un deseo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Je viens de m'inscrire."
+  },
+  {
+   "id": "3f59ab2cdb",
+   "es": "Nadia entrevista a Élodie, una corredora de Burdeos, para un pódcast de deportes.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u2-coureuse"
+  },
+  {
+   "id": "dac8f23af6",
+   "es": "Nadia",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.b1-u2-coureuse"
+  },
+  {
+   "id": "e822264df3",
+   "es": "Élodie",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.b1-u2-coureuse"
+  },
+  {
+   "id": "6ee8ee274e",
+   "es": "¿Hace cuánto que Élodie corre?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u2-coureuse"
+  },
+  {
+   "id": "dc62e4ef34",
+   "es": "Quince años: empezó en la universidad",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u2-coureuse"
+  },
+  {
+   "id": "b28f190164",
+   "es": "Cinco años",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "214ae6eb7b",
+   "es": "Desde el año pasado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "71ffddceb6",
+   "es": "Élodie dice «Ça fait quinze ans. Je me suis mise à courir à l'université».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u2-coureuse"
+  },
+  {
+   "id": "ff78dcd36d",
+   "es": "¿Para qué corre Élodie?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u2-coureuse"
+  },
+  {
+   "id": "a4600ee89a",
+   "es": "Para relajarse",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u2-coureuse"
+  },
+  {
+   "id": "f85da8675f",
+   "es": "Para ganar dinero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "74a136f5b1",
+   "es": "Para conocer gente",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "24199c320b",
+   "es": "Porque se lo pidió su médico",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5c88dc52e3",
+   "es": "Élodie dice «Courir, c'est ma façon de me détendre».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u2-coureuse"
+  },
+  {
+   "id": "9385ca92ad",
+   "es": "¿Dónde y cuándo te inscribes en la Maison de la culture?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u2-maison"
+  },
+  {
+   "id": "b9e8e71294",
+   "es": "En la recepción, antes del 15 de enero",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u2-maison"
+  },
+  {
+   "id": "a97018fde9",
+   "es": "En línea, cuando quieras",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e85c617ae4",
+   "es": "Por teléfono, los domingos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "57ea7e6222",
+   "es": "En la primera clase",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ec6c0ff49c",
+   "es": "El anuncio dice «Inscrivez-vous à l'accueil avant le 15 janvier». El primer curso es gratis, pero la inscripción es en la recepción.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u2-maison"
+  },
+  {
+   "id": "2e980dd452",
+   "es": "Acabo de inscribirme en el gimnasio.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Je viens de m'inscrire à la salle de sport."
+  },
+  {
+   "id": "3e5deb16f0",
+   "es": "¿Qué haces para relajarte? Responde con «Pour me détendre, je…».",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce que tu fais pour te détendre?"
+  },
+  {
+   "id": "854402721e",
+   "es": "Du sport? J'en fais",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b40441c04f",
+   "es": "Responder sobre tus actividades con el pronombre en, y decir qué haces para no aburrirte.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "07be8d4770",
+   "es": "Con actividades se usa faire du / de la / des: faire du sport, faire de la randonnée (hacer senderismo), faire de la danse. Para no repetir la actividad, en reemplaza a du / de la / des + sustantivo y va delante del verbo: Tu fais du sport? — Oui, j'en fais tous les jours. En la negación, ne… pas rodea a en y al verbo: je n'en fais pas, je n'en fais plus. S'ennuyer (aburrirse) cambia la y por i delante de una e muda: je m'ennuie, tu t'ennuies, pero vous vous ennuyez.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1b4deab670",
+   "es": "¿Haces deporte? — Sí, hago todos los días.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Tu fais du sport? — Oui, j'en fais tous les jours."
+  },
+  {
+   "id": "f88f5169d3",
+   "es": "Los domingos nunca me aburro: hago senderismo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Le dimanche, je ne m'ennuie jamais: je fais de la randonnée."
+  },
+  {
+   "id": "c4c8830523",
+   "es": "Respondes sobre tus actividades con en: j'en fais, je n'en fais pas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "eeb8c89f52",
+   "es": "Hablas de la randonnée y dices que no te aburres con je ne m'ennuie pas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "97b1fb81eb",
+   "es": "¿Qué significa «s'ennuyer»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "50a11d1d70",
+   "es": "enojarse",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0b8c8f7c06",
+   "es": "cansarse",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cce4b64f31",
+   "es": "En reemplaza a du sport: j'en fais. Y reemplaza un lugar (j'y vais) y le, un objeto directo con el artículo le.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "en"
+  },
+  {
+   "id": "3c3623a1d0",
+   "es": "Los fines de semana hacemos senderismo en la montaña.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Le week-end, on fait de la randonnée à la montagne."
+  },
+  {
+   "id": "16600f3f5b",
+   "es": "En la montaña se hace senderismo: faire de la randonnée. «Faire de la salle» o «de l'équipe» no existen.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "randonnée"
+  },
+  {
+   "id": "d2bcfea9e0",
+   "es": "Los domingos nunca me aburro.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Le dimanche, je ne m'ennuie jamais."
+  },
+  {
+   "id": "d656226427",
+   "es": "Con je, s'ennuyer se conjuga je m'ennuie (la y pasa a i). Después de je no va el infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ennuie"
+  },
+  {
+   "id": "e68e59ccc7",
+   "es": "Varias personas responden en un foro sobre pasatiempos.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u2-forum"
+  },
+  {
+   "id": "cfada2b412",
+   "es": "¿Qué empezó a hacer Léna en enero?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u2-forum"
+  },
+  {
+   "id": "9647603065",
+   "es": "A pintar, y ahora pinta todos los domingos",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u2-forum"
+  },
+  {
+   "id": "189bab217d",
+   "es": "A correr con su equipo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0f4922732c",
+   "es": "A tocar la guitarra",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6e16ab3e5b",
+   "es": "A hacer senderismo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7d1c5f54a1",
+   "es": "Léna escribe «Je me suis mise à peindre en janvier. Maintenant, je peins tous les dimanches».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u2-forum"
+  },
+  {
+   "id": "bd0aecbef0",
+   "es": "¿Por qué Julie ya no se aburre los fines de semana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u2-forum"
+  },
+  {
+   "id": "18a1e48e4a",
+   "es": "Porque juega en un equipo de vóleibol",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u2-forum"
+  },
+  {
+   "id": "c6a67f0061",
+   "es": "Porque mira series hasta tarde",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "63ef5c5361",
+   "es": "Porque trabaja los sábados",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c99a61eb14",
+   "es": "Porque hace senderismo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c780c7a5f5",
+   "es": "Julie escribe «je me suis inscrite dans une équipe de volley. Ça fait six mois que je joue et je ne m'ennuie plus le week-end». Dejó las series.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u2-forum"
+  },
+  {
+   "id": "a25a22dce9",
+   "es": "Hago senderismo todos los fines de semana.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Je fais de la randonnée tous les week-ends."
+  },
+  {
+   "id": "41d5243c82",
+   "es": "Responde con el pronombre en: «Oui, j'en fais…» o «Non, je n'en fais pas».",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu fais du sport?"
+  },
+  {
+   "id": "c0c088a1dd",
+   "es": "Mi pasatiempo",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "b37bc50db6",
+   "es": "Escribe sobre tu pasatiempo (real o inventado): qué haces, cuánto hace que lo haces y cuándo sueles hacerlo. Usa ça fait… que (o depuis), avoir l'habitude de y al menos un cambio: algo que dejaste, empezaste, sigues o acabas de hacer (arrêter de, se mettre à, continuer à, venir de).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "91d031d7f3",
+   "es": "los Pirineos",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "les Pyrénées"
+  },
+  {
+   "id": "d7d17607e4",
+   "es": "Dices cuánto hace con ça fait… que o con depuis",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "7a7fbb05c9",
+   "es": "Usas avoir l'habitude de (j'ai l'habitude de…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "cc798941d7",
+   "es": "Usas arrêter de, se mettre à, continuer à o venir de",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "8583095581",
+   "es": "Digo cuánto hace que hago mi pasatiempo (ça fait… que, depuis) con el verbo en presente.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "8df7e05d42",
+   "es": "Cuento mis costumbres con j'ai l'habitude de + infinitivo.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "770574f272",
+   "es": "Cuento un cambio: j'ai arrêté de, je me suis mis(e) à, je continue à o je viens de.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "fr.stim.b1-u2-maison": {
+   "setting": "Un anuncio de la Maison de la culture de Nantes.",
+   "lines": [
+    "Vous vous ennuyez le week-end? Trouvez votre nouveau loisir à la Maison de la culture!",
+    "Cours de peinture pour adultes: le mardi et le jeudi, de six heures à huit heures du soir.",
+    "Cours de natation pour enfants et adultes dans notre piscine: le lundi, le mercredi et le vendredi.",
+    "Le dimanche matin, on court ensemble le long de la Loire.",
+    "Vous ne faites plus de sport depuis des années? Il n'est jamais trop tard!",
+    "Le premier cours est gratuit. Inscrivez-vous à l'accueil avant le 15 janvier."
+   ]
+  },
+  "fr.stim.b1-u2-salle": {
+   "setting": "Théo se encuentra con su amiga Chloé en un gimnasio de Toulouse.",
+   "lines": [
+    "Théo: Chloé! Tu viens aussi dans cette salle de sport?",
+    "Chloé: Oui, ça fait trois mois que je m'entraîne ici. J'ai l'habitude de venir le lundi et le jeudi, avant le travail.",
+    "Théo: Moi, d'habitude, je cours le matin, mais en été, il fait trop chaud!",
+    "Chloé: Moi, je nage à la piscine de la salle. Tu sais nager?",
+    "Théo: Oui, mais ça fait des années que je ne nage plus.",
+    "Chloé: Alors viens avec moi samedi! Il y a aussi une équipe de natation: elle s'entraîne deux fois par semaine.",
+    "Théo: Une équipe? Je ne fais plus de sport depuis longtemps…",
+    "Chloé: Viens! Après le sport, je me sens toujours très bien."
+   ]
+  },
+  "fr.stim.b1-u2-coureuse": {
+   "setting": "Nadia entrevista a Élodie, una corredora de Burdeos, para un pódcast de deportes.",
+   "lines": [
+    "Nadia: Élodie, ça fait combien de temps que tu cours?",
+    "Élodie: Ça fait quinze ans. Je me suis mise à courir à l'université.",
+    "Nadia: Et tu continues à t'entraîner tous les jours?",
+    "Élodie: Six jours par semaine. J'ai l'habitude de partir à cinq heures du matin, quand la ville est calme.",
+    "Nadia: Si tôt! Tu ne t'ennuies jamais?",
+    "Élodie: Jamais! Courir, c'est ma façon de me détendre. Le long de la Garonne, je me sens libre.",
+    "Nadia: Et quel est ton prochain rêve?",
+    "Élodie: Courir le marathon de Paris. Je viens de m'inscrire!"
+   ]
+  },
+  "fr.stim.b1-u2-forum": {
+   "setting": "Varias personas responden en un foro sobre pasatiempos.",
+   "lines": [
+    "Léna (Lille): Je me suis mise à peindre en janvier. Maintenant, je peins tous les dimanches et je me détends beaucoup.",
+    "Karim (Strasbourg): Je continue à jouer de la guitare, mais j'ai arrêté de jouer au foot: j'ai mal au dos!",
+    "Julie (Genève): J'ai arrêté de regarder des séries le soir et je me suis inscrite dans une équipe de volley.",
+    "Ça fait six mois que je joue et je ne m'ennuie plus le week-end.",
+    "Hugo (Montréal): Moi, je viens de commencer la randonnée. Vous avez une idée pour moi?"
+   ]
+  }
+ }
+}

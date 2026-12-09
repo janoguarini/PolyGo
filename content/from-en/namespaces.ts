@@ -61,6 +61,8 @@ export const OTHER_LOCALIZED = {
   // Español para lusófonos (portugués de Brasil): el español de siempre (apoyo en inglés) con el
   // apoyo en portugués.
   'es-pt': { target: 'es', namespace: 'esp', support: 'pt', targetName: 'espanhol' },
+  // Francés para lusófonos: el francés desde español (apoyo en español) con el apoyo en portugués.
+  'fr-pt': { target: 'fr', namespace: 'frp', support: 'pt', targetName: 'francês' },
 } as const;
 
 type OtherKey = keyof typeof OTHER_LOCALIZED;

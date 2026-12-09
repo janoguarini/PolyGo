@@ -4,7 +4,8 @@ import { join } from 'node:path';
 import { ALL_COURSES, COURSES, courseLanguageConfig } from '../../shared/courses';
 import { fromEnCourse, fromEnWritingTasks } from '../from-en/course';
 import { ES_FROM_PT_WRITING_TASKS } from '../from-en/generated/writing-es-pt';
-import { contentLanguage, courseSpec } from '../from-en/namespaces';
+import { FR_FROM_PT_WRITING_TASKS } from '../from-en/generated/writing-fr-pt';
+import { contentLanguage, courseSpec, type CourseKey } from '../from-en/namespaces';
 import { targetSource } from '../from-en/sources';
 import { RANKED_BANK_SOURCES } from '../ranked-bank';
 import { ES_WORD_RUSH_SUPPORT_FR } from '../word-rush/es-support';
@@ -12,14 +13,36 @@ import { ES_WORD_RUSH_SUPPORT_PT } from '../word-rush/es-support-pt';
 import { fromEnSql } from '../../scripts/build-from-en-sql';
 
 /**
- * Cursos para lusófonos (docs/FROM_EN.md §7): el español de siempre con el apoyo en portugués de
- * Brasil (es-from-pt, prefijo esp). Oculto hasta la próxima versión de la app.
+ * Cursos para lusófonos (docs/FROM_EN.md §7): el español y el francés de siempre con el apoyo en
+ * portugués de Brasil (es-from-pt, prefijo esp; fr-from-pt, prefijo frp). Ocultos hasta la próxima
+ * versión de la app.
  */
 
-const key = 'es-pt' as const;
+const CASES: {
+  key: CourseKey;
+  units: number;
+  name: string;
+  migration: string;
+  writing: typeof ES_FROM_PT_WRITING_TASKS;
+}[] = [
+  {
+    key: 'es-pt',
+    units: 41,
+    name: 'espanhol',
+    migration: '20270322120100_es_from_pt.sql',
+    writing: ES_FROM_PT_WRITING_TASKS,
+  },
+  {
+    key: 'fr-pt',
+    units: 42,
+    name: 'francês',
+    migration: '20270323120100_fr_from_pt.sql',
+    writing: FR_FROM_PT_WRITING_TASKS,
+  },
+];
 
-describe('es-pt (content/from-en)', () => {
-  const { namespace: ns, code } = courseSpec(key);
+describe.each(CASES)('$key (content/from-en)', ({ key, units, name, migration, writing }) => {
+  const { namespace: ns, code, target } = courseSpec(key);
   const course = fromEnCourse(key);
   const lessons = course.path.flatMap((p) => p.lessons);
   const exercises = lessons.flatMap((l) => l.exercises);
@@ -27,9 +50,8 @@ describe('es-pt (content/from-en)', () => {
   it('todas las unidades están traducidas y el validador no encuentra problemas', () => {
     expect(course.missing).toEqual([]);
     expect(course.problems).toEqual([]);
-    expect(course.path).toHaveLength(41);
-    expect(code).toBe('es-from-pt');
-    expect(ns).toBe('esp');
+    expect(course.path).toHaveLength(units);
+    expect(code).toBe(`${target}-from-pt`);
   });
 
   it('lo que se enseña es lo mismo que en el curso de origen', () => {
@@ -58,31 +80,37 @@ describe('es-pt (content/from-en)', () => {
           /[¿¡]|Translate|Listen|Write|Match|What does|Traduce|Escucha|Escribe|Traduis/,
         );
     }
-    expect(contentLanguage(ns).support).toEqual({ code: 'pt', targetName: 'espanhol' });
+    expect(contentLanguage(ns).support).toEqual({ code: 'pt', targetName: name });
   });
 
   it('la carga es la salida exacta del generador y no publica nada', () => {
-    const file = join(__dirname, '../../supabase/migrations/20270322120100_es_from_pt.sql');
+    const file = join(__dirname, '../../supabase/migrations', migration);
     const { sql } = fromEnSql(key);
     expect(sql === readFileSync(file, 'utf8')).toBe(true);
     expect(sql).not.toMatch(/is_published\s*=\s*true|set is_published/i);
     expect(sql).not.toContain(`"language_code":"${ns}"`);
+    expect(sql).not.toMatch(/\((lo|la) dice /);
   });
 
   it('las tareas de escritura generadas están al día', () => {
-    expect(ES_FROM_PT_WRITING_TASKS).toEqual(fromEnWritingTasks(key));
-    for (const t of ES_FROM_PT_WRITING_TASKS) expect(t.id.startsWith(`${ns}.`)).toBe(true);
+    expect(writing).toEqual(fromEnWritingTasks(key));
+    for (const t of writing) expect(t.id.startsWith(`${ns}.`)).toBe(true);
   });
 
   it('el curso existe en la app pero oculto, con apoyo en portugués', () => {
     const c = ALL_COURSES.find((x) => x.code === code)!;
-    expect([c.target, c.source, c.status, c.isDefault]).toEqual(['es', 'pt', 'hidden', false]);
+    expect([c.target, c.source, c.status, c.isDefault]).toEqual([target, 'pt', 'hidden', false]);
     expect(COURSES.some((x) => x.code === code)).toBe(false);
-    expect(courseLanguageConfig(c).support).toEqual({ code: 'pt', targetName: 'espanhol' });
+    expect(courseLanguageConfig(c).support).toEqual({ code: 'pt', targetName: name });
   });
 
-  it('Ranked: el banco y el Word Rush del español tienen consignas en portugués', () => {
-    expect(RANKED_BANK_SOURCES.es).toContain('pt');
+  it('Ranked: el banco avanzado del idioma tiene consignas en portugués', () => {
+    expect(RANKED_BANK_SOURCES[target as 'es' | 'fr']).toContain('pt');
+  });
+});
+
+describe('Ranked del español para lusófonos', () => {
+  it('el Word Rush del español tiene consignas en portugués', () => {
     expect([...ES_WORD_RUSH_SUPPORT_PT.keys()]).toEqual([...ES_WORD_RUSH_SUPPORT_FR.keys()]);
   });
 });

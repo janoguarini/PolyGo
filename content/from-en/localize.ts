@@ -57,6 +57,9 @@ const SPANISH: Record<CourseKey, RegExp> = {
   ja: residueRe('ñ¿¡áéíóú', 'y|para|porque|está|significa'),
   'es-fr': ENGLISH,
   'es-pt': ENGLISH_PT,
+  // Restos del español en el portugués: español y portugués comparten muchas palabras; sólo signos y
+  // palabras que no existen en portugués («y» queda fuera: es francesa, «il y a»).
+  'fr-pt': residueRe('ñ¿¡', 'qué|cómo|unos|unas|ella|ellos|nosotros|ahora|aquí|esto|eso|tienes|quiero'),
   // Restos del español en el francés: el francés no usa á í ó ú ni ñ ¿ ¡ (la «y» es francesa).
   'it-fr': residueRe('ñ¿¡áíóú', 'para|porque|está|significa|qué|cómo|una|pero|muy'),
   // El portugués usa á í ó ú: sólo signos y palabras que no son portuguesas ni francesas.

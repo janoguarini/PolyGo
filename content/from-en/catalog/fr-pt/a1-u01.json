@@ -1,0 +1,1470 @@
+{
+ "unit": "a1-u01",
+ "level": "A1",
+ "titleTarget": "Bonjour!",
+ "strings": [
+  {
+   "id": "f09b2f0644",
+   "es": "Saludos y presentaciones",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Bonjour!"
+  },
+  {
+   "id": "f5373deea7",
+   "es": "Saludar y despedirse, tu y vous, ça va, je m'appelle. Consonantes finales mudas y elisión.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "42eae61cfd",
+   "es": "Puedes saludar y despedirte según la hora y la persona, preguntar cómo está alguien, presentarte y decir tu nombre.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "e7dbdb153e",
+   "es": "Tu y vous · je m'appelle",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "0634ed103c",
+   "es": "Con amigos, familia y chicos se usa tu (salut, s'il te plaît, et toi?); con desconocidos, en un negocio o con una persona mayor, vous (bonjour, s'il vous plaît, et vous?), junto con madame o monsieur. Para presentarse: je m'appelle + nombre. Delante de vocal, me se vuelve m' (elisión): je m'appelle, nunca «je me appelle». Muchas consonantes finales no suenan: en salut y en s'il vous plaît, la t final no se pronuncia.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "e17a218a9d",
+   "es": "Buenos días, señora.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Bonjour, madame."
+  },
+  {
+   "id": "880704a350",
+   "es": "¡Hola! Me llamo Lucas.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Salut! Je m'appelle Lucas."
+  },
+  {
+   "id": "1d7a46e7ba",
+   "es": "¿Cómo va? — Bien, gracias.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ça va? — Ça va bien, merci."
+  },
+  {
+   "id": "b221d9dbb0",
+   "es": "hola",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "bonjour"
+  },
+  {
+   "id": "4940fdd007",
+   "es": "buen día",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "bonjour"
+  },
+  {
+   "id": "5ab4d7f1fc",
+   "es": "buenos días",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "bonjour"
+  },
+  {
+   "id": "d1a27686f9",
+   "es": "hola o adiós (informal)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "salut"
+  },
+  {
+   "id": "5e050b7bc4",
+   "es": "hola, informal",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "salut"
+  },
+  {
+   "id": "eea6d7ca3c",
+   "es": "hola o chau (informal)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "salut"
+  },
+  {
+   "id": "bbd8ca673a",
+   "es": "¡Hola, Hugo!",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Salut, Hugo!"
+  },
+  {
+   "id": "444931423f",
+   "es": "buenas noches (al llegar)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "bonsoir"
+  },
+  {
+   "id": "0de6a7102e",
+   "es": "buenas tardes",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "bonsoir"
+  },
+  {
+   "id": "6edfb032e1",
+   "es": "Buenas noches, señor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Bonsoir, monsieur."
+  },
+  {
+   "id": "b21b0777c6",
+   "es": "adiós",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "au revoir"
+  },
+  {
+   "id": "2274631b81",
+   "es": "chau",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "au revoir"
+  },
+  {
+   "id": "6c60d59c50",
+   "es": "hasta luego",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "au revoir"
+  },
+  {
+   "id": "1a457f6baa",
+   "es": "Adiós, señora.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Au revoir, madame."
+  },
+  {
+   "id": "c7079cc39a",
+   "es": "hasta pronto",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "à bientôt"
+  },
+  {
+   "id": "12fd25d505",
+   "es": "nos vemos",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "à bientôt"
+  },
+  {
+   "id": "05e8f1f141",
+   "es": "Adiós, Marie. ¡Hasta pronto!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Au revoir, Marie. À bientôt!"
+  },
+  {
+   "id": "3f8852329b",
+   "es": "gracias",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "merci"
+  },
+  {
+   "id": "75bb1dcc5a",
+   "es": "Gracias, señor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Merci, monsieur."
+  },
+  {
+   "id": "847c9e5d00",
+   "es": "de nada",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "de rien"
+  },
+  {
+   "id": "557d0044e9",
+   "es": "¡Gracias! — De nada.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Merci! — De rien."
+  },
+  {
+   "id": "fecc828a3c",
+   "es": "por favor (formal)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "s'il vous plaît"
+  },
+  {
+   "id": "942fc9cd40",
+   "es": "¡Señora, por favor!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Madame, s'il vous plaît!"
+  },
+  {
+   "id": "1c0c4502c0",
+   "es": "por favor, informal",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "s'il te plaît"
+  },
+  {
+   "id": "579f1c93d7",
+   "es": "¡Hugo, por favor!",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Hugo, s'il te plaît!"
+  },
+  {
+   "id": "4f87498b67",
+   "es": "sí",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "oui"
+  },
+  {
+   "id": "5917a043b4",
+   "es": "¿Todo bien? — Sí, estoy bien.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ça va? — Oui, ça va bien."
+  },
+  {
+   "id": "9390298f3f",
+   "es": "no",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "non"
+  },
+  {
+   "id": "1b2d883c35",
+   "es": "No, gracias.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Non, merci."
+  },
+  {
+   "id": "3e8ccebc71",
+   "es": "¿cómo va?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ça va?"
+  },
+  {
+   "id": "7140ad646c",
+   "es": "¿todo bien?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ça va?"
+  },
+  {
+   "id": "bbeffe60c3",
+   "es": "¿cómo estás?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ça va?"
+  },
+  {
+   "id": "102775c400",
+   "es": "¡Hola, Léa! ¿Cómo va?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Salut, Léa! Ça va?"
+  },
+  {
+   "id": "533af83209",
+   "es": "estoy bien",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ça va bien"
+  },
+  {
+   "id": "48b3f8392f",
+   "es": "bien",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ça va bien"
+  },
+  {
+   "id": "b67505b071",
+   "es": "Estoy bien, gracias.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ça va bien, merci."
+  },
+  {
+   "id": "9ba8596b81",
+   "es": "¿y tú?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "et toi?"
+  },
+  {
+   "id": "675f3a86c4",
+   "es": "¿y vos?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "et toi?"
+  },
+  {
+   "id": "527441be11",
+   "es": "Estoy bien. ¿Y tú?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ça va bien. Et toi?"
+  },
+  {
+   "id": "cc820a1a49",
+   "es": "¿y usted?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "et vous?"
+  },
+  {
+   "id": "5bcc10e14c",
+   "es": "¿y ustedes?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "et vous?"
+  },
+  {
+   "id": "6bf926a9d6",
+   "es": "Estoy bien, gracias. ¿Y usted?",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Ça va bien, merci. Et vous?"
+  },
+  {
+   "id": "cf64fa769b",
+   "es": "me llamo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "je m'appelle"
+  },
+  {
+   "id": "4a92e554fc",
+   "es": "Me llamo Ana.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Je m'appelle Ana."
+  },
+  {
+   "id": "90e09d730f",
+   "es": "¿cómo te llamas?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "tu t'appelles comment?"
+  },
+  {
+   "id": "a89fe306bb",
+   "es": "¿cómo te llamás?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tu t'appelles comment?"
+  },
+  {
+   "id": "561a0d1d9c",
+   "es": "¡Hola! ¿Cómo te llamas?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Salut! Tu t'appelles comment?"
+  },
+  {
+   "id": "7ba55c25e9",
+   "es": "encantado",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "enchanté"
+  },
+  {
+   "id": "5b308c2d7d",
+   "es": "encantada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "enchanté"
+  },
+  {
+   "id": "4d17c35987",
+   "es": "mucho gusto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "enchanté"
+  },
+  {
+   "id": "cb9a05c247",
+   "es": "Me llamo Paul. — ¡Encantada!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je m'appelle Paul. — Enchantée!"
+  },
+  {
+   "id": "8c633bd2a6",
+   "es": "señora",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "madame"
+  },
+  {
+   "id": "9780dfb4c4",
+   "es": "¡Buenos días, señora!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Bonjour, madame!"
+  },
+  {
+   "id": "ea6f982f15",
+   "es": "señor",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "monsieur"
+  },
+  {
+   "id": "d72fdf864c",
+   "es": "Bonjour, salut, au revoir",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d30afd4711",
+   "es": "Saludar y despedirse según la hora y la persona.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e9f4067e94",
+   "es": "Bonjour sirve todo el día (y se dice siempre al entrar a un negocio); bonsoir, desde la tarde-noche. Salut es informal: hola o adiós entre amigos. Para despedirse: au revoir o à bientôt. Con un desconocido se agrega madame o monsieur. Ojo: la t de salut no suena.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "14abc5cf64",
+   "es": "Saludas con bonjour, bonsoir o salut según la hora y la persona.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "eae76458e3",
+   "es": "Te despides con au revoir y à bientôt.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f5b859e188",
+   "es": "¿Qué significa «bonjour»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "39a4bf19d5",
+   "es": "¿Qué significa «au revoir»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fae62217be",
+   "es": "Une cada palabra con su significado",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c20f2db3aa",
+   "es": "Escucha y elige lo que oyes",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "68e1933344",
+   "es": "Completa la frase",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7da4d478ea",
+   "es": "Con un amigo se saluda con salut. La t final no suena.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Salut"
+  },
+  {
+   "id": "2197af6547",
+   "es": "¡Buenos días, señor!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Bonjour, monsieur!"
+  },
+  {
+   "id": "4b149551f6",
+   "es": "Monsieur es señor y madame, señora. En monsieur, la r final no suena.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "monsieur"
+  },
+  {
+   "id": "4c110fa5ad",
+   "es": "¿Qué significa «salut»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b3fbabb1ce",
+   "es": "Traduce al francés",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c957eb2524",
+   "es": "Adiós, señor.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Au revoir, monsieur."
+  },
+  {
+   "id": "0231d12af8",
+   "es": "Merci, s'il vous plaît",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c414f3cb73",
+   "es": "Agradecer, pedir por favor y responder sí o no.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7ffd172722",
+   "es": "Merci es gracias y de rien, de nada. Por favor tiene dos formas: s'il vous plaît (con vous, formal) y s'il te plaît (con tu, entre amigos). En las dos, la t final de plaît no se pronuncia. Oui es sí y non, no.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "96a1242033",
+   "es": "Gracias, señora. — De nada.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Merci, madame. — De rien."
+  },
+  {
+   "id": "d033c24433",
+   "es": "Agradeces con merci y respondes de rien.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f1409cc17f",
+   "es": "Eliges s'il vous plaît o s'il te plaît según la persona.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c1453cae77",
+   "es": "¿Qué significa «merci»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "377038e60a",
+   "es": "¿Qué significa «s'il vous plaît»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5092db9c71",
+   "es": "S'il vous plaît va con vous (formal); s'il te plaît, con tu.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "s'il vous plaît"
+  },
+  {
+   "id": "fdfa0d2f19",
+   "es": "Con un amigo (tu): s'il te plaît. S'il vous plaît es para vous.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "te"
+  },
+  {
+   "id": "fa141932f7",
+   "es": "Señora, por favor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Madame, s'il vous plaît."
+  },
+  {
+   "id": "3faa4eb1f6",
+   "es": "Con madame o monsieur se usa vous: s'il vous plaît.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vous"
+  },
+  {
+   "id": "b6eb468d30",
+   "es": "¿Qué significa «de rien»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b17b73ff16",
+   "es": "Sí, gracias.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Oui, merci."
+  },
+  {
+   "id": "cc240e0aee",
+   "es": "Responde en francés",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "24912e8689",
+   "es": "¡Muchas gracias! (Responde «de nada».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Merci beaucoup!"
+  },
+  {
+   "id": "009b356517",
+   "es": "Ça va?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "10562fcbf9",
+   "es": "Preguntar y responder cómo está alguien.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0777b90abe",
+   "es": "Ça va? (¿cómo va?) es la pregunta más común; se responde ça va bien o, más corto, ça va. Para devolver la pregunta: et toi? a un amigo y et vous? a alguien con quien usas vous. La ç con cedilla suena como una s: ça, nunca «ka».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3ffdf2ca6c",
+   "es": "Estoy bien. ¿Y usted?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ça va bien. Et vous?"
+  },
+  {
+   "id": "3f2e4a5b50",
+   "es": "Preguntas ça va? y respondes ça va bien.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ef0d63c641",
+   "es": "Devuelves la pregunta con et toi? o et vous?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "40079a006d",
+   "es": "¿Qué significa «ça va?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e32c61b8d9",
+   "es": "¿Qué significa «et vous?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "284cc67365",
+   "es": "Et vous? es para alguien a quien tratas de vous; et toi?, para un amigo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "et vous?"
+  },
+  {
+   "id": "beee25be11",
+   "es": "¡Hola, Léa! ¿Cómo va? — Sí, bien. ¿Y tú?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Salut, Léa! Ça va? — Oui, ça va bien. Et toi?"
+  },
+  {
+   "id": "db082cd2d0",
+   "es": "Entre amigos (salut) se pregunta et toi?",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "toi"
+  },
+  {
+   "id": "4507bc16b1",
+   "es": "Buenos días, señor. Estoy bien, gracias. ¿Y usted?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Bonjour, monsieur. Ça va bien, merci. Et vous?"
+  },
+  {
+   "id": "02d1c36db8",
+   "es": "Con monsieur o madame se usa vous: et vous?",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vous"
+  },
+  {
+   "id": "94473c714f",
+   "es": "Escucha y responde",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d0aa0e8c67",
+   "es": "Una clienta entra a una panadería por la mañana.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u1-boulangerie"
+  },
+  {
+   "id": "4660c3e4c8",
+   "es": "Claire",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.a1-u1-boulangerie"
+  },
+  {
+   "id": "818b5cc5f2",
+   "es": "Paul",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.a1-u1-boulangerie"
+  },
+  {
+   "id": "8b02d6fe01",
+   "es": "¿Cómo está Claire?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u1-boulangerie"
+  },
+  {
+   "id": "39c60d358c",
+   "es": "Bien.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u1-boulangerie"
+  },
+  {
+   "id": "0f73e843fa",
+   "es": "Mal.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b26dec2cb0",
+   "es": "No lo dice.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "278ed40cdd",
+   "es": "Cansada.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f7183a35ea",
+   "es": "Claire responde «Ça va bien, merci»: está bien.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u1-boulangerie"
+  },
+  {
+   "id": "9f7d9bb452",
+   "es": "¿Cómo tratan Claire y Paul?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u1-boulangerie"
+  },
+  {
+   "id": "e60e81f124",
+   "es": "De vous: se dicen madame y monsieur.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u1-boulangerie"
+  },
+  {
+   "id": "81d6c26f37",
+   "es": "De tu: son amigos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "75f8bb3961",
+   "es": "Claire usa tu y Paul, vous.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f8d8c4eaba",
+   "es": "No se saludan.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "16f035b7d0",
+   "es": "Se saludan con «Bonjour, monsieur», «Bonjour, madame» y Claire pregunta «Et vous?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u1-boulangerie"
+  },
+  {
+   "id": "39b1c865e8",
+   "es": "¡Hola! ¿Cómo va? (Responde que estás bien y pregúntale a tu amigo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Salut! Ça va?"
+  },
+  {
+   "id": "3de594af46",
+   "es": "Je m'appelle…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ceaa428d87",
+   "es": "Presentarse y preguntar el nombre.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7067008b86",
+   "es": "Para decir tu nombre: je m'appelle + nombre. Me pierde la e delante de vocal (elisión): je m'appelle, nunca «je me appelle». Para preguntar: tu t'appelles comment? Al conocer a alguien se dice enchanté; una mujer escribe enchantée, pero suena igual.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8da98da9a0",
+   "es": "¿Cómo te llamas?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Tu t'appelles comment?"
+  },
+  {
+   "id": "ba723feed8",
+   "es": "Dices tu nombre con je m'appelle.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "70d086bb5e",
+   "es": "Preguntas el nombre y respondes enchanté o enchantée.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e4f7e3d70a",
+   "es": "¿Qué significa «je m'appelle»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7f2814f6b1",
+   "es": "¿Qué significa «enchanté»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5fa845951f",
+   "es": "Me llamo Lucas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je m'appelle Lucas."
+  },
+  {
+   "id": "92198bd2e8",
+   "es": "Con je: je m'appelle. Tu t'appelles es con tu.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "m'appelle"
+  },
+  {
+   "id": "a8e2626f09",
+   "es": "Me llamo Paul. — ¡Encantada, Paul! Me llamo Marie.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je m'appelle Paul. — Enchantée, Paul! Je m'appelle Marie."
+  },
+  {
+   "id": "43e0671b9e",
+   "es": "Marie es mujer: enchantée, con una e más que no se pronuncia.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Enchantée"
+  },
+  {
+   "id": "ea74947052",
+   "es": "Ordena las palabras",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b3978a0144",
+   "es": "Dos jóvenes se conocen en una reunión de amigos.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u1-fete"
+  },
+  {
+   "id": "8a7166f2d8",
+   "es": "Léa",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.a1-u1-fete"
+  },
+  {
+   "id": "d70b489bb9",
+   "es": "Hugo",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.a1-u1-fete"
+  },
+  {
+   "id": "55bd916262",
+   "es": "¿Cómo se llama el chico?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u1-fete"
+  },
+  {
+   "id": "b19d62a916",
+   "es": "Hugo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u1-fete"
+  },
+  {
+   "id": "3513768a96",
+   "es": "Léa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "70c879f050",
+   "es": "Paul.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fec0b98c89",
+   "es": "Él responde «Je m'appelle Hugo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u1-fete"
+  },
+  {
+   "id": "b61e71d5ff",
+   "es": "¿Cómo se tratan Léa y Hugo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u1-fete"
+  },
+  {
+   "id": "7b92cd7b70",
+   "es": "De tu, como amigos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u1-fete"
+  },
+  {
+   "id": "a35da62c3d",
+   "es": "De vous, porque no se conocen.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "33337a3c71",
+   "es": "Léa usa vous y Hugo, tu.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "46e3e04994",
+   "es": "Con madame y monsieur.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a5f839b1e7",
+   "es": "Se saludan con «Salut» y Léa pregunta «Et toi?»: es el registro informal.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u1-fete"
+  },
+  {
+   "id": "8b5316616d",
+   "es": "Me llamo Marie.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Je m'appelle Marie."
+  },
+  {
+   "id": "5743bc7ee7",
+   "es": "¿Cómo te llamas? (Responde que te llamas Ana.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu t'appelles comment?"
+  },
+  {
+   "id": "f8c1dd9353",
+   "es": "Una conversación completa",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "33a4f95cb4",
+   "es": "Saludar, presentarse y despedirse en una conversación.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "233fdfc138",
+   "es": "Una conversación corta en francés: saludo (bonjour / salut), pregunta (ça va?), presentación (je m'appelle…) y despedida (au revoir, à bientôt). Recuerda el registro: tu con amigos, vous con desconocidos. Y merci beaucoup es muchas gracias.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d504d6aab5",
+   "es": "¡Buenas noches, señora! ¿Cómo va?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Bonsoir, madame! Ça va?"
+  },
+  {
+   "id": "d515583f24",
+   "es": "¡Muchas gracias! ¡Hasta pronto!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Merci beaucoup! À bientôt!"
+  },
+  {
+   "id": "9ed2682d78",
+   "es": "Armas una conversación corta del saludo a la despedida.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c7d638966b",
+   "es": "Usas tu o vous según con quién hablas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9e4a27efbc",
+   "es": "Lee y responde",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "113cf5ecf2",
+   "es": "Un mensaje de Sophie a su amigo Thomas.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u1-message"
+  },
+  {
+   "id": "4fb368b442",
+   "es": "¿Cómo se despide Sophie?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u1-message"
+  },
+  {
+   "id": "d62023a638",
+   "es": "Con «hasta pronto».",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u1-message"
+  },
+  {
+   "id": "59716e7d37",
+   "es": "Con «buenas noches».",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "32ee418841",
+   "es": "Con «adiós, señor».",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "35640e2ba8",
+   "es": "No se despide.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "21b4162201",
+   "es": "El mensaje termina con «À bientôt!», hasta pronto.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u1-message"
+  },
+  {
+   "id": "b8c334da79",
+   "es": "¿Qué le dice Sophie a Thomas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u1-message"
+  },
+  {
+   "id": "95a44a5692",
+   "es": "Le pregunta cómo está y le da las gracias.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u1-message"
+  },
+  {
+   "id": "2b60ed3cc5",
+   "es": "Le dice su nombre por primera vez.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ff6919790d",
+   "es": "Le pide algo por favor.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "aff821c1d0",
+   "es": "Le dice que está mal.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "500e118004",
+   "es": "Escribe «Ça va?» y «Merci beaucoup!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u1-message"
+  },
+  {
+   "id": "af93960f56",
+   "es": "¡Buenos días, señora! ¡Por favor!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Bonjour, madame! S'il vous plaît!"
+  },
+  {
+   "id": "3d9c94628d",
+   "es": "Con madame se usa vous: s'il vous plaît.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vous"
+  },
+  {
+   "id": "a8ec907f37",
+   "es": "¿Qué significa «à bientôt»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "576dc77718",
+   "es": "¿Qué significa «tu t'appelles comment?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "042a0c6445",
+   "es": "Me llamo Claire.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je m'appelle Claire."
+  },
+  {
+   "id": "5b83ccecf8",
+   "es": "¿Qué significa «non»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "968f36c084",
+   "es": "Hola, me llamo Lucas. ¿Cómo te llamas?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Salut, je m'appelle Lucas. Tu t'appelles comment?"
+  },
+  {
+   "id": "7152d46a35",
+   "es": "¡Muchas gracias, señora! ¡Hasta pronto!",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Merci beaucoup, madame! À bientôt!"
+  }
+ ],
+ "stimuli": {
+  "fr.stim.a1-u1-boulangerie": {
+   "setting": "Una clienta entra a una panadería por la mañana.",
+   "lines": [
+    "Claire: Bonjour, monsieur!",
+    "Paul: Bonjour, madame. Ça va?",
+    "Claire: Ça va bien, merci. Et vous?",
+    "Paul: Ça va bien, merci."
+   ]
+  },
+  "fr.stim.a1-u1-fete": {
+   "setting": "Dos jóvenes se conocen en una reunión de amigos.",
+   "lines": [
+    "Léa: Salut! Je m'appelle Léa. Tu t'appelles comment?",
+    "Hugo: Salut, Léa! Je m'appelle Hugo.",
+    "Léa: Enchantée, Hugo!",
+    "Hugo: Enchanté! Ça va?",
+    "Léa: Oui, ça va bien. Et toi?"
+   ]
+  },
+  "fr.stim.a1-u1-message": {
+   "setting": "Un mensaje de Sophie a su amigo Thomas.",
+   "lines": [
+    "Salut, Thomas!",
+    "Ça va?",
+    "Merci beaucoup!",
+    "À bientôt!",
+    "Sophie"
+   ]
+  }
+ }
+}

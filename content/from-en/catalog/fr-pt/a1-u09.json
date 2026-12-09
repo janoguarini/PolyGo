@@ -1,0 +1,1293 @@
+{
+ "unit": "a1-u09",
+ "level": "A1",
+ "titleTarget": "Quelle heure est-il?",
+ "strings": [
+  {
+   "id": "ca0abd3414",
+   "es": "La hora y los días",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Quelle heure est-il?"
+  },
+  {
+   "id": "a7181116b4",
+   "es": "La hora con il est… heures, et quart, et demie, moins le quart, midi y minuit; à quelle heure?; los días sin artículo (lundi) y con artículo para lo habitual (le lundi); aujourd'hui, demain, quand. Liaison deux‿heures, neuf heures.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "b175026ef0",
+   "es": "Puedes decir y preguntar la hora, decir a qué hora haces algo y hablar de los días de la semana, de hoy y de mañana.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "159c92b80d",
+   "es": "Il est… heures · lundi / le lundi",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "d74cc58fe0",
+   "es": "La hora se dice con il est + número + heures (une heure, en singular): il est trois heures. Después se agrega et quart (y cuarto), et demie (y media) o moins le quart (menos cuarto). A las doce: midi (mediodía) o minuit (medianoche), sin heures; con ellos se escribe et demi, sin e. Para decir a qué hora: à + hora (à sept heures). Los días van en minúscula y sin artículo cuando es un día concreto (lundi, je travaille: este lunes); con le es una costumbre (le lundi, je travaille: todos los lunes). Delante de heures hay liaison: deux‿heures y trois‿heures con sonido z; en neuf heures, la f suena como v.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "19812be7f8",
+   "es": "Son las ocho y cuarto.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Il est huit heures et quart."
+  },
+  {
+   "id": "b9a2531377",
+   "es": "Me levanto a las siete y media.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je me lève à sept heures et demie."
+  },
+  {
+   "id": "9c104d1a3e",
+   "es": "Los domingos no trabajo.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Le dimanche, je ne travaille pas."
+  },
+  {
+   "id": "f2f527b438",
+   "es": "¿qué hora es?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "quelle heure est-il?"
+  },
+  {
+   "id": "d2ef018a29",
+   "es": "Señora, ¿qué hora es? — Es mediodía.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Madame, quelle heure est-il? — Il est midi."
+  },
+  {
+   "id": "a36d9e355d",
+   "es": "la hora",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "l'heure"
+  },
+  {
+   "id": "ebb088e462",
+   "es": "¿Tienes hora? — Sí, son las dos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tu as l'heure? — Oui, il est deux heures."
+  },
+  {
+   "id": "82a8a10e7c",
+   "es": "y media",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "et demie"
+  },
+  {
+   "id": "812e277611",
+   "es": "Son las siete y media.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Il est sept heures et demie."
+  },
+  {
+   "id": "3abcf14d13",
+   "es": "y cuarto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "et quart"
+  },
+  {
+   "id": "53d011f991",
+   "es": "menos cuarto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "moins le quart"
+  },
+  {
+   "id": "bde4be2a47",
+   "es": "Son las diez menos cuarto.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il est dix heures moins le quart."
+  },
+  {
+   "id": "a7f1b51be5",
+   "es": "mediodía",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "midi"
+  },
+  {
+   "id": "2153061bdc",
+   "es": "las doce del mediodía",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "midi"
+  },
+  {
+   "id": "2863ca78f2",
+   "es": "Como al mediodía.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je mange à midi."
+  },
+  {
+   "id": "01115142bc",
+   "es": "medianoche",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "minuit"
+  },
+  {
+   "id": "d9d3f5acf7",
+   "es": "las doce de la noche",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "minuit"
+  },
+  {
+   "id": "722050987e",
+   "es": "Me acuesto a medianoche.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Je me couche à minuit."
+  },
+  {
+   "id": "6020ac9750",
+   "es": "lunes",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "lundi"
+  },
+  {
+   "id": "4d68f569b9",
+   "es": "El lunes trabajo.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Lundi, je travaille."
+  },
+  {
+   "id": "bd539dd597",
+   "es": "martes",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "mardi"
+  },
+  {
+   "id": "8f3e7d01ed",
+   "es": "Hoy es martes.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Aujourd'hui, c'est mardi."
+  },
+  {
+   "id": "ba08108cd6",
+   "es": "miércoles",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "mercredi"
+  },
+  {
+   "id": "0a863d6388",
+   "es": "Los miércoles trabajo por la tarde.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le mercredi, je travaille l'après-midi."
+  },
+  {
+   "id": "15b84102a7",
+   "es": "jueves",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "jeudi"
+  },
+  {
+   "id": "ea9e98d11e",
+   "es": "El jueves trabajo en París.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Jeudi, je travaille à Paris."
+  },
+  {
+   "id": "5b456b3ff1",
+   "es": "viernes",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "vendredi"
+  },
+  {
+   "id": "6229924936",
+   "es": "Los viernes comemos pescado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le vendredi, on mange du poisson."
+  },
+  {
+   "id": "04bc66d1db",
+   "es": "sábado",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "samedi"
+  },
+  {
+   "id": "90735ae0e3",
+   "es": "El sábado me levanto tarde.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Samedi, je me lève tard."
+  },
+  {
+   "id": "7800630f3d",
+   "es": "domingo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "dimanche"
+  },
+  {
+   "id": "e8b34263d0",
+   "es": "la semana",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "la semaine"
+  },
+  {
+   "id": "827e2ea816",
+   "es": "Durante la semana me levanto a las siete.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La semaine, je me lève à sept heures."
+  },
+  {
+   "id": "cb37729cfa",
+   "es": "el fin de semana",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le week-end"
+  },
+  {
+   "id": "6d8b31b4cc",
+   "es": "Los fines de semana me levanto tarde.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le week-end, je me lève tard."
+  },
+  {
+   "id": "b40f9b6bd6",
+   "es": "hoy",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "aujourd'hui"
+  },
+  {
+   "id": "fe8094e67c",
+   "es": "Hoy es lunes.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Aujourd'hui, c'est lundi."
+  },
+  {
+   "id": "f968682da3",
+   "es": "mañana",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "demain"
+  },
+  {
+   "id": "8b4c9a260f",
+   "es": "Mañana trabajo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Demain, je travaille."
+  },
+  {
+   "id": "e311c57df6",
+   "es": "cuándo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "quand"
+  },
+  {
+   "id": "c8fdd7b2d1",
+   "es": "¿Cuándo trabajas? — Los lunes.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tu travailles quand? — Le lundi."
+  },
+  {
+   "id": "3d80da8002",
+   "es": "¿a qué hora?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "à quelle heure?"
+  },
+  {
+   "id": "329c7d0958",
+   "es": "¿A qué hora te levantas?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Tu te lèves à quelle heure?"
+  },
+  {
+   "id": "bd6ced1954",
+   "es": "Quelle heure est-il?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d642d5fbad",
+   "es": "Preguntar y decir la hora en punto.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "11d243d2fe",
+   "es": "Para preguntar la hora: quelle heure est-il? (o, entre amigos, tu as l'heure?). Se responde con il est + número + heures: il est trois heures; a la una, il est une heure, en singular. Las doce del mediodía son midi y las de la noche, minuit, sin heures. Ojo con la liaison: deux‿heures y trois‿heures se unen con sonido z; en neuf heures la f suena como v.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5e5c781979",
+   "es": "¿Qué hora es? — Son las dos.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Quelle heure est-il? — Il est deux heures."
+  },
+  {
+   "id": "51067d533d",
+   "es": "Es mediodía.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Il est midi."
+  },
+  {
+   "id": "54bbe2527e",
+   "es": "Preguntas quelle heure est-il? y respondes il est… heures.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "016d72862f",
+   "es": "Usas midi y minuit sin heures.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b6497ae4e9",
+   "es": "¿Qué significa «quelle heure est-il?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a8427c3791",
+   "es": "En deux‿heures la x se une a heures con sonido z. Douze tiene una z propia: douze heures.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Il est deux heures."
+  },
+  {
+   "id": "a057801f5f",
+   "es": "Son las tres.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il est trois heures."
+  },
+  {
+   "id": "c3d0aeb67f",
+   "es": "Desde dos, heures va en plural (la s no suena): trois heures.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "heures"
+  },
+  {
+   "id": "9260d9b167",
+   "es": "Son las doce del mediodía. Como.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il est midi. Je mange."
+  },
+  {
+   "id": "dcd4dd066f",
+   "es": "Las doce del mediodía son midi, sin heures; las de la noche, minuit.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "midi"
+  },
+  {
+   "id": "58f1f3c49f",
+   "es": "En neuf heures la f se une a heures y suena como v.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Il est neuf heures."
+  },
+  {
+   "id": "949799ae33",
+   "es": "¿Qué significa «minuit»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "79ae8f5fc9",
+   "es": "Es la una.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il est une heure."
+  },
+  {
+   "id": "3e77215b4c",
+   "es": "Son las ocho.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Il est huit heures."
+  },
+  {
+   "id": "2f03aa103a",
+   "es": "¿Qué hora es? (Responde que es medianoche.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quelle heure est-il?"
+  },
+  {
+   "id": "3cccb9e3c5",
+   "es": "Et quart, et demie",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "21fc20f606",
+   "es": "Decir la hora con cuartos y medias.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "46f9a75d05",
+   "es": "Después de la hora se agrega et quart (y cuarto), et demie (y media) o moins le quart (menos cuarto): il est huit heures et quart, il est dix heures moins le quart. Demie lleva e porque concuerda con heure, que es femenino; con midi y minuit se escribe et demi. En las dos formas suena igual.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3e7395fade",
+   "es": "Son las once menos cuarto.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Il est onze heures moins le quart."
+  },
+  {
+   "id": "67be29307c",
+   "es": "Agregas et quart, et demie o moins le quart a la hora.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "159b37ad5d",
+   "es": "Escribes et demie con heures y et demi con midi y minuit.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8d8631ea60",
+   "es": "¿Qué significa «et quart»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a32ab42324",
+   "es": "Six‿heures y dix‿heures tienen liaison con z: cambia la primera consonante.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Il est six heures et quart."
+  },
+  {
+   "id": "2d8cb92667",
+   "es": "Son las ocho y media.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il est huit heures et demie."
+  },
+  {
+   "id": "3b1d1bcb1b",
+   "es": "Y media es et demie; con heures (femenino) se escribe con e.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "demie"
+  },
+  {
+   "id": "d6d14f6822",
+   "es": "Son las doce y media.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il est midi et demi."
+  },
+  {
+   "id": "06c85e92f2",
+   "es": "Midi es masculino: midi et demi, sin e. Suena igual que demie.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "demi"
+  },
+  {
+   "id": "9d9e8fd281",
+   "es": "¿Qué significa «moins le quart»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fcb5844c41",
+   "es": "Son las siete menos cuarto.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il est sept heures moins le quart."
+  },
+  {
+   "id": "d9f52a8079",
+   "es": "Menos cuarto es moins le quart, con le.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "moins"
+  },
+  {
+   "id": "b7ea669d68",
+   "es": "Son las nueve y cuarto.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Il est neuf heures et quart."
+  },
+  {
+   "id": "073d52364c",
+   "es": "¿Qué hora es? (Responde que son las siete y media.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quelle heure est-il?"
+  },
+  {
+   "id": "726e8f0af4",
+   "es": "Lundi, mardi, mercredi",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7ac911b2e7",
+   "es": "Nombrar los días de la semana.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8ed73a81f5",
+   "es": "Los días de la semana son masculinos y en francés se escriben con minúscula: lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche. Para un día concreto no se usa artículo: lundi, je travaille (el lunes trabajo). La semaine (la semana) es femenino.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9f05be993d",
+   "es": "El sábado y el domingo me levanto tarde.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Samedi et dimanche, je me lève tard."
+  },
+  {
+   "id": "2e7a6a4363",
+   "es": "Nombras los siete días, en minúscula.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d30c6b0ea8",
+   "es": "Dices un día concreto sin artículo: lundi, je travaille.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b2c132d85c",
+   "es": "¿Qué significa «lundi»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "302918a8ae",
+   "es": "Lunes, martes, miércoles, jueves.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Lundi, mardi, mercredi, jeudi."
+  },
+  {
+   "id": "9a79c03487",
+   "es": "El sábado y el domingo no trabajo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Samedi et dimanche, je ne travaille pas."
+  },
+  {
+   "id": "1d3932c148",
+   "es": "El horario de un café de Lyon.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u9-horaires"
+  },
+  {
+   "id": "91bba4eea6",
+   "es": "¿Qué día está cerrado el café?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u9-horaires"
+  },
+  {
+   "id": "773102136d",
+   "es": "El lunes.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u9-horaires"
+  },
+  {
+   "id": "c337cce774",
+   "es": "El domingo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d04d0d0990",
+   "es": "El sábado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8b1dd7b6ef",
+   "es": "Ningún día.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3991b0e2dd",
+   "es": "El horario dice «Lundi: fermé».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u9-horaires"
+  },
+  {
+   "id": "4f5b46bded",
+   "es": "¿Hasta qué hora abre el café los viernes?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u9-horaires"
+  },
+  {
+   "id": "6ba00ce8cd",
+   "es": "Hasta medianoche.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u9-horaires"
+  },
+  {
+   "id": "d655832d0f",
+   "es": "Hasta el mediodía.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "18de0b41ee",
+   "es": "Hasta las ocho.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ce2892923a",
+   "es": "No abre.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6f733dff98",
+   "es": "Dice «Vendredi et samedi: de huit heures à minuit».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u9-horaires"
+  },
+  {
+   "id": "8e55a3755a",
+   "es": "El viernes trabajo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Vendredi, je travaille."
+  },
+  {
+   "id": "5a76f1f12d",
+   "es": "¿Trabajas el sábado? (Responde que no, que trabajas el jueves.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu travailles samedi?"
+  },
+  {
+   "id": "4874f0578d",
+   "es": "Aujourd'hui, demain, le week-end",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "02afb26d31",
+   "es": "Hablar de hoy, de mañana y de lo que haces cada semana.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "59b5031b9e",
+   "es": "Aujourd'hui es hoy y demain, mañana (el día siguiente; no lo confundas con le matin, la mañana). Con artículo, un día es una costumbre: le lundi, je travaille (todos los lunes). Lo mismo con le week-end. Para preguntar cuándo: quand? (la d final no suena): tu travailles quand?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "db86971e5a",
+   "es": "Dices aujourd'hui, demain y le week-end.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f3dc1fde76",
+   "es": "Usas le lundi para algo que haces todos los lunes y preguntas con quand?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "866995a83b",
+   "es": "¿Qué significa «aujourd'hui»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "82048a09f5",
+   "es": "¿Qué significa «demain»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "990a09eb9b",
+   "es": "Demain es mañana, el día siguiente; la mañana del día es le matin.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "demain"
+  },
+  {
+   "id": "6823f84126",
+   "es": "Los fines de semana no trabajo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je ne travaille pas le week-end."
+  },
+  {
+   "id": "be7f47ddd0",
+   "es": "Week-end es masculino: le week-end.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "le"
+  },
+  {
+   "id": "af041f17ee",
+   "es": "¿Cuándo trabajas? — Los martes.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu travailles quand? — Le mardi."
+  },
+  {
+   "id": "08e6263fba",
+   "es": "Cuándo es quand; où es dónde y comment, cómo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "quand"
+  },
+  {
+   "id": "c80b2bd8d7",
+   "es": "Hugo y Claire hablan de cuándo trabaja cada uno.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u9-samedi"
+  },
+  {
+   "id": "a9a200ed18",
+   "es": "¿Qué día es hoy?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u9-samedi"
+  },
+  {
+   "id": "380b56c337",
+   "es": "Sábado.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u9-samedi"
+  },
+  {
+   "id": "53d521058e",
+   "es": "Domingo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "61823a431c",
+   "es": "Lunes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3b190a9530",
+   "es": "Martes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "96d4322a8d",
+   "es": "Claire dice «aujourd'hui, c'est samedi!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u9-samedi"
+  },
+  {
+   "id": "3f426fd7ed",
+   "es": "¿Cuándo trabaja Hugo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u9-samedi"
+  },
+  {
+   "id": "73ae7b3b00",
+   "es": "Los lunes y los martes.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u9-samedi"
+  },
+  {
+   "id": "f844c7842b",
+   "es": "Los sábados.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7cd8445b74",
+   "es": "Todo el fin de semana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b3bb7ec13d",
+   "es": "Hoy y mañana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0cb5fabb09",
+   "es": "Hugo responde «Je travaille le lundi et le mardi»: con le, es cada semana.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u9-samedi"
+  },
+  {
+   "id": "6dd08aa6b2",
+   "es": "Hoy es lunes. ¿Y mañana? (Responde qué día es mañana.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Aujourd'hui, c'est lundi. Et demain?"
+  },
+  {
+   "id": "9be1012f5e",
+   "es": "À quelle heure?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7faf9a5399",
+   "es": "Preguntar y decir a qué hora haces algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b056651ce8",
+   "es": "Para decir a qué hora pasa algo se usa à + hora: je me lève à sept heures, je mange à midi. La pregunta es à quelle heure? En lo oral suele ir al final: tu te lèves à quelle heure? Quelle va con e porque heure es femenino.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "fedafb859b",
+   "es": "Preguntas à quelle heure? y respondes con à + hora.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4e6d7b0efd",
+   "es": "Cuentas tu horario de la semana y del fin de semana.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4e0aebfe55",
+   "es": "¿Qué significa «à quelle heure?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ce08172fe0",
+   "es": "¿cuándo?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e3726aef79",
+   "es": "¿dónde?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c83ab9681a",
+   "es": "Me levanto a las siete.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je me lève à sept heures."
+  },
+  {
+   "id": "58e2460479",
+   "es": "A las siete es à sept heures.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "à"
+  },
+  {
+   "id": "96ecf2c2a1",
+   "es": "¿A qué hora te acuestas?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu te couches à quelle heure?"
+  },
+  {
+   "id": "1e8cf3fc9c",
+   "es": "Heure es femenino: quelle heure. Quel va con masculinos (quel âge).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "quelle"
+  },
+  {
+   "id": "0cae93f02d",
+   "es": "Léa le pregunta a Nicolas por sus horarios.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u9-horaire"
+  },
+  {
+   "id": "84a58992ef",
+   "es": "¿A qué hora se levanta Nicolas durante la semana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u9-horaire"
+  },
+  {
+   "id": "df2dfdd880",
+   "es": "A las seis y media.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u9-horaire"
+  },
+  {
+   "id": "9052667895",
+   "es": "A las diez.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e56bc90db1",
+   "es": "A medianoche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f7ca4b9a01",
+   "es": "A las seis menos cuarto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "45d9737a3f",
+   "es": "Dice «La semaine, je me lève à six heures et demie».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u9-horaire"
+  },
+  {
+   "id": "015a02f561",
+   "es": "¿Qué hace Nicolas a medianoche el fin de semana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u9-horaire"
+  },
+  {
+   "id": "f67d0dc0c0",
+   "es": "Se levanta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f94f426f66",
+   "es": "Desayuna.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d8ffd3857c",
+   "es": "Para el fin de semana dice «je me couche à minuit»; se levanta a las diez.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u9-horaire"
+  },
+  {
+   "id": "439e234eaf",
+   "es": "El sábado me levanto a las diez.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Samedi, je me lève à dix heures."
+  },
+  {
+   "id": "9f725640d7",
+   "es": "¿A qué hora te acuestas? (Responde que a las once y media.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu te couches à quelle heure?"
+  }
+ ],
+ "stimuli": {
+  "fr.stim.a1-u9-horaires": {
+   "setting": "El horario de un café de Lyon.",
+   "lines": [
+    "Lundi: fermé.",
+    "Mardi, mercredi et jeudi: de huit heures à midi.",
+    "Vendredi et samedi: de huit heures à minuit.",
+    "Dimanche: de neuf heures à midi.",
+    "Bonne semaine!"
+   ]
+  },
+  "fr.stim.a1-u9-samedi": {
+   "setting": "Hugo y Claire hablan de cuándo trabaja cada uno.",
+   "lines": [
+    "Hugo: Claire, tu travailles aujourd'hui?",
+    "Claire: Non, aujourd'hui, c'est samedi! Le samedi, je ne travaille pas.",
+    "Hugo: Et demain?",
+    "Claire: Le week-end, je me lève tard. Et toi, tu travailles quand?",
+    "Hugo: Je travaille le lundi et le mardi."
+   ]
+  },
+  "fr.stim.a1-u9-horaire": {
+   "setting": "Léa le pregunta a Nicolas por sus horarios.",
+   "lines": [
+    "Léa: Nicolas, tu te lèves à quelle heure?",
+    "Nicolas: La semaine, je me lève à six heures et demie.",
+    "Léa: Et le week-end?",
+    "Nicolas: Le week-end, je me lève à dix heures. Et je me couche à minuit."
+   ]
+  }
+ }
+}

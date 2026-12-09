@@ -1,0 +1,1864 @@
+{
+ "unit": "b1-u03",
+ "level": "B1",
+ "titleTarget": "Anecdotes",
+ "strings": [
+  {
+   "id": "e37795da1e",
+   "es": "Anécdotas",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Anecdotes"
+  },
+  {
+   "id": "6d78aca468",
+   "es": "Contar una anécdota en orden: la escena con el imparfait, los hechos con el passé composé, lo que ya había pasado con el plus-que-parfait (j'avais oublié, il était parti), conectores como à ce moment-là, dès que y finalement, y reacciones a la historia de otra persona.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "dddc58cf89",
+   "es": "Puedes contar una anécdota breve en orden, decir qué ya había pasado antes de otra cosa y reaccionar a la historia de otra persona (Quelle frayeur!, Ce n'est pas vrai!).",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "7bbb16d988",
+   "es": "El plus-que-parfait · contar una historia · conectores del relato",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "0c86558ea3",
+   "es": "El plus-que-parfait dice lo que ya había pasado antes de otro momento del pasado. Se forma con el imparfait de avoir o de être + participio: j'avais, tu avais, il avait, nous avions, vous aviez, ils avaient + oublié; j'étais, il était… + parti. El auxiliar es el mismo que en el passé composé: j'ai oublié → j'avais oublié; il est parti → il était parti (con être, el participio concuerda: elle était partie). Déjà suele ir entre el auxiliar y el participio: quand je suis arrivé, le train était déjà parti (se fue antes de que yo llegara). En un relato, el imparfait pinta la escena (j'étais fatiguée, il y avait beaucoup de gens), el passé composé hace avanzar la historia (je me suis endormie, j'ai appelé) y el plus-que-parfait vuelve atrás. Para ordenar: d'abord, ensuite, soudain (de repente), alors (entonces), à ce moment-là (en ese momento), dès que (en cuanto) + passé composé, enfin (por fin, con alivio) y finalement (al final, cómo terminó). Los verbos pronominales usan être: je me suis rendu compte que (me di cuenta de que; rendu no cambia), je me suis trompé(e) de… (me equivoqué de…). Rire (reírse) no es pronominal: on rit, on a ri.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "f64efb38ee",
+   "es": "Cuando llegué a la estación, el tren ya se había ido.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Quand je suis arrivé à la gare, le train était déjà parti."
+  },
+  {
+   "id": "f7072bfaa7",
+   "es": "Estaba en el metro y, de repente, me di cuenta de que había olvidado el celular.",
+   "kinds": [
+    "example"
+   ],
+   "target": "J'étais dans le métro et, soudain, je me suis rendu compte que j'avais oublié mon portable."
+  },
+  {
+   "id": "1c664a2f0c",
+   "es": "Al final, nos reímos mucho.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Finalement, on a beaucoup ri."
+  },
+  {
+   "id": "4a94873991",
+   "es": "la anécdota",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "l'anecdote"
+  },
+  {
+   "id": "324318e834",
+   "es": "Mi abuelo siempre cuenta anécdotas de su pueblo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mon grand-père raconte toujours des anecdotes sur son village."
+  },
+  {
+   "id": "b47aed6ab5",
+   "es": "contar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "raconter"
+  },
+  {
+   "id": "cab2118000",
+   "es": "relatar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "raconter"
+  },
+  {
+   "id": "45d07a2566",
+   "es": "narrar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "raconter"
+  },
+  {
+   "id": "d89341b3e4",
+   "es": "¿Me cuentas qué pasó?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tu me racontes ce qui s'est passé?"
+  },
+  {
+   "id": "24a8cb5e78",
+   "es": "la historia",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "l'histoire"
+  },
+  {
+   "id": "44eaf92e41",
+   "es": "el cuento",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "l'histoire"
+  },
+  {
+   "id": "8ef464211b",
+   "es": "la historia (relato)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "l'histoire"
+  },
+  {
+   "id": "712f634044",
+   "es": "Es una historia muy graciosa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "C'est une histoire très drôle."
+  },
+  {
+   "id": "efe5e79f97",
+   "es": "olvidar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "oublier"
+  },
+  {
+   "id": "30b94ff555",
+   "es": "olvidarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "oublier"
+  },
+  {
+   "id": "9e6af10f21",
+   "es": "No quiero olvidar este día.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je ne veux pas oublier ce jour."
+  },
+  {
+   "id": "0fac35f568",
+   "es": "había olvidado",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "j'avais oublié"
+  },
+  {
+   "id": "24b6cf3f40",
+   "es": "yo había olvidado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "j'avais oublié"
+  },
+  {
+   "id": "66ffd01a78",
+   "es": "me había olvidado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "j'avais oublié"
+  },
+  {
+   "id": "b7b350fe4f",
+   "es": "Había olvidado las llaves en casa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'avais oublié mes clés à la maison."
+  },
+  {
+   "id": "5a9ec4210c",
+   "es": "se había ido",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "il était parti"
+  },
+  {
+   "id": "c8b6ce0f9c",
+   "es": "él se había ido",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "il était parti"
+  },
+  {
+   "id": "2999f9db59",
+   "es": "había salido",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "il était parti"
+  },
+  {
+   "id": "d0657e4934",
+   "es": "se había marchado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "il était parti"
+  },
+  {
+   "id": "1484613143",
+   "es": "Cuando llegué a lo de Paul, ya se había ido.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Quand je suis arrivée chez Paul, il était déjà parti."
+  },
+  {
+   "id": "5bd3672717",
+   "es": "darse cuenta",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "se rendre compte"
+  },
+  {
+   "id": "786424ca40",
+   "es": "notar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "se rendre compte"
+  },
+  {
+   "id": "b8fee0fa17",
+   "es": "Me di cuenta de que era muy tarde.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je me suis rendu compte qu'il était très tard."
+  },
+  {
+   "id": "46882e9edd",
+   "es": "en ese momento",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "à ce moment-là"
+  },
+  {
+   "id": "16e76960a4",
+   "es": "en aquel momento",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "à ce moment-là"
+  },
+  {
+   "id": "702f9dc0b3",
+   "es": "En ese momento, llegó la policía.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "À ce moment-là, la police est arrivée."
+  },
+  {
+   "id": "f35d1a958e",
+   "es": "al final",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "finalement"
+  },
+  {
+   "id": "029e1f0629",
+   "es": "por último",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "finalement"
+  },
+  {
+   "id": "e414dc156e",
+   "es": "Al final, todo salió bien.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Finalement, tout s'est bien passé."
+  },
+  {
+   "id": "4af5d5579d",
+   "es": "en cuanto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "dès que"
+  },
+  {
+   "id": "5f593cb79b",
+   "es": "apenas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "dès que"
+  },
+  {
+   "id": "f8eed7490a",
+   "es": "tan pronto como",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "dès que"
+  },
+  {
+   "id": "c8dda8104f",
+   "es": "En cuanto volví a casa, llamé a mi mamá.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Dès que je suis rentré à la maison, j'ai appelé ma mère."
+  },
+  {
+   "id": "1d2b96e1fa",
+   "es": "equivocarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "se tromper"
+  },
+  {
+   "id": "d22c806645",
+   "es": "confundirse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "se tromper"
+  },
+  {
+   "id": "908dce0841",
+   "es": "Perdón, me equivoqué de tren.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Pardon, je me suis trompé de train."
+  },
+  {
+   "id": "52a9607760",
+   "es": "el susto",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la frayeur"
+  },
+  {
+   "id": "1a0c81dcc5",
+   "es": "el miedo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la frayeur"
+  },
+  {
+   "id": "c73387be5c",
+   "es": "el sobresalto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la frayeur"
+  },
+  {
+   "id": "e4046d4473",
+   "es": "¡Qué susto! Pensé que había alguien en la casa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Quelle frayeur! J'ai pensé qu'il y avait quelqu'un dans la maison."
+  },
+  {
+   "id": "6ca12c9e04",
+   "es": "reírse",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "rire"
+  },
+  {
+   "id": "1df0606c44",
+   "es": "reír",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "rire"
+  },
+  {
+   "id": "580780d681",
+   "es": "Me encanta reírme con mis amigos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'adore rire avec mes amis."
+  },
+  {
+   "id": "793b15ccd3",
+   "es": "la sorpresa",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la surprise"
+  },
+  {
+   "id": "7723219767",
+   "es": "La fiesta fue una sorpresa para mi papá.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La fête était une surprise pour mon père."
+  },
+  {
+   "id": "62568d37c5",
+   "es": "me pasó",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "il m'est arrivé"
+  },
+  {
+   "id": "4c70671fde",
+   "es": "me sucedió",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "il m'est arrivé"
+  },
+  {
+   "id": "d2adf97679",
+   "es": "me ocurrió",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "il m'est arrivé"
+  },
+  {
+   "id": "699af49c96",
+   "es": "Ayer me pasó algo gracioso.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il m'est arrivé quelque chose de drôle hier."
+  },
+  {
+   "id": "d814f41edb",
+   "es": "tener vergüenza",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "avoir honte"
+  },
+  {
+   "id": "2821567ce8",
+   "es": "darle vergüenza",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "avoir honte"
+  },
+  {
+   "id": "48a82199fd",
+   "es": "avergonzarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "avoir honte"
+  },
+  {
+   "id": "ec217e79ae",
+   "es": "Tenía vergüenza porque llegaba tarde.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'avais honte parce que j'étais en retard."
+  },
+  {
+   "id": "b2bd625c64",
+   "es": "incómodo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "gêné"
+  },
+  {
+   "id": "21d386514c",
+   "es": "avergonzado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "gêné"
+  },
+  {
+   "id": "320ded92ae",
+   "es": "apenado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "gêné"
+  },
+  {
+   "id": "a194ce3798",
+   "es": "Estaba un poco incómodo: había olvidado su nombre.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'étais un peu gêné: j'avais oublié son nom."
+  },
+  {
+   "id": "e037009a10",
+   "es": "¿Qué te pasó?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "463f74a8c6",
+   "es": "Puedes preguntarle a alguien qué le pasó, empezar a contar una historia y reaccionar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a16274b80b",
+   "es": "Une anecdote es una historia corta y real, casi siempre graciosa o sorprendente; l'histoire es cualquier historia (y también la Historia). Raconter (contar) es regular: je raconte, tu racontes, on raconte, j'ai raconté. Para invitar a alguien a contar: Raconte! (¡cuenta!) o Tu me racontes? Para empezar: Je te raconte… (te cuento…). Arriver con un pronombre significa pasarle algo a alguien y es impersonal: Qu'est-ce qui t'est arrivé? (¿Qué te pasó?), il m'est arrivé quelque chose de drôle (me pasó algo gracioso). Recuerda los dos pasados del relato: el imparfait para la escena (il faisait nuit, il pleuvait) y el passé composé para los hechos (je suis rentré). Para reaccionar: Quelle + sustantivo: Quelle frayeur! (¡Qué susto!), Quelle surprise! (¡Qué sorpresa!), Quelle histoire!",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e7571f1b69",
+   "es": "¿Qué te pasó? — Te cuento: me pasó algo gracioso.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Qu'est-ce qui t'est arrivé? — Je te raconte: il m'est arrivé quelque chose de drôle."
+  },
+  {
+   "id": "a2f0027c20",
+   "es": "¡Qué susto! ¿Y qué hiciste?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Quelle frayeur! Et qu'est-ce que tu as fait?"
+  },
+  {
+   "id": "7010d8c665",
+   "es": "Preguntas Qu'est-ce qui t'est arrivé? y empiezas una historia con je te raconte… o il m'est arrivé…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7f73888795",
+   "es": "Reaccionas a una historia con Quelle frayeur!, Quelle surprise! o Quelle histoire!",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c4428f475e",
+   "es": "¿Qué significa «l'anecdote»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f08a98de91",
+   "es": "el chiste",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f5bd77d90c",
+   "es": "la noticia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d7fda183b0",
+   "es": "el consejo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eec6276786",
+   "es": "¿Qué significa «il m'est arrivé»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1b57cb2853",
+   "es": "me dolió",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2c080a1432",
+   "es": "Arriver à quelqu'un es pasarle algo a alguien: il m'est arrivé = me pasó. Llegué es je suis arrivé.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "il m'est arrivé"
+  },
+  {
+   "id": "5fcc4f918d",
+   "es": "¿Me cuentas qué pasó ayer?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu me racontes ce qui s'est passé hier?"
+  },
+  {
+   "id": "800009b907",
+   "es": "Con tu, el presente de los verbos en -er termina en -es: tu racontes. Se pronuncia igual que raconte, pero se escribe con s.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "racontes"
+  },
+  {
+   "id": "9e7a80ac20",
+   "es": "Ayer me pasó algo muy gracioso en el trabajo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hier, il m'est arrivé quelque chose de très drôle au travail."
+  },
+  {
+   "id": "78fc4d538b",
+   "es": "Hier marca un hecho terminado: passé composé con être, il m'est arrivé. El sujeto il es impersonal (como «me pasó algo»), así que el participio va en singular.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "arrivé"
+  },
+  {
+   "id": "9d773e7df2",
+   "es": "Era de noche y llovía cuando volví a casa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il faisait nuit et il pleuvait quand je suis rentré chez moi."
+  },
+  {
+   "id": "489c4ac092",
+   "es": "La hora y el clima son la escena de la historia: van en imparfait (il faisait nuit, il pleuvait). El hecho que pasa después va en passé composé: je suis rentré.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "faisait"
+  },
+  {
+   "id": "a529f64653",
+   "es": "Mi abuelo siempre cuenta historias graciosas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mon grand-père raconte toujours des histoires drôles."
+  },
+  {
+   "id": "b771227dce",
+   "es": "Era una historia muy graciosa.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "C'était une histoire très drôle."
+  },
+  {
+   "id": "2f97219354",
+   "es": "¿Qué te pasó? ¡Estás muy contento! (Responde que te pasó algo muy gracioso: usa «il m'est arrivé».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce qui t'est arrivé? Tu es très content!"
+  },
+  {
+   "id": "594426b5b5",
+   "es": "J'avais oublié",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "988132b802",
+   "es": "Puedes decir qué ya había pasado antes de otro momento del pasado.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7e72716180",
+   "es": "Para volver a algo que pasó antes de otro momento del pasado se usa el plus-que-parfait: el imparfait de avoir o de être + participio. Con avoir: j'avais oublié, il avait oublié; con être (los verbos de movimiento como partir, arriver, rentrer): j'étais parti, il était parti, elle était partie. Déjà va entre el auxiliar y el participio: le train était déjà parti. Ojo: el español dice «se había ido», pero partir no es pronominal en francés: il était parti, sin se. Se rendre compte que es darse cuenta de que; en pasado, je me suis rendu compte que… (con être, como todos los pronominales), y rendu no cambia aunque hable una mujer.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1d721752c0",
+   "es": "Me di cuenta de que había olvidado las llaves.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Je me suis rendu compte que j'avais oublié mes clés."
+  },
+  {
+   "id": "16fc967015",
+   "es": "Dices qué ya había pasado con el plus-que-parfait (j'avais oublié, il était parti).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "035deebe01",
+   "es": "Dices de qué te diste cuenta con je me suis rendu compte que…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e38a742624",
+   "es": "¿Qué significa «il était parti»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bef2418649",
+   "es": "se fue",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "87fbaf14e3",
+   "es": "se va a ir",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "945b9b65f3",
+   "es": "se iba",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "aeca5a77f2",
+   "es": "Cuando llegué, el tren ya se había ido.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quand je suis arrivé, le train était déjà parti."
+  },
+  {
+   "id": "f242ebbd09",
+   "es": "Partir forma los tiempos compuestos con être: il est parti → il était parti (plus-que-parfait, porque se fue antes de que yo llegara). «Avait parti» y «a parti» no existen; sera es futuro.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "était"
+  },
+  {
+   "id": "047f5e976d",
+   "es": "Me di cuenta de que llegaba tarde.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je me suis rendu compte que j'étais en retard."
+  },
+  {
+   "id": "19fdf02dfa",
+   "es": "Darse cuenta es se rendre compte: je me suis rendu compte. Rendu es el participio de rendre y no cambia, porque compte es el complemento.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "rendu"
+  },
+  {
+   "id": "5531aeb3d2",
+   "es": "Escucha el auxiliar: j'avais (plus-que-parfait) tiene una sílaba más que j'ai (passé composé). Mes clés (plural) suena «me», y ma clé, «ma».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "J'avais oublié mes clés."
+  },
+  {
+   "id": "468dcc4005",
+   "es": "Dos compañeros de trabajo en Lille, Sandrine y Mehdi, conversan durante la pausa del café.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u3-frayeur"
+  },
+  {
+   "id": "6d8d5b9888",
+   "es": "Sandrine",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.b1-u3-frayeur"
+  },
+  {
+   "id": "78adaa2b90",
+   "es": "Mehdi",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.b1-u3-frayeur"
+  },
+  {
+   "id": "4a67090bce",
+   "es": "¿Por qué Sandrine estaba sin su marido en casa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u3-frayeur"
+  },
+  {
+   "id": "40cc8f74b7",
+   "es": "Su marido había ido al cine con unos amigos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u3-frayeur"
+  },
+  {
+   "id": "57c1b8c9a2",
+   "es": "Su marido trabajaba hasta tarde.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c19fa6d93a",
+   "es": "Su marido estaba de viaje.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ff5a7842da",
+   "es": "Su marido estaba en la cocina.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "276d16cbbe",
+   "es": "Sandrine dice «il était parti au cinéma avec des amis»: était parti cuenta lo que había pasado antes de la historia.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u3-frayeur"
+  },
+  {
+   "id": "4ea274f15b",
+   "es": "¿Qué hacía el ruido en la cocina?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u3-frayeur"
+  },
+  {
+   "id": "af1d071f37",
+   "es": "El gato del vecino.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u3-frayeur"
+  },
+  {
+   "id": "34c7cbce8b",
+   "es": "Su marido.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6e76374abd",
+   "es": "Un ladrón.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2184caef47",
+   "es": "La tele.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "37fcb6b083",
+   "es": "Sandrine dice «je me suis rendu compte que c'était le chat du voisin».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u3-frayeur"
+  },
+  {
+   "id": "ad8ed439c9",
+   "es": "Había olvidado el pasaporte.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "J'avais oublié mon passeport."
+  },
+  {
+   "id": "d9c2c98918",
+   "es": "¿Por qué no tomaste el tren de las ocho? (Responde que, cuando llegaste, el tren ya se había ido: usa «était déjà parti».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Pourquoi tu n'as pas pris le train de huit heures?"
+  },
+  {
+   "id": "600325ad3b",
+   "es": "À ce moment-là",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "87ada74a5d",
+   "es": "Puedes ordenar los hechos de una historia con conectores.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3a5d7edd6e",
+   "es": "Los conectores hacen que una historia se siga fácil. D'abord, ensuite y après ordenan los hechos; soudain (de repente) y à ce moment-là (en ese momento) presentan el hecho clave; dès que (en cuanto) + passé composé dice que algo pasó justo después de otra cosa: dès que je suis rentré, j'ai appelé ma mère. Enfin (por fin) muestra alivio después de esperar: Enfin, le bus est arrivé! Finalement (al final) dice cómo terminó todo: finalement, tout s'est bien passé. En à ce moment-là, là se escribe con tilde y va unido con guion.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f1a7c72720",
+   "es": "¡Por fin llegó el autobús!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Enfin, le bus est arrivé!"
+  },
+  {
+   "id": "0ee52a98da",
+   "es": "Ordenas una historia con d'abord, ensuite, soudain, à ce moment-là y dès que.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "abbaf09bfd",
+   "es": "Dices cómo terminó con enfin (por fin) y finalement (al final).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9a9dc9b890",
+   "es": "¿Qué significa «finalement»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9647dbcef8",
+   "es": "La oración tiene dos verbos (je suis rentré, j'ai appelé), así que necesita una palabra que los una: dès que (en cuanto). Enfin, finalement y soudain van con un solo hecho.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Dès que"
+  },
+  {
+   "id": "171d4f5f3c",
+   "es": "Tomé el tren equivocado y llegué tarde, pero al final todo salió bien.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "J'ai pris le mauvais train et je suis arrivé en retard, mais finalement, tout s'est bien passé."
+  },
+  {
+   "id": "d0eaf8f7df",
+   "es": "Finalement (al final) dice cómo terminó la historia. Dès que, pendant que y parce que necesitan otro verbo después.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "finalement"
+  },
+  {
+   "id": "7922659977",
+   "es": "Manon llega tarde a una cita con su amigo Julien en París y le cuenta qué le pasó en el metro.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u3-metro"
+  },
+  {
+   "id": "190987e7c0",
+   "es": "Manon",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.b1-u3-metro"
+  },
+  {
+   "id": "fc98b9a158",
+   "es": "¿Por qué Manon no se bajó en su estación?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u3-metro"
+  },
+  {
+   "id": "e2aacc4043",
+   "es": "Se durmió en cuanto se sentó.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u3-metro"
+  },
+  {
+   "id": "676700a94f",
+   "es": "El metro no paraba en su estación.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a33980a6f7",
+   "es": "Estaba leyendo en el celular.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "08f6f3b9ad",
+   "es": "Tomó la línea equivocada.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "851c832c1a",
+   "es": "Manon dice «Dès que je me suis assise, je me suis endormie»: se despertó en la última estación de la línea.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u3-metro"
+  },
+  {
+   "id": "93175dd8f5",
+   "es": "¿De qué se dio cuenta Manon en el metro de vuelta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u3-metro"
+  },
+  {
+   "id": "75e9ca3e4d",
+   "es": "Había olvidado el celular en el asiento.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u3-metro"
+  },
+  {
+   "id": "25680517fe",
+   "es": "Había perdido la billetera.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b0cd891365",
+   "es": "Estaba otra vez en el metro equivocado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "08dc9f9ef7",
+   "es": "No tenía boleto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6a304a11f6",
+   "es": "Manon dice «À ce moment-là, je me suis rendu compte que j'avais oublié mon portable sur le siège».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u3-metro"
+  },
+  {
+   "id": "7e2e9d1e0a",
+   "es": "Mi hermano llegó en ese momento con la policía.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mon frère est arrivé à ce moment-là avec la police."
+  },
+  {
+   "id": "2ad98d6078",
+   "es": "¿Qué hiciste en cuanto volviste? (Responde que, en cuanto volviste a casa, llamaste a tu mamá: usa «dès que».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce que tu as fait dès que tu es rentré?"
+  },
+  {
+   "id": "a0e72191f2",
+   "es": "Me equivoqué",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "64d5a17e51",
+   "es": "Puedes hablar de errores y de momentos incómodos, y decir quién se rio.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "39413fef22",
+   "es": "Se tromper (equivocarse) es pronominal: en pasado, je me suis trompé (una mujer escribe trompée, con être el participio concuerda). Se tromper de + sustantivo sin artículo es equivocarse de: je me suis trompé de train, de jour, de bus. Rire (reírse) no es pronominal en francés: je ris, on rit, on a ri (el participio es ri, sin t); rire de quelque chose es reírse de algo. Para la vergüenza: avoir honte (tener vergüenza: j'avais honte, nunca «j'étais honte») y gêné / gênée (incómodo, cohibido), que es más suave. Quelle honte! es ¡Qué vergüenza!",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "96bc969455",
+   "es": "Estaba muy incómoda, pero al final nos reímos mucho.",
+   "kinds": [
+    "example"
+   ],
+   "target": "J'étais très gênée, mais finalement, on a beaucoup ri."
+  },
+  {
+   "id": "9afd8130ac",
+   "es": "Dices que te equivocaste con je me suis trompé(e) (de…).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "035474b565",
+   "es": "Dices cómo te sentiste con gêné / gênée o j'avais honte, y quién se rio con rire (on a ri).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1e7ec1058b",
+   "es": "¿Qué significa «gêné»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "be0c8a4bff",
+   "es": "enojado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bbca7cb490",
+   "es": "aburrido",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "02a0211fec",
+   "es": "¿Qué significa «se tromper»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bb005202bc",
+   "es": "perderse",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "637752713e",
+   "es": "dormirse",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "47d32cc55c",
+   "es": "quejarse",
+   "kinds": [
+    "exercise.option",
+    "word.translation",
+    "exercise.pair"
+   ]
+  },
+  {
+   "id": "0f6a98d2a2",
+   "es": "El passé composé de se tromper es je me suis trompé (con être, como los pronominales). Tromper es el infinitivo, y «je me suis rendu» o «fait de train» no tienen sentido aquí.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "trompé"
+  },
+  {
+   "id": "c0bf760dfc",
+   "es": "Anoche nos reímos mucho con esa película.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hier soir, on a beaucoup ri avec ce film."
+  },
+  {
+   "id": "1046aeadcc",
+   "es": "Después de on a va el participio: on a ri. Rire es el infinitivo y rit, el presente (il rit).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ri"
+  },
+  {
+   "id": "96c5893e84",
+   "es": "Pauline le escribe a su amiga Lucie al día siguiente de un momento incómodo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u3-message"
+  },
+  {
+   "id": "69c8db2468",
+   "es": "¿Quién creyó Pauline que era el chico?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u3-message"
+  },
+  {
+   "id": "bb2f0a672c",
+   "es": "Su vecino Antoine.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u3-message"
+  },
+  {
+   "id": "b1ca4a76a9",
+   "es": "Su hermano.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "555775dd15",
+   "es": "Un compañero de trabajo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cfe6c43231",
+   "es": "Un actor famoso.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "41abf1caad",
+   "es": "Pauline escribe «J'ai pensé que c'était mon voisin Antoine» y después «je me suis rendu compte que je m'étais trompée».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u3-message"
+  },
+  {
+   "id": "34734445e5",
+   "es": "Se rieron juntos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u3-message"
+  },
+  {
+   "id": "ad892cf158",
+   "es": "Pauline se fue rápido del café.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c1fbc33b2d",
+   "es": "El chico se enojó.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "17b303d097",
+   "es": "Antoine llegó al café.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6b84f3db6b",
+   "es": "Pauline escribe «il était très sympa et finalement, on a ri ensemble».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u3-message"
+  },
+  {
+   "id": "b53a34ec12",
+   "es": "Tenía mucha vergüenza porque llegaba tarde.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "J'avais très honte parce que j'étais en retard."
+  },
+  {
+   "id": "37d58b947f",
+   "es": "Tener vergüenza es avoir honte: j'avais honte. «J'étais honte» es un error frecuente de los hispanohablantes.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "avais"
+  },
+  {
+   "id": "5969c0f3bc",
+   "es": "Tenía mucha vergüenza.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "J'avais très honte."
+  },
+  {
+   "id": "697cb214c4",
+   "es": "¿Por qué llegaste tarde a la fiesta? (Responde que te equivocaste de autobús: usa «je me suis trompé de bus».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Pourquoi tu es arrivé en retard à la fête?"
+  },
+  {
+   "id": "80d8e38c56",
+   "es": "¡Qué historia!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b48dc35d8c",
+   "es": "Puedes contar una anécdota completa y reaccionar a la historia de otra persona.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "740563824d",
+   "es": "Una buena anécdota tiene una escena (imparfait: il faisait beau, j'étais fatiguée), una serie de hechos (passé composé: je suis arrivée, je me suis rendu compte), algo que había pasado antes (plus-que-parfait: j'avais oublié…) y un final (finalement…). Cuando escuchas una historia, muestra interés: Et alors? (¿Y entonces?), Et après? (¿Y después?), Ah bon? (¿En serio?), Ce n'est pas vrai! (¡No puede ser!; en lo oral, c'est pas vrai), Quelle frayeur!, Quelle surprise!, Quelle honte! (¡Qué vergüenza!). La entonación sube al final de las preguntas.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4507b5bba7",
+   "es": "¡No puede ser! ¿Y después qué pasó?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ce n'est pas vrai! Et après, qu'est-ce qui s'est passé?"
+  },
+  {
+   "id": "3553d1e597",
+   "es": "¡Ay, qué vergüenza! Yo también me equivoqué una vez.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Oh là là, quelle honte! Moi aussi, je me suis trompé une fois."
+  },
+  {
+   "id": "fa31368e5c",
+   "es": "Cuentas una anécdota completa: escena, hechos, lo que había pasado antes y el final.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "04b6e83ad1",
+   "es": "Reaccionas a una historia con Ce n'est pas vrai!, Quelle honte! y Et après?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3f69eece63",
+   "es": "¿Cómo terminó la historia de Manon?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u3-metro"
+  },
+  {
+   "id": "26129f0b80",
+   "es": "Una señora encontró el celular y se lo devolvió.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u3-metro"
+  },
+  {
+   "id": "5afefa6f49",
+   "es": "Manon compró un celular nuevo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0ea8dd1dc3",
+   "es": "La policía encontró el celular.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e65c4f3cc0",
+   "es": "Julien fue a buscar el celular.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "815c14d228",
+   "es": "Manon dice «Finalement, une dame l'a trouvé et elle me l'a rendu à la station».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u3-metro"
+  },
+  {
+   "id": "76b7893312",
+   "es": "¿Qué dice Sandrine al final de su historia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u3-frayeur"
+  },
+  {
+   "id": "dfc70d1727",
+   "es": "Ella misma había dejado la ventana abierta.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u3-frayeur"
+  },
+  {
+   "id": "185d09ef17",
+   "es": "Su marido había dejado la ventana abierta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ec060cae2c",
+   "es": "El gato era de ella.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b37d2d3147",
+   "es": "Había llamado a la policía.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "13a444522d",
+   "es": "Sandrine explica que el gato entró por la ventana: «Je l'avais laissée ouverte!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u3-frayeur"
+  },
+  {
+   "id": "642e9e8ff4",
+   "es": "Gaëlle cuenta una historia de familia en las redes sociales.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u3-mariage"
+  },
+  {
+   "id": "9885bb210b",
+   "es": "¿Qué había olvidado el hermano de Gaëlle?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u3-mariage"
+  },
+  {
+   "id": "05f28380e0",
+   "es": "Los anillos, en el hotel.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u3-mariage"
+  },
+  {
+   "id": "e9647a7584",
+   "es": "Su traje, en casa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "48f286dd2c",
+   "es": "Las llaves del auto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "92d120e5ec",
+   "es": "Las flores, en la iglesia.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6d0648a6a4",
+   "es": "Gaëlle escribe «mon frère s'est rendu compte qu'il avait oublié les alliances à l'hôtel».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u3-mariage"
+  },
+  {
+   "id": "f3019f3a00",
+   "es": "¿Cuándo volvió el hermano con los anillos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u3-mariage"
+  },
+  {
+   "id": "092b753bba",
+   "es": "Una hora después.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u3-mariage"
+  },
+  {
+   "id": "87c6e6e45e",
+   "es": "Diez minutos después.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b915c9fbf9",
+   "es": "Al día siguiente.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fc60343208",
+   "es": "Nunca volvió.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6091250a40",
+   "es": "Gaëlle escribe «il est enfin revenu avec les alliances une heure après».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u3-mariage"
+  },
+  {
+   "id": "61098d6f44",
+   "es": "¿Qué hace ahora la familia con esta historia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u3-mariage"
+  },
+  {
+   "id": "2efafdc6a7",
+   "es": "La cuenta en cada fiesta familiar y se ríe.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u3-mariage"
+  },
+  {
+   "id": "96056b3c2d",
+   "es": "Nunca habla de eso.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9c1c7cb134",
+   "es": "El hermano no quiere escucharla.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b82d2c3909",
+   "es": "Piensa que fue un día terrible.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8930074f70",
+   "es": "Gaëlle escribe «à chaque fête de famille, on raconte l'histoire des alliances et on rit beaucoup».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u3-mariage"
+  },
+  {
+   "id": "1e89aec775",
+   "es": "Cuando llegamos a la iglesia, mi hermano se dio cuenta de que había olvidado los anillos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quand nous sommes arrivés à l'église, mon frère s'est rendu compte qu'il avait oublié les alliances."
+  },
+  {
+   "id": "15f92d59a6",
+   "es": "El sujeto es il (mi hermano): il avait (avais va con je y avaient con ils). Oublier forma sus tiempos con avoir, no con être. El olvido pasó antes de darse cuenta, por eso va en plus-que-parfait.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "avait"
+  },
+  {
+   "id": "565c3bc0dd",
+   "es": "¡Qué susto!",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "Quelle frayeur!"
+  },
+  {
+   "id": "f15496a296",
+   "es": "¡Qué sorpresa!",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "Quelle surprise!"
+  },
+  {
+   "id": "1cee2dcd6b",
+   "es": "¡Qué vergüenza!",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "Quelle honte!"
+  },
+  {
+   "id": "40c1d7c8e5",
+   "es": "¡No puede ser!",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "Ce n'est pas vrai!"
+  },
+  {
+   "id": "d04d2d6683",
+   "es": "¿Y al final qué pasó? (Responde que al final se rieron mucho: usa «finalement» y el pasado de rire.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Et finalement, qu'est-ce qui s'est passé?"
+  },
+  {
+   "id": "85c6caddef",
+   "es": "Una anécdota graciosa",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "6330c76ca9",
+   "es": "Cuenta una anécdota graciosa o sorprendente (real o inventada): pinta la escena con el imparfait, cuenta los hechos con el passé composé, di qué ya había pasado con el plus-que-parfait y une la historia con conectores. Termina contando cómo acabó.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "4df99ef10b",
+   "es": "Usas el plus-que-parfait: avais / étais + participio (j'avais oublié, il était parti…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "70e57e28b9",
+   "es": "Usas un conector del relato (à ce moment-là, dès que, finalement, enfin, soudain…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "ad446604ab",
+   "es": "Usas una expresión del relato (je me suis rendu compte, je me suis trompé, on a ri, j'avais honte, gêné…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "eecef23e67",
+   "es": "La escena va en imparfait (il faisait, j'étais) y los hechos en passé composé (je suis arrivée, j'ai dit).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "b2a309d6d3",
+   "es": "Uso el plus-que-parfait para algo que había pasado antes (j'avais oublié).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "b2a12866de",
+   "es": "Uno la historia con conectores (dès que, alors, finalement).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "fr.stim.b1-u3-frayeur": {
+   "setting": "Dos compañeros de trabajo en Lille, Sandrine y Mehdi, conversan durante la pausa del café.",
+   "lines": [
+    "Sandrine: Mehdi, je te raconte ce qui m'est arrivé hier soir?",
+    "Mehdi: Oui, raconte!",
+    "Sandrine: J'étais à la maison sans mon mari: il était parti au cinéma avec des amis. Je regardais un film dans le salon.",
+    "Mehdi: Et qu'est-ce qui s'est passé?",
+    "Sandrine: Soudain, j'ai entendu un bruit très fort dans la cuisine. J'ai eu très peur.",
+    "Mehdi: Quelle frayeur! Et alors?",
+    "Sandrine: D'abord, j'ai appelé mon mari. Ensuite, je suis allée dans la cuisine et je me suis rendu compte que c'était le chat du voisin.",
+    "Mehdi: Le chat? Et comment il est entré?",
+    "Sandrine: Par la fenêtre. Je l'avais laissée ouverte!"
+   ]
+  },
+  "fr.stim.b1-u3-metro": {
+   "setting": "Manon llega tarde a una cita con su amigo Julien en París y le cuenta qué le pasó en el metro.",
+   "lines": [
+    "Julien: Enfin, Manon! Qu'est-ce qui s'est passé?",
+    "Manon: Je te raconte. Ce matin, il y avait beaucoup de gens dans le métro et j'étais très fatiguée.",
+    "Julien: Et alors?",
+    "Manon: Dès que je me suis assise, je me suis endormie. Quand je me suis réveillée, j'étais à la dernière station de la ligne!",
+    "Julien: Quelle frayeur! Et qu'est-ce que tu as fait?",
+    "Manon: J'ai pris un autre métro pour rentrer. À ce moment-là, je me suis rendu compte que j'avais oublié mon portable sur le siège.",
+    "Julien: Non! Et tu l'as perdu?",
+    "Manon: Non. Finalement, une dame l'a trouvé et elle me l'a rendu à la station. Quelle surprise!"
+   ]
+  },
+  "fr.stim.b1-u3-message": {
+   "setting": "Pauline le escribe a su amiga Lucie al día siguiente de un momento incómodo.",
+   "lines": [
+    "Salut, Lucie! Tu ne vas pas croire ce qui m'est arrivé hier.",
+    "J'étais dans un café à Bordeaux et j'ai vu un grand garçon avec une chemise bleue.",
+    "J'ai pensé que c'était mon voisin Antoine, alors je lui ai fait la bise et je lui ai dit: «Salut! Qu'est-ce que tu fais ici?»",
+    "Le garçon m'a regardée, très sérieux: ce n'était pas Antoine!",
+    "À ce moment-là, je me suis rendu compte que je m'étais trompée et j'étais très gênée.",
+    "Heureusement, il était très sympa et finalement, on a ri ensemble.",
+    "Quelle histoire! Je te raconte tout samedi. Bises, Pauline"
+   ]
+  },
+  "fr.stim.b1-u3-mariage": {
+   "setting": "Gaëlle cuenta una historia de familia en las redes sociales.",
+   "lines": [
+    "Samedi dernier, c'était le mariage de ma sœur en Bretagne.",
+    "Il faisait beau et tout était parfait.",
+    "Quand nous sommes arrivés à l'église, mon frère s'est rendu compte qu'il avait oublié les alliances à l'hôtel.",
+    "À ce moment-là, ma sœur a presque pleuré et personne ne savait quoi faire.",
+    "Mon frère a pris un taxi et il est enfin revenu avec les alliances une heure après.",
+    "Finalement, le mariage a commencé en retard, mais c'était une fête inoubliable.",
+    "Maintenant, à chaque fête de famille, on raconte l'histoire des alliances et on rit beaucoup."
+   ]
+  }
+ }
+}

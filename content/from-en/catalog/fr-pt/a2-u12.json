@@ -1,0 +1,1589 @@
+{
+ "unit": "a2-u12",
+ "level": "A2",
+ "titleTarget": "Opinions et problèmes",
+ "strings": [
+  {
+   "id": "c94470af14",
+   "es": "Opiniones, problemas y soluciones",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Opinions et problèmes"
+  },
+  {
+   "id": "8edb2afcae",
+   "es": "Dar la opinión (à mon avis, je pense que, je suis d'accord), aconsejar con el condicional (tu devrais, on pourrait), si + presente → futuro, reclamar (ça ne marche pas) y discurso indirecto (il dit que). Donc, pourtant, enfin.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "5dd3f0fb1e",
+   "es": "Puedes dar tu opinión y decir si estás de acuerdo, aconsejar y proponer soluciones, hablar de lo que vas a hacer según el clima, reclamar en un negocio cuando algo no funciona y contar lo que te dijo otra persona.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "695d5470d9",
+   "es": "Condicional para aconsejar · si + presente · il dit que",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "2fb62457d1",
+   "es": "Para aconsejar o proponer se usa el condicional: tu devrais + infinitivo (deberías), on pourrait + infinitivo (podríamos), j'aimerais (me gustaría); la terminación -ais / -ait suena como la è de mère. Para una hipótesis sobre el futuro: si + presente y después futuro: S'il pleut, on restera à la maison (nunca futuro después de si). Si se elide sólo delante de il / ils: s'il, pero si elle. Para contar lo que dijo otro: il dit que + presente; en pasado, elle m'a dit que y el presente pasa a imperfecto: «C'est fermé» → Elle m'a dit que c'était fermé. Ojo: tener razón es avoir raison: tu as raison.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "3796400d4c",
+   "es": "¿Estás cansado? Deberías dormir.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Tu es fatigué? Tu devrais dormir."
+  },
+  {
+   "id": "0bcc74d335",
+   "es": "Si llueve, nos vamos a quedar en casa.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "S'il pleut, on restera à la maison."
+  },
+  {
+   "id": "818bb59abf",
+   "es": "Me dijo que estaba cerrado.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Elle m'a dit que c'était fermé."
+  },
+  {
+   "id": "275c4a95d3",
+   "es": "en mi opinión",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "à mon avis"
+  },
+  {
+   "id": "08bf689a6f",
+   "es": "para mí",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "à mon avis"
+  },
+  {
+   "id": "5c382904d8",
+   "es": "a mi parecer",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "à mon avis"
+  },
+  {
+   "id": "404ff5c960",
+   "es": "En mi opinión, es una buena idea.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "À mon avis, c'est une bonne idée."
+  },
+  {
+   "id": "ab1bc88258",
+   "es": "creo que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "je pense que"
+  },
+  {
+   "id": "76739e4e81",
+   "es": "pienso que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je pense que"
+  },
+  {
+   "id": "dc176438a8",
+   "es": "Creo que tienes razón.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Je pense que tu as raison."
+  },
+  {
+   "id": "ce27501f06",
+   "es": "estoy de acuerdo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "je suis d'accord"
+  },
+  {
+   "id": "38a5a82769",
+   "es": "Estoy de acuerdo contigo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je suis d'accord avec toi."
+  },
+  {
+   "id": "62f2650a40",
+   "es": "deberías",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "tu devrais"
+  },
+  {
+   "id": "e6894ae0a7",
+   "es": "tendrías que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tu devrais"
+  },
+  {
+   "id": "7f0bda8e89",
+   "es": "podríamos",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "on pourrait"
+  },
+  {
+   "id": "b354b35d9b",
+   "es": "Podríamos ir al cine esta noche.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "On pourrait aller au cinéma ce soir."
+  },
+  {
+   "id": "4d01d0ecc9",
+   "es": "si llueve",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "s'il pleut"
+  },
+  {
+   "id": "c38e30ff24",
+   "es": "así que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "donc"
+  },
+  {
+   "id": "a8f8b18794",
+   "es": "por lo tanto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "donc"
+  },
+  {
+   "id": "2a38002165",
+   "es": "Hace frío, así que me quedo en casa.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Il fait froid, donc je reste à la maison."
+  },
+  {
+   "id": "e98bc86c88",
+   "es": "sin embargo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "pourtant"
+  },
+  {
+   "id": "c5482f55ba",
+   "es": "aun así",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "pourtant"
+  },
+  {
+   "id": "62b2c9b426",
+   "es": "Llueve. Sin embargo, Léa va a la playa.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Il pleut. Pourtant, Léa va à la plage."
+  },
+  {
+   "id": "de0ff9ecc4",
+   "es": "por fin",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "enfin"
+  },
+  {
+   "id": "bc65fe9945",
+   "es": "finalmente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "enfin"
+  },
+  {
+   "id": "d3563e00f4",
+   "es": "¡Por fin una buena noticia!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Enfin une bonne nouvelle!"
+  },
+  {
+   "id": "972d9b3126",
+   "es": "no funciona",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ça ne marche pas"
+  },
+  {
+   "id": "13c22544f9",
+   "es": "No funciona: la pantalla está negra.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ça ne marche pas: l'écran est noir."
+  },
+  {
+   "id": "d640e91a47",
+   "es": "el problema",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "le problème"
+  },
+  {
+   "id": "b7ca71490c",
+   "es": "Hay un problema con mi computadora.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Il y a un problème avec mon ordinateur."
+  },
+  {
+   "id": "da2b8031ea",
+   "es": "la solución",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la solution"
+  },
+  {
+   "id": "e73d00e565",
+   "es": "Podríamos encontrar una solución juntos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "On pourrait trouver une solution ensemble."
+  },
+  {
+   "id": "f57c734c38",
+   "es": "devolver el dinero",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "rembourser"
+  },
+  {
+   "id": "49a4b6a0c6",
+   "es": "reembolsar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "rembourser"
+  },
+  {
+   "id": "aea9212911",
+   "es": "devolver la plata",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "rembourser"
+  },
+  {
+   "id": "3c88542703",
+   "es": "¿Podría devolverme el dinero, por favor?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Pourriez-vous me rembourser, s'il vous plaît?"
+  },
+  {
+   "id": "663bcded25",
+   "es": "dice que",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "il dit que"
+  },
+  {
+   "id": "7da6d91fc1",
+   "es": "él dice que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "il dit que"
+  },
+  {
+   "id": "74ff558829",
+   "es": "Hugo dice que está enfermo.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Hugo dit qu'il est malade."
+  },
+  {
+   "id": "9a71388952",
+   "es": "me dijo que",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "elle m'a dit que"
+  },
+  {
+   "id": "ae86a08bdf",
+   "es": "ella me dijo que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "elle m'a dit que"
+  },
+  {
+   "id": "8b6af852f9",
+   "es": "la ventaja",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "l'avantage"
+  },
+  {
+   "id": "731d6f47db",
+   "es": "La bici tiene una ventaja: es barata.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Le vélo a un avantage: c'est bon marché."
+  },
+  {
+   "id": "737f03689b",
+   "es": "la desventaja",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "l'inconvénient"
+  },
+  {
+   "id": "06ad4742b0",
+   "es": "el inconveniente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "l'inconvénient"
+  },
+  {
+   "id": "c8f140c7b7",
+   "es": "La desventaja es la lluvia.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "L'inconvénient, c'est la pluie."
+  },
+  {
+   "id": "4041f8613e",
+   "es": "À mon avis…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "589d0c8a04",
+   "es": "Dar tu opinión, decir si estás de acuerdo y hablar de ventajas y desventajas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7cbec32a2e",
+   "es": "Para dar tu opinión: à mon avis (en mi opinión) o je pense que + frase (creo que). Para responder: je suis d'accord o je ne suis pas d'accord, y con alguien, avec: je suis d'accord avec toi. Tener razón es avoir raison: tu as raison, nunca «tu es raison». L'avantage y l'inconvénient son masculinos: un avantage. Liaison: en mon‿avis la n de mon se une a avis.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "cd3e4bcf59",
+   "es": "En mi opinión, el tren es mejor que el avión.",
+   "kinds": [
+    "example"
+   ],
+   "target": "À mon avis, le train est meilleur que l'avion."
+  },
+  {
+   "id": "edf9204ba9",
+   "es": "Das tu opinión con à mon avis y je pense que.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "28cf855290",
+   "es": "Dices je suis d'accord o je ne suis pas d'accord y nombras ventajas y desventajas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ae38e948e0",
+   "es": "¿Qué significa «à mon avis»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7915784453",
+   "es": "En mon avis se oye la n de mon unida a avis (liaison). Trop es demasiado; très, muy.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "À mon avis, c'est trop cher."
+  },
+  {
+   "id": "0f99c0618c",
+   "es": "Tener razón es avoir raison: tu as raison, nunca «tu es raison».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "as"
+  },
+  {
+   "id": "e41c3e0b24",
+   "es": "No estoy de acuerdo contigo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je ne suis pas d'accord avec toi."
+  },
+  {
+   "id": "d89d8083f8",
+   "es": "Estar de acuerdo con alguien: être d'accord avec quelqu'un.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "avec"
+  },
+  {
+   "id": "f877003ac7",
+   "es": "Que sea barato es una ventaja (un avantage), no una desventaja (un inconvénient).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "avantage"
+  },
+  {
+   "id": "2d6c361bdb",
+   "es": "Nicolas responde en un foro a la pregunta «¿Ciudad o campo?».",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a2-u12-forum"
+  },
+  {
+   "id": "f54043dfe4",
+   "es": "¿Qué ventajas tiene el campo, según Nicolas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u12-forum"
+  },
+  {
+   "id": "24d33c709e",
+   "es": "Es tranquilo y se come bien.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u12-forum"
+  },
+  {
+   "id": "e34ba1d38f",
+   "es": "Hay muchos trenes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5418601a73",
+   "es": "Hay más trabajo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "df0a5e75bf",
+   "es": "Es más barato que la ciudad.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e8aaab2898",
+   "es": "Escribe «À mon avis, la campagne a beaucoup d'avantages: c'est calme et on mange bien».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u12-forum"
+  },
+  {
+   "id": "14873b67de",
+   "es": "¿Qué opina Nicolas de lo que piensa su hermano?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u12-forum"
+  },
+  {
+   "id": "a39f941aab",
+   "es": "Está de acuerdo, pero prefiere el campo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u12-forum"
+  },
+  {
+   "id": "89c9eec1b7",
+   "es": "No está de acuerdo con él.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ac44ece9a3",
+   "es": "Cree que la ciudad es mejor para vivir.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "408c464bd1",
+   "es": "Piensa que el transporte es bueno en el campo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "50e2e61ce9",
+   "es": "El hermano piensa que la ciudad es mejor para el trabajo y Nicolas dice «Je suis d'accord avec lui, mais je préfère la campagne».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u12-forum"
+  },
+  {
+   "id": "f1327ae3eb",
+   "es": "¿Estás de acuerdo conmigo? (Responde que sí, que estás de acuerdo con él o ella.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu es d'accord avec moi?"
+  },
+  {
+   "id": "4afb09cebd",
+   "es": "Tu devrais…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "42146945a4",
+   "es": "Aconsejar y proponer soluciones con el condicional.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9963e69172",
+   "es": "Para aconsejar se usa el condicional: tu devrais + infinitivo (deberías) y, con vous, vous devriez. Para proponer algo: on pourrait + infinitivo (podríamos). Tu devrais es un consejo; tu dois, una obligación (tienes que). El condicional termina en -ais / -ait (devrais, pourrait, aimerais) y esa terminación suena como la è de mère: on pourrait no suena igual que on peut. Le problème es masculino, como en español, y la solution, femenino.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b5d7d3f79e",
+   "es": "Aconsejas con tu devrais o vous devriez + infinitivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d5c302244a",
+   "es": "Propones una solución con on pourrait + infinitivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "380271154e",
+   "es": "¿Qué significa «tu devrais»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "485565c3ed",
+   "es": "Tu devrais es un consejo (deberías); tu dois, una obligación.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tu devrais"
+  },
+  {
+   "id": "6ab89bad62",
+   "es": "Escucha el final: pourrait termina con el sonido de la è (condicional); peut no.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "On pourrait partir demain."
+  },
+  {
+   "id": "e9f07caf6f",
+   "es": "¿Te duele la cabeza? Deberías tomar un remedio.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu as mal à la tête? Tu devrais prendre un médicament."
+  },
+  {
+   "id": "7abbfd3ba0",
+   "es": "Con tu: tu devrais (-ais). Devrait va con il y devriez con vous.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "devrais"
+  },
+  {
+   "id": "704cc246ab",
+   "es": "Hace buen tiempo. ¡Podríamos ir a la playa!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il fait beau. On pourrait aller à la plage!"
+  },
+  {
+   "id": "07f333cb6f",
+   "es": "On va con la forma de il: on pourrait (-ait).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pourrait"
+  },
+  {
+   "id": "b91784a123",
+   "es": "Le problème es masculino, como en español: un problème. La solution es femenino.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "problème"
+  },
+  {
+   "id": "64542729ec",
+   "es": "Hugo le cuenta un problema a su amiga Léa.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a2-u12-voisin"
+  },
+  {
+   "id": "17c53b163b",
+   "es": "¿Cuál es el problema de Hugo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u12-voisin"
+  },
+  {
+   "id": "d014e5b1e0",
+   "es": "Su vecino toca la guitarra todas las noches.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u12-voisin"
+  },
+  {
+   "id": "067ce2adb1",
+   "es": "Su vecino escucha música todo el día.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dd778e297d",
+   "es": "Su guitarra no funciona.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "35fd261448",
+   "es": "Su vecino no le habla.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2a5269d332",
+   "es": "Hugo dice «J'ai un problème: mon voisin joue de la guitare tous les soirs».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u12-voisin"
+  },
+  {
+   "id": "6d8d35bffb",
+   "es": "¿Qué solución propone Léa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u12-voisin"
+  },
+  {
+   "id": "d3522ba42c",
+   "es": "Que el vecino toque por la tarde.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u12-voisin"
+  },
+  {
+   "id": "88c00d6be5",
+   "es": "Que Hugo se mude.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f72ff79e89",
+   "es": "Llamar a la policía.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0ec43edfac",
+   "es": "Que Hugo toque con el vecino.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9e7c9cdd16",
+   "es": "Léa dice «on pourrait trouver une solution ensemble: il pourrait jouer l'après-midi».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u12-voisin"
+  },
+  {
+   "id": "13c96e0322",
+   "es": "Deberías llamar a tu mamá.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Tu devrais appeler ta mère."
+  },
+  {
+   "id": "2969d5166f",
+   "es": "¿Qué hacemos esta noche? (Propón ir al cine.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce qu'on fait ce soir?"
+  },
+  {
+   "id": "9b99913ea8",
+   "es": "S'il pleut…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c4d9c8882a",
+   "es": "Decir qué vas a hacer según lo que pase, con si + presente y futuro.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7a3f5441fc",
+   "es": "Para una hipótesis sobre el futuro: si + presente y después futuro: S'il pleut, on restera à la maison. Después de si nunca va futuro: «si il pleuvra» está mal. Si pierde la i sólo delante de il e ils (s'il, s'ils), pero si elle. Ya viste algunos futuros: j'irai, je ferai, ce sera. Donc es así que o por lo tanto: une consecuencia: Il fait froid, donc je reste à la maison.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1d87259219",
+   "es": "Si mañana hace buen tiempo, voy a ir a la playa.",
+   "kinds": [
+    "example"
+   ],
+   "target": "S'il fait beau demain, j'irai à la plage."
+  },
+  {
+   "id": "74a1b6e5bd",
+   "es": "Haces planes condicionados con si + presente y futuro: s'il pleut, on restera…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6ed1fac369",
+   "es": "Unes una causa y su consecuencia con donc.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1aec8301b6",
+   "es": "¿Qué significa «s'il pleut»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7e8927f333",
+   "es": "¿Qué significa «donc»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "32148ceb8d",
+   "es": "Donc anuncia una consecuencia; parce que, una causa.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "donc"
+  },
+  {
+   "id": "8a1d9b7e50",
+   "es": "Si llueve mañana, nos vamos a quedar en casa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "S'il pleut demain, on restera à la maison."
+  },
+  {
+   "id": "a0476edb2a",
+   "es": "Si + presente (il pleut) y después futuro: on restera. El pasado no sirve para un plan.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "restera"
+  },
+  {
+   "id": "4cfcf21ef5",
+   "es": "Si el sábado hace buen tiempo, voy a ir a la playa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "S'il fait beau samedi, j'irai à la plage."
+  },
+  {
+   "id": "9b574ed4c8",
+   "es": "Después de si va presente, nunca futuro: s'il fait beau (no «s'il fera»). Con il, fait.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fait"
+  },
+  {
+   "id": "82430279f1",
+   "es": "En s'il la i de si desaparece y la s se pega a il: escucha esa s al principio.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "S'il pleut, je prendrai le bus."
+  },
+  {
+   "id": "d0d80bb299",
+   "es": "Quedarse en casa es la consecuencia del frío: donc.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "donc"
+  },
+  {
+   "id": "e5ee3feebc",
+   "es": "Nos vamos a quedar en casa si llueve.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "On restera à la maison s'il pleut."
+  },
+  {
+   "id": "d712ed0d0d",
+   "es": "Si llueve, voy a tomar el autobús.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "S'il pleut, je prendrai le bus."
+  },
+  {
+   "id": "c9b195e087",
+   "es": "¿Qué vas a hacer si mañana llueve? (Responde que te vas a quedar en casa.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce que tu feras s'il pleut demain?"
+  },
+  {
+   "id": "de83f62687",
+   "es": "Ça ne marche pas",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "588c90e29f",
+   "es": "Reclamar en un negocio cuando algo no funciona y pedir que te devuelvan el dinero.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6445be4e93",
+   "es": "Marcher es caminar, pero con un aparato es funcionar: ça ne marche pas (no funciona), mon portable ne marche pas. Para reclamar, con vous y cortesía: Bonjour, monsieur. Pourriez-vous me rembourser? (¿podría devolverme el dinero?). Enfin es por fin (Enfin une bonne nouvelle!) o finalmente al terminar una lista: d'abord…, ensuite…, enfin…",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "95b374e4b3",
+   "es": "Buenos días, señor. Mi celular no funciona.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Bonjour, monsieur. Mon portable ne marche pas."
+  },
+  {
+   "id": "01b6297813",
+   "es": "Explicas el problema con ça ne marche pas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "dadc914c2c",
+   "es": "Pides con cortesía que te devuelvan el dinero con pourriez-vous me rembourser?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "21e31d514f",
+   "es": "¿Qué significa «ça ne marche pas»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b5f88dde76",
+   "es": "no me gusta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cfb68b4bb7",
+   "es": "no hay problema",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "97307eeac2",
+   "es": "Marcher es caminar, pero con un aparato es funcionar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ça ne marche pas"
+  },
+  {
+   "id": "00f17bb4ae",
+   "es": "¿Qué significa «rembourser»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ea254b9279",
+   "es": "Mi celular no funciona: la pantalla está negra.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mon portable ne marche pas: l'écran est noir."
+  },
+  {
+   "id": "16320f3299",
+   "es": "Con un sujeto singular (mon portable): ne marche pas.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "marche"
+  },
+  {
+   "id": "624ffd88b2",
+   "es": "Escucha el ne y la palabra marche. Ojo: ça marche! también significa «¡vale!, de acuerdo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Ça ne marche pas."
+  },
+  {
+   "id": "3a66cbc6d7",
+   "es": "Después de pourriez-vous va el infinitivo: rembourser. Payer es pagar, no devolver.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "rembourser"
+  },
+  {
+   "id": "1d6cb5f6e6",
+   "es": "Primero llamé. Después mandé un mail. ¡Por fin me devolvieron el dinero!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "D'abord, j'ai appelé. Ensuite, j'ai envoyé un mail. Enfin, ils m'ont remboursé!"
+  },
+  {
+   "id": "442e9b1b93",
+   "es": "Después de d'abord y ensuite, el último paso va con enfin (por fin).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Enfin"
+  },
+  {
+   "id": "bccc61f32d",
+   "es": "Julie vuelve a la tienda donde compró una computadora.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a2-u12-magasin"
+  },
+  {
+   "id": "90592f83ea",
+   "es": "¿Qué problema tiene la computadora de Julie?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u12-magasin"
+  },
+  {
+   "id": "fe1214f4fe",
+   "es": "La pantalla queda negra.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u12-magasin"
+  },
+  {
+   "id": "7fa73c9228",
+   "es": "No prende el teclado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5cdec4c0e9",
+   "es": "Es muy lenta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ad555ac0b8",
+   "es": "No tiene sonido.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "37b1ea8f3e",
+   "es": "Julie dice que no funciona («il ne marche pas») y explica «L'écran reste noir».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u12-magasin"
+  },
+  {
+   "id": "a844780f8f",
+   "es": "¿Qué hace el vendedor?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u12-magasin"
+  },
+  {
+   "id": "463c6f371d",
+   "es": "Le devuelve el dinero.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u12-magasin"
+  },
+  {
+   "id": "89c972380b",
+   "es": "Le da otra computadora.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "25c587cb8d",
+   "es": "Le dice que vuelva el sábado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ecc816032d",
+   "es": "Le pide que llame por teléfono.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8c413ddcfe",
+   "es": "Marc dice «pas de problème, madame. Je vous rembourse» y Julie responde «Enfin une bonne nouvelle!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u12-magasin"
+  },
+  {
+   "id": "286e061bcd",
+   "es": "Buenos días, señora. ¿Cuál es el problema? (Responde que tu celular no funciona.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Bonjour, madame. Quel est le problème?"
+  },
+  {
+   "id": "db0f1acc90",
+   "es": "Il dit que…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5c7d125c41",
+   "es": "Contar lo que dijo otra persona y marcar un contraste con pourtant.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "73d2e86cc9",
+   "es": "Para contar lo que dice otro: il dit que / elle dit que + frase; que se vuelve qu' delante de vocal: Hugo dit qu'il est malade. En pasado, elle m'a dit que (me dijo que) y el presente pasa a imperfecto: «C'est fermé» → Elle m'a dit que c'était fermé. En il dit la t no suena; en ils disent se oye una z. Pourtant es sin embargo o aun así: marca algo que no esperabas.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "125fdb97de",
+   "es": "Cuentas lo que dice o dijo otra persona con il dit que y elle m'a dit que.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "14ed9150c5",
+   "es": "Marcas un contraste con pourtant.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a64bfd7518",
+   "es": "¿Qué significa «pourtant»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d5d6e87247",
+   "es": "¿Qué significa «elle m'a dit que»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "77a7cd45e5",
+   "es": "le dije que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f8d8bc7ac5",
+   "es": "En ils disent se oye una z antes de que; en il dit y elle dit, la t final no suena.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Ils disent que le musée est fermé."
+  },
+  {
+   "id": "bd7904a537",
+   "es": "Con il o con un nombre (Hugo): il dit. Je dis, ils disent.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dit"
+  },
+  {
+   "id": "a031e8d1d0",
+   "es": "Léa me dijo que el museo estaba cerrado.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Léa m'a dit que le musée était fermé."
+  },
+  {
+   "id": "4275f67979",
+   "es": "Después de m'a dit que, el presente pasa a imperfecto: «c'est fermé» → était fermé.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "était"
+  },
+  {
+   "id": "50f1b8aece",
+   "es": "Ir a la playa con lluvia es algo inesperado: pourtant. Donc anunciaría una consecuencia.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Pourtant"
+  },
+  {
+   "id": "41ea92e54f",
+   "es": "Julie le escribe a Claire sobre la fiesta del sábado.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a2-u12-message"
+  },
+  {
+   "id": "da84b257d9",
+   "es": "¿Qué dice Thomas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u12-message"
+  },
+  {
+   "id": "b1ea4bf8e3",
+   "es": "Que no puede venir el sábado porque está enfermo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u12-message"
+  },
+  {
+   "id": "ceedb57fda",
+   "es": "Que va a llegar tarde el sábado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6834e4854f",
+   "es": "Que no quiere ir a la fiesta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "db09f5d8fc",
+   "es": "Que está en forma.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ed7f638bf2",
+   "es": "Julie escribe «Il dit qu'il ne peut pas venir samedi: il est malade».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u12-message"
+  },
+  {
+   "id": "cb9915e9b3",
+   "es": "¿Por qué le sorprende a Julie?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u12-message"
+  },
+  {
+   "id": "a216254107",
+   "es": "Porque ayer Thomas le dijo que estaba en forma.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u12-message"
+  },
+  {
+   "id": "6c0b151a62",
+   "es": "Porque Thomas nunca se enferma.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "364456de50",
+   "es": "Porque Thomas organizó la fiesta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2d13a8cd52",
+   "es": "Porque Claire también está enferma.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "36f3fd2063",
+   "es": "Escribe «Pourtant, hier, il m'a dit qu'il était en forme!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u12-message"
+  },
+  {
+   "id": "0a2843a68b",
+   "es": "Me dijo que estaba cansado.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Il m'a dit qu'il était fatigué."
+  },
+  {
+   "id": "cd85439a59",
+   "es": "¿Qué dice Thomas? (Responde que dice que está enfermo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce que Thomas dit?"
+  },
+  {
+   "id": "3d0db8e222",
+   "es": "Tu opinión",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "b3c7c5d130",
+   "es": "Cuenta un problema de tu ciudad, tu trabajo o tu casa, dá tu opinión y propón una solución.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "d168f7b718",
+   "es": "Das tu opinión (à mon avis, je pense que…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "5e4de22425",
+   "es": "Propones una solución (on pourrait…, tu devrais…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "db11631eac",
+   "es": "Doy mi opinión con à mon avis o je pense que.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "3940cc4ecf",
+   "es": "Propongo con el condicional: on pourrait, tu devrais.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "3bf3c64de5",
+   "es": "Texto libre: un día que no olvidas",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "8966245b7e",
+   "es": "Cuenta un día especial de tu vida: dónde estabas, cómo era todo, qué pasó y qué piensas hoy de ese día. No hay respuesta correcta: compara con el modelo y revisa la lista.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "f7d47ff0ba",
+   "es": "la torre Eiffel",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "la tour Eiffel"
+  },
+  {
+   "id": "8bfe9b837e",
+   "es": "Pista: la escena en imparfait (il pleuvait, j'étais…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "02256174ac",
+   "es": "Pista: tu opinión de hoy (à mon avis, je pense que…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "42640bcea2",
+   "es": "Pista: unas 70 palabras",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "380079d985",
+   "es": "Describo la escena en imparfait y cuento los hechos en passé composé.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "d271082415",
+   "es": "Uso conectores (soudain, ensuite, heureusement).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "1dfb7d601a",
+   "es": "Termino con mi opinión de hoy.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "fr.stim.a2-u12-forum": {
+   "setting": "Nicolas responde en un foro a la pregunta «¿Ciudad o campo?».",
+   "lines": [
+    "À mon avis, la campagne a beaucoup d'avantages: c'est calme et on mange bien.",
+    "L'inconvénient, c'est le transport: il n'y a pas de train et le bus passe rarement.",
+    "Mon frère pense que la ville est meilleure pour le travail.",
+    "Je suis d'accord avec lui, mais je préfère la campagne."
+   ]
+  },
+  "fr.stim.a2-u12-voisin": {
+   "setting": "Hugo le cuenta un problema a su amiga Léa.",
+   "lines": [
+    "Hugo: J'ai un problème: mon voisin joue de la guitare tous les soirs.",
+    "Léa: Tu devrais lui parler.",
+    "Hugo: Je lui ai parlé, mais il continue.",
+    "Léa: Alors on pourrait trouver une solution ensemble: il pourrait jouer l'après-midi.",
+    "Hugo: Bonne idée! Je vais lui écrire un message."
+   ]
+  },
+  "fr.stim.a2-u12-magasin": {
+   "setting": "Julie vuelve a la tienda donde compró una computadora.",
+   "lines": [
+    "Julie: Bonjour, monsieur. J'ai acheté cet ordinateur samedi, mais il ne marche pas.",
+    "Marc: Quel est le problème?",
+    "Julie: L'écran reste noir. Pourriez-vous me rembourser?",
+    "Marc: Vous avez le ticket?",
+    "Julie: Oui, le ticket est dans mon sac.",
+    "Marc: Alors, pas de problème, madame. Je vous rembourse.",
+    "Julie: Enfin une bonne nouvelle!"
+   ]
+  },
+  "fr.stim.a2-u12-message": {
+   "setting": "Julie le escribe a Claire sobre la fiesta del sábado.",
+   "lines": [
+    "Salut, Claire! J'ai parlé avec Thomas.",
+    "Il dit qu'il ne peut pas venir samedi: il est malade.",
+    "Pourtant, hier, il m'a dit qu'il était en forme!",
+    "À mon avis, il est fatigué. Donc on pourrait faire la fête dimanche. Tu es d'accord?",
+    "Julie"
+   ]
+  }
+ }
+}

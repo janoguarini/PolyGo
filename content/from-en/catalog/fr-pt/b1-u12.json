@@ -1,0 +1,1799 @@
+{
+ "unit": "b1-u12",
+ "level": "B1",
+ "titleTarget": "Problèmes et solutions",
+ "strings": [
+  {
+   "id": "40cb2b2d28",
+   "es": "Problemas y soluciones",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Problèmes et solutions"
+  },
+  {
+   "id": "1d61d43802",
+   "es": "Explicar un problema con un aparato o un servicio (en panne, abîmé), suponer la causa (peut-être, sans doute), unir ideas con puisque, c'est pourquoi, malgré, même si y bien que, presentar un reclamo formal y negociar una solución.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "36f9a4f70b",
+   "es": "Puedes explicar un problema, suponer su causa, presentar un reclamo formal por teléfono o por escrito y negociar una solución con cortesía.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "7fec67c78b",
+   "es": "Puisque, c'est pourquoi · malgré, même si, bien que · peut-être, sans doute",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "e66738baa1",
+   "es": "Causa: puisque (ya que) presenta una causa que los dos conocen: puisque tu es malade, reste à la maison; delante de il / elle se elide: puisqu'il. Consecuencia: c'est pourquoi (por eso), un poco más formal que donc: le vol était en retard, c'est pourquoi je suis arrivé tard. Concesión, con tres construcciones distintas: malgré + sustantivo (malgré la pluie, a pesar de la lluvia); même si + indicativo, aunque en español uses subjuntivo (même s'il pleut = aunque llueva; même si se elide sólo con il / ils: même s'il); bien que + subjonctif, como aunque + subjuntivo en español (bien que ce soit cher = aunque sea caro, con soit y aie de U5). Probabilidad: peut-être (quizás) y sans doute, que es un falso amigo: no significa «sin duda» (eso es sans aucun doute) sino «seguramente»; también probablement. Reclamo formal: Madame, Monsieur, / Je vous écris pour me plaindre de… / Je souhaiterais être remboursé(e) (conditionnel de cortesía) / Je vous prie d'agréer, Madame, Monsieur, mes salutations distinguées (fórmula fija de cierre; más simple: Cordialement).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "aaade08926",
+   "es": "Ya que la computadora está en garantía, el técnico la va a reparar.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Puisque l'ordinateur est sous garantie, le technicien va le réparer."
+  },
+  {
+   "id": "95b2238ee1",
+   "es": "Aunque sea caro, lo voy a reparar.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Bien que ce soit cher, je vais le réparer."
+  },
+  {
+   "id": "697776c70d",
+   "es": "Le escribo para quejarme del ruido.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Je vous écris pour me plaindre du bruit."
+  },
+  {
+   "id": "6a75fd81bb",
+   "es": "descompuesto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "en panne"
+  },
+  {
+   "id": "207657a9aa",
+   "es": "averiado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "en panne"
+  },
+  {
+   "id": "d6eac53705",
+   "es": "que no funciona",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "en panne"
+  },
+  {
+   "id": "1595d07029",
+   "es": "descompuesta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "en panne"
+  },
+  {
+   "id": "b5021ac131",
+   "es": "Mi auto está descompuesto.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Ma voiture est en panne."
+  },
+  {
+   "id": "4d6fb6eae3",
+   "es": "dañado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "abîmé"
+  },
+  {
+   "id": "0382f1cd5a",
+   "es": "estropeado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "abîmé"
+  },
+  {
+   "id": "fcad8fd12c",
+   "es": "arruinado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "abîmé"
+  },
+  {
+   "id": "aab81816e0",
+   "es": "dañada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "abîmé"
+  },
+  {
+   "id": "814b29324d",
+   "es": "La maleta llegó dañada.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "La valise est arrivée abîmée."
+  },
+  {
+   "id": "1275f7f105",
+   "es": "reparar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "réparer"
+  },
+  {
+   "id": "df348514de",
+   "es": "arreglar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "réparer"
+  },
+  {
+   "id": "44da6f8c94",
+   "es": "El técnico va a reparar la computadora.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le technicien va réparer l'ordinateur."
+  },
+  {
+   "id": "ddbc2243ce",
+   "es": "el técnico",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "le technicien"
+  },
+  {
+   "id": "413c2bade2",
+   "es": "la técnica",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le technicien"
+  },
+  {
+   "id": "f210842ef9",
+   "es": "Un técnico va a venir mañana por la mañana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Un technicien va venir demain matin."
+  },
+  {
+   "id": "cc30e3b1e1",
+   "es": "el servicio al cliente",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "le service client"
+  },
+  {
+   "id": "b2e5911bab",
+   "es": "la atención al cliente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le service client"
+  },
+  {
+   "id": "ba0a45d50b",
+   "es": "Llamé al servicio al cliente.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "J'ai appelé le service client."
+  },
+  {
+   "id": "bca1c5906f",
+   "es": "quizás",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "peut-être"
+  },
+  {
+   "id": "7689da0297",
+   "es": "tal vez",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "peut-être"
+  },
+  {
+   "id": "b140b42f6c",
+   "es": "quizá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "peut-être"
+  },
+  {
+   "id": "39f3fe3fb1",
+   "es": "a lo mejor",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "peut-être"
+  },
+  {
+   "id": "34d3f80d58",
+   "es": "Quizás está enfermo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il est peut-être malade."
+  },
+  {
+   "id": "e7bd822666",
+   "es": "seguramente",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "sans doute"
+  },
+  {
+   "id": "e9588514ac",
+   "es": "probablemente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sans doute"
+  },
+  {
+   "id": "525694438f",
+   "es": "Seguramente está atrasado.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Il est sans doute en retard."
+  },
+  {
+   "id": "2b26fc86ef",
+   "es": "ya que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "puisque"
+  },
+  {
+   "id": "5db4206ea0",
+   "es": "puesto que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "puisque"
+  },
+  {
+   "id": "bba3f5461d",
+   "es": "Ya que estás enfermo, quédate en casa.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Puisque tu es malade, reste à la maison."
+  },
+  {
+   "id": "9410b07246",
+   "es": "por eso",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "c'est pourquoi"
+  },
+  {
+   "id": "eed0ede56f",
+   "es": "por esa razón",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "c'est pourquoi"
+  },
+  {
+   "id": "043c342f7d",
+   "es": "es por eso que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "c'est pourquoi"
+  },
+  {
+   "id": "677aeafda3",
+   "es": "Mi vuelo estaba atrasado, por eso llegué tarde.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Mon vol était en retard, c'est pourquoi je suis arrivé tard."
+  },
+  {
+   "id": "706250bc2b",
+   "es": "la garantía",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la garantie"
+  },
+  {
+   "id": "b72e64a21a",
+   "es": "Mi celular todavía está en garantía.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Mon portable est encore sous garantie."
+  },
+  {
+   "id": "46e062d5da",
+   "es": "el reclamo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la réclamation"
+  },
+  {
+   "id": "56c620ec51",
+   "es": "la queja",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la réclamation"
+  },
+  {
+   "id": "d9126977f2",
+   "es": "la reclamación",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la réclamation"
+  },
+  {
+   "id": "2e01fecd4c",
+   "es": "Hice un reclamo al servicio al cliente.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'ai fait une réclamation au service client."
+  },
+  {
+   "id": "a2b189196c",
+   "es": "reclamar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "se plaindre"
+  },
+  {
+   "id": "6fc06b0c49",
+   "es": "el reembolso",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "le remboursement"
+  },
+  {
+   "id": "ca94d20e54",
+   "es": "la devolución del dinero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le remboursement"
+  },
+  {
+   "id": "4c333ec20b",
+   "es": "Quisiera un reembolso, por favor.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Je voudrais un remboursement, s'il vous plaît."
+  },
+  {
+   "id": "439c363507",
+   "es": "resolver",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "résoudre"
+  },
+  {
+   "id": "89ade739ff",
+   "es": "solucionar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "résoudre"
+  },
+  {
+   "id": "231280a617",
+   "es": "Vamos a resolver este problema juntos.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "On va résoudre ce problème ensemble."
+  },
+  {
+   "id": "83b5f381c8",
+   "es": "aunque",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "bien que"
+  },
+  {
+   "id": "d320086613",
+   "es": "a pesar de que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "bien que"
+  },
+  {
+   "id": "6eb118e203",
+   "es": "Aunque sea caro, lo compro.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Bien que ce soit cher, je l'achète."
+  },
+  {
+   "id": "cf0c75b406",
+   "es": "aun si",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "même si"
+  },
+  {
+   "id": "c9dde664cf",
+   "es": "incluso si",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "même si"
+  },
+  {
+   "id": "723e96c1b6",
+   "es": "Aunque llueva, vamos a la playa.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Même s'il pleut, on va à la plage."
+  },
+  {
+   "id": "1c389cb155",
+   "es": "a pesar de",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "malgré"
+  },
+  {
+   "id": "5d3436d463",
+   "es": "pese a",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "malgré"
+  },
+  {
+   "id": "1165aa3d6e",
+   "es": "A pesar de la lluvia, vamos a la playa.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Malgré la pluie, on va à la plage."
+  },
+  {
+   "id": "67a3f55e62",
+   "es": "Est en panne",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e73b56d8a9",
+   "es": "Puedes explicar que algo está descompuesto o dañado y pedir que lo reparen.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "33ba3dbefa",
+   "es": "Para explicar un problema: en panne (descompuesto) se dice de un aparato o un vehículo que no funciona: ma voiture est en panne, le lave-linge est en panne. Abîmé (dañado) es algo roto o en mal estado, y concuerda como un adjetivo: la valise est arrivée abîmée. Ya conoces ça ne marche pas (A2), más coloquial. Réparer es reparar o arreglar; quien lo hace es le technicien (la technicienne). Le service client es el servicio al cliente, sin preposición en francés (también se oye le service clients o le SAV). Pronunciación: la î de abîmé suena como una i normal; el acento circunflejo recuerda una s antigua.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "30969d4671",
+   "es": "Mi computadora está descompuesta.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mon ordinateur est en panne."
+  },
+  {
+   "id": "04975d5cae",
+   "es": "El técnico va a reparar el auto.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Le technicien va réparer la voiture."
+  },
+  {
+   "id": "f9dd588d8e",
+   "es": "Dices que algo está en panne o abîmé.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fec63bc426",
+   "es": "Llamas al service client y pides que un technicien lo repare.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "90dc54c04e",
+   "es": "¿Qué significa «en panne»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3d962e6e51",
+   "es": "Mi auto está descompuesto: tengo que tomar el autobús.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ma voiture est en panne: je dois prendre le bus."
+  },
+  {
+   "id": "a825edbcd8",
+   "es": "Un auto que no funciona está en panne. En forme es «en forma» (una persona) y en ligne, «en línea».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "panne"
+  },
+  {
+   "id": "c8e9d99daa",
+   "es": "Abîmé concuerda con el sustantivo: la valise es femenino singular, así que abîmée, con -e (se pronuncia igual).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "abîmée"
+  },
+  {
+   "id": "e71f11624e",
+   "es": "Escucha el verbo (réparer, no regarder) y el final: demain (mañana), no lundi.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Le technicien va réparer le lave-linge demain."
+  },
+  {
+   "id": "f6d2781ee2",
+   "es": "El servicio al cliente es le service client, sin «au» ni «à la» entre las dos palabras.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "client"
+  },
+  {
+   "id": "c8aaa1f896",
+   "es": "El técnico va a ir a su casa el jueves.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Le technicien va venir chez vous jeudi."
+  },
+  {
+   "id": "a3d1dc2fa7",
+   "es": "Quien viene a reparar es le technicien. Un problème no viene a tu casa, y panne es femenino (la panne).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "technicien"
+  },
+  {
+   "id": "7249f54bb0",
+   "es": "Mi computadora está descompuesta desde el lunes.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mon ordinateur est en panne depuis lundi."
+  },
+  {
+   "id": "fe180e42c8",
+   "es": "Servicio al cliente, buenos días. ¿Cuál es el problema? (Di que tu lavadora está descompuesta: «Mon lave-linge…».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Service client, bonjour. Quel est le problème?"
+  },
+  {
+   "id": "8cc4ce5b07",
+   "es": "Peut-être, sans doute, puisque",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "218ad16ec1",
+   "es": "Puedes suponer la causa de un problema y explicar causas y consecuencias.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0aea476535",
+   "es": "Para suponer: peut-être (quizás) y sans doute, que parece «sin duda» pero significa «seguramente»: il est sans doute en retard (seguramente está atrasado); «sin duda» es sans aucun doute. También existe probablement. Para dar una causa que los dos conocen: puisque (ya que), con elisión delante de il / elle: puisqu'il est malade. Para la consecuencia: c'est pourquoi (por eso), un poco más formal que donc: le vol était en retard, c'est pourquoi je suis arrivé tard. La garantie (la garantía): un aparato está sous garantie (en garantía, literalmente «bajo garantía»).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4d0a515283",
+   "es": "Ya que está en garantía, el técnico lo va a reparar.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Puisqu'il est sous garantie, le technicien va le réparer."
+  },
+  {
+   "id": "fa47c0bb5f",
+   "es": "Supones una causa con peut-être o sans doute (seguramente).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0943c095bf",
+   "es": "Explicas causas con puisque y consecuencias con c'est pourquoi.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "aa544a0dbf",
+   "es": "¿Qué significa «sans doute»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fd20577bee",
+   "es": "Sans doute es un falso amigo: no es «sin duda» (sans aucun doute), sino «seguramente».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sans doute"
+  },
+  {
+   "id": "8d61d6e430",
+   "es": "La causa que los dos conocen va con puisque (ya que). Pourtant (sin embargo) y enfin (por fin) no presentan una causa.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Puisque"
+  },
+  {
+   "id": "71fd293497",
+   "es": "La consecuencia va con c'est pourquoi (por eso), la misma palabra que la pregunta pourquoi? (¿por qué?).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pourquoi"
+  },
+  {
+   "id": "11c6e30da9",
+   "es": "Peut-être (quizás) y sans doute (seguramente) suenan muy distintos; y en la tercera opción se oye la negación.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Il est peut-être malade."
+  },
+  {
+   "id": "e37366f793",
+   "es": "Nadia llama al servicio al cliente porque su lavadora está descompuesta.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u12-appel"
+  },
+  {
+   "id": "c07c456b24",
+   "es": "Conseiller",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.b1-u12-appel"
+  },
+  {
+   "id": "a200c13855",
+   "es": "¿Por qué puede ir un técnico a la casa de Nadia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u12-appel"
+  },
+  {
+   "id": "07dd85f8c1",
+   "es": "Porque la lavadora está en garantía.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u12-appel"
+  },
+  {
+   "id": "75a9fc8c9b",
+   "es": "Porque Nadia tiene dos hijos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a2e0710835",
+   "es": "Porque el problema es muy grave.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9a0338dc1c",
+   "es": "Porque Nadia lo paga.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5e33d6ea81",
+   "es": "El empleado dice «Ce n'est sans doute pas grave. Puisqu'il est sous garantie, un technicien peut venir chez vous».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u12-appel"
+  },
+  {
+   "id": "2d1d32d898",
+   "es": "¿Cuándo va a ir el técnico?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u12-appel"
+  },
+  {
+   "id": "a2d50b6750",
+   "es": "Quizás el jueves por la mañana.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u12-appel"
+  },
+  {
+   "id": "8b9b9758f6",
+   "es": "Seguro el jueves por la tarde.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "67c12380ec",
+   "es": "Mañana a primera hora.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "00d301f6c4",
+   "es": "En tres meses.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "63a001a55b",
+   "es": "Cuando Nadia pregunta «Il peut venir quand?», el empleado responde «Jeudi matin, peut-être».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u12-appel"
+  },
+  {
+   "id": "339e2b8d5a",
+   "es": "En garantía se dice sous garantie (literalmente «bajo garantía»). «Sous panne» no existe: es en panne.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "garantie"
+  },
+  {
+   "id": "78c8cf5f8d",
+   "es": "Seguramente está en el trabajo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Il est sans doute au travail."
+  },
+  {
+   "id": "be707f7ad7",
+   "es": "¿Dónde está Léa? (Responde con una suposición, por ejemplo que quizás está en su casa: «Elle est peut-être…».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Où est Léa?"
+  },
+  {
+   "id": "d1d834ed13",
+   "es": "Je vous écris pour me plaindre",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c793b2838f",
+   "es": "Puedes presentar un reclamo formal y pedir un reembolso.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ba4b69a725",
+   "es": "Un reclamo por escrito en francés sigue fórmulas fijas. Se abre con Madame, Monsieur, (si no sabes quién lee). Después: je vous écris pour me plaindre de… (le escribo para quejarme de…): se plaindre es pronominal, como quejarse: je me plains, tu te plains. Para pedir, el conditionnel de cortesía: je souhaiterais être remboursé (o remboursée, si escribe una mujer) o je voudrais un remboursement (un reembolso). Se cierra con Je vous prie d'agréer, Madame, Monsieur, mes salutations distinguées (muy formal) o con Cordialement (U5). Faire une réclamation es presentar un reclamo, y résoudre un problème, resolver un problema (participio: résolu).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8dca7258a2",
+   "es": "Desearía un reembolso.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je souhaiterais un remboursement."
+  },
+  {
+   "id": "a64670753c",
+   "es": "Escribes un reclamo con Madame, Monsieur, y je vous écris pour me plaindre de….",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "93fa2ed168",
+   "es": "Pides un remboursement con el conditionnel de cortesía.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "657f42ce32",
+   "es": "¿Qué significa «se plaindre»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "535a32458e",
+   "es": "Le escribo para quejarme de mi estadía.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je vous écris pour me plaindre de mon séjour."
+  },
+  {
+   "id": "51e48c5d21",
+   "es": "Quejarse de algo es se plaindre de: je vous écris pour me plaindre de… «Me réparer» y «me résoudre» no tienen sentido aquí.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "plaindre"
+  },
+  {
+   "id": "f017b5f257",
+   "es": "Después de un va un sustantivo: un remboursement (un reembolso). Rembourser es el verbo (A2).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "remboursement"
+  },
+  {
+   "id": "845ac1d1f3",
+   "es": "Escucha el tiempo (j'ai fait, pasado, frente a je vais faire, futuro) y el final: au service client, no à l'hôtel.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "J'ai fait une réclamation au service client."
+  },
+  {
+   "id": "ddc8983d47",
+   "es": "Élise le escribe al hotel donde pasó dos noches en Niza.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u12-reclamation"
+  },
+  {
+   "id": "63111d080d",
+   "es": "¿Qué problema tuvo Élise con la habitación?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u12-reclamation"
+  },
+  {
+   "id": "a27631d708",
+   "es": "Reservó una habitación con vista al mar y le dieron una que daba a la calle.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u12-reclamation"
+  },
+  {
+   "id": "ca000a6164",
+   "es": "La habitación estaba sucia.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "09cf69a17a",
+   "es": "No había habitaciones libres.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "abd8939363",
+   "es": "La habitación era demasiado cara.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "257621e837",
+   "es": "Élise escribe «Bien que j'aie réservé une chambre avec vue sur la mer, j'ai eu une chambre sur la rue».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u12-reclamation"
+  },
+  {
+   "id": "ea6b32a3aa",
+   "es": "¿Qué pide Élise al final de su correo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u12-reclamation"
+  },
+  {
+   "id": "5350d66427",
+   "es": "Que le devuelvan el dinero de la primera noche.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u12-reclamation"
+  },
+  {
+   "id": "7aa44d3306",
+   "es": "Una noche gratis en mayo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a330c14202",
+   "es": "Una habitación más grande.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6a0734f451",
+   "es": "Hablar con la recepción.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "442e71d9be",
+   "es": "Élise termina con «C'est pourquoi je souhaiterais être remboursée de la première nuit».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u12-reclamation"
+  },
+  {
+   "id": "864d6c967b",
+   "es": "Un problema se resuelve: résoudre un problème. Plaindre es compadecer (y se plaindre, quejarse) y rembourser es devolver el dinero.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "résoudre"
+  },
+  {
+   "id": "0e10213620",
+   "es": "Quisiera un reembolso.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Je voudrais un remboursement."
+  },
+  {
+   "id": "ba38d1e351",
+   "es": "Servicio al cliente, buenos días. ¿En qué le puedo ayudar? (Di que llamas para quejarte de una lavadora dañada, con «me plaindre».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Service client, bonjour. Je peux vous aider?"
+  },
+  {
+   "id": "2a43603101",
+   "es": "Bien que, même si, malgré",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c5bc77ca6c",
+   "es": "Puedes reconocer un hecho y mantener tu posición con los conectores de concesión.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b57ae5aec5",
+   "es": "Para reconocer un hecho sin cambiar de posición, el francés tiene tres construcciones. Malgré + sustantivo (a pesar de): malgré la pluie, malgré le bruit. Même si + indicativo, aunque en español uses el subjuntivo: même s'il pleut, on va à la plage (aunque llueva, vamos a la playa); si se elide sólo con il / ils: même s'il. Bien que + subjonctif, como «aunque sea» en español: bien que ce soit cher (aunque sea caro), bien qu'il pleuve (aunque llueva); usa las formas de U5 (soit, aie). Bien que es más formal; en la conversación se oye más même si.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c96c2ad948",
+   "es": "A pesar del ruido, duermo bien.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Malgré le bruit, je dors bien."
+  },
+  {
+   "id": "b186211555",
+   "es": "Usas malgré con un sustantivo y même si con un verbo en indicativo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b3562b4b08",
+   "es": "Usas bien que con el subjonctif, como aunque + subjuntivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cd6a6114fe",
+   "es": "¿Qué significa «malgré»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e30d2c0013",
+   "es": "Delante de un sustantivo solo (la pluie) va malgré. Même si y bien que necesitan un verbo: même s'il pleut, bien qu'il pleuve.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Malgré"
+  },
+  {
+   "id": "bdfcbcf7c4",
+   "es": "Después de même si va el indicativo: même s'il pleut, aunque en español digas «aunque llueva». Pleuve (subjonctif) va con bien que: bien qu'il pleuve. Pleuvait (imparfait) pediría el conditionnel en la otra mitad (même s'il pleuvait, on irait), no on va.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pleut"
+  },
+  {
+   "id": "6fdd6f101c",
+   "es": "Bien que siempre va con el subjonctif: bien que ce soit (de être, U5). Est (indicativo) iría con même si: même si c'est cher.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "soit"
+  },
+  {
+   "id": "fe042b267d",
+   "es": "Escucha el principio (même si c'est frente a bien que ce soit) y el final: je le prends, sin negación.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Même si c'est cher, je le prends."
+  },
+  {
+   "id": "7b7d8d0c47",
+   "es": "En un edificio de Montpellier, Julien le habla a su vecina Agnès del ruido.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u12-voisins"
+  },
+  {
+   "id": "c314dd73df",
+   "es": "Agnès",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.b1-u12-voisins"
+  },
+  {
+   "id": "e506fab2b7",
+   "es": "¿Cuál es el problema de Julien?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u12-voisins"
+  },
+  {
+   "id": "5685741cbd",
+   "es": "La música no lo deja dormir hasta las dos de la mañana.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u12-voisins"
+  },
+  {
+   "id": "7c840cfa35",
+   "es": "Su vecina se queja de su música.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0e08d009af",
+   "es": "Tiene que trabajar el sábado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "45e6aa2d14",
+   "es": "La policía fue a su casa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3d74a6460c",
+   "es": "Julien dice «Même si c'est samedi, je ne peux pas dormir jusqu'à deux heures du matin».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u12-voisins"
+  },
+  {
+   "id": "35b351c717",
+   "es": "Según Agnès, ¿quién hace el ruido?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u12-voisins"
+  },
+  {
+   "id": "2a5067d7cb",
+   "es": "Seguramente su hijo, que hace fiestas con sus amigos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u12-voisins"
+  },
+  {
+   "id": "b9cb37476e",
+   "es": "Ella misma, con su música.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8afc701d38",
+   "es": "Otro vecino del edificio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d97d92e9c6",
+   "es": "Los amigos de Julien.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0800a3a699",
+   "es": "Agnès dice «C'est sans doute mon fils: il fait souvent la fête avec ses amis». Sans doute significa seguramente.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u12-voisins"
+  },
+  {
+   "id": "1f5f1caed7",
+   "es": "¿Vas a la playa si llueve? (Responde que sí, que vas aunque llueva, con «même s'il pleut».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu vas à la plage s'il pleut?"
+  },
+  {
+   "id": "0395d4025f",
+   "es": "Négocier une solution",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8f5618a3e4",
+   "es": "Puedes explicar un problema, negociar una solución y llegar a un acuerdo con cortesía.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "748b9e25b6",
+   "es": "Para negociar: describe el problema (c'est en panne, c'est arrivé abîmé), da la causa (puisque…), reconoce lo justo (bien que…, même si…, malgré…) y di qué quieres (c'est pourquoi je souhaiterais… / je voudrais…). Si no sabes la causa, supón con cortesía: c'est peut-être…, c'est sans doute… Con un servicio al cliente se usa vous, y en Francia también entre vecinos que no son amigos. Para aceptar una propuesta ya tienes d'accord, parfait, très bien; para proponer, on pourrait… (A2) y el conditionnel de U11.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "95fa8792ca",
+   "es": "Ya que la computadora está en garantía, desearía un reembolso.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Puisque l'ordinateur est sous garantie, je souhaiterais un remboursement."
+  },
+  {
+   "id": "797db8818b",
+   "es": "Aunque sea sábado, ¿podríamos encontrar una solución?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Même si c'est samedi, on pourrait trouver une solution?"
+  },
+  {
+   "id": "2db0ae4124",
+   "es": "Explicas el problema, la causa y lo que quieres con los conectores de la unidad.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7d05bfc731",
+   "es": "Negocias una solución y la aceptas con cortesía.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "143e1654e2",
+   "es": "El servicio al cliente de una tienda le contesta a Sophie, que hizo un reclamo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u12-reponse"
+  },
+  {
+   "id": "d143433ee6",
+   "es": "¿Qué le pasó a la computadora de Sophie?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u12-reponse"
+  },
+  {
+   "id": "721f61dcf0",
+   "es": "Llegó dañada y el técnico no la puede reparar.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u12-reponse"
+  },
+  {
+   "id": "5c8782c077",
+   "es": "Se perdió en el camino.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b587a88380",
+   "es": "Llegó tarde.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b3dbec110b",
+   "es": "Está descompuesta, pero el técnico la va a reparar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ea1ff73484",
+   "es": "La tienda escribe «votre ordinateur est arrivé abîmé. Le technicien l'a regardé, mais il ne peut pas le réparer».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u12-reponse"
+  },
+  {
+   "id": "77d73afd49",
+   "es": "¿Qué va a recibir Sophie y cuándo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u12-reponse"
+  },
+  {
+   "id": "d47c360c97",
+   "es": "Un reembolso de 600 euros en cinco días.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u12-reponse"
+  },
+  {
+   "id": "a288573222",
+   "es": "Una computadora nueva en cinco días.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "055626bee8",
+   "es": "Un reembolso de 600 euros en doce días.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8cb7fcb735",
+   "es": "Una visita del técnico en marzo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3ee1ff96cc",
+   "es": "La tienda escribe «Puisque votre ordinateur est encore sous garantie, nous allons vous rembourser. Le remboursement de 600 euros arrivera sur votre compte dans cinq jours».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u12-reponse"
+  },
+  {
+   "id": "a1340107c8",
+   "es": "¿Qué solución encuentran Julien y Agnès?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u12-voisins"
+  },
+  {
+   "id": "634eace30b",
+   "es": "La música se apaga a las diez de la noche.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u12-voisins"
+  },
+  {
+   "id": "d3d2bd3917",
+   "es": "Julien va a llamar a la policía.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d82ebb90b8",
+   "es": "El hijo de Agnès se va a mudar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a934ef63b5",
+   "es": "Julien va a ir a las fiestas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7f2ace2dfc",
+   "es": "Agnès propone «Puisque vous travaillez tôt, la musique s'arrête à vingt-deux heures, d'accord?» y Julien responde «Parfait».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u12-voisins"
+  },
+  {
+   "id": "decc7cee19",
+   "es": "¿Qué otro problema tuvo Élise en el hotel?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u12-reclamation"
+  },
+  {
+   "id": "9b1a8b2f98",
+   "es": "El ascensor estaba descompuesto y su habitación estaba en el tercer piso.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u12-reclamation"
+  },
+  {
+   "id": "c0678853be",
+   "es": "No había agua caliente.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eab3318498",
+   "es": "La recepción estaba cerrada.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b922f2ed00",
+   "es": "Hacía mucho ruido en la calle.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b54b386d1f",
+   "es": "Élise escribe «De plus, l'ascenseur était en panne et ma chambre était au troisième étage» y que nadie resolvió el problema («personne n'a résolu le problème»).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u12-reclamation"
+  },
+  {
+   "id": "52f818f371",
+   "es": "¿Qué pasa si el técnico no puede reparar la lavadora?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u12-appel"
+  },
+  {
+   "id": "3e86c32c09",
+   "es": "Nadia recibe una lavadora nueva o le devuelven el dinero.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u12-appel"
+  },
+  {
+   "id": "e04a7c7951",
+   "es": "Nadia tiene que pagar la reparación.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "391ded0381",
+   "es": "El técnico vuelve el lunes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9d1ecf55c5",
+   "es": "Nadia tiene que comprar otra lavadora.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7af0c058e1",
+   "es": "El empleado dice «Alors vous aurez un nouveau lave-linge, ou on vous rembourse».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u12-appel"
+  },
+  {
+   "id": "121e2884e6",
+   "es": "Desearía que me devolvieran el dinero de la primera noche.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je souhaiterais être remboursé de la première nuit."
+  },
+  {
+   "id": "2373b8147b",
+   "es": "Después de être va el participio: être remboursé (remboursée si escribe una mujer). Remboursement es el sustantivo y rembourser, el infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "remboursé"
+  },
+  {
+   "id": "dd79dad619",
+   "es": "Escucha el conector del principio (puisque, no même si) y el final: c'est gratuit, sin negación.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Puisque c'est sous garantie, c'est gratuit."
+  },
+  {
+   "id": "7fbea6bb79",
+   "es": "Seguramente el técnico va a venir el jueves.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Le technicien va sans doute venir jeudi."
+  },
+  {
+   "id": "d0d5c625ea",
+   "es": "Ya que está en garantía, quisiera un reembolso.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Puisqu'il est sous garantie, je voudrais un remboursement."
+  },
+  {
+   "id": "d1e086d2c6",
+   "es": "El técnico no puede ir esta semana. ¿Qué quiere usted? (Pide un reembolso con cortesía: «Je souhaiterais…» o «Je voudrais…».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Le technicien ne peut pas venir cette semaine. Qu'est-ce que vous voulez?"
+  },
+  {
+   "id": "2f144a3190",
+   "es": "Un reclamo formal",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "bc8f4977c8",
+   "es": "Escribe un reclamo formal a una tienda o a un hotel. Ábrelo con Madame, Monsieur, explica el problema y su causa, une las ideas con puisque, c'est pourquoi, malgré, même si o bien que, pide una solución con el conditionnel de cortesía y ciérralo con una fórmula formal.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "ef836072a1",
+   "es": "Abres con Madame, Monsieur",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "8f5376fd93",
+   "es": "Explicas el reclamo con me plaindre o une réclamation",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "4226791289",
+   "es": "Unes las ideas con puisque, c'est pourquoi, malgré, même si o bien que",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "de142e4f9f",
+   "es": "Pides una solución con cortesía (je souhaiterais, je voudrais, j'aimerais)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "cf26db25eb",
+   "es": "Cierras con una fórmula formal (Cordialement o mes salutations distinguées)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "b66f942d5c",
+   "es": "Uso vous en todo el texto (je vous écris, votre magasin).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "af6d7f7e13",
+   "es": "Abro con Madame, Monsieur, y cierro con Cordialement o con la fórmula de salutations distinguées.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "3c441a2e98",
+   "es": "Uso même si con indicativo, bien que con subjonctif (soit, aie) y malgré con un sustantivo.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "9fd93cb422",
+   "es": "Escritura libre: un problema que resolviste",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "9a18283c74",
+   "es": "Escribe sobre un problema que tuviste (con una compra, un viaje, un vecino, en el trabajo…): qué pasó, por qué, qué hiciste y cómo se resolvió al final. No hay una respuesta correcta: compara tu texto con el modelo y repasa la lista de control.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "acb8fe0c4a",
+   "es": "Pista: une las ideas (puisque, c'est pourquoi, malgré, même si, bien que)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "3b755c2af7",
+   "es": "Pista: supón una causa (peut-être, sans doute)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "a07b812e83",
+   "es": "Cuento los hechos en passé composé y describo la situación en imparfait.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "da80e2ed0a",
+   "es": "Explico causas y consecuencias con puisque y c'est pourquoi.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "7da861e4d8",
+   "es": "Termino diciendo cómo se resolvió el problema y qué aprendí.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "fr.stim.b1-u12-appel": {
+   "setting": "Nadia llama al servicio al cliente porque su lavadora está descompuesta.",
+   "lines": [
+    "Conseiller: Service client, bonjour. Je vous écoute.",
+    "Nadia: Bonjour, monsieur. Mon lave-linge est en panne, et pourtant je l'ai acheté il y a trois mois.",
+    "Conseiller: D'accord. Ce n'est sans doute pas grave. Puisqu'il est sous garantie, un technicien peut venir chez vous.",
+    "Nadia: Très bien. Il peut venir quand? J'ai deux enfants et beaucoup de linge!",
+    "Conseiller: Jeudi matin, peut-être. Le technicien va regarder la machine et la réparer.",
+    "Nadia: Et s'il ne peut pas la réparer?",
+    "Conseiller: Alors vous aurez un nouveau lave-linge, ou on vous rembourse.",
+    "Nadia: Parfait. Merci beaucoup, monsieur."
+   ]
+  },
+  "fr.stim.b1-u12-reclamation": {
+   "setting": "Élise le escribe al hotel donde pasó dos noches en Niza.",
+   "lines": [
+    "Madame, Monsieur,",
+    "Je vous écris pour me plaindre de mon séjour dans votre hôtel, à Nice, du 3 au 5 mai.",
+    "Bien que j'aie réservé une chambre avec vue sur la mer, j'ai eu une chambre sur la rue.",
+    "De plus, l'ascenseur était en panne et ma chambre était au troisième étage.",
+    "J'en ai parlé à la réception, mais personne n'a résolu le problème.",
+    "C'est pourquoi je souhaiterais être remboursée de la première nuit.",
+    "Je vous prie d'agréer, Madame, Monsieur, mes salutations distinguées."
+   ]
+  },
+  "fr.stim.b1-u12-voisins": {
+   "setting": "En un edificio de Montpellier, Julien le habla a su vecina Agnès del ruido.",
+   "lines": [
+    "Julien: Bonsoir, madame. Pardon, je peux vous parler?",
+    "Agnès: Bien sûr. Il y a un problème?",
+    "Julien: Oui, c'est la musique. Même si c'est samedi, je ne peux pas dormir jusqu'à deux heures du matin.",
+    "Agnès: Oh, je suis désolée! C'est sans doute mon fils: il fait souvent la fête avec ses amis.",
+    "Julien: Malgré le bruit, je ne veux pas me plaindre à la police. On pourrait trouver une solution ensemble?",
+    "Agnès: Bien sûr. Puisque vous travaillez tôt, la musique s'arrête à vingt-deux heures, d'accord?",
+    "Julien: Parfait, merci beaucoup. C'est très gentil.",
+    "Agnès: Et s'il y a encore un problème, appelez-moi."
+   ]
+  },
+  "fr.stim.b1-u12-reponse": {
+   "setting": "El servicio al cliente de una tienda le contesta a Sophie, que hizo un reclamo.",
+   "lines": [
+    "Chère cliente,",
+    "Nous avons bien reçu votre réclamation du 12 mars.",
+    "Nous sommes désolés: votre ordinateur est arrivé abîmé.",
+    "Le technicien l'a regardé, mais il ne peut pas le réparer.",
+    "Puisque votre ordinateur est encore sous garantie, nous allons vous rembourser.",
+    "Le remboursement de 600 euros arrivera sur votre compte dans cinq jours.",
+    "Encore une fois, pardon pour ce problème.",
+    "Cordialement,"
+   ]
+  }
+ }
+}

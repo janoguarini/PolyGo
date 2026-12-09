@@ -103,6 +103,19 @@ const COURSES = [
     word: ['esp-hola', /olá|oi/i],
     publish: '20270322120200_publish_es_from_pt.sql',
   },
+  // Francés para lusófonos (20270323120000_fr_from_pt_course.sql).
+  {
+    code: 'fr-from-pt',
+    target: 'fr',
+    source: 'pt',
+    prefix: 'frp',
+    levels: [['A1', 17], ['A2', 13], ['B1', 12]],
+    lessons: 480,
+    words: 752,
+    exercises: 4198,
+    word: ['frp-bonjour', /olá|bom dia/i],
+    publish: '20270323120200_publish_fr_from_pt.sql',
+  },
   // Italiano para francófonos (20270315120000_it_from_fr_course.sql).
   {
     code: 'it-from-fr',

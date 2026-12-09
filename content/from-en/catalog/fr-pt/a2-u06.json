@@ -1,0 +1,1581 @@
+{
+ "unit": "a2-u06",
+ "level": "A2",
+ "titleTarget": "Invitations et projets",
+ "strings": [
+  {
+   "id": "f1581f9d36",
+   "es": "Invitaciones y planes",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Invitations et projets"
+  },
+  {
+   "id": "5baf073665",
+   "es": "Invitar, aceptar y rechazar (ça te dit de…?, avec plaisir, d'accord, désolé, je ne peux pas); el futur simple (j'irai, je ferai, je serai, je viendrai, il y aura, ce sera); dans + tiempo; prochain; le rendez-vous. Cultura: el apéro.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "f1daa41f1a",
+   "es": "Puedes invitar a alguien, aceptar o rechazar con cortesía, proponer otro día y contar tus planes en futuro.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "6f7d9c25d2",
+   "es": "Ça te dit de…? · el futur simple",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "a745dbdcba",
+   "es": "Para invitar a un amigo: ça te dit de + infinitivo (ça te dit d'aller…? delante de vocal). Para hablar del futuro hay dos formas: el futuro próximo (je vais partir, on va visiter), más inmediato y muy oral, y el futur simple, para planes y predicciones. Los irregulares más usados son j'irai (aller), je ferai (faire), je serai (être), je viendrai (venir), il y aura (il y a) y ce sera (c'est). Todos terminan en -ai en la persona je, que suena como una é cerrada. Dans + tiempo dice cuándo pasa algo a partir de ahora: dans deux jours, dentro de dos días.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "b921fff68c",
+   "es": "El sábado voy a ir a la playa.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Samedi, j'irai à la plage."
+  },
+  {
+   "id": "cef127c3ec",
+   "es": "Ya me voy.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je vais partir maintenant."
+  },
+  {
+   "id": "6662bcd753",
+   "es": "Va a haber música y va a estar buenísimo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Il y aura de la musique et ce sera sympa."
+  },
+  {
+   "id": "5073fa4b78",
+   "es": "¿tienes ganas de…?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ça te dit de…?"
+  },
+  {
+   "id": "3664660660",
+   "es": "¿te pinta…?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ça te dit de…?"
+  },
+  {
+   "id": "208b6209c4",
+   "es": "¿te gustaría…?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ça te dit de…?"
+  },
+  {
+   "id": "cad26f7a00",
+   "es": "¿tenés ganas de…?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ça te dit de…?"
+  },
+  {
+   "id": "75b2b1a018",
+   "es": "¿Tienes ganas de ir al cine el sábado?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ça te dit d'aller au cinéma samedi?"
+  },
+  {
+   "id": "7344e3b58e",
+   "es": "con mucho gusto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "avec plaisir"
+  },
+  {
+   "id": "3277d01b87",
+   "es": "con gusto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "avec plaisir"
+  },
+  {
+   "id": "52cd25911a",
+   "es": "¿Tienes ganas de cenar con nosotros? — ¡Con mucho gusto!",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ça te dit de dîner avec nous? — Avec plaisir!"
+  },
+  {
+   "id": "a717c0ee11",
+   "es": "de acuerdo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "d'accord"
+  },
+  {
+   "id": "304528b7f6",
+   "es": "dale",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "d'accord"
+  },
+  {
+   "id": "20b2b7ee0d",
+   "es": "está bien",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "d'accord"
+  },
+  {
+   "id": "8c0ca0dacc",
+   "es": "De acuerdo, a las ocho delante de la estación.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "D'accord, à huit heures devant la gare."
+  },
+  {
+   "id": "7864ddcc9f",
+   "es": "perdón",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "désolé"
+  },
+  {
+   "id": "df63e6da8c",
+   "es": "lo siento",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "désolé"
+  },
+  {
+   "id": "363faf0852",
+   "es": "perdoná",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "désolé"
+  },
+  {
+   "id": "edb0979932",
+   "es": "perdona",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "désolé"
+  },
+  {
+   "id": "4caf15a333",
+   "es": "Perdón, esta noche no puedo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Désolée, je ne peux pas ce soir."
+  },
+  {
+   "id": "6b66b0561c",
+   "es": "no puedo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "je ne peux pas"
+  },
+  {
+   "id": "1e65449dd7",
+   "es": "El sábado no puedo: trabajo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je ne peux pas samedi: je travaille."
+  },
+  {
+   "id": "b5212cae00",
+   "es": "estoy libre",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "je suis libre"
+  },
+  {
+   "id": "4b512ee9b1",
+   "es": "Estoy libre el domingo por la tarde.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je suis libre dimanche après-midi."
+  },
+  {
+   "id": "b1f9292c6d",
+   "es": "iré",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "j'irai"
+  },
+  {
+   "id": "eef6327c77",
+   "es": "voy a ir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "j'irai"
+  },
+  {
+   "id": "97fbf52ca6",
+   "es": "Mañana voy a ir a la playa.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Demain, j'irai à la plage."
+  },
+  {
+   "id": "d0fa5df3a2",
+   "es": "haré",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "je ferai"
+  },
+  {
+   "id": "77333cb2ff",
+   "es": "voy a hacer",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je ferai"
+  },
+  {
+   "id": "65ed0dc25c",
+   "es": "seré",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "je serai"
+  },
+  {
+   "id": "9ea89f80a7",
+   "es": "estaré",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je serai"
+  },
+  {
+   "id": "aeac937766",
+   "es": "El lunes voy a estar en Lyon.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Lundi, je serai à Lyon."
+  },
+  {
+   "id": "e311102d11",
+   "es": "vendré",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "je viendrai"
+  },
+  {
+   "id": "61a354145e",
+   "es": "voy a venir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je viendrai"
+  },
+  {
+   "id": "43ba2de220",
+   "es": "Voy a ir a la fiesta con mi hermana.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Je viendrai à la fête avec ma sœur."
+  },
+  {
+   "id": "ed43fcd078",
+   "es": "habrá",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "il y aura"
+  },
+  {
+   "id": "4a01c7b0b1",
+   "es": "va a haber",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "il y aura"
+  },
+  {
+   "id": "56961d4821",
+   "es": "Va a haber música en la fiesta.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il y aura de la musique à la fête."
+  },
+  {
+   "id": "71fd8b9ebb",
+   "es": "será",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ce sera"
+  },
+  {
+   "id": "ed51459335",
+   "es": "va a ser",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ce sera"
+  },
+  {
+   "id": "158c64350e",
+   "es": "¡Va a ser una linda fiesta!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ce sera une belle fête!"
+  },
+  {
+   "id": "1928952311",
+   "es": "la fiesta",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la fête"
+  },
+  {
+   "id": "f850ddbd56",
+   "es": "La fiesta es el sábado por la noche.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La fête est samedi soir."
+  },
+  {
+   "id": "770eae3bd2",
+   "es": "invitar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "inviter"
+  },
+  {
+   "id": "6803890119",
+   "es": "Quisiera invitar a Julien a cenar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je voudrais inviter Julien à dîner."
+  },
+  {
+   "id": "8759f75c26",
+   "es": "próximo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "prochain"
+  },
+  {
+   "id": "5d11a5854b",
+   "es": "próxima",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "prochain"
+  },
+  {
+   "id": "e26bcc02fa",
+   "es": "¿Vamos a la playa el sábado que viene?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "On va à la plage samedi prochain?"
+  },
+  {
+   "id": "e999f18023",
+   "es": "dentro de dos días",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "dans deux jours"
+  },
+  {
+   "id": "75610fd307",
+   "es": "en dos días",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "dans deux jours"
+  },
+  {
+   "id": "27e1020a3c",
+   "es": "¡La fiesta es dentro de dos días!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La fête est dans deux jours!"
+  },
+  {
+   "id": "405bc9f32a",
+   "es": "la cita",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le rendez-vous"
+  },
+  {
+   "id": "6d876a2754",
+   "es": "el turno",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le rendez-vous"
+  },
+  {
+   "id": "521aaeed83",
+   "es": "Mañana tengo turno con el médico.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Demain, j'ai rendez-vous chez le médecin."
+  },
+  {
+   "id": "07d7cdf6e3",
+   "es": "nos encontramos",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "on se retrouve"
+  },
+  {
+   "id": "5d63423705",
+   "es": "¿Nos encontramos delante del cine?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "On se retrouve devant le cinéma?"
+  },
+  {
+   "id": "60f148764b",
+   "es": "Ça te dit?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "45b51df0dc",
+   "es": "Invitar a un amigo y aceptar una invitación.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d0aab03256",
+   "es": "Para invitar a un amigo: ça te dit de + infinitivo (¿tienes ganas de…?, ¿te gustaría…?). Delante de vocal, de se vuelve d': ça te dit d'aller au cinéma? Para aceptar: avec plaisir (con mucho gusto) o d'accord (de acuerdo, dale). En d'accord, la d final no suena. Inviter es invitar: je voudrais inviter Julien.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c3278dbd21",
+   "es": "¿Tienes ganas de ir al cine? — ¡Con mucho gusto!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ça te dit d'aller au cinéma? — Avec plaisir!"
+  },
+  {
+   "id": "99971c88a8",
+   "es": "¿Quieres bailar? — ¡De acuerdo!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ça te dit de danser? — D'accord!"
+  },
+  {
+   "id": "70388d40d3",
+   "es": "Invitas con ça te dit de + infinitivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5162a5fc80",
+   "es": "Aceptas con avec plaisir o d'accord.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1fffe2fcee",
+   "es": "¿Qué significa «ça te dit de…?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5349c1bbc7",
+   "es": "¿Qué significa «avec plaisir»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "40d923776a",
+   "es": "¿Tienes ganas de ir al cine?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ça te dit de aller au cinéma?"
+  },
+  {
+   "id": "92b8cc9b84",
+   "es": "Después de ça te dit de va el infinitivo: aller, danser, dîner.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "aller"
+  },
+  {
+   "id": "c2b4b97471",
+   "es": "Para aceptar una invitación: avec plaisir. De rien responde a merci.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Avec plaisir"
+  },
+  {
+   "id": "998a1bd398",
+   "es": "¿Qué significa «inviter»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "906690b85d",
+   "es": "Quisiera invitar a Julien a la fiesta.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je voudrais inviter Julien à la fête."
+  },
+  {
+   "id": "2add8493a4",
+   "es": "¿Tienes ganas de bailar?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ça te dit de danser?"
+  },
+  {
+   "id": "e6a23b21c0",
+   "es": "¿Tienes ganas de ir a la playa mañana? (Acepta con mucho gusto.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ça te dit d'aller à la plage demain?"
+  },
+  {
+   "id": "9184021b27",
+   "es": "Désolé, je ne peux pas",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "74c29e7b9f",
+   "es": "Rechazar una invitación con cortesía y proponer otro día.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2ad53c2257",
+   "es": "Para decir que no con cortesía: désolé (désolée si eres mujer: se escribe con otra e, pero suena igual) + je ne peux pas y una razón. Para proponer otro día: je suis libre samedi. Prochain va después del día o del mes: samedi prochain, le mois prochain; con un sustantivo femenino, prochaine: la semaine prochaine. En peux, la x final no suena.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f0e9ac9048",
+   "es": "Perdón, no puedo. Trabajo.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Désolée, je ne peux pas. Je travaille."
+  },
+  {
+   "id": "4ee7855f79",
+   "es": "Estoy libre el sábado que viene.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je suis libre samedi prochain."
+  },
+  {
+   "id": "025a511f5e",
+   "es": "Rechazas con désolé, je ne peux pas y una razón.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8204b7e181",
+   "es": "Propones otro día con je suis libre y prochain.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "38c16fd489",
+   "es": "¿Qué significa «désolé»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2848525fbd",
+   "es": "¿Qué significa «je ne peux pas»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "37de8d680f",
+   "es": "Perdón, el sábado no puedo. Estoy libre el domingo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Désolé, je ne peux pas samedi. Je suis libre dimanche."
+  },
+  {
+   "id": "b0566f53ea",
+   "es": "Samedi es masculino: samedi prochain. Prochaine va con femeninos: la semaine prochaine.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "prochain"
+  },
+  {
+   "id": "a22263df74",
+   "es": "Camille llama por teléfono a su amigo Julien.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a2-u6-cinema"
+  },
+  {
+   "id": "327b238b2e",
+   "es": "¿Por qué Julien no puede ir el viernes?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u6-cinema"
+  },
+  {
+   "id": "5e9b67aaa7",
+   "es": "Porque trabaja.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u6-cinema"
+  },
+  {
+   "id": "f3e670d893",
+   "es": "Porque está enfermo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6ebc370bfd",
+   "es": "Porque no le gusta el cine.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "984ade769f",
+   "es": "Porque va a una fiesta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e3d95db4d1",
+   "es": "Julien dice «Désolé, je ne peux pas. Vendredi, je travaille».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u6-cinema"
+  },
+  {
+   "id": "58dfe9f416",
+   "es": "¿Cuándo van a ir al cine?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u6-cinema"
+  },
+  {
+   "id": "aaaeb903f9",
+   "es": "El sábado a las ocho.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u6-cinema"
+  },
+  {
+   "id": "e76769d3a7",
+   "es": "El viernes por la noche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eebb1be45f",
+   "es": "El domingo a las ocho.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c884008b96",
+   "es": "No van a ir.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6b6c9e6e3f",
+   "es": "Julien está libre el sábado («samedi je suis libre») y Camille cierra: «Samedi, huit heures».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u6-cinema"
+  },
+  {
+   "id": "d5ffbddc0e",
+   "es": "¿Tienes ganas de jugar al fútbol el domingo? (Di que no puedes y que estás libre el sábado que viene.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ça te dit de jouer au foot dimanche?"
+  },
+  {
+   "id": "fa4cc0bc5e",
+   "es": "J'irai, je ferai",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c0b0134cbe",
+   "es": "Contar planes con el futur simple de aller, faire, être y venir.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "12c1c4d2cf",
+   "es": "El futur simple sirve para planes y predicciones. Cuatro verbos muy usados son irregulares: j'irai (aller), je ferai (faire), je serai (être) y je viendrai (venir). En la persona je terminan en -ai, que suena como una é cerrada. Ojo con el oído: je ferai (futuro) y je fais (presente) se parecen; en ferai hay una sílaba más. El futuro próximo (je vais + infinitivo) también sirve, sobre todo para algo inmediato.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9d4010479c",
+   "es": "El sábado voy a ir a la fiesta.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Samedi, j'irai à la fête."
+  },
+  {
+   "id": "dbe7e121cb",
+   "es": "Voy a ir con mi hermana.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je viendrai avec ma sœur."
+  },
+  {
+   "id": "8782e5026c",
+   "es": "Usas j'irai, je ferai, je serai y je viendrai para tus planes.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a8614d0a7a",
+   "es": "Distingues je ferai (futuro) de je fais (presente).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "98226a1d9e",
+   "es": "¿Qué significa «j'irai»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3254dd9fa6",
+   "es": "Je ferai (futuro) tiene una sílaba más que je fais (presente); j'ai fait es pasado.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Je ferai les courses."
+  },
+  {
+   "id": "3bf3289f5f",
+   "es": "Con demain va un futuro: j'irai. Je suis allé es pasado.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "j'irai"
+  },
+  {
+   "id": "c088ad8164",
+   "es": "El sábado voy a limpiar la casa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Samedi, je ferai le ménage."
+  },
+  {
+   "id": "37da42c4ce",
+   "es": "Faire le ménage es limpiar la casa: en futuro, je ferai le ménage.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ferai"
+  },
+  {
+   "id": "0943f36b87",
+   "es": "¿Qué significa «je viendrai»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f7ac856b30",
+   "es": "El lunes que viene voy a estar en París.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Lundi prochain, je serai à Paris."
+  },
+  {
+   "id": "84d38aae46",
+   "es": "Je serai es el futuro de je suis: seré o estaré.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "serai"
+  },
+  {
+   "id": "5c1e963ca7",
+   "es": "Mañana voy a ir al cine.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Demain, j'irai au cinéma."
+  },
+  {
+   "id": "d4bdf08fe1",
+   "es": "¿Qué haces el sábado? (Responde que vas a hacer las compras, en futur simple.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce que tu fais samedi?"
+  },
+  {
+   "id": "fff00c60eb",
+   "es": "Il y aura de la musique",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7dee0d6929",
+   "es": "Anunciar lo que va a haber y decir cuándo pasa algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "98a2ffdd23",
+   "es": "Il y aura es el futuro de il y a (habrá, va a haber) y ce sera, el de c'est (será, va a ser). Dans + tiempo dice cuándo pasa algo a partir de ahora: dans deux jours, dentro de dos días. No lo confundas con il y a deux ans (hace dos años), que mira al pasado. Le rendez-vous es una cita con un amigo, pero también el turno con el médico. En rendez-vous, la z final no suena y ren es una vocal nasal, como en vent.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "eee044d0ca",
+   "es": "Va a haber música.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Il y aura de la musique."
+  },
+  {
+   "id": "f037aea899",
+   "es": "La fiesta es dentro de dos días.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "La fête est dans deux jours."
+  },
+  {
+   "id": "d5193614a5",
+   "es": "Anuncias con il y aura y ce sera.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "afb4f42cab",
+   "es": "Dices cuándo pasa algo con dans + tiempo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4c36d3b136",
+   "es": "¿Qué significa «il y aura»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "97b6e8c07c",
+   "es": "Il y aura (futuro), il y a (presente), il y avait (pasado): escucha el final.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Il y aura de la musique."
+  },
+  {
+   "id": "c4fc8aeede",
+   "es": "¡El sábado va a ser una linda fiesta!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Samedi, ce sera une belle fête!"
+  },
+  {
+   "id": "a929ac4bce",
+   "es": "Ce sera es el futuro de c'est. C'était es pasado.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ce sera"
+  },
+  {
+   "id": "74e2e58815",
+   "es": "Dans + tiempo mira al futuro (dentro de); il y a + tiempo, al pasado (hace).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dans"
+  },
+  {
+   "id": "e9f40c10e1",
+   "es": "¿Qué significa «le rendez-vous»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "77bd88f7b2",
+   "es": "Chloé les escribe a sus amigos el jueves.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a2-u6-invitation"
+  },
+  {
+   "id": "c723e4d602",
+   "es": "¿Por qué Chloé hace una fiesta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u6-invitation"
+  },
+  {
+   "id": "a75d0b0400",
+   "es": "Porque es su cumpleaños.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u6-invitation"
+  },
+  {
+   "id": "231b4c3cd5",
+   "es": "Porque se va de viaje.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "75c36f17de",
+   "es": "Porque tiene un trabajo nuevo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "25ecb3994f",
+   "es": "Porque vuelve su hermano.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3665b92306",
+   "es": "Escribe «ce sera mon anniversaire: je fais une fête chez moi».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u6-invitation"
+  },
+  {
+   "id": "234e2ba336",
+   "es": "¿Qué va a haber en la fiesta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u6-invitation"
+  },
+  {
+   "id": "027ff4adfc",
+   "es": "Música, queso y vino.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u6-invitation"
+  },
+  {
+   "id": "82da3bbfa9",
+   "es": "Música y pizza.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3729acd682",
+   "es": "Queso, pan y café.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "78a9684036",
+   "es": "Sólo vino.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "160367fe95",
+   "es": "El mensaje dice «Il y aura de la musique, du fromage et du vin».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u6-invitation"
+  },
+  {
+   "id": "29dd13ac6f",
+   "es": "¿Cuándo es la fiesta? (Responde que es dentro de dos días.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "La fête, c'est quand?"
+  },
+  {
+   "id": "61bf091cb2",
+   "es": "On se retrouve où?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "af74e32f36",
+   "es": "Quedar en un lugar y una hora, y cerrar un plan.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a2b6cc9d85",
+   "es": "Para fijar lugar y hora: on se retrouve (nos encontramos): on se retrouve où?, on se retrouve à quelle heure? Cultura: el apéro (el aperitivo, algo para tomar y picar antes de cenar) es un plan muy común entre amigos. Y si te invitan a cenar a una casa, en Francia se acostumbra llegar unos minutos después de la hora, nunca antes.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "47e1a5f644",
+   "es": "Nos encontramos a las ocho para el aperitivo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "On se retrouve à huit heures pour l'apéro."
+  },
+  {
+   "id": "c72fe823a7",
+   "es": "Fijas lugar y hora con on se retrouve.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cf504b82a4",
+   "es": "Armas un plan completo: invitación, respuesta, lugar y hora.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4642ca4393",
+   "es": "¿Qué significa «on se retrouve»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fab124b684",
+   "es": "Emma y Louis arreglan para tomar algo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a2-u6-apero"
+  },
+  {
+   "id": "d9dacb3ee1",
+   "es": "Emma",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.a2-u6-apero"
+  },
+  {
+   "id": "9293e16b8e",
+   "es": "Louis",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.a2-u6-apero"
+  },
+  {
+   "id": "e8e03e963f",
+   "es": "¿Dónde se van a encontrar Emma y Louis?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u6-apero"
+  },
+  {
+   "id": "e8cf0bc4d3",
+   "es": "En el café al lado de la estación.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u6-apero"
+  },
+  {
+   "id": "3b8f1d4be1",
+   "es": "Delante del cine.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "88a3060779",
+   "es": "En la casa de Emma.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "85b74bb9a8",
+   "es": "En la estación de tren, adentro.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "62bd982464",
+   "es": "Louis pregunta «On se retrouve où?» y Emma responde «Au café à côté de la gare».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u6-apero"
+  },
+  {
+   "id": "c25cc8039d",
+   "es": "¿Con quién va a ir Louis?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u6-apero"
+  },
+  {
+   "id": "6124af06af",
+   "es": "Con Nadia.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u6-apero"
+  },
+  {
+   "id": "eb253d1813",
+   "es": "Solo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4cc6a73dae",
+   "es": "Con Julien.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "814b28e118",
+   "es": "Louis dice «Je viendrai avec Nadia».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u6-apero"
+  },
+  {
+   "id": "dfe309f41a",
+   "es": "¿A qué hora nos encontramos?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "On se retrouve à quelle heure?"
+  },
+  {
+   "id": "d0810e312d",
+   "es": "¿Cuándo es la fiesta de Chloé?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u6-invitation"
+  },
+  {
+   "id": "ec74fcd385",
+   "es": "El sábado a las ocho, dentro de dos días.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u6-invitation"
+  },
+  {
+   "id": "c5bbb6f4c6",
+   "es": "El jueves por la noche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ea0254a2b2",
+   "es": "Dentro de dos semanas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d3d4112898",
+   "es": "El domingo por la tarde.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b2d32574cd",
+   "es": "Escribe «Dans deux jours» y «samedi à huit heures».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u6-invitation"
+  },
+  {
+   "id": "cdd15f8b25",
+   "es": "¿Quién más va a ir a la fiesta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u6-invitation"
+  },
+  {
+   "id": "23968236f2",
+   "es": "Antoine, el hermano de Chloé.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u6-invitation"
+  },
+  {
+   "id": "712e84e76c",
+   "es": "El padre de Chloé.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2aed585bde",
+   "es": "Nadie más.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8bce47c630",
+   "es": "Una vecina.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bc28a7d98e",
+   "es": "El mensaje dice «Mon frère Antoine viendra aussi».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u6-invitation"
+  },
+  {
+   "id": "75837fa77c",
+   "es": "Nos encontramos delante del cine a las ocho.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "On se retrouve devant le cinéma à huit heures."
+  },
+  {
+   "id": "95282cc569",
+   "es": "¿Nos encontramos el sábado que viene?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "On se retrouve samedi prochain?"
+  },
+  {
+   "id": "b44ed14a3a",
+   "es": "¿Tienes ganas de tomar algo el sábado? (Acepta y pregunta dónde se encuentran.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ça te dit de prendre l'apéro samedi?"
+  },
+  {
+   "id": "22aae3e2cc",
+   "es": "Una invitación",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "cf9c5b92e6",
+   "es": "Escríbele a un amigo para invitarlo a una fiesta: cuándo es, qué va a haber y dónde se encuentran.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "8be8376f91",
+   "es": "Invitas (ça te dit de…? / je t'invite…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "b06c39bc2a",
+   "es": "Usas el futuro (je ferai, il y aura, ce sera…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "e8c704cb33",
+   "es": "Invito con ça te dit de + infinitivo.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "5eeb825c93",
+   "es": "Uso el futuro simple: je ferai, il y aura, ce sera.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "dd09adf811",
+   "es": "Texto libre: un fin de semana especial",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "09e257b303",
+   "es": "Cuenta un fin de semana que pasó (qué hiciste, adónde fuiste) y otro que se viene (qué vas a hacer). No hay respuesta correcta: compara con el modelo y revisa la lista.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "460373f80a",
+   "es": "Pista: cuenta el pasado (j'ai fait…, je suis allé…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "dc0a1d9a55",
+   "es": "Pista: usa el futuro (je ferai, il y aura…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "8e7bcf4c5c",
+   "es": "Pista: unas 60 palabras",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "4c900e271e",
+   "es": "Cuento el pasado con avoir o être + participio.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "f56fc26753",
+   "es": "Cuento los planes con el futuro simple.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "f8997efc15",
+   "es": "Uso marcas de tiempo: le week-end dernier, samedi, le week-end prochain.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "fr.stim.a2-u6-cinema": {
+   "setting": "Camille llama por teléfono a su amigo Julien.",
+   "lines": [
+    "Camille: Salut, Julien! Ça te dit d'aller au cinéma vendredi soir?",
+    "Julien: Désolé, je ne peux pas. Vendredi, je travaille.",
+    "Camille: Et samedi, tu es libre?",
+    "Julien: Oui, samedi je suis libre. Avec plaisir!",
+    "Camille: D'accord! Samedi, huit heures, devant le cinéma."
+   ]
+  },
+  "fr.stim.a2-u6-invitation": {
+   "setting": "Chloé les escribe a sus amigos el jueves.",
+   "lines": [
+    "Salut à tous!",
+    "Dans deux jours, ce sera mon anniversaire: je fais une fête chez moi, samedi à huit heures.",
+    "Il y aura de la musique, du fromage et du vin.",
+    "Ça vous dit de venir?",
+    "Mon frère Antoine viendra aussi.",
+    "Bisous, Chloé"
+   ]
+  },
+  "fr.stim.a2-u6-apero": {
+   "setting": "Emma y Louis arreglan para tomar algo.",
+   "lines": [
+    "Emma: Louis, ça te dit de prendre l'apéro vendredi soir?",
+    "Louis: Avec plaisir! On se retrouve où?",
+    "Emma: Au café à côté de la gare, à sept heures.",
+    "Louis: D'accord. Je viendrai avec Nadia.",
+    "Emma: Très bien! Ce sera sympa."
+   ]
+  }
+ }
+}

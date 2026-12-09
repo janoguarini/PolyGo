@@ -1,0 +1,1758 @@
+{
+ "unit": "b1-u05",
+ "level": "B1",
+ "titleTarget": "Travail et études",
+ "strings": [
+  {
+   "id": "4046a20eb4",
+   "es": "Conoce el subjonctif présent: di qué quieres que hagan otros (je veux que, je souhaite que) y qué es necesario o importante (il faut que, il est important que), postúlate a un puesto, pasa una entrevista con vous y escribe un correo formal.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "196da3f0d5",
+   "es": "Puedes postularte a un trabajo o a una beca, presentarte en una entrevista con vous, decir qué quieres, deseas o necesitas que hagan otros con el subjuntivo y escribir un correo formal corto.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "2bf111db5d",
+   "es": "Subjonctif présent · je veux que, il faut que, il est important que",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "ed7258c267",
+   "es": "Como en español, el francés tiene un subjuntivo que se usa después de expresiones de voluntad y necesidad cuando la oración tiene dos sujetos distintos: je veux que tu parles (quiero que hables). Con un solo sujeto o con una regla general va el infinitivo: je veux parler (quiero hablar), il faut parler anglais (hay que hablar inglés), pero il faut que vous parliez anglais (es necesario que usted hable inglés). Cómo se forma: toma la forma de ils en presente, quita -ent y agrega -e, -es, -e, -ions, -iez, -ent. Ils parlent → que je parle, que tu parles, qu'il parle, que vous parliez; ils finissent → que je finisse, que tu finisses; ils écrivent → que tu écrives. Con los verbos en -er, je, tu, il e ils suenan igual que el presente; la diferencia se oye con nous y vous (-ions, -iez). Algunos verbos muy frecuentes son irregulares y se aprenden de memoria: être → que je sois, tu sois, il soit, vous soyez; avoir → que j'aie, tu aies, il ait, vous ayez; faire → que je fasse; aller → que j'aille; pouvoir → que je puisse; savoir → que je sache. A diferencia del español, el que nunca se omite y se vuelve qu' delante de vocal: je veux qu'il vienne. En el trabajo se usa vous. Un correo formal empieza con Madame, Monsieur, (o Chers collègues, para el equipo), explica el motivo con je vous écris pour + infinitivo y termina con Cordialement y el nombre.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "648dc555f0",
+   "es": "Quiero que hables con el cliente.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Je veux que tu parles avec le client."
+  },
+  {
+   "id": "5af42b1907",
+   "es": "Es necesario que hable inglés para este puesto.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Il faut que vous parliez anglais pour ce poste."
+  },
+  {
+   "id": "d5ee30ec3a",
+   "es": "Deseo que consigas la beca.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je souhaite que tu aies la bourse."
+  },
+  {
+   "id": "5be8accf08",
+   "es": "quiero que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "je veux que"
+  },
+  {
+   "id": "ab18bd2fa3",
+   "es": "yo quiero que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je veux que"
+  },
+  {
+   "id": "c6b8dd6fac",
+   "es": "es necesario que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "il faut que"
+  },
+  {
+   "id": "58f6fdc883",
+   "es": "hace falta que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "il faut que"
+  },
+  {
+   "id": "76b4704d7f",
+   "es": "es preciso que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "il faut que"
+  },
+  {
+   "id": "a80bf71f5d",
+   "es": "Es necesario que termines este trabajo antes del lunes.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il faut que tu finisses ce travail avant lundi."
+  },
+  {
+   "id": "ffdbd1e9b6",
+   "es": "es importante que",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "il est important que"
+  },
+  {
+   "id": "fbc0ba2d55",
+   "es": "Es importante que llegue a tiempo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il est important que vous soyez à l'heure."
+  },
+  {
+   "id": "a853f8a42b",
+   "es": "deseo que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "je souhaite que"
+  },
+  {
+   "id": "0eec9eaca4",
+   "es": "espero que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je souhaite que"
+  },
+  {
+   "id": "ba6cac3a57",
+   "es": "ojalá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je souhaite que"
+  },
+  {
+   "id": "97374e03d7",
+   "es": "Deseo que consigas el puesto.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je souhaite que tu aies le poste."
+  },
+  {
+   "id": "a93d340edf",
+   "es": "el jefe",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "le patron"
+  },
+  {
+   "id": "cacc7c856b",
+   "es": "la jefa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le patron"
+  },
+  {
+   "id": "f85e7b8b86",
+   "es": "el patrón",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le patron"
+  },
+  {
+   "id": "6a0cdc2bed",
+   "es": "Mi jefe quiere que trabaje el sábado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mon patron veut que je travaille samedi."
+  },
+  {
+   "id": "3a71bf63e2",
+   "es": "el cargo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le poste"
+  },
+  {
+   "id": "48ddc283d5",
+   "es": "el puesto de trabajo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le poste"
+  },
+  {
+   "id": "5c9edb6ea4",
+   "es": "Hay un puesto de vendedor en esta tienda.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il y a un poste de vendeur dans ce magasin."
+  },
+  {
+   "id": "44970d8564",
+   "es": "postularse",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "postuler"
+  },
+  {
+   "id": "1363c4f439",
+   "es": "postular",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "postuler"
+  },
+  {
+   "id": "43d776c819",
+   "es": "presentarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "postuler"
+  },
+  {
+   "id": "28b56bb208",
+   "es": "Voy a postularme a este puesto de vendedor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je vais postuler à ce poste de vendeur."
+  },
+  {
+   "id": "744a9a0658",
+   "es": "contratar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "embaucher"
+  },
+  {
+   "id": "587e8069d5",
+   "es": "La empresa quiere contratar a dos ingenieros.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "L'entreprise veut embaucher deux ingénieurs."
+  },
+  {
+   "id": "13cedd0b20",
+   "es": "la candidatura",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "la candidature"
+  },
+  {
+   "id": "ed60492358",
+   "es": "la postulación",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la candidature"
+  },
+  {
+   "id": "04e96e5913",
+   "es": "la solicitud",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la candidature"
+  },
+  {
+   "id": "804967ce6f",
+   "es": "Mandé mi candidatura el lunes.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'ai envoyé ma candidature lundi."
+  },
+  {
+   "id": "35e87bd96f",
+   "es": "la beca",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "la bourse"
+  },
+  {
+   "id": "2847397997",
+   "es": "Mi hermana tiene una beca para estudiar en Montreal.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ma sœur a une bourse pour étudier à Montréal."
+  },
+  {
+   "id": "30b7b60d6f",
+   "es": "el cliente",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "le client"
+  },
+  {
+   "id": "d894421caf",
+   "es": "la clienta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le client"
+  },
+  {
+   "id": "40b2eba661",
+   "es": "Hoy tengo una reunión con un cliente de Nantes.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Aujourd'hui, j'ai une réunion avec un client de Nantes."
+  },
+  {
+   "id": "7dd9f8c44b",
+   "es": "le escribo para",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "je vous écris pour"
+  },
+  {
+   "id": "4fbe5e04c9",
+   "es": "les escribo para",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je vous écris pour"
+  },
+  {
+   "id": "78cdb7a417",
+   "es": "Señora: le escribo para postularme al puesto de vendedora.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Madame, je vous écris pour postuler au poste de vendeuse."
+  },
+  {
+   "id": "69eaa104b4",
+   "es": "saludos cordiales",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "cordialement"
+  },
+  {
+   "id": "cf3916c482",
+   "es": "atentamente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "cordialement"
+  },
+  {
+   "id": "19d4ddb875",
+   "es": "cordialmente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "cordialement"
+  },
+  {
+   "id": "88860eda35",
+   "es": "Gracias por su tiempo. Saludos cordiales, Mehdi.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Merci pour votre temps. Cordialement, Mehdi."
+  },
+  {
+   "id": "74e0a6dc02",
+   "es": "el plazo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la date limite"
+  },
+  {
+   "id": "9da98332ae",
+   "es": "La fecha límite para la beca es el 30 de abril.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La date limite pour la bourse, c'est le 30 avril."
+  },
+  {
+   "id": "f52848f8c0",
+   "es": "renunciar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "démissionner"
+  },
+  {
+   "id": "610f945dce",
+   "es": "dimitir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "démissionner"
+  },
+  {
+   "id": "fa7aa765d8",
+   "es": "Julien quiere renunciar porque no le gusta su trabajo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Julien veut démissionner parce qu'il n'aime pas son travail."
+  },
+  {
+   "id": "b67aa1d6b5",
+   "es": "el ascenso",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "la promotion"
+  },
+  {
+   "id": "ad7d157316",
+   "es": "la promoción",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la promotion"
+  },
+  {
+   "id": "66606d1df0",
+   "es": "A Camille la ascendieron: es la nueva jefa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Camille a eu une promotion: c'est la nouvelle patronne."
+  },
+  {
+   "id": "0140234810",
+   "es": "los estudios",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "les études"
+  },
+  {
+   "id": "23bea5055c",
+   "es": "Después de mis estudios, quiero trabajar en el extranjero.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Après mes études, je veux travailler à l'étranger."
+  },
+  {
+   "id": "a0b5a39ff1",
+   "es": "Je veux que…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7f69431dcd",
+   "es": "Decir qué quieres o deseas que haga otra persona con je veux que y je souhaite que + subjuntivo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b8af76c7fa",
+   "es": "Compara je veux travailler (quiero trabajar: un solo sujeto) con je veux que tu travailles (quiero que trabajes: dos sujetos). Cuando la persona que quiere y la que actúa son distintas, el francés usa que + subjuntivo, igual que el español. Para formarlo, toma la forma de ils en presente, quita -ent y agrega -e, -es, -e, -ions, -iez, -ent: ils travaillent → que je travaille, que tu travailles; ils finissent → que tu finisses. Con los verbos en -er, je, tu e il suenan igual que el presente: lo que cambia es que van después de que. Algunos verbos frecuentes son irregulares: être → que je sois, avoir → que tu aies (suena como «è»), aller → que j'aille. Je souhaite que (deseo que) funciona igual: je souhaite que tu aies le poste. Le patron es el jefe (la patronne, la jefa) y le poste, el puesto de trabajo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2ab3780aac",
+   "es": "Mi jefa quiere que trabaje el sábado.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ma patronne veut que je travaille samedi."
+  },
+  {
+   "id": "81102f7a6d",
+   "es": "Deseo que tengas un buen día.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Je souhaite que tu aies une bonne journée."
+  },
+  {
+   "id": "01094e34ff",
+   "es": "Dices qué quieres que haga otra persona con je veux que + subjuntivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e270bda16d",
+   "es": "Formas el subjuntivo con la raíz de ils: ils finissent → que tu finisses.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7711575740",
+   "es": "¿Qué significa «je veux que»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "49a72f6901",
+   "es": "Dos sujetos (mi jefa quiere / yo trabajo): que + subjuntivo. Con los verbos en -er, el subjuntivo de je se escribe y suena igual que el presente: que je travaille.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "travaille"
+  },
+  {
+   "id": "de9c4028d2",
+   "es": "Escucha lo que viene después de veux: que tu (quiero que trabajes), qu'il (quiero que él trabaje) o directamente el infinitivo (quiero trabajar).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Je veux que tu travailles samedi."
+  },
+  {
+   "id": "90c1d6ca1b",
+   "es": "Avoir es irregular en subjuntivo: que j'aie, que tu aies, qu'il ait. Tu as es el presente; después de je souhaite que va el subjuntivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "aies"
+  },
+  {
+   "id": "8b85e585ee",
+   "es": "Mi jefe quiere que sea puntual.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mon patron veut que je sois à l'heure."
+  },
+  {
+   "id": "037c98687f",
+   "es": "Être es irregular en subjuntivo: que je sois, que tu sois, qu'il soit, que vous soyez. Je suis es el presente.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sois"
+  },
+  {
+   "id": "a09acc8a7e",
+   "es": "Quiero que termines este trabajo antes del lunes.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je veux que tu finisses ce travail avant lundi."
+  },
+  {
+   "id": "ff631b5cbd",
+   "es": "Raíz de ils finissent (finiss-) + -es: que tu finisses. Tu finis es el presente: después de je veux que va el subjuntivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "finisses"
+  },
+  {
+   "id": "0aaf6ded3e",
+   "es": "Quiero que hables con el jefe.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je veux que tu parles avec le patron."
+  },
+  {
+   "id": "3a96a2b1c6",
+   "es": "Mi jefe quiere que vaya a Lyon el lunes.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mon patron veut que j'aille à Lyon lundi."
+  },
+  {
+   "id": "73ed63c2e5",
+   "es": "Aller es irregular en subjuntivo: que j'aille, que tu ailles, qu'il aille. Delante de vocal, que je se vuelve que j'.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Mon patron veut que j'aille à Lyon lundi."
+  },
+  {
+   "id": "c499fd9c1a",
+   "es": "¿Qué quiere tu jefe? (Responde que quiere que trabajes el sábado; empieza con «Il veut que».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce que ton patron veut?"
+  },
+  {
+   "id": "85275efb27",
+   "es": "Il faut que…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "603b9c920d",
+   "es": "Decir qué es necesario o importante para un trabajo con il faut que e il est important que, y reconocer los subjuntivos irregulares.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9a1f5ee5e4",
+   "es": "Ya conoces il faut + infinitivo (hay que), para una regla general: il faut parler anglais. Cuando hablas de una persona concreta, usa il faut que + subjuntivo: il faut que vous parliez anglais (es necesario que usted hable inglés). Lo mismo con il est important que: il est important que tu sois à l'heure. Con vous, el subjuntivo termina en -iez (que vous parliez, que vous finissiez) y se distingue bien del presente (vous parlez). Los irregulares más frecuentes: être → que je sois, qu'il soit, que vous soyez; avoir → que j'aie, que vous ayez; faire → que je fasse; aller → que j'aille; pouvoir → que je puisse; savoir → que je sache, que vous sachiez. Los anuncios de trabajo los usan mucho, con vous. Les études son los estudios (en plural en este sentido) y postuler à un poste es postularse a un puesto.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "dc2157ddc1",
+   "es": "Es necesario que hable inglés.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Il faut que vous parliez anglais."
+  },
+  {
+   "id": "9ba3790733",
+   "es": "Es importante que seas puntual.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Il est important que tu sois à l'heure."
+  },
+  {
+   "id": "ed1750fe26",
+   "es": "Dices qué es necesario o importante para alguien con il faut que / il est important que + subjuntivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8298a5c17d",
+   "es": "Reconoces los subjuntivos irregulares sois, soit, aies, ayez, fasse, aille y sachiez.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3967fc6d98",
+   "es": "¿Qué significa «il faut que»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "199cc546fd",
+   "es": "Con vous, el subjuntivo termina en -iez: que vous parliez. Tu parles va con tu, y parlé es el participio; después de il faut que va el subjuntivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "parliez"
+  },
+  {
+   "id": "ff373143a1",
+   "es": "Escucha después de important: que tu sois (tú), que vous soyez (usted) o d'être (regla general, con infinitivo).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Il est important que tu sois à l'heure."
+  },
+  {
+   "id": "a569e0ebd5",
+   "es": "Es importante que el cliente esté contento.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il est important que le client soit content."
+  },
+  {
+   "id": "8d93660d2a",
+   "es": "Le client es il: que le client soit (subjuntivo de être). Que tu sois va con tu, e il est es el presente.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "soit"
+  },
+  {
+   "id": "4c7b5a352b",
+   "es": "Es necesario que haga las compras esta noche.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il faut que je fasse les courses ce soir."
+  },
+  {
+   "id": "c7e0501c45",
+   "es": "Faire es irregular en subjuntivo: que je fasse, que tu fasses, qu'il fasse. Je fais es el presente.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fasse"
+  },
+  {
+   "id": "9b24d69377",
+   "es": "Una oferta de trabajo de una tienda de ropa de Lyon.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u5-offre"
+  },
+  {
+   "id": "30e6beb011",
+   "es": "¿Qué es necesario para el puesto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u5-offre"
+  },
+  {
+   "id": "05b9e2677b",
+   "es": "Hablar inglés y tener experiencia con clientes.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u5-offre"
+  },
+  {
+   "id": "ffec5cb113",
+   "es": "Vivir en Lyon.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e239dcfab0",
+   "es": "Trabajar todos los días.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d252fa1663",
+   "es": "El anuncio dice «Il faut que vous parliez anglais et que vous ayez déjà une expérience avec les clients». Parliez y ayez son subjuntivos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u5-offre"
+  },
+  {
+   "id": "9919c28aa0",
+   "es": "¿Para quién es el puesto, según el anuncio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u5-offre"
+  },
+  {
+   "id": "053e3ae336",
+   "es": "Para estudiantes: es un trabajo para hacer durante los estudios.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u5-offre"
+  },
+  {
+   "id": "a989e958ad",
+   "es": "Para personas con muchos años de experiencia.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "90564384d2",
+   "es": "Para profesores de inglés.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "450c5ef523",
+   "es": "Para personas que viven en el extranjero.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "11ce18c98f",
+   "es": "El anuncio dice «Le poste est pour des étudiants: c'est un bon travail pendant les études».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u5-offre"
+  },
+  {
+   "id": "925561b73a",
+   "es": "Es importante que seas amable con los clientes.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Il est important que tu sois gentil avec les clients."
+  },
+  {
+   "id": "e7bf197d1d",
+   "es": "¿Qué hace falta para este puesto? (Responde que es necesario que la persona hable inglés; empieza con «Il faut que vous».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce qu'il faut pour ce poste?"
+  },
+  {
+   "id": "1042353e6f",
+   "es": "L'entretien",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "aa25044c3b",
+   "es": "Presentarte en una entrevista de trabajo con vous y hablar de tus estudios y tu experiencia.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c999967609",
+   "es": "En una entrevista de trabajo (l'entretien) se usa vous: pourquoi est-ce que vous avez postulé à ce poste? Embaucher es lo que hace la empresa (contratar: l'entreprise embauche deux vendeurs); postuler, lo que hace el candidato. La candidature es tu postulación: el CV y la carta. Para hablar de tus estudios: j'ai fini mes études l'année dernière. Ojo con el sujeto: si quieres algo para ti, va el infinitivo, sin que: je veux travailler ici (nunca «je veux que je travaille»).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6b5f200013",
+   "es": "Terminé mis estudios el año pasado.",
+   "kinds": [
+    "example"
+   ],
+   "target": "J'ai fini mes études l'année dernière."
+  },
+  {
+   "id": "6c5ae54724",
+   "es": "Respondes preguntas de una entrevista sobre tus estudios y tu experiencia con vous.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "86aa794a19",
+   "es": "Hablas de contratar y de postularte con embaucher, postuler y la candidature.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d20ad18149",
+   "es": "¿Qué significa «embaucher»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "09f8863a78",
+   "es": "La empresa contrata: embaucher + persona (sin preposición). Postuler es lo que hace el candidato.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "embaucher"
+  },
+  {
+   "id": "80c8ae00c6",
+   "es": "Con un solo sujeto (yo quiero / yo trabajo), el francés usa el infinitivo: je veux travailler. Je veux que tu travailles tiene dos sujetos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Je veux travailler ici."
+  },
+  {
+   "id": "c08d6dbe25",
+   "es": "Entrevista de trabajo en una tienda de Toulouse. Sandrine, la gerente, y Mehdi, el candidato, se tratan de vous.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u5-entretien"
+  },
+  {
+   "id": "3785d6cfb7",
+   "es": "¿Por qué se postuló Mehdi a este puesto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u5-entretien"
+  },
+  {
+   "id": "e49025d2fe",
+   "es": "Porque terminó sus estudios y le encanta trabajar con clientes.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u5-entretien"
+  },
+  {
+   "id": "f63e0111b4",
+   "es": "Porque el sueldo es muy bueno.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "53a174cf1d",
+   "es": "Porque vive cerca de la tienda.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fb02bcdcd9",
+   "es": "Porque quiere vivir en Londres.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4e07b6047b",
+   "es": "Mehdi responde «J'ai fini mes études l'année dernière et j'adore travailler avec les clients».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u5-entretien"
+  },
+  {
+   "id": "9ae2cdbc3c",
+   "es": "¿Por qué tiene que hablar inglés Mehdi?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u5-entretien"
+  },
+  {
+   "id": "c83ac5e490",
+   "es": "Porque muchos clientes son extranjeros.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u5-entretien"
+  },
+  {
+   "id": "4bd797e3df",
+   "es": "Porque va a vivir en Londres.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ba2ae2f32f",
+   "es": "Porque la gerente no habla francés.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eb49eac106",
+   "es": "Porque tiene que escribir correos en inglés.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6e515cb0dc",
+   "es": "Sandrine dice «il faut que vous parliez anglais, parce que beaucoup de clients sont étrangers». Mehdi vivió en Londres, pero no va a vivir allí.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u5-entretien"
+  },
+  {
+   "id": "2d466ba70c",
+   "es": "¿Qué dice Sandrine al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u5-entretien"
+  },
+  {
+   "id": "95ec38b640",
+   "es": "Que tiene que contratar a alguien en abril y que lo llama el viernes.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u5-entretien"
+  },
+  {
+   "id": "bf3abe269e",
+   "es": "Que Mehdi empieza a trabajar el lunes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "656cbbb917",
+   "es": "Que no quiere contratar a nadie este año.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "40ffeddef5",
+   "es": "Que Mehdi tiene que volver mañana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "52f5c91b1f",
+   "es": "Sandrine dice «Je dois embaucher quelqu'un en avril. Je vous appelle vendredi». Je vous appelle (presente) habla aquí del futuro cercano.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u5-entretien"
+  },
+  {
+   "id": "8acb44d5d2",
+   "es": "Mandé mi candidatura para el puesto de vendedor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "J'ai envoyé ma candidature pour le poste de vendeur."
+  },
+  {
+   "id": "3d73dea33a",
+   "es": "Para un puesto se manda la candidature (el CV y la carta). La réunion es una reunión de trabajo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "candidature"
+  },
+  {
+   "id": "d17e33020e",
+   "es": "Deseo que la empresa me contrate.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Je souhaite que l'entreprise m'embauche."
+  },
+  {
+   "id": "c562c76dbf",
+   "es": "Embaucher es un verbo en -er: el subjuntivo de il / elle suena igual que el presente (qu'elle m'embauche). Me se vuelve m' delante de vocal.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Je souhaite que l'entreprise m'embauche."
+  },
+  {
+   "id": "71bc72e293",
+   "es": "¿Por qué quiere este puesto? (Responde que te encanta trabajar con clientes; empieza con «J'adore».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Pourquoi est-ce que vous voulez ce poste?"
+  },
+  {
+   "id": "13844e962a",
+   "es": "Je vous écris pour…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "99027f79fc",
+   "es": "Entender y escribir un correo formal de trabajo, y hablar de fechas límite, ascensos y renuncias.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7c0ca61f01",
+   "es": "Un correo formal en francés empieza con Madame, Monsieur, (si no conoces el nombre) o Madame Durand, con coma, y la primera palabra del texto va en minúscula. A un equipo: Chers collègues,. El motivo va con je vous écris pour + infinitivo (le escribo para…), con vous aunque escribas a una sola persona. Se cierra con Cordialement y tu nombre. Démissionner es renunciar a un trabajo, sin preposición: Julien a démissionné. La promotion es el ascenso (ojo: en una tienda, en promotion significa en oferta). La date limite es la fecha límite.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "571b50d5fb",
+   "es": "Señora, señor: le escribo para postularme al puesto de vendedor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Madame, Monsieur, je vous écris pour postuler au poste de vendeur."
+  },
+  {
+   "id": "4b135902e5",
+   "es": "Julien renunció la semana pasada.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Julien a démissionné la semaine dernière."
+  },
+  {
+   "id": "e589124e22",
+   "es": "Escribes un correo formal con Madame, Monsieur, je vous écris pour… y cordialement.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f3ba529f9c",
+   "es": "Hablas de fechas límite, ascensos y renuncias.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3fe509531a",
+   "es": "¿Qué significa «la promotion»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6668e6aa7a",
+   "es": "la reunión",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2e64e35e2c",
+   "es": "Señora, señor: le escribo para postularme al puesto de vendedora.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Madame, Monsieur, je vous écris pour postuler au poste de vendeuse."
+  },
+  {
+   "id": "60ce5e629f",
+   "es": "La fórmula del correo formal es je vous écris pour + infinitivo. Después de je va el presente (écris), no el infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "écris"
+  },
+  {
+   "id": "4d3fa137b5",
+   "es": "Escucha el pronombre (vous, formal; t', informal) y lo que viene después de pour: postuler (postularse) o démissionner (renunciar).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Je vous écris pour postuler au poste."
+  },
+  {
+   "id": "6d3ba20517",
+   "es": "No me gusta mi trabajo: voy a renunciar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je n'aime pas mon travail: je vais démissionner."
+  },
+  {
+   "id": "bc4d1c75b4",
+   "es": "Si no te gusta tu trabajo, lo dejas: démissionner. Embaucher es lo que hace la empresa cuando te contrata.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "démissionner"
+  },
+  {
+   "id": "7f3b84ae9e",
+   "es": "Isabelle, jefa de un equipo en una empresa de Burdeos, le escribe a su equipo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u5-courriel"
+  },
+  {
+   "id": "7c0a2068e8",
+   "es": "¿Por qué Julien se va del equipo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u5-courriel"
+  },
+  {
+   "id": "8b39922278",
+   "es": "Renunció porque se va a Montreal.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u5-courriel"
+  },
+  {
+   "id": "3af76b651a",
+   "es": "Lo ascendieron.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0c6c7c0070",
+   "es": "La empresa ya no lo quería.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "59cf592665",
+   "es": "Se va a estudiar a Nantes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "79a43e3ea3",
+   "es": "Isabelle escribe «Julien a démissionné la semaine dernière: il va partir à Montréal en juin».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u5-courriel"
+  },
+  {
+   "id": "f3937f260d",
+   "es": "¿Qué le pasó a Camille?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u5-courriel"
+  },
+  {
+   "id": "ffcd6f36a2",
+   "es": "La ascendieron: desde el lunes es la jefa del equipo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u5-courriel"
+  },
+  {
+   "id": "a680e12285",
+   "es": "Renunció.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a131466281",
+   "es": "Se va a Montreal.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3f8c0e3217",
+   "es": "Tiene que terminar sola todo el proyecto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7ec5e8d60e",
+   "es": "Isabelle escribe «Camille a eu une promotion: à partir de lundi, c'est elle la patronne de l'équipe».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u5-courriel"
+  },
+  {
+   "id": "c9cebf0068",
+   "es": "¿Cuándo es la fecha límite del proyecto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u5-courriel"
+  },
+  {
+   "id": "ead4358063",
+   "es": "El viernes 20 de mayo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u5-courriel"
+  },
+  {
+   "id": "7580d11e57",
+   "es": "El jueves.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7505a0b793",
+   "es": "La semana que viene.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "90d176250d",
+   "es": "La fecha límite es «vendredi 20 mai». El jueves es el día para que cada uno termine su parte («Il faut que vous finissiez votre partie avant jeudi»), así la leen juntos el viernes.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u5-courriel"
+  },
+  {
+   "id": "e55fee3804",
+   "es": "Es importante que mandes el proyecto antes de la fecha límite.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Il est important que tu envoies le projet avant la date limite."
+  },
+  {
+   "id": "e1ef73a5a0",
+   "es": "¿Por qué este mail? (En un correo formal, di que escribes para postularte al puesto; empieza con «Je vous écris pour».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Pourquoi ce mail?"
+  },
+  {
+   "id": "1492e73570",
+   "es": "La bourse",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6615e0f669",
+   "es": "Entender una conversación sobre una beca y un anuncio de trabajo, y usar el subjuntivo para hablar de requisitos y deseos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2b47f763c6",
+   "es": "La bourse es la beca (también es la bolsa de valores, pero aquí siempre hablamos de estudios): postuler à une bourse. Los requisitos van con il faut que + subjuntivo: il faut que tu aies de bonnes notes (las notas, las calificaciones). Delante de un adjetivo en plural, en un registro cuidado, des se vuelve de: de bonnes notes. Écrire forma el subjuntivo con la raíz de ils écrivent: que tu écrives. Para desear suerte: je souhaite que tu aies la bourse.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "038f9273c0",
+   "es": "Es necesario que tengas buenas notas.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Il faut que tu aies de bonnes notes."
+  },
+  {
+   "id": "24abc6bc70",
+   "es": "Entiendes los requisitos y la fecha límite de una beca.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0af0021064",
+   "es": "Deseas suerte con je souhaite que + subjuntivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "35370dacc0",
+   "es": "¿Qué significa «la bourse»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d0fda08519",
+   "es": "Dos estudiantes de la universidad de Montpellier hablan de una beca.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u5-bourse"
+  },
+  {
+   "id": "10f45641d3",
+   "es": "¿Qué quiere hacer Karim?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u5-bourse"
+  },
+  {
+   "id": "9b98bf3540",
+   "es": "Postularse a una beca para estudiar un año en Montreal.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u5-bourse"
+  },
+  {
+   "id": "fdc9ae3bc1",
+   "es": "Buscar trabajo en Montreal.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b2b2dac982",
+   "es": "Estudiar inglés en Montpellier.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1a62fc7c08",
+   "es": "Visitar a Inès en Montreal.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5f732801be",
+   "es": "Inès habla de «la bourse pour étudier un an à Montréal» y Karim responde «Oui, je veux postuler!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u5-bourse"
+  },
+  {
+   "id": "1dd9cdf3be",
+   "es": "¿Qué hace falta para la beca?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u5-bourse"
+  },
+  {
+   "id": "e58dfd5279",
+   "es": "Buenas notas y una carta en francés y en inglés.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u5-bourse"
+  },
+  {
+   "id": "cdecc896b6",
+   "es": "Una entrevista en inglés.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3579aaa0dc",
+   "es": "Dos años de experiencia.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ecc3b50056",
+   "es": "Una carta de un profesor.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8cc03019ea",
+   "es": "Inès dice «Il faut que tu aies de bonnes notes et que tu écrives une lettre en français et en anglais». Aies y écrives son subjuntivos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u5-bourse"
+  },
+  {
+   "id": "43a6758ee3",
+   "es": "¿Cuánto tiempo tiene Karim antes de la fecha límite?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u5-bourse"
+  },
+  {
+   "id": "025f6b931a",
+   "es": "Tres semanas.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u5-bourse"
+  },
+  {
+   "id": "9a32908aa3",
+   "es": "Tres días.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3175ece410",
+   "es": "Hasta mayo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9d3399dc0c",
+   "es": "La fecha límite es el 30 de abril, e Inès dice «Il est important que tu envoies ta candidature avant, donc tu as trois semaines».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u5-bourse"
+  },
+  {
+   "id": "dede1e2f6e",
+   "es": "Escucha el comienzo (il faut que / il est important que) y la persona: tu aies (suena como «è») frente a vous ayez.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Il faut que tu aies de bonnes notes."
+  },
+  {
+   "id": "f2d2219e8c",
+   "es": "Es necesario que escribas una carta en inglés.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il faut que tu écrives une lettre en anglais."
+  },
+  {
+   "id": "5065fc0c9e",
+   "es": "Raíz de ils écrivent (écriv-) + -es: que tu écrives. Tu écris es el presente.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "écrives"
+  },
+  {
+   "id": "de065187af",
+   "es": "¿Cómo te postulas al puesto del anuncio de Lyon?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u5-offre"
+  },
+  {
+   "id": "541bb9d8f1",
+   "es": "Mandando el CV antes del 15 de marzo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u5-offre"
+  },
+  {
+   "id": "0a2833d11f",
+   "es": "Yendo a la tienda el sábado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "16d3b85959",
+   "es": "Llamando por teléfono a la tienda.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bdf76e77b4",
+   "es": "Escribiendo una carta en inglés.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "024e0d50dc",
+   "es": "El anuncio termina con «Pour postuler, envoyez votre CV avant le 15 mars».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u5-offre"
+  },
+  {
+   "id": "b168223821",
+   "es": "Quiero postularme a una beca para estudiar en Montreal.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je veux postuler à une bourse pour étudier à Montréal."
+  },
+  {
+   "id": "fb4c4f39b5",
+   "es": "Es necesario que mandes tu candidatura antes de la fecha límite.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Il faut que tu envoies ta candidature avant la date limite."
+  },
+  {
+   "id": "98a0b45b1c",
+   "es": "Tu amiga tiene una entrevista mañana. ¿Qué le dices? (Deséale que consiga el puesto; empieza con «Je souhaite que».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ton amie a un entretien demain. Qu'est-ce que tu lui dis?"
+  },
+  {
+   "id": "9213af218c",
+   "es": "Un correo formal para postularte a un trabajo",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "f721c65d27",
+   "es": "Escribe un correo formal para postularte a un trabajo (con datos reales o inventados). Empieza con Madame, Monsieur, di por qué escribes (je vous écris pour…), qué estudiaste y qué experiencia tienes, di qué es importante para ti o qué deseas con il est important que, il faut que o je souhaite que + subjuntivo, y termina con Cordialement. Usa vous y no pongas datos de contacto reales.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "1591c9e57e",
+   "es": "Empiezas con Madame, Monsieur (o Madame / Monsieur + apellido)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "6047e30e2c",
+   "es": "Dices por qué escribes (je vous écris pour…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "3045bd6d08",
+   "es": "Usas una expresión de voluntad o necesidad + que (il faut que, il est important que, je souhaite que, je veux que…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "1820c44bb4",
+   "es": "Terminas con Cordialement",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "794128d314",
+   "es": "Empiezo con Madame, Monsieur, y termino con Cordialement y mi nombre.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "fce70736f5",
+   "es": "Uso vous todo el tiempo: votre magasin, je vous écris.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "7ec55d4026",
+   "es": "Después de il faut que, il est important que o je souhaite que, el verbo va en subjuntivo (soit, aies, parliez).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "fr.stim.b1-u5-offre": {
+   "setting": "Una oferta de trabajo de una tienda de ropa de Lyon.",
+   "lines": [
+    "Magasin de vêtements à Lyon cherche un vendeur ou une vendeuse pour le week-end.",
+    "Il faut que vous parliez anglais et que vous ayez déjà une expérience avec les clients.",
+    "Il est important que vous soyez à l'heure et que vous sachiez travailler en équipe.",
+    "Le poste est pour des étudiants: c'est un bon travail pendant les études.",
+    "Le salaire est de douze euros de l'heure.",
+    "Pour postuler, envoyez votre CV avant le 15 mars."
+   ]
+  },
+  "fr.stim.b1-u5-entretien": {
+   "setting": "Entrevista de trabajo en una tienda de Toulouse. Sandrine, la gerente, y Mehdi, el candidato, se tratan de vous.",
+   "lines": [
+    "Sandrine: Bonjour, Mehdi. Merci d'être venu.",
+    "Mehdi: Bonjour, madame. Merci à vous pour cet entretien.",
+    "Sandrine: Alors, pourquoi est-ce que vous avez postulé à ce poste?",
+    "Mehdi: J'ai fini mes études l'année dernière et j'adore travailler avec les clients.",
+    "Sandrine: Très bien. Ici, il faut que vous parliez anglais, parce que beaucoup de clients sont étrangers.",
+    "Mehdi: Pas de problème: j'ai vécu deux ans à Londres et je parle anglais tous les jours.",
+    "Sandrine: Parfait. Je dois embaucher quelqu'un en avril. Je vous appelle vendredi.",
+    "Mehdi: Merci beaucoup, madame. À vendredi, alors!"
+   ]
+  },
+  "fr.stim.b1-u5-courriel": {
+   "setting": "Isabelle, jefa de un equipo en una empresa de Burdeos, le escribe a su equipo.",
+   "lines": [
+    "Chers collègues,",
+    "Je vous écris pour vous donner deux nouvelles importantes.",
+    "D'abord, Julien a démissionné la semaine dernière: il va partir à Montréal en juin.",
+    "Ensuite, Camille a eu une promotion: à partir de lundi, c'est elle la patronne de l'équipe. Bravo, Camille!",
+    "Le projet pour le client de Nantes a une date limite: vendredi 20 mai.",
+    "Il faut que vous finissiez votre partie avant jeudi, parce que je veux qu'on lise tout ensemble vendredi matin.",
+    "Merci pour votre travail.",
+    "Cordialement, Isabelle"
+   ]
+  },
+  "fr.stim.b1-u5-bourse": {
+   "setting": "Dos estudiantes de la universidad de Montpellier hablan de una beca.",
+   "lines": [
+    "Inès: Karim, tu as vu la bourse pour étudier un an à Montréal?",
+    "Karim: Oui, je veux postuler! Mais qu'est-ce qu'il faut faire?",
+    "Inès: Il faut que tu aies de bonnes notes et que tu écrives une lettre en français et en anglais.",
+    "Karim: Et quelle est la date limite?",
+    "Inès: Le 30 avril. Il est important que tu envoies ta candidature avant, donc tu as trois semaines.",
+    "Karim: C'est court… Tu peux m'aider avec la lettre en anglais?",
+    "Inès: Bien sûr. Je souhaite que tu l'aies, cette bourse!",
+    "Karim: Merci! Si je l'ai, je t'invite à Montréal!"
+   ]
+  }
+ }
+}

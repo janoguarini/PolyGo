@@ -1,0 +1,1548 @@
+{
+ "unit": "a2-u11",
+ "level": "A2",
+ "titleTarget": "Les relations",
+ "strings": [
+  {
+   "id": "a700af098d",
+   "es": "Relaciones y vida cotidiana",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Les relations"
+  },
+  {
+   "id": "95d4af625d",
+   "es": "Pronominales en passé composé (je me suis levée, on s'est rencontrés), recíprocos, el pronombre y (j'y vais), qui / que y la negación ampliada (ne… jamais, plus, rien, personne).",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "08d6652668",
+   "es": "Puedes contar tu rutina y lo que hiciste con verbos pronominales, hablar de tus relaciones (cómo se conocieron, si se llevan bien), usar y para un lugar, unir frases con qui y que y negar con ne… jamais, ne… plus, ne… rien y ne… personne.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "72693ef337",
+   "es": "Pronominales con être · y · qui / que · ne… jamais",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "9632466b76",
+   "es": "Los verbos pronominales (se lever, se réveiller, se marier, se disputer) forman el passé composé con être, y el participio concuerda con el sujeto: je me suis levé, una mujer escribe je me suis levée y en plural ils se sont mariés (suena igual). Con on = nosotros se suele concordar en plural: on s'est rencontrés. El pronombre y reemplaza un lugar ya nombrado y va antes del verbo: Tu vas à Lyon? — Oui, j'y vais. Qui es el sujeto del verbo que sigue (le copain qui habite à Nice) y que, el objeto (le film que j'ai vu). Como ne… pas, las negaciones ne… jamais (nunca), ne… plus (ya no), ne… rien (nada) y ne… personne (nadie) rodean al verbo: je ne bois jamais de café.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "385150be1e",
+   "es": "Ayer me levanté tarde.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Hier, je me suis levée tard."
+  },
+  {
+   "id": "51e0f4d799",
+   "es": "¿Vas a Lyon? — Sí, voy mañana.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Tu vas à Lyon? — Oui, j'y vais demain."
+  },
+  {
+   "id": "049a07435d",
+   "es": "Es el amigo que vive en Niza.",
+   "kinds": [
+    "example"
+   ],
+   "target": "C'est le copain qui habite à Nice."
+  },
+  {
+   "id": "01e706454c",
+   "es": "me despierto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "je me réveille"
+  },
+  {
+   "id": "eb727666ac",
+   "es": "Los domingos me despierto tarde.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le dimanche, je me réveille tard."
+  },
+  {
+   "id": "64549f1721",
+   "es": "me levanté",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "je me suis levé"
+  },
+  {
+   "id": "be1e140728",
+   "es": "Ayer me levanté a las seis.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hier, je me suis levée à six heures."
+  },
+  {
+   "id": "2c3fd0efbb",
+   "es": "nos conocimos",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "on s'est rencontrés"
+  },
+  {
+   "id": "46d3dcd3e9",
+   "es": "Nos conocimos en Lyon hace dos años.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "On s'est rencontrés à Lyon, il y a deux ans."
+  },
+  {
+   "id": "5c8b00e993",
+   "es": "casarse",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "se marier"
+  },
+  {
+   "id": "90b6fac35b",
+   "es": "Claire y Paul se casaron en junio.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Claire et Paul se sont mariés en juin."
+  },
+  {
+   "id": "c139576c98",
+   "es": "pelearse",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "se disputer"
+  },
+  {
+   "id": "da85544205",
+   "es": "discutir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "se disputer"
+  },
+  {
+   "id": "566a883ce8",
+   "es": "Léa y su hermana se pelean seguido.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Léa et sa sœur se disputent souvent."
+  },
+  {
+   "id": "6be7e1ae92",
+   "es": "llevarse bien",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "s'entendre bien"
+  },
+  {
+   "id": "5a7166d0e7",
+   "es": "Me llevo bien con mi hermana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je m'entends bien avec ma sœur."
+  },
+  {
+   "id": "21b832be29",
+   "es": "el amigo",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "le copain"
+  },
+  {
+   "id": "bafd91bb7f",
+   "es": "el novio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le copain"
+  },
+  {
+   "id": "bb4c9a61b8",
+   "es": "la amiga",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le copain"
+  },
+  {
+   "id": "c390e8ae30",
+   "es": "la novia",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le copain"
+  },
+  {
+   "id": "23caf246f5",
+   "es": "Hugo es un amigo de la escuela.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hugo est un copain de l'école."
+  },
+  {
+   "id": "ffb765e71b",
+   "es": "la pareja",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "le couple"
+  },
+  {
+   "id": "eb447683a4",
+   "es": "Léa y Hugo hacen una linda pareja.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Léa et Hugo sont un beau couple."
+  },
+  {
+   "id": "841bb71f99",
+   "es": "juntos",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ensemble"
+  },
+  {
+   "id": "d41bd6647e",
+   "es": "juntas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ensemble"
+  },
+  {
+   "id": "5787724953",
+   "es": "Vivimos juntos desde hace un año.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "On habite ensemble depuis un an."
+  },
+  {
+   "id": "9ffc29680d",
+   "es": "voy para allá",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "j'y vais"
+  },
+  {
+   "id": "5d97b23f7e",
+   "es": "voy ahí",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "j'y vais"
+  },
+  {
+   "id": "9d98cccc14",
+   "es": "¿El museo? Voy mañana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le musée? J'y vais demain."
+  },
+  {
+   "id": "f2ca158b12",
+   "es": "nunca",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ne… jamais"
+  },
+  {
+   "id": "fc9b73a330",
+   "es": "Nunca tomo café por la noche.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Je ne bois jamais de café le soir."
+  },
+  {
+   "id": "0d1a6fcdf1",
+   "es": "ya no",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ne… plus"
+  },
+  {
+   "id": "2530bd5e78",
+   "es": "Ya no vivo en París.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je n'habite plus à Paris."
+  },
+  {
+   "id": "771970c793",
+   "es": "No comí nada.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je n'ai rien mangé."
+  },
+  {
+   "id": "743d7cb588",
+   "es": "No hay nadie en casa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il n'y a personne à la maison."
+  },
+  {
+   "id": "2913ba04e2",
+   "es": "a veces",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "parfois"
+  },
+  {
+   "id": "eb479e4a97",
+   "es": "A veces me levanto tarde.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Parfois, je me lève tard."
+  },
+  {
+   "id": "ed03100a4e",
+   "es": "casi nunca",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "rarement"
+  },
+  {
+   "id": "18350a5311",
+   "es": "rara vez",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "rarement"
+  },
+  {
+   "id": "c70a310ddb",
+   "es": "Casi nunca voy al cine.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je vais rarement au cinéma."
+  },
+  {
+   "id": "815e73b778",
+   "es": "¿Quieres algo?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tu veux quelque chose?"
+  },
+  {
+   "id": "998b5e3871",
+   "es": "Je me suis levée tard",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6d27f206b7",
+   "es": "Contar la rutina y lo que hiciste con verbos pronominales.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "563d65873c",
+   "es": "Los verbos pronominales (se lever, se réveiller, se coucher) llevan me, te, se, nous, vous delante del verbo: je me réveille, tu te réveilles. En el passé composé van con être, no con avoir: je me suis levé. Con être, el participio concuerda con el sujeto: una mujer escribe je me suis levée y en plural nous nous sommes levés, pero levé y levée suenan igual. Para la frecuencia: toujours, souvent, parfois (a veces) y rarement (casi nunca).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d7352e07b7",
+   "es": "Me despierto a las siete.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je me réveille à sept heures."
+  },
+  {
+   "id": "153b79ae27",
+   "es": "Cuentas tu mañana con je me réveille y je me suis levé o levée.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f58377cecd",
+   "es": "Dices con qué frecuencia haces algo con parfois y rarement.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b79336a550",
+   "es": "¿Qué significa «je me réveille»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "371c484538",
+   "es": "¿Qué significa «je me suis levé»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6f22dc9a37",
+   "es": "me acosté",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a701ead98b",
+   "es": "Je me lève es presente; je me suis levé, passé composé con être.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "je me suis levé"
+  },
+  {
+   "id": "cfc1087eff",
+   "es": "Presta atención al suis: je me suis levé es pasado; je me lève, presente.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Je me suis levé à sept heures."
+  },
+  {
+   "id": "86d8100aec",
+   "es": "Ayer Claire se levó a las seis.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hier, Claire s'est levée à six heures."
+  },
+  {
+   "id": "5c4f91fec6",
+   "es": "Con être el participio concuerda con el sujeto: Claire es mujer, levée. Suena igual que levé.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "levée"
+  },
+  {
+   "id": "b497db0bd5",
+   "es": "Nos levantamos a las ocho.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Nous nous sommes levés à huit heures."
+  },
+  {
+   "id": "14bafc8875",
+   "es": "Los verbos pronominales van con être en el passé composé: nous nous sommes levés, nunca «nous nous avons».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sommes"
+  },
+  {
+   "id": "390697bc1f",
+   "es": "A veces me levanto temprano, pero no todos los días.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Parfois, je me lève tôt, mais pas tous les jours."
+  },
+  {
+   "id": "691de4858f",
+   "es": "Parfois es a veces: no todos los días. Toujours y tous les jours contradicen la frase.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Parfois"
+  },
+  {
+   "id": "ab8b38ec86",
+   "es": "¿Qué significa «rarement»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ac5ae8e50e",
+   "es": "Rarement es casi nunca o rara vez; souvent, seguido.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "rarement"
+  },
+  {
+   "id": "3d196b6c2e",
+   "es": "¿A qué hora te despiertas? (Responde que te despiertas a las siete.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu te réveilles à quelle heure?"
+  },
+  {
+   "id": "29fd27d5cb",
+   "es": "On s'est rencontrés à Lyon",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2d2d2516cd",
+   "es": "Contar cómo se conoció una pareja y si viven juntos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "afcfb4dec8",
+   "es": "Para contar una historia de pareja: on s'est rencontrés (nos conocimos), ils se sont mariés (se casaron). Son verbos pronominales, así que van con être y concuerdan: elles se sont rencontrées. Ojo con ils sont mariés (están casados) y ils se sont mariés (se casaron): la diferencia es el se. Le couple es masculino aunque en español digamos la pareja, y ensemble es juntos. Falso amigo: le copain o la copine es amigo o amiga, pero mon copain también puede ser mi novio.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0aa95f834a",
+   "es": "Nos conocimos en París.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "On s'est rencontrés à Paris."
+  },
+  {
+   "id": "3472238483",
+   "es": "Cuentas cómo se conocieron con on s'est rencontrés y ils se sont mariés.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "63bd8ef186",
+   "es": "Hablas de tu copain o tu copine y de lo que hacen ensemble.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "53264dc5aa",
+   "es": "¿Qué significa «on s'est rencontrés»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "beee5bf7f3",
+   "es": "nos casamos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c3eddfc569",
+   "es": "nos separamos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "efe5bc07cc",
+   "es": "nos peleamos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ab63b3cbf2",
+   "es": "Rencontrer a alguien es conocerlo (o cruzárselo); on se retrouve es encontrarse en un lugar acordado.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "on s'est rencontrés"
+  },
+  {
+   "id": "2b671929a8",
+   "es": "Escucha el se: ils se sont mariés es se casaron; ils sont mariés, están casados.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Ils se sont mariés en juin."
+  },
+  {
+   "id": "18e811c28e",
+   "es": "Claire y Paul se casaron el año pasado.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Claire et Paul se sont mariés l'année dernière."
+  },
+  {
+   "id": "9077576125",
+   "es": "Se marier es pronominal: passé composé con être y el plural ils se sont mariés.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sont"
+  },
+  {
+   "id": "a8c597e34d",
+   "es": "Mi novio se llama Marc: vivimos juntos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mon copain s'appelle Marc: on habite ensemble."
+  },
+  {
+   "id": "7f51b06f9a",
+   "es": "Mon va con un sustantivo masculino: mon copain. La copine es femenino (ma copine) y le couple es la pareja, no la persona.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "copain"
+  },
+  {
+   "id": "d03af3a744",
+   "es": "Antoine le pregunta a Inès por su novio.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a2-u11-couple"
+  },
+  {
+   "id": "b0be12a6c9",
+   "es": "¿Dónde se conocieron Inès y Marc?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u11-couple"
+  },
+  {
+   "id": "3909fec74c",
+   "es": "En Lyon, en una clase de baile.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u11-couple"
+  },
+  {
+   "id": "c1bbc6e099",
+   "es": "En París, en el trabajo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e2f030357b",
+   "es": "En Lyon, en la universidad.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4dd2fbc5cc",
+   "es": "En una fiesta en Niza.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "81cf040df2",
+   "es": "Inès dice «On s'est rencontrés à Lyon, il y a deux ans, dans un cours de danse».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u11-couple"
+  },
+  {
+   "id": "ac17f8a855",
+   "es": "¿Desde cuándo viven juntos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u11-couple"
+  },
+  {
+   "id": "bcfbf92cde",
+   "es": "Desde hace dos años.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1fb019682c",
+   "es": "No viven juntos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "23c47ea164",
+   "es": "Desde hace un mes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "666ecf4026",
+   "es": "Antoine pregunta «vous habitez ensemble?» e Inès responde «Oui, depuis un an». Hace dos años es cuando se conocieron.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u11-couple"
+  },
+  {
+   "id": "3d6733e799",
+   "es": "Se fueron juntos de vacaciones.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ils sont partis ensemble en vacances."
+  },
+  {
+   "id": "ef855b52aa",
+   "es": "¿Cuándo se casaron Claire y Paul? (Responde que se casaron en mayo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Claire et Paul se sont mariés quand?"
+  },
+  {
+   "id": "6149a4431e",
+   "es": "On s'entend bien",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2b8b712e45",
+   "es": "Decir cómo te llevas con alguien y hablar de lo que hacen juntos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a2d6d9bbcb",
+   "es": "Con los verbos recíprocos, se significa el uno al otro: on se voit le samedi (nos vemos), ils se parlent (se hablan), on s'entend bien (nos llevamos bien), ils se disputent (se pelean). Entendre es oír, pero s'entendre bien es llevarse bien: je m'entends, on s'entend, ils s'entendent. En il s'entend la d no suena; en ils s'entendent sí se oye la d (la terminación -ent es muda). En pasado: on s'est disputés.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ee51b614a7",
+   "es": "Nos llevamos muy bien.",
+   "kinds": [
+    "example"
+   ],
+   "target": "On s'entend très bien."
+  },
+  {
+   "id": "d6a9aac512",
+   "es": "Se pelean seguido.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ils se disputent souvent."
+  },
+  {
+   "id": "88b6c5ed21",
+   "es": "Dices cómo te llevas con alguien con s'entendre bien y se disputer.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "66089bdd81",
+   "es": "Usas se para hablar de lo que dos personas hacen el uno con el otro.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "efc3b033cb",
+   "es": "¿Qué significa «s'entendre bien»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "24c023970e",
+   "es": "oír bien",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e44d4a4603",
+   "es": "Entendre es oír, pero s'entendre bien es llevarse bien con alguien.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "s'entendre bien"
+  },
+  {
+   "id": "70a02a1966",
+   "es": "En ils s'entendent se oye la d antes de bien; en il s'entend y elle s'entend, la d no suena.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Ils s'entendent bien."
+  },
+  {
+   "id": "b39a6c76be",
+   "es": "Léa y su hermana se pelean seguido: no se llevan bien.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Léa et sa sœur se disputent souvent: elles ne s'entendent pas bien."
+  },
+  {
+   "id": "211d4c190d",
+   "es": "Elles (ellas) lleva -ent: se disputent. No se llevan bien, así que se pelean.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "disputent"
+  },
+  {
+   "id": "8d9b5fbf28",
+   "es": "Mi novio y yo nos llevamos muy bien.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mon copain et moi, on s'entend très bien."
+  },
+  {
+   "id": "a63769b3b2",
+   "es": "On va con la forma de il: on s'entend, aunque signifique nosotros.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "entend"
+  },
+  {
+   "id": "cd584bd55a",
+   "es": "se hablan",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "ils se parlent"
+  },
+  {
+   "id": "4bd3c71084",
+   "es": "nos llevamos bien",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "on s'entend bien"
+  },
+  {
+   "id": "fcf3c34f24",
+   "es": "se pelean",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "ils se disputent"
+  },
+  {
+   "id": "7a9abd4d34",
+   "es": "¿Qué significa «se disputer»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6bd2487f76",
+   "es": "conocerse",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2e330c790b",
+   "es": "Se disputer es pelearse o discutir con alguien.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "se disputer"
+  },
+  {
+   "id": "cbc4cc60d2",
+   "es": "¿Cómo se llevan Inès y Marc?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u11-couple"
+  },
+  {
+   "id": "fb548b1977",
+   "es": "Muy bien.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u11-couple"
+  },
+  {
+   "id": "148762fa4b",
+   "es": "Mal: se pelean seguido.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9114c33da5",
+   "es": "Más o menos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "410754ac89",
+   "es": "Inès dice «On s'entend très bien».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u11-couple"
+  },
+  {
+   "id": "6ed1b71cc1",
+   "es": "¿Inès y Marc ya se casaron?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u11-couple"
+  },
+  {
+   "id": "72d99210b7",
+   "es": "Todavía no: tal vez el año que viene.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u11-couple"
+  },
+  {
+   "id": "d0dc6c44bf",
+   "es": "Sí, hace dos años.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "97edfa2c7c",
+   "es": "Sí, el año pasado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4a788e59b3",
+   "es": "No, y no se van a casar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "66f48bd16e",
+   "es": "Antoine pregunta «Vous allez vous marier?» e Inès responde «Peut-être l'année prochaine!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u11-couple"
+  },
+  {
+   "id": "ca03bf50b9",
+   "es": "Mi hermana y yo nos llevamos bien.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ma sœur et moi, on s'entend bien."
+  },
+  {
+   "id": "f47a784111",
+   "es": "¿Te llevas bien con tus padres? (Responde que sí, muy bien.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu t'entends bien avec tes parents?"
+  },
+  {
+   "id": "e53fd7a65a",
+   "es": "J'y vais · qui et que",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "260190cd41",
+   "es": "Reemplazar un lugar con y y unir frases con qui y que.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "af875fadee",
+   "es": "Y reemplaza un lugar que ya se nombró (à la plage, au cinéma, chez mes parents) y va antes del verbo: Tu vas au cinéma? — Oui, j'y vais. También on y va, ils y vont. Liaison: en ils‿y vont la s se une a la y con un sonido z. Para unir frases: qui es el sujeto del verbo que sigue (le copain qui habite à Nice) y que, el objeto (le film que j'ai vu); que se vuelve qu' delante de vocal: le film qu'on aime.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "aa43c08dd5",
+   "es": "¿Vas a la playa? — Sí, voy mañana.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Tu vas à la plage? — Oui, j'y vais demain."
+  },
+  {
+   "id": "fb221f2153",
+   "es": "Es el amigo que vive en Lyon.",
+   "kinds": [
+    "example"
+   ],
+   "target": "C'est le copain qui habite à Lyon."
+  },
+  {
+   "id": "35abb20dbe",
+   "es": "Evitas repetir el lugar con y: j'y vais, on y va.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "132e15e099",
+   "es": "Unes dos frases con qui (sujeto) y que (objeto).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3b2b457682",
+   "es": "¿Qué significa «j'y vais»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e79263442d",
+   "es": "me voy",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8d7287701e",
+   "es": "Y reemplaza el lugar: Le musée? J'y vais (voy al museo).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "j'y vais"
+  },
+  {
+   "id": "f7d326e75b",
+   "es": "¿Vas al cine esta noche? — Sí, vamos con Hugo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu vas au cinéma ce soir? — Oui, on y va avec Hugo."
+  },
+  {
+   "id": "d32733027a",
+   "es": "Para un lugar (au cinéma) se usa y, antes del verbo: on y va.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "y"
+  },
+  {
+   "id": "3f263545a8",
+   "es": "En ils y vont se oye una z: la s de ils se une a la y (liaison). En il y va no hay z.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Ils y vont le samedi."
+  },
+  {
+   "id": "da85d3fa1c",
+   "es": "Es el amigo que vive en Marsella.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "C'est le copain qui habite à Marseille."
+  },
+  {
+   "id": "b06feeccf9",
+   "es": "Qui es el sujeto: el copain es el que vive (habite). Después de qui viene el verbo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "qui"
+  },
+  {
+   "id": "0be10d286f",
+   "es": "Es la película que vi ayer.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "C'est le film que j'ai vu hier."
+  },
+  {
+   "id": "d1049d838e",
+   "es": "Que es el objeto: yo (j') vi la película. Después de que viene otro sujeto.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "que"
+  },
+  {
+   "id": "f017b04d6c",
+   "es": "Camille cuenta sus fines de semana en una red social.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a2-u11-post"
+  },
+  {
+   "id": "12246f43d1",
+   "es": "¿Dónde vive Julie?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u11-post"
+  },
+  {
+   "id": "959862d254",
+   "es": "En Niza.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u11-post"
+  },
+  {
+   "id": "5389b656a9",
+   "es": "Con Camille.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "aea8b3bb7a",
+   "es": "Cerca de los padres de Camille.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "98e71f2db4",
+   "es": "Camille escribe «ma copine Julie, qui habite à Nice».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u11-post"
+  },
+  {
+   "id": "b4389eb2b2",
+   "es": "¿Cómo va Camille a lo de sus padres?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u11-post"
+  },
+  {
+   "id": "0e43cc55c7",
+   "es": "Dice «je vais chez mes parents. J'y vais à vélo». En autobús van a la playa.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u11-post"
+  },
+  {
+   "id": "ef7b02169a",
+   "es": "Voy (para allá) con mi novio.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "J'y vais avec mon copain."
+  },
+  {
+   "id": "37a15e750c",
+   "es": "¿Vas a la farmacia? — Sí, voy ahora.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Tu vas à la pharmacie? — Oui, j'y vais maintenant."
+  },
+  {
+   "id": "552203aa4d",
+   "es": "¿Vas seguido al cine? (Responde que vas a veces.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu vas souvent au cinéma?"
+  },
+  {
+   "id": "ca348c08df",
+   "es": "Je ne fais rien",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6a4d787fe8",
+   "es": "Negar con nunca, ya no, nada y nadie, y ofrecer algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "16cfe3624d",
+   "es": "Como ne… pas, estas negaciones rodean al verbo: je ne bois jamais de café (nunca), je n'habite plus à Paris (ya no), je ne fais rien (nada), je ne vois personne (nadie). En el passé composé, rien va antes del participio (je n'ai rien mangé) y personne, después (je n'ai vu personne). Lo contrario de ne… rien es quelque chose (algo). Ne se vuelve n' delante de vocal: en je n'ai rien vu, esa n es lo único que se oye de la negación. En lo oral el ne a veces se cae, pero se escribe siempre.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "514f8f6650",
+   "es": "No hay nadie en la cocina.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Il n'y a personne dans la cuisine."
+  },
+  {
+   "id": "7278c20723",
+   "es": "Niegas con ne… jamais, ne… plus, ne… rien y ne… personne alrededor del verbo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "45760cbfeb",
+   "es": "Ofreces o preguntas por quelque chose y respondes ne… rien.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "57d6218964",
+   "es": "Hugo nunca toma café: lo odia.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hugo ne boit jamais de café: il déteste ça."
+  },
+  {
+   "id": "ea2f85cbb8",
+   "es": "Ne… jamais es nunca y rodea al verbo: ne boit jamais.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "jamais"
+  },
+  {
+   "id": "0d0cc10569",
+   "es": "Antes vivía en Lyon. Ahora ya no vivo en Lyon.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Avant, j'habitais à Lyon. Maintenant, je n'habite plus à Lyon."
+  },
+  {
+   "id": "8be8831871",
+   "es": "Algo que pasaba y ya no pasa: ne… plus (ya no).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "plus"
+  },
+  {
+   "id": "a69e7fd053",
+   "es": "Escucha la n de je n'ai y la r de rien: je n'ai rien mangé (no comí nada) / j'ai bien mangé (comí bien).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Je n'ai rien mangé."
+  },
+  {
+   "id": "6404585b3a",
+   "es": "No hay nadie en el baño.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il n'y a personne dans la salle de bains."
+  },
+  {
+   "id": "85c452dde8",
+   "es": "Nadie es ne… personne: il n'y a personne. Quelqu'un es alguien y no va con ne.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "personne"
+  },
+  {
+   "id": "60f0688322",
+   "es": "¿Quieres algo? — No, gracias, no quiero nada.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu veux quelque chose? — Non merci, je ne veux rien."
+  },
+  {
+   "id": "77f958fe4c",
+   "es": "Para ofrecer algo: quelque chose. Rien (nada) va con ne en la respuesta.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "quelque chose"
+  },
+  {
+   "id": "771c73b725",
+   "es": "Sophie habla con su amigo Paul, que está desanimado.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a2-u11-fatigue"
+  },
+  {
+   "id": "6e6506daa1",
+   "es": "¿Qué le pasa a Paul?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u11-fatigue"
+  },
+  {
+   "id": "75415d14a6",
+   "es": "Ya no duerme bien y no ve a nadie.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u11-fatigue"
+  },
+  {
+   "id": "f90035ba50",
+   "es": "Ya no trabaja y está enfermo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "96f2907d3d",
+   "es": "Duerme mucho y sale todos los días.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a1297589c7",
+   "es": "Se peleó con Sophie.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ae4fe8cbd6",
+   "es": "Paul dice «Je ne dors plus bien et je ne vois personne».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u11-fatigue"
+  },
+  {
+   "id": "8d774f6c84",
+   "es": "¿Qué decide Paul al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u11-fatigue"
+  },
+  {
+   "id": "c77c80e4d3",
+   "es": "Ir al cine el sábado con Sophie y Hugo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u11-fatigue"
+  },
+  {
+   "id": "6fe38c8a3c",
+   "es": "Quedarse en casa todo el fin de semana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "738de67af7",
+   "es": "Ir al cine solo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e40ad0dacb",
+   "es": "Ir a lo de Hugo el domingo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0d43f8b4be",
+   "es": "Sophie le dice «Tu ne sors jamais!» y lo invita al cine el sábado; Paul responde «Bon, d'accord. J'y vais avec vous».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u11-fatigue"
+  },
+  {
+   "id": "15d7219764",
+   "es": "Nunca me levanto tarde.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Je ne me lève jamais tard."
+  },
+  {
+   "id": "0566f2d0ed",
+   "es": "¿Qué hiciste anoche? (Responde que no hiciste nada.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce que tu as fait hier soir?"
+  },
+  {
+   "id": "972e9e0d21",
+   "es": "Una pareja",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "d2998a7377",
+   "es": "Cuenta cómo se conocieron dos personas (tú y tu pareja, tus padres, unos amigos) y cómo es la relación hoy. Usa una negación (ne… jamais, ne… plus…).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "098649e25a",
+   "es": "Usas un verbo pronominal (on s'est rencontrés, on s'entend bien…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "d8b4b7fbcf",
+   "es": "Usas una negación (ne… jamais, ne… plus, ne… rien, ne… personne)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "47a4de3029",
+   "es": "Con los verbos pronominales, el pasado va con être: on s'est rencontrés.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "7297c2841c",
+   "es": "La negación rodea al verbo: il ne range jamais.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "fr.stim.a2-u11-couple": {
+   "setting": "Antoine le pregunta a Inès por su novio.",
+   "lines": [
+    "Antoine: Inès, comment est-ce que vous vous êtes rencontrés, Marc et toi?",
+    "Inès: On s'est rencontrés à Lyon, il y a deux ans, dans un cours de danse.",
+    "Antoine: Et maintenant, vous habitez ensemble?",
+    "Inès: Oui, depuis un an. On s'entend très bien.",
+    "Antoine: Vous allez vous marier?",
+    "Inès: Peut-être l'année prochaine!"
+   ]
+  },
+  "fr.stim.a2-u11-post": {
+   "setting": "Camille cuenta sus fines de semana en una red social.",
+   "lines": [
+    "Le samedi, je vais à la plage avec ma copine Julie, qui habite à Nice.",
+    "On y va en bus.",
+    "Le soir, on regarde parfois un film qu'on aime.",
+    "Le dimanche, je me réveille tard et je vais chez mes parents.",
+    "J'y vais à vélo: ils n'habitent pas loin."
+   ]
+  },
+  "fr.stim.a2-u11-fatigue": {
+   "setting": "Sophie habla con su amigo Paul, que está desanimado.",
+   "lines": [
+    "Sophie: Ça va, Paul? Tu es fatigué?",
+    "Paul: Oui. Je ne dors plus bien et je ne vois personne.",
+    "Sophie: Tu veux faire quelque chose ce week-end?",
+    "Paul: Non, je ne veux rien faire. Je reste à la maison.",
+    "Sophie: Tu ne sors jamais! Samedi, on va au cinéma avec Hugo. Tu viens?",
+    "Paul: Bon, d'accord. J'y vais avec vous."
+   ]
+  }
+ }
+}

@@ -128,7 +128,7 @@ describe('catálogo', () => {
     assert.deepEqual(
       rows,
       // Las columnas del espejo; status: el de la base (null = el del idioma) frente al del curso.
-      // Todos, también los ocultos que ya tienen alta en la base (es-from-pt hasta la próxima versión).
+      // Todos, también los ocultos que ya tienen alta en la base (es-from-pt y fr-from-pt hasta la próxima versión).
       ALL_COURSES.map(({ code, target, source, isDefault, position, status }) => ({
         code,
         target,
@@ -508,9 +508,9 @@ describe('RLS y permisos', () => {
 
   test('el catálogo se lee sin sesión y no se escribe', async () => {
     const { rows } = await as(db, 'anon', null, () => db.query('select code from public.courses'));
-    // Los 24 de shared/courses.ts (23 visibles + es-from-pt oculto): cada carga de supabase/migrations/ agrega el suyo (en esta base,
+    // Los 25 de shared/courses.ts (23 visibles + es-from-pt y fr-from-pt ocultos): cada carga de supabase/migrations/ agrega el suyo (en esta base,
     // sin las publicaciones de supabase/pending/, los nuevos siguen ocultos pero se listan igual).
-    assert.equal(rows.length, 24);
+    assert.equal(rows.length, 25);
     await rejects(
       rpc(db, u, `update public.courses set is_default = false where code = 'en-from-es'`),
       'permission denied',

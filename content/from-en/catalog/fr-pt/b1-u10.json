@@ -1,0 +1,1666 @@
+{
+ "unit": "b1-u10",
+ "level": "B1",
+ "titleTarget": "Actualités et médias",
+ "strings": [
+  {
+   "id": "e0f9c7fc95",
+   "es": "Noticias y medios",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Actualités et médias"
+  },
+  {
+   "id": "71f35325bb",
+   "es": "Hablar de las noticias y de los medios que consultas, contar una noticia y transmitir lo que otra persona dijo, preguntó o pidió: il a expliqué que c'était, il m'a demandé si, il m'a demandé de + infinitivo, selon.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "6d280e7b6a",
+   "es": "Puedes contar una noticia, transmitir lo que dijo, preguntó o te pidió otra persona y decir dónde te informas y según quién pasó algo.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "0bd16ac631",
+   "es": "Discurso indirecto: il a expliqué que c'était · il m'a demandé si · il m'a demandé de · selon",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "ad4c24a453",
+   "es": "Para contar lo que alguien dijo en el pasado, usa il a dit que, il a expliqué que, il a raconté que o il a annoncé que + una oración. Como en español, el verbo da un paso atrás en el tiempo: «La gare est fermée» → il a expliqué que la gare était fermée (presente → imparfait); «Les écoles seront fermées» → il a annoncé que les écoles seraient fermées (futur → conditionnel: seraient, viendrait, pourrait); «J'ai appelé les pompiers» → elle a raconté qu'elle avait appelé les pompiers (passé composé → plus-que-parfait). Las preguntas de sí o no se transmiten con si: «Tu as le temps?» → il m'a demandé si j'avais le temps; delante de il / ils, si se elide: s'il, pero si elle. Las preguntas con où, quand, comment o pourquoi conservan la palabra, sin inversión ni est-ce que: il m'a demandé où j'habitais. Ojo: demander es preguntar y también pedir. Para un pedido, demander à quelqu'un de + infinitivo: elle m'a demandé de l'appeler (me pidió que la llamara). El francés usa el infinitivo donde el español usa el subjuntivo. Selon (según) va delante de un sustantivo o de un pronombre tónico: selon le journal, selon elle, selon moi.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "331f14d41d",
+   "es": "El periodista explicó que la estación estaba cerrada.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Le journaliste a expliqué que la gare était fermée."
+  },
+  {
+   "id": "7d1020f84f",
+   "es": "Me preguntó si tenía tiempo mañana.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Elle m'a demandé si j'avais le temps demain."
+  },
+  {
+   "id": "11b5eb1851",
+   "es": "El gobierno anunció que las escuelas estarían cerradas.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Le gouvernement a annoncé que les écoles seraient fermées."
+  },
+  {
+   "id": "28d5188968",
+   "es": "las noticias",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "les informations"
+  },
+  {
+   "id": "51c5fb58e8",
+   "es": "el noticiero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "les informations"
+  },
+  {
+   "id": "608d5b9a43",
+   "es": "el informativo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "les informations"
+  },
+  {
+   "id": "08e5474e35",
+   "es": "Miro las noticias en la tele todas las noches.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Je regarde les informations à la télé tous les soirs."
+  },
+  {
+   "id": "2a5c3633d4",
+   "es": "el diario",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le journal"
+  },
+  {
+   "id": "c0a464bb09",
+   "es": "el periódico",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le journal"
+  },
+  {
+   "id": "7fd23f65ca",
+   "es": "A mi papá le gusta leer el diario a la mañana.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Mon père aime lire le journal le matin."
+  },
+  {
+   "id": "a94a5ae8ca",
+   "es": "el artículo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "l'article"
+  },
+  {
+   "id": "a1cb6bd814",
+   "es": "artículo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "l'article"
+  },
+  {
+   "id": "66ea220a2f",
+   "es": "Leí un artículo sobre el medio ambiente.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "J'ai lu un article sur l'environnement."
+  },
+  {
+   "id": "b91dfb427d",
+   "es": "el periodista",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "le journaliste"
+  },
+  {
+   "id": "ad6f056080",
+   "es": "la periodista",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le journaliste"
+  },
+  {
+   "id": "df7ef32cd4",
+   "es": "periodista",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le journaliste"
+  },
+  {
+   "id": "ed5ba5336c",
+   "es": "Es periodista: escribe artículos para un diario.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Elle est journaliste: elle écrit des articles pour un journal."
+  },
+  {
+   "id": "b83192569e",
+   "es": "el titular",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le titre"
+  },
+  {
+   "id": "d9464f74e9",
+   "es": "El titular del artículo es muy largo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le titre de l'article est très long."
+  },
+  {
+   "id": "9d8b067fa4",
+   "es": "explicó que",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "il a expliqué que"
+  },
+  {
+   "id": "a8edcc3662",
+   "es": "él explicó que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "il a expliqué que"
+  },
+  {
+   "id": "b95887cfb8",
+   "es": "Explicó que la estación estaba cerrada.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il a expliqué que la gare était fermée."
+  },
+  {
+   "id": "8cb5ea5398",
+   "es": "contó que",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "il a raconté que"
+  },
+  {
+   "id": "b35b3b41b1",
+   "es": "él contó que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "il a raconté que"
+  },
+  {
+   "id": "e0d39af4d1",
+   "es": "Contó que había visto el fuego.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Elle a raconté qu'elle avait vu le feu."
+  },
+  {
+   "id": "89351f6823",
+   "es": "me preguntó si",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "il m'a demandé si"
+  },
+  {
+   "id": "afd7b37455",
+   "es": "él me preguntó si",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "il m'a demandé si"
+  },
+  {
+   "id": "81622d0bd4",
+   "es": "Me preguntó si tenía tiempo.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Il m'a demandé si j'avais le temps."
+  },
+  {
+   "id": "bb28bdf1c2",
+   "es": "me pidió que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "il m'a demandé de"
+  },
+  {
+   "id": "adb909e3d7",
+   "es": "él me pidió que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "il m'a demandé de"
+  },
+  {
+   "id": "4f0f8954dc",
+   "es": "Me pidió que leyera el mail antes del viernes.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Elle m'a demandé de lire le mail avant vendredi."
+  },
+  {
+   "id": "bee37b9559",
+   "es": "según",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "selon"
+  },
+  {
+   "id": "06a20de161",
+   "es": "Según el pronóstico, mañana va a llover.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Selon la météo, il va pleuvoir demain."
+  },
+  {
+   "id": "20718dabaf",
+   "es": "ocurrir",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "se produire"
+  },
+  {
+   "id": "1b0e8907e3",
+   "es": "suceder",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "se produire"
+  },
+  {
+   "id": "d6aa7049ef",
+   "es": "producirse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "se produire"
+  },
+  {
+   "id": "75f250fa04",
+   "es": "El accidente ocurrió anoche.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "L'accident s'est produit hier soir."
+  },
+  {
+   "id": "e020d48508",
+   "es": "anunciar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "annoncer"
+  },
+  {
+   "id": "612133086f",
+   "es": "el incendio",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "l'incendie"
+  },
+  {
+   "id": "2d14481ac1",
+   "es": "incendio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "l'incendie"
+  },
+  {
+   "id": "c9a305c5cc",
+   "es": "Hubo un incendio en una fábrica, pero no hay heridos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il y a eu un incendie dans une usine, mais personne n'est blessé."
+  },
+  {
+   "id": "29fded64f9",
+   "es": "la tormenta",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la tempête"
+  },
+  {
+   "id": "8b67a9ed99",
+   "es": "el temporal",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la tempête"
+  },
+  {
+   "id": "3563b103f1",
+   "es": "Una tormenta muy fuerte llegó a Bretaña.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Une tempête très forte est arrivée en Bretagne."
+  },
+  {
+   "id": "05af7f7384",
+   "es": "el gobierno",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "le gouvernement"
+  },
+  {
+   "id": "d1638f2a89",
+   "es": "gobierno",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le gouvernement"
+  },
+  {
+   "id": "4d454bec15",
+   "es": "El gobierno anuncia trenes más baratos.",
+   "kinds": [
+    "word.example",
+    "exercise.option"
+   ],
+   "target": "Le gouvernement annonce des trains moins chers."
+  },
+  {
+   "id": "ee1834970e",
+   "es": "el testigo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le témoin"
+  },
+  {
+   "id": "ba716b77f6",
+   "es": "la testigo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le témoin"
+  },
+  {
+   "id": "b6c2888152",
+   "es": "testigo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le témoin"
+  },
+  {
+   "id": "4d9b3df6e2",
+   "es": "El testigo contó que había llamado a los bomberos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le témoin a raconté qu'il avait appelé les pompiers."
+  },
+  {
+   "id": "21a26ca17f",
+   "es": "informar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "informer"
+  },
+  {
+   "id": "e3a70e417e",
+   "es": "Vamos a informarles otra vez esta noche.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Nous allons vous informer encore ce soir."
+  },
+  {
+   "id": "5be3955347",
+   "es": "Les informations",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a5ac94d506",
+   "es": "Entender titulares y hablar de las noticias y de los medios que usas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "cd65433075",
+   "es": "Las noticias son les informations (en lo oral, les infos): regarder les informations à la télé, écouter les informations à la radio. Una sola noticia es une nouvelle o une information. Le journal es el diario, y también el noticiero de la tele (le journal télévisé). L'article (el artículo) es masculino, como en español. Le titre es el título y, en la prensa, el titular. Le journaliste / la journaliste: la misma palabra para hombre y mujer. Los titulares franceses suelen ir sin artículo ni verbo, con dos puntos: «Bretagne: une tempête arrive sur la côte».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d025c22838",
+   "es": "Nombras los medios y las noticias: les informations, le journal, l'article, le titre.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a988141b4b",
+   "es": "Entiendes titulares cortos y dices dónde te informas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8f0c87626a",
+   "es": "¿Qué significa «les informations»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "94524c69e1",
+   "es": "Se lee un diario (le journal). Le journaliste es la persona que escribe e informer es un verbo (informar).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "journal"
+  },
+  {
+   "id": "4b260a7100",
+   "es": "Quien escribe artículos es journaliste (sin artículo después de être, como las profesiones: elle est journaliste).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "journaliste"
+  },
+  {
+   "id": "70186277f0",
+   "es": "Los titulares de la mañana en una app de noticias.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u10-titres"
+  },
+  {
+   "id": "bd4dae1ca2",
+   "es": "¿Qué pasó en Lyon, según los titulares?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u10-titres"
+  },
+  {
+   "id": "b17cb458d6",
+   "es": "Hubo un incendio en una fábrica, sin heridos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u10-titres"
+  },
+  {
+   "id": "ad9b6b87f6",
+   "es": "Hubo una tormenta en la costa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f47b19117d",
+   "es": "El gobierno cerró una fábrica.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5b071f3ef0",
+   "es": "Hace mucho calor.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b905e3042e",
+   "es": "El titular dice «Lyon: incendie dans une usine, personne n'est blessé».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u10-titres"
+  },
+  {
+   "id": "25a1b8035f",
+   "es": "¿Qué titular habla de Bretaña?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u10-titres"
+  },
+  {
+   "id": "86c5e7fbf3",
+   "es": "Una tormenta llega a la costa esta noche.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u10-titres"
+  },
+  {
+   "id": "e841ecda31",
+   "es": "Hay un incendio en una fábrica.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "58c708a3e8",
+   "es": "Mañana va a hacer mucho calor.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fa62225146",
+   "es": "El titular dice «Bretagne: une tempête arrive sur la côte cette nuit». Los trenes baratos son del gobierno; el calor, de Niza.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u10-titres"
+  },
+  {
+   "id": "b8becc5e2a",
+   "es": "Leo el diario en línea todas las mañanas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je lis le journal en ligne tous les matins."
+  },
+  {
+   "id": "eea0b10ef2",
+   "es": "¿Dónde ves o escuchas las noticias? (Responde con una oración: en la tele, en la radio, en el celular…)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Où est-ce que tu regardes les informations?"
+  },
+  {
+   "id": "866f5654cc",
+   "es": "Selon le gouvernement…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "4fcc2b3cb0",
+   "es": "Decir qué pasó y quién lo anunció o lo informó, con selon.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "34c77412ac",
+   "es": "Selon (según) va delante de un sustantivo o de un pronombre tónico: selon le journal, selon la météo, selon elle, selon moi. Annoncer es anunciar (la c lleva cedilla delante de a y o: nous annonçons) e informer, informar. Se produire (ocurrir) es pronominal, así que el passé composé va con être: l'accident s'est produit hier, la tempête s'est produite la nuit (el participio concuerda). La tempête es la tormenta fuerte (con viento); le gouvernement, el gobierno. Pronunciación: en tempête la ê es abierta, y en gouvernement la n final no se oye (gu-ver-ne-MAN).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ed87b5f9c1",
+   "es": "Según el pronóstico, va a llover hasta el jueves.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Selon la météo, il va pleuvoir jusqu'à jeudi."
+  },
+  {
+   "id": "ebe537519c",
+   "es": "Dices según quién pasó algo: selon le journal, selon elle.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5821f0d668",
+   "es": "Cuentas una noticia con annoncer, informer y se produire.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2f9cfd53fc",
+   "es": "¿Qué significa «selon»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b88c13a7ed",
+   "es": "Selon = según: presenta la fuente de la información. Pendant es durante y depuis, desde hace.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Selon"
+  },
+  {
+   "id": "4da8b11427",
+   "es": "Passé composé: a + participio, annoncé (con é). Annoncer es el infinitivo y annonce, el presente (il annonce).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "annoncé"
+  },
+  {
+   "id": "cd438a2e89",
+   "es": "Se produire va con être en el passé composé y el participio concuerda con el sujeto: l'accident (masculino) s'est produit; la tempête s'est produite.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "produit"
+  },
+  {
+   "id": "e0d74fc2d7",
+   "es": "Un informativo de radio: la presentadora habla con un periodista que está en Brest.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u10-radio"
+  },
+  {
+   "id": "7b356fbbdc",
+   "es": "¿Qué anunció el gobierno?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u10-radio"
+  },
+  {
+   "id": "f24f6d3885",
+   "es": "Que las escuelas estarían cerradas al día siguiente.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u10-radio"
+  },
+  {
+   "id": "7834488abd",
+   "es": "Que no habría trenes hasta el jueves.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fcd892ab48",
+   "es": "Que había muchos heridos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3f1897ef7e",
+   "es": "Que la tormenta terminaba esa noche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bb1439d972",
+   "es": "Antoine dice «Le gouvernement a annoncé que les écoles seraient fermées demain».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u10-radio"
+  },
+  {
+   "id": "abe22281a4",
+   "es": "¿Qué pasó en Bretaña con la tormenta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u10-radio"
+  },
+  {
+   "id": "a1068c9098",
+   "es": "Hubo mucho viento y lluvia y se cayeron árboles, pero no hay heridos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u10-radio"
+  },
+  {
+   "id": "3f43fd0390",
+   "es": "Hubo un incendio en una escuela.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fb2d1fe559",
+   "es": "Muchas personas resultaron heridas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8fc7ff138f",
+   "es": "Nevó toda la noche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "486118940f",
+   "es": "Antoine dice «il y a eu beaucoup de vent et de pluie, et des arbres sont tombés dans les rues. Heureusement, personne n'est blessé».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u10-radio"
+  },
+  {
+   "id": "e14a06c518",
+   "es": "Según el diario, la tormenta ocurrió de noche.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Selon le journal, la tempête s'est produite la nuit."
+  },
+  {
+   "id": "af7e4b9316",
+   "es": "Según tú, ¿cuál es el problema más grande de tu ciudad? (Responde con selon moi.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Selon toi, quel est le plus grand problème de ta ville?"
+  },
+  {
+   "id": "b6963e0c01",
+   "es": "Il a expliqué que…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "af68fd8109",
+   "es": "Transmitir lo que alguien dijo en el pasado, con el verbo un paso atrás en el tiempo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "51d3656dd0",
+   "es": "Para transmitir lo que alguien dijo: il a dit que, il a expliqué que, il a raconté que (contó que) + una oración. Como en español, el verbo da un paso atrás: presente → imparfait («Le four est vieux» → il a expliqué que le four était vieux); futuro → conditionnel («Les écoles seront fermées» → il a annoncé que les écoles seraient fermées); passé composé → plus-que-parfait («J'ai appelé les pompiers» → elle a raconté qu'elle avait appelé les pompiers). Que se elide delante de vocal: qu'il, qu'elle. Le témoin (el testigo) es masculino aunque se hable de una mujer: elle est témoin. L'incendie (el incendio) también es masculino, aunque termine en -e.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2f0758403b",
+   "es": "Explicó que el horno era viejo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Il a expliqué que le four était vieux."
+  },
+  {
+   "id": "e092b74515",
+   "es": "Contó que había llamado a los bomberos.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Elle a raconté qu'elle avait appelé les pompiers."
+  },
+  {
+   "id": "65fda817c8",
+   "es": "Transmites lo que dijo otro con il a expliqué que / il a raconté que.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3c766cd90f",
+   "es": "Pasas el verbo atrás: est → était, sera → serait, a appelé → avait appelé.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "31297722b6",
+   "es": "¿Qué significa «le témoin»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "03aff40deb",
+   "es": "el bombero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a3180c51f5",
+   "es": "«El horno es viejo.» El panadero explicó que el horno era viejo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "«Le four est vieux.» Le boulanger a expliqué que le four était vieux."
+  },
+  {
+   "id": "4477edb077",
+   "es": "En el discurso indirecto en pasado, el presente pasa a imparfait: est → était. Sera es futuro y soit, subjonctif: no van aquí.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "était"
+  },
+  {
+   "id": "bc2689208f",
+   "es": "«Las escuelas estarán cerradas.» El gobierno anunció que las escuelas estarían cerradas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "«Les écoles seront fermées.» Le gouvernement a annoncé que les écoles seraient fermées."
+  },
+  {
+   "id": "2cd0bb09c0",
+   "es": "El futuro pasa a conditionnel: seront → seraient (estarían). Soient es subjonctif y être, el infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "seraient"
+  },
+  {
+   "id": "64b6c1eb1c",
+   "es": "«Llamé a los bomberos.» Contó que había llamado a los bomberos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "«J'ai appelé les pompiers.» Elle a raconté qu'elle avait appelé les pompiers."
+  },
+  {
+   "id": "99f46ba02e",
+   "es": "El passé composé pasa a plus-que-parfait: a appelé → avait appelé (había llamado). Appeler va con avoir, no con être; aura es futuro.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "avait"
+  },
+  {
+   "id": "b480f82e0b",
+   "es": "Un periodista habla con la señora Morel, que vio un incendio en una panadería de su calle.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u10-temoin"
+  },
+  {
+   "id": "126978534a",
+   "es": "Madame Morel",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.b1-u10-temoin"
+  },
+  {
+   "id": "9ecb45c5f1",
+   "es": "¿Qué hizo la señora Morel cuando vio el fuego?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u10-temoin"
+  },
+  {
+   "id": "04df9a17b4",
+   "es": "Llamó a los bomberos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u10-temoin"
+  },
+  {
+   "id": "c03a5ca1dd",
+   "es": "Entró a la panadería.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a3e23cba0e",
+   "es": "Llamó al panadero.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "244c64bf48",
+   "es": "Escribió un artículo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d1e8cd4c5d",
+   "es": "La señora Morel dice «J'ai appelé les pompiers et ils sont arrivés très vite».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u10-temoin"
+  },
+  {
+   "id": "ba3fd31ce7",
+   "es": "¿Dónde estaba el panadero cuando llegó la señora Morel?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u10-temoin"
+  },
+  {
+   "id": "84e5c0351b",
+   "es": "Ya había salido de la panadería.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u10-temoin"
+  },
+  {
+   "id": "6707646f91",
+   "es": "Todavía estaba adentro.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "02c0584122",
+   "es": "Estaba en la casa de la señora Morel.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "827ad48836",
+   "es": "Estaba llamando a los bomberos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f1c3e691e6",
+   "es": "Ella dice «quand je suis arrivée, il était déjà sorti»: plus-que-parfait (había salido).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u10-temoin"
+  },
+  {
+   "id": "43aa76046d",
+   "es": "El periodista explicó que el incendio era grave.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Le journaliste a expliqué que l'incendie était grave."
+  },
+  {
+   "id": "2188b1a336",
+   "es": "Ella contó que había visto el fuego.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Elle a raconté qu'elle avait vu le feu."
+  },
+  {
+   "id": "87c5ddd676",
+   "es": "Il m'a demandé si…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2d4eb5dada",
+   "es": "Transmitir preguntas con il m'a demandé si / où y pedidos con il m'a demandé de.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "bc9f131967",
+   "es": "Demander es preguntar y también pedir. Para transmitir una pregunta de sí o no, usa si: «Tu as le temps?» → il m'a demandé si j'avais le temps (me preguntó si tenía tiempo). Delante de il / ils, si se elide (s'il), pero no delante de elle: il m'a demandé s'il pouvait venir / si elle pouvait venir. Con où, quand, comment o pourquoi, se conserva la palabra, sin est-ce que y sin inversión: il m'a demandé où j'habitais. Para transmitir un pedido o una orden: demander à quelqu'un de + infinitivo: «Appelle-moi!» → elle m'a demandé de l'appeler (me pidió que la llamara). Donde el español usa que + subjuntivo, el francés usa de + infinitivo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2800f08480",
+   "es": "Transmites preguntas con il m'a demandé si / où…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2f6d183014",
+   "es": "Transmites pedidos con il m'a demandé de + infinitivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f65b444da1",
+   "es": "¿Qué significa «il m'a demandé de»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a5530b02d6",
+   "es": "me contó que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9263d8068a",
+   "es": "«¿Tienes tiempo?» Me preguntó si tenía tiempo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "«Tu as le temps?» Il m'a demandé si j'avais le temps."
+  },
+  {
+   "id": "7052b10314",
+   "es": "Una pregunta de sí o no se transmite con si (sin tilde, como el si condicional del español): il m'a demandé si j'avais le temps.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "si"
+  },
+  {
+   "id": "11307bf19c",
+   "es": "«¡Llámame!» Me pidió que la llamara.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "«Appelle-moi!» Elle m'a demandé de l'appeler."
+  },
+  {
+   "id": "a6e5976fdb",
+   "es": "Un pedido se transmite con demander de + infinitivo: elle m'a demandé de l'appeler. En español se dice «me pidió que la llamara», pero en francés no va que.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de"
+  },
+  {
+   "id": "61d5acfb20",
+   "es": "«¿Dónde vives?» Me preguntó dónde vivía.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "«Tu habites où?» Il m'a demandé où j'habitais."
+  },
+  {
+   "id": "f89fbef824",
+   "es": "En la pregunta indirecta en pasado, el presente pasa a imparfait: tu habites → j'habitais (yo vivía). Habitez va con vous y habitons, con nous.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "habitais"
+  },
+  {
+   "id": "e0046946b9",
+   "es": "Inès le escribe a Hugo, que no fue a la reunión de la mañana.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u10-message"
+  },
+  {
+   "id": "046a0c121c",
+   "es": "¿Qué le preguntó Thomas a la jefa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u10-message"
+  },
+  {
+   "id": "b67526936a",
+   "es": "Si el sueldo iba a cambiar.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u10-message"
+  },
+  {
+   "id": "6bfe2694a1",
+   "es": "Si podía trabajar en casa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "13fa794c36",
+   "es": "Dónde iba a estar la empresa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ac5d8483dc",
+   "es": "Cuándo era la próxima reunión.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "24f5e4e471",
+   "es": "Inès escribe «Thomas lui a demandé si le salaire allait changer».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u10-message"
+  },
+  {
+   "id": "14706e5f19",
+   "es": "¿Qué les pidió la jefa a los empleados?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u10-message"
+  },
+  {
+   "id": "d842f38507",
+   "es": "Que leyeran el mail antes del viernes.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u10-message"
+  },
+  {
+   "id": "6ec5a4ff6e",
+   "es": "Que fueran a Nantes en septiembre.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7ec840995e",
+   "es": "Que trabajaran en casa todos los días.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "41bf5c3d8b",
+   "es": "Que escribieran un mail a Hugo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e258f00fe7",
+   "es": "Inès escribe «Elle nous a demandé de lire le mail avant vendredi»: demander de + infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u10-message"
+  },
+  {
+   "id": "e3a06da1e4",
+   "es": "Tu mamá te dijo «¡Limpia la casa!». ¿Qué te pidió? (Responde con elle m'a demandé de + infinitivo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ta mère t'a dit: «Fais le ménage!» Qu'est-ce qu'elle t'a demandé?"
+  },
+  {
+   "id": "57f8af2950",
+   "es": "Je te raconte la nouvelle",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "01e548ec68",
+   "es": "Contar una noticia completa y transmitir lo que dijeron, preguntaron o pidieron.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1e1c0739b8",
+   "es": "Para contar una noticia, combina todo: qué pasó (une tempête est arrivée, l'incendie s'est produit), quién lo dijo (selon le journal, le gouvernement a annoncé que…) y lo que dijeron o preguntaron los demás (il a expliqué que c'était…, elle m'a demandé si…, il m'a demandé de…). Recuerda el paso atrás en el tiempo: viendra → viendrait, est → était, a vu → avait vu. Para empezar a contar algo de manera informal: Tu sais quoi? o Je te raconte.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d26035f930",
+   "es": "Según el periodista, el incendio ocurrió de noche.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Selon le journaliste, l'incendie s'est produit la nuit."
+  },
+  {
+   "id": "974de3e8d8",
+   "es": "Dijo que vendría mañana.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Elle a dit qu'elle viendrait demain."
+  },
+  {
+   "id": "b6cbbd123d",
+   "es": "Cuentas una noticia diciendo qué pasó y según quién.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "05d92a1aef",
+   "es": "Transmites lo que dijeron, preguntaron o pidieron otras personas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "689c24a37b",
+   "es": "¿Qué tiempo hará mañana en Niza?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u10-titres"
+  },
+  {
+   "id": "fbe500f8ca",
+   "es": "Va a hacer mucho calor.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u10-titres"
+  },
+  {
+   "id": "8b8f8ad557",
+   "es": "Va a llover.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1fd2e57c07",
+   "es": "Va a haber una tormenta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "927623269f",
+   "es": "Va a hacer frío.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8fa8f48b2e",
+   "es": "El último titular dice «Météo: il fera très chaud demain à Nice».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u10-titres"
+  },
+  {
+   "id": "4fd3464ee9",
+   "es": "¿Cuándo sale el primer tren?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u10-radio"
+  },
+  {
+   "id": "f85a0dc3d6",
+   "es": "Mañana a la mañana, si no llueve demasiado.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u10-radio"
+  },
+  {
+   "id": "9fb4fb83d6",
+   "es": "Hoy a la noche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f71e6442be",
+   "es": "Cuando abran las escuelas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3bb3e7c5b2",
+   "es": "Antoine dice «Le premier train partira demain matin, s'il ne pleut pas trop».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u10-radio"
+  },
+  {
+   "id": "3c6349adcf",
+   "es": "¿Qué le contó el panadero a la señora Morel?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u10-temoin"
+  },
+  {
+   "id": "4548a2edcb",
+   "es": "Que había tenido un problema con el horno.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u10-temoin"
+  },
+  {
+   "id": "c82858af35",
+   "es": "Que había llamado a los bomberos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a4c8d5e2ad",
+   "es": "Que la panadería iba a cerrar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a77a518696",
+   "es": "Que no había nadie en la panadería.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "aa68473330",
+   "es": "Ella dice «Le boulanger m'a raconté qu'il avait eu un problème avec le four la semaine dernière».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u10-temoin"
+  },
+  {
+   "id": "d6c9c7bd59",
+   "es": "¿Qué explicó la jefa en la reunión?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u10-message"
+  },
+  {
+   "id": "4d1d282cb1",
+   "es": "Que la empresa se iba a mudar a Nantes en septiembre.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u10-message"
+  },
+  {
+   "id": "ea6fd557d4",
+   "es": "Que el sueldo iba a cambiar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5cca33fc86",
+   "es": "Que Hugo tenía que ir a Nantes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fe9e760eeb",
+   "es": "Que no habría más reuniones.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6ac8109922",
+   "es": "Inès escribe «La patronne a expliqué que l'entreprise allait déménager à Nantes en septembre»: va déménager → allait déménager.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u10-message"
+  },
+  {
+   "id": "c084ef8763",
+   "es": "«Vendré mañana.» Dijo que vendría mañana.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "«Je viendrai demain.» Elle a dit qu'elle viendrait demain."
+  },
+  {
+   "id": "08487eaac1",
+   "es": "El futuro pasa a conditionnel: je viendrai → elle viendrait (vendría). Viendrai va con je y venir es el infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "viendrait"
+  },
+  {
+   "id": "8f874858c0",
+   "es": "Me pidió que lo llamara mañana.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Il m'a demandé de l'appeler demain."
+  },
+  {
+   "id": "e03d0f3604",
+   "es": "¿Qué te dijo tu amigo ayer? (Transmítelo con il m'a dit que o il m'a expliqué que + imparfait; por ejemplo: que estaba cansado.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce que ton ami t'a dit hier?"
+  },
+  {
+   "id": "ba84f33762",
+   "es": "Lo que te dijeron",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "1d810cd7ee",
+   "es": "Cuenta una conversación o una noticia reciente (real o inventada): qué te dijo o explicó alguien, qué te preguntó y qué te pidió. Usa el discurso indirecto con el verbo un paso atrás en el tiempo (était, avait, serait…).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "0a747cb961",
+   "es": "Transmites lo que alguien dijo (il a dit que, elle a expliqué que, il a raconté que…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "eccb01b84f",
+   "es": "Pasas el verbo atrás en el tiempo (était, avait, allait, serait…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "2bce8627a9",
+   "es": "Transmites una pregunta (il m'a demandé si… / où…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "ec08fd8e3e",
+   "es": "Transmites un pedido (il m'a demandé de + infinitivo)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "a2232d64e4",
+   "es": "Después de il a dit que / il a expliqué que paso el verbo atrás: est → était, sera → serait, a vu → avait vu.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "caf1335e19",
+   "es": "Transmito las preguntas con si (s'il delante de il) o con où, quand…, sin est-ce que.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "3eacdd286c",
+   "es": "Transmito los pedidos con demander de + infinitivo (elle m'a demandé de l'aider), no con que.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "fr.stim.b1-u10-titres": {
+   "setting": "Los titulares de la mañana en una app de noticias.",
+   "lines": [
+    "Bretagne: une tempête arrive sur la côte cette nuit",
+    "Lyon: incendie dans une usine, personne n'est blessé",
+    "Le gouvernement annonce des trains moins chers",
+    "Foot: Marseille gagne à Paris",
+    "Météo: il fera très chaud demain à Nice"
+   ]
+  },
+  "fr.stim.b1-u10-radio": {
+   "setting": "Un informativo de radio: la presentadora habla con un periodista que está en Brest.",
+   "lines": [
+    "Claire: Bonsoir. Voici les informations. Une tempête très forte est arrivée cette nuit en Bretagne. Notre journaliste Antoine est à Brest.",
+    "Antoine: Merci, Claire. Oui, il y a eu beaucoup de vent et de pluie, et des arbres sont tombés dans les rues. Heureusement, personne n'est blessé.",
+    "Claire: Et qu'est-ce que dit le gouvernement?",
+    "Antoine: Le gouvernement a annoncé que les écoles seraient fermées demain. Selon la météo, il va pleuvoir jusqu'à jeudi.",
+    "Claire: Et les trains?",
+    "Antoine: Il n'y a pas de train aujourd'hui. Le premier train partira demain matin, s'il ne pleut pas trop.",
+    "Claire: Merci, Antoine. Nous allons vous informer encore ce soir."
+   ]
+  },
+  "fr.stim.b1-u10-temoin": {
+   "setting": "Un periodista habla con la señora Morel, que vio un incendio en una panadería de su calle.",
+   "lines": [
+    "Lucas: Bonjour, madame. Je suis journaliste. Vous avez vu l'incendie?",
+    "Madame Morel: Oui, j'habite à côté. À dix heures, j'ai vu du feu dans la boulangerie.",
+    "Lucas: Qu'est-ce que vous avez fait?",
+    "Madame Morel: J'ai appelé les pompiers et ils sont arrivés très vite.",
+    "Lucas: Il y avait quelqu'un dans la boulangerie?",
+    "Madame Morel: Oui, le boulanger. Mais quand je suis arrivée, il était déjà sorti. Heureusement!",
+    "Lucas: Selon vous, comment l'incendie s'est produit?",
+    "Madame Morel: Je ne suis pas sûre. Le boulanger m'a raconté qu'il avait eu un problème avec le four la semaine dernière."
+   ]
+  },
+  "fr.stim.b1-u10-message": {
+   "setting": "Inès le escribe a Hugo, que no fue a la reunión de la mañana.",
+   "lines": [
+    "Salut, Hugo! Tu n'étais pas à la réunion ce matin, donc voici les informations.",
+    "La patronne a expliqué que l'entreprise allait déménager à Nantes en septembre.",
+    "Elle a dit qu'on pourrait travailler à la maison deux jours par semaine.",
+    "Thomas lui a demandé si le salaire allait changer.",
+    "Selon elle, il n'y aura pas de problème.",
+    "Elle nous a demandé de lire le mail avant vendredi.",
+    "Et elle m'a demandé de t'informer, alors c'est fait! Bises, Inès"
+   ]
+  }
+ }
+}

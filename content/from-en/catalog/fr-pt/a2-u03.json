@@ -1,0 +1,1428 @@
+{
+ "unit": "a2-u03",
+ "level": "A2",
+ "titleTarget": "Au restaurant et à l'hôtel",
+ "strings": [
+  {
+   "id": "867790bd61",
+   "es": "Restaurante y hotel",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Au restaurant et à l'hôtel"
+  },
+  {
+   "id": "ead07e7d68",
+   "es": "Reservar y pedir con cortesía: j'aimerais, je pourrais, pourriez-vous…? La carte y le menu, l'entrée, la cuenta y el service compris.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "f62225bd1e",
+   "es": "Puedes reservar una mesa o una habitación, pedir cosas en el hotel, elegir de la carta, pedir la carne a tu gusto y pagar la cuenta con cortesía.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "3f1a63bd2f",
+   "es": "El condicional de cortesía: j'aimerais, je pourrais, pourriez-vous…?",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "c4e7633fc0",
+   "es": "Para pedir con amabilidad, el francés usa el condicional, como el español «me gustaría» o «¿podría…?». Ya conoces je voudrais (quisiera). Ahora sumas j'aimerais (me gustaría), je pourrais (yo podría) y pourriez-vous…? (¿podría usted…?), que van con un sustantivo o con un verbo en infinitivo: j'aimerais réserver, pourriez-vous me donner…? En el hotel y en el restaurante se usa siempre vous. Las terminaciones -ais y -ez se escriben distinto, pero la s y la z finales no suenan.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "0b788d6d56",
+   "es": "Me gustaría reservar una mesa para esta noche.",
+   "kinds": [
+    "example"
+   ],
+   "target": "J'aimerais réserver une table pour ce soir."
+  },
+  {
+   "id": "b242d2ab84",
+   "es": "¿Me podría traer la cuenta?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Je pourrais avoir l'addition?"
+  },
+  {
+   "id": "6400e3e8e1",
+   "es": "¿Podría darme la llave?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Pourriez-vous me donner la clé?"
+  },
+  {
+   "id": "2f005a4f22",
+   "es": "reservar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "réserver"
+  },
+  {
+   "id": "cd6607c5f4",
+   "es": "Me gustaría reservar una mesa para dos.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "J'aimerais réserver une table pour deux."
+  },
+  {
+   "id": "905b3aad5f",
+   "es": "la habitación doble",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la chambre double"
+  },
+  {
+   "id": "ed12aa11e5",
+   "es": "Quisiera una habitación doble para tres noches.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je voudrais une chambre double pour trois nuits."
+  },
+  {
+   "id": "c45169db3f",
+   "es": "la noche (para dormir)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la nuit"
+  },
+  {
+   "id": "0126e56100",
+   "es": "La habitación doble cuesta ochenta euros la noche.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La chambre double, c'est quatre-vingts euros la nuit."
+  },
+  {
+   "id": "d01d3db53c",
+   "es": "incluido",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "compris"
+  },
+  {
+   "id": "754a4942b6",
+   "es": "incluida",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "compris"
+  },
+  {
+   "id": "93672f2009",
+   "es": "¿El desayuno está incluido?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Le petit-déjeuner est compris?"
+  },
+  {
+   "id": "4c09f4d856",
+   "es": "la carta (del restaurante)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "la carte"
+  },
+  {
+   "id": "b833df366c",
+   "es": "¿Me podría traer la carta, por favor?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Je pourrais avoir la carte, s'il vous plaît?"
+  },
+  {
+   "id": "f48156a1a6",
+   "es": "el menú del día",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le menu"
+  },
+  {
+   "id": "0ddde03b73",
+   "es": "el menú fijo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le menu"
+  },
+  {
+   "id": "8f0f3e9e1b",
+   "es": "El menú de veinte euros: entrada, plato principal y postre.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Le menu à vingt euros: entrée, plat et dessert."
+  },
+  {
+   "id": "316aeeea41",
+   "es": "el primer plato",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "l'entrée"
+  },
+  {
+   "id": "88d4763fc6",
+   "es": "la entrada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "l'entrée"
+  },
+  {
+   "id": "4db579a3b0",
+   "es": "De primer plato quisiera la sopa.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Je voudrais la soupe en entrée."
+  },
+  {
+   "id": "90131b255f",
+   "es": "el plato principal",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le plat"
+  },
+  {
+   "id": "e6337f8b28",
+   "es": "el plato",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le plat"
+  },
+  {
+   "id": "42dc160018",
+   "es": "De plato principal, pido el pescado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Comme plat, je prends le poisson."
+  },
+  {
+   "id": "fa76389eee",
+   "es": "el postre",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le dessert"
+  },
+  {
+   "id": "b1800e74fd",
+   "es": "De postre, una tarta de manzana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Comme dessert, une tarte aux pommes."
+  },
+  {
+   "id": "d7d37e8943",
+   "es": "la cuenta",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "l'addition"
+  },
+  {
+   "id": "e69ed3d7f4",
+   "es": "¡La cuenta, por favor!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "L'addition, s'il vous plaît!"
+  },
+  {
+   "id": "312d60ea1b",
+   "es": "la propina",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "le pourboire"
+  },
+  {
+   "id": "0d96007c7c",
+   "es": "El servicio está incluido, pero dejamos una propinita.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le service est compris, mais on laisse un petit pourboire."
+  },
+  {
+   "id": "d6a5c28d73",
+   "es": "me gustaría",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "j'aimerais"
+  },
+  {
+   "id": "1de4f98429",
+   "es": "Me gustaría una mesa cerca de la ventana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'aimerais une table près de la fenêtre."
+  },
+  {
+   "id": "4b5521b1fc",
+   "es": "¿podría usted…?",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "pourriez-vous…?"
+  },
+  {
+   "id": "f477721f35",
+   "es": "¿podría…?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "pourriez-vous…?"
+  },
+  {
+   "id": "9ba5621871",
+   "es": "¿podrían…?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "pourriez-vous…?"
+  },
+  {
+   "id": "d647601762",
+   "es": "¿Podría traerme agua?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Pourriez-vous m'apporter de l'eau?"
+  },
+  {
+   "id": "0e8e2e34dc",
+   "es": "yo podría",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "je pourrais"
+  },
+  {
+   "id": "51b29124f6",
+   "es": "podría",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "je pourrais"
+  },
+  {
+   "id": "89be47cf70",
+   "es": "¿Podría tener una habitación en el primer piso?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Je pourrais avoir une chambre au premier étage?"
+  },
+  {
+   "id": "4c5ec84479",
+   "es": "el ascensor",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "l'ascenseur"
+  },
+  {
+   "id": "1bb10db8d4",
+   "es": "El ascensor está a la izquierda.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "L'ascenseur est à gauche."
+  },
+  {
+   "id": "64a1aaad25",
+   "es": "el piso",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "l'étage"
+  },
+  {
+   "id": "7727027309",
+   "es": "la planta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "l'étage"
+  },
+  {
+   "id": "fd8798ef00",
+   "es": "La habitación está en el tercer piso.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La chambre est au troisième étage."
+  },
+  {
+   "id": "2191b0aaf0",
+   "es": "jugoso (la carne)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "saignant"
+  },
+  {
+   "id": "dd4497ca2b",
+   "es": "vuelta y vuelta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "saignant"
+  },
+  {
+   "id": "7175b2b830",
+   "es": "poco cocido",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "saignant"
+  },
+  {
+   "id": "da7e42e31f",
+   "es": "Un bife jugoso, por favor.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Un steak saignant, s'il vous plaît."
+  },
+  {
+   "id": "f1445c5e14",
+   "es": "Reservar",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7a28ebea09",
+   "es": "Reservar una mesa o una habitación con cortesía.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f5656d6a83",
+   "es": "Para reservar con amabilidad: j'aimerais (me gustaría) + réserver o + lo que quieres. Es más suave que je veux y tan cortés como je voudrais. En el hotel: une chambre double (habitación doble) y la nuit (la noche que duermes allí; para la hora del día ya conoces le soir). Ojo con el número: deux (dos) y douze (doce) se distinguen por la vocal y por la z de douze.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "875d0b526b",
+   "es": "Me gustaría una habitación doble para dos noches.",
+   "kinds": [
+    "example"
+   ],
+   "target": "J'aimerais une chambre double pour deux nuits."
+  },
+  {
+   "id": "a669b9f9ab",
+   "es": "Reservas con j'aimerais réserver…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "55e6155f94",
+   "es": "Pides una chambre double y dices cuántas nuits.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "96217474aa",
+   "es": "¿Qué significa «réserver»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "60bb0d14da",
+   "es": "pagar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "16442e8138",
+   "es": "pedir",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c995ad229f",
+   "es": "elegir",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c067730ac5",
+   "es": "¿Qué significa «j'aimerais»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3ff9db9eb9",
+   "es": "J'aime es «me gusta»; j'aimerais, en condicional, es «me gustaría».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "j'aimerais"
+  },
+  {
+   "id": "ca9dee7479",
+   "es": "Deux (dos) suena corto y sin consonante final; douze (doce) termina en un sonido z.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Deux nuits, s'il vous plaît."
+  },
+  {
+   "id": "d4c8418dc3",
+   "es": "Para pedir con cortesía se usa el condicional: j'aimerais (me gustaría).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "aimerais"
+  },
+  {
+   "id": "047bf727ff",
+   "es": "Me gustaría una habitación doble para tres noches.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "J'aimerais une chambre double pour trois nuits."
+  },
+  {
+   "id": "3c69f2babd",
+   "es": "Habitación doble: une chambre double.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "double"
+  },
+  {
+   "id": "f4d4272378",
+   "es": "Me gustaría reservar una mesa para el sábado.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "J'aimerais réserver une table pour samedi."
+  },
+  {
+   "id": "ee4d503df2",
+   "es": "Le petit-déjeuner es masculino: compris. Con un sustantivo femenino se escribe comprise.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "compris"
+  },
+  {
+   "id": "731edd4d7f",
+   "es": "Me gustaría reservar una habitación doble.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "J'aimerais réserver une chambre double."
+  },
+  {
+   "id": "525e7c1884",
+   "es": "¡Buenas noches! ¿Cuántas noches? (Responde: dos noches, por favor.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Bonsoir! Combien de nuits?"
+  },
+  {
+   "id": "32f905a6fe",
+   "es": "En el hotel",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5704109e93",
+   "es": "Pedir cosas en la recepción y ubicarse en el hotel.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d7e500e0f4",
+   "es": "Para pedir algo con cortesía: pourriez-vous…? (¿podría usted…?) + infinitivo, o je pourrais…? (¿yo podría…?). L'étage es el piso de un edificio: le premier étage, le deuxième étage, le troisième étage. Como en Argentina, el premier étage está arriba de la planta baja. Ascenseur y étage empiezan con vocal: l'ascenseur, l'étage.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "33d1b61f9c",
+   "es": "La habitación está en el segundo piso.",
+   "kinds": [
+    "example"
+   ],
+   "target": "La chambre est au deuxième étage."
+  },
+  {
+   "id": "d475ea73da",
+   "es": "Pides algo con pourriez-vous…? o je pourrais…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5347527c2a",
+   "es": "Ubicas la habitación con l'étage y l'ascenseur.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bc3016c42c",
+   "es": "¿Qué significa «l'ascenseur»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "64f444906c",
+   "es": "la escalera",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ba8b2416bb",
+   "es": "¿Podría darme la llave, por favor?",
+   "kinds": [
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Pourriez-vous me donner la clé, s'il vous plaît?"
+  },
+  {
+   "id": "0506ec4996",
+   "es": "Para pedirle algo a otra persona: pourriez-vous + infinitivo (¿podría usted…?).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Pourriez-vous"
+  },
+  {
+   "id": "4130b0e2f7",
+   "es": "Con je: je pourrais. Pourriez va con vous, y aimerais pide elisión: j'aimerais.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pourrais"
+  },
+  {
+   "id": "550ba180ca",
+   "es": "Una clienta llega a la recepción de un hotel.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a2-u3-reception"
+  },
+  {
+   "id": "a2be475368",
+   "es": "Nathalie",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.a2-u3-reception"
+  },
+  {
+   "id": "c13963ab7f",
+   "es": "¿En qué piso está la habitación de Nathalie?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u3-reception"
+  },
+  {
+   "id": "52a316edec",
+   "es": "En el tercero.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u3-reception"
+  },
+  {
+   "id": "8841a26e1b",
+   "es": "En el primero.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a8f7029a9e",
+   "es": "En el segundo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "94d110c89e",
+   "es": "En la planta baja.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ca3413030d",
+   "es": "El recepcionista dice «La chambre est au troisième étage».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u3-reception"
+  },
+  {
+   "id": "d4ba05e87e",
+   "es": "¿Qué está incluido en la reserva?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u3-reception"
+  },
+  {
+   "id": "7347bad592",
+   "es": "El desayuno, de 7 a 10.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u3-reception"
+  },
+  {
+   "id": "0b941c252e",
+   "es": "La cena.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f96a35e14d",
+   "es": "Nada: todo se paga aparte.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "668d738213",
+   "es": "El almuerzo, de 12 a 14.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "01f4b35066",
+   "es": "Julien responde «Oui, il est compris, de sept heures à dix heures» sobre le petit-déjeuner.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u3-reception"
+  },
+  {
+   "id": "4247a34277",
+   "es": "¿En qué piso está la habitación? (Responde: en el tercer piso.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "La chambre est à quel étage?"
+  },
+  {
+   "id": "ee68d5d022",
+   "es": "La carta",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c33a078dcd",
+   "es": "Leer la carta y entender cómo se ordena una comida francesa.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "90fd11804f",
+   "es": "Dos falsos amigos: la carte es la carta completa del restaurante, y le menu es el menú del día a precio fijo (entrée + plat + dessert). Y l'entrée no es la entrada al local: es el primer plato. Después viene le plat (el plato principal) y le dessert (el postre). En dessert, la doble s suena como una s.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3c7e0b1bc3",
+   "es": "Distingues la carte (la carta) de le menu (el menú del día).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fe34df8d50",
+   "es": "Ordenas la comida: l'entrée, le plat, le dessert.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2ca6272e30",
+   "es": "¿Qué significa «l'entrée»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "02c9ea1d51",
+   "es": "Falso amigo: en el restaurante, l'entrée es el primer plato.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "l'entrée"
+  },
+  {
+   "id": "ed2e1eec6c",
+   "es": "¿Qué significa «la carte»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "445f58461f",
+   "es": "El orden francés: entrée, plat (plato principal) y dessert.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "plat"
+  },
+  {
+   "id": "76e63bbe58",
+   "es": "Carte es femenino: la carte.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "la"
+  },
+  {
+   "id": "b0534055b0",
+   "es": "Quisiera el menú del día, por favor.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Je voudrais le menu, s'il vous plaît."
+  },
+  {
+   "id": "c483b94727",
+   "es": "¿Y de postre? (Pide una tarta de manzana.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Et comme dessert?"
+  },
+  {
+   "id": "602c03ad1e",
+   "es": "Pedir la comida",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ff4a07cc5e",
+   "es": "Pedir los platos y decir cómo quieres la carne.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1f09f02b80",
+   "es": "El mesero pregunta vous avez choisi? (¿ya eligieron?). Para la carne hay tres puntos: saignant (jugoso, rojo por dentro), à point (a punto) y bien cuit (bien cocido). En Francia la carne se sirve más cruda que en Argentina: un steak à point es bastante rosado. La gn de saignant suena como la ñ. Saignant concuerda: la viande saignante, y en el femenino la t final sí suena.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "15fd852e52",
+   "es": "¿Ya eligieron? — Sí, me gustaría el pescado.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Vous avez choisi? — Oui, j'aimerais le poisson."
+  },
+  {
+   "id": "0325504419",
+   "es": "Pides la carne saignant, à point o bien cuit.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "42f6191e50",
+   "es": "Pides con je voudrais, j'aimerais o pourriez-vous…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2d27f90e33",
+   "es": "¿Qué significa «saignant»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "677b95a54b",
+   "es": "bien cocido",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fa54a38a73",
+   "es": "frío",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "28b635a238",
+   "es": "En saignant, gn suena como la ñ del español.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Un steak saignant, s'il vous plaît."
+  },
+  {
+   "id": "9c6fa613ff",
+   "es": "¿La carne, jugosa o a punto?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "La viande, saignante ou à point?"
+  },
+  {
+   "id": "e86c761519",
+   "es": "La viande es femenino: saignante, y la t final sí se pronuncia.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "saignante"
+  },
+  {
+   "id": "8402a8b173",
+   "es": "¿Podría traerme agua, por favor?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Pourriez-vous m'apporter de l'eau, s'il vous plaît?"
+  },
+  {
+   "id": "0a93eb76fa",
+   "es": "Le pides algo al mesero: pourriez-vous + infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Pourriez-vous"
+  },
+  {
+   "id": "283ba9bcc1",
+   "es": "Una clienta pide la comida en un bistró.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a2-u3-bistrot"
+  },
+  {
+   "id": "c90b38b0f3",
+   "es": "¿Qué pide Camille de primer plato?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u3-bistrot"
+  },
+  {
+   "id": "15280014f6",
+   "es": "La sopa de cebolla.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u3-bistrot"
+  },
+  {
+   "id": "c814c7cbab",
+   "es": "El steak con papas fritas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d55fead856",
+   "es": "Una ensalada.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dd59e90521",
+   "es": "Nada: sólo pide el plato principal.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2058c5a7c4",
+   "es": "Camille dice «En entrée, je voudrais la soupe à l'oignon».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u3-bistrot"
+  },
+  {
+   "id": "a21e169a72",
+   "es": "¿Cómo quiere Camille la carne?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u3-bistrot"
+  },
+  {
+   "id": "75362a96f9",
+   "es": "A punto.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u3-bistrot"
+  },
+  {
+   "id": "0f3b75cc11",
+   "es": "Jugosa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1956e14e7e",
+   "es": "Bien cocida.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4536892ccb",
+   "es": "El mesero pregunta «Saignant ou à point?» y ella responde «À point».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u3-bistrot"
+  },
+  {
+   "id": "49562d9169",
+   "es": "¿Qué más le pide Camille al mesero?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u3-bistrot"
+  },
+  {
+   "id": "3700703066",
+   "es": "La cuenta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0af34c788c",
+   "es": "La carta de postres.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "881f2f986d",
+   "es": "Pregunta «Pourriez-vous m'apporter une carafe d'eau?». En Francia la carafe d'eau es gratis.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u3-bistrot"
+  },
+  {
+   "id": "5a6065d27c",
+   "es": "Me gustaría el pescado, por favor.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "J'aimerais le poisson, s'il vous plaît."
+  },
+  {
+   "id": "ef3a1749a7",
+   "es": "¿Y la carne, jugosa o a punto? (Pídela jugosa.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Et la viande, saignante ou à point?"
+  },
+  {
+   "id": "35479e31f4",
+   "es": "La cuenta",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "fc77f6a984",
+   "es": "Pedir la cuenta y entender el servicio y la propina.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "fcea05fabe",
+   "es": "Para pagar: l'addition, s'il vous plaît, o pourriez-vous m'apporter l'addition? En Francia el servicio ya está en el precio (service compris), así que le pourboire es opcional: se dejan unas monedas si te gustó. Pronunciación: en compris la s final no suena; en el femenino comprise sí suena, como una z.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "04e1dfc928",
+   "es": "El servicio está incluido.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Le service est compris."
+  },
+  {
+   "id": "d97954f1e8",
+   "es": "Pides l'addition con cortesía.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "006cb1505b",
+   "es": "Sabes que el service está compris y le pourboire es opcional.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "aeed5c95b2",
+   "es": "¿Qué significa «l'addition»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "36679d991a",
+   "es": "En compris la s no suena; en comprise suena como una z.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Il est compris."
+  },
+  {
+   "id": "e08bf2a03e",
+   "es": "Le service es masculino: compris.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "compris"
+  },
+  {
+   "id": "60ef7d237e",
+   "es": "¿Dejamos una propinita?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "On laisse un petit pourboire?"
+  },
+  {
+   "id": "9670a7a9c8",
+   "es": "La propina es le pourboire; en Francia es opcional.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pourboire"
+  },
+  {
+   "id": "1b8b36ff71",
+   "es": "El pizarrón de un bistró de París.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a2-u3-menu"
+  },
+  {
+   "id": "8bb6b26f08",
+   "es": "¿Qué incluye el menú de 22 euros?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u3-menu"
+  },
+  {
+   "id": "c90db04b81",
+   "es": "Primer plato, plato principal y postre.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u3-menu"
+  },
+  {
+   "id": "ec866f18a8",
+   "es": "Sólo el plato principal.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c0fceda1c9",
+   "es": "Plato principal y café.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "276566ce4f",
+   "es": "Primer plato y bebida.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7e99b7fccd",
+   "es": "El pizarrón muestra «Menu du jour: 22 euros» con entrée, plat y dessert; el café se paga aparte (2 euros).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u3-menu"
+  },
+  {
+   "id": "6bf09c6ac7",
+   "es": "¿Hay que sumar el servicio a la cuenta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u3-menu"
+  },
+  {
+   "id": "0cd90d7176",
+   "es": "No: el servicio está incluido.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u3-menu"
+  },
+  {
+   "id": "7f7791f04e",
+   "es": "Sí: se suma un 10 %.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2adeb7247b",
+   "es": "Sí, pero sólo de noche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9baa01f03e",
+   "es": "Al final dice «Service compris».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u3-menu"
+  },
+  {
+   "id": "a71cf0fea4",
+   "es": "¿Qué día cierra el bistró?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u3-menu"
+  },
+  {
+   "id": "0bad3d9e54",
+   "es": "No cierra nunca.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2f7550bc04",
+   "es": "El pizarrón dice «Fermé le lundi».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u3-menu"
+  },
+  {
+   "id": "dce9095fb3",
+   "es": "La cuenta, por favor.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "L'addition, s'il vous plaît."
+  },
+  {
+   "id": "332a3d57c3",
+   "es": "¿El servicio está incluido?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Le service est compris?"
+  },
+  {
+   "id": "158be3291d",
+   "es": "Reservar un hotel",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "6107c71253",
+   "es": "Escríbele al hotel para reservar una habitación: para cuántas noches, cómo la quieres y una pregunta amable.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "e7ea33c01a",
+   "es": "Pides con cortesía (je voudrais, j'aimerais, pourriez-vous…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "41a34ed6cd",
+   "es": "Dices qué quieres reservar (réserver une chambre…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "7f3b5d2958",
+   "es": "Uso je voudrais o j'aimerais para pedir.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "ebd4d96f85",
+   "es": "Termino con merci y una fórmula amable.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "fr.stim.a2-u3-reception": {
+   "setting": "Una clienta llega a la recepción de un hotel.",
+   "lines": [
+    "Nathalie: Bonsoir, monsieur. J'ai réservé une chambre double pour deux nuits.",
+    "Julien: Bonsoir, madame. Votre nom, s'il vous plaît?",
+    "Nathalie: Nathalie Moreau.",
+    "Julien: Merci. Voici votre clé. La chambre est au troisième étage.",
+    "Nathalie: Le petit-déjeuner est compris?",
+    "Julien: Oui, il est compris, de sept heures à dix heures.",
+    "Nathalie: Parfait. Pourriez-vous me dire où est l'ascenseur?",
+    "Julien: Il est à gauche, à côté du salon."
+   ]
+  },
+  "fr.stim.a2-u3-bistrot": {
+   "setting": "Una clienta pide la comida en un bistró.",
+   "lines": [
+    "Antoine: Bonsoir, madame! Vous avez choisi?",
+    "Camille: Oui. En entrée, je voudrais la soupe à l'oignon.",
+    "Antoine: Très bien. Et comme plat?",
+    "Camille: J'aimerais le steak-frites.",
+    "Antoine: Saignant ou à point?",
+    "Camille: À point, s'il vous plaît. Et pourriez-vous m'apporter une carafe d'eau?",
+    "Antoine: Bien sûr, madame!"
+   ]
+  },
+  "fr.stim.a2-u3-menu": {
+   "setting": "El pizarrón de un bistró de París.",
+   "lines": [
+    "Menu du jour: 22 euros",
+    "Entrée: soupe à l'oignon ou salade",
+    "Plat: poisson ou steak-frites",
+    "Dessert: tarte aux pommes ou mousse au chocolat",
+    "Café: 2 euros",
+    "Le menu est servi à midi et le soir. Service compris.",
+    "Fermé le lundi."
+   ]
+  }
+ }
+}

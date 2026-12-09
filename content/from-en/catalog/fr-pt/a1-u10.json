@@ -1,0 +1,1438 @@
+{
+ "unit": "a1-u10",
+ "level": "A1",
+ "titleTarget": "En ville",
+ "strings": [
+  {
+   "id": "c3c0b8832f",
+   "es": "La ciudad y las direcciones",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "En ville"
+  },
+  {
+   "id": "4f22171760",
+   "es": "Aller en presente; à + le = au, à + les = aux (au cinéma, à la gare); lugares de la ciudad; près de, loin; indicaciones con tournez, allez, prenez. Ils vont / ils sont y liaison nous‿allons. Género distinto: la banque.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "595de2a1f6",
+   "es": "Puedes decir adónde vas, nombrar los lugares de la ciudad, decir si quedan cerca o lejos y pedir y dar indicaciones simples.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "ec72606a92",
+   "es": "Aller + à · au, à la, aux",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "e73485b5e3",
+   "es": "Aller es irregular: je vais, tu vas, il / elle va, nous allons, vous allez, ils / elles vont. Para decir adónde se usa à, que se contrae con le y les: à + le = au (au cinéma), à + les = aux (aux Galeries Lafayette); con la y l' no cambia (à la gare). Lo mismo con de: de + le = du (près du musée). Para dar indicaciones a alguien que tratas de vous, el imperativo es el mismo verbo sin el pronombre: tournez, allez, prenez. Liaison: nous‿allons y vous‿allez se unen con sonido z.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "6650a3a06a",
+   "es": "Voy al cine.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Je vais au cinéma."
+  },
+  {
+   "id": "495c2afa87",
+   "es": "Vamos a la estación.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Nous allons à la gare."
+  },
+  {
+   "id": "c846a54c93",
+   "es": "Doble a la izquierda.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Tournez à gauche."
+  },
+  {
+   "id": "67553fd5f3",
+   "es": "voy",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair",
+    "word.accepted"
+   ],
+   "target": "je vais"
+  },
+  {
+   "id": "d9be54831c",
+   "es": "yo voy",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je vais"
+  },
+  {
+   "id": "74356fbb67",
+   "es": "vas",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "tu vas"
+  },
+  {
+   "id": "3ea59cf0e4",
+   "es": "vos vas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tu vas"
+  },
+  {
+   "id": "e78c7623c2",
+   "es": "tú vas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tu vas"
+  },
+  {
+   "id": "693b59b3f4",
+   "es": "¿Vas a la estación?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Tu vas à la gare?"
+  },
+  {
+   "id": "a12667c350",
+   "es": "él va",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "il va"
+  },
+  {
+   "id": "6940a3c59c",
+   "es": "ella va",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "il va"
+  },
+  {
+   "id": "085f76b2f5",
+   "es": "Él va al banco.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il va à la banque."
+  },
+  {
+   "id": "06b557a84d",
+   "es": "vamos",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "nous allons"
+  },
+  {
+   "id": "10504c3736",
+   "es": "nosotros vamos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "nous allons"
+  },
+  {
+   "id": "7f4c60481d",
+   "es": "El sábado vamos al museo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Samedi, nous allons au musée."
+  },
+  {
+   "id": "0199f51c6c",
+   "es": "usted va",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "vous allez"
+  },
+  {
+   "id": "a9a4da196e",
+   "es": "ustedes van",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "vous allez"
+  },
+  {
+   "id": "57a92f688e",
+   "es": "¿Usted va a la farmacia?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Vous allez à la pharmacie?"
+  },
+  {
+   "id": "9dfb504090",
+   "es": "ellos van",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ils vont"
+  },
+  {
+   "id": "f7e87220b5",
+   "es": "ellas van",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ils vont"
+  },
+  {
+   "id": "6f57bc50bb",
+   "es": "Ellos van al supermercado los sábados.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ils vont au supermarché le samedi."
+  },
+  {
+   "id": "17467f201d",
+   "es": "la estación de tren",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "la gare"
+  },
+  {
+   "id": "e2e2fd0e5c",
+   "es": "la estación",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la gare"
+  },
+  {
+   "id": "919aae11ca",
+   "es": "¿La estación queda lejos?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La gare est loin?"
+  },
+  {
+   "id": "9725b1c48a",
+   "es": "el banco",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la banque"
+  },
+  {
+   "id": "c29fdce2ab",
+   "es": "El banco está al lado de la farmacia.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La banque est à côté de la pharmacie."
+  },
+  {
+   "id": "4efee99217",
+   "es": "la farmacia",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la pharmacie"
+  },
+  {
+   "id": "c1b8c596bd",
+   "es": "Voy a la farmacia.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je vais à la pharmacie."
+  },
+  {
+   "id": "623489b477",
+   "es": "el supermercado",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "le supermarché"
+  },
+  {
+   "id": "ff3218ae3b",
+   "es": "El supermercado está a la derecha.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le supermarché est à droite."
+  },
+  {
+   "id": "a274010cac",
+   "es": "el cine",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "le cinéma"
+  },
+  {
+   "id": "9fd2c45264",
+   "es": "Los sábados voy al cine.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le samedi, je vais au cinéma."
+  },
+  {
+   "id": "002204143b",
+   "es": "la panadería",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la boulangerie"
+  },
+  {
+   "id": "890aa2364e",
+   "es": "Por la mañana voy a la panadería.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Le matin, je vais à la boulangerie."
+  },
+  {
+   "id": "db97babe89",
+   "es": "el museo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le musée"
+  },
+  {
+   "id": "0d2c8cb86e",
+   "es": "El museo está cerca de la estación.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Le musée est près de la gare."
+  },
+  {
+   "id": "908cbbf89e",
+   "es": "la calle",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la rue"
+  },
+  {
+   "id": "2cde36310a",
+   "es": "Tome la calle de la izquierda.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Prenez la rue à gauche."
+  },
+  {
+   "id": "bf11f5652f",
+   "es": "derecho",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "tout droit"
+  },
+  {
+   "id": "3c15ce6fa3",
+   "es": "todo derecho",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tout droit"
+  },
+  {
+   "id": "e0775a2513",
+   "es": "todo recto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tout droit"
+  },
+  {
+   "id": "2d31cd13e3",
+   "es": "Vaya derecho.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Allez tout droit."
+  },
+  {
+   "id": "c9a14c6519",
+   "es": "a la izquierda",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "à gauche"
+  },
+  {
+   "id": "251fb720fd",
+   "es": "a la derecha",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "à droite"
+  },
+  {
+   "id": "b10653a1fb",
+   "es": "El banco está a la derecha.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "La banque est à droite."
+  },
+  {
+   "id": "bbd6749e09",
+   "es": "lejos",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "loin"
+  },
+  {
+   "id": "1e0ad62764",
+   "es": "¿Queda lejos? — No, queda cerca.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "C'est loin? — Non, c'est près."
+  },
+  {
+   "id": "0ede4cbb2a",
+   "es": "cerca de",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "près de"
+  },
+  {
+   "id": "c95c0b01c1",
+   "es": "La farmacia está cerca de la estación.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La pharmacie est près de la gare."
+  },
+  {
+   "id": "d8e40a85ee",
+   "es": "doble",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "tournez"
+  },
+  {
+   "id": "f1ecfe8833",
+   "es": "doblá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tournez"
+  },
+  {
+   "id": "6137e2a4c4",
+   "es": "gire",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tournez"
+  },
+  {
+   "id": "1d45156ae1",
+   "es": "dobla",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tournez"
+  },
+  {
+   "id": "9f00c91a06",
+   "es": "Doble a la derecha y después siga derecho.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tournez à droite, ensuite allez tout droit."
+  },
+  {
+   "id": "84b1aeaee1",
+   "es": "Je vais au cinéma",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d14055c1e3",
+   "es": "Decir adónde vas con je vais, tu vas, il va.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "fcc9ec84c3",
+   "es": "Aller (ir) es irregular: je vais, tu vas, il / elle va. Para decir adónde, se usa à: à la gare. Pero à + le se contrae en au: au cinéma, nunca «à le cinéma». La s de vas y la s de vais no suenan.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8c36535ae8",
+   "es": "Dices je vais, tu vas, il va.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "765044cd9e",
+   "es": "Usas au con los masculinos (au cinéma) y à la con los femeninos (à la gare).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "da3c1ecf70",
+   "es": "¿Qué significa «je vais»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "83c63b9115",
+   "es": "Cinéma es masculino: à + le = au. «À le» no existe.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "au"
+  },
+  {
+   "id": "61763fc037",
+   "es": "Gare es femenino: à la gare. Con la no hay contracción.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "à la"
+  },
+  {
+   "id": "01c93f2372",
+   "es": "Ella va al cine.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Elle va au cinéma."
+  },
+  {
+   "id": "3da466f5c9",
+   "es": "Con il o elle: va. Vas es de tu y vais, de je.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "va"
+  },
+  {
+   "id": "c8b4d4864a",
+   "es": "¿Qué significa «la gare»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "02259753cc",
+   "es": "El sábado voy al cine.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je vais au cinéma samedi."
+  },
+  {
+   "id": "d95338f3a1",
+   "es": "Voy a la estación.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Je vais à la gare."
+  },
+  {
+   "id": "07e82cc9d8",
+   "es": "¿Vas al cine mañana? (Responde que sí.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu vas au cinéma demain?"
+  },
+  {
+   "id": "b0530ed195",
+   "es": "Nous allons, ils vont",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "46eb4f14db",
+   "es": "Decir adónde van otras personas y nombrar negocios.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b64acdc469",
+   "es": "En plural: nous allons, vous allez, ils / elles vont. Hay liaison con sonido z: nous‿allons, vous‿allez. Ojo con ils vont (van) e ils sont (son, están): sólo cambia la primera consonante. Con un plural, à + les = aux: aux Galeries Lafayette. La boulangerie es la panadería, adonde en Francia se va casi todos los días.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5dcb0bd285",
+   "es": "Vamos a la panadería.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Nous allons à la boulangerie."
+  },
+  {
+   "id": "be02f49e23",
+   "es": "Van a las Galerías Lafayette.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ils vont aux Galeries Lafayette."
+  },
+  {
+   "id": "406d0a44a9",
+   "es": "Conjugas nous allons, vous allez, ils vont.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "15ebf36e99",
+   "es": "Distingues ils vont de ils sont y usas aux con los plurales.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c86bde9bd3",
+   "es": "¿Qué significa «nous allons»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "13264338c0",
+   "es": "Ils vont (van) empieza con v; ils sont (están), con s. La s de ils no suena delante de consonante.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Ils vont à la pharmacie."
+  },
+  {
+   "id": "c8a9943b9c",
+   "es": "Vamos al supermercado.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Nous allons au supermarché."
+  },
+  {
+   "id": "a1e3f1d95c",
+   "es": "Con nous: allons, con liaison nous‿allons.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "allons"
+  },
+  {
+   "id": "6981f2d630",
+   "es": "Con vous: allez, con liaison vous‿allez.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "allez"
+  },
+  {
+   "id": "f6a0e6c65c",
+   "es": "Boulangerie es femenino singular: à la. Au es para masculinos y aux, para plurales.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "à la"
+  },
+  {
+   "id": "36e97182c6",
+   "es": "Sophie le pregunta a Paul qué van a hacer el sábado.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u10-samedi"
+  },
+  {
+   "id": "5d243f6096",
+   "es": "Sophie",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.a1-u10-samedi"
+  },
+  {
+   "id": "a4fc78eac7",
+   "es": "¿Adónde va Paul el sábado?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u10-samedi"
+  },
+  {
+   "id": "c57649c2e1",
+   "es": "A la panadería y a la farmacia.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u10-samedi"
+  },
+  {
+   "id": "c47bb7d5ed",
+   "es": "Al supermercado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bec4c5a085",
+   "es": "Al cine.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a072c58f5c",
+   "es": "A la estación.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1c44f3ec6b",
+   "es": "Paul responde «Non, nous allons à la boulangerie et à la pharmacie».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u10-samedi"
+  },
+  {
+   "id": "236b22d60c",
+   "es": "¿Cuándo van Marc y Julie al supermercado?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u10-samedi"
+  },
+  {
+   "id": "462dbf7251",
+   "es": "Los sábados por la mañana.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u10-samedi"
+  },
+  {
+   "id": "9bbf7730df",
+   "es": "Los domingos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4d1549ad0d",
+   "es": "Hoy por la tarde.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f471d814b7",
+   "es": "Mañana por la noche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8c6df064cf",
+   "es": "Paul dice «Ils vont au supermarché le samedi matin».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u10-samedi"
+  },
+  {
+   "id": "6eed5feee0",
+   "es": "Ellos van al supermercado.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ils vont au supermarché."
+  },
+  {
+   "id": "69d9ff59d2",
+   "es": "¿Adónde van el sábado? (Responde que van a la panadería.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vous allez où samedi?"
+  },
+  {
+   "id": "5af4b41813",
+   "es": "Près de la gare",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "284cd92477",
+   "es": "Decir dónde queda un lugar y si está cerca o lejos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7b480ed01c",
+   "es": "Ojo con el género: la banque (el banco) es femenino y le musée (el museo), masculino aunque termine en -ée. Para ubicar: près de (cerca de) y loin (lejos). De se contrae con le: de + le = du (près du musée); con la no cambia (près de la gare). Para preguntar: c'est loin?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7d16152233",
+   "es": "Dices la banque y le musée con el género correcto.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "75c2865072",
+   "es": "Ubicas un lugar con près de, du y loin.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b4eb01958f",
+   "es": "¿Qué significa «la banque»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3e15df086a",
+   "es": "Banque es femenino en francés: la banque, el banco.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "la banque"
+  },
+  {
+   "id": "5b8bbce726",
+   "es": "El banco está al lado de la estación.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "La banque est à côté de la gare."
+  },
+  {
+   "id": "3cdaa9a354",
+   "es": "Banque es femenino: la banque, aunque en español sea el banco.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "La"
+  },
+  {
+   "id": "1e60fede72",
+   "es": "La farmacia está cerca del museo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "La pharmacie est près du musée."
+  },
+  {
+   "id": "79271a8f5d",
+   "es": "De + le = du: près du musée. «De le» no existe.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "du"
+  },
+  {
+   "id": "591d6b769e",
+   "es": "¿Qué significa «près de»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a3f35c8229",
+   "es": "Un mensaje de Julie a su amigo Marc.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u10-message"
+  },
+  {
+   "id": "69b00c32f4",
+   "es": "¿Adónde va Julie mañana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u10-message"
+  },
+  {
+   "id": "cc16aa21ac",
+   "es": "Al museo, a las dos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u10-message"
+  },
+  {
+   "id": "2265cf2c54",
+   "es": "A la estación, a las dos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4ad6760f30",
+   "es": "Al banco, a las doce.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "88e249b353",
+   "es": "Al cine, a las dos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "95500cbd69",
+   "es": "Escribe «Demain, je vais au musée à deux heures».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u10-message"
+  },
+  {
+   "id": "d50a82f667",
+   "es": "¿Dónde está el museo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u10-message"
+  },
+  {
+   "id": "51b270ac78",
+   "es": "En una calle cerca de la estación.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u10-message"
+  },
+  {
+   "id": "3a95d80733",
+   "es": "Lejos de la estación.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "33dc1b945f",
+   "es": "Al lado del banco.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "da452624f9",
+   "es": "En la estación.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9c35bb85e6",
+   "es": "Dice «dans la rue Victor Hugo, près de la gare» y «Ce n'est pas loin!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u10-message"
+  },
+  {
+   "id": "feab3d271c",
+   "es": "El banco queda lejos.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "La banque est loin."
+  },
+  {
+   "id": "59b4d9db96",
+   "es": "¿El museo queda lejos? (Responde que no, que está cerca de la estación.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Le musée est loin?"
+  },
+  {
+   "id": "f810a6f307",
+   "es": "Tournez à gauche",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d91f9df810",
+   "es": "Dar indicaciones simples con el imperativo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "53afcc37ed",
+   "es": "Para indicar el camino a alguien que tratas de vous se usa el imperativo, que es el verbo sin el pronombre: tournez (doble), allez (vaya), prenez (tome). Con à gauche (a la izquierda), à droite (a la derecha) y tout droit (derecho). Ojo: en tout droit la t final no suena; en à droite, sí, porque va seguida de e.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5fb969bf18",
+   "es": "Doble a la derecha después del banco.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Tournez à droite après la banque."
+  },
+  {
+   "id": "da0ff87e03",
+   "es": "Das indicaciones con tournez, allez y prenez.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "66f2b0eaaf",
+   "es": "Distingues tout droit (derecho) de à droite (a la derecha).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6a6f48b27d",
+   "es": "¿Qué significa «à gauche»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "26ec1cab6d",
+   "es": "En à droite la t suena; en tout droit, no.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Tournez à droite."
+  },
+  {
+   "id": "fcc89bcae3",
+   "es": "Vaya derecho y después doble a la izquierda.",
+   "kinds": [
+    "exercise.translation",
+    "example"
+   ],
+   "target": "Allez tout droit, ensuite tournez à gauche."
+  },
+  {
+   "id": "57008bb94e",
+   "es": "Derecho es tout droit, sin e; à droite es a la derecha.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "droit"
+  },
+  {
+   "id": "16438ddd37",
+   "es": "Tome la calle de la derecha.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Prenez la rue à droite."
+  },
+  {
+   "id": "d5a18909da",
+   "es": "Tome es prenez; tournez es doble y allez, vaya.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Prenez"
+  },
+  {
+   "id": "42e768c207",
+   "es": "A la derecha es à droite, con e; gauche es izquierda.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "droite"
+  },
+  {
+   "id": "f10d168c6f",
+   "es": "Doble a la derecha después de la estación.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tournez à droite après la gare."
+  },
+  {
+   "id": "f20355be5e",
+   "es": "¿Qué significa «tournez»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5a2f55a502",
+   "es": "vaya",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0693e2b85f",
+   "es": "tome",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2a96afeef1",
+   "es": "mire",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cb41180210",
+   "es": "Disculpe, ¿la estación, por favor? (Indícale que vaya derecho.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Pardon, la gare, s'il vous plaît?"
+  },
+  {
+   "id": "50e71ee7a2",
+   "es": "Où est la pharmacie?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "84d394d125",
+   "es": "Pedir y entender una indicación en la calle.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3d6f774afb",
+   "es": "Para pedir una indicación, primero se saluda o se dice pardon: pardon, madame, où est la gare, s'il vous plaît? La respuesta encadena indicaciones con ensuite: allez tout droit, ensuite tournez à gauche. Y para saber si queda a mano: c'est loin?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "12fe68128c",
+   "es": "Disculpe, señor. ¿Dónde está el banco, por favor?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Pardon, monsieur. Où est la banque, s'il vous plaît?"
+  },
+  {
+   "id": "a84cece29d",
+   "es": "Pides una indicación con pardon y s'il vous plaît.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8e4495f2af",
+   "es": "Entiendes y das un camino corto con ensuite.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6d0f0d2c5c",
+   "es": "Ellos van al museo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ils vont au musée."
+  },
+  {
+   "id": "0403fa86fe",
+   "es": "Musée es masculino singular: au musée. Aux es para plurales.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "au"
+  },
+  {
+   "id": "57e793eaa7",
+   "es": "Ana le pide una indicación a un señor en la calle.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u10-chemin"
+  },
+  {
+   "id": "dea210f058",
+   "es": "Ana",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.a1-u10-chemin"
+  },
+  {
+   "id": "28d70c2126",
+   "es": "¿Qué busca Ana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u10-chemin"
+  },
+  {
+   "id": "911a778f1b",
+   "es": "La farmacia.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u10-chemin"
+  },
+  {
+   "id": "c77c5d3a98",
+   "es": "El banco.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e252b706d2",
+   "es": "La estación.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "38d7fcd9a5",
+   "es": "El supermercado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a0e0c2774b",
+   "es": "Ana pregunta «Où est la pharmacie, s'il vous plaît?»; el banco está al lado.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u10-chemin"
+  },
+  {
+   "id": "5c094f2852",
+   "es": "¿Qué tiene que hacer Ana primero?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u10-chemin"
+  },
+  {
+   "id": "6b137da3d7",
+   "es": "Ir derecho.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u10-chemin"
+  },
+  {
+   "id": "aeb8b632d5",
+   "es": "Doblar a la izquierda.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f38379a988",
+   "es": "Doblar a la derecha.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "25669cdd74",
+   "es": "Ir al banco.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4f0d2e8540",
+   "es": "El señor dice «Allez tout droit, ensuite tournez à gauche»: primero derecho.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u10-chemin"
+  },
+  {
+   "id": "e4ade703c6",
+   "es": "La panadería está cerca del banco.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "La boulangerie est près de la banque."
+  },
+  {
+   "id": "5a105c093f",
+   "es": "¿Qué significa «loin»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a7ede8d01e",
+   "es": "¿Vas al banco? — Sí, voy al banco.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu vas à la banque? — Oui, je vais à la banque."
+  },
+  {
+   "id": "bc0c8eb686",
+   "es": "Con tu: tu vas. Vais es de je y va, de il o elle.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vas"
+  },
+  {
+   "id": "1186c392f7",
+   "es": "Disculpe, ¿dónde está la estación?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Pardon, où est la gare?"
+  },
+  {
+   "id": "2513f31e0c",
+   "es": "¿Dónde está el supermercado, por favor? (Indícale que doble a la derecha y después siga derecho.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Où est le supermarché, s'il vous plaît?"
+  }
+ ],
+ "stimuli": {
+  "fr.stim.a1-u10-samedi": {
+   "setting": "Sophie le pregunta a Paul qué van a hacer el sábado.",
+   "lines": [
+    "Sophie: Samedi, vous allez au supermarché?",
+    "Paul: Non, nous allons à la boulangerie et à la pharmacie.",
+    "Sophie: Et Marc et Julie?",
+    "Paul: Ils vont au supermarché le samedi matin."
+   ]
+  },
+  "fr.stim.a1-u10-message": {
+   "setting": "Un mensaje de Julie a su amigo Marc.",
+   "lines": [
+    "Salut, Marc!",
+    "Demain, je vais au musée à deux heures.",
+    "Le musée est dans la rue Victor Hugo, près de la gare. Ce n'est pas loin!",
+    "À demain!",
+    "Julie"
+   ]
+  },
+  "fr.stim.a1-u10-chemin": {
+   "setting": "Ana le pide una indicación a un señor en la calle.",
+   "lines": [
+    "Ana: Pardon, monsieur. Où est la pharmacie, s'il vous plaît?",
+    "Paul: Allez tout droit, ensuite tournez à gauche. La pharmacie est à côté de la banque.",
+    "Ana: C'est loin?",
+    "Paul: Non, ce n'est pas loin.",
+    "Ana: Merci beaucoup!"
+   ]
+  }
+ }
+}

@@ -1,0 +1,1181 @@
+{
+ "unit": "a1-u03",
+ "level": "A1",
+ "titleTarget": "Les nombres",
+ "strings": [
+  {
+   "id": "605d6fabef",
+   "es": "Números y edad",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Les nombres"
+  },
+  {
+   "id": "d4751de715",
+   "es": "Números del 1 al 12 y el 20, avoir en singular y la edad con avoir (j'ai vingt ans). Six y dix, deux y douze, liaison deux‿ans.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "8dafe4ebaa",
+   "es": "Puedes contar del uno al doce y el veinte, decir cuántos años tienes y preguntar la edad de otra persona.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "b0b6019e88",
+   "es": "Avoir y la edad",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "e4b3a7e648",
+   "es": "La edad se dice con avoir (tener), no con être: j'ai vingt ans, nunca «je suis vingt». Avoir en singular: j'ai (je se vuelve j' delante de vocal), tu as, il a, elle a. Ans es la forma plural de an (año): un an, deux ans. Para preguntar: quel âge as-tu? (con inversión y guion) o, más coloquial, tu as quel âge? Ojo con la liaison: deux‿ans, trois‿ans, six‿ans y dix‿ans se unen con un sonido z; huit ans y vingt ans hacen sonar la t; neuf ans se dice con un sonido v.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "0357f95072",
+   "es": "Tengo veinte años.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "J'ai vingt ans."
+  },
+  {
+   "id": "ac86ba94e6",
+   "es": "¿Cuántos años tienes? — Tengo doce.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Quel âge as-tu? — J'ai douze ans."
+  },
+  {
+   "id": "60d466453c",
+   "es": "Tiene seis años.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Il a six ans."
+  },
+  {
+   "id": "bf0ec3694e",
+   "es": "uno",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option",
+    "word.accepted"
+   ],
+   "target": "un"
+  },
+  {
+   "id": "161f0e5ed4",
+   "es": "una",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "un"
+  },
+  {
+   "id": "3d277702bb",
+   "es": "Rosario es una ciudad.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Rosario est une ville."
+  },
+  {
+   "id": "c1299854f2",
+   "es": "dos",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "deux"
+  },
+  {
+   "id": "44d54e1921",
+   "es": "Tiene dos años.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il a deux ans."
+  },
+  {
+   "id": "3d5f1d095f",
+   "es": "tres",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "trois"
+  },
+  {
+   "id": "3da42748c7",
+   "es": "¡Uno, dos, tres!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Un, deux, trois!"
+  },
+  {
+   "id": "0b701c8a16",
+   "es": "cuatro",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "quatre"
+  },
+  {
+   "id": "d79372e892",
+   "es": "Dos más dos, cuatro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Deux et deux, quatre."
+  },
+  {
+   "id": "216e1e3f8f",
+   "es": "cinco",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "cinq"
+  },
+  {
+   "id": "6e1e1323be",
+   "es": "Tiene cinco años.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Elle a cinq ans."
+  },
+  {
+   "id": "061b38e441",
+   "es": "seis",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "six"
+  },
+  {
+   "id": "f9d87cb669",
+   "es": "siete",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "sept"
+  },
+  {
+   "id": "017cae546f",
+   "es": "Siete más tres, diez.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sept et trois, dix."
+  },
+  {
+   "id": "7812878c84",
+   "es": "ocho",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "huit"
+  },
+  {
+   "id": "5f1bdec10e",
+   "es": "Tiene ocho años.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Elle a huit ans."
+  },
+  {
+   "id": "2dd0926fc0",
+   "es": "nueve",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "neuf"
+  },
+  {
+   "id": "2ecbf2a882",
+   "es": "Tiene nueve años.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il a neuf ans."
+  },
+  {
+   "id": "c1f77d7c22",
+   "es": "diez",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "dix"
+  },
+  {
+   "id": "1da9e5d8fa",
+   "es": "¿Tienes diez años?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tu as dix ans?"
+  },
+  {
+   "id": "200651a8b2",
+   "es": "once",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "onze"
+  },
+  {
+   "id": "dcfd0b3d82",
+   "es": "Tengo once años.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "J'ai onze ans."
+  },
+  {
+   "id": "dfc34170bb",
+   "es": "doce",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "douze"
+  },
+  {
+   "id": "ebdc628903",
+   "es": "Tiene doce años.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Elle a douze ans."
+  },
+  {
+   "id": "5a60571c09",
+   "es": "veinte",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "vingt"
+  },
+  {
+   "id": "34f2bd9e1e",
+   "es": "tengo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "j'ai"
+  },
+  {
+   "id": "ef95754108",
+   "es": "yo tengo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "j'ai"
+  },
+  {
+   "id": "a84497786c",
+   "es": "Tengo veinte años. ¿Y tú?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'ai vingt ans. Et toi?"
+  },
+  {
+   "id": "07ecd75fc2",
+   "es": "tienes",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "tu as"
+  },
+  {
+   "id": "1a3980d968",
+   "es": "tú tienes",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tu as"
+  },
+  {
+   "id": "3e4651ca2f",
+   "es": "tenés",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tu as"
+  },
+  {
+   "id": "9652f1030d",
+   "es": "¿Cuántos años tienes?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Tu as quel âge?"
+  },
+  {
+   "id": "3a984c5295",
+   "es": "él tiene",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "il a"
+  },
+  {
+   "id": "66bcacdf34",
+   "es": "ella tiene",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "il a"
+  },
+  {
+   "id": "8e572382c4",
+   "es": "Él tiene once años y ella tiene doce.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il a onze ans et elle a douze ans."
+  },
+  {
+   "id": "01305e0243",
+   "es": "¿cuántos años tienes?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "quel âge as-tu?"
+  },
+  {
+   "id": "ca10895425",
+   "es": "¿cuántos años tenés?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "quel âge as-tu?"
+  },
+  {
+   "id": "ce2862af89",
+   "es": "¿qué edad tenés?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "quel âge as-tu?"
+  },
+  {
+   "id": "b4804c7e7e",
+   "es": "¿qué edad tienes?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "quel âge as-tu?"
+  },
+  {
+   "id": "38602035ab",
+   "es": "un año",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "un an"
+  },
+  {
+   "id": "d4c2ce1718",
+   "es": "Tiene un año.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il a un an."
+  },
+  {
+   "id": "f1b6d3f893",
+   "es": "Un, deux, trois",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d7fec82202",
+   "es": "Contar del uno al cinco.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3a94b1a960",
+   "es": "Un, deux, trois, quatre, cinq. Un es una vocal nasal (la n no suena); con una palabra femenina se dice une: une ville. En deux y trois la consonante final no suena, pero en cinq la q final sí se pronuncia cuando el número va solo. Para sumar, en el habla se usa et: deux et trois, cinq.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c0eb19827a",
+   "es": "Uno, dos, tres.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Un, deux, trois."
+  },
+  {
+   "id": "037c0632d9",
+   "es": "Cuentas del uno al cinco en francés.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fbd749097d",
+   "es": "Usas un o une según el género de la palabra.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "154e1cb0bf",
+   "es": "¿Qué significa «trois»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2194c50b51",
+   "es": "Uno, dos, tres, cuatro, cinco.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Un, deux, trois, quatre, cinq."
+  },
+  {
+   "id": "0617a4a244",
+   "es": "Lyon es una ciudad.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Lyon est une ville."
+  },
+  {
+   "id": "e7063af0da",
+   "es": "Ville es femenino: une ville. Un va con palabras masculinas: un pays.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "une"
+  },
+  {
+   "id": "69c1786811",
+   "es": "¿Qué significa «cinq»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7070a03025",
+   "es": "Cinq solo hace sonar la q final.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "cinq"
+  },
+  {
+   "id": "023c33d4f7",
+   "es": "¿Dos más dos? (Escribe el resultado en letras.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Deux et deux?"
+  },
+  {
+   "id": "35ab97c3f5",
+   "es": "Six, sept, huit, neuf, dix",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "106557fe01",
+   "es": "Contar del seis al diez y distinguir six de dix.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "86d868fd7e",
+   "es": "Six, sept, huit, neuf, dix. En sept la p no suena. La h de huit es muda y la t suena. Six y dix cambian según lo que sigue: solos, la x suena como s; delante de consonante no suena (six villes); delante de vocal se une con un sonido z (six‿ans, dix‿ans). Escucha bien la primera consonante: six empieza con s, dix con d.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e40f4edf69",
+   "es": "Seis, siete, ocho, nueve, diez.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Six, sept, huit, neuf, dix."
+  },
+  {
+   "id": "1091b736d1",
+   "es": "Cinco más cinco, diez.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Cinq et cinq, dix."
+  },
+  {
+   "id": "c22c31c9ac",
+   "es": "Cuentas del seis al diez.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1b63257231",
+   "es": "Distingues six de dix y sabes que su x cambia según lo que sigue.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1cfc77005a",
+   "es": "¿Qué significa «huit»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9c1f81abea",
+   "es": "Six empieza con s; dix, con d. Solos, los dos hacen sonar la x como s.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "six"
+  },
+  {
+   "id": "afcd7de9f8",
+   "es": "¿Qué significa «sept»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "25ace69509",
+   "es": "En sept la p no se pronuncia.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sept"
+  },
+  {
+   "id": "bc37721032",
+   "es": "Delante de vocal, la x de dix se une a ans con un sonido z: dix‿ans.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dix ans"
+  },
+  {
+   "id": "71ad910918",
+   "es": "¿Qué significa «neuf»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a3356b9f05",
+   "es": "Neuf es nueve; delante de ans se pronuncia con v: neuf ans.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "neuf"
+  },
+  {
+   "id": "2d6051dc1b",
+   "es": "Ocho más dos, diez.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Huit et deux, dix."
+  },
+  {
+   "id": "6d0786364e",
+   "es": "¿Cuatro más cuatro? (Escribe el resultado en letras.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quatre et quatre?"
+  },
+  {
+   "id": "bbdc14230e",
+   "es": "J'ai vingt ans",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e6616f01a5",
+   "es": "Contar hasta el doce y el veinte, y decir tu edad con avoir.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9e4db67900",
+   "es": "Onze, douze y vingt. En vingt la g y la t no suenan (vocal nasal), pero en vingt ans la t se une a ans. La edad va con avoir: j'ai vingt ans (tengo veinte años), nunca «je suis vingt». Un an es un año; en plural, ans. Ojo con deux y douze: deux es corto; douze termina con un sonido z.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "df89535b97",
+   "es": "Tengo doce años.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "J'ai douze ans."
+  },
+  {
+   "id": "4ee9be9aab",
+   "es": "Dices tu edad con j'ai + número + ans.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2d5904bddb",
+   "es": "Distingues deux de douze al escuchar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "74da29f5e8",
+   "es": "¿Qué significa «douze»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "09ee773c68",
+   "es": "Deux termina en vocal; douze, con un sonido z.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "douze"
+  },
+  {
+   "id": "14df4d7860",
+   "es": "La edad se dice con avoir: j'ai vingt ans. «Je suis vingt» no existe.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "J'ai"
+  },
+  {
+   "id": "7cfdc1234a",
+   "es": "¿Qué significa «un an»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "989296b5b4",
+   "es": "Deux ans se une con un sonido z: deux‿ans.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "J'ai deux ans."
+  },
+  {
+   "id": "98270f8326",
+   "es": "Con más de un año va el plural: ans. Un an es solo para uno.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ans"
+  },
+  {
+   "id": "d83ca229fa",
+   "es": "Tengo once años y soy de Lyon.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "J'ai onze ans et je suis de Lyon."
+  },
+  {
+   "id": "7593d68278",
+   "es": "Quel âge as-tu?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3cc9c717e4",
+   "es": "Preguntar la edad y decir la edad de otra persona.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ecf1b54f7d",
+   "es": "Avoir en singular: j'ai, tu as, il a, elle a. En tu as la s final no suena.Para preguntar la edad: quel âge as-tu? (el verbo va antes del sujeto, unido con guion) o, entre amigos, tu as quel âge? Il a y elle a se distinguen solo por el pronombre: escúchalo bien.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3ba3ecefb3",
+   "es": "Preguntas la edad con quel âge as-tu? o tu as quel âge?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "541915633b",
+   "es": "Dices la edad de otra persona con il a o elle a.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a5b733e7ed",
+   "es": "¿Qué significa «quel âge as-tu?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3e3f7480a5",
+   "es": "Con tu: tu as. La edad va con avoir, no con être (tu es).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "as"
+  },
+  {
+   "id": "58ddc5f987",
+   "es": "¿Lucas? Tiene nueve años.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Lucas? Il a neuf ans."
+  },
+  {
+   "id": "d8e37820b1",
+   "es": "Con il: il a. Y neuf ans se dice con un sonido v.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "a"
+  },
+  {
+   "id": "b51f18225f",
+   "es": "Elle empieza con vocal abierta y termina en l; il es corto.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Elle a huit ans."
+  },
+  {
+   "id": "61c0294f11",
+   "es": "Dos chicos se conocen en una colonia de vacaciones.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u3-colonie"
+  },
+  {
+   "id": "a6fa28fd5f",
+   "es": "Inès",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.a1-u3-colonie"
+  },
+  {
+   "id": "b8982d4c60",
+   "es": "¿Cuántos años tiene Inès?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u3-colonie"
+  },
+  {
+   "id": "0fd3627ae5",
+   "es": "Doce.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u3-colonie"
+  },
+  {
+   "id": "1d8355504c",
+   "es": "Dos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1ecc29d466",
+   "es": "Once.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fe25bc2aa5",
+   "es": "Diez.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eaffd88ca2",
+   "es": "Inès responde «J'ai douze ans».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u3-colonie"
+  },
+  {
+   "id": "ee744f6691",
+   "es": "¿Cuántos años tiene Hugo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u3-colonie"
+  },
+  {
+   "id": "0673a9e3bc",
+   "es": "Uno.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3e7aae76f3",
+   "es": "Hugo dice «Moi, j'ai onze ans».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u3-colonie"
+  },
+  {
+   "id": "0feca8a32e",
+   "es": "¿Cuántos años tiene Lucas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u3-colonie"
+  },
+  {
+   "id": "921651560f",
+   "es": "Seis.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e971cab3d0",
+   "es": "Hugo responde «Il a dix ans».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u3-colonie"
+  },
+  {
+   "id": "2a347e9971",
+   "es": "Ella tiene seis años.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Elle a six ans."
+  },
+  {
+   "id": "e2afcfb836",
+   "es": "¿Cuántos años tienes? (Responde que tienes veinte años.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quel âge as-tu?"
+  },
+  {
+   "id": "d4f3fdccc4",
+   "es": "Números y edades",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e5d2392840",
+   "es": "Repasar los números y entender edades en un mensaje y en una conversación.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "be50b42811",
+   "es": "Ya puedes presentarte completo: je m'appelle…, j'ai… ans, je suis de…, j'habite à… Recuerda la liaison delante de ans: deux‿ans, trois‿ans, six‿ans y dix‿ans con sonido z, huit ans y vingt ans con t, neuf ans con v. Y para preguntar: tu as quel âge?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d1359686f9",
+   "es": "Me llamo Clara. Tengo veinte años.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je m'appelle Clara. J'ai vingt ans."
+  },
+  {
+   "id": "4b1919325b",
+   "es": "Tiene tres años.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Il a trois ans."
+  },
+  {
+   "id": "2d9613c6b3",
+   "es": "Entiendes edades en un texto y en un diálogo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2a30d5aaa2",
+   "es": "Pronuncias la liaison de los números delante de ans.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ff4a69df17",
+   "es": "Un mensaje de Clara a una compañera nueva del curso.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u3-message"
+  },
+  {
+   "id": "249d79ee1a",
+   "es": "¿Cuántos años tiene Clara?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u3-message"
+  },
+  {
+   "id": "6975d8dc8a",
+   "es": "Veinte.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u3-message"
+  },
+  {
+   "id": "06bf647b08",
+   "es": "Clara escribe «J'ai vingt ans».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u3-message"
+  },
+  {
+   "id": "e41693b0fe",
+   "es": "¿Qué le pregunta Clara a Giulia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u3-message"
+  },
+  {
+   "id": "ecf66b643e",
+   "es": "Cuántos años tiene.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u3-message"
+  },
+  {
+   "id": "503a578788",
+   "es": "De dónde es.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0590868655",
+   "es": "Cómo se llama.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8fe3e98d98",
+   "es": "Dónde vive.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b4df2652b7",
+   "es": "Al final escribe «Et toi, tu as quel âge?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u3-message"
+  },
+  {
+   "id": "d497437b17",
+   "es": "¿Quién es el mayor de los tres chicos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u3-colonie"
+  },
+  {
+   "id": "5bc9ccb069",
+   "es": "Inès, que tiene doce años.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u3-colonie"
+  },
+  {
+   "id": "f6b1c753a8",
+   "es": "Hugo, que tiene once.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "20d8b65c23",
+   "es": "Lucas, que tiene diez.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7a4244d15a",
+   "es": "Tienen la misma edad.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "99b65e6c4f",
+   "es": "Inès tiene douze (12), Hugo onze (11) y Lucas dix (10).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u3-colonie"
+  },
+  {
+   "id": "e91ece79f8",
+   "es": "Six‿ans y dix‿ans: cambia solo la primera consonante.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Il a six ans."
+  },
+  {
+   "id": "11bd112973",
+   "es": "¿Qué significa «tu as»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "70a360b60c",
+   "es": "Tiene cuatro años.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Elle a quatre ans."
+  },
+  {
+   "id": "72103b12a8",
+   "es": "¿Cuántos años tiene Paul? (Responde que tiene doce años.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Paul a quel âge?"
+  }
+ ],
+ "stimuli": {
+  "fr.stim.a1-u3-colonie": {
+   "setting": "Dos chicos se conocen en una colonia de vacaciones.",
+   "lines": [
+    "Hugo: Salut! Tu as quel âge?",
+    "Inès: J'ai douze ans. Et toi?",
+    "Hugo: Moi, j'ai onze ans.",
+    "Inès: Et Lucas? Il a quel âge?",
+    "Hugo: Il a dix ans."
+   ]
+  },
+  "fr.stim.a1-u3-message": {
+   "setting": "Un mensaje de Clara a una compañera nueva del curso.",
+   "lines": [
+    "Salut, Giulia!",
+    "Je m'appelle Clara. J'ai vingt ans.",
+    "Je suis française, de Marseille, mais j'habite à Paris.",
+    "Et toi, tu as quel âge?",
+    "À bientôt!"
+   ]
+  }
+ }
+}

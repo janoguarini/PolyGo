@@ -1,0 +1,1284 @@
+{
+ "unit": "a1-u15",
+ "level": "A1",
+ "titleTarget": "Les dates",
+ "strings": [
+  {
+   "id": "9fde20c3d0",
+   "es": "Meses, fechas y cumpleaños",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Les dates"
+  },
+  {
+   "id": "e7206c14be",
+   "es": "Los meses (en minúscula, en + mes), la fecha (le 14 juillet, pero le premier mai), le mois, l'année y l'anniversaire (cumpleaños). El 14 de julio y la Fête de la musique.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "6913c5f055",
+   "es": "Puedes decir los meses, preguntar y decir la fecha, y hablar de cumpleaños y fechas importantes.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "ed91c5567e",
+   "es": "La fecha: le + número + mes",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "8fd732efd5",
+   "es": "Los meses se escriben con minúscula y son masculinos. «En mayo» es en mai. La fecha se dice le + número + mes, sin «de»: le 14 juillet (el 14 de julio). Sólo el día 1 cambia: le premier mai (el primero de mayo). Para preguntar la fecha: quelle est la date? Se responde nous sommes le 3 mars o c'est le 3 mars. Falso amigo: l'anniversaire es el cumpleaños.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "080a769cf0",
+   "es": "Hoy es primero de abril.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Nous sommes le premier avril."
+  },
+  {
+   "id": "8992e19e72",
+   "es": "Es 14 de julio.",
+   "kinds": [
+    "example"
+   ],
+   "target": "C'est le 14 juillet."
+  },
+  {
+   "id": "c0cdaa140c",
+   "es": "Mi cumpleaños es en mayo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mon anniversaire, c'est en mai."
+  },
+  {
+   "id": "0710eab930",
+   "es": "enero",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "janvier"
+  },
+  {
+   "id": "a7fb49ad1c",
+   "es": "Mi cumpleaños es el 3 de enero.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mon anniversaire, c'est le 3 janvier."
+  },
+  {
+   "id": "75e6c84820",
+   "es": "febrero",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "février"
+  },
+  {
+   "id": "ca48e533d8",
+   "es": "Febrero tiene 28 días.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il y a 28 jours en février."
+  },
+  {
+   "id": "934ded44ae",
+   "es": "marzo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "mars"
+  },
+  {
+   "id": "61918cdd74",
+   "es": "Hoy es 10 de marzo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Nous sommes le 10 mars."
+  },
+  {
+   "id": "d6c025ab87",
+   "es": "abril",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "avril"
+  },
+  {
+   "id": "a36404f34b",
+   "es": "Voy a París en abril.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Je vais à Paris en avril."
+  },
+  {
+   "id": "74831bf043",
+   "es": "mayo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "mai"
+  },
+  {
+   "id": "0ee3e9832d",
+   "es": "El primero de mayo no trabajo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le premier mai, je ne travaille pas."
+  },
+  {
+   "id": "2ca1f6ef2c",
+   "es": "junio",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "juin"
+  },
+  {
+   "id": "3965635635",
+   "es": "El 21 de junio es la Fiesta de la Música.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Le 21 juin, c'est la Fête de la musique."
+  },
+  {
+   "id": "901be86d45",
+   "es": "julio",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "juillet"
+  },
+  {
+   "id": "db8630c0bb",
+   "es": "El 14 de julio estoy en París.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le 14 juillet, je suis à Paris."
+  },
+  {
+   "id": "bd9ed22b98",
+   "es": "agosto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "août"
+  },
+  {
+   "id": "ed44f7b601",
+   "es": "En agosto vamos a Marsella.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "En août, nous allons à Marseille."
+  },
+  {
+   "id": "d6b09def59",
+   "es": "septiembre",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "septembre"
+  },
+  {
+   "id": "88d9c2be63",
+   "es": "En Francia, las clases empiezan en septiembre.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "En France, l'école commence en septembre."
+  },
+  {
+   "id": "785c07307d",
+   "es": "octubre",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "octobre"
+  },
+  {
+   "id": "816789665e",
+   "es": "Mi hermano cumple veinte años en octubre.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mon frère a vingt ans en octobre."
+  },
+  {
+   "id": "a648ead98e",
+   "es": "noviembre",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "novembre"
+  },
+  {
+   "id": "a15e604134",
+   "es": "En noviembre trabajo mucho.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je travaille beaucoup en novembre."
+  },
+  {
+   "id": "a2ee6272e9",
+   "es": "diciembre",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "décembre"
+  },
+  {
+   "id": "b4a6fea867",
+   "es": "El 25 de diciembre es Navidad.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Le 25 décembre, c'est Noël."
+  },
+  {
+   "id": "9efa4ed510",
+   "es": "el mes",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "le mois"
+  },
+  {
+   "id": "f447eae05f",
+   "es": "Un año tiene doce meses.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Il y a douze mois dans une année."
+  },
+  {
+   "id": "bcba5b7025",
+   "es": "el año",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "l'année"
+  },
+  {
+   "id": "a6d8131e82",
+   "es": "¡Feliz año nuevo!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Bonne année!"
+  },
+  {
+   "id": "5293dc2952",
+   "es": "el cumpleaños",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "l'anniversaire"
+  },
+  {
+   "id": "bad714e3d8",
+   "es": "¿Cuándo es tu cumpleaños?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "C'est quand, ton anniversaire?"
+  },
+  {
+   "id": "1aeceb527a",
+   "es": "el primero",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "le premier"
+  },
+  {
+   "id": "bf7e909874",
+   "es": "el uno",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le premier"
+  },
+  {
+   "id": "e87b5130d7",
+   "es": "Hoy es primero de marzo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Nous sommes le premier mars."
+  },
+  {
+   "id": "b2f10fad6b",
+   "es": "¡feliz cumpleaños!",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "joyeux anniversaire!"
+  },
+  {
+   "id": "64edc66fc3",
+   "es": "¡Feliz cumpleaños, Léa!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Joyeux anniversaire, Léa!"
+  },
+  {
+   "id": "650997f55c",
+   "es": "¿qué fecha es?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "quelle est la date?"
+  },
+  {
+   "id": "99784bc52f",
+   "es": "¿a qué fecha estamos?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "quelle est la date?"
+  },
+  {
+   "id": "6dbaed39e8",
+   "es": "¿Qué fecha es hoy?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Quelle est la date aujourd'hui?"
+  },
+  {
+   "id": "eb16250b45",
+   "es": "De janvier à juin",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8e2c6b2f10",
+   "es": "Decir los meses de enero a junio y usar en + mes.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "64acf4946e",
+   "es": "Los meses en francés son masculinos y se escriben con minúscula: janvier, février, mars, avril, mai, juin. «En mayo» es en mai, sin artículo. Pronunciación: en mars la s final sí suena (es una excepción), y en avril también suena la l. Juin termina en vocal nasal. Le mois es el mes.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e3a0c37e79",
+   "es": "Mayo es un mes lindo.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Mai est un beau mois."
+  },
+  {
+   "id": "ccf6f64d55",
+   "es": "Dices los meses de janvier a juin, con minúscula.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "843f87351d",
+   "es": "Usas en + mes: en mai, en juin.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "eae3aa80e0",
+   "es": "¿Qué significa «janvier»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fddb13aea4",
+   "es": "En mars se oye la s final; mai termina en vocal.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Je vais à Paris en mars."
+  },
+  {
+   "id": "9a1a4ebf1f",
+   "es": "Voy a París en junio.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je vais à Paris en juin."
+  },
+  {
+   "id": "ffe940edbe",
+   "es": "Con los meses se usa en, sin artículo: en juin.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "en"
+  },
+  {
+   "id": "276c410aef",
+   "es": "¿Qué significa «le mois»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1e796cd5c1",
+   "es": "el día",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9893bac54b",
+   "es": "Mes es mois (masculino: un beau mois). Mois termina en s también en singular.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mois"
+  },
+  {
+   "id": "9764a5cb96",
+   "es": "En febrero trabajo mucho.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je travaille beaucoup en février."
+  },
+  {
+   "id": "223420301a",
+   "es": "¿Qué significa «avril»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4f7d2fd4a6",
+   "es": "Voy a Lyon en enero.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Je vais à Lyon en janvier."
+  },
+  {
+   "id": "2241d13cb2",
+   "es": "¿Cuándo vas a París? (Responde que vas en junio.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu vas à Paris quand?"
+  },
+  {
+   "id": "1ae0f1d608",
+   "es": "De juillet à décembre",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "918d3e32ca",
+   "es": "Decir los meses de julio a diciembre y hablar del año.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a7f3e752a9",
+   "es": "Los otros seis meses: juillet, août, septembre, octobre, novembre, décembre. En août no suenan la a ni, casi siempre, la t final: sólo se oye la vocal ou. En juillet la t final no suena. L'année es el año (femenino: une année); con números se usa an: vingt ans. En Francia las vacaciones de verano son en julio y agosto, y las clases empiezan en septiembre.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "551a723524",
+   "es": "Dices los meses de juillet a décembre.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2695356aa4",
+   "es": "Usas le mois y l'année.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ee8e53f816",
+   "es": "¿Qué significa «août»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "38105d47f9",
+   "es": "Juin termina en vocal nasal; en juillet, después de la ll se oye una e.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Nous allons à Marseille en juillet."
+  },
+  {
+   "id": "cd381d1eee",
+   "es": "Año es année (femenino: une année). Con números se dice an: vingt ans.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "année"
+  },
+  {
+   "id": "7e06f6ac8e",
+   "es": "¿Qué significa «décembre»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5659adf42f",
+   "es": "En Francia las vacaciones de verano son en julio y agosto; la escuela empieza en septiembre.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "septembre"
+  },
+  {
+   "id": "ee9d7732ba",
+   "es": "¿Vas a Marsella en julio? (Responde que no, que vas en agosto.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu vas à Marseille en juillet?"
+  },
+  {
+   "id": "7e08622752",
+   "es": "Quelle est la date?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "89b846087c",
+   "es": "Preguntar y decir la fecha.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4567e5ca89",
+   "es": "Para preguntar la fecha: quelle est la date? Se responde nous sommes le + número + mes, o c'est le…: nous sommes le 10 mars. No va «de» entre el número y el mes. Sólo el día 1 es distinto: le premier (el primero): le premier mai. Ojo con deux y douze: en douze la vocal es como una u y la z final suena.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b6ae6fad95",
+   "es": "¿Qué fecha es? — Es 3 de marzo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Quelle est la date? — Nous sommes le 3 mars."
+  },
+  {
+   "id": "bae2b5baee",
+   "es": "Es primero de mayo.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "C'est le premier mai."
+  },
+  {
+   "id": "626f8f3694",
+   "es": "Preguntas quelle est la date? y respondes nous sommes le…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b8a5194d5d",
+   "es": "Dices le premier para el día 1 y el número para los demás.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "21110735b7",
+   "es": "¿Qué significa «quelle est la date?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9723b8b4c0",
+   "es": "¿cuándo vas?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "364e68b3b6",
+   "es": "Deux termina en vocal; en douze se oye la z final.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Nous sommes le deux mai."
+  },
+  {
+   "id": "605d4f4138",
+   "es": "El día 1 se dice le premier. Mai es masculino: premier, no première.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "premier"
+  },
+  {
+   "id": "2f561fa9eb",
+   "es": "Hoy es 14 de julio.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Nous sommes le 14 juillet."
+  },
+  {
+   "id": "81da965ec8",
+   "es": "La fecha se dice le + número + mes, sin «de»: le 14 juillet.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "le"
+  },
+  {
+   "id": "52962e4e22",
+   "es": "el 1 de marzo",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "le premier mars"
+  },
+  {
+   "id": "c4082fb0b6",
+   "es": "el 14 de julio",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "le 14 juillet"
+  },
+  {
+   "id": "b3d14f7986",
+   "es": "el 2 de agosto",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "le 2 août"
+  },
+  {
+   "id": "d1110ac782",
+   "es": "el 12 de octubre",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "le 12 octobre"
+  },
+  {
+   "id": "9c994223ec",
+   "es": "¿Qué significa «le premier»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a3420268ed",
+   "es": "el segundo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1382d44885",
+   "es": "¿Qué fecha es? — Es 5 de marzo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quelle est la date? — Nous sommes le 5 mars."
+  },
+  {
+   "id": "44cf237a29",
+   "es": "Hoy es primero de junio.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Aujourd'hui, c'est le premier juin."
+  },
+  {
+   "id": "cde726f6d4",
+   "es": "¿Qué fecha es? (Responde que es 12 de octubre.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quelle est la date?"
+  },
+  {
+   "id": "985b0a164f",
+   "es": "Joyeux anniversaire!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d9e2f0c9d7",
+   "es": "Preguntar y decir cuándo es un cumpleaños y saludar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0c201f3edd",
+   "es": "Falso amigo: l'anniversaire es el cumpleaños (masculino, con elisión: l'anniversaire; mi cumpleaños es mon anniversaire). Para preguntar: c'est quand, ton anniversaire? Se responde c'est le 3 mars o c'est en mars. Para saludar a quien cumple años: joyeux anniversaire!",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "fbf7a979fc",
+   "es": "¿Cuándo es tu cumpleaños? — Es el 2 de junio.",
+   "kinds": [
+    "example"
+   ],
+   "target": "C'est quand, ton anniversaire? — C'est le deux juin."
+  },
+  {
+   "id": "401d29967c",
+   "es": "Preguntas c'est quand, ton anniversaire? y respondes con la fecha.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "28cba6e2ab",
+   "es": "Saludas con joyeux anniversaire!",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cb9e1cd786",
+   "es": "¿Qué significa «l'anniversaire»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "95c14ab5a9",
+   "es": "la fecha",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3cd5614dde",
+   "es": "Falso amigo: l'anniversaire es el cumpleaños.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "l'anniversaire"
+  },
+  {
+   "id": "841921b230",
+   "es": "¿Qué significa «joyeux anniversaire!»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "14ae012880",
+   "es": "¡feliz año nuevo!",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "89a8898fb5",
+   "es": "¡hasta pronto!",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4dfc11ed21",
+   "es": "¡muchas gracias!",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "27b1ac9609",
+   "es": "Anniversaire es masculino y empieza con vocal: ton anniversaire.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ton"
+  },
+  {
+   "id": "355712f56f",
+   "es": "Léa y Hugo hablan de sus cumpleaños.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u15-anniversaire"
+  },
+  {
+   "id": "d442757711",
+   "es": "¿Cuándo es el cumpleaños de Hugo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u15-anniversaire"
+  },
+  {
+   "id": "3c0e59fe98",
+   "es": "El 2 de junio.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u15-anniversaire"
+  },
+  {
+   "id": "5ef5d3aba0",
+   "es": "El 12 de junio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a2eb18a60c",
+   "es": "El 2 de julio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dfb3280ec8",
+   "es": "El 12 de diciembre.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5c4361850f",
+   "es": "Hugo responde «C'est le deux juin».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u15-anniversaire"
+  },
+  {
+   "id": "821bbf8a12",
+   "es": "¿Cuándo es el cumpleaños de Léa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u15-anniversaire"
+  },
+  {
+   "id": "0c72400e43",
+   "es": "El 2 de diciembre.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ef90bc8ac8",
+   "es": "El 12 de noviembre.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fd019050af",
+   "es": "Léa dice «Moi, c'est en décembre, le douze».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u15-anniversaire"
+  },
+  {
+   "id": "73a0f35893",
+   "es": "¿Por qué Hugo le dice «Joyeux anniversaire!» a Léa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u15-anniversaire"
+  },
+  {
+   "id": "db94b94cc8",
+   "es": "Porque hoy es su cumpleaños.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u15-anniversaire"
+  },
+  {
+   "id": "cdebbe14f3",
+   "es": "Porque mañana es su cumpleaños.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "08d4fab2df",
+   "es": "Porque es el cumpleaños de Hugo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "616977f4a8",
+   "es": "Porque es año nuevo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "93ec99fbf4",
+   "es": "Hugo se da cuenta: «Le douze décembre? Mais c'est aujourd'hui!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u15-anniversaire"
+  },
+  {
+   "id": "0c76b4433a",
+   "es": "Mi cumpleaños es el 3 de marzo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mon anniversaire est le 3 mars."
+  },
+  {
+   "id": "435b31b1c7",
+   "es": "¡Feliz cumpleaños, Marie!",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Joyeux anniversaire, Marie!"
+  },
+  {
+   "id": "d484745f75",
+   "es": "¿Cuándo es tu cumpleaños? (Responde que es el 1 de agosto.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "C'est quand, ton anniversaire?"
+  },
+  {
+   "id": "a289abe790",
+   "es": "Fechas francesas",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d44d4aac28",
+   "es": "Entender y decir fechas importantes del año en Francia.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d0f9734c47",
+   "es": "Dos fechas muy francesas: le 14 juillet, la fiesta nacional, con desfile y fuegos artificiales, y le 21 juin, la Fête de la musique, con música gratis en las calles de todo el país. Repaso: en + mes (en juin), le + número + mes (le 21 juin) y le premier para el día 1.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3ea0a2a32c",
+   "es": "El 14 de julio estamos en París.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Le 14 juillet, nous sommes à Paris."
+  },
+  {
+   "id": "4d45de61d5",
+   "es": "Conoces el 14 de julio y la Fête de la musique.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4962e64c11",
+   "es": "Lees y escribes fechas con le, en y le premier.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "87e8d05a35",
+   "es": "Un mensaje de Marie a su amigo Paul.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u15-invitation"
+  },
+  {
+   "id": "a3dc726692",
+   "es": "¿Qué día es la fiesta de Marie?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u15-invitation"
+  },
+  {
+   "id": "0710d66b33",
+   "es": "El sábado 21 de junio.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u15-invitation"
+  },
+  {
+   "id": "7d7e215010",
+   "es": "El domingo 21 de junio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1cdb6fc3ac",
+   "es": "El sábado 1 de junio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "92bc0ec96f",
+   "es": "El sábado 21 de julio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ae7fb9c5a7",
+   "es": "El mensaje dice «Samedi 21 juin».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u15-invitation"
+  },
+  {
+   "id": "b8c9e5f942",
+   "es": "¿Qué festeja Marie ese día, además de la Fête de la musique?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u15-invitation"
+  },
+  {
+   "id": "a3c04affe7",
+   "es": "Su cumpleaños.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u15-invitation"
+  },
+  {
+   "id": "6bf3a589fa",
+   "es": "El año nuevo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2221a64220",
+   "es": "La fiesta nacional.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "68c9d8ab6b",
+   "es": "Nada más.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9cbc65e6c7",
+   "es": "Marie escribe «c'est aussi mon anniversaire!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u15-invitation"
+  },
+  {
+   "id": "54d3f64c64",
+   "es": "¿Por qué van a escuchar música en la calle?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u15-invitation"
+  },
+  {
+   "id": "98e364aad6",
+   "es": "Porque el 21 de junio es la Fête de la musique.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u15-invitation"
+  },
+  {
+   "id": "bc8e4bbf82",
+   "es": "Porque es el cumpleaños de Paul.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "437430ec87",
+   "es": "Porque es el 14 de julio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "56694735cf",
+   "es": "Porque es domingo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "04b479fb02",
+   "es": "El 21 de junio, «c'est la Fête de la musique»: hay música en las calles.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u15-invitation"
+  },
+  {
+   "id": "98ddb3b3b5",
+   "es": "Mi cumpleaños es en noviembre.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mon anniversaire est en novembre."
+  },
+  {
+   "id": "b8ecb247f0",
+   "es": "Con el mes solo, en: en novembre. Con el día, le: le 3 novembre.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "en"
+  },
+  {
+   "id": "af016e40f6",
+   "es": "Hoy es primero de septiembre.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Nous sommes le premier septembre."
+  },
+  {
+   "id": "65281366fe",
+   "es": "¿Cuándo es la Fiesta de la Música? (Responde con la fecha.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "C'est quand, la Fête de la musique?"
+  }
+ ],
+ "stimuli": {
+  "fr.stim.a1-u15-anniversaire": {
+   "setting": "Léa y Hugo hablan de sus cumpleaños.",
+   "lines": [
+    "Léa: Hugo, c'est quand, ton anniversaire?",
+    "Hugo: C'est le deux juin. Et toi?",
+    "Léa: Moi, c'est en décembre, le douze.",
+    "Hugo: Le douze décembre? Mais c'est aujourd'hui! Joyeux anniversaire!",
+    "Léa: Merci, Hugo!"
+   ]
+  },
+  "fr.stim.a1-u15-invitation": {
+   "setting": "Un mensaje de Marie a su amigo Paul.",
+   "lines": [
+    "Salut, Paul!",
+    "Samedi 21 juin, c'est la Fête de la musique et c'est aussi mon anniversaire!",
+    "On mange à la maison à huit heures?",
+    "Après, on va écouter de la musique dans la rue.",
+    "Marie"
+   ]
+  }
+ }
+}

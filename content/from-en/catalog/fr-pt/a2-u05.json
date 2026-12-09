@@ -1,0 +1,1414 @@
+{
+ "unit": "a2-u05",
+ "level": "A2",
+ "titleTarget": "Qu'est-ce qui s'est passé?",
+ "strings": [
+  {
+   "id": "05c2086b6e",
+   "es": "¿Qué pasó? Contar un hecho",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Qu'est-ce qui s'est passé?"
+  },
+  {
+   "id": "ee7b7b6149",
+   "es": "Contar un hecho: imparfait para la escena (il pleuvait, j'étais en train de…) y passé composé para lo que pasó (soudain, tout à coup, alors).",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "84e46b62ff",
+   "es": "Puedes preguntar qué pasó y contar un hecho (un robo, una pérdida, un accidente): cómo era la escena, qué pasó de repente, qué hiciste y cómo terminó.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "1e2bfbb2d3",
+   "es": "Imparfait y passé composé: la escena y el hecho",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "3b1f3ce757",
+   "es": "Para contar algo que pasó se combinan los dos pasados, como en español «llovía cuando vi…». El imparfait pinta la escena, lo que estaba pasando: il pleuvait, j'étais en train de lire (estaba leyendo: être en train de + infinitivo), pendant que je dormais (mientras dormía). El passé composé cuenta el hecho puntual, a menudo con soudain o tout à coup (de repente): j'ai vu un accident, quelqu'un a volé mon sac. Alors (entonces) introduce la consecuencia, y heureusement / malheureusement, tu comentario. Ojo: je regardais y j'ai regardé suenan distinto (e abierta al final frente a j'ai delante).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "fe1b354a18",
+   "es": "Llovía. De repente, vi un accidente.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Il pleuvait. Soudain, j'ai vu un accident."
+  },
+  {
+   "id": "3a2a1fd586",
+   "es": "Estaba leyendo cuando llegó alguien.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "J'étais en train de lire quand quelqu'un est arrivé."
+  },
+  {
+   "id": "2c467f74d9",
+   "es": "Tuve miedo, entonces llamé a la policía.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "J'ai eu peur, alors j'ai appelé la police."
+  },
+  {
+   "id": "e94c0074c1",
+   "es": "¿qué pasó?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "qu'est-ce qui s'est passé?"
+  },
+  {
+   "id": "328f293f8d",
+   "es": "¿qué sucedió?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "qu'est-ce qui s'est passé?"
+  },
+  {
+   "id": "0aba047d75",
+   "es": "¿Qué pasó, Marc?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Qu'est-ce qui s'est passé, Marc?"
+  },
+  {
+   "id": "124c7e65b0",
+   "es": "de repente",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "soudain"
+  },
+  {
+   "id": "e491ef5b54",
+   "es": "De repente, vi un accidente.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Soudain, j'ai vu un accident."
+  },
+  {
+   "id": "86fbf60516",
+   "es": "de golpe",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "tout à coup"
+  },
+  {
+   "id": "19b498cec0",
+   "es": "de pronto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tout à coup"
+  },
+  {
+   "id": "53936f2a8c",
+   "es": "De golpe, alguien me robó el bolso.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Tout à coup, quelqu'un a volé mon sac."
+  },
+  {
+   "id": "bd831b0636",
+   "es": "mientras",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "pendant que"
+  },
+  {
+   "id": "cc2e0ebe93",
+   "es": "Mientras dormía, llovía.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Pendant que je dormais, il pleuvait."
+  },
+  {
+   "id": "3fc8d7944e",
+   "es": "estar haciendo algo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "être en train de"
+  },
+  {
+   "id": "6e44f756ba",
+   "es": "estar + gerundio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "être en train de"
+  },
+  {
+   "id": "241ac870fc",
+   "es": "Estaba leyendo cuando llamaste.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'étais en train de lire quand tu as appelé."
+  },
+  {
+   "id": "ed0c4cfaf1",
+   "es": "entonces",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair",
+    "word.accepted"
+   ],
+   "target": "alors"
+  },
+  {
+   "id": "36d3799b5e",
+   "es": "por suerte",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "heureusement"
+  },
+  {
+   "id": "732f85d76e",
+   "es": "afortunadamente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "heureusement"
+  },
+  {
+   "id": "ea9b3ad28c",
+   "es": "Por suerte, mi teléfono estaba en el bolso.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Heureusement, mon téléphone était dans mon sac."
+  },
+  {
+   "id": "d57bd114ad",
+   "es": "lamentablemente",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "malheureusement"
+  },
+  {
+   "id": "0ca588cda7",
+   "es": "por desgracia",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "malheureusement"
+  },
+  {
+   "id": "3e8c77c74b",
+   "es": "Lamentablemente, perdí el pasaporte.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Malheureusement, j'ai perdu mon passeport."
+  },
+  {
+   "id": "e086cad878",
+   "es": "el accidente",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "l'accident"
+  },
+  {
+   "id": "53d71eca45",
+   "es": "Hubo un accidente frente a la estación.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il y a eu un accident devant la gare."
+  },
+  {
+   "id": "23ae237186",
+   "es": "perder",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "perdre"
+  },
+  {
+   "id": "8d73578089",
+   "es": "Odio perder las llaves.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je déteste perdre mes clés."
+  },
+  {
+   "id": "19be68581d",
+   "es": "robar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "voler"
+  },
+  {
+   "id": "ff4153b053",
+   "es": "volar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "voler"
+  },
+  {
+   "id": "4bf5f85d0e",
+   "es": "Alguien me robó la bici.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Quelqu'un a volé mon vélo."
+  },
+  {
+   "id": "53c407af94",
+   "es": "la billetera",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "le portefeuille"
+  },
+  {
+   "id": "c57ce131ed",
+   "es": "¡Me robaron la billetera!",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "On m'a volé mon portefeuille!"
+  },
+  {
+   "id": "23446d4d4b",
+   "es": "la policía",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la police"
+  },
+  {
+   "id": "019c560d95",
+   "es": "Llamé a la policía.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'ai appelé la police."
+  },
+  {
+   "id": "bb797f52ce",
+   "es": "llovía",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "il pleuvait"
+  },
+  {
+   "id": "a4dfa7a677",
+   "es": "estaba lloviendo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "il pleuvait"
+  },
+  {
+   "id": "46853bc764",
+   "es": "Llovía y hacía frío.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Il pleuvait et il faisait froid."
+  },
+  {
+   "id": "ceeda0e109",
+   "es": "alguien",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "quelqu'un"
+  },
+  {
+   "id": "0b17eaface",
+   "es": "Alguien se llevó mi billetera.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Quelqu'un a pris mon portefeuille."
+  },
+  {
+   "id": "3c5dd2c724",
+   "es": "tener miedo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "avoir peur"
+  },
+  {
+   "id": "905937070b",
+   "es": "Los chicos le tienen miedo al perro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Les enfants ont peur du chien."
+  },
+  {
+   "id": "e69424d9ef",
+   "es": "el vecino",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "le voisin"
+  },
+  {
+   "id": "d3c692c3d5",
+   "es": "la vecina",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le voisin"
+  },
+  {
+   "id": "4b254d7655",
+   "es": "Mi vecina llamó a la policía.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ma voisine a appelé la police."
+  },
+  {
+   "id": "a1711f29bb",
+   "es": "¿Qué pasó?",
+   "kinds": [
+    "lesson.title",
+    "writing.title"
+   ]
+  },
+  {
+   "id": "77bc5eaf54",
+   "es": "Preguntar qué pasó y contar una pérdida o un robo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b9050df530",
+   "es": "Para preguntar qué pasó: qu'est-ce qui s'est passé? El hecho se cuenta en passé composé: j'ai perdu (perdre, perder) y on m'a volé (me robaron; on sirve para alguien que no conoces). Falso amigo: voler es robar, y también volar. Le portefeuille es la billetera, y la police, la policía.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e1c6df4502",
+   "es": "¿Qué pasó? — Perdí la billetera.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Qu'est-ce qui s'est passé? — J'ai perdu mon portefeuille."
+  },
+  {
+   "id": "cbba3ba5fc",
+   "es": "¡Me robaron el teléfono!",
+   "kinds": [
+    "example"
+   ],
+   "target": "On m'a volé mon téléphone!"
+  },
+  {
+   "id": "166232ec1a",
+   "es": "Preguntas qu'est-ce qui s'est passé?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1f66af028e",
+   "es": "Cuentas una pérdida con j'ai perdu y un robo con on m'a volé.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "85d45984bd",
+   "es": "¿Qué significa «qu'est-ce qui s'est passé?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "90b0dc179e",
+   "es": "¿Qué significa «voler»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "93984397fb",
+   "es": "llamar",
+   "kinds": [
+    "exercise.option",
+    "word.translation"
+   ]
+  },
+  {
+   "id": "b9f842d81b",
+   "es": "Voler es robar y también volar: el contexto lo aclara.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "voler"
+  },
+  {
+   "id": "9a132c00c0",
+   "es": "Passé composé de voler: on m'a volé. Le vol, además, es el vuelo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "volé"
+  },
+  {
+   "id": "29b64918d1",
+   "es": "Perdí mis llaves.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "J'ai perdu mes clés."
+  },
+  {
+   "id": "035c388ac2",
+   "es": "El participio de perdre es perdu: j'ai perdu.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "perdu"
+  },
+  {
+   "id": "d5b0b69f7c",
+   "es": "¿Qué pasó ayer?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce qui s'est passé hier?"
+  },
+  {
+   "id": "b7a87e88cf",
+   "es": "Perdí la billetera.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "J'ai perdu mon portefeuille."
+  },
+  {
+   "id": "93e6e956a1",
+   "es": "¿Qué pasó? (Responde que te robaron la billetera.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce qui s'est passé?"
+  },
+  {
+   "id": "3a9a77bfc7",
+   "es": "La escena",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d1c3b6966d",
+   "es": "Describir qué estaba pasando cuando ocurrió algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b1ec78f3fe",
+   "es": "La escena de un relato va en imparfait: il pleuvait (llovía; en presente, il pleut), il faisait froid. Para una acción en curso: être en train de + infinitivo (j'étais en train de lire, estaba leyendo). Pendant que es mientras: pendant que je dormais. Quelqu'un es alguien.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2da41a9aa1",
+   "es": "Describes la escena con el imparfait: il pleuvait.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "058dd6a61d",
+   "es": "Dices qué estabas haciendo con être en train de.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c27364e32d",
+   "es": "¿Qué significa «il pleuvait»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0ce0142b54",
+   "es": "nevaba",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c4d292947c",
+   "es": "hacía frío",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "33afd55ab8",
+   "es": "Il pleut es presente; il pleuvait, imparfait, tiene una sílaba más.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Il pleuvait."
+  },
+  {
+   "id": "6cbff008d2",
+   "es": "¿Qué significa «quelqu'un»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "31f4440284",
+   "es": "nadie",
+   "kinds": [
+    "exercise.option",
+    "word.translation",
+    "exercise.pair"
+   ]
+  },
+  {
+   "id": "2f63f1edd8",
+   "es": "algo",
+   "kinds": [
+    "exercise.option",
+    "word.translation"
+   ]
+  },
+  {
+   "id": "4696e0c82c",
+   "es": "cada uno",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "36b0777647",
+   "es": "Estaba leyendo.",
+   "kinds": [
+    "exercise.translation",
+    "exercise.option"
+   ],
+   "target": "J'étais en train de lire."
+  },
+  {
+   "id": "79780de392",
+   "es": "La expresión es être en train de + infinitivo: estar haciendo algo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "train"
+  },
+  {
+   "id": "6ffdeca277",
+   "es": "Mientras dormía, alguien me robó la bici.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Pendant que je dormais, quelqu'un a volé mon vélo."
+  },
+  {
+   "id": "729f2c35c2",
+   "es": "Mientras: pendant que.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Pendant que"
+  },
+  {
+   "id": "e8a4d7620f",
+   "es": "Ayer llovía y hacía frío.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hier, il pleuvait et il faisait froid."
+  },
+  {
+   "id": "17e8c2d92b",
+   "es": "La escena en pasado va en imparfait: il pleuvait.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pleuvait"
+  },
+  {
+   "id": "80f777134b",
+   "es": "Estoy trabajando.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je suis en train de travailler."
+  },
+  {
+   "id": "e4d683e399",
+   "es": "¿Qué tiempo hacía ayer? (Responde que llovía.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quel temps faisait-il hier?"
+  },
+  {
+   "id": "59d649b4e5",
+   "es": "De repente",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5f95b41ad8",
+   "es": "Contar el hecho que interrumpe la escena y su consecuencia.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "029fe782e0",
+   "es": "Después de la escena, el hecho en passé composé, con soudain o tout à coup (de repente, de golpe). Alors (entonces) da la consecuencia. Avoir peur es tener miedo, con avoir como en español; en pasado, j'ai eu peur. Soudain termina en vocal nasal, como vin: la n no se pronuncia.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8315b8a60c",
+   "es": "Marcas el hecho con soudain o tout à coup.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4a0e0156fc",
+   "es": "Cuentas la consecuencia con alors y dices j'ai eu peur.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2efcb6a373",
+   "es": "¿Qué significa «soudain»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9139ffe896",
+   "es": "¿Qué significa «alors»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9858e0494f",
+   "es": "Soudain (de repente) termina en vocal nasal; souvent (seguido), en otra nasal, como vent.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Soudain, j'ai vu un accident."
+  },
+  {
+   "id": "eb61e1e262",
+   "es": "Llovía. De golpe, vi un accidente.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il pleuvait. Tout à coup, j'ai vu un accident."
+  },
+  {
+   "id": "5eb372231b",
+   "es": "De golpe: tout à coup.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Tout à coup"
+  },
+  {
+   "id": "96027bc460",
+   "es": "Tuve mucho miedo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "J'ai eu très peur."
+  },
+  {
+   "id": "887a38145d",
+   "es": "Tener miedo: avoir peur; en passé composé, j'ai eu peur.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "peur"
+  },
+  {
+   "id": "340b63a0d5",
+   "es": "Vi un accidente.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "J'ai vu un accident."
+  },
+  {
+   "id": "02f78a2f9a",
+   "es": "Accident es masculino: un accident, l'accident.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "un"
+  },
+  {
+   "id": "306857676a",
+   "es": "Entonces llamé a la policía.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Alors j'ai appelé la police."
+  },
+  {
+   "id": "53ba1594a3",
+   "es": "De repente, tuve miedo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Soudain, j'ai eu peur."
+  },
+  {
+   "id": "3209154707",
+   "es": "¿Qué viste? (Responde que viste un accidente.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce que tu as vu?"
+  },
+  {
+   "id": "30eda842a7",
+   "es": "Por suerte",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7dc8d50dea",
+   "es": "Comentar lo que pasó y entender un relato oral.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7da288ee47",
+   "es": "Heureusement (por suerte) y malheureusement (lamentablemente) comentan lo que pasó; la h no suena y eu se pronuncia con los labios redondeados. Le voisin es el vecino; la voisine, la vecina. En voisin la n no suena (vocal nasal); en voisine sí se pronuncia.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7f0730e8be",
+   "es": "Lamentablemente, llovía.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Malheureusement, il pleuvait."
+  },
+  {
+   "id": "6067357725",
+   "es": "Comentas con heureusement o malheureusement.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c3927e4c55",
+   "es": "Hablas de le voisin y la voisine.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9154fdf98c",
+   "es": "¿Qué significa «heureusement»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ad30014437",
+   "es": "En voisin la n no suena (vocal nasal); en voisine, sí.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "C'est mon voisin."
+  },
+  {
+   "id": "d0e7781921",
+   "es": "Lamentablemente, perdí la billetera.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Malheureusement, j'ai perdu mon portefeuille."
+  },
+  {
+   "id": "edd05cf4d7",
+   "es": "Mal- le da el sentido negativo: malheureusement, lamentablemente.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Malheureusement"
+  },
+  {
+   "id": "e1c755d03a",
+   "es": "Con ma va el femenino: ma voisine.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "voisine"
+  },
+  {
+   "id": "65bcc55dcb",
+   "es": "Sarah se encuentra con su amigo Marc, que está preocupado.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a2-u5-metro"
+  },
+  {
+   "id": "812c8b2091",
+   "es": "¿Qué le robaron a Marc?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u5-metro"
+  },
+  {
+   "id": "4475bd0ff6",
+   "es": "La billetera.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u5-metro"
+  },
+  {
+   "id": "9b81aec80a",
+   "es": "El teléfono.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "efc0b6c5bd",
+   "es": "El bolso.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "391ac69a48",
+   "es": "El pasaje de metro.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "30550085e3",
+   "es": "Marc dice «On m'a volé mon portefeuille dans le métro!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u5-metro"
+  },
+  {
+   "id": "f6e42cc546",
+   "es": "¿Qué estaba haciendo Marc cuando pasó?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u5-metro"
+  },
+  {
+   "id": "5abac6a729",
+   "es": "Estaba durmiendo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "58bf26c21f",
+   "es": "Estaba hablando por teléfono.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a0fbd6e33d",
+   "es": "Estaba comiendo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dfe5c5ac8e",
+   "es": "Cuenta «j'étais en train de lire».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u5-metro"
+  },
+  {
+   "id": "8011a4f985",
+   "es": "¿Por qué dice Marc «heureusement»?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u5-metro"
+  },
+  {
+   "id": "bb0a1952ee",
+   "es": "Porque el teléfono estaba en su bolsillo y no se lo robaron.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u5-metro"
+  },
+  {
+   "id": "b89a421ba9",
+   "es": "Porque encontró la billetera.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9f2bccf6ea",
+   "es": "Porque la policía atrapó al ladrón.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6494235353",
+   "es": "Porque no había gente en el metro.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "592e62e07b",
+   "es": "Dice «Heureusement, mon téléphone était dans ma poche»: a la billetera la sacaron del bolso.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u5-metro"
+  },
+  {
+   "id": "3664715828",
+   "es": "Por suerte, mi vecino llamó a la policía.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Heureusement, mon voisin a appelé la police."
+  },
+  {
+   "id": "4cabccf500",
+   "es": "¿Llamaste a la policía? (Responde que sí.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu as appelé la police?"
+  },
+  {
+   "id": "284454b149",
+   "es": "Contar un hecho",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "dbf75bd5aa",
+   "es": "Contar un hecho completo, de la escena al final.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "fd354bf53a",
+   "es": "Un relato completo tiene cuatro partes: la escena en imparfait (il pleuvait, pendant que je rentrais…), el hecho en passé composé (soudain, j'ai vu…), la consecuencia (alors, j'ai appelé…) y tu comentario (heureusement…). Escucha bien: je rentrais (imparfait) y je suis rentré (passé composé) no suenan igual.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "97081db1e4",
+   "es": "Mientras volvía a casa, llovía.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Pendant que je rentrais à la maison, il pleuvait."
+  },
+  {
+   "id": "72b7d14d1c",
+   "es": "Ordenas un relato: escena, hecho, consecuencia y comentario.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c25362e5b2",
+   "es": "Eliges imparfait para la escena y passé composé para el hecho.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "84e3b92683",
+   "es": "Je regardais (imparfait) termina en e abierta; en j'ai regardé se oye el j'ai delante. La escena va en imparfait.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Je regardais un film quand quelqu'un est arrivé."
+  },
+  {
+   "id": "f20a2da80a",
+   "es": "Con pendant que se describe lo que estaba pasando: imparfait, je rentrais.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "rentrais"
+  },
+  {
+   "id": "f7b3e78941",
+   "es": "Julie le cuenta a Camille lo que vio anoche.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a2-u5-accident"
+  },
+  {
+   "id": "9b5f3e320a",
+   "es": "¿Qué tiempo hacía cuando Julie volvía a casa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u5-accident"
+  },
+  {
+   "id": "b168020c9b",
+   "es": "Llovía.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u5-accident"
+  },
+  {
+   "id": "51ae530e2d",
+   "es": "Hacía mucho calor.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9718c8a16a",
+   "es": "Nevaba.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4b912f0ff3",
+   "es": "Hacía sol.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "00c14298e9",
+   "es": "Escribe «Hier soir, il pleuvait».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u5-accident"
+  },
+  {
+   "id": "e1e9d4050c",
+   "es": "¿Qué vio Julie?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u5-accident"
+  },
+  {
+   "id": "483d145162",
+   "es": "Un accidente entre un auto y una bici.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u5-accident"
+  },
+  {
+   "id": "041a88a0ec",
+   "es": "Un robo en la panadería.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fbce80d387",
+   "es": "Un accidente entre dos autos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4f5a826e9a",
+   "es": "A la policía en la calle.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "14a72f4382",
+   "es": "Cuenta «Soudain, j'ai vu un accident devant la boulangerie: une voiture et un vélo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u5-accident"
+  },
+  {
+   "id": "c238b53da0",
+   "es": "¿Qué hizo Julie después?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u5-accident"
+  },
+  {
+   "id": "6308e86556",
+   "es": "Llamó a la policía.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u5-accident"
+  },
+  {
+   "id": "d86295e8bc",
+   "es": "Se fue corriendo a su casa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0f27dd3bdf",
+   "es": "Llamó a Camille.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "43c8249d73",
+   "es": "Nada, porque tenía miedo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d20ec7983f",
+   "es": "Escribe «J'ai eu très peur! Alors, j'ai appelé la police».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u5-accident"
+  },
+  {
+   "id": "fb05d3c42e",
+   "es": "¿Cómo terminó la historia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u5-accident"
+  },
+  {
+   "id": "5b64d16b9c",
+   "es": "Bien: el señor de la bici no estaba herido y el vecino de Julie la ayudó.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u5-accident"
+  },
+  {
+   "id": "5dbe24ccd6",
+   "es": "Mal: el señor de la bici estaba herido.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d07a3cc128",
+   "es": "La policía no vino.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f71b0ded15",
+   "es": "El vecino de Julie tuvo el accidente.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3d68107693",
+   "es": "Dice «Heureusement, le monsieur du vélo n'était pas blessé» y «Mon voisin Paul est venu m'aider».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u5-accident"
+  },
+  {
+   "id": "d40a53b2bd",
+   "es": "Llovía y, de repente, vi un accidente.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Il pleuvait et, soudain, j'ai vu un accident."
+  },
+  {
+   "id": "58f5bac88a",
+   "es": "¿Qué estabas haciendo cuando pasó el accidente? (Responde que estabas trabajando.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce que tu faisais quand l'accident est arrivé?"
+  },
+  {
+   "id": "f07002a95f",
+   "es": "Cuenta algo que te pasó: describe la escena con el imparfait y los hechos con el passé composé. Usa un conector como soudain.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "4a6bab3571",
+   "es": "Describes la escena en imparfait (il pleuvait, je rentrais…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "89b159c456",
+   "es": "Cuentas el hecho en passé composé (quelqu'un a volé…, j'ai perdu…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "86ebcafd78",
+   "es": "Usas un conector (soudain, tout à coup, alors, heureusement…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "5cbaff93ca",
+   "es": "La escena va en imparfait y los hechos en passé composé.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "2e0590621f",
+   "es": "Ordeno la historia con conectores.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "fr.stim.a2-u5-metro": {
+   "setting": "Sarah se encuentra con su amigo Marc, que está preocupado.",
+   "lines": [
+    "Sarah: Qu'est-ce qui s'est passé, Marc?",
+    "Marc: On m'a volé mon portefeuille dans le métro!",
+    "Sarah: Oh non! Quand?",
+    "Marc: Ce matin. Il y avait beaucoup de gens et j'étais en train de lire. Tout à coup, quelqu'un a pris mon portefeuille dans mon sac.",
+    "Sarah: Tu as appelé la police?",
+    "Marc: Oui. Heureusement, mon téléphone était dans ma poche."
+   ]
+  },
+  "fr.stim.a2-u5-accident": {
+   "setting": "Julie le cuenta a Camille lo que vio anoche.",
+   "lines": [
+    "Salut Camille!",
+    "Hier soir, il pleuvait et je rentrais à la maison à pied.",
+    "Soudain, j'ai vu un accident devant la boulangerie: une voiture et un vélo.",
+    "J'ai eu très peur! Alors, j'ai appelé la police.",
+    "Heureusement, le monsieur du vélo n'était pas blessé.",
+    "Mon voisin Paul est venu m'aider.",
+    "Bisous, Julie"
+   ]
+  }
+ }
+}

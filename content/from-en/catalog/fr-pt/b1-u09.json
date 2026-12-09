@@ -1,0 +1,1739 @@
+{
+ "unit": "b1-u09",
+ "level": "B1",
+ "titleTarget": "Environnement et société",
+ "strings": [
+  {
+   "id": "25f91afa42",
+   "es": "Medio ambiente y sociedad",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Environnement et société"
+  },
+  {
+   "id": "ec9627ec5b",
+   "es": "Hablar del medio ambiente y de tu comunidad: decir qué se hace con on (on recycle, on trie), usar la voz pasiva con être + participio (a été créé par…) y dar una opinión matizada con je ne pense pas que y je doute que + subjonctif.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "6a62de79cd",
+   "es": "Puedes hablar de problemas del medio ambiente y de tu barrio, explicar qué se hace para resolverlos y dar una opinión matizada: lo que crees, lo que no crees y lo que dudas.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "f05e24dc7a",
+   "es": "On recycle · a été créé par… · je ne pense pas que + subjonctif",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "8dab649874",
+   "es": "Para decir qué se hace sin decir quién lo hace, el francés usa on + el verbo en tercera persona del singular: on recycle le papier (se recicla el papel), on trie les déchets (se separan los residuos). On no cambia aunque el sustantivo esté en plural: on vend des sacs (se venden bolsas). Es la manera más natural de traducir el «se» impersonal y el «se» pasivo del español. También existe la voz pasiva, como en español: être + participio + par (por). En presente, le verre est recyclé (el vidrio es reciclado, se recicla); en pasado, con el passé composé de être: le marché a été créé par les habitants (el mercado fue creado por los vecinos). El participio concuerda como un adjetivo: le marché a été créé, la forêt a été nettoyée, les arbres ont été plantés. La pasiva es más típica de las noticias y de los textos escritos; en la conversación se prefiere on o una oración activa (les habitants ont créé le marché). Para opinar: je pense que va con el indicativo (je pense que c'est l'usine), como «creo que». Pero cuando niegas o dudas, el francés pasa al subjonctif, igual que el español: je ne pense pas que ce soit l'usine (no creo que sea la fábrica), je doute que la mairie fasse quelque chose (dudo que el municipio haga algo). Ya conoces la formación del subjonctif (U5): être → soit, soient; faire → fasse. Con los verbos en -er, el singular suena igual que el presente: je doute qu'on recycle tout.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "081d8182af",
+   "es": "En mi barrio se reciclan el papel y el vidrio.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Dans mon quartier, on recycle le papier et le verre."
+  },
+  {
+   "id": "532dcd7a11",
+   "es": "El mercado fue creado por los vecinos del barrio.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Le marché a été créé par les habitants du quartier."
+  },
+  {
+   "id": "4da29fd7ed",
+   "es": "Creo que la fábrica contamina, pero no creo que sea el problema más grande.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je pense que l'usine pollue, mais je ne pense pas que ce soit le plus grand problème."
+  },
+  {
+   "id": "ddd1fc0b7d",
+   "es": "el medio ambiente",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "l'environnement"
+  },
+  {
+   "id": "1f183d32df",
+   "es": "medio ambiente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "l'environnement"
+  },
+  {
+   "id": "9b742036db",
+   "es": "el ambiente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "l'environnement"
+  },
+  {
+   "id": "23a6cd0e94",
+   "es": "Todos podemos hacer algo para proteger el medio ambiente.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "On peut tous faire quelque chose pour protéger l'environnement."
+  },
+  {
+   "id": "ee6e6ea242",
+   "es": "la naturaleza",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la nature"
+  },
+  {
+   "id": "b8bbf89d47",
+   "es": "Me encanta caminar en la naturaleza los domingos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'adore marcher dans la nature le dimanche."
+  },
+  {
+   "id": "6f32f2d6c7",
+   "es": "reciclar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "recycler"
+  },
+  {
+   "id": "d29f5fb36e",
+   "es": "En casa queremos reciclar todo el papel.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "À la maison, on veut recycler tout le papier."
+  },
+  {
+   "id": "e02eb9e751",
+   "es": "los residuos",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "les déchets"
+  },
+  {
+   "id": "612853979a",
+   "es": "la basura",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "les déchets"
+  },
+  {
+   "id": "61818a3a6f",
+   "es": "los desechos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "les déchets"
+  },
+  {
+   "id": "4b7e9bedaa",
+   "es": "los desperdicios",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "les déchets"
+  },
+  {
+   "id": "3a13dff6b7",
+   "es": "Todavía hay muchos residuos en el río.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il y a encore beaucoup de déchets dans la rivière."
+  },
+  {
+   "id": "2be20cd35e",
+   "es": "la contaminación",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la pollution"
+  },
+  {
+   "id": "fec4e1412d",
+   "es": "la polución",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la pollution"
+  },
+  {
+   "id": "1dc8344d74",
+   "es": "La contaminación del aire es un problema en las ciudades grandes.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La pollution de l'air est un problème dans les grandes villes."
+  },
+  {
+   "id": "aa2235f768",
+   "es": "contaminar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "polluer"
+  },
+  {
+   "id": "ffdc12a5f6",
+   "es": "En la ciudad, los autos contaminan el aire.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "En ville, les voitures polluent l'air."
+  },
+  {
+   "id": "9792626300",
+   "es": "proteger",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "protéger"
+  },
+  {
+   "id": "46373b4b01",
+   "es": "Hay que proteger la naturaleza.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Il faut protéger la nature."
+  },
+  {
+   "id": "549a56f001",
+   "es": "la energía",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "l'énergie"
+  },
+  {
+   "id": "a8a654e9b6",
+   "es": "energía",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "l'énergie"
+  },
+  {
+   "id": "1e9a04e9d6",
+   "es": "En casa desperdiciamos menos energía que antes.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "À la maison, nous gaspillons moins d'énergie qu'avant."
+  },
+  {
+   "id": "059044e8f6",
+   "es": "el plástico",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le plastique"
+  },
+  {
+   "id": "7ee2ca577f",
+   "es": "plástico",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le plastique"
+  },
+  {
+   "id": "62efdfc3c1",
+   "es": "En este mercado no se usa plástico.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Dans ce marché, on n'utilise pas de plastique."
+  },
+  {
+   "id": "0c28420db3",
+   "es": "el bosque",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la forêt"
+  },
+  {
+   "id": "37fba39779",
+   "es": "la selva",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la forêt"
+  },
+  {
+   "id": "fe03247035",
+   "es": "Vivo cerca del bosque.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'habite près de la forêt."
+  },
+  {
+   "id": "143893368c",
+   "es": "el cambio climático",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le changement climatique"
+  },
+  {
+   "id": "4c84b218e2",
+   "es": "Creo que el cambio climático es un problema para todos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je pense que le changement climatique est un problème pour tous."
+  },
+  {
+   "id": "57839a69b0",
+   "es": "desperdiciar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "gaspiller"
+  },
+  {
+   "id": "ca29235b1e",
+   "es": "malgastar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "gaspiller"
+  },
+  {
+   "id": "22f5835cbb",
+   "es": "derrochar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "gaspiller"
+  },
+  {
+   "id": "274d59433a",
+   "es": "No hay que desperdiciar el agua.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Il ne faut pas gaspiller l'eau."
+  },
+  {
+   "id": "512adea1b1",
+   "es": "el voluntario",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le bénévole"
+  },
+  {
+   "id": "6d48b57471",
+   "es": "la voluntaria",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le bénévole"
+  },
+  {
+   "id": "61f8dbbfa9",
+   "es": "voluntario",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le bénévole"
+  },
+  {
+   "id": "ecc19ff0f4",
+   "es": "El bosque fue limpiado por 200 voluntarios.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "La forêt a été nettoyée par 200 bénévoles."
+  },
+  {
+   "id": "8ba259104a",
+   "es": "el barrio",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "le quartier"
+  },
+  {
+   "id": "19e14bb77e",
+   "es": "barrio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le quartier"
+  },
+  {
+   "id": "e11290fdcf",
+   "es": "el vecindario",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le quartier"
+  },
+  {
+   "id": "50ee1e1e08",
+   "es": "En mi barrio se recicla mucho.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Dans mon quartier, on recycle beaucoup."
+  },
+  {
+   "id": "2445dd63f8",
+   "es": "no creo que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "je ne pense pas que"
+  },
+  {
+   "id": "6cd4c32289",
+   "es": "no pienso que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je ne pense pas que"
+  },
+  {
+   "id": "df28b691fc",
+   "es": "No creo que sea la fábrica.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Je ne pense pas que ce soit l'usine."
+  },
+  {
+   "id": "12a8ad3650",
+   "es": "dudo que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "je doute que"
+  },
+  {
+   "id": "4b32b0aff3",
+   "es": "Dudo que el municipio haga algo.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Je doute que la mairie fasse quelque chose."
+  },
+  {
+   "id": "05128f2122",
+   "es": "el reciclaje",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "le recyclage"
+  },
+  {
+   "id": "be8842c7ef",
+   "es": "El reciclaje empieza en casa, cuando se separan los residuos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le recyclage commence à la maison, quand on trie les déchets."
+  },
+  {
+   "id": "3bdd22f763",
+   "es": "L'environnement",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "42ba0c122b",
+   "es": "Hablar de la naturaleza y de los grandes problemas del medio ambiente.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "742bd7cf7d",
+   "es": "L'environnement (el medio ambiente) es masculino y se escribe con dos n: protéger l'environnement. La nature es la naturaleza en general y la forêt, el bosque (la ê suena como una e abierta). La pollution (la contaminación) viene de polluer (contaminar), un verbo regular en -er: les voitures polluent l'air. El cambio climático es le changement climatique: como en español, el adjetivo va después. Protéger cambia la é por è delante de una terminación muda, como préférer: je protège, tu protèges, pero nous protégeons. Ojo: environnement se pronuncia con la nasal de en al principio y al final (an-vi-ron-MAN).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "93ff421a34",
+   "es": "Nombras la naturaleza y el medio ambiente: l'environnement, la nature, la forêt.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e9d3e727bb",
+   "es": "Hablas de problemas como la pollution y le changement climatique.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4386fcf651",
+   "es": "¿Qué significa «l'environnement»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "744d71c837",
+   "es": "El sujeto es les voitures (plural), así que el verbo va en plural: polluent (la -ent no se pronuncia). Polluer es el infinitivo y la pollution, el sustantivo (la contaminación).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "polluent"
+  },
+  {
+   "id": "b8de8fb672",
+   "es": "Los domingos me encanta caminar en el bosque.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Le dimanche, j'adore marcher dans la forêt."
+  },
+  {
+   "id": "86466b8e5e",
+   "es": "Se camina en un bosque (la forêt), no en la contaminación ni en un auto. Marcher es caminar y también funcionar (ça marche).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "forêt"
+  },
+  {
+   "id": "b4899adb87",
+   "es": "Margot escribe una publicación sobre la naturaleza de su ciudad.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u9-grenoble"
+  },
+  {
+   "id": "c62635474a",
+   "es": "¿Por qué cree Margot que cada año hace más calor?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u9-grenoble"
+  },
+  {
+   "id": "b5d4d7dda6",
+   "es": "Por el cambio climático.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u9-grenoble"
+  },
+  {
+   "id": "9de0e62be0",
+   "es": "Por los autos de la ciudad.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0064a7afdb",
+   "es": "Porque ya no hay bosque.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "caeb1a2164",
+   "es": "Porque llueve mucho.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b1627337d4",
+   "es": "Margot escribe «chaque année, il fait plus chaud et il pleut moins. Je pense que c'est le changement climatique».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u9-grenoble"
+  },
+  {
+   "id": "b3f56665e2",
+   "es": "¿Qué hace Margot para proteger el medio ambiente?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u9-grenoble"
+  },
+  {
+   "id": "a3eba7d245",
+   "es": "Va al trabajo en bici.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u9-grenoble"
+  },
+  {
+   "id": "6257d01f8c",
+   "es": "Camina en el bosque todos los días.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f4b3c99483",
+   "es": "Vendió su auto el año pasado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c09a86ef5b",
+   "es": "Trabaja en una fábrica.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4103bb36d7",
+   "es": "Escribe «depuis un an, je vais au travail à vélo», porque los autos contaminan el aire de la ciudad.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u9-grenoble"
+  },
+  {
+   "id": "6dece283b1",
+   "es": "El cambio climático es un gran problema.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Le changement climatique est un grand problème."
+  },
+  {
+   "id": "4b08c6bc0c",
+   "es": "La contaminación es un gran problema en mi ciudad.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "La pollution est un grand problème dans ma ville."
+  },
+  {
+   "id": "5ce23163b1",
+   "es": "¿Qué haces para proteger el medio ambiente? (Di una cosa, por ejemplo: vas al trabajo en bici.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce que tu fais pour protéger l'environnement?"
+  },
+  {
+   "id": "681805d038",
+   "es": "On recycle",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c666618b0d",
+   "es": "Decir qué se hace en general con on + verbo: on recycle, on trie.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "bf69b40bc7",
+   "es": "Para decir qué se hace sin decir quién lo hace, el francés usa on + el verbo en tercera persona del singular: on recycle le papier (se recicla el papel), on trie les déchets (se separan los residuos). A diferencia del «se» del español, el verbo no cambia con el sustantivo: on recycle le papier et le verre (se reciclan el papel y el vidrio). Les déchets (los residuos, la basura) se usa casi siempre en plural. Le recyclage es el sustantivo y recycler, el verbo. En Francia, los envases suelen ir en la poubelle jaune (el bote amarillo) y el vidrio, en contenedores de la calle. Pronunciación: en déchets, la ch suena como sh y la t final no se pronuncia.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d7daf801fb",
+   "es": "En mi barrio se recicla mucho más que antes.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Dans mon quartier, on recycle beaucoup plus qu'avant."
+  },
+  {
+   "id": "b8811232c1",
+   "es": "Aquí se reciclan el papel y el plástico.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ici, on recycle le papier et le plastique."
+  },
+  {
+   "id": "6e5ade9b42",
+   "es": "Dices qué se hace con on + verbo: on recycle le papier, on trie les déchets.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bf447ae3b0",
+   "es": "Hablas de los residuos y del reciclaje: les déchets, le plastique, le recyclage.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "23971867a1",
+   "es": "¿Qué significa «le recyclage»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "02abdada55",
+   "es": "Después de on, el verbo va en tercera persona del singular: on recycle, aunque se reciclen varias cosas. Le recyclage es el sustantivo y recycler, el infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "recycle"
+  },
+  {
+   "id": "523980744d",
+   "es": "En casa se separan los residuos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "À la maison, on trie les déchets."
+  },
+  {
+   "id": "6833a3fdb3",
+   "es": "Trie es tercera persona del singular: va con on (on trie = se separan, separamos). Con nous sería «nous trions» y con ils, «ils trient».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "on"
+  },
+  {
+   "id": "b6418cc625",
+   "es": "En una radio de Lille, Hélène habla con Karim, que organiza el reciclaje en su barrio.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u9-radio"
+  },
+  {
+   "id": "d16e7a1bd8",
+   "es": "¿Cómo se separan los residuos en el barrio de Karim?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u9-radio"
+  },
+  {
+   "id": "44ce14a619",
+   "es": "En casa, en bolsas distintas para el papel, el vidrio y el plástico.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u9-radio"
+  },
+  {
+   "id": "14c3ccd355",
+   "es": "En la calle, los vecinos con el camión.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fba37374e5",
+   "es": "En la plaza, sólo los domingos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "955a2d4c27",
+   "es": "No se separan.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e45b55cb6e",
+   "es": "Karim dice «On trie les déchets à la maison: le papier, le verre et le plastique vont dans des sacs différents».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u9-radio"
+  },
+  {
+   "id": "bbb1ec0609",
+   "es": "Según Karim, ¿cuál es el momento más difícil para el reciclaje?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u9-radio"
+  },
+  {
+   "id": "aac1da37dd",
+   "es": "Las fiestas, porque se usa mucho plástico y nadie separa nada.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u9-radio"
+  },
+  {
+   "id": "98d8b7f1d2",
+   "es": "Los sábados, porque el camión no pasa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1579bbe57d",
+   "es": "El invierno, porque llueve.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3be2273c96",
+   "es": "Los lunes, porque hay demasiado papel.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "91a12df7f4",
+   "es": "Karim responde «Les fêtes. On utilise beaucoup de plastique et les gens ne trient rien».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u9-radio"
+  },
+  {
+   "id": "7fc1eb6505",
+   "es": "Aquí se recicla el plástico.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ici, on recycle le plastique."
+  },
+  {
+   "id": "77a454e141",
+   "es": "¿Qué se recicla en tu casa? (Responde con on + verbo, por ejemplo: el papel y el plástico.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce qu'on recycle chez toi?"
+  },
+  {
+   "id": "65b6aefaa5",
+   "es": "A été créé par…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5124dab5ef",
+   "es": "Usar la voz pasiva con être + participio y hablar del voluntariado.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "648f6ec792",
+   "es": "El francés tiene una voz pasiva como la del español: être + participio + par (por). En presente: le verre est recyclé (el vidrio es reciclado). En pasado se usa el passé composé de être, a été (fue, ha sido): la forêt a été nettoyée par 200 bénévoles (el bosque fue limpiado por 200 voluntarios). El participio concuerda como un adjetivo: le marché a été créé, la forêt a été nettoyée, les arbres ont été plantés (en lo oral, créé y créée suenan igual). Esta pasiva es típica de las noticias y los carteles; en la conversación se dice on a planté 300 arbres o les bénévoles ont planté 300 arbres. Le bénévole (o la bénévole) es el voluntario que trabaja sin cobrar. Gaspiller es desperdiciar: gaspiller l'eau, gaspiller l'énergie; la ill suena como una y (gas-pi-YÉ).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "dc4d2a57ae",
+   "es": "En mi barrio, el vidrio se recicla.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Dans mon quartier, le verre est recyclé."
+  },
+  {
+   "id": "45b76f1e75",
+   "es": "Usas la pasiva con a été / ont été + participio + par.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cf5a7ef599",
+   "es": "Hablas de los voluntarios, del barrio y de desperdiciar menos energía.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fc2c377211",
+   "es": "¿Qué significa «le bénévole»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "915d6d166c",
+   "es": "En la pasiva, el participio concuerda con el sujeto: le marché es masculino singular, así que a été créé. La forêt a été créée; les marchés ont été créés.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "créé"
+  },
+  {
+   "id": "e22e50a5c0",
+   "es": "Los árboles fueron plantados por los voluntarios.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Les arbres ont été plantés par les bénévoles."
+  },
+  {
+   "id": "a46d08c525",
+   "es": "La pasiva se forma con être: el passé composé de être es a été / ont été (ont été plantés = fueron plantados). Ont eu viene de avoir (tuvieron) y ont fait, de faire.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "été"
+  },
+  {
+   "id": "57487e057d",
+   "es": "Con nous, el verbo termina en -ons: nous gaspillons. Gaspille va con je, il, elle u on; gaspiller es el infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "gaspillons"
+  },
+  {
+   "id": "91769c89bd",
+   "es": "Un cartel en la oficina de turismo de Gérardmer, en los Vosgos.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u9-foret"
+  },
+  {
+   "id": "0b8b3d66a1",
+   "es": "¿Qué pasó en el bosque el año pasado?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u9-foret"
+  },
+  {
+   "id": "8cf6c32f97",
+   "es": "Unos voluntarios lo limpiaron y plantaron árboles.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u9-foret"
+  },
+  {
+   "id": "3388c9d32a",
+   "es": "Hubo un gran incendio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cde5f1c4a6",
+   "es": "Se abrió un mercado nuevo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "258f020539",
+   "es": "Nadie vino a ayudar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3deeae0f82",
+   "es": "El cartel dice «L'année dernière, la forêt a été nettoyée par 200 bénévoles et 300 arbres ont été plantés».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u9-foret"
+  },
+  {
+   "id": "9050672dfe",
+   "es": "¿Qué se le pide a la gente que lleve, y por qué?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u9-foret"
+  },
+  {
+   "id": "5c1354990f",
+   "es": "Su botella de agua, porque en el bosque no se usa plástico.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u9-foret"
+  },
+  {
+   "id": "5973858d31",
+   "es": "Bolsas de plástico, para juntar los residuos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5888c07a77",
+   "es": "Comida para los voluntarios.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cfded7253f",
+   "es": "Un árbol para plantar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cbcbcfc5f9",
+   "es": "El cartel dice «Prenez votre bouteille d'eau: dans la forêt, on n'utilise pas de plastique».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u9-foret"
+  },
+  {
+   "id": "19c691cc24",
+   "es": "La calle fue limpiada por los vecinos del barrio.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "La rue a été nettoyée par les voisins du quartier."
+  },
+  {
+   "id": "20278f0a66",
+   "es": "Je ne pense pas que…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "099cf22002",
+   "es": "Dar una opinión matizada: je pense que + indicativo, je ne pense pas que y je doute que + subjonctif.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6c23661149",
+   "es": "Je pense que (creo que) va con el indicativo: je pense que c'est l'usine. Cuando niegas o dudas, el francés usa el subjonctif, igual que el español: je ne pense pas que ce soit l'usine (no creo que sea la fábrica), je doute que la mairie fasse quelque chose (dudo que el municipio haga algo). Recuerda la formación (U5): être → que ce soit, qu'ils soient; faire → qu'il fasse. Con los verbos en -er, el subjonctif singular suena igual que el presente (je doute qu'on recycle tout), por eso la diferencia se nota sobre todo con être y faire. La mairie es el municipio (la alcaldía, el ayuntamiento). Para sonar cortés en una discusión, empieza suave: Je ne suis pas sûr… Je ne pense pas que…",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e4e2f0073b",
+   "es": "Creo que es la fábrica.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je pense que c'est l'usine."
+  },
+  {
+   "id": "28864a231e",
+   "es": "Dices lo que crees con je pense que + indicativo (je pense que c'est).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "17dcc46cda",
+   "es": "Dices lo que no crees o dudas con je ne pense pas que / je doute que + subjonctif (ce soit, fasse).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "859b5eb5f5",
+   "es": "¿Qué significa «je doute que»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "36576e571b",
+   "es": "Je ne pense pas que va con el subjonctif: ce soit (de être). Con je pense que se usa el indicativo: je pense que c'est l'usine.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "soit"
+  },
+  {
+   "id": "5534c8a4e2",
+   "es": "Creo que son los residuos de la calle.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je pense que ce sont les déchets de la rue."
+  },
+  {
+   "id": "0391d7cac0",
+   "es": "Je pense que presenta algo como verdad, así que va con el indicativo: ce sont. Soient y soit son subjonctif: irían después de je ne pense pas que o je doute que.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sont"
+  },
+  {
+   "id": "93906881da",
+   "es": "Je doute que + subjonctif: fasse (de faire). Fait es el presente (indicativo) y faire, el infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fasse"
+  },
+  {
+   "id": "0aeab15361",
+   "es": "Dos vecinos de Marsella hablan del río que pasa cerca de su calle.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u9-voisins"
+  },
+  {
+   "id": "83d8fadc47",
+   "es": "¿Qué cree Sophie que contamina el río?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u9-voisins"
+  },
+  {
+   "id": "7ad384280d",
+   "es": "Los residuos de la calle, que llegan al río cuando llueve.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u9-voisins"
+  },
+  {
+   "id": "4483332f6f",
+   "es": "La fábrica.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4693349ce4",
+   "es": "Los vecinos de la esquina.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "45d6ddfd0e",
+   "es": "Un camión del municipio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "12553cfb08",
+   "es": "Sophie dice «Je ne pense pas que ce soit l'usine. Je pense que ce sont les déchets de la rue: quand il pleut, ils vont dans la rivière».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u9-voisins"
+  },
+  {
+   "id": "efa44b006b",
+   "es": "¿Qué duda Julien?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u9-voisins"
+  },
+  {
+   "id": "cffd9f3685",
+   "es": "Que el municipio haga algo pronto.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u9-voisins"
+  },
+  {
+   "id": "f1ff0f2e71",
+   "es": "Que la fábrica contamine el agua.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "53c0a581c9",
+   "es": "Que los vecinos quieran ayudar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "aba0ab9a0b",
+   "es": "Que el río esté sucio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a80380fb8e",
+   "es": "Julien dice «je doute que la mairie fasse quelque chose bientôt»: je doute que + subjonctif (fasse).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u9-voisins"
+  },
+  {
+   "id": "b928b849e7",
+   "es": "Un artículo en un diario local de Montpellier.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u9-marche"
+  },
+  {
+   "id": "500c8d851f",
+   "es": "¿Qué opina Nadia de los precios del mercado?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u9-marche"
+  },
+  {
+   "id": "36346c2bf2",
+   "es": "No cree que sea más caro.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u9-marche"
+  },
+  {
+   "id": "4aab7ebefd",
+   "es": "Cree que los precios son demasiado altos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2e7f04084f",
+   "es": "No conoce los precios.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0b661f930d",
+   "es": "Cree que es más barato que otros mercados.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3d2999ec32",
+   "es": "Nadia dice «Je ne pense pas que ce soit plus cher». Son algunos clientes los que creen que los precios son altos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u9-marche"
+  },
+  {
+   "id": "7106a21daf",
+   "es": "No creo que sea un gran problema.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Je ne pense pas que ce soit un grand problème."
+  },
+  {
+   "id": "103be8bf1b",
+   "es": "¿Crees que la gente recicla lo suficiente? (Responde con «je ne pense pas que» o «je doute que».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu penses que les gens recyclent assez?"
+  },
+  {
+   "id": "b1e1f971e2",
+   "es": "Mon quartier et l'environnement",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8ff2d69b3e",
+   "es": "Describir qué se hace en tu barrio y dar una opinión matizada sobre eso.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8baec08ea5",
+   "es": "Para describir tu barrio, combina todo: lo que se hace (on recycle, on trie, on n'utilise pas de plastique), lo que se hizo (le marché a été créé par…, des arbres ont été plantés) y tu opinión (je pense que…, je ne pense pas que…, je doute que…). Los conectores ayudan a armar un argumento corto: aussi (también), pourtant (sin embargo), donc (así que). Una opinión equilibrada suele tener dos partes: je pense que c'est bien, mais je doute que ce soit assez.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6e12436abc",
+   "es": "En mi barrio se recicla, pero no creo que sea suficiente.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Dans mon quartier, on recycle, mais je ne pense pas que ce soit assez."
+  },
+  {
+   "id": "c42bc3b0b4",
+   "es": "La calle también fue limpiada por los voluntarios.",
+   "kinds": [
+    "example"
+   ],
+   "target": "La rue a aussi été nettoyée par les bénévoles."
+  },
+  {
+   "id": "9419107549",
+   "es": "Describes qué se hace en tu barrio con on y con la voz pasiva.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6fc2603dc6",
+   "es": "Das una opinión equilibrada con je pense que, je ne pense pas que y je doute que.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1f907acddd",
+   "es": "¿Qué tiene de especial el mercado de Montpellier?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u9-marche"
+  },
+  {
+   "id": "a974b6ed0f",
+   "es": "No se usa plástico y cada cliente lleva sus bolsas.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u9-marche"
+  },
+  {
+   "id": "b40ee4e8d1",
+   "es": "Todo es más barato que en otros mercados.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "42182174d2",
+   "es": "Sólo vende café.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cf68aaf652",
+   "es": "Lo creó el municipio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3d3e4cb9da",
+   "es": "El artículo dice «ici, on n'utilise pas de plastique» y «On ne vend pas de sacs: chaque client apporte ses sacs et ses bouteilles».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u9-marche"
+  },
+  {
+   "id": "38321a93d4",
+   "es": "¿Por qué están contentos los vecinos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u9-marche"
+  },
+  {
+   "id": "c98b8b6156",
+   "es": "Hay muchos menos residuos en el barrio.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u9-marche"
+  },
+  {
+   "id": "74b5918024",
+   "es": "Los precios son más bajos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1b31284fb6",
+   "es": "Ya hay tres mercados nuevos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b0daf1d477",
+   "es": "El municipio creó el mercado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d8952655e7",
+   "es": "El artículo dice «Les habitants sont contents: maintenant, il y a beaucoup moins de déchets dans le quartier». Los otros dos mercados se abrirán el año que viene.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u9-marche"
+  },
+  {
+   "id": "a7f6df5a5f",
+   "es": "¿Qué pasa los sábados en el barrio de Karim?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u9-radio"
+  },
+  {
+   "id": "21b944f4e1",
+   "es": "Cada vecino deja sus bolsas en la calle y pasa un camión.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u9-radio"
+  },
+  {
+   "id": "92dab6dfd3",
+   "es": "Hay una fiesta en la calle.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8727cc9406",
+   "es": "Los vecinos separan los residuos en casa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ed1ce9529f",
+   "es": "Karim habla del reciclaje en la radio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d66a0957cc",
+   "es": "Karim dice «Le samedi, chaque voisin laisse ses sacs dans la rue et un camion passe». Los residuos se separan en casa; el sábado se sacan las bolsas.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u9-radio"
+  },
+  {
+   "id": "c372943a28",
+   "es": "¿Quién organiza la jornada en el bosque?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u9-foret"
+  },
+  {
+   "id": "e804141a1b",
+   "es": "Los vecinos del barrio de la estación.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u9-foret"
+  },
+  {
+   "id": "dcb3112ecb",
+   "es": "El municipio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "44bd184e7e",
+   "es": "Una escuela.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "66a1127a1a",
+   "es": "Un grupo de niños.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "64ab920ac7",
+   "es": "El cartel termina con «Organisé par les voisins du quartier de la gare».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u9-foret"
+  },
+  {
+   "id": "d7046ab2ff",
+   "es": "En este mercado no se venden bolsas de plástico.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Dans ce marché, on ne vend pas de sacs en plastique."
+  },
+  {
+   "id": "8d16fc4f54",
+   "es": "Después de on, el verbo va en tercera persona del singular: on ne vend pas (no se venden), aunque sacs esté en plural. Vendre es el infinitivo y vendu, el participio.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vend"
+  },
+  {
+   "id": "6ac08a6381",
+   "es": "Creo que está bien, pero dudo que sea suficiente.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je pense que c'est bien mais je doute que ce soit assez."
+  },
+  {
+   "id": "6ca2015189",
+   "es": "No creo que el municipio proteja el bosque.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Je ne pense pas que la mairie protège la forêt."
+  },
+  {
+   "id": "f5ad35bae9",
+   "es": "¿Qué se hace en tu barrio para proteger el medio ambiente? (Responde con on + verbo, por ejemplo: se reciclan los residuos.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce qu'on fait dans ton quartier pour protéger l'environnement?"
+  },
+  {
+   "id": "2a917417b4",
+   "es": "Tu barrio y el medio ambiente",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "93412f4b53",
+   "es": "Escribe sobre tu barrio (real o inventado) y el medio ambiente: qué problemas hay, qué se hace para resolverlos (on recycle, on trie…), algo que se hizo (a été créé / nettoyé par…) y qué opinas. Incluye algo que no crees o que dudas (je ne pense pas que / je doute que + subjonctif).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "85b2c01aa4",
+   "es": "actuar",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "agir"
+  },
+  {
+   "id": "c47d330fd2",
+   "es": "Dices qué se hace con on + verbo (on recycle, on trie, on utilise…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "3f1abf52aa",
+   "es": "Usas la voz pasiva (a été créé, ont été plantés, est recyclé…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "bc9475bfb6",
+   "es": "Dices lo que no crees o lo que dudas (je ne pense pas que… / je doute que…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "20dd0f7d69",
+   "es": "Usas un subjonctif después (soit, fasse, recycle, protège…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "540b93168c",
+   "es": "Usas palabras del medio ambiente (les déchets, le recyclage, la pollution, le plastique…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "d57c064b29",
+   "es": "Uso on + verbo en tercera persona del singular: on recycle, on trie (aunque se reciclen varias cosas).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "258a314330",
+   "es": "En la pasiva, el participio concuerda: le marché a été créé, la forêt a été nettoyée.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "a1d0ac9d51",
+   "es": "Después de je pense que uso el indicativo (c'est); después de je ne pense pas que / je doute que, el subjonctif (soit, fasse).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "fr.stim.b1-u9-grenoble": {
+   "setting": "Margot escribe una publicación sobre la naturaleza de su ciudad.",
+   "lines": [
+    "J'habite à Grenoble, près de la montagne et de la forêt.",
+    "Le week-end, j'adore marcher dans la forêt avec mon chien.",
+    "Mais chaque année, il fait plus chaud et il pleut moins.",
+    "Je pense que c'est le changement climatique.",
+    "En ville, les voitures polluent aussi l'air.",
+    "Donc, depuis un an, je vais au travail à vélo.",
+    "C'est peu, mais on peut tous faire quelque chose pour protéger l'environnement."
+   ]
+  },
+  "fr.stim.b1-u9-radio": {
+   "setting": "En una radio de Lille, Hélène habla con Karim, que organiza el reciclaje en su barrio.",
+   "lines": [
+    "Hélène: Bonjour, Lille! Aujourd'hui, on parle du recyclage. Karim organise le recyclage dans son quartier.",
+    "Karim: Merci, Hélène. Dans mon quartier, on recycle beaucoup plus qu'il y a deux ans.",
+    "Hélène: Et comment ça marche? Qu'est-ce qu'on recycle?",
+    "Karim: On trie les déchets à la maison: le papier, le verre et le plastique vont dans des sacs différents.",
+    "Hélène: Et après, où vont les sacs?",
+    "Karim: Le samedi, chaque voisin laisse ses sacs dans la rue et un camion passe.",
+    "Hélène: Qu'est-ce qui est le plus difficile?",
+    "Karim: Les fêtes. On utilise beaucoup de plastique et les gens ne trient rien. Il faut recycler aussi pendant les fêtes."
+   ]
+  },
+  "fr.stim.b1-u9-foret": {
+   "setting": "Un cartel en la oficina de turismo de Gérardmer, en los Vosgos.",
+   "lines": [
+    "La forêt a besoin de bénévoles!",
+    "Le samedi 14 mars, de 8 heures à 13 heures, on nettoie la forêt de Gérardmer.",
+    "L'année dernière, la forêt a été nettoyée par 200 bénévoles et 300 arbres ont été plantés.",
+    "Cette année, on va planter encore 500 arbres.",
+    "Toute la famille peut venir!",
+    "Prenez votre bouteille d'eau: dans la forêt, on n'utilise pas de plastique.",
+    "Organisé par les voisins du quartier de la gare. À samedi!"
+   ]
+  },
+  "fr.stim.b1-u9-voisins": {
+   "setting": "Dos vecinos de Marsella hablan del río que pasa cerca de su calle.",
+   "lines": [
+    "Sophie: Julien, tu as vu la rivière? Il y a encore beaucoup de déchets.",
+    "Julien: Oui, c'est grave! Je pense que l'usine pollue l'eau.",
+    "Sophie: Je ne suis pas sûre. Je ne pense pas que ce soit l'usine. Je pense que ce sont les déchets de la rue: quand il pleut, ils vont dans la rivière.",
+    "Julien: D'accord. Mais je doute que la mairie fasse quelque chose bientôt.",
+    "Sophie: Alors, pourquoi on ne nettoie pas la rivière dimanche, avec les voisins?",
+    "Julien: Bonne idée! Et il faut plus de poubelles dans la rue.",
+    "Sophie: Parfait. Je vais parler aux voisins."
+   ]
+  },
+  "fr.stim.b1-u9-marche": {
+   "setting": "Un artículo en un diario local de Montpellier.",
+   "lines": [
+    "Dans un quartier de Montpellier, il y a un marché différent: ici, on n'utilise pas de plastique.",
+    "Le marché a été créé il y a trois ans par les habitants du quartier.",
+    "On ne vend pas de sacs: chaque client apporte ses sacs et ses bouteilles.",
+    "Le café, le pain et le fromage sont vendus sans plastique.",
+    "Les habitants sont contents: maintenant, il y a beaucoup moins de déchets dans le quartier.",
+    "Pourtant, pour quelques clients, les prix sont trop chers.",
+    "«Je ne pense pas que ce soit plus cher», dit Nadia, une habitante du quartier.",
+    "L'année prochaine, il y aura deux autres marchés dans la ville."
+   ]
+  }
+ }
+}

@@ -312,3 +312,25 @@ siempre (apoyo en inglés) con la capa de apoyo en **portugués de Brasil**: mis
 - Notas para la revisión nativa (en `notes` de cada unidad): «once/doce» reescrito para
   brasileños (a1-u03), *la guitarra* = violão, «anécdota» = caso, *a lo mejor* = vai ver, *La testigo*
   (b1-u10 9d9ca9e3c6) debería aceptarse también, ejercicios con «(use he + particípio)».
+
+### Francés para lusófonos (fr-from-pt)
+
+Estado (2026-12-09): **listo en local**, oculto. El francés de siempre (desde español: el mismo origen
+que fr-from-en) con la capa de apoyo traducida del **español** al portugués de Brasil.
+
+- Clave `fr-pt`, espacio de ids `frp`; consignas generadas en portugués («Traduza para o francês»).
+- Catálogo `content/from-en/catalog/fr-pt/` (7.898 textos, idéntico al de fr) y traducciones
+  `content/from-en/fr-pt/`, según `content/from-en/BRIEF_FR_PT.md` (tu = você, vous = o senhor /
+  vocês, on = a gente; partitivo, y/en, falsos amigos: attendre, entendre, rester, tirer…). El
+  validador de restos del español es débil (el español y el portugués comparten muchas palabras).
+- Alta: `supabase/migrations/20270323120000_fr_from_pt_course.sql` (prefijo frp, posición 25; requiere
+  20270322120000). Carga: `20270323120100_fr_from_pt.sql` (42 unidades · 480 lecciones · 752 palabras ·
+  4.198 ejercicios, sin publicar). Publicación: `supabase/pending/20270323120200_publish_fr_from_pt.sql`.
+- Ranked: `content/ranked-bank/fr/support-pt.ts` (962 textos). `supabase/pending/20270323120300_ranked_bank_fr_pt.sql`
+  es el banco entero (incluye también el portugués del español de 20270322120400). El Word Rush del
+  francés no tiene frases propias: usa las de las lecciones.
+- App: `fr-from-pt` oculto en shared/courses.ts (posición 25); escritura en
+  `content/from-en/generated/writing-fr-pt.ts` (40 tareas).
+- Visto en el francés desde español (en producción, sin tocar): A2 U6 (40d923776a) la respuesta dice
+  «Ça te dit de aller au cinéma?» sin elisión (debería ser «d’aller»); A1 U11 «quiero» aceptado para
+  *j’aime*; A1 U3/U4 «ella tiene» / «ella se llama» aceptados para *il a* / *il s’appelle*.

@@ -132,6 +132,8 @@ const SOURCES: Partial<Record<CourseKey, () => TargetSource>> = {
   }),
   // Español para lusófonos: el mismo origen que el español para francófonos.
   'es-pt': () => SOURCES['es-fr']!(),
+  // Francés para lusófonos: el mismo origen que el francés para angloparlantes.
+  'fr-pt': () => SOURCES.fr!(),
 };
 
 const cache = new Map<CourseKey, TargetSource>();
