@@ -1,0 +1,1716 @@
+{
+ "unit": "b1-u01",
+ "level": "B1",
+ "titleTarget": "子どもの ころの 思い出",
+ "strings": [
+  {
+   "id": "5c808b1b68",
+   "es": "Recuerdos de la infancia",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "子どもの ころの 思い出"
+  },
+  {
+   "id": "aeb3225df3",
+   "es": "Contar cómo eras de niño, qué hacías en la escuela y dónde te criaste, y hablar con amigos en estilo llano (行った？ — うん、 行った).",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "acd140f89f",
+   "es": "Puedes contar recuerdos de tu infancia y de la escuela, decir qué hacías a menudo y conversar con amigos en estilo llano.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "1d45186b9b",
+   "es": "Estilo llano entre amigos · 〜の ころ · よく 〜た / 〜て いました",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "4186c7e954",
+   "es": "Con amigos y familia se habla en estilo llano: el verbo va en forma de diccionario, た o ない (行く, 行った, 行かない) en lugar de ます, です pasa a だ o desaparece, y la pregunta no lleva か: sube la entonación (見た？). «Sí» y «no» informales son うん y ううん. Para la época de tu vida, こども の ころ o しょうがっこう の とき. Lo que hacías a menudo se cuenta con よく + pasado (よく ないた) o con 〜て いました / 〜て いた (まいにち サッカー を して いました).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "f5daa1729d",
+   "es": "¿Viste la película de ayer? — Sí, la vi.",
+   "kinds": [
+    "example"
+   ],
+   "target": "きのう の えいが、 見た？ — うん、 見た。"
+  },
+  {
+   "id": "8f9d1123fa",
+   "es": "De niño nadaba mucho en el mar.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "こども の ころ、 よく うみ で およぎました。"
+  },
+  {
+   "id": "f1dc4d25b2",
+   "es": "En la primaria jugaba fútbol todos los días.",
+   "kinds": [
+    "example"
+   ],
+   "target": "しょうがっこう の とき、 まいにち サッカー を して いました。"
+  },
+  {
+   "id": "b089565f27",
+   "es": "En este álbum hay muchos recuerdos bonitos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "この アルバム に は たのしい 思い出 が たくさん あります。"
+  },
+  {
+   "id": "9b666cf07b",
+   "es": "época (cuando era…)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ころ"
+  },
+  {
+   "id": "9da091933c",
+   "es": "época",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ころ"
+  },
+  {
+   "id": "8fcec00d70",
+   "es": "cuando era",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ころ"
+  },
+  {
+   "id": "b3de08db04",
+   "es": "De niño jugaba mucho en la montaña.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "こども の ころ、 よく やま で あそびました。"
+  },
+  {
+   "id": "9e956caab7",
+   "es": "antes, hace mucho",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "むかし"
+  },
+  {
+   "id": "da1d3a9acb",
+   "es": "hace mucho tiempo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "むかし"
+  },
+  {
+   "id": "84e95a42d5",
+   "es": "antiguamente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "むかし"
+  },
+  {
+   "id": "2b1ade6b9d",
+   "es": "Hace mucho, esta ciudad era muy tranquila.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "むかし、 この まち は とても しずか でした。"
+  },
+  {
+   "id": "388de3d5f8",
+   "es": "que da nostalgia",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "なつかしい"
+  },
+  {
+   "id": "b36b1d6288",
+   "es": "nostálgico",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "なつかしい"
+  },
+  {
+   "id": "0efeb347d4",
+   "es": "entrañable",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "なつかしい"
+  },
+  {
+   "id": "d13c211fa0",
+   "es": "Esta canción da nostalgia, ¿verdad?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "この うた は なつかしい です ね。"
+  },
+  {
+   "id": "9a77f9ac11",
+   "es": "criarse, crecer",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "そだちます"
+  },
+  {
+   "id": "2753bbf297",
+   "es": "criarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "そだちます"
+  },
+  {
+   "id": "864e6e6152",
+   "es": "crecer",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "そだちます"
+  },
+  {
+   "id": "48be36babc",
+   "es": "Me crié en Sapporo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "わたし は 札幌 で そだちました。"
+  },
+  {
+   "id": "348aa4543c",
+   "es": "escuela primaria",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "しょうがっこう"
+  },
+  {
+   "id": "dd41913885",
+   "es": "primaria",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "しょうがっこう"
+  },
+  {
+   "id": "4ca2c23c03",
+   "es": "Mi hermana menor va a la primaria.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "いもうと は しょうがっこう の 学生 です。"
+  },
+  {
+   "id": "d24ee384c6",
+   "es": "escuela secundaria",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "ちゅうがっこう"
+  },
+  {
+   "id": "0750180066",
+   "es": "secundaria",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ちゅうがっこう"
+  },
+  {
+   "id": "a26808d7ba",
+   "es": "En la secundaria tomaba clases de piano.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ちゅうがっこう の とき、 ピアノ を ならって いました。"
+  },
+  {
+   "id": "0a1bc1c854",
+   "es": "preparatoria",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "こうこう"
+  },
+  {
+   "id": "3ddaceab4d",
+   "es": "bachillerato",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "こうこう"
+  },
+  {
+   "id": "026b035978",
+   "es": "escuela media superior",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "こうこう"
+  },
+  {
+   "id": "0deaa8665d",
+   "es": "Mi hermano mayor jugaba fútbol en la preparatoria.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あに は こうこう で サッカー を して いました。"
+  },
+  {
+   "id": "0c8315151c",
+   "es": "universidad",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "だいがく"
+  },
+  {
+   "id": "3261962ace",
+   "es": "Mi hermana mayor estudia en una universidad de Tokio.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あね は 東京 の だいがく で べんきょう して います。"
+  },
+  {
+   "id": "612f533909",
+   "es": "alumno (de escuela)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "せいと"
+  },
+  {
+   "id": "723ac1bf7b",
+   "es": "alumno",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "せいと"
+  },
+  {
+   "id": "d7bbdb1ec1",
+   "es": "estudiante de escuela",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "せいと"
+  },
+  {
+   "id": "ee3538854b",
+   "es": "Los alumnos de esta primaria son muy alegres.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "この しょうがっこう の せいと は とても げんき です。"
+  },
+  {
+   "id": "f4c475c1b0",
+   "es": "el campo, el pueblo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "いなか"
+  },
+  {
+   "id": "b1a593c350",
+   "es": "campo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "いなか"
+  },
+  {
+   "id": "baadd95076",
+   "es": "En las vacaciones de verano vuelvo a mi pueblo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "なつやすみ は いなか に かえります。"
+  },
+  {
+   "id": "d48fbf55f3",
+   "es": "sí (informal)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "うん"
+  },
+  {
+   "id": "97aee185e8",
+   "es": "ajá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "うん"
+  },
+  {
+   "id": "442a77cc5b",
+   "es": "¿Vas mañana? — Sí, voy.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "あした 行く？ — うん、 行く。"
+  },
+  {
+   "id": "c55aa14f2e",
+   "es": "no (informal)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ううん"
+  },
+  {
+   "id": "e74051b2ee",
+   "es": "¿Tomas café? — No, ahora no, gracias.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "コーヒー 飲む？ — ううん、 いま は いい。"
+  },
+  {
+   "id": "950ad7904c",
+   "es": "llorar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "なきます"
+  },
+  {
+   "id": "2c28378786",
+   "es": "Mi hermana menor está llorando en su cuarto.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "いもうと が へや で ないて います。"
+  },
+  {
+   "id": "793e9fb82b",
+   "es": "sueño (al dormir o meta)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ゆめ"
+  },
+  {
+   "id": "2ffbe0e5c9",
+   "es": "sueño",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "ゆめ"
+  },
+  {
+   "id": "17b1f79544",
+   "es": "Mi sueño es trabajar en Japón.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "わたし の ゆめ は 日本 で はたらく こと です。"
+  },
+  {
+   "id": "fc20d9ad99",
+   "es": "álbum de fotos",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "アルバム"
+  },
+  {
+   "id": "03e378bb98",
+   "es": "álbum",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "アルバム"
+  },
+  {
+   "id": "9dae7827f9",
+   "es": "Vi con mi madre el álbum de fotos de antes.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "はは と いっしょに むかし の アルバム を 見ました。"
+  },
+  {
+   "id": "e8d29190df",
+   "es": "こども の ころ",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "aae6a40f9e",
+   "es": "Hablar de tu infancia con こども の ころ, むかし y なつかしい.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5afacff100",
+   "es": "こども の ころ es «cuando era niño, en mi infancia»: ころ marca una época de la vida y va después de の (こども の ころ, だいがく の ころ). むかし es «antes, hace mucho». Lo que hacías a menudo se dice con よく + pasado: よく うみ で およぎました. なつかしい es un adjetivo -i que no tiene traducción exacta: lo que da una nostalgia agradable, como una canción o una foto vieja. 思い出 es «recuerdo» y アルバム, el álbum de fotos.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1e4ec1e0f0",
+   "es": "Este álbum da nostalgia, ¿verdad?",
+   "kinds": [
+    "example"
+   ],
+   "target": "この アルバム は なつかしい です ね。"
+  },
+  {
+   "id": "5ac6973b1c",
+   "es": "Puedes contar qué hacías de niño con こども の ころ y よく.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "91a7a55518",
+   "es": "Puedes decir que algo te da nostalgia con なつかしい.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8b63be56ef",
+   "es": "¿Qué significa «思い出»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8c200182b9",
+   "es": "¿Qué significa «なつかしい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c8c56cf4ec",
+   "es": "que da miedo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bbca7cb490",
+   "es": "aburrido",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "20c20fa079",
+   "es": "De niño jugaba mucho con el gato.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "こども の ころ、 よく ねこ と あそびました。"
+  },
+  {
+   "id": "702233f1e9",
+   "es": "こども の ころ = «cuando era niño». ころ marca una época de la vida y va después de の.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ころ"
+  },
+  {
+   "id": "9ceec9f739",
+   "es": "Las fotos de antes dan nostalgia, ¿verdad?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "むかし の しゃしん は なつかしい です ね。"
+  },
+  {
+   "id": "765d3ac7b9",
+   "es": "なつかしい es un adjetivo -i: antes de です va entero, なつかしい です.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "なつかしい"
+  },
+  {
+   "id": "e49d0863a0",
+   "es": "¿Qué significa «アルバム»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e5dfcb63cb",
+   "es": "cámara de fotos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5a43668463",
+   "es": "¿Este álbum te da nostalgia? (Responde que sí, que da mucha nostalgia.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "この アルバム、 なつかしい です か？"
+  },
+  {
+   "id": "c78d6512a7",
+   "es": "うん、 見た！",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "cdd03fb4b1",
+   "es": "Hablar con amigos en estilo llano y responder con うん y ううん.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ca6e70558d",
+   "es": "Con amigos y familia no se usa ます: el verbo va en estilo llano. 行きます → 行く, 行きました → 行った, 行きません → 行かない, 行きませんでした → 行かなかった. La pregunta no lleva か: se sube la entonación (行く？). «Sí» es うん y «no», ううん. Con un profesor, un cliente o alguien que no conoces, sigue con です / ます.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7c410eaa0a",
+   "es": "¿Comiste? — No, todavía no.",
+   "kinds": [
+    "example"
+   ],
+   "target": "ごはん、 食べた？ — ううん、 まだ。"
+  },
+  {
+   "id": "dde6aab93a",
+   "es": "Puedes preguntar y responder en estilo llano entre amigos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c81b94fc94",
+   "es": "Puedes decir sí y no de forma informal con うん y ううん.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bd48b9b63d",
+   "es": "¿Qué significa «うん»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "13967b0101",
+   "es": "bueno, entonces",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7a6e7684bc",
+   "es": "¿de verdad?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dcced5897f",
+   "es": "¿Comiste? — Sí, comí.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ごはん、 食べた？ — うん、 食べた。"
+  },
+  {
+   "id": "f183699fb1",
+   "es": "Entre amigos se responde en el mismo estilo y el mismo tiempo de la pregunta: 食べた？ — うん、 食べた.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "食べた"
+  },
+  {
+   "id": "ba69bfcd76",
+   "es": "ううん es el «no» informal. いま は いい rechaza con amabilidad: «ahora no hace falta».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ううん"
+  },
+  {
+   "id": "70a38aa5f0",
+   "es": "¿Qué significa «なきます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1df0606c44",
+   "es": "reír",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e99bb7b955",
+   "es": "gritar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c41361321e",
+   "es": "なきます es del grupo de 書きます: la forma て es ないて. Con います, una acción en curso: ないて います.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ないて"
+  },
+  {
+   "id": "67d3d19e48",
+   "es": "Haruto y Yui, dos amigos, hablan del partido de fútbol de ayer.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u1-kinou"
+  },
+  {
+   "id": "edcf137a9f",
+   "es": "¿Vio Haruto el partido de ayer?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u1-kinou"
+  },
+  {
+   "id": "7007380e36",
+   "es": "No: tenía trabajo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u1-kinou"
+  },
+  {
+   "id": "be635c0430",
+   "es": "Sí, en casa de Yui.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bc328e597f",
+   "es": "Sí, pero no le gustó.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "240f04a042",
+   "es": "No: estaba enfermo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "20bad058a2",
+   "es": "Haruto dice «ぼく は 見なかった。 しごと が あった から» (no lo vi porque tenía trabajo).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u1-kinou"
+  },
+  {
+   "id": "4b4e1d9581",
+   "es": "¿Qué deciden hacer?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u1-kinou"
+  },
+  {
+   "id": "0e53991a91",
+   "es": "Ver juntos el partido de mañana en casa de Yui.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u1-kinou"
+  },
+  {
+   "id": "4d01f3ab08",
+   "es": "Ir juntos al estadio mañana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d28eeda245",
+   "es": "Ver el partido cada uno en su casa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1a25bb4848",
+   "es": "Jugar fútbol a las siete.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d5293d778d",
+   "es": "Yui lo invita con «いっしょに 見ない？», Haruto responde «うん、 見る！» y ella propone su casa a las 7 (わたし の いえ は どう？ 7時 に 来て).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u1-kinou"
+  },
+  {
+   "id": "e75286381c",
+   "es": "¿Vas mañana? (a un amigo)",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "あした、 行く？"
+  },
+  {
+   "id": "7a0ad4e031",
+   "es": "¿Viste el fútbol de ayer? (Responde a tu amigo que no, en estilo llano.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "きのう の サッカー、 見た？"
+  },
+  {
+   "id": "1d6fbf8867",
+   "es": "しょうがっこう の とき",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d11a3f4d3b",
+   "es": "Hablar de la escuela y de lo que hacías a menudo con 〜て いました.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "76adbf6835",
+   "es": "En Japón, la しょうがっこう (primaria) dura 6 años, la ちゅうがっこう (secundaria) 3 y la こうこう (preparatoria) 3; después viene la だいがく. Un alumno de escuela es せいと (en la universidad se dice 学生). Para una costumbre del pasado, usa 〜て いました (〜て いた entre amigos): まいにち サッカー を して いました = «jugaba fútbol todos los días».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "bf61b8c1c5",
+   "es": "En la prepa llegaba tarde muy seguido.",
+   "kinds": [
+    "example"
+   ],
+   "target": "こうこう の とき は よく ちこく して いた。"
+  },
+  {
+   "id": "dbff341814",
+   "es": "Puedes nombrar las etapas de la escuela en Japón.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0c769fc0d1",
+   "es": "Puedes contar lo que hacías a menudo con 〜て いました.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7ddce7d98e",
+   "es": "¿Qué significa «せいと»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "48a8d9ca65",
+   "es": "profesor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e1f9d6b49e",
+   "es": "compañero de trabajo",
+   "kinds": [
+    "exercise.option",
+    "word.translation",
+    "exercise.pair"
+   ]
+  },
+  {
+   "id": "ef7d74898c",
+   "es": "director",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b00dc93f84",
+   "es": "En la prepa corría todas las mañanas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "こうこう の とき、 まいにち あさ はしって いました。"
+  },
+  {
+   "id": "cfd5bdc5db",
+   "es": "Una costumbre del pasado se cuenta con て + いました: はしって いました (corría, solía correr).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "いました"
+  },
+  {
+   "id": "7a21ba31d8",
+   "es": "Los alumnos de la primaria fueron al parque con el profesor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "しょうがっこう の せいと は 先生 と いっしょに こうえん へ 行きました。"
+  },
+  {
+   "id": "1beed1d2ae",
+   "es": "Kenta visita a su amiga Sakura y encuentra un álbum de fotos.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u1-arubamu"
+  },
+  {
+   "id": "ec9f18db81",
+   "es": "¿Qué hay en el álbum de Sakura?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u1-arubamu"
+  },
+  {
+   "id": "128c366f45",
+   "es": "Fotos de Sakura de niña.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u1-arubamu"
+  },
+  {
+   "id": "e72c2a25a7",
+   "es": "Fotos de un viaje con Kenta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4e7a770d16",
+   "es": "Fotos de la boda de su hermano.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4c337bcefd",
+   "es": "Fotos de su universidad.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "50969d39dd",
+   "es": "Sakura dice «こども の ころ の しゃしん だ よ» y Kenta la reconoce en «この 小さい こども».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u1-arubamu"
+  },
+  {
+   "id": "81fbe773c4",
+   "es": "¿Por qué lloraba tanto Sakura en la primaria?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u1-arubamu"
+  },
+  {
+   "id": "633a1183a7",
+   "es": "Porque su hermano mayor siempre se comía sus dulces.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u1-arubamu"
+  },
+  {
+   "id": "2e288b7e7a",
+   "es": "Porque no le gustaba la escuela.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "73a7d5ceb3",
+   "es": "Porque tenía miedo del profesor.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "169910ee69",
+   "es": "Porque perdió su álbum de fotos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b4859e6842",
+   "es": "Sakura cuenta «よく ないて いた» y explica: «あに が いつも わたし の おかし を 食べた から».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u1-arubamu"
+  },
+  {
+   "id": "580e2aea57",
+   "es": "Ayaka y Haruto, compañeros de universidad, recuerdan cómo eran en la escuela.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u1-gakkou"
+  },
+  {
+   "id": "503ddb3b7c",
+   "es": "あやか",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "ja.stim.b1-u1-gakkou"
+  },
+  {
+   "id": "14b68e4efa",
+   "es": "¿Cómo era Haruto en la preparatoria?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u1-gakkou"
+  },
+  {
+   "id": "23111d44f4",
+   "es": "No muy buen alumno: llegaba tarde a menudo, pero tocaba la guitarra todos los días.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u1-gakkou"
+  },
+  {
+   "id": "53907619ce",
+   "es": "Muy buen alumno: le encantaba estudiar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "320d1cedd6",
+   "es": "Jugaba fútbol todos los días.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "de6012f62d",
+   "es": "Nunca llegaba tarde, pero no le gustaba la música.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d5a24f805d",
+   "es": "Haruto dice «あまり いい せいと じゃ なかった。 よく ちこく して いた» y «まいにち ギター を ひいて いた よ».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u1-gakkou"
+  },
+  {
+   "id": "2babf7fdef",
+   "es": "En la secundaria jugaba fútbol todos los días.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "ちゅうがっこう の とき、 まいにち サッカー を して いました。"
+  },
+  {
+   "id": "8c95e20022",
+   "es": "¿Qué estudiaste en la universidad? (Responde: japonés.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "だいがく で なに を べんきょう しました か？"
+  },
+  {
+   "id": "6056e0bf3d",
+   "es": "いなか で そだちました",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d9c50fe56d",
+   "es": "Decir dónde te criaste y hablar de tus sueños con そだちます y ゆめ.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8e95af0151",
+   "es": "そだちます es «criarse, crecer» (en un lugar): いなか で そだちました (me crié en el campo). El lugar lleva で porque es donde pasa la acción. いなか es el campo o el pueblo, lo contrario de una gran ciudad; también es «mi pueblo natal». ゆめ es el sueño al dormir (ゆめ を 見ました) y también una meta: わたし の ゆめ は 〜 こと です.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9f7c088083",
+   "es": "Me crié en el campo.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "わたし は いなか で そだちました。"
+  },
+  {
+   "id": "3ff00bd5b7",
+   "es": "Ayer soñé con mi infancia.",
+   "kinds": [
+    "example"
+   ],
+   "target": "きのう、 こども の ころ の ゆめ を 見ました。"
+  },
+  {
+   "id": "052982e520",
+   "es": "Puedes decir dónde te criaste con で そだちました.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fda392efdd",
+   "es": "Puedes contar un sueño o una meta con ゆめ.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3f2847b711",
+   "es": "¿Qué significa «そだちます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c917b65454",
+   "es": "nacer",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "601fd3a9f7",
+   "es": "mudarse",
+   "kinds": [
+    "exercise.option",
+    "word.translation"
+   ]
+  },
+  {
+   "id": "0dc5e59a33",
+   "es": "¿Qué significa «いなか»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "868ceb345c",
+   "es": "la gran ciudad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7c9d973216",
+   "es": "la playa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8ba259104a",
+   "es": "el barrio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8586c837f9",
+   "es": "¿Dónde te criaste? — En Sapporo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "どこ で そだちました か？ — 札幌 です。"
+  },
+  {
+   "id": "7bfb36cdc2",
+   "es": "Es una pregunta cortés, así que va en ます y en pasado: そだちました か. そだった es la forma llana.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "そだちました"
+  },
+  {
+   "id": "72dc69e21c",
+   "es": "Hiroshi escribe en su blog sobre el pueblo donde se crió.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u1-inaka"
+  },
+  {
+   "id": "a19484ec7b",
+   "es": "¿Cómo era la primaria de Hiroshi?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u1-inaka"
+  },
+  {
+   "id": "2b2752f848",
+   "es": "Pequeña: tenía solo 20 alumnos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u1-inaka"
+  },
+  {
+   "id": "331611accd",
+   "es": "Muy grande, en Tokio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "81f69b1349",
+   "es": "Estaba lejos, en la montaña.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2220890918",
+   "es": "No tenía profesores.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "73a9f3df59",
+   "es": "Hiroshi escribe «しょうがっこう は 小さくて、 せいと は 20にん だけ でした».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u1-inaka"
+  },
+  {
+   "id": "88538aa315",
+   "es": "¿Qué hacía Hiroshi en verano de niño?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u1-inaka"
+  },
+  {
+   "id": "860b716421",
+   "es": "Jugaba todos los días con sus amigos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u1-inaka"
+  },
+  {
+   "id": "d5b92cdc33",
+   "es": "Estudiaba en Tokio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6e66a60fea",
+   "es": "Trabajaba con su padre.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4948e7fa62",
+   "es": "Nadaba en el mar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7ed60a14af",
+   "es": "Cuenta que frente a su casa había una montaña grande y que «なつ は まいにち ともだち と あそんで いました».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u1-inaka"
+  },
+  {
+   "id": "81312914ab",
+   "es": "¿Ayaka sigue jugando fútbol?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u1-gakkou"
+  },
+  {
+   "id": "f920b8bbbc",
+   "es": "No: desde que entró a la universidad no juega nada.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u1-gakkou"
+  },
+  {
+   "id": "c419914edd",
+   "es": "Sí, todos los días.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a7e5ee7cd2",
+   "es": "Sí, pero solo en la universidad.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d387049d17",
+   "es": "Nunca jugó fútbol.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2a5cbdf256",
+   "es": "Haruto pregunta «いま も する？» y Ayaka responde «ううん。 だいがく に はいって から、 ぜんぜん して いない».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u1-gakkou"
+  },
+  {
+   "id": "41bef5b1e0",
+   "es": "¿Cuál era tu sueño de niño? (Responde: ir a Japón.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "こども の ころ の ゆめ は なん でした か？"
+  },
+  {
+   "id": "9883d75d34",
+   "es": "です / ます o estilo llano",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "01f8a1a3a1",
+   "es": "Elegir entre estilo llano y です / ます según con quién hablas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0518cc0c75",
+   "es": "El mismo recuerdo se cuenta distinto según con quién hablas. Con un compañero de trabajo o alguien mayor: こども の ころ、 よく ないて いました. Con un amigo: こども の ころ、 よく ないて いた. En estilo llano, です pasa a だ (しゃしん だ よ) o desaparece después de un adjetivo -i (なつかしい ね). Los textos escritos para otros, como un blog, suelen ir en です / ます.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0621105b46",
+   "es": "De niño lloraba mucho. (cortés)",
+   "kinds": [
+    "example"
+   ],
+   "target": "こども の ころ、 よく ないて いました。"
+  },
+  {
+   "id": "7ad80ef42c",
+   "es": "De niño lloraba mucho. (entre amigos)",
+   "kinds": [
+    "example"
+   ],
+   "target": "こども の ころ、 よく ないて いた。"
+  },
+  {
+   "id": "1f5356bd97",
+   "es": "Puedes contar un recuerdo en estilo cortés y en estilo llano.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "49d56a247a",
+   "es": "Puedes entender una charla sobre la infancia y los sueños.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "52fbe2adc0",
+   "es": "Tanaka conversa en la oficina con Diego, un compañero nuevo de México.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u1-yume"
+  },
+  {
+   "id": "47f2ee65e5",
+   "es": "¿Cuál era el sueño de Diego cuando era niño?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u1-yume"
+  },
+  {
+   "id": "9d5f0d1e71",
+   "es": "Ir a Japón.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u1-yume"
+  },
+  {
+   "id": "de59c0763d",
+   "es": "Ser profesor en México.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8d37a8f81e",
+   "es": "Estudiar en España.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b7965379ce",
+   "es": "Trabajar con Tanaka.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6af1d1a49c",
+   "es": "Diego dice «こども の ころ の ゆめ は 日本 に 行く こと でした».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u1-yume"
+  },
+  {
+   "id": "bd5bcfdd6f",
+   "es": "¿Qué extraña Diego de México?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u1-yume"
+  },
+  {
+   "id": "fdb4891218",
+   "es": "La comida de su madre.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u1-yume"
+  },
+  {
+   "id": "40b023fafc",
+   "es": "El campo donde se crió.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d863be39da",
+   "es": "A sus amigos de la escuela.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e2de01fd9b",
+   "es": "Diego dice «ときどき はは の りょうり が なつかしい です». Tanaka lo entiende: a él le pasó lo mismo con la comida japonesa.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u1-yume"
+  },
+  {
+   "id": "40b105f8dd",
+   "es": "¿Por qué Kenta y Sakura hablan sin です ni ます?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u1-arubamu"
+  },
+  {
+   "id": "7272a7ea3f",
+   "es": "Porque son amigos y usan el estilo llano.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u1-arubamu"
+  },
+  {
+   "id": "ce9faebae0",
+   "es": "Porque Sakura es mucho mayor que Kenta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2ee82d6d3b",
+   "es": "Porque están en una reunión de trabajo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8c9e490dd6",
+   "es": "Porque están leyendo un texto escrito.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6598fe80d0",
+   "es": "Usan formas llanas (ないて いた, 食べた, だ よ) y うん: es la forma de hablar entre amigos y familia.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u1-arubamu"
+  },
+  {
+   "id": "86f23f55cc",
+   "es": "¿Qué piensa hacer Hiroshi en las próximas vacaciones de verano?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u1-inaka"
+  },
+  {
+   "id": "df9cbce7f7",
+   "es": "Volver al pueblo con sus hijos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u1-inaka"
+  },
+  {
+   "id": "82dfc16c7c",
+   "es": "Mudarse a Tokio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "26c5c30acb",
+   "es": "Visitar su universidad.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0303337847",
+   "es": "Subir una montaña con amigos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ead8ac6366",
+   "es": "Hiroshi escribe «こんど の なつやすみ は、 こども と いっしょに いなか に かえる つもり です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u1-inaka"
+  },
+  {
+   "id": "6ab0cc651b",
+   "es": "¿Qué hiciste el fin de semana? — Vi una película.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "しゅうまつ、 なに した？ — えいが を 見た。"
+  },
+  {
+   "id": "e67baef78e",
+   "es": "La pregunta es llana y en pasado (した？): se responde igual, 見た.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "見た"
+  },
+  {
+   "id": "678247f355",
+   "es": "Los recuerdos de antes dan nostalgia.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "むかし の 思い出 は なつかしい です"
+  },
+  {
+   "id": "b48473a43a",
+   "es": "¿Fuiste ayer a la escuela? (a un amigo)",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "きのう、 がっこう に 行った？"
+  },
+  {
+   "id": "90ac7ba24c",
+   "es": "¿De niño llorabas mucho? (Responde a tu amigo que sí, que llorabas mucho.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "こども の ころ、 よく ないた？"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.b1-u1-kinou": {
+   "setting": "Haruto y Yui, dos amigos, hablan del partido de fútbol de ayer.",
+   "lines": [
+    "はると: ゆい、 きのう の サッカー、 見た？",
+    "ゆい: うん、 見た よ。 おもしろかった ね。",
+    "はると: ぼく は 見なかった。 しごと が あった から。",
+    "ゆい: そう。 あした も ある よ。 いっしょに 見ない？",
+    "はると: うん、 見る！ どこ で 見る？",
+    "ゆい: わたし の いえ は どう？ 7時 に 来て。",
+    "はると: わかった。 ありがとう！"
+   ]
+  },
+  "ja.stim.b1-u1-arubamu": {
+   "setting": "Kenta visita a su amiga Sakura y encuentra un álbum de fotos.",
+   "lines": [
+    "けんた: さくら、 これ なに？ アルバム？",
+    "さくら: うん。 こども の ころ の しゃしん だ よ。",
+    "けんた: この 小さい こども、 さくら？",
+    "さくら: うん。 しょうがっこう の とき。 この ころ は よく ないて いた。",
+    "けんた: ほんとう？ どうして？",
+    "さくら: あに が いつも わたし の おかし を 食べた から。",
+    "けんた: なつかしい 思い出 だ ね。"
+   ]
+  },
+  "ja.stim.b1-u1-gakkou": {
+   "setting": "Ayaka y Haruto, compañeros de universidad, recuerdan cómo eran en la escuela.",
+   "lines": [
+    "あやか: はると は こうこう の とき、 どんな せいと だった？",
+    "はると: あまり いい せいと じゃ なかった。 よく ちこく して いた。",
+    "あやか: ほんとう？ べんきょう は？",
+    "はると: べんきょう は きらい だった。 でも、 おんがく は すき だった。 まいにち ギター を ひいて いた よ。",
+    "あやか: わたし は ちゅうがっこう から ずっと サッカー を して いた。",
+    "はると: いま も する？",
+    "あやか: ううん。 だいがく に はいって から、 ぜんぜん して いない。"
+   ]
+  },
+  "ja.stim.b1-u1-inaka": {
+   "setting": "Hiroshi escribe en su blog sobre el pueblo donde se crió.",
+   "lines": [
+    "わたし は いなか で そだちました。",
+    "いえ の まえ に 大きい やま が あって、 なつ は まいにち ともだち と あそんで いました。",
+    "しょうがっこう は 小さくて、 せいと は 20にん だけ でした。",
+    "こうこう を でて、 東京 の だいがく に 行きました。",
+    "東京 は べんり です が、 ときどき いなか の けしき が なつかしい です。",
+    "こんど の なつやすみ は、 こども と いっしょに いなか に かえる つもり です。"
+   ]
+  },
+  "ja.stim.b1-u1-yume": {
+   "setting": "Tanaka conversa en la oficina con Diego, un compañero nuevo de México.",
+   "lines": [
+    "田中: ディエゴ さん は どこ で そだちました か？",
+    "ディエゴ: メキシコ の いなか です。 こども の ころ の ゆめ は 日本 に 行く こと でした。",
+    "田中: そう です か。 日本 は どう です か？",
+    "ディエゴ: たのしい です。 でも、 ときどき はは の りょうり が なつかしい です。",
+    "田中: わかります。 わたし も りゅうがく の とき、 日本 の ごはん が なつかしかった です。",
+    "ディエゴ: 田中 さん も りゅうがく した こと が あります か？",
+    "田中: はい。 だいがく の とき、 スペイン で べんきょう しました。"
+   ]
+  }
+ }
+}

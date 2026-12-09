@@ -1,0 +1,1372 @@
+{
+ "unit": "a2-u10",
+ "level": "A2",
+ "titleTarget": "どうしてですか",
+ "strings": [
+  {
+   "id": "14e9e3f79f",
+   "es": "Razones y opiniones",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "どうしてですか"
+  },
+  {
+   "id": "49cd34a927",
+   "es": "Preguntar por qué (どうして, なぜ), dar razones con から y ので, unir frases con だから y dar tu opinión con と おもいます: a favor, en contra, práctico o peligroso.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "c0e3095cf6",
+   "es": "Puedes preguntar y explicar por qué, dar tu opinión con と おもいます y decir si estás a favor o en contra de algo.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "8f96964839",
+   "es": "から y ので · forma plana + と おもいます · に さんせい / はんたい",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "fa709039db",
+   "es": "La razón va primero y el resultado después: いそがしい から、 行きません (no voy porque estoy ocupado). ので dice lo mismo, más suave y cortés: se usa mucho para disculparse o pedir algo. Las dos van después de la forma plana (来ない ので, ふって いる ので); con adjetivos -na, ので lleva な (べんりな ので) y から lleva だ (べんり だ から). だから (por eso) empieza una frase nueva. Para opinar: forma plana + と おもいます (creo que…): たかい と おもいます; con adjetivos -na y sustantivos, だ: べんり だ と おもいます. A favor o en contra de algo: X に さんせい / はんたい です.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "25f8251540",
+   "es": "Como no viene el autobús, voy caminando.",
+   "kinds": [
+    "example"
+   ],
+   "target": "バス が 来ない から、 あるいて 行きます。"
+  },
+  {
+   "id": "1f6aff23a1",
+   "es": "El tren es práctico, así que lo uso mucho.",
+   "kinds": [
+    "example"
+   ],
+   "target": "でんしゃ は べんりな ので、 よく つかいます。"
+  },
+  {
+   "id": "fec7f8031c",
+   "es": "Creo que el japonés es interesante.",
+   "kinds": [
+    "example"
+   ],
+   "target": "日本語 は おもしろい と おもいます。"
+  },
+  {
+   "id": "48fe3abdca",
+   "es": "porque, como",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ので"
+  },
+  {
+   "id": "2b26fc86ef",
+   "es": "ya que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ので"
+  },
+  {
+   "id": "a2286f3c43",
+   "es": "Como está lloviendo, me quedo en casa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あめ が ふって いる ので、 いえ に います。"
+  },
+  {
+   "id": "7fde2ecf12",
+   "es": "¿por qué?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "どうして"
+  },
+  {
+   "id": "4b2f62d639",
+   "es": "¿Por qué estudias japonés?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "どうして 日本語 を べんきょう して います か？"
+  },
+  {
+   "id": "cc0ddb2576",
+   "es": "por qué razón",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "なぜ"
+  },
+  {
+   "id": "49268d443c",
+   "es": "¿Por qué faltaste ayer a la escuela?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "なぜ きのう がっこう を やすみました か？"
+  },
+  {
+   "id": "8d6b4445c9",
+   "es": "quizás, probablemente",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "たぶん"
+  },
+  {
+   "id": "7689da0297",
+   "es": "tal vez",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "たぶん"
+  },
+  {
+   "id": "e9588514ac",
+   "es": "probablemente",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "たぶん"
+  },
+  {
+   "id": "ff93e2cb0e",
+   "es": "Mañana probablemente llueva.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あした は たぶん あめ でしょう。"
+  },
+  {
+   "id": "b6c9a570e4",
+   "es": "seguro, sin duda",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "きっと"
+  },
+  {
+   "id": "ef568495e9",
+   "es": "sin duda",
+   "kinds": [
+    "word.accepted",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "きっと"
+  },
+  {
+   "id": "af11033849",
+   "es": "María seguro viene.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "マリア さん は きっと 来ます よ。"
+  },
+  {
+   "id": "bca0912ab7",
+   "es": "verdad",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ほんとう"
+  },
+  {
+   "id": "6fd65e154c",
+   "es": "cierto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ほんとう"
+  },
+  {
+   "id": "1433ca2e0a",
+   "es": "¿Eso es verdad?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "それ は ほんとう です か？"
+  },
+  {
+   "id": "9ea4c003f1",
+   "es": "opinión",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "いけん"
+  },
+  {
+   "id": "791750355c",
+   "es": "¿Cuál es la opinión de Tanaka?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "田中 さん の いけん は どう です か？"
+  },
+  {
+   "id": "da99ade864",
+   "es": "a favor, de acuerdo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "さんせい"
+  },
+  {
+   "id": "65204c7122",
+   "es": "Yo también estoy de acuerdo con esa opinión.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "わたし も その いけん に さんせい です。"
+  },
+  {
+   "id": "399dcd08d8",
+   "es": "en contra",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "はんたい"
+  },
+  {
+   "id": "d19244a380",
+   "es": "Mi padre está en contra de que estudie en el extranjero.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ちち は りゅうがく に はんたい です。"
+  },
+  {
+   "id": "9410b07246",
+   "es": "por eso",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "だから"
+  },
+  {
+   "id": "a8f8b18794",
+   "es": "por lo tanto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "だから"
+  },
+  {
+   "id": "c38e30ff24",
+   "es": "así que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "だから"
+  },
+  {
+   "id": "1bcc3491a6",
+   "es": "Mañana tengo examen. Por eso hoy estudio.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あした は しけん です。 だから、 きょう は べんきょう します。"
+  },
+  {
+   "id": "95a90c4f82",
+   "es": "práctico, cómodo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "べんり"
+  },
+  {
+   "id": "4794e4081a",
+   "es": "práctico",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "べんり"
+  },
+  {
+   "id": "1aa32edce3",
+   "es": "útil",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "べんり"
+  },
+  {
+   "id": "073920a6d2",
+   "es": "Las tiendas de conveniencia son muy prácticas.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "コンビニ は とても べんり です"
+  },
+  {
+   "id": "b8d616b23b",
+   "es": "poco práctico, incómodo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ふべん"
+  },
+  {
+   "id": "b2bd625c64",
+   "es": "incómodo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ふべん"
+  },
+  {
+   "id": "b14e6f9fcb",
+   "es": "poco práctico",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ふべん"
+  },
+  {
+   "id": "fa47aa56b3",
+   "es": "Esta ciudad es poco práctica porque no hay autobuses.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "この まち は バス が ない ので、 ふべん です。"
+  },
+  {
+   "id": "0824cfec94",
+   "es": "seguro (sin peligro)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "あんぜん"
+  },
+  {
+   "id": "85e5c81d70",
+   "es": "Este parque es seguro también de noche.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "この こうえん は よる も あんぜん です。"
+  },
+  {
+   "id": "615144215d",
+   "es": "peligroso",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "きけん"
+  },
+  {
+   "id": "ca177fbf4e",
+   "es": "peligro",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "きけん"
+  },
+  {
+   "id": "c9f23e2b04",
+   "es": "Nadar solo en el mar de noche es peligroso.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "よる、 ひとり で うみ で およぐ の は きけん です。"
+  },
+  {
+   "id": "8fa82203b0",
+   "es": "necesario",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ひつよう"
+  },
+  {
+   "id": "e5c2ee7f16",
+   "es": "Para viajar por Japón se necesita efectivo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "日本 の りょこう に は げんきん が ひつよう です。"
+  },
+  {
+   "id": "da48d17332",
+   "es": "entender",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "わかります"
+  },
+  {
+   "id": "b647db14b5",
+   "es": "comprender",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "わかります"
+  },
+  {
+   "id": "799a51acad",
+   "es": "Disculpe, no entiendo bien.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "すみません、 よく わかりません。"
+  },
+  {
+   "id": "d4295529c0",
+   "es": "どうして？ — から",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "42c776bcc7",
+   "es": "Preguntar por qué y responder con から y だから.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "324e29d67d",
+   "es": "どうして y なぜ significan «¿por qué?»; なぜ suena un poco más formal o escrito. Para responder, la razón va primero y から justo después: いそがしい から です (porque estoy ocupado). También puedes decir razón + から + resultado en una sola frase. だから (por eso) empieza una frase nueva: しけん が あります。 だから、 べんきょう します.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d96d8bf867",
+   "es": "¿Por qué no vas?",
+   "kinds": [
+    "example"
+   ],
+   "target": "どうして 行きません か？"
+  },
+  {
+   "id": "6caea11b7a",
+   "es": "No voy porque estoy ocupado.",
+   "kinds": [
+    "example"
+   ],
+   "target": "いそがしい から、 行きません。"
+  },
+  {
+   "id": "108bad9c16",
+   "es": "Tengo examen. Por eso estudio.",
+   "kinds": [
+    "example"
+   ],
+   "target": "しけん が あります。 だから、 べんきょう します。"
+  },
+  {
+   "id": "c82d179f13",
+   "es": "Puedes preguntar por qué con どうして o なぜ.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fafb82699c",
+   "es": "Puedes dar la razón con から y unir dos frases con だから.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3413e752fd",
+   "es": "¿Qué significa «どうして»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b8a3b552fe",
+   "es": "¿cómo?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ce08172fe0",
+   "es": "¿cuándo?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c48773eca4",
+   "es": "¿Qué significa «だから»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b90ca02e74",
+   "es": "¿Por qué no vas? — Porque estoy ocupado.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "どうして 行きません か？ — いそがしい から です。"
+  },
+  {
+   "id": "f71ba954fb",
+   "es": "から va justo después de la razón: いそがしい から です (porque estoy ocupado).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "から"
+  },
+  {
+   "id": "d000e572bb",
+   "es": "¿Qué significa «なぜ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bca1c5906f",
+   "es": "quizás",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7a717c9e75",
+   "es": "Disculpe, no entiendo bien japonés.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "すみません、 日本語 が よく わかりません。"
+  },
+  {
+   "id": "60948af445",
+   "es": "わかります (entender) lleva が: 日本語 が わかります. En negativo, わかりません.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "わかりません"
+  },
+  {
+   "id": "6bc6f38cbc",
+   "es": "¿Por qué no comes?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "どうして 食べません か？"
+  },
+  {
+   "id": "4625920608",
+   "es": "¿Por qué estudias japonés? (Responde: porque me gusta el anime.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "どうして 日本語 を べんきょう します か"
+  },
+  {
+   "id": "f17bfc45f7",
+   "es": "ので",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ed7c37b62f",
+   "es": "Dar una razón de forma suave y cortés con ので.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d46b69d38c",
+   "es": "ので también da la razón («como…, porque…»), pero suena más suave y cortés que から: es la que se usa para disculparse o pedir algo. Va después de la forma plana: ふって いる ので, ねつ が ある ので. Con adjetivos -na se agrega な: あんぜんな ので. Con adjetivos -i, nada: さむい ので.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "55d2120209",
+   "es": "Como está lloviendo, no voy.",
+   "kinds": [
+    "example"
+   ],
+   "target": "あめ が ふって いる ので、 行きません。"
+  },
+  {
+   "id": "44c8988c3c",
+   "es": "Este parque es seguro, así que los niños juegan mucho aquí.",
+   "kinds": [
+    "example"
+   ],
+   "target": "この こうえん は あんぜんな ので、 こども が よく あそびます。"
+  },
+  {
+   "id": "67152945e3",
+   "es": "Puedes dar una razón cortés con ので.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7cdc6cfd68",
+   "es": "Puedes decir si algo es seguro, peligroso o necesario.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bffafefdf9",
+   "es": "¿Qué significa «ので»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b1ae18aff2",
+   "es": "¿Qué significa «きけん»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c7d2a4a44f",
+   "es": "Como tengo fiebre, falto a la escuela.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ねつ が ある ので、 がっこう を やすみます。"
+  },
+  {
+   "id": "441fba46be",
+   "es": "ので va pegado después de la razón (ねつ が ある) y antes del resultado. だから, en cambio, empieza una frase nueva.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ので"
+  },
+  {
+   "id": "8e5b0fb2a1",
+   "es": "Esta ciudad es segura, así que de noche también vuelvo caminando.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "この まち は あんぜんな ので、 よる も あるいて かえります。"
+  },
+  {
+   "id": "7516ec10b7",
+   "es": "Con adjetivos -na, ので lleva な: あんぜんな ので.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "あんぜんな"
+  },
+  {
+   "id": "dc6053c2ef",
+   "es": "Para el viaje se necesita efectivo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "りょこう に は げんきん が ひつよう です"
+  },
+  {
+   "id": "a555648f61",
+   "es": "Como hace frío, me quedo en casa.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "さむい ので、 いえ に います。"
+  },
+  {
+   "id": "3449db5929",
+   "es": "Para el viaje, ¿se necesita efectivo? (Responde que sí, que es necesario.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "りょこう に は げんきん が ひつよう です か？"
+  },
+  {
+   "id": "9f0f607398",
+   "es": "と おもいます",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "af133c63c7",
+   "es": "Dar tu opinión con と おもいます, たぶん y きっと.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3968916ac8",
+   "es": "Para decir «creo que…», pon la idea en forma plana y después と おもいます: あめ が ふる と おもいます. Los adjetivos -i van tal cual (たかい と おもいます); los adjetivos -na y los sustantivos llevan だ (しずか だ と おもいます). たぶん es «probablemente» y きっと, «seguro, sin duda». ほんとう es «verdad»: それ は ほんとう です か？",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b0d26c0c28",
+   "es": "Creo que mañana probablemente llueva.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "あした は たぶん あめ が ふる と おもいます。"
+  },
+  {
+   "id": "7861b7f7a5",
+   "es": "Creo que Kenta seguro viene.",
+   "kinds": [
+    "example"
+   ],
+   "target": "けんた さん は きっと 来る と おもいます。"
+  },
+  {
+   "id": "2ed1194ddb",
+   "es": "Puedes dar tu opinión con la forma plana + と おもいます.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "94b8869faf",
+   "es": "Puedes decir qué tan seguro estás con たぶん y きっと.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "33485f5c30",
+   "es": "¿Qué significa «たぶん»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d53c2cbc1b",
+   "es": "¿Qué significa «きっと»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "af519a9a9e",
+   "es": "Creo que esta tienda es cara.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "この みせ は たかい と おもいます。"
+  },
+  {
+   "id": "f7d1f8014c",
+   "es": "Lo que crees va antes de と おもいます: たかい と おもいます.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "と"
+  },
+  {
+   "id": "9f9cb86670",
+   "es": "Creo que esa ciudad es tranquila.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あの まち は しずか だ と おもいます。"
+  },
+  {
+   "id": "613e5437bf",
+   "es": "Con adjetivos -na y sustantivos, antes de と おもいます va だ (la forma plana de です): しずか だ と おもいます.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "だ"
+  },
+  {
+   "id": "0f4ae1ec8e",
+   "es": "¿Qué significa «ほんとう»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1762971000",
+   "es": "mentira",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f480c3e5d3",
+   "es": "pregunta",
+   "kinds": [
+    "exercise.option",
+    "word.accepted"
+   ]
+  },
+  {
+   "id": "db7959c452",
+   "es": "creo que…",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "と おもいます"
+  },
+  {
+   "id": "f3686e2fb8",
+   "es": "¿María viene a la fiesta? (Responde: creo que seguro viene.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "マリア さん は パーティー に 来ます か？"
+  },
+  {
+   "id": "5986f9ff7e",
+   "es": "さんせい？ はんたい？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5f160124aa",
+   "es": "Decir si estás a favor o en contra y si algo es práctico.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "52df233069",
+   "es": "いけん es «opinión»: X さん の いけん は？ Para preguntar qué piensa alguien: どう おもいます か？ Para estar a favor o en contra, la cosa lleva に: その いけん に さんせい です (estoy de acuerdo con esa opinión), くるま に はんたい です (estoy en contra del auto). べんり (práctico, cómodo) y ふべん (poco práctico) son adjetivos -na.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7752cf9c22",
+   "es": "Estoy de acuerdo con esa opinión.",
+   "kinds": [
+    "example"
+   ],
+   "target": "わたし は その いけん に さんせい です。"
+  },
+  {
+   "id": "be6e4ef65a",
+   "es": "Creo que el tren es práctico.",
+   "kinds": [
+    "example"
+   ],
+   "target": "でんしゃ は べんり だ と おもいます。"
+  },
+  {
+   "id": "596c4572a0",
+   "es": "Puedes decir que estás a favor o en contra con に さんせい / はんたい です.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9be0112bcf",
+   "es": "Puedes decir si algo es práctico (べんり) o poco práctico (ふべん).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1901f2b347",
+   "es": "¿Qué significa «いけん»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cdaea446b5",
+   "es": "Estoy de acuerdo con la opinión de Tanaka.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "わたし は 田中 さん の いけん に さんせい です。"
+  },
+  {
+   "id": "c29ef32b46",
+   "es": "さんせい y はんたい llevan に: いけん に さんせい です.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "に"
+  },
+  {
+   "id": "51997077e4",
+   "es": "Como la estación está lejos, esta casa es poco práctica.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "えき が とおい ので、 この いえ は ふべん です。"
+  },
+  {
+   "id": "4599bacc7e",
+   "es": "Tanaka y María conversan sobre los celulares en la escuela.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a2-u10-keitai"
+  },
+  {
+   "id": "4afe51c16e",
+   "es": "¿Qué opina María de usar el celular en la escuela?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u10-keitai"
+  },
+  {
+   "id": "23e0cb42c5",
+   "es": "Está a favor: lo puede usar como diccionario.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u10-keitai"
+  },
+  {
+   "id": "adb4de206c",
+   "es": "Está en contra: los estudiantes juegan.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "538fdfe3ce",
+   "es": "Está en contra: es peligroso.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2c6d439227",
+   "es": "No tiene opinión.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0a18a1dd0c",
+   "es": "María dice «はい、 さんせい です» y explica que con el celular puede mirar el diccionario (じしょ を 見る こと が できる ので、 べんり です).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u10-keitai"
+  },
+  {
+   "id": "f80d50ef04",
+   "es": "¿Por qué está en contra Tanaka?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u10-keitai"
+  },
+  {
+   "id": "e822e8fee1",
+   "es": "Porque hay estudiantes que juegan videojuegos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u10-keitai"
+  },
+  {
+   "id": "523f990bf2",
+   "es": "Porque los celulares son caros.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2124f124ce",
+   "es": "Porque el profesor está en contra.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a544acc391",
+   "es": "Porque el diccionario no es necesario.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2d6ec0453b",
+   "es": "Tanaka dice «はんたい です» y da la razón con から: ゲーム を する 学生 が いる から です.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u10-keitai"
+  },
+  {
+   "id": "ae76117806",
+   "es": "Estoy en contra.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "はんたい です。"
+  },
+  {
+   "id": "e0b965af32",
+   "es": "¿Crees que el tren es práctico? (Responde que sí, que crees que es muy práctico.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "でんしゃ は べんり だ と おもいます か？"
+  },
+  {
+   "id": "b4b88db167",
+   "es": "どう おもいます か？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5cb06e8401",
+   "es": "Entender y dar opiniones con sus razones.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "842080221e",
+   "es": "Una opinión completa tiene la idea y la razón: でんしゃ の ほう が いい と おもいます。 あんぜんな ので. Si no estás seguro, agrega たぶん; si estás muy seguro, きっと. Para preguntar la opinión de otro: どう おもいます か？",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "aacdbd8f24",
+   "es": "Como no pasa el autobús, el auto es necesario.",
+   "kinds": [
+    "example"
+   ],
+   "target": "バス が 来ない ので、 くるま が ひつよう です。"
+  },
+  {
+   "id": "39013bbd3a",
+   "es": "¿Qué opinas?",
+   "kinds": [
+    "example"
+   ],
+   "target": "どう おもいます か？"
+  },
+  {
+   "id": "bd3920b55b",
+   "es": "Puedes entender una opinión y su razón.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8b97534905",
+   "es": "Puedes preguntar por qué y si alguien está a favor o en contra.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2f69943e78",
+   "es": "Suzuki le pregunta a Carlos por sus estudios.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a2-u10-nihongo"
+  },
+  {
+   "id": "215fc35e52",
+   "es": "¿Por qué empezó Carlos a estudiar japonés?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u10-nihongo"
+  },
+  {
+   "id": "42d7efa3ee",
+   "es": "Porque le gusta el anime.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u10-nihongo"
+  },
+  {
+   "id": "a208791df0",
+   "es": "Porque vive en Japón.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b4ef56d5a0",
+   "es": "Porque es fácil.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f3566dc91a",
+   "es": "Porque su madre es japonesa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1320dfdbf7",
+   "es": "Suzuki pregunta «どうして…？» y Carlos responde «アニメ が すきな ので、 はじめました».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u10-nihongo"
+  },
+  {
+   "id": "72dd64a7cb",
+   "es": "¿Va a ir Carlos a Japón el año que viene?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u10-nihongo"
+  },
+  {
+   "id": "84aaf2d91c",
+   "es": "Probablemente sí: quiere estudiar allá.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u10-nihongo"
+  },
+  {
+   "id": "fd151a9c1a",
+   "es": "Seguro que no.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ae2dd77887",
+   "es": "Ya vive en Japón.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e3c9e5a918",
+   "es": "No: el japonés es muy difícil.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "60d8f17eec",
+   "es": "Carlos dice «たぶん 行きます» (probablemente vaya) y que piensa estudiar en el extranjero (りゅうがく したい).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u10-nihongo"
+  },
+  {
+   "id": "da004a598a",
+   "es": "Yui cuenta en una red social qué opina del auto y de la bicicleta.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a2-u10-kuruma"
+  },
+  {
+   "id": "40f42eebde",
+   "es": "¿Por qué Yui necesita un auto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u10-kuruma"
+  },
+  {
+   "id": "2cf22fe0ee",
+   "es": "Porque la estación está lejos y casi no pasan autobuses.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u10-kuruma"
+  },
+  {
+   "id": "2197a4a9e0",
+   "es": "Porque los trenes son caros.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a4c0426d39",
+   "es": "Porque trabaja en otra ciudad.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e7af7705c5",
+   "es": "Porque no le gusta caminar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f7e0993d9b",
+   "es": "Yui escribe que la estación está lejos (えき から とおい) y «バス も あまり 来ない ので、 くるま が ひつよう です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u10-kuruma"
+  },
+  {
+   "id": "8bc92a9787",
+   "es": "¿Qué piensa Kenta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u10-kuruma"
+  },
+  {
+   "id": "cbff5b32d9",
+   "es": "Que la bicicleta es mejor que el auto.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u10-kuruma"
+  },
+  {
+   "id": "2b852efd63",
+   "es": "Que el auto es necesario.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5f135fe7a0",
+   "es": "Que el autobús es práctico.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1b300b0e60",
+   "es": "Que la bicicleta es peligrosa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cea17b5b74",
+   "es": "Kenta está en contra del auto (くるま に はんたい) y cree que la bicicleta es mejor (じてんしゃ の ほう が いい).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u10-kuruma"
+  },
+  {
+   "id": "7551c68f9c",
+   "es": "Tengo examen. Por eso hoy no salgo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "しけん が あります。 だから、 きょう は あそびません。"
+  },
+  {
+   "id": "7d6954c5ff",
+   "es": "だから empieza una frase nueva: «por eso». ので y から van pegados después de la razón, no al principio.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "だから"
+  },
+  {
+   "id": "0b79d86ab4",
+   "es": "¿Por qué estás en contra?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "どうして はんたい です か？"
+  },
+  {
+   "id": "00755f2f99",
+   "es": "¿Crees que Japón es seguro? (Responde que sí, que crees que es muy seguro.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "日本 は あんぜん だ と おもいます か？"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.a2-u10-keitai": {
+   "setting": "Tanaka y María conversan sobre los celulares en la escuela.",
+   "lines": [
+    "田中: マリア さん は がっこう で けいたい を つかう こと に さんせい です か？",
+    "マリア: はい、 さんせい です。 じしょ を 見る こと が できる ので、 べんり です。",
+    "田中: そう です か。 わたし は はんたい です。 ゲーム を する 学生 が いる から です。",
+    "マリア: それ は ほんとう です ね。 でも、 じしょ は ひつよう です よ。",
+    "田中: じゃあ、 あした 先生 に ききましょう。"
+   ]
+  },
+  "ja.stim.a2-u10-nihongo": {
+   "setting": "Suzuki le pregunta a Carlos por sus estudios.",
+   "lines": [
+    "鈴木: カルロス さん は どうして 日本語 を べんきょう して います か？",
+    "カルロス: アニメ が すきな ので、 はじめました。",
+    "鈴木: そう です か。 日本語 は むずかしい です か？",
+    "カルロス: はい、 むずかしい です。 でも、 おもしろい と おもいます。",
+    "鈴木: らいねん、 日本 へ 行きます か？",
+    "カルロス: たぶん 行きます。 りゅうがく したい と おもって います。"
+   ]
+  },
+  "ja.stim.a2-u10-kuruma": {
+   "setting": "Yui cuenta en una red social qué opina del auto y de la bicicleta.",
+   "lines": [
+    "わたし の まち は えき から とおい です。",
+    "バス も あまり 来ない ので、 くるま が ひつよう です。",
+    "でも、 ともだち の けんた さん は くるま に はんたい です。",
+    "けんた さん は じてんしゃ の ほう が いい と おもって います。",
+    "でも、 ふゆ は さむい ので、 わたし は じてんしゃ に はんたい です。",
+    "どう おもいます か？"
+   ]
+  }
+ }
+}

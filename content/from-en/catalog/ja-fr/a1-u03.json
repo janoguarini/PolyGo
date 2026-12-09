@@ -1,0 +1,1120 @@
+{
+ "unit": "a1-u03",
+ "level": "A1",
+ "titleTarget": "なんさい？",
+ "strings": [
+  {
+   "id": "605d6fabef",
+   "es": "Números y edad",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "なんさい？"
+  },
+  {
+   "id": "91fdae297c",
+   "es": "Del 0 al 1000: 一, 十, 二十, 百, 千 y los cambios de sonido. La edad con 〜さい: いっさい, はっさい, じゅっさい.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "d75bc9bba0",
+   "es": "Puedes contar del 0 al 10, decir decenas, cientos y mil, y decir y preguntar la edad.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "d68c526fe9",
+   "es": "Números · 〜さい · なんさい / おいくつ",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "f1478b389b",
+   "es": "Los números japoneses se arman como una suma: 十一 (jūichi) es «diez-uno» = 11; 二十 (nijū), «dos-diez» = 20; 三百 (sanbyaku), «tres-cien» = 300. Algunos cambian de sonido: 三百 sanbyaku, 六百 roppyaku, 八百 happyaku. Para la edad se escribe la cifra + さい: 8さい. Ojo con las lecturas: 1さい issai, 8さい hassai, 10さい jussai. Se pregunta なんさい です か o, con más respeto, おいくつ です か. Los 20 años tienen un nombre propio: はたち.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "6e425e0c5f",
+   "es": "¿Cuántos años tienes? —Tengo 8.",
+   "kinds": [
+    "example"
+   ],
+   "target": "なんさい です か。— 8さい です。"
+  },
+  {
+   "id": "5cefe05da5",
+   "es": "El señor Tanaka tiene 50 años.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "田中 さん は 50さい です。"
+  },
+  {
+   "id": "5ec5746b5f",
+   "es": "¿Qué edad tiene usted?",
+   "kinds": [
+    "example"
+   ],
+   "target": "おいくつ です か。"
+  },
+  {
+   "id": "bf0ec3694e",
+   "es": "uno",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair",
+    "word.accepted"
+   ],
+   "target": "一"
+  },
+  {
+   "id": "c0eb19827a",
+   "es": "Uno, dos, tres.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "一、二、三。"
+  },
+  {
+   "id": "c1299854f2",
+   "es": "dos",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair",
+    "exercise.source",
+    "word.accepted"
+   ],
+   "target": "二"
+  },
+  {
+   "id": "2df13c49f6",
+   "es": "Dos, cuatro, seis, ocho.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "二、四、六、八。"
+  },
+  {
+   "id": "3d5f1d095f",
+   "es": "tres",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair",
+    "word.accepted"
+   ],
+   "target": "三"
+  },
+  {
+   "id": "94d54a8c29",
+   "es": "¡Tres, dos, uno, cero!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "三、二、一、ゼロ！"
+  },
+  {
+   "id": "0b701c8a16",
+   "es": "cuatro",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.source"
+   ],
+   "target": "四"
+  },
+  {
+   "id": "4b6074df1a",
+   "es": "Tres, cuatro, cinco.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "三、四、五。"
+  },
+  {
+   "id": "216e1e3f8f",
+   "es": "cinco",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "五"
+  },
+  {
+   "id": "58f7c01e53",
+   "es": "Cinco, diez, quince.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "五、十、十五。"
+  },
+  {
+   "id": "061b38e441",
+   "es": "seis",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "六"
+  },
+  {
+   "id": "875565b0d8",
+   "es": "Cinco, seis, siete.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "五、六、七。"
+  },
+  {
+   "id": "f9d87cb669",
+   "es": "siete",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair",
+    "exercise.source"
+   ],
+   "target": "七"
+  },
+  {
+   "id": "4b726c7adb",
+   "es": "Seis, siete, ocho.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "六、七、八。"
+  },
+  {
+   "id": "7812878c84",
+   "es": "ocho",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair",
+    "exercise.source"
+   ],
+   "target": "八"
+  },
+  {
+   "id": "432398976e",
+   "es": "Ocho, nueve, diez.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "八、九、十。"
+  },
+  {
+   "id": "2dd0926fc0",
+   "es": "nueve",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "九"
+  },
+  {
+   "id": "6d70fb4ca2",
+   "es": "Siete, ocho, nueve.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "七、八、九。"
+  },
+  {
+   "id": "c1f77d7c22",
+   "es": "diez",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "十"
+  },
+  {
+   "id": "cc3062b854",
+   "es": "Diez, veinte, treinta.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "十、二十、三十。"
+  },
+  {
+   "id": "05a3aa49f9",
+   "es": "cien",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "百"
+  },
+  {
+   "id": "63b0178cc1",
+   "es": "Cien, trescientos, seiscientos.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "百、三百、六百。"
+  },
+  {
+   "id": "5592821008",
+   "es": "mil",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.source"
+   ],
+   "target": "千"
+  },
+  {
+   "id": "f9f5065cb8",
+   "es": "Diez, cien, mil.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "十、百、千。"
+  },
+  {
+   "id": "976393f9a9",
+   "es": "cero",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ゼロ"
+  },
+  {
+   "id": "094a043df4",
+   "es": "Cero, uno, dos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ゼロ、一、二。"
+  },
+  {
+   "id": "1aafe866ba",
+   "es": "¿cuántos años?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "なんさい"
+  },
+  {
+   "id": "f7030da54c",
+   "es": "¿Cuántos años tiene Yui?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "ゆい さん は なんさい です か。"
+  },
+  {
+   "id": "155187a190",
+   "es": "años (de edad)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "さい"
+  },
+  {
+   "id": "1d4db93899",
+   "es": "Tengo 25 años.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "わたし は 25さい です。"
+  },
+  {
+   "id": "64b4a69a64",
+   "es": "¿qué edad? (cortés)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "おいくつ"
+  },
+  {
+   "id": "2b98fe3574",
+   "es": "¿Qué edad tiene el señor Tanaka?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "田中 さん は おいくつ です か。"
+  },
+  {
+   "id": "535aba863d",
+   "es": "ゼロ, 一, 二, 三: del 0 al 5",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c4e12c20ab",
+   "es": "Contar del 0 al 5.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "be55254ade",
+   "es": "Los números del 1 al 5: 一 (ichi), 二 (ni), 三 (san), 四 (yon), 五 (go). El cero es ゼロ (zero), en katakana porque viene del inglés. Los números se escriben en kanji, unos caracteres chinos muy simples: 一 es una raya, 二 dos rayas, 三 tres. El 4 también se puede leer し (shi), pero suena como «muerte» y en la vida diaria se prefiere よん.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c54efbe13d",
+   "es": "Puedes contar del 0 al 5 en japonés.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6bc3684b66",
+   "es": "Puedes reconocer los kanji 一, 二, 三, 四 y 五.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3f37def79b",
+   "es": "¿Qué significa «一»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "85d5b8e212",
+   "es": "¿Qué significa «四»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b6960e9274",
+   "es": "四 se lee よん; し también existe, pero se evita porque suena como «muerte».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "四"
+  },
+  {
+   "id": "2194c50b51",
+   "es": "Uno, dos, tres, cuatro, cinco.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "一、二、三、四、五。"
+  },
+  {
+   "id": "fc03f8b2c7",
+   "es": "¿Qué significa «ゼロ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "02694a5f66",
+   "es": "六, 七, 八, 九, 十: del 6 al 10",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "372bf23733",
+   "es": "Contar del 6 al 10.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7a20388f37",
+   "es": "Del 6 al 10: 六 (roku), 七 (nana), 八 (hachi), 九 (kyū), 十 (jū). El 7 también se lee しち (shichi), pero nana se entiende mejor. El 9 también puede ser く (ku), que suena como «sufrimiento», así que se dice きゅう. Las rayitas de kyū y jū marcan una vocal larga: «kyuu», «juu».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e40f4edf69",
+   "es": "Seis, siete, ocho, nueve, diez.",
+   "kinds": [
+    "example"
+   ],
+   "target": "六、七、八、九、十。"
+  },
+  {
+   "id": "5e76de231f",
+   "es": "Diez, nueve, ocho.",
+   "kinds": [
+    "example"
+   ],
+   "target": "十、九、八。"
+  },
+  {
+   "id": "0162b70bf7",
+   "es": "Puedes contar del 6 al 10.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5f2e65449e",
+   "es": "Sabes que 七 se dice nana y 九, kyū.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "abac0acd27",
+   "es": "¿Qué significa «六»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "13706b1dd4",
+   "es": "¿Qué significa «九»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "97f6ecc58f",
+   "es": "九 se lee きゅう; く también existe, pero se evita.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "九"
+  },
+  {
+   "id": "71c867e463",
+   "es": "Siete, ocho, nueve, diez.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "七、八、九、十。"
+  },
+  {
+   "id": "29d8aadbc7",
+   "es": "二十, 百, 千: números grandes",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d18375fa03",
+   "es": "Decir decenas, cientos y mil.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f18246fb6b",
+   "es": "Los números grandes se arman como una suma de bloques. 十一 = diez + uno = 11; 十五 = 15. 二十 = dos-diez = 20; 五十 = 50. 百 (hyaku) es cien: 三百 = 300. 千 (sen) es mil. Atención a los cambios de sonido: 三百 sanbyaku, 六百 roppyaku, 八百 happyaku. No se dice «un cien» ni «un mil»: 百 y 千 solos.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4509de9ca9",
+   "es": "Puedes armar números con decenas y cientos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1090c664bb",
+   "es": "Sabes que 三百, 六百 y 八百 cambian de sonido.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c6ee8315f2",
+   "es": "¿Qué significa «百»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "db47910a5b",
+   "es": "¿Qué significa «千»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "200651a8b2",
+   "es": "once",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "十一"
+  },
+  {
+   "id": "5a60571c09",
+   "es": "veinte",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "二十"
+  },
+  {
+   "id": "4a09b38890",
+   "es": "cincuenta",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "五十"
+  },
+  {
+   "id": "95bf36feb5",
+   "es": "Diez, veinte, treinta, cuarenta, cincuenta.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "十、二十、三十、四十、五十。"
+  },
+  {
+   "id": "e64f07bac7",
+   "es": "¿Qué significa «六百»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e0f3ac9475",
+   "es": "seiscientos",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "六百"
+  },
+  {
+   "id": "6a1637820b",
+   "es": "sesenta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f4a695b608",
+   "es": "seis mil",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b2feac371b",
+   "es": "dieciséis",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b5e700d1a7",
+   "es": "ろっぴゃく: ろく + ひゃく cambia de sonido, como さんびゃく (300) y はっぴゃく (800).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "六百"
+  },
+  {
+   "id": "ee2f16370b",
+   "es": "¿Qué significa «九十»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f83f490a66",
+   "es": "noventa",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "九十"
+  },
+  {
+   "id": "accb35887e",
+   "es": "diecinueve",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b2acc317b6",
+   "es": "novecientos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "339681cc79",
+   "es": "九十 = nueve-diez = 90. Diecinueve sería 十九.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "九十"
+  },
+  {
+   "id": "4f67642c07",
+   "es": "quince",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "十五"
+  },
+  {
+   "id": "e69e6e2d18",
+   "es": "なんさい です か",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6a30cebf57",
+   "es": "Decir y preguntar la edad.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "89de8ddf75",
+   "es": "La edad se dice con la cifra + さい: 8さい です («tengo 8 años»). Algunas cambian de sonido: 1さい issai, 8さい hassai, 10さい jussai. Para preguntar: なんさい です か («¿cuántos años tienes?»). Con un adulto o alguien mayor es más amable おいくつ です か («¿qué edad tiene?»). Los 20 años tienen un nombre propio: はたち.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0c9723320e",
+   "es": "¿Cuántos años tienes? —Tengo 10.",
+   "kinds": [
+    "example"
+   ],
+   "target": "なんさい です か。— 10さい です。"
+  },
+  {
+   "id": "a8b96aa529",
+   "es": "¿Qué edad tiene? —Tengo 25.",
+   "kinds": [
+    "example"
+   ],
+   "target": "おいくつ です か。— 25さい です。"
+  },
+  {
+   "id": "4373a8aa3f",
+   "es": "Puedes decir tu edad con la cifra + さい.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "597b54ad2a",
+   "es": "Puedes preguntar la edad con なんさい o おいくつ.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "38feee4330",
+   "es": "¿Qué significa «なんさい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e1840cec3a",
+   "es": "¿de dónde?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e0abb8cd46",
+   "es": "¿Qué significa «おいくつ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e3726aef79",
+   "es": "¿dónde?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b5822b35bb",
+   "es": "¿qué?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5c17d06263",
+   "es": "おいくつ es la forma amable de preguntar la edad a un adulto.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "おいくつ"
+  },
+  {
+   "id": "2523307035",
+   "es": "Tengo diez años.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "わたし は 10さい です。"
+  },
+  {
+   "id": "49c9cec59e",
+   "es": "10さい se lee じゅっさい; 1さい, いっさい; 8さい, はっさい.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "10さい"
+  },
+  {
+   "id": "2634bed34b",
+   "es": "En el parque, el señor Yamada conversa con un niño.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u3-kouen"
+  },
+  {
+   "id": "c62d7b8640",
+   "es": "けんた",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "ja.stim.a1-u3-kouen"
+  },
+  {
+   "id": "29597b493b",
+   "es": "¿Cuántos años tiene Kenta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u3-kouen"
+  },
+  {
+   "id": "61b26e4420",
+   "es": "Ocho.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u3-kouen"
+  },
+  {
+   "id": "5e776bf16d",
+   "es": "Cuatro.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4c970b5d49",
+   "es": "Dieciocho.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fe25bc2aa5",
+   "es": "Diez.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a9ee46b56c",
+   "es": "Kenta responde «8さい です» (はっさい).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u3-kouen"
+  },
+  {
+   "id": "fc0822c061",
+   "es": "¿Qué le pregunta primero el señor Yamada?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u3-kouen"
+  },
+  {
+   "id": "0a3af7f4c0",
+   "es": "Su nombre.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u3-kouen"
+  },
+  {
+   "id": "b4436c4354",
+   "es": "Su edad.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "503a578788",
+   "es": "De dónde es.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "060efb8ec5",
+   "es": "Si es estudiante.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bbc6deae49",
+   "es": "Primero pregunta «おなまえ は？» y después «なんさい です か».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u3-kouen"
+  },
+  {
+   "id": "d2733a11cb",
+   "es": "Sakura tiene 7 años.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "さくら さん は 7さい です"
+  },
+  {
+   "id": "605ba56385",
+   "es": "Tengo 30 años.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "30さい です。"
+  },
+  {
+   "id": "77e6a12769",
+   "es": "¿Qué edad tiene usted? (Responde que tienes 25 años.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "おいくつ です か。"
+  },
+  {
+   "id": "d4f3fdccc4",
+   "es": "Números y edades",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c5ff7f3acf",
+   "es": "Entender edades y números en una presentación.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "503d3c097a",
+   "es": "En una presentación se puede agregar la edad después del nombre y del país: 22さい です. Fíjate en la diferencia entre 8さい (hassai) y 18さい (jūhassai): el 10 de adelante se dice jū. Los 20 años son はたち, una edad especial en Japón: es la mayoría de edad y se celebra en enero.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "997dfa751f",
+   "es": "Sofía tiene 18 años.",
+   "kinds": [
+    "example"
+   ],
+   "target": "ソフィア さん は 18さい です。"
+  },
+  {
+   "id": "1a524260ea",
+   "es": "Carlos tiene 20 años.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "カルロス さん は はたち です。"
+  },
+  {
+   "id": "64eafb9862",
+   "es": "Puedes entender la edad de alguien en una presentación.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c8e1c7c62d",
+   "es": "Puedes decir que alguien tiene 20 años con はたち.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4acb0ae5dc",
+   "es": "Sofía se presenta en el grupo de su clase de japonés.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u3-sofia"
+  },
+  {
+   "id": "8b2084ddd0",
+   "es": "¿Cuántos años tiene Sofía?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u3-sofia"
+  },
+  {
+   "id": "34f4c39557",
+   "es": "Veintidós.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u3-sofia"
+  },
+  {
+   "id": "0fd3627ae5",
+   "es": "Doce.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6975d8dc8a",
+   "es": "Veinte.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1d8355504c",
+   "es": "Dos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f7c0d0d830",
+   "es": "Escribe «22さい です» (にじゅうにさい).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u3-sofia"
+  },
+  {
+   "id": "3cb0ec6fd5",
+   "es": "¿Quién es la señora Suzuki?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u3-sofia"
+  },
+  {
+   "id": "2b0cee107b",
+   "es": "La profesora de la clase.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u3-sofia"
+  },
+  {
+   "id": "4040db9759",
+   "es": "Una estudiante de Colombia.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e1d374d129",
+   "es": "Una amiga de 22 años.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7ad68186db",
+   "es": "Sofía escribe «先生 は 鈴木 さん です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u3-sofia"
+  },
+  {
+   "id": "ae1cf13194",
+   "es": "Para la edad de 20 años se dice はたち. 二十 solo es el número.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "はたち"
+  },
+  {
+   "id": "75aec90092",
+   "es": "María tiene 33 años.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "マリア さん は 33さい です"
+  },
+  {
+   "id": "4cb1651d00",
+   "es": "¿Cuántos años tienes? (Responde que tienes 18.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "なんさい です か。"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.a1-u3-kouen": {
+   "setting": "En el parque, el señor Yamada conversa con un niño.",
+   "lines": [
+    "山田: こんにちは。おなまえ は？",
+    "けんた: けんた です。",
+    "山田: けんた さん は なんさい です か。",
+    "けんた: 8さい です。",
+    "山田: そう です か。"
+   ]
+  },
+  "ja.stim.a1-u3-sofia": {
+   "setting": "Sofía se presenta en el grupo de su clase de japonés.",
+   "lines": [
+    "はじめまして。",
+    "わたし は ソフィア です。",
+    "コロンビア から です。",
+    "22さい です。",
+    "学生 です。",
+    "先生 は 鈴木 さん です。",
+    "鈴木 さん は 日本人 です。"
+   ]
+  }
+ }
+}

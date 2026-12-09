@@ -129,6 +129,19 @@ const COURSES = [
     word: ['zhf-xie-xie', /merci/i],
     publish: '20270317120200_publish_zh_from_fr.sql',
   },
+  // Japonés para francófonos (20270318120000_ja_from_fr_course.sql).
+  {
+    code: 'ja-from-fr',
+    target: 'ja',
+    source: 'fr',
+    prefix: 'jaf',
+    levels: [['A1', 16], ['A2', 12], ['B1', 12]],
+    lessons: 460,
+    words: 648,
+    exercises: 3938,
+    word: ['jaf-arigatou-gozaimasu', /merci/i],
+    publish: '20270318120200_publish_ja_from_fr.sql',
+  },
 ];
 
 async function levelsOf(db, { code, target, prefix }) {

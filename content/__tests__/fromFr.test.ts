@@ -12,7 +12,7 @@ import { targetSource } from '../from-en/sources';
 import { fromEnSql } from '../../scripts/build-from-en-sql';
 
 /**
- * Cursos para francófonos (docs/FROM_EN.md §6): el español, el italiano, el portugués y el chino de siempre con el apoyo en
+ * Cursos para francófonos (docs/FROM_EN.md §6): el español, el italiano, el portugués, el chino y el japonés de siempre con el apoyo en
  * francés.
  */
 
@@ -22,6 +22,8 @@ const CASES: {
   name: string;
   migration: string;
   writing: typeof ES_FROM_FR_WRITING_TASKS;
+  /** Sin curso en shared/courses.ts: el japonés sigue oculto en la app (como ja-from-en). */
+  notInApp?: boolean;
 }[] = [
   {
     key: 'es-fr',
@@ -51,9 +53,17 @@ const CASES: {
     migration: '20270317120100_zh_from_fr.sql',
     writing: ZH_FROM_FR_WRITING_TASKS,
   },
+  {
+    key: 'ja-fr',
+    units: 40,
+    name: 'japonais',
+    migration: '20270318120100_ja_from_fr.sql',
+    writing: [],
+    notInApp: true,
+  },
 ];
 
-describe.each(CASES)('$key (content/from-en)', ({ key, units, name, migration, writing }) => {
+describe.each(CASES)('$key (content/from-en)', ({ key, units, name, migration, writing, notInApp }) => {
   const { namespace: ns, code } = courseSpec(key);
   const course = fromEnCourse(key);
   const lessons = course.path.flatMap((p) => p.lessons);
@@ -116,6 +126,10 @@ describe.each(CASES)('$key (content/from-en)', ({ key, units, name, migration, w
   });
 
   it('el curso está oculto en la app y con apoyo en francés', () => {
+    if (notInApp) {
+      expect(ALL_COURSES.some((x) => x.code === code || x.target === 'ja')).toBe(false);
+      return;
+    }
     const c = ALL_COURSES.find((x) => x.code === code)!;
     expect([c.source, c.status, c.isDefault]).toEqual(['fr', 'hidden', false]);
     expect(COURSES.some((x) => x.code === code)).toBe(false);

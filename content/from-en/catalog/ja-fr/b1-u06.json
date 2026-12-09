@@ -1,0 +1,1537 @@
+{
+ "unit": "b1-u06",
+ "level": "B1",
+ "titleTarget": "さいふを ぬすまれました",
+ "strings": [
+  {
+   "id": "0d6244ca88",
+   "es": "Lo que me pasó",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "さいふを ぬすまれました"
+  },
+  {
+   "id": "eb7fc6abf1",
+   "es": "Contar lo que te pasó: te regañaron o te elogiaron, te robaron, te pisaron, te agarró la lluvia. La voz pasiva con に, la pasiva de lo que es tuyo (さいふ を ぬすまれました) y la pasiva de molestia, que el español no tiene.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "6ed9f41da3",
+   "es": "Puedes contar cosas que te pasaron con la voz pasiva, decir quién lo hizo con に, explicar un robo o una pérdida y avisar a alguien que tenga cuidado.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "8f37db8fa2",
+   "es": "Voz pasiva · X に (agente) · pasiva de molestia",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "8221a00c82",
+   "es": "La pasiva cuenta algo desde quien lo recibe. Godan: la forma ない sin ない + れる (しからない → しかられる, ぬすまない → ぬすまれる, よばない → よばれる); ichidan: る → られる (ほめる → ほめられる); する → される y 来る → 来られる. Se conjuga como un verbo ichidan: しかられました, しかられて. Quien hace la acción lleva に: 先生 に ほめられました (el profesor me elogió). Si te quitan o dañan algo tuyo, la cosa lleva を y tú eres el sujeto: どろぼう に さいふ を ぬすまれました (no «わたし の さいふ が»). Con verbos que no llevan objeto, la pasiva dice que algo te afectó y te molestó: あめ に ふられました (me agarró la lluvia), いぬ に なかれました.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "921b1073bf",
+   "es": "Mi jefe me regañó.",
+   "kinds": [
+    "example"
+   ],
+   "target": "じょうし に しかられました。"
+  },
+  {
+   "id": "3c7bd2b563",
+   "es": "Un ladrón me robó la billetera.",
+   "kinds": [
+    "example"
+   ],
+   "target": "どろぼう に さいふ を ぬすまれました。"
+  },
+  {
+   "id": "b4df38650c",
+   "es": "Al volver, me agarró la lluvia.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "かえる とき、 あめ に ふられました。"
+  },
+  {
+   "id": "71cc6240cf",
+   "es": "regañar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "しかります"
+  },
+  {
+   "id": "145fddb9d5",
+   "es": "retar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "しかります"
+  },
+  {
+   "id": "99cfae80fa",
+   "es": "reprender",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "しかります"
+  },
+  {
+   "id": "f1a9fba794",
+   "es": "Mi padre regaña mucho a mi hermano menor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ちち は よく おとうと を しかります。"
+  },
+  {
+   "id": "e5f876ecdf",
+   "es": "elogiar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ほめます"
+  },
+  {
+   "id": "a7841be00b",
+   "es": "felicitar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ほめます"
+  },
+  {
+   "id": "1d94f5380f",
+   "es": "alabar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ほめます"
+  },
+  {
+   "id": "2b308d93f3",
+   "es": "El profesor me elogió.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "先生 に ほめられました。"
+  },
+  {
+   "id": "19be68581d",
+   "es": "robar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "ぬすみます"
+  },
+  {
+   "id": "6d239c4118",
+   "es": "El ladrón robó la billetera.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "どろぼう が さいふ を ぬすみました。"
+  },
+  {
+   "id": "193b4af6fa",
+   "es": "monedero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "さいふ"
+  },
+  {
+   "id": "b7a87e88cf",
+   "es": "Perdí la billetera.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "さいふ を なくしました。"
+  },
+  {
+   "id": "22c39a6780",
+   "es": "policía",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "けいさつ"
+  },
+  {
+   "id": "78a098ce46",
+   "es": "Llamé enseguida a la policía.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "すぐ けいさつ を よびました。"
+  },
+  {
+   "id": "77ed8dee91",
+   "es": "ladrón",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "どろぼう"
+  },
+  {
+   "id": "27db67a908",
+   "es": "ladrona",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "どろぼう"
+  },
+  {
+   "id": "cc5260a73f",
+   "es": "Un ladrón me robó el bolso.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "どろぼう に かばん を ぬすまれました。"
+  },
+  {
+   "id": "d141b40c5c",
+   "es": "pisar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ふみます"
+  },
+  {
+   "id": "daf4d8b181",
+   "es": "En el tren me pisaron el pie.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "でんしゃ で あし を ふまれました。"
+  },
+  {
+   "id": "23a86cb580",
+   "es": "romper",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "こわします"
+  },
+  {
+   "id": "a45414385e",
+   "es": "descomponer",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "こわします"
+  },
+  {
+   "id": "e13cbcba70",
+   "es": "estropear",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "こわします"
+  },
+  {
+   "id": "665edb3e99",
+   "es": "Mi hermano menor rompió mi reloj.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "おとうと が わたし の とけい を こわしました。"
+  },
+  {
+   "id": "50a11d1d70",
+   "es": "enojarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "おこります"
+  },
+  {
+   "id": "091c70da96",
+   "es": "enfadarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "おこります"
+  },
+  {
+   "id": "069df24128",
+   "es": "Llegué tarde y mi padre se enojó conmigo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ちこく して、 ちち に おこられました。"
+  },
+  {
+   "id": "2734b0d9c7",
+   "es": "llamar (a alguien)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "よびます"
+  },
+  {
+   "id": "93984397fb",
+   "es": "llamar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "よびます"
+  },
+  {
+   "id": "770eae3bd2",
+   "es": "invitar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "よびます"
+  },
+  {
+   "id": "521d707bf2",
+   "es": "En el hospital me llamaron por mi nombre.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "びょういん で なまえ を よばれました。"
+  },
+  {
+   "id": "9c32f86736",
+   "es": "perder (algo)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "なくします"
+  },
+  {
+   "id": "23ae237186",
+   "es": "perder",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "なくします"
+  },
+  {
+   "id": "9b19128a93",
+   "es": "extraviar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "なくします"
+  },
+  {
+   "id": "d2a9a0a1bb",
+   "es": "Ayer perdí el paraguas.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "きのう かさ を なくしました。"
+  },
+  {
+   "id": "ac71105143",
+   "es": "incidente",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "じけん"
+  },
+  {
+   "id": "0a1db1c356",
+   "es": "suceso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "じけん"
+  },
+  {
+   "id": "940e232682",
+   "es": "caso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "じけん"
+  },
+  {
+   "id": "24a159d262",
+   "es": "Hubo un incidente cerca de la estación.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "えき の ちかく で じけん が ありました。"
+  },
+  {
+   "id": "96acdf60ee",
+   "es": "estar en apuros",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "こまります"
+  },
+  {
+   "id": "3d10e5fe17",
+   "es": "tener un problema",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "こまります"
+  },
+  {
+   "id": "1e1d74487e",
+   "es": "no saber qué hacer",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "こまります"
+  },
+  {
+   "id": "9b10164d42",
+   "es": "No tenía la billetera y estaba en apuros.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "さいふ が なくて、 こまりました。"
+  },
+  {
+   "id": "2f8e9f9a90",
+   "es": "terrible, cruel",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ひどい"
+  },
+  {
+   "id": "fcfebb572f",
+   "es": "terrible",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ひどい"
+  },
+  {
+   "id": "b4ca32d7b0",
+   "es": "cruel",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ひどい"
+  },
+  {
+   "id": "a26d8b8ab6",
+   "es": "horrible",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ひどい"
+  },
+  {
+   "id": "569b9f9757",
+   "es": "Hoy hace un tiempo terrible, ¿no?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "きょう は ひどい てんき です ね。"
+  },
+  {
+   "id": "389d2b6d9d",
+   "es": "molestia",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "めいわく"
+  },
+  {
+   "id": "617645408d",
+   "es": "molesto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "めいわく"
+  },
+  {
+   "id": "2ecebcd92a",
+   "es": "fastidio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "めいわく"
+  },
+  {
+   "id": "07748301e6",
+   "es": "No causes molestias a los vecinos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "となり の ひと に めいわく を かけないで ください。"
+  },
+  {
+   "id": "79c1a154c0",
+   "es": "cuidado, advertencia",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ちゅうい"
+  },
+  {
+   "id": "7bfdd2cfee",
+   "es": "cuidado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ちゅうい"
+  },
+  {
+   "id": "f4ef4c7a73",
+   "es": "advertencia",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ちゅうい"
+  },
+  {
+   "id": "fb888ccece",
+   "es": "atención",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ちゅうい"
+  },
+  {
+   "id": "599d84064c",
+   "es": "Ten cuidado con los autos.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "くるま に ちゅうい して ください。"
+  },
+  {
+   "id": "4e8b43a496",
+   "es": "先生 に ほめられました",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "14197a2381",
+   "es": "Contar que te regañaron, te elogiaron o te llamaron, con la pasiva y に.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f8a46d0609",
+   "es": "La pasiva cuenta algo desde quien lo recibe. En los verbos godan, toma la forma ない sin ない y agrega れる: しからない → しかられる (ser regañado), よばない → よばれる. En los ichidan, る → られる: ほめる → ほめられる. Después se conjuga como un verbo ichidan: しかられました, ほめられて. Quien hace la acción lleva に: 先生 に ほめられました (el profesor me elogió).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9bbb23f03e",
+   "es": "Llegué tarde y mi jefe me regañó.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "ちこく して、 じょうし に しかられました。"
+  },
+  {
+   "id": "2d40a9a149",
+   "es": "Puedes formar la pasiva de los verbos godan e ichidan.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "31228b9093",
+   "es": "Puedes decir quién hizo la acción con に.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a3e74fb38d",
+   "es": "¿Qué significa «しかります»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fec778688d",
+   "es": "¿Qué significa «ほめます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2baa5f994d",
+   "es": "En la pasiva, quien hace la acción lleva に: 先生 に ほめられました.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "に"
+  },
+  {
+   "id": "842e9abaf7",
+   "es": "Lo recibo yo y el jefe lleva に: pasiva. しからない → しかられる → しかられました.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "しかられました"
+  },
+  {
+   "id": "cdc9d54930",
+   "es": "よぶ es godan: よばない → よばれる → よばれました (me llamaron).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "よばれました"
+  },
+  {
+   "id": "e2b3905507",
+   "es": "Olvidé la tarea y el profesor me regañó.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "しゅくだい を わすれて 先生 に しかられました"
+  },
+  {
+   "id": "8c296ed0fd",
+   "es": "Mi jefe me elogió.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "じょうし に ほめられました。"
+  },
+  {
+   "id": "ecdbff1c93",
+   "es": "De niño, ¿te regañaban mucho? (Responde: sí, mi madre me regañaba mucho.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "こども の とき、 よく しかられました か？"
+  },
+  {
+   "id": "811b9340c9",
+   "es": "さいふ を ぬすまれました",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "00991886c8",
+   "es": "Contar un robo con la pasiva de lo que es tuyo (X に Y を 〜られました).",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f1589891bc",
+   "es": "Si alguien te quita o te daña algo tuyo, en japonés el sujeto eres tú y la cosa lleva を: (わたし は) どろぼう に さいふ を ぬすまれました (un ladrón me robó la billetera). No se dice «わたし の さいふ が ぬすまれました» para contar lo que te pasó a ti. ぬすむ → ぬすまれる. Para pedir ayuda: けいさつ を よんで ください.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a1faff7a18",
+   "es": "Llama enseguida a la policía.",
+   "kinds": [
+    "example"
+   ],
+   "target": "すぐ けいさつ を よんで ください。"
+  },
+  {
+   "id": "f76da15f38",
+   "es": "Puedes contar que te robaron algo con 〜を ぬすまれました.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "77817e8239",
+   "es": "Puedes pedir que llamen a la policía.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d928c6fae1",
+   "es": "¿Qué significa «さいふ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "915c6b6969",
+   "es": "En el tren me robaron la billetera.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "でんしゃ の なか で さいふ を ぬすまれました。"
+  },
+  {
+   "id": "479b0920ca",
+   "es": "Lo que te quitaron lleva を y el sujeto eres tú: さいふ を ぬすまれました.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "を"
+  },
+  {
+   "id": "939f25594f",
+   "es": "María va a la policía porque le robaron la billetera. La atiende el agente Yamada.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u6-saifu"
+  },
+  {
+   "id": "4708d14246",
+   "es": "¿Dónde le robaron la billetera a María?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u6-saifu"
+  },
+  {
+   "id": "d2ebbf3975",
+   "es": "En una tienda de conveniencia cerca de la estación.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u6-saifu"
+  },
+  {
+   "id": "b7c90ca6db",
+   "es": "En el tren.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ebacd71716",
+   "es": "En el hotel.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "24c89862b5",
+   "es": "En la calle, frente al banco.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d53ec5d8f5",
+   "es": "A «どこ で ぬすまれました か？» María responde «えき の ちかく の コンビニ です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u6-saifu"
+  },
+  {
+   "id": "8b6e7fd092",
+   "es": "¿Qué había en la billetera?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u6-saifu"
+  },
+  {
+   "id": "d2fd904bec",
+   "es": "Efectivo y una tarjeta.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u6-saifu"
+  },
+  {
+   "id": "7af7aa2f6c",
+   "es": "El pasaporte.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "df859c51b3",
+   "es": "Efectivo y el pasaporte.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "18d13debf6",
+   "es": "Solo una tarjeta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "00c72a9d57",
+   "es": "María dice «げんきん と カード です» y aclara que el pasaporte está en el hotel.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u6-saifu"
+  },
+  {
+   "id": "fa9ed30f1a",
+   "es": "¡Llama enseguida a la policía!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "すぐ けいさつ を よんで ください！"
+  },
+  {
+   "id": "8830497b26",
+   "es": "Me robaron la billetera.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "さいふ を ぬすまれました。"
+  },
+  {
+   "id": "80e6a4a806",
+   "es": "¿Qué te pasó? (Responde: me robaron la billetera en la estación.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "どう しました か？"
+  },
+  {
+   "id": "6158832e1d",
+   "es": "あし を ふまれました",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1b328945b6",
+   "es": "Contar que te pisaron o te rompieron algo, y distinguirlo de perder algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d494e2e801",
+   "es": "La misma pasiva sirve para el cuerpo y las cosas: あし を ふまれました (me pisaron el pie), おとうと に とけい を こわされました (mi hermano me rompió el reloj). こわす → こわされる. なくします (perder algo) es activo: si nadie te lo quitó, さいふ を なくしました. じけん es un incidente, algo que pasó y que la policía investiga.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d7e989911e",
+   "es": "Puedes contar que te pisaron o te rompieron algo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bdbb6be5e5",
+   "es": "Puedes distinguir entre perder algo (なくしました) y que te lo roben (ぬすまれました).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6cf1740757",
+   "es": "¿Qué significa «なくします»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "021181d13e",
+   "es": "buscar",
+   "kinds": [
+    "exercise.option",
+    "word.accepted"
+   ]
+  },
+  {
+   "id": "3805b0ad3c",
+   "es": "¿Qué significa «こわします»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "df348514de",
+   "es": "arreglar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5dca41c2b2",
+   "es": "Me lo hicieron a mí: pasiva. ふむ → ふまない → ふまれる → ふまれました.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ふまれました"
+  },
+  {
+   "id": "eef1c1f2e9",
+   "es": "Perdí la billetera. No está en ningún lado.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "さいふ を なくしました。 どこ に も ありません。"
+  },
+  {
+   "id": "5dca7941c0",
+   "es": "Ayer hubo un incidente cerca de la estación. Vino mucha policía.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "きのう えき の ちかく で じけん が ありました。 けいさつ が たくさん 来ました。"
+  },
+  {
+   "id": "c23e26a307",
+   "es": "¿Qué le pide el agente Yamada a María?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u6-saifu"
+  },
+  {
+   "id": "57215c7f32",
+   "es": "Que llame enseguida a la compañía de la tarjeta.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u6-saifu"
+  },
+  {
+   "id": "aaa9dc7575",
+   "es": "Que vuelva a la tienda.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2f2da03e30",
+   "es": "Que busque el pasaporte en el hotel.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5ea2a53dc1",
+   "es": "Que llame a un amigo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "17c1dc21d5",
+   "es": "Yamada dice «カード の かいしゃ に も すぐ でんわ して ください».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u6-saifu"
+  },
+  {
+   "id": "a644cb6e88",
+   "es": "¿Qué le pasó a tu reloj? (Responde: mi hermano menor me lo rompió.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "とけい は どう しました か？"
+  },
+  {
+   "id": "504268ba94",
+   "es": "あめ に ふられました",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "0fb94ccc42",
+   "es": "Contar algo que te molestó con la pasiva de molestia y quejarte con ひどい y こまります.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7974239d36",
+   "es": "En japonés también se usa la pasiva con verbos sin objeto para decir que algo te afectó y te molestó: あめ に ふられました (me agarró la lluvia), いぬ に なかれて、 ねられませんでした (el perro lloró y no pude dormir). El español no tiene esta forma. Para quejarte: ひどい です (es terrible), こまりました (estaba en apuros, no sabía qué hacer) y めいわく です (es una molestia).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2790e444e4",
+   "es": "No tenía paraguas y no sabía qué hacer.",
+   "kinds": [
+    "example"
+   ],
+   "target": "かさ が なくて、 こまりました。"
+  },
+  {
+   "id": "ca67f2baa7",
+   "es": "Puedes contar que algo te molestó con la pasiva de molestia.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8185e03a62",
+   "es": "Puedes quejarte con ひどい, こまります y めいわく.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "52fc091afb",
+   "es": "¿Qué significa «ひどい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "206f676d94",
+   "es": "¿Qué significa «めいわく»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4c733765f4",
+   "es": "ayuda",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "164a26de78",
+   "es": "Pasiva de molestia: lo que te afectó lleva に. あめ に ふられました (la lluvia «me cayó encima»).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "に"
+  },
+  {
+   "id": "73ee5b780e",
+   "es": "No tenía paraguas y estaba en apuros.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "かさ が なくて、 こまりました。"
+  },
+  {
+   "id": "84f0ac97b1",
+   "es": "Yui encuentra a su amigo Daisuke muy desanimado.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u6-geemu"
+  },
+  {
+   "id": "171bacbe39",
+   "es": "¿Qué le pasó a Daisuke?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u6-geemu"
+  },
+  {
+   "id": "7bc84e7f49",
+   "es": "Su hermano menor le rompió el videojuego.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u6-geemu"
+  },
+  {
+   "id": "b47bb5d6e5",
+   "es": "Perdió el videojuego.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7a7f8b0c29",
+   "es": "Le robaron el videojuego.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9783012bc9",
+   "es": "Su madre lo regañó.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9b31b5929e",
+   "es": "Daisuke dice «おとうと に ゲーム を こわされた»: pasiva, el hermano se lo rompió. La madre regañó al hermano, no a él.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u6-geemu"
+  },
+  {
+   "id": "4be86a35bf",
+   "es": "¿Qué le propone Yui?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u6-geemu"
+  },
+  {
+   "id": "5671cae083",
+   "es": "Pedir uno nuevo de regalo de cumpleaños.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u6-geemu"
+  },
+  {
+   "id": "2adfd3bb55",
+   "es": "Comprar uno nuevo mañana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f72ff79e89",
+   "es": "Llamar a la policía.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8295b9f297",
+   "es": "Arreglarlo juntos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b94909d299",
+   "es": "Daisuke no tiene dinero (おかね が ない) y Yui propone «たんじょうび に もらえば？».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u6-geemu"
+  },
+  {
+   "id": "48cbe59d1b",
+   "es": "Me agarró la lluvia.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "あめ に ふられました。"
+  },
+  {
+   "id": "12423a9840",
+   "es": "¿Qué tal ayer? (Responde: fue terrible, me agarró la lluvia.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "きのう は どう でした か？"
+  },
+  {
+   "id": "f5d473342e",
+   "es": "ちゅうい して ください",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "34a671cd26",
+   "es": "Entender un relato y un aviso sobre incidentes, y advertir a alguien con ちゅうい.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "889d5a5756",
+   "es": "ちゅうい es «cuidado, advertencia». X に ちゅうい して ください es «ten cuidado con X»: くるま に ちゅうい して ください. Se ve en carteles: どろぼう に ちゅうい！ En un relato de lo que te pasó se mezclan las tres pasivas: lo que te hicieron (しかられました), lo que te quitaron (さいふ を ぬすまれました) y lo que te molestó (あめ に ふられました).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "63e1f175a1",
+   "es": "Ten cuidado con los ladrones.",
+   "kinds": [
+    "example"
+   ],
+   "target": "どろぼう に ちゅうい して ください。"
+  },
+  {
+   "id": "afe8a87be5",
+   "es": "Ayer fue un día terrible.",
+   "kinds": [
+    "example"
+   ],
+   "target": "きのう は ひどい いちにち でした。"
+  },
+  {
+   "id": "a5839ef784",
+   "es": "Puedes advertir a alguien con 〜に ちゅうい して ください.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cffcddf2f9",
+   "es": "Puedes entender un relato de cosas que le pasaron a alguien.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5d9695a0f2",
+   "es": "¿Qué significa «ちゅうい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5aac9ba3f6",
+   "es": "Kenta cuenta en su blog un día en que todo le salió mal.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u6-ame"
+  },
+  {
+   "id": "dbf614291b",
+   "es": "¿Qué le pasó a Kenta en el tren?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u6-ame"
+  },
+  {
+   "id": "10879434a3",
+   "es": "Le pisaron el pie.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u6-ame"
+  },
+  {
+   "id": "e1c5115a51",
+   "es": "Le robaron la billetera.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dd28bd0f52",
+   "es": "Se quedó dormido.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "30d2e3cc01",
+   "es": "Perdió el paraguas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9333a45f14",
+   "es": "Kenta escribe «でんしゃ の なか で あし を ふまれました».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u6-ame"
+  },
+  {
+   "id": "f831656a03",
+   "es": "¿Por qué no pudo dormir Kenta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u6-ame"
+  },
+  {
+   "id": "d003d69f35",
+   "es": "Porque el perro del vecino lloró toda la noche.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u6-ame"
+  },
+  {
+   "id": "e5814baf4e",
+   "es": "Porque tenía que trabajar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "616c438e0f",
+   "es": "Porque llovía mucho.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ecd4cb07bd",
+   "es": "Porque su jefe lo llamó.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d5b89db898",
+   "es": "Kenta escribe «となり の いぬ に ずっと なかれて、 ねられませんでした» (pasiva de molestia).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u6-ame"
+  },
+  {
+   "id": "70b8ab19be",
+   "es": "¿Qué cosa buena le pasó hoy?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u6-ame"
+  },
+  {
+   "id": "bd86093454",
+   "es": "Su jefe le elogió los documentos de la reunión.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u6-ame"
+  },
+  {
+   "id": "9e2cd9d855",
+   "es": "Su jefe no lo regañó.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "78c24307e6",
+   "es": "Encontró su paraguas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1888e0a53f",
+   "es": "No llovió.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b8ec6516ed",
+   "es": "La penúltima línea dice «きょう は 会議 の しりょう を じょうし に ほめられました».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u6-ame"
+  },
+  {
+   "id": "8af63e5c4f",
+   "es": "Aviso en una estación de tren.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u6-chuui"
+  },
+  {
+   "id": "e9dcab7bd4",
+   "es": "¿De qué advierte el aviso?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u6-chuui"
+  },
+  {
+   "id": "be10059fd0",
+   "es": "De robos de billeteras cerca de la estación.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u6-chuui"
+  },
+  {
+   "id": "38aae65200",
+   "es": "De accidentes de tránsito.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9b925dead4",
+   "es": "De que el tren llega tarde.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0a87d1ef34",
+   "es": "De un perro peligroso.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "809880bf98",
+   "es": "El aviso dice «さいふ を ぬすまれる じけん が ありました» y el título es «どろぼう に ちゅうい！».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u6-chuui"
+  },
+  {
+   "id": "9bffacf0fc",
+   "es": "¿Qué hay que hacer si pierdes la billetera?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u6-chuui"
+  },
+  {
+   "id": "147b0082bf",
+   "es": "Avisarle al personal de la estación.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u6-chuui"
+  },
+  {
+   "id": "1c36d9b578",
+   "es": "Dormir en el tren.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "09e75173fb",
+   "es": "Volver a casa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "92533e054f",
+   "es": "«さいふ を なくした とき は、 えき の ひと に れんらく して ください». A la policía se la llama si ves a un ladrón.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u6-chuui"
+  },
+  {
+   "id": "db1b68acef",
+   "es": "No cantes fuerte de noche. Es una molestia para los vecinos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "よる、 大きい こえ で うたわないで ください。 となり の ひと に めいわく です。"
+  },
+  {
+   "id": "8d9d53e61e",
+   "es": "¿Por qué se enojaron contigo? (Responde: porque rompí la ventana.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "どうして おこられました か？"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.b1-u6-saifu": {
+   "setting": "María va a la policía porque le robaron la billetera. La atiende el agente Yamada.",
+   "lines": [
+    "山田: どう しました か？",
+    "マリア: さいふ を ぬすまれました。",
+    "山田: どこ で ぬすまれました か？",
+    "マリア: えき の ちかく の コンビニ です。 かばん の なか に ありました。",
+    "山田: さいふ の なか に なに が ありました か？",
+    "マリア: げんきん と カード です。 パスポート は ホテル に あります。",
+    "山田: わかりました。 カード の かいしゃ に も すぐ でんわ して ください。",
+    "マリア: はい。 ありがとう ございます。"
+   ]
+  },
+  "ja.stim.b1-u6-geemu": {
+   "setting": "Yui encuentra a su amigo Daisuke muy desanimado.",
+   "lines": [
+    "ゆい: だいすけ、 どう した の？ げんき が ない ね。",
+    "だいすけ: おとうと に ゲーム を こわされた。",
+    "ゆい: ほんとう？ ひどい ね。",
+    "だいすけ: おとうと は おかあさん に しかられた。 でも、 ゲーム は もう できない。",
+    "ゆい: こまった ね。 あたらしい の を かう？",
+    "だいすけ: うん。 でも、 おかね が ない。",
+    "ゆい: じゃあ、 たんじょうび に もらえば？",
+    "だいすけ: そう だ ね！ そう する。"
+   ]
+  },
+  "ja.stim.b1-u6-ame": {
+   "setting": "Kenta cuenta en su blog un día en que todo le salió mal.",
+   "lines": [
+    "きのう は ほんとうに ひどい いちにち でした。",
+    "あさ、 でんしゃ の なか で あし を ふまれました。",
+    "かいしゃ に ちこく して、 じょうし に しかられました。",
+    "かえる とき は、 あめ に ふられました。 かさ が ありませんでした。",
+    "よる は となり の いぬ に ずっと なかれて、 ねられませんでした。",
+    "でも、 きょう は 会議 の しりょう を じょうし に ほめられました。",
+    "とても うれしかった です。"
+   ]
+  },
+  "ja.stim.b1-u6-chuui": {
+   "setting": "Aviso en una estación de tren.",
+   "lines": [
+    "この えき の ちかく で、 さいふ を ぬすまれる じけん が ありました。",
+    "でんしゃ の なか で ねないで ください。",
+    "どろぼう を 見たら、 すぐ けいさつ を よんで ください。",
+    "さいふ を なくした とき は、 えき の ひと に れんらく して ください。"
+   ]
+  }
+ }
+}

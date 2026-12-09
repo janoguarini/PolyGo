@@ -1,0 +1,1413 @@
+{
+ "unit": "a1-u11",
+ "level": "A1",
+ "titleTarget": "どんな まち？",
+ "strings": [
+  {
+   "id": "b0150671d6",
+   "es": "Cómo es: describir",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "どんな まち？"
+  },
+  {
+   "id": "cc23de07cf",
+   "es": "Adjetivos -i y -na: きれいな まち, たかくない, しずか じゃ ありません; とても, あまり〜ない y でも.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "c8f7ce7d3b",
+   "es": "Puedes describir tu ciudad, una cosa o una persona con adjetivos, decir lo que no es, matizar con «muy» y «no muy» y oponer dos ideas con «pero».",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "151db6fb32",
+   "es": "Adjetivos -i y -na · negativo · とても / あまり〜ない",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "0efed71fb1",
+   "es": "En japonés hay dos grupos de adjetivos. Los -i terminan en い y van directo delante del sustantivo (あたらしい まち); su negativo cambia い por くない: あたらしくない です (no es nuevo). いい (bueno) es irregular: よくない. Los -na llevan な delante del sustantivo (しずかな まち) y su negativo es じゃ ありません, como un sustantivo: しずか じゃ ありません. Ojo: きれい termina en い pero es -na: きれいな まち. とても es «muy»; あまり + negativo es «no muy»: あまり たかくない です. でも (pero) va al principio de la frase.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "c263ef09e5",
+   "es": "Kioto es una ciudad linda.",
+   "kinds": [
+    "example"
+   ],
+   "target": "京都 は きれいな まち です。"
+  },
+  {
+   "id": "cca7c27c15",
+   "es": "Mi ciudad no es muy animada.",
+   "kinds": [
+    "example"
+   ],
+   "target": "わたし の まち は あまり にぎやか じゃ ありません。"
+  },
+  {
+   "id": "2d8f5852a8",
+   "es": "Los kanji son difíciles. Pero son interesantes.",
+   "kinds": [
+    "example"
+   ],
+   "target": "かんじ は むずかしい です。 でも、 おもしろい です。"
+  },
+  {
+   "id": "238b4429a6",
+   "es": "nuevo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "あたらしい"
+  },
+  {
+   "id": "dda7c10869",
+   "es": "nueva",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "あたらしい"
+  },
+  {
+   "id": "930c607e06",
+   "es": "Es un celular nuevo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あたらしい けいたい です。"
+  },
+  {
+   "id": "63f93df8f8",
+   "es": "viejo (cosas)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ふるい"
+  },
+  {
+   "id": "b3d59a6fe4",
+   "es": "viejo",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "ふるい"
+  },
+  {
+   "id": "9fbe44a59a",
+   "es": "antiguo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ふるい"
+  },
+  {
+   "id": "2ec6993d1e",
+   "es": "Esta estación es vieja.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "この えき は ふるい です。"
+  },
+  {
+   "id": "268b98f7b6",
+   "es": "lindo; limpio",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "きれい"
+  },
+  {
+   "id": "955cd2727e",
+   "es": "lindo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "きれい"
+  },
+  {
+   "id": "0e19bd1726",
+   "es": "bonito",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "きれい"
+  },
+  {
+   "id": "9dd3ee8fcb",
+   "es": "limpio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "きれい"
+  },
+  {
+   "id": "bc46264535",
+   "es": "Es una ciudad linda.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "きれいな まち です。"
+  },
+  {
+   "id": "067c56c021",
+   "es": "tranquilo, silencioso",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "しずか"
+  },
+  {
+   "id": "cbc7a5cc3f",
+   "es": "tranquilo",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "しずか"
+  },
+  {
+   "id": "5e948ff3fd",
+   "es": "silencioso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "しずか"
+  },
+  {
+   "id": "095de846f6",
+   "es": "Esta habitación es tranquila.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "この へや は しずか です。"
+  },
+  {
+   "id": "5ca7975ddd",
+   "es": "animado, con mucha gente",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "にぎやか"
+  },
+  {
+   "id": "78f90f5ea9",
+   "es": "animado",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "にぎやか"
+  },
+  {
+   "id": "d0af6446d1",
+   "es": "bullicioso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "にぎやか"
+  },
+  {
+   "id": "732b6ad96f",
+   "es": "Tokio es una ciudad animada.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "東京 は にぎやかな まち です。"
+  },
+  {
+   "id": "71ff5fad81",
+   "es": "famoso",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "ゆうめい"
+  },
+  {
+   "id": "a121ece34f",
+   "es": "famosa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ゆうめい"
+  },
+  {
+   "id": "01eb334f2a",
+   "es": "conocido",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ゆうめい"
+  },
+  {
+   "id": "dcaf526ffa",
+   "es": "Kioto es famoso.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "京都 は ゆうめい です。"
+  },
+  {
+   "id": "3ea7bee855",
+   "es": "bueno",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "いい"
+  },
+  {
+   "id": "052d370ac4",
+   "es": "buena",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "いい"
+  },
+  {
+   "id": "48b3f8392f",
+   "es": "bien",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "いい"
+  },
+  {
+   "id": "98b8aed62d",
+   "es": "Es un buen profesor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "いい 先生 です。"
+  },
+  {
+   "id": "7d17453551",
+   "es": "malo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "わるい"
+  },
+  {
+   "id": "447bd18845",
+   "es": "mala",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "わるい"
+  },
+  {
+   "id": "dfa3c00f70",
+   "es": "No es una mala persona.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "わるい ひと じゃ ありません。"
+  },
+  {
+   "id": "03df8916e5",
+   "es": "interesante, divertido",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "おもしろい"
+  },
+  {
+   "id": "33e6521013",
+   "es": "interesante",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "おもしろい"
+  },
+  {
+   "id": "3e1ab0f835",
+   "es": "divertido",
+   "kinds": [
+    "word.accepted",
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "おもしろい"
+  },
+  {
+   "id": "575a5b2f86",
+   "es": "gracioso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "おもしろい"
+  },
+  {
+   "id": "9de7ca5b8a",
+   "es": "Este libro es interesante.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "この 本 は おもしろい です。"
+  },
+  {
+   "id": "b0cfeb97ad",
+   "es": "difícil",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "むずかしい"
+  },
+  {
+   "id": "ad5afa1336",
+   "es": "Los kanji son difíciles.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "かんじ は むずかしい です。"
+  },
+  {
+   "id": "bdaac58226",
+   "es": "amable; fácil",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "やさしい"
+  },
+  {
+   "id": "7d07faa3b6",
+   "es": "amable",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "やさしい"
+  },
+  {
+   "id": "f5c8dafd06",
+   "es": "fácil",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "やさしい"
+  },
+  {
+   "id": "a7a39b72f2",
+   "es": "simple",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "やさしい"
+  },
+  {
+   "id": "16d9d3e650",
+   "es": "Mi madre es amable.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "はは は やさしい です。"
+  },
+  {
+   "id": "6e52ce99f4",
+   "es": "muy",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "とても"
+  },
+  {
+   "id": "67ed402b74",
+   "es": "Es muy rico.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "とても おいしい です。"
+  },
+  {
+   "id": "a57f4a71c2",
+   "es": "no muy (con negativo)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "あまり"
+  },
+  {
+   "id": "cb049895db",
+   "es": "no muy",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "あまり"
+  },
+  {
+   "id": "2d4903551a",
+   "es": "no mucho",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "あまり"
+  },
+  {
+   "id": "d89a25b9eb",
+   "es": "No es muy caro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あまり たかくない です。"
+  },
+  {
+   "id": "19a619a169",
+   "es": "ciudad, barrio",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "まち"
+  },
+  {
+   "id": "3838ff1476",
+   "es": "ciudad",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "まち"
+  },
+  {
+   "id": "19e14bb77e",
+   "es": "barrio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "まち"
+  },
+  {
+   "id": "0eaf6c2b9a",
+   "es": "pueblo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "まち"
+  },
+  {
+   "id": "6513a5c1af",
+   "es": "Mi ciudad es pequeña.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "わたし の まち は 小さい です。"
+  },
+  {
+   "id": "0db9df7d8e",
+   "es": "pero",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "でも"
+  },
+  {
+   "id": "e98bc86c88",
+   "es": "sin embargo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "でも"
+  },
+  {
+   "id": "d37cc6ef5d",
+   "es": "Es viejo. Pero está limpio.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ふるい です。 でも、 きれい です。"
+  },
+  {
+   "id": "5e815286bc",
+   "es": "persona",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ひと"
+  },
+  {
+   "id": "e5be6b2fc6",
+   "es": "gente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ひと"
+  },
+  {
+   "id": "3e805313fa",
+   "es": "¿Quién es aquella persona?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あの ひと は だれ です か？"
+  },
+  {
+   "id": "cbcbc6bd62",
+   "es": "あたらしい, ふるい, いい, わるい",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "90d508fa67",
+   "es": "Decir si algo es nuevo o viejo, bueno o malo, y lo que no es.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "082b33f107",
+   "es": "Los adjetivos -i terminan en い. El negativo cambia la い final por くない: あたらしい → あたらしくない です (no es nuevo), ふるい → ふるくない です. いい (bueno) es irregular: su negativo es よくない (no es bueno); nunca いくない. ふるい es viejo para cosas, no para personas.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2b9ed10add",
+   "es": "Este reloj es nuevo.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "この とけい は あたらしい です。"
+  },
+  {
+   "id": "a44b7feb83",
+   "es": "Este libro no es bueno.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "この 本 は よくない です。"
+  },
+  {
+   "id": "c4f1f4c6ab",
+   "es": "Puedes decir que algo no es con くない です: ふるくない です.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6f6dd0fef5",
+   "es": "Puedes usar いい y su negativo irregular よくない.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f8e1783d57",
+   "es": "¿Qué significa «あたらしい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2113f3b940",
+   "es": "¿Qué significa «ふるい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4b4f6a2981",
+   "es": "ふるい es viejo para cosas (una casa, una estación); no se usa para personas.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ふるい"
+  },
+  {
+   "id": "40cdcb2b47",
+   "es": "Este celular no es viejo. Es nuevo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "この けいたい は ふるくない です。 あたらしい です。"
+  },
+  {
+   "id": "5aee5a6928",
+   "es": "Negativo de un adjetivo -i: la い final cambia por くない. ふるい → ふるくない.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ふるくない"
+  },
+  {
+   "id": "c0ca510dba",
+   "es": "いい es irregular: su negativo es よくない.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "よくない"
+  },
+  {
+   "id": "43b37d1bb2",
+   "es": "Mi casa es vieja.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "わたし の いえ は ふるい です"
+  },
+  {
+   "id": "eb7db55bfd",
+   "es": "¿Ese bolso es nuevo? (Responde que no, que no es nuevo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "その かばん は あたらしい です か？"
+  },
+  {
+   "id": "2d43b870f8",
+   "es": "きれいな まち",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "16bfcb0a26",
+   "es": "Describir una ciudad con adjetivos -na.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5c615036c5",
+   "es": "Los adjetivos -na llevan な cuando van delante del sustantivo: しずかな まち (una ciudad tranquila), ゆうめいな まち (una ciudad famosa). Al final de la frase van sin な: まち は しずか です. El negativo es como el de un sustantivo: しずか じゃ ありません. Atención: きれい (lindo, limpio) termina en い, pero es -na: きれいな まち, きれい じゃ ありません.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9775cb0aba",
+   "es": "Esta ciudad no es tranquila.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "この まち は しずか じゃ ありません。"
+  },
+  {
+   "id": "8583d42a37",
+   "es": "Puedes poner un adjetivo -na delante del sustantivo con な: にぎやかな まち.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d94bd06285",
+   "es": "Puedes decir lo que no es con じゃ ありません: ゆうめい じゃ ありません.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8680c14f83",
+   "es": "¿Qué significa «まち»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4047c371d9",
+   "es": "¿Qué significa «きれい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8d73209861",
+   "es": "きれい termina en い, pero es un adjetivo -na: きれいな まち.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "きれい"
+  },
+  {
+   "id": "8c3a20d854",
+   "es": "Kioto es una ciudad famosa.",
+   "kinds": [
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "京都 は ゆうめいな まち です。"
+  },
+  {
+   "id": "c7f27b0343",
+   "es": "Un adjetivo -na delante del sustantivo lleva な: ゆうめいな まち.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ゆうめいな"
+  },
+  {
+   "id": "0a2bcb711c",
+   "es": "Con じゃ ありません el adjetivo -na va sin な: しずか じゃ ありません.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "しずか"
+  },
+  {
+   "id": "2d7549aa32",
+   "es": "Mi ciudad no es famosa.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "わたし の まち は ゆうめい じゃ ありません。"
+  },
+  {
+   "id": "5e5cca414b",
+   "es": "¿Esta ciudad es tranquila? (Responde que sí, que es una ciudad tranquila.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "この まち は しずか です か？"
+  },
+  {
+   "id": "2faa028fe5",
+   "es": "とても おもしろい",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "20a57d031d",
+   "es": "Opinar sobre cosas y personas con «muy».",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "667d410884",
+   "es": "とても es «muy» y va delante del adjetivo: とても おもしろい です (es muy interesante). やさしい tiene dos sentidos: con personas es «amable» (はは は やさしい です) y con cosas, «fácil» (ひらがな は やさしい です). むずかしい es «difícil». かんじ son los caracteres chinos del japonés; ひらがな, el silabario que ya conoces.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "734062af63",
+   "es": "El japonés es muy interesante.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "日本語 は とても おもしろい です。"
+  },
+  {
+   "id": "98c3dcd89e",
+   "es": "Los kanji son muy difíciles.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "かんじ は とても むずかしい です。"
+  },
+  {
+   "id": "929e1db134",
+   "es": "Puedes decir «muy» con とても delante del adjetivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "08b78b2d81",
+   "es": "Puedes usar やさしい para una persona amable y para algo fácil.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7bfde50860",
+   "es": "¿Qué significa «おもしろい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "03e4595561",
+   "es": "fácil; amable",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "やさしい"
+  },
+  {
+   "id": "a13e0fb6d9",
+   "es": "El profesor Tanaka es muy amable.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "田中 先生 は とても やさしい です。"
+  },
+  {
+   "id": "0791ba4885",
+   "es": "Con personas, やさしい es «amable». Con cosas, es «fácil».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "やさしい"
+  },
+  {
+   "id": "4bbafa1fc6",
+   "es": "Sofía le pregunta al señor Suzuki por Kioto y Tokio.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u11-kyouto"
+  },
+  {
+   "id": "f2be77a478",
+   "es": "ソフィア",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "ja.stim.a1-u11-kyouto"
+  },
+  {
+   "id": "961d3d2772",
+   "es": "¿Cómo es Kioto, según el señor Suzuki?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u11-kyouto"
+  },
+  {
+   "id": "7d522ea79a",
+   "es": "Tranquila y muy linda.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u11-kyouto"
+  },
+  {
+   "id": "57311760df",
+   "es": "Muy animada.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "799bfa0924",
+   "es": "Famosa pero fea.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6f93e76454",
+   "es": "Nueva y grande.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b41cdd45cc",
+   "es": "Suzuki dice «しずかな まち です。 とても きれい です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u11-kyouto"
+  },
+  {
+   "id": "9eaa269d45",
+   "es": "¿Cómo es la ciudad de Sofía?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u11-kyouto"
+  },
+  {
+   "id": "6c4b7b8d74",
+   "es": "Animada, como Tokio.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u11-kyouto"
+  },
+  {
+   "id": "2c548252f2",
+   "es": "Tranquila, como Kioto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "028d1b393a",
+   "es": "Muy linda.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "24a64bc2dc",
+   "es": "Sofía dice «わたし の まち も にぎやか です»: も es «también», como Tokio.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u11-kyouto"
+  },
+  {
+   "id": "b48893bd16",
+   "es": "El hiragana es muy fácil.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ひらがな は とても やさしい です"
+  },
+  {
+   "id": "9ea20e4d6d",
+   "es": "¿El español es difícil? (Responde que no, que es fácil.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "スペイン語 は むずかしい です か？"
+  },
+  {
+   "id": "01f32fd8a3",
+   "es": "あまり〜ない, でも",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ff21445513",
+   "es": "Matizar con «no muy» y oponer dos ideas con «pero».",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "224aaeae83",
+   "es": "あまり va siempre con un negativo y significa «no muy»: あまり たかくない です (no es muy caro), あまり しずか じゃ ありません (no es muy tranquilo). でも (pero) empieza una frase nueva: ふるい です。 でも、 きれい です (es viejo; pero está limpio). ひと es «persona» o «gente»: まち の ひと (la gente de la ciudad).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "31362074e2",
+   "es": "Esta ciudad no es muy animada.",
+   "kinds": [
+    "example"
+   ],
+   "target": "この まち は あまり にぎやか じゃ ありません。"
+  },
+  {
+   "id": "9618ce770b",
+   "es": "La estación es vieja. Pero está limpia.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "えき は ふるい です。 でも、 きれい です。"
+  },
+  {
+   "id": "a5152eb2b3",
+   "es": "Puedes decir «no muy» con あまり + negativo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ff49b10104",
+   "es": "Puedes oponer dos ideas con でも al principio de la segunda frase.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2bc9beb164",
+   "es": "¿Qué significa «あまり»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a6c957be64",
+   "es": "あまり siempre va con un verbo o adjetivo en negativo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "あまり"
+  },
+  {
+   "id": "d0ca4df198",
+   "es": "¿Qué significa «でも»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c5bdef2a43",
+   "es": "¿Qué significa «ひと»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4d391b8a70",
+   "es": "Este ramen no es muy rico.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "この ラーメン は あまり おいしくない です。"
+  },
+  {
+   "id": "7cb86b00de",
+   "es": "Con un negativo (おいしくない), «no muy» es あまり. とても va con afirmativo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "あまり"
+  },
+  {
+   "id": "e07b4d3f3b",
+   "es": "でも (pero) empieza la segunda frase.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "でも"
+  },
+  {
+   "id": "0bb772d91f",
+   "es": "Yui escribe sobre su ciudad en una red social.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u11-yui"
+  },
+  {
+   "id": "281fc19c99",
+   "es": "¿Es famosa la ciudad de Yui?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u11-yui"
+  },
+  {
+   "id": "397a034397",
+   "es": "No mucho.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u11-yui"
+  },
+  {
+   "id": "951724e730",
+   "es": "Sí, muy famosa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2ba6b365f3",
+   "es": "Sí, por su estación.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "def248114c",
+   "es": "Yui escribe «あまり ゆうめい じゃ ありません»: no es muy famosa.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u11-yui"
+  },
+  {
+   "id": "4d878588a5",
+   "es": "¿Cómo es la gente de la ciudad de Yui?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u11-yui"
+  },
+  {
+   "id": "3605a9f371",
+   "es": "Muy amable.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u11-yui"
+  },
+  {
+   "id": "bb3fafb250",
+   "es": "No muy amable.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8bd8d561f5",
+   "es": "Famosa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "342802b7bd",
+   "es": "Yui escribe «まち の ひと は とても やさしい です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u11-yui"
+  },
+  {
+   "id": "5a0ee08a4a",
+   "es": "Este libro no es muy interesante.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "この 本 は あまり おもしろくない です。"
+  },
+  {
+   "id": "e45dbe52da",
+   "es": "¿Tokio es tranquilo? (Responde que no es muy tranquilo, pero que es interesante.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "東京 は しずか です か？"
+  },
+  {
+   "id": "45dd96fd08",
+   "es": "わたし の まち",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a32290779c",
+   "es": "Describir tu ciudad, tus clases o a una persona con todo lo de la unidad.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "26a76b3301",
+   "es": "Para describir algo combina los dos grupos: adjetivo -i directo (いい 先生, あたらしい えき) y adjetivo -na con な (ゆうめいな ひと). Para negar: くない です (-i) o じゃ ありません (-na). Y matiza: とても (muy), あまり + negativo (no muy), でも (pero).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0615339123",
+   "es": "Es una persona famosa.",
+   "kinds": [
+    "example"
+   ],
+   "target": "ゆうめいな ひと です。"
+  },
+  {
+   "id": "fd45bcf192",
+   "es": "Los kanji no son muy fáciles.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "かんじ は あまり やさしくない です。"
+  },
+  {
+   "id": "d196f59599",
+   "es": "Puedes describir tu ciudad con adjetivos -i y -na, en afirmativo y en negativo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "72cdd2b32f",
+   "es": "Puedes dar una opinión matizada con とても, あまり y でも.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "12636e5b14",
+   "es": "Yui le pregunta a Carlos por su clase de japonés.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u11-nihongo"
+  },
+  {
+   "id": "d9a4bb78a1",
+   "es": "¿Qué le resulta difícil a Carlos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u11-nihongo"
+  },
+  {
+   "id": "99f68659b9",
+   "es": "Los kanji.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u11-nihongo"
+  },
+  {
+   "id": "f8b41bd709",
+   "es": "El hiragana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0bdd0cefd6",
+   "es": "Todo el japonés.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cb737f69b4",
+   "es": "Nada: todo es fácil.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9d44db4910",
+   "es": "Carlos dice «でも、 かんじ は むずかしい です»; el hiragana «あまり むずかしくない».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u11-nihongo"
+  },
+  {
+   "id": "77a19df249",
+   "es": "¿Cómo es el profesor de Carlos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u11-nihongo"
+  },
+  {
+   "id": "f61a819de0",
+   "es": "Muy bueno.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u11-nihongo"
+  },
+  {
+   "id": "81a7aaf4fd",
+   "es": "No muy bueno.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "93c04f650a",
+   "es": "Muy difícil.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3ad0f2aa84",
+   "es": "Famoso.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "febaab9ed8",
+   "es": "Carlos responde «はい、 とても いい 先生 です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u11-nihongo"
+  },
+  {
+   "id": "e08b617d15",
+   "es": "Esta ciudad es tranquila. No hay gente.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "この まち は しずか です。 ひと が いません。"
+  },
+  {
+   "id": "8013742824",
+   "es": "¿Qué significa «わるい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7e83175324",
+   "es": "¿El japonés es difícil? (Responde que es difícil, pero interesante.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "日本語 は むずかしい です か？"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.a1-u11-kyouto": {
+   "setting": "Sofía le pregunta al señor Suzuki por Kioto y Tokio.",
+   "lines": [
+    "ソフィア: 鈴木 さん、 京都 は しずか です か？",
+    "鈴木: はい、 しずかな まち です。 とても きれい です。",
+    "ソフィア: 東京 は？",
+    "鈴木: 東京 は とても にぎやか です。",
+    "ソフィア: わたし の まち も にぎやか です。"
+   ]
+  },
+  "ja.stim.a1-u11-yui": {
+   "setting": "Yui escribe sobre su ciudad en una red social.",
+   "lines": [
+    "わたし の まち は 小さい です。",
+    "あまり ゆうめい じゃ ありません。",
+    "でも、 とても しずか です。",
+    "まち の ひと は とても やさしい です。",
+    "えき は ふるい です。 でも、 きれい です。"
+   ]
+  },
+  "ja.stim.a1-u11-nihongo": {
+   "setting": "Yui le pregunta a Carlos por su clase de japonés.",
+   "lines": [
+    "ゆい: カルロス さん、 日本語 の べんきょう は おもしろい です か？",
+    "カルロス: はい、 とても おもしろい です。 でも、 かんじ は むずかしい です。",
+    "ゆい: ひらがな は？",
+    "カルロス: ひらがな は あまり むずかしくない です。",
+    "ゆい: いい 先生 です か？",
+    "カルロス: はい、 とても いい 先生 です。"
+   ]
+  }
+ }
+}

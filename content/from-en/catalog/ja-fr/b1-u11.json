@@ -1,0 +1,1418 @@
+{
+ "unit": "b1-u11",
+ "level": "B1",
+ "titleTarget": "わたしは そう おもいません",
+ "strings": [
+  {
+   "id": "250c1f95b9",
+   "es": "Dar y defender una opinión",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "わたしは そう おもいません"
+  },
+  {
+   "id": "cdb1786740",
+   "es": "Preguntar y explicar significados, hablar sobre un tema con に ついて, dar varias razones con し, decir lo que debería pasar (はず) y lo que se debe hacer (べき), y comparar resultados y causas.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "63b3fac73c",
+   "es": "Puedes explicar qué significa algo, dar tu opinión con varias razones, decir lo que es lógico esperar y lo que se debe hacer, y comparar resultados.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "b3c8da5079",
+   "es": "に ついて · 〜し、〜し · はず です · べき です · と いう",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "de86fd79c2",
+   "es": "X に ついて es «sobre X»: 日本 の おまつり に ついて せつめい します. Para citar y explicar un significado: 「X」 は 「Y」 と いう いみ です. し, después de la forma llana, suma razones (y además…): やすい し、 おいしい し (con adjetivos -na y sustantivos, だ し: しずか だ し). はず です dice lo que es lógico esperar según lo que sabes: もう つく はず です (ya debería llegar). べき です es lo que se debe hacer por moral o por sentido común: やくそく は まもる べき です. はず habla de lo esperable; べき, de lo correcto.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "0ab5a150e0",
+   "es": "Esta ciudad me gusta: es tranquila y, además, práctica.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "この まち は しずか だ し、 べんり だ し、 すき です。"
+  },
+  {
+   "id": "057ffb7bc7",
+   "es": "Kenta ya debería llegar.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "けんた さん は もう つく はず です。"
+  },
+  {
+   "id": "5b312441a9",
+   "es": "Las promesas se deben cumplir.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "やくそく は まもる べき です。"
+  },
+  {
+   "id": "4544436a65",
+   "es": "razón, motivo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "りゆう"
+  },
+  {
+   "id": "83ab5fb68c",
+   "es": "razón",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "りゆう"
+  },
+  {
+   "id": "2fe2da0956",
+   "es": "motivo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "りゆう"
+  },
+  {
+   "id": "3c33e5c513",
+   "es": "Dime la razón por la que estás en contra.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "はんたい の りゆう を おしえて ください。"
+  },
+  {
+   "id": "b6ca173f84",
+   "es": "correcto",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ただしい"
+  },
+  {
+   "id": "f2f522269f",
+   "es": "acertado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ただしい"
+  },
+  {
+   "id": "9dc5578bb1",
+   "es": "¿Este japonés es correcto?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "この 日本語 は ただしい です か？"
+  },
+  {
+   "id": "1d2b96e1fa",
+   "es": "equivocarse",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "まちがえます"
+  },
+  {
+   "id": "ad119996af",
+   "es": "cometer un error",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "まちがえます"
+  },
+  {
+   "id": "3ce2371903",
+   "es": "confundir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "まちがえます"
+  },
+  {
+   "id": "f09e9c27d7",
+   "es": "Me equivoqué con el kanji.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "かんじ を まちがえて しまいました。"
+  },
+  {
+   "id": "9fee099308",
+   "es": "debería (lo esperable)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "はず"
+  },
+  {
+   "id": "fbc8449182",
+   "es": "deber (moralmente)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "べき"
+  },
+  {
+   "id": "09b1a81d8a",
+   "es": "hay que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "べき"
+  },
+  {
+   "id": "f96a1b3cc2",
+   "es": "diferencia",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ちがい"
+  },
+  {
+   "id": "b6d20d24fa",
+   "es": "¿Cuál es la diferencia entre estas dos palabras?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "この ふたつ の ことば の ちがい は なん です か？"
+  },
+  {
+   "id": "d8e06ec793",
+   "es": "significado",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "いみ"
+  },
+  {
+   "id": "70e6aa517d",
+   "es": "sentido",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "いみ"
+  },
+  {
+   "id": "4069ee5b64",
+   "es": "No entiendo el significado de esta palabra.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "この ことば の いみ が わかりません。"
+  },
+  {
+   "id": "1fb9231019",
+   "es": "explicación",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "せつめい"
+  },
+  {
+   "id": "6054c107e0",
+   "es": "explicar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "せつめい"
+  },
+  {
+   "id": "585c6c04c3",
+   "es": "El profesor me lo explicó otra vez.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "先生 が もう いちど せつめい して くれました。"
+  },
+  {
+   "id": "69d86ab098",
+   "es": "comparar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "くらべます"
+  },
+  {
+   "id": "7d7bd59b6c",
+   "es": "Comparé las dos tiendas y compré en la más barata.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "ふたつ の みせ を くらべて、 やすい ほう で かいました。"
+  },
+  {
+   "id": "7ada3b67c8",
+   "es": "resultado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "けっか"
+  },
+  {
+   "id": "a856010a31",
+   "es": "El resultado del examen se sabe mañana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "しけん の けっか は あした わかります。"
+  },
+  {
+   "id": "e92c26326d",
+   "es": "causa",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "げんいん"
+  },
+  {
+   "id": "6b41bc41df",
+   "es": "origen",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "げんいん"
+  },
+  {
+   "id": "4ff2146f19",
+   "es": "¿Cuál es la causa de la pelea?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "けんか の げんいん は なん です か？"
+  },
+  {
+   "id": "787c81c245",
+   "es": "idea, forma de pensar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "かんがえ"
+  },
+  {
+   "id": "ae0a9ad322",
+   "es": "idea",
+   "kinds": [
+    "word.accepted",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "かんがえ"
+  },
+  {
+   "id": "5a2cd9d3fe",
+   "es": "Esa es una buena idea.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "それ は いい かんがえ です ね。"
+  },
+  {
+   "id": "3a639132a9",
+   "es": "pensar, reflexionar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "かんがえます"
+  },
+  {
+   "id": "abfc7defb7",
+   "es": "reflexionar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "かんがえます"
+  },
+  {
+   "id": "bbaba1ba09",
+   "es": "Lo pienso bien y después decido.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "よく かんがえて から、 きめます。"
+  },
+  {
+   "id": "382ede078e",
+   "es": "duda",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ぎもん"
+  },
+  {
+   "id": "8447ba63d1",
+   "es": "Si tienes alguna duda, pregunta.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ぎもん が あったら、 きいて ください。"
+  },
+  {
+   "id": "c60269be4d",
+   "es": "sentido común",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "じょうしき"
+  },
+  {
+   "id": "8d209d84d5",
+   "es": "lo normal",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "じょうしき"
+  },
+  {
+   "id": "86c8e2004f",
+   "es": "En Japón, lo normal es no hablar por teléfono en el tren.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "日本 で は、 でんしゃ で でんわ しない の が じょうしき です。"
+  },
+  {
+   "id": "6f7208358a",
+   "es": "y además (〜し、〜し)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "し"
+  },
+  {
+   "id": "9cafa553bc",
+   "es": "どんな いみ です か？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "0e9e1e91b1",
+   "es": "Preguntar y explicar qué significa algo y hablar sobre un tema con に ついて.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d506767b87",
+   "es": "Para preguntar el significado: X は どんな いみ です か？ Para explicarlo se cita con と いう: 「さびしい」 は 「ひとり で かなしい」 と いう いみ です. いう es la forma de diccionario de «decir». X に ついて es «sobre X»: 日本 の おまつり に ついて せつめい します. ぎもん es una duda (algo que no entiendes o que no te convence).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "cfe8d1fc83",
+   "es": "Voy a explicar sobre los festivales de Japón.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "日本 の おまつり に ついて せつめい します。"
+  },
+  {
+   "id": "62ce9fc766",
+   "es": "Puedes preguntar qué significa una palabra y explicarlo con と いう いみ.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c5b1f11a51",
+   "es": "Puedes decir de qué tema hablas con に ついて.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f7d30540f8",
+   "es": "¿Qué significa «いみ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f6c44839e7",
+   "es": "¿Qué significa «せつめい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ac718b116c",
+   "es": "«さびしい» significa «triste por estar solo».",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "「さびしい」 は 「ひとり で かなしい」 と いう いみ です。"
+  },
+  {
+   "id": "a50f276e89",
+   "es": "Para citar un significado: 「X」 と いう いみ です (que significa X).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "と いう"
+  },
+  {
+   "id": "e298815691",
+   "es": "X に ついて es «sobre X», el tema del que se habla o se explica.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "に ついて"
+  },
+  {
+   "id": "6f3b78c27a",
+   "es": "¿Qué significa «ぎもん»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9853528a46",
+   "es": "respuesta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3d0ea17610",
+   "es": "María le hace una pregunta a su profesor de japonés.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u11-kotoba"
+  },
+  {
+   "id": "cd98e43da3",
+   "es": "先生",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "ja.stim.b1-u11-kotoba"
+  },
+  {
+   "id": "93e8f49149",
+   "es": "¿Qué le pregunta María al profesor?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u11-kotoba"
+  },
+  {
+   "id": "e3f3520c02",
+   "es": "Qué significa «いただきます».",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u11-kotoba"
+  },
+  {
+   "id": "28945a3d48",
+   "es": "Cómo se escribe «いただきます».",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0f713bafd6",
+   "es": "Qué hay de comer hoy.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a31957c38d",
+   "es": "Cómo se dice «gracias» en español.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e57a674c15",
+   "es": "María pregunta «「いただきます」 は どんな いみ です か？»: quiere saber qué significa.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u11-kotoba"
+  },
+  {
+   "id": "bb9d591cf9",
+   "es": "¿Qué le explica el profesor?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u11-kotoba"
+  },
+  {
+   "id": "04917e6e6d",
+   "es": "Que se dice antes de comer y que también expresa agradecimiento a quien cocinó.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u11-kotoba"
+  },
+  {
+   "id": "36cdb099c7",
+   "es": "Que se dice después de comer.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9dff13cb32",
+   "es": "Que es una palabra que se usa sólo en los restaurantes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e749b81c89",
+   "es": "Que es igual a una palabra del español.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "125b702634",
+   "es": "El profesor dice «ごはん を 食べる まえ に いう ことば です» y que lleva el sentimiento de «ありがとう» a quien hizo la comida.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u11-kotoba"
+  },
+  {
+   "id": "7f56f1641c",
+   "es": "¿Cuándo se dice «いただきます»? (Responde: es una palabra que se dice antes de comer.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "「いただきます」 は どんな とき に いう ことば です か？"
+  },
+  {
+   "id": "af57f3f795",
+   "es": "〜し、〜し",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "dc2426bfae",
+   "es": "Dar varias razones con し y decir que vas a pensar algo con かんがえます.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "66da18b477",
+   "es": "し, después de la forma llana, suma razones: «es barato y, además, rico». Puedes poner una o dos: やすい し、 おいしい し、 よく 来ます. Con adjetivos -na y sustantivos va だ: しずか だ し, あめ だ し. りゆう es «razón, motivo». かんがえます es «pensar, reflexionar» y かんがえ, «idea, forma de pensar»: いい かんがえ です ね.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a8af403865",
+   "es": "Este restaurante es barato y además rico, así que vengo seguido.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "この レストラン は やすい し、 おいしい し、 よく 来ます。"
+  },
+  {
+   "id": "e023c3683e",
+   "es": "Puedes dar varias razones con し.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ef15b2b3dd",
+   "es": "Puedes decir que algo es una buena idea o que lo vas a pensar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "779208505c",
+   "es": "¿Qué significa «りゆう»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "791e39ccb3",
+   "es": "し suma razones, una detrás de otra: やすい し、 おいしい し.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "し"
+  },
+  {
+   "id": "645e6d0618",
+   "es": "Con adjetivos -na y sustantivos, antes de し va だ: しずか だ し.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "しずか だ"
+  },
+  {
+   "id": "d722ae9ee9",
+   "es": "¿Qué significa «かんがえ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "470a5314da",
+   "es": "て から es «después de»: かんがえて から (después de pensarlo).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "かんがえて"
+  },
+  {
+   "id": "618f7a2d49",
+   "es": "y además",
+   "kinds": [
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "し"
+  },
+  {
+   "id": "00519428ec",
+   "es": "Lo voy a pensar bien.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "よく かんがえます。"
+  },
+  {
+   "id": "e365499f47",
+   "es": "¿Por qué te gusta esta ciudad? (Responde con dos razones: es tranquila y práctica.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "どうして この まち が すき です か？"
+  },
+  {
+   "id": "ab3585fdb3",
+   "es": "はず です",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "50ce172201",
+   "es": "Decir lo que es lógico esperar con はず です y hablar de errores.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7bcf8f8ef4",
+   "es": "はず です dice lo que es lógico esperar según lo que sabes: 8時 に でた から、 もう つく はず です (salió a las 8, ya debería llegar). Va después de la forma llana; con sustantivos, の はず: 3時 から の はず です. ただしい es «correcto» y まちがえます, «equivocarse»: でんしゃ を まちがえました (me equivoqué de tren).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "300153704b",
+   "es": "Perdón, me equivoqué con el kanji.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "すみません、 かんじ を まちがえて しまいました。"
+  },
+  {
+   "id": "13b041e07d",
+   "es": "Puedes decir lo que debería pasar según lo que sabes con はず です.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7235c7df42",
+   "es": "Puedes decir si algo es correcto o si te equivocaste.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "30744e35ad",
+   "es": "¿Qué significa «はず»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a5bd3deb4d",
+   "es": "Kenta salió a las 7, así que ya debería llegar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "けんた さん は 7時 に でた ので、 もう つく はず です。"
+  },
+  {
+   "id": "fd5d32f172",
+   "es": "はず です es lo que esperas porque tienes información (salió a las 7). つもり es la intención de uno mismo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "はず"
+  },
+  {
+   "id": "e9660cbc5e",
+   "es": "¿Qué significa «ただしい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f2ef008c6b",
+   "es": "Antes de しまいました va la forma て: まちがえて しまいました.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "まちがえて"
+  },
+  {
+   "id": "94695a607d",
+   "es": "En la oficina, Suzuki y Yamada esperan a Tanaka para una reunión.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u11-chikoku"
+  },
+  {
+   "id": "d1a8106a4e",
+   "es": "¿Por qué Suzuki y Yamada creen que Tanaka ya debería estar?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u11-chikoku"
+  },
+  {
+   "id": "f9f90662b3",
+   "es": "Porque en su correo decía que llegaba a las 8.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u11-chikoku"
+  },
+  {
+   "id": "0cfe895ef5",
+   "es": "Porque siempre llega temprano.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5c7beb6599",
+   "es": "Porque la reunión empezaba a las 8.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2d6606ab00",
+   "es": "Porque lo vieron en la estación.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a87c94c9df",
+   "es": "Suzuki cuenta que el correo decía «あした は 8時 に 来ます», y Yamada concluye «もう つく はず です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u11-chikoku"
+  },
+  {
+   "id": "c1be3abfa4",
+   "es": "¿Por qué se retrasa Tanaka?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u11-chikoku"
+  },
+  {
+   "id": "eead1e475c",
+   "es": "Porque se equivocó de tren.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u11-chikoku"
+  },
+  {
+   "id": "735570b0af",
+   "es": "Porque el tren se retrasó.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0ce0777535",
+   "es": "Porque se quedó dormido.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d56cbd8c5c",
+   "es": "Porque olvidó la reunión.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "85f3773abf",
+   "es": "Llega un correo de Tanaka: «でんしゃ を まちがえて しまった そう です» (dice que se equivocó de tren). Que el tren se retrasara era sólo una idea de Yamada.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u11-chikoku"
+  },
+  {
+   "id": "fba74f4ece",
+   "es": "Me equivoqué de tren.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "でんしゃ を まちがえました。"
+  },
+  {
+   "id": "e7c9d90684",
+   "es": "¿A qué hora empieza la reunión? (Responde: debería ser desde las 3.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "会議 は なんじ から です か？"
+  },
+  {
+   "id": "3958e1ac1d",
+   "es": "べき です",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "cd44016ead",
+   "es": "Decir lo que se debe hacer con べき です y hablar del sentido común.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "75755205d6",
+   "es": "Forma de diccionario + べき です es «se debe, hay que» por moral o por lo que te parece correcto: やくそく は まもる べき です. Es una opinión fuerte; para un consejo suave se usa た ほう が いい. No confundas: はず es lo que esperas que pase; べき, lo que está bien hacer. じょうしき es el sentido común, lo que todos consideran normal: でんしゃ で でんわ しない の が じょうしき です.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "93911464af",
+   "es": "Puedes decir lo que se debe hacer con べき です.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "62b5f35797",
+   "es": "Puedes hablar de lo que es normal o de sentido común.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4bf55c6e6a",
+   "es": "¿Qué significa «べき»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cbf47c28e1",
+   "es": "べき です es lo que está bien hacer (moral). はず です sería «se supone que…».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "べき"
+  },
+  {
+   "id": "ce6110cb4e",
+   "es": "¿Qué significa «じょうしき»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "77cbf86fac",
+   "es": "En Japón, lo normal es no hablar por teléfono dentro del tren.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "日本 で は、 でんしゃ の なか で でんわ しない の が じょうしき です。"
+  },
+  {
+   "id": "56089e39be",
+   "es": "Dos amigos, Kenta y Haruto, discuten en estilo llano.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u11-sumaho"
+  },
+  {
+   "id": "6a04e03c9f",
+   "es": "¿Por qué Haruto está en contra de que los niños de primaria usen celular?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u11-sumaho"
+  },
+  {
+   "id": "c5feda66ea",
+   "es": "Porque es malo para la vista y además reduce el tiempo de estudio.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u11-sumaho"
+  },
+  {
+   "id": "d6db23ae3c",
+   "es": "Porque los niños no saben usarlos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ea17d14708",
+   "es": "Porque los padres no quieren.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "916f928778",
+   "es": "Haruto da dos razones con し: «め に わるい し、 べんきょう の じかん も へる し».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u11-sumaho"
+  },
+  {
+   "id": "bf9b5c6ac8",
+   "es": "¿Qué ventaja ve Kenta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u11-sumaho"
+  },
+  {
+   "id": "918b2662ac",
+   "es": "Que los niños pueden comunicarse con sus padres y eso da tranquilidad.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u11-sumaho"
+  },
+  {
+   "id": "926cabbfb7",
+   "es": "Que pueden estudiar con el celular.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6f61d50a23",
+   "es": "Que pueden jugar con sus amigos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "23542ff26e",
+   "es": "Que pueden ver videos de noche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "59784260ec",
+   "es": "Kenta dice «おや と れんらく できる から、 あんしん だ よ».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u11-sumaho"
+  },
+  {
+   "id": "178460d620",
+   "es": "¿Qué propone Haruto al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u11-sumaho"
+  },
+  {
+   "id": "9352d0d8ac",
+   "es": "Que se pongan reglas, como no usarlo desde las 9 de la noche.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u11-sumaho"
+  },
+  {
+   "id": "c07de9a9c4",
+   "es": "Que los niños no tengan celular.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4ce4b1d335",
+   "es": "Que los padres decidan todo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1bee698218",
+   "es": "Que lo usen sólo los fines de semana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1898ec6165",
+   "es": "Haruto dice «ルール を きめる べき だ と おもう» y propone «よる 9時 から は つかわない».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u11-sumaho"
+  },
+  {
+   "id": "f97872d1cc",
+   "es": "Debes pedir perdón.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "あやまる べき です。"
+  },
+  {
+   "id": "2d39408a5a",
+   "es": "¿A qué hora deberían dormirse los niños? (Responde: deberían dormirse a las 9.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "こども は なんじ に ねる べき です か？"
+  },
+  {
+   "id": "678c9b22a6",
+   "es": "くらべる・けっか・げんいん",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c87da191db",
+   "es": "Comparar, contar resultados y explicar causas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "77c2a41566",
+   "es": "X と Y を くらべます es «comparar X e Y», y X と Y の ちがい, «la diferencia entre X e Y». けっか es el resultado (けっか、… al empezar una frase: «como resultado…») y げんいん, la causa: けんか の げんいん は なん です か？ Así puedes presentar datos y dar tu opinión sobre ellos.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d8b84f11eb",
+   "es": "Puedes comparar dos cosas y decir la diferencia.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "42c7cfb8dc",
+   "es": "Puedes contar un resultado y explicar su causa.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9b923f8081",
+   "es": "La forma て une dos acciones seguidas: くらべて、 かいました.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "くらべて"
+  },
+  {
+   "id": "4a9c28eb3d",
+   "es": "¿Cuál es la mayor diferencia entre el español y el japonés?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "スペイン語 と 日本語 の いちばん 大きい ちがい は なん です か？"
+  },
+  {
+   "id": "bca3aac177",
+   "es": "Un artículo compara a los estudiantes de bachillerato de Japón y de México.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u11-chousa"
+  },
+  {
+   "id": "994d0b76c0",
+   "es": "¿Qué se comparó en el artículo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u11-chousa"
+  },
+  {
+   "id": "f1294bdcb0",
+   "es": "El tiempo de estudio de estudiantes de bachillerato de Japón y de México.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u11-chousa"
+  },
+  {
+   "id": "f9f9515781",
+   "es": "Los resultados de un examen de japonés.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a0138f3fc8",
+   "es": "Las escuelas de primaria de los dos países.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7879254910",
+   "es": "Las comidas de los estudiantes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a9b8db63a8",
+   "es": "El texto empieza: «日本 と メキシコ の こうこう の せいと の べんきょう じかん を くらべました».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u11-chousa"
+  },
+  {
+   "id": "ab48ee2f1e",
+   "es": "Según el artículo, ¿cuál es la mayor diferencia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u11-chousa"
+  },
+  {
+   "id": "45e4c16099",
+   "es": "Las academias (juku) a las que van muchos estudiantes japoneses después de la escuela.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u11-chousa"
+  },
+  {
+   "id": "7cc8dba25d",
+   "es": "Las horas de sueño.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e7c18c4d45",
+   "es": "Los deportes que practican.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "07491f6ed3",
+   "es": "El precio de las escuelas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c51e7d097b",
+   "es": "Dice «いちばん 大きい ちがい は じゅく です» y que en Japón muchos van a la じゅく después de clases.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u11-chousa"
+  },
+  {
+   "id": "d439197bbb",
+   "es": "¿Qué hacen más los estudiantes mexicanos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u11-chousa"
+  },
+  {
+   "id": "c3e0392617",
+   "es": "Pasan más tiempo con su familia.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u11-chousa"
+  },
+  {
+   "id": "325b0e5157",
+   "es": "Estudian más horas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e212cf2160",
+   "es": "Van más a academias.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "db4772dd9c",
+   "es": "Trabajan después de la escuela.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5c850c9fb4",
+   "es": "El texto dice «メキシコ の せいと は かぞく と いっしょに いる じかん が ながかった です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u11-chousa"
+  },
+  {
+   "id": "2c6c92368d",
+   "es": "Comparé Japón y México.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "日本 と メキシコ を くらべました。"
+  },
+  {
+   "id": "265a4cca83",
+   "es": "¿Cuál fue la causa de la pelea? (Responde: la causa fue el celular.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "けんか の げんいん は なん でした か？"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.b1-u11-kotoba": {
+   "setting": "María le hace una pregunta a su profesor de japonés.",
+   "lines": [
+    "マリア: 先生、 ちょっと いい です か？ ぎもん が あります。",
+    "先生: はい、 なん です か？",
+    "マリア: 「いただきます」 は どんな いみ です か？ スペイン語 に は おなじ ことば が ありません。",
+    "先生: いい ぎもん です ね。 ごはん を 食べる まえ に いう ことば です。",
+    "先生: りょうり を つくった ひと に 「ありがとう」 と いう きもち も あります。",
+    "マリア: そう です か。 せつめい、 ありがとう ございます。 よく わかりました。"
+   ]
+  },
+  "ja.stim.b1-u11-chikoku": {
+   "setting": "En la oficina, Suzuki y Yamada esperan a Tanaka para una reunión.",
+   "lines": [
+    "鈴木: 田中 さん、 まだ 来ません ね。",
+    "山田: 9時 の 会議 に は 来る はず です。",
+    "鈴木: きのう の メール に 「あした は 8時 に 来ます」 と ありました よ。",
+    "山田: じゃあ、 もう つく はず です ね。 でんしゃ が おくれて いる かもしれません。",
+    "鈴木: 田中 さん から メール が 来ました。 でんしゃ を まちがえて しまった そう です。",
+    "山田: それ なら、 田中 さん を まって から、 会議 を はじめましょう。"
+   ]
+  },
+  "ja.stim.b1-u11-sumaho": {
+   "setting": "Dos amigos, Kenta y Haruto, discuten en estilo llano.",
+   "lines": [
+    "けんた: しょうがっこう の こども が スマホ を つかう の、 どう おもう？",
+    "はると: はんたい だ よ。 め に わるい し、 べんきょう の じかん も へる し。",
+    "けんた: でも、 おや と れんらく できる から、 あんしん だ よ。",
+    "はると: それ は そう だ ね。 じゃあ、 ルール を きめる べき だ と おもう。",
+    "けんた: どんな ルール？",
+    "はると: よる 9時 から は つかわない。 それ が じょうしき だ よ。",
+    "けんた: そう だ ね。 いい かんがえ だ ね。"
+   ]
+  },
+  "ja.stim.b1-u11-chousa": {
+   "setting": "Un artículo compara a los estudiantes de bachillerato de Japón y de México.",
+   "lines": [
+    "日本 と メキシコ の こうこう の せいと の べんきょう じかん を くらべました。",
+    "けっか、 日本 の せいと の ほう が ながく べんきょう して いました。",
+    "いちばん 大きい ちがい は じゅく です。",
+    "日本 で は、 がっこう の あと で じゅく に かよう せいと が たくさん います。",
+    "でも、 メキシコ の せいと は かぞく と いっしょに いる じかん が ながかった です。",
+    "どちら が いい か は、 ひと に よって かんがえ が ちがう と おもいます。"
+   ]
+  }
+ }
+}

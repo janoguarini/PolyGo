@@ -1,0 +1,1246 @@
+{
+ "unit": "a1-u14",
+ "level": "A1",
+ "titleTarget": "いい てんき ですね",
+ "strings": [
+  {
+   "id": "30ecf0c72d",
+   "es": "El clima y las estaciones",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "いい てんき ですね"
+  },
+  {
+   "id": "e0aab36de2",
+   "es": "Las cuatro estaciones (al revés que en Sudamérica), あつい y さむい, はれ, くもり, あめ y ゆき, ふります, でしょう y el pasado de los adjetivos: あつかった, きれい でした.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "de8124dda2",
+   "es": "Puedes hablar del tiempo de hoy, decir cómo es cada estación, entender un pronóstico simple y contar qué tiempo hizo ayer.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "b7594db78a",
+   "es": "あつかった · きれい でした · ふります · でしょう",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "84359b5fdf",
+   "es": "Los adjetivos -i forman el pasado ellos mismos: あつい → あつかった です (hizo calor), さむくない → さむくなかった です (no hizo frío), y いい → よかった. Nunca se dice あつい でした. Los adjetivos -na y los sustantivos llevan でした: きれい でした, あめ でした. Para la lluvia y la nieve se usa ふります (caer): あめ が ふります; ahora mismo, あめ が ふって います. でしょう después de un sustantivo, un adjetivo o un verbo de diccionario es «probablemente»: es la palabra de los pronósticos. Y ojo: Japón está en el hemisferio norte, así que 12がつ (diciembre) es invierno.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "60bf6a7cc0",
+   "es": "Ayer hizo mucho calor.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "きのう は とても あつかった です。"
+  },
+  {
+   "id": "f00e979eda",
+   "es": "Mañana probablemente lloverá.",
+   "kinds": [
+    "example"
+   ],
+   "target": "あした は あめ が ふる でしょう。"
+  },
+  {
+   "id": "e18227579c",
+   "es": "En Japón, diciembre es invierno.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "日本 の 12がつ は ふゆ です。"
+  },
+  {
+   "id": "a62ee5ab3e",
+   "es": "primavera",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "はる"
+  },
+  {
+   "id": "ebcd65ef72",
+   "es": "La primavera de Japón es linda.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "日本 の はる は きれい です。"
+  },
+  {
+   "id": "50a35e862d",
+   "es": "verano",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "なつ"
+  },
+  {
+   "id": "3d3b890e30",
+   "es": "En verano hace mucho calor.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "なつ は とても あつい です。"
+  },
+  {
+   "id": "293b2033c4",
+   "es": "otoño",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "あき"
+  },
+  {
+   "id": "cc98f20846",
+   "es": "En otoño está fresco.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あき は すずしい です。"
+  },
+  {
+   "id": "25cab50dac",
+   "es": "invierno",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ふゆ"
+  },
+  {
+   "id": "436c6f7b06",
+   "es": "En invierno hace frío, ¿no?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "ふゆ は さむい です ね。"
+  },
+  {
+   "id": "f386dfbe60",
+   "es": "tiempo (clima)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "てんき"
+  },
+  {
+   "id": "74db6eaea6",
+   "es": "clima",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "てんき"
+  },
+  {
+   "id": "fdddc858da",
+   "es": "el tiempo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "てんき"
+  },
+  {
+   "id": "3e6d9cc218",
+   "es": "Hoy hace buen tiempo, ¿no?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "きょう は いい てんき です ね。"
+  },
+  {
+   "id": "61e9b538f9",
+   "es": "lluvia",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "あめ"
+  },
+  {
+   "id": "081a84aaaf",
+   "es": "Ayer llovió.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "きのう は あめ でした。"
+  },
+  {
+   "id": "158ebdd116",
+   "es": "nieve",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ゆき"
+  },
+  {
+   "id": "5243bee916",
+   "es": "En invierno nieva.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ふゆ に ゆき が ふります。"
+  },
+  {
+   "id": "fd4fecd90e",
+   "es": "soleado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "はれ"
+  },
+  {
+   "id": "08e769598b",
+   "es": "despejado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "はれ"
+  },
+  {
+   "id": "b5b03b1da2",
+   "es": "buen tiempo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "はれ"
+  },
+  {
+   "id": "d6e304fd1b",
+   "es": "Mañana probablemente estará soleado.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "あした は はれ でしょう。"
+  },
+  {
+   "id": "0191cafdfc",
+   "es": "nublado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "くもり"
+  },
+  {
+   "id": "82fb78ffb5",
+   "es": "Hoy está nublado.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "きょう は くもり です。"
+  },
+  {
+   "id": "cf4ccfb2bb",
+   "es": "caluroso",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "あつい"
+  },
+  {
+   "id": "10a8ba7b58",
+   "es": "hace calor",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "あつい"
+  },
+  {
+   "id": "bd1eec4a7d",
+   "es": "calor",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "あつい"
+  },
+  {
+   "id": "d811b35fee",
+   "es": "frío (clima)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "さむい"
+  },
+  {
+   "id": "fa54a38a73",
+   "es": "frío",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "さむい"
+  },
+  {
+   "id": "91f7a67ad8",
+   "es": "hace frío",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "さむい"
+  },
+  {
+   "id": "fb2850fc06",
+   "es": "Hoy hace frío, ¿no?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "きょう は さむい です ね。"
+  },
+  {
+   "id": "d7e2bc4480",
+   "es": "templado, cálido",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "あたたかい"
+  },
+  {
+   "id": "b1288d70db",
+   "es": "templado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "あたたかい"
+  },
+  {
+   "id": "c499744d81",
+   "es": "cálido",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "あたたかい"
+  },
+  {
+   "id": "8b4095b285",
+   "es": "agradable",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "あたたかい"
+  },
+  {
+   "id": "e7b07c3096",
+   "es": "En primavera está templado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "はる は あたたかい です。"
+  },
+  {
+   "id": "a12de35e25",
+   "es": "fresco",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "すずしい"
+  },
+  {
+   "id": "ca141efbd5",
+   "es": "A la mañana está fresco, ¿no?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あさ は すずしい です ね。"
+  },
+  {
+   "id": "ea05f5848a",
+   "es": "viento",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "かぜ"
+  },
+  {
+   "id": "f34cd39514",
+   "es": "brisa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "かぜ"
+  },
+  {
+   "id": "d41b90f493",
+   "es": "El viento de la mañana es fresco.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あさ の かぜ は すずしい です。"
+  },
+  {
+   "id": "b0f7c70b28",
+   "es": "estación del año",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "きせつ"
+  },
+  {
+   "id": "35c3176145",
+   "es": "¿Cuál es tu estación favorita?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "すきな きせつ は なん です か？"
+  },
+  {
+   "id": "79edad4648",
+   "es": "caer (lluvia, nieve)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "ふります"
+  },
+  {
+   "id": "e96fbc2df1",
+   "es": "llover",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ふります"
+  },
+  {
+   "id": "f2d6de36d7",
+   "es": "nevar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ふります"
+  },
+  {
+   "id": "cd183f1f45",
+   "es": "Ayer nevó.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "きのう は ゆき が ふりました。"
+  },
+  {
+   "id": "c7164db72d",
+   "es": "はる、なつ、あき、ふゆ",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5965cdd70c",
+   "es": "Nombrar las estaciones y saber cuándo es cada una en Japón.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3d0dd37700",
+   "es": "Las cuatro estaciones (きせつ) son はる (primavera), なつ (verano), あき (otoño) y ふゆ (invierno). Japón está en el hemisferio norte: allí 12がつ (diciembre) es invierno y 7がつ (julio), verano, al revés que en Argentina o en Chile. En la primavera japonesa florecen los cerezos.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "06ff83a3ef",
+   "es": "Puedes nombrar las cuatro estaciones: はる, なつ, あき, ふゆ.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "730e83fb46",
+   "es": "Puedes explicar que en Japón diciembre es invierno y julio, verano.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9a180e71e8",
+   "es": "¿Qué significa «はる»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "126a7ca366",
+   "es": "¿Qué significa «ふゆ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d752d1de23",
+   "es": "Japón está en el hemisferio norte: en diciembre es invierno, al revés que en Sudamérica.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ふゆ"
+  },
+  {
+   "id": "248111efbe",
+   "es": "En Argentina, diciembre es verano.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "アルゼンチン の 12がつ は なつ です"
+  },
+  {
+   "id": "d261db41b4",
+   "es": "En Japón, julio es verano.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "日本 の 7がつ は なつ です。"
+  },
+  {
+   "id": "8773750edc",
+   "es": "¿Cuál es tu estación favorita? (Responde que te gusta la primavera.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "すきな きせつ は なん です か？"
+  },
+  {
+   "id": "3c9199452e",
+   "es": "あつい、さむい",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "053a971f24",
+   "es": "Decir si hace calor, frío, fresco o templado.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3f97a0f72a",
+   "es": "En japonés no se dice «hace calor»: se dice que el día o la estación es calurosa, con un adjetivo -i: あつい です (hace calor), さむい です (hace frío), あたたかい です (está templado), すずしい です (está fresco). En negativo, い cambia por くない: あつくない です. Con あまり: あまり さむくない です (no hace mucho frío).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "135c5fffd8",
+   "es": "Hoy no hace mucho frío.",
+   "kinds": [
+    "example"
+   ],
+   "target": "きょう は あまり さむくない です。"
+  },
+  {
+   "id": "d8f4f5e027",
+   "es": "Puedes decir qué temperatura hace con あつい, さむい, あたたかい y すずしい.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "76b3340073",
+   "es": "Puedes decir que no hace calor con あつくない.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "61c6e507fd",
+   "es": "¿Qué significa «あつい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2b4372d926",
+   "es": "¿Qué significa «すずしい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "406b469cf4",
+   "es": "Hoy no hace mucho calor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "きょう は あまり あつくない です。"
+  },
+  {
+   "id": "413a73aebc",
+   "es": "あまり va con negativo: あつい → あつくない.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "あつくない"
+  },
+  {
+   "id": "c6162d12f0",
+   "es": "En otoño está fresco, ¿no?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あき は すずしい です ね"
+  },
+  {
+   "id": "fc53473d51",
+   "es": "¿Hace frío hoy? (Responde que no, que hoy está templado.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "きょう は さむい です か？"
+  },
+  {
+   "id": "bb6223934c",
+   "es": "いい てんき です ね",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c474608e3a",
+   "es": "Decir qué tiempo hace: soleado, nublado, lluvia y viento.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "cd06a12549",
+   "es": "てんき es el tiempo (el clima del día). En Japón, いい てんき です ね (¡qué buen tiempo!, ¿no?) es la charla de todos los días con vecinos y compañeros, y se responde そう です ね. El tiempo se dice con un sustantivo + です: はれ です (está soleado), くもり です (está nublado), あめ です (llueve). Para preguntar: どんな てんき です か？",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c7a4d565b4",
+   "es": "Sí, ¿verdad? Está soleado.",
+   "kinds": [
+    "example"
+   ],
+   "target": "そう です ね。 はれ です ね。"
+  },
+  {
+   "id": "777a6a5412",
+   "es": "Puedes comentar el tiempo con いい てんき です ね y responder そう です ね.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7f41c39a93",
+   "es": "Puedes decir si está soleado, nublado, si llueve o si hay viento.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5aa62b7c22",
+   "es": "¿Qué significa «てんき»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1b5bf63845",
+   "es": "¿Qué significa «くもり»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3d5e0561e5",
+   "es": "あめ es lluvia; con でした se dice que ayer llovió.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "あめ"
+  },
+  {
+   "id": "a981ce6d2e",
+   "es": "El viento de la mañana es fresco, ¿no?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あさ の かぜ は すずしい です ね。"
+  },
+  {
+   "id": "cc57620b8d",
+   "es": "¿Qué tiempo hace hoy? (Responde que está soleado y hace mucho calor.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "きょう は どんな てんき です か？"
+  },
+  {
+   "id": "89d493fd46",
+   "es": "あめ が ふって います",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a4519ffc42",
+   "es": "Decir que llueve o nieva y entender un pronóstico con でしょう.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4eb2da0588",
+   "es": "La lluvia y la nieve «caen»: あめ が ふります (llueve), ゆき が ふります (nieva). Ahora mismo, con て います: あめ が ふって います (está lloviendo). Para el pronóstico se usa でしょう (probablemente): あした は はれ でしょう; con un verbo, en forma de diccionario: ゆき が ふる でしょう.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f5d1fb4897",
+   "es": "Hoy está nevando.",
+   "kinds": [
+    "example"
+   ],
+   "target": "きょう は ゆき が ふって います。"
+  },
+  {
+   "id": "07060f957a",
+   "es": "Puedes decir que llueve o nieva con ふります y ふって います.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4c7f7028fc",
+   "es": "Puedes entender un pronóstico con でしょう.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ab6bf6919c",
+   "es": "¿Qué significa «ゆき»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d164125ed2",
+   "es": "Está lloviendo.",
+   "kinds": [
+    "exercise.translation",
+    "exercise.option"
+   ],
+   "target": "あめ が ふって います。"
+  },
+  {
+   "id": "214b067f37",
+   "es": "Para lo que pasa ahora mismo: forma て + います (ふって います).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ふって"
+  },
+  {
+   "id": "fb7410b7d8",
+   "es": "でしょう es «probablemente»: la palabra del pronóstico.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "でしょう"
+  },
+  {
+   "id": "fd252aed89",
+   "es": "Es diciembre. María, en Argentina, habla por videollamada con Yui, que vive en Japón.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u14-denwa"
+  },
+  {
+   "id": "e0b60243bd",
+   "es": "¿Qué estación es ahora en Argentina?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u14-denwa"
+  },
+  {
+   "id": "204ca96511",
+   "es": "Verano.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u14-denwa"
+  },
+  {
+   "id": "80058a9b1f",
+   "es": "Invierno.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "523add98bf",
+   "es": "Otoño.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "35b04c5634",
+   "es": "Primavera.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c9e023e503",
+   "es": "María dice «12がつ は なつ です» y que hace mucho calor.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u14-denwa"
+  },
+  {
+   "id": "efa586beb6",
+   "es": "¿Qué tiempo hace hoy donde vive Yui?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u14-denwa"
+  },
+  {
+   "id": "305cd03752",
+   "es": "Está nevando.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u14-denwa"
+  },
+  {
+   "id": "5b071f3ef0",
+   "es": "Hace mucho calor.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e4b382eced",
+   "es": "Está soleado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a7b01df909",
+   "es": "Yui dice «きょう は ゆき が ふって います»: en Japón es invierno.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u14-denwa"
+  },
+  {
+   "id": "ffc9e32317",
+   "es": "El pronóstico del tiempo para mañana en dos ciudades de Japón.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u14-yohou"
+  },
+  {
+   "id": "8d60a8b414",
+   "es": "¿Qué tiempo hará mañana en Tokio al mediodía?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u14-yohou"
+  },
+  {
+   "id": "f573646a38",
+   "es": "Soleado y templado.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u14-yohou"
+  },
+  {
+   "id": "d2bedae488",
+   "es": "Nublado y fresco.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d64ea65a96",
+   "es": "Lluvioso y frío.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "54678f280e",
+   "es": "Va a nevar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "402955ec98",
+   "es": "El pronóstico dice «東京 は はれ でしょう» y «ひる は あたたかい でしょう».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u14-yohou"
+  },
+  {
+   "id": "3df8818ada",
+   "es": "¿Dónde va a nevar mañana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u14-yohou"
+  },
+  {
+   "id": "df4989289c",
+   "es": "En Sapporo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u14-yohou"
+  },
+  {
+   "id": "c658144dba",
+   "es": "En Tokio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2382d23f09",
+   "es": "En las dos ciudades.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "79d9e5776d",
+   "es": "En ninguna.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cd7f33b132",
+   "es": "Dice «札幌 は ゆき が ふる でしょう»: allí va a hacer mucho frío.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u14-yohou"
+  },
+  {
+   "id": "15fe140891",
+   "es": "¿Qué tiempo hará mañana? (Responde que probablemente lloverá.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あした の てんき は？"
+  },
+  {
+   "id": "72e5ae6120",
+   "es": "きのう は さむかった です",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "cbc70f8e9b",
+   "es": "Contar qué tiempo hizo con el pasado de los adjetivos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "28249bbd98",
+   "es": "Los adjetivos -i hacen el pasado ellos mismos: い cambia por かった (あつい → あつかった です, hizo calor) y en negativo くなかった (さむくなかった です, no hizo frío). いい es irregular: よかった. Los adjetivos -na y los sustantivos llevan でした: きれい でした, あめ でした. Nunca digas あつい でした.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "434a185cd5",
+   "es": "Ayer hizo mucho frío.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "きのう は とても さむかった です。"
+  },
+  {
+   "id": "bd1ec29a65",
+   "es": "La nieve estaba muy linda.",
+   "kinds": [
+    "example"
+   ],
+   "target": "ゆき は とても きれい でした よ。"
+  },
+  {
+   "id": "0191cd87e3",
+   "es": "Puedes contar qué tiempo hizo con あつかった, さむかった o あめ でした.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b4e2d763c5",
+   "es": "Puedes decir que algo no fue así con くなかった.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "10140f05e7",
+   "es": "Kenta le escribe una postal a María después de un viaje.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u14-hagaki"
+  },
+  {
+   "id": "7d6ff1b7d9",
+   "es": "¿Qué tiempo hizo en Sapporo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u14-hagaki"
+  },
+  {
+   "id": "067bdc39a3",
+   "es": "Mucho frío, y nevó todos los días.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u14-hagaki"
+  },
+  {
+   "id": "8572b58cb9",
+   "es": "Calor y sol.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "edbc5defac",
+   "es": "Llovió un poco.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "57b84d2f37",
+   "es": "Estuvo templado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d30afd252c",
+   "es": "Kenta escribe «とても さむかった です» y «まいにち ゆき が ふりました».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u14-hagaki"
+  },
+  {
+   "id": "9f1659ad6c",
+   "es": "¿Qué le pareció la nieve a Kenta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u14-hagaki"
+  },
+  {
+   "id": "8eaac2340d",
+   "es": "Fea.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c05ba4652b",
+   "es": "Peligrosa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d714f84970",
+   "es": "Escribe «ゆき は とても きれい でした よ».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u14-hagaki"
+  },
+  {
+   "id": "15582314f9",
+   "es": "La semana pasada hizo mucho calor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "せんしゅう は とても あつかった です。"
+  },
+  {
+   "id": "9fd065958d",
+   "es": "Pasado de un adjetivo -i: い → かった (あつかった です).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "あつかった"
+  },
+  {
+   "id": "64ec1178f5",
+   "es": "Ayer hizo buen tiempo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "きのう は いい てんき でした。"
+  },
+  {
+   "id": "b3e862e14a",
+   "es": "てんき es un sustantivo: en pasado lleva でした.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "でした"
+  },
+  {
+   "id": "ba041a09ca",
+   "es": "hizo calor",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "あつかった"
+  },
+  {
+   "id": "c2501dd7d3",
+   "es": "hizo frío",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "さむかった"
+  },
+  {
+   "id": "e3a81ce8aa",
+   "es": "estuvo fresco",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "すずしかった"
+  },
+  {
+   "id": "1da1257699",
+   "es": "estuvo templado",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "あたたかかった"
+  },
+  {
+   "id": "18fe9b9465",
+   "es": "¿Qué significa «きせつ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "384a795d43",
+   "es": "El tiempo de ayer estuvo bueno.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "きのう の てんき は よかった です"
+  },
+  {
+   "id": "f6fbdc72c0",
+   "es": "¿Qué tiempo hizo ayer? (Responde que estuvo nublado y no hizo mucho calor.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "きのう の てんき は？"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.a1-u14-denwa": {
+   "setting": "Es diciembre. María, en Argentina, habla por videollamada con Yui, que vive en Japón.",
+   "lines": [
+    "ゆい: マリア さん、 アルゼンチン は いま あつい です か？",
+    "マリア: はい、 とても あつい です よ。 12がつ は なつ です。",
+    "ゆい: そう です か！ 日本 は いま ふゆ です。",
+    "ゆい: きょう は ゆき が ふって います。",
+    "マリア: いい です ね！ わたし は ゆき が すき です。"
+   ]
+  },
+  "ja.stim.a1-u14-yohou": {
+   "setting": "El pronóstico del tiempo para mañana en dos ciudades de Japón.",
+   "lines": [
+    "東京 は はれ でしょう。",
+    "ひる は あたたかい でしょう。",
+    "よる は くもり でしょう。",
+    "札幌 は ゆき が ふる でしょう。",
+    "とても さむい でしょう。"
+   ]
+  },
+  "ja.stim.a1-u14-hagaki": {
+   "setting": "Kenta le escribe una postal a María después de un viaje.",
+   "lines": [
+    "マリア さん、 こんにちは。",
+    "せんしゅう 札幌 へ 行きました。",
+    "とても さむかった です。",
+    "まいにち ゆき が ふりました。",
+    "ゆき は とても きれい でした よ。"
+   ]
+  }
+ }
+}

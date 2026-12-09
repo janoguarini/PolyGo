@@ -1,0 +1,191 @@
+{
+  "unit": "a1-u06",
+  "strings": {
+    "c07b136e93": "Manger et boire",
+    "b901719a64": "Ce que tu manges et ce que tu bois : を, 食べます / 飲みます et leur négatif ません, おいしい, いただきます et ごちそうさま でした.",
+    "7565041ebc": "Tu sais dire ce que tu manges et ce que tu bois (et ce que tu ne prends pas), demander ce que quelqu’un mange, dire que c’est bon et utiliser les formules de table.",
+    "de4ba37a01": "X を 食べます / 飲みます · ません",
+    "4aa0079fe1": "Le verbe va toujours à la fin et ne change pas selon la personne : 食べます, c’est « je mange », « tu manges », « il mange »… Ce qu’on mange ou ce qu’on boit prend を (s’écrit « wo » mais se prononce « o ») : 水 を 飲みます. Au négatif, ます devient ません : 食べません. La forme en ます sert pour le présent, les habitudes et le futur. Pour demander quoi : なに を 食べます か？ Pas d’articles ni de pluriel : さかな, c’est « poisson », « le poisson », « du poisson » ou « des poissons ».",
+    "08ee5a2a65": "Je bois de l’eau.",
+    "0788348aca": "Je ne mange pas de viande.",
+    "b424421235": "Qu’est-ce que tu manges ? — Je mange des sushis.",
+    "868507cb69": "manger",
+    "a87c605640": "Je mange du pain.",
+    "256bad4624": "boire",
+    "c0f3497927": "Tanaka boit du café.",
+    "5f1da0912e": "eau",
+    "7e6e466f7e": "thé",
+    "280497110c": "thé vert",
+    "b29ddc1413": "Tu bois du thé ?",
+    "850f7dc439": "café",
+    "ad75335554": "Je ne bois pas de café.",
+    "610be3a31c": "riz, repas",
+    "55febabc17": "Je mange du riz.",
+    "00e37ffae0": "pain",
+    "1ec79da8e5": "Je ne mange pas de pain.",
+    "cf98f59c0c": "sushi",
+    "7188c7c4e8": "Les sushis, c’est bon.",
+    "d8472e7f4f": "ramen",
+    "14196b0a0d": "Je mange des ramens.",
+    "27b1a1e485": "légumes",
+    "c3891e4f23": "légume",
+    "a4988c732d": "",
+    "9c83b0d59a": "Je mange des légumes.",
+    "842eac58c5": "fruits",
+    "c2a59c1125": "fruit",
+    "99840bba37": "Les fruits, c’est bon.",
+    "e7b5b3f001": "viande",
+    "ac445d6161": "poisson",
+    "472353467f": "",
+    "4eab4538aa": "Tu manges du poisson ?",
+    "23193be1fb": "particule d’objet",
+    "93c35f79a9": "Je bois du thé.",
+    "3863842c3f": "bon, délicieux",
+    "50ed5d52c5": "délicieux",
+    "87775ca908": "Ce ramen est délicieux.",
+    "587c20625a": "bon appétit ! (avant de manger)",
+    "5b758826a1": "bon appétit",
+    "2e3e72953e": "Bon appétit !",
+    "21b7d32192": "merci pour le repas (à la fin)",
+    "8d6a83b938": "Merci pour le repas. C’était délicieux.",
+    "c2c217277f": "食べます、飲みます",
+    "d3ff03a48c": "Dire ce que tu bois et ce que tu manges avec を.",
+    "f9ffbde487": "En japonais, le verbe va à la fin : 水 を 飲みます (eau · を · je bois). を marque ce que tu manges ou ce que tu bois ; il s’écrit « wo » mais se prononce « o ». 食べます, c’est manger, et 飲みます, c’est boire. La forme en ます est polie et ne change pas selon la personne.",
+    "a35348f374": "Moi, je bois du café.",
+    "439505b489": "Tu sais dire ce que tu bois avec を 飲みます.",
+    "8597779145": "Tu sais que le verbe va à la fin de la phrase.",
+    "10f2a291da": "Que veut dire « 食べます » ?",
+    "5783fbbc49": "Que veut dire « 水 » ?",
+    "23f7ed3ec4": "Ce que tu manges ou bois prend を (se prononce « o »).",
+    "f5847427f5": "Moi, je bois du thé.",
+    "2d121377dd": "Je bois du café.",
+    "88e88007a7": "ごはん と パン",
+    "5631b3a1ab": "Dire ce que tu manges et ce que tu ne manges pas.",
+    "15d723e413": "Au négatif, ます devient ません : 食べます → 食べません, 飲みます → 飲みません. ごはん, c’est le riz cuit, mais aussi « le repas ». Pas de pluriel en japonais : やさい, c’est « légume » ou « légumes ». と relie les aliments : ごはん と さかな (du riz et du poisson).",
+    "2a4bbeae8f": "Je mange du riz et du poisson.",
+    "731a2a511f": "Tu sais dire ce que tu manges : ごはん, パン, やさい, くだもの, にく, さかな.",
+    "5369ac9354": "Tu sais dire ce que tu ne manges pas avec ません.",
+    "1ae1a74724": "Que veut dire « さかな » ?",
+    "707e6b2dbf": "Que veut dire « ごはん » ?",
+    "5330756f10": "Le négatif de 食べます, c’est 食べません.",
+    "a5f49d26cd": "María ne mange pas de viande.",
+    "55d7000049": "Moi, je ne mange pas de pain.",
+    "61a5b03f24": "Je ne mange pas de poisson.",
+    "394a879581": "Tu manges des légumes ? (Réponds que oui.)",
+    "f832d9d296": "すし は おいしい です",
+    "b853bd73a4": "Dire que c’est bon et demander ce que quelqu’un mange.",
+    "f6bd17dd3a": "おいしい veut dire « bon, délicieux » : すし は おいしい です. Il peut aussi se placer devant un aliment : おいしい すし (de bons sushis). Pour demander « quoi » devant を, on dit なに : なに を 食べます か？ (devant です, on dit なん : なん です か). Les mots venus d’autres langues s’écrivent en katakana : ラーメン, コーヒー, パン (qui vient du portugais, pas du français !).",
+    "48371db601": "Tu sais dire qu’un plat est bon avec おいしい です.",
+    "d4eb3b05ad": "Tu sais demander ce que quelqu’un mange avec なに を 食べます か？",
+    "25c51a286a": "Que veut dire « おいしい » ?",
+    "4be7e2de59": "Qu’est-ce que tu manges ?",
+    "a7dfe73b47": "Devant を, on dit なに ; なん se met devant です (なん です か).",
+    "826d7c0be0": "Que veut dire « ラーメン » ?",
+    "a7e08ac88d": "Ce café est bon.",
+    "e089ed90b2": "Ce sushi est délicieux.",
+    "20f98562f5": "Les ramens, c’est bon.",
+    "6b9a07468c": "Qu’est-ce que tu manges ? (Réponds que tu manges des sushis.)",
+    "37f7ed6ee1": "いただきます",
+    "a2ea003eff": "Utiliser les formules d’avant et d’après le repas.",
+    "63352113c7": "Avant de manger, on dit いただきます (littéralement « je reçois ») : c’est un merci pour le repas. À la fin, on dit ごちそうさま でした. On les dit toujours, même à la maison et même si tu manges seul. Si quelqu’un te propose quelque chose, il dit どうぞ (« vas-y, sers-toi »). Après le repas, tu peux dire おいしかった です (c’était bon) : c’est le passé de おいしい です.",
+    "7e9cf56c95": "Tu sais dire いただきます avant de manger et ごちそうさま でした à la fin.",
+    "a26a40b573": "Tu sais dire que c’était bon avec おいしかった です.",
+    "9759cbd8de": "Que veut dire « いただきます » ?",
+    "4f063b755e": "Que veut dire « ごちそうさま でした » ?",
+    "c369a3b594": "María dîne chez la famille Tanaka.",
+    "85f744dc0f": "Qu’est-ce que María ne mange pas ?",
+    "0377b324d4": "De la viande.",
+    "c422c5d797": "Du poisson.",
+    "cefa10cbc7": "Des sushis.",
+    "19796a5128": "Du riz.",
+    "9dfafb0154": "María dit « にく は 食べません ».",
+    "c6952e91bf": "Que pense María des sushis ?",
+    "4e345ff069": "Elle les trouve délicieux.",
+    "6fa1f194db": "Elle n’aime pas ça.",
+    "5c2805b4c3": "Elle n’en mange pas.",
+    "3987c5e70b": "Après avoir dit « いただきます », María dit « この すし は おいしい です ».",
+    "0ef1515de6": "C’était délicieux. Merci pour le repas.",
+    "ba603a2514": "À la fin du repas, on dit ごちそうさま でした.",
+    "178fa2ab20": "Ce sont des sushis. Sers-toi. (Réponds ce qu’on dit avant de manger.)",
+    "b7f83d6a1e": "なに を 食べます か",
+    "5de6571173": "Raconter ce que tu manges et ce que tu bois, et comprendre les autres.",
+    "0c156765f5": "Avec ce que tu sais déjà, tu peux raconter tes habitudes à table : ce que tu manges (を 食べます), ce que tu ne manges pas (を 食べません) et ce que tu bois. Pour ce que tu ne manges pas ou ne bois pas, on met souvent は au lieu de を : コーヒー は 飲みません (le café, je n’en bois pas).",
+    "4175f1ee0a": "Je mange du poisson et des légumes.",
+    "f53ab0dbf1": "Tu sais raconter ce que tu manges et bois, et ce que tu ne prends pas.",
+    "44c89c272e": "Tu comprends un petit texte sur les repas de quelqu’un d’autre.",
+    "7d25bdd64f": "Kenta raconte sur un réseau social ce qu’il mange et ce qu’il boit.",
+    "49f07658a7": "Qu’est-ce que Kenta boit ?",
+    "991289d92a": "Du thé.",
+    "7d84df6634": "Du café.",
+    "71c5681ef0": "De l’eau.",
+    "1c6cc72c11": "Du café et du thé.",
+    "bf6cdd76a2": "Kenta écrit « コーヒー は 飲みません。おちゃ を 飲みます ».",
+    "2c45cf1b59": "Qu’est-ce que Kenta mange ?",
+    "ce46564b84": "Du poisson et des légumes.",
+    "2e0b294089": "De la viande et des légumes.",
+    "3836fb6ba8": "Du pain et des fruits.",
+    "7181074e70": "De la viande et du poisson.",
+    "2e91895b44": "Il écrit « さかな と やさい を 食べます » ; de la viande, il n’en mange pas.",
+    "b2ec5b1e70": "Je mange des fruits.",
+    "eb7f2b6ce2": "Je mange du riz et des légumes.",
+    "89516eb2c6": "Je ne bois pas de café. Je bois de l’eau.",
+    "504db3b3a3": "Tu manges de la viande ?"
+  },
+  "accepted": {
+    "食べます": [
+      "je mange"
+    ],
+    "飲みます": [
+      "je bois",
+      "prendre"
+    ],
+    "水": [
+      "l’eau"
+    ],
+    "おちゃ": [
+      "le thé"
+    ],
+    "コーヒー": [
+      "le café"
+    ],
+    "ごはん": [
+      "riz",
+      "repas",
+      "le riz"
+    ],
+    "パン": [
+      "le pain"
+    ],
+    "すし": [
+      "sushis",
+      "les sushis"
+    ],
+    "ラーメン": [
+      "ramens",
+      "les ramens"
+    ],
+    "やさい": [
+      "les légumes"
+    ],
+    "くだもの": [
+      "fruit",
+      "les fruits"
+    ],
+    "にく": [
+      "la viande"
+    ],
+    "さかな": [
+      "le poisson"
+    ],
+    "おいしい": [
+      "bon",
+      "bonne",
+      "savoureux"
+    ],
+    "ごちそうさま でした": [
+      "merci pour le repas",
+      "merci pour ce repas"
+    ]
+  },
+  "notes": "«María» se escribe «Maria» (el validador marca la í como residuo; マリア, grafía también usual en francés). «vegetales» y «pez» (aceptadas) quedan vacías: en francés coinciden con «légumes» / «poisson». «tomar» se traduce siempre como «boire». La explicación de 0c156765f5 (は en negativo) sigue al original; es el punto conocido de は / が en negativos de A1 U6."
+}

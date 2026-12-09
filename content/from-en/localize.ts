@@ -60,6 +60,8 @@ const SPANISH: Record<CourseKey, RegExp> = {
   'pt-fr': residueRe('ñ¿¡', 'significa|qué|cómo|una|pero|muy|cuando|también'),
   // El pinyin lleva tildes (má, nín): sólo signos y palabras del español.
   'zh-fr': residueRe('ñ¿¡', 'para|porque|está|significa|qué|cómo|una|pero|muy|cuando'),
+  // El francés no usa á í ó ú ni ñ ¿ ¡; el romaji va sin tildes (ō, ū).
+  'ja-fr': residueRe('ñ¿¡áíóú', 'para|porque|está|significa|qué|cómo|una|pero|muy|cuando'),
 };
 
 /**
@@ -118,6 +120,11 @@ export function localizeFromEn(target: CourseKey, only?: readonly string[]): Loc
       ])
       .flatMap((x) => x.match(/\p{Lu}\p{Ll}+/gu) ?? []),
   );
+  // Y los nombres que el texto de origen escribe con mayúscula a mitad de oración en alguna parte
+  // («con María»): también valen al principio («María vient du Mexique», ja-fr).
+  for (const c of catalogs)
+    for (const s of c.strings)
+      for (const n of s.es.match(/(?<=[\p{Ll},] )\p{Lu}\p{Ll}+/gu) ?? []) names.add(n);
   const residue = (v: string, context = '', source = '') => {
     // Palabras del texto en el idioma de destino que acompaña (nombres: «Córdoba»), y nombres propios
     // del texto de origen que no están al principio de una oración.

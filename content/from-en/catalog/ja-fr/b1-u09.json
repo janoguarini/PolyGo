@@ -1,0 +1,1442 @@
+{
+ "unit": "b1-u09",
+ "level": "B1",
+ "titleTarget": "ちきゅうの ために",
+ "strings": [
+  {
+   "id": "792177d02f",
+   "es": "Cuidar el planeta",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "ちきゅうの ために"
+  },
+  {
+   "id": "b01a2b9b77",
+   "es": "Decir para qué haces algo con ため に y «para que» con よう に (también ない よう に), y «cuanto más…, más…» con 〜ば 〜ほど: separar la basura, reciclar, ahorrar energía y usar tu propia bolsa.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "a240956ba9",
+   "es": "Puedes decir para qué haces algo (ため に) y para que pase o no pase algo (よう に, ない よう に), decir «cuanto más…, más…» con 〜ば 〜ほど y hablar de la basura, el reciclaje y el ahorro de energía.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "5e61da5ded",
+   "es": "ため に · よう に / ない よう に · 〜ば 〜ほど",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "90b809e01f",
+   "es": "ため に dice la finalidad de algo que haces tú a propósito: forma de diccionario + ため に (リサイクル する ため に、 ゴミ を わけます) o sustantivo + の ため に (ちきゅう の ため に, «por la Tierra»). よう に es «para que»: se usa con verbos que no se controlan, con el potencial o cuando el sujeto es otro (みんな が わかる よう に、 ゆっくり はなします); en negativo, ない よう に (わすれない よう に、 ノート に かきます). «Cuanto más…, más…»: forma ば + la misma palabra en forma de diccionario + ほど (リサイクル すれば する ほど、 ゴミ が へります; ふえれば ふえる ほど). ふえます y へります no llevan objeto (ゴミ が へります); へらします sí (ゴミ を へらします).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "5e9a63a019",
+   "es": "Separo la basura para reciclar.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "リサイクル する ため に、 ゴミ を わけます。"
+  },
+  {
+   "id": "8d3e3617c8",
+   "es": "Para que no aumente la basura, uso mi propia bolsa.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "ゴミ が ふえない よう に、 自分 の ふくろ を つかいます。"
+  },
+  {
+   "id": "261f082ecf",
+   "es": "Cuanto más reciclas, más disminuye la basura.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "リサイクル すれば する ほど、 ゴミ が へります。"
+  },
+  {
+   "id": "1f183d32df",
+   "es": "medio ambiente",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "かんきょう"
+  },
+  {
+   "id": "c71b8539a9",
+   "es": "ambiente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "かんきょう"
+  },
+  {
+   "id": "49cbcb592e",
+   "es": "entorno",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "かんきょう"
+  },
+  {
+   "id": "8c12c357a7",
+   "es": "Por el medio ambiente, voy en tren.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "かんきょう の ため に、 でんしゃ で 行きます。"
+  },
+  {
+   "id": "801372e2c9",
+   "es": "basura",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ゴミ"
+  },
+  {
+   "id": "cf5b18b9fb",
+   "es": "residuos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ゴミ"
+  },
+  {
+   "id": "ecbd966392",
+   "es": "No tires basura aquí.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ここ に ゴミ を すてない で ください。"
+  },
+  {
+   "id": "e528daabc5",
+   "es": "reciclaje",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "リサイクル"
+  },
+  {
+   "id": "6f32f2d6c7",
+   "es": "reciclar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "リサイクル"
+  },
+  {
+   "id": "4522becaa4",
+   "es": "Esta bolsa se puede reciclar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "この ふくろ は リサイクル できます。"
+  },
+  {
+   "id": "ebe8ce13dd",
+   "es": "naturaleza",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "しぜん"
+  },
+  {
+   "id": "5980d212cf",
+   "es": "En el campo la naturaleza es hermosa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "いなか は しぜん が きれい です。"
+  },
+  {
+   "id": "a4d1cd4a85",
+   "es": "reducir",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "へらします"
+  },
+  {
+   "id": "5a1bcb9b3c",
+   "es": "disminuir algo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "へらします"
+  },
+  {
+   "id": "3d6560d313",
+   "es": "Para reducir la basura, uso mi propia bolsa.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "ゴミ を へらす ため に、 自分 の ふくろ を つかいます。"
+  },
+  {
+   "id": "0f82c9cecc",
+   "es": "aumentar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ふえます"
+  },
+  {
+   "id": "cd3dc1c355",
+   "es": "En verano aumentan los turistas.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "なつ は かんこう の ひと が ふえます。"
+  },
+  {
+   "id": "26caed7af7",
+   "es": "disminuir",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "へります"
+  },
+  {
+   "id": "b0eae747ea",
+   "es": "Con el reciclaje, disminuyó la basura.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "リサイクル で ゴミ が へりました。"
+  },
+  {
+   "id": "a8a654e9b6",
+   "es": "energía",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "エネルギー"
+  },
+  {
+   "id": "490ccf1b71",
+   "es": "Ahorremos energía.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "エネルギー を せつやく しましょう。"
+  },
+  {
+   "id": "64bd86fbad",
+   "es": "la Tierra (planeta)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ちきゅう"
+  },
+  {
+   "id": "f592b98e43",
+   "es": "la Tierra",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ちきゅう"
+  },
+  {
+   "id": "af5b14031e",
+   "es": "el planeta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ちきゅう"
+  },
+  {
+   "id": "2f99d55a1d",
+   "es": "¿Qué puedes hacer por la Tierra?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "ちきゅう の ため に、 なに が できます か？"
+  },
+  {
+   "id": "835b578bd5",
+   "es": "problema",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "もんだい"
+  },
+  {
+   "id": "d82a9bac22",
+   "es": "cuestión",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "もんだい"
+  },
+  {
+   "id": "d1479c0aea",
+   "es": "La basura es un gran problema.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ゴミ は 大きい もんだい です。"
+  },
+  {
+   "id": "95faac803b",
+   "es": "ahorro (de recursos)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "せつやく"
+  },
+  {
+   "id": "7bf303f170",
+   "es": "Ahorro electricidad.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "でんき を せつやく して います。"
+  },
+  {
+   "id": "7d4cdc7e88",
+   "es": "bolsa",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ふくろ"
+  },
+  {
+   "id": "03083e04b0",
+   "es": "¿Necesita bolsa?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ふくろ は ひつよう です か？"
+  },
+  {
+   "id": "0af5b1b507",
+   "es": "tirar (a la basura)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "すてます"
+  },
+  {
+   "id": "a12ad62f13",
+   "es": "tirar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "すてます"
+  },
+  {
+   "id": "eb5233b823",
+   "es": "desechar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "すてます"
+  },
+  {
+   "id": "fe32c012b9",
+   "es": "Tira la basura por la mañana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ゴミ は あさ すてて ください。"
+  },
+  {
+   "id": "3dc4b7bdac",
+   "es": "separar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "わけます"
+  },
+  {
+   "id": "e2eeba69a9",
+   "es": "dividir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "わけます"
+  },
+  {
+   "id": "d61040be84",
+   "es": "clasificar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "わけます"
+  },
+  {
+   "id": "e17d58e791",
+   "es": "Tiro la basura separada.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ゴミ を わけて すてます。"
+  },
+  {
+   "id": "e8ca8a3dc3",
+   "es": "para (〜ために)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ため"
+  },
+  {
+   "id": "a1453f380f",
+   "es": "para",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ため"
+  },
+  {
+   "id": "bada8871e6",
+   "es": "por el bien de",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ため"
+  },
+  {
+   "id": "d86552c099",
+   "es": "Por la salud, hago ejercicio todos los días.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "けんこう の ため に、 まいにち うんどう します。"
+  },
+  {
+   "id": "9593af0b34",
+   "es": "cuanto más (〜ば〜ほど)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ほど"
+  },
+  {
+   "id": "84eef3c667",
+   "es": "cuanto más",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ほど"
+  },
+  {
+   "id": "31a17597f7",
+   "es": "Cuanto más practicas, mejor te sale.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "れんしゅう すれば する ほど、 じょうずに なります。"
+  },
+  {
+   "id": "e70090b42e",
+   "es": "ちきゅう の ため に",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9972db73bd",
+   "es": "Decir para qué haces algo con ため に.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d129ab1dde",
+   "es": "ため に dice la finalidad: «para…», «por (el bien de)…». Con un verbo, la forma de diccionario + ため に: しぜん を 見る ため に、 やま へ 行きました. Con un sustantivo, の ため に: ちきゅう の ため に, けんこう の ため に. Se usa para cosas que haces tú a propósito.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b9d4b4a3c0",
+   "es": "Fui a la montaña para ver la naturaleza.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "しぜん を 見る ため に、 やま へ 行きました。"
+  },
+  {
+   "id": "540ee7da28",
+   "es": "Puedes decir para qué haces algo con la forma de diccionario + ため に.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "eee26a28e3",
+   "es": "Puedes decir por quién o por qué lo haces con の ため に.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "de31f77908",
+   "es": "Para la finalidad de algo que haces a propósito: forma de diccionario + ため に (見る ため に).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ため"
+  },
+  {
+   "id": "068116429d",
+   "es": "Con un sustantivo, ため に lleva の: けんこう の ため に.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "の"
+  },
+  {
+   "id": "72a292d125",
+   "es": "¿Qué significa «しぜん»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1808205578",
+   "es": "Por la Tierra, no uso el auto.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "ちきゅう の ため に、 くるま を つかいません。"
+  },
+  {
+   "id": "4e089db36e",
+   "es": "¿Para qué estudias japonés? (Responde: para ir a Japón.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "なん の ため に 日本語 を べんきょう して います か？"
+  },
+  {
+   "id": "d68c493666",
+   "es": "ゴミ を わけます",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "84e80feecd",
+   "es": "Hablar de la basura y el reciclaje y entender las reglas para sacarla.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3bfa4e5831",
+   "es": "En Japón la basura se separa (わけます) por tipo y se saca en días fijos: もえる ゴミ (la que se quema) y la de リサイクル (reciclaje) van en días distintos. すてます es tirar; ふくろ, bolsa. Con ため に: リサイクル する ため に、 ゴミ を わけます. Para prohibir: ここ に ゴミ を すてて は いけません.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8e6f5fee00",
+   "es": "Aquí no se puede tirar basura.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "ここ に ゴミ を すてて は いけません。"
+  },
+  {
+   "id": "ca22a448f2",
+   "es": "Puedes hablar de separar, tirar y reciclar la basura.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7b24adb118",
+   "es": "Puedes entender un aviso con las reglas de la basura.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "782a25f4ed",
+   "es": "¿Qué significa «ゴミ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9c9c4f6655",
+   "es": "Prohibición: forma て + は いけません (すてて は いけません).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "すてて"
+  },
+  {
+   "id": "696237ae4e",
+   "es": "Saca la basura en las bolsas de la ciudad.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ゴミ は まち の ふくろ で だして ください。"
+  },
+  {
+   "id": "7853757821",
+   "es": "Un aviso de la ciudad explica cómo sacar la basura.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u9-gomi"
+  },
+  {
+   "id": "e35ecdabf4",
+   "es": "¿Qué día se saca la basura para reciclar?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u9-gomi"
+  },
+  {
+   "id": "773102136d",
+   "es": "El lunes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7580d11e57",
+   "es": "El jueves.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "337df16893",
+   "es": "El aviso dice «リサイクル の ゴミ は すいようび です»; el lunes y el jueves son para la basura que se quema.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u9-gomi"
+  },
+  {
+   "id": "c732c1f2a7",
+   "es": "¿Hasta qué hora hay que sacar la basura?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u9-gomi"
+  },
+  {
+   "id": "b1be900f24",
+   "es": "Hasta las ocho de la mañana.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u9-gomi"
+  },
+  {
+   "id": "6dd9102c32",
+   "es": "Hasta las ocho de la noche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d655832d0f",
+   "es": "Hasta el mediodía.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b4244a29cf",
+   "es": "A cualquier hora.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6f3cac789b",
+   "es": "El aviso dice «ゴミ は あさ 8時 まで に だして ください».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u9-gomi"
+  },
+  {
+   "id": "6cef45663d",
+   "es": "¿Separas la basura? (Responde: sí, siempre la separo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ゴミ を わけて います か？"
+  },
+  {
+   "id": "c1eb625a4c",
+   "es": "よう に — para que",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "45915e7c61",
+   "es": "Decir «para que» con よう に y «para no» con ない よう に.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f186171c35",
+   "es": "ため に es para algo que haces tú a propósito. よう に es «para que»: se usa con verbos que no se controlan (わかります), con el potencial o cuando el sujeto es otro: みんな が わかる よう に、 ゆっくり はなします. En negativo, ない よう に = «para no»: わすれない よう に、 ノート に かきます. Vocabulario: エネルギー, せつやく (ahorro: せつやく します), へらします (reducir algo, con を) y もんだい (problema).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6403422354",
+   "es": "Hablo despacio para que todos entiendan.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "みんな が わかる よう に、 ゆっくり はなします。"
+  },
+  {
+   "id": "f89031dd93",
+   "es": "Lo anoto en el cuaderno para no olvidarlo.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "わすれない よう に、 ノート に かきます。"
+  },
+  {
+   "id": "20ad5165b7",
+   "es": "Puedes decir «para que» con よう に y «para no» con ない よう に.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e603c83d66",
+   "es": "Puedes hablar de ahorrar energía y reducir la basura.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0e4bfcd5ce",
+   "es": "¿Qué significa «エネルギー»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b66628a101",
+   "es": "electricidad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "89a52256c3",
+   "es": "わかります no es algo que se hace a propósito y el sujeto es otro (みんな): «para que» es よう に, no ため に.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "よう"
+  },
+  {
+   "id": "62ff4042f4",
+   "es": "«Para no…» = forma ない + よう に: わすれない よう に.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "わすれない"
+  },
+  {
+   "id": "a575d7f383",
+   "es": "Antes de ため に va la forma de diccionario: へらす ため に.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "へらす"
+  },
+  {
+   "id": "3de0ba94ff",
+   "es": "Yui y su padre hablan en casa sobre la luz y la energía (estilo llano, en familia).",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u9-denki"
+  },
+  {
+   "id": "38aceca91e",
+   "es": "おとうさん",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "ja.stim.b1-u9-denki"
+  },
+  {
+   "id": "301fa20ad9",
+   "es": "¿Qué le pide el padre a Yui?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u9-denki"
+  },
+  {
+   "id": "dfd04b68bd",
+   "es": "Que apague la luz de su cuarto.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u9-denki"
+  },
+  {
+   "id": "2c0e54c74d",
+   "es": "Que separe la basura.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f1ba871989",
+   "es": "Que se bañe más rápido.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "51697705ed",
+   "es": "El padre dice «へや の でんき、 けして ね» y explica que hay que ahorrar energía (エネルギー を せつやく する ため に).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u9-denki"
+  },
+  {
+   "id": "adbd498b6f",
+   "es": "¿Qué va a hacer Yui, además?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u9-denki"
+  },
+  {
+   "id": "6f1caeaedc",
+   "es": "Ducharse más corto.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u9-denki"
+  },
+  {
+   "id": "c6c122f43d",
+   "es": "Usar menos el celular.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "041bd4a1c0",
+   "es": "Ir caminando a la escuela.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "087dc3baaf",
+   "es": "Comprar bolsas nuevas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bb7ff8a24d",
+   "es": "Yui promete no olvidarse (わすれない よう に する) y agrega «シャワー も みじかく する ね».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u9-denki"
+  },
+  {
+   "id": "c7d627648d",
+   "es": "Apago la luz para ahorrar energía.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "エネルギー を せつやく する ため に、 でんき を けします。"
+  },
+  {
+   "id": "0b7e46f1a2",
+   "es": "¿Qué haces para reducir la basura? (Responde: uso mi propia bolsa.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ゴミ を へらす ため に、 なに を して います か？"
+  },
+  {
+   "id": "bef1f1258b",
+   "es": "すれば する ほど",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "091512b64b",
+   "es": "Decir «cuanto más…, más…» con 〜ば 〜ほど y hablar de lo que aumenta o disminuye.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7c1448044b",
+   "es": "«Cuanto más…, más…»: forma ば + la misma palabra en forma de diccionario + ほど: リサイクル すれば する ほど、 ゴミ が へります. Con adjetivos -i: あたらしければ あたらしい ほど. ふえます (aumentar) y へります (disminuir) no llevan objeto: ゴミ が へります. En cambio, へらします (reducir algo) lleva を: ゴミ を へらします.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9c0a5c36f7",
+   "es": "Cuanta más gente hay, más basura hay.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "ひと が ふえれば ふえる ほど、 ゴミ も ふえます。"
+  },
+  {
+   "id": "4dc91c4edc",
+   "es": "Puedes decir «cuanto más…, más…» con 〜ば 〜ほど.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2b69324d94",
+   "es": "Puedes distinguir ゴミ が へります (disminuye) de ゴミ を へらします (la reduzco).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "852675bf3f",
+   "es": "¿Qué significa «ふえます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c7d0ace700",
+   "es": "«Cuanto más…»: forma ば + forma de diccionario + ほど (ふえれば ふえる ほど).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ほど"
+  },
+  {
+   "id": "d1a1509054",
+   "es": "へります (disminuir) no lleva objeto: ゴミ が へります. Con を va へらします: ゴミ を へらします.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "が"
+  },
+  {
+   "id": "28a06e20ca",
+   "es": "Las verduras, cuanto más frescas, más ricas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "やさい は あたらしければ あたらしい ほど おいしい です。"
+  },
+  {
+   "id": "40495562e5",
+   "es": "Con adjetivos -i: forma ければ + el adjetivo + ほど (あたらしければ あたらしい ほど).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "あたらしい"
+  },
+  {
+   "id": "5847c719b8",
+   "es": "Sofía, que vive en un pueblo de Japón, cuenta en su blog cómo reciclan allí.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u9-machi"
+  },
+  {
+   "id": "15720fe857",
+   "es": "¿Qué pasó en el pueblo de Sofía cuanto más reciclaron?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u9-machi"
+  },
+  {
+   "id": "d1322d7d4c",
+   "es": "Disminuyó la basura que se tira.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u9-machi"
+  },
+  {
+   "id": "39ba8a7cb6",
+   "es": "Aumentó la basura.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cf70daaff8",
+   "es": "Llegaron más turistas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6dff433e4e",
+   "es": "Cerraron el centro de reciclaje.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fe738e99ba",
+   "es": "Sofía escribe «リサイクル すれば する ほど、 すてる ゴミ が へりました».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u9-machi"
+  },
+  {
+   "id": "9a4e0a0e21",
+   "es": "¿Por qué aumenta la basura en verano?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u9-machi"
+  },
+  {
+   "id": "f5aa3d97d8",
+   "es": "Porque llegan más turistas.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u9-machi"
+  },
+  {
+   "id": "ee92a16b50",
+   "es": "Porque hace calor.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "506565fb38",
+   "es": "Porque nadie recicla.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a132644d1c",
+   "es": "Porque hay festivales todos los días.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b7da2a6e02",
+   "es": "En verano «かんこう の ひと が ふえる ので、 ゴミ も ふえます»: cuanta más gente, más basura.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u9-machi"
+  },
+  {
+   "id": "e9178cb673",
+   "es": "¿La basura de tu ciudad está aumentando o disminuyendo? (Responde: está disminuyendo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "まち の ゴミ は ふえて います か、 へって います か？"
+  },
+  {
+   "id": "1c2045e654",
+   "es": "ゴミ が ふえない よう に",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8faa4f9be3",
+   "es": "Contar lo que haces por el planeta con ため に, よう に y ない よう に.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7e26dc6cd1",
+   "es": "Repaso: ため に para lo que haces a propósito (ゴミ を へらす ため に); よう に para que algo pase o no pase (ゴミ が ふえない よう に). Con ない よう に también das consejos: しぜん を こわさない よう に、 やま に ゴミ を すてない で ください.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e630a58640",
+   "es": "Para que no aumente la basura, no acepto bolsas.",
+   "kinds": [
+    "example"
+   ],
+   "target": "ゴミ が ふえない よう に、 ふくろ を もらいません。"
+  },
+  {
+   "id": "4825594556",
+   "es": "Para no dañar la naturaleza, no tires basura en la montaña.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "しぜん を こわさない よう に、 やま に ゴミ を すてない で ください。"
+  },
+  {
+   "id": "e0e498339e",
+   "es": "Puedes contar qué haces por el planeta y para qué.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0171a0e6f2",
+   "es": "Puedes entender una conversación sobre bolsas y ahorro en una tienda.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9bff6726a9",
+   "es": "Carlos paga en una tienda de conveniencia y conversa con la empleada, Takahashi.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u9-fukuro"
+  },
+  {
+   "id": "e446a2cc7a",
+   "es": "高橋",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "ja.stim.b1-u9-fukuro"
+  },
+  {
+   "id": "39e69faa37",
+   "es": "¿Por qué Carlos no necesita bolsa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u9-fukuro"
+  },
+  {
+   "id": "30d1ff6c21",
+   "es": "Porque tiene su propia bolsa.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u9-fukuro"
+  },
+  {
+   "id": "9a8e255294",
+   "es": "Porque compró muy poco.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "464f61d011",
+   "es": "Porque las bolsas son caras.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "50543d1ee4",
+   "es": "Porque la tienda no tiene bolsas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ac9ef6d1d8",
+   "es": "Carlos responde «自分 の ふくろ が あります».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u9-fukuro"
+  },
+  {
+   "id": "ec58fd2f5d",
+   "es": "¿Para qué usa siempre su propia bolsa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u9-fukuro"
+  },
+  {
+   "id": "f36a50c573",
+   "es": "Para reducir la basura.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u9-fukuro"
+  },
+  {
+   "id": "6771a96d45",
+   "es": "Para ahorrar tiempo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "47069c20c2",
+   "es": "Porque se lo pidió la tienda.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e2f247703a",
+   "es": "Para llevar más cosas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "50f810f6cd",
+   "es": "Carlos dice «ゴミ を へらす ため に、 いつも 自分 の ふくろ を つかって います».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u9-fukuro"
+  },
+  {
+   "id": "e556bb45b5",
+   "es": "¿Qué dice Takahashi del precio de las bolsas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u9-fukuro"
+  },
+  {
+   "id": "7561e0a43c",
+   "es": "Que cuestan 5 yenes, así que también se ahorra.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u9-fukuro"
+  },
+  {
+   "id": "a7e665f0a7",
+   "es": "Que son gratis.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d69e226130",
+   "es": "Que cuestan 50 yenes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9caa5b8d77",
+   "es": "Que van a subir de precio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c9757a649e",
+   "es": "Takahashi dice «ふくろ は 5円 です から、 せつやく に も なります ね».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u9-fukuro"
+  },
+  {
+   "id": "decf5c9968",
+   "es": "Según el aviso, ¿en qué hay que sacar la basura?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u9-gomi"
+  },
+  {
+   "id": "f8193360a0",
+   "es": "En las bolsas de la ciudad.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u9-gomi"
+  },
+  {
+   "id": "674e85be9d",
+   "es": "En cajas de cartón.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d4e9a94ae0",
+   "es": "En cualquier bolsa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "236859d3bd",
+   "es": "Sin bolsa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e895390a55",
+   "es": "El aviso dice «ゴミ は まち の ふくろ で だして ください».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u9-gomi"
+  },
+  {
+   "id": "3d762efe27",
+   "es": "«Para no…» = forma ない + よう に: こわさない よう に.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "こわさない"
+  },
+  {
+   "id": "6c9117acc5",
+   "es": "¿Qué podemos hacer para proteger la Tierra?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ちきゅう を まもる ため に、 なに が できます か？"
+  },
+  {
+   "id": "a9ce29f742",
+   "es": "まもります es algo que haces a propósito: まもる ため に (para proteger).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ため"
+  },
+  {
+   "id": "88985e102d",
+   "es": "¿Qué haces por la Tierra? (Responde: separo la basura.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ちきゅう の ため に、 なに を して います か？"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.b1-u9-gomi": {
+   "setting": "Un aviso de la ciudad explica cómo sacar la basura.",
+   "lines": [
+    "もえる ゴミ は げつようび と もくようび です。",
+    "リサイクル の ゴミ は すいようび です。",
+    "ゴミ は あさ 8時 まで に だして ください。",
+    "ゴミ は まち の ふくろ で だして ください。",
+    "ちきゅう の ため に、 ゴミ を わけましょう。"
+   ]
+  },
+  "ja.stim.b1-u9-denki": {
+   "setting": "Yui y su padre hablan en casa sobre la luz y la energía (estilo llano, en familia).",
+   "lines": [
+    "おとうさん: ゆい、 へや の でんき、 けして ね。",
+    "ゆい: ごめん、 わすれた。",
+    "おとうさん: エネルギー を せつやく する ため に、 つかわない でんき は けそう。",
+    "ゆい: うん。 これから は わすれない よう に する よ。",
+    "おとうさん: それに、 でんき を へらせば、 ちきゅう の ため に も なる よ。",
+    "ゆい: じゃあ、 シャワー も みじかく する ね。",
+    "おとうさん: いい ね。 かんきょう の もんだい は みんな の もんだい だ から ね。"
+   ]
+  },
+  "ja.stim.b1-u9-machi": {
+   "setting": "Sofía, que vive en un pueblo de Japón, cuenta en su blog cómo reciclan allí.",
+   "lines": [
+    "わたし の まち で は、 みんな が ゴミ を わけて、 リサイクル して います。",
+    "はじめ は たいへん でした。",
+    "でも、 リサイクル すれば する ほど、 すてる ゴミ が へりました。",
+    "いま は、 まち の ゴミ も だんだん へって います。",
+    "でも、 なつ は かんこう の ひと が ふえる ので、 ゴミ も ふえます。",
+    "ひと が ふえれば ふえる ほど、 ゴミ も ふえます。",
+    "もんだい は まだ あります が、 みんな で がんばって います。"
+   ]
+  },
+  "ja.stim.b1-u9-fukuro": {
+   "setting": "Carlos paga en una tienda de conveniencia y conversa con la empleada, Takahashi.",
+   "lines": [
+    "高橋: いらっしゃいませ。 ふくろ は ひつよう です か？",
+    "カルロス: いいえ、 だいじょうぶ です。 自分 の ふくろ が あります。",
+    "高橋: ありがとう ございます。 ふくろ を つかわない おきゃくさん が ふえました。",
+    "カルロス: ゴミ を へらす ため に、 いつも 自分 の ふくろ を つかって います。",
+    "高橋: ふくろ は 5円 です から、 せつやく に も なります ね。",
+    "カルロス: そう です ね。 ちきゅう に も さいふ に も いい です。"
+   ]
+  }
+ }
+}

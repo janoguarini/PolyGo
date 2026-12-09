@@ -1,0 +1,1150 @@
+{
+ "unit": "a1-u05",
+ "level": "A1",
+ "titleTarget": "かぞく",
+ "strings": [
+  {
+   "id": "90a8f76cc1",
+   "es": "La familia",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "かぞく"
+  },
+  {
+   "id": "7ee7508c47",
+   "es": "Mi familia y la de otros (ちち / おとうさん), X が います, と, y contar personas: ひとり, ふたり, 3にん.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "7bcc935afb",
+   "es": "Puedes presentar a tu familia, preguntar por la familia de otra persona, decir cuántos son y si tienes hermanos.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "d23a71a14a",
+   "es": "X が います · mi familia y la de otros",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "f20413cd66",
+   "es": "En japonés la familia se nombra de dos maneras: la propia, con palabras humildes (ちち «mi padre», はは «mi madre», あに, あね), y la de otra persona, con palabras respetuosas (おとうさん, おかあさん, おにいさん, おねえさん). Para decir que hay o que tienes a alguien se usa います (sólo para personas y animales) y quien está va con が: あに が います = tengo un hermano mayor. と une sustantivos («y»). Las personas se cuentan con ひとり (1), ふたり (2) y, desde 3, número + にん (3にん, 4にん se lee «yonin»); el número va antes de います.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "789d963408",
+   "es": "Tengo un hermano mayor.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "あに が ひとり います。"
+  },
+  {
+   "id": "7d962f59ff",
+   "es": "La madre de Tanaka es profesora.",
+   "kinds": [
+    "example"
+   ],
+   "target": "田中 さん の おかあさん は 先生 です。"
+  },
+  {
+   "id": "dbfd19be88",
+   "es": "Somos cuatro: mi padre, mi madre, mi hermana mayor y yo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "かぞく は 4にん です。ちち と はは と あね と わたし です。"
+  },
+  {
+   "id": "d368c2ac7f",
+   "es": "familia",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "かぞく"
+  },
+  {
+   "id": "2d96cd19ac",
+   "es": "Mi familia es de cuatro personas.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "わたし の かぞく は 4にん です。"
+  },
+  {
+   "id": "c5e71f9365",
+   "es": "mi padre",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ちち"
+  },
+  {
+   "id": "cb59033a58",
+   "es": "mi papá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ちち"
+  },
+  {
+   "id": "f849a1186f",
+   "es": "Mi padre es profesor.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "ちち は 先生 です。"
+  },
+  {
+   "id": "2fc3212b77",
+   "es": "mi madre",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "はは"
+  },
+  {
+   "id": "4b82b22bd2",
+   "es": "mi mamá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "はは"
+  },
+  {
+   "id": "f3c9ae5402",
+   "es": "Mi madre es empleada de una empresa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "はは は かいしゃいん です。"
+  },
+  {
+   "id": "01dbf2517b",
+   "es": "padre (de otra persona)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "おとうさん"
+  },
+  {
+   "id": "09ef94696f",
+   "es": "papá (de otra persona)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "おとうさん"
+  },
+  {
+   "id": "2e5e1931ab",
+   "es": "¿El padre de Tanaka es profesor?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "田中 さん の おとうさん は 先生 です か？"
+  },
+  {
+   "id": "f6322e487c",
+   "es": "madre (de otra persona)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "おかあさん"
+  },
+  {
+   "id": "67270f9eff",
+   "es": "mamá (de otra persona)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "おかあさん"
+  },
+  {
+   "id": "f21e185951",
+   "es": "La madre de Kenta es japonesa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "けんた さん の おかあさん は 日本人 です。"
+  },
+  {
+   "id": "fe3f7dacc9",
+   "es": "mi hermano mayor",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "あに"
+  },
+  {
+   "id": "3f2896e2ca",
+   "es": "Mi hermano mayor es estudiante.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "あに は 学生 です。"
+  },
+  {
+   "id": "979baf3eca",
+   "es": "mi hermana mayor",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "あね"
+  },
+  {
+   "id": "11d3f03bd9",
+   "es": "Mi hermana mayor tiene 25 años.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あね は 25さい です。"
+  },
+  {
+   "id": "dc115ce4c2",
+   "es": "hermano menor",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "おとうと"
+  },
+  {
+   "id": "c88283d405",
+   "es": "Mi hermano menor tiene 10 años.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "おとうと は 10さい です。"
+  },
+  {
+   "id": "07b703cea4",
+   "es": "hermana menor",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "いもうと"
+  },
+  {
+   "id": "78963b100a",
+   "es": "Tengo una hermana menor.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "いもうと が ひとり います。"
+  },
+  {
+   "id": "ad75374299",
+   "es": "hermanos",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "きょうだい"
+  },
+  {
+   "id": "5222cf49c5",
+   "es": "¿Tienes hermanos?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "きょうだい が います か？"
+  },
+  {
+   "id": "33918e2b3a",
+   "es": "niño, hijo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "こども"
+  },
+  {
+   "id": "b142d3098f",
+   "es": "niña",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "こども"
+  },
+  {
+   "id": "3863120baa",
+   "es": "hija",
+   "kinds": [
+    "word.accepted",
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "こども"
+  },
+  {
+   "id": "7af44bdfd5",
+   "es": "niños",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "こども"
+  },
+  {
+   "id": "816a1b99ac",
+   "es": "hijos",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "こども"
+  },
+  {
+   "id": "1e35a91bed",
+   "es": "Tanaka tiene dos hijos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "田中 さん は こども が ふたり います。"
+  },
+  {
+   "id": "3e301dc9b4",
+   "es": "amigo, amiga",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ともだち"
+  },
+  {
+   "id": "e9d40c6f0f",
+   "es": "amigos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ともだち"
+  },
+  {
+   "id": "4bfa0f3e9b",
+   "es": "María es mi amiga.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "マリア さん は わたし の ともだち です。"
+  },
+  {
+   "id": "50aef607c2",
+   "es": "hay, estar (personas y animales)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "います"
+  },
+  {
+   "id": "3c0909013c",
+   "es": "tener (familia, amigos)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "います"
+  },
+  {
+   "id": "4f4ab3ad4c",
+   "es": "Tengo dos hermanos mayores.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あに が ふたり います。"
+  },
+  {
+   "id": "874f0bb963",
+   "es": "¿cuántas personas?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "なんにん"
+  },
+  {
+   "id": "4503234fcc",
+   "es": "¿Cuántos son en tu familia?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "かぞく は なんにん です か？"
+  },
+  {
+   "id": "a19bfdb412",
+   "es": "una persona",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ひとり"
+  },
+  {
+   "id": "3b161cbda4",
+   "es": "Tengo un hermano menor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "おとうと が ひとり います。"
+  },
+  {
+   "id": "274434d46d",
+   "es": "dos personas",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ふたり"
+  },
+  {
+   "id": "9fd73a82dd",
+   "es": "Tengo dos hermanas mayores.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "あね が ふたり います。"
+  },
+  {
+   "id": "6c727b00fc",
+   "es": "y (entre sustantivos), con",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "と"
+  },
+  {
+   "id": "1fb24e6c90",
+   "es": "Son mi padre y mi madre.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "ちち と はは です。"
+  },
+  {
+   "id": "f366b30fba",
+   "es": "partícula de sujeto",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "が"
+  },
+  {
+   "id": "a39db3619b",
+   "es": "Tengo tres amigos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ともだち が 3にん います。"
+  },
+  {
+   "id": "bf1463d434",
+   "es": "ちち と はは",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "70c431d755",
+   "es": "Nombrar a tu propia familia y unir personas con と.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f531478178",
+   "es": "Para hablar de tu propia familia el japonés usa palabras humildes: ちち (mi padre), はは (mi madre), あに (mi hermano mayor) y あね (mi hermana mayor). No hace falta decir «mi»: ちち ya es «mi padre». と une dos sustantivos, como «y»: ちち と はは. かぞく es la familia.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6deca434cd",
+   "es": "Puedes nombrar a tu familia con ちち, はは, あに y あね.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1d20dbf092",
+   "es": "Puedes unir personas con と: ちち と はは.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3030ffb855",
+   "es": "¿Qué significa «かぞく»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1997f8c504",
+   "es": "¿Qué significa «ちち»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1b29589e7a",
+   "es": "と une dos sustantivos: «y».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "と"
+  },
+  {
+   "id": "9da9576d31",
+   "es": "ちち es «mi padre»; はは, «mi madre».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ちち"
+  },
+  {
+   "id": "03fdd53389",
+   "es": "Es mi familia.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "わたし の かぞく です"
+  },
+  {
+   "id": "fcd27645cc",
+   "es": "Mi padre y mi madre son profesores.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "ちち と はは は 先生 です。"
+  },
+  {
+   "id": "6b386565cc",
+   "es": "おとうさん と おかあさん",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "10e15484ec",
+   "es": "Hablar de la familia de otra persona y de los hermanos menores.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "76e5dc4461",
+   "es": "Para la familia de otra persona se usan palabras respetuosas: おとうさん (su padre), おかあさん (su madre), おにいさん (su hermano mayor) y おねえさん (su hermana mayor). Para los hermanos menores, tuyos o de otros, se dice おとうと (hermano menor) e いもうと (hermana menor). きょうだい son los hermanos en general. Recuerda: さん nunca va con tu propio nombre ni con tu propia familia.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9c0c9e3d60",
+   "es": "¿El padre de Kenta es profesor?",
+   "kinds": [
+    "example"
+   ],
+   "target": "けんた さん の おとうさん は 先生 です か？"
+  },
+  {
+   "id": "d34217d7c4",
+   "es": "Mi hermana menor es estudiante.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "いもうと は 学生 です。"
+  },
+  {
+   "id": "c169b95487",
+   "es": "Puedes hablar de la familia de otra persona con おとうさん, おかあさん, おにいさん y おねえさん.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ac149f5f51",
+   "es": "Puedes nombrar a tus hermanos menores con おとうと e いもうと.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7c96903142",
+   "es": "¿Qué significa «おとうさん»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b9319b8a8f",
+   "es": "El padre de otra persona es おとうさん; el tuyo, ちち.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "おとうさん"
+  },
+  {
+   "id": "ae771595f5",
+   "es": "¿Qué significa «いもうと»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "851a5b904b",
+   "es": "La madre de Tanaka es japonesa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "田中 さん の おかあさん は 日本人 です。"
+  },
+  {
+   "id": "1b0a474cab",
+   "es": "La madre de otra persona es おかあさん; はは es sólo tu madre.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "おかあさん"
+  },
+  {
+   "id": "6fa4c408ce",
+   "es": "Mi hermano menor es estudiante.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "わたし の おとうと は 学生 です。"
+  },
+  {
+   "id": "d595b9665b",
+   "es": "¿Qué significa «きょうだい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "98c098f2b3",
+   "es": "El hermano mayor de Sakura es profesor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "さくら さん の おにいさん は 先生 です。"
+  },
+  {
+   "id": "55f9a41f51",
+   "es": "Tu hermano mayor es あに; el de otra persona, おにいさん.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "おにいさん"
+  },
+  {
+   "id": "fb1b08f58f",
+   "es": "¿La madre de Kenta es profesora?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "けんた さん の おかあさん は 先生 です か？"
+  },
+  {
+   "id": "6493fd7777",
+   "es": "きょうだい が います",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "eec971c7ba",
+   "es": "Decir que tienes (o no) hermanos, hijos o amigos con が います.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "57327d1556",
+   "es": "います significa «hay» o «estar», pero sólo para personas y animales (para las cosas hay otro verbo, en la unidad 8). Quien está va con が: あに が います = hay un hermano mayor, es decir, tengo un hermano mayor. El negativo es いません. En las respuestas negativas se suele usar は: きょうだい は いません (hermanos, no tengo).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e89b62ea14",
+   "es": "Tengo amigos.",
+   "kinds": [
+    "example"
+   ],
+   "target": "ともだち が います。"
+  },
+  {
+   "id": "fa5e21425d",
+   "es": "No tengo hijos.",
+   "kinds": [
+    "example"
+   ],
+   "target": "こども は いません。"
+  },
+  {
+   "id": "4dac5b7d67",
+   "es": "Puedes decir que tienes hermanos, hijos o amigos con が います.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6460f1983d",
+   "es": "Puedes decir que no tienes con は いません.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0e1c5c566e",
+   "es": "¿Qué significa «います»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "93957a5ebf",
+   "es": "¿Qué significa «こども»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6b5010ac98",
+   "es": "Con います, quien está va con が.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "が"
+  },
+  {
+   "id": "bd49360125",
+   "es": "Tanaka tiene hijos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "田中 さん は こども が います"
+  },
+  {
+   "id": "f24f1ac706",
+   "es": "¿Tienes hermanos? (Responde que sí, que tienes una hermana menor.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "きょうだい が います か？"
+  },
+  {
+   "id": "04b73a93ce",
+   "es": "Tengo amigos japoneses.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "日本人 の ともだち が います。"
+  },
+  {
+   "id": "b5c99055b2",
+   "es": "なんにん？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2292f69f65",
+   "es": "Contar personas y preguntar cuántos son.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a3e7fa5b48",
+   "es": "Las personas se cuentan con un contador: ひとり (una persona) y ふたり (dos personas) son especiales; desde tres, número + にん: 3にん (sannin), 4にん (yonin, no «yonnin»), 5にん (gonin). Para preguntar: なんにん. El número va antes del verbo: あね が ふたり います (tengo dos hermanas mayores).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3acb95227b",
+   "es": "¿Cuántos son en tu familia? — Cuatro.",
+   "kinds": [
+    "example"
+   ],
+   "target": "かぞく は なんにん です か？ — 4にん です。"
+  },
+  {
+   "id": "b7ab4229ac",
+   "es": "Puedes contar personas con ひとり, ふたり y número + にん.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "91d0b3dff8",
+   "es": "Puedes preguntar cuántos son con なんにん.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6ef7e2c49b",
+   "es": "¿Qué significa «ひとり»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "31b6937bb4",
+   "es": "¿Qué significa «〜にん»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "26ef2c58e0",
+   "es": "personas (para contar desde tres)",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "〜にん"
+  },
+  {
+   "id": "f78717ec29",
+   "es": "Desde tres personas: número + にん (3にん, 4にん). なんにん pregunta cuántas.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "〜にん"
+  },
+  {
+   "id": "2986d21141",
+   "es": "cuatro personas",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "4にん"
+  },
+  {
+   "id": "1c6e0009cd",
+   "es": "Kenta y María hablan de sus familias en la universidad.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u5-kazoku"
+  },
+  {
+   "id": "e9c4a34fcf",
+   "es": "¿Cuántas personas hay en la familia de María?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u5-kazoku"
+  },
+  {
+   "id": "a6d1399faa",
+   "es": "Cinco.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u5-kazoku"
+  },
+  {
+   "id": "65166cd0b9",
+   "es": "Tres.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d52b73741b",
+   "es": "María responde «5にん です»: son cinco.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u5-kazoku"
+  },
+  {
+   "id": "a77883bd7c",
+   "es": "¿Tiene hermanos Kenta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u5-kazoku"
+  },
+  {
+   "id": "1ab7949625",
+   "es": "No, no tiene hermanos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u5-kazoku"
+  },
+  {
+   "id": "98de00d6a5",
+   "es": "Sí, un hermano mayor.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8359f05168",
+   "es": "Sí, una hermana menor.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "37fa06b705",
+   "es": "Sí, dos hermanos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e179c0a75d",
+   "es": "Kenta dice «きょうだい は いません»: en su familia están su padre, su madre y él.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u5-kazoku"
+  },
+  {
+   "id": "6bbfbfce8e",
+   "es": "Somos cuatro en mi familia.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "かぞく は 4にん です。"
+  },
+  {
+   "id": "75954d4394",
+   "es": "¿Cuántos hermanos tienes? (Responde que tienes dos.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "きょうだい が なんにん います か？"
+  },
+  {
+   "id": "86832322d1",
+   "es": "わたし の かぞく",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "81f7519285",
+   "es": "Presentar a tu familia y preguntar por la de otros.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f441649f04",
+   "es": "Para presentar a tu familia primero dices cuántos son (わたし の かぞく は 4にん です) y después quién es quién con と. Usa ちち y はは para los tuyos, y おとうさん y おかあさん cuando hablas de la familia de otra persona.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "118b4f6177",
+   "es": "Somos tres en mi familia.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "わたし の かぞく は 3にん です。"
+  },
+  {
+   "id": "e5ae9a6df7",
+   "es": "El padre de María es profesor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "マリア さん の おとうさん は 先生 です。"
+  },
+  {
+   "id": "861e1586b0",
+   "es": "Puedes presentar a tu familia: cuántos son y quién es quién.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f9f8c145cb",
+   "es": "Puedes elegir entre ちち y おとうさん según de quién hablas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "52c55e887a",
+   "es": "Sakura presenta a su familia en la clase de español.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u5-shoukai"
+  },
+  {
+   "id": "d9e8d97e48",
+   "es": "¿Cuántas personas hay en la familia de Sakura?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u5-shoukai"
+  },
+  {
+   "id": "e79b22a61b",
+   "es": "El texto dice «わたし の かぞく は 4にん です»: su padre, su madre, su hermano mayor y ella.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u5-shoukai"
+  },
+  {
+   "id": "e1b7f87522",
+   "es": "¿Quién es Carlos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u5-shoukai"
+  },
+  {
+   "id": "c578e455a5",
+   "es": "Un amigo mexicano de Sakura.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u5-shoukai"
+  },
+  {
+   "id": "8b9cb09a2d",
+   "es": "El hermano mayor de Sakura.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "60d246269c",
+   "es": "El padre de Sakura.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2305e22b52",
+   "es": "Un profesor japonés.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bf7081ceaa",
+   "es": "Sakura escribe «メキシコ の ともだち も います» y su nombre es カルロス.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u5-shoukai"
+  },
+  {
+   "id": "806785f979",
+   "es": "¿El padre de Yui es profesor?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ゆい さん の おとうさん は 先生 です か？"
+  },
+  {
+   "id": "8823b8a40b",
+   "es": "Es el padre de otra persona: おとうさん.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "おとうさん"
+  },
+  {
+   "id": "4cdfdc3244",
+   "es": "¿Qué significa «ともだち»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bb081076c8",
+   "es": "Tengo un hermano mayor y una hermana menor.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "あに と いもうと が います。"
+  },
+  {
+   "id": "2fc0ab65fd",
+   "es": "El padre de Carlos es profesor.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "カルロス さん の おとうさん は 先生 です。"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.a1-u5-kazoku": {
+   "setting": "Kenta y María hablan de sus familias en la universidad.",
+   "lines": [
+    "けんた: マリア さん の かぞく は なんにん です か？",
+    "マリア: 5にん です。ちち と はは と あに と いもうと と わたし です。",
+    "けんた: そう です か。",
+    "マリア: けんた さん は？ きょうだい が います か？",
+    "けんた: いいえ、きょうだい は いません。ちち と はは と わたし の 3にん です。"
+   ]
+  },
+  "ja.stim.a1-u5-shoukai": {
+   "setting": "Sakura presenta a su familia en la clase de español.",
+   "lines": [
+    "わたし の かぞく は 4にん です。",
+    "ちち と はは と あに と わたし です。",
+    "ちち は 先生 です。はは は かいしゃいん です。",
+    "あに は 学生 です。22さい です。",
+    "メキシコ の ともだち も います。なまえ は カルロス さん です。"
+   ]
+  }
+ }
+}

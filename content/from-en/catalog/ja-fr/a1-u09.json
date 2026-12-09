@@ -1,0 +1,1383 @@
+{
+ "unit": "a1-u09",
+ "level": "A1",
+ "titleTarget": "どこへ 行きますか",
+ "strings": [
+  {
+   "id": "557da12adc",
+   "es": "Ir, venir y el transporte",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "どこへ 行きますか"
+  },
+  {
+   "id": "4ba1ac4ce7",
+   "es": "Adónde vas y cómo: 行きます, 来ます, かえります con へ, el transporte con で, から〜まで y el pasado en ました.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "dd02ceea78",
+   "es": "Puedes decir adónde vas, de dónde vienes y cuándo vuelves, en qué medio de transporte y de dónde a dónde, y contar adónde fuiste ayer o la semana pasada.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "4f33147c4f",
+   "es": "Lugar + へ + 行きます · transporte + で · ました / ませんでした",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "560a139cfb",
+   "es": "El destino se marca con へ (se escribe «he» y se lee «e») o con に, y el verbo va al final: がっこう へ 行きます. 行きます es ir, 来ます es venir (hacia donde está quien habla) y かえります es volver a tu casa o a tu país. El medio de transporte va con で: でんしゃ で (en tren), バス で (en autobús); あるいて (a pie) va solo, sin で. De un lugar a otro: から (desde) … まで (hasta). El pasado cortés cambia ます por ました y el negativo, ません por ませんでした: 行きました (fui), 行きませんでした (no fui). El verbo no cambia según la persona: 行きます es voy, vas, va…",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "dd2b939f4c",
+   "es": "Voy a la escuela en autobús.",
+   "kinds": [
+    "example"
+   ],
+   "target": "わたし は バス で がっこう へ 行きます。"
+  },
+  {
+   "id": "b21f35abf2",
+   "es": "Ayer fui de Tokio a Kioto en tren.",
+   "kinds": [
+    "example"
+   ],
+   "target": "きのう 東京 から 京都 まで でんしゃ で 行きました。"
+  },
+  {
+   "id": "c2c009e54a",
+   "es": "La semana pasada no fui al trabajo.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "せんしゅう は しごと に 行きませんでした。"
+  },
+  {
+   "id": "08c85bd37c",
+   "es": "ir",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "行きます"
+  },
+  {
+   "id": "67553fd5f3",
+   "es": "voy",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "行きます"
+  },
+  {
+   "id": "198dea392a",
+   "es": "va",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "行きます"
+  },
+  {
+   "id": "dcd8b63384",
+   "es": "Mañana voy a Tokio.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あした 東京 へ 行きます。"
+  },
+  {
+   "id": "4e467f2a42",
+   "es": "venir",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "来ます"
+  },
+  {
+   "id": "1f9c19a074",
+   "es": "vengo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "来ます"
+  },
+  {
+   "id": "65042252b6",
+   "es": "viene",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "来ます"
+  },
+  {
+   "id": "64265a11b2",
+   "es": "María vino de México.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "マリア さん は メキシコ から 来ました。"
+  },
+  {
+   "id": "670b3479fb",
+   "es": "volver (a casa, al país)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "かえります"
+  },
+  {
+   "id": "fda91b664d",
+   "es": "volver",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "かえります"
+  },
+  {
+   "id": "121075ac6d",
+   "es": "regresar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "かえります"
+  },
+  {
+   "id": "a9d5efa56f",
+   "es": "vuelvo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "かえります"
+  },
+  {
+   "id": "d5a7e9e5c4",
+   "es": "Vuelvo a casa a las 6.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "6時 に いえ へ かえります。"
+  },
+  {
+   "id": "76abef6399",
+   "es": "tren",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "でんしゃ"
+  },
+  {
+   "id": "1746cea4d9",
+   "es": "Voy a la escuela en tren.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "でんしゃ で がっこう へ 行きます。"
+  },
+  {
+   "id": "b393c0a2e1",
+   "es": "autobús",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "バス"
+  },
+  {
+   "id": "04e027e499",
+   "es": "bus",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "バス"
+  },
+  {
+   "id": "0008e06598",
+   "es": "camión",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "バス"
+  },
+  {
+   "id": "69fee268e6",
+   "es": "Voy hasta la estación en autobús.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "バス で えき まで 行きます。"
+  },
+  {
+   "id": "929260ad9b",
+   "es": "auto",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "くるま"
+  },
+  {
+   "id": "8c03df8328",
+   "es": "carro",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "くるま"
+  },
+  {
+   "id": "8fb3aaa2de",
+   "es": "coche",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "くるま"
+  },
+  {
+   "id": "67ddb52ff3",
+   "es": "Mi padre va al trabajo en auto.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ちち は くるま で しごと に 行きます。"
+  },
+  {
+   "id": "7d443d0e06",
+   "es": "bicicleta",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "じてんしゃ"
+  },
+  {
+   "id": "478c75a815",
+   "es": "bici",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "じてんしゃ"
+  },
+  {
+   "id": "0404f362fb",
+   "es": "Fui a la tienda de conveniencia en bicicleta.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "じてんしゃ で コンビニ へ 行きました。"
+  },
+  {
+   "id": "3a7c5b16ac",
+   "es": "avión",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ひこうき"
+  },
+  {
+   "id": "c2a2ddf436",
+   "es": "Vine a Japón en avión.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ひこうき で 日本 へ 来ました。"
+  },
+  {
+   "id": "18de3844e8",
+   "es": "a pie, caminando",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "あるいて"
+  },
+  {
+   "id": "b47addcc17",
+   "es": "a pie",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "あるいて"
+  },
+  {
+   "id": "3577275ed2",
+   "es": "caminando",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "あるいて"
+  },
+  {
+   "id": "93d367815a",
+   "es": "Voy caminando hasta la estación.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "えき まで あるいて 行きます。"
+  },
+  {
+   "id": "a289b7e383",
+   "es": "a, hacia (dirección)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "へ"
+  },
+  {
+   "id": "55736691e5",
+   "es": "Voy a la escuela.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "がっこう へ 行きます。"
+  },
+  {
+   "id": "c7ff751ce3",
+   "es": "en (medio de transporte; lugar de una acción)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "で"
+  },
+  {
+   "id": "9057afc314",
+   "es": "Voy en autobús.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "バス で 行きます。"
+  },
+  {
+   "id": "b513bb817e",
+   "es": "hasta",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "まで"
+  },
+  {
+   "id": "744d1712bc",
+   "es": "Trabajo de 9 a 5.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "9時 から 5時 まで はたらきます。"
+  },
+  {
+   "id": "b40f9b6bd6",
+   "es": "hoy",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "きょう"
+  },
+  {
+   "id": "f590d158dd",
+   "es": "Hoy tengo trabajo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "きょう は しごと です。"
+  },
+  {
+   "id": "e2e25f92fe",
+   "es": "mañana (el día)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "あした"
+  },
+  {
+   "id": "589836fc25",
+   "es": "Mañana viene un amigo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あした ともだち が 来ます。"
+  },
+  {
+   "id": "7fba6b396b",
+   "es": "ayer",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "きのう"
+  },
+  {
+   "id": "39e99ec9ee",
+   "es": "Ayer no fui a ningún lado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "きのう は どこ へ も 行きませんでした。"
+  },
+  {
+   "id": "96c39f73a9",
+   "es": "trabajo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "しごと"
+  },
+  {
+   "id": "94ce60ed6e",
+   "es": "El trabajo es desde las 9.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "しごと は 9時 から です。"
+  },
+  {
+   "id": "b45e773796",
+   "es": "la semana pasada",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "せんしゅう"
+  },
+  {
+   "id": "47b5f81cf2",
+   "es": "La semana pasada fui a Kioto.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "せんしゅう 京都 へ 行きました。"
+  },
+  {
+   "id": "8e712b9477",
+   "es": "行きます, 来ます, かえります",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a2da79bdec",
+   "es": "Decir adónde vas, quién viene y cuándo vuelves a casa.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "86bba4bc97",
+   "es": "行きます es ir; 来ます, venir (hacia donde está quien habla); かえります, volver a tu casa o a tu país. El destino va con へ, que se escribe «he» pero se lee «e», y el verbo siempre va al final: がっこう へ 行きます (voy a la escuela). En japonés el sujeto se omite cuando se entiende, y el verbo es igual para yo, tú o él.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4e39744467",
+   "es": "María viene a Japón.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "マリア さん は 日本 へ 来ます。"
+  },
+  {
+   "id": "a3f5943a36",
+   "es": "Puedes decir adónde vas con lugar + へ + 行きます.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "52fb5bb595",
+   "es": "Puedes distinguir 行きます (ir), 来ます (venir) y かえります (volver a casa).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "673fe32371",
+   "es": "¿Qué significa «行きます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "929086dc81",
+   "es": "¿Qué significa «来ます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "931bd8c8cc",
+   "es": "dormir",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "597d84a455",
+   "es": "来ます es venir: moverse hacia donde está quien habla. Se lee «kimasu».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "来ます"
+  },
+  {
+   "id": "86773cdb91",
+   "es": "¿Qué significa «かえります»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4381685cc9",
+   "es": "かえります es volver al lugar al que perteneces: tu casa o tu país.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "かえります"
+  },
+  {
+   "id": "2c444001bf",
+   "es": "a, hacia",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "へ"
+  },
+  {
+   "id": "9bd0c17020",
+   "es": "へ marca hacia dónde vas. Se escribe «he» y se lee «e».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "へ"
+  },
+  {
+   "id": "c626a13af1",
+   "es": "A las 10 de la noche vuelvo a casa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "よる 10時 に いえ へ かえります。"
+  },
+  {
+   "id": "63a0d971db",
+   "es": "Volver a casa es いえ へ かえります.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "かえります"
+  },
+  {
+   "id": "5f4884989c",
+   "es": "Kenta va a la tienda de conveniencia.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "けんた さん は コンビニ へ 行きます"
+  },
+  {
+   "id": "53bb3884b9",
+   "es": "¿Adónde va Carlos? (Responde que va a la estación.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "カルロス さん は どこ へ 行きます か？"
+  },
+  {
+   "id": "276708c5e8",
+   "es": "でんしゃ で 行きます",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "561db6f0a5",
+   "es": "Decir en qué medio de transporte vas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "caf94d5a85",
+   "es": "El medio de transporte va con で: でんしゃ で (en tren), バス で (en autobús), くるま で (en auto), じてんしゃ で (en bicicleta), ひこうき で (en avión). Ojo: あるいて (a pie, caminando) va solo, sin で. Para preguntar el medio: なに で 行きます か？ (¿en qué vas?).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "bcf93c0d05",
+   "es": "Voy a la estación caminando.",
+   "kinds": [
+    "example"
+   ],
+   "target": "あるいて えき へ 行きます。"
+  },
+  {
+   "id": "8bceba7ba9",
+   "es": "Puedes decir en qué vas con transporte + で: でんしゃ で, バス で.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "66a53accbf",
+   "es": "Puedes decir que vas a pie con あるいて, sin で.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f9ba85a67b",
+   "es": "¿Qué significa «ひこうき»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ab9e405516",
+   "es": "Mi padre va a la empresa en auto.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ちち は くるま で かいしゃ へ 行きます。"
+  },
+  {
+   "id": "4f10858978",
+   "es": "El medio de transporte va con で: くるま で (en auto).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "で"
+  },
+  {
+   "id": "e56fb50bd3",
+   "es": "El profesor viene a la escuela a pie.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "先生 は あるいて がっこう へ 来ます。"
+  },
+  {
+   "id": "fb410fb4e4",
+   "es": "A pie es あるいて, y va sin で. でんしゃ, バス o ひこうき necesitarían で.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "あるいて"
+  },
+  {
+   "id": "48e127ab0e",
+   "es": "María viene a Japón en avión.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "マリア さん は ひこうき で 日本 へ 来ます"
+  },
+  {
+   "id": "f602b2fddf",
+   "es": "Voy a la estación en bicicleta.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "じてんしゃ で えき へ 行きます。"
+  },
+  {
+   "id": "2b57228261",
+   "es": "¿En qué vas a la escuela? (Responde que vas en autobús.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "なに で がっこう へ 行きます か？"
+  },
+  {
+   "id": "c46fc4a0df",
+   "es": "きのう, きょう, あした",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f9dd07c8c0",
+   "es": "Contar adónde fuiste y adónde vas, con el pasado ました / ませんでした.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1f2f748c6d",
+   "es": "El pasado cortés se forma cambiando ます por ました: 行きます → 行きました (fui). El negativo pasado cambia ません por ませんでした: 行きませんでした (no fui). きのう (ayer), きょう (hoy), あした (mañana) y せんしゅう (la semana pasada) van sin partícula, casi siempre al principio. Con は se marca el tema: きのう は… (en cuanto a ayer…).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "63e9385a73",
+   "es": "Ayer fui a Kioto.",
+   "kinds": [
+    "example"
+   ],
+   "target": "きのう 京都 へ 行きました。"
+  },
+  {
+   "id": "07219951d2",
+   "es": "Hoy no fui a la escuela.",
+   "kinds": [
+    "example"
+   ],
+   "target": "きょう は がっこう へ 行きませんでした。"
+  },
+  {
+   "id": "10b6e44b36",
+   "es": "Puedes contar lo que hiciste con ました y lo que no hiciste con ませんでした.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ce08e94d99",
+   "es": "Puedes ubicar una acción con きのう, きょう, あした y せんしゅう.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "15c42a3aeb",
+   "es": "¿Qué significa «きのう»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "63efa1d330",
+   "es": "Ayer no fui a la escuela.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "きのう は がっこう へ 行きませんでした。"
+  },
+  {
+   "id": "bce5887949",
+   "es": "No fui (pasado negativo): ません → ませんでした.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "行きませんでした"
+  },
+  {
+   "id": "c894b238f9",
+   "es": "Mañana voy a Japón.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あした 日本 へ 行きます。"
+  },
+  {
+   "id": "eb7cbce7d9",
+   "es": "あした es futuro: el japonés usa la forma ます también para el futuro.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "行きます"
+  },
+  {
+   "id": "f13bbdab4a",
+   "es": "¿Qué significa «せんしゅう»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c058f6ea6b",
+   "es": "El lunes, el señor Tanaka le pregunta a María qué hizo ayer.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u9-kyouto"
+  },
+  {
+   "id": "9c2e75ace9",
+   "es": "¿Cómo fue María a Kioto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u9-kyouto"
+  },
+  {
+   "id": "d1d219a885",
+   "es": "En tren.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u9-kyouto"
+  },
+  {
+   "id": "59db7124c4",
+   "es": "En autobús.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3ed90da133",
+   "es": "En auto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0980c9aa2d",
+   "es": "Caminando.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9914635323",
+   "es": "María dice «でんしゃ で 行きました»: fue en tren.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u9-kyouto"
+  },
+  {
+   "id": "5d3270b2d2",
+   "es": "¿Qué hizo ayer el señor Tanaka?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u9-kyouto"
+  },
+  {
+   "id": "9df51f6dc5",
+   "es": "No fue a ningún lado.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u9-kyouto"
+  },
+  {
+   "id": "dde2b35c8c",
+   "es": "Fue a Kioto con María.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0696e06b0d",
+   "es": "Fue a Tokio en tren.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0ea839021c",
+   "es": "Volvió a casa a las 9.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bb1121c848",
+   "es": "Él dice «どこ へ も 行きませんでした»: no fue a ninguna parte.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u9-kyouto"
+  },
+  {
+   "id": "5f18d4f527",
+   "es": "Ayer volví a casa a las 9.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "きのう 9時 に いえ へ かえりました。"
+  },
+  {
+   "id": "3fd0313bd4",
+   "es": "¿Adónde fuiste ayer? (Responde que fuiste a la escuela.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "きのう どこ へ 行きました か？"
+  },
+  {
+   "id": "d5f33ba713",
+   "es": "から〜まで",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2c7938856f",
+   "es": "Decir de dónde a dónde vas y de qué hora a qué hora trabajas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "54bc32d9ba",
+   "es": "から es «desde» y まで, «hasta». Sirven para lugares (いえ から えき まで: de la casa a la estación) y para horas (9時 から 5時 まで: de 9 a 5). しごと es el trabajo: しごと に 行きます (voy al trabajo), きょう は しごと です (hoy tengo trabajo).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7c549b6756",
+   "es": "Voy caminando de la casa a la estación.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "いえ から えき まで あるいて 行きます。"
+  },
+  {
+   "id": "e7e1b63060",
+   "es": "El trabajo es de 9 a 5.",
+   "kinds": [
+    "example"
+   ],
+   "target": "しごと は 9時 から 5時 まで です。"
+  },
+  {
+   "id": "b625a8e963",
+   "es": "Puedes decir de dónde a dónde vas con から… まで.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f5d7290576",
+   "es": "Puedes contar tu horario de trabajo con 時 から… まで.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d1849a197f",
+   "es": "¿Qué significa «まで»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a1fce43638",
+   "es": "y",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "90c7eda6a0",
+   "es": "¿Qué significa «しごと»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3dc20f4a18",
+   "es": "Desde es から y hasta es まで: いえ から えき まで.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "から"
+  },
+  {
+   "id": "b5d2ae0d31",
+   "es": "Trabajo de 9 de la mañana a 7 de la noche.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あさ 9時 から よる 7時 まで はたらきます。"
+  },
+  {
+   "id": "cb5bc3e9de",
+   "es": "Hasta las 7 de la noche: よる 7時 まで.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "まで"
+  },
+  {
+   "id": "990b99de78",
+   "es": "Kenta le cuenta a Sakura cómo va al trabajo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u9-kenta"
+  },
+  {
+   "id": "4028a5a286",
+   "es": "¿Cómo va Kenta de la estación a la empresa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u9-kenta"
+  },
+  {
+   "id": "df585d68aa",
+   "es": "En bicicleta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0ea3345219",
+   "es": "A pie.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b01be45d46",
+   "es": "Escribe «えき から かいしゃ まで でんしゃ で 行きます».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u9-kenta"
+  },
+  {
+   "id": "8cc64ee7d1",
+   "es": "¿Qué hizo Kenta distinto hoy?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u9-kenta"
+  },
+  {
+   "id": "9fb08b2243",
+   "es": "Fue a la estación caminando.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u9-kenta"
+  },
+  {
+   "id": "649a8073a2",
+   "es": "Fue a la empresa en auto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f8b6a08f28",
+   "es": "No fue al trabajo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0a6613debe",
+   "es": "Fue en bicicleta hasta la empresa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a6ec91f15a",
+   "es": "Escribe «きょう は あるいて えき へ 行きました»: hoy fue caminando, no en bicicleta.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u9-kenta"
+  },
+  {
+   "id": "9a8fd640c4",
+   "es": "Voy de la casa a la estación en autobús.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "いえ から えき まで バス で 行きます"
+  },
+  {
+   "id": "9a46892537",
+   "es": "Mañana tengo trabajo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "あした は しごと です。"
+  },
+  {
+   "id": "57b59b98ed",
+   "es": "¿De qué hora a qué hora es tu trabajo? (Responde que de 9 a 5.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "しごと は なんじ から なんじ まで です か？"
+  },
+  {
+   "id": "d77ccce51c",
+   "es": "Un viaje de ida y vuelta",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e416a66537",
+   "es": "Contar un viaje: adónde, cómo, de dónde a dónde y cuándo volviste.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2efaf0964c",
+   "es": "Ya puedes contar un viaje entero: cuándo (せんしゅう), adónde (メキシコ へ), cómo (ひこうき で) y si volviste (かえりました). 来ます se usa cuando alguien viene hacia donde estás tú: si vives en Japón, un amigo «viene» a Japón. Recuerda: el «sí» japonés confirma lo que se dijo; si te preguntan «あした は しごと です か？» y no trabajas, respondes いいえ.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "57cbbfbe34",
+   "es": "La semana pasada volví a México en avión.",
+   "kinds": [
+    "example"
+   ],
+   "target": "せんしゅう ひこうき で メキシコ へ かえりました。"
+  },
+  {
+   "id": "1b88b5c121",
+   "es": "Vine de Argentina a Japón en avión.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "アルゼンチン から 日本 まで ひこうき で 来ました。"
+  },
+  {
+   "id": "567c7a34c0",
+   "es": "Puedes contar un viaje con cuándo, adónde, cómo y de dónde a dónde.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3e0c1f7b49",
+   "es": "Puedes usar 来ます cuando alguien viene hacia donde estás.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "397a38214f",
+   "es": "Sakura y Carlos trabajan juntos en Tokio. Hablan en la oficina.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u9-carlos"
+  },
+  {
+   "id": "78d493c78d",
+   "es": "さくら",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "ja.stim.a1-u9-carlos"
+  },
+  {
+   "id": "48237fc67b",
+   "es": "¿Cómo viajó Carlos a México?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u9-carlos"
+  },
+  {
+   "id": "22a7fa3705",
+   "es": "En avión.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u9-carlos"
+  },
+  {
+   "id": "e97d9d3650",
+   "es": "No viajó a México.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bb287fbcc5",
+   "es": "Carlos dice «ひこうき で かえりました»: volvió a México en avión.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u9-carlos"
+  },
+  {
+   "id": "a07d7076e6",
+   "es": "¿Trabaja Carlos mañana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u9-carlos"
+  },
+  {
+   "id": "1511a31312",
+   "es": "No, mañana no tiene trabajo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u9-carlos"
+  },
+  {
+   "id": "632b1ec4ba",
+   "es": "Sí, mañana también trabaja.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bbf8f98ac5",
+   "es": "Sí, pero en México.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1ba45a71fc",
+   "es": "Carlos responde «いいえ、 あした は しごと じゃ ありません».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u9-carlos"
+  },
+  {
+   "id": "b908de5c96",
+   "es": "La semana pasada un amigo vino a mi casa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "せんしゅう ともだち が わたし の いえ へ 来ました。"
+  },
+  {
+   "id": "1207158e6b",
+   "es": "Vino (pasado) es 来ました; hacia donde estás tú se usa 来ます, no 行きます.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "来ました"
+  },
+  {
+   "id": "9d4a9c832c",
+   "es": "De (desde) Argentina: アルゼンチン から.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "から"
+  },
+  {
+   "id": "a1e68fa9e7",
+   "es": "¿Qué significa «行きませんでした»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2683a509f9",
+   "es": "no fui",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "行きませんでした"
+  },
+  {
+   "id": "73405777e7",
+   "es": "fui",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5275ef1066",
+   "es": "no voy",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6d7841d31c",
+   "es": "ませんでした es el pasado negativo: no fui, no fuiste, no fue.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "行きませんでした"
+  },
+  {
+   "id": "56175541c8",
+   "es": "Hoy voy al trabajo en auto.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "きょう は くるま で しごと に 行きます"
+  },
+  {
+   "id": "e973a1d306",
+   "es": "¿En qué vas a Kioto mañana? (Responde que vas en tren.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あした は なに で 京都 へ 行きます か？"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.a1-u9-kyouto": {
+   "setting": "El lunes, el señor Tanaka le pregunta a María qué hizo ayer.",
+   "lines": [
+    "田中: マリア さん、 きのう は どこ へ 行きました か？",
+    "マリア: 京都 へ 行きました。",
+    "田中: なに で 行きました か？",
+    "マリア: でんしゃ で 行きました。 よる 9時 に いえ へ かえりました。",
+    "田中: そう です か。 わたし は どこ へ も 行きませんでした。"
+   ]
+  },
+  "ja.stim.a1-u9-kenta": {
+   "setting": "Kenta le cuenta a Sakura cómo va al trabajo.",
+   "lines": [
+    "さくら さん、 こんにちは。",
+    "わたし の しごと は 8時 から 6時 まで です。",
+    "まいにち いえ から えき まで じてんしゃ で 行きます。",
+    "えき から かいしゃ まで でんしゃ で 行きます。",
+    "きょう は あるいて えき へ 行きました。",
+    "じゃあ また。"
+   ]
+  },
+  "ja.stim.a1-u9-carlos": {
+   "setting": "Sakura y Carlos trabajan juntos en Tokio. Hablan en la oficina.",
+   "lines": [
+    "さくら: カルロス さん、 せんしゅう メキシコ へ かえりました か？",
+    "カルロス: はい、 ひこうき で かえりました。 きのう 日本 へ 来ました。",
+    "さくら: あした も しごと です か？",
+    "カルロス: いいえ、 あした は しごと じゃ ありません。"
+   ]
+  }
+ }
+}

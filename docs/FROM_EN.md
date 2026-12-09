@@ -123,7 +123,7 @@ prefijos y da de alta `fr-from-en` **oculto** (posición 12). Rollback en `supab
 - Revisión nativa de las notas de cada unidad.
 - Visto de paso: las cargas de alemán B1 y japonés B1 (ocultas) no pasaron por las lecciones cortas.
 
-## 6. Cursos para francófonos: español (es-from-fr), italiano (it-from-fr), portugués (pt-from-fr) y chino (zh-from-fr)
+## 6. Cursos para francófonos: español (es-from-fr), italiano (it-from-fr), portugués (pt-from-fr), chino (zh-from-fr) y japonés (ja-from-fr)
 
 Estado (2026-12-08): **listo en local**, oculto, nada aplicado en producción. Mismo mecanismo con
 otro idioma de apoyo: el curso de español de siempre (apoyo en inglés) con la capa de apoyo en
@@ -215,3 +215,27 @@ francés.
 - Visto en el chino desde español (en producción, sin tocar): en B1 U1 (dce7dabf86) el español dice
   «Zhao Jing cumple treinta años» y el chino 下个月就三十岁了 (el mes que viene); en B1 U12 un grupo de
   opciones (llamada al servicio al cliente) no tiene pregunta en el catálogo.
+
+### Japonés para francófonos (ja-from-fr)
+
+Estado (2026-12-09): **listo en local**, oculto, nada aplicado en producción. El japonés de siempre
+(desde español: el mismo origen que ja-from-en, con el romaji aceptado) con la capa de apoyo traducida
+del **español** al francés.
+
+- Clave `ja-fr`, espacio de ids `jaf`; consignas generadas en francés («Traduis en japonais»,
+  «Réponds en japonais»). Los repasos usan withAuthoredCopies como ja-from-en (`spec.target === 'ja'`).
+- Catálogo `content/from-en/catalog/ja-fr/` (6.616 textos) y traducciones `content/from-en/ja-fr/`,
+  según `content/from-en/BRIEF_JA_FR.md`.
+- Alta: `supabase/migrations/20270318120000_ja_from_fr_course.sql` (prefijo jaf, posición 22; requiere
+  20270317120000). Carga: `20270318120100_ja_from_fr.sql` (9 MB: 40 unidades · 460 lecciones · 648
+  palabras · 3.938 ejercicios · 3.075 ítems). Publicación: `supabase/pending/20270318120200_publish_ja_from_fr.sql`.
+- App: como ja-from-en, **sin curso en shared/courses.ts** (el japonés sigue oculto); sin tareas de escritura.
+- Validador: los nombres que el español escribe con mayúscula a mitad de oración (María, Sofía) valen
+  también al principio de una oración en francés.
+- Para la revisión nativa: pisos (1かい = rez-de-chaussée en Francia), «sans doute» evitado para
+  きっと, la potencial con « savoir » / « pouvoir », la pasiva con « se faire + infinitif ».
+- Visto en el japonés desde español (en producción, sin tocar), además de lo ya anotado para
+  ja-from-en: en A2 U1 la opción «Está escribiendo un correo» es distractor en una pregunta y respuesta
+  en otra (en francés quedó neutra); en B1 U2 «quedarse» es a la vez opción incorrecta y respuesta
+  aceptada de なります; en A2 U8 «はし を ください» y «メニュー を おねがいします» tienen la misma consigna;
+  varias respuestas sin 「。」 final (A2 U3–U6).

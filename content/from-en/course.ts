@@ -112,7 +112,7 @@ export function fromEnCourse(key: CourseKey) {
     // con sus respuestas aceptadas; si no, el ítem tendría dos contenidos (content/versions.ts §5).
     // Pasa en zh-fr: «Chine» → Zhōngguó escrito (acepta «Zhōng guó») y generado de la palabra.
     const lessons = (
-      key === 'ja' ? withAuthoredCopies(unit, generated) : sameAsAuthored(unit, generated)
+      spec.target === 'ja' ? withAuthoredCopies(unit, generated) : sameAsAuthored(unit, generated)
     ).map((l) => ({
       ...l,
       exercises: l.exercises.map(samePairs),

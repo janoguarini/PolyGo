@@ -1,0 +1,1133 @@
+{
+ "unit": "a1-u07",
+ "level": "A1",
+ "titleTarget": "まいにち",
+ "strings": [
+  {
+   "id": "25ed9a5ee4",
+   "es": "Rutina y la hora",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "まいにち"
+  },
+  {
+   "id": "96d1816db9",
+   "es": "La hora con 時, 分 y はん, a qué hora haces algo (に, ごろ) y tu rutina: おきます, はたらきます, べんきょう します, ねます.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "1b26630050",
+   "es": "Puedes preguntar y decir la hora, decir a qué hora te levantas, trabajas, estudias y te acuestas, y contar tu día.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "ae2efeb686",
+   "es": "Hora + に + verbo · 時, 分, はん, ごろ",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "571428957c",
+   "es": "La hora se dice con número + 時 (じ) y los minutos con número + 分 (ふん o ぷん). Algunas lecturas cambian: 4時 es «yoji», 7時 «shichiji» y 9時 «kuji»; 10分 es «juppun» y 20分 «nijuppun». «Y media» es はん: 3時 はん. Para decir a qué hora haces algo, la hora va con に: 7時 に おきます. Si es aproximada, se usa ごろ (alrededor de): 11時 ごろ ねます. まいにち, あさ, ひる y よる van sin partícula. べんきょう (estudio) + します (hacer) = estudiar.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "cbd498b7ba",
+   "es": "¿Qué hora es? — Son las cuatro.",
+   "kinds": [
+    "example"
+   ],
+   "target": "いま なんじ です か？ — 4時 です。"
+  },
+  {
+   "id": "87bc9a6968",
+   "es": "Me levanto todos los días a las siete.",
+   "kinds": [
+    "example"
+   ],
+   "target": "まいにち 7時 に おきます。"
+  },
+  {
+   "id": "61cc8010f2",
+   "es": "Me acuesto alrededor de las once de la noche.",
+   "kinds": [
+    "example"
+   ],
+   "target": "よる 11時 ごろ ねます。"
+  },
+  {
+   "id": "c30a1ee17f",
+   "es": "levantarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "おきます"
+  },
+  {
+   "id": "a917dc9c89",
+   "es": "despertarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "おきます"
+  },
+  {
+   "id": "8e7143e441",
+   "es": "Me levanto todos los días a las seis.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "まいにち 6時 に おきます。"
+  },
+  {
+   "id": "9efb1823e7",
+   "es": "dormir, acostarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ねます"
+  },
+  {
+   "id": "b787be68b3",
+   "es": "Me acuesto a las once de la noche.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "よる 11時 に ねます。"
+  },
+  {
+   "id": "b0a4d86b9c",
+   "es": "trabajar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "はたらきます"
+  },
+  {
+   "id": "acf50892b0",
+   "es": "Mi padre trabaja todos los días.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "ちち は まいにち はたらきます。"
+  },
+  {
+   "id": "9ab06b2072",
+   "es": "hacer",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair",
+    "word.accepted"
+   ],
+   "target": "します"
+  },
+  {
+   "id": "55ed31a6d0",
+   "es": "Por la noche estudio.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "よる べんきょう を します。"
+  },
+  {
+   "id": "4274e500a4",
+   "es": "estudio",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "べんきょう"
+  },
+  {
+   "id": "775474a09a",
+   "es": "Estudio japonés todos los días.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "まいにち 日本語 を べんきょう します。"
+  },
+  {
+   "id": "73712024d8",
+   "es": "hora (en punto)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "時"
+  },
+  {
+   "id": "a057801f5f",
+   "es": "Son las tres.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "いま 3時 です。"
+  },
+  {
+   "id": "27da2b9dff",
+   "es": "minuto",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "分"
+  },
+  {
+   "id": "aeb6183e32",
+   "es": "minutos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "分"
+  },
+  {
+   "id": "feb3f74d01",
+   "es": "Son las tres y diez.",
+   "kinds": [
+    "word.example",
+    "exercise.option"
+   ],
+   "target": "いま 3時 10分 です。"
+  },
+  {
+   "id": "078f91fbc8",
+   "es": "ahora",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "いま"
+  },
+  {
+   "id": "8e86113abd",
+   "es": "¿Qué hora es ahora?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "いま なんじ です か？"
+  },
+  {
+   "id": "309a6d42ac",
+   "es": "¿qué hora?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "なんじ"
+  },
+  {
+   "id": "3d80da8002",
+   "es": "¿a qué hora?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "なんじ"
+  },
+  {
+   "id": "329c7d0958",
+   "es": "¿A qué hora te levantas?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "なんじ に おきます か？"
+  },
+  {
+   "id": "a79d89aa51",
+   "es": "mañana (parte del día)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "あさ"
+  },
+  {
+   "id": "519036b2fd",
+   "es": "Por la mañana tomo café.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あさ コーヒー を 飲みます。"
+  },
+  {
+   "id": "a7f1b51be5",
+   "es": "mediodía",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ひる"
+  },
+  {
+   "id": "180f078923",
+   "es": "Al mediodía como ramen.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ひる ラーメン を 食べます。"
+  },
+  {
+   "id": "89a1392ae7",
+   "es": "noche",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "よる"
+  },
+  {
+   "id": "e59aad9834",
+   "es": "Me acuesto a las diez de la noche.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "よる 10時 に ねます。"
+  },
+  {
+   "id": "6df536c8f6",
+   "es": "todos los días",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "まいにち"
+  },
+  {
+   "id": "75622e7e4d",
+   "es": "cada día",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "まいにち"
+  },
+  {
+   "id": "02944925af",
+   "es": "Tomo té todos los días.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "まいにち おちゃ を 飲みます。"
+  },
+  {
+   "id": "38da5f3f0b",
+   "es": "a, en (hora, lugar, destino)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "に"
+  },
+  {
+   "id": "c83ab9681a",
+   "es": "Me levanto a las siete.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "7時 に おきます。"
+  },
+  {
+   "id": "7b8fb9361e",
+   "es": "alrededor de (hora)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ごろ"
+  },
+  {
+   "id": "6b805dc9e4",
+   "es": "más o menos a las",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ごろ"
+  },
+  {
+   "id": "a7c0a8db31",
+   "es": "Me acuesto alrededor de las once.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "11時 ごろ ねます。"
+  },
+  {
+   "id": "82a8a10e7c",
+   "es": "y media",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "はん"
+  },
+  {
+   "id": "b9a2531377",
+   "es": "Me levanto a las siete y media.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "7時 はん に おきます。"
+  },
+  {
+   "id": "89edc8c9d0",
+   "es": "いま なんじ です か",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "fc384c3434",
+   "es": "Preguntar y decir la hora en punto y la media.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e1c3e00668",
+   "es": "La hora se dice con número + 時 (じ): 3時 (sanji). Ojo con tres horas que cambian: 4時 (yoji), 7時 (shichiji) y 9時 (kuji). «Y media» es はん: 3時 はん. Para preguntar la hora: いま なんじ です か？ (いま = ahora).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c029edec56",
+   "es": "Son las nueve y media.",
+   "kinds": [
+    "example"
+   ],
+   "target": "9時 はん です。"
+  },
+  {
+   "id": "77b6caf636",
+   "es": "Puedes preguntar la hora con いま なんじ です か？",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5c77d1b892",
+   "es": "Puedes decir la hora en punto con 時 y la media con はん.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1eff3a96c1",
+   "es": "¿Qué significa «なんじ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3172756d8b",
+   "es": "¿Qué significa «いま»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2680b8bf10",
+   "es": "las cuatro",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "4時"
+  },
+  {
+   "id": "8ea269e2e1",
+   "es": "las siete",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "7時"
+  },
+  {
+   "id": "5842159926",
+   "es": "las nueve",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "9時"
+  },
+  {
+   "id": "dd142571b6",
+   "es": "las tres y media",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "3時 はん"
+  },
+  {
+   "id": "697879e38d",
+   "es": "Son las dos y media.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "いま 2時 はん です。"
+  },
+  {
+   "id": "3b88005a5e",
+   "es": "«Y media» es はん, después de la hora.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "はん"
+  },
+  {
+   "id": "16745b1823",
+   "es": "Son las cuatro.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "4時 です。"
+  },
+  {
+   "id": "617bcdd9f8",
+   "es": "¿Qué hora es? (Responde que son las nueve y media.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "いま なんじ です か？"
+  },
+  {
+   "id": "9d70f5fee2",
+   "es": "3時 10分",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "db94048b48",
+   "es": "Decir la hora con minutos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ed0972db74",
+   "es": "Los minutos se dicen con número + 分. Según el número, 分 se lee «fun» o «pun»: 5分 (gofun), 15分 (jūgofun), pero 10分 (juppun) y 20分 (nijuppun). Primero va la hora y después los minutos: 8時 10分 (las ocho y diez).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "948ee97894",
+   "es": "Son las ocho y diez.",
+   "kinds": [
+    "example"
+   ],
+   "target": "いま 8時 10分 です。"
+  },
+  {
+   "id": "cd6840f418",
+   "es": "Es la una y quince.",
+   "kinds": [
+    "example"
+   ],
+   "target": "1時 15分 です。"
+  },
+  {
+   "id": "fa688606e8",
+   "es": "Puedes decir la hora con minutos: 時 + 分.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "80c69e9b2e",
+   "es": "Sabes que 10分 se lee «juppun» y 20分, «nijuppun».",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d14f223dff",
+   "es": "¿Qué significa «分»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "34e8c3d75d",
+   "es": "cinco minutos",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "5分"
+  },
+  {
+   "id": "9ed842c5d2",
+   "es": "diez minutos",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "10分"
+  },
+  {
+   "id": "0d353a8fd8",
+   "es": "quince minutos",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "15分"
+  },
+  {
+   "id": "ab34de8d8d",
+   "es": "veinte minutos",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "20分"
+  },
+  {
+   "id": "0da70b2914",
+   "es": "Son las seis y quince.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "いま 6時 15分 です。"
+  },
+  {
+   "id": "ad627732e1",
+   "es": "¿Qué significa «いま 3時 20分 です。»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6e8743a79c",
+   "es": "Son las tres y veinte.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "いま 3時 20分 です。"
+  },
+  {
+   "id": "c16e55a0d1",
+   "es": "Son las tres y media.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5b290c81ba",
+   "es": "Son las dos y veinte.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "486a7145e3",
+   "es": "Son las siete y diez.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "いま 7時 10分 です"
+  },
+  {
+   "id": "a81de3d2a0",
+   "es": "Son las ocho y veinte.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "8時 20分 です。"
+  },
+  {
+   "id": "b3e60818dc",
+   "es": "¿Qué hora es? (Responde que son las once y diez.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "いま なんじ です か？"
+  },
+  {
+   "id": "9b3f61e570",
+   "es": "おきます、ねます",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "06957d2340",
+   "es": "Decir a qué hora te levantas y te acuestas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7d56b5e202",
+   "es": "Para decir a qué hora haces algo, la hora va con に y el verbo al final: 7時 に おきます (me levanto a las siete). まいにち (todos los días), あさ (por la mañana) y よる (por la noche) van sin partícula. Para preguntar: なんじ に おきます か？",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4927d04d07",
+   "es": "Puedes decir a qué hora te levantas y te acuestas con hora + に.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2735d2bc5b",
+   "es": "Puedes preguntar a qué hora con なんじ に.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cd3172d0ac",
+   "es": "¿Qué significa «おきます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6f81e05e8c",
+   "es": "¿Qué significa «まいにち»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bbc81cb7bb",
+   "es": "La hora exacta lleva に.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "に"
+  },
+  {
+   "id": "63d77d002f",
+   "es": "Me acuesto a las diez.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "10時 に ねます。"
+  },
+  {
+   "id": "39d492934d",
+   "es": "¿A qué hora te levantas? (Responde que a las seis.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "なんじ に おきます か？"
+  },
+  {
+   "id": "80ffc3d728",
+   "es": "はたらきます、べんきょう します",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "4f2b147c8c",
+   "es": "Hablar de trabajar y estudiar, y de horas aproximadas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9ee8df025d",
+   "es": "します es «hacer». Con べんきょう (estudio) forma «estudiar»: 日本語 を べんきょう します o 日本語 の べんきょう を します. はたらきます es trabajar. ごろ significa «alrededor de» y va después de la hora: 8時 ごろ おきます. ひる es el mediodía.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "59695e7f21",
+   "es": "Como ramen alrededor de las doce.",
+   "kinds": [
+    "example"
+   ],
+   "target": "12時 ごろ ラーメン を 食べます。"
+  },
+  {
+   "id": "44b45f434f",
+   "es": "Puedes decir que trabajas y estudias con はたらきます y べんきょう します.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "05ce965ee6",
+   "es": "Puedes dar una hora aproximada con ごろ.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "33c1504ce3",
+   "es": "¿Qué significa «はたらきます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "01f6543881",
+   "es": "¿Qué significa «ごろ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "33d6dff4d8",
+   "es": "Estudio japonés.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "日本語 を べんきょう します。"
+  },
+  {
+   "id": "ce094f5736",
+   "es": "べんきょう + します = estudiar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "します"
+  },
+  {
+   "id": "0c92f1020e",
+   "es": "Carlos le pregunta a su compañera Satō por su rutina.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u7-satou"
+  },
+  {
+   "id": "37585d0da5",
+   "es": "佐藤",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "ja.stim.a1-u7-satou"
+  },
+  {
+   "id": "e9aa3e6dda",
+   "es": "¿A qué hora se levanta Satō?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u7-satou"
+  },
+  {
+   "id": "df2dfdd880",
+   "es": "A las seis y media.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u7-satou"
+  },
+  {
+   "id": "26eb766893",
+   "es": "A las seis.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fa9366eeea",
+   "es": "A las ocho.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2e3f56ba35",
+   "es": "A las nueve y media.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2c9c267dc8",
+   "es": "Satō dice «6時 はん に おきます».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u7-satou"
+  },
+  {
+   "id": "edfe3db6fe",
+   "es": "¿Qué hace Carlos por la noche?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u7-satou"
+  },
+  {
+   "id": "13ae1ccbca",
+   "es": "Estudia japonés.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u7-satou"
+  },
+  {
+   "id": "0d34b8d0d5",
+   "es": "Trabaja.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f67d0dc0c0",
+   "es": "Se levanta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f9c0f4906b",
+   "es": "Toma café.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "be02ce8498",
+   "es": "Carlos dice «よる 日本語 の べんきょう を します».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u7-satou"
+  },
+  {
+   "id": "712d190f7c",
+   "es": "¿Qué comes al mediodía? (Responde que comes ramen alrededor de las doce.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ひる なに を 食べます か？"
+  },
+  {
+   "id": "07ea2e3598",
+   "es": "わたし の まいにち",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "30c861260e",
+   "es": "Contar tu rutina de la mañana a la noche.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4e1d64f5bd",
+   "es": "Para contar tu día, ordena las acciones con la hora: あさ (mañana), ひる (mediodía), よる (noche). La hora exacta va con に y la aproximada con ごろ. Con から puedes decir desde qué hora: 9時 から はたらきます.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e7f1b103c8",
+   "es": "Me levanto a las siete de la mañana.",
+   "kinds": [
+    "example"
+   ],
+   "target": "あさ 7時 に おきます。"
+  },
+  {
+   "id": "fcf2b765b0",
+   "es": "Trabajo desde las nueve.",
+   "kinds": [
+    "example"
+   ],
+   "target": "9時 から はたらきます。"
+  },
+  {
+   "id": "8c0ca2969f",
+   "es": "Puedes contar tu rutina diaria con horas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a917cf1cfd",
+   "es": "Puedes entender un texto corto sobre el día de otra persona.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a72c0cd1ad",
+   "es": "Sakura cuenta cómo es un día normal para ella.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u7-sakura"
+  },
+  {
+   "id": "4bbec75d14",
+   "es": "¿A qué hora empieza a trabajar Sakura?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u7-sakura"
+  },
+  {
+   "id": "a311bd95aa",
+   "es": "A las nueve.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u7-sakura"
+  },
+  {
+   "id": "91d56181ab",
+   "es": "A las doce.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "84ed8171cd",
+   "es": "A las once.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cfc46aa971",
+   "es": "El texto dice «9時 から はたらきます».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u7-sakura"
+  },
+  {
+   "id": "90f791a1c4",
+   "es": "¿Qué hace Sakura por la noche?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u7-sakura"
+  },
+  {
+   "id": "3536d76218",
+   "es": "Estudia español y se acuesta alrededor de las once.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u7-sakura"
+  },
+  {
+   "id": "6cc12b1e8d",
+   "es": "Trabaja hasta las once.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0ad0bcb472",
+   "es": "Toma té y se levanta a las seis.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c575b7ea68",
+   "es": "Estudia japonés y se acuesta a las doce.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2c3e9e222c",
+   "es": "Escribe «よる スペイン語 の べんきょう を します» y «11時 ごろ ねます».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u7-sakura"
+  },
+  {
+   "id": "7c5b3724b8",
+   "es": "Al mediodía, a las doce, como pescado.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ひる 12時 に さかな を 食べます。"
+  },
+  {
+   "id": "ad91bf0cb2",
+   "es": "¿Qué significa «よる»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "28257035a2",
+   "es": "Me levanto alrededor de las siete de la mañana.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あさ 7時 ごろ おきます。"
+  },
+  {
+   "id": "8483a1f839",
+   "es": "ごろ va después de la hora: «alrededor de».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ごろ"
+  },
+  {
+   "id": "2ff86b595d",
+   "es": "Por la noche estudio japonés.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "よる 日本語 を べんきょう します。"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.a1-u7-satou": {
+   "setting": "Carlos le pregunta a su compañera Satō por su rutina.",
+   "lines": [
+    "カルロス: 佐藤 さん は まいにち はたらきます か？",
+    "佐藤: はい。9時 から はたらきます。",
+    "カルロス: なんじ に おきます か？",
+    "佐藤: 6時 はん に おきます。カルロス さん は？",
+    "カルロス: わたし は 学生 です。8時 ごろ おきます。よる 日本語 の べんきょう を します。"
+   ]
+  },
+  "ja.stim.a1-u7-sakura": {
+   "setting": "Sakura cuenta cómo es un día normal para ella.",
+   "lines": [
+    "わたし は まいにち 6時 に おきます。",
+    "あさ おちゃ を 飲みます。",
+    "9時 から はたらきます。",
+    "ひる 12時 に さかな を 食べます。",
+    "よる スペイン語 の べんきょう を します。",
+    "11時 ごろ ねます。"
+   ]
+  }
+ }
+}

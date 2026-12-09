@@ -38,10 +38,10 @@ const guillemets = (t: string) => `« ${t} »`;
 
 /**
  * Otros cursos localizados con consignas generadas propias (content/from-en/namespaces.ts
- * OTHER_LOCALIZED): esf = español, itf = italiano, ptf = portugués y zhf = chino para
- * francófonos.
+ * OTHER_LOCALIZED): esf = español, itf = italiano, ptf = portugués, zhf = chino y jaf =
+ * japonés para francófonos.
  */
-type Namespace = EnSrcNamespace | 'esf' | 'itf' | 'ptf' | 'zhf';
+type Namespace = EnSrcNamespace | 'esf' | 'itf' | 'ptf' | 'zhf' | 'jaf';
 
 const PROMPTS: Record<Namespace, PromptTexts> = {
   ept: {
@@ -122,6 +122,18 @@ const PROMPTS: Record<Namespace, PromptTexts> = {
     match: 'Associe chaque mot à sa signification',
     answer: 'Réponds en pinyin',
   },
+  // Japonés: como ja-from-en («Translate into Japanese»); el romaji se acepta en las respuestas.
+  jaf: {
+    image: 'Que montre l’image ?',
+    meaning: (w) => `Que veut dire ${guillemets(w)} ?`,
+    translate: 'Traduis en japonais',
+    complete: 'Écris le mot en entier',
+    fill: 'Complète la phrase',
+    order: 'Remets les mots dans l’ordre',
+    listen: 'Écoute et choisis ce que tu entends',
+    match: 'Associe chaque mot à sa signification',
+    answer: 'Réponds en japonais',
+  },
 };
 
 /** Títulos de las lecciones generadas en francés (inglés y español para francófonos). */
@@ -162,6 +174,7 @@ const PATH: Record<Namespace, PathTexts> = {
   itf: FR_PATH,
   ptf: FR_PATH,
   zhf: FR_PATH,
+  jaf: FR_PATH,
 };
 
 const isNamespace = (language: string): language is Namespace => language in PROMPTS;

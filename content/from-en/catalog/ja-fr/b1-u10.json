@@ -1,0 +1,1519 @@
+{
+ "unit": "b1-u10",
+ "level": "B1",
+ "titleTarget": "わすれて しまいました",
+ "strings": [
+  {
+   "id": "ff287580db",
+   "es": "Sentimientos",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "わすれて しまいました"
+  },
+  {
+   "id": "b7a6c8acdc",
+   "es": "Hablar de lo que sientes (かなしい, さびしい, くやしい, はずかしい), lamentar lo que pasó sin querer con て しまいました, quejarte con のに, decir «quizás» con かもしれません y contar peleas y reconciliaciones.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "8da126f713",
+   "es": "Puedes expresar tus sentimientos, lamentar algo que hiciste sin querer, quejarte de lo que no salió como esperabas y hablar de peleas y reconciliaciones.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "466ef4106e",
+   "es": "〜て しまいました · のに · かもしれません",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "29cddb57ab",
+   "es": "Forma て + しまいました dice que algo se completó y suma lamento o «sin querer»: わすれて しまいました (me olvidé, ¡qué lástima!). Entre amigos se acorta: わすれちゃった. のに une dos ideas cuando el resultado no es el esperado y suena a queja o sorpresa: やくそく した のに、 来ませんでした (y eso que lo prometió, no vino). No es un «aunque» neutro. かもしれません (llano: かもしれない, muy coloquial: かも) va después de la forma llana y dice «quizás, puede que»: あめ が ふる かもしれません. Los adjetivos de emoción (かなしい, さびしい) se usan para lo que sientes tú; para otra persona, raíz + そう: かなしそう です.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "510564dd66",
+   "es": "Me olvidé el paraguas en el tren (¡qué lástima!).",
+   "kinds": [
+    "example"
+   ],
+   "target": "でんしゃ に かさ を わすれて しまいました。"
+  },
+  {
+   "id": "287eca3355",
+   "es": "Kenta no vino, y eso que lo prometió.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "やくそく した のに、 けんた さん は 来ませんでした。"
+  },
+  {
+   "id": "deaa7aa4d7",
+   "es": "Puede que mañana llueva.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "あした は あめ が ふる かもしれません。"
+  },
+  {
+   "id": "454b7cd904",
+   "es": "sentimiento",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "きもち"
+  },
+  {
+   "id": "4113793dbe",
+   "es": "sensación",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "きもち"
+  },
+  {
+   "id": "40bb2e18da",
+   "es": "lo que uno siente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "きもち"
+  },
+  {
+   "id": "0248383de4",
+   "es": "Entiendo muy bien ese sentimiento.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "その きもち、 よく わかります。"
+  },
+  {
+   "id": "a3a9ad788c",
+   "es": "triste",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "かなしい"
+  },
+  {
+   "id": "f998d3bc0f",
+   "es": "Mi amigo se mudó y estoy triste.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ともだち が ひっこして、 かなしい です。"
+  },
+  {
+   "id": "8ac537675a",
+   "es": "solo, con soledad",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "さびしい"
+  },
+  {
+   "id": "05f6490493",
+   "es": "solitario",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "さびしい"
+  },
+  {
+   "id": "3a9771af14",
+   "es": "me siento solo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "さびしい"
+  },
+  {
+   "id": "e7cf0c6062",
+   "es": "Como mi familia está lejos, me siento solo.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "かぞく が とおく に いる ので、 さびしい です。"
+  },
+  {
+   "id": "d264c99a37",
+   "es": "frustrado, qué rabia",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "くやしい"
+  },
+  {
+   "id": "e108ec615a",
+   "es": "frustrante",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "くやしい"
+  },
+  {
+   "id": "18983d92c8",
+   "es": "da rabia",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "くやしい"
+  },
+  {
+   "id": "95ca583a67",
+   "es": "Me esforcé y no pude: qué rabia.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "がんばった のに、 できなくて くやしい です。"
+  },
+  {
+   "id": "411e0caaa3",
+   "es": "que da vergüenza",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "はずかしい"
+  },
+  {
+   "id": "21d386514c",
+   "es": "avergonzado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "はずかしい"
+  },
+  {
+   "id": "9594a3adf7",
+   "es": "me da vergüenza",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "はずかしい"
+  },
+  {
+   "id": "2651c40151",
+   "es": "Canté delante de mucha gente y me dio vergüenza.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "たくさん の ひと の まえ で うたって、 はずかしかった です。"
+  },
+  {
+   "id": "ce3187d3ca",
+   "es": "pareja (novio o novia)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "こいびと"
+  },
+  {
+   "id": "01b088193f",
+   "es": "novio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "こいびと"
+  },
+  {
+   "id": "1c73c4125a",
+   "es": "novia",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "こいびと"
+  },
+  {
+   "id": "15d3c90249",
+   "es": "pareja",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "こいびと"
+  },
+  {
+   "id": "d87c82c5f1",
+   "es": "La pareja de mi hermana es una persona amable.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あね の こいびと は やさしい ひと です。"
+  },
+  {
+   "id": "1f6c3c0b26",
+   "es": "pelea, discusión",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "けんか"
+  },
+  {
+   "id": "7d074d6604",
+   "es": "pelea",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "けんか"
+  },
+  {
+   "id": "912f963c83",
+   "es": "discusión",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "けんか"
+  },
+  {
+   "id": "906f45de61",
+   "es": "Ayer me peleé con mi hermano menor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "きのう おとうと と けんか しました。"
+  },
+  {
+   "id": "55c2e24a08",
+   "es": "reconciliación",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "なかなおり"
+  },
+  {
+   "id": "2df9ec7081",
+   "es": "hacer las paces",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "なかなおり"
+  },
+  {
+   "id": "0e803e2faf",
+   "es": "Después de la pelea, hicimos las paces enseguida.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "けんか の あと で、 すぐ なかなおり しました。"
+  },
+  {
+   "id": "8d1ebf33a5",
+   "es": "separarse, terminar (una relación)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "わかれます"
+  },
+  {
+   "id": "4a58aa1799",
+   "es": "separarse",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "わかれます"
+  },
+  {
+   "id": "2fad32ffb2",
+   "es": "despedirse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "わかれます"
+  },
+  {
+   "id": "ce6263a604",
+   "es": "Sakura terminó con su pareja.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "さくら さん は こいびと と わかれました。"
+  },
+  {
+   "id": "29e4b62f38",
+   "es": "pedir perdón",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "あやまります"
+  },
+  {
+   "id": "103f2886c8",
+   "es": "disculparse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "あやまります"
+  },
+  {
+   "id": "75e921d012",
+   "es": "Como la culpa fue mía, pedí perdón.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "わたし が わるかった ので、 あやまりました。"
+  },
+  {
+   "id": "a0b93cb8ef",
+   "es": "acabar (〜て しまいます)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "しまいます"
+  },
+  {
+   "id": "785d395637",
+   "es": "Me olvidé el paraguas en el tren (sin querer).",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "でんしゃ に かさ を わすれて しまいました。"
+  },
+  {
+   "id": "f2c0bbfadd",
+   "es": "aunque, y eso que",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "のに"
+  },
+  {
+   "id": "d320086613",
+   "es": "a pesar de que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "のに"
+  },
+  {
+   "id": "7c8ddb5986",
+   "es": "quizás, puede que",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "かもしれません"
+  },
+  {
+   "id": "c4da78cfbc",
+   "es": "puede ser",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "かもしれません"
+  },
+  {
+   "id": "4b5b6fcde9",
+   "es": "con alivio",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "ほっと"
+  },
+  {
+   "id": "eb79e654fb",
+   "es": "aliviado",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "ほっと"
+  },
+  {
+   "id": "2b08fc654f",
+   "es": "Terminó el examen y me sentí aliviado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "しけん が おわって、 ほっと しました。"
+  },
+  {
+   "id": "bec5471378",
+   "es": "lágrima",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "なみだ"
+  },
+  {
+   "id": "2fae9f2ed1",
+   "es": "lágrimas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "なみだ"
+  },
+  {
+   "id": "daec430087",
+   "es": "Vi la película y se me salieron las lágrimas.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "えいが を 見て、 なみだ が でました。"
+  },
+  {
+   "id": "60db52b96b",
+   "es": "corazón (sentimientos)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "こころ"
+  },
+  {
+   "id": "3d8256ec6b",
+   "es": "corazón",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "こころ"
+  },
+  {
+   "id": "cf43e029ef",
+   "es": "alma",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "こころ"
+  },
+  {
+   "id": "e96a6f5cac",
+   "es": "Esa persona tiene buen corazón.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あの ひと は こころ が やさしい です。"
+  },
+  {
+   "id": "e5515d0049",
+   "es": "かなしい・さびしい",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "10c3bbe913",
+   "es": "Decir cómo te sientes y entender cómo se siente otra persona.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5f656004fa",
+   "es": "Los adjetivos de emoción (かなしい triste, さびしい solo, うれしい contento) se usan para lo que sientes tú: さびしい です (me siento solo). Para lo que siente otra persona, el japonés no afirma lo que hay en su cabeza: usa raíz + そう (かなしそう, «se ve triste»). きもち es «sentimiento» y こころ, «corazón» en el sentido de los sentimientos; なみだ es «lágrima»: なみだ が でました (se me salieron las lágrimas).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7720d2931b",
+   "es": "Kenta hoy se ve triste, ¿no?",
+   "kinds": [
+    "example"
+   ],
+   "target": "けんた さん は きょう かなしそう です ね。"
+  },
+  {
+   "id": "6142095d46",
+   "es": "Puedes decir que estás triste o que te sientes solo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "271e38b71b",
+   "es": "Puedes decir cómo se ve otra persona con raíz + そう.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5b1fa21a82",
+   "es": "¿Qué significa «かなしい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "22751b1224",
+   "es": "¿Qué significa «さびしい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "76975c6734",
+   "es": "Kenta, hoy se te ve triste. ¿Qué te pasó?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "けんた さん、 きょう は かなしそう です ね。 どう しました か？"
+  },
+  {
+   "id": "fc17c1317b",
+   "es": "Para lo que siente otra persona se usa raíz + そう: かなしそう です (se te ve triste). かなしい です suena a que sabes lo que siente por dentro.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "かなしそう"
+  },
+  {
+   "id": "1f179f99cf",
+   "es": "María volvió a México y le escribe a su amiga Sakura.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u10-tegami"
+  },
+  {
+   "id": "098548c8bd",
+   "es": "¿Por qué María se siente sola a veces?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u10-tegami"
+  },
+  {
+   "id": "2d2cb41cf8",
+   "es": "Porque no puede ver a sus amigos de Japón.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u10-tegami"
+  },
+  {
+   "id": "f44f09a9b3",
+   "es": "Porque su familia está lejos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "95f5efedfe",
+   "es": "Porque no tiene trabajo en México.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b38b2672d2",
+   "es": "Porque Sakura no le escribe.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a98ac712f2",
+   "es": "María escribe «日本 の ともだち に あえない ので、 ときどき さびしい です»: como no puede ver a sus amigos de Japón, a veces se siente sola.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u10-tegami"
+  },
+  {
+   "id": "0ce049a90e",
+   "es": "¿Qué cuenta María del aeropuerto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u10-tegami"
+  },
+  {
+   "id": "94be2d232a",
+   "es": "Que lloró mucho.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u10-tegami"
+  },
+  {
+   "id": "0b9a196220",
+   "es": "Que perdió el avión.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3e2a504574",
+   "es": "Que vio a Sakura.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8e4a4df132",
+   "es": "Que estaba contenta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7f092e3c81",
+   "es": "Dice «くうこう で は、 たくさん なきました»: en el aeropuerto lloró mucho.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u10-tegami"
+  },
+  {
+   "id": "dbf11614be",
+   "es": "Me siento solo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "さびしい です。"
+  },
+  {
+   "id": "37bbca9de8",
+   "es": "Al ver esa película, ¿cómo te sentiste? (Responde: estaba triste.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "その えいが を 見て、 どんな きもち でした か？"
+  },
+  {
+   "id": "9b3d78f683",
+   "es": "わすれて しまいました",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "63ffd75f7c",
+   "es": "Lamentar algo que pasó o que hiciste sin querer con て しまいました.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "fbcd8c09a3",
+   "es": "Forma て + しまいました dice que algo se completó y casi siempre suma lamento o «sin querer»: さいふ を なくして しまいました (perdí la billetera, ¡qué mal!). Entre amigos se acorta: て しまった → ちゃった (わすれちゃった, 食べちゃった). くやしい es la rabia o la frustración cuando algo no sale y sentías que podías lograrlo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6c718621b1",
+   "es": "Perdí la billetera (¡qué mal!).",
+   "kinds": [
+    "example"
+   ],
+   "target": "さいふ を なくして しまいました。"
+  },
+  {
+   "id": "4ce7bad919",
+   "es": "Me comí todo el pastel (sin querer).",
+   "kinds": [
+    "example"
+   ],
+   "target": "ケーキ を ぜんぶ 食べちゃった。"
+  },
+  {
+   "id": "0242eafd57",
+   "es": "Puedes contar algo que hiciste sin querer con て しまいました.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c41bdc2459",
+   "es": "Puedes reconocer ちゃった en una conversación entre amigos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f9fc478088",
+   "es": "¿Qué significa «しまいます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5763f2ae9d",
+   "es": "prometer",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b4892e6577",
+   "es": "て しまいました suma «sin querer» o lamento a lo que pasó: わすれて しまいました.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "しまいました"
+  },
+  {
+   "id": "72cab29ae7",
+   "es": "Rompí (sin querer) el paraguas de mi amigo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ともだち の かさ を こわして しまいました。"
+  },
+  {
+   "id": "dd86d45445",
+   "es": "しまいます va después de la forma て: こわして しまいました.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "こわして"
+  },
+  {
+   "id": "5a8a72b33b",
+   "es": "(Entre amigos) Me comí todo el pastel (sin querer).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ケーキ を ぜんぶ 食べちゃった。"
+  },
+  {
+   "id": "93eedcc76b",
+   "es": "ちゃった es la forma coloquial de て しまった: 食べて しまった → 食べちゃった.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "食べちゃった"
+  },
+  {
+   "id": "1ef56369e9",
+   "es": "¿Qué significa «くやしい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "91d2f1c676",
+   "es": "En la oficina: Sato tiene un problema antes de una reunión.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u10-wasuremono"
+  },
+  {
+   "id": "ea566bc860",
+   "es": "¿Qué le pasó a Sato?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u10-wasuremono"
+  },
+  {
+   "id": "9c28e38876",
+   "es": "Olvidó en su casa los documentos de la reunión.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u10-wasuremono"
+  },
+  {
+   "id": "6fab4c1275",
+   "es": "Llegó tarde a la reunión.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f86161463a",
+   "es": "Borró el correo de ayer.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1a793618cb",
+   "es": "Se olvidó de que tenía una reunión.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ac0cc3608e",
+   "es": "Sato dice «会議 の しりょう を いえ に わすれて しまいました»: dejó en casa los documentos de la reunión, sin querer.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u10-wasuremono"
+  },
+  {
+   "id": "431ce70ae5",
+   "es": "¿Cómo resuelven el problema?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u10-wasuremono"
+  },
+  {
+   "id": "7a770cf0b7",
+   "es": "Usan los documentos que estaban en el correo de ayer.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u10-wasuremono"
+  },
+  {
+   "id": "f5070826c4",
+   "es": "Sato vuelve a su casa a buscarlos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5c069daf3a",
+   "es": "Pasan la reunión a otro día.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "858b112f5e",
+   "es": "Tanaka hace los documentos otra vez.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8fd5b024f0",
+   "es": "Tanaka dice «きのう の メール に しりょう が ありました よ。 それ を つかいましょう»: los documentos estaban en el correo de ayer.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u10-wasuremono"
+  },
+  {
+   "id": "20c2e82b60",
+   "es": "Me olvidé la billetera (sin querer).",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "さいふ を わすれて しまいました。"
+  },
+  {
+   "id": "6828718838",
+   "es": "No llegaste a tiempo al tren. ¿Cómo te sientes? (Responde: me da rabia.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "でんしゃ に まにあいませんでした。 どんな きもち です か？"
+  },
+  {
+   "id": "c957e74fe9",
+   "es": "のに",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8af1e9c786",
+   "es": "Quejarte o mostrar sorpresa cuando algo no sale como esperabas con のに.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d2d229788b",
+   "es": "のに une dos ideas cuando el resultado no es el esperado, y casi siempre suena a queja, sorpresa o pena: «y eso que…». Va después de la forma llana: やくそく した のに. Con adjetivos -na, な: ゆうめいな のに. No es un «aunque» neutro: para una simple oposición se usa でも o けど. はずかしい es «que da vergüenza»: lo que sientes cuando te equivocas delante de otros.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7c8a5d260c",
+   "es": "Ese restaurante es famoso y, sin embargo, no es rico.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "あの レストラン は ゆうめいな のに、 おいしくない です。"
+  },
+  {
+   "id": "197779556b",
+   "es": "Puedes quejarte de algo que no salió como esperabas con のに.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "70c40501d7",
+   "es": "Puedes decir que algo te da vergüenza o rabia.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a6faeed9c2",
+   "es": "¿Qué significa «のに»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4fafd17f6f",
+   "es": "のに une una idea con un resultado que no se esperaba (y molesta). ので y から dan una razón: aquí no tendría sentido.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "のに"
+  },
+  {
+   "id": "feae660378",
+   "es": "¿Qué significa «はずかしい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bbed2e366e",
+   "es": "Me da vergüenza cantar delante de la gente.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ひと の まえ で うたう の は はずかしい です。"
+  },
+  {
+   "id": "d952b1cee4",
+   "es": "Con adjetivos -na, のに lleva な: ゆうめいな のに.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ゆうめいな"
+  },
+  {
+   "id": "bf5c4e0299",
+   "es": "y eso que",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "のに"
+  },
+  {
+   "id": "d9de717d57",
+   "es": "qué rabia",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "くやしい"
+  },
+  {
+   "id": "faeae304a4",
+   "es": "Me dio vergüenza.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "はずかしかった です。"
+  },
+  {
+   "id": "ae8421e639",
+   "es": "Me esforcé y no pude (¡qué rabia!).",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "がんばった のに、 できませんでした。"
+  },
+  {
+   "id": "161f3e3346",
+   "es": "けんか と なかなおり",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ab2243a856",
+   "es": "Hablar de peleas, disculpas, reconciliaciones y separaciones.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "dc57d50852",
+   "es": "こいびと es la pareja (novio o novia). Con と se dice con quién: こいびと と けんか しました (me peleé con mi pareja), ともだち と なかなおり しました (hice las paces con mi amigo), こいびと と わかれました (terminé con mi pareja). あやまります es «pedir perdón»: ともだち に あやまりました. Entre amigos, en estilo llano: けんか しちゃった, あやまった？",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6725faebb3",
+   "es": "Ayer me peleé con mi pareja.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "きのう こいびと と けんか しました。"
+  },
+  {
+   "id": "d944626fc1",
+   "es": "Puedes contar una pelea y una reconciliación.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bfb3d672ea",
+   "es": "Puedes decir que pediste perdón o que alguien terminó una relación.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "63aafb030e",
+   "es": "¿Qué significa «あやまります»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "740be74553",
+   "es": "agradecer",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fc86711817",
+   "es": "Como la culpa fue mía, pedí perdón enseguida.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "わたし が わるかった ので、 すぐ あやまりました。"
+  },
+  {
+   "id": "b34564cede",
+   "es": "Después de la pelea, los dos hicieron las paces enseguida.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "けんか の あと で、 ふたり は すぐ なかなおり しました。"
+  },
+  {
+   "id": "6fbf04e154",
+   "es": "Dos amigas, Yui y Sakura, hablan en estilo llano.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u10-kenka"
+  },
+  {
+   "id": "40e60b1d3c",
+   "es": "¿Por qué se pelearon Sakura y Haruto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u10-kenka"
+  },
+  {
+   "id": "abcfd4f22e",
+   "es": "Porque Haruto olvidó lo que había prometido para el cumpleaños de Sakura.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u10-kenka"
+  },
+  {
+   "id": "f4506e988d",
+   "es": "Porque Sakura olvidó el cumpleaños de Haruto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "58125ed5ce",
+   "es": "Porque Haruto llegó tarde a una cita.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "10125e3131",
+   "es": "Porque Sakura no contestó el teléfono.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "37a7621513",
+   "es": "Sakura dice «わたし の たんじょうび だった のに、 はると が やくそく を わすれちゃった の»: era su cumpleaños y Haruto se olvidó de lo prometido.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u10-kenka"
+  },
+  {
+   "id": "41e9b5718d",
+   "es": "¿Haruto pidió perdón?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u10-kenka"
+  },
+  {
+   "id": "22617c8e86",
+   "es": "Sí, enseguida, pero Sakura todavía siente un poco de rabia.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u10-kenka"
+  },
+  {
+   "id": "06a909714b",
+   "es": "No, y Sakura está muy enojada.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "072fa6d0ef",
+   "es": "Sí, y Sakura ya no siente nada.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "be0bdf5f39",
+   "es": "No, porque Sakura no quiere hablar con él.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d41b08ab8d",
+   "es": "Sakura cuenta «すぐ あやまって くれた。 でも、 まだ ちょっと くやしい»: pidió perdón enseguida, pero a ella todavía le da un poco de rabia.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u10-kenka"
+  },
+  {
+   "id": "7c5950ecf4",
+   "es": "Hice las paces con mi pareja.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "こいびと と なかなおり しました。"
+  },
+  {
+   "id": "a9aaa4cc24",
+   "es": "Si te peleas con un amigo, ¿qué haces? (Responde: pido perdón enseguida.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ともだち と けんか したら、 どう します か？"
+  },
+  {
+   "id": "ae7e2e4b2f",
+   "es": "かもしれません",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "56d27e3822",
+   "es": "Decir que algo quizás pase con かもしれません y contar un alivio con ほっと.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6bf93a0a62",
+   "es": "かもしれません va después de la forma llana y dice «quizás, puede que»: 来ない かもしれません (puede que no venga). Es menos seguro que でしょう. En estilo llano es かもしれない, y entre amigos, solo かも. ほっと します es sentir alivio cuando pasa una preocupación: しけん が おわって、 ほっと しました.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "24dd51992b",
+   "es": "Puede que Kenta no venga hoy.",
+   "kinds": [
+    "example"
+   ],
+   "target": "けんた さん は きょう 来ない かもしれません。"
+  },
+  {
+   "id": "c99991f33d",
+   "es": "Llegué a tiempo al tren y respiré aliviado.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "でんしゃ に まにあって、 ほっと しました。"
+  },
+  {
+   "id": "d9c6e31755",
+   "es": "Puedes decir que algo quizás pase con かもしれません.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "45dd5067fc",
+   "es": "Puedes contar que sentiste alivio con ほっと しました.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "414ac05b8e",
+   "es": "¿Qué significa «かもしれません»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "529af583f3",
+   "es": "かもしれません va después de la forma llana (ふる) y dice «puede que».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "かもしれません"
+  },
+  {
+   "id": "0b70f52943",
+   "es": "(Entre amigos) Como estoy ocupado, quizás no pueda ir a la fiesta de mañana.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "いそがしい から、 あした の パーティー は 行けない かも。"
+  },
+  {
+   "id": "9408040ed5",
+   "es": "Entre amigos, かもしれない se acorta a かも: 行けない かも (quizás no pueda ir).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "かも"
+  },
+  {
+   "id": "7d9fb5f025",
+   "es": "¿Qué le aconseja Yui a Sakura?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u10-kenka"
+  },
+  {
+   "id": "72e71e66b8",
+   "es": "Que hagan las paces pronto.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u10-kenka"
+  },
+  {
+   "id": "5067bdfce7",
+   "es": "Que termine con Haruto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3d30cfb1df",
+   "es": "Que no le hable por un tiempo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1c9a9f82b4",
+   "es": "Que le compre un regalo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "17c5e2f3ab",
+   "es": "Yui dice «はやく なかなおり した ほう が いい よ»: mejor hacer las paces pronto.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u10-kenka"
+  },
+  {
+   "id": "9fba011c95",
+   "es": "Ayaka cuenta en una red social un día complicado.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u10-nikki"
+  },
+  {
+   "id": "a4a25afdcf",
+   "es": "¿Qué le pasó a Ayaka por la mañana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u10-nikki"
+  },
+  {
+   "id": "fe930d2eaa",
+   "es": "Perdió el celular en el tren.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u10-nikki"
+  },
+  {
+   "id": "b0ee68292f",
+   "es": "Se olvidó el celular en casa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7761537880",
+   "es": "Llegó tarde a la estación.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bc984b1624",
+   "es": "Se peleó con un amigo en el tren.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3be1181aba",
+   "es": "Ayaka escribe «でんしゃ の なか で スマホ を なくして しまいました»: perdió el celular en el tren.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u10-nikki"
+  },
+  {
+   "id": "66fa5d6054",
+   "es": "¿Cómo terminó el día de Ayaka?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u10-nikki"
+  },
+  {
+   "id": "8c5bc37633",
+   "es": "Aliviada: el celular estaba en la estación siguiente.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u10-nikki"
+  },
+  {
+   "id": "69659993e4",
+   "es": "Triste: el celular no apareció.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4fd46d17a4",
+   "es": "Enojada con la policía.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "530dbd841f",
+   "es": "Aliviada: lo encontró en su casa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1bd0f1fdc6",
+   "es": "La policía la llamó: «スマホ は つぎ の えき に あった そう です», y ella dice «ほんとうに ほっと しました».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u10-nikki"
+  },
+  {
+   "id": "695a71115a",
+   "es": "Terminó el examen. ¿Cómo te sientes? (Responde: me sentí aliviado.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "しけん が おわりました ね。 どんな きもち です か？"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.b1-u10-tegami": {
+   "setting": "María volvió a México y le escribe a su amiga Sakura.",
+   "lines": [
+    "さくら さん、 げんき です か？",
+    "わたし は メキシコ に かえって、 かぞく に あえて うれしい です。",
+    "でも、 日本 の ともだち に あえない ので、 ときどき さびしい です。",
+    "くうこう で は、 たくさん なきました。",
+    "さくら さん の やさしい こころ を ずっと わすれません。",
+    "また 日本 で あいましょう！"
+   ]
+  },
+  "ja.stim.b1-u10-wasuremono": {
+   "setting": "En la oficina: Sato tiene un problema antes de una reunión.",
+   "lines": [
+    "田中: 佐藤 さん、 げんき が ない です ね。 どう しました か？",
+    "佐藤: あの、 会議 の しりょう を いえ に わすれて しまいました。",
+    "田中: 会議 は 10時 から です よ。 いま から かえったら、 まにあいません ね。",
+    "佐藤: はい。 ほんとうに こまりました。",
+    "田中: きのう の メール に しりょう が ありました よ。 それ を つかいましょう。",
+    "佐藤: そう でした ね！ よかった。",
+    "田中: つぎ から ちゅうい して ください ね。",
+    "佐藤: はい。 すみません でした。"
+   ]
+  },
+  "ja.stim.b1-u10-kenka": {
+   "setting": "Dos amigas, Yui y Sakura, hablan en estilo llano.",
+   "lines": [
+    "ゆい: さくら、 げんき ない ね。 どう した の？",
+    "さくら: きのう、 はると と けんか しちゃった。",
+    "ゆい: どうして？",
+    "さくら: わたし の たんじょうび だった のに、 はると が やくそく を わすれちゃった の。",
+    "ゆい: それ は かなしい ね。 はると は あやまった？",
+    "さくら: うん、 すぐ あやまって くれた。 でも、 まだ ちょっと くやしい。",
+    "ゆい: はやく なかなおり した ほう が いい よ。",
+    "さくら: そう だ ね。 きょう の よる、 でんわ する。"
+   ]
+  },
+  "ja.stim.b1-u10-nikki": {
+   "setting": "Ayaka cuenta en una red social un día complicado.",
+   "lines": [
+    "きょう は ほんとうに こまりました。",
+    "あさ、 でんしゃ の なか で スマホ を なくして しまいました。",
+    "えき で きいても、 ありませんでした。",
+    "もう ない かもしれない と おもって、 なみだ が でそう でした。",
+    "でも、 よる けいさつ から でんわ が ありました。",
+    "スマホ は つぎ の えき に あった そう です。",
+    "ほんとうに ほっと しました。"
+   ]
+  }
+ }
+}

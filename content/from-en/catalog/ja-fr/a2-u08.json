@@ -1,0 +1,1324 @@
+{
+ "unit": "a2-u08",
+ "level": "A2",
+ "titleTarget": "ごちゅうもんは？",
+ "strings": [
+  {
+   "id": "d78aabf5a3",
+   "es": "En el restaurante",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "ごちゅうもんは？"
+  },
+  {
+   "id": "72e7787d36",
+   "es": "Pedir con 〜を おねがいします, contar cosas con ひとつ, ふたつ, みっつ, elegir con 〜に します, picante y dulce, y pagar en efectivo, con tarjeta o べつべつに. Sin propina.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "2892caca73",
+   "es": "Puedes pedir la carta, ordenar comida y bebida con la cantidad (ビール を ふたつ ください), elegir un plato (ていしょく に します) y pagar la cuenta, juntos o por separado.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "b704c7bf80",
+   "es": "ひとつ · ふたつ · みっつ · 〜に します · 〜を おねがいします",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "b1fa1bd7f2",
+   "es": "Las cosas se cuentan con ひとつ (una), ふたつ (dos) y みっつ (tres); las personas, con ひとり y ふたり. La cantidad va después de la cosa y de を, justo antes del verbo: ビール を ふたつ ください. Para pedir algo con cortesía se usa 〜を おねがいします (o 〜を ください). Para decir lo que eliges se usa 〜に します: わたし は ていしょく に します (yo elijo el menú completo). Al pagar, べつべつに おねがいします es «por separado, por favor», y で marca cómo pagas: カード で, げんきん で.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "49011d9ccd",
+   "es": "Dos cervezas, por favor.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "ビール を ふたつ ください。"
+  },
+  {
+   "id": "0ba633ed01",
+   "es": "Yo elijo el menú completo.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "わたし は ていしょく に します。"
+  },
+  {
+   "id": "88a32af9fc",
+   "es": "La cuenta por separado, por favor.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "おかいけい は べつべつに おねがいします。"
+  },
+  {
+   "id": "2672e12bfd",
+   "es": "menú",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "メニュー"
+  },
+  {
+   "id": "284d412b35",
+   "es": "la carta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "メニュー"
+  },
+  {
+   "id": "615013fa1b",
+   "es": "el menú",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "メニュー"
+  },
+  {
+   "id": "fa6e9ee368",
+   "es": "El menú, por favor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "メニュー を おねがいします。"
+  },
+  {
+   "id": "ca012797c0",
+   "es": "pedido",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ちゅうもん"
+  },
+  {
+   "id": "d306ce7631",
+   "es": "el pedido",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ちゅうもん"
+  },
+  {
+   "id": "51c16b3eba",
+   "es": "orden",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ちゅうもん"
+  },
+  {
+   "id": "9f6e33a91d",
+   "es": "Disculpe, quiero pedir.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "すみません、 ちゅうもん を おねがいします。"
+  },
+  {
+   "id": "203b97acdd",
+   "es": "uno (cosa)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ひとつ"
+  },
+  {
+   "id": "161f0e5ed4",
+   "es": "una",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ひとつ"
+  },
+  {
+   "id": "9166164031",
+   "es": "Un café, por favor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "コーヒー を ひとつ ください。"
+  },
+  {
+   "id": "8759e9d8d0",
+   "es": "dos (cosas)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ふたつ"
+  },
+  {
+   "id": "ccf7b87a76",
+   "es": "tres (cosas)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "みっつ"
+  },
+  {
+   "id": "859ea5158e",
+   "es": "Tres jugos, por favor.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "ジュース を みっつ おねがいします。"
+  },
+  {
+   "id": "2c60e36de7",
+   "es": "empleado (de tienda o restaurante)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "てんいん"
+  },
+  {
+   "id": "0baff97ff7",
+   "es": "empleado",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "てんいん"
+  },
+  {
+   "id": "2de982a97d",
+   "es": "empleada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "てんいん"
+  },
+  {
+   "id": "115b9a0353",
+   "es": "mesero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "てんいん"
+  },
+  {
+   "id": "67194d7f4f",
+   "es": "mesera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "てんいん"
+  },
+  {
+   "id": "e8827f3c0b",
+   "es": "vendedor",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "てんいん"
+  },
+  {
+   "id": "1301c9ce88",
+   "es": "Ese empleado es muy amable.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あの てんいん さん は とても やさしい です。"
+  },
+  {
+   "id": "d7d37e8943",
+   "es": "la cuenta",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "おかいけい"
+  },
+  {
+   "id": "2e69ecb0f9",
+   "es": "cuenta",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "おかいけい"
+  },
+  {
+   "id": "cef85879d5",
+   "es": "el pago",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "おかいけい"
+  },
+  {
+   "id": "dce9095fb3",
+   "es": "La cuenta, por favor.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "おかいけい を おねがいします。"
+  },
+  {
+   "id": "78984d52ad",
+   "es": "tarjeta",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "カード"
+  },
+  {
+   "id": "7831180711",
+   "es": "la tarjeta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "カード"
+  },
+  {
+   "id": "8e0f1b0d23",
+   "es": "¿Puedo pagar con tarjeta?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "カード で いい です か？"
+  },
+  {
+   "id": "eedcc32175",
+   "es": "efectivo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "げんきん"
+  },
+  {
+   "id": "4aed674de0",
+   "es": "el efectivo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "げんきん"
+  },
+  {
+   "id": "40fc1ff80b",
+   "es": "dinero en efectivo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "げんきん"
+  },
+  {
+   "id": "6bef5169ef",
+   "es": "En efectivo, por favor.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "げんきん で おねがいします。"
+  },
+  {
+   "id": "e6bec88423",
+   "es": "picante",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "からい"
+  },
+  {
+   "id": "e5fdb71f38",
+   "es": "Este ramen es picante.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "この ラーメン は からい です。"
+  },
+  {
+   "id": "3ae2eb72af",
+   "es": "dulce",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "あまい"
+  },
+  {
+   "id": "6d2033ac7a",
+   "es": "Este postre es dulce.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "この デザート は あまい です。"
+  },
+  {
+   "id": "e3e327cadc",
+   "es": "jugo",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "ジュース"
+  },
+  {
+   "id": "00da2e9152",
+   "es": "zumo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ジュース"
+  },
+  {
+   "id": "663ab7d355",
+   "es": "el jugo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ジュース"
+  },
+  {
+   "id": "79a6aac777",
+   "es": "Los niños toman jugo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "こども は ジュース を 飲みます。"
+  },
+  {
+   "id": "ded20a8290",
+   "es": "cerveza",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "ビール"
+  },
+  {
+   "id": "02cb7f0de9",
+   "es": "la cerveza",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ビール"
+  },
+  {
+   "id": "553cf1ba6b",
+   "es": "A mi papá le gusta la cerveza.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ちち は ビール が すき です。"
+  },
+  {
+   "id": "c4cdbc7c4e",
+   "es": "postre",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "デザート"
+  },
+  {
+   "id": "fa76389eee",
+   "es": "el postre",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "デザート"
+  },
+  {
+   "id": "249b16ccee",
+   "es": "¿Qué eliges de postre?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "デザート は どれ に します か？"
+  },
+  {
+   "id": "c2b5aa1906",
+   "es": "menú completo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ていしょく"
+  },
+  {
+   "id": "acddff541b",
+   "es": "menú del día",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ていしょく"
+  },
+  {
+   "id": "c9a2344589",
+   "es": "plato combinado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ていしょく"
+  },
+  {
+   "id": "8fb32026dd",
+   "es": "combo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ていしょく"
+  },
+  {
+   "id": "a96877223f",
+   "es": "palillos",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "はし"
+  },
+  {
+   "id": "2d6919297a",
+   "es": "los palillos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "はし"
+  },
+  {
+   "id": "394e8a32d6",
+   "es": "palitos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "はし"
+  },
+  {
+   "id": "ccfb248db0",
+   "es": "Como con palillos.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "はし で 食べます。"
+  },
+  {
+   "id": "b564035f28",
+   "es": "por separado",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "べつべつ"
+  },
+  {
+   "id": "50e7845ddc",
+   "es": "separado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "べつべつ"
+  },
+  {
+   "id": "ebd7198ff3",
+   "es": "cada uno lo suyo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "べつべつ"
+  },
+  {
+   "id": "291ee275cf",
+   "es": "Por separado, por favor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "べつべつに おねがいします。"
+  },
+  {
+   "id": "642d0f2092",
+   "es": "メニュー を おねがいします",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6adc34f654",
+   "es": "Pedir la carta, los palillos o un plato con 〜を おねがいします.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "be29939cb0",
+   "es": "En un restaurante se llama al empleado (てんいん) con すみません. Para pedir algo con cortesía se dice la cosa + を おねがいします: メニュー を おねがいします (la carta, por favor). También sirve 〜を ください, que ya conoces. ていしょく es un plato completo (principal con arroz, sopa y algo más) y se come con はし (palillos).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ce11f0c0f7",
+   "es": "Disculpe, la carta, por favor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "すみません、 メニュー を おねがいします。"
+  },
+  {
+   "id": "f83e00c7fa",
+   "es": "Este menú completo, por favor.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "この ていしょく を おねがいします。"
+  },
+  {
+   "id": "eac095e0ad",
+   "es": "Puedes llamar al empleado con すみません y pedir con 〜を おねがいします.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1226288eae",
+   "es": "Puedes nombrar メニュー, ていしょく, はし y てんいん.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bae091626c",
+   "es": "¿Qué significa «メニュー»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4b33f6b99a",
+   "es": "¿Qué significa «てんいん»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a60b85d409",
+   "es": "cliente",
+   "kinds": [
+    "exercise.option",
+    "word.translation",
+    "exercise.pair"
+   ]
+  },
+  {
+   "id": "3377049739",
+   "es": "cocinero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d5c8c839b6",
+   "es": "Disculpe, unos palillos, por favor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "すみません、 はし を おねがいします。"
+  },
+  {
+   "id": "cb3cc80be3",
+   "es": "Lo que pides va con を: はし を おねがいします.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "を"
+  },
+  {
+   "id": "2ddba52f85",
+   "es": "La carta, por favor.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "メニュー を おねがいします。"
+  },
+  {
+   "id": "f6a0d3fae3",
+   "es": "Unos palillos, por favor.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "はし を ください。"
+  },
+  {
+   "id": "87bc0a2f3c",
+   "es": "ひとつ、 ふたつ、 みっつ",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5bd75a5c6d",
+   "es": "Pedir cantidades de cosas con ひとつ, ふたつ y みっつ.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7bf50f7c8a",
+   "es": "Las cosas (platos, bebidas, objetos) se cuentan con ひとつ (una), ふたつ (dos) y みっつ (tres). Las personas tienen su propio contador: ひとり, ふたり. El orden es cosa + を + cantidad + verbo: ジュース を みっつ ください. Para preguntar cuántos: いくつ です か.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "09660ee2e8",
+   "es": "Puedes contar cosas con ひとつ, ふたつ, みっつ y personas con ひとり, ふたり.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5efffaa6db",
+   "es": "Puedes pedir una cantidad: ビール を ふたつ ください.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fc4b0f67dd",
+   "es": "¿Qué significa «ふたつ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "861a735d0a",
+   "es": "dos (personas)",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "93ff7ba38a",
+   "es": "Tres cosas = みっつ. La cantidad va después de を, antes del verbo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "みっつ"
+  },
+  {
+   "id": "89bb21c5d2",
+   "es": "Tengo dos hijos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "こども が ふたり います。"
+  },
+  {
+   "id": "3b56b8230c",
+   "es": "Las personas se cuentan con ふたり; ふたつ es para cosas.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ふたり"
+  },
+  {
+   "id": "1a405954c7",
+   "es": "¿Cuántos jugos? (Responde: tres.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ジュース は いくつ です か？"
+  },
+  {
+   "id": "a717437be7",
+   "es": "ていしょく に します",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ba5aab3310",
+   "es": "Elegir un plato con 〜に します y preguntar si es picante o dulce.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7ac8f59e0e",
+   "es": "Para decir lo que eliges se usa 〜に します: わたし は ていしょく に します (yo elijo el menú completo), デザート は どれ に します か (¿qué eliges de postre?). Para pedir, avisas con ちゅうもん を おねがいします (quiero pedir). からい es picante y あまい, dulce; son adjetivos -i: からくない です (no es picante).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "beabadad72",
+   "es": "Entonces yo elijo sushi.",
+   "kinds": [
+    "example"
+   ],
+   "target": "じゃあ、 わたし は すし に します。"
+  },
+  {
+   "id": "f72f8ddaaf",
+   "es": "¿Este ramen es picante?",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "この ラーメン は からい です か？"
+  },
+  {
+   "id": "26753a4138",
+   "es": "Puedes elegir con 〜に します: ビール に します.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c1951f2947",
+   "es": "Puedes preguntar si un plato es からい o あまい y pedir la デザート.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "664240a611",
+   "es": "¿Qué significa «からい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1d281b3306",
+   "es": "rico",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "37331d995b",
+   "es": "¿Qué significa «あまい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a0b2caeb4f",
+   "es": "De tomar, elijo jugo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "のみもの は ジュース に します。"
+  },
+  {
+   "id": "95b8e3693f",
+   "es": "Para elegir se usa に します: ジュース に します (elijo jugo).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "に"
+  },
+  {
+   "id": "24134baed6",
+   "es": "Carlos y Yui entran a un restaurante en Osaka.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a2-u8-chuumon"
+  },
+  {
+   "id": "0821dd4f25",
+   "es": "てんいん",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "ja.stim.a2-u8-chuumon"
+  },
+  {
+   "id": "35cef02a44",
+   "es": "¿Qué elige Carlos para comer?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u8-chuumon"
+  },
+  {
+   "id": "a43644bda7",
+   "es": "El menú completo que le recomiendan, un poco picante.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u8-chuumon"
+  },
+  {
+   "id": "2a7024a36d",
+   "es": "Ramen dulce.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e56d3af99e",
+   "es": "Solo un postre.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "27504269cc",
+   "es": "El empleado recomienda 「この ていしょく です。 ちょっと からい です よ」 y Carlos dice 「その ていしょく に します」.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u8-chuumon"
+  },
+  {
+   "id": "41f20bced8",
+   "es": "¿Por qué Yui elige sushi?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u8-chuumon"
+  },
+  {
+   "id": "0e2e9cb2e3",
+   "es": "Porque no le gusta la comida picante.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u8-chuumon"
+  },
+  {
+   "id": "d98d77c7cd",
+   "es": "Porque es más barato.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cf7b93fd8e",
+   "es": "Porque el empleado se lo recomienda.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1bdec3a9ab",
+   "es": "Porque no tiene hambre.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "14c03b4eaa",
+   "es": "Yui dice 「からい りょうり が きらい です。 すし に します」.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u8-chuumon"
+  },
+  {
+   "id": "b5495d9489",
+   "es": "¿Qué eliges de postre? (Responde: elijo este.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "デザート は どれ に します か？"
+  },
+  {
+   "id": "2688fb3289",
+   "es": "べつべつに おねがいします",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "443ece19b1",
+   "es": "Pedir la cuenta y pagar en efectivo, con tarjeta o por separado.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9d592d8285",
+   "es": "Para pedir la cuenta: おかいけい を おねがいします. En Japón se paga muchas veces en la caja, a la salida. Para pagar cada uno lo suyo se dice べつべつに おねがいします (por separado, por favor). で marca cómo pagas: カード で (con tarjeta), げんきん で (en efectivo). Para preguntar si aceptan tarjeta: カード で いい です か. Algunos lugares chicos aceptan sólo efectivo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0797d148b1",
+   "es": "Puedes pedir おかいけい y pagar べつべつに.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c6001ae278",
+   "es": "Puedes decir cómo pagas: カード で, げんきん で.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a95367243c",
+   "es": "¿Qué significa «おかいけい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8e32f85366",
+   "es": "で marca el medio de pago: カード で (con tarjeta), げんきん で (en efectivo).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "で"
+  },
+  {
+   "id": "6276f6f2be",
+   "es": "Después de comer, Carlos y Yui van a pagar a la caja.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a2-u8-kaikei"
+  },
+  {
+   "id": "0fcf9206d1",
+   "es": "¿Cómo pagan Carlos y Yui?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u8-kaikei"
+  },
+  {
+   "id": "c2aba78a24",
+   "es": "Por separado y en efectivo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u8-kaikei"
+  },
+  {
+   "id": "66854dea31",
+   "es": "Juntos y con tarjeta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a607a50a3b",
+   "es": "Por separado y con tarjeta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5c49c073a6",
+   "es": "Paga Yui todo en efectivo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5fb5f70435",
+   "es": "Carlos pide 「べつべつに おねがいします」 y el empleado dice 「げんきん だけ です」 (sólo efectivo).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u8-kaikei"
+  },
+  {
+   "id": "00638a6df0",
+   "es": "¿Cuánto paga Carlos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u8-kaikei"
+  },
+  {
+   "id": "20de57a9ac",
+   "es": "1800 yenes.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u8-kaikei"
+  },
+  {
+   "id": "dc0d7b5a7d",
+   "es": "3200 yenes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ceb9a9106e",
+   "es": "1400 yenes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1a65c8ca2a",
+   "es": "1300 yenes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "946a571175",
+   "es": "El menú completo y la cerveza de Carlos cuestan 「1800円」; Yui paga 1400 yenes. En total, 3200.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u8-kaikei"
+  },
+  {
+   "id": "f9e388fe86",
+   "es": "¿Puede ser con tarjeta? (Responde: sí, está bien.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "カード で いい です か？"
+  },
+  {
+   "id": "3d95a452a9",
+   "es": "Usar todo lo de la unidad y conocer las costumbres del restaurante en Japón.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4f6327cbcb",
+   "es": "En la vidriera de muchos restaurantes hay muestras de los platos (サンプル): puedes mirarlas y pedir señalando. Antes de comer se dice いただきます y al terminar, ごちそうさま でした. En Japón no se deja propina (チップ): el precio de la cuenta es lo que se paga. Se come con はし: はし で 食べます, con で como herramienta.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3f28dc0c67",
+   "es": "En Japón no hace falta propina.",
+   "kinds": [
+    "example"
+   ],
+   "target": "日本 で は チップ は いりません。"
+  },
+  {
+   "id": "67a49dae71",
+   "es": "Puedes pedir, elegir y pagar en un restaurante japonés.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "998515fc00",
+   "es": "Sabes que en Japón no se deja propina y que se dice いただきます y ごちそうさま でした.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d66313be67",
+   "es": "María escribe en sus redes sobre los restaurantes que conoció en Japón.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a2-u8-mise"
+  },
+  {
+   "id": "b03332673d",
+   "es": "¿Qué hay delante de los restaurantes, según María?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u8-mise"
+  },
+  {
+   "id": "8c22fdaac7",
+   "es": "Muestras de los platos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u8-mise"
+  },
+  {
+   "id": "3ca0e7833f",
+   "es": "Un menú con fotos en la puerta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4430af729b",
+   "es": "Palillos para llevar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "871e202fcf",
+   "es": "Un cartel con los precios en efectivo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "26743ad1c4",
+   "es": "María escribe 「みせ の まえ に りょうり の サンプル が あります」: hay muestras de los platos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u8-mise"
+  },
+  {
+   "id": "e96491a2d2",
+   "es": "¿Qué dice María de la propina?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u8-mise"
+  },
+  {
+   "id": "b8ddfbcfb3",
+   "es": "Que en Japón no hace falta.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u8-mise"
+  },
+  {
+   "id": "0cefc9284c",
+   "es": "Que es obligatoria.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9788bfafe8",
+   "es": "Que se deja sólo con tarjeta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "157b93ab6d",
+   "es": "Que se deja en efectivo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1dfa2443b2",
+   "es": "María escribe 「日本 で は チップ は いりません」: en Japón no hace falta propina.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u8-mise"
+  },
+  {
+   "id": "f2d95f2e50",
+   "es": "で marca la herramienta: はし で 食べます (como con palillos).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "で"
+  },
+  {
+   "id": "fc3fb1d963",
+   "es": "Dos postres, por favor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "デザート を ふたつ おねがいします"
+  },
+  {
+   "id": "02dc27648d",
+   "es": "Este postre es dulce y rico.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "この デザート は あまくて おいしい です。"
+  },
+  {
+   "id": "d69b429ef2",
+   "es": "¿Qué vas a tomar? (Responde: elijo cerveza.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "のみもの は どう します か？"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.a2-u8-chuumon": {
+   "setting": "Carlos y Yui entran a un restaurante en Osaka.",
+   "lines": [
+    "てんいん: いらっしゃいませ。 なんめいさま です か？",
+    "カルロス: ふたり です。",
+    "てんいん: メニュー です。",
+    "カルロス: すみません、 おすすめ は なん です か？",
+    "てんいん: この ていしょく です。 ちょっと からい です よ。",
+    "カルロス: じゃあ、 わたし は その ていしょく に します。",
+    "ゆい: わたし は からい りょうり が きらい です。 すし に します。",
+    "てんいん: のみもの は？",
+    "カルロス: ビール を ひとつ と ジュース を ひとつ おねがいします。",
+    "てんいん: かしこまりました。"
+   ]
+  },
+  "ja.stim.a2-u8-kaikei": {
+   "setting": "Después de comer, Carlos y Yui van a pagar a la caja.",
+   "lines": [
+    "ゆい: すみません、 おかいけい を おねがいします。",
+    "てんいん: はい。 3200円 です。",
+    "カルロス: べつべつに おねがいします。",
+    "てんいん: はい。 ていしょく と ビール で 1800円 です。",
+    "カルロス: カード で いい です か？",
+    "てんいん: すみません、 げんきん だけ です。",
+    "カルロス: じゃあ、 げんきん で おねがいします。",
+    "ゆい: わたし は 1400円 です ね。 ごちそうさま でした。"
+   ]
+  },
+  "ja.stim.a2-u8-mise": {
+   "setting": "María escribe en sus redes sobre los restaurantes que conoció en Japón.",
+   "lines": [
+    "日本 の レストラン は おもしろい です。",
+    "みせ の まえ に りょうり の サンプル が あります。",
+    "サンプル を 見て、 ちゅうもん します。",
+    "日本人 は はし で ごはん を 食べます。",
+    "それから、 日本 で は チップ は いりません。",
+    "おかいけい は げんきん で も カード で も だいじょうぶ です。"
+   ]
+  }
+ }
+}
