@@ -1,0 +1,153 @@
+{
+  "unit": "a1-u09",
+  "strings": {
+    "a2304575e6": "Les heures et les jours",
+    "e54a24f436": "Dire et demander l’heure, à quelle heure tu fais quelque chose et les jours de la semaine (segunda-feira…).",
+    "47d0995b07": "Tu sais demander et dire l’heure (que horas são? são oito horas), dire à quelle heure tu fais quelque chose (às nove) et nommer les jours de la semaine.",
+    "431dcb3326": "São… horas / é uma hora / às…",
+    "c46cf22e9e": "En français, on dit toujours « il est », mais en portugais le verbe est au pluriel : são + nombre + horas (são oito horas), sauf pour une heure : é uma hora. Pour dire à quelle heure se passe quelque chose : às + nombre (às nove). Du lundi au vendredi, les jours se comptent : segunda-feira (lundi), terça-feira (mardi)…",
+    "664c906bbb": "Quelle heure est-il ? Il est huit heures.",
+    "673c0785a8": "Il est une heure et demie.",
+    "092bca3c07": "Je travaille à neuf heures.",
+    "f2f527b438": "quelle heure est-il ?",
+    "d07a61f284": "Pardon, quelle heure est-il ?",
+    "98aa667548": "sont (pour l’heure : il est)",
+    "3e77215b4c": "Il est huit heures.",
+    "d8dd23ebd1": "il est une heure",
+    "79ae8f5fc9": "Il est une heure.",
+    "82a8a10e7c": "et demie",
+    "c16e55a0d1": "Il est trois heures et demie.",
+    "3abcf14d13": "et quart",
+    "1feebff5b4": "et quinze",
+    "513e2774a3": "Il est six heures et quart.",
+    "200651a8b2": "onze",
+    "5428923fb1": "Il est onze heures.",
+    "dfc34170bb": "douze",
+    "a798d76cbf": "Il est douze heures.",
+    "a7f1b51be5": "midi",
+    "3d80da8002": "à quelle heure ?",
+    "90e19ecbc4": "Tu travailles à quelle heure ?",
+    "ad932b8aeb": "à (+ heure)",
+    "b40f9b6bd6": "aujourd’hui",
+    "fe8094e67c": "Aujourd’hui, c’est lundi.",
+    "15e48e9dfa": "demain",
+    "ff87c6b08e": "Demain, c’est samedi.",
+    "6020ac9750": "lundi",
+    "bd539dd597": "mardi",
+    "6a7349bfb9": "Mardi, j’étudie.",
+    "ba08108cd6": "mercredi",
+    "d7037d13cd": "Mercredi, je travaille à la maison.",
+    "15b84102a7": "jeudi",
+    "d8e8ac6fec": "Jeudi, je lis.",
+    "5b456b3ff1": "vendredi",
+    "74d6936bf3": "Vendredi soir, je dîne dehors.",
+    "04bc66d1db": "samedi",
+    "7800630f3d": "dimanche",
+    "c6aa555948": "Le dimanche, je dors beaucoup.",
+    "d9c1178307": "le week-end",
+    "6a244fcb47": "Le week-end, je dors.",
+    "1bdcd4264c": "Que horas são?",
+    "d642d5fbad": "Demander et dire l’heure pile.",
+    "93042c9fe7": "Pour demander l’heure : que horas são? On répond avec são + nombre + horas (são oito horas). Le mot horas peut disparaître : são oito. Une heure, c’est au singulier : é uma hora.",
+    "90f96b72c9": "Tu demandes l’heure avec que horas são?",
+    "1d195cc034": "Tu dis l’heure avec são… horas et é uma hora.",
+    "a6712fb2d8": "Que veut dire « que horas são? » ?",
+    "3f5aa38a63": "c’est où ?",
+    "7f2bb6b208": "Il est dix heures.",
+    "5f75873c4a": "Pour l’heure, on utilise são (pluriel), sauf pour une heure : é uma hora.",
+    "ea2cc57fb6": "Hora est féminin : uma hora, duas horas.",
+    "3fe3943091": "il est sept heures",
+    "66f3297b9b": "il est cinq heures",
+    "ffa62fcdd8": "il est neuf heures",
+    "286c70408a": "Quelle heure est-il ? (Réponds qu’il est quatre heures.)",
+    "32c4dd084e": "E meia, e quinze",
+    "db94048b48": "Dire l’heure avec les minutes.",
+    "2e43242cdc": "« Et demie » se dit e meia ; « et quart » se dit e quinze (« et quinze »). Onze et douze, c’est onze et doze ; midi, c’est meio-dia. Attention : « deux heures » se dit duas horas (féminin).",
+    "5939a091aa": "Il est onze heures et quart.",
+    "a14a85e173": "Tu dis « et demie » et « et quart ».",
+    "8a8d3cf531": "Tu comptes jusqu’à douze et tu dis « midi ».",
+    "9539a0a366": "Que veut dire « e meia » ?",
+    "afe57e2439": "Que veut dire « onze » ?",
+    "15a83c03b2": "Il est six heures et demie.",
+    "b434d83829": "Il est douze heures et quart.",
+    "e7351b3bda": "A que horas?",
+    "866fb37203": "Dire à quelle heure tu fais quelque chose.",
+    "e8fc5a4460": "Pour demander quand quelque chose se passe : a que horas? On répond avec às + nombre : às nove (« à neuf heures »). Pour une heure : à uma. Et ao meio-dia : « à midi ».",
+    "0150d69abe": "Tu demandes a que horas…?",
+    "5b86984a7a": "Tu dis à quelle heure tu fais quelque chose avec às.",
+    "7341c79aeb": "Que veut dire « às » ?",
+    "d86a144c21": "Que veut dire « a que horas? » ?",
+    "e3726aef79": "où ?",
+    "aae695cd33": "Tu dînes à quelle heure ?",
+    "91c4932b15": "Tu te réveilles à quelle heure ? (Réponds à sept heures.)",
+    "c1bd457e44": "Segunda, terça…",
+    "cf027935a8": "Nommer les jours du lundi au vendredi.",
+    "10a25d00ef": "En portugais, du lundi au vendredi, les jours se comptent : segunda-feira (lundi), terça-feira (mardi), quarta-feira, quinta-feira, sexta-feira. À l’oral, on dit juste segunda, terça…",
+    "bf04410fdf": "Tu nommes les jours du lundi au vendredi.",
+    "f87da80a6e": "Tu sais que segunda-feira, c’est lundi.",
+    "de550d2139": "Que veut dire « segunda-feira » ?",
+    "138f885fe5": "deuxième",
+    "df5d517531": "On compte à partir du dimanche : segunda-feira, c’est lundi.",
+    "05eb33567b": "Que veut dire « quinta-feira » ?",
+    "d73716812e": "cinquième",
+    "b35f987113": "Aujourd’hui, c’est vendredi.",
+    "ab76829730": "Mardi, j’étudie le portugais.",
+    "d682244c3f": "Jeudi, je travaille à la maison.",
+    "4740137303": "Hoje, amanhã",
+    "5914f1453f": "Parler d’aujourd’hui, de demain et du week-end.",
+    "d662827cb8": "Hoje, c’est « aujourd’hui » et amanhã, « demain » (attention : « le matin », c’est de manhã). Sábado et domingo ressemblent à « samedi » et « dimanche ». « Le week-end » se dit no fim de semana.",
+    "b3ceb452c1": "Le week-end, je dors beaucoup.",
+    "5eae158cf0": "Tu distingues amanhã et de manhã.",
+    "fffd8ab276": "Tu parles du week-end.",
+    "a0cedfed25": "Que veut dire « amanhã » ?",
+    "73f30ce15b": "Amanhã, c’est demain ; « le matin », c’est de manhã.",
+    "6771a6f12b": "Que veut dire « fim de semana » ?",
+    "02fe327721": "la semaine",
+    "538700b509": "Aujourd’hui, c’est vendredi et demain, c’est samedi.",
+    "c31f15deaf": "On est quel jour aujourd’hui ? (Réponds qu’aujourd’hui, c’est dimanche.)",
+    "4350b1e8f6": "Demain, c’est vendredi."
+  },
+  "accepted": {
+    "que horas são?": [
+      "quelle heure est-il ?",
+      "il est quelle heure ?"
+    ],
+    "é uma hora": [
+      "il est une heure"
+    ],
+    "e meia": [
+      "et demie"
+    ],
+    "e quinze": [
+      "et quart",
+      "et quinze"
+    ],
+    "meio-dia": [
+      "midi"
+    ],
+    "a que horas?": [
+      "à quelle heure ?"
+    ],
+    "às": [
+      "à"
+    ],
+    "hoje": [
+      "aujourd’hui"
+    ],
+    "amanhã": [
+      "demain"
+    ],
+    "fim de semana": [
+      "week-end",
+      "fin de semaine"
+    ],
+    "são": [
+      "sont",
+      "il est"
+    ],
+    "segunda-feira": [
+      "lundi"
+    ]
+  },
+  "notes": "Se adaptó la explicación de la hora: en francés siempre «il est», en portugués são (plural) salvo é uma hora. Opciones trampa «segundo/quinto» → «deuxième/cinquième». «Sábado y domingo se escriben como en español» → se parecen a «samedi/dimanche». En 98aa667548 («son», palabra são) se puso «sont (pour l’heure : il est)» porque en francés la hora no usa «sont». «Fin de semaine» se aceptó por Québec."
+}

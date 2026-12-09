@@ -1,0 +1,1584 @@
+{
+ "unit": "a2-u03",
+ "level": "A2",
+ "titleTarget": "Restaurante e hospedagem",
+ "strings": [
+  {
+   "id": "5bcbe2f597",
+   "es": "Restaurantes y hospedaje",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Restaurante e hospedagem"
+  },
+  {
+   "id": "6f548d3f9a",
+   "es": "Pedir con cortesía (gostaria de, poderia), la carta, pagar y dejar propina, reservar una posada y el falso amigo sobremesa.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "c18c99ed33",
+   "es": "Puedes pedir en un restaurante con cortesía, entender una carta, pagar y reservar una habitación preguntando qué incluye.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "bee91ed906",
+   "es": "Pedidos corteses: gostaria de, poderia",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "730df6b85a",
+   "es": "Para pedir con cortesía: eu gostaria de + verbo o + cosa (gostaria de um café) y poderia…? («¿podría…?»): poderia me trazer a conta? En el habla también va pode me trazer…? y o queria… (que ya conoces). Gostaria de + o = gostaria do.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "416ce30eec",
+   "es": "Quisiera el plato del día.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Eu gostaria do prato do dia."
+  },
+  {
+   "id": "70e2b19c46",
+   "es": "¿Me podría traer la carta?",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Poderia me trazer o cardápio?"
+  },
+  {
+   "id": "631724b467",
+   "es": "Me gustaría reservar una habitación.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Eu gostaria de reservar um quarto."
+  },
+  {
+   "id": "bb4660fadc",
+   "es": "carta / menú",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "cardápio"
+  },
+  {
+   "id": "f0d7b63c6c",
+   "es": "carta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "cardápio"
+  },
+  {
+   "id": "2672e12bfd",
+   "es": "menú",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "cardápio"
+  },
+  {
+   "id": "87e4571bc7",
+   "es": "plato",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "prato"
+  },
+  {
+   "id": "d5c0d20125",
+   "es": "El plato del día es muy bueno.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O prato do dia é muito bom."
+  },
+  {
+   "id": "c4cdbc7c4e",
+   "es": "postre",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "sobremesa"
+  },
+  {
+   "id": "4f5126a7da",
+   "es": "De postre quiero flan.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "De sobremesa, eu quero pudim."
+  },
+  {
+   "id": "423ef74f88",
+   "es": "botella",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "garrafa"
+  },
+  {
+   "id": "367ae7442e",
+   "es": "Una botella de agua, por favor.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Uma garrafa de água, por favor."
+  },
+  {
+   "id": "f8ed83fdda",
+   "es": "me gustaría / quisiera",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "gostaria de"
+  },
+  {
+   "id": "d6a5c28d73",
+   "es": "me gustaría",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "gostaria de"
+  },
+  {
+   "id": "e2d1bf0475",
+   "es": "Quisiera un café.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu gostaria de um café."
+  },
+  {
+   "id": "51b29124f6",
+   "es": "podría",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "poderia"
+  },
+  {
+   "id": "635c27213a",
+   "es": "¿podría?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "poderia"
+  },
+  {
+   "id": "4d4f2c6a04",
+   "es": "podrías",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "poderia"
+  },
+  {
+   "id": "a6c39dc7e8",
+   "es": "¿Me podría ayudar?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Poderia me ajudar?"
+  },
+  {
+   "id": "aa4776f6d1",
+   "es": "traer",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "trazer"
+  },
+  {
+   "id": "64c8cc2680",
+   "es": "¿Me trae la cuenta?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Pode me trazer a conta?"
+  },
+  {
+   "id": "6de645e671",
+   "es": "propina",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "gorjeta"
+  },
+  {
+   "id": "74ea07d6f4",
+   "es": "La propina es del diez por ciento.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A gorjeta é de dez por cento."
+  },
+  {
+   "id": "78984d52ad",
+   "es": "tarjeta",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "cartão"
+  },
+  {
+   "id": "8e0f1b0d23",
+   "es": "¿Puedo pagar con tarjeta?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Posso pagar com cartão?"
+  },
+  {
+   "id": "6b063661b2",
+   "es": "dinero / efectivo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "dinheiro"
+  },
+  {
+   "id": "51a2cff68e",
+   "es": "dinero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "dinheiro"
+  },
+  {
+   "id": "eedcc32175",
+   "es": "efectivo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "dinheiro"
+  },
+  {
+   "id": "bd6835f399",
+   "es": "plata",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "dinheiro"
+  },
+  {
+   "id": "97bf133c8a",
+   "es": "Voy a pagar en efectivo.",
+   "kinds": [
+    "word.example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Vou pagar em dinheiro."
+  },
+  {
+   "id": "240da831bc",
+   "es": "reservé",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "reservei"
+  },
+  {
+   "id": "5a8a9cd0e7",
+   "es": "Reservé una habitación.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu reservei um quarto."
+  },
+  {
+   "id": "24a1340ef0",
+   "es": "posada (hotel chico)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "pousada"
+  },
+  {
+   "id": "39f15a024e",
+   "es": "posada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "pousada"
+  },
+  {
+   "id": "1d5c8c655e",
+   "es": "hostería",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "pousada"
+  },
+  {
+   "id": "dc0de7f6b7",
+   "es": "La posada está cerca de la playa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A pousada é perto da praia."
+  },
+  {
+   "id": "29f8a5d11e",
+   "es": "habitación matrimonial",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "quarto de casal"
+  },
+  {
+   "id": "b9fb66f51b",
+   "es": "habitación doble",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "quarto de casal"
+  },
+  {
+   "id": "23016d3979",
+   "es": "cuarto matrimonial",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "quarto de casal"
+  },
+  {
+   "id": "9e238581db",
+   "es": "Quisiera una habitación matrimonial.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu gostaria de um quarto de casal."
+  },
+  {
+   "id": "397fdc5193",
+   "es": "tarifa por noche",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "diária"
+  },
+  {
+   "id": "01609ed036",
+   "es": "precio por noche",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "diária"
+  },
+  {
+   "id": "d525257468",
+   "es": "noche de hotel",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "diária"
+  },
+  {
+   "id": "f58256bb62",
+   "es": "La noche cuesta 200 reales.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A diária é de 200 reais."
+  },
+  {
+   "id": "d01d3db53c",
+   "es": "incluido",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "incluído"
+  },
+  {
+   "id": "93672f2009",
+   "es": "¿El desayuno está incluido?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "O café da manhã está incluído?"
+  },
+  {
+   "id": "b8c911b018",
+   "es": "recepción",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "recepção"
+  },
+  {
+   "id": "cd7fbf0cc1",
+   "es": "La llave está en la recepción.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A chave está na recepção."
+  },
+  {
+   "id": "47c9ceb2b8",
+   "es": "O cardápio",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1ed2f20ccd",
+   "es": "Entender una carta y evitar el falso amigo sobremesa.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "75cfcaa6e0",
+   "es": "En el restaurante: o cardápio (la carta), o prato (el plato), a garrafa (la botella). Falso amigo: sobremesa es el «postre». El prato do dia es el menú del día, muy común en Brasil.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "40353a9d7d",
+   "es": "El plato del día es feijoada.",
+   "kinds": [
+    "example"
+   ],
+   "target": "O prato do dia é feijoada."
+  },
+  {
+   "id": "4d99d27b0f",
+   "es": "Entiendes una carta: prato, sobremesa, garrafa.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "54ad951aae",
+   "es": "Sabes que sobremesa es «postre».",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e7bdb9992e",
+   "es": "¿Qué significa «sobremesa»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "84aae8e87e",
+   "es": "sobremesa (charla)",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2f500c239d",
+   "es": "mantel",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6ed1e69534",
+   "es": "Falso amigo: sobremesa es el postre.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sobremesa"
+  },
+  {
+   "id": "2ea1c3276a",
+   "es": "¿Qué significa «cardápio»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2e69ecb0f9",
+   "es": "cuenta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5a84eda9d4",
+   "es": "La carta de un restaurante.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u3-cardapio"
+  },
+  {
+   "id": "7bdd6a5f21",
+   "es": "¿Qué trae el plato del día?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u3-cardapio"
+  },
+  {
+   "id": "7973f6890d",
+   "es": "Frijoles, arroz, pollo y ensalada",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u3-cardapio"
+  },
+  {
+   "id": "b259aae1ef",
+   "es": "Pescado para dos personas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "318b850e1f",
+   "es": "Flan o helado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0eea4ac9b0",
+   "es": "La carta dice: «Prato do dia: feijão, arroz, frango e salada».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u3-cardapio"
+  },
+  {
+   "id": "716254dd57",
+   "es": "¿Qué dice la carta sobre el servicio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u3-cardapio"
+  },
+  {
+   "id": "c092ab4b2e",
+   "es": "Que el 10 % de servicio no está incluido",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u3-cardapio"
+  },
+  {
+   "id": "e6d968148d",
+   "es": "Que el servicio está incluido",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "85c6a6a62f",
+   "es": "Que no aceptan tarjeta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dce24b01d3",
+   "es": "Que la moqueca es para una persona",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ece0003206",
+   "es": "Al final: «Serviço de 10% não incluído».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u3-cardapio"
+  },
+  {
+   "id": "e41e7835e6",
+   "es": "De postre quiero helado.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "De sobremesa, eu quero sorvete."
+  },
+  {
+   "id": "4cbb1b6fdc",
+   "es": "🍮",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "O que você quer de sobremesa? (🍮)"
+  },
+  {
+   "id": "9c34899be0",
+   "es": "¿Qué quieres de postre? (Responde que quieres flan: pudim.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que você quer de sobremesa? (🍮)"
+  },
+  {
+   "id": "1fb837202f",
+   "es": "Eu gostaria de…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "fc236a1c9b",
+   "es": "Pedir con cortesía.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "395d8a544d",
+   "es": "Eu gostaria de es «me gustaría» o «quisiera»: gostaria de um café; con o se une en do: gostaria do prato do dia. Poderia…? es «¿podría…?»: poderia me trazer o cardápio? Trazer es «traer».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9679e739a1",
+   "es": "Quisiera un agua, por favor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Eu gostaria de uma água, por favor."
+  },
+  {
+   "id": "b242d2ab84",
+   "es": "¿Me podría traer la cuenta?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Poderia me trazer a conta?"
+  },
+  {
+   "id": "339bf8816a",
+   "es": "Pides con gostaria de.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "85e9fe2896",
+   "es": "Pides un favor con poderia…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d8f7946480",
+   "es": "¿Qué significa «trazer»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "eb755e0530",
+   "es": "llevar",
+   "kinds": [
+    "exercise.option",
+    "word.accepted"
+   ]
+  },
+  {
+   "id": "43a4caf12a",
+   "es": "tomar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "16442e8138",
+   "es": "pedir",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2f18a48e29",
+   "es": "¿Qué significa «gostaria de»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "68becc2186",
+   "es": "Quisiera un jugo de naranja.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu gostaria de um suco de laranja."
+  },
+  {
+   "id": "a8794249ea",
+   "es": "De + o = do: gostaria do prato.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "do"
+  },
+  {
+   "id": "b6583034b1",
+   "es": "¿Me podría traer más pan, por favor?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Poderia me trazer mais pão, por favor?"
+  },
+  {
+   "id": "9ee8177efd",
+   "es": "En un restaurante de Belo Horizonte.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u3-pedido"
+  },
+  {
+   "id": "e526d7a1fd",
+   "es": "Garçom",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a2-u3-pedido"
+  },
+  {
+   "id": "f851d9a83a",
+   "es": "Cliente",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a2-u3-pedido"
+  },
+  {
+   "id": "3276a2ec0c",
+   "es": "¿Qué pide el cliente para tomar?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u3-pedido"
+  },
+  {
+   "id": "39251cf18e",
+   "es": "Una botella de agua sin gas",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u3-pedido"
+  },
+  {
+   "id": "2728d24baf",
+   "es": "Una botella de agua con gas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b51fc27ef8",
+   "es": "Un jugo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e6e20bfa14",
+   "es": "Un café",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "42428a827c",
+   "es": "El cliente dice: «uma garrafa de água sem gás».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u3-pedido"
+  },
+  {
+   "id": "c463b4d15e",
+   "es": "¿Qué le pide al mesero al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u3-pedido"
+  },
+  {
+   "id": "c9c63f6baf",
+   "es": "Más pan de queso",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u3-pedido"
+  },
+  {
+   "id": "9604f012f1",
+   "es": "El postre",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "35479e31f4",
+   "es": "La cuenta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ee68d5d022",
+   "es": "La carta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "baf84c88d3",
+   "es": "Dice: «poderia me trazer mais pão de queijo?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u3-pedido"
+  },
+  {
+   "id": "66086f9a40",
+   "es": "prato do dia",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "O que o senhor deseja? (prato do dia)"
+  },
+  {
+   "id": "3ead8a1dcd",
+   "es": "¿Qué desea? (Pide el plato del día con cortesía.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que o senhor deseja? (prato do dia)"
+  },
+  {
+   "id": "d9ab2dff94",
+   "es": "A conta e a gorjeta",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "61e9f8cb0c",
+   "es": "Pagar y entender la propina en Brasil.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "58b628115f",
+   "es": "Para pagar: com cartão (con tarjeta) o em dinheiro (en efectivo). En Brasil la cuenta suele traer os 10% de serviço: es la gorjeta (propina) y es opcional. Muchos lugares aceptan Pix, el pago por el celular.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "25d0477c2a",
+   "es": "¿La propina está incluida en la cuenta?",
+   "kinds": [
+    "example"
+   ],
+   "target": "A gorjeta está incluída na conta?"
+  },
+  {
+   "id": "8d258f3984",
+   "es": "Dices cómo pagas: com cartão, em dinheiro.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f0809a82b4",
+   "es": "Entiendes los 10% de serviço.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5147c8717d",
+   "es": "¿Qué significa «gorjeta»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4afc1798ce",
+   "es": "vuelto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9847656376",
+   "es": "¿Qué significa «dinheiro»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "30e41d3ee2",
+   "es": "precio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "868f1f3fac",
+   "es": "En efectivo: em dinheiro; con tarjeta: com cartão.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "em"
+  },
+  {
+   "id": "45a9e857b3",
+   "es": "¿Cómo se puede pagar en el restaurante?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u3-cardapio"
+  },
+  {
+   "id": "b7d0c40a44",
+   "es": "Con tarjeta o con Pix",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u3-cardapio"
+  },
+  {
+   "id": "0ca3de2b31",
+   "es": "Solo en efectivo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a57aa6b4cf",
+   "es": "Solo con tarjeta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "451341819b",
+   "es": "Con tarjeta o en efectivo, sin Pix",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7732cc8703",
+   "es": "La carta dice: «Aceitamos cartão e Pix».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u3-cardapio"
+  },
+  {
+   "id": "71ca068e22",
+   "es": "La propina no está incluida.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A gorjeta não está incluída."
+  },
+  {
+   "id": "c44ededd57",
+   "es": "¿Tarjeta o efectivo? (Responde que pagas con tarjeta.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cartão ou dinheiro?"
+  },
+  {
+   "id": "dadb097df0",
+   "es": "Reservei um quarto",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f4c72557a5",
+   "es": "Reservar una habitación.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6b7ecd5083",
+   "es": "Una pousada es un hotel chico, típico de la costa. Quarto de casal es la habitación matrimonial. A diária es el precio por noche. Reservar en pasado: eu reservei.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "686fad2117",
+   "es": "Quisiera reservar una habitación matrimonial.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Eu gostaria de reservar um quarto de casal."
+  },
+  {
+   "id": "3052891dac",
+   "es": "¿Cuánto cuesta la noche?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Quanto é a diária?"
+  },
+  {
+   "id": "98c76ffcd8",
+   "es": "Reservas una habitación: quarto de casal.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3e07e56a67",
+   "es": "Preguntas el precio: quanto é a diária?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8748bfa061",
+   "es": "¿Qué significa «diária»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1123e12d3a",
+   "es": "diario",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6c4302b276",
+   "es": "día libre",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a2d5331ede",
+   "es": "reserva",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "28379b7109",
+   "es": "¿Qué significa «pousada»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a0744de7ab",
+   "es": "casa de familia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cfa3b5b6e3",
+   "es": "apartamento",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a67e5ce76e",
+   "es": "Reservé una habitación para tres noches.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu reservei um quarto para três noites."
+  },
+  {
+   "id": "d180697baf",
+   "es": "Un aviso de una posada en la costa.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u3-pousada"
+  },
+  {
+   "id": "3304634786",
+   "es": "¿Cuánto cuesta la habitación matrimonial?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u3-pousada"
+  },
+  {
+   "id": "12b85d9434",
+   "es": "280 reales por noche",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u3-pousada"
+  },
+  {
+   "id": "b7c907c77a",
+   "es": "280 reales por semana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "49dc16a908",
+   "es": "28 reales por noche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c9488aa4af",
+   "es": "180 reales por noche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a190a677c2",
+   "es": "El aviso dice: «Quarto de casal com varanda: 280 reais a diária».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u3-pousada"
+  },
+  {
+   "id": "a7c919b276",
+   "es": "¿Dónde está la posada?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u3-pousada"
+  },
+  {
+   "id": "18569e3606",
+   "es": "A cinco minutos de la playa",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u3-pousada"
+  },
+  {
+   "id": "f059d8713f",
+   "es": "En el centro de la ciudad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "00258b5656",
+   "es": "A cinco horas de la playa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c7b6df6fbe",
+   "es": "Al lado del aeropuerto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f397f958a2",
+   "es": "Dice: «a cinco minutos da praia».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u3-pousada"
+  },
+  {
+   "id": "1d2d9c32bd",
+   "es": "¿Cuánto cuesta la noche en la habitación?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quanto é a diária do quarto?"
+  },
+  {
+   "id": "c99296deb6",
+   "es": "¿Para cuántas noches? (Responde que para dos noches.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Para quantas noites?"
+  },
+  {
+   "id": "9a401a78ea",
+   "es": "O café da manhã está incluído?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3bf91d599a",
+   "es": "Hacer el check-in y preguntar qué incluye.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "322d6d1cc2",
+   "es": "Para saber qué entra en el precio: o café da manhã está incluído? En la recepción te van a pedir el nombre de la reserva y te dan a chave. Incluído concuerda: a gorjeta está incluída.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "739a7cc09f",
+   "es": "Reservé una habitación. Me llamo Teresa.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Eu reservei um quarto. O meu nome é Teresa."
+  },
+  {
+   "id": "0e71031b9a",
+   "es": "Preguntas qué está incluído.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e407d59001",
+   "es": "Haces el check-in con tu reserva.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "33b49b6547",
+   "es": "Una pareja llega a la posada.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u3-checkin"
+  },
+  {
+   "id": "710a2d9d21",
+   "es": "Recepcionista",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a2-u3-checkin"
+  },
+  {
+   "id": "4b7fcb13d5",
+   "es": "Hóspede",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a2-u3-checkin"
+  },
+  {
+   "id": "4fb510a0b1",
+   "es": "¿Qué reservó Teresa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u3-checkin"
+  },
+  {
+   "id": "f2405a95de",
+   "es": "Una habitación matrimonial por tres noches",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u3-checkin"
+  },
+  {
+   "id": "c92af19158",
+   "es": "Una habitación simple por dos noches",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0232c926ed",
+   "es": "Una mesa para cenar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "25240a4782",
+   "es": "Una habitación por una semana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cf2347620f",
+   "es": "Teresa dice: «Eu reservei um quarto de casal para três noites».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u3-checkin"
+  },
+  {
+   "id": "30513d13a3",
+   "es": "¿A qué hora es el desayuno?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u3-checkin"
+  },
+  {
+   "id": "9dc52ccabd",
+   "es": "De siete a diez",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u3-checkin"
+  },
+  {
+   "id": "1f934f7aa2",
+   "es": "De seis a nueve",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d02558926c",
+   "es": "A las diez",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4f1b658cb0",
+   "es": "De siete a doce",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a1b3935581",
+   "es": "El recepcionista dice: «O café da manhã é das sete às dez».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u3-checkin"
+  },
+  {
+   "id": "90be6c6ba7",
+   "es": "¿Qué está incluido en el precio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u3-pousada"
+  },
+  {
+   "id": "5441e7c276",
+   "es": "El desayuno (y el wi-fi es gratis)",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u3-pousada"
+  },
+  {
+   "id": "15f49d8776",
+   "es": "El almuerzo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "08676276a4",
+   "es": "La cena y el wi-fi",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b74e081363",
+   "es": "Nada",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e8e85c3816",
+   "es": "El aviso dice: «Café da manhã incluído. Wi-fi grátis».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u3-pousada"
+  },
+  {
+   "id": "c146fce486",
+   "es": "La llave de la habitación está en la recepción.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A chave do quarto está na recepção."
+  },
+  {
+   "id": "22d0118a60",
+   "es": "¡Buenas tardes! ¿En qué puedo ayudar? (Di que reservaste una habitación.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Boa tarde! Em que posso ajudar?"
+  },
+  {
+   "id": "509245cdf7",
+   "es": "¿La propina está incluida?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "A gorjeta está incluída?"
+  },
+  {
+   "id": "629af6cb16",
+   "es": "Un correo para reservar",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "f62028a898",
+   "es": "Escribe un correo a una posada para reservar una habitación: saluda, di qué quieres, para cuántas noches y pregunta qué incluye.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "95880df382",
+   "es": "Saludas (Olá, Bom dia, Prezados…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "38c7369aab",
+   "es": "Pides con cortesía (gostaria de…, poderia…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "a121efbdd5",
+   "es": "Dices qué habitación (quarto de casal…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "8dded2ee49",
+   "es": "Haces una pregunta (…?)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "3076b67e1c",
+   "es": "Saludo y firmo.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "48366b5334",
+   "es": "Uso gostaria de para pedir.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "77e5b0fcec",
+   "es": "Hago al menos una pregunta.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "pt.stim.a2-u3-cardapio": {
+   "setting": "La carta de un restaurante.",
+   "lines": [
+    "Prato do dia: feijão, arroz, frango e salada — 35 reais",
+    "Moqueca de peixe (para duas pessoas) — 90 reais",
+    "Sobremesas: pudim ou sorvete — 12 reais",
+    "Aceitamos cartão e Pix. Serviço de 10% não incluído."
+   ]
+  },
+  "pt.stim.a2-u3-pedido": {
+   "setting": "En un restaurante de Belo Horizonte.",
+   "lines": [
+    "Garçom: Boa noite! Vocês já escolheram?",
+    "Cliente: Já. Eu gostaria do prato do dia e uma garrafa de água sem gás, por favor.",
+    "Garçom: E de sobremesa?",
+    "Cliente: Depois eu vejo. Ah, poderia me trazer mais pão de queijo?"
+   ]
+  },
+  "pt.stim.a2-u3-pousada": {
+   "setting": "Un aviso de una posada en la costa.",
+   "lines": [
+    "Pousada Mar Azul — a cinco minutos da praia.",
+    "Quarto de casal com varanda: 280 reais a diária.",
+    "Café da manhã incluído. Wi-fi grátis.",
+    "Reservas pelo site ou pelo telefone da recepção."
+   ]
+  },
+  "pt.stim.a2-u3-checkin": {
+   "setting": "Una pareja llega a la posada.",
+   "lines": [
+    "Recepcionista: Boa tarde! Em que posso ajudar?",
+    "Hóspede: Boa tarde. Eu reservei um quarto de casal para três noites. O meu nome é Teresa Lima.",
+    "Recepcionista: Perfeito, senhora. O café da manhã é das sete às dez. Aqui está a chave.",
+    "Hóspede: Obrigada! O quarto tem varanda?"
+   ]
+  }
+ }
+}

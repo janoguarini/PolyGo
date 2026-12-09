@@ -1,0 +1,843 @@
+{
+ "unit": "a1-u09",
+ "level": "A1",
+ "titleTarget": "Horas e dias",
+ "strings": [
+  {
+   "id": "a2304575e6",
+   "es": "Horas y días",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Horas e dias"
+  },
+  {
+   "id": "e54a24f436",
+   "es": "Decir y preguntar la hora, a qué hora haces algo y los días de la semana (segunda-feira…).",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "47d0995b07",
+   "es": "Puedes preguntar y decir la hora (que horas são? são oito horas), decir a qué hora haces algo (às nove) y nombrar los días de la semana.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "431dcb3326",
+   "es": "São… horas / é uma hora / às…",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "c46cf22e9e",
+   "es": "Para la hora se usa são + número + horas (são oito horas), salvo la una: é uma hora. Para decir a qué hora pasa algo: às + número (às nove). Los días de lunes a viernes se cuentan: segunda-feira (lunes), terça-feira (martes)…",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "664c906bbb",
+   "es": "¿Qué hora es? Son las ocho.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Que horas são? São oito horas."
+  },
+  {
+   "id": "673c0785a8",
+   "es": "Es la una y media.",
+   "kinds": [
+    "example"
+   ],
+   "target": "É uma e meia."
+  },
+  {
+   "id": "092bca3c07",
+   "es": "Trabajo a las nueve.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Trabalho às nove."
+  },
+  {
+   "id": "f2f527b438",
+   "es": "¿qué hora es?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "que horas são?"
+  },
+  {
+   "id": "d07a61f284",
+   "es": "Perdón, ¿qué hora es?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Desculpa, que horas são?"
+  },
+  {
+   "id": "98aa667548",
+   "es": "son",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "são"
+  },
+  {
+   "id": "3e77215b4c",
+   "es": "Son las ocho.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "São oito horas."
+  },
+  {
+   "id": "d8dd23ebd1",
+   "es": "es la una",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "é uma hora"
+  },
+  {
+   "id": "79ae8f5fc9",
+   "es": "Es la una.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "É uma hora."
+  },
+  {
+   "id": "82a8a10e7c",
+   "es": "y media",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "e meia"
+  },
+  {
+   "id": "c16e55a0d1",
+   "es": "Son las tres y media.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "São três e meia."
+  },
+  {
+   "id": "3abcf14d13",
+   "es": "y cuarto",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "e quinze"
+  },
+  {
+   "id": "1feebff5b4",
+   "es": "y quince",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "e quinze"
+  },
+  {
+   "id": "513e2774a3",
+   "es": "Son las seis y cuarto.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "São seis e quinze."
+  },
+  {
+   "id": "200651a8b2",
+   "es": "once",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "onze"
+  },
+  {
+   "id": "5428923fb1",
+   "es": "Son las once.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "São onze horas."
+  },
+  {
+   "id": "dfc34170bb",
+   "es": "doce",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "doze"
+  },
+  {
+   "id": "a798d76cbf",
+   "es": "Son las doce.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "São doze horas."
+  },
+  {
+   "id": "a7f1b51be5",
+   "es": "mediodía",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "meio-dia"
+  },
+  {
+   "id": "3d80da8002",
+   "es": "¿a qué hora?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "a que horas?"
+  },
+  {
+   "id": "90e19ecbc4",
+   "es": "¿A qué hora trabajas?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "A que horas você trabalha?"
+  },
+  {
+   "id": "ad932b8aeb",
+   "es": "a las",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "às"
+  },
+  {
+   "id": "b40f9b6bd6",
+   "es": "hoy",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "hoje"
+  },
+  {
+   "id": "fe8094e67c",
+   "es": "Hoy es lunes.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Hoje é segunda-feira."
+  },
+  {
+   "id": "15e48e9dfa",
+   "es": "mañana (el día siguiente)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "amanhã"
+  },
+  {
+   "id": "ff87c6b08e",
+   "es": "Mañana es sábado.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Amanhã é sábado."
+  },
+  {
+   "id": "6020ac9750",
+   "es": "lunes",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "segunda-feira"
+  },
+  {
+   "id": "bd539dd597",
+   "es": "martes",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "terça-feira"
+  },
+  {
+   "id": "6a7349bfb9",
+   "es": "El martes estudio.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Terça-feira eu estudo."
+  },
+  {
+   "id": "ba08108cd6",
+   "es": "miércoles",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "quarta-feira"
+  },
+  {
+   "id": "d7037d13cd",
+   "es": "El miércoles trabajo en casa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Quarta-feira trabalho em casa."
+  },
+  {
+   "id": "15b84102a7",
+   "es": "jueves",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "quinta-feira"
+  },
+  {
+   "id": "d8e8ac6fec",
+   "es": "El jueves leo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Quinta-feira eu leio."
+  },
+  {
+   "id": "5b456b3ff1",
+   "es": "viernes",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "sexta-feira"
+  },
+  {
+   "id": "74d6936bf3",
+   "es": "El viernes por la noche ceno afuera.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sexta-feira à noite eu janto fora."
+  },
+  {
+   "id": "04bc66d1db",
+   "es": "sábado",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "sábado"
+  },
+  {
+   "id": "7800630f3d",
+   "es": "domingo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "domingo"
+  },
+  {
+   "id": "c6aa555948",
+   "es": "El domingo duermo mucho.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "No domingo eu durmo muito."
+  },
+  {
+   "id": "d9c1178307",
+   "es": "fin de semana",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "fim de semana"
+  },
+  {
+   "id": "6a244fcb47",
+   "es": "El fin de semana duermo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "No fim de semana eu durmo."
+  },
+  {
+   "id": "1bdcd4264c",
+   "es": "Que horas são?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d642d5fbad",
+   "es": "Preguntar y decir la hora en punto.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "93042c9fe7",
+   "es": "Para preguntar la hora: que horas são? Se responde con são + número + horas (são oito horas). La palabra horas se puede omitir: são oito. La una va en singular: é uma hora.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "90f96b72c9",
+   "es": "Preguntas la hora con que horas são?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1d195cc034",
+   "es": "Dices la hora con são… horas y é uma hora.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a6712fb2d8",
+   "es": "¿Qué significa «que horas são?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3f5aa38a63",
+   "es": "¿dónde está?",
+   "kinds": [
+    "exercise.option",
+    "word.accepted"
+   ]
+  },
+  {
+   "id": "7f2bb6b208",
+   "es": "Son las diez.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "São dez horas."
+  },
+  {
+   "id": "5f75873c4a",
+   "es": "Para la hora se usa são (plural), salvo la una: é uma hora.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "São"
+  },
+  {
+   "id": "ea2cc57fb6",
+   "es": "Hora es femenina: uma hora, duas horas.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "uma"
+  },
+  {
+   "id": "3fe3943091",
+   "es": "son las siete",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "são sete horas"
+  },
+  {
+   "id": "66f3297b9b",
+   "es": "son las cinco",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "são cinco horas"
+  },
+  {
+   "id": "ffa62fcdd8",
+   "es": "son las nueve",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "são nove horas"
+  },
+  {
+   "id": "286c70408a",
+   "es": "¿Qué hora es? (Responde que son las cuatro.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Que horas são?"
+  },
+  {
+   "id": "32c4dd084e",
+   "es": "E meia, e quinze",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "db94048b48",
+   "es": "Decir la hora con minutos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2e43242cdc",
+   "es": "Y media es e meia; y cuarto se dice e quinze («y quince»). Once y doce son onze y doze; las 12 del día es meio-dia («mediodía»). Ojo: dos horas es duas horas (femenino).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5939a091aa",
+   "es": "Son las once y cuarto.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "São onze e quinze."
+  },
+  {
+   "id": "a14a85e173",
+   "es": "Dices y media y y cuarto.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8a8d3cf531",
+   "es": "Cuentas hasta las doce y dices mediodía.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9539a0a366",
+   "es": "¿Qué significa «e meia»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "afe57e2439",
+   "es": "¿Qué significa «onze»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "15a83c03b2",
+   "es": "Son las seis y media.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "São seis e meia."
+  },
+  {
+   "id": "b434d83829",
+   "es": "Son las doce y cuarto.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "São doze e quinze."
+  },
+  {
+   "id": "e7351b3bda",
+   "es": "A que horas?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "866fb37203",
+   "es": "Decir a qué hora haces algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e8fc5a4460",
+   "es": "Para preguntar cuándo pasa algo: a que horas? Se responde con às + número: às nove («a las nueve»). Con la una: à uma. Y ao meio-dia: «al mediodía».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0150d69abe",
+   "es": "Preguntas a que horas…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5b86984a7a",
+   "es": "Dices a qué hora haces algo con às.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7341c79aeb",
+   "es": "¿Qué significa «às»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d86a144c21",
+   "es": "¿Qué significa «a que horas?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e3726aef79",
+   "es": "¿dónde?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "aae695cd33",
+   "es": "¿A qué hora cenas?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A que horas você janta?"
+  },
+  {
+   "id": "91c4932b15",
+   "es": "¿A qué hora te despiertas? (Responde que a las siete.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A que horas você acorda?"
+  },
+  {
+   "id": "c1bd457e44",
+   "es": "Segunda, terça…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "cf027935a8",
+   "es": "Nombrar los días de lunes a viernes.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "10a25d00ef",
+   "es": "En portugués los días de lunes a viernes se cuentan: segunda-feira (lunes), terça-feira (martes), quarta-feira, quinta-feira, sexta-feira. En la charla se dice sólo segunda, terça…",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "bf04410fdf",
+   "es": "Nombras los días de lunes a viernes.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f87da80a6e",
+   "es": "Sabes que segunda-feira es lunes.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "de550d2139",
+   "es": "¿Qué significa «segunda-feira»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "138f885fe5",
+   "es": "segundo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "df5d517531",
+   "es": "Se cuenta desde el domingo: segunda-feira es lunes.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "segunda-feira"
+  },
+  {
+   "id": "05eb33567b",
+   "es": "¿Qué significa «quinta-feira»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d73716812e",
+   "es": "quinto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b35f987113",
+   "es": "Hoy es viernes.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hoje é sexta-feira."
+  },
+  {
+   "id": "ab76829730",
+   "es": "El martes estudio portugués.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Terça-feira eu estudo português."
+  },
+  {
+   "id": "d682244c3f",
+   "es": "El jueves trabajo en casa.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Quinta-feira trabalho em casa."
+  },
+  {
+   "id": "4740137303",
+   "es": "Hoje, amanhã",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5914f1453f",
+   "es": "Hablar de hoy, mañana y el fin de semana.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d662827cb8",
+   "es": "Hoje es «hoy» y amanhã «mañana» (el día siguiente; «por la mañana» es de manhã). Sábado y domingo se escriben como en español. «El fin de semana» es no fim de semana.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b3ceb452c1",
+   "es": "El fin de semana duermo mucho.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "No fim de semana eu durmo muito."
+  },
+  {
+   "id": "5eae158cf0",
+   "es": "Distingues amanhã y de manhã.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fffd8ab276",
+   "es": "Hablas del fin de semana.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a0cedfed25",
+   "es": "¿Qué significa «amanhã»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "73f30ce15b",
+   "es": "Amanhã es el día siguiente; «por la mañana» es de manhã.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "amanhã"
+  },
+  {
+   "id": "6771a6f12b",
+   "es": "¿Qué significa «fim de semana»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "02fe327721",
+   "es": "semana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "538700b509",
+   "es": "Hoy es viernes y mañana es sábado.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hoje é sexta-feira e amanhã é sábado."
+  },
+  {
+   "id": "c31f15deaf",
+   "es": "¿Qué día es hoy? (Responde que hoy es domingo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Que dia é hoje?"
+  },
+  {
+   "id": "4350b1e8f6",
+   "es": "Mañana es viernes.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Amanhã é sexta-feira."
+  }
+ ],
+ "stimuli": {}
+}

@@ -1,0 +1,1820 @@
+{
+ "unit": "a2-u07",
+ "level": "A2",
+ "titleTarget": "Trabalho e estudos",
+ "strings": [
+  {
+   "id": "7354c8d06f",
+   "es": "Trabajo y estudios",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Trabalho e estudos"
+  },
+  {
+   "id": "70a285570c",
+   "es": "El futuro do presente en lo formal (será, terá), la facultad, la pasantía, la entrevista y los falsos amigos vaga, pretender y prova.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "dcb43ce993",
+   "es": "Puedes hablar de tu trabajo y tus estudios, entender un aviso de trabajo y un correo formal, y contar qué tienes pensado hacer.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "36f39c491e",
+   "es": "Futuro do presente (formal)",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "fe00c4f48c",
+   "es": "Infinitivo + -ei, -á, -emos, -ão: trabalharei, trabalhará, trabalharemos, trabalharão. Ser → será; ter → terá. En el habla de Brasil se prefiere vou + verbo; el futuro simple aparece en avisos, correos y noticias: a reunião será às dez.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "5f0cb67afd",
+   "es": "La reunión será a las diez.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "A reunião será às dez."
+  },
+  {
+   "id": "5c5f7253a7",
+   "es": "La entrevista durará una hora.",
+   "kinds": [
+    "example"
+   ],
+   "target": "A entrevista terá duração de uma hora."
+  },
+  {
+   "id": "01604a6ad9",
+   "es": "Tengo pensado hacer una pasantía.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Eu pretendo fazer um estágio."
+  },
+  {
+   "id": "d72c264f24",
+   "es": "reunión",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "reunião"
+  },
+  {
+   "id": "344934b86d",
+   "es": "La reunión es a las tres.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A reunião é às três."
+  },
+  {
+   "id": "895387a36b",
+   "es": "jefe / jefa",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "chefe"
+  },
+  {
+   "id": "452b889d10",
+   "es": "jefe",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "chefe"
+  },
+  {
+   "id": "752f0d2ec0",
+   "es": "jefa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "chefe"
+  },
+  {
+   "id": "b87b678181",
+   "es": "Mi jefa es muy simpática.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A minha chefe é muito simpática."
+  },
+  {
+   "id": "e1f9d6b49e",
+   "es": "compañero de trabajo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "colega"
+  },
+  {
+   "id": "901557d80a",
+   "es": "compañero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "colega"
+  },
+  {
+   "id": "6ba12de395",
+   "es": "compañera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "colega"
+  },
+  {
+   "id": "25ab338625",
+   "es": "Es mi compañero de trabajo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ele é meu colega de trabalho."
+  },
+  {
+   "id": "ee5b337a32",
+   "es": "pasantía",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "estágio"
+  },
+  {
+   "id": "73bb486173",
+   "es": "prácticas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "estágio"
+  },
+  {
+   "id": "90524fe612",
+   "es": "Hago una pasantía en una empresa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu faço estágio numa empresa."
+  },
+  {
+   "id": "349a2e3e2e",
+   "es": "facultad / universidad",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "faculdade"
+  },
+  {
+   "id": "a7540272f7",
+   "es": "facultad",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "faculdade"
+  },
+  {
+   "id": "0c8315151c",
+   "es": "universidad",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "faculdade"
+  },
+  {
+   "id": "919f4b2db4",
+   "es": "facu",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "faculdade"
+  },
+  {
+   "id": "77237f4330",
+   "es": "Estudio abogacía en la facultad.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu estudo direito na faculdade."
+  },
+  {
+   "id": "d3cefa7a40",
+   "es": "examen / prueba",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "prova"
+  },
+  {
+   "id": "854a557fb0",
+   "es": "examen",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "prova"
+  },
+  {
+   "id": "655e786674",
+   "es": "prueba",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "prova"
+  },
+  {
+   "id": "8a5868ba61",
+   "es": "Mañana tengo examen.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Amanhã eu tenho prova."
+  },
+  {
+   "id": "9edc44516f",
+   "es": "aprobar el examen",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "passar na prova"
+  },
+  {
+   "id": "d32ee4c3f3",
+   "es": "aprobar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "passar na prova"
+  },
+  {
+   "id": "8bb6c10bbe",
+   "es": "¡Aprobé el examen!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu passei na prova!"
+  },
+  {
+   "id": "6e80bb3110",
+   "es": "entrevista",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "entrevista"
+  },
+  {
+   "id": "0e75cc6c0e",
+   "es": "La entrevista es el lunes.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A entrevista é na segunda."
+  },
+  {
+   "id": "f6ef24a523",
+   "es": "currículum / CV",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "currículo"
+  },
+  {
+   "id": "e0f4ce44bc",
+   "es": "currículum",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "currículo"
+  },
+  {
+   "id": "29cdee48e2",
+   "es": "cv",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "currículo"
+  },
+  {
+   "id": "2d61e1dc9e",
+   "es": "Mandé mi currículum.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mandei o meu currículo."
+  },
+  {
+   "id": "fa3b20486c",
+   "es": "vacante / puesto",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "vaga"
+  },
+  {
+   "id": "1e812cb481",
+   "es": "vacante",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "vaga"
+  },
+  {
+   "id": "401c787fa7",
+   "es": "puesto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "vaga"
+  },
+  {
+   "id": "9110a5c8de",
+   "es": "Hay una vacante de pasantía.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Tem uma vaga de estágio."
+  },
+  {
+   "id": "b7543b3bcc",
+   "es": "sueldo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "salário"
+  },
+  {
+   "id": "cec2dbf1d3",
+   "es": "salario",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "salário"
+  },
+  {
+   "id": "d0e96b3214",
+   "es": "El sueldo es bueno.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O salário é bom."
+  },
+  {
+   "id": "71fd8b9ebb",
+   "es": "será",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "será"
+  },
+  {
+   "id": "feb6d69290",
+   "es": "tendrá",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "terá"
+  },
+  {
+   "id": "1fde3c76bd",
+   "es": "La empresa tendrá una oficina nueva.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A empresa terá um escritório novo."
+  },
+  {
+   "id": "702cfd6317",
+   "es": "tengo pensado / tengo la intención de",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "pretendo"
+  },
+  {
+   "id": "430ec72272",
+   "es": "tengo pensado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "pretendo"
+  },
+  {
+   "id": "49fbbc4d7c",
+   "es": "tengo la intención de",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "pretendo"
+  },
+  {
+   "id": "b70ae39c2c",
+   "es": "planeo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "pretendo"
+  },
+  {
+   "id": "f4ac1a72c0",
+   "es": "Tengo pensado hacer una maestría.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Pretendo fazer um mestrado."
+  },
+  {
+   "id": "701ac6ef5a",
+   "es": "me recibí",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "me formei"
+  },
+  {
+   "id": "5b0ab5cf47",
+   "es": "me gradué",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "me formei"
+  },
+  {
+   "id": "c37511bdc3",
+   "es": "Me recibí en 2020.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu me formei em 2020."
+  },
+  {
+   "id": "de2ec4f6c5",
+   "es": "carrera / curso",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "curso"
+  },
+  {
+   "id": "9e334420f8",
+   "es": "carrera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "curso"
+  },
+  {
+   "id": "bb6acfd9ba",
+   "es": "Mi carrera es economía.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "O meu curso é de economia."
+  },
+  {
+   "id": "8621a16891",
+   "es": "Na faculdade",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "dabc920170",
+   "es": "Hablar de tus estudios.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "09018844ec",
+   "es": "Faculdade es la facultad o la universidad; o curso es la carrera. Falso amigo suave: prova es un «examen». «Aprobar» se dice passar na prova: eu passei na prova!",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "04d11a85a0",
+   "es": "Estudio economía en la facultad.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Eu estudo economia na faculdade."
+  },
+  {
+   "id": "3eb8836085",
+   "es": "Mañana tengo examen. ¡Espero aprobar!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Amanhã eu tenho prova. Espero passar!"
+  },
+  {
+   "id": "c501648b88",
+   "es": "Hablas de la facultad y tu carrera.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d89b8ef15b",
+   "es": "Dices que aprobaste: passei na prova.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d58b06c080",
+   "es": "¿Qué significa «prova»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "72bd54da53",
+   "es": "prueba de ropa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f84a0ac515",
+   "es": "tarea",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "af197166e4",
+   "es": "clase",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7fa1727cb2",
+   "es": "¿Qué significa «passar na prova»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cc314eb825",
+   "es": "dar el examen",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8edd2fb388",
+   "es": "pasar por la facultad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "39bf386abc",
+   "es": "faltar al examen",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4bcacb24e7",
+   "es": "¡Aprobé el examen de matemática!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu passei na prova de matemática!"
+  },
+  {
+   "id": "5cf3b11021",
+   "es": "Dos compañeros de trabajo hablan en la cocina de la oficina.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u7-colegas"
+  },
+  {
+   "id": "773079ad80",
+   "es": "Igor",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a2-u7-colegas"
+  },
+  {
+   "id": "1eeaca0c04",
+   "es": "¿Por qué Igor no puede ir a la reunión?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u7-colegas"
+  },
+  {
+   "id": "10379c7838",
+   "es": "Porque tiene un examen en la facultad",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u7-colegas"
+  },
+  {
+   "id": "27b61dfe79",
+   "es": "Porque tiene una entrevista",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fb0b6e9479",
+   "es": "Porque está enfermo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a999a7df9d",
+   "es": "Porque no le gusta el proyecto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c3fcffc180",
+   "es": "Igor dice: «Não posso, tenho prova na faculdade».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u7-colegas"
+  },
+  {
+   "id": "533f4b48c6",
+   "es": "¿Aprobaste el examen? (Responde que sí, que aprobaste.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você passou na prova?"
+  },
+  {
+   "id": "65d136545e",
+   "es": "Mañana tengo examen en la facultad.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Amanhã eu tenho prova na faculdade."
+  },
+  {
+   "id": "0a54e20146",
+   "es": "No trabalho",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "179becc6ce",
+   "es": "Hablar de tu trabajo y de la gente con la que trabajas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8a7a25b29c",
+   "es": "O chefe / a chefe (el jefe, la jefa), o colega (el compañero de trabajo), a reunião (la reunión). O salário es el sueldo. Uno va na reunião o à reunião.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2321c11554",
+   "es": "La reunión con la jefa es a las tres.",
+   "kinds": [
+    "example"
+   ],
+   "target": "A reunião com a chefe é às três."
+  },
+  {
+   "id": "9441227f74",
+   "es": "Mis compañeros son muy simpáticos.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Os meus colegas são muito legais."
+  },
+  {
+   "id": "0a0a76902e",
+   "es": "Nombras a la gente del trabajo: chefe, colega.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f8f68d2430",
+   "es": "Hablas de reuniones y del sueldo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b6ac08cc0a",
+   "es": "¿Qué significa «chefe»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "28976c5360",
+   "es": "chef (cocinero)",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a60b85d409",
+   "es": "cliente",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "72f34d38b1",
+   "es": "¿Qué significa «salário»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5270985a34",
+   "es": "salón",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "db59ac89c7",
+   "es": "saludo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "69a8820679",
+   "es": "horario",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ea33ad76a0",
+   "es": "Igor es mi compañero de trabajo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O Igor é meu colega de trabalho."
+  },
+  {
+   "id": "8d3766ec16",
+   "es": "Hoy tengo una reunión con la jefa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hoje eu tenho uma reunião com a chefe."
+  },
+  {
+   "id": "2b139f9f6b",
+   "es": "¿Qué va a hacer la jefa en la reunión?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u7-colegas"
+  },
+  {
+   "id": "c2dc511c95",
+   "es": "Presentar el proyecto nuevo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u7-colegas"
+  },
+  {
+   "id": "07dd862bec",
+   "es": "Hablar del sueldo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "76ee213966",
+   "es": "Presentar a un compañero nuevo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c86d7c3cc2",
+   "es": "Hacer entrevistas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a208e0540c",
+   "es": "Paula dice: «A chefe vai apresentar o projeto novo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u7-colegas"
+  },
+  {
+   "id": "6428fc3f04",
+   "es": "simpática",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "Como é a sua chefe? (simpática)"
+  },
+  {
+   "id": "2f381f2da0",
+   "es": "¿Cómo es tu jefa? (Responde que es muy simpática.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Como é a sua chefe? (simpática)"
+  },
+  {
+   "id": "c93cc0fff5",
+   "es": "Hoy tengo una reunión con mi jefe.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Hoje eu tenho uma reunião com o meu chefe."
+  },
+  {
+   "id": "fac577aa11",
+   "es": "Uma vaga de estágio",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "0f80519d09",
+   "es": "Entender un aviso de trabajo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1ac706842a",
+   "es": "Falso amigo: vaga es una «vacante» o un «puesto»: tem uma vaga de estágio. Estágio es la pasantía. Para postularte mandas o currículo y después tienes a entrevista.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ace4b59d7a",
+   "es": "Hay una vacante de pasantía en la empresa.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Tem uma vaga de estágio na empresa."
+  },
+  {
+   "id": "c9f9d8f869",
+   "es": "Ayer mandé mi currículum.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mandei o meu currículo ontem."
+  },
+  {
+   "id": "e9181083f1",
+   "es": "Entiendes un aviso: vaga, estágio, salário.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1b7eabdf67",
+   "es": "Sabes que vaga es «vacante».",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "689bb2bcd9",
+   "es": "¿Qué significa «vaga»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fef0a06715",
+   "es": "perezosa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "549aa67ca5",
+   "es": "vaca",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "55a9f4f899",
+   "es": "ola",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b6fd8933e7",
+   "es": "Falso amigo: vaga es una vacante (también un lugar para estacionar).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vaga"
+  },
+  {
+   "id": "6e91500d16",
+   "es": "¿Qué significa «estágio»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b8ca787dd1",
+   "es": "estadio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "00ed591b5c",
+   "es": "etapa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "08f00247a5",
+   "es": "escenario",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ffa47b3764",
+   "es": "Un aviso de pasantía en la cartelera de una facultad.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u7-vaga"
+  },
+  {
+   "id": "36729bec69",
+   "es": "¿Para quién es la pasantía?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u7-vaga"
+  },
+  {
+   "id": "860d4e4d51",
+   "es": "Para estudiantes de administración o comunicación",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u7-vaga"
+  },
+  {
+   "id": "03966b4202",
+   "es": "Para ingenieros recibidos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ed2b86ed3f",
+   "es": "Para cualquier persona",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0422312d1e",
+   "es": "Para estudiantes de economía",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b3399b580f",
+   "es": "El aviso dice: «Para estudantes de administração ou comunicação».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u7-vaga"
+  },
+  {
+   "id": "f51a01b0c8",
+   "es": "¿Cuál es el horario?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u7-vaga"
+  },
+  {
+   "id": "da088cd81e",
+   "es": "De 9 a 13",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u7-vaga"
+  },
+  {
+   "id": "e9647f2ef0",
+   "es": "De 9 a 17",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4e2b8d7f63",
+   "es": "De 13 a 18",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "11d5d5023f",
+   "es": "Solo los viernes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "da6767ba49",
+   "es": "Dice: «Horário: das 9h às 13h».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u7-vaga"
+  },
+  {
+   "id": "2239c5f8c0",
+   "es": "¿Qué hay que hacer antes del viernes?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u7-vaga"
+  },
+  {
+   "id": "421baeaf9f",
+   "es": "Mandar el currículum",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u7-vaga"
+  },
+  {
+   "id": "a57e1652cb",
+   "es": "Ir a la entrevista",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fbff2a19a9",
+   "es": "Llamar a la empresa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "67bffc4580",
+   "es": "Ir a la facultad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dcca2b41c4",
+   "es": "Dice: «Envie o seu currículo até sexta-feira».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u7-vaga"
+  },
+  {
+   "id": "a9f808d0f9",
+   "es": "Hay una vacante de pasantía en la oficina.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tem uma vaga de estágio no escritório."
+  },
+  {
+   "id": "d60c59f2d6",
+   "es": "Hago una pasantía en una empresa grande.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu faço estágio numa empresa grande."
+  },
+  {
+   "id": "0e7f453b08",
+   "es": "¿Ya mandaste el currículum? (Responde que sí, que lo mandaste ayer.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você já mandou o currículo?"
+  },
+  {
+   "id": "558b23a2fe",
+   "es": "A entrevista será na segunda",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c632240afc",
+   "es": "Entender el futuro formal en un correo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "33e4c9bfe8",
+   "es": "En un correo o un aviso aparece el futuro do presente: será (ser), terá (ter), falará (falar). Se forma con el infinitivo + -á: falar → falará. Al hablar, lo normal es vai ser, vai ter.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "667b063a9f",
+   "es": "Su entrevista será el lunes.",
+   "kinds": [
+    "example"
+   ],
+   "target": "A sua entrevista será na segunda-feira."
+  },
+  {
+   "id": "396f1bfe2c",
+   "es": "La charla durará una hora.",
+   "kinds": [
+    "example"
+   ],
+   "target": "A conversa terá duração de uma hora."
+  },
+  {
+   "id": "8b5a005c51",
+   "es": "Entiendes el futuro formal: será, terá.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "00f15396c6",
+   "es": "Sabes que al hablar se dice vai ser.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "17f9df4486",
+   "es": "¿Qué significa «terá»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cd76c88532",
+   "es": "tuvo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "110367aebf",
+   "es": "La entrevista será el lunes.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A entrevista será na segunda-feira."
+  },
+  {
+   "id": "f052775bf1",
+   "es": "La empresa tendrá una oficina nueva en marzo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A empresa terá um escritório novo em março."
+  },
+  {
+   "id": "d4b3dadade",
+   "es": "Un correo de una empresa a una candidata.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u7-email"
+  },
+  {
+   "id": "5f75e72b0b",
+   "es": "¿Cuándo es la entrevista de Ana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u7-email"
+  },
+  {
+   "id": "1dbd708489",
+   "es": "El lunes a las diez",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u7-email"
+  },
+  {
+   "id": "fa1ecc9780",
+   "es": "El viernes a las diez",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "89917b2796",
+   "es": "El lunes a las dos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "965f5455cc",
+   "es": "Mañana a las diez",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1183860507",
+   "es": "El correo dice: «A sua entrevista será na segunda-feira, às dez horas».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u7-email"
+  },
+  {
+   "id": "09cfe0ee77",
+   "es": "¿Cuánto va a durar?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u7-email"
+  },
+  {
+   "id": "ffe225f1f4",
+   "es": "Cuarenta minutos",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u7-email"
+  },
+  {
+   "id": "f43e34963b",
+   "es": "Una hora",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3d5ccb6170",
+   "es": "Cuatro horas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4032c64cd5",
+   "es": "Diez minutos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0d0c4a18a2",
+   "es": "Dice: «A conversa terá duração de quarenta minutos».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u7-email"
+  },
+  {
+   "id": "5bb3bef6da",
+   "es": "¿Con quién va a hablar Ana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u7-email"
+  },
+  {
+   "id": "7f1c0cf50b",
+   "es": "Con la jefa del sector",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u7-email"
+  },
+  {
+   "id": "a5d355b6de",
+   "es": "Con todo el equipo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "60533b2dba",
+   "es": "Con otro candidato",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "43ebee993a",
+   "es": "Con el dueño de la empresa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e3b816df77",
+   "es": "Dice: «a senhora falará com a chefe do setor».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u7-email"
+  },
+  {
+   "id": "ee5a1b3002",
+   "es": "La reunión será mañana a las diez.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A reunião será amanhã às dez."
+  },
+  {
+   "id": "d01e12ee33",
+   "es": "sexta, 15h",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "Quando será a reunião? (sexta, 15h)"
+  },
+  {
+   "id": "527b8f653d",
+   "es": "¿Cuándo será la reunión? (Responde que será el viernes a las tres.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quando será a reunião? (sexta, 15h)"
+  },
+  {
+   "id": "8881e392dd",
+   "es": "La reunión será el lunes.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "A reunião será na segunda-feira."
+  },
+  {
+   "id": "efa8c2e1d0",
+   "es": "O que você pretende fazer?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ac2b77debc",
+   "es": "Contar tu formación y tus planes de trabajo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7125126ce0",
+   "es": "Falso amigo: pretender es «tener pensado», «tener la intención»: pretendo fazer um mestrado. «Recibirse» es formar-se: eu me formei em engenharia (con el pronombre antes del verbo, como se habla en Brasil).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c1ecf7d473",
+   "es": "Me recibí el año pasado.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Eu me formei no ano passado."
+  },
+  {
+   "id": "2abbf2e116",
+   "es": "Tengo pensado trabajar en una empresa grande.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Pretendo trabalhar numa empresa grande."
+  },
+  {
+   "id": "be7d874bb5",
+   "es": "Cuentas tu formación: me formei em…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d9457ca862",
+   "es": "Cuentas tus planes con pretendo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "93bf9c8696",
+   "es": "¿Qué significa «pretendo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6dd86bf26b",
+   "es": "pretendo (a alguien)",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dc2bd533ca",
+   "es": "finjo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "85970e17a4",
+   "es": "prefiero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ebb15442dd",
+   "es": "Falso amigo: pretender es «tener la intención».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pretendo"
+  },
+  {
+   "id": "22905fcd6a",
+   "es": "¿Qué significa «me formei»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "73fd8eb9e2",
+   "es": "me formé (en fila)",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c13c8dea45",
+   "es": "me inscribí",
+   "kinds": [
+    "exercise.option",
+    "word.translation",
+    "exercise.pair"
+   ]
+  },
+  {
+   "id": "afcf8aaed6",
+   "es": "me fui",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "846012e014",
+   "es": "Me recibí de ingeniero en 2022.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu me formei em engenharia em 2022."
+  },
+  {
+   "id": "7960ec6de9",
+   "es": "Una entrevista de trabajo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u7-entrevista"
+  },
+  {
+   "id": "e55025902f",
+   "es": "Entrevistadora",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a2-u7-entrevista"
+  },
+  {
+   "id": "cbffb8c982",
+   "es": "Tiago",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a2-u7-entrevista"
+  },
+  {
+   "id": "d102ecd151",
+   "es": "¿Qué estudió Tiago?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u7-entrevista"
+  },
+  {
+   "id": "2b84efab8f",
+   "es": "Ingeniería: se recibió el año pasado",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u7-entrevista"
+  },
+  {
+   "id": "f7a8fb5547",
+   "es": "Economía: se recibe este año",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8009d9ec1d",
+   "es": "Marketing: todavía estudia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1a1b3e6ecc",
+   "es": "Administración",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d3ef21a7e4",
+   "es": "Tiago dice: «Eu me formei em engenharia no ano passado».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u7-entrevista"
+  },
+  {
+   "id": "768af27db7",
+   "es": "¿Por qué quiere trabajar en la empresa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u7-entrevista"
+  },
+  {
+   "id": "dc9ff71a85",
+   "es": "Le gustan los proyectos grandes y quiere crecer ahí",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u7-entrevista"
+  },
+  {
+   "id": "e11d078645",
+   "es": "Por el sueldo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e2255c5177",
+   "es": "Porque queda cerca de su casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8dc3a0bbd3",
+   "es": "Porque su jefe es su amigo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3f7725648b",
+   "es": "Dice: «eu gosto de projetos grandes e pretendo crescer na empresa».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u7-entrevista"
+  },
+  {
+   "id": "9020fbb472",
+   "es": "¿Qué tiene pensado hacer Igor después de la carrera?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u7-colegas"
+  },
+  {
+   "id": "7e49fb6c11",
+   "es": "Una maestría",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u7-colegas"
+  },
+  {
+   "id": "5900953049",
+   "es": "Una pasantía",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "666fae20dc",
+   "es": "Trabajar con la jefa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8c66f91e1a",
+   "es": "Igor dice: «Pretendo fazer um mestrado».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u7-colegas"
+  },
+  {
+   "id": "a5379396d9",
+   "es": "estágio",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "O que você pretende fazer no ano que vem? (estágio)"
+  },
+  {
+   "id": "4a501847de",
+   "es": "¿Qué tienes pensado hacer el año que viene? (Responde que una pasantía.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que você pretende fazer no ano que vem? (estágio)"
+  },
+  {
+   "id": "f6c54cb84a",
+   "es": "Un correo para una pasantía",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "4b1089e65a",
+   "es": "Escribe un correo formal para postularte a una pasantía: saludo formal, qué estudias, por qué te interesa y despedida formal.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "44970d8564",
+   "es": "postularse",
+   "kinds": [
+    "writing.glossary",
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "candidatar"
+  },
+  {
+   "id": "86ccf1856c",
+   "es": "Saludas con formalidad (Prezados, Prezada…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "0ea1586607",
+   "es": "Dices qué estudias (faculdade, curso…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "5fc1604006",
+   "es": "Dices qué quieres (gostaria de…, pretendo…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "22f19af2fc",
+   "es": "Te despides con formalidad (Atenciosamente)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "649b313433",
+   "es": "Uso un registro formal: prezados, atenciosamente.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "38390c8fb3",
+   "es": "Explico qué estudio y qué quiero.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "pt.stim.a2-u7-colegas": {
+   "setting": "Dos compañeros de trabajo hablan en la cocina de la oficina.",
+   "lines": [
+    "Igor: Você vai na reunião das três?",
+    "Paula: Vou. A chefe vai apresentar o projeto novo. E você?",
+    "Igor: Não posso, tenho prova na faculdade. Estou terminando o curso de economia.",
+    "Paula: Que legal! E depois, o que você pretende fazer?",
+    "Igor: Pretendo fazer um mestrado."
+   ]
+  },
+  "pt.stim.a2-u7-vaga": {
+   "setting": "Un aviso de pasantía en la cartelera de una facultad.",
+   "lines": [
+    "Vaga de estágio em marketing — Empresa Sol Nascente",
+    "Para estudantes de administração ou comunicação.",
+    "Horário: das 9h às 13h. Salário: 1.500 reais.",
+    "Envie o seu currículo até sexta-feira. As entrevistas serão na semana que vem."
+   ]
+  },
+  "pt.stim.a2-u7-email": {
+   "setting": "Un correo de una empresa a una candidata.",
+   "lines": [
+    "Prezada Ana Souza,",
+    "Recebemos o seu currículo. A sua entrevista será na segunda-feira, às dez horas, no nosso escritório.",
+    "A conversa terá duração de quarenta minutos e a senhora falará com a chefe do setor.",
+    "Atenciosamente, Equipe de RH"
+   ]
+  },
+  "pt.stim.a2-u7-entrevista": {
+   "setting": "Una entrevista de trabajo.",
+   "lines": [
+    "Entrevistadora: Fale um pouco sobre você.",
+    "Tiago: Eu me formei em engenharia no ano passado e fiz um estágio numa empresa de energia.",
+    "Entrevistadora: Por que você quer trabalhar aqui?",
+    "Tiago: Porque eu gosto de projetos grandes e pretendo crescer na empresa."
+   ]
+  }
+ }
+}

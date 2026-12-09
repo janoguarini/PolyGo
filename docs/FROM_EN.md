@@ -1,6 +1,6 @@
 # Cursos para angloparlantes: francés, italiano, portugués, chino, alemán y japonés desde inglés
 
-(Y con el mismo mecanismo, español e italiano para francófonos: §6.)
+(Y con el mismo mecanismo, español, italiano y portugués para francófonos: §6.)
 
 Estado (2026-12-07): **los seis cursos listos en local** (francés, portugués, italiano, chino, alemán y japonés) (traducidos, validados y con la carga
 probada en PGlite). Nada aplicado en producción. Los cursos están **ocultos**: salen con la versión
@@ -123,7 +123,7 @@ prefijos y da de alta `fr-from-en` **oculto** (posición 12). Rollback en `supab
 - Revisión nativa de las notas de cada unidad.
 - Visto de paso: las cargas de alemán B1 y japonés B1 (ocultas) no pasaron por las lecciones cortas.
 
-## 6. Cursos para francófonos: español (es-from-fr) e italiano (it-from-fr)
+## 6. Cursos para francófonos: español (es-from-fr), italiano (it-from-fr) y portugués (pt-from-fr)
 
 Estado (2026-12-08): **listo en local**, oculto, nada aplicado en producción. Mismo mecanismo con
 otro idioma de apoyo: el curso de español de siempre (apoyo en inglés) con la capa de apoyo en
@@ -172,3 +172,21 @@ francés.
   cita «adesso non ci parliamo» y el audio dice «non ci sentiamo più»; en B1 U10 una explicación
   confusa sobre el género de temporale / alluvione.
 - Arreglado de paso en it-from-en (sin aplicar): el par de *buonanotte* decía «good evening» → «good night».
+
+### Portugués de Brasil para francófonos (pt-from-fr)
+
+Estado (2026-12-09): **listo en local**, oculto, nada aplicado en producción. El portugués de siempre
+(desde español: el mismo origen que pt-from-en) con la capa de apoyo traducida del **español** al
+francés.
+
+- Clave `pt-fr`, espacio de ids `ptf`; consignas generadas en francés («Traduis en portugais»).
+- Catálogo `content/from-en/catalog/pt-fr/` (7.144 textos) y traducciones `content/from-en/pt-fr/`,
+  según `content/from-en/BRIEF_PT_FR.md`.
+- Alta: `supabase/migrations/20270316120000_pt_from_fr_course.sql` (prefijo ptf, posición 20; requiere
+  20270315120000). Carga: `20270316120100_pt_from_fr.sql` (9 MB: 40 unidades · 460 lecciones · 681
+  palabras · 3.867 ejercicios · 3.078 ítems). Publicación: `supabase/pending/20270316120200_publish_pt_from_fr.sql`.
+- App: `pt-from-fr` oculto; escritura en `content/from-en/generated/writing-pt-fr.ts` (35 tareas).
+- Visto en el portugués desde español (en producción, sin tocar): en A2 U10 la opción incorrecta
+  «apagar (la luz)» también es portugués correcto; en B1 U8 (e6cbed552a) la consigna dice «ustedes»
+  pero la respuesta usa «a gente»; en A2 U5 «llegué» aceptado para *chegou* (3.ª persona); en A2 U1–U4
+  tres textos que son a la vez opción incorrecta y traducción aceptada («pasar», «llevar», «acostumbro»).

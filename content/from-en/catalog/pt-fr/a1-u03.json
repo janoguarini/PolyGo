@@ -1,0 +1,789 @@
+{
+ "unit": "a1-u03",
+ "level": "A1",
+ "titleTarget": "Números e idade",
+ "strings": [
+  {
+   "id": "605d6fabef",
+   "es": "Números y edad",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Números e idade"
+  },
+  {
+   "id": "c8db9b2d9f",
+   "es": "Contar hasta veinte y decir cuántos años tienes.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "d10b453541",
+   "es": "Puedes contar hasta veinte, preguntar la edad y decir cuántos años tienes.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "a6e55964dc",
+   "es": "Ter … anos",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "4453102cf5",
+   "es": "La edad se dice con ter (tener): eu tenho vinte anos. Con você, ele y ela: tem. Um y dois cambian con palabras femeninas: uma, duas.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "9652f1030d",
+   "es": "¿Cuántos años tienes?",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Quantos anos você tem?"
+  },
+  {
+   "id": "01bcd38124",
+   "es": "Tengo dieciocho años.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Eu tenho dezoito anos."
+  },
+  {
+   "id": "3296d9b987",
+   "es": "Tengo dos hermanas.",
+   "kinds": [
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Tenho duas irmãs."
+  },
+  {
+   "id": "bf0ec3694e",
+   "es": "uno",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "um"
+  },
+  {
+   "id": "68bca10eea",
+   "es": "un",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "um"
+  },
+  {
+   "id": "020e857bd3",
+   "es": "Tengo un hermano.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Tenho um irmão."
+  },
+  {
+   "id": "c1299854f2",
+   "es": "dos",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "dois"
+  },
+  {
+   "id": "f015b099c0",
+   "es": "Dos cafés, por favor.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Dois cafés, por favor."
+  },
+  {
+   "id": "3d5f1d095f",
+   "es": "tres",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "três"
+  },
+  {
+   "id": "72ea148111",
+   "es": "Tres amigos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Três amigos."
+  },
+  {
+   "id": "0b701c8a16",
+   "es": "cuatro",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "quatro"
+  },
+  {
+   "id": "2ece297da3",
+   "es": "Cuatro libros.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Quatro livros."
+  },
+  {
+   "id": "216e1e3f8f",
+   "es": "cinco",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "cinco"
+  },
+  {
+   "id": "1c7c375140",
+   "es": "Cinco reales.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Cinco reais."
+  },
+  {
+   "id": "061b38e441",
+   "es": "seis",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "seis"
+  },
+  {
+   "id": "2a347e9971",
+   "es": "Ella tiene seis años.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ela tem seis anos."
+  },
+  {
+   "id": "f9d87cb669",
+   "es": "siete",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "sete"
+  },
+  {
+   "id": "96291162d9",
+   "es": "Siete días.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sete dias."
+  },
+  {
+   "id": "7812878c84",
+   "es": "ocho",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "oito"
+  },
+  {
+   "id": "e08453fd9a",
+   "es": "Ocho estudiantes.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Oito estudantes."
+  },
+  {
+   "id": "2dd0926fc0",
+   "es": "nueve",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "nove"
+  },
+  {
+   "id": "4b70b99cbd",
+   "es": "Él tiene nueve años.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ele tem nove anos."
+  },
+  {
+   "id": "c1f77d7c22",
+   "es": "diez",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "dez"
+  },
+  {
+   "id": "f866815f6b",
+   "es": "Diez reales.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Dez reais."
+  },
+  {
+   "id": "4f67642c07",
+   "es": "quince",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "quinze"
+  },
+  {
+   "id": "4cfa72db42",
+   "es": "Tengo quince años.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Tenho quinze anos."
+  },
+  {
+   "id": "7a50064241",
+   "es": "dieciocho",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "dezoito"
+  },
+  {
+   "id": "179d71bb66",
+   "es": "Ella tiene dieciocho años.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ela tem dezoito anos."
+  },
+  {
+   "id": "5a60571c09",
+   "es": "veinte",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "vinte"
+  },
+  {
+   "id": "0357f95072",
+   "es": "Tengo veinte años.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Tenho vinte anos."
+  },
+  {
+   "id": "34f2bd9e1e",
+   "es": "tengo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "tenho"
+  },
+  {
+   "id": "9d54a12c14",
+   "es": "tiene / tienes (con você)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "tem"
+  },
+  {
+   "id": "6dac4e252d",
+   "es": "tiene",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "tem"
+  },
+  {
+   "id": "3e4651ca2f",
+   "es": "tenés",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tem"
+  },
+  {
+   "id": "34690349e1",
+   "es": "tiene / tenés (con você)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tem"
+  },
+  {
+   "id": "07ecd75fc2",
+   "es": "tienes",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tem"
+  },
+  {
+   "id": "a4b7f94b20",
+   "es": "Él tiene diez años.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ele tem dez anos."
+  },
+  {
+   "id": "4fcbaf5822",
+   "es": "años",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "anos"
+  },
+  {
+   "id": "9f3e05a03d",
+   "es": "Tengo treinta años.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tenho trinta anos."
+  },
+  {
+   "id": "01305e0243",
+   "es": "¿cuántos años tienes?",
+   "kinds": [
+    "word.translation",
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "quantos anos você tem?"
+  },
+  {
+   "id": "ca10895425",
+   "es": "¿cuántos años tenés?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "quantos anos você tem?"
+  },
+  {
+   "id": "ec0a878bb3",
+   "es": "De um a cinco",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d7fec82202",
+   "es": "Contar del uno al cinco.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ba618bc637",
+   "es": "Um es «uno» (con palabras femeninas, uma) y dois es «dos» (en femenino, duas). Três lleva tilde y quatro se escribe con qu.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c0eb19827a",
+   "es": "Uno, dos, tres.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Um, dois, três."
+  },
+  {
+   "id": "eb7dc4414b",
+   "es": "Cuentas del uno al cinco.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ff4d68cce8",
+   "es": "Sabes que um y dois cambian en femenino: uma, duas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "088e37b6b5",
+   "es": "¿Qué significa «três»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f5670ca307",
+   "es": "Café es masculino: dois cafés. Con una palabra femenina sería duas.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Dois"
+  },
+  {
+   "id": "c5225e4e7e",
+   "es": "Dos",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "dois"
+  },
+  {
+   "id": "5442773c9d",
+   "es": "Cuatro",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "quatro"
+  },
+  {
+   "id": "02ceb317a7",
+   "es": "De seis a dez",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8105a21e89",
+   "es": "Contar del seis al diez.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "567d824442",
+   "es": "Sete (siete), oito (ocho), nove (nueve) y dez (diez). Seis se escribe igual que en español, pero en Brasil suena «séis».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4b726c7adb",
+   "es": "Seis, siete, ocho.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Seis, sete, oito."
+  },
+  {
+   "id": "c22c31c9ac",
+   "es": "Cuentas del seis al diez.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6bedd9963e",
+   "es": "Reconoces los números de oído.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6b6cfd8d06",
+   "es": "¿Qué significa «oito»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e4d325e7b2",
+   "es": "Ocho",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "oito"
+  },
+  {
+   "id": "a6fae06424",
+   "es": "Diez",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "dez"
+  },
+  {
+   "id": "432a997825",
+   "es": "Até vinte",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d9d22da4a8",
+   "es": "Usar números más grandes: 5, 15, 18 y 20.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "504aa09be9",
+   "es": "Quinze es quince y vinte, veinte. Dezoito (dieciocho) es «dez-oito» todo junto. Son los que más vas a usar para la edad.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "398451fed8",
+   "es": "Dices 15, 18 y 20.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "04f7a8eeac",
+   "es": "¿Qué significa «vinte»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2a8e01a7b2",
+   "es": "¿Qué significa «quinze»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "dcb15a41ef",
+   "es": "Diez + diez = veinte",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Dez + dez = vinte"
+  },
+  {
+   "id": "7ad8a5dcca",
+   "es": "Veinte",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "vinte"
+  },
+  {
+   "id": "121c6a50b6",
+   "es": "Dieciocho",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "dezoito"
+  },
+  {
+   "id": "96e000279e",
+   "es": "Quantos anos você tem?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6cd5148e62",
+   "es": "Preguntar y decir la edad.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ba95722b7e",
+   "es": "La edad va con ter: eu tenho (tengo) y você / ele / ela tem (tienes / tiene) + número + anos.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "cd177b6ee8",
+   "es": "Preguntas la edad con quantos anos você tem?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a4325fd330",
+   "es": "Respondes con tenho + número + anos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d7747cc337",
+   "es": "¿Qué significa «quantos anos você tem?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ba5a7d4392",
+   "es": "¿Qué significa «tenho»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ea1514f6e6",
+   "es": "La edad va con ter: eu tenho. «Eu sou vinte anos» no se dice.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tenho"
+  },
+  {
+   "id": "eb6b9a2290",
+   "es": "¿Cuántos años tienes? (Responde que tienes quince.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quantos anos você tem?"
+  },
+  {
+   "id": "b3d1a1a53b",
+   "es": "Apresentação completa",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7bf7969780",
+   "es": "Decir tu nombre, de dónde eres y cuántos años tienes.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a051f16ee3",
+   "es": "Ya puedes presentarte entero: meu nome é + nombre, sou de + ciudad y tenho + edad. El origen va con ser y la edad con ter.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7d07c6053b",
+   "es": "Me llamo Ana, soy de Rosario y tengo veinte años.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Meu nome é Ana, sou de Rosario e tenho vinte anos."
+  },
+  {
+   "id": "bf92e4d444",
+   "es": "Él es Tiago y tiene ocho años.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ele é o Tiago e tem oito anos."
+  },
+  {
+   "id": "36e9a3458c",
+   "es": "Te presentas con nombre, origen y edad.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fb6bedaa4f",
+   "es": "Usas sou para el origen y tenho para la edad.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "132b6f0925",
+   "es": "¿Qué significa «anos»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "35b6e5660f",
+   "es": "Soy de Rosario y tengo veinte años.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sou de Rosario e tenho vinte anos."
+  },
+  {
+   "id": "a727035449",
+   "es": "El origen va con sou; la edad, con tenho.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tenho"
+  },
+  {
+   "id": "9915e3e9be",
+   "es": "Él tiene ocho años.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ele tem oito anos."
+  },
+  {
+   "id": "8f73e4803b",
+   "es": "¡Hola! ¿Cómo te llamas? (Responde que te llamas Ana y tienes veinte años.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Oi! Como você se chama?"
+  },
+  {
+   "id": "5504f898bc",
+   "es": "Ella tiene nueve años.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ela tem nove anos."
+  }
+ ],
+ "stimuli": {}
+}

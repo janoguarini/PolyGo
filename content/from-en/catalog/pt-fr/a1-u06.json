@@ -1,0 +1,880 @@
+{
+ "unit": "a1-u06",
+ "level": "A1",
+ "titleTarget": "A casa",
+ "strings": [
+  {
+   "id": "051652a1c8",
+   "es": "La casa",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "A casa"
+  },
+  {
+   "id": "ea883416d6",
+   "es": "Las partes de la casa, los muebles, decir qué hay y dónde está cada cosa.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "52a6f93e7f",
+   "es": "Puedes describir tu casa con tem / há y decir dónde está algo con no / na, em cima de y embaixo de.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "2151bb17f4",
+   "es": "Tem / há y em + artículo",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "f3b10a2c5c",
+   "es": "Para decir «hay», en Brasil se usa casi siempre tem; há es más formal. Em («en») se junta con el artículo: em + o = no, em + a = na. Para ubicar algo: está + no / na / em cima de / embaixo de.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "ca04b25079",
+   "es": "En la sala hay un sillón.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Na sala tem um sofá."
+  },
+  {
+   "id": "723e418610",
+   "es": "El libro está en el dormitorio.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "O livro está no quarto."
+  },
+  {
+   "id": "05c3b826da",
+   "es": "La llave está encima de la mesa.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "A chave está em cima da mesa."
+  },
+  {
+   "id": "cbb0e40889",
+   "es": "dormitorio",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "quarto"
+  },
+  {
+   "id": "b61071ff60",
+   "es": "habitación",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "quarto"
+  },
+  {
+   "id": "b1d9f25b1b",
+   "es": "cuarto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "quarto"
+  },
+  {
+   "id": "b0af18c034",
+   "es": "Mi dormitorio es chico.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Meu quarto é pequeno."
+  },
+  {
+   "id": "91ca29a365",
+   "es": "cocina",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "cozinha"
+  },
+  {
+   "id": "3d9ec7c6bf",
+   "es": "La cocina es grande.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "A cozinha é grande."
+  },
+  {
+   "id": "cffd67ea70",
+   "es": "baño",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "banheiro"
+  },
+  {
+   "id": "ddfe1fc6f3",
+   "es": "El baño es ahí.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O banheiro é ali."
+  },
+  {
+   "id": "d3cb0b473d",
+   "es": "sala",
+   "kinds": [
+    "word.translation",
+    "word.accepted",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "sala"
+  },
+  {
+   "id": "e0c7f694ff",
+   "es": "sala de estar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sala"
+  },
+  {
+   "id": "a93fcdf7db",
+   "es": "living",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sala"
+  },
+  {
+   "id": "73e29454bd",
+   "es": "mesa",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "mesa"
+  },
+  {
+   "id": "91b3810737",
+   "es": "Hay una mesa en la cocina.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Tem uma mesa na cozinha."
+  },
+  {
+   "id": "80d7e5aa33",
+   "es": "silla",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "cadeira"
+  },
+  {
+   "id": "f197bed70e",
+   "es": "La silla es blanca.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "A cadeira é branca."
+  },
+  {
+   "id": "8edc043893",
+   "es": "cama",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "cama"
+  },
+  {
+   "id": "126100ca10",
+   "es": "Hay una cama en el dormitorio.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tem uma cama no quarto."
+  },
+  {
+   "id": "a6c654be62",
+   "es": "sillón",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "sofá"
+  },
+  {
+   "id": "67a6ddae1c",
+   "es": "ventana",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "janela"
+  },
+  {
+   "id": "5e5985643f",
+   "es": "La ventana es blanca.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "A janela é branca."
+  },
+  {
+   "id": "5bdd32b21b",
+   "es": "puerta",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "porta"
+  },
+  {
+   "id": "ea182483d9",
+   "es": "La puerta es azul.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A porta é azul."
+  },
+  {
+   "id": "4e30ea25cd",
+   "es": "hay",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "há"
+  },
+  {
+   "id": "b28410b94c",
+   "es": "Hay tres dormitorios.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Há três quartos."
+  },
+  {
+   "id": "d898de0fb9",
+   "es": "está",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "está"
+  },
+  {
+   "id": "89cf85e83c",
+   "es": "en el dormitorio",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "no quarto"
+  },
+  {
+   "id": "fc09582491",
+   "es": "Mi papá está en el dormitorio.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Meu pai está no quarto."
+  },
+  {
+   "id": "6aa9281c4d",
+   "es": "en la cocina",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "na cozinha"
+  },
+  {
+   "id": "5ae48aba6f",
+   "es": "Mi mamá está en la cocina.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Minha mãe está na cozinha."
+  },
+  {
+   "id": "7c7227e4e1",
+   "es": "encima de",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "em cima de"
+  },
+  {
+   "id": "6919d6353a",
+   "es": "sobre",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "em cima de"
+  },
+  {
+   "id": "2793fdc348",
+   "es": "debajo de",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "embaixo de"
+  },
+  {
+   "id": "6ee36a131d",
+   "es": "El gato está debajo de la cama.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "O gato está embaixo da cama."
+  },
+  {
+   "id": "cd8781997b",
+   "es": "dónde",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "onde"
+  },
+  {
+   "id": "b2b9302641",
+   "es": "¿Dónde está la llave?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Onde está a chave?"
+  },
+  {
+   "id": "bf0c16f58f",
+   "es": "Os cômodos",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1e397f061d",
+   "es": "Nombrar las partes de la casa.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "03fbf5632a",
+   "es": "Las partes de la casa. Quarto es el dormitorio (el número cuatro es quatro) y banheiro, el baño. Sala es la sala.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4c63f185f4",
+   "es": "Nombras las partes de la casa.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f6799f2540",
+   "es": "Sabes que quarto es el dormitorio.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "abd284fd3e",
+   "es": "¿Qué significa «cozinha»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ecb71e0b15",
+   "es": "¿Qué significa «quarto»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "df68d65204",
+   "es": "Quarto es el dormitorio. El número cuatro es quatro.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "quarto"
+  },
+  {
+   "id": "4617fa3f70",
+   "es": "La cocina",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "a cozinha"
+  },
+  {
+   "id": "b8fe975e02",
+   "es": "Mi baño",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "meu banheiro"
+  },
+  {
+   "id": "9f3ec5bcd7",
+   "es": "Os móveis",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5a711a4265",
+   "es": "Nombrar muebles y partes de una habitación.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "40fd4cb0ab",
+   "es": "Muchos muebles se parecen al español: mesa, cama, sofá (el sillón). Ojo con cadeira (silla) y janela (ventana).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5900b3cae3",
+   "es": "La cama es grande.",
+   "kinds": [
+    "example"
+   ],
+   "target": "A cama é grande."
+  },
+  {
+   "id": "1c4734f43e",
+   "es": "Nombras seis muebles y partes de la casa.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7d6d7a7b85",
+   "es": "Sabes que cadeira es la silla.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b68f432efa",
+   "es": "¿Qué significa «janela»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1510b633d8",
+   "es": "La puerta y la ventana",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "a porta e a janela"
+  },
+  {
+   "id": "a1178fde1d",
+   "es": "Tem, há",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9e4085f0b7",
+   "es": "Decir qué hay en la casa.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "879ba96a27",
+   "es": "Para decir «hay», en Brasil se usa casi siempre tem: tem um sofá na sala. Há significa lo mismo, pero es más formal o escrito. Ninguno cambia en plural: tem duas cadeiras (con femeninas, «dos» es duas).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d2d25bdb54",
+   "es": "Dices qué hay con tem.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9a63e4c217",
+   "es": "Reconoces há en textos más formales.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5194a5edc1",
+   "es": "¿Qué significa «há»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "df5cbcf40a",
+   "es": "es / eres",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5d0d52a310",
+   "es": "En la cocina hay una mesa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Na cozinha tem uma mesa."
+  },
+  {
+   "id": "7869b22444",
+   "es": "En Brasil «hay» se dice tem.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tem"
+  },
+  {
+   "id": "d83c34033a",
+   "es": "Hay dos baños.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Há dois banheiros."
+  },
+  {
+   "id": "a79aa88d56",
+   "es": "¿Qué significa «no quarto»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "407164cf03",
+   "es": "el dormitorio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "02e292b6a7",
+   "es": "en el baño",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6f7c3613dd",
+   "es": "Hay dos sillas en la cocina.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tem duas cadeiras na cozinha."
+  },
+  {
+   "id": "9b99001c28",
+   "es": "No quarto, na cozinha",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "041aa68e61",
+   "es": "Decir en qué parte de la casa está algo o alguien.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0663acabe9",
+   "es": "Em («en») se junta con el artículo: em + o = no, em + a = na. Para decir dónde está algo o alguien se usa está: o livro está no quarto, minha mãe está na cozinha.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2edaf8f420",
+   "es": "Dices dónde está algo con está + no / na.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cb65c38984",
+   "es": "Juntas em + o = no y em + a = na.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e8dc8b9171",
+   "es": "¿Qué significa «na cozinha»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a3c54011d0",
+   "es": "la cocina",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c4447fbd9b",
+   "es": "El celular está en el dormitorio.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O celular está no quarto."
+  },
+  {
+   "id": "752a86b650",
+   "es": "Quarto es masculino: em + o = no.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "no"
+  },
+  {
+   "id": "b6ea1c7f69",
+   "es": "La llave está en la sala.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A chave está na sala."
+  },
+  {
+   "id": "9094f802a0",
+   "es": "Sala es femenina: em + a = na.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "na"
+  },
+  {
+   "id": "c3f66243a2",
+   "es": "Onde está?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b45123b7d1",
+   "es": "Preguntar dónde está algo y ubicarlo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6b15abbca9",
+   "es": "Para preguntar dónde está algo: onde está…? Para ubicarlo: em cima de (encima de) y embaixo de (debajo de). El de también se junta con el artículo: em cima da mesa, embaixo do sofá.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d9eab117dd",
+   "es": "¿Dónde está la llave? Está encima de la mesa.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Onde está a chave? Está em cima da mesa."
+  },
+  {
+   "id": "1da9f48308",
+   "es": "Preguntas dónde está algo con onde está…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "634b311d47",
+   "es": "Ubicas cosas con em cima de y embaixo de.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e5663be830",
+   "es": "¿Qué significa «onde»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9030c4df6a",
+   "es": "qué",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9bb8b9909c",
+   "es": "de quién",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a429cf1061",
+   "es": "cómo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d185835fd0",
+   "es": "¿Qué significa «embaixo de»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3d2453a892",
+   "es": "El libro está encima de la mesa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O livro está em cima da mesa."
+  },
+  {
+   "id": "f086dca0aa",
+   "es": "Mesa es femenina: de + a = da.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "da"
+  },
+  {
+   "id": "d1838dc7b7",
+   "es": "La goma está debajo del sillón.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A borracha está embaixo do sofá."
+  },
+  {
+   "id": "b8c666d48d",
+   "es": "Sofá es masculino: de + o = do.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "do"
+  },
+  {
+   "id": "5f8cbd6679",
+   "es": "¿Dónde está mi celular?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Onde está o meu celular?"
+  },
+  {
+   "id": "4b0f7c38de",
+   "es": "¿Dónde está la llave? (Responde que está encima de la mesa.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Onde está a chave? 🔑"
+  },
+  {
+   "id": "78a7eba5e3",
+   "es": "La llave está debajo de la silla.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "A chave está embaixo da cadeira."
+  },
+  {
+   "id": "b350632d9d",
+   "es": "Tu casa",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "f51bdc23c6",
+   "es": "Describe tu casa o tu apartamento: qué cuartos tiene y qué hay en cada uno.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "990dfd144b",
+   "es": "Dices qué hay con tem o há",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "db15a7acac",
+   "es": "Nombras un cuarto con no / na (no quarto, na cozinha…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "d317dd829b",
+   "es": "Uso tem o há para decir qué hay.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "02a05725b7",
+   "es": "Uso no y na con los cuartos.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {}
+}

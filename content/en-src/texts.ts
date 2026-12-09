@@ -38,9 +38,9 @@ const guillemets = (t: string) => `« ${t} »`;
 
 /**
  * Otros cursos localizados con consignas generadas propias (content/from-en/namespaces.ts
- * OTHER_LOCALIZED): esf = español e itf = italiano para francófonos.
+ * OTHER_LOCALIZED): esf = español, itf = italiano y ptf = portugués para francófonos.
  */
-type Namespace = EnSrcNamespace | 'esf' | 'itf';
+type Namespace = EnSrcNamespace | 'esf' | 'itf' | 'ptf';
 
 const PROMPTS: Record<Namespace, PromptTexts> = {
   ept: {
@@ -98,6 +98,17 @@ const PROMPTS: Record<Namespace, PromptTexts> = {
     match: 'Associe chaque mot à sa signification',
     answer: 'Réponds en italien',
   },
+  ptf: {
+    image: 'Que montre l’image ?',
+    meaning: (w) => `Que veut dire ${guillemets(w)} ?`,
+    translate: 'Traduis en portugais',
+    complete: 'Écris le mot en entier',
+    fill: 'Complète la phrase',
+    order: 'Remets les mots dans l’ordre',
+    listen: 'Écoute et choisis ce que tu entends',
+    match: 'Associe chaque mot à sa signification',
+    answer: 'Réponds en portugais',
+  },
 };
 
 /** Títulos de las lecciones generadas en francés (inglés y español para francófonos). */
@@ -136,6 +147,7 @@ const PATH: Record<Namespace, PathTexts> = {
   efr: FR_PATH,
   esf: FR_PATH,
   itf: FR_PATH,
+  ptf: FR_PATH,
 };
 
 const isNamespace = (language: string): language is Namespace => language in PROMPTS;

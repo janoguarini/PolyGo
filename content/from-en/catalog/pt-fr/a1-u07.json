@@ -1,0 +1,833 @@
+{
+ "unit": "a1-u07",
+ "level": "A1",
+ "titleTarget": "A comida",
+ "strings": [
+  {
+   "id": "0521d51e08",
+   "es": "La comida",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "A comida"
+  },
+  {
+   "id": "6245a083cc",
+   "es": "El desayuno, pedir con quero y queria, con o sin algo, y pedir la cuenta.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "6a9e387b2b",
+   "es": "Puedes nombrar lo que comes en el desayuno, pedir con quero o queria (más amable), decir con o sin qué y pedir la cuenta.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "291439afae",
+   "es": "Quero y queria",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "a131dcdd2d",
+   "es": "Quero es «quiero». Para pedir con amabilidad, en Brasil se usa queria (literalmente «quería»): eu queria um café, por favor. Para mim… («para mí…») sirve para pedir sin verbo.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "92bbfd34e5",
+   "es": "Quiero un jugo.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Quero um suco."
+  },
+  {
+   "id": "a109751047",
+   "es": "Quisiera un pan de queso, por favor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Eu queria um pão de queijo, por favor."
+  },
+  {
+   "id": "36c79a8d4a",
+   "es": "Para mí, un café con leche.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Para mim, um café com leite."
+  },
+  {
+   "id": "2812cc950d",
+   "es": "quiero",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "quero"
+  },
+  {
+   "id": "f02915974d",
+   "es": "quisiera",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair",
+    "word.accepted"
+   ],
+   "target": "queria"
+  },
+  {
+   "id": "f4e23f6ac8",
+   "es": "quería",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "queria"
+  },
+  {
+   "id": "465c1a75d0",
+   "es": "Quisiera un café, por favor.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Eu queria um café, por favor."
+  },
+  {
+   "id": "850f7dc439",
+   "es": "café",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "café"
+  },
+  {
+   "id": "9166164031",
+   "es": "Un café, por favor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Um café, por favor."
+  },
+  {
+   "id": "4948388a01",
+   "es": "desayuno",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "café da manhã"
+  },
+  {
+   "id": "6ad0593c38",
+   "es": "El desayuno es a las ocho.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O café da manhã é às oito."
+  },
+  {
+   "id": "00e37ffae0",
+   "es": "pan",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "pão"
+  },
+  {
+   "id": "148d599d32",
+   "es": "Quiero pan con queso.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Quero pão com queijo."
+  },
+  {
+   "id": "a00d52243f",
+   "es": "queso",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "queijo"
+  },
+  {
+   "id": "fba012f259",
+   "es": "pan de queso",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "pão de queijo"
+  },
+  {
+   "id": "400a0d0c2e",
+   "es": "El pan de queso es rico.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "O pão de queijo é gostoso."
+  },
+  {
+   "id": "e3e327cadc",
+   "es": "jugo",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "suco"
+  },
+  {
+   "id": "ac0d2dba0b",
+   "es": "Quiero un jugo de naranja.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Quero um suco de laranja."
+  },
+  {
+   "id": "5f1da0912e",
+   "es": "agua",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "água"
+  },
+  {
+   "id": "cdc1144a11",
+   "es": "Quisiera un agua.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu queria uma água."
+  },
+  {
+   "id": "25e4131c13",
+   "es": "leche",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "leite"
+  },
+  {
+   "id": "8b78bd0b37",
+   "es": "Un café con leche.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Um café com leite."
+  },
+  {
+   "id": "0a8a29ef68",
+   "es": "azúcar",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "açúcar"
+  },
+  {
+   "id": "360c1c6fc1",
+   "es": "Un café sin azúcar.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Um café sem açúcar."
+  },
+  {
+   "id": "1143da2bc5",
+   "es": "con",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "com"
+  },
+  {
+   "id": "f44781cb64",
+   "es": "Café con leche.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Café com leite."
+  },
+  {
+   "id": "cccc68c792",
+   "es": "sin",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "sem"
+  },
+  {
+   "id": "f13974c8cb",
+   "es": "Un jugo sin azúcar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Um suco sem açúcar."
+  },
+  {
+   "id": "1d281b3306",
+   "es": "rico",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "gostoso"
+  },
+  {
+   "id": "cfbbedae74",
+   "es": "sabroso",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "gostoso"
+  },
+  {
+   "id": "30b9b3c797",
+   "es": "pulpo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "polvo"
+  },
+  {
+   "id": "a09405a731",
+   "es": "El pulpo es rico.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "O polvo é gostoso."
+  },
+  {
+   "id": "08bf689a6f",
+   "es": "para mí",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair",
+    "word.accepted"
+   ],
+   "target": "para mim"
+  },
+  {
+   "id": "4ad6c1c3ef",
+   "es": "Para mí, un jugo.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Para mim, um suco."
+  },
+  {
+   "id": "d7d37e8943",
+   "es": "la cuenta",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "a conta"
+  },
+  {
+   "id": "dce9095fb3",
+   "es": "La cuenta, por favor.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "A conta, por favor."
+  },
+  {
+   "id": "e2dc228cf7",
+   "es": "Café da manhã",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c3b0cbbcc6",
+   "es": "Nombrar lo que se come en el desayuno.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8897d624ac",
+   "es": "Café da manhã es el desayuno (literalmente «café de la mañana»). Un clásico de Brasil es el pão de queijo, un pancito de queso.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2464344aba",
+   "es": "En el desayuno tomo café con leche.",
+   "kinds": [
+    "example"
+   ],
+   "target": "No café da manhã, tomo café com leite."
+  },
+  {
+   "id": "46e76ebc90",
+   "es": "Nombras lo que comes en el desayuno.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8c96f9b99c",
+   "es": "Sabes que café da manhã es el desayuno.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "da1c01c1f8",
+   "es": "¿Qué significa «café da manhã»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "dada2a1ebf",
+   "es": "almuerzo",
+   "kinds": [
+    "exercise.option",
+    "word.translation",
+    "exercise.pair"
+   ]
+  },
+  {
+   "id": "9fa86abb12",
+   "es": "¿Qué significa «leite»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "03db2bfde2",
+   "es": "Pan de queso",
+   "kinds": [
+    "exercise.source",
+    "exercise.option"
+   ],
+   "target": "pão de queijo"
+  },
+  {
+   "id": "9fdc19ab24",
+   "es": "Café con leche",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "café com leite"
+  },
+  {
+   "id": "43896715ce",
+   "es": "Eu quero…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3e2a96ef2c",
+   "es": "Decir qué quieres comer o tomar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c0a15afe80",
+   "es": "Quero es «quiero». Con amigos o en casa alcanza con quero; para pedir en un bar es más amable queria (lo vemos en la próxima lección).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "dbab772a0a",
+   "es": "Quiero un jugo, por favor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Quero um suco, por favor."
+  },
+  {
+   "id": "521370ebcb",
+   "es": "¿Quieres agua?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Você quer água?"
+  },
+  {
+   "id": "9d94b3b077",
+   "es": "Dices qué quieres con quero.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "030b15f594",
+   "es": "Nombras jugo y agua.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2c874f686a",
+   "es": "¿Qué significa «quero»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e96d61babc",
+   "es": "Yo quiero un jugo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu quero um suco."
+  },
+  {
+   "id": "dc7b8eceb5",
+   "es": "Eu queria…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b2c6567469",
+   "es": "Pedir con amabilidad.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "76c60f8e22",
+   "es": "Queria (literalmente «quería») es la forma amable de pedir en Brasil: eu queria um café, por favor. Para mim… es «para mí…».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e4f35bf46c",
+   "es": "Pides con amabilidad con queria.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1eb334879d",
+   "es": "Pides sin verbo con para mim….",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cafce8d61a",
+   "es": "¿Qué significa «queria»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "12c782fc0e",
+   "es": "¿Qué significa «para mim»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5e199e7fd5",
+   "es": "para ti",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "186e7e1313",
+   "es": "Queria suena más amable que quero para pedir.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "queria"
+  },
+  {
+   "id": "82783c6be9",
+   "es": "¿Qué quieres? (Pide amablemente un pan de queso.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que você quer?"
+  },
+  {
+   "id": "291792617c",
+   "es": "Com ou sem?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ff7ab72593",
+   "es": "Decir con o sin qué lo quieres y si está rico.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6419940a22",
+   "es": "Com es «con» y sem, «sin». Gostoso es «rico». Ojo con dos falsos amigos: polvo es el pulpo, y esquisito significa «raro», no «exquisito».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6f35e82dd9",
+   "es": "El pulpo es muy rico.",
+   "kinds": [
+    "example"
+   ],
+   "target": "O polvo é muito gostoso."
+  },
+  {
+   "id": "82523a349c",
+   "es": "Pides com o sem.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7ab58422ed",
+   "es": "Dices que algo está rico con gostoso.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "31fba6f59d",
+   "es": "¿Qué significa «sem»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a396491ecf",
+   "es": "¿Qué significa «polvo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3ca7079512",
+   "es": "polvo (tierra)",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "359ee8d482",
+   "es": "pollo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4c8daafd8e",
+   "es": "Falso amigo: polvo es el pulpo. El polvo de tierra es poeira.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "polvo"
+  },
+  {
+   "id": "5d373d4f04",
+   "es": "¿Qué significa «gostoso»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "424bda6cb8",
+   "es": "raro",
+   "kinds": [
+    "exercise.option",
+    "word.translation"
+   ]
+  },
+  {
+   "id": "34ca6bb103",
+   "es": "grande",
+   "kinds": [
+    "exercise.option",
+    "word.translation"
+   ]
+  },
+  {
+   "id": "5a7e7a8a9b",
+   "es": "chico",
+   "kinds": [
+    "exercise.option",
+    "word.accepted"
+   ]
+  },
+  {
+   "id": "69de88ff6d",
+   "es": "Un jugo sin azúcar, por favor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Um suco sem açúcar, por favor."
+  },
+  {
+   "id": "ff2b58be19",
+   "es": "¡El pan de queso es muy rico!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O pão de queijo é muito gostoso!"
+  },
+  {
+   "id": "16727c697e",
+   "es": "Esquisito es «raro». Para decir que algo es rico: gostoso.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "gostoso"
+  },
+  {
+   "id": "0f849d5df9",
+   "es": "Un café sin azúcar",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "um café sem açúcar"
+  },
+  {
+   "id": "922e630ad6",
+   "es": "A conta, por favor",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b144d98613",
+   "es": "Pedir la cuenta.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "653f5305df",
+   "es": "Para pagar: a conta, por favor. Para agradecer, recuerda: obrigado si eres hombre, obrigada si eres mujer.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0c42fe6b9f",
+   "es": "Quisiera la cuenta, por favor.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Eu queria a conta, por favor."
+  },
+  {
+   "id": "677c4bd3a6",
+   "es": "Pides la cuenta.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0173913dce",
+   "es": "Pides una comida completa con amabilidad.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b73a9072a6",
+   "es": "¿Qué significa «a conta»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "44eaf92e41",
+   "es": "el cuento",
+   "kinds": [
+    "exercise.option",
+    "word.accepted"
+   ]
+  },
+  {
+   "id": "a1e9e0f953",
+   "es": "el desayuno",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "81a31906a2",
+   "es": "la comida",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f86ad377aa",
+   "es": "Conta es femenina: a conta.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "A"
+  },
+  {
+   "id": "3a19774462",
+   "es": "¿Algo más? (Pide la cuenta.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mais alguma coisa?"
+  },
+  {
+   "id": "15b71a40b5",
+   "es": "Quisiera un café y la cuenta, por favor.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Eu queria um café e a conta, por favor."
+  }
+ ],
+ "stimuli": {}
+}

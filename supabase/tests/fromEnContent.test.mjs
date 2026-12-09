@@ -103,6 +103,19 @@ const COURSES = [
     word: ['itf-grazie', /merci/i],
     publish: '20270315120200_publish_it_from_fr.sql',
   },
+  // Portugués de Brasil para francófonos (20270316120000_pt_from_fr_course.sql).
+  {
+    code: 'pt-from-fr',
+    target: 'pt',
+    source: 'fr',
+    prefix: 'ptf',
+    levels: [['A1', 16], ['A2', 12], ['B1', 12]],
+    lessons: 460,
+    words: 681,
+    exercises: 3867,
+    word: ['ptf-obrigado', /merci/i],
+    publish: '20270316120200_publish_pt_from_fr.sql',
+  },
 ];
 
 async function levelsOf(db, { code, target, prefix }) {

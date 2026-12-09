@@ -1,0 +1,146 @@
+{
+  "unit": "a1-u04",
+  "strings": {
+    "2634562768": "fils",
+    "90a8f76cc1": "La famille",
+    "35b0281fc8": "Nommer les membres de ta famille, dire combien de frères et sœurs tu as et comment ils s’appellent.",
+    "93ef75e851": "Tu sais présenter ta famille, dire combien de frères et sœurs tu as et comment s’appellent les membres de ta famille.",
+    "b88408a910": "Meu / minha",
+    "85a37f0dc0": "Meu va avec les mots masculins et minha avec les mots féminins, comme « mon » et « ma » : meu pai, minha mãe. Attention : minha amiga, alors qu’en français on dit « mon amie ». Au Brésil, on met souvent l’article : o meu irmão, a minha irmã (les deux formes sont correctes).",
+    "a39811ab97": "Ma mère s’appelle Laura.",
+    "c63e4a0041": "Mon frère a dix ans.",
+    "d368c2ac7f": "famille",
+    "5647efa911": "Ma famille est petite.",
+    "d99468a541": "mère",
+    "162e30509e": "maman",
+    "5a839b4d15": "Ma mère est brésilienne.",
+    "26709765e7": "père",
+    "d193df4aee": "papa",
+    "7bb62879fb": "Mon père est argentin.",
+    "beba3542d5": "parents (papa et maman)",
+    "6c40651d46": "parents",
+    "3da4508031": "Mes parents sont de Recife.",
+    "f04ce5c9de": "frère",
+    "1fb08b3be9": "sœur",
+    "567b4706cc": "Ma sœur a quinze ans.",
+    "a0e195ed18": "grand-père",
+    "6489433cfc": "Mon grand-père a quatre-vingts ans.",
+    "58c8652ae5": "grand-mère",
+    "c937c428e6": "Ma grand-mère est de Salvador.",
+    "646748a223": "J’ai un fils.",
+    "3863120baa": "fille",
+    "63d7cc607d": "C’est ma fille.",
+    "07c5b2d2f7": "mon (masculin)",
+    "eee1c1ade6": "mon",
+    "6d8b96772f": "Mon frère est grand.",
+    "506c7d0bc0": "ma (féminin)",
+    "99bece63e3": "Ma sœur est étudiante.",
+    "c1b8cb30b0": "s’appelle",
+    "ec28323632": "Ma mère s’appelle Laura.",
+    "161f0e5ed4": "une",
+    "efb9098aef": "J’ai une sœur.",
+    "9bf4699c9b": "fils unique",
+    "0806d2cb12": "Je suis fils unique.",
+    "d10c48861d": "Mãe e pai",
+    "8c225b7b14": "Nommer ta famille proche.",
+    "948352ee71": "Mãe et pai, c’est mère et père ; pais (avec s), ce sont les deux : les parents. Attention : pais ne se prononce pas comme país (avec un accent), qui veut dire « pays ». Et parentes, ce sont les proches de la famille, pas les parents !",
+    "e17e432d2a": "Tu nommes ta mère, ton père et tes parents.",
+    "890eb8fda6": "Tu distingues pais (parents) et país (pays).",
+    "70e914dde1": "Que veut dire « mãe » ?",
+    "16b7d1f1f1": "Que veut dire « pais » ?",
+    "a5e60c4fcc": "pays",
+    "ad75374299": "frères",
+    "77aa31ac8e": "grands-parents",
+    "1b0558710a": "Pais, ce sont le père et la mère. País, avec un accent, c’est un pays.",
+    "6f0089ab43": "Ma mère",
+    "2df14b3795": "Mon père",
+    "def2fc8204": "Irmãos",
+    "7d80ca4891": "Parler de tes frères et sœurs.",
+    "7f5d1ad460": "Irmão, c’est frère, et irmã, sœur (les deux avec ~). Avec tenho, tu dis combien tu en as : tenho um irmão, tenho duas irmãs. Si tu n’en as pas : sou filho único (ou filha única).",
+    "e686c8adeb": "J’ai un frère et une sœur.",
+    "8b6052996b": "Je suis fille unique.",
+    "59b8a6cc28": "Tu dis combien de frères et sœurs tu as avec tenho.",
+    "1b137751ac": "Tu dis que tu es enfant unique avec filho único.",
+    "58fb1645d8": "Que veut dire « irmão » ?",
+    "a3de26d5c6": "Que veut dire « irmã » ?",
+    "ee2b4786e5": "Irmã est féminin : uma irmã. Avec irmão, c’est um : um irmão.",
+    "67321b715a": "Avec les mots féminins, « deux » se dit duas : duas irmãs.",
+    "c707ebd626": "Duas parce que irmãs est féminin ; le pluriel de irmã est irmãs.",
+    "61ffa58839": "Avós e filhos",
+    "cff313afda": "Parler des grands-parents et des enfants.",
+    "b73f344c6c": "Avô (grand-père, « o » fermé comme dans « eau ») et avó (grand-mère, « o » ouvert comme dans « or ») ne se distinguent que par l’accent et le son. Filho et filha, c’est fils et fille : lh se prononce un peu comme « lli » dans « million ».",
+    "b6700d8234": "Tu distingues avô et avó.",
+    "803945bcb4": "Tu parles de tes enfants avec filho et filha.",
+    "69626beb3c": "Avó, avec un accent aigu et un « o » ouvert, c’est la grand-mère. Avô, avec ^, c’est le grand-père.",
+    "f5e74e2975": "Que veut dire « filha » ?",
+    "64179b3559": "Ma grand-mère",
+    "1201b0f590": "La grand-mère, c’est avó (´). Avô (^), c’est le grand-père.",
+    "9210cfd2cd": "Meu, minha",
+    "41827c5178": "Utiliser meu et minha pour parler de ta famille.",
+    "c105ea42f8": "Meu va avec les mots masculins (meu pai, meu irmão) et minha avec les mots féminins (minha mãe, minha irmã). Au Brésil, on le dit aussi avec l’article : o meu irmão.",
+    "0aa6feaf13": "Tu choisis meu ou minha selon le mot.",
+    "d0f681dc4f": "Tu présentes les membres de ta famille avec leur âge.",
+    "0b4eeff042": "Que veut dire « minha » ?",
+    "0b6ec39b83": "Irmão est masculin : meu irmão.",
+    "c5e71f9365": "mon père",
+    "2fc3212b77": "ma mère",
+    "bab55aeb64": "mon frère",
+    "a332a12782": "ma sœur",
+    "942826298a": "Ela se chama…",
+    "f527ce9e6c": "Dire comment s’appellent les membres de ta famille.",
+    "6a57a1aa73": "Pour dire comment s’appelle quelqu’un d’autre : se chama + prénom. Pour demander : como se chama o seu irmão?",
+    "ca9d9b3d3d": "Comment s’appelle ton frère ?",
+    "99b3d0abd2": "Tu dis comment s’appelle quelqu’un avec se chama.",
+    "1d7d03c83d": "Tu présentes ta famille avec les prénoms et les âges.",
+    "7bba2d1b33": "Que veut dire « se chama » ?",
+    "49ad3b88f0": "Pour une autre personne : se chama. Me chamo, c’est seulement pour toi-même.",
+    "ca8b9914d1": "Mon grand-père s’appelle Pedro.",
+    "64665d4e55": "Comment s’appelle ta mère ? (Réponds qu’elle s’appelle Ana.)",
+    "bc987a857a": "Mon frère s’appelle Lucas.",
+    "945d75cd11": "Au féminin : filha única.",
+    "1beda43ddd": "Ta famille",
+    "5fe91aa49f": "Décris ta famille : qui sont ses membres et comment ils s’appellent. Utilise meu et minha.",
+    "60bef050c0": "Tu utilises meu ou minha (meu pai, minha irmã…)",
+    "d4239fff47": "Tu dis comment s’appelle quelqu’un (se chama…)",
+    "624df40beb": "J’utilise minha pour les femmes et meu pour les hommes.",
+    "46aaab213a": "Je dis comment s’appelle chacun."
+  },
+  "accepted": {
+    "família": [
+      "la famille"
+    ],
+    "mãe": [
+      "la mère"
+    ],
+    "pai": [
+      "le père"
+    ],
+    "pais": [
+      "les parents"
+    ],
+    "irmão": [
+      "le frère"
+    ],
+    "irmã": [
+      "la sœur"
+    ],
+    "avô": [
+      "le grand-père",
+      "papi"
+    ],
+    "avó": [
+      "la grand-mère",
+      "mamie"
+    ],
+    "filho": [
+      "le fils"
+    ],
+    "filha": [
+      "la fille"
+    ],
+    "filho único": [
+      "enfant unique"
+    ]
+  },
+  "notes": "Se agregó en la gramática la diferencia con el francés «mon amie» (minha amiga) y en Mãe e pai el falso amigo parentes (= proches, no «parents»). Opción «hermanos» → «frères» (distractor). «Ella es mi hija» → «C'est ma fille.» (natural en francés). Comprobar si las aceptadas con artículo («la mère») hacen falta o el corrector ya las normaliza."
+}

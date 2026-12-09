@@ -1,0 +1,952 @@
+{
+ "unit": "a1-u11",
+ "level": "A1",
+ "titleTarget": "Eu gosto de…",
+ "strings": [
+  {
+   "id": "78e3635b67",
+   "es": "Gustos",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Eu gosto de…"
+  },
+  {
+   "id": "2555e1aa8a",
+   "es": "Decir lo que te gusta con gostar de, preguntar gustos, decir lo que puedes hacer y dos falsos amigos.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "6e692da21d",
+   "es": "Puedes decir eu gosto de… / não gosto de…, preguntar você gosta de…?, responder eu também / eu também não y usar posso y pode con un verbo.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "9d0afcc872",
+   "es": "Gostar de (≠ gustar) · poder + infinitivo",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "56d9255bb3",
+   "es": "En portugués la persona es el sujeto: eu gosto de futebol («me gusta el fútbol»), literalmente «yo gusto de». Siempre lleva de, que se junta con el artículo: gosto do Brasil (de + o), gosto da praia (de + a). Poder va con el verbo en infinitivo: posso pagar?",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "76b75c93f1",
+   "es": "Me gusta el fútbol.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Eu gosto de futebol."
+  },
+  {
+   "id": "d28ec3bab8",
+   "es": "Me gusta la playa.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Eu gosto da praia."
+  },
+  {
+   "id": "47ef9ed1bb",
+   "es": "¿Puedes jugar mañana?",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Você pode jogar amanhã?"
+  },
+  {
+   "id": "7bf1380633",
+   "es": "me gusta",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "gosto de"
+  },
+  {
+   "id": "6cd84858aa",
+   "es": "me gustan",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "gosto de"
+  },
+  {
+   "id": "4287f5c8b1",
+   "es": "Me gusta el café.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu gosto de café."
+  },
+  {
+   "id": "dadca32b7d",
+   "es": "le gusta / te gusta (con você)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "gosta de"
+  },
+  {
+   "id": "8673102ae2",
+   "es": "le gusta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "gosta de"
+  },
+  {
+   "id": "bcea1da53e",
+   "es": "te gusta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "gosta de"
+  },
+  {
+   "id": "aa5da20ba4",
+   "es": "¿Te gusta el fútbol?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Você gosta de futebol?"
+  },
+  {
+   "id": "b5f88dde76",
+   "es": "no me gusta",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "não gosto de"
+  },
+  {
+   "id": "afe74aca54",
+   "es": "no me gustan",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "não gosto de"
+  },
+  {
+   "id": "5539ed9f9b",
+   "es": "No me gusta la leche.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu não gosto de leite."
+  },
+  {
+   "id": "b710dbadca",
+   "es": "me encanta",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "adoro"
+  },
+  {
+   "id": "066f2700ef",
+   "es": "¡Me encanta la playa!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu adoro a praia!"
+  },
+  {
+   "id": "68faa687ba",
+   "es": "mucho",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "muito"
+  },
+  {
+   "id": "6e52ce99f4",
+   "es": "muy",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "muito"
+  },
+  {
+   "id": "2f963e19b8",
+   "es": "Me gusta mucho leer.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu gosto muito de ler."
+  },
+  {
+   "id": "b4fed6c89a",
+   "es": "yo también",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "eu também"
+  },
+  {
+   "id": "e808ea02ba",
+   "es": "Me gusta bailar. — ¡Yo también!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Gosto de dançar. — Eu também!"
+  },
+  {
+   "id": "576040bb3d",
+   "es": "yo tampoco",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "eu também não"
+  },
+  {
+   "id": "bb653ec16a",
+   "es": "No me gusta la leche. — Yo tampoco.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Não gosto de leite. — Eu também não."
+  },
+  {
+   "id": "666002eb98",
+   "es": "fútbol",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "futebol"
+  },
+  {
+   "id": "5367db38d0",
+   "es": "película",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "filme"
+  },
+  {
+   "id": "e92aeb5f4b",
+   "es": "Hoy miro una película.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hoje eu assisto um filme."
+  },
+  {
+   "id": "57b124867e",
+   "es": "playa",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "praia"
+  },
+  {
+   "id": "8fc9c94f02",
+   "es": "perro",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "cachorro"
+  },
+  {
+   "id": "06c9034ec3",
+   "es": "El perro es negro.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "O cachorro é preto."
+  },
+  {
+   "id": "7057dc0f3b",
+   "es": "cocinar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "cozinhar"
+  },
+  {
+   "id": "b2ea593ed8",
+   "es": "Me gusta cocinar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu gosto de cozinhar."
+  },
+  {
+   "id": "52e9833dc9",
+   "es": "bailar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "dançar"
+  },
+  {
+   "id": "a4688fb0d3",
+   "es": "¿Te gusta bailar?",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Você gosta de dançar?"
+  },
+  {
+   "id": "b9f58376bf",
+   "es": "jugar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "jogar"
+  },
+  {
+   "id": "444c467962",
+   "es": "Me gusta jugar al fútbol.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu gosto de jogar futebol."
+  },
+  {
+   "id": "f13f8e16a9",
+   "es": "leer",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ler"
+  },
+  {
+   "id": "d0de3d6e4c",
+   "es": "Me gusta leer por la noche.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu gosto de ler à noite."
+  },
+  {
+   "id": "035615dcf1",
+   "es": "puedo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "posso"
+  },
+  {
+   "id": "3b6b9656bf",
+   "es": "¿Puedo pagar?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Posso pagar?"
+  },
+  {
+   "id": "75796b76de",
+   "es": "puede / puedes (con você)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "pode"
+  },
+  {
+   "id": "c621fb0dd8",
+   "es": "puede",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "pode"
+  },
+  {
+   "id": "61e8e98964",
+   "es": "podés",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "pode"
+  },
+  {
+   "id": "a8f581759d",
+   "es": "puedes",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "pode"
+  },
+  {
+   "id": "852b7f463b",
+   "es": "puede / podés (con você)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "pode"
+  },
+  {
+   "id": "3d2e93b307",
+   "es": "genial",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "legal"
+  },
+  {
+   "id": "b16b03c9db",
+   "es": "copado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "legal"
+  },
+  {
+   "id": "f4a51e3c54",
+   "es": "bárbaro",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "legal"
+  },
+  {
+   "id": "0907cd2ba8",
+   "es": "buenísimo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "legal"
+  },
+  {
+   "id": "1141707b66",
+   "es": "¡Qué genial!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Que legal!"
+  },
+  {
+   "id": "43b4757ab7",
+   "es": "extraño",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "esquisito"
+  },
+  {
+   "id": "5d54bde2af",
+   "es": "¡Qué película rara!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Que filme esquisito!"
+  },
+  {
+   "id": "772fcc1442",
+   "es": "Eu gosto de…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "89ad552c2a",
+   "es": "Decir lo que te gusta y lo que no.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4eaeb4b186",
+   "es": "Gostar funciona al revés que «gustar»: eu gosto de futebol es «me gusta el fútbol» (literalmente «yo gusto de fútbol»). Siempre lleva de. Para negar: eu não gosto de…",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d4a58404b6",
+   "es": "No me gusta cocinar.",
+   "kinds": [
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Eu não gosto de cozinhar."
+  },
+  {
+   "id": "42458ee49e",
+   "es": "Dices lo que te gusta con gosto de.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d7d5dd8680",
+   "es": "Niegas con não gosto de.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1c9243f0a8",
+   "es": "¿Qué significa «gosto de»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "998c3bc269",
+   "es": "Gostar siempre lleva de: gosto de futebol.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de"
+  },
+  {
+   "id": "f8578b70b6",
+   "es": "Me gusta cocinar por la noche.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu gosto de cozinhar à noite."
+  },
+  {
+   "id": "2a87469bcd",
+   "es": "Gosto do…, gosto da…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "81d13561ac",
+   "es": "Usar gostar de con artículo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9a4c2f61b1",
+   "es": "Con artículo, de se junta: de + o = do, de + a = da. Eu gosto da praia («me gusta la playa»), gosto do Brasil. Ojo con el falso amigo: cachorro es «perro» (no sólo el cachorrito).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2f38098b3f",
+   "es": "Quiero mucho a mi perro.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Eu gosto muito do meu cachorro."
+  },
+  {
+   "id": "88005fa3f8",
+   "es": "Juntas de con el artículo: do, da.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5a09ae5505",
+   "es": "Sabes que cachorro es «perro».",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e1307dc595",
+   "es": "¿Qué significa «cachorro»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1bf6cb9c9f",
+   "es": "cachorrito",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d4e8973e04",
+   "es": "gato",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a469676a4c",
+   "es": "Falso amigo: cachorro es cualquier perro; el cachorrito es filhote.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "cachorro"
+  },
+  {
+   "id": "bdf219a05b",
+   "es": "De + a = da.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "da"
+  },
+  {
+   "id": "557c0533c8",
+   "es": "Quiero a mi perro.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu gosto do meu cachorro."
+  },
+  {
+   "id": "9003e6761f",
+   "es": "De + o = do.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "do"
+  },
+  {
+   "id": "770acc9bf8",
+   "es": "¿Qué significa «muito»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7bb8133318",
+   "es": "poco",
+   "kinds": [
+    "exercise.option",
+    "word.translation"
+   ]
+  },
+  {
+   "id": "3412d29dbc",
+   "es": "Me gusta mucho la playa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu gosto muito da praia."
+  },
+  {
+   "id": "4a925a95c6",
+   "es": "Você gosta de…?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7282561720",
+   "es": "Preguntar gustos y responder.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "fa30d88240",
+   "es": "Para preguntar: você gosta de…? («¿te gusta…?»). Para coincidir: eu também («yo también») o eu também não («yo tampoco»). Adoro es «me encanta».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0efb759fe4",
+   "es": "¿Te gusta bailar? — ¡Me encanta!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Você gosta de dançar? — Adoro!"
+  },
+  {
+   "id": "cd405864db",
+   "es": "Preguntas você gosta de…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b784ed8e4d",
+   "es": "Respondes eu também o eu também não.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8cc1db7113",
+   "es": "¿Qué significa «adoro»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b6cccb4684",
+   "es": "¿Qué significa «eu também não»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7ba2c8c8c4",
+   "es": "yo no sé",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d3fe111f55",
+   "es": "Con você el verbo va como con ele: você gosta.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "gosta"
+  },
+  {
+   "id": "2f797be02e",
+   "es": "A ella le gusta jugar al fútbol.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ela gosta de jogar futebol."
+  },
+  {
+   "id": "82db0be324",
+   "es": "Me gusta bailar. ¿Y a ti? (Responde que a ti también.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu gosto de dançar. E você?"
+  },
+  {
+   "id": "1c5928c606",
+   "es": "Que legal!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2db5a239a5",
+   "es": "Opinar sobre algo y evitar un falso amigo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4734219cbe",
+   "es": "Que legal! es «¡qué genial!»: en Brasil legal se usa para todo lo que está bueno. Ojo: esquisito NO es «exquisito», es «raro». Para algo rico se dice gostoso.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "32efbbf38e",
+   "es": "¿Juegas al fútbol? ¡Qué genial!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Você joga futebol? Que legal!"
+  },
+  {
+   "id": "51e2f7ffdd",
+   "es": "Dices que algo está bueno con que legal!",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9c786a142d",
+   "es": "Sabes que esquisito es «raro».",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0f91bd34e8",
+   "es": "¿Qué significa «legal»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2b3bf64ae2",
+   "es": "¿Qué significa «esquisito»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "955cd2727e",
+   "es": "lindo",
+   "kinds": [
+    "exercise.option",
+    "word.translation",
+    "exercise.pair"
+   ]
+  },
+  {
+   "id": "06aae7f6b7",
+   "es": "Falso amigo: esquisito es raro; algo rico es gostoso.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "esquisito"
+  },
+  {
+   "id": "13925bb4ac",
+   "es": "Para la comida rica: gostoso. Esquisito es «raro».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "gostoso"
+  },
+  {
+   "id": "8c40eadfdc",
+   "es": "Me encanta leer por la noche.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu adoro ler à noite."
+  },
+  {
+   "id": "acdfcca092",
+   "es": "Juego al fútbol todos los días. (Responde «¡qué genial!».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu jogo futebol todo dia."
+  },
+  {
+   "id": "90b3f1d667",
+   "es": "Me gusta leer.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Eu gosto de ler."
+  },
+  {
+   "id": "a39bdb8b52",
+   "es": "Posso…? Você pode…?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "80460e7f40",
+   "es": "Pedir permiso y preguntar si alguien puede.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4097d5ae96",
+   "es": "Posso es «puedo» y (você) pode «puedes». Van con el verbo en infinitivo: posso pagar? («¿puedo pagar?»), você pode jogar amanhã?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "255d2ad3ed",
+   "es": "Hoy no puedo.",
+   "kinds": [
+    "example",
+    "exercise.source",
+    "word.example"
+   ],
+   "target": "Hoje eu não posso."
+  },
+  {
+   "id": "662128a7a8",
+   "es": "Pides permiso con posso…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e9eb6f5244",
+   "es": "Preguntas você pode…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "48a16e4051",
+   "es": "¿Qué significa «posso»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7b5e88ffa3",
+   "es": "¿Qué significa «pode»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7d2a681c8c",
+   "es": "quiere",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5f3de21024",
+   "es": "¿Qué significa «jogar»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "affe261b3e",
+   "es": "Hoy no puedo, mañana sí.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hoje eu não posso, amanhã sim."
+  },
+  {
+   "id": "ad33da7fa8",
+   "es": "Hoy puedo cocinar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu posso cozinhar hoje."
+  }
+ ],
+ "stimuli": {}
+}

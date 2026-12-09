@@ -1,0 +1,165 @@
+{
+  "unit": "a1-u07",
+  "strings": {
+    "0521d51e08": "La nourriture",
+    "6245a083cc": "Le petit-déjeuner, commander avec quero et queria, avec ou sans quelque chose, et demander l’addition.",
+    "6a9e387b2b": "Tu sais nommer ce que tu manges au petit-déjeuner, commander avec quero ou queria (plus poli), dire avec ou sans quoi et demander l’addition.",
+    "291439afae": "Quero et queria",
+    "a131dcdd2d": "Quero, c’est « je veux ». Pour commander poliment, au Brésil on dit queria (littéralement « je voulais »), là où le français dit « je voudrais » : eu queria um café, por favor. Para mim… (« pour moi… ») permet de commander sans verbe.",
+    "92bbfd34e5": "Je veux un jus.",
+    "a109751047": "Je voudrais un pain au fromage, s’il vous plaît.",
+    "36c79a8d4a": "Pour moi, un café au lait.",
+    "2812cc950d": "je veux",
+    "f02915974d": "je voudrais",
+    "f4e23f6ac8": "je voulais",
+    "465c1a75d0": "Je voudrais un café, s’il vous plaît.",
+    "850f7dc439": "le café",
+    "9166164031": "Un café, s’il vous plaît.",
+    "4948388a01": "le petit-déjeuner",
+    "6ad0593c38": "Le petit-déjeuner est à huit heures.",
+    "00e37ffae0": "le pain",
+    "148d599d32": "Je veux du pain avec du fromage.",
+    "a00d52243f": "le fromage",
+    "fba012f259": "le pain au fromage",
+    "400a0d0c2e": "Le pain au fromage est délicieux.",
+    "e3e327cadc": "le jus",
+    "ac0d2dba0b": "Je veux un jus d’orange.",
+    "5f1da0912e": "l’eau",
+    "cdc1144a11": "Je voudrais une eau.",
+    "25e4131c13": "le lait",
+    "8b78bd0b37": "Un café au lait.",
+    "0a8a29ef68": "le sucre",
+    "360c1c6fc1": "Un café sans sucre.",
+    "1143da2bc5": "avec",
+    "f44781cb64": "Café au lait.",
+    "cccc68c792": "sans",
+    "f13974c8cb": "Un jus sans sucre.",
+    "1d281b3306": "délicieux",
+    "cfbbedae74": "savoureux",
+    "30b9b3c797": "le poulpe",
+    "a09405a731": "Le poulpe est délicieux.",
+    "08bf689a6f": "pour moi",
+    "4ad6c1c3ef": "Pour moi, un jus.",
+    "d7d37e8943": "l’addition",
+    "dce9095fb3": "L’addition, s’il vous plaît.",
+    "e2dc228cf7": "Café da manhã",
+    "c3b0cbbcc6": "Nommer ce qu’on mange au petit-déjeuner.",
+    "8897d624ac": "Café da manhã, c’est le petit-déjeuner (littéralement « café du matin »). Un classique du Brésil : le pão de queijo, un petit pain au fromage.",
+    "2464344aba": "Au petit-déjeuner, je prends un café au lait.",
+    "46e76ebc90": "Tu nommes ce que tu manges au petit-déjeuner.",
+    "8c96f9b99c": "Tu sais que café da manhã, c’est le petit-déjeuner.",
+    "da1c01c1f8": "Que veut dire « café da manhã » ?",
+    "dada2a1ebf": "le déjeuner",
+    "9fa86abb12": "Que veut dire « leite » ?",
+    "03db2bfde2": "Pain au fromage",
+    "9fdc19ab24": "Café au lait",
+    "43896715ce": "Eu quero…",
+    "3e2a96ef2c": "Dire ce que tu veux manger ou boire.",
+    "c0a15afe80": "Quero, c’est « je veux ». Entre amis ou à la maison, quero suffit ; au café, queria est plus poli (on le voit dans la prochaine leçon).",
+    "dbab772a0a": "Je veux un jus, s’il te plaît.",
+    "521370ebcb": "Tu veux de l’eau ?",
+    "9d94b3b077": "Tu dis ce que tu veux avec quero.",
+    "030b15f594": "Tu nommes le jus et l’eau.",
+    "2c874f686a": "Que veut dire « quero » ?",
+    "e96d61babc": "Moi, je veux un jus.",
+    "dc7b8eceb5": "Eu queria…",
+    "b2c6567469": "Commander poliment.",
+    "76c60f8e22": "Queria (littéralement « je voulais ») est la façon polie de commander au Brésil, comme notre « je voudrais » : eu queria um café, por favor. Para mim…, c’est « pour moi… ».",
+    "e4f35bf46c": "Tu commandes poliment avec queria.",
+    "1eb334879d": "Tu commandes sans verbe avec para mim…",
+    "cafce8d61a": "Que veut dire « queria » ?",
+    "12c782fc0e": "Que veut dire « para mim » ?",
+    "5e199e7fd5": "pour toi",
+    "186e7e1313": "Pour commander, queria est plus poli que quero.",
+    "82783c6be9": "Qu’est-ce que tu veux ? (Commande poliment un pain au fromage.)",
+    "291792617c": "Com ou sem?",
+    "ff7ab72593": "Dire avec ou sans quoi tu le veux, et si c’est bon.",
+    "6419940a22": "Com, c’est « avec » et sem, « sans ». Gostoso veut dire « bon, délicieux ». Attention à deux faux amis : polvo, c’est le poulpe, et esquisito veut dire « bizarre », pas « exquis ».",
+    "6f35e82dd9": "Le poulpe est très bon.",
+    "82523a349c": "Tu commandes com ou sem.",
+    "7ab58422ed": "Tu dis que quelque chose est bon avec gostoso.",
+    "31fba6f59d": "Que veut dire « sem » ?",
+    "a396491ecf": "Que veut dire « polvo » ?",
+    "3ca7079512": "la poudre",
+    "359ee8d482": "le poulet",
+    "4c8daafd8e": "Faux ami : polvo, c’est le poulpe, pas la poudre. La poussière se dit poeira.",
+    "5d373d4f04": "Que veut dire « gostoso » ?",
+    "424bda6cb8": "bizarre",
+    "34ca6bb103": "grand",
+    "5a7e7a8a9b": "petit",
+    "69de88ff6d": "Un jus sans sucre, s’il vous plaît.",
+    "ff2b58be19": "Le pain au fromage est très bon !",
+    "16727c697e": "Esquisito veut dire « bizarre ». Pour dire que quelque chose est bon : gostoso.",
+    "0f849d5df9": "Un café sans sucre",
+    "922e630ad6": "A conta, por favor",
+    "b144d98613": "Demander l’addition.",
+    "653f5305df": "Pour payer : a conta, por favor. Pour remercier, n’oublie pas : obrigado si tu es un homme, obrigada si tu es une femme.",
+    "0c42fe6b9f": "Je voudrais l’addition, s’il vous plaît.",
+    "677c4bd3a6": "Tu demandes l’addition.",
+    "0173913dce": "Tu commandes tout un repas poliment.",
+    "b73a9072a6": "Que veut dire « a conta » ?",
+    "44eaf92e41": "le conte",
+    "a1e9e0f953": "le petit-déjeuner",
+    "81a31906a2": "le repas",
+    "f86ad377aa": "Conta est féminin : a conta.",
+    "3a19774462": "Autre chose ? (Demande l’addition.)",
+    "15b71a40b5": "Je voudrais un café et l’addition, s’il vous plaît."
+  },
+  "accepted": {
+    "quero": [
+      "je veux",
+      "veux"
+    ],
+    "queria": [
+      "je voudrais",
+      "je voulais",
+      "voudrais"
+    ],
+    "café": [
+      "café"
+    ],
+    "café da manhã": [
+      "petit-déjeuner",
+      "petit déjeuner"
+    ],
+    "pão": [
+      "pain"
+    ],
+    "queijo": [
+      "fromage"
+    ],
+    "pão de queijo": [
+      "pain au fromage",
+      "petit pain au fromage"
+    ],
+    "suco": [
+      "jus"
+    ],
+    "água": [
+      "eau"
+    ],
+    "leite": [
+      "lait"
+    ],
+    "açúcar": [
+      "sucre"
+    ],
+    "gostoso": [
+      "bon",
+      "délicieux",
+      "savoureux"
+    ],
+    "polvo": [
+      "poulpe",
+      "pieuvre"
+    ],
+    "para mim": [
+      "pour moi"
+    ],
+    "a conta": [
+      "l’addition",
+      "la note"
+    ]
+  },
+  "notes": "Distractores de falso amigo español reemplazados por trampas francesas: «polvo (tierra)» → «la poudre» (polvo se parece a «poudre»), «pollo» → «le poulet»; «el cuento» → «le conte» (conta se parece a «conte/compte»). Se explica queria («je voulais») frente al francés «je voudrais». El falso amigo esquisito ≠ «exquis» se mantiene (vale igual para francófonos). «Café con leche» se tradujo «café au lait» (natural) aunque la palabra com es «avec». 44eaf92e41 y 5a7e7a8a9b son también word.accepted de otra palabra: se tradujeron como su sentido francés («le conte», «petit»)."
+}

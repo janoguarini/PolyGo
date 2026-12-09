@@ -1,0 +1,1600 @@
+{
+ "unit": "b1-u02",
+ "level": "B1",
+ "titleTarget": "Hábitos e passatempos",
+ "strings": [
+  {
+   "id": "2b5c916e9f",
+   "es": "Hábitos y pasatiempos",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Hábitos e passatempos"
+  },
+  {
+   "id": "89f26859b6",
+   "es": "Habla de tus costumbres y pasatiempos con costumo, estar y andar + gerundio, di desde cuándo haces algo (faz dois anos que…) y qué dejaste, empezaste o volviste a hacer (parei de, comecei a, voltei a).",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "81ab43800c",
+   "es": "Puedes hablar de costumbres y pasatiempos, decir desde cuándo haces algo y qué dejaste o volviste a hacer.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "4355a555d5",
+   "es": "Costumo · estar / andar / continuar + gerúndio · parar de, voltar a, começar a",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "61b03dabd3",
+   "es": "Costumar + infinitivo es «soler»: costumo correr de manhã (suelo correr por la mañana). En Brasil, lo que pasa ahora va con estar + gerundio, como en español: estou treinando (nunca «estou a treinar», que es de Portugal). Andar + gerundio es «últimamente estoy…»: ando dormindo pouco (últimamente duermo poco); no tiene nada que ver con caminar. Continuar + gerundio es «seguir»: continuo treinando (sigo entrenando); no uses «sigo» para esto en portugués. Para empezar, dejar y retomar una actividad: começar a, parar de, voltar a + infinitivo (comecei a correr, parei de fumar, voltei a tocar violão). Ojo: dejar de se dice parar de, no «deixar de» en el habla de todos los días. Para decir desde cuándo: faz (o há) + tiempo + que + presente: faz dois anos que toco violão (hace dos años que toco la guitarra).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "183feb475c",
+   "es": "Suelo correr por la mañana.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Costumo correr de manhã."
+  },
+  {
+   "id": "b090621c4f",
+   "es": "Últimamente estoy durmiendo poco.",
+   "kinds": [
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Ando dormindo pouco."
+  },
+  {
+   "id": "87fa33fb64",
+   "es": "Hace dos años que toco la guitarra.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Faz dois anos que eu toco violão."
+  },
+  {
+   "id": "4e0c5f35dc",
+   "es": "el pasatiempo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "o passatempo"
+  },
+  {
+   "id": "f3f1f5e3e0",
+   "es": "el hobby",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o passatempo"
+  },
+  {
+   "id": "1aaeccc75c",
+   "es": "Mi pasatiempo favorito es dibujar.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "O meu passatempo favorito é desenhar."
+  },
+  {
+   "id": "89b5aa6774",
+   "es": "suelo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "costumo"
+  },
+  {
+   "id": "f225a8b170",
+   "es": "Suelo correr por la mañana, antes del trabajo.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Costumo correr de manhã, antes do trabalho."
+  },
+  {
+   "id": "9835f0add4",
+   "es": "últimamente estoy (+ gerundio)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ando"
+  },
+  {
+   "id": "e114fc521b",
+   "es": "últimamente estoy",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ando"
+  },
+  {
+   "id": "e5e0b75470",
+   "es": "ando",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ando"
+  },
+  {
+   "id": "d623f7d350",
+   "es": "Últimamente estoy durmiendo poco por el trabajo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ando dormindo pouco por causa do trabalho."
+  },
+  {
+   "id": "1c41da9dac",
+   "es": "sigo (+ gerundio)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "continuo"
+  },
+  {
+   "id": "e93247c8fc",
+   "es": "sigo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "continuo"
+  },
+  {
+   "id": "e791d6bac6",
+   "es": "continúo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "continuo"
+  },
+  {
+   "id": "d273505921",
+   "es": "Sigo entrenando tres veces por semana.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Continuo treinando três vezes por semana."
+  },
+  {
+   "id": "5750ae797d",
+   "es": "dejé de",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "parei de"
+  },
+  {
+   "id": "388f02742e",
+   "es": "Dejé de comer dulces en enero.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Parei de comer doce em janeiro."
+  },
+  {
+   "id": "792bdba591",
+   "es": "volví a",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "voltei a"
+  },
+  {
+   "id": "0697aef6d6",
+   "es": "Volví a tocar la guitarra después de diez años.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Voltei a tocar violão depois de dez anos."
+  },
+  {
+   "id": "89505d8652",
+   "es": "empecé a",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "comecei a"
+  },
+  {
+   "id": "8d4f1ef431",
+   "es": "comencé a",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "comecei a"
+  },
+  {
+   "id": "b5977294f4",
+   "es": "Empecé a correr el año pasado.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Comecei a correr no ano passado."
+  },
+  {
+   "id": "fb1e9c0a61",
+   "es": "entrenar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "treinar"
+  },
+  {
+   "id": "556bdeaced",
+   "es": "hacer ejercicio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "treinar"
+  },
+  {
+   "id": "00c162694c",
+   "es": "Me gusta entrenar temprano por la mañana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu gosto de treinar de manhã cedo."
+  },
+  {
+   "id": "0fa83668fa",
+   "es": "la carrera (correr)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "a corrida"
+  },
+  {
+   "id": "9fe2402f6b",
+   "es": "la carrera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "a corrida"
+  },
+  {
+   "id": "92ac786c10",
+   "es": "Me inscribí en una carrera de cinco kilómetros.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Me inscrevi numa corrida de cinco quilômetros."
+  },
+  {
+   "id": "6760b7109f",
+   "es": "la natación",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "a natação"
+  },
+  {
+   "id": "d91f3225f7",
+   "es": "La natación es excelente para la espalda.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "A natação é ótima para as costas."
+  },
+  {
+   "id": "417ef4ef28",
+   "es": "dibujar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "desenhar"
+  },
+  {
+   "id": "c4e27acc33",
+   "es": "A mi hija le gusta mucho dibujar animales.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A minha filha gosta muito de desenhar animais."
+  },
+  {
+   "id": "9356fa85f9",
+   "es": "la costumbre",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "word.accepted"
+   ],
+   "target": "o costume"
+  },
+  {
+   "id": "91d65bdbfb",
+   "es": "el hábito",
+   "kinds": [
+    "word.accepted",
+    "word.translation"
+   ],
+   "target": "o costume"
+  },
+  {
+   "id": "80bb16938d",
+   "es": "Tomar un cafecito después del almuerzo es una costumbre brasileña.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Tomar um cafezinho depois do almoço é um costume brasileiro."
+  },
+  {
+   "id": "dda2730a7c",
+   "es": "el equipo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "o time"
+  },
+  {
+   "id": "fa8c82030f",
+   "es": "¿Cuál es tu equipo de fútbol?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Qual é o seu time de futebol?"
+  },
+  {
+   "id": "b6eac3d8fd",
+   "es": "aburrido (sin nada que hacer)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "entediado"
+  },
+  {
+   "id": "2f7396b286",
+   "es": "El domingo por la tarde me aburro en casa.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "No domingo à tarde, eu fico entediado em casa."
+  },
+  {
+   "id": "29a8b25521",
+   "es": "relajarse",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "relaxar"
+  },
+  {
+   "id": "3e34c1e695",
+   "es": "relajarme",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "relaxar"
+  },
+  {
+   "id": "2afc85ae1b",
+   "es": "descansar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "relaxar"
+  },
+  {
+   "id": "80cc6e5eab",
+   "es": "Leo un libro para relajarme.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Eu leio um livro para relaxar."
+  },
+  {
+   "id": "31f4bd772b",
+   "es": "me anoté",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "me inscrevi"
+  },
+  {
+   "id": "4f25214e49",
+   "es": "Me inscribí en un curso de guitarra.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Me inscrevi num curso de violão."
+  },
+  {
+   "id": "6da482378c",
+   "es": "la guitarra (criolla)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "o violão"
+  },
+  {
+   "id": "c821c271ef",
+   "es": "la guitarra",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o violão"
+  },
+  {
+   "id": "d3f903f2d2",
+   "es": "Costumo…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "4865da12fd",
+   "es": "Hablar de tus costumbres y pasatiempos con costumo + infinitivo y entender la oferta de un centro cultural.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "280c3227f9",
+   "es": "Costumar + infinitivo es «soler»: costumo correr de manhã (suelo correr por la mañana), você costuma desenhar? En el pasado ya conoces costumava (solía). O costume es la costumbre y o passatempo, el pasatiempo. Dos falsos amigos de los pasatiempos: desenhar es «dibujar» (diseñar es projetar o fazer design) y o violão es la guitarra; el violín es o violino.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "98bdec298e",
+   "es": "Dices qué sueles hacer con costumo + infinitivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7e5c6af7ad",
+   "es": "Sabes que desenhar es dibujar y o violão es la guitarra.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4dcc897251",
+   "es": "¿Qué significa «costumo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f36dc4a9f3",
+   "es": "me acostumbro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9c1d3572aa",
+   "es": "Costumo + infinitivo (correr) = «suelo correr». Costumei es «me acostumbré» (y pide a: costumei a correr), gosto pide de (gosto de correr) y o costume es el sustantivo «la costumbre».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "costumo"
+  },
+  {
+   "id": "1f4afc6d25",
+   "es": "¿Qué significa «desenhar»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "83aa9aa53b",
+   "es": "diseñar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "da8f2ba76f",
+   "es": "pintar una pared",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0d6f33a298",
+   "es": "escribir",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9358e0a04e",
+   "es": "Un anuncio de los talleres de un centro cultural de Curitiba.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u2-centro"
+  },
+  {
+   "id": "761310de78",
+   "es": "¿Cuándo son las clases de guitarra?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u2-centro"
+  },
+  {
+   "id": "311b378799",
+   "es": "Los lunes y los miércoles a las siete de la noche",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u2-centro"
+  },
+  {
+   "id": "c59f3d84c8",
+   "es": "Los sábados por la mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "015c54e29f",
+   "es": "Los martes y los jueves a las seis de la mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6afef9ebc7",
+   "es": "Todos los días a las siete",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ed2c390cd1",
+   "es": "El anuncio dice «Violão: segunda e quarta, às sete da noite». O violão es la guitarra, no el violín.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u2-centro"
+  },
+  {
+   "id": "14d6fbc962",
+   "es": "¿Para quién es el curso de dibujo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u2-centro"
+  },
+  {
+   "id": "925afb1abc",
+   "es": "Para personas que nunca dibujaron",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u2-centro"
+  },
+  {
+   "id": "7f0d092919",
+   "es": "Solo para niños",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "97f73bbfb8",
+   "es": "Para personas que ya saben dibujar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e64cb168fb",
+   "es": "Solo para adultos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9dbccadc94",
+   "es": "El anuncio dice «Desenho: sábado de manhã, para quem nunca desenhou na vida». Desenhar es dibujar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u2-centro"
+  },
+  {
+   "id": "894bd2e43a",
+   "es": "O costume (masculino en portugués) es la costumbre: um costume brasileiro. Costumo es el verbo «suelo»; tomar café no es un pasatiempo ni un equipo (time).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "costume"
+  },
+  {
+   "id": "d38cefc745",
+   "es": "Suelo dibujar los domingos.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Costumo desenhar no domingo."
+  },
+  {
+   "id": "dc353dadf3",
+   "es": "¿Cuál es tu pasatiempo favorito? (Responde que es tocar la guitarra.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qual é o seu passatempo favorito?"
+  },
+  {
+   "id": "27a9960b87",
+   "es": "Ando treinando pouco",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c4c966ea43",
+   "es": "Decir qué estás haciendo, qué vienes haciendo últimamente y qué sigues haciendo, con estar, andar y continuar + gerundio.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "fac420e9fb",
+   "es": "En Brasil, lo que pasa ahora va con estar + gerundio, igual que en español: estou treinando. Andar + gerundio es lo que pasa últimamente, a veces con un poco de queja: ando muito cansada, ando dormindo pouco. No tiene que ver con caminar. Continuar + gerundio es «seguir»: continuo treinando (sigo entrenando). Treinar es entrenar, y relaxar (relajarse) va sin «se»: eu leio para relaxar. Entediado es «aburrido» cuando no tienes nada que hacer (um filme chato es una película aburrida).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a2a445945c",
+   "es": "Usas ando + gerundio para lo de últimamente y continuo + gerundio para «sigo».",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "481444b614",
+   "es": "Dices treinar, relaxar (sin se) y entediado.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "88612beb71",
+   "es": "¿Qué significa «ando»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "27560a3307",
+   "es": "camino",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "37924449ae",
+   "es": "Andar + gerundio (dormindo) = lo que pasa últimamente: ando dormindo. Costumo va con infinitivo (costumo dormir), comecei necesita a + infinitivo y gosto, de + infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ando"
+  },
+  {
+   "id": "144cebeb34",
+   "es": "Sigo entrenando en el gimnasio.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu continuo treinando na academia."
+  },
+  {
+   "id": "22bd747a3a",
+   "es": "Continuar va con gerundio en Brasil: continuo treinando (sigo entrenando). Continuo treinar no existe, y treino es «entreno», otra forma conjugada.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "treinando"
+  },
+  {
+   "id": "5b94105c91",
+   "es": "Dos amigos, Gui y Nanda, se encuentran en la calle en Porto Alegre y hablan de la academia (el gimnasio).",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u2-academia"
+  },
+  {
+   "id": "fb05fbb4de",
+   "es": "Gui",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.b1-u2-academia"
+  },
+  {
+   "id": "42452f8dc5",
+   "es": "Nanda",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.b1-u2-academia"
+  },
+  {
+   "id": "2e5d74a334",
+   "es": "¿Por qué Nanda no va al gimnasio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u2-academia"
+  },
+  {
+   "id": "ef29ab7d2e",
+   "es": "Porque últimamente está muy cansada por el trabajo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u2-academia"
+  },
+  {
+   "id": "d2a4d7eb5a",
+   "es": "Porque prefiere nadar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "abadc729fd",
+   "es": "Porque está de viaje",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7d5acb2d4b",
+   "es": "Porque no le gusta entrenar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ca99c5a419",
+   "es": "Nanda dice «Ando muito cansada com o trabalho». Ando + adjetivo o gerundio = últimamente estoy.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u2-academia"
+  },
+  {
+   "id": "d9ee9d50b4",
+   "es": "¿Qué sigue haciendo Gui?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u2-academia"
+  },
+  {
+   "id": "43d620d7f2",
+   "es": "Entrenar tres veces por semana",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u2-academia"
+  },
+  {
+   "id": "7fcea63d30",
+   "es": "Nadar todos los días",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b531a0964a",
+   "es": "Correr en la playa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ad20ce8893",
+   "es": "Dejó todo el deporte",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dfde79051d",
+   "es": "Gui dice «Eu continuo treinando três vezes por semana». Ya no nada todos los días: «Ainda nado no sábado».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u2-academia"
+  },
+  {
+   "id": "db0e1f1940",
+   "es": "¿Cómo se siente Nanda en casa por la noche?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u2-academia"
+  },
+  {
+   "id": "c181f4caf7",
+   "es": "Tranquila",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "21e702003c",
+   "es": "Contenta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "786d6794b0",
+   "es": "Nanda dice «À noite, em casa, eu fico entediada», y Gui la invita: «É ótimo para relaxar».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u2-academia"
+  },
+  {
+   "id": "662dc3f2f9",
+   "es": "¿Qué haces para relajarte? (Responde que lees un libro.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que você faz para relaxar?"
+  },
+  {
+   "id": "29d4a2053d",
+   "es": "Parei de, voltei a, comecei a",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "fa16fe2597",
+   "es": "Contar qué dejaste de hacer, qué empezaste y qué volviste a hacer, y decir a qué te inscribiste.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "cf70fa7578",
+   "es": "Para hablar de cambios de hábitos: começar a + infinitivo (comecei a correr = empecé a correr), parar de + infinitivo (parei de fumar = dejé de fumar) y voltar a + infinitivo (voltei a tocar violão = volví a tocar la guitarra). Las preposiciones son las mismas que en español salvo en parar de, que es el «dejar de» de todos los días. Me inscrevi (me inscribí) lleva el pronombre antes, como se habla en Brasil: me inscrevi num curso (num = em + um). Falso amigo: o time es «el equipo» (de fútbol, de vôlei).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e205a21735",
+   "es": "Cuentas cambios de hábitos con parei de, comecei a y voltei a + infinitivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "36bb6c7a91",
+   "es": "Dices me inscrevi num curso o num time.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b5d59119fe",
+   "es": "¿Qué significa «parei de»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e4491b816b",
+   "es": "me paré",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4c56fd0430",
+   "es": "Dejé de ver series a la noche.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Parei de ver séries à noite."
+  },
+  {
+   "id": "e964730efa",
+   "es": "Parar de + infinitivo = dejar de: parei de ver. La preposición a va con começar y voltar (comecei a, voltei a), no con parar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de"
+  },
+  {
+   "id": "90eb3c6dbf",
+   "es": "Después de diez años, volví a tocar la guitarra.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Depois de dez anos, eu voltei a tocar violão."
+  },
+  {
+   "id": "ee1c54e925",
+   "es": "Volver a hacer algo = voltar a + infinitivo: voltei a tocar. Comecei necesita a (comecei a tocar), y continuo y ando van con gerundio (continuo tocando).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "voltei a"
+  },
+  {
+   "id": "2a57156605",
+   "es": "Respuestas en un foro a la pregunta «¿Qué pasatiempo empezaste este año?».",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u2-forum"
+  },
+  {
+   "id": "0ff00a2969",
+   "es": "¿Quién volvió a tocar la guitarra?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u2-forum"
+  },
+  {
+   "id": "8d303adea1",
+   "es": "Diego escribe «Voltei a tocar violão depois de dez anos e estou adorando».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u2-forum"
+  },
+  {
+   "id": "dc66d31308",
+   "es": "¿Qué hizo Sara este año?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u2-forum"
+  },
+  {
+   "id": "c0117c6088",
+   "es": "Se inscribió en un equipo de vóley de playa",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u2-forum"
+  },
+  {
+   "id": "dc434db1b4",
+   "es": "Empezó clases de forró",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e78ac96eff",
+   "es": "Dejó de ver series",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "41874c6f89",
+   "es": "Volvió a tocar la guitarra",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eb52306228",
+   "es": "Sara escribe «Me inscrevi num time de vôlei de praia». O time es el equipo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u2-forum"
+  },
+  {
+   "id": "7201afc5e9",
+   "es": "En Brasil el pronombre va antes del verbo, incluso al principio de la frase en el habla: Me inscrevi. «Inscrevi me» no se escribe así, y «se inscrevi» mezcla el pronombre de él / ella con el verbo de yo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Me inscrevi"
+  },
+  {
+   "id": "f65436a442",
+   "es": "¿Todavía comes dulces? (Responde que no, que dejaste de comer dulces.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você ainda come doce?"
+  },
+  {
+   "id": "fdc42c432f",
+   "es": "Faz dez anos que eu corro",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "56735cb36e",
+   "es": "Decir desde cuándo haces un deporte con faz … que y hablar de carreras, natación y equipos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "176ff3dfd8",
+   "es": "Para decir desde cuándo haces algo: faz (o há) + tiempo + que + presente: faz dez anos que eu corro (hace diez años que corro). Para preguntar: Faz quanto tempo que você corre? (¿Hace cuánto que corres?). A corrida es la carrera a pie (una corrida de cinco quilômetros) y también el viaje en taxi o en app; la carrera universitaria es o curso o a faculdade. A natação es la natación y o time, el equipo: o meu time de futebol.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0e0451caed",
+   "es": "Hace diez años que corro.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Faz dez anos que eu corro."
+  },
+  {
+   "id": "11be9be17a",
+   "es": "Dices desde cuándo haces algo con faz + tiempo + que + presente.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a794c7e2f2",
+   "es": "Hablas de a corrida, a natação y o time.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "aee9c1492e",
+   "es": "¿Qué significa «a corrida»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "df5d9de7ed",
+   "es": "la carrera (en la universidad)",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "30da104ccc",
+   "es": "el corredor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "91f6c851ab",
+   "es": "la cancha",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5c9473ad89",
+   "es": "Faz + tiempo + que + presente, como «hace diez años que» en español. Desde va con una fecha (desde 2015), no después de faz dez anos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "que"
+  },
+  {
+   "id": "93d9ce3958",
+   "es": "Una periodista entrevista a Marta, una corredora de Florianópolis.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u2-corredora"
+  },
+  {
+   "id": "c14d56be84",
+   "es": "Marta",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.b1-u2-corredora"
+  },
+  {
+   "id": "c6ed84285d",
+   "es": "¿Desde cuándo corre Marta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u2-corredora"
+  },
+  {
+   "id": "e7d77e09ad",
+   "es": "Desde hace diez años, cuando dejó de fumar",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u2-corredora"
+  },
+  {
+   "id": "592f05160b",
+   "es": "Desde hace cinco años",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fe3fcbd5eb",
+   "es": "Desde que se mudó a Florianópolis",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bd6cd6e9ce",
+   "es": "Marta dice «Faz dez anos. Comecei a correr depois que parei de fumar».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u2-corredora"
+  },
+  {
+   "id": "83335bfe88",
+   "es": "¿Cuál fue su carrera más difícil?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u2-corredora"
+  },
+  {
+   "id": "305f41fac7",
+   "es": "Una maratón en Porto Alegre con lluvia",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u2-corredora"
+  },
+  {
+   "id": "7d7f994d43",
+   "es": "Una carrera en la playa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "02a3409d03",
+   "es": "Una maratón en Florianópolis",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "61b77bca25",
+   "es": "Una carrera de natación",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d554dafcc7",
+   "es": "Marta dice «Uma maratona em Porto Alegre. Choveu o tempo todo!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u2-corredora"
+  },
+  {
+   "id": "23cb9e1501",
+   "es": "¿Qué hace Marta para relajarse?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u2-corredora"
+  },
+  {
+   "id": "2bcab877f1",
+   "es": "Toca la guitarra y dibuja; últimamente dibuja mucho",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u2-corredora"
+  },
+  {
+   "id": "4db69cb3bf",
+   "es": "Nada en el mar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "01ea24690f",
+   "es": "Corre en la playa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1be5bc1921",
+   "es": "Mira series",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5a57287346",
+   "es": "Marta dice «Toco violão e desenho. Ultimamente ando desenhando muito».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u2-corredora"
+  },
+  {
+   "id": "913a7afb91",
+   "es": "A natação (la natación) es el deporte que se recomienda para la espalda. O passatempo, o costume y o time son masculinos (no van con «a») y no tienen sentido aquí.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "natação"
+  },
+  {
+   "id": "22e7b66550",
+   "es": "¿Cuál es tu equipo de fútbol? (Responde que no tienes equipo, que no te gusta el fútbol.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qual é o seu time de futebol?"
+  },
+  {
+   "id": "473017a5e2",
+   "es": "O meu passatempo",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "448afc2b39",
+   "es": "Entender y contar cómo es tu pasatiempo: desde cuándo lo haces, qué sueles hacer, qué estás haciendo últimamente y qué empezaste o dejaste.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0d7b662658",
+   "es": "Para hablar de tu pasatiempo combina todo lo de la unidad: costumo + infinitivo para la costumbre, faz … que para desde cuándo, ando o estou + gerundio para lo de últimamente, y comecei a, parei de, voltei a para los cambios. Recuerda los falsos amigos: desenhar (dibujar), o violão (la guitarra), o time (el equipo) y relaxar sin «se».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ad21317ccf",
+   "es": "Hace dos años que toco la guitarra y suelo practicar a la noche.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Faz dois anos que eu toco violão e costumo treinar à noite."
+  },
+  {
+   "id": "07ac8b6e1b",
+   "es": "Últimamente estoy dibujando mucho.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ultimamente ando desenhando muito."
+  },
+  {
+   "id": "08b803831b",
+   "es": "Describes tu pasatiempo con costumo, faz … que y ando + gerundio.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6a883cf59a",
+   "es": "Entiendes anuncios, foros y entrevistas sobre pasatiempos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f7706329ec",
+   "es": "¿Qué significa «entediado»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "be0c8a4bff",
+   "es": "enojado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dae7cbd759",
+   "es": "entretenido",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cf0502da32",
+   "es": "¿Qué dejó de hacer Hugo y qué cambió?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u2-forum"
+  },
+  {
+   "id": "cb5456990b",
+   "es": "Dejó de ver series a la noche: ahora lee y duerme mejor",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u2-forum"
+  },
+  {
+   "id": "563fff5259",
+   "es": "Dejó de leer y ahora ve series",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "040e890e23",
+   "es": "Dejó de dormir temprano",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1ad567eb02",
+   "es": "Dejó de bailar forró",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c95444813e",
+   "es": "Hugo escribe «Parei de ver séries à noite. Agora eu leio antes de dormir e durmo melhor».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u2-forum"
+  },
+  {
+   "id": "c00952d677",
+   "es": "¿Hasta cuándo puedes inscribirte en los cursos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u2-centro"
+  },
+  {
+   "id": "fcefea7d67",
+   "es": "Hasta el 28 de febrero, en la recepción",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u2-centro"
+  },
+  {
+   "id": "15179c60d0",
+   "es": "Hasta el 2 de marzo, por internet",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3af316a4b6",
+   "es": "Todo el año",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f0527d5a45",
+   "es": "Solo el sábado por la mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0a1869bcd7",
+   "es": "El anuncio termina con «Inscrições na recepção até o dia 28 de fevereiro».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u2-centro"
+  },
+  {
+   "id": "77f3fd78db",
+   "es": "En Brasil relaxar va sin pronombre: para relaxar (para relajarme). Después de para va el infinitivo: descansei es un perfeito («descansé») y cansado, un adjetivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "relaxar"
+  },
+  {
+   "id": "6fff8b33ce",
+   "es": "Ficar entediado = aburrirse (quedarse sin nada que hacer). Costumo es el verbo «suelo», y costume y passatempo son sustantivos que no van después de fico.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "entediado"
+  },
+  {
+   "id": "dd01a4046c",
+   "es": "¿Hace cuánto que entrenas? (Responde que hace tres años.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Faz quanto tempo que você treina?"
+  },
+  {
+   "id": "9e39373876",
+   "es": "Tu pasatiempo",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "8840b7fe9e",
+   "es": "Escribe sobre tu pasatiempo favorito (real o inventado): qué es, desde cuándo lo haces (faz … que), cuándo sueles hacerlo (costumo…) y qué estás haciendo últimamente (estou / ando + gerundio). Si quieres, cuenta también algo que empezaste, dejaste o volviste a hacer.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "4a30ed962b",
+   "es": "Dices qué sueles hacer (costumo…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "48afe6c6f4",
+   "es": "Dices desde cuándo (faz … que / há … que)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "77553a5bf3",
+   "es": "Usas estar, andar o continuar + gerundio (estou treinando, ando desenhando…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "faa11e4c97",
+   "es": "Uso costumo + infinitivo (costumo treinar), no gerundio.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "040043f98f",
+   "es": "Uso estar o andar + gerundio (ando correndo), nunca estar a + infinitivo.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "3c21502800",
+   "es": "Escribo faz + tiempo + que + presente (faz três anos que eu corro).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "pt.stim.b1-u2-centro": {
+   "setting": "Un anuncio de los talleres de un centro cultural de Curitiba.",
+   "lines": [
+    "Quer um passatempo novo? O Centro Cultural do Bairro tem cursos para adultos e crianças.",
+    "Violão: segunda e quarta, às sete da noite.",
+    "Desenho: sábado de manhã, para quem nunca desenhou na vida.",
+    "Natação para adultos: terça e quinta, às seis da manhã.",
+    "Todos os cursos custam 80 reais por mês.",
+    "Inscrições na recepção até o dia 28 de fevereiro."
+   ]
+  },
+  "pt.stim.b1-u2-academia": {
+   "setting": "Dos amigos, Gui y Nanda, se encuentran en la calle en Porto Alegre y hablan de la academia (el gimnasio).",
+   "lines": [
+    "Gui: E aí, Nanda! Faz tempo que você não vem à academia.",
+    "Nanda: É verdade… Ando muito cansada com o trabalho.",
+    "Gui: Que pena! Eu continuo treinando três vezes por semana.",
+    "Nanda: E a natação? Você costumava nadar todo dia, não?",
+    "Gui: Ainda nado no sábado, mas agora estou treinando mais na academia.",
+    "Nanda: Eu sinto falta. À noite, em casa, eu fico entediada.",
+    "Gui: Então vem treinar comigo amanhã! É ótimo para relaxar.",
+    "Nanda: Combinado! Amanhã eu vou."
+   ]
+  },
+  "pt.stim.b1-u2-forum": {
+   "setting": "Respuestas en un foro a la pregunta «¿Qué pasatiempo empezaste este año?».",
+   "lines": [
+    "Lívia: Comecei a fazer aulas de forró. Toda sexta eu saio para dançar!",
+    "Diego: Voltei a tocar violão depois de dez anos e estou adorando.",
+    "Sara: Me inscrevi num time de vôlei de praia. A gente treina no domingo de manhã.",
+    "Hugo: Parei de ver séries à noite. Agora eu leio antes de dormir e durmo melhor.",
+    "Bete: E eu ando muito entediada… Alguém tem uma ideia?"
+   ]
+  },
+  "pt.stim.b1-u2-corredora": {
+   "setting": "Una periodista entrevista a Marta, una corredora de Florianópolis.",
+   "lines": [
+    "Repórter: Marta, faz quanto tempo que você corre?",
+    "Marta: Faz dez anos. Comecei a correr depois que parei de fumar.",
+    "Repórter: E você treina todos os dias?",
+    "Marta: Não. Costumo treinar cinco vezes por semana, sempre cedo, na praia.",
+    "Repórter: Qual foi a corrida mais difícil?",
+    "Marta: Uma maratona em Porto Alegre. Choveu o tempo todo!",
+    "Repórter: E o que você faz para relaxar?",
+    "Marta: Toco violão e desenho. Ultimamente ando desenhando muito."
+   ]
+  }
+ }
+}

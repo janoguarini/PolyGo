@@ -1,0 +1,1705 @@
+{
+ "unit": "b1-u03",
+ "level": "B1",
+ "titleTarget": "Histórias",
+ "strings": [
+  {
+   "id": "e37795da1e",
+   "es": "Anécdotas",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Histórias"
+  },
+  {
+   "id": "c08ff3e60b",
+   "es": "Cuenta una anécdota en orden con el mais-que-perfeito (tinha saído, tinha esquecido) y los conectores del relato (naquele momento, assim que, logo depois, até que enfim), y reacciona a la historia de otra persona: que susto!, que engraçado!, que mico!",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "dd505631fc",
+   "es": "Puedes contar una anécdota en orden, decir qué ya había pasado antes de otro hecho y reaccionar a la historia de otra persona.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "12d0d23400",
+   "es": "Mais-que-perfeito composto · conectores del relato",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "75d0c881c1",
+   "es": "Para decir que algo ya había pasado antes de otro hecho pasado, el portugués usa tinha + participio, igual que el español «había + participio»: quando cheguei, o ônibus já tinha saído (cuando llegué, el autobús ya había salido). El participio regular termina en -ado (-ar) o en -ido (-er, -ir): passado, começado, esquecido, saído. Tinha no cambia con el participio y va con todas las personas: eu tinha, você tinha, a gente tinha. En textos formales también aparece havia saído, pero en el habla de Brasil se dice tinha. Para contar, el perfeito da los hechos (cheguei, liguei) y el imperfeito pinta la escena (eu estava ouvindo música, era tarde). Los conectores ordenan el relato: naquele momento (en ese momento), assim que (en cuanto, apenas; ¡no «así que»!), logo depois (justo después: logo es «enseguida», no «luego»), até que enfim (¡por fin!, muy usado como exclamación), y los que ya conoces: de repente, então, aí (muy coloquial: «y entonces») y no final.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "0de33083ce",
+   "es": "Cuando llegué, el autobús ya había salido.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Quando eu cheguei, o ônibus já tinha saído."
+  },
+  {
+   "id": "f5c39cd4f5",
+   "es": "En ese momento me di cuenta de que había olvidado la llave.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Naquele momento, me dei conta de que eu tinha esquecido a chave."
+  },
+  {
+   "id": "a4f4aeb2d7",
+   "es": "En cuanto llegué a casa, llamé a mi mamá.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Assim que eu cheguei em casa, liguei para a minha mãe."
+  },
+  {
+   "id": "24a8cb5e78",
+   "es": "la historia",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "a história"
+  },
+  {
+   "id": "4a94873991",
+   "es": "la anécdota",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "a história"
+  },
+  {
+   "id": "435e14399b",
+   "es": "La historia del metro fue muy graciosa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A história do metrô foi muito engraçada."
+  },
+  {
+   "id": "30b94ff555",
+   "es": "olvidarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "esquecer"
+  },
+  {
+   "id": "22f106cfb7",
+   "es": "Siempre me olvido la llave en casa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu sempre esqueço a chave em casa."
+  },
+  {
+   "id": "0fac35f568",
+   "es": "había olvidado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "tinha esquecido"
+  },
+  {
+   "id": "66ffd01a78",
+   "es": "me había olvidado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tinha esquecido"
+  },
+  {
+   "id": "a92a520eff",
+   "es": "Había olvidado el regalo en casa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu tinha esquecido o presente em casa."
+  },
+  {
+   "id": "2999f9db59",
+   "es": "había salido",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "tinha saído"
+  },
+  {
+   "id": "5a9ec4210c",
+   "es": "se había ido",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tinha saído"
+  },
+  {
+   "id": "5700ca9da6",
+   "es": "En ese momento me di cuenta de que estaba atrasada.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Naquele momento, me dei conta de que estava atrasada."
+  },
+  {
+   "id": "46882e9edd",
+   "es": "en ese momento",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "naquele momento"
+  },
+  {
+   "id": "16e76960a4",
+   "es": "en aquel momento",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "naquele momento"
+  },
+  {
+   "id": "825b491c43",
+   "es": "En ese momento oí un ruido en la cocina.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Naquele momento, ouvi um barulho na cozinha."
+  },
+  {
+   "id": "42c6395725",
+   "es": "¡por fin!",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "até que enfim"
+  },
+  {
+   "id": "de0ff9ecc4",
+   "es": "por fin",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "até que enfim"
+  },
+  {
+   "id": "322f73da29",
+   "es": "al fin",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "até que enfim"
+  },
+  {
+   "id": "7b3beca377",
+   "es": "¡Por fin llegaste!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Até que enfim você chegou!"
+  },
+  {
+   "id": "9e6eac1eed",
+   "es": "en cuanto, apenas",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "assim que"
+  },
+  {
+   "id": "5f593cb79b",
+   "es": "apenas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "assim que"
+  },
+  {
+   "id": "f8eed7490a",
+   "es": "tan pronto como",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "assim que"
+  },
+  {
+   "id": "a9a67bdfba",
+   "es": "justo después",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "logo depois"
+  },
+  {
+   "id": "6cc3f11d4c",
+   "es": "enseguida",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "logo depois"
+  },
+  {
+   "id": "845c7ad8d0",
+   "es": "inmediatamente después",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "logo depois"
+  },
+  {
+   "id": "03eccde3b1",
+   "es": "Justo después, el gato salió de la cocina.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Logo depois, o gato saiu da cozinha."
+  },
+  {
+   "id": "1d2b96e1fa",
+   "es": "equivocarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "errar"
+  },
+  {
+   "id": "d22c806645",
+   "es": "confundirse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "errar"
+  },
+  {
+   "id": "e2618ca48c",
+   "es": "Me equivoqué de estación y llegué tarde.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Eu errei a estação e cheguei atrasada."
+  },
+  {
+   "id": "52a9607760",
+   "es": "el susto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "o susto"
+  },
+  {
+   "id": "2fdef05f68",
+   "es": "Ayer me di un susto en el metro.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ontem eu levei um susto no metrô."
+  },
+  {
+   "id": "6ca12c9e04",
+   "es": "reírse",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "rir"
+  },
+  {
+   "id": "1df0606c44",
+   "es": "reír",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "rir"
+  },
+  {
+   "id": "7316d38a80",
+   "es": "Todos se rieron mucho de la historia.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Todo mundo riu muito da história."
+  },
+  {
+   "id": "793b15ccd3",
+   "es": "la sorpresa",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "a surpresa"
+  },
+  {
+   "id": "d1b0485627",
+   "es": "Mis amigos me dieron una sorpresa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Os meus amigos fizeram uma surpresa para mim."
+  },
+  {
+   "id": "880b541101",
+   "es": "avergonzado, con vergüenza",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "com vergonha"
+  },
+  {
+   "id": "21d386514c",
+   "es": "avergonzado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "com vergonha"
+  },
+  {
+   "id": "658180e743",
+   "es": "con vergüenza",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "com vergonha"
+  },
+  {
+   "id": "183952e971",
+   "es": "avergonzada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "com vergonha"
+  },
+  {
+   "id": "9248584ceb",
+   "es": "Me caí en la fiesta y me dio vergüenza.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Eu caí na festa e fiquei com vergonha."
+  },
+  {
+   "id": "fe2373b964",
+   "es": "hacer el ridículo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "pagar mico"
+  },
+  {
+   "id": "3b75fd566b",
+   "es": "quedar en ridículo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "pagar mico"
+  },
+  {
+   "id": "a313c1c078",
+   "es": "Me caí en la fiesta e hice el ridículo.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Eu caí na festa e paguei mico."
+  },
+  {
+   "id": "725a01deb2",
+   "es": "gracioso, chistoso",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "engraçado"
+  },
+  {
+   "id": "575a5b2f86",
+   "es": "gracioso",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "engraçado"
+  },
+  {
+   "id": "077bcd8051",
+   "es": "chistoso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "engraçado"
+  },
+  {
+   "id": "3e1ab0f835",
+   "es": "divertido",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "engraçado"
+  },
+  {
+   "id": "7a12a06fa4",
+   "es": "La historia fue muy graciosa.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "A história foi muito engraçada."
+  },
+  {
+   "id": "62568d37c5",
+   "es": "me pasó",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "aconteceu comigo"
+  },
+  {
+   "id": "4c70671fde",
+   "es": "me sucedió",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "aconteceu comigo"
+  },
+  {
+   "id": "d2adf97679",
+   "es": "me ocurrió",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "aconteceu comigo"
+  },
+  {
+   "id": "7eed64370e",
+   "es": "Esto me pasó el año pasado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Isso aconteceu comigo no ano passado."
+  },
+  {
+   "id": "1f9d91c8d8",
+   "es": "Já tinha saído",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "39b7259718",
+   "es": "Decir qué ya había pasado antes de otro hecho pasado con tinha + participio (tinha saído, tinha esquecido).",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "79f8b0f734",
+   "es": "Tinha + participio es el «había + participio» del español: quando eu cheguei, o ônibus já tinha saído. El participio regular termina en -ado o en -ido: passar → passado, começar → começado, esquecer → esquecido, sair → saído (con tilde, para que se lea sa-í-do). Ojo con esquecer: en portugués no lleva «se». El español dice «me olvidé la llave»; el portugués, eu esqueci a chave, y en el pasado anterior, eu tinha esquecido a chave. En los textos formales puedes leer havia saído, pero en el habla de Brasil se usa tinha.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1eeb1bb589",
+   "es": "Había olvidado la llave en casa.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Eu tinha esquecido a chave em casa."
+  },
+  {
+   "id": "1162c948be",
+   "es": "Dices qué ya había pasado con tinha + participio: tinha saído, tinha esquecido.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c3d19ffd3e",
+   "es": "Usas esquecer sin «se»: eu esqueci a chave.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "52deb77b23",
+   "es": "¿Qué significa «tinha esquecido»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5c1d4086a3",
+   "es": "olvidé",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2eb18452d5",
+   "es": "Después de tinha va el participio: tinha saído (había salido). Saiu es el perfeito («salió») y no puede ir después de tinha.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "saído"
+  },
+  {
+   "id": "fa5f4d7262",
+   "es": "¿Qué significa «esquecer»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "045c42e8a7",
+   "es": "salir",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8b636bcd46",
+   "es": "Ayer me olvidé el celular en el taxi.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ontem eu esqueci o celular no táxi."
+  },
+  {
+   "id": "0c58cf67d3",
+   "es": "Con eu, el perfeito es esqueci, sin «me»: el español dice «me olvidé el celular», el portugués «eu esqueci o celular». Esqueceu es la forma de você o ele.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "esqueci"
+  },
+  {
+   "id": "8d3a6bcf4a",
+   "es": "Lívia le cuenta a su compañero Caio por qué llegó tarde a una reunión en São Paulo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u3-metro"
+  },
+  {
+   "id": "c6dadba03a",
+   "es": "¿Qué le pasó a Lívia en el metro?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u3-metro"
+  },
+  {
+   "id": "4db279ab15",
+   "es": "Se pasó de su estación y después tomó el metro equivocado",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u3-metro"
+  },
+  {
+   "id": "17f00a7278",
+   "es": "Perdió el celular en el metro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5da3e18ec9",
+   "es": "El metro se detuvo una hora",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5cbcb5bfd8",
+   "es": "Se olvidó de la reunión",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a1a890012e",
+   "es": "Lívia cuenta: «me dei conta de que eu tinha passado a minha estação» y después «peguei o metrô errado de novo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u3-metro"
+  },
+  {
+   "id": "87452ae824",
+   "es": "¿Cómo estaba la reunión cuando Lívia llegó?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u3-metro"
+  },
+  {
+   "id": "5eeeac4ffe",
+   "es": "Ya había empezado",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u3-metro"
+  },
+  {
+   "id": "18e0b8e4b5",
+   "es": "Todavía no había empezado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "29bc0a40f0",
+   "es": "Ya había terminado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "34458fc9fd",
+   "es": "La habían cancelado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "546b1ca78b",
+   "es": "Lívia dice: «Até que enfim cheguei, mas a reunião já tinha começado» (ya había empezado).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u3-metro"
+  },
+  {
+   "id": "b8a3c2dd6e",
+   "es": "Cuando llegué, mi amiga ya había salido.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Quando eu cheguei, a minha amiga já tinha saído."
+  },
+  {
+   "id": "886f04e752",
+   "es": "¿Por qué no entraste a tu casa? (Responde que habías olvidado la llave.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Por que você não entrou em casa?"
+  },
+  {
+   "id": "04d2443df6",
+   "es": "Assim que, logo depois",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c93e530319",
+   "es": "Ordenar los hechos de una anécdota con naquele momento, assim que, logo depois, até que enfim y me dei conta.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3bfe38328e",
+   "es": "Los conectores ordenan una historia. Assim que es «en cuanto, apenas» (assim que cheguei = en cuanto llegué): no lo confundas con el «así que» español, que en portugués es então. Logo depois es «justo después»: logo significa «enseguida», no «luego» (el «luego» de «más tarde» es depois). Naquele momento (em + aquele) es «en ese momento», y até que enfim es «¡por fin!», después de una espera larga (até que enfim você chegou!). Para el momento en que entiendes algo, el portugués dice me dei conta (de que…), con el pronombre antes del verbo, como en el habla de Brasil; también se oye percebi que.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5971f9d3e0",
+   "es": "Ordenas un relato con assim que, naquele momento, logo depois y até que enfim.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "69f9e33473",
+   "es": "Dices cuándo entendiste algo con me dei conta de que…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e158aebb9d",
+   "es": "¿Qué significa «assim que»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9df4bcf815",
+   "es": "¿Qué significa «logo depois»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "49908a07e4",
+   "es": "mucho después",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a4842686b6",
+   "es": "Assim que = en cuanto: un hecho justo después del otro. Enquanto es «mientras» (para dos cosas a la vez, no para un hecho puntual como cheguei), y antes necesitaría «de» («antes de chegar»).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Assim que"
+  },
+  {
+   "id": "9b334e5063",
+   "es": "¿Qué significa «me dei conta»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "820ff1e955",
+   "es": "me olvidé",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4ee921c62b",
+   "es": "me reí",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "414350d000",
+   "es": "pagué la cuenta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "62ef06735a",
+   "es": "¡Por fin llegaste! Ya son las diez.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Até que enfim você chegou! Já são dez horas."
+  },
+  {
+   "id": "29a5b4ee0a",
+   "es": "Até que enfim = ¡por fin!, después de una espera larga. Assim que (en cuanto) y enquanto (mientras) unen dos oraciones («assim que você chegou, eu…»): solos no completan la frase.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Até que enfim"
+  },
+  {
+   "id": "1cfe68d97d",
+   "es": "Bia le escribe a su amiga Duda por WhatsApp.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u3-mensagem"
+  },
+  {
+   "id": "96b4accd9d",
+   "es": "¿Qué entendió Bia cuando llamó a Hugo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u3-mensagem"
+  },
+  {
+   "id": "201588131f",
+   "es": "Que el café era al día siguiente",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u3-mensagem"
+  },
+  {
+   "id": "aa18074dc8",
+   "es": "Que Hugo ya se había ido",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b4bb9efdc4",
+   "es": "Que Hugo estaba enfermo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "914b100097",
+   "es": "Que el café estaba cerrado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f0090d46f2",
+   "es": "Bia escribe: «Assim que liguei para ele, me dei conta do problema: o café era amanhã!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u3-mensagem"
+  },
+  {
+   "id": "57c751b7aa",
+   "es": "En cuanto salí de casa, me di cuenta de que había olvidado el celular.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Assim que saí de casa, me dei conta de que tinha esquecido o celular."
+  },
+  {
+   "id": "6590ca8c15",
+   "es": "¿Y después qué pasó? (Responde que justo después llegó el autobús.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "E depois, o que aconteceu?"
+  },
+  {
+   "id": "bdfa0d0bd7",
+   "es": "Que susto!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6149db9133",
+   "es": "Contar un susto o una sorpresa y decir que te equivocaste con errar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f891c7b9d3",
+   "es": "O susto es «el susto»; para decir «me asusté» lo más natural es levar um susto (eu levei um susto). A surpresa es «la sorpresa»: fazer uma surpresa para alguém, uma festa surpresa. Errar es «equivocarse», sin «se»: eu errei a estação (me equivoqué de estación), eu errei o dia. Y el participio errado sirve de adjetivo: peguei o ônibus errado (tomé el autobús equivocado). Para reaccionar a la historia de alguien: Nossa!, Que susto!, Poxa!",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9e653ab589",
+   "es": "Cuentas un susto (levei um susto) o una sorpresa (fizeram uma surpresa para mim).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d957d9e8b0",
+   "es": "Dices que te equivocaste con errar, sin «se»: eu errei o dia.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fc1f765160",
+   "es": "¿Qué significa «o susto»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "57bbf7d77a",
+   "es": "la vergüenza",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3a61142fe7",
+   "es": "¿Qué significa «errar»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a23557c645",
+   "es": "asustarse",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3a10519454",
+   "es": "Errar no lleva «se»: eu errei a estação = me equivoqué de estación. Me errei no existe; errou es la forma de você o ele.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "errei"
+  },
+  {
+   "id": "5bcd177fac",
+   "es": "¡Mis amigos me hicieron una fiesta sorpresa!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Os meus amigos fizeram uma festa surpresa para mim!"
+  },
+  {
+   "id": "358739336a",
+   "es": "Uma festa surpresa es una fiesta sorpresa, como en español. Susto es el miedo de un momento, no una fiesta.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "surpresa"
+  },
+  {
+   "id": "134fffa673",
+   "es": "Dos compañeros de trabajo en Fortaleza: Rafael le cuenta a Joana el susto de la noche anterior.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u3-susto"
+  },
+  {
+   "id": "b40c288816",
+   "es": "Rafael",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.b1-u3-susto"
+  },
+  {
+   "id": "0a80848ad8",
+   "es": "¿Qué oyó Rafael cuando llegó a su casa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u3-susto"
+  },
+  {
+   "id": "fbce26d18d",
+   "es": "Un ruido en la cocina",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u3-susto"
+  },
+  {
+   "id": "8c694971c8",
+   "es": "A su hermano en la sala",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "19f0057c9b",
+   "es": "Música en la casa del vecino",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a0772dd53c",
+   "es": "El celular en la cocina",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "63e104f342",
+   "es": "Rafael cuenta: «Assim que cheguei em casa, à noite, ouvi um barulho na cozinha».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u3-susto"
+  },
+  {
+   "id": "18c4cc6a72",
+   "es": "¿Quién estaba en la cocina?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u3-susto"
+  },
+  {
+   "id": "a2fad85e37",
+   "es": "El gato del vecino",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u3-susto"
+  },
+  {
+   "id": "d4a95cc8af",
+   "es": "Su hermano",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "140faa17d5",
+   "es": "Un ladrón",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "adee7aa75b",
+   "es": "El vecino",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bd6c5b2324",
+   "es": "Rafael dice: «Logo depois, o gato do vizinho saiu da cozinha!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u3-susto"
+  },
+  {
+   "id": "10e4dfc3cd",
+   "es": "¿Por qué pudo entrar el gato?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u3-susto"
+  },
+  {
+   "id": "dd93d26bef",
+   "es": "Porque Rafael había dejado la ventana de la cocina abierta",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u3-susto"
+  },
+  {
+   "id": "8489b6e81a",
+   "es": "Porque Rafael había dejado la puerta abierta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bdbb6855bb",
+   "es": "Porque el vecino tenía la llave",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3a41b21016",
+   "es": "Porque el hermano de Rafael lo dejó entrar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bf72e1de54",
+   "es": "Rafael explica: «Eu tinha esquecido a janela da cozinha aberta» (había olvidado la ventana abierta).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u3-susto"
+  },
+  {
+   "id": "3857910e8c",
+   "es": "¡Qué susto! Me equivoqué de autobús.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Que susto! Eu peguei o ônibus errado."
+  },
+  {
+   "id": "adea8d6138",
+   "es": "¿Qué pasó en tu cumpleaños? (Responde que tus amigos te hicieron una sorpresa.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que aconteceu no seu aniversário?"
+  },
+  {
+   "id": "7608e3ba21",
+   "es": "Que mico!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "cf633bab91",
+   "es": "Contar un momento de vergüenza y reaccionar a una historia graciosa con rir, engraçado, pagar mico y com vergonha.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c1ed5a22ed",
+   "es": "Engraçado es «gracioso, chistoso» (falso amigo: no tiene nada que ver con la grasa): que engraçado!, uma história engraçada. Rir es «reírse», sin «se»: eu ri muito, todo mundo riu de mim (todos se rieron de mí). Pagar mico es una expresión coloquial de Brasil: «hacer el ridículo» (paguei mico na festa), y Que mico! es «¡qué papelón, qué vergüenza!». Ficar com vergonha es «darle vergüenza a uno, avergonzarse»: fiquei com vergonha.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "cdb06a05be",
+   "es": "Todos se rieron de mí.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Todo mundo riu de mim."
+  },
+  {
+   "id": "80c6d05ba0",
+   "es": "Cuentas un momento de vergüenza con paguei mico y fiquei com vergonha.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "aba9273c69",
+   "es": "Usas rir sin «se» (eu ri muito) y engraçado para lo gracioso.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b8c3d907ce",
+   "es": "¿Qué significa «engraçado»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4279d6cf55",
+   "es": "grasoso",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f75d2b1b28",
+   "es": "¿Qué significa «pagar mico»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "56c8a9f74b",
+   "es": "pagar la cuenta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "708b52f60b",
+   "es": "comprar un mono",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b2d3f48c69",
+   "es": "ahorrar dinero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "419eb34ea9",
+   "es": "Me reí mucho con la película.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu ri muito com o filme."
+  },
+  {
+   "id": "1566c176f9",
+   "es": "Rir no lleva «se»: eu ri muito = me reí mucho. Me ri es un calco del español; riu es la forma de você o ele.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ri"
+  },
+  {
+   "id": "4dade11cd7",
+   "es": "Ficar com vergonha = avergonzarse, darle vergüenza a uno. Engraçado es un adjetivo («gracioso») y no va después de com; ficar com surpresa no se dice.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vergonha"
+  },
+  {
+   "id": "04251c77aa",
+   "es": "Una publicación en un blog sobre una boda en Ouro Preto.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u3-casamento"
+  },
+  {
+   "id": "7e1c705cfc",
+   "es": "¿Qué se había olvidado la autora en su casa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u3-casamento"
+  },
+  {
+   "id": "643fef8734",
+   "es": "El regalo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u3-casamento"
+  },
+  {
+   "id": "82a9fd75f5",
+   "es": "Las llaves de la posada",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5edb08e5c3",
+   "es": "El vestido para la fiesta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d2b06f05cd",
+   "es": "La autora escribe: «me dei conta de que eu tinha esquecido o presente em casa». O presente es el regalo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u3-casamento"
+  },
+  {
+   "id": "05f05d6620",
+   "es": "¿Por qué se rieron todos la primera vez?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u3-casamento"
+  },
+  {
+   "id": "6e136ce249",
+   "es": "Porque la autora se cayó bailando",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u3-casamento"
+  },
+  {
+   "id": "31c98015d3",
+   "es": "Porque la novia contó un chiste",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f5599183b4",
+   "es": "Porque la autora llegó tarde",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cfec922de9",
+   "es": "Porque el novio se cayó",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bf7cd05c76",
+   "es": "La autora cuenta: «fui dançar e caí no chão! Todo mundo riu, e eu fiquei com vergonha».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u3-casamento"
+  },
+  {
+   "id": "b13d9b45ea",
+   "es": "¿Alguna vez hiciste el ridículo? (Responde que sí, que te caíste en una fiesta.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você já pagou mico?"
+  },
+  {
+   "id": "26fd60f0dd",
+   "es": "Aconteceu comigo",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "60b37b7855",
+   "es": "Entender y contar una anécdota completa, en orden, con tinha + participio y los conectores del relato.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b65be302c0",
+   "es": "Para empezar una anécdota: aconteceu comigo («me pasó»; el español dice «me pasó», el portugués «aconteceu comigo», con la persona después del verbo) o você não vai acreditar (no vas a creer). Después: la escena en imperfeito (eu estava no metrô), los hechos en perfeito (desci, peguei), lo que ya había pasado con tinha + participio (a reunião já tinha começado) y los conectores para ordenar: naquele momento, assim que, logo depois, até que enfim, no final.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9335af9cb0",
+   "es": "Me pasó algo muy gracioso en el metro.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Aconteceu comigo uma coisa muito engraçada no metrô."
+  },
+  {
+   "id": "ae5b2d6d06",
+   "es": "Por fin llegué, pero la reunión ya había empezado.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Até que enfim cheguei, mas a reunião já tinha começado."
+  },
+  {
+   "id": "37159e9c5d",
+   "es": "Empiezas una anécdota con aconteceu comigo o você não vai acreditar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "669d15fd24",
+   "es": "Cuentas una historia en orden: escena, hechos, lo que ya había pasado y el final.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "500397e882",
+   "es": "¿Qué significa «aconteceu comigo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0c3535b368",
+   "es": "me acompañó",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e2eb4ead66",
+   "es": "te pasó",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "60e897ff4f",
+   "es": "me contó",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "955243c9cd",
+   "es": "¿Cómo reacciona Caio a la historia de Lívia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u3-metro"
+  },
+  {
+   "id": "73fa25cf95",
+   "es": "Le parece muy graciosa y le dice que hizo el ridículo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u3-metro"
+  },
+  {
+   "id": "650b535ff8",
+   "es": "Se enoja porque ella llegó tarde",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "296ef2a13b",
+   "es": "Le da miedo el metro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "13a2c927c0",
+   "es": "No le cree",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3ad4dd4b2c",
+   "es": "Caio dice: «Que engraçado! Você pagou mico!», y Lívia responde «Paguei!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u3-metro"
+  },
+  {
+   "id": "ba54b2a546",
+   "es": "¿Cuánto tiempo esperó Bia en el café?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u3-mensagem"
+  },
+  {
+   "id": "6187af9a6c",
+   "es": "Media hora",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u3-mensagem"
+  },
+  {
+   "id": "350ffe3fb9",
+   "es": "No esperó: Hugo ya estaba",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "25a93baad5",
+   "es": "Bia escribe: «Fiquei lá meia hora, e nada do Hugo». Después explica: «Eu errei o dia».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u3-mensagem"
+  },
+  {
+   "id": "817df07718",
+   "es": "Cuando llegué a la fiesta, todos ya se habían ido.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quando cheguei à festa, todo mundo já tinha saído."
+  },
+  {
+   "id": "094ac18872",
+   "es": "El pasado anterior se forma con el imperfeito de ter: tinha saído (había salido). Todo mundo va en singular, como «todo el mundo». Teve es el perfeito («tuvo») y no forma tiempos compuestos; tem es presente.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tinha"
+  },
+  {
+   "id": "5d4527c46b",
+   "es": "Me di cuenta de que había olvidado el celular.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu me dei conta de que tinha esquecido o celular."
+  },
+  {
+   "id": "8f3208ae5b",
+   "es": "¿Cómo terminó la fiesta para la autora?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u3-casamento"
+  },
+  {
+   "id": "20ba19903f",
+   "es": "Bien: la novia también se cayó y todos se rieron juntos",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u3-casamento"
+  },
+  {
+   "id": "1d7e3c4582",
+   "es": "Mal: se fue temprano con vergüenza",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6d18b76088",
+   "es": "Se peleó con su prima",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "636b7683b7",
+   "es": "Volvió a su casa a buscar el regalo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ba2e68bac2",
+   "es": "La autora escribe: «logo depois a noiva também caiu, e a gente riu muito juntos» y «foi a festa mais engraçada do ano».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u3-casamento"
+  },
+  {
+   "id": "fe9359c709",
+   "es": "¿Y entonces qué pasó? (Responde que en cuanto llegaste, te diste cuenta de que habías olvidado el celular.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "E aí, o que aconteceu?"
+  },
+  {
+   "id": "85c6caddef",
+   "es": "Una anécdota graciosa",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "fcbe862246",
+   "es": "Cuenta una anécdota graciosa (real o inventada) en orden: dónde estabas, qué pasó y cómo terminó. Di qué ya había pasado antes con tinha + participio (tinha saído, tinha esquecido) y ordena los hechos con conectores (assim que, naquele momento, logo depois, até que enfim, no final).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "b006b02178",
+   "es": "Usas tinha + participio (tinha saído, tinha esquecido…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "29752537f6",
+   "es": "Ordenas el relato con un conector (assim que, naquele momento, logo depois, até que enfim…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "4f70143f4e",
+   "es": "Uso tinha + participio para lo que ya había pasado (tinha esquecido, tinha marcado).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "a9ddf54735",
+   "es": "Ordeno los hechos con conectores: assim que, naquele momento, logo depois, no final.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "63f9898169",
+   "es": "Uso esquecer, rir y errar sin «se»: eu esqueci, eu ri, eu errei.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "pt.stim.b1-u3-metro": {
+   "setting": "Lívia le cuenta a su compañero Caio por qué llegó tarde a una reunión en São Paulo.",
+   "lines": [
+    "Caio: Lívia, por que você chegou tão atrasada na reunião ontem?",
+    "Lívia: Você não vai acreditar. Aconteceu comigo uma coisa muito engraçada no metrô.",
+    "Caio: Conta! O que aconteceu?",
+    "Lívia: Eu estava ouvindo música, bem tranquila. Aí, naquele momento, me dei conta de que eu tinha passado a minha estação.",
+    "Caio: Poxa! E o que você fez?",
+    "Lívia: Desci na próxima estação, mas peguei o metrô errado de novo!",
+    "Caio: Que engraçado! Você pagou mico!",
+    "Lívia: Paguei! Até que enfim cheguei, mas a reunião já tinha começado. Todo mundo riu de mim."
+   ]
+  },
+  "pt.stim.b1-u3-mensagem": {
+   "setting": "Bia le escribe a su amiga Duda por WhatsApp.",
+   "lines": [
+    "Amiga, você não vai acreditar no que aconteceu comigo hoje!",
+    "Eu tinha marcado um café com o Hugo às quatro, lembra?",
+    "Saí do trabalho correndo e cheguei ao café na hora certa.",
+    "Fiquei lá meia hora, e nada do Hugo.",
+    "Assim que liguei para ele, me dei conta do problema: o café era amanhã!",
+    "Eu errei o dia. Que mico!",
+    "No final, eu ri muito da história."
+   ]
+  },
+  "pt.stim.b1-u3-susto": {
+   "setting": "Dos compañeros de trabajo en Fortaleza: Rafael le cuenta a Joana el susto de la noche anterior.",
+   "lines": [
+    "Joana: Rafael, tudo bem? Você está com cara de cansado.",
+    "Rafael: Ontem eu levei um susto!",
+    "Joana: Nossa! O que aconteceu?",
+    "Rafael: Eu tinha saído de casa cedo para ir à praia. Assim que cheguei em casa, à noite, ouvi um barulho na cozinha.",
+    "Joana: E aí? Quem era?",
+    "Rafael: Naquele momento, peguei o celular para ligar para o meu irmão. Logo depois, o gato do vizinho saiu da cozinha!",
+    "Joana: Que engraçado! E por onde ele entrou?",
+    "Rafael: Eu tinha esquecido a janela da cozinha aberta. Agora eu rio, mas na hora levei um susto!"
+   ]
+  },
+  "pt.stim.b1-u3-casamento": {
+   "setting": "Una publicación en un blog sobre una boda en Ouro Preto.",
+   "lines": [
+    "No sábado passado, fui ao casamento da minha prima em Ouro Preto.",
+    "A festa era numa pousada bonita, e todo mundo estava muito feliz.",
+    "Quando cheguei, me dei conta de que eu tinha esquecido o presente em casa.",
+    "Depois, na festa, fui dançar e caí no chão!",
+    "Todo mundo riu, e eu fiquei com vergonha.",
+    "Mas logo depois a noiva também caiu, e a gente riu muito juntos.",
+    "No final, foi a festa mais engraçada do ano."
+   ]
+  }
+ }
+}

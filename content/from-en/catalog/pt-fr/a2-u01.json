@@ -1,0 +1,1505 @@
+{
+ "unit": "a2-u01",
+ "level": "A2",
+ "titleTarget": "O fim de semana",
+ "strings": [
+  {
+   "id": "bfbba2d9bd",
+   "es": "¿Qué hiciste el fin de semana?",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "O fim de semana"
+  },
+  {
+   "id": "b39151541a",
+   "es": "El pretérito perfeito de los verbos regulares (falei, comi, saí), ontem, a semana passada, já y ainda não.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "274c8beb35",
+   "es": "Puedes contar qué hiciste ayer o el fin de semana, preguntarle a otro qué hizo y decir lo que ya hiciste y lo que todavía no.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "f768d35005",
+   "es": "Pretérito perfeito regular",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "3ee4689bf9",
+   "es": "Para acciones terminadas. -ar: eu falei, você / ele falou, nós falamos, eles falaram. -er: eu comi, ele comeu, nós comemos, eles comeram. -ir: eu saí, ele saiu, nós saímos, eles saíram. Ojo: con -ar, nós falamos es igual en presente y en pasado. Já es «ya» y ainda não, «todavía no».",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "12d2d53ca2",
+   "es": "Ayer trabajé hasta tarde.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ontem eu trabalhei até tarde."
+  },
+  {
+   "id": "ddce8965f5",
+   "es": "¿Ya comiste?",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Você já comeu?"
+  },
+  {
+   "id": "8216614caa",
+   "es": "El sábado ellos salieron.",
+   "kinds": [
+    "example"
+   ],
+   "target": "No sábado eles saíram."
+  },
+  {
+   "id": "7fba6b396b",
+   "es": "ayer",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ontem"
+  },
+  {
+   "id": "43ce59b46e",
+   "es": "Ayer estudié mucho.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ontem eu estudei muito."
+  },
+  {
+   "id": "5fd14e2dd9",
+   "es": "anoche",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ontem à noite"
+  },
+  {
+   "id": "46c4c0c820",
+   "es": "ayer a la noche",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ontem à noite"
+  },
+  {
+   "id": "3282ebfc21",
+   "es": "ayer por la noche",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ontem à noite"
+  },
+  {
+   "id": "0e52ea4d7b",
+   "es": "Anoche salí.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ontem à noite eu saí."
+  },
+  {
+   "id": "b45e773796",
+   "es": "la semana pasada",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "semana passada"
+  },
+  {
+   "id": "11b30ed799",
+   "es": "semana pasada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "semana passada"
+  },
+  {
+   "id": "b934394414",
+   "es": "La semana pasada trabajé mucho.",
+   "kinds": [
+    "word.example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Na semana passada eu trabalhei muito."
+  },
+  {
+   "id": "6663103a3e",
+   "es": "ya",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "já"
+  },
+  {
+   "id": "3507791f4a",
+   "es": "todavía no",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ainda não"
+  },
+  {
+   "id": "8545a59c5e",
+   "es": "aún no",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ainda não"
+  },
+  {
+   "id": "b355beeff6",
+   "es": "Todavía no estudié.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ainda não estudei."
+  },
+  {
+   "id": "c84e826487",
+   "es": "hablé",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "falei"
+  },
+  {
+   "id": "4f3e89a70f",
+   "es": "Ayer hablé con mi mamá.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ontem eu falei com a minha mãe."
+  },
+  {
+   "id": "d04abca028",
+   "es": "habló / hablaste (con você)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "falou"
+  },
+  {
+   "id": "87d25bdc6b",
+   "es": "habló",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "falou"
+  },
+  {
+   "id": "156ab18031",
+   "es": "hablaste",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "falou"
+  },
+  {
+   "id": "e887a94dab",
+   "es": "¿Hablaste con él?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Você falou com ele?"
+  },
+  {
+   "id": "b2541a6c9d",
+   "es": "trabajé",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "trabalhei"
+  },
+  {
+   "id": "3337040f2b",
+   "es": "Trabajé hasta tarde.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Trabalhei até tarde."
+  },
+  {
+   "id": "def25e5a93",
+   "es": "estudié",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "estudei"
+  },
+  {
+   "id": "da6ee4bdde",
+   "es": "Estudié todo el día.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Estudei o dia todo."
+  },
+  {
+   "id": "6c84c0e820",
+   "es": "jugué",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "joguei"
+  },
+  {
+   "id": "945b5bd2e0",
+   "es": "El sábado jugué al fútbol.",
+   "kinds": [
+    "word.example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "No sábado eu joguei futebol."
+  },
+  {
+   "id": "b212373660",
+   "es": "comí",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "comi"
+  },
+  {
+   "id": "d3c7dbb521",
+   "es": "Comí una pizza.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Comi uma pizza."
+  },
+  {
+   "id": "7ed30049d2",
+   "es": "comió / comiste (con você)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "comeu"
+  },
+  {
+   "id": "f8626f3dc1",
+   "es": "comió",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "comeu"
+  },
+  {
+   "id": "23088df05e",
+   "es": "comiste",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "comeu"
+  },
+  {
+   "id": "b014319ab6",
+   "es": "bebí / tomé (una bebida)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "bebi"
+  },
+  {
+   "id": "acd6b30019",
+   "es": "bebí",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "bebi"
+  },
+  {
+   "id": "6bd0526ee0",
+   "es": "Tomé mucha agua.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Bebi muita água."
+  },
+  {
+   "id": "f96029b273",
+   "es": "salí",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "saí"
+  },
+  {
+   "id": "7e2755ffd9",
+   "es": "Anoche salí con amigos.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Ontem à noite eu saí com amigos."
+  },
+  {
+   "id": "b2ea11b32e",
+   "es": "salió / saliste (con você)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "saiu"
+  },
+  {
+   "id": "2b0a6ed7bf",
+   "es": "salió",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "saiu"
+  },
+  {
+   "id": "16028968c4",
+   "es": "saliste",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "saiu"
+  },
+  {
+   "id": "fae538225b",
+   "es": "Ella salió temprano.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ela saiu cedo."
+  },
+  {
+   "id": "77f24adc45",
+   "es": "dormí",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "dormi"
+  },
+  {
+   "id": "086cc32280",
+   "es": "Dormí hasta el mediodía.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Dormi até meio-dia."
+  },
+  {
+   "id": "f157c52e14",
+   "es": "vi / miré (una película, la tele)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "assisti"
+  },
+  {
+   "id": "c0ff93ea89",
+   "es": "vi",
+   "kinds": [
+    "word.accepted",
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "assisti"
+  },
+  {
+   "id": "fe31c66b11",
+   "es": "miré",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "assisti"
+  },
+  {
+   "id": "a58e372477",
+   "es": "Vi una película buenísima.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Assisti a um filme ótimo."
+  },
+  {
+   "id": "bdadc8b14d",
+   "es": "Ontem eu trabalhei",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6a778e9999",
+   "es": "Contar qué hiciste ayer con verbos en -ar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "604b4af4c7",
+   "es": "El pretérito perfeito cuenta acciones terminadas. Los verbos en -ar hacen eu -ei y você / ele -ou: falar → eu falei, ele falou; trabalhar → trabalhei, trabalhou. Ontem es «ayer».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8b80155019",
+   "es": "¿Hablaste con la profesora?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Você falou com a professora?"
+  },
+  {
+   "id": "a617001dd8",
+   "es": "Cuentas qué hiciste con -ei: falei, trabalhei.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "654c15cb23",
+   "es": "Preguntas con -ou: você falou?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1a08b1a17d",
+   "es": "¿Qué significa «ontem»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "63936163c0",
+   "es": "¿Qué significa «trabalhei»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d497843233",
+   "es": "Pasado de eu en -ar: -ei → falei.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "falei"
+  },
+  {
+   "id": "d047f10ba5",
+   "es": "¿Hablaste con Fábio ayer?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você falou com o Fábio ontem?"
+  },
+  {
+   "id": "802d92a4b0",
+   "es": "Pasado de você / ele en -ar: -ou → falou.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "falou"
+  },
+  {
+   "id": "e962c63a6f",
+   "es": "Jogar → joguei: se agrega u para conservar el sonido de la g.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "joguei"
+  },
+  {
+   "id": "2d087577b2",
+   "es": "estudar",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "O que você fez ontem? (estudar)"
+  },
+  {
+   "id": "c12cf26371",
+   "es": "¿Qué hiciste ayer? (Responde que estudiaste mucho.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que você fez ontem? (estudar)"
+  },
+  {
+   "id": "ca09c8e535",
+   "es": "Ayer hablé con mi papá.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ontem eu falei com o meu pai."
+  },
+  {
+   "id": "db5ddbfd64",
+   "es": "Comi, bebi, saí",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2cb513f5f7",
+   "es": "Contar qué hiciste con verbos en -er y en -ir.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c4787c962d",
+   "es": "En -er y en -ir, eu termina en -i: comi, bebi, saí, dormi. Con você / ele: comeu, bebeu, saiu, dormiu. Assistir a es «ver» una película o la tele: assisti a um filme.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "343f338f1e",
+   "es": "¿Comiste la pizza?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Você comeu a pizza?"
+  },
+  {
+   "id": "b3e1066b61",
+   "es": "Cuentas con -i: comi, saí, dormi.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ab03b5e26a",
+   "es": "Preguntas con -eu / -iu: você comeu? você saiu?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "120e6d6006",
+   "es": "¿Qué significa «ontem à noite»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e10d5578d4",
+   "es": "esta noche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "39831850f2",
+   "es": "¿Qué significa «saí»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c721ce5f76",
+   "es": "salgo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2a34118765",
+   "es": "Comí una pizza ayer.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu comi uma pizza ontem."
+  },
+  {
+   "id": "0cfebb0757",
+   "es": "Lia salió temprano hoy.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A Lia saiu cedo hoje."
+  },
+  {
+   "id": "1f00a3576a",
+   "es": "Pasado de ela en -ir: -iu → saiu.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "saiu"
+  },
+  {
+   "id": "87d062581b",
+   "es": "Ayer vi una película buenísima.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ontem eu assisti a um filme ótimo."
+  },
+  {
+   "id": "6a870ad0c5",
+   "es": "Ver una película: assistir a → eu assisti a um filme.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "assisti"
+  },
+  {
+   "id": "573bafe68c",
+   "es": "Tomé mucha agua después del fútbol.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu bebi muita água depois do futebol."
+  },
+  {
+   "id": "ebb92877a5",
+   "es": "El domingo dormí hasta el mediodía.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "No domingo eu dormi até meio-dia."
+  },
+  {
+   "id": "7401e89783",
+   "es": "¿Saliste anoche? (Responde que no, que te quedaste: viste una película.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você saiu ontem à noite?"
+  },
+  {
+   "id": "6e712af867",
+   "es": "Como foi o fim de semana?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3f196897b5",
+   "es": "Preguntar y contar cómo fue el fin de semana.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1dcf3be51b",
+   "es": "Como foi o fim de semana? es la pregunta de cada lunes («¿cómo fue el fin de semana?»). Se responde con el perfeito: joguei futebol, dormi muito, a gente comeu uma pizza.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "cb9e80c692",
+   "es": "¿Cómo fue el fin de semana? — ¡Buenísimo!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Como foi o fim de semana? — Ótimo!"
+  },
+  {
+   "id": "31c90efb48",
+   "es": "El sábado comimos una pizza.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "No sábado a gente comeu uma pizza."
+  },
+  {
+   "id": "e51f041efc",
+   "es": "Preguntas cómo fue el fin de semana.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9e59087e77",
+   "es": "Cuentas varias cosas en orden.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "058ad47df9",
+   "es": "Lunes por la mañana, en la oficina.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u1-segunda"
+  },
+  {
+   "id": "195d0f538f",
+   "es": "Renata",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a2-u1-segunda"
+  },
+  {
+   "id": "2a40d1af79",
+   "es": "Fábio",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a2-u1-segunda"
+  },
+  {
+   "id": "d76e3139a4",
+   "es": "¿Qué hizo Fábio el sábado?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u1-segunda"
+  },
+  {
+   "id": "f502c5a753",
+   "es": "Jugó al fútbol y después comió pizza",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u1-segunda"
+  },
+  {
+   "id": "07c626f25f",
+   "es": "Durmió hasta el mediodía",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "45a62fa7e1",
+   "es": "Estudió todo el día",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "093aafd38b",
+   "es": "Vio una película con amigos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "777a38b2b3",
+   "es": "Fábio dice: «No sábado eu joguei futebol… e depois a gente comeu uma pizza».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u1-segunda"
+  },
+  {
+   "id": "2376f736df",
+   "es": "¿Qué hizo el domingo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u1-segunda"
+  },
+  {
+   "id": "e58a2b3594",
+   "es": "Durmió hasta el mediodía y vio una película",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u1-segunda"
+  },
+  {
+   "id": "4b1fb83b57",
+   "es": "Jugó al fútbol",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "08cdb137a6",
+   "es": "Estudió para una prueba",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8f688b4e3f",
+   "es": "Salió con amigos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fb4b8cfb06",
+   "es": "Fábio dice: «No domingo eu dormi até meio-dia e assisti a um filme».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u1-segunda"
+  },
+  {
+   "id": "317648b668",
+   "es": "¿Por qué Renata estudió todo el día?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u1-segunda"
+  },
+  {
+   "id": "110e46d23a",
+   "es": "Porque tiene una prueba mañana",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u1-segunda"
+  },
+  {
+   "id": "96b4daaf65",
+   "es": "Porque no tiene trabajo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9c1c1d6994",
+   "es": "Porque le gusta estudiar el domingo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4296617b28",
+   "es": "Porque tuvo una prueba el sábado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8ba0a5cdd2",
+   "es": "Renata dice: «Eu estudei o dia todo. Tenho prova amanhã!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u1-segunda"
+  },
+  {
+   "id": "a0b8669fb2",
+   "es": "A gente lleva el verbo como ele: a gente comeu.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "comeu"
+  },
+  {
+   "id": "a7c2aaaace",
+   "es": "¿Con quién saliste el sábado?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você saiu com quem no sábado?"
+  },
+  {
+   "id": "5293c87057",
+   "es": "¿Jugaste al fútbol el sábado?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você jogou futebol no sábado?"
+  },
+  {
+   "id": "214c301d27",
+   "es": "dormir muito",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "Como foi o seu domingo? (dormir muito)"
+  },
+  {
+   "id": "205156005f",
+   "es": "¿Cómo fue tu domingo? (Responde que dormiste mucho.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Como foi o seu domingo? (dormir muito)"
+  },
+  {
+   "id": "f3221f329d",
+   "es": "Já ou ainda não?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "bd48fac313",
+   "es": "Decir lo que ya hiciste y lo que todavía no.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d8be0eaf3f",
+   "es": "Já es «ya»: você já comeu? En la respuesta se repite el verbo: já, comi! «Todavía no» es ainda não: ainda não comi. En portugués no hace falta otro tiempo verbal: alcanza con el perfeito.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e6af6fb481",
+   "es": "¿Ya hablaste con mamá? — ¡Sí, ya!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Você já falou com a mamãe? — Já!"
+  },
+  {
+   "id": "122cd2a426",
+   "es": "Todavía no comí nada hoy.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ainda não comi nada hoje."
+  },
+  {
+   "id": "5ea0f061c4",
+   "es": "Preguntas con já: você já comeu?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "459cdc8b9b",
+   "es": "Respondes ainda não + perfeito.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "10ccd09c9e",
+   "es": "¿Qué significa «ainda não»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f2ca158b12",
+   "es": "nunca",
+   "kinds": [
+    "exercise.option",
+    "word.translation"
+   ]
+  },
+  {
+   "id": "7fa2cb032d",
+   "es": "ahora no",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ceaf8eb1c3",
+   "es": "¿Qué significa «comeu»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ea3dc747f1",
+   "es": "como",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b36b8d0c3a",
+   "es": "comemos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a37a7582b0",
+   "es": "¿Ya hablaste con ella? — ¡Sí!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você já falou com ela? — Já!"
+  },
+  {
+   "id": "7bb442881d",
+   "es": "Todavía no estudié para la prueba.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ainda não estudei para a prova."
+  },
+  {
+   "id": "51e2742f39",
+   "es": "Camila le escribe a su hermano un domingo por la noche.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u1-mensagem"
+  },
+  {
+   "id": "2eb31ea4b1",
+   "es": "¿Qué le pregunta Camila a su hermano primero?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u1-mensagem"
+  },
+  {
+   "id": "badb3f3118",
+   "es": "Si ya habló con la mamá",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u1-mensagem"
+  },
+  {
+   "id": "c40ac6e1c7",
+   "es": "Si ya comió",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ebf849a06f",
+   "es": "Si salió anoche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e053c0fe44",
+   "es": "Dónde está la mamá",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2649758778",
+   "es": "Camila escribe: «Você já falou com a mamãe hoje?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u1-mensagem"
+  },
+  {
+   "id": "eabe1a4d38",
+   "es": "¿Qué hizo Camila anoche?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u1-mensagem"
+  },
+  {
+   "id": "6e2a15570b",
+   "es": "Salió con Lia y volvió tarde",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u1-mensagem"
+  },
+  {
+   "id": "6ef703be40",
+   "es": "Llamó a su mamá",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fc0878ff9d",
+   "es": "Comió con su hermano",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e4a0fa0f12",
+   "es": "Se quedó en casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e25c61912e",
+   "es": "Escribe: «Ontem à noite eu saí com a Lia e a gente voltou tarde».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u1-mensagem"
+  },
+  {
+   "id": "344d9c1c79",
+   "es": "¿Qué propone al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u1-mensagem"
+  },
+  {
+   "id": "e1d732d72e",
+   "es": "Cenar juntos, porque todavía no comió",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u1-mensagem"
+  },
+  {
+   "id": "fb41ac4b8c",
+   "es": "Llamar a la mamá",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c346fdf9b9",
+   "es": "Salir con Lia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "05e2c5492b",
+   "es": "Ver una película",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4df29a795e",
+   "es": "El mensaje dice: «Ainda não comi nada hoje! Vamos jantar juntos?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u1-mensagem"
+  },
+  {
+   "id": "1412e32c1b",
+   "es": "¿Ya almorzaste? (Responde que todavía no.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você já almoçou?"
+  },
+  {
+   "id": "909910677a",
+   "es": "A semana passada",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a585cf58ee",
+   "es": "Contar qué hicieron varias personas y cuándo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "eaf2372bf0",
+   "es": "En plural: nós falamos, comemos, saímos; eles falaram, comeram, saíram. A semana passada es «la semana pasada»: na semana passada.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "23bed2430c",
+   "es": "La semana pasada trabajamos mucho.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Na semana passada nós trabalhamos muito."
+  },
+  {
+   "id": "91af6354d5",
+   "es": "Ellos salieron tarde ayer.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Eles saíram tarde ontem."
+  },
+  {
+   "id": "56c5d8d29a",
+   "es": "Cuentas en plural: falamos, falaram.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "65d1277e1c",
+   "es": "Ubicas en el tiempo: ontem, na semana passada.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a1a82f2063",
+   "es": "¿Qué significa «semana passada»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "658a7b3f1e",
+   "es": "la semana que viene",
+   "kinds": [
+    "exercise.option",
+    "word.translation"
+   ]
+  },
+  {
+   "id": "cb37729cfa",
+   "es": "el fin de semana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7a9b0bd0e2",
+   "es": "Semana es femenino: a semana passada.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "passada"
+  },
+  {
+   "id": "3fe2cc1f1f",
+   "es": "Ayer ellos comieron una pizza.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ontem eles comeram uma pizza."
+  },
+  {
+   "id": "6930e004bd",
+   "es": "Con eles en -er: -eram → comeram.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "comeram"
+  },
+  {
+   "id": "c87baa0d95",
+   "es": "Una publicación sobre un fin de semana largo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u1-feriado"
+  },
+  {
+   "id": "9780b55d94",
+   "es": "¿Por qué Márcio descansó el sábado?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u1-feriado"
+  },
+  {
+   "id": "d68e199a70",
+   "es": "Porque el viernes trabajó hasta tarde",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u1-feriado"
+  },
+  {
+   "id": "7b6616f772",
+   "es": "Porque estaba enfermo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a56894d8ab",
+   "es": "Porque salió el viernes por la noche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ead4eff2af",
+   "es": "Porque cocinó todo el día",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "478fc35af1",
+   "es": "Márcio escribe: «Na sexta eu trabalhei até tarde, então no sábado eu só descansei».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u1-feriado"
+  },
+  {
+   "id": "d7ebb19438",
+   "es": "¿Qué hizo la familia el domingo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u1-feriado"
+  },
+  {
+   "id": "0af29ff76a",
+   "es": "Cocinó una feijoada y nadie salió de casa",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u1-feriado"
+  },
+  {
+   "id": "5a8a4a5cc0",
+   "es": "Comió en un restaurante",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6d5f12dcf6",
+   "es": "Salió a pasear",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2c1f7e105c",
+   "es": "Vio una película en el cine",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "da44486db3",
+   "es": "Dice: «a gente cozinhou uma feijoada… ninguém saiu de casa».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u1-feriado"
+  },
+  {
+   "id": "fae60dae9f",
+   "es": "jogar futebol",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "O que vocês fizeram no sábado? (jogar futebol)"
+  },
+  {
+   "id": "c89461f412",
+   "es": "¿Qué hicieron ustedes el sábado? (Responde que jugaron al fútbol.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que vocês fizeram no sábado? (jogar futebol)"
+  },
+  {
+   "id": "8987a95973",
+   "es": "Tu fin de semana",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "d4ceb0ac9e",
+   "es": "Cuenta qué hiciste el fin de semana pasado (real o inventado), en orden, con el pretérito perfeito.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "0512fb3a61",
+   "es": "Usas el perfeito (falei, comi, saí, joguei…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "041fd57c50",
+   "es": "Dices cuándo (no sábado, ontem, na semana passada…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "f9aa87442a",
+   "es": "Escribes al menos 4 oraciones",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "748ae1a8fe",
+   "es": "Uso el perfeito para lo que hice.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "79d97b060a",
+   "es": "Ordeno el relato: no sábado, depois, no domingo.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "pt.stim.a2-u1-segunda": {
+   "setting": "Lunes por la mañana, en la oficina.",
+   "lines": [
+    "Renata: Bom dia, Fábio! Como foi o fim de semana?",
+    "Fábio: Ótimo! No sábado eu joguei futebol com uns amigos e depois a gente comeu uma pizza.",
+    "Renata: Que legal! E no domingo?",
+    "Fábio: No domingo eu dormi até meio-dia e assisti a um filme. E você?",
+    "Renata: Eu estudei o dia todo. Tenho prova amanhã!"
+   ]
+  },
+  "pt.stim.a2-u1-mensagem": {
+   "setting": "Camila le escribe a su hermano un domingo por la noche.",
+   "lines": [
+    "Oi, Dani! Você já falou com a mamãe hoje?",
+    "Eu liguei, mas ela não atendeu.",
+    "Ontem à noite eu saí com a Lia e a gente voltou tarde.",
+    "Ainda não comi nada hoje! Vamos jantar juntos?"
+   ]
+  },
+  "pt.stim.a2-u1-feriado": {
+   "setting": "Una publicación sobre un fin de semana largo.",
+   "lines": [
+    "Feriado prolongado em casa!",
+    "Na sexta eu trabalhei até tarde e no sábado eu só descansei.",
+    "No domingo a gente cozinhou uma feijoada para a família toda.",
+    "Todo mundo comeu muito e ninguém saiu de casa. Perfeito!"
+   ]
+  }
+ }
+}

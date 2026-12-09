@@ -1,0 +1,1775 @@
+{
+ "unit": "b1-u06",
+ "level": "B1",
+ "titleTarget": "Viagens e cultura",
+ "strings": [
+  {
+   "id": "8177900fb9",
+   "es": "Viajes y cultura",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Viagens e cultura"
+  },
+  {
+   "id": "66874bbc57",
+   "es": "Recomienda lugares y costumbres con recomendo que, sugiro que y é melhor que + subjuntivo, da consejos con se você for / se puder + imperativo, resuelve un retraso en el aeropuerto y aprende qué es cortés y qué es grosero en Brasil.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "b37d15c345",
+   "es": "Puedes recomendar lugares y costumbres a un visitante, resolver un retraso o una cancelación en el aeropuerto y comportarte con cortesía en otra cultura.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "4ca92744ab",
+   "es": "Recomendo que + subjuntivo · se / quando + futuro do subjuntivo · imperativo",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "1bf7beea98",
+   "es": "Para recomendar se usa el presente do subjuntivo, como en español: recomendo que você visite (te recomiendo que visites), sugiro que você leve, é melhor que a gente saia cedo. El imperativo con você tiene la misma forma: prove o acarajé, leve uma garrafa de água, não deixe de ir. La gran diferencia con el español es el futuro do subjuntivo, que se usa después de se y quando cuando hablan del futuro: se você for a Salvador (si vas a Salvador), se puder (si puedes), quando você chegar (cuando llegues). En español va presente de indicativo después de «si» y presente de subjuntivo después de «cuando»; en portugués, las dos llevan futuro do subjuntivo. En los verbos regulares es igual al infinitivo (quando você chegar, se você visitar); en los irregulares sale del perfeito de eles sin -am: foram → for, puderam → puder, tiveram → tiver, quiseram → quiser, fizeram → fizer. Ojo: for es a la vez de ir y de ser (se você for a Belém = si vas; se for cancelado = si lo cancelan).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "0dcc0aafd8",
+   "es": "Te recomiendo que visites el Pelourinho.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Recomendo que você visite o Pelourinho."
+  },
+  {
+   "id": "177176b3cc",
+   "es": "Si vas a Salvador, prueba el acarajé.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Se você for a Salvador, prove o acarajé."
+  },
+  {
+   "id": "0201b8afcd",
+   "es": "Cuando llegues al hotel, mándame un mensaje.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Quando você chegar ao hotel, me mande uma mensagem."
+  },
+  {
+   "id": "80fb8c8941",
+   "es": "te recomiendo que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "recomendo que"
+  },
+  {
+   "id": "19fd525c6c",
+   "es": "recomiendo que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "recomendo que"
+  },
+  {
+   "id": "f2234b4a94",
+   "es": "sugiero que",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "sugiro que"
+  },
+  {
+   "id": "09232bdbb2",
+   "es": "te sugiero que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sugiro que"
+  },
+  {
+   "id": "6657af0df4",
+   "es": "Te sugiero que lleves una maleta pequeña.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sugiro que você leve uma mala pequena."
+  },
+  {
+   "id": "5de63b8437",
+   "es": "es mejor que",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "é melhor que"
+  },
+  {
+   "id": "19c886c3ce",
+   "es": "Es mejor que llegues temprano al aeropuerto.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "É melhor que você chegue cedo ao aeroporto."
+  },
+  {
+   "id": "5fad1520d6",
+   "es": "la tradición",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "a tradição"
+  },
+  {
+   "id": "91a6d7b435",
+   "es": "El acarajé es una tradición de Bahía.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O acarajé é uma tradição da Bahia."
+  },
+  {
+   "id": "802291223f",
+   "es": "el destino",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "o destino"
+  },
+  {
+   "id": "e670d5ff32",
+   "es": "Florianópolis es un destino excelente para el verano.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Florianópolis é um destino ótimo para o verão."
+  },
+  {
+   "id": "fd549faa67",
+   "es": "el alojamiento",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "a hospedagem"
+  },
+  {
+   "id": "98d92220a8",
+   "es": "el hospedaje",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "a hospedagem"
+  },
+  {
+   "id": "75d1ecee9f",
+   "es": "El alojamiento en Paraty es caro en enero.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A hospedagem em Paraty é cara em janeiro."
+  },
+  {
+   "id": "15f6987072",
+   "es": "el paseo, la excursión",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "o passeio"
+  },
+  {
+   "id": "bc3d03ed96",
+   "es": "el paseo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o passeio"
+  },
+  {
+   "id": "981e22fc8b",
+   "es": "la excursión",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o passeio"
+  },
+  {
+   "id": "fc1bb07218",
+   "es": "La excursión en barco es al final de la tarde.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O passeio de barco é no fim da tarde."
+  },
+  {
+   "id": "16ffe47451",
+   "es": "el retraso",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "o atraso"
+  },
+  {
+   "id": "76332e77ba",
+   "es": "la demora",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o atraso"
+  },
+  {
+   "id": "abf1f2e741",
+   "es": "El vuelo tuvo un retraso de dos horas.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "O voo teve um atraso de duas horas."
+  },
+  {
+   "id": "09de31ceb9",
+   "es": "la reserva",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "a reserva"
+  },
+  {
+   "id": "4d9d5b5355",
+   "es": "la reservación",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "a reserva"
+  },
+  {
+   "id": "f63c40d1d2",
+   "es": "Hice la reserva del hotel por la aplicación.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Eu fiz a reserva do hotel pelo aplicativo."
+  },
+  {
+   "id": "ecefc0667f",
+   "es": "el mercado (al aire libre)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "a feira"
+  },
+  {
+   "id": "2ac7c4aa07",
+   "es": "el mercado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "a feira"
+  },
+  {
+   "id": "ef6ae3d248",
+   "es": "la feria",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "a feira"
+  },
+  {
+   "id": "587480acd7",
+   "es": "Los domingos hay mercado en la plaza.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Aos domingos tem feira na praça."
+  },
+  {
+   "id": "17869075ad",
+   "es": "las artesanías",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "o artesanato"
+  },
+  {
+   "id": "f23b85d82a",
+   "es": "la artesanía",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o artesanato"
+  },
+  {
+   "id": "097cfa6929",
+   "es": "Compré artesanías en el mercado de Belém.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Eu comprei artesanato na feira de Belém."
+  },
+  {
+   "id": "051efad536",
+   "es": "regatear",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "pechinchar"
+  },
+  {
+   "id": "df823751ac",
+   "es": "En el mercado puedes regatear un poco.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Na feira, você pode pechinchar um pouco."
+  },
+  {
+   "id": "59011924a2",
+   "es": "cortés, amable",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "educado"
+  },
+  {
+   "id": "6664626421",
+   "es": "cortés",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "educado"
+  },
+  {
+   "id": "7d07faa3b6",
+   "es": "amable",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "educado"
+  },
+  {
+   "id": "94ff2c00ca",
+   "es": "bien educado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "educado"
+  },
+  {
+   "id": "6675679669",
+   "es": "El empleado fue muy amable.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O atendente foi muito educado."
+  },
+  {
+   "id": "0a737dcc4c",
+   "es": "grosero",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "grosseiro"
+  },
+  {
+   "id": "e70086cdb0",
+   "es": "maleducado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "grosseiro"
+  },
+  {
+   "id": "24ef285467",
+   "es": "Hablar alto en el autobús es grosero.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Falar alto no ônibus é grosseiro."
+  },
+  {
+   "id": "a30d2484fd",
+   "es": "saludar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "cumprimentar"
+  },
+  {
+   "id": "b0cad22f76",
+   "es": "Al llegar, saluda a todos con una sonrisa.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ao chegar, cumprimente todo mundo com um sorriso."
+  },
+  {
+   "id": "665fcf2712",
+   "es": "si vas",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "se você for"
+  },
+  {
+   "id": "7cb0ece9f0",
+   "es": "si eres",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "se você for"
+  },
+  {
+   "id": "b69285853a",
+   "es": "si va",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "se você for"
+  },
+  {
+   "id": "2b13adf029",
+   "es": "si puedes",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "se puder"
+  },
+  {
+   "id": "1fd3fd71cf",
+   "es": "si puede",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "se puder"
+  },
+  {
+   "id": "a34c89792c",
+   "es": "Si puedes, lleva una botella de agua.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Se puder, leve uma garrafa de água."
+  },
+  {
+   "id": "2f3ab0d1fd",
+   "es": "Recomendo que…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7cca434f43",
+   "es": "Recomendar lugares y actividades a un visitante con recomendo que, sugiro que y é melhor que + subjuntivo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4b236f1646",
+   "es": "Para recomendar, igual que en español, va que + subjuntivo: recomendo que você visite o Pelourinho (te recomiendo que visites el Pelourinho), sugiro que você leve uma mala pequena. Ojo: en portugués no hace falta el «te»: recomendo que você… ya dice a quién. É melhor que también lleva subjuntivo: é melhor que a gente saia cedo. Repaso del subjuntivo: visito → visite, levo → leve, saio → saia, vou → vá. O destino es el lugar al que viajas, y o passeio puede ser un paseo corto o una excursión organizada (o passeio de barco).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f42c68e7e6",
+   "es": "Es mejor que salgamos temprano.",
+   "kinds": [
+    "example"
+   ],
+   "target": "É melhor que a gente saia cedo."
+  },
+  {
+   "id": "9944884980",
+   "es": "Recomiendas con recomendo que, sugiro que y é melhor que + subjuntivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "27a4717911",
+   "es": "Hablas de destinos y passeios para un visitante.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "888165b8f4",
+   "es": "¿Qué significa «recomendo que»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a970351ded",
+   "es": "te prometo que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a88b8f7e74",
+   "es": "Después de recomendo que con otro sujeto va el subjuntivo: visito → visite (como «visites»). Visito es el presente de eu, visitei es pasado y visitar es el infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "visite"
+  },
+  {
+   "id": "65967c124d",
+   "es": "¿Qué significa «é melhor que»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6c8bb02464",
+   "es": "es peor que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "805468cd07",
+   "es": "es igual que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "deb1353f0b",
+   "es": "Es mejor que salgamos temprano hacia el aeropuerto.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "É melhor que a gente saia cedo para o aeroporto."
+  },
+  {
+   "id": "263d964997",
+   "es": "É melhor que + subjuntivo. De saio sale saia, y con a gente se usa la forma de ele: que a gente saia (que salgamos). Sai es el presente normal y saiu es el pasado.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "saia"
+  },
+  {
+   "id": "51d348f65f",
+   "es": "¿Qué significa «o passeio»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8d6217f243",
+   "es": "el pasaporte",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "31de95422e",
+   "es": "el pasaje",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e1a4cd4051",
+   "es": "el pasillo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3dff0c6d2b",
+   "es": "O destino es el lugar al que viajas, igual que en español. Almoço, cardápio y barulho (almuerzo, menú y ruido) no son lugares.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "destino"
+  },
+  {
+   "id": "e0f768071a",
+   "es": "Te recomiendo que pruebes el acarajé.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Recomendo que você prove o acarajé."
+  },
+  {
+   "id": "9c8bd2d9a8",
+   "es": "Recomiéndale que visite el Pelourinho (empieza con «Recomendo que você»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vou visitar Salvador. Alguma dica?"
+  },
+  {
+   "id": "c677aef7cc",
+   "es": "Se você for…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "579aa67c7e",
+   "es": "Dar consejos de viaje con se você for, se puder y quando você chegar + imperativo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3954bdd818",
+   "es": "Para hablar de una condición o un momento futuros, el portugués usa el futuro do subjuntivo después de se y quando: se você for a Salvador (si vas), se puder (si puedes), se você tiver tempo (si tienes tiempo), quando você chegar (cuando llegues). El español usa presente: no digas «se você vai» ni «se você pode» en este caso. Lo que sigue suele ser un imperativo con la forma del subjuntivo: prove, leve, faça. En los verbos regulares el futuro do subjuntivo es igual al infinitivo (quando você chegar); los irregulares hay que aprenderlos: for, puder, tiver, quiser, fizer.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0128cee291",
+   "es": "Usas el futuro do subjuntivo después de se y quando: se você for, se puder, quando você chegar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c74e75db9f",
+   "es": "Das consejos de viaje con imperativo: prove, leve, faça.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "03edff26a9",
+   "es": "¿Qué significa «se você for»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "73681d8dca",
+   "es": "si fuiste",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "56cddcb997",
+   "es": "si vienes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7c76a6d26c",
+   "es": "cuando fuiste",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5af00ea0ef",
+   "es": "Después de se con valor futuro va el futuro do subjuntivo: ir → for (de foram sin -am). Foi es pasado (si fuiste); «se você ir» es un error frecuente, y vá es presente do subjuntivo, que no va después de se.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "for"
+  },
+  {
+   "id": "c71aa657fc",
+   "es": "A reserva es igual que en español: fazer a reserva (hacer la reserva). A hospedagem es el alojamiento mismo (el hotel, la pousada), no la reserva.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "reserva"
+  },
+  {
+   "id": "d94227291a",
+   "es": "Si tienes tiempo, haz una excursión en barco.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Se você tiver tempo, faça um passeio de barco."
+  },
+  {
+   "id": "d187fba89b",
+   "es": "Ter es irregular: tiveram → tiver (futuro do subjuntivo). Teve es pasado; «se você ter» es un error frecuente, y tenha es presente do subjuntivo, que no va después de se.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tiver"
+  },
+  {
+   "id": "3d28c28152",
+   "es": "Una guía de Salvador para visitantes.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u6-guia"
+  },
+  {
+   "id": "0549ec637c",
+   "es": "¿Cuándo es mejor ir al Pelourinho, según la guía?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u6-guia"
+  },
+  {
+   "id": "254ec2d634",
+   "es": "Por la mañana, porque hay menos gente",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u6-guia"
+  },
+  {
+   "id": "6139c9d668",
+   "es": "Por la noche, porque hay música",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2fcc2c3e7a",
+   "es": "En Carnaval",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e1aaa1537b",
+   "es": "Al final de la tarde",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "78a4b2c51e",
+   "es": "La guía dice «Se você for ao Pelourinho, recomendo que vá de manhã, quando tem menos gente».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u6-guia"
+  },
+  {
+   "id": "ce3e9bd982",
+   "es": "¿Qué dice la guía del acarajé?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u6-guia"
+  },
+  {
+   "id": "c6f6933f2f",
+   "es": "Que es una tradición de la ciudad",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u6-guia"
+  },
+  {
+   "id": "e955f00d12",
+   "es": "Que es caro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e2cd0c7937",
+   "es": "Que es mejor no probarlo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "59cb8ae387",
+   "es": "Que solo se come en Carnaval",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9558f1f658",
+   "es": "La guía dice «Prove o acarajé: é uma tradição da cidade». Prove es imperativo con você.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u6-guia"
+  },
+  {
+   "id": "2a1fef80a9",
+   "es": "¿Por qué es mejor hacer temprano la reserva del alojamiento?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u6-guia"
+  },
+  {
+   "id": "2cc6bfb697",
+   "es": "Porque en febrero es Carnaval y todo se pone caro",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u6-guia"
+  },
+  {
+   "id": "ee61123b99",
+   "es": "Porque los hoteles cierran en febrero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2ffed53c42",
+   "es": "Porque en el Pelourinho hay pocos hoteles",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e32b782e0f",
+   "es": "Porque el paseo en barco está incluido",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8785cb0593",
+   "es": "La guía dice «é melhor que você faça a reserva cedo, porque em fevereiro tem Carnaval e tudo fica caro».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u6-guia"
+  },
+  {
+   "id": "70ed3af480",
+   "es": "Tu amigo viaja a Río. Dile que, si puede, lleve una maleta pequeña (empieza con «Se puder»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vou para o Rio amanhã. O que eu levo?"
+  },
+  {
+   "id": "a826a63329",
+   "es": "Resolver un retraso o una cancelación en el aeropuerto y hablar de reservas y alojamiento.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6ae606f5fc",
+   "es": "O atraso es el retraso (y atrasado, retrasado): o voo está com atraso. Si cancelan el vuelo: o voo foi cancelado. En el mostrador te van a tratar de o senhor / a senhora, y los consejos llegan con sugiro que o é melhor que + subjuntivo: sugiro que o senhor ligue para o hotel. Ligar para alguien es llamar a alguien (con para). A hospedagem es el alojamiento: el hotel, la pousada o el apartamento donde duermes.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0f8446f9db",
+   "es": "El vuelo a Belém tiene un retraso de tres horas.",
+   "kinds": [
+    "example"
+   ],
+   "target": "O voo para Belém está com um atraso de três horas."
+  },
+  {
+   "id": "e15939b63c",
+   "es": "Le sugiero que llame al hotel.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Sugiro que o senhor ligue para o hotel."
+  },
+  {
+   "id": "50806e8779",
+   "es": "Entiendes avisos de retraso y cancelación en el aeropuerto.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "27ca03d3ad",
+   "es": "Das y entiendes consejos con sugiro que y é melhor que + subjuntivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e9ea1f8c50",
+   "es": "¿Qué significa «o atraso»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "dc8ab19ebd",
+   "es": "el regreso",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1b94f75a71",
+   "es": "el atajo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "da501b20af",
+   "es": "la salida",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0e40b34043",
+   "es": "O atraso es el retraso: um atraso de duas horas. O passeio es la excursión y o destino es el lugar al que vas.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "atraso"
+  },
+  {
+   "id": "1c2013971d",
+   "es": "¿Qué significa «a hospedagem»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2e3d3d68ba",
+   "es": "el hospital",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b431b375d6",
+   "es": "la recepción",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bb454fb354",
+   "es": "Sugiro que + subjuntivo: ligo → ligue (la g pasa a gu, como en «llegue»). Liga es el presente normal y ligou es el pasado.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ligue"
+  },
+  {
+   "id": "5f360ce809",
+   "es": "En el mostrador de una aerolínea en el aeropuerto de Manaus. La empleada trata de «o senhor» a Diego.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u6-aeroporto"
+  },
+  {
+   "id": "a5c68f26b2",
+   "es": "¿Qué problema tiene el vuelo de Diego?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u6-aeroporto"
+  },
+  {
+   "id": "e32c5163ac",
+   "es": "Tiene un retraso de tres horas",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u6-aeroporto"
+  },
+  {
+   "id": "8c3ea31a68",
+   "es": "Lo cancelaron",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4916a4e390",
+   "es": "Sale tres horas antes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dc9b6a21c8",
+   "es": "No hay más lugares",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b7f57e998f",
+   "es": "La empleada dice «o voo para Belém está com um atraso de três horas».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u6-aeroporto"
+  },
+  {
+   "id": "0b12d5bd42",
+   "es": "¿Qué le sugiere la empleada a Diego?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u6-aeroporto"
+  },
+  {
+   "id": "c2a1694c3b",
+   "es": "Que llame al hotel y avise que va a llegar tarde",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u6-aeroporto"
+  },
+  {
+   "id": "d8643c8c15",
+   "es": "Que cancele la reserva",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "867e66025d",
+   "es": "Que tome otro vuelo a Manaus",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8443158bcb",
+   "es": "Que busque un hotel en Manaus",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "07d83de37f",
+   "es": "La empleada dice «Sugiro que o senhor ligue para o hotel e avise que vai chegar tarde». Ligue y avise son subjuntivos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u6-aeroporto"
+  },
+  {
+   "id": "e6aef904b4",
+   "es": "¿Qué pasa si cancelan el vuelo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u6-aeroporto"
+  },
+  {
+   "id": "eb0c0672e2",
+   "es": "La aerolínea paga el alojamiento en Manaus",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u6-aeroporto"
+  },
+  {
+   "id": "218bf3be5a",
+   "es": "Diego tiene que pagar otro hotel",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "29e16b9336",
+   "es": "La aerolínea paga un taxi a Belém",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d05e92de29",
+   "es": "Diego vuela al día siguiente sin hotel",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eec1ceafad",
+   "es": "La empleada dice «Se for cancelado, a companhia paga a hospedagem aqui em Manaus». Se for cancelado = si lo cancelan (for de ser).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u6-aeroporto"
+  },
+  {
+   "id": "7af834e6f6",
+   "es": "Sugiérele a tu amigo que llame al hotel (empieza con «Sugiro que você»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O meu voo está com atraso. O que eu faço?"
+  },
+  {
+   "id": "ecbde97f70",
+   "es": "Na feira",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1ba2e47d88",
+   "es": "Comprar en un mercado, regatear con cortesía y comparar tradiciones de distintas ciudades de Brasil.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9caf9963ea",
+   "es": "A feira es el mercado al aire libre (frutas, comida, artesanato), no una «feria» de exposiciones; por eso los días de la semana son segunda-feira, terça-feira… O artesanato son las artesanías. Pechinchar es regatear: en la feira se puede pechinchar un poco; en una tienda de shopping, no. Para preguntar si algo se puede hacer, en el habla se dice dá para: dá para pechinchar?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ddfcf6a82d",
+   "es": "Hablas de la feira, el artesanato y de pechinchar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "899d30d7cb",
+   "es": "Comparas tradiciones de dos ciudades brasileñas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0a7b68df13",
+   "es": "¿Qué significa «a feira»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1928952311",
+   "es": "la fiesta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "894e469efd",
+   "es": "la fábrica",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cebd31c2cb",
+   "es": "el viernes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4e224702c6",
+   "es": "A feira es el mercado al aire libre, que en muchas ciudades se arma un día fijo en una plaza o una calle. Hospedagem, reserva y tradição no se «arman» en la plaza.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "feira"
+  },
+  {
+   "id": "11063e6478",
+   "es": "¿Qué significa «pechinchar»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "12b29bafac",
+   "es": "pescar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2a54933cbc",
+   "es": "prestar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c7f5fc4eba",
+   "es": "O artesanato son las artesanías (en singular en portugués: comprei artesanato). Atraso, destino y passeio no se compran.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "artesanato"
+  },
+  {
+   "id": "ca0fd9227a",
+   "es": "Nayara, de Belém, y Gustavo, de Porto Alegre, comparan costumbres de sus ciudades.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u6-costumes"
+  },
+  {
+   "id": "ec29b76d46",
+   "es": "Gustavo",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.b1-u6-costumes"
+  },
+  {
+   "id": "2bc9b0bfda",
+   "es": "Nayara",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.b1-u6-costumes"
+  },
+  {
+   "id": "11d12a633b",
+   "es": "¿Cómo se come el açaí en Belém, según Nayara?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u6-costumes"
+  },
+  {
+   "id": "67e70ca1ca",
+   "es": "Con pescado, en el almuerzo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u6-costumes"
+  },
+  {
+   "id": "3e546133bd",
+   "es": "Con azúcar, en el desayuno",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bd2f782800",
+   "es": "Solo en verano, como helado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e29ab845f5",
+   "es": "Con carne, en la cena",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "56d4fdf59c",
+   "es": "Nayara dice «lá a gente come açaí com peixe, no almoço».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u6-costumes"
+  },
+  {
+   "id": "ad1627eb6f",
+   "es": "¿Qué tradición de Porto Alegre cuenta Gustavo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u6-costumes"
+  },
+  {
+   "id": "f688efb997",
+   "es": "Tomar chimarrão todos los días, incluso con calor",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u6-costumes"
+  },
+  {
+   "id": "b9d483efd9",
+   "es": "Comer açaí con pescado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "922469da12",
+   "es": "Ir al mercado los domingos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cd4bdc2e08",
+   "es": "Regatear en las tiendas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4a043a8236",
+   "es": "Gustavo dice «Em Porto Alegre a tradição é o chimarrão: a gente toma todo dia» y luego «Até no calor!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u6-costumes"
+  },
+  {
+   "id": "bcc6346e99",
+   "es": "¿Qué le recomienda Nayara a Gustavo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u6-costumes"
+  },
+  {
+   "id": "5aad9fe876",
+   "es": "Ir al Ver-o-Peso, el mercado más antiguo de la ciudad",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u6-costumes"
+  },
+  {
+   "id": "d97564b1bd",
+   "es": "Probar el chimarrão de Belém",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "58995296fe",
+   "es": "No regatear en el mercado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6db8dd2a68",
+   "es": "Ir a Belém en verano",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ed13ff8fd2",
+   "es": "Nayara dice «Recomendo que você vá ao Ver-o-Peso, a feira mais antiga da cidade», y que allí «dá para pechinchar».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u6-costumes"
+  },
+  {
+   "id": "3530d9a3f2",
+   "es": "Recomiéndale ir al mercado (empieza con «Recomendo que você»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Onde eu compro artesanato?"
+  },
+  {
+   "id": "6347097c51",
+   "es": "Boas maneiras",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c13c806388",
+   "es": "Saber qué es cortés y qué es grosero en Brasil, y dar consejos de comportamiento con el imperativo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e1fb2d6202",
+   "es": "Cumprimentar es saludar (no «cumplimentar»): cumprimente todo mundo ao chegar. Educado es cortés, amable (o atendente foi muito educado); para «con estudios» se dice culto o estudado. Grosseiro es grosero. Para aconsejar qué no hacer, imperativo negativo con la forma del subjuntivo: não fale alto, não pechinche na loja, não deixe de cumprimentar (no dejes de saludar).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "299125a2c6",
+   "es": "Distingues lo educado (cortés) de lo grosseiro en Brasil.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4ba176e5e3",
+   "es": "Das consejos con el imperativo negativo: não fale, não deixe de…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "262861877b",
+   "es": "¿Qué significa «cumprimentar»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "90278cd99a",
+   "es": "cumplir",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "34de0426d2",
+   "es": "completar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "37e4f313e9",
+   "es": "comprar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d13f8afbf3",
+   "es": "En Brasil, es cortés saludar a todos al llegar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "No Brasil, é educado cumprimentar todo mundo ao chegar."
+  },
+  {
+   "id": "0bbbc28de3",
+   "es": "Cumprimentar es saludar (falso amigo de «cumplimentar»). Pechinchar es regatear, y apagar y desligar no se hacen con personas.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "cumprimentar"
+  },
+  {
+   "id": "a9f0e9044e",
+   "es": "¿Qué significa «educado»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "58c6b41cb2",
+   "es": "instruido, que estudió mucho",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "74d7e50efd",
+   "es": "¿Qué significa «grosseiro»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "52b490be7e",
+   "es": "gordo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c41ef1c140",
+   "es": "Una publicación en una red social con consejos para extranjeros que visitan Brasil.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u6-post"
+  },
+  {
+   "id": "704306f6c5",
+   "es": "¿Qué debes hacer siempre al llegar a un lugar, según la publicación?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u6-post"
+  },
+  {
+   "id": "64afcfca53",
+   "es": "Saludar a todos",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u6-post"
+  },
+  {
+   "id": "50db9ce17a",
+   "es": "Llegar puntual",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bbfbc869dd",
+   "es": "Llevar un regalo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b2b24b0f2c",
+   "es": "Hablar poco",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e6770f2dd1",
+   "es": "La publicación dice «Não deixe de cumprimentar todo mundo quando chegar a um lugar». Quando chegar es futuro do subjuntivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u6-post"
+  },
+  {
+   "id": "2ed73df311",
+   "es": "¿Dónde está bien regatear, según la publicación?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u6-post"
+  },
+  {
+   "id": "5d7c1c6d84",
+   "es": "En el mercado, no en las tiendas del shopping",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u6-post"
+  },
+  {
+   "id": "0aaf3a4ea3",
+   "es": "En las tiendas del shopping",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "17780d0243",
+   "es": "En ningún lugar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7f820bc6bf",
+   "es": "En el autobús",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8c9d596ed1",
+   "es": "La publicación dice «Não pechinche em loja de shopping: pechinchar é para a feira».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u6-post"
+  },
+  {
+   "id": "cab84d3cb9",
+   "es": "¿Qué dice la publicación sobre el cafezinho?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u6-post"
+  },
+  {
+   "id": "7a0154a6c3",
+   "es": "Que nunca lo rechaces, porque es una tradición",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u6-post"
+  },
+  {
+   "id": "6b2880b9e8",
+   "es": "Que es mejor pedir té",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e57bffc750",
+   "es": "Que solo se toma por la mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "413cbe62b6",
+   "es": "Que es grosero pedirlo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2c72ea0fda",
+   "es": "La publicación dice «nunca recuse um cafezinho: para o brasileiro, é uma tradição».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u6-post"
+  },
+  {
+   "id": "930a99d65c",
+   "es": "Responde que fue muy amable (usa «educado»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Como foi o atendente do hotel?"
+  },
+  {
+   "id": "821192cb97",
+   "es": "Consejos para un visitante",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "7e8c911c37",
+   "es": "Un amigo va a visitar tu ciudad (o una ciudad de Brasil que conozcas). Escríbele consejos: qué lugares le recomiendas (recomendo que + subjuntivo), qué hacer si va a algún lugar o si puede (se você for…, se puder…) y qué es cortés o grosero. Usa você.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "eddd23d7c3",
+   "es": "Recomiendas con recomendo que, sugiro que o é melhor que",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "9e7a2ad0ef",
+   "es": "Usas se o quando + futuro do subjuntivo (se você for, se puder, quando você chegar…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "dfa3eb8e7f",
+   "es": "Después de recomendo que, sugiro que o é melhor que, el verbo va en subjuntivo (visite, faça, vá).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "9877a69dc2",
+   "es": "Después de se o quando con valor futuro uso futuro do subjuntivo (for, puder, chegar), no presente.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "2e4af6a3f1",
+   "es": "Doy consejos con imperativo: prove, leve, não deixe de…",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "pt.stim.b1-u6-guia": {
+   "setting": "Una guía de Salvador para visitantes.",
+   "lines": [
+    "Salvador é um dos destinos mais bonitos do Brasil.",
+    "Se você for ao Pelourinho, recomendo que vá de manhã, quando tem menos gente.",
+    "Prove o acarajé: é uma tradição da cidade.",
+    "Para a hospedagem, é melhor que você faça a reserva cedo, porque em fevereiro tem Carnaval e tudo fica caro.",
+    "E, se puder, faça um passeio de barco no fim da tarde."
+   ]
+  },
+  "pt.stim.b1-u6-aeroporto": {
+   "setting": "En el mostrador de una aerolínea en el aeropuerto de Manaus. La empleada trata de «o senhor» a Diego.",
+   "lines": [
+    "Atendente: Boa tarde. Infelizmente o voo para Belém está com um atraso de três horas.",
+    "Diego: Três horas? Mas eu tenho uma reserva num hotel em Belém hoje à noite!",
+    "Atendente: Eu entendo, senhor. Sugiro que o senhor ligue para o hotel e avise que vai chegar tarde.",
+    "Diego: E se o voo for cancelado?",
+    "Atendente: Se for cancelado, a companhia paga a hospedagem aqui em Manaus.",
+    "Diego: Tá bom. Tem um café aqui perto?",
+    "Atendente: Tem, sim, ali à esquerda. Mas é melhor que o senhor fique perto do portão 5.",
+    "Diego: Obrigado pela ajuda!"
+   ]
+  },
+  "pt.stim.b1-u6-costumes": {
+   "setting": "Nayara, de Belém, y Gustavo, de Porto Alegre, comparan costumbres de sus ciudades.",
+   "lines": [
+    "Gustavo: Nayara, me fala uma tradição de Belém.",
+    "Nayara: O açaí! Mas lá a gente come açaí com peixe, no almoço.",
+    "Gustavo: Com peixe? Sério? Em Porto Alegre a tradição é o chimarrão: a gente toma todo dia.",
+    "Nayara: Até no calor?",
+    "Gustavo: Até no calor! E se eu for a Belém, qual passeio é melhor?",
+    "Nayara: Recomendo que você vá ao Ver-o-Peso, a feira mais antiga da cidade.",
+    "Gustavo: Lá dá para pechinchar?",
+    "Nayara: Dá, sim! E tem muito artesanato bonito."
+   ]
+  },
+  "pt.stim.b1-u6-post": {
+   "setting": "Una publicación en una red social con consejos para extranjeros que visitan Brasil.",
+   "lines": [
+    "1. Não deixe de cumprimentar todo mundo quando chegar a um lugar.",
+    "2. Numa festa na casa de alguém, não chegue na hora: é melhor chegar um pouco depois.",
+    "3. Não pechinche em loja de shopping: pechinchar é para a feira.",
+    "4. Não fale alto no ônibus nem no metrô: é grosseiro.",
+    "5. E nunca recuse um cafezinho: para o brasileiro, é uma tradição."
+   ]
+  }
+ }
+}

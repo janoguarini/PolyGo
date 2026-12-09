@@ -1,0 +1,203 @@
+{
+  "unit": "a1-u08",
+  "strings": {
+    "736dd50fb1": "La routine",
+    "6eacc14fe5": "Raconter ta journée : te réveiller, travailler ou étudier, déjeuner et dîner, avec des verbes en -ar, -er et -ir.",
+    "b27f305e39": "Tu sais raconter ce que tu fais un jour normal avec des verbes au présent (falo, escrevo, durmo) et dire où tu habites avec moro em.",
+    "60302ba0c2": "Présent : -ar, -er, -ir",
+    "22cc5e5c8a": "Avec eu, presque tous les verbes se terminent en -o : falo, escrevo, durmo. Avec você, ele et ela, en -a (verbes en -ar) ou en -e (verbes en -er et -ir) : fala, escreve, dorme. Au Brésil, pour dire « tu », on utilise você, avec le verbe comme pour ele : você fala (tu parles).",
+    "2821dc33cb": "Je parle portugais.",
+    "f126859a53": "Tu parles espagnol ?",
+    "7c1e80c23e": "J’habite à São Paulo.",
+    "01e706454c": "je me réveille",
+    "d7352e07b7": "Je me réveille à sept heures.",
+    "40a8d2668d": "je prends le petit-déjeuner",
+    "74d2a1203d": "Je prends le petit-déjeuner à la maison.",
+    "de374ba9e7": "Je déjeune à midi.",
+    "d527e39d2c": "je dîne",
+    "e69032dbe0": "Je dîne à la maison.",
+    "208b49bfd4": "le matin",
+    "d44715280d": "dans la matinée",
+    "b9c28a8ef5": "en matinée",
+    "2c75787a4c": "Le matin, je prends un café.",
+    "17e8703178": "le soir",
+    "67af79456a": "la nuit",
+    "ff7ac10e3e": "dans la soirée",
+    "172def95a4": "Le soir, je lis.",
+    "a918a975a1": "je parle",
+    "abc1d0b6db": "Je parle portugais et espagnol.",
+    "5b911b4c7f": "il parle / tu parles (avec você)",
+    "c216485ce8": "il parle",
+    "c155b471e0": "",
+    "729a62a244": "",
+    "a3dd29ba23": "tu parles",
+    "8535e86c81": "je lis",
+    "b81bd196e6": "Le soir, je lis un livre.",
+    "ea6750e4e9": "j’écris",
+    "25b516d840": "J’écris avec le stylo.",
+    "1cd38de695": "je dors",
+    "c2543b78a9": "Je dors huit heures.",
+    "96c39f73a9": "je travaille",
+    "efaa0cd1de": "Je travaille à la maison.",
+    "4274e500a4": "j’étudie",
+    "f4a695d743": "J’étudie le portugais tous les jours.",
+    "85eb964c72": "j’habite",
+    "69337578b2": "je vis",
+    "a150bc2343": "J’habite à Buenos Aires.",
+    "632781de4b": "je regarde (la télé)",
+    "e402bd4f0a": "je regarde",
+    "61b77e4728": "regarde",
+    "5bc54bcf9e": "Le soir, je regarde la télé.",
+    "d1b6e00f8d": "à la maison",
+    "6df536c8f6": "tous les jours",
+    "75622e7e4d": "chaque jour",
+    "c2cd01eb2b": "J’étudie tous les jours.",
+    "8d6b69638b": "toujours",
+    "b24be5f34b": "Je prends toujours le petit-déjeuner.",
+    "e73c8c4f3a": "après",
+    "5ac675ba63": "ensuite",
+    "3779e599e7": "Je déjeune et après, je travaille.",
+    "3af8b4cc1e": "Acordo e tomo café",
+    "6748ff21ad": "Raconter comment commence ta journée.",
+    "fee575c7bb": "Acordo, c’est « je me réveille », mais sans pronom réfléchi. Prendre le petit-déjeuner se dit tomar café da manhã : eu tomo café da manhã. De manhã, c’est « le matin ».",
+    "d8b9a757de": "Le matin, je prends le petit-déjeuner à la maison.",
+    "d65a594a5b": "Tu dis que tu te réveilles avec acordo.",
+    "a498247c90": "Tu dis que tu prends le petit-déjeuner avec tomo café da manhã.",
+    "fefefb80cd": "Que veut dire « acordo » ?",
+    "ca607a32d5": "Acordo, c’est « je me réveille » ; « être d’accord » se dit concordar.",
+    "b610890796": "Que veut dire « de manhã » ?",
+    "ece571f852": "Le matin, je prends le petit-déjeuner.",
+    "f68d492cd0": "Le matin, je me réveille et je prends le petit-déjeuner.",
+    "bd56f25ebb": "Je me réveille le matin.",
+    "eb8193985d": "Falo, escrevo, durmo",
+    "cb5fa8b848": "Utiliser des verbes en -ar, -er et -ir avec eu.",
+    "0198220ae7": "Les verbes se terminent en -ar (falar), -er (escrever, ler) ou -ir (dormir). Avec eu, ils se terminent en -o : falo, escrevo, durmo. Ler (« lire ») est irrégulier : eu leio.",
+    "5a17188ceb": "Je parle portugais.",
+    "fe2302f34a": "Le soir, je lis et après, je dors.",
+    "a3a5966979": "Tu conjugues des verbes en -ar, -er et -ir avec eu.",
+    "b577747aeb": "Tu dis ce que tu fais le soir.",
+    "779e5f3984": "Que veut dire « leio » ?",
+    "0d2a4bfcbb": "Que veut dire « escrevo » ?",
+    "0542ef3988": "Moi, je parle espagnol.",
+    "c40af93d00": "Avec eu, le verbe se termine en -o : falo.",
+    "d877fb1c4e": "Você fala…?",
+    "558a0df143": "Conjuguer avec você, ele et ela.",
+    "74c6c957e8": "Avec você, ele et ela, le verbe se termine en -a pour les verbes en -ar (fala) et en -e pour les autres (escreve, dorme). Au Brésil, même à un ami, on dit você : c’est le « tu » de tous les jours.",
+    "ba0b426bc8": "Elle parle très bien.",
+    "5fcc70004a": "Tu poses des questions avec você fala…?",
+    "ee925f4e9c": "Tu parles d’une autre personne avec ele / ela fala.",
+    "a6b99a39ce": "Que veut dire « falo » ?",
+    "2a0b566d22": "Que veut dire « fala » ?",
+    "4bf460859b": "Tu parles portugais ?",
+    "301749b0eb": "Avec você, le verbe se conjugue comme avec ele : fala.",
+    "01b18e03fe": "Il parle portugais et espagnol.",
+    "7bfaaadc48": "Tu parles portugais ? (Réponds que oui, que tu parles portugais.)",
+    "87da6bcbc8": "Elle parle espagnol.",
+    "acb6a78a38": "Trabalho e estudo",
+    "9be80279ab": "Dire ce que tu fais dans la journée et où tu habites.",
+    "7977e0c912": "Trabalho, c’est « je travaille » et estudo, « j’étudie ». Pour dire où tu habites, on utilise morar : eu moro em Buenos Aires. Almoço, c’est « je déjeune » et janto, « je dîne ».",
+    "3ad50a18be": "Tu dis si tu travailles ou si tu étudies.",
+    "24fb120ee2": "Tu dis où tu habites avec moro em.",
+    "ac198917ad": "Que veut dire « moro » ?",
+    "377348af99": "Que veut dire « janto » ?",
+    "57915550a2": "Pour dire où tu habites, on utilise morar : eu moro em…",
+    "7e5be50c52": "Tu habites où ? (Réponds que tu habites à Buenos Aires.)",
+    "3a44409786": "Todo dia",
+    "fcad55689e": "Raconter ta routine dans l’ordre.",
+    "8a91db56bb": "Todo dia, c’est « tous les jours » ; sempre, « toujours » ; depois, « après ». Attention à assistir : assisto TV, c’est « je regarde la télé », pas « j’assiste ».",
+    "812bd30374": "Je dîne et après, je regarde la télé.",
+    "ea10e2d274": "Tu racontes ta routine avec todo dia et depois.",
+    "c6a90b09dc": "Tu sais que assistir TV, c’est regarder la télé.",
+    "d82f866817": "Que veut dire « todo dia » ?",
+    "3441bbcbb4": "Que veut dire « assisto » ?",
+    "c2c38eeb35": "j’assiste",
+    "8a806cc0f0": "j’aide",
+    "d05d02df7d": "Faux ami : assistir TV, c’est regarder la télé.",
+    "d850a8d528": "Ta routine",
+    "255892c634": "Raconte une journée normale : à quelle heure tu te réveilles, ce que tu fais le matin et le soir.",
+    "64281d7b66": "Tu utilises au moins un verbe de la routine (acordo, trabalho, estudo, janto…)",
+    "f0a5937421": "Tu dis quand (de manhã, à noite, todo dia…)",
+    "3165fa1306": "J’utilise des verbes au présent avec eu (-o).",
+    "91d9bd23c4": "J’ordonne la journée : de manhã, depois, à noite."
+  },
+  "accepted": {
+    "acordo": [
+      "je me réveille",
+      "me réveille"
+    ],
+    "janto": [
+      "je dîne",
+      "dîne"
+    ],
+    "de manhã": [
+      "le matin",
+      "au matin",
+      "dans la matinée"
+    ],
+    "à noite": [
+      "le soir",
+      "la nuit",
+      "dans la soirée"
+    ],
+    "falo": [
+      "je parle",
+      "parle"
+    ],
+    "fala": [
+      "il parle",
+      "elle parle",
+      "tu parles",
+      "parle"
+    ],
+    "leio": [
+      "je lis",
+      "lis"
+    ],
+    "escrevo": [
+      "j’écris",
+      "écris"
+    ],
+    "durmo": [
+      "je dors",
+      "dors"
+    ],
+    "trabalho": [
+      "je travaille",
+      "travaille"
+    ],
+    "estudo": [
+      "j’étudie",
+      "étudie"
+    ],
+    "moro": [
+      "j’habite",
+      "je vis",
+      "habite"
+    ],
+    "assisto": [
+      "je regarde",
+      "regarde"
+    ],
+    "em casa": [
+      "à la maison",
+      "chez moi"
+    ],
+    "todo dia": [
+      "tous les jours",
+      "chaque jour"
+    ],
+    "sempre": [
+      "toujours"
+    ],
+    "depois": [
+      "après",
+      "ensuite",
+      "puis"
+    ],
+    "almoço": [
+      "je déjeune",
+      "déjeune"
+    ]
+  },
+  "notes": "Variantes de voseo («hablás», «habla / hablás (con você)») dejadas en \"\". Falsos amigos adaptados: assisto ≠ «j’assiste» (sirve igual en francés), acordo ≠ «accord» (concordar). La comparación «en Brasil tú casi no se usa» se reescribió como «você es el tu de todos los días». Opciones «asisto/ayudo» → «j’assiste / j’aide». Se dejó Buenos Aires y São Paulo (el español decía «San Pablo», se usó el nombre real)."
+}

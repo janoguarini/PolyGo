@@ -25,6 +25,7 @@ import { plannedUnitsSql } from './planned-units-sql';
 const OTHER_COURSE_MIGRATIONS: Partial<Record<CourseKey, string>> = {
   'es-fr': '20270314120000_es_from_fr_course.sql',
   'it-fr': '20270315120000_it_from_fr_course.sql',
+  'pt-fr': '20270316120000_pt_from_fr_course.sql',
 };
 export const COURSES_MIGRATION = (key: CourseKey) =>
   courseSpec(key).support === 'en'

@@ -56,6 +56,8 @@ const SPANISH: Record<CourseKey, RegExp> = {
   'es-fr': ENGLISH,
   // Restos del español en el francés: el francés no usa á í ó ú ni ñ ¿ ¡ (la «y» es francesa).
   'it-fr': residueRe('ñ¿¡áíóú', 'para|porque|está|significa|qué|cómo|una|pero|muy'),
+  // El portugués usa á í ó ú: sólo signos y palabras que no son portuguesas ni francesas.
+  'pt-fr': residueRe('ñ¿¡', 'significa|qué|cómo|una|pero|muy|cuando|también'),
 };
 
 /**

@@ -48,6 +48,8 @@ export const OTHER_LOCALIZED = {
   'es-fr': { target: 'es', namespace: 'esf', support: 'fr', targetName: 'espagnol' },
   // Italiano para francófonos: el italiano desde español (apoyo en español) con el apoyo en francés.
   'it-fr': { target: 'it', namespace: 'itf', support: 'fr', targetName: 'italien' },
+  // Portugués de Brasil para francófonos: el portugués desde español con el apoyo en francés.
+  'pt-fr': { target: 'pt', namespace: 'ptf', support: 'fr', targetName: 'portugais' },
 } as const;
 
 type OtherKey = keyof typeof OTHER_LOCALIZED;
