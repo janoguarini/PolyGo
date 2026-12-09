@@ -62,6 +62,8 @@ const SPANISH: Record<CourseKey, RegExp> = {
   'zh-fr': residueRe('ñ¿¡', 'para|porque|está|significa|qué|cómo|una|pero|muy|cuando'),
   // El francés no usa á í ó ú ni ñ ¿ ¡; el romaji va sin tildes (ō, ū).
   'ja-fr': residueRe('ñ¿¡áíóú', 'para|porque|está|significa|qué|cómo|una|pero|muy|cuando'),
+  // El alemán no usa á í ó ú (sí ä ö ü ß); «die» y «sie» son alemanas, no restos.
+  'de-fr': residueRe('ñ¿¡áíóú', 'para|porque|está|significa|qué|cómo|una|pero|muy|cuando'),
 };
 
 /**

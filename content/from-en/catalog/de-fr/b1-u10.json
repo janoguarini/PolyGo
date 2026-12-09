@@ -1,0 +1,1598 @@
+{
+ "unit": "b1-u10",
+ "level": "B1",
+ "titleTarget": "Nachrichten und Gesellschaft",
+ "strings": [
+  {
+   "id": "f52070a647",
+   "es": "Noticias y sociedad",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Nachrichten und Gesellschaft"
+  },
+  {
+   "id": "3bdc2686d5",
+   "es": "Entender titulares y noticias cortas, hablar de elecciones, encuestas y de la sociedad, y contar lo que dijo otra persona: er sagt, dass …; laut + dativo; er sei, sie habe.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "b1bc059fb3",
+   "es": "Puedes entender titulares y noticias cortas, hablar de elecciones y encuestas, decir según quién pasó algo y contar lo que dijo otra persona.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "f9a66e7464",
+   "es": "Er sagt, dass … · laut + dativo · er sei, sie habe · Präteritum en las noticias",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "9c87bb3dff",
+   "es": "Para contar lo que dijo otra persona: er sagt, dass … con el verbo al final (er sagt, dass er morgen nicht kommt), o sin dass, con el orden normal (er sagt, er kommt morgen nicht). A diferencia del español, no hace falta cambiar el tiempo. Laut (según) va con dativo: laut der Polizei, laut dem Chef, laut einer Umfrage. En las noticias, el periodista usa a menudo el Konjunktiv I para repetir lo que dijo otro sin decir si es verdad: er sei (que es / está), sie habe (que tiene / ha). Sólo hace falta reconocerlo: Die Firma sagt, sie habe keine Daten verloren. Las noticias escritas cuentan el pasado en Präteritum: war, gab, kam, fand … statt (stattfinden es separable), wählte.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "afffe927a4",
+   "es": "El jefe dice que mañana no viene.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Der Chef sagt, dass er morgen nicht kommt."
+  },
+  {
+   "id": "6e45959748",
+   "es": "Según la policía, no hubo ningún accidente.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Laut der Polizei gab es keinen Unfall."
+  },
+  {
+   "id": "5e55bb850b",
+   "es": "La empresa dice que no perdió datos.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Die Firma sagt, sie habe keine Daten verloren."
+  },
+  {
+   "id": "28d5188968",
+   "es": "las noticias",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "die Nachrichten"
+  },
+  {
+   "id": "51c5fb58e8",
+   "es": "el noticiero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Nachrichten"
+  },
+  {
+   "id": "4c3402aeb6",
+   "es": "Veo las noticias todas las noches.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich sehe jeden Abend die Nachrichten."
+  },
+  {
+   "id": "05af7f7384",
+   "es": "el gobierno",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Regierung"
+  },
+  {
+   "id": "229846fa53",
+   "es": "El gobierno quiere hacer más por el medio ambiente.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Regierung will mehr für die Umwelt machen."
+  },
+  {
+   "id": "bcd57f1c21",
+   "es": "la elección",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Wahl"
+  },
+  {
+   "id": "fc4ef95c42",
+   "es": "las elecciones",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Wahl"
+  },
+  {
+   "id": "1bfea33456",
+   "es": "El domingo son las elecciones en Baviera.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Am Sonntag ist die Wahl in Bayern."
+  },
+  {
+   "id": "41de517480",
+   "es": "votar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "wählen"
+  },
+  {
+   "id": "c995ad229f",
+   "es": "elegir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "wählen"
+  },
+  {
+   "id": "6f1c61922b",
+   "es": "Voto por primera vez.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Ich wähle zum ersten Mal."
+  },
+  {
+   "id": "96099967c0",
+   "es": "la sociedad",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Gesellschaft"
+  },
+  {
+   "id": "aeea4794a3",
+   "es": "La sociedad envejece.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Gesellschaft wird älter."
+  },
+  {
+   "id": "bce9975c0c",
+   "es": "la población",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "die Bevölkerung"
+  },
+  {
+   "id": "ec7323038d",
+   "es": "La población de Berlín es muy joven.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Die Bevölkerung von Berlin ist sehr jung."
+  },
+  {
+   "id": "7f3e946aa4",
+   "es": "la mayoría",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Mehrheit"
+  },
+  {
+   "id": "5c36e50683",
+   "es": "La mayoría de la gente va en bicicleta.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Mehrheit der Leute fährt mit dem Fahrrad."
+  },
+  {
+   "id": "53f577a597",
+   "es": "el ciudadano",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "der Bürger"
+  },
+  {
+   "id": "502c9aa461",
+   "es": "la ciudadana",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Bürger"
+  },
+  {
+   "id": "e3b903f359",
+   "es": "Los ciudadanos de Leipzig votan el domingo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Bürger von Leipzig wählen am Sonntag."
+  },
+  {
+   "id": "5e76b35e83",
+   "es": "la encuesta",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Umfrage"
+  },
+  {
+   "id": "64ba7d13e6",
+   "es": "Según una encuesta, mucha gente lee las noticias en el celular.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Laut einer Umfrage lesen viele Leute die Nachrichten am Handy."
+  },
+  {
+   "id": "43bc14f97c",
+   "es": "el acontecimiento",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Ereignis"
+  },
+  {
+   "id": "43cffeee08",
+   "es": "el suceso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "das Ereignis"
+  },
+  {
+   "id": "7f9af7f24a",
+   "es": "Fue un acontecimiento importante para la ciudad.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Das war ein wichtiges Ereignis für die Stadt."
+  },
+  {
+   "id": "21a26ca17f",
+   "es": "informar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "berichten"
+  },
+  {
+   "id": "a1363e835d",
+   "es": "reportar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "berichten"
+  },
+  {
+   "id": "7dacbf41fe",
+   "es": "El periódico informa sobre el accidente.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Die Zeitung berichtet über den Unfall."
+  },
+  {
+   "id": "a975bc17fd",
+   "es": "tener lugar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "stattfinden"
+  },
+  {
+   "id": "b32ba11070",
+   "es": "celebrarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "stattfinden"
+  },
+  {
+   "id": "298ef9cb7d",
+   "es": "realizarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "stattfinden"
+  },
+  {
+   "id": "b26907fc34",
+   "es": "La fiesta tiene lugar en el parque.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das Fest findet im Park statt."
+  },
+  {
+   "id": "bee37b9559",
+   "es": "según",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "laut"
+  },
+  {
+   "id": "e543a477a4",
+   "es": "supuestamente",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "angeblich"
+  },
+  {
+   "id": "fc207af8b4",
+   "es": "al parecer",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "angeblich"
+  },
+  {
+   "id": "304fed9145",
+   "es": "Supuestamente el jefe viene mañana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Angeblich kommt der Chef morgen."
+  },
+  {
+   "id": "66b5744ecc",
+   "es": "es (según dice)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "sei"
+  },
+  {
+   "id": "4a69f19c8c",
+   "es": "sea",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sei"
+  },
+  {
+   "id": "b03f96080c",
+   "es": "está (según dice)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sei"
+  },
+  {
+   "id": "ab6cb35e03",
+   "es": "Dice que está enfermo.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Er sagt, er sei krank."
+  },
+  {
+   "id": "b83192569e",
+   "es": "el titular",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Schlagzeile"
+  },
+  {
+   "id": "fd52000262",
+   "es": "A menudo sólo leo los titulares.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich lese oft nur die Schlagzeilen."
+  },
+  {
+   "id": "2064553f8b",
+   "es": "afectar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "betreffen"
+  },
+  {
+   "id": "068a3f9e82",
+   "es": "concernir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "betreffen"
+  },
+  {
+   "id": "ee353fcfa7",
+   "es": "El problema afecta a muchos ciudadanos.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Das Problem betrifft viele Bürger."
+  },
+  {
+   "id": "8b4943feb5",
+   "es": "Die Nachrichten von heute",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a8fe0a0975",
+   "es": "Entender titulares y noticias cortas en Präteritum.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9ed84be49e",
+   "es": "Las noticias escritas cuentan el pasado en Präteritum: war, gab, kam, fand. Stattfinden (tener lugar, celebrarse) es separable: das Fest findet im Park statt; en pasado, das Fest fand gestern statt. Berichten über + acusativo es «informar sobre»: die Zeitung berichtet über den Unfall. Los titulares (die Schlagzeilen) son cortos y a menudo van sin artículo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "fe5dea2ed3",
+   "es": "La fiesta se celebró ayer en Colonia.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Das Fest fand gestern in Köln statt."
+  },
+  {
+   "id": "008e70d838",
+   "es": "Puedes entender titulares y noticias cortas en Präteritum (war, gab, kam, fand … statt).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3e2a12d4a3",
+   "es": "Puedes decir dónde y cuándo tiene lugar algo con stattfinden.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0979520773",
+   "es": "¿Qué significa «die Nachrichten»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1014cc1923",
+   "es": "La fiesta se celebró ayer en el parque.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Das Fest fand gestern im Park statt."
+  },
+  {
+   "id": "afd02b0a3e",
+   "es": "Ayer: Präteritum de finden, fand. El «statt» de stattfinden se separa y va al final.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fand"
+  },
+  {
+   "id": "e658f20d11",
+   "es": "El periódico informa hoy sobre el accidente en Múnich.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Die Zeitung berichtet heute über den Unfall in München."
+  },
+  {
+   "id": "69970c71f5",
+   "es": "Die Zeitung es «sie»: sie berichtet.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "berichtet"
+  },
+  {
+   "id": "70186277f0",
+   "es": "Los titulares de la mañana en una app de noticias.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u10-schlagzeilen"
+  },
+  {
+   "id": "3a10f3e87a",
+   "es": "¿Qué pasó en Colonia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u10-schlagzeilen"
+  },
+  {
+   "id": "f85c7dbfb0",
+   "es": "Hubo una gran fiesta en el parque, aunque llovió.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u10-schlagzeilen"
+  },
+  {
+   "id": "0afb401518",
+   "es": "La fiesta no se hizo por la lluvia.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0730e13756",
+   "es": "Un tren llegó tres horas tarde.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "88cb997f68",
+   "es": "La policía encontró un perro en el parque.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5f5db23c22",
+   "es": "El titular dice «Großes Fest im Park fand trotz Regen statt»: la fiesta se hizo a pesar de la lluvia.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u10-schlagzeilen"
+  },
+  {
+   "id": "b2fed08ec4",
+   "es": "¿Qué hacen muchos jóvenes con las noticias, según el último titular?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u10-schlagzeilen"
+  },
+  {
+   "id": "4c98e85131",
+   "es": "A menudo sólo leen los titulares en el celular.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u10-schlagzeilen"
+  },
+  {
+   "id": "8811eebaaa",
+   "es": "No leen nunca las noticias.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7248d7369a",
+   "es": "Leen el diario entero todas las mañanas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4b533a615e",
+   "es": "Ven las noticias en la tele con sus padres.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6f934ef4dc",
+   "es": "El último titular dice «Junge Leute lesen oft nur die Schlagzeilen», y habla de las noticias en el celular (am Handy).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u10-schlagzeilen"
+  },
+  {
+   "id": "71ccc8089b",
+   "es": "Leo los titulares todas las mañanas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich lese jeden Morgen die Schlagzeilen."
+  },
+  {
+   "id": "c4989c65db",
+   "es": "¿Dónde tiene lugar la fiesta? (Responde que tiene lugar en el parque.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wo findet das Fest statt?"
+  },
+  {
+   "id": "e60f9d3bb6",
+   "es": "Die Wahl",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a6c70ffc07",
+   "es": "Hablar de elecciones, del gobierno y de los ciudadanos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "78938c5cd6",
+   "es": "Wählen es «votar» y también «elegir»; die Wahl, la elección. Es un verbo regular: ich wähle, du wählst; en las noticias, en Präteritum: die Bürger wählten, die Mehrheit wählte. Die Mehrheit der Bürger (la mayoría de los ciudadanos) usa el genitivo der. Die Regierung es el gobierno; der Bürger, el ciudadano (die Bürgerin, la ciudadana).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b2b5743f65",
+   "es": "La mayoría de los ciudadanos votó al nuevo gobierno.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Die Mehrheit der Bürger wählte die neue Regierung."
+  },
+  {
+   "id": "6b02e2d425",
+   "es": "Puedes hablar de las elecciones con die Wahl, wählen y die Regierung.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b859163b4d",
+   "es": "Puedes decir qué piensa o qué vota la mayoría (die Mehrheit der Bürger).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8ff83dfab1",
+   "es": "¿Qué significa «die Regierung»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ba87394aec",
+   "es": "¿Qué significa «wählen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6139002d36",
+   "es": "Die Mehrheit es singular (sie), y la noticia está en pasado: Präteritum wählte.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "wählte"
+  },
+  {
+   "id": "225873c904",
+   "es": "Jana y Finn, dos amigos de Leipzig, hablan de las elecciones del domingo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u10-wahl"
+  },
+  {
+   "id": "16963cb054",
+   "es": "Finn",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.b1-u10-wahl"
+  },
+  {
+   "id": "0bfa417908",
+   "es": "¿Por qué son especiales estas elecciones para Finn?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u10-wahl"
+  },
+  {
+   "id": "87a3744394",
+   "es": "Porque vota por primera vez.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u10-wahl"
+  },
+  {
+   "id": "dbc766ed59",
+   "es": "Porque trabaja para el gobierno.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bcac71ad20",
+   "es": "Porque no puede votar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e1d3346ce8",
+   "es": "Porque las elecciones son en su cumpleaños.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7daff0663c",
+   "es": "Finn dice «Ich bin jetzt achtzehn und wähle zum ersten Mal».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u10-wahl"
+  },
+  {
+   "id": "ee19aab1dd",
+   "es": "¿Por qué Jana no vota?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u10-wahl"
+  },
+  {
+   "id": "4428266ccd",
+   "es": "Es de España y todavía no puede votar allí.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u10-wahl"
+  },
+  {
+   "id": "c87356f023",
+   "es": "No le interesan las elecciones.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "868eaa9b71",
+   "es": "El domingo tiene que trabajar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c2f6119efc",
+   "es": "Todavía no tiene dieciocho años.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "210c3611c5",
+   "es": "Jana dice «Ich bin aus Spanien und darf hier noch nicht wählen», pero acompaña a Finn: «Aber ich komme mit!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u10-wahl"
+  },
+  {
+   "id": "92c8929230",
+   "es": "Las elecciones son en septiembre.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Die Wahl findet im September statt."
+  },
+  {
+   "id": "fe027c452e",
+   "es": "¿Cuándo son las elecciones? (Responde que son el domingo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wann ist die Wahl?"
+  },
+  {
+   "id": "eb520f467b",
+   "es": "Laut einer Umfrage…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "35335e9656",
+   "es": "Decir según quién pasa algo y hablar de la sociedad.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ecc77097da",
+   "es": "Laut (según) va con dativo: laut der Polizei, laut dem Chef, laut einer Umfrage. Después de laut … el verbo va en segundo lugar: laut einer Umfrage lesen viele Leute … Betreffen (afectar) cambia la e por i con er / sie / es: das Problem betrifft viele Bürger. Die Gesellschaft es la sociedad; die Bevölkerung, la población.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0dedf4acf3",
+   "es": "Puedes decir según quién pasa algo con laut + dativo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "45f6e1da84",
+   "es": "Puedes hablar de la sociedad y de la población con datos de una encuesta.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a1d202f21c",
+   "es": "¿Qué significa «die Bevölkerung»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1b0d6b764d",
+   "es": "Según una encuesta, los ciudadanos están contentos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Laut einer Umfrage sind die Bürger zufrieden."
+  },
+  {
+   "id": "fa8dbf5ef2",
+   "es": "Laut va con dativo: laut einer Umfrage, laut dem Chef, laut der Polizei.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "einer"
+  },
+  {
+   "id": "b9b8fe348c",
+   "es": "El problema afecta sobre todo a los jóvenes.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Das Problem betrifft vor allem junge Leute."
+  },
+  {
+   "id": "b1d1a013b6",
+   "es": "Con er / sie / es, betreffen cambia la e por i: es betrifft.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "betrifft"
+  },
+  {
+   "id": "6d9b6e5ba4",
+   "es": "Un artículo de un diario de Viena sobre una encuesta.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u10-umfrage"
+  },
+  {
+   "id": "7b35772378",
+   "es": "¿Qué piensa la mayoría de la gente de Viena sobre su ciudad?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u10-umfrage"
+  },
+  {
+   "id": "aa868e650b",
+   "es": "Está contenta: la ciudad le parece linda y segura.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u10-umfrage"
+  },
+  {
+   "id": "69aad098a3",
+   "es": "Que es demasiado cara para todos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5e607578c9",
+   "es": "Que hay pocos parques.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4b1280ae5d",
+   "es": "Que los trenes no funcionan.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a89fdac26d",
+   "es": "El artículo dice «die Bevölkerung von Wien ist sehr zufrieden» y «Neun von zehn Bürgern finden ihre Stadt schön und sicher».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u10-umfrage"
+  },
+  {
+   "id": "c5e192b88e",
+   "es": "¿A quiénes afecta sobre todo el problema de los apartamentos caros?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u10-umfrage"
+  },
+  {
+   "id": "375c75c266",
+   "es": "A los jóvenes.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u10-umfrage"
+  },
+  {
+   "id": "9dbe4b6229",
+   "es": "A las personas mayores.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "99780b547f",
+   "es": "A los niños.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d73bd24681",
+   "es": "A los turistas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9ce1717fd6",
+   "es": "El artículo dice «Das Problem betrifft vor allem junge Leute».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u10-umfrage"
+  },
+  {
+   "id": "510a3ce18b",
+   "es": "Según una encuesta, la mayoría está contenta.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Laut einer Umfrage ist die Mehrheit zufrieden."
+  },
+  {
+   "id": "ff7d25ff0d",
+   "es": "¿Te afecta el problema? (Responde que sí, que te afecta mucho.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Betrifft dich das Problem?"
+  },
+  {
+   "id": "c32e14f439",
+   "es": "Er sagt, dass…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ba7d5896d2",
+   "es": "Contar lo que dijo otra persona y hablar de rumores con angeblich.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "14aab96bd7",
+   "es": "Para contar lo que dijo otra persona: er sagt, dass … con el verbo al final (er sagt, dass er morgen nicht kommt). Sin dass, el orden es el normal: er sagt, er kommt morgen nicht. Lo mismo con berichten o schreiben: die Zeitung berichtet, dass … Angeblich (supuestamente) dice que algo se cuenta, pero no se sabe si es verdad.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "feee827e4c",
+   "es": "Supuestamente el cocinero ya está en la ciudad.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Angeblich ist der Koch schon in der Stadt."
+  },
+  {
+   "id": "120bfd9fe6",
+   "es": "Puedes contar lo que dijo otra persona con er sagt, dass … y el verbo al final.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9d99994009",
+   "es": "Puedes contar un rumor con angeblich.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0901bff5cd",
+   "es": "¿Qué significa «angeblich»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "caf9fe2784",
+   "es": "sobre todo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fe08052086",
+   "es": "El periódico informa que el tren llegó tarde.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Die Zeitung berichtet, dass der Zug zu spät kam."
+  },
+  {
+   "id": "56f19f5ac2",
+   "es": "Después de dass, el verbo va al final: …, dass der Zug zu spät kam.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "kam"
+  },
+  {
+   "id": "0a7fb9a8bb",
+   "es": "Supuestamente el jefe está enfermo, pero no lo creo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Angeblich ist der Chef krank, aber ich glaube das nicht."
+  },
+  {
+   "id": "c13cedbd7f",
+   "es": "Mi amiga dice que las elecciones son muy importantes.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Meine Freundin sagt, dass die Wahl sehr wichtig ist."
+  },
+  {
+   "id": "b7abacb102",
+   "es": "Para contar lo que dijo otra persona: sagt, dass … (verbo al final).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dass"
+  },
+  {
+   "id": "7550475b00",
+   "es": "En un noticiero de radio, Anja habla con Paul, que está en una fiesta en Dresde.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u10-radio"
+  },
+  {
+   "id": "97d92a4a0a",
+   "es": "Anja",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.b1-u10-radio"
+  },
+  {
+   "id": "9733f0ddc7",
+   "es": "¿Qué cuenta la mujer de Leipzig?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u10-radio"
+  },
+  {
+   "id": "a2548a7d79",
+   "es": "Que la fiesta es cada año más linda.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u10-radio"
+  },
+  {
+   "id": "862c225b8b",
+   "es": "Que la fiesta es demasiado grande.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cad1c8fa76",
+   "es": "Que su tren llegó tarde.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d99797ae7e",
+   "es": "Que este año no hubo fiesta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "33914f3c39",
+   "es": "Paul dice «Eine Frau aus Leipzig sagt, dass das Fest jedes Jahr schöner wird».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u10-radio"
+  },
+  {
+   "id": "aecd364372",
+   "es": "¿Qué problema hubo y qué dice la ciudad?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u10-radio"
+  },
+  {
+   "id": "747fbdf4c6",
+   "es": "Un tren llegó dos horas tarde; la ciudad dice que pronto habrá más trenes.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u10-radio"
+  },
+  {
+   "id": "5e949053a3",
+   "es": "Llovió mucho; la ciudad dice que la fiesta va a ser en mayo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "65b0c9325c",
+   "es": "Hubo un accidente; la policía dice que no hay heridos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "166949b74a",
+   "es": "Había poca gente; la ciudad dice que el año que viene no hay fiesta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "211e22f23e",
+   "es": "Un estudiante dice «dass sein Zug zwei Stunden zu spät kam», y la ciudad «dass es bald mehr Züge gibt».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u10-radio"
+  },
+  {
+   "id": "68a7f44207",
+   "es": "Según las noticias, el tren llegó tarde.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Laut den Nachrichten kam der Zug zu spät."
+  },
+  {
+   "id": "427c6f8112",
+   "es": "Supuestamente la fiesta tiene lugar en el parque.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Angeblich findet das Fest im Park statt."
+  },
+  {
+   "id": "2db95ae98e",
+   "es": "La policía dice que hubo un accidente.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Die Polizei sagt, dass es einen Unfall gab."
+  },
+  {
+   "id": "a44a8833a6",
+   "es": "Er sei, sie habe",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2cd03756f9",
+   "es": "Reconocer el Konjunktiv I de las noticias y repasar la unidad.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9ab56284e2",
+   "es": "En las noticias, el periodista repite lo que dijo otra persona con el Konjunktiv I: er sei (que es / está), sie habe (que tiene / ha). Así no dice si es verdad: sólo lo cuenta. No hace falta que lo uses al hablar; con dass y el indicativo también está bien (er sagt, dass er krank ist). Pero tienes que reconocerlo cuando lees el diario.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1753a0e4c7",
+   "es": "Puedes reconocer er sei y sie habe en una noticia.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "57dbbf70c6",
+   "es": "Puedes contar lo que dice el diario con laut, angeblich y sagt, dass …",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "56036ad8c9",
+   "es": "Lea le escribe a Tim sobre una noticia que leyó en el diario de Salzburgo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u10-geruecht"
+  },
+  {
+   "id": "8bcff7566a",
+   "es": "¿Qué dice el diario sobre el cocinero?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u10-geruecht"
+  },
+  {
+   "id": "f68951b9cb",
+   "es": "Que ya está en la ciudad y que compró una casa.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u10-geruecht"
+  },
+  {
+   "id": "e23be2b1a1",
+   "es": "Que no quiere vivir en Salzburgo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1b636cbb89",
+   "es": "Que está de vacaciones en Viena.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c1e6fe08d7",
+   "es": "Que cerró su restaurante.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ba0304ac2c",
+   "es": "Lea escribe «Die Zeitung schreibt, er sei schon in der Stadt und habe ein Haus gekauft».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u10-geruecht"
+  },
+  {
+   "id": "d2137afa9c",
+   "es": "¿Qué piensa el colega de Lea?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u10-geruecht"
+  },
+  {
+   "id": "b80e88aa0b",
+   "es": "Que no es cierto: el cocinero sólo estuvo de vacaciones.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u10-geruecht"
+  },
+  {
+   "id": "52dd6d8d93",
+   "es": "Que el cocinero compró dos casas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d9d30b596c",
+   "es": "Que la fiesta es en junio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5c8c8a7370",
+   "es": "Que el restaurante ya está abierto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4523a43e64",
+   "es": "El colega dice «das sei nicht richtig»: cree que el cocinero no compró una casa, «sondern nur Urlaub gemacht».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u10-geruecht"
+  },
+  {
+   "id": "db0b27db2c",
+   "es": "¿Qué significa «er sei krank»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cdce46a854",
+   "es": "dice que está enfermo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "er sei krank"
+  },
+  {
+   "id": "f0ca359785",
+   "es": "está enfermo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2767b6a2f9",
+   "es": "estaba enfermo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8f76e840b5",
+   "es": "estaría enfermo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4f85f0bc1d",
+   "es": "Er sei es el Konjunktiv I: alguien repite lo que dijo otra persona.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "er sei krank"
+  },
+  {
+   "id": "1e54f2b176",
+   "es": "El jefe dice que hoy no está en la oficina.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Der Chef sagt, er sei heute nicht im Büro."
+  },
+  {
+   "id": "cb9722599b",
+   "es": "Konjunktiv I de sein con er: er sei.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sei"
+  },
+  {
+   "id": "ceda8538d4",
+   "es": "Según el gobierno, las elecciones son en otoño.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Laut der Regierung findet die Wahl im Herbst statt."
+  },
+  {
+   "id": "beaf3e6421",
+   "es": "Según el periódico, el cocinero ya estaría en la ciudad.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Laut der Zeitung sei der Koch schon in der Stadt."
+  },
+  {
+   "id": "5293a4292d",
+   "es": "¿Qué dice el diario sobre las elecciones? (Responde que, según el diario, las elecciones son en mayo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was sagt die Zeitung über die Wahl?"
+  },
+  {
+   "id": "b2c6b04cc9",
+   "es": "Una noticia de tu ciudad",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "a1c8d20128",
+   "es": "Cuenta una noticia de tu ciudad (real o inventada): qué pasó, dónde y cuándo, y qué dicen la gente, el diario o la policía. Usa el Präteritum de las noticias (war, gab, kam, fand … statt), laut + dativo (laut der Zeitung, laut einer Umfrage) y al menos un «sagt, dass …».",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "4a483b94e4",
+   "es": "Usas el Präteritum de las noticias (war, gab, kam, fand … statt…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "d7e8431a49",
+   "es": "Dices según quién con laut + dativo (laut der Zeitung, laut einer Umfrage…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "e6a4e3e009",
+   "es": "Cuentas lo que dijo alguien con sagt, dass … (o berichtet, dass …)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "aeb8847875",
+   "es": "Cuento los hechos en Präteritum (war, gab, kam, fand … statt).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "f11df9b7f4",
+   "es": "Digo según quién con laut + dativo (laut der Zeitung, laut der Polizei).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "5563cd7e99",
+   "es": "Después de sagt, dass … pongo el verbo al final.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "de.stim.b1-u10-schlagzeilen": {
+   "setting": "Los titulares de la mañana en una app de noticias.",
+   "lines": [
+    "Köln: Großes Fest im Park fand trotz Regen statt",
+    "München: Zug nach Wien kam drei Stunden zu spät",
+    "Hamburg: Polizei fand verlorenen Hund im Museum",
+    "Basel: Viele Leute kamen zur neuen Bäckerei am Rhein",
+    "Nachrichten am Handy: Junge Leute lesen oft nur die Schlagzeilen"
+   ]
+  },
+  "de.stim.b1-u10-wahl": {
+   "setting": "Jana y Finn, dos amigos de Leipzig, hablan de las elecciones del domingo.",
+   "lines": [
+    "Jana: Finn, am Sonntag ist die Wahl in Leipzig. Gehst du wählen?",
+    "Finn: Ja, natürlich! Ich bin jetzt achtzehn und wähle zum ersten Mal.",
+    "Jana: Super! Weißt du schon, was du wählst?",
+    "Finn: Noch nicht. Mir ist die Umwelt wichtig, und die Wohnungen in Leipzig sind zu teuer.",
+    "Jana: Das finde ich auch. Ich glaube, die Mehrheit der Bürger findet das auch.",
+    "Finn: Und du? Wählst du auch?",
+    "Jana: Leider nicht. Ich bin aus Spanien und darf hier noch nicht wählen. Aber ich komme mit!"
+   ]
+  },
+  "de.stim.b1-u10-umfrage": {
+   "setting": "Un artículo de un diario de Viena sobre una encuesta.",
+   "lines": [
+    "Laut einer neuen Umfrage ist die Bevölkerung von Wien sehr zufrieden.",
+    "Neun von zehn Bürgern finden ihre Stadt schön und sicher.",
+    "Für die Mehrheit sind die Parks und die Züge besonders wichtig.",
+    "Aber die Wohnungen sind zu teuer: Das Problem betrifft vor allem junge Leute.",
+    "Die Gesellschaft wird auch älter: Viele Bürger sind älter als fünfzig.",
+    "Die Stadt will deshalb mehr kleine und billige Wohnungen bauen."
+   ]
+  },
+  "de.stim.b1-u10-radio": {
+   "setting": "En un noticiero de radio, Anja habla con Paul, que está en una fiesta en Dresde.",
+   "lines": [
+    "Anja: Guten Abend. In Dresden fand heute ein großes Fest an der Elbe statt. Paul ist dort. Paul, wie war es?",
+    "Paul: Hallo, Anja! Es war super. Laut der Polizei waren sehr viele Leute hier.",
+    "Anja: Und was sagen die Leute?",
+    "Paul: Eine Frau aus Leipzig sagt, dass das Fest jedes Jahr schöner wird.",
+    "Anja: Gab es auch Probleme?",
+    "Paul: Ja, leider. Ein Student sagt, dass sein Zug zwei Stunden zu spät kam.",
+    "Anja: Und was sagt die Stadt?",
+    "Paul: Die Stadt sagt, dass es bald mehr Züge gibt."
+   ]
+  },
+  "de.stim.b1-u10-geruecht": {
+   "setting": "Lea le escribe a Tim sobre una noticia que leyó en el diario de Salzburgo.",
+   "lines": [
+    "Tim, hast du die Schlagzeile heute gesehen?",
+    "Angeblich macht ein berühmter Koch im Sommer ein Restaurant in Salzburg auf.",
+    "Die Zeitung schreibt, er sei schon in der Stadt und habe ein Haus gekauft.",
+    "Laut der Zeitung findet das große Fest im Mai statt.",
+    "Aber mein Kollege sagt, das sei nicht richtig.",
+    "Er glaubt, der Koch habe kein Haus gekauft, sondern nur Urlaub gemacht.",
+    "Was meinst du? Gehen wir im Mai zusammen essen?"
+   ]
+  }
+ }
+}

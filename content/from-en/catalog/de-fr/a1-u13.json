@@ -1,0 +1,1290 @@
+{
+ "unit": "a1-u13",
+ "level": "A1",
+ "titleTarget": "Was bist du von Beruf?",
+ "strings": [
+  {
+   "id": "5c0491e3c1",
+   "es": "Profesiones y trabajo",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Was bist du von Beruf?"
+  },
+  {
+   "id": "afac8e7915",
+   "es": "Was bist du von Beruf?, la profesión sin artículo (ich bin Lehrerin), el femenino con -in (Ärztin, Köchin), in einem Büro / in einer Schule, ihr seid.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "038d2c87c2",
+   "es": "Puedes preguntar y decir a qué se dedica alguien, nombrar profesiones en masculino y femenino, decir dónde trabajas y hablar con ihr a varios amigos.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "eafc21e5ce",
+   "es": "Ich bin Lehrerin · -in · ihr seid",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "444539879d",
+   "es": "Para preguntar la profesión: was bist du von Beruf? (con Sie: was sind Sie von Beruf?). Se responde sin artículo, como en español: ich bin Lehrer (soy profesor), nunca «ich bin ein Lehrer». El femenino se forma con -in: Lehrerin, Verkäuferin; Arzt y Koch además ponen diéresis: Ärztin, Köchin. Para decir dónde trabajas: in einem Büro (das), in einer Schule (die). Ihr es el plural de du (ustedes, en confianza): ihr seid.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "d87a271a5a",
+   "es": "¿A qué te dedicas? — Soy profesora.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Was bist du von Beruf? — Ich bin Lehrerin."
+  },
+  {
+   "id": "42c1515d93",
+   "es": "Él es médico y ella es médica.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Er ist Arzt und sie ist Ärztin."
+  },
+  {
+   "id": "c1abb7dad7",
+   "es": "Ustedes son compañeros de trabajo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ihr seid Kollegen."
+  },
+  {
+   "id": "8348946619",
+   "es": "la profesión",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "der Beruf"
+  },
+  {
+   "id": "b2289810eb",
+   "es": "el oficio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Beruf"
+  },
+  {
+   "id": "3c78d7befa",
+   "es": "¿Cuál es tu profesión?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Was ist dein Beruf?"
+  },
+  {
+   "id": "6fc2b7bbff",
+   "es": "el médico",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Arzt"
+  },
+  {
+   "id": "6e603b9756",
+   "es": "el doctor",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Arzt"
+  },
+  {
+   "id": "7ac628f334",
+   "es": "Mi padre es médico.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Mein Vater ist Arzt."
+  },
+  {
+   "id": "1e0b7caca4",
+   "es": "el profesor",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Lehrer"
+  },
+  {
+   "id": "71e4c75a61",
+   "es": "el maestro",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Lehrer"
+  },
+  {
+   "id": "4935a02caa",
+   "es": "Soy profesor.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Ich bin Lehrer."
+  },
+  {
+   "id": "ffa8bb8031",
+   "es": "el ingeniero",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Ingenieur"
+  },
+  {
+   "id": "b102b8fa75",
+   "es": "Ella es ingeniera.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sie ist Ingenieurin."
+  },
+  {
+   "id": "33d93e170b",
+   "es": "el vendedor",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Verkäufer"
+  },
+  {
+   "id": "cd50f8805f",
+   "es": "Él es vendedor en una tienda.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Er ist Verkäufer in einem Geschäft."
+  },
+  {
+   "id": "debd8a8584",
+   "es": "el cocinero",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Koch"
+  },
+  {
+   "id": "1b8e22c3c0",
+   "es": "El cocinero cocina muy bien.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Der Koch kocht sehr gut."
+  },
+  {
+   "id": "c0f429072d",
+   "es": "el mesero",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Kellner"
+  },
+  {
+   "id": "f68b05166e",
+   "es": "el camarero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Kellner"
+  },
+  {
+   "id": "531200b199",
+   "es": "el mozo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Kellner"
+  },
+  {
+   "id": "1baa0a3c3a",
+   "es": "Mi hermano es mesero.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mein Bruder ist Kellner."
+  },
+  {
+   "id": "756cb4d8f7",
+   "es": "el estudiante",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Student"
+  },
+  {
+   "id": "54bdf26fa5",
+   "es": "Soy estudiante y aprendo alemán.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich bin Student und lerne Deutsch."
+  },
+  {
+   "id": "eff8247e54",
+   "es": "la oficina",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Büro"
+  },
+  {
+   "id": "eee7c5d477",
+   "es": "Trabajo en una oficina.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ich arbeite in einem Büro."
+  },
+  {
+   "id": "2e3d3d68ba",
+   "es": "el hospital",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Krankenhaus"
+  },
+  {
+   "id": "bbd4fdfb92",
+   "es": "Mi madre trabaja en un hospital.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Meine Mutter arbeitet in einem Krankenhaus."
+  },
+  {
+   "id": "1a097352cb",
+   "es": "la escuela",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Schule"
+  },
+  {
+   "id": "bb930e48a6",
+   "es": "el colegio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Schule"
+  },
+  {
+   "id": "00fb4c719c",
+   "es": "Los niños van a la escuela.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Kinder gehen in die Schule."
+  },
+  {
+   "id": "046d1e7533",
+   "es": "la empresa",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Firma"
+  },
+  {
+   "id": "9981c78c81",
+   "es": "La empresa está en Berlín.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Firma ist in Berlin."
+  },
+  {
+   "id": "77b8f5da32",
+   "es": "el colega",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "der Kollege"
+  },
+  {
+   "id": "e4fe1c2054",
+   "es": "el compañero de trabajo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Kollege"
+  },
+  {
+   "id": "389026f281",
+   "es": "Este es mi colega Paul.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das ist mein Kollege Paul."
+  },
+  {
+   "id": "a5b8a5d97a",
+   "es": "vosotros sois",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ihr seid"
+  },
+  {
+   "id": "9534905a0e",
+   "es": "ustedes están",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ihr seid"
+  },
+  {
+   "id": "0a0965d629",
+   "es": "Ustedes son estudiantes.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Ihr seid Studenten."
+  },
+  {
+   "id": "1aea5c98d8",
+   "es": "¿a qué te dedicas?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "was bist du von Beruf?"
+  },
+  {
+   "id": "53cf77ce25",
+   "es": "¿cuál es tu profesión?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "was bist du von Beruf?"
+  },
+  {
+   "id": "136f6d7f75",
+   "es": "¿en qué trabajas?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "was bist du von Beruf?"
+  },
+  {
+   "id": "92e725c779",
+   "es": "¿A qué te dedicas? — Soy cocinero.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Was bist du von Beruf? — Ich bin Koch."
+  },
+  {
+   "id": "0fa7d1006e",
+   "es": "Was bist du von Beruf?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "47204b8ad3",
+   "es": "Preguntar y decir la profesión.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "11ad529185",
+   "es": "Para preguntar la profesión: was bist du von Beruf? (literalmente, «¿qué eres de profesión?»); con Sie, was sind Sie von Beruf? Se responde como en español, sin artículo: ich bin Lehrer (soy profesor), nunca «ich bin ein Lehrer». Las profesiones son sustantivos, así que van con mayúscula.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d97d6d50af",
+   "es": "¿A qué te dedicas? — Soy profesor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Was bist du von Beruf? — Ich bin Lehrer."
+  },
+  {
+   "id": "99a9253065",
+   "es": "Preguntas la profesión con was bist du von Beruf? / was sind Sie von Beruf?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "776b73872b",
+   "es": "Respondes sin artículo: ich bin Lehrer, er ist Arzt.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "87baa69401",
+   "es": "¿Qué significa «was bist du von Beruf?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "24d51af21a",
+   "es": "¿Qué significa «der Arzt»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "86871caec2",
+   "es": "Soy estudiante.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich bin Student."
+  },
+  {
+   "id": "c920db494b",
+   "es": "La profesión va sin artículo: ich bin Student, no «ich bin ein Student».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Student"
+  },
+  {
+   "id": "d6d9fe23c3",
+   "es": "Mein Vater es er: er ist.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ist"
+  },
+  {
+   "id": "2bf2acfd97",
+   "es": "¿Qué significa «der Lehrer»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7239ba1dab",
+   "es": "¿A qué te dedicas? (Responde que eres médico o médica.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was bist du von Beruf?"
+  },
+  {
+   "id": "5a5048c1a2",
+   "es": "Lehrerin, Ärztin, Köchin",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "566350f978",
+   "es": "Formar el femenino de las profesiones con -in.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6078c88046",
+   "es": "Casi todas las profesiones forman el femenino con -in: der Lehrer → die Lehrerin, der Verkäufer → die Verkäuferin, der Ingenieur → die Ingenieurin. Algunas además ponen diéresis: der Arzt → die Ärztin, der Koch → die Köchin. Ö suena como una e dicha con los labios redondeados. Der Kellner es el mesero; la mesera es die Kellnerin.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "47b049bb2a",
+   "es": "Anna es médica.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Anna ist Ärztin."
+  },
+  {
+   "id": "100753ae30",
+   "es": "Mi madre es cocinera.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Meine Mutter ist Köchin."
+  },
+  {
+   "id": "f755c17dc8",
+   "es": "Formas el femenino con -in: Lehrerin, Verkäuferin, Kellnerin.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b21a03cadb",
+   "es": "Recuerdas la diéresis de Ärztin y Köchin.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "438ebca4a8",
+   "es": "¿Qué significa «der Koch»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "58cf215ce1",
+   "es": "¿Qué significa «der Kellner»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d925c95412",
+   "es": "Lena es cocinera.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Lena ist Köchin."
+  },
+  {
+   "id": "fc525004af",
+   "es": "Koch → Köchin: femenino con -in y diéresis.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Köchin"
+  },
+  {
+   "id": "5b47fd65b4",
+   "es": "El señor Weber es vendedor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Herr Weber ist Verkäufer."
+  },
+  {
+   "id": "759f7c79b6",
+   "es": "Herr Weber es un hombre: Verkäufer, y sin artículo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Verkäufer"
+  },
+  {
+   "id": "21c0f53c49",
+   "es": "¿Qué significa «der Verkäufer»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4203c5d2af",
+   "es": "Mi madre es ingeniera.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Meine Mutter ist Ingenieurin."
+  },
+  {
+   "id": "382260a987",
+   "es": "Anna es mesera y Paul es cocinero.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Anna ist Kellnerin und Paul ist Koch."
+  },
+  {
+   "id": "70e16633d3",
+   "es": "Büro, Schule, Krankenhaus",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "be12f42fd1",
+   "es": "Decir dónde trabajas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c68aec406c",
+   "es": "Para decir dónde trabajas: ich arbeite in einem Büro, in einem Krankenhaus (palabras das) o in einer Schule, in einer Firma (palabras die). Después de in, cuando dice dónde, ein cambia a einem y eine a einer. Falso amigo: die Firma es la empresa, no la firma que pones en un papel.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "384e1f18bb",
+   "es": "Ella trabaja en una empresa en Berlín.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Sie arbeitet in einer Firma in Berlin."
+  },
+  {
+   "id": "d694d10bd2",
+   "es": "Nombras lugares de trabajo: das Büro, das Krankenhaus, die Schule, die Firma.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "815bdc0d0f",
+   "es": "Dices dónde trabajas con in einem / in einer…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b66b2444c3",
+   "es": "¿Qué significa «das Krankenhaus»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e522b4978f",
+   "es": "¿Qué significa «die Firma»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "68cd53c74a",
+   "es": "la firma",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7b1a76f8eb",
+   "es": "Falso amigo: die Firma es la empresa.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "die Firma"
+  },
+  {
+   "id": "29d017b93c",
+   "es": "El profesor trabaja en una escuela.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Der Lehrer arbeitet in einer Schule."
+  },
+  {
+   "id": "ef9b1a467e",
+   "es": "Ella trabaja en una empresa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sie arbeitet in einer Firma."
+  },
+  {
+   "id": "e0aa308d2f",
+   "es": "Firma es die: in einer Firma. Con der y das: in einem Büro.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "einer"
+  },
+  {
+   "id": "14a213b892",
+   "es": "Paul se encuentra con su amiga Lena en la calle.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u13-arbeit"
+  },
+  {
+   "id": "7a4173f675",
+   "es": "¿Qué hace Lena?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u13-arbeit"
+  },
+  {
+   "id": "5444f0d8cb",
+   "es": "Es médica y trabaja en un hospital.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u13-arbeit"
+  },
+  {
+   "id": "54706ffe58",
+   "es": "Es profesora y trabaja en una escuela.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7fda7a8e89",
+   "es": "Es médica y trabaja en una oficina.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8627ba1c93",
+   "es": "Es estudiante.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c8c43b5bef",
+   "es": "Lena dice «Ich arbeite in einem Krankenhaus. Ich bin Ärztin».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u13-arbeit"
+  },
+  {
+   "id": "b9f3def7bf",
+   "es": "¿Dónde trabaja la hermana de Lena?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u13-arbeit"
+  },
+  {
+   "id": "92364a0752",
+   "es": "En una escuela que queda cerca.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u13-arbeit"
+  },
+  {
+   "id": "23b8191653",
+   "es": "En un hospital.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a6b9fa06da",
+   "es": "En una escuela que queda lejos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6bc2075772",
+   "es": "En una empresa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "46d76f6c85",
+   "es": "Lena dice «Sie ist Lehrerin. Sie arbeitet in einer Schule in der Nähe».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u13-arbeit"
+  },
+  {
+   "id": "e0f81fe03e",
+   "es": "Trabajo en un hospital.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich arbeite in einem Krankenhaus."
+  },
+  {
+   "id": "2ee14c4d3b",
+   "es": "¿Dónde trabajas? (Responde que trabajas en una oficina.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wo arbeitest du?"
+  },
+  {
+   "id": "a7d9c04602",
+   "es": "Ihr seid Kollegen",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1aa6b84e55",
+   "es": "Hablar con varios amigos con ihr y presentar a tus colegas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "27eecd1f86",
+   "es": "Ihr es el plural de du: se usa con dos o más amigos o familiares (en Latinoamérica es «ustedes»; en España, «vosotros»). Con sein: ihr seid. Con desconocidos, también en plural, se usa Sie: Sind Sie Kollegen? Der Kollege es el colega, el compañero de trabajo; la compañera es die Kollegin.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7a77c6c671",
+   "es": "¿Ustedes son colegas? — Sí, somos colegas.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Seid ihr Kollegen? — Ja, wir sind Kollegen."
+  },
+  {
+   "id": "1a1050c92d",
+   "es": "¿A qué se dedican ustedes?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Was seid ihr von Beruf?"
+  },
+  {
+   "id": "fb93b47cb6",
+   "es": "Hablas con varios amigos con ihr: ihr seid.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "94962a60ec",
+   "es": "Presentas a tus colegas: das ist mein Kollege, meine Kollegin.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f347ae4d99",
+   "es": "¿Qué significa «ihr seid»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7270a447c3",
+   "es": "ellos son",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8117a25ba2",
+   "es": "Ihr es el plural de du: ustedes, en confianza.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ihr seid"
+  },
+  {
+   "id": "ac94e1216e",
+   "es": "¿Qué significa «der Kollege»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e69424d9ef",
+   "es": "el vecino",
+   "kinds": [
+    "exercise.option",
+    "word.translation"
+   ]
+  },
+  {
+   "id": "ef131a4a5c",
+   "es": "Ustedes son colegas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ihr seid Kollegen."
+  },
+  {
+   "id": "bafcbcf0eb",
+   "es": "Con ihr: ihr seid. Con wir y Sie: sind.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "seid"
+  },
+  {
+   "id": "42cf5acba0",
+   "es": "Somos colegas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wir sind Kollegen."
+  },
+  {
+   "id": "31a2314dd4",
+   "es": "Con wir: wir sind.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sind"
+  },
+  {
+   "id": "1e59a9462e",
+   "es": "Max conoce a Sophie y a Jonas en un curso de alemán.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u13-kollegen"
+  },
+  {
+   "id": "7761802e0e",
+   "es": "¿Qué relación hay entre Sophie y Jonas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u13-kollegen"
+  },
+  {
+   "id": "dc296ed92c",
+   "es": "Son colegas: trabajan en la misma empresa.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u13-kollegen"
+  },
+  {
+   "id": "4d1642660f",
+   "es": "Son estudiantes del curso.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d6ee20962f",
+   "es": "Son hermanos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e531f5f7d0",
+   "es": "Son profesor y alumna.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1173632d6c",
+   "es": "Sophie dice «Nein, wir sind Kollegen. Wir arbeiten in einer Firma».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u13-kollegen"
+  },
+  {
+   "id": "dbcba32760",
+   "es": "¿A qué se dedica Jonas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u13-kollegen"
+  },
+  {
+   "id": "255f958268",
+   "es": "Es vendedor.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u13-kollegen"
+  },
+  {
+   "id": "62e9163041",
+   "es": "Es ingeniero.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a494ce5cf9",
+   "es": "Es cocinero.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ad55231161",
+   "es": "Sophie dice «Ich bin Ingenieurin und Jonas ist Verkäufer».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u13-kollegen"
+  },
+  {
+   "id": "90591cbbd8",
+   "es": "¿Ustedes son colegas? (Responde que sí.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Seid ihr Kollegen?"
+  },
+  {
+   "id": "e50deee491",
+   "es": "Feierabend!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ab7523b64b",
+   "es": "Contar en qué trabaja tu familia.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b24d7e2fd9",
+   "es": "Feierabend es el momento en que termina la jornada de trabajo, y en Alemania se respeta mucho: después del Feierabend casi nadie contesta correos del trabajo. Para hablar de tu familia y sus trabajos, junta todo: la profesión sin artículo, el femenino con -in y el lugar con in einem / in einer.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "55571994d0",
+   "es": "¡A las cinco se termina el trabajo!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Um fünf Uhr ist Feierabend!"
+  },
+  {
+   "id": "52006e58e1",
+   "es": "Mi padre es cocinero. Cocina muy bien.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mein Vater ist Koch. Er kocht sehr gut."
+  },
+  {
+   "id": "5825da7817",
+   "es": "Cuentas en qué trabajan las personas de tu familia y dónde.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9f08788d61",
+   "es": "Conoces el Feierabend, el fin de la jornada.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bc56734ec4",
+   "es": "Paul cuenta en una red social en qué trabaja su familia.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u13-familie"
+  },
+  {
+   "id": "415d2c5cf0",
+   "es": "¿Quién trabaja en un hospital?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u13-familie"
+  },
+  {
+   "id": "fb139abf41",
+   "es": "La madre de Paul.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u13-familie"
+  },
+  {
+   "id": "fcdb3af6c4",
+   "es": "El padre de Paul.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "68ad7fefe8",
+   "es": "El hermano de Paul.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5846db2549",
+   "es": "La hermana de Paul.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ddf7d9481f",
+   "es": "Paul escribe «Meine Mutter ist Ärztin. Sie arbeitet in einem Krankenhaus».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u13-familie"
+  },
+  {
+   "id": "020de27bcd",
+   "es": "¿Qué hace la hermana de Paul?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u13-familie"
+  },
+  {
+   "id": "b92a15a236",
+   "es": "Estudia.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u13-familie"
+  },
+  {
+   "id": "dc8883871d",
+   "es": "Es mesera.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1bdcc088b8",
+   "es": "Es médica.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a992b75198",
+   "es": "Es ingeniera.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ea80870d1b",
+   "es": "Paul escribe «meine Schwester ist Studentin»; el mesero (Kellner) es su hermano.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u13-familie"
+  },
+  {
+   "id": "7ad411b2ab",
+   "es": "¿Qué significa «das Büro»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "297967688c",
+   "es": "Mi colega es profesora.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Meine Kollegin ist Lehrerin."
+  },
+  {
+   "id": "5aff5da5da",
+   "es": "Una mujer: Lehrerin. Lehrerinnen es el plural (las profesoras).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Lehrerin"
+  },
+  {
+   "id": "d805585091",
+   "es": "¿Qué significa «der Student»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f63c9b12bc",
+   "es": "Mi hermano es médico y trabaja en un hospital.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mein Bruder ist Arzt und arbeitet in einem Krankenhaus."
+  },
+  {
+   "id": "1657a29436",
+   "es": "¿A qué te dedicas y dónde trabajas? (Responde que eres profesor o profesora y trabajas en una escuela.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was bist du von Beruf und wo arbeitest du?"
+  }
+ ],
+ "stimuli": {
+  "de.stim.a1-u13-arbeit": {
+   "setting": "Paul se encuentra con su amiga Lena en la calle.",
+   "lines": [
+    "Paul: Hallo, Lena! Wo arbeitest du jetzt?",
+    "Lena: Ich arbeite in einem Krankenhaus. Ich bin Ärztin.",
+    "Paul: Schön! Und deine Schwester?",
+    "Lena: Sie ist Lehrerin. Sie arbeitet in einer Schule in der Nähe."
+   ]
+  },
+  "de.stim.a1-u13-kollegen": {
+   "setting": "Max conoce a Sophie y a Jonas en un curso de alemán.",
+   "lines": [
+    "Max: Hallo! Seid ihr auch Studenten?",
+    "Sophie: Nein, wir sind Kollegen. Wir arbeiten in einer Firma.",
+    "Max: Was seid ihr von Beruf?",
+    "Sophie: Ich bin Ingenieurin und Jonas ist Verkäufer.",
+    "Max: Und ich bin Student. Ich lerne hier Deutsch."
+   ]
+  },
+  "de.stim.a1-u13-familie": {
+   "setting": "Paul cuenta en una red social en qué trabaja su familia.",
+   "lines": [
+    "Mein Vater ist Koch. Er kocht sehr gut!",
+    "Meine Mutter ist Ärztin. Sie arbeitet in einem Krankenhaus.",
+    "Mein Bruder ist Kellner und meine Schwester ist Studentin.",
+    "Ich bin Ingenieur und ich arbeite in einem Büro.",
+    "Um fünf Uhr ist Feierabend!"
+   ]
+  }
+ }
+}

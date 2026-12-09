@@ -1,0 +1,1302 @@
+{
+ "unit": "a1-u10",
+ "level": "A1",
+ "titleTarget": "Wo ist der Bahnhof?",
+ "strings": [
+  {
+   "id": "7d9a2eec46",
+   "es": "La ciudad",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Wo ist der Bahnhof?"
+  },
+  {
+   "id": "c1ff16557a",
+   "es": "Lugares de la ciudad, Entschuldigung, wo ist…?, gibt es hier einen…?, links, rechts, geradeaus, in der Nähe y weit, wie komme ich zum / zur…?",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "239c863cf7",
+   "es": "Puedes nombrar los lugares de la ciudad, preguntar dónde están, entender y dar indicaciones simples y decir si algo queda cerca o lejos.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "e5980132df",
+   "es": "Wo ist…? · links, rechts, geradeaus · zum / zur",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "e6ff73cd1f",
+   "es": "Para preguntar a un desconocido: Entschuldigung, wo ist…? (disculpe, ¿dónde está…?) o gibt es hier…? (¿hay… por aquí?). Después de es gibt, el masculino cambia: ein Park → einen Park. Las indicaciones con Sie empiezan con el verbo: Gehen Sie geradeaus (siga derecho), dann links (después a la izquierda). Para preguntar el camino: wie komme ich zum…? con palabras der y das (zum Bahnhof, zum Museum) y zur…? con palabras die (zur Post). Ojo con el género: der Bahnhof es «la estación» y die Bank, «el banco».",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "d9e84e25b4",
+   "es": "Disculpe, ¿dónde está la farmacia?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Entschuldigung, wo ist die Apotheke?"
+  },
+  {
+   "id": "9c1594241e",
+   "es": "Siga derecho y después a la izquierda.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Gehen Sie geradeaus und dann links."
+  },
+  {
+   "id": "99f3ecbb85",
+   "es": "¿Cómo llego a la estación de tren?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Wie komme ich zum Bahnhof?"
+  },
+  {
+   "id": "17467f201d",
+   "es": "la estación de tren",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Bahnhof"
+  },
+  {
+   "id": "e2e2fd0e5c",
+   "es": "la estación",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "der Bahnhof"
+  },
+  {
+   "id": "36bf3542c9",
+   "es": "Disculpe, ¿dónde está la estación de tren?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Entschuldigung, wo ist der Bahnhof?"
+  },
+  {
+   "id": "9725b1c48a",
+   "es": "el banco",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Bank"
+  },
+  {
+   "id": "dc44c05259",
+   "es": "El banco está allí a la izquierda.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Bank ist dort links."
+  },
+  {
+   "id": "623489b477",
+   "es": "el supermercado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Supermarkt"
+  },
+  {
+   "id": "15ff6f9934",
+   "es": "El supermercado es grande.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Der Supermarkt ist groß."
+  },
+  {
+   "id": "4efee99217",
+   "es": "la farmacia",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Apotheke"
+  },
+  {
+   "id": "63d2a6bac3",
+   "es": "¿Hay una farmacia por aquí?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Gibt es hier eine Apotheke?"
+  },
+  {
+   "id": "0130ccc33e",
+   "es": "el correo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair",
+    "word.accepted"
+   ],
+   "target": "die Post"
+  },
+  {
+   "id": "1c15ae3889",
+   "es": "la oficina de correos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Post"
+  },
+  {
+   "id": "2bf2298a84",
+   "es": "los correos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Post"
+  },
+  {
+   "id": "46b9bb2fda",
+   "es": "El correo está aquí a la derecha.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Die Post ist hier rechts."
+  },
+  {
+   "id": "002204143b",
+   "es": "la panadería",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Bäckerei"
+  },
+  {
+   "id": "496da30b91",
+   "es": "En la panadería hay panecillos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "In der Bäckerei gibt es Brötchen."
+  },
+  {
+   "id": "306530ac6c",
+   "es": "el parque",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Park"
+  },
+  {
+   "id": "1cf050e188",
+   "es": "El parque es lindo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Der Park ist schön."
+  },
+  {
+   "id": "908cbbf89e",
+   "es": "la calle",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "die Straße"
+  },
+  {
+   "id": "78da2d40f2",
+   "es": "Siga derecho por la calle.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Gehen Sie die Straße geradeaus."
+  },
+  {
+   "id": "39154beb85",
+   "es": "la parada",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "die Haltestelle"
+  },
+  {
+   "id": "f0af7934c3",
+   "es": "La parada está aquí a la izquierda.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Haltestelle ist hier links."
+  },
+  {
+   "id": "db97babe89",
+   "es": "el museo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Museum"
+  },
+  {
+   "id": "60e0f0b438",
+   "es": "El museo es nuevo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das Museum ist neu."
+  },
+  {
+   "id": "c9a14c6519",
+   "es": "a la izquierda",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "links"
+  },
+  {
+   "id": "fc58cf9386",
+   "es": "izquierda",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "links"
+  },
+  {
+   "id": "579f96a3fe",
+   "es": "El banco está a la izquierda.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Bank ist links."
+  },
+  {
+   "id": "251fb720fd",
+   "es": "a la derecha",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "rechts"
+  },
+  {
+   "id": "1d59f535cb",
+   "es": "derecha",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "rechts"
+  },
+  {
+   "id": "131099a677",
+   "es": "El correo está a la derecha.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Post ist rechts."
+  },
+  {
+   "id": "bf11f5652f",
+   "es": "derecho",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "geradeaus"
+  },
+  {
+   "id": "3c15ce6fa3",
+   "es": "todo derecho",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "geradeaus"
+  },
+  {
+   "id": "e0775a2513",
+   "es": "todo recto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "geradeaus"
+  },
+  {
+   "id": "fa1c490c4d",
+   "es": "recto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "geradeaus"
+  },
+  {
+   "id": "c104b1b489",
+   "es": "Siga derecho.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Gehen Sie geradeaus."
+  },
+  {
+   "id": "2e2793f16d",
+   "es": "cerca",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "in der Nähe"
+  },
+  {
+   "id": "ea369cd8eb",
+   "es": "cerca de aquí",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "in der Nähe"
+  },
+  {
+   "id": "4be472fd49",
+   "es": "por aquí cerca",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "in der Nähe"
+  },
+  {
+   "id": "7d85db025a",
+   "es": "El correo está cerca.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Post ist in der Nähe."
+  },
+  {
+   "id": "bbd6749e09",
+   "es": "lejos",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "weit"
+  },
+  {
+   "id": "7337558de7",
+   "es": "La estación no está lejos.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Der Bahnhof ist nicht weit."
+  },
+  {
+   "id": "147d195cf8",
+   "es": "disculpa",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "Entschuldigung"
+  },
+  {
+   "id": "a0dfd1fd97",
+   "es": "disculpe",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "Entschuldigung"
+  },
+  {
+   "id": "7864ddcc9f",
+   "es": "perdón",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "Entschuldigung"
+  },
+  {
+   "id": "c45c134225",
+   "es": "con permiso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "Entschuldigung"
+  },
+  {
+   "id": "0368885633",
+   "es": "Disculpe, ¿dónde está el correo?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Entschuldigung, wo ist die Post?"
+  },
+  {
+   "id": "37c8ea38a9",
+   "es": "Entschuldigung, wo ist…?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "64757404ce",
+   "es": "Preguntar dónde está un lugar de la ciudad.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e792829a57",
+   "es": "Para preguntar por un lugar a un desconocido se empieza con Entschuldigung (disculpe) y se sigue con wo ist + el lugar. Cada sustantivo tiene su artículo y muchas veces no coincide con el español: der Bahnhof es «la estación» y die Bank, «el banco». Para responder sin repetir el lugar se usa er para las palabras der y sie para las palabras die: Wo ist der Supermarkt? — Er ist dort.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8099a13351",
+   "es": "El banco está allí.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Die Bank ist dort."
+  },
+  {
+   "id": "14d9b005a2",
+   "es": "Preguntas por un lugar con Entschuldigung, wo ist…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6e1b1eb15f",
+   "es": "Aprendes cada lugar con su artículo: der Bahnhof, die Bank, die Post, der Supermarkt.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "aaddae48b4",
+   "es": "¿Qué significa «Entschuldigung»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2c951ea0aa",
+   "es": "¿Qué significa «der Bahnhof»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "824c691586",
+   "es": "Der Bahnhof es masculino en alemán, aunque en español sea «la estación».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "der Bahnhof"
+  },
+  {
+   "id": "27ac499cb8",
+   "es": "Bahnhof es masculino: der Bahnhof.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "der"
+  },
+  {
+   "id": "eece89c982",
+   "es": "¿Dónde está el banco?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wo ist die Bank?"
+  },
+  {
+   "id": "9b437bce94",
+   "es": "Bank es femenino: die Bank. Ojo: die Bank también es el banco para sentarse en el parque.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "die"
+  },
+  {
+   "id": "da0231d2de",
+   "es": "¿Qué significa «die Post»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8668a98550",
+   "es": "Disculpe, ¿dónde está el banco?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Entschuldigung, wo ist die Bank?"
+  },
+  {
+   "id": "40f5ba70b1",
+   "es": "Disculpe, ¿dónde está el supermercado? (Responde que está allí.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Entschuldigung, wo ist der Supermarkt?"
+  },
+  {
+   "id": "ace2a8191b",
+   "es": "Gibt es hier eine Apotheke?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "afbfbf2ab0",
+   "es": "Preguntar si hay un lugar cerca y nombrar más lugares de la ciudad.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e313e65d07",
+   "es": "Gibt es hier…? es «¿hay… por aquí?». Después de es gibt, el masculino cambia de ein a einen (der Park → einen Park); el femenino y el neutro no cambian (eine Apotheke, ein Museum). Falso amigo: die Apotheke es la farmacia. En la Bäckerei (panadería) se compran Brötchen, los panecillos del desayuno alemán.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "af3df89cbd",
+   "es": "Sí, allí hay un parque.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ja, dort ist ein Park."
+  },
+  {
+   "id": "b1722e4576",
+   "es": "Preguntas si hay un lugar con gibt es hier einen / eine / ein…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d3963f25f2",
+   "es": "Nombras die Apotheke, die Bäckerei, das Museum y der Park.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2bcd37cdca",
+   "es": "¿Qué significa «die Apotheke»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bbb4e75f29",
+   "es": "Falso amigo: die Apotheke es la farmacia.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "die Apotheke"
+  },
+  {
+   "id": "ee56a6d9ff",
+   "es": "¿Qué significa «die Bäckerei»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bfa288f3bc",
+   "es": "¿Hay un parque por aquí?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Gibt es hier einen Park?"
+  },
+  {
+   "id": "06ff971c70",
+   "es": "Park es masculino y después de es gibt cambia: ein Park → einen Park. Eine Bank y ein Museum no cambian.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "einen"
+  },
+  {
+   "id": "86f5f93c98",
+   "es": "¿Hay un museo por aquí?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Gibt es hier ein Museum?"
+  },
+  {
+   "id": "1a3a3e97b8",
+   "es": "Museum es neutro (das Museum): ein Museum, también después de es gibt.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ein"
+  },
+  {
+   "id": "16751172b2",
+   "es": "¿Qué significa «das Museum»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "45cce6d10a",
+   "es": "¿Hay un parque por aquí? (Responde que sí, que allí hay un parque.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Gibt es hier einen Park?"
+  },
+  {
+   "id": "8c553c726d",
+   "es": "Links, rechts, geradeaus",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e706a659fb",
+   "es": "Entender y dar indicaciones simples.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b315c2ee83",
+   "es": "Links es a la izquierda, rechts a la derecha y geradeaus, derecho (sin doblar). Con Sie, la indicación empieza con el verbo: Gehen Sie geradeaus! (¡siga derecho!). Dann (después) une los pasos. Straße se escribe con ß, que suena como una s; si no la tienes en el teclado, escribe Strasse.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5ddc83a05e",
+   "es": "Entiendes y das indicaciones con links, rechts y geradeaus.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "636564b1b6",
+   "es": "Con Sie, la indicación empieza con el verbo: Gehen Sie…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6d21a6a323",
+   "es": "¿Qué significa «geradeaus»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fedbaa5a38",
+   "es": "Geradeaus es seguir derecho, sin doblar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "geradeaus"
+  },
+  {
+   "id": "180e718e75",
+   "es": "¡Siga derecho!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Gehen Sie geradeaus!"
+  },
+  {
+   "id": "dfd24f43b1",
+   "es": "Con Sie, la indicación empieza con el verbo en infinitivo: Gehen Sie…",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Gehen"
+  },
+  {
+   "id": "bb22db8708",
+   "es": "El banco está aquí a la derecha.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Die Bank ist hier rechts."
+  },
+  {
+   "id": "66333a1c17",
+   "es": "Carlos le pregunta a una señora por el correo en la calle.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u10-weg"
+  },
+  {
+   "id": "6369568f26",
+   "es": "Carlos",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.a1-u10-weg"
+  },
+  {
+   "id": "9fd2d53159",
+   "es": "¿Cómo llega Carlos al correo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u10-weg"
+  },
+  {
+   "id": "793f3836f0",
+   "es": "Derecho, después a la izquierda, y el correo está a la derecha.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u10-weg"
+  },
+  {
+   "id": "b94a55dc24",
+   "es": "Derecho, y el correo está a la izquierda.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e75c79d9e8",
+   "es": "A la derecha, y después derecho.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "783dd11534",
+   "es": "La señora no lo sabe.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bf4990099c",
+   "es": "Frau Weber dice «geradeaus und dann links» y después «Dann ist die Post rechts».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u10-weg"
+  },
+  {
+   "id": "13e748d62a",
+   "es": "¿Qué más hay allí, cerca del correo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u10-weg"
+  },
+  {
+   "id": "f1d7eaf996",
+   "es": "Un banco.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u10-weg"
+  },
+  {
+   "id": "54bb811427",
+   "es": "Una farmacia.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d1e1391a57",
+   "es": "Un supermercado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1481bda8ed",
+   "es": "Una panadería.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f98574a380",
+   "es": "Frau Weber agrega: «Dort ist auch eine Bank».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u10-weg"
+  },
+  {
+   "id": "620133361f",
+   "es": "Siga derecho y después a la derecha.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Gehen Sie geradeaus und dann rechts."
+  },
+  {
+   "id": "b12458ae8e",
+   "es": "¿Dónde está la farmacia? (Responde que está aquí a la izquierda.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wo ist die Apotheke?"
+  },
+  {
+   "id": "52f11f1d83",
+   "es": "In der Nähe oder weit?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6121f32c16",
+   "es": "Decir si un lugar queda cerca o lejos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1e49b21253",
+   "es": "In der Nähe es cerca (literalmente, «en la cercanía») y weit, lejos. Para negarlo, nicht va delante: Das ist nicht weit. Die Haltestelle es la parada del autobús o del tranvía: en Alemania se reconoce por un cartel con una H verde sobre fondo amarillo. Ä suena como una e abierta: Nähe se dice «née».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3c0088a66b",
+   "es": "¿La estación está lejos? — No, está cerca.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ist der Bahnhof weit? — Nein, er ist in der Nähe."
+  },
+  {
+   "id": "45b95b6101",
+   "es": "La parada no está lejos.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Die Haltestelle ist nicht weit."
+  },
+  {
+   "id": "392e2f4310",
+   "es": "Dices si algo queda cerca o lejos con in der Nähe y weit.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f6ad3604f1",
+   "es": "Niegas con nicht: Das ist nicht weit.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2fb394dd26",
+   "es": "¿Qué significa «in der Nähe»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7eb67839b6",
+   "es": "¿Qué significa «weit»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1396aa37c2",
+   "es": "¿Qué significa «die Haltestelle»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a4dd784125",
+   "es": "¿Hay un banco aquí cerca?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Gibt es hier in der Nähe eine Bank?"
+  },
+  {
+   "id": "f79c45dc13",
+   "es": "Lena le pregunta a su amigo Max por su casa nueva.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u10-wohnung"
+  },
+  {
+   "id": "9d2a57c633",
+   "es": "¿Dónde vive Max ahora?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u10-wohnung"
+  },
+  {
+   "id": "60a3c83b52",
+   "es": "En la calle Goethe, cerca del parque.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u10-wohnung"
+  },
+  {
+   "id": "4bbd7a7eda",
+   "es": "En la calle Goethe, lejos del parque.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5b340ca632",
+   "es": "Cerca de la estación, en el parque.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0207fb831c",
+   "es": "Max dice «Ich wohne in der Goethestraße. Der Park ist in der Nähe».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u10-wohnung"
+  },
+  {
+   "id": "140fe71bf7",
+   "es": "¿La estación queda lejos de la casa de Max?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u10-wohnung"
+  },
+  {
+   "id": "1a9cf78fb1",
+   "es": "No, no está lejos, y también hay una parada cerca.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u10-wohnung"
+  },
+  {
+   "id": "c87df41d0a",
+   "es": "Sí, está muy lejos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "377994261a",
+   "es": "No hay estación.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "af2ecc6f57",
+   "es": "Sí, pero hay una parada cerca.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fff8e42689",
+   "es": "Max responde «Nein, nicht weit» y agrega que hay una Haltestelle in der Nähe.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u10-wohnung"
+  },
+  {
+   "id": "96f06b7834",
+   "es": "La parada está cerca.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Die Haltestelle ist in der Nähe."
+  },
+  {
+   "id": "f72d296427",
+   "es": "¿El parque está lejos? (Responde que no, que está cerca.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ist der Park weit?"
+  },
+  {
+   "id": "cc2daf8093",
+   "es": "Wie komme ich zum Bahnhof?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8da401fd75",
+   "es": "Pedir el camino y entender una indicación escrita.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c1ad4d1397",
+   "es": "Wie komme ich zum…? / zur…? es la pregunta clásica para pedir el camino («¿cómo llego a…?»). Zum va con las palabras der y das (zum Bahnhof, zum Museum) y zur con las palabras die (zur Post, zur Bank): por eso conviene aprender cada sustantivo con su artículo. Al final se agradece con danke schön, y la respuesta es bitte schön.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b156912074",
+   "es": "¿Cómo llego al correo?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Wie komme ich zur Post?"
+  },
+  {
+   "id": "e376af8b52",
+   "es": "Pides el camino con wie komme ich zum / zur…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7d5bcecb05",
+   "es": "Usas zum con palabras der y das, y zur con palabras die.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e89f8ff581",
+   "es": "Un mensaje de Anna a su amigo Paul, que la visita mañana.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u10-nachricht"
+  },
+  {
+   "id": "bf6d045223",
+   "es": "¿Dónde vive Anna?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u10-nachricht"
+  },
+  {
+   "id": "4225fc6aa0",
+   "es": "En la calle Goethe, donde hay una panadería.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u10-nachricht"
+  },
+  {
+   "id": "23357effbc",
+   "es": "En la estación de tren.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ec166e6cbd",
+   "es": "Al lado del museo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3a95d80733",
+   "es": "Lejos de la estación.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3e92a0bbdb",
+   "es": "Anna escribe «Ich wohne jetzt in der Goethestraße» y «Rechts ist eine Bäckerei. Dort wohne ich!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u10-nachricht"
+  },
+  {
+   "id": "3ef253fea8",
+   "es": "¿Qué camino tiene que hacer Paul desde la estación?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u10-nachricht"
+  },
+  {
+   "id": "b254a9fe57",
+   "es": "A la izquierda y después derecho.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u10-nachricht"
+  },
+  {
+   "id": "472abaa529",
+   "es": "A la derecha y después derecho.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4da468ab9f",
+   "es": "Derecho y después a la izquierda.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "051c64405f",
+   "es": "Siempre derecho.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4ece3e0cc5",
+   "es": "El mensaje dice «Der Bahnhof ist in der Nähe. Dort gehst du links und dann geradeaus».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u10-nachricht"
+  },
+  {
+   "id": "7094c86bc7",
+   "es": "Bahnhof es der: zum Bahnhof.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zum"
+  },
+  {
+   "id": "6611bf225e",
+   "es": "¿Cómo llego a la farmacia?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wie komme ich zur Apotheke?"
+  },
+  {
+   "id": "e7c06c2734",
+   "es": "Apotheke es die: zur Apotheke.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zur"
+  },
+  {
+   "id": "8f64cb3f91",
+   "es": "¿Cómo llego a la parada?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wie komme ich zur Haltestelle?"
+  },
+  {
+   "id": "f1347d28fd",
+   "es": "¿Qué significa «die Straße»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f26e6b3be4",
+   "es": "Disculpe, ¿cómo llego al correo?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Entschuldigung, wie komme ich zur Post?"
+  },
+  {
+   "id": "bdb6b2d7e2",
+   "es": "El supermercado no está lejos. Está a la izquierda.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Der Supermarkt ist nicht weit. Er ist links."
+  }
+ ],
+ "stimuli": {
+  "de.stim.a1-u10-weg": {
+   "setting": "Carlos le pregunta a una señora por el correo en la calle.",
+   "lines": [
+    "Carlos: Entschuldigung, wo ist die Post?",
+    "Frau Weber: Gehen Sie die Straße geradeaus und dann links.",
+    "Carlos: Links? Und dann?",
+    "Frau Weber: Dann ist die Post rechts. Dort ist auch eine Bank.",
+    "Carlos: Danke schön!",
+    "Frau Weber: Bitte schön!"
+   ]
+  },
+  "de.stim.a1-u10-wohnung": {
+   "setting": "Lena le pregunta a su amigo Max por su casa nueva.",
+   "lines": [
+    "Lena: Hallo, Max! Wo wohnst du jetzt?",
+    "Max: Ich wohne in der Goethestraße. Der Park ist in der Nähe.",
+    "Lena: Und der Bahnhof? Ist er weit?",
+    "Max: Nein, nicht weit. Es gibt auch eine Haltestelle in der Nähe.",
+    "Lena: Schön!"
+   ]
+  },
+  "de.stim.a1-u10-nachricht": {
+   "setting": "Un mensaje de Anna a su amigo Paul, que la visita mañana.",
+   "lines": [
+    "Hallo, Paul!",
+    "Ich wohne jetzt in der Goethestraße. Der Bahnhof ist in der Nähe.",
+    "Dort gehst du links und dann geradeaus.",
+    "Rechts ist eine Bäckerei. Dort wohne ich!",
+    "Bis morgen!",
+    "Anna"
+   ]
+  }
+ }
+}

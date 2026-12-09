@@ -1,0 +1,1457 @@
+{
+ "unit": "a1-u14",
+ "level": "A1",
+ "titleTarget": "Wie ist er?",
+ "strings": [
+  {
+   "id": "661cf78544",
+   "es": "Cómo es, cómo está",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Wie ist er?"
+  },
+  {
+   "id": "f2c8f9ea67",
+   "es": "Cómo está alguien (müde, krank) y cómo es (nett, jung), el pelo y los ojos, y sehr, ziemlich, ein bisschen.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "25815329f7",
+   "es": "Puedes decir cómo estás y cómo es una persona, describir su pelo y sus ojos y matizar con muy, bastante o un poco.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "b98f365a1c",
+   "es": "Sein + adjetivo · sehr, ziemlich, ein bisschen",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "b196fdbc75",
+   "es": "En alemán no hay ser y estar: sein sirve para los dos. Ich bin jung (soy joven) y ich bin müde (estoy cansado). Después de sein el adjetivo no cambia nunca: er ist müde, sie ist müde, wir sind müde (en español: cansado, cansada, cansados). Para matizar, delante del adjetivo: sehr (muy), ziemlich (bastante), ein bisschen (un poco). El pelo es plural, die Haare: meine Haare sind lang. Con haben se describe el aspecto, y el adjetivo delante del sustantivo en plural lleva -e: sie hat lange Haare und blaue Augen.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "9b91d6ddee",
+   "es": "Hoy estoy un poco cansado.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Ich bin heute ein bisschen müde."
+  },
+  {
+   "id": "e310e0e053",
+   "es": "Mi abuelo es mayor, pero muy divertido.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mein Opa ist alt, aber sehr lustig."
+  },
+  {
+   "id": "6c648af2b0",
+   "es": "Lena tiene el pelo largo y los ojos marrones.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Lena hat lange Haare und braune Augen."
+  },
+  {
+   "id": "2dff4688ec",
+   "es": "cansado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "müde"
+  },
+  {
+   "id": "6f35ac9efa",
+   "es": "cansada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "müde"
+  },
+  {
+   "id": "4c0f2fcd47",
+   "es": "Hoy estoy cansado.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ich bin heute müde."
+  },
+  {
+   "id": "fc20a91979",
+   "es": "enfermo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "krank"
+  },
+  {
+   "id": "65e177faaf",
+   "es": "enferma",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "krank"
+  },
+  {
+   "id": "af35c0c397",
+   "es": "Mi hermano está enfermo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mein Bruder ist krank."
+  },
+  {
+   "id": "b278a37566",
+   "es": "sano",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "gesund"
+  },
+  {
+   "id": "7b50943dab",
+   "es": "sana",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "gesund"
+  },
+  {
+   "id": "20e2034241",
+   "es": "saludable",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "gesund"
+  },
+  {
+   "id": "a37ca17a63",
+   "es": "Mi abuela es mayor, pero está sana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Meine Oma ist alt, aber gesund."
+  },
+  {
+   "id": "9f1bd57ca8",
+   "es": "feliz",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "glücklich"
+  },
+  {
+   "id": "0e02f47425",
+   "es": "contento",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "glücklich"
+  },
+  {
+   "id": "56c7511a7f",
+   "es": "contenta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "glücklich"
+  },
+  {
+   "id": "a08c2bd5fd",
+   "es": "Lena está muy feliz.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Lena ist sehr glücklich."
+  },
+  {
+   "id": "a3a9ad788c",
+   "es": "triste",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "traurig"
+  },
+  {
+   "id": "8f5d24b049",
+   "es": "Max está triste hoy.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Max ist heute traurig."
+  },
+  {
+   "id": "7d07faa3b6",
+   "es": "amable",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "nett"
+  },
+  {
+   "id": "749644678d",
+   "es": "simpático",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "nett"
+  },
+  {
+   "id": "6428fc3f04",
+   "es": "simpática",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "nett"
+  },
+  {
+   "id": "4de6916cf4",
+   "es": "Mi compañero de trabajo es muy amable.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mein Kollege ist sehr nett."
+  },
+  {
+   "id": "3e1ab0f835",
+   "es": "divertido",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "lustig"
+  },
+  {
+   "id": "7f4b5b713a",
+   "es": "divertida",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "lustig"
+  },
+  {
+   "id": "575a5b2f86",
+   "es": "gracioso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "lustig"
+  },
+  {
+   "id": "e8eaa8424d",
+   "es": "graciosa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "lustig"
+  },
+  {
+   "id": "3b15409612",
+   "es": "Mi abuelo es divertido.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mein Opa ist lustig."
+  },
+  {
+   "id": "977a5d6fec",
+   "es": "joven",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "jung"
+  },
+  {
+   "id": "a9184a72ba",
+   "es": "La profesora es joven.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Lehrerin ist jung."
+  },
+  {
+   "id": "dd431f875e",
+   "es": "guapo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "hübsch"
+  },
+  {
+   "id": "e5cf4e5045",
+   "es": "guapa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "hübsch"
+  },
+  {
+   "id": "6bab3007f5",
+   "es": "linda",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "hübsch"
+  },
+  {
+   "id": "12ccd6b303",
+   "es": "Tu hermana es guapa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Deine Schwester ist hübsch."
+  },
+  {
+   "id": "58e08bee70",
+   "es": "el pelo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "die Haare"
+  },
+  {
+   "id": "e93f63cfd4",
+   "es": "el cabello",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Haare"
+  },
+  {
+   "id": "125b97191a",
+   "es": "Anna tiene el pelo largo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Anna hat lange Haare."
+  },
+  {
+   "id": "e5139c7e85",
+   "es": "los ojos",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Augen"
+  },
+  {
+   "id": "6163c210c3",
+   "es": "Max tiene los ojos azules.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Max hat blaue Augen."
+  },
+  {
+   "id": "2a0a132ef2",
+   "es": "largo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "lang"
+  },
+  {
+   "id": "c76a68c504",
+   "es": "larga",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "lang"
+  },
+  {
+   "id": "6f864e735b",
+   "es": "Tengo el pelo largo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Meine Haare sind lang."
+  },
+  {
+   "id": "462d0ccb2d",
+   "es": "corto",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "kurz"
+  },
+  {
+   "id": "cec396807d",
+   "es": "corta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "kurz"
+  },
+  {
+   "id": "d7ad914c5b",
+   "es": "Paul tiene el pelo corto.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Paul hat kurze Haare."
+  },
+  {
+   "id": "b87f0b5f9d",
+   "es": "un poco",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ein bisschen"
+  },
+  {
+   "id": "b8e52459b9",
+   "es": "Estoy un poco cansado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich bin ein bisschen müde."
+  },
+  {
+   "id": "819d4b0167",
+   "es": "bastante",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair",
+    "word.accepted"
+   ],
+   "target": "ziemlich"
+  },
+  {
+   "id": "a6694e1fe1",
+   "es": "El libro es bastante largo.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Das Buch ist ziemlich lang."
+  },
+  {
+   "id": "0aa949d93f",
+   "es": "castaño",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "braun"
+  },
+  {
+   "id": "fb679dbb5c",
+   "es": "marrón",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "braun"
+  },
+  {
+   "id": "850f7dc439",
+   "es": "café",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "braun"
+  },
+  {
+   "id": "90106ab0e8",
+   "es": "Lena tiene el pelo castaño.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Lena hat braune Haare."
+  },
+  {
+   "id": "24f81e9ca4",
+   "es": "Ich bin müde",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "069c83b3b1",
+   "es": "Decir cómo estás: cansado, enfermo, sano, feliz o triste.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f5bc1002f9",
+   "es": "En alemán no hay ser y estar: sein sirve para los dos. Ich bin müde = estoy cansado; ich bin krank = estoy enfermo. Y el adjetivo después de sein no cambia nunca: er ist müde, sie ist müde, wir sind müde. Para negar: ich bin nicht krank. Glücklich lleva ü: pon los labios como para decir u y di i.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a2c04c8d48",
+   "es": "Mi madre está enferma.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Meine Mutter ist krank."
+  },
+  {
+   "id": "57956e6dfc",
+   "es": "Dices cómo estás con ich bin + adjetivo: müde, krank, gesund, glücklich, traurig.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "51a3796853",
+   "es": "El adjetivo después de sein no cambia: er ist müde, sie ist müde.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "dbbcd0aacb",
+   "es": "¿Qué significa «müde»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d70072719b",
+   "es": "¿Qué significa «krank»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2041ef6f13",
+   "es": "Krank es enfermo, y no cambia con una mujer: sie ist krank.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "krank"
+  },
+  {
+   "id": "bf7a7c705e",
+   "es": "Estamos felices.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wir sind glücklich."
+  },
+  {
+   "id": "bf2912e977",
+   "es": "Con wir: wir sind. Glücklich no cambia en plural.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sind"
+  },
+  {
+   "id": "7373451531",
+   "es": "La abuela llama por teléfono a su nieto Max.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u14-telefon"
+  },
+  {
+   "id": "d4e2032767",
+   "es": "Oma",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.a1-u14-telefon"
+  },
+  {
+   "id": "9285e8a6f8",
+   "es": "¿Qué le pasa a Max?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u14-telefon"
+  },
+  {
+   "id": "a6608078c9",
+   "es": "Está enfermo y muy cansado.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u14-telefon"
+  },
+  {
+   "id": "4dac409168",
+   "es": "Está triste.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "132faa0039",
+   "es": "Está sano y feliz.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "270b708207",
+   "es": "Tiene hambre.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a0b385fedc",
+   "es": "Max dice «Ich bin krank» y «ich bin sehr müde».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u14-telefon"
+  },
+  {
+   "id": "a81bb0adf1",
+   "es": "¿Qué le dice la abuela al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u14-telefon"
+  },
+  {
+   "id": "1fa814f128",
+   "es": "Que duerma mucho.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u14-telefon"
+  },
+  {
+   "id": "5331f8646b",
+   "es": "Que coma algo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a020cdc7ac",
+   "es": "Que vaya al médico.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5107ea5111",
+   "es": "Que la llame mañana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "914f69f28b",
+   "es": "La abuela dice «Dann schlaf viel!»: entonces duerme mucho.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u14-telefon"
+  },
+  {
+   "id": "06e3d438e0",
+   "es": "Estoy cansado, pero no estoy enfermo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich bin müde, aber ich bin nicht krank."
+  },
+  {
+   "id": "701cd6957d",
+   "es": "¿Cómo estás? ¿Estás enfermo? (Responde que no, que estás sano y feliz.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wie geht's? Bist du krank?"
+  },
+  {
+   "id": "90c20ade0b",
+   "es": "Nett, lustig, jung",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "81ddb305c9",
+   "es": "Decir cómo es una persona: su carácter y su aspecto.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "20ecf01c84",
+   "es": "Para decir cómo es alguien también se usa sein: er ist nett (es amable), sie ist jung (es joven). La pregunta es wie ist …? (¿cómo es…?). Ojo con el falso amigo: nett no es «neto», es amable o simpático. Lustig es divertido o gracioso. Hübsch es guapo o lindo, para personas; schön sirve para todo: das Haus ist schön.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "038427abd1",
+   "es": "¿Cómo es tu hermano? — Es muy amable.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Wie ist dein Bruder? — Er ist sehr nett."
+  },
+  {
+   "id": "ffc9589e54",
+   "es": "Mi abuela es mayor, pero divertida.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Meine Oma ist alt, aber lustig."
+  },
+  {
+   "id": "77f8e54e07",
+   "es": "Describes a alguien con wie ist …? y er / sie ist + adjetivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c86ebc7dda",
+   "es": "Usas nett, lustig, jung y hübsch para el carácter y el aspecto.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "10cbb2ce16",
+   "es": "¿Qué significa «nett»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f2e74e669a",
+   "es": "Falso amigo: nett es amable o simpático, no «neto».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "nett"
+  },
+  {
+   "id": "3b2aea1bf5",
+   "es": "¿Qué significa «lustig»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "beffe8e25f",
+   "es": "La profesora es joven y muy amable.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Die Lehrerin ist jung und sehr nett."
+  },
+  {
+   "id": "bc09791798",
+   "es": "¿Cómo es tu hermano? — Es divertido.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wie ist dein Bruder? — Er ist lustig."
+  },
+  {
+   "id": "20d91130c3",
+   "es": "Wie ist …? pregunta cómo es alguien. Dein Bruder es er: ist.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ist"
+  },
+  {
+   "id": "d6376aae51",
+   "es": "¿Qué significa «hübsch»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "62ce18431a",
+   "es": "Hübsch es guapo o lindo, sobre todo para personas.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "hübsch"
+  },
+  {
+   "id": "2fef1def92",
+   "es": "Mi hermana es muy guapa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Meine Schwester ist sehr hübsch."
+  },
+  {
+   "id": "4833878f75",
+   "es": "Mi compañero de trabajo es joven y muy amable.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mein Kollege ist jung und sehr nett."
+  },
+  {
+   "id": "bff5166e48",
+   "es": "¿Cómo es tu padre? (Responde que es divertido y amable.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wie ist dein Vater?"
+  },
+  {
+   "id": "ee0b0b50e6",
+   "es": "Haare und Augen",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "db8be65320",
+   "es": "Describir el pelo y los ojos de una persona.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ce5c4fdd4d",
+   "es": "El pelo en alemán es plural: die Haare (literalmente «los pelos»), así que el verbo va en plural: meine Haare sind lang. Para describir a alguien se usa haben: sie hat lange Haare und blaue Augen. Cuando el adjetivo va delante del sustantivo en plural, lleva -e: lange Haare, kurze Haare, braune Augen. Después de sein, no: die Haare sind kurz. Blond (rubio) funciona igual: blonde Haare.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "259bb4b0dd",
+   "es": "Anna tiene el pelo largo y los ojos azules.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Anna hat lange Haare und blaue Augen."
+  },
+  {
+   "id": "a13b7f6f97",
+   "es": "Tengo el pelo corto.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Meine Haare sind kurz."
+  },
+  {
+   "id": "1bc3e45db3",
+   "es": "Describes el pelo y los ojos con haben: er hat kurze Haare und braune Augen.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4ed1479882",
+   "es": "Die Haare es plural: die Haare sind lang.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5cd4870634",
+   "es": "¿Qué significa «die Haare»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "071ef41f9c",
+   "es": "la cabeza",
+   "kinds": [
+    "exercise.option",
+    "word.translation",
+    "exercise.pair"
+   ]
+  },
+  {
+   "id": "a2c74dc6aa",
+   "es": "la mano",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6a27b791d6",
+   "es": "Die Haare es plural en alemán; en español decimos el pelo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "die Haare"
+  },
+  {
+   "id": "17e72f8e09",
+   "es": "¿Qué significa «die Augen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "aad54ce619",
+   "es": "las orejas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "666d4abe5b",
+   "es": "las manos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "61c06f54f5",
+   "es": "Lena tiene el pelo largo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Lena hat lange Haare."
+  },
+  {
+   "id": "d3ce430db9",
+   "es": "Delante de Haare el adjetivo lleva -e: lange Haare. Lang sin -e va después de sein: die Haare sind lang.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "lange"
+  },
+  {
+   "id": "8e80c7bc3f",
+   "es": "Die Haare es plural: sind, como «los pelos son».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sind"
+  },
+  {
+   "id": "bd18c7a59b",
+   "es": "¿Qué significa «braun»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "00aa47c8a6",
+   "es": "rubio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b371eccef9",
+   "es": "Braun es marrón; para el pelo se traduce castaño.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "braun"
+  },
+  {
+   "id": "d5dd63b816",
+   "es": "Mi hermana tiene el pelo largo y los ojos azules.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Meine Schwester hat lange Haare und blaue Augen."
+  },
+  {
+   "id": "2d3bc08a5c",
+   "es": "¿Cómo es tu pelo? (Responde que es corto y castaño.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wie sind deine Haare?"
+  },
+  {
+   "id": "3f57a6e4e8",
+   "es": "Sehr, ziemlich, ein bisschen",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "335a2c69d5",
+   "es": "Matizar un adjetivo: muy, bastante, un poco.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "fc136bc418",
+   "es": "Para matizar un adjetivo se pone una palabra delante: sehr (muy), ziemlich (bastante), ein bisschen (un poco). Ich bin ein bisschen müde: estoy un poco cansado. Ziemlich se usa muchísimo en alemán y suena muy natural: das ist ziemlich teuer. Ein bisschen es una expresión fija: no cambia nunca (nada de «eine bisschen»).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6e3cc83727",
+   "es": "Estoy un poco cansada.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich bin ein bisschen müde."
+  },
+  {
+   "id": "8d290c2955",
+   "es": "La chaqueta es bastante cara.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Die Jacke ist ziemlich teuer."
+  },
+  {
+   "id": "b6387a4a1d",
+   "es": "Matizas un adjetivo con sehr, ziemlich o ein bisschen delante.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "925b8a337c",
+   "es": "Ein bisschen no cambia: ein bisschen müde, ein bisschen traurig.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e977a6d1b7",
+   "es": "¿Qué significa «ziemlich»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c93e2ed321",
+   "es": "¿Qué significa «ein bisschen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e9ec899ed8",
+   "es": "Mi abuelo está un poco enfermo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mein Opa ist ein bisschen krank."
+  },
+  {
+   "id": "239f56a8c7",
+   "es": "Ein bisschen es una expresión fija: no cambia con el género.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ein"
+  },
+  {
+   "id": "b537296314",
+   "es": "Dos estudiantes hablan de la profesora nueva.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u14-lehrerin"
+  },
+  {
+   "id": "d9dacb3ee1",
+   "es": "Emma",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.a1-u14-lehrerin"
+  },
+  {
+   "id": "f6b6aad7a7",
+   "es": "Felix",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.a1-u14-lehrerin"
+  },
+  {
+   "id": "f53396911f",
+   "es": "¿Cómo es la profesora nueva?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u14-lehrerin"
+  },
+  {
+   "id": "665e372d4f",
+   "es": "Joven y muy amable.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u14-lehrerin"
+  },
+  {
+   "id": "cfebf1c372",
+   "es": "Mayor y muy amable.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4b99d032e5",
+   "es": "Joven y un poco triste.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7e6786b711",
+   "es": "Alta y bastante seria.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6f73fed24b",
+   "es": "Felix dice «Sie ist jung und sehr nett».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u14-lehrerin"
+  },
+  {
+   "id": "f9819f440b",
+   "es": "¿Es divertida la profesora?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u14-lehrerin"
+  },
+  {
+   "id": "17aa8605ef",
+   "es": "Sí, bastante divertida.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u14-lehrerin"
+  },
+  {
+   "id": "08e160e23a",
+   "es": "No, nada divertida.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9d8e9bf207",
+   "es": "Sí, muy divertida.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5130902dd0",
+   "es": "Felix responde «Ja, ziemlich lustig!»: ziemlich es bastante, no muy.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u14-lehrerin"
+  },
+  {
+   "id": "b0b324e39d",
+   "es": "Con heute al principio, el verbo va segundo: heute bin ich…",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Heute bin ich ein bisschen müde."
+  },
+  {
+   "id": "944fcc1c39",
+   "es": "¿La chaqueta es cara? (Responde que sí, que es bastante cara.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ist die Jacke teuer?"
+  },
+  {
+   "id": "9d24604d48",
+   "es": "So ist meine Familie",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b5626a0845",
+   "es": "Describir a una persona completa: cómo es, cómo está y su aspecto.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7b5a36f651",
+   "es": "Para describir a alguien se combinan sein y haben: mein Bruder ist jung und lustig (cómo es), er hat kurze Haare und braune Augen (su aspecto). Para cómo está hoy, heute: heute ist er ein bisschen traurig. Recuerda el verbo en segundo lugar: si empiezas con heute, el sujeto va después del verbo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "688f5f06ec",
+   "es": "Mi hermano es joven y divertido.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mein Bruder ist jung und lustig."
+  },
+  {
+   "id": "712ec8cc6d",
+   "es": "Hoy está un poco triste.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Heute ist er ein bisschen traurig."
+  },
+  {
+   "id": "8b96efc50a",
+   "es": "Describes a una persona con sein (cómo es) y haben (pelo y ojos).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "82b7577a42",
+   "es": "Con heute al principio, el verbo va segundo: heute ist sie müde.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2ed305ae30",
+   "es": "Mia le escribe a Tim para que reconozca a su hermana.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u14-nachricht"
+  },
+  {
+   "id": "53b47f495b",
+   "es": "¿Cómo es el pelo de Klara?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u14-nachricht"
+  },
+  {
+   "id": "e4ec76b0b7",
+   "es": "Largo y castaño.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u14-nachricht"
+  },
+  {
+   "id": "9c1a8eb2d3",
+   "es": "Corto y castaño.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f3c0961496",
+   "es": "Largo y rubio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b284b2bb1f",
+   "es": "Corto y negro.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8572baf3ba",
+   "es": "Mia escribe «Sie hat lange, braune Haare».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u14-nachricht"
+  },
+  {
+   "id": "cb6ceae049",
+   "es": "¿Cómo es Klara?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u14-nachricht"
+  },
+  {
+   "id": "367cd5f9ff",
+   "es": "Joven, bastante alta y muy amable.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u14-nachricht"
+  },
+  {
+   "id": "9c081c62c8",
+   "es": "Mayor, baja y divertida.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8c508e2a58",
+   "es": "Joven, baja y un poco triste.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5f3b5038dd",
+   "es": "Mayor, alta y muy seria.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "77a6ac6ad7",
+   "es": "El mensaje dice «Sie ist jung und ziemlich groß» y «Sie ist sehr nett!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u14-nachricht"
+  },
+  {
+   "id": "a3f8efe037",
+   "es": "Hoy mi madre está cansada.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Heute ist meine Mutter müde."
+  },
+  {
+   "id": "5d8e51ada1",
+   "es": "Con heute al principio, el verbo va segundo: heute ist meine Mutter müde.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ist"
+  },
+  {
+   "id": "6ec5068d68",
+   "es": "Hoy mi padre está enfermo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Heute ist mein Vater krank."
+  },
+  {
+   "id": "24878fa97a",
+   "es": "¿Qué significa «gesund»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "37b43167c3",
+   "es": "Emma es baja y tiene el pelo rubio.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Emma ist klein und hat blonde Haare."
+  },
+  {
+   "id": "fc5b9ebdcf",
+   "es": "Rubio es blond; delante de Haare lleva -e: blonde Haare.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "blonde"
+  },
+  {
+   "id": "2a1558e200",
+   "es": "Mi abuela es mayor, pero está sana y feliz.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Meine Oma ist alt, aber gesund und glücklich."
+  },
+  {
+   "id": "374d24f87d",
+   "es": "¿Cómo es tu madre? (Responde que es bastante joven y tiene el pelo largo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wie ist deine Mutter?"
+  }
+ ],
+ "stimuli": {
+  "de.stim.a1-u14-telefon": {
+   "setting": "La abuela llama por teléfono a su nieto Max.",
+   "lines": [
+    "Oma: Hallo, Max! Wie geht's?",
+    "Max: Nicht gut, Oma. Ich bin krank.",
+    "Oma: Bist du sehr krank?",
+    "Max: Nein, aber ich bin sehr müde.",
+    "Oma: Dann schlaf viel! Bis bald!"
+   ]
+  },
+  "de.stim.a1-u14-lehrerin": {
+   "setting": "Dos estudiantes hablan de la profesora nueva.",
+   "lines": [
+    "Emma: Wie ist die neue Lehrerin?",
+    "Felix: Sie ist jung und sehr nett.",
+    "Emma: Ist sie auch lustig?",
+    "Felix: Ja, ziemlich lustig!"
+   ]
+  },
+  "de.stim.a1-u14-nachricht": {
+   "setting": "Mia le escribe a Tim para que reconozca a su hermana.",
+   "lines": [
+    "Hallo, Tim!",
+    "Meine Schwester Klara kommt heute um zwölf Uhr.",
+    "Sie ist jung und ziemlich groß.",
+    "Sie hat lange, braune Haare und grüne Augen.",
+    "Sie ist sehr nett!",
+    "Danke! Mia"
+   ]
+  }
+ }
+}

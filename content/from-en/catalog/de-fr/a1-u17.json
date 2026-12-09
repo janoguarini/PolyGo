@@ -1,0 +1,1316 @@
+{
+ "unit": "a1-u17",
+ "level": "A1",
+ "titleTarget": "Mit dem Zug",
+ "strings": [
+  {
+   "id": "3ff9d60685",
+   "es": "Transporte y planes",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Mit dem Zug"
+  },
+  {
+   "id": "12b8a8553a",
+   "es": "Mit dem Bus, mit der U-Bahn, zu Fuß; fahren (du fährst), fliegen, wohin?, ich will y comprar un boleto.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "360cce57ab",
+   "es": "Puedes decir cómo vas a un lugar, preguntar adónde va alguien, contar qué quieres hacer y comprar un boleto.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "1c8edced23",
+   "es": "Mit dem / mit der · fahren · wollen",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "dee2c266c4",
+   "es": "Para el medio de transporte se usa mit (con): mit dem Bus, mit dem Zug, mit dem Auto. Después de mit, der y das se vuelven dem y die se vuelve der: mit der U-Bahn (por ahora, como fórmula). A pie es zu Fuß, con gehen. Fahren (ir en un vehículo) cambia la vocal con du y er: du fährst, er fährt. Para el destino con ciudades y países: nach Berlin. Wollen es querer: ich will, du willst, y el segundo verbo va al final en infinitivo: ich will nach Berlin fahren.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "9057afc314",
+   "es": "Voy en autobús.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ich fahre mit dem Bus."
+  },
+  {
+   "id": "16ce30c8b6",
+   "es": "¿Adónde vas? — A Berlín.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Wohin fährst du? — Nach Berlin."
+  },
+  {
+   "id": "ae1a0416e6",
+   "es": "Quiero ir en tren.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich will mit dem Zug fahren."
+  },
+  {
+   "id": "3e6a3d1920",
+   "es": "el autobús",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Bus"
+  },
+  {
+   "id": "7ed53b65db",
+   "es": "el bus",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Bus"
+  },
+  {
+   "id": "9fbba589a3",
+   "es": "el colectivo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Bus"
+  },
+  {
+   "id": "673f66fbcc",
+   "es": "el tren",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Zug"
+  },
+  {
+   "id": "4b3c9dc161",
+   "es": "El tren es bastante caro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Der Zug ist ziemlich teuer."
+  },
+  {
+   "id": "01fb655f89",
+   "es": "el coche",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Auto"
+  },
+  {
+   "id": "4d8727d73e",
+   "es": "el auto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "das Auto"
+  },
+  {
+   "id": "88fc8d9d87",
+   "es": "el carro",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "das Auto"
+  },
+  {
+   "id": "05a5c888ba",
+   "es": "Vamos en coche.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Wir fahren mit dem Auto."
+  },
+  {
+   "id": "33aa9c7e94",
+   "es": "la bicicleta",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Fahrrad"
+  },
+  {
+   "id": "c46f989d64",
+   "es": "la bici",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "das Fahrrad"
+  },
+  {
+   "id": "22aaed4cfe",
+   "es": "Voy al trabajo en bicicleta.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich fahre mit dem Fahrrad zur Arbeit."
+  },
+  {
+   "id": "f086e3f267",
+   "es": "el metro",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die U-Bahn"
+  },
+  {
+   "id": "0aad7c570d",
+   "es": "el subte",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die U-Bahn"
+  },
+  {
+   "id": "2a373791af",
+   "es": "el subterráneo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die U-Bahn"
+  },
+  {
+   "id": "b27f8bc2d9",
+   "es": "Voy en metro.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ich fahre mit der U-Bahn."
+  },
+  {
+   "id": "4e72946011",
+   "es": "el avión",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Flugzeug"
+  },
+  {
+   "id": "6bbd594aa1",
+   "es": "El avión es grande.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das Flugzeug ist groß."
+  },
+  {
+   "id": "1143da2bc5",
+   "es": "con",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "mit"
+  },
+  {
+   "id": "318b157965",
+   "es": "Lena va en tren.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Lena fährt mit dem Zug."
+  },
+  {
+   "id": "b47addcc17",
+   "es": "a pie",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "zu Fuß"
+  },
+  {
+   "id": "3577275ed2",
+   "es": "caminando",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "zu Fuß"
+  },
+  {
+   "id": "3f0d696bbd",
+   "es": "Voy a pie a la escuela.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich gehe zu Fuß zur Schule."
+  },
+  {
+   "id": "69cd462a27",
+   "es": "ir (en un vehículo)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "fahren"
+  },
+  {
+   "id": "1bc4661484",
+   "es": "manejar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "fahren"
+  },
+  {
+   "id": "577d624bbe",
+   "es": "conducir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "fahren"
+  },
+  {
+   "id": "7d79e7ff23",
+   "es": "Vamos a Berlín.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Wir fahren nach Berlin."
+  },
+  {
+   "id": "d41b0dcc73",
+   "es": "vas (en un vehículo)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "du fährst"
+  },
+  {
+   "id": "5de4534568",
+   "es": "manejas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "du fährst"
+  },
+  {
+   "id": "71e725262c",
+   "es": "conduces",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "du fährst"
+  },
+  {
+   "id": "a83c161276",
+   "es": "¿Adónde vas?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Wohin fährst du?"
+  },
+  {
+   "id": "ff4153b053",
+   "es": "volar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "fliegen"
+  },
+  {
+   "id": "ad948bac1c",
+   "es": "ir en avión",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "fliegen"
+  },
+  {
+   "id": "eaaddaf582",
+   "es": "Volamos a España.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Wir fliegen nach Spanien."
+  },
+  {
+   "id": "2812cc950d",
+   "es": "quiero",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ich will"
+  },
+  {
+   "id": "58459d5103",
+   "es": "Quiero ir a Berlín.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ich will nach Berlin fahren."
+  },
+  {
+   "id": "78f505e66b",
+   "es": "quieres",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "du willst"
+  },
+  {
+   "id": "514682a58d",
+   "es": "¿Quieres ir en tren?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Willst du mit dem Zug fahren?"
+  },
+  {
+   "id": "05b1dcd7e7",
+   "es": "el aeropuerto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Flughafen"
+  },
+  {
+   "id": "ac87ee8311",
+   "es": "Voy al aeropuerto.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich fahre zum Flughafen."
+  },
+  {
+   "id": "0d9305aaa7",
+   "es": "el boleto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Fahrkarte"
+  },
+  {
+   "id": "8742eb10b4",
+   "es": "el billete",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Fahrkarte"
+  },
+  {
+   "id": "31de95422e",
+   "es": "el pasaje",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Fahrkarte"
+  },
+  {
+   "id": "1e2b366d29",
+   "es": "Un boleto a Múnich, por favor.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Eine Fahrkarte nach München, bitte."
+  },
+  {
+   "id": "9fda8aead9",
+   "es": "¿adónde?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "wohin?"
+  },
+  {
+   "id": "c68dee8d14",
+   "es": "¿a dónde?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "wohin?"
+  },
+  {
+   "id": "92c163a28b",
+   "es": "¿Adónde vuelas?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Wohin fliegst du?"
+  },
+  {
+   "id": "b0bc526605",
+   "es": "Mit dem Bus, mit dem Zug",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "561db6f0a5",
+   "es": "Decir en qué medio de transporte vas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3d79113677",
+   "es": "Para decir en qué vas se usa mit (con): mit dem Bus, mit dem Zug, mit dem Auto. En español decimos «en autobús»; en alemán, «con el autobús». Después de mit, der y das se vuelven dem: der Bus → mit dem Bus, das Auto → mit dem Auto. Por ahora apréndelo como fórmula. Fahren es ir en un vehículo: ich fahre, wir fahren. Das Fahrrad, la bicicleta, se usa muchísimo en las ciudades alemanas.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8cc8a7d4c2",
+   "es": "Dices en qué vas con mit dem: mit dem Bus, mit dem Zug, mit dem Auto.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2d72120089",
+   "es": "Fahren es ir en un vehículo: ich fahre, wir fahren.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bda3217c96",
+   "es": "¿Qué significa «der Bus»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1ad92e8cb7",
+   "es": "¿Qué significa «das Fahrrad»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6a0e6986c0",
+   "es": "Para el medio de transporte se usa mit: mit dem Bus. En español decimos «en».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mit"
+  },
+  {
+   "id": "72f59c2d51",
+   "es": "Después de mit, das Auto se vuelve dem Auto.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dem"
+  },
+  {
+   "id": "9ee2150f2c",
+   "es": "¿Qué significa «fahren»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "efb62f29e8",
+   "es": "caminar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "233cd2a488",
+   "es": "Fahren es ir en un vehículo, o manejar. A pie se usa gehen.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fahren"
+  },
+  {
+   "id": "e2076d84b6",
+   "es": "Mi padre va en bicicleta.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mein Vater fährt mit dem Fahrrad."
+  },
+  {
+   "id": "0e89a33a45",
+   "es": "Hoy voy en bicicleta.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Heute fahre ich mit dem Fahrrad."
+  },
+  {
+   "id": "ee55bd7ba3",
+   "es": "¿Vas en autobús? (Responde que no, que vas en coche.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Fährst du mit dem Bus?"
+  },
+  {
+   "id": "7f94eb58fd",
+   "es": "Mit der U-Bahn, zu Fuß",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f91dd5e373",
+   "es": "Decir que vas en metro, en avión o a pie.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f3a8f9a28b",
+   "es": "Die U-Bahn (el metro) es femenina, y después de mit die se vuelve der: mit der U-Bahn. Das Flugzeug (el avión): mit dem Flugzeug. A pie no lleva mit: zu Fuß, y va con gehen, no con fahren: ich gehe zu Fuß. No confundas zu Fuß (a pie) con zu Hause (en casa).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "eba2cf2f35",
+   "es": "Hoy voy a pie.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Heute gehe ich zu Fuß."
+  },
+  {
+   "id": "748442891b",
+   "es": "Con die U-Bahn se dice mit der U-Bahn; con das Flugzeug, mit dem Flugzeug.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cff69d255e",
+   "es": "A pie es zu Fuß, con gehen: ich gehe zu Fuß.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ae5ba5738d",
+   "es": "¿Qué significa «die U-Bahn»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2f4c39245b",
+   "es": "¿Qué significa «zu Fuß»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5ca7fcf180",
+   "es": "en coche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1ce3487cbf",
+   "es": "en metro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "23618000a8",
+   "es": "Zu Fuß es a pie. No lo confundas con zu Hause, en casa.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zu Fuß"
+  },
+  {
+   "id": "ea3f3efcc9",
+   "es": "Die U-Bahn es femenina: después de mit, der U-Bahn.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "der"
+  },
+  {
+   "id": "858ae7ab19",
+   "es": "A pie se va con gehen: ich gehe zu Fuß. Fahren es para vehículos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "gehe"
+  },
+  {
+   "id": "8d1060802e",
+   "es": "¿Qué significa «das Flugzeug»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6718468025",
+   "es": "Mi hermana va en metro.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Meine Schwester fährt mit der U-Bahn."
+  },
+  {
+   "id": "6059d8a585",
+   "es": "¿Hoy vas en coche? (Responde que no, que vas a pie.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Fährst du heute mit dem Auto?"
+  },
+  {
+   "id": "72d71e409f",
+   "es": "Wohin fährst du?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "0a8a2e6c77",
+   "es": "Preguntar adónde va alguien y decir tu destino.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "189a272da7",
+   "es": "Fahren cambia la vocal con du y er / sie: ich fahre, du fährst, er fährt (la ä suena como una e). Fliegen es volar o ir en avión: ich fliege, wir fliegen. Para el destino con ciudades y países se usa nach: nach Berlin, nach Spanien. Y la pregunta es wohin? (¿adónde?); wo es dónde y woher, de dónde.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a52800c756",
+   "es": "Conjugas fahren: ich fahre, du fährst, er fährt.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1bc19339b7",
+   "es": "Preguntas wohin? y respondes con nach + ciudad o país.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e1c463303b",
+   "es": "¿Qué significa «du fährst»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "088a7bfe36",
+   "es": "voy (en un vehículo)",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dc51e18596",
+   "es": "vuelas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "170ce0ba63",
+   "es": "Con du, fahren lleva ä: du fährst.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "du fährst"
+  },
+  {
+   "id": "0fceffd9d8",
+   "es": "¿Qué significa «wohin?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e3726aef79",
+   "es": "¿dónde?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e1840cec3a",
+   "es": "¿de dónde?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ce08172fe0",
+   "es": "¿cuándo?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "07a5ea0d02",
+   "es": "Wo es dónde (lugar); wohin, adónde (destino); woher, de dónde.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "wohin?"
+  },
+  {
+   "id": "74356fbb67",
+   "es": "vas",
+   "kinds": [
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "du fährst"
+  },
+  {
+   "id": "20193704a4",
+   "es": "Vas en autobús.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Du fährst mit dem Bus."
+  },
+  {
+   "id": "e89384a5f7",
+   "es": "Con du: du fährst, con ä.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fährst"
+  },
+  {
+   "id": "7add1ca336",
+   "es": "Con wir, el verbo termina en -en: wir fliegen.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fliegen"
+  },
+  {
+   "id": "680667c69d",
+   "es": "Dos compañeros de trabajo hablan de cómo van a la oficina.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u17-weg"
+  },
+  {
+   "id": "d767804115",
+   "es": "¿Cómo va Felix al trabajo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u17-weg"
+  },
+  {
+   "id": "79dc499672",
+   "es": "En metro.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u17-weg"
+  },
+  {
+   "id": "59db7124c4",
+   "es": "En autobús.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "df585d68aa",
+   "es": "En bicicleta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0ea3345219",
+   "es": "A pie.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "311e2f1a20",
+   "es": "Felix responde «Mit der U-Bahn».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u17-weg"
+  },
+  {
+   "id": "f4614b98f2",
+   "es": "¿Cómo va Emma al trabajo en invierno?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u17-weg"
+  },
+  {
+   "id": "7fcad17f74",
+   "es": "En coche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d26b4188ec",
+   "es": "Emma va en bicicleta, pero «Im Winter gehe ich zu Fuß».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u17-weg"
+  },
+  {
+   "id": "cdb98532e2",
+   "es": "¿Adónde vas? — A Hamburgo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Wohin fährst du? — Nach Hamburg."
+  },
+  {
+   "id": "4ba47c918e",
+   "es": "¿Adónde vuelas? (Responde que vuelas a Alemania.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wohin fliegst du?"
+  },
+  {
+   "id": "97f2300a4e",
+   "es": "Ich will nach Berlin fahren",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "4836497cc4",
+   "es": "Decir qué quieres hacer y adónde quieres ir.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c9867400ef",
+   "es": "Wollen (querer) es irregular: ich will, du willst, er will. Ojo, falso amigo: ich will no es «yo voy a», es «quiero». Como con können, el segundo verbo va al final y en infinitivo: ich will nach Berlin fahren. Ich will suena directo; para pedir algo en un negocio es mejor ich möchte.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b0f1d4d7e7",
+   "es": "Dices lo que quieres hacer con ich will / du willst y el infinitivo al final.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7997702ec8",
+   "es": "Para pedir algo con cortesía usas mejor ich möchte.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cd84317b28",
+   "es": "¿Qué significa «ich will»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "67553fd5f3",
+   "es": "voy",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bc0b95a2d1",
+   "es": "Falso amigo: ich will no es «voy a»; es quiero.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ich will"
+  },
+  {
+   "id": "3becc3b7ec",
+   "es": "¿Qué significa «du willst»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7ab0f90253",
+   "es": "Después de willst, el segundo verbo va al final y en infinitivo: fahren.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fahren"
+  },
+  {
+   "id": "65e4a8be63",
+   "es": "Quiero volar a España.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich will nach Spanien fliegen."
+  },
+  {
+   "id": "670dd2423b",
+   "es": "Con ich: ich will. Willst es para du.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "will"
+  },
+  {
+   "id": "ad7531de38",
+   "es": "Hoy quiero ir a pie.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich will heute zu Fuß gehen."
+  },
+  {
+   "id": "b76f7120e2",
+   "es": "Jonas y Lena hablan de sus planes para el fin de semana.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u17-plan"
+  },
+  {
+   "id": "cad6c1365c",
+   "es": "¿Adónde quiere ir Lena el fin de semana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u17-plan"
+  },
+  {
+   "id": "5685c05186",
+   "es": "A Hamburgo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u17-plan"
+  },
+  {
+   "id": "fcd8f8c2bf",
+   "es": "A Berlín.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f17e0fe1b0",
+   "es": "A Múnich.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "702c59563b",
+   "es": "Lena dice «Ich will nach Hamburg fahren».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u17-plan"
+  },
+  {
+   "id": "0a245881e3",
+   "es": "¿Qué piensa Jonas del tren?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u17-plan"
+  },
+  {
+   "id": "7b418a8940",
+   "es": "Que es barato.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fa7a51afb9",
+   "es": "Que es lento.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6b9471264a",
+   "es": "Que es cómodo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dc7b8ce6bc",
+   "es": "Jonas dice «Mit dem Zug? Das ist teuer!». Lena responde que el boleto es bastante barato.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u17-plan"
+  },
+  {
+   "id": "28fe1271b2",
+   "es": "Quiero ir en bicicleta.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich will mit dem Fahrrad fahren."
+  },
+  {
+   "id": "f7ba6c89e7",
+   "es": "¿Adónde quieres ir? (Responde que quieres ir a Múnich.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wohin willst du fahren?"
+  },
+  {
+   "id": "4079d0d58f",
+   "es": "Die Fahrkarte und der Flughafen",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b067e2c32b",
+   "es": "Comprar un boleto y decir cómo vas al aeropuerto.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "94a1d001b9",
+   "es": "Para viajar: die Fahrkarte (el boleto de tren, autobús o metro) y der Flughafen (el aeropuerto; literalmente «puerto de vuelo»). Para comprar un boleto: eine Fahrkarte nach München, bitte. Para ir al aeropuerto: zum Flughafen. En Alemania los trenes de larga distancia son de la Deutsche Bahn, y en las ciudades grandes hay U-Bahn (metro) y S-Bahn (tren urbano).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "93e36a399d",
+   "es": "Voy en autobús al aeropuerto.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ich fahre mit dem Bus zum Flughafen."
+  },
+  {
+   "id": "d6625f9c89",
+   "es": "Compras un boleto con eine Fahrkarte nach …, bitte.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0ddb2c68c4",
+   "es": "Dices cómo vas al aeropuerto: mit dem Bus zum Flughafen.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0fb5589060",
+   "es": "Max le escribe a Anna antes de un viaje.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u17-reise"
+  },
+  {
+   "id": "efb6c14718",
+   "es": "¿Cómo va Max al aeropuerto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u17-reise"
+  },
+  {
+   "id": "df66ba9d39",
+   "es": "En taxi.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8e5a960663",
+   "es": "Max escribe «Ich fahre um sieben Uhr mit der U-Bahn zum Flughafen».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u17-reise"
+  },
+  {
+   "id": "78387fea72",
+   "es": "¿Cuánto cuesta el boleto?",
+   "kinds": [
+    "context.question",
+    "exercise.translation"
+   ],
+   "target": "de.stim.a1-u17-reise"
+  },
+  {
+   "id": "8d0fcbfe1d",
+   "es": "Tres euros.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u17-reise"
+  },
+  {
+   "id": "e0f0394f71",
+   "es": "Trece euros.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f9908cc543",
+   "es": "Treinta euros.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d5eb93531e",
+   "es": "El mensaje dice «Die Fahrkarte kostet drei Euro».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u17-reise"
+  },
+  {
+   "id": "a86b312347",
+   "es": "¿Qué significa «die Fahrkarte»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "11a667f4ef",
+   "es": "¿Qué significa «der Flughafen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5b6f0a0eef",
+   "es": "Der Flughafen es el aeropuerto; das Flugzeug, el avión.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "der Flughafen"
+  },
+  {
+   "id": "f4e55f4397",
+   "es": "Un boleto a Berlín, por favor.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Eine Fahrkarte nach Berlin, bitte."
+  },
+  {
+   "id": "5cbc71a1d2",
+   "es": "¿Cómo vas al aeropuerto? (Responde que vas en metro.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wie fährst du zum Flughafen?"
+  }
+ ],
+ "stimuli": {
+  "de.stim.a1-u17-weg": {
+   "setting": "Dos compañeros de trabajo hablan de cómo van a la oficina.",
+   "lines": [
+    "Emma: Wie fährst du zur Arbeit, Felix?",
+    "Felix: Mit der U-Bahn. Und du?",
+    "Emma: Ich fahre mit dem Fahrrad. Das ist billig!",
+    "Felix: Und im Winter?",
+    "Emma: Im Winter gehe ich zu Fuß."
+   ]
+  },
+  "de.stim.a1-u17-plan": {
+   "setting": "Jonas y Lena hablan de sus planes para el fin de semana.",
+   "lines": [
+    "Jonas: Wohin willst du am Wochenende fahren, Lena?",
+    "Lena: Ich will nach Hamburg fahren. Mit dem Zug.",
+    "Jonas: Mit dem Zug? Das ist teuer!",
+    "Lena: Nein, die Fahrkarte ist ziemlich billig."
+   ]
+  },
+  "de.stim.a1-u17-reise": {
+   "setting": "Max le escribe a Anna antes de un viaje.",
+   "lines": [
+    "Hallo, Anna!",
+    "Morgen fliege ich nach Madrid!",
+    "Ich fahre um sieben Uhr mit der U-Bahn zum Flughafen.",
+    "Die Fahrkarte kostet drei Euro.",
+    "Bis bald!",
+    "Max"
+   ]
+  }
+ }
+}

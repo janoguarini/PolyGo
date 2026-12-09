@@ -123,7 +123,7 @@ prefijos y da de alta `fr-from-en` **oculto** (posición 12). Rollback en `supab
 - Revisión nativa de las notas de cada unidad.
 - Visto de paso: las cargas de alemán B1 y japonés B1 (ocultas) no pasaron por las lecciones cortas.
 
-## 6. Cursos para francófonos: español (es-from-fr), italiano (it-from-fr), portugués (pt-from-fr), chino (zh-from-fr) y japonés (ja-from-fr)
+## 6. Cursos para francófonos: español (es-from-fr), italiano (it-from-fr), portugués (pt-from-fr), chino (zh-from-fr), japonés (ja-from-fr) y alemán (de-from-fr)
 
 Estado (2026-12-08): **listo en local**, oculto, nada aplicado en producción. Mismo mecanismo con
 otro idioma de apoyo: el curso de español de siempre (apoyo en inglés) con la capa de apoyo en
@@ -239,3 +239,28 @@ del **español** al francés.
   en otra (en francés quedó neutra); en B1 U2 «quedarse» es a la vez opción incorrecta y respuesta
   aceptada de なります; en A2 U8 «はし を ください» y «メニュー を おねがいします» tienen la misma consigna;
   varias respuestas sin 「。」 final (A2 U3–U6).
+
+### Alemán para francófonos (de-from-fr)
+
+Estado (2026-12-09): **listo en local**, oculto, nada aplicado en producción. El alemán de siempre
+(desde español: el mismo origen que de-from-en) con la capa de apoyo traducida del **español** al
+francés.
+
+- Clave `de-fr`, espacio de ids `def`; consignas generadas en francés («Traduis en allemand»,
+  «Réponds en allemand»).
+- Catálogo `content/from-en/catalog/de-fr/` (7.221 textos) y traducciones `content/from-en/de-fr/`,
+  según `content/from-en/BRIEF_DE_FR.md` (géneros que no coinciden con el francés, casos, verbo en
+  segunda posición / al final, haben / sein frente a avoir / être, faux amis).
+- Alta: `supabase/migrations/20270319120000_de_from_fr_course.sql` (prefijo def, posición 23; requiere
+  20270318120000). Carga: `20270319120100_de_from_fr.sql` (9,8 MB: 42 unidades · 480 lecciones · 705
+  palabras · 4.199 ejercicios · 3.362 ítems). Publicación: `supabase/pending/20270319120200_publish_de_from_fr.sql`.
+- App: como de-from-en, **sin curso en shared/courses.ts** (el alemán sigue oculto); escritura en
+  `content/from-en/generated/writing-de-fr.ts` (15 tareas).
+- Para la revisión nativa: Schloss / Burg = « château (palais) » / « château fort »; Konjunktiv I
+  comparado con el condicional periodístico francés; « la mutuelle » para la obra social; «frei» no
+  significa «gratis» (pero Eintritt frei sí: suavizado).
+- Visto en el alemán desde español (en producción, sin tocar), además de lo ya anotado para
+  de-from-en: A1 U4 acepta «ella tiene» para *er hat*; A1 U1 «¿Cómo está?» (usted) con «Wie geht's?»
+  a Frau Weber; A1 U3 dice que *sechs* suena «seks» (la s inicial es sonora); B1 U9 «para ahorrar»
+  con respuesta *damit* (¿acepta um … zu?); A2 U5 una pregunta sin opción correcta en la unidad
+  (1a6bd90c5a); A2 U12 una explicación de «schlafen» junto a «Du solltest zum Arzt gehen».

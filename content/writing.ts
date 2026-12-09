@@ -9,6 +9,7 @@ import { EN_FROM_PT_WRITING_TASKS } from './en-src/generated/writing-pt';
 import { DE_FROM_EN_WRITING_TASKS } from './from-en/generated/writing-de';
 import { ES_FROM_FR_WRITING_TASKS } from './from-en/generated/writing-es-fr';
 import { IT_FROM_FR_WRITING_TASKS } from './from-en/generated/writing-it-fr';
+import { DE_FROM_FR_WRITING_TASKS } from './from-en/generated/writing-de-fr';
 import { PT_FROM_FR_WRITING_TASKS } from './from-en/generated/writing-pt-fr';
 import { ZH_FROM_FR_WRITING_TASKS } from './from-en/generated/writing-zh-fr';
 import { FR_FROM_EN_WRITING_TASKS } from './from-en/generated/writing-fr';
@@ -68,6 +69,7 @@ export const WRITING_TASKS: readonly WritingTaskDef[] = [
   ...IT_FROM_FR_WRITING_TASKS,
   ...PT_FROM_FR_WRITING_TASKS,
   ...ZH_FROM_FR_WRITING_TASKS,
+  ...DE_FROM_FR_WRITING_TASKS,
   // Alemán B1 (docs/DE_B1.md): oculto en la app hasta una versión futura (nadie llega a esas lecciones).
   ...DE_B1_WRITING_TASKS,
 ];

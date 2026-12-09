@@ -3,6 +3,7 @@ import { join } from 'node:path';
 
 import { ALL_COURSES, COURSES, courseLanguageConfig } from '../../shared/courses';
 import { fromEnCourse, fromEnWritingTasks } from '../from-en/course';
+import { DE_FROM_FR_WRITING_TASKS } from '../from-en/generated/writing-de-fr';
 import { ES_FROM_FR_WRITING_TASKS } from '../from-en/generated/writing-es-fr';
 import { IT_FROM_FR_WRITING_TASKS } from '../from-en/generated/writing-it-fr';
 import { PT_FROM_FR_WRITING_TASKS } from '../from-en/generated/writing-pt-fr';
@@ -12,7 +13,7 @@ import { targetSource } from '../from-en/sources';
 import { fromEnSql } from '../../scripts/build-from-en-sql';
 
 /**
- * Cursos para francófonos (docs/FROM_EN.md §6): el español, el italiano, el portugués, el chino y el japonés de siempre con el apoyo en
+ * Cursos para francófonos (docs/FROM_EN.md §6): el español, el italiano, el portugués, el chino, el japonés y el alemán de siempre con el apoyo en
  * francés.
  */
 
@@ -22,7 +23,7 @@ const CASES: {
   name: string;
   migration: string;
   writing: typeof ES_FROM_FR_WRITING_TASKS;
-  /** Sin curso en shared/courses.ts: el japonés sigue oculto en la app (como ja-from-en). */
+  /** Sin curso en shared/courses.ts: el japonés y el alemán siguen ocultos (como ja/de-from-en). */
   notInApp?: boolean;
 }[] = [
   {
@@ -59,6 +60,14 @@ const CASES: {
     name: 'japonais',
     migration: '20270318120100_ja_from_fr.sql',
     writing: [],
+    notInApp: true,
+  },
+  {
+    key: 'de-fr',
+    units: 42,
+    name: 'allemand',
+    migration: '20270319120100_de_from_fr.sql',
+    writing: DE_FROM_FR_WRITING_TASKS,
     notInApp: true,
   },
 ];
@@ -127,7 +136,9 @@ describe.each(CASES)('$key (content/from-en)', ({ key, units, name, migration, w
 
   it('el curso está oculto en la app y con apoyo en francés', () => {
     if (notInApp) {
-      expect(ALL_COURSES.some((x) => x.code === code || x.target === 'ja')).toBe(false);
+      expect(ALL_COURSES.some((x) => x.code === code || x.target === courseSpec(key).target)).toBe(
+        false,
+      );
       return;
     }
     const c = ALL_COURSES.find((x) => x.code === code)!;

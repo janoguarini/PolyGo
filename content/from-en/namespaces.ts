@@ -55,6 +55,9 @@ export const OTHER_LOCALIZED = {
   // Japonés para francófonos: el japonés desde español con el apoyo en francés. Como ja-from-en, sin
   // curso en shared/courses.ts (el japonés sigue oculto).
   'ja-fr': { target: 'ja', namespace: 'jaf', support: 'fr', targetName: 'japonais' },
+  // Alemán para francófonos: el alemán desde español con el apoyo en francés. Como de-from-en, sin
+  // curso en shared/courses.ts (el alemán sigue oculto).
+  'de-fr': { target: 'de', namespace: 'def', support: 'fr', targetName: 'allemand' },
 } as const;
 
 type OtherKey = keyof typeof OTHER_LOCALIZED;

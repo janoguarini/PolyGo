@@ -142,6 +142,19 @@ const COURSES = [
     word: ['jaf-arigatou-gozaimasu', /merci/i],
     publish: '20270318120200_publish_ja_from_fr.sql',
   },
+  // Alemán para francófonos (20270319120000_de_from_fr_course.sql).
+  {
+    code: 'de-from-fr',
+    target: 'de',
+    source: 'fr',
+    prefix: 'def',
+    levels: [['A1', 17], ['A2', 13], ['B1', 12]],
+    lessons: 480,
+    words: 705,
+    exercises: 4199,
+    word: ['def-danke', /merci/i],
+    publish: '20270319120200_publish_de_from_fr.sql',
+  },
 ];
 
 async function levelsOf(db, { code, target, prefix }) {

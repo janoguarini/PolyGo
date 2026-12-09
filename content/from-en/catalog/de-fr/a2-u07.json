@@ -1,0 +1,1383 @@
+{
+ "unit": "a2-u07",
+ "level": "A2",
+ "titleTarget": "Arbeit und Studium",
+ "strings": [
+  {
+   "id": "7354c8d06f",
+   "es": "Trabajo y estudios",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Arbeit und Studium"
+  },
+  {
+   "id": "44cf848657",
+   "es": "Hablar de estudios y trabajo: seit + presente, müssen y dürfen (nicht müssen = no hace falta), Ausbildung, Praktikum y Bewerbung.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "c55580f31e",
+   "es": "Puedes contar qué estudias o en qué trabajas y desde cuándo, decir qué tienes que hacer y qué está permitido, y entender un aviso de empleo y una entrevista.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "3a3c084e6d",
+   "es": "Seit + presente · müssen y dürfen",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "7d72216052",
+   "es": "Para algo que empezó en el pasado y sigue hoy, el alemán usa seit con el verbo en presente: Ich arbeite seit zwei Jahren hier («hace dos años que trabajo aquí»; nunca con Perfekt). Después de seit viene el dativo: seit einem Jahr, seit drei Monaten (con -n). Müssen (tener que) y dürfen (poder, tener permiso) llevan el infinitivo al final: Ich muss heute lernen. Ojo con la negación: Du musst nicht kommen es «no hace falta que vengas», no «no debes venir»; la prohibición es nicht dürfen: Hier darf man nicht…, o con un sustantivo, kein: Man darf kein Handy haben.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "a15508dc76",
+   "es": "Hace dos años que trabajo como cocinero.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Ich arbeite seit zwei Jahren als Koch."
+  },
+  {
+   "id": "3b9acdf274",
+   "es": "Mañana tengo que estar en la oficina a las siete.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Morgen muss ich um sieben Uhr im Büro sein."
+  },
+  {
+   "id": "017592837b",
+   "es": "No hace falta que vengas, pero puedes venir.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Du musst nicht kommen, aber du darfst kommen."
+  },
+  {
+   "id": "3ca0fcbafe",
+   "es": "desde hace",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "seit"
+  },
+  {
+   "id": "1e06e6dac2",
+   "es": "desde",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "seit"
+  },
+  {
+   "id": "df9600f44a",
+   "es": "Hace tres años que vivo en Berlín.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich wohne seit drei Jahren in Berlin."
+  },
+  {
+   "id": "579ec09765",
+   "es": "tengo que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ich muss"
+  },
+  {
+   "id": "b2cf7db7a5",
+   "es": "debo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ich muss"
+  },
+  {
+   "id": "4c18f4b095",
+   "es": "Hoy tengo que estudiar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich muss heute lernen."
+  },
+  {
+   "id": "1480dcbef5",
+   "es": "tienes que",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "du musst"
+  },
+  {
+   "id": "96a25d6477",
+   "es": "debes",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "du musst"
+  },
+  {
+   "id": "47ab97ed9c",
+   "es": "Tienes que estar en la oficina a las ocho.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Du musst um acht Uhr im Büro sein."
+  },
+  {
+   "id": "1126c11394",
+   "es": "puedo (tengo permiso)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ich darf"
+  },
+  {
+   "id": "df992900e4",
+   "es": "tengo permiso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ich darf"
+  },
+  {
+   "id": "9458d2db3c",
+   "es": "¿Puedo trabajar desde casa el viernes?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Darf ich am Freitag zu Hause arbeiten?"
+  },
+  {
+   "id": "ed60492358",
+   "es": "la postulación",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Bewerbung"
+  },
+  {
+   "id": "5c287a2d61",
+   "es": "la solicitud de empleo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Bewerbung"
+  },
+  {
+   "id": "13cedd0b20",
+   "es": "la candidatura",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Bewerbung"
+  },
+  {
+   "id": "1296922c55",
+   "es": "Gracias por su postulación.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Danke für Ihre Bewerbung."
+  },
+  {
+   "id": "2dbc7696f3",
+   "es": "la entrevista de trabajo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Vorstellungsgespräch"
+  },
+  {
+   "id": "89a5c6b8bd",
+   "es": "la entrevista",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "das Vorstellungsgespräch"
+  },
+  {
+   "id": "1f1347bfe0",
+   "es": "Mañana tengo una entrevista de trabajo.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Morgen habe ich ein Vorstellungsgespräch."
+  },
+  {
+   "id": "19bac31923",
+   "es": "la universidad",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "die Universität"
+  },
+  {
+   "id": "2ea5f3bf29",
+   "es": "Anna estudia en la universidad de Berlín.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Anna studiert an der Universität in Berlin."
+  },
+  {
+   "id": "0eb0a7daa9",
+   "es": "estudiar (una carrera)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "studieren"
+  },
+  {
+   "id": "275d068d38",
+   "es": "Estudio alemán y español.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ich studiere Deutsch und Spanisch."
+  },
+  {
+   "id": "85fda57def",
+   "es": "el examen",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Prüfung"
+  },
+  {
+   "id": "3846d3cfc7",
+   "es": "Mañana tengo un examen.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Morgen habe ich eine Prüfung."
+  },
+  {
+   "id": "32136fe4fb",
+   "es": "la formación profesional",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Ausbildung"
+  },
+  {
+   "id": "123f61391b",
+   "es": "la formación",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Ausbildung"
+  },
+  {
+   "id": "619ac279de",
+   "es": "Lena hace una formación profesional de cocinera.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Lena macht eine Ausbildung zur Köchin."
+  },
+  {
+   "id": "ec955bdd96",
+   "es": "la pasantía",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Praktikum"
+  },
+  {
+   "id": "8fd2c8df73",
+   "es": "las prácticas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "das Praktikum"
+  },
+  {
+   "id": "90524fe612",
+   "es": "Hago una pasantía en una empresa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich mache ein Praktikum in einer Firma."
+  },
+  {
+   "id": "a93d340edf",
+   "es": "el jefe",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Chef"
+  },
+  {
+   "id": "cacc7c856b",
+   "es": "la jefa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Chef"
+  },
+  {
+   "id": "0456d04fdd",
+   "es": "Mi jefe es muy amable.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mein Chef ist sehr nett."
+  },
+  {
+   "id": "87fdc7664b",
+   "es": "ganar (dinero)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "verdienen"
+  },
+  {
+   "id": "2b2606c549",
+   "es": "Todavía no gano mucho.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ich verdiene noch nicht viel."
+  },
+  {
+   "id": "705b3c03d3",
+   "es": "el sueldo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Gehalt"
+  },
+  {
+   "id": "b97b495905",
+   "es": "el salario",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "das Gehalt"
+  },
+  {
+   "id": "d0e96b3214",
+   "es": "El sueldo es bueno.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das Gehalt ist gut."
+  },
+  {
+   "id": "64e5ce8ff4",
+   "es": "la experiencia",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option",
+    "word.accepted"
+   ],
+   "target": "die Erfahrung"
+  },
+  {
+   "id": "56d26e7180",
+   "es": "¿Ya tiene experiencia como mesero?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Haben Sie schon Erfahrung als Kellner?"
+  },
+  {
+   "id": "48ddc283d5",
+   "es": "el puesto de trabajo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Stelle"
+  },
+  {
+   "id": "9035c82f26",
+   "es": "el puesto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Stelle"
+  },
+  {
+   "id": "ae92a97171",
+   "es": "el empleo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Stelle"
+  },
+  {
+   "id": "d6b910b611",
+   "es": "La panadería tiene un puesto libre.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Die Bäckerei hat eine Stelle frei."
+  },
+  {
+   "id": "e6395fd184",
+   "es": "Ich muss, ich darf",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "844929fc58",
+   "es": "Decir qué tienes que hacer y qué te está permitido en el trabajo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9d21ca047f",
+   "es": "Müssen es «tener que» y dürfen, «poder» en el sentido de tener permiso. Como todos los modales, mandan el infinitivo al final: Ich muss heute arbeiten. Darf ich zu Hause arbeiten? Con el jefe (der Chef) se habla de Sie. Ojo con nicht müssen: Du musst nicht kommen es «no hace falta que vengas»; si algo está prohibido se usa nicht dürfen.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "22a7bbb147",
+   "es": "Hoy tengo que trabajar.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ich muss heute arbeiten."
+  },
+  {
+   "id": "bcde55c4f3",
+   "es": "Dices lo que tienes que hacer con ich muss y du musst, y el infinitivo al final.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ffcd5b3e54",
+   "es": "Pides permiso con darf ich…? y sabes que nicht müssen es «no hace falta».",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e9a416f259",
+   "es": "¿Qué significa «ich muss»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f94c2dcb2c",
+   "es": "¿Qué significa «der Chef»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "89ea065477",
+   "es": "Después de müssen va el infinitivo al final: ich muss… arbeiten.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "arbeiten"
+  },
+  {
+   "id": "02a72b8102",
+   "es": "No hace falta que vengas. Tengo tiempo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Du musst nicht kommen. Ich habe Zeit."
+  },
+  {
+   "id": "cbce881f86",
+   "es": "Nicht müssen es «no hace falta»: du musst nicht kommen.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "musst"
+  },
+  {
+   "id": "7963b849de",
+   "es": "¿Qué significa «Du musst nicht kommen.»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3a05c83d8c",
+   "es": "No hace falta que vengas.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "Du musst nicht kommen."
+  },
+  {
+   "id": "f612420433",
+   "es": "No debes venir.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "facf5c434f",
+   "es": "No puedes venir.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5e91ad17a9",
+   "es": "No quieres venir.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fe50085431",
+   "es": "Nicht müssen significa que algo no es necesario; la prohibición sería nicht dürfen.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Du musst nicht kommen."
+  },
+  {
+   "id": "cbab0af763",
+   "es": "Mañana tengo que trabajar.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Morgen muss ich arbeiten."
+  },
+  {
+   "id": "56948972a2",
+   "es": "¿Puedo trabajar desde casa el viernes? (Eres el jefe: responde que sí, que puede.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Darf ich am Freitag zu Hause arbeiten?"
+  },
+  {
+   "id": "cb18b3f27d",
+   "es": "Seit einem Jahr",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "88d94265a1",
+   "es": "Decir desde cuándo haces algo y hablar de la Ausbildung.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5170afcd5e",
+   "es": "Seit + presente cuenta algo que empezó en el pasado y sigue hoy: Ich arbeite seit einem Jahr hier = hace un año que trabajo aquí. No uses el Perfekt: el alemán lo ve como algo que todavía pasa. Después de seit va el dativo: seit einem Jahr, seit drei Jahren. En Alemania muchos jóvenes hacen una Ausbildung: formación profesional que combina días en una empresa (donde ya se verdient, se gana un sueldo) y días en la escuela. Un Praktikum es una pasantía corta.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "68c9957557",
+   "es": "Hace un año que hago una formación profesional.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Seit einem Jahr mache ich eine Ausbildung."
+  },
+  {
+   "id": "b97d10bb93",
+   "es": "Dices desde cuándo haces algo con seit y el verbo en presente.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2bd008252d",
+   "es": "Hablas de la Ausbildung, el Praktikum y lo que verdienst.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8165c9bd89",
+   "es": "¿Qué significa «seit»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1b33479e41",
+   "es": "hace (en el pasado)",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a4141d59ec",
+   "es": "¿Qué significa «die Ausbildung»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4dda1f8e59",
+   "es": "Hace dos años que trabajo aquí.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich arbeite seit zwei Jahren hier."
+  },
+  {
+   "id": "5674e8ed08",
+   "es": "Algo que empezó y sigue: seit + presente. Vor zwei Jahren es «hace dos años» para algo terminado.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "seit"
+  },
+  {
+   "id": "2d79ae843f",
+   "es": "Hace tres meses que vivo en Berlín.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich wohne seit drei Monaten in Berlin."
+  },
+  {
+   "id": "b2f5323e72",
+   "es": "Con seit el verbo va en presente, conjugado con ich: ich wohne seit…",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "wohne"
+  },
+  {
+   "id": "fd59058d78",
+   "es": "Lena cuenta en una red social cómo es su formación profesional.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u7-ausbildung"
+  },
+  {
+   "id": "bbb2097ef7",
+   "es": "¿Cuánto hace que Lena hace su formación profesional?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u7-ausbildung"
+  },
+  {
+   "id": "41f6c9312d",
+   "es": "Un año.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u7-ausbildung"
+  },
+  {
+   "id": "be4bbe8c87",
+   "es": "Dos años.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9a32908aa3",
+   "es": "Tres días.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bc32701a88",
+   "es": "Todavía no empezó.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "29124ef480",
+   "es": "Lena escribe «Seit einem Jahr mache ich eine Ausbildung zur Köchin».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u7-ausbildung"
+  },
+  {
+   "id": "e10edb63bc",
+   "es": "¿Qué dice Lena sobre el dinero?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u7-ausbildung"
+  },
+  {
+   "id": "68bf20d693",
+   "es": "Que todavía no gana mucho.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u7-ausbildung"
+  },
+  {
+   "id": "5f353c41dd",
+   "es": "Que gana mucho.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0fa09a6bd4",
+   "es": "Que no le pagan nada.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0d75cfcef6",
+   "es": "No dice nada del dinero.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cd907f73aa",
+   "es": "Escribe «Ich verdiene noch nicht viel, aber die Arbeit macht Spaß».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u7-ausbildung"
+  },
+  {
+   "id": "1298de11d4",
+   "es": "¿Desde cuándo aprendes alemán? (Responde: hace un año.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Seit wann lernst du Deutsch?"
+  },
+  {
+   "id": "7a8b41afee",
+   "es": "An der Universität",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d2898fa3d7",
+   "es": "Hablar de lo que estudias y de los exámenes.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "27a4e18eab",
+   "es": "Studieren es estudiar una carrera en la Universität (Ich studiere Spanisch); para estudiar para un examen o aprender algo se usa lernen (Ich muss für die Prüfung lernen). Die Prüfung es el examen. En una Prüfung muchas cosas están prohibidas: man darf kein Handy haben (no se permite tener celular). Man es el «se» impersonal.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9bb4239023",
+   "es": "Dices qué estudias con studieren y die Universität.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "271eaf41db",
+   "es": "Distingues studieren (una carrera) de lernen (aprender, estudiar para un examen).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2bd40505cd",
+   "es": "¿Qué significa «die Prüfung»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fae027761b",
+   "es": "¿Qué significa «studieren»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "31f3034283",
+   "es": "Estudio español en la universidad.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich studiere Spanisch an der Universität."
+  },
+  {
+   "id": "6e72390e4f",
+   "es": "Mañana tengo un examen. Tengo que estudiar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Morgen habe ich eine Prüfung. Ich muss lernen."
+  },
+  {
+   "id": "942e311ac6",
+   "es": "En el examen no se permite tener celular.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "In der Prüfung darf man kein Handy haben"
+  },
+  {
+   "id": "85bfb4abba",
+   "es": "Jonas invita a su amiga Anna, que estudia en la universidad.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u7-pruefung"
+  },
+  {
+   "id": "2e9215bb84",
+   "es": "¿Por qué Anna no tiene tiempo esta noche?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u7-pruefung"
+  },
+  {
+   "id": "517507073d",
+   "es": "Tiene que estudiar porque mañana tiene un examen.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u7-pruefung"
+  },
+  {
+   "id": "d62850249c",
+   "es": "Tiene que trabajar en un restaurante.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "33d107e6b1",
+   "es": "Tiene una cita con el médico.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e733e56fa6",
+   "es": "Va a ir al cine con otra amiga.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a9aed5e97c",
+   "es": "Anna dice «Ich muss lernen. Morgen habe ich eine Prüfung».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u7-pruefung"
+  },
+  {
+   "id": "db2921e931",
+   "es": "¿Qué no se puede tener en el examen?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u7-pruefung"
+  },
+  {
+   "id": "dc15a24536",
+   "es": "El celular.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u7-pruefung"
+  },
+  {
+   "id": "71c5681ef0",
+   "es": "Agua.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0305329214",
+   "es": "Un bolígrafo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7835a9c29a",
+   "es": "Anna responde «In der Prüfung darf man kein Handy haben».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u7-pruefung"
+  },
+  {
+   "id": "cbae474036",
+   "es": "Estudio alemán en la universidad.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich studiere Deutsch an der Universität."
+  },
+  {
+   "id": "c9ed5d7c23",
+   "es": "¿Tienes tiempo esta noche? (Responde que no, que tienes que estudiar porque mañana tienes un examen.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hast du heute Abend Zeit?"
+  },
+  {
+   "id": "5e5b810deb",
+   "es": "Das Vorstellungsgespräch",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "786fd5933d",
+   "es": "Entender una entrevista de trabajo y hablar de tu experiencia.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3d228f9cd8",
+   "es": "Para buscar trabajo se manda una Bewerbung (postulación: carta y currículum). Si le gusta a la empresa, te invitan a un Vorstellungsgespräch (entrevista de trabajo). Ahí se habla de Sie y se llega puntual: en Alemania llegar tarde a una entrevista causa muy mala impresión. Te van a preguntar por tu Erfahrung (experiencia): Ich habe Erfahrung als Kellner. Ich arbeite seit drei Jahren als Koch.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d2e56b0882",
+   "es": "¿Ya tiene experiencia como cocinero?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Haben Sie schon Erfahrung als Koch?"
+  },
+  {
+   "id": "72b7338a63",
+   "es": "Hablas de la Bewerbung y el Vorstellungsgespräch.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "45a8e7196a",
+   "es": "Cuentas tu Erfahrung con seit y als + profesión.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d73c0fbde3",
+   "es": "¿Qué significa «das Vorstellungsgespräch»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b39e4050c1",
+   "es": "Una entrevista de trabajo en un restaurante de Múnich.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u7-gespraech"
+  },
+  {
+   "id": "b648aa1979",
+   "es": "¿Cuánto hace que el señor Schmidt trabaja en un restaurante?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u7-gespraech"
+  },
+  {
+   "id": "394e0ce2ba",
+   "es": "Tres años.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u7-gespraech"
+  },
+  {
+   "id": "07c8a4e4c1",
+   "es": "Tres meses.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e0ca769cbd",
+   "es": "Todavía no tiene experiencia.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e6bc6595c1",
+   "es": "Responde «Ich arbeite seit drei Jahren in einem Restaurant in München».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u7-gespraech"
+  },
+  {
+   "id": "90ddf9b6b5",
+   "es": "¿Qué tiene que hacer en el nuevo trabajo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u7-gespraech"
+  },
+  {
+   "id": "52896e4a76",
+   "es": "Trabajar también los fines de semana.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u7-gespraech"
+  },
+  {
+   "id": "ed8c66cafa",
+   "es": "Trabajar de noche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "98a51baaf5",
+   "es": "Viajar a Múnich.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "751b84e3a6",
+   "es": "Hacer un examen.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f0160286b5",
+   "es": "La señora Weber dice «Hier müssen Sie auch am Wochenende arbeiten».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u7-gespraech"
+  },
+  {
+   "id": "bb76a03217",
+   "es": "Tengo experiencia como vendedora.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich habe Erfahrung als Verkäuferin"
+  },
+  {
+   "id": "6d48cf1fff",
+   "es": "¿Ya tiene experiencia como mesero? (Responde que sí: hace dos años que trabajas como mesero.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Haben Sie schon Erfahrung als Kellner?"
+  },
+  {
+   "id": "bc3ba24625",
+   "es": "Die Stelle",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "820f2c5060",
+   "es": "Entender un aviso de empleo: el puesto, las condiciones y el sueldo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e0c190df4c",
+   "es": "Un aviso de trabajo dice qué Stelle (puesto) hay, qué tienes que hacer (Sie müssen…) y cuánto es el Gehalt (sueldo), casi siempre bruto y por mes. Sie müssen keine Erfahrung haben significa que no hace falta experiencia: no es una prohibición. Verdienen es ganar dinero trabajando: Wie viel verdienst du?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9825bc5ae8",
+   "es": "No hace falta tener experiencia.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Sie müssen keine Erfahrung haben."
+  },
+  {
+   "id": "091a01452f",
+   "es": "Entiendes un aviso de empleo: la Stelle, lo que müssen y el Gehalt.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6d5a0e4adf",
+   "es": "Sabes que keine… müssen es «no hace falta», no una prohibición.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "281ef4e39d",
+   "es": "Un aviso en la puerta de una panadería.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u7-stelle"
+  },
+  {
+   "id": "c2a8fbd7a8",
+   "es": "¿Hace falta experiencia para el puesto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u7-stelle"
+  },
+  {
+   "id": "0949f94fe2",
+   "es": "No, no hace falta.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u7-stelle"
+  },
+  {
+   "id": "9853e04c78",
+   "es": "Sí, mucha experiencia.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "96fc1356dd",
+   "es": "Sí, como cocinero.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "089b4450f9",
+   "es": "El aviso no lo dice.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e73e103aed",
+   "es": "El aviso dice «Sie müssen keine Erfahrung haben»: no es necesaria.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u7-stelle"
+  },
+  {
+   "id": "4d6a61a13d",
+   "es": "¿Cuánto es el sueldo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u7-stelle"
+  },
+  {
+   "id": "1bf0a35ac3",
+   "es": "2200 euros al mes.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u7-stelle"
+  },
+  {
+   "id": "d5f065a409",
+   "es": "2200 euros por semana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fe559939f9",
+   "es": "220 euros al mes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6988e82de1",
+   "es": "No dice el sueldo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eac7f67d09",
+   "es": "El aviso dice «Das Gehalt: 2200 € im Monat».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u7-stelle"
+  },
+  {
+   "id": "4a56d2d255",
+   "es": "¿Qué significa «das Gehalt»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "568dc47ac2",
+   "es": "¿Qué significa «die Stelle»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "071af86f7a",
+   "es": "¿Cuánto ganas?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wie viel verdienst du?"
+  },
+  {
+   "id": "5998d48f2f",
+   "es": "Con du el verbo termina en -st: du verdienst.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "verdienst"
+  },
+  {
+   "id": "41c1f3a752",
+   "es": "No hace falta que trabajes el sábado.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Du musst am Samstag nicht arbeiten."
+  },
+  {
+   "id": "075ea34247",
+   "es": "¿A qué te dedicas? (Responde que hace un año que haces una pasantía en una empresa.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was machst du jetzt?"
+  }
+ ],
+ "stimuli": {
+  "de.stim.a2-u7-ausbildung": {
+   "setting": "Lena cuenta en una red social cómo es su formación profesional.",
+   "lines": [
+    "Hallo! Ich heiße Lena.",
+    "Seit einem Jahr mache ich eine Ausbildung zur Köchin.",
+    "Drei Tage arbeite ich im Restaurant und zwei Tage lerne ich in der Schule.",
+    "Ich verdiene noch nicht viel, aber die Arbeit macht Spaß.",
+    "Nach der Ausbildung will ich in Spanien arbeiten."
+   ]
+  },
+  "de.stim.a2-u7-pruefung": {
+   "setting": "Jonas invita a su amiga Anna, que estudia en la universidad.",
+   "lines": [
+    "Jonas: Hast du heute Abend Zeit?",
+    "Anna: Nein, leider nicht. Ich muss lernen. Morgen habe ich eine Prüfung.",
+    "Jonas: Was studierst du?",
+    "Anna: Ich studiere Deutsch und Spanisch. Die Prüfung ist um acht Uhr.",
+    "Jonas: Darfst du dein Handy mitbringen?",
+    "Anna: Nein, in der Prüfung darf man kein Handy haben."
+   ]
+  },
+  "de.stim.a2-u7-gespraech": {
+   "setting": "Una entrevista de trabajo en un restaurante de Múnich.",
+   "lines": [
+    "Frau Weber: Guten Tag, Herr Schmidt. Danke für Ihre Bewerbung.",
+    "Herr Schmidt: Guten Tag, Frau Weber. Danke für die Einladung.",
+    "Frau Weber: Haben Sie schon Erfahrung als Koch?",
+    "Herr Schmidt: Ja. Ich arbeite seit drei Jahren in einem Restaurant in München.",
+    "Frau Weber: Gut. Hier müssen Sie auch am Wochenende arbeiten.",
+    "Herr Schmidt: Ja, natürlich. Das ist gut für mich."
+   ]
+  },
+  "de.stim.a2-u7-stelle": {
+   "setting": "Un aviso en la puerta de una panadería.",
+   "lines": [
+    "Die Bäckerei Weber sucht einen Verkäufer oder eine Verkäuferin.",
+    "Sie müssen keine Erfahrung haben.",
+    "Sie müssen morgens um sechs Uhr in der Bäckerei sein.",
+    "Das Gehalt: 2200 € im Monat.",
+    "Bitte bringen Sie Ihre Bewerbung in die Bäckerei."
+   ]
+  }
+ }
+}

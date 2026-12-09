@@ -1,0 +1,1507 @@
+{
+ "unit": "b1-u02",
+ "level": "B1",
+ "titleTarget": "Freizeit und Ehrenamt",
+ "strings": [
+  {
+   "id": "56ff3bccd5",
+   "es": "Tiempo libre y compromiso",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Freizeit und Ehrenamt"
+  },
+  {
+   "id": "7bc78aabca",
+   "es": "Habla de tus pasatiempos, de tu club y del voluntariado con el infinitivo con zu (ich versuche, … zu …; es macht Spaß, … zu …) y explica para qué haces algo con um … zu.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "472a78ef01",
+   "es": "Puedes contar qué haces en tu tiempo libre, decir qué intentas o empiezas a hacer, explicar para qué lo haces e inscribirte en una actividad.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "4156eafc42",
+   "es": "Infinitivo con zu · um … zu",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "fac81315d5",
+   "es": "Después de verbos como versuchen (intentar), anfangen (empezar) y aufhören (dejar de), y de expresiones como es macht Spaß (es divertido), ich habe Lust (tengo ganas) o es ist wichtig (es importante), el segundo verbo va al final, en infinitivo y con zu: ich versuche, mehr zu lesen. En los verbos separables, zu va en el medio: anzufangen, aufzuhören, kennenzulernen. Para decir para qué haces algo: um … zu + infinitivo al final (um Sport zu machen = para hacer deporte). Los verbos modales (ich kann, ich muss, ich will) no llevan zu.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "9b22f36254",
+   "es": "Intento aprender alemán todos los días.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ich versuche, jeden Tag Deutsch zu lernen."
+  },
+  {
+   "id": "2a7139c452",
+   "es": "Es divertido cocinar juntos.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Es macht Spaß, gemeinsam zu kochen."
+  },
+  {
+   "id": "d71487222c",
+   "es": "Voy a un club para conocer gente nueva.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich gehe in einen Verein, um neue Leute kennenzulernen."
+  },
+  {
+   "id": "e0ea7cf2ee",
+   "es": "intentar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "versuchen"
+  },
+  {
+   "id": "b33c06f8f0",
+   "es": "tratar de",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "versuchen"
+  },
+  {
+   "id": "1a2bf4b26a",
+   "es": "probar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "versuchen"
+  },
+  {
+   "id": "9414d9d81d",
+   "es": "empezar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "anfangen"
+  },
+  {
+   "id": "96ef4ea0fe",
+   "es": "comenzar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "anfangen"
+  },
+  {
+   "id": "ddade5841a",
+   "es": "El curso empieza a las siete.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Der Kurs fängt um sieben Uhr an."
+  },
+  {
+   "id": "6f6d175621",
+   "es": "dejar de",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "aufhören"
+  },
+  {
+   "id": "a77e805516",
+   "es": "terminar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "aufhören"
+  },
+  {
+   "id": "d1fbff4734",
+   "es": "parar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "aufhören"
+  },
+  {
+   "id": "287932caa4",
+   "es": "Dejo de trabajar a las seis.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ich höre um sechs Uhr auf zu arbeiten."
+  },
+  {
+   "id": "ddd5763ee7",
+   "es": "juntos (en grupo)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "gemeinsam"
+  },
+  {
+   "id": "b4edc62991",
+   "es": "en común",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "gemeinsam"
+  },
+  {
+   "id": "afedc3ae3a",
+   "es": "El sábado cocinamos juntos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Am Samstag kochen wir gemeinsam."
+  },
+  {
+   "id": "9aa3ac447d",
+   "es": "inscribirse",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "sich anmelden"
+  },
+  {
+   "id": "46b71622bc",
+   "es": "anotarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sich anmelden"
+  },
+  {
+   "id": "98cd647840",
+   "es": "registrarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sich anmelden"
+  },
+  {
+   "id": "d6c9dceb85",
+   "es": "Me inscribo en el curso.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ich melde mich für den Kurs an."
+  },
+  {
+   "id": "66239b094f",
+   "es": "para (+ infinitivo)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "um zu"
+  },
+  {
+   "id": "a1453f380f",
+   "es": "para",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "um zu"
+  },
+  {
+   "id": "748d30968e",
+   "es": "a fin de",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "um zu"
+  },
+  {
+   "id": "08c62e5e0a",
+   "es": "Aprendo alemán para trabajar en Alemania.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Ich lerne Deutsch, um in Deutschland zu arbeiten."
+  },
+  {
+   "id": "cab23db795",
+   "es": "el club",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "der Verein"
+  },
+  {
+   "id": "65990655e8",
+   "es": "la asociación",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Verein"
+  },
+  {
+   "id": "9725134b5b",
+   "es": "Juego al fútbol en un club.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich spiele Fußball in einem Verein."
+  },
+  {
+   "id": "363bbd8df4",
+   "es": "el voluntariado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Ehrenamt"
+  },
+  {
+   "id": "288e6859fb",
+   "es": "el trabajo voluntario",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "das Ehrenamt"
+  },
+  {
+   "id": "456d90e144",
+   "es": "Emma hace un voluntariado en una escuela.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Emma macht ein Ehrenamt in einer Schule."
+  },
+  {
+   "id": "08b4b67ca5",
+   "es": "la exposición",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Ausstellung"
+  },
+  {
+   "id": "0c202a60aa",
+   "es": "la muestra",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Ausstellung"
+  },
+  {
+   "id": "00ed071080",
+   "es": "La exposición del museo es muy linda.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Ausstellung im Museum ist sehr schön."
+  },
+  {
+   "id": "dda2730a7c",
+   "es": "el equipo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "die Mannschaft"
+  },
+  {
+   "id": "a8858aa3f2",
+   "es": "Nuestro equipo juega el domingo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Unsere Mannschaft spielt am Sonntag."
+  },
+  {
+   "id": "8c1f050331",
+   "es": "hacer senderismo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "wandern"
+  },
+  {
+   "id": "39f4ba2cbf",
+   "es": "hacer excursiones",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "wandern"
+  },
+  {
+   "id": "919ad54e72",
+   "es": "caminar por la montaña",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "wandern"
+  },
+  {
+   "id": "f072a9b381",
+   "es": "Los fines de semana hacemos senderismo en las montañas.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Am Wochenende wandern wir in den Bergen."
+  },
+  {
+   "id": "b3bb146112",
+   "es": "coleccionar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "sammeln"
+  },
+  {
+   "id": "bad817c59a",
+   "es": "juntar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sammeln"
+  },
+  {
+   "id": "d981b04ce9",
+   "es": "Mi abuelo colecciona estampillas.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mein Opa sammelt Briefmarken."
+  },
+  {
+   "id": "5474f3b03f",
+   "es": "pintar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "malen"
+  },
+  {
+   "id": "00d1304e9d",
+   "es": "A mi hija le gusta mucho pintar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Meine Tochter malt sehr gern."
+  },
+  {
+   "id": "bc85c39af9",
+   "es": "interesarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "sich interessieren"
+  },
+  {
+   "id": "22f63cde51",
+   "es": "Me interesa la música.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ich interessiere mich für Musik."
+  },
+  {
+   "id": "d6a4c80d04",
+   "es": "aburrirse",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "sich langweilen"
+  },
+  {
+   "id": "220ac6fe41",
+   "es": "Los domingos me aburro a menudo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Am Sonntag langweile ich mich oft."
+  },
+  {
+   "id": "9698f0b145",
+   "es": "el evento",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair",
+    "word.accepted"
+   ],
+   "target": "die Veranstaltung"
+  },
+  {
+   "id": "739f9f6f85",
+   "es": "la actividad",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Veranstaltung"
+  },
+  {
+   "id": "fe6b19cb5b",
+   "es": "El sábado hay un evento en el parque.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Am Samstag gibt es eine Veranstaltung im Park."
+  },
+  {
+   "id": "513e9de815",
+   "es": "regularmente",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "regelmäßig"
+  },
+  {
+   "id": "231ab79f10",
+   "es": "con regularidad",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "regelmäßig"
+  },
+  {
+   "id": "a2a293c3f3",
+   "es": "Entrenamos regularmente, dos veces por semana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Wir trainieren regelmäßig, zweimal in der Woche."
+  },
+  {
+   "id": "d22934dcad",
+   "es": "Ich versuche, … zu …",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f4961588b1",
+   "es": "Decir qué intentas, empiezas o dejas de hacer con el infinitivo con zu.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c091a16401",
+   "es": "Después de versuchen (intentar), anfangen (empezar), aufhören (dejar de) y de expresiones como es macht Spaß o ich habe Lust (tengo ganas), el otro verbo va al final con zu: ich versuche, mehr zu lesen. Anfangen y aufhören son separables: der Kurs fängt um sieben an; ich höre um sechs auf. Con zu, el zu va en el medio: es ist zu spät, jetzt anzufangen. Los modales no llevan zu: ich kann lesen.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e1efeade22",
+   "es": "Es divertido cocinar con amigos.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Es macht Spaß, mit Freunden zu kochen."
+  },
+  {
+   "id": "a382afc204",
+   "es": "Dices qué intentas, empiezas o dejas de hacer con zu + infinitivo al final.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4b9b234b3d",
+   "es": "En los verbos separables, zu va en el medio: anzufangen.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bed9822c11",
+   "es": "¿Qué significa «versuchen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "16738f388c",
+   "es": "Después de versuchen, el otro verbo va al final con zu: zu lernen.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zu lernen"
+  },
+  {
+   "id": "60c7af2202",
+   "es": "No tengo ganas de trabajar hoy.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich habe keine Lust, heute zu arbeiten."
+  },
+  {
+   "id": "6d0961f52b",
+   "es": "Ich habe Lust / keine Lust + zu + infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zu arbeiten"
+  },
+  {
+   "id": "9918361c70",
+   "es": "Es demasiado tarde para empezar ahora.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Es ist zu spät, jetzt anzufangen."
+  },
+  {
+   "id": "af5c7743f5",
+   "es": "Anfangen es separable: el zu va en el medio (anzufangen).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "anzufangen"
+  },
+  {
+   "id": "e08c78c64f",
+   "es": "¿Cuándo empieza el curso?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wann fängt der Kurs an?"
+  },
+  {
+   "id": "91619dba2f",
+   "es": "En la oración, anfangen se separa: fängt … an (con er/es, con diéresis).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fängt"
+  },
+  {
+   "id": "3a2699f63e",
+   "es": "Intento dormir más.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich versuche, mehr zu schlafen."
+  },
+  {
+   "id": "6952e857b9",
+   "es": "¿Cuándo empezaste a aprender alemán? (Responde que empezaste hace dos años.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wann hast du angefangen, Deutsch zu lernen?"
+  },
+  {
+   "id": "a7a66b6f1b",
+   "es": "Im Verein",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "0aea4c2c13",
+   "es": "Hablar de tu club y explicar para qué haces algo con um … zu.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d2dfde6487",
+   "es": "Um … zu es «para» + infinitivo: ich spiele in einem Verein, um gesund zu bleiben. Um va al principio y zu + infinitivo, al final. Der Verein es el club (de fútbol, de música, de barrio): en Alemania hay uno para casi todo. Para inscribirte: sich anmelden, que es separable: ich melde mich für den Kurs an. Regelmäßig es «regularmente» y gemeinsam, «juntos».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "55f1ec1726",
+   "es": "Juego en un club para mantenerme sano.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich spiele in einem Verein, um gesund zu bleiben."
+  },
+  {
+   "id": "469ce72d2f",
+   "es": "Explicas para qué haces algo con um … zu + infinitivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "80f096779e",
+   "es": "Te inscribes con ich melde mich … an.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bec09ec9d4",
+   "es": "¿Qué significa «sich anmelden»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bc1f08107d",
+   "es": "Voy al club para conocer gente nueva.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich gehe in den Verein, um neue Leute kennenzulernen."
+  },
+  {
+   "id": "ad19dd8edc",
+   "es": "Para + infinitivo es um … zu: um neue Leute kennenzulernen.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "um"
+  },
+  {
+   "id": "c939260eb3",
+   "es": "Jugamos al fútbol regularmente, todos los miércoles.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wir spielen regelmäßig Fußball, jeden Mittwoch."
+  },
+  {
+   "id": "761cec3b6f",
+   "es": "Max le pregunta a su compañera de trabajo Sara qué hace en su tiempo libre.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u2-verein"
+  },
+  {
+   "id": "53b1fb4462",
+   "es": "Sara",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.b1-u2-verein"
+  },
+  {
+   "id": "b4b8c5bc0a",
+   "es": "¿Con qué frecuencia entrena el equipo de Sara?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u2-verein"
+  },
+  {
+   "id": "e542203abe",
+   "es": "Dos veces por semana.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u2-verein"
+  },
+  {
+   "id": "af9edf9725",
+   "es": "Una vez por semana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a4c7ce87cb",
+   "es": "Todos los días.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d5decbbb25",
+   "es": "Tres veces por semana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "99420284e1",
+   "es": "Sara dice «Wir trainieren regelmäßig, zweimal in der Woche».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u2-verein"
+  },
+  {
+   "id": "c7772727d4",
+   "es": "¿Qué tiene que hacer Max para jugar con el equipo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u2-verein"
+  },
+  {
+   "id": "fdb79efdbe",
+   "es": "Inscribirse por internet.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u2-verein"
+  },
+  {
+   "id": "552ffa3804",
+   "es": "Pagar una cuota.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "31c0fa4d91",
+   "es": "Entrenar solo primero.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bde458dcbd",
+   "es": "Hablar con el entrenador.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c46a725131",
+   "es": "Sara dice «Du musst dich nur online anmelden».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u2-verein"
+  },
+  {
+   "id": "d92763c788",
+   "es": "Nuestro equipo entrena dos veces por semana.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Unsere Mannschaft trainiert zweimal in der Woche."
+  },
+  {
+   "id": "3c9a46ae53",
+   "es": "¿Por qué vas a un club? (Responde con um … zu: para hacer deporte.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Warum gehst du in einen Verein?"
+  },
+  {
+   "id": "d55c446ed7",
+   "es": "Hobbys",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "45cf5ffe4e",
+   "es": "Hablar de pasatiempos, de lo que te interesa y de cuándo te aburres.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c54c2c801d",
+   "es": "Interesarse por algo es sich interessieren für + acusativo: ich interessiere mich für Kunst (me interesa el arte). Aburrirse es sich langweilen: ich langweile mich. Como en español, el pronombre cambia con la persona: ich … mich, du … dich, er … sich. Pasatiempos: wandern (hacer senderismo), sammeln (coleccionar: ich sammle, sin la e del medio) y malen (pintar).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7dc0fb5b12",
+   "es": "Dices qué te interesa con ich interessiere mich für…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6e739150db",
+   "es": "Hablas de pasatiempos: wandern, sammeln, malen.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d2f44bf285",
+   "es": "¿Qué significa «sich interessieren»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "400d13db27",
+   "es": "Me interesa el arte.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich interessiere mich für Kunst."
+  },
+  {
+   "id": "4bd22677e7",
+   "es": "Con ich: ich interessiere mich.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mich"
+  },
+  {
+   "id": "545499e627",
+   "es": "¿Te interesa el fútbol?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Interessierst du dich für Fußball?"
+  },
+  {
+   "id": "77b79f6aca",
+   "es": "Sich interessieren va con für + acusativo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "für"
+  },
+  {
+   "id": "dfa9aabe12",
+   "es": "El domingo no tengo nada que hacer. Me aburro.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Am Sonntag habe ich nichts zu tun. Ich langweile mich."
+  },
+  {
+   "id": "d7db0886c6",
+   "es": "Tim y su amiga Klara hablan por teléfono un domingo por la tarde.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u2-hobby"
+  },
+  {
+   "id": "ab98a00514",
+   "es": "Klara",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.b1-u2-hobby"
+  },
+  {
+   "id": "4c1d90394e",
+   "es": "¿Qué problema tiene Tim?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u2-hobby"
+  },
+  {
+   "id": "160da397c7",
+   "es": "Se aburre los fines de semana.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u2-hobby"
+  },
+  {
+   "id": "d88053968d",
+   "es": "No sabe pintar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "20a01fc9ac",
+   "es": "No tiene tiempo libre.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9896e329fb",
+   "es": "Perdió sus estampillas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3c1e883574",
+   "es": "Tim dice «Am Wochenende langweile ich mich immer».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u2-hobby"
+  },
+  {
+   "id": "45c1011c52",
+   "es": "¿Qué le propone Klara?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u2-hobby"
+  },
+  {
+   "id": "b72710b3dd",
+   "es": "Ir el sábado a su curso de pintura para probar.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u2-hobby"
+  },
+  {
+   "id": "e3c1fb8a97",
+   "es": "Coleccionar estampillas con ella.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "21e1bdda67",
+   "es": "Ir a una exposición de arte.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0a1321b23d",
+   "es": "Comprar un libro de pintura.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2b683bd48a",
+   "es": "Klara dice «Komm am Samstag in meinen Kurs, um es zu versuchen. Er kostet nichts».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u2-hobby"
+  },
+  {
+   "id": "43f7032c6f",
+   "es": "Los fines de semana hacemos senderismo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Am Wochenende wandern wir."
+  },
+  {
+   "id": "1b4c8dd586",
+   "es": "¿Te interesa el arte? (Responde que no, que te interesa la música.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Interessierst du dich für Kunst?"
+  },
+  {
+   "id": "033f0d0b45",
+   "es": "Veranstaltungen",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "33f354077c",
+   "es": "Leer un programa de actividades e invitar a alguien a un evento.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ac0462e7b8",
+   "es": "Die Veranstaltung es un evento o actividad organizada (un concierto, un curso, una caminata); die Ausstellung, una exposición. Para invitar: hast du Lust, … zu …? (¿tienes ganas de…?). En los programas: Bitte melden Sie sich bis Freitag an (inscríbase hasta el viernes) y Eintritt frei (entrada libre).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f713db0e57",
+   "es": "¿Tienes ganas de ver una exposición el domingo?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Hast du Lust, am Sonntag eine Ausstellung zu sehen?"
+  },
+  {
+   "id": "6296338ab3",
+   "es": "Por favor, inscríbase hasta el viernes.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Bitte melden Sie sich bis Freitag an."
+  },
+  {
+   "id": "867465e3b0",
+   "es": "Entiendes un programa de eventos y sus condiciones.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f32e5fbe88",
+   "es": "Invitas con hast du Lust, … zu …?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a32ca3338d",
+   "es": "¿Qué significa «die Ausstellung»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "576412145a",
+   "es": "¿Qué significa «die Veranstaltung»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "82a1d91f32",
+   "es": "Hast du Lust + zu + infinitivo al final: zu sehen.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zu sehen"
+  },
+  {
+   "id": "3a392cad25",
+   "es": "El programa de actividades de un fin de semana en Colonia.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u2-programm"
+  },
+  {
+   "id": "86502bb4f6",
+   "es": "¿Qué hay que hacer para la actividad de pintura para niños?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u2-programm"
+  },
+  {
+   "id": "335d2ba832",
+   "es": "Inscribirse hasta el viernes.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u2-programm"
+  },
+  {
+   "id": "bd6f8fc9c9",
+   "es": "Pagar 5 euros.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1c35a588da",
+   "es": "Llevar pinturas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1b57c60b92",
+   "es": "Ir al parque a las seis.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ddc8a46290",
+   "es": "El programa dice «Malen für Kinder im Museum. Bitte melden Sie sich bis Freitag an».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u2-programm"
+  },
+  {
+   "id": "331176f9e2",
+   "es": "¿Qué actividad cuesta dinero?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u2-programm"
+  },
+  {
+   "id": "b1261cdbf6",
+   "es": "La exposición del domingo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u2-programm"
+  },
+  {
+   "id": "adc184446c",
+   "es": "El concierto en el parque.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b363d479fa",
+   "es": "La caminata al lago.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1671fd6d58",
+   "es": "Ninguna: todas son gratis.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3effd9f405",
+   "es": "Para la exposición dice «Eintritt: 5 Euro»; para el concierto, «Der Eintritt ist frei».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u2-programm"
+  },
+  {
+   "id": "673e62d54d",
+   "es": "Anmelden es separable: melden … an.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "an"
+  },
+  {
+   "id": "d3425694cf",
+   "es": "El sábado hacemos senderismo juntos hasta el lago.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wir wandern am Samstag gemeinsam zum See."
+  },
+  {
+   "id": "a6cbf6d563",
+   "es": "¿Tienes ganas de ver una exposición mañana? (Responde que sí, que tienes muchas ganas.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hast du Lust, morgen eine Ausstellung zu sehen?"
+  },
+  {
+   "id": "6b04780f78",
+   "es": "Das Ehrenamt",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9071d2bdec",
+   "es": "Hablar del voluntariado y repasar el infinitivo con zu y um … zu.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b68480997b",
+   "es": "Das Ehrenamt es el voluntariado: un trabajo sin sueldo para los demás, en un club, una escuela o el barrio. En Alemania es muy común. Para explicar por qué es importante: es ist wichtig, … zu … (es importante…). Para decir para qué: um … zu: ich lese mit Kindern, um ihnen zu helfen.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a88db6e1c3",
+   "es": "Hace un voluntariado en una escuela.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Sie macht ein Ehrenamt in einer Schule."
+  },
+  {
+   "id": "5cabb9bdeb",
+   "es": "Es importante ayudar a otras personas.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Es ist wichtig, anderen Menschen zu helfen."
+  },
+  {
+   "id": "b31c711300",
+   "es": "Hablas del voluntariado con das Ehrenamt.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e13d85724b",
+   "es": "Explicas por qué y para qué con es ist wichtig, … zu … y um … zu.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "030e6fb613",
+   "es": "¿Qué significa «das Ehrenamt»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2006fc725a",
+   "es": "Emma lee con niños para ayudarlos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Emma liest mit Kindern, um ihnen zu helfen."
+  },
+  {
+   "id": "71d87798ae",
+   "es": "Un diario de barrio de Friburgo presenta a una vecina.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u2-ehrenamt"
+  },
+  {
+   "id": "08e356b348",
+   "es": "¿Por qué empezó Emma el voluntariado?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u2-ehrenamt"
+  },
+  {
+   "id": "d6bd63cf2b",
+   "es": "Porque no quería aburrirse.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u2-ehrenamt"
+  },
+  {
+   "id": "e25ba9fdd4",
+   "es": "Porque necesitaba dinero.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d24ce04514",
+   "es": "Porque es maestra en esa escuela.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3e7399d487",
+   "es": "Porque sus nietos van a esa escuela.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "829b519381",
+   "es": "El texto dice «Aber sie wollte sich nicht langweilen. Deshalb macht sie jetzt ein Ehrenamt».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u2-ehrenamt"
+  },
+  {
+   "id": "a24e6587a0",
+   "es": "¿Cuánto gana Emma con su voluntariado?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u2-ehrenamt"
+  },
+  {
+   "id": "eb07b5b406",
+   "es": "Mucho dinero.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4818520b57",
+   "es": "Lo mismo que antes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "957db09fc1",
+   "es": "El texto dice «Sie verdient nichts, aber sie ist sehr glücklich».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u2-ehrenamt"
+  },
+  {
+   "id": "9491f5cf6c",
+   "es": "Es ist wichtig + zu + infinitivo al final.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zu helfen"
+  },
+  {
+   "id": "e3add1e0f2",
+   "es": "Hago un voluntariado para conocer gente nueva.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich mache ein Ehrenamt, um neue Leute kennenzulernen."
+  },
+  {
+   "id": "1285e4e429",
+   "es": "¿Haces un voluntariado? (Responde que sí: ayudas regularmente en un club.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Machst du ein Ehrenamt?"
+  },
+  {
+   "id": "e81e01a810",
+   "es": "Mi tiempo libre",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "5fc3cd84d9",
+   "es": "Cuenta qué haces en tu tiempo libre (real o inventado): un pasatiempo, un club o un voluntariado. Di con qué frecuencia lo haces, desde cuándo y para qué (um … zu), y algo que te gustaría intentar. Usa al menos una vez el infinitivo con zu (ich versuche, … zu …; es macht mir Spaß, … zu …; ich habe Lust, … zu …).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "e28dded00e",
+   "es": "Usas versuchen, Spaß, Lust o un separable con zu (anzufangen…) + infinitivo",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "e03f0da6bc",
+   "es": "Dices para qué lo haces con um … zu",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "bf667e837c",
+   "es": "Dices con qué frecuencia (regelmäßig, jeden Samstag, zweimal in der Woche…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "271ff5bd83",
+   "es": "Uso el infinitivo con zu al final de la oración (… zu machen) y, en los separables, en el medio (anzufangen).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "b6f2e97755",
+   "es": "Explico para qué hago algo con um … zu.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "e7068b482f",
+   "es": "Digo con qué frecuencia y desde cuándo (regelmäßig, zweimal in der Woche, vor drei Jahren).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "de.stim.b1-u2-verein": {
+   "setting": "Max le pregunta a su compañera de trabajo Sara qué hace en su tiempo libre.",
+   "lines": [
+    "Max: Sara, was machst du in deiner Freizeit?",
+    "Sara: Ich spiele Fußball in einem Verein. Wir trainieren regelmäßig, zweimal in der Woche.",
+    "Max: Super! Ich habe auch Lust, mehr Sport zu machen.",
+    "Sara: Dann komm doch mit! Unsere Mannschaft sucht noch Leute.",
+    "Max: Aber ich habe vor fünf Jahren aufgehört zu spielen.",
+    "Sara: Kein Problem. Wir spielen gemeinsam, nur zum Spaß. Du musst dich nur online anmelden.",
+    "Max: Gut, ich versuche es! Wann fängt das Training an?",
+    "Sara: Am Mittwoch um sieben. Bis dann!"
+   ]
+  },
+  "de.stim.b1-u2-hobby": {
+   "setting": "Tim y su amiga Klara hablan por teléfono un domingo por la tarde.",
+   "lines": [
+    "Tim: Am Wochenende langweile ich mich immer.",
+    "Klara: Dann such dir doch ein Hobby! Interessierst du dich für Kunst?",
+    "Tim: Nein, nicht so sehr. Als Kind habe ich Briefmarken gesammelt, aber dann habe ich aufgehört.",
+    "Klara: Und malen? Ich habe vor einem Jahr angefangen zu malen. Es macht mir viel Spaß.",
+    "Tim: Aber ich kann nicht malen!",
+    "Klara: Das musst du auch nicht. Komm am Samstag in meinen Kurs, um es zu versuchen. Er kostet nichts.",
+    "Tim: Gut, ich versuche es. Und vielleicht fange ich wieder an, Briefmarken zu sammeln!"
+   ]
+  },
+  "de.stim.b1-u2-programm": {
+   "setting": "El programa de actividades de un fin de semana en Colonia.",
+   "lines": [
+    "Das Wochenende in Köln: Für jeden gibt es etwas!",
+    "Samstag, 10 Uhr: Wir wandern gemeinsam zum See. Wir treffen uns am Bahnhof.",
+    "Samstag, 15 Uhr: Malen für Kinder im Museum. Bitte melden Sie sich bis Freitag an.",
+    "Sonntag, 11 Uhr: Neue Ausstellung „Spielzeug von früher“. Eintritt: 5 Euro.",
+    "Sonntag, 18 Uhr: Konzert im Park. Der Eintritt ist frei."
+   ]
+  },
+  "de.stim.b1-u2-ehrenamt": {
+   "setting": "Un diario de barrio de Friburgo presenta a una vecina.",
+   "lines": [
+    "Emma ist 68 Jahre alt und wohnt in Freiburg.",
+    "Seit zwei Jahren arbeitet sie nicht mehr.",
+    "Aber sie wollte sich nicht langweilen.",
+    "Deshalb macht sie jetzt ein Ehrenamt in einer Schule.",
+    "Zweimal in der Woche liest sie mit Kindern Bücher, um ihnen beim Lernen zu helfen.",
+    "Sie verdient nichts, aber sie ist sehr glücklich.",
+    "Sie sagt: „Es ist wichtig, anderen Menschen zu helfen.“"
+   ]
+  }
+ }
+}
