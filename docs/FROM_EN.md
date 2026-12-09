@@ -44,8 +44,10 @@ Archivos del alemán: carga `supabase/migrations/20270313120900_de_from_en.sql` 
 alemán desde español, **de-from-en no está en shared/courses.ts**: el idioma entero sale con una versión
 futura (content/__tests__/de.test.ts); se agregan juntos. Parejas generadas: si el inglés hace que dos
 repasos elijan las mismas 4 palabras, se repite el orden de la primera vez (un conjunto = un ítem).
-Errores de la fuente en las `notes`: «ella tiene» aceptado para er hat (A1 U4), «¿Cómo está?» para Wie
-geht's? (A1 U1), «Me alegra mucho» sin sehr (A2 U11), falta la coma en «Ich weiß nicht wo…» (B1 U5).
+Errores de la fuente anotados en las `notes` y CORREGIDOS el 2026-12-09 en el alemán desde español
+(§7, 20270320120000_de_content_fixes.sql, sin aplicar): «ella tiene» aceptado para er hat (A1 U4),
+«¿Cómo está?» para Wie geht's? (A1 U1), «Me alegra mucho» sin sehr (A2 U11), falta la coma en «Ich
+weiß nicht, wo…» (B1 U5), *sechs* «seks» (A1 U3).
 
 Archivos del japonés: carga `supabase/migrations/20270313121100_ja_from_en.sql` (8,9 MB: 40 unidades ·
 460 lecciones · 648 palabras · 3.938 ejercicios · 2.806 ítems activos y 267 en draft) y publicación
@@ -259,8 +261,24 @@ francés.
 - Para la revisión nativa: Schloss / Burg = « château (palais) » / « château fort »; Konjunktiv I
   comparado con el condicional periodístico francés; « la mutuelle » para la obra social; «frei» no
   significa «gratis» (pero Eintritt frei sí: suavizado).
-- Visto en el alemán desde español (en producción, sin tocar), además de lo ya anotado para
-  de-from-en: A1 U4 acepta «ella tiene» para *er hat*; A1 U1 «¿Cómo está?» (usted) con «Wie geht's?»
-  a Frau Weber; A1 U3 dice que *sechs* suena «seks» (la s inicial es sonora); B1 U9 «para ahorrar»
-  con respuesta *damit* (¿acepta um … zu?); A2 U5 una pregunta sin opción correcta en la unidad
-  (1a6bd90c5a); A2 U12 una explicación de «schlafen» junto a «Du solltest zum Arzt gehen».
+- Errores del alemán desde español: corregidos (§7). Revisados y sin error: B1 U9 ya acepta
+  *um … zu* además de *damit*; en A2 U5 la respuesta «En la cocina.» sí está; la explicación de A2 U12
+  es la de su ejercicio.
+
+## 7. Correcciones del alemán desde español (2026-12-09)
+
+`supabase/migrations/20270320120000_de_content_fixes.sql`, **sin aplicar**, generada con
+`npm run content:neutral` (sólo textos: mismos ids, publicación y estado; versiones nuevas de 2 ítems).
+Para eso el alemán A1–A2 y B1 entraron en TRANCHES (scripts/build-neutral-spanish-sql.ts) y la
+migración en NEUTRAL_MIGRATIONS (scripts/neutral-patch.ts): las pruebas de las cargas ya aplicadas
+(20270306120000, 20270309120000) comparan la carga + corrección con el generador.
+
+- A1 U1: «¡Buenas noches, señora Weber! ¿Cómo está?» → «¿Qué tal?» (Wie geht's? es coloquial).
+- A1 U3: *sechs* se dice «zeks» (s inicial sonora), no «seks».
+- A1 U4: *er hat* ya no acepta «ella tiene».
+- A2 U11: «Me alegra el regalo» (el alemán no tiene sehr).
+- B1 U5: «Ich weiß nicht, wo mein Lebenslauf ist.» (coma y punto). **Audio nuevo** de esa frase
+  (de, voz a): generar y subir con `--lang=de` antes de publicar el alemán.
+- de-from-en y de-from-fr regenerados con las traducciones movidas a las claves nuevas.
+- Validador (content/supplement-checks.ts): las fichas de ordenar van sin comas, así que una respuesta
+  con coma ya no se toma por «fichas en orden».

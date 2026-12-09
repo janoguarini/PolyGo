@@ -7,7 +7,8 @@
  * byte) y además verifica que la corrección deja la base igual al contenido actual.
  *
  * Las correcciones se aplican en orden (NEUTRAL_MIGRATIONS): la de 2026-12-01 y las que la completan
- * (20270219120000: lo que quedaba en italiano A2 y en los B1, que no estaban en la primera).
+ * (20270219120000: lo que quedaba en italiano A2 y en los B1, que no estaban en la primera) y
+ * 20270320120000 (errores del alemán desde español).
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -17,6 +18,8 @@ export const NEUTRAL_MIGRATION = '20270104120000_neutral_spanish_content.sql';
 export const NEUTRAL_MIGRATIONS = [
   NEUTRAL_MIGRATION,
   '20270219120000_neutral_spanish_leftovers.sql',
+  // Errores del alemán desde español (oculto, sin publicar): misma herramienta, sólo textos.
+  '20270320120000_de_content_fixes.sql',
 ] as const;
 
 type Row = { id: string } & Record<string, unknown>;

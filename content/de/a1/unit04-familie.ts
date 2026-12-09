@@ -215,9 +215,6 @@ export const DE_A1_U04: DeUnitDef = {
         'Er hat zwei Kinder.',
         'Él tiene dos hijos.',
         ['verbs'],
-        {
-          acceptedTranslations: ['ella tiene'],
-        },
       ),
       w('de-wir-haben', 'wir haben', 'tenemos', 'Wir haben eine Tochter.', 'Tenemos una hija.', [
         'verbs',

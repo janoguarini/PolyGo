@@ -123,7 +123,11 @@ export function gradingProblems(e: ExerciseDef, at: string): string[] {
   if (e.type === 'order_words') {
     const p = e.payload as { tokens: string[] };
     const v = gradeWithSpec(spec, content, { kind: 'tokens', value: p.tokens });
-    if (v.correct && p.tokens.join(' ') !== e.answer.replace(/[.!?。！？]$/, ''))
+    // Las fichas van sin comas (tokensOf): «Ich weiß nicht, wo…» no es «ya en orden».
+    if (
+      v.correct &&
+      p.tokens.join(' ') !== e.answer.replace(/[.!?。！？]$/, '').replace(/[,，]/g, '')
+    )
       problems.push(`${at}: las fichas ya vienen en orden`);
     return problems;
   }

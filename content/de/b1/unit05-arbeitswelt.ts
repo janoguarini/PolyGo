@@ -765,7 +765,7 @@ export const DE_B1_U05: DeUnitDef = {
             },
           ),
           ex.orderWords(
-            'Ich weiß nicht wo mein Lebenslauf ist',
+            'Ich weiß nicht, wo mein Lebenslauf ist.',
             'No sé dónde está mi currículum.',
             ['de-lebenslauf'],
             { id: 'de.ex.l1c9ry0gi62hm7' },

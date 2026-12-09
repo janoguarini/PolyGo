@@ -275,7 +275,7 @@ export const DE_A1_U03: DeUnitDef = {
         objective: 'Contar del 6 al 12.',
         intro: {
           explanation:
-            'Del 6 al 12: sechs, sieben, acht, neun, zehn, elf, zwölf. Sechs se dice «seks»; la ch de acht es áspera, como la j de «ajo»; la s delante de vocal suena como una s zumbada: sieben. Elf (11) y zwölf (12) son irregulares, como once y doce. Ojo: elf es un número, no un duende.',
+            'Del 6 al 12: sechs, sieben, acht, neun, zehn, elf, zwölf. Sechs se dice «zeks»: la s del principio es zumbada y chs suena ks; la ch de acht es áspera, como la j de «ajo»; la s delante de vocal suena como una s zumbada: sieben. Elf (11) y zwölf (12) son irregulares, como once y doce. Ojo: elf es un número, no un duende.',
           examples: [
             { target: 'Sechs, sieben, acht, neun, zehn.', base: '6, 7, 8, 9, 10.' },
             { target: 'Elf und eins ist zwölf.', base: 'Once más uno son doce.' },

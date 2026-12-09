@@ -632,7 +632,7 @@ export const DE_A1_U01: DeUnitDef = {
           examples: [
             {
               target: "Guten Abend, Frau Weber! Wie geht's?",
-              base: '¡Buenas noches, señora Weber! ¿Cómo está?',
+              base: '¡Buenas noches, señora Weber! ¿Qué tal?',
             },
             { target: 'Vielen Dank! Bis bald!', base: '¡Muchas gracias! ¡Hasta pronto!' },
           ],

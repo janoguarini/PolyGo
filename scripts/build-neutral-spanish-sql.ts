@@ -27,6 +27,7 @@ import { A2_EXPANSION_PATH } from '../content/a2-expansion';
 import { B1_PATH } from '../content/b1';
 import { B2_PATH } from '../content/b2';
 import { COMPREHENSION_OBJECTIVES, COMPREHENSION_PATH } from '../content/comprehension';
+import { DE_B1_PATH, DE_PATH } from '../content/de-course';
 import { ES_B1_PATH, ES_PATH } from '../content/es-course';
 import { FR_B1_PATH, FR_PATH } from '../content/fr-course';
 import { IT_B1_PATH, IT_PATH } from '../content/it-course';
@@ -65,6 +66,10 @@ export const TRANCHES: Record<
   'zh-b1': { path: ZH_B1_PATH, objectives: [] },
   'fr-b1': { path: FR_B1_PATH, objectives: [] },
   'es-b1': { path: ES_B1_PATH, objectives: [] },
+  // Alemán (oculto, cargado sin publicar: 20270306120000 y 20270309120000), por las correcciones de
+  // 20270320120000_de_content_fixes.sql.
+  de: { path: DE_PATH, objectives: [] },
+  'de-b1': { path: DE_B1_PATH, objectives: [] },
 };
 
 export type Snapshot = Record<string, ContentDocument>;

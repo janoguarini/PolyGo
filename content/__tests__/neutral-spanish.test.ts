@@ -21,6 +21,11 @@ const EXCEPTIONS: { where: RegExp; text: RegExp; reason: string }[] = [
     reason:
       'Explica que «you» equivale a tú, vos y usted: nombra el pronombre como dato del idioma, no le habla de vos al usuario.',
   },
+  {
+    where: /^de-b1:/,
+    text: /ich habe viel erlebt \(viví muchas cosas\)/,
+    reason: '«viví» es el pretérito de vivir en primera persona (yo viví), no un imperativo con vos.',
+  },
 ];
 
 /** Claves con respuestas aceptadas: se dejan fuera (conservan el voseo a propósito). */

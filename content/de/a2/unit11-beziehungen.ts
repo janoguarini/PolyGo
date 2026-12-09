@@ -291,7 +291,7 @@ export const DE_A2_U11: DeUnitDef = {
           ),
           ex.fillBlank(
             'Ich freue mich ___ das Geschenk. Danke!',
-            'Me alegra mucho el regalo. ¡Gracias!',
+            'Me alegra el regalo. ¡Gracias!',
             'über',
             ['auf', 'mit', 'in'],
             ['de-sich-freuen'],
