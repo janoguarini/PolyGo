@@ -1,0 +1,1663 @@
+{
+ "unit": "b1-u08",
+ "level": "B1",
+ "titleTarget": "Tecnología y comunicación",
+ "strings": [
+  {
+   "id": "b23d7726b9",
+   "es": "Technology and communication",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Tecnología y comunicación"
+  },
+  {
+   "id": "99b37f6eb5",
+   "es": "Describe apps and devices with relative clauses (que, donde, lo que, el que, quien), say what kind of app you are looking for with the subjunctive, ask for technical help and talk about social media.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "0ab6c271f9",
+   "es": "You can describe apps and devices, say what you are looking for, explain a technical problem and understand the solution, and talk about what you post and share on social media.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "9601aa8f2a",
+   "es": "Relative clauses: que, donde, lo que, el que, quien · busco una app que + subjunctive",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "8a8bed4dc5",
+   "es": "Relative words join two ideas in one sentence. Que is the most common and works for people and things (that, which, who): la app que uso, los usuarios que conocí. Unlike English, Spanish never drops it: “the app I use” is always la app que uso. Donde (without an accent) refers to a place: la escuela donde estudio; with an accent, ¿dónde? is only for questions. Lo que means “what” in the sense of “the thing that”: lo que necesito es un celular nuevo; lo que pasa es que… (the thing is…) is the usual way to start explaining a problem. El que, la que, los que, las que mean “the one(s) that” and agree with the noun you leave out: ¿Qué foto? — La que publiqué ayer. Quien (no accent) is for people, mostly after a preposition (la profesora con quien hablo) or meaning “whoever” (quien no reciba el enlace…). Finally, the mood of the verb after que depends on whether the thing is known. If it exists and you know it, use the indicative: tengo una app que funciona sin internet. If you are looking for it and don’t know if it exists, use the subjunctive: busco una app que funcione sin internet, necesito una computadora que sea rápida. Object pronouns still go before the conjugated verb: te lo mando, and le + lo becomes se lo: se lo mando.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "e1b9377e14",
+   "es": "It’s the app I use every day.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Es la app que uso todos los días."
+  },
+  {
+   "id": "7031237823",
+   "es": "The thing is, my phone isn’t charging properly.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Lo que pasa es que mi celular no carga bien."
+  },
+  {
+   "id": "00faa1f7a5",
+   "es": "I’m looking for an app that’s free.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Busco una app que sea gratis."
+  },
+  {
+   "id": "178e247436",
+   "es": "what (the thing that)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "lo que"
+  },
+  {
+   "id": "bcef576378",
+   "es": "What I use most is my phone.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Lo que más uso es el celular."
+  },
+  {
+   "id": "eff88f5bdb",
+   "es": "the one that",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "el que"
+  },
+  {
+   "id": "a0126297ba",
+   "es": "the one who",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el que"
+  },
+  {
+   "id": "818434018d",
+   "es": "Which computer? — The one I bought last year.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Qué computadora? — La que compré el año pasado."
+  },
+  {
+   "id": "04f8996da7",
+   "es": "user",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "el usuario"
+  },
+  {
+   "id": "0a0a19c546",
+   "es": "This app has a lot of users in Mexico.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Esta app tiene muchos usuarios en México."
+  },
+  {
+   "id": "1087c465fa",
+   "es": "where (relative)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "donde"
+  },
+  {
+   "id": "4163ef3ac8",
+   "es": "in which",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "donde"
+  },
+  {
+   "id": "8f1e934903",
+   "es": "It’s the app where I talk to my family.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Es la app donde hablo con mi familia."
+  },
+  {
+   "id": "96726f4321",
+   "es": "social media",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "las redes sociales"
+  },
+  {
+   "id": "67256dbe45",
+   "es": "social networks",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "las redes sociales"
+  },
+  {
+   "id": "f338dfa552",
+   "es": "I spend a lot of time on social media.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Paso mucho tiempo en las redes sociales."
+  },
+  {
+   "id": "778df55a94",
+   "es": "to post",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "publicar"
+  },
+  {
+   "id": "76b0537ff6",
+   "es": "to publish",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "publicar"
+  },
+  {
+   "id": "b2d6ae2ce9",
+   "es": "I like to post photos of my trips.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Me gusta publicar fotos de mis viajes."
+  },
+  {
+   "id": "fe13bd9d28",
+   "es": "to share",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "compartir"
+  },
+  {
+   "id": "30f981cd01",
+   "es": "I don’t share photos of my family on social media.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "No comparto fotos de mi familia en las redes sociales."
+  },
+  {
+   "id": "1ddfd373da",
+   "es": "If I were you, I’d download this app today.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Yo que tú, descargaría esta app hoy."
+  },
+  {
+   "id": "89e4267185",
+   "es": "video call",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la videollamada"
+  },
+  {
+   "id": "0cac73e952",
+   "es": "I have a video call with my grandparents every Sunday.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hago una videollamada con mis abuelos todos los domingos."
+  },
+  {
+   "id": "3b9c358f36",
+   "es": "file",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "el archivo"
+  },
+  {
+   "id": "1b7282147f",
+   "es": "I’ll send you the file by email.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Te mando el archivo por correo."
+  },
+  {
+   "id": "f3d1701e1d",
+   "es": "battery",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "la batería"
+  },
+  {
+   "id": "fc8fae75b7",
+   "es": "My phone is almost out of battery.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi celular casi no tiene batería."
+  },
+  {
+   "id": "ee6b6f2a10",
+   "es": "to charge",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "cargar"
+  },
+  {
+   "id": "b97f967abc",
+   "es": "I have to charge my phone before I go out.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tengo que cargar el celular antes de salir."
+  },
+  {
+   "id": "bc24f74799",
+   "es": "to update",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "actualizar"
+  },
+  {
+   "id": "e3860b484d",
+   "es": "It’s important to update your apps.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Es importante actualizar las apps."
+  },
+  {
+   "id": "d71330209d",
+   "es": "to delete",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "borrar"
+  },
+  {
+   "id": "703bf1e6b7",
+   "es": "to erase",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "borrar"
+  },
+  {
+   "id": "1f5fba122d",
+   "es": "I’m going to delete the old photos.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Voy a borrar las fotos viejas."
+  },
+  {
+   "id": "b1b1bdb480",
+   "es": "link",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "el enlace"
+  },
+  {
+   "id": "ff07605f3c",
+   "es": "I’ll send you the link in a message.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Te mando el enlace por mensaje."
+  },
+  {
+   "id": "c44bb2fd51",
+   "es": "comment",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "el comentario"
+  },
+  {
+   "id": "93b8dcbf74",
+   "es": "Thanks for your comment.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Gracias por tu comentario."
+  },
+  {
+   "id": "32a5b7f620",
+   "es": "to keep",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "guardar"
+  },
+  {
+   "id": "2192e74806",
+   "es": "You have to save the file before you leave.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tienes que guardar el archivo antes de salir."
+  },
+  {
+   "id": "b719fffbf3",
+   "es": "La app que uso",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "04791f0644",
+   "es": "Describe apps and places with que and donde.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8e0a49c2e2",
+   "es": "Que joins two ideas and refers to people or things: es la app que uso (it’s the app I use). English often drops “that”, but Spanish never drops que. For a place, use donde, without an accent: la escuela donde estudio. With an accent, ¿dónde? is the question word; the sound is almost the same, but in the question the word is stressed. Descargar is to download (in A2 you also learned bajar), and a user is el usuario or la usuaria.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d9ab6ccc5a",
+   "es": "You describe an app or a person with que, and you never leave it out.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f02e0a08dc",
+   "es": "You describe a place with donde, without an accent.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "764d405f68",
+   "es": "What does “descargar” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1ce1c69da0",
+   "es": "to work",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "30fde4f88c",
+   "es": "Que joins the app with what you do with it: la app que uso. In English you can say “the app I use”, but in Spanish que is always there.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "que"
+  },
+  {
+   "id": "ebd8689244",
+   "es": "This is the café where I met my girlfriend.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Este es el café donde conocí a mi novia."
+  },
+  {
+   "id": "d775b973ca",
+   "es": "El café is a place, so the relative word is donde (no accent): el café donde conocí a mi novia.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "donde"
+  },
+  {
+   "id": "93a0993600",
+   "es": "Fernanda, a student in Guadalajara, posts a review of a language app.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u8-resena"
+  },
+  {
+   "id": "d490576582",
+   "es": "When does Fernanda use the app?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u8-resena"
+  },
+  {
+   "id": "7a18c73a03",
+   "es": "Every day on the metro",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u8-resena"
+  },
+  {
+   "id": "86ae2e5267",
+   "es": "Only on weekends",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "08abc16cf6",
+   "es": "At night before bed",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "42e9924eaf",
+   "es": "In class with her teacher",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9940239986",
+   "es": "She writes “Es la app que uso todos los días en el metro”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u8-resena"
+  },
+  {
+   "id": "9af027f23b",
+   "es": "What does Fernanda like best about the app?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u8-resena"
+  },
+  {
+   "id": "52ebe8af46",
+   "es": "The conversation room, where you talk by video call with users from other countries",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u8-resena"
+  },
+  {
+   "id": "058abb677d",
+   "es": "That it is completely free",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ca43133765",
+   "es": "The games for children",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "55f2a26d31",
+   "es": "That it works without internet",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8bd81ae15d",
+   "es": "She writes “Lo mejor es la sala de conversación, donde hablas por videollamada con usuarios de otros países”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u8-resena"
+  },
+  {
+   "id": "1215482b76",
+   "es": "Why does she give the app four stars and not five?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u8-resena"
+  },
+  {
+   "id": "ff95699dfc",
+   "es": "Because it doesn’t work without internet",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u8-resena"
+  },
+  {
+   "id": "bfbbe930c5",
+   "es": "Because it is very expensive",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "97a9256c15",
+   "es": "Because the users are rude",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3e4e4ce192",
+   "es": "Because it has few lessons",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "049209711d",
+   "es": "She writes “Lo malo es que la app no funciona sin internet. Por eso le doy cuatro estrellas de cinco”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u8-resena"
+  },
+  {
+   "id": "019d2c45eb",
+   "es": "This is the app that I use every day.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Esta es la app que uso todos los días."
+  },
+  {
+   "id": "7cf4f3ff1d",
+   "es": "Say you have a video call with them every Sunday (start with «Hago»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cómo hablas con tu familia?"
+  },
+  {
+   "id": "aa2c277401",
+   "es": "Busco una app que funcione",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "fbece92b1c",
+   "es": "Say what kind of app or device you are looking for, with the subjunctive.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1f486e8073",
+   "es": "After que, the verb depends on what you know. If the thing exists and you know it, use the indicative: tengo una app que guarda mis archivos. If you are looking for it and don’t know if it exists, use the subjunctive: busco una app que sea gratis, necesito una computadora que funcione bien. Guardar is to save (a file) and also to keep; actualizar is to update. Remember that a pronoun can go at the end of an infinitive: voy a actualizarla = la voy a actualizar.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b4a7ebba54",
+   "es": "I have an app that saves my files.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Tengo una app que guarda mis archivos."
+  },
+  {
+   "id": "24e63818b5",
+   "es": "You describe something you know with que + indicative (tengo una app que funciona).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b2cb18bd5e",
+   "es": "You describe something you are looking for with que + subjunctive (busco una app que funcione).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "47594a0aff",
+   "es": "I’m looking for an app that’s free, but I don’t know if there is one.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Busco una app que sea gratis, pero no sé si hay una."
+  },
+  {
+   "id": "7814313ae9",
+   "es": "You are looking for the app and don’t know if it exists, so the verb goes in the subjunctive: que sea. Tengo una app que es gratis would use the indicative.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sea"
+  },
+  {
+   "id": "585345b2c9",
+   "es": "I have an app that saves all my files.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tengo una app que guarda todos mis archivos."
+  },
+  {
+   "id": "0caf4bbae4",
+   "es": "You already have the app, so it is a real, known thing: indicative, que guarda. Que guarde would mean you are still looking for one.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "guarda"
+  },
+  {
+   "id": "1cfd0dd12a",
+   "es": "What does “actualizar” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7f423ade23",
+   "es": "Don’t forget to save the file before you leave.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "No olvides guardar el archivo antes de salir."
+  },
+  {
+   "id": "98bf5c5bd2",
+   "es": "After olvidar (no olvides) comes an infinitive, just like after tener que or ir a: no olvides guardar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "guardar"
+  },
+  {
+   "id": "9d683f125e",
+   "es": "What does “el archivo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5e884898da",
+   "es": "password",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4cd6c29148",
+   "es": "screen",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ab530a13e4",
+   "es": "message",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a6174ba9aa",
+   "es": "I’m looking for an app that helps me with English.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Busco una app que me ayude con el inglés."
+  },
+  {
+   "id": "31bee08dd1",
+   "es": "Say no, you are going to update it tonight (start with «No»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Ya actualizaste la app?"
+  },
+  {
+   "id": "a9b9d78fa8",
+   "es": "Lo que pasa es que…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "195540da3c",
+   "es": "Explain a technical problem with lo que and understand the solution.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e7f7394e3b",
+   "es": "Lo que means “what” when it is not a question: it is “the thing that”. Lo que necesito es un celular nuevo (what I need is a new phone). Lo que pasa es que… (the thing is…) is the natural way to start explaining a problem, for example on the phone with technical support. Don’t mix it up with ¿qué?, which is only for questions. For a phone, cargar is to charge (lo cargo toda la noche) and la batería is the battery; borrar is to delete.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f5ab3c8e68",
+   "es": "What I need is a new phone.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Lo que necesito es un celular nuevo."
+  },
+  {
+   "id": "cfa8d8913e",
+   "es": "You explain a problem with lo que pasa es que…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "72fdf60802",
+   "es": "You talk about the battery, charging and deleting apps.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1bc1353e19",
+   "es": "What does “lo que” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0deede8110",
+   "es": "This is not a question, so “what” is lo que (the thing that). ¿Qué? is only for questions.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Lo que"
+  },
+  {
+   "id": "a1bc449c08",
+   "es": "Héctor, who lives in Puebla, calls his phone company’s technical support. Mariana, the agent, speaks to him with usted.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u8-soporte"
+  },
+  {
+   "id": "0c2bd0e4be",
+   "es": "Mariana",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.b1-u8-soporte"
+  },
+  {
+   "id": "c3a9ee8224",
+   "es": "Héctor",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.b1-u8-soporte"
+  },
+  {
+   "id": "d3ef36c49c",
+   "es": "What is Héctor’s problem?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u8-soporte"
+  },
+  {
+   "id": "8c3a2fa621",
+   "es": "His phone doesn’t charge well: in the morning the battery is almost at zero",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u8-soporte"
+  },
+  {
+   "id": "f20491b490",
+   "es": "His screen is black",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "da956ea93d",
+   "es": "He forgot his password",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e24f3e4065",
+   "es": "He can’t make calls",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "31fbbaa5e4",
+   "es": "Héctor says “Lo cargo toda la noche y en la mañana la batería está casi en cero”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u8-soporte"
+  },
+  {
+   "id": "c818e74deb",
+   "es": "What did Héctor do recently?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u8-soporte"
+  },
+  {
+   "id": "ef06d61200",
+   "es": "He updated the system and downloaded many new apps",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u8-soporte"
+  },
+  {
+   "id": "cb0bf02972",
+   "es": "He bought a new phone",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7b1afa876b",
+   "es": "He deleted all his photos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0a3493ad94",
+   "es": "He changed his battery",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "afb19fabe6",
+   "es": "He answers “Sí, el lunes” about updating the system and adds “descargué muchas apps nuevas”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u8-soporte"
+  },
+  {
+   "id": "7bcdefb5cc",
+   "es": "What does Mariana tell him to do before deleting anything?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u8-soporte"
+  },
+  {
+   "id": "e2a6154ff0",
+   "es": "To save his files in the cloud",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u8-soporte"
+  },
+  {
+   "id": "003c5caa6d",
+   "es": "To call again tomorrow",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0687becfe7",
+   "es": "To charge the phone all night",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cb50c04e95",
+   "es": "To buy a new battery",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1d401962e9",
+   "es": "Mariana says “antes de borrar nada, guarde sus archivos en la nube”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u8-soporte"
+  },
+  {
+   "id": "055b8d1b77",
+   "es": "My phone is almost out of battery: I have to charge it.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi celular casi no tiene batería: tengo que cargarlo."
+  },
+  {
+   "id": "d7822fc742",
+   "es": "You charge (cargar) a phone when it has no batería.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "batería"
+  },
+  {
+   "id": "17f39f31e5",
+   "es": "Explain that the battery doesn’t charge, starting with «Lo que pasa es que…».",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué le pasa a tu celular?"
+  },
+  {
+   "id": "5f7e9ff3f8",
+   "es": "En las redes sociales",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "0c7132c1b5",
+   "es": "Talk about what you post and share, and point to things with el que / la que.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ca2e6fc1d5",
+   "es": "El que, la que, los que and las que mean “the one(s) that”. They agree with the noun you don’t repeat: ¿Qué foto? — La que publiqué ayer (la foto). On social media (las redes sociales) you publicar (post), compartir (share) and leave un comentario. For people after a preposition you can also use quien: el amigo con quien hablo (= con el que hablo).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "59d1ebd565",
+   "es": "Which photo? — The one I posted yesterday.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Qué foto? — La que publiqué ayer."
+  },
+  {
+   "id": "0b54279937",
+   "es": "You talk about posting, sharing and comments on social media.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8d7f8b0209",
+   "es": "You say “the one that” with el que, la que, los que, las que.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cfe0fb2502",
+   "es": "Which photo do you like? — The one I posted yesterday.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué foto te gusta? — La que publiqué ayer."
+  },
+  {
+   "id": "3d6bf0e129",
+   "es": "La que agrees with the noun you don’t repeat: la foto → la que. Lo que means “what” (the thing that), not “the one that”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "La"
+  },
+  {
+   "id": "9fced87f30",
+   "es": "What does “el que” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a1c09994b3",
+   "es": "Natalia and her younger brother Julián, at home in Bogotá.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u8-hermanos"
+  },
+  {
+   "id": "645a3a6439",
+   "es": "Why has Julián been on his phone for two hours?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u8-hermanos"
+  },
+  {
+   "id": "b9513ecc44",
+   "es": "He is reading the comments on a photo he posted yesterday",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u8-hermanos"
+  },
+  {
+   "id": "626bd3bbc3",
+   "es": "He is talking to his friends by video call",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dd938e6f10",
+   "es": "He is downloading a new app",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "85e847391b",
+   "es": "He is working on a project",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8558017010",
+   "es": "Julián says “estoy viendo los comentarios de la foto que publiqué ayer”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u8-hermanos"
+  },
+  {
+   "id": "7021ddfb29",
+   "es": "What does Natalia advise him to do?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u8-hermanos"
+  },
+  {
+   "id": "8cdc674aed",
+   "es": "To delete the photo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u8-hermanos"
+  },
+  {
+   "id": "dd48bbfc3a",
+   "es": "To close his account",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "30e123a347",
+   "es": "To show the photo to their mom",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8440f43b36",
+   "es": "To post fewer photos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f61233e844",
+   "es": "Natalia says “yo en tu lugar, borraría esa foto”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u8-hermanos"
+  },
+  {
+   "id": "3004288e3e",
+   "es": "What does Natalia use social media for?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u8-hermanos"
+  },
+  {
+   "id": "22683658d7",
+   "es": "For work",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u8-hermanos"
+  },
+  {
+   "id": "8d8dc44338",
+   "es": "To post photos of parties",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3477d78706",
+   "es": "To talk to her family",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5d27f186f1",
+   "es": "To learn languages",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a02a8c7e0a",
+   "es": "She says “yo uso las redes sociales para cosas del trabajo”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u8-hermanos"
+  },
+  {
+   "id": "15f73d3b54",
+   "es": "Thanks for your comment: it helped me a lot.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Gracias por tu comentario: me ayudó mucho."
+  },
+  {
+   "id": "e11cebbeb0",
+   "es": "What you leave under a post is un comentario.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "comentario"
+  },
+  {
+   "id": "1a6ae7a4f1",
+   "es": "Say it’s the one that is on the table (start with «El que»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué celular es el tuyo?"
+  },
+  {
+   "id": "480cdf48f8",
+   "es": "Te mando el enlace",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "815a409bda",
+   "es": "Send and share things with object pronouns and understand online-class instructions.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "35fe6fe112",
+   "es": "To share a link or a file, Spanish usually says mandar: te mando el enlace (in Mexico you will also hear el link). With two pronouns, the person goes first: te lo mando (I’ll send it to you). When le or les meets lo or la, le becomes se: ¿El enlace para Diego? Se lo mando ahora. Quien (no accent) can mean “whoever”: quien no reciba el enlace puede escribirme.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0292040cb8",
+   "es": "The link? I’ll send it to you now.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿El enlace? Te lo mando ahora."
+  },
+  {
+   "id": "b0c3bae1e9",
+   "es": "And the file for Diego? I’ll send it to him by email.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Y el archivo para Diego? Se lo mando por correo."
+  },
+  {
+   "id": "a190267948",
+   "es": "You send and share things with te lo mando and se lo mando.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "22227c1dda",
+   "es": "You understand instructions for an online class.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c9114c2969",
+   "es": "What does “el enlace” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a60ba5f325",
+   "es": "The link for Diego? I’ll send it to him now.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿El enlace para Diego? Se lo mando ahora."
+  },
+  {
+   "id": "6aa41f28ff",
+   "es": "To him is le, but le + lo becomes se lo: se lo mando. “Le lo” is never correct.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Se"
+  },
+  {
+   "id": "008fb3a9c8",
+   "es": "An email from Inés, a Spanish teacher in Lima, to her students the day before an online class.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u8-clase"
+  },
+  {
+   "id": "ce7a74d78a",
+   "es": "When will the teacher send the link?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u8-clase"
+  },
+  {
+   "id": "fa0c00e262",
+   "es": "Ten minutes before the class, by email",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u8-clase"
+  },
+  {
+   "id": "822c6f8345",
+   "es": "Tonight, by message",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9e6c6c11ed",
+   "es": "Right now, in this email",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "05d1c5b3de",
+   "es": "At the end of the class",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "67d2a5f215",
+   "es": "Inés writes “Diez minutos antes de la clase, les mando el enlace por correo”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u8-clase"
+  },
+  {
+   "id": "2ec4eeff60",
+   "es": "What should students do if they don’t get the link?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u8-clase"
+  },
+  {
+   "id": "b0ec214435",
+   "es": "Write a message to the teacher",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u8-clase"
+  },
+  {
+   "id": "279d15a64d",
+   "es": "Download the app again",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "465ddd097e",
+   "es": "Call the school",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a57e04636e",
+   "es": "Wait for the next class",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d54750be97",
+   "es": "The email says “Quien no reciba el enlace puede escribirme un mensaje”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u8-clase"
+  },
+  {
+   "id": "bb11d9b919",
+   "es": "Where should they save the homework file?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u8-clase"
+  },
+  {
+   "id": "3e280674db",
+   "es": "In the folder where the other homework is",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u8-clase"
+  },
+  {
+   "id": "3b80ed769f",
+   "es": "On their phone",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f59ba05ef4",
+   "es": "In an email to the teacher",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "97edfb6d10",
+   "es": "On social media",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "81b7e94dab",
+   "es": "Inés writes “guarden el archivo con la tarea en la carpeta donde están las otras tareas”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u8-clase"
+  },
+  {
+   "id": "d882fa7bdf",
+   "es": "She’s the teacher I talk to by video call.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Es la profesora con quien hablo por videollamada."
+  },
+  {
+   "id": "c46b701c16",
+   "es": "After a preposition (con), a person takes quien (or la que): con quien hablo. Con que alone doesn’t work for a person, and donde is for places.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "quien"
+  },
+  {
+   "id": "311e8f5678",
+   "es": "I’ll send it to you in a message tonight.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Te lo mando por mensaje esta noche."
+  },
+  {
+   "id": "db14ee85fe",
+   "es": "Can you send me the link?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "¿Me mandas el enlace?"
+  },
+  {
+   "id": "c240459757",
+   "es": "Say yes, you’ll send it to them tonight (use te lo).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Me mandas el archivo?"
+  },
+  {
+   "id": "00cbf843ac",
+   "es": "Recommend an app",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "9cdfbdde78",
+   "es": "Write a short review of an app you use (real or invented) for a friend: what it is for, what you like best, what is not so good and who you recommend it to. Use relative words (que, donde, lo que…).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "9c254cb51a",
+   "es": "You use a relative clause (la app que…, donde…, lo que…, el que / la que…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "bf948444eb",
+   "es": "You use a technology word (descargar, guardar, compartir, la videollamada, el archivo…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "6098c79ef5",
+   "es": "I never leave out que: la app que uso.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "b789f058e2",
+   "es": "I use donde (no accent) for places and lo que for “what” (the thing that).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "f7b064d5fd",
+   "es": "If I describe an app I am still looking for, I use the subjunctive: busco una app que sea gratis.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "55f6640e11",
+   "es": "Free writing: technology in your life",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "7dd01bb332",
+   "es": "Write about the role of technology in your life: which devices and apps you use, how you stay in touch with people, what you post or share on social media and what worries you about technology. There is no right answer: compare your text with the model and go through the checklist.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "cd184bd610",
+   "es": "Tip: describe things with que, donde or lo que (la app que uso…, lo que más me gusta…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "adce365a83",
+   "es": "Tip: react or give your opinion (me preocupa que…, me alegra que…, creo que…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "00e8e62bc7",
+   "es": "Tip: about 90 words",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "80366d6dd1",
+   "es": "I use que, donde and lo que to join my ideas.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "53915a8048",
+   "es": "I use the subjunctive after busco una app que… (que me ayude).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "cdb084f319",
+   "es": "I give my opinion or say what worries me (me preocupa que…, lo que me preocupa es…).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "es.stim.b1-u8-resena": {
+   "setting": "Fernanda, a student in Guadalajara, posts a review of a language app.",
+   "lines": [
+    "Hace seis meses descargué Lingua, una app para aprender idiomas.",
+    "Es la app que uso todos los días en el metro.",
+    "Lo mejor es la sala de conversación, donde hablas por videollamada con usuarios de otros países.",
+    "Los usuarios que conocí ahí son muy simpáticos y pacientes.",
+    "La app es gratis, pero para tener todas las lecciones pagas cinco dólares al mes.",
+    "Lo malo es que la app no funciona sin internet.",
+    "Por eso le doy cuatro estrellas de cinco."
+   ]
+  },
+  "es.stim.b1-u8-soporte": {
+   "setting": "Héctor, who lives in Puebla, calls his phone company’s technical support. Mariana, the agent, speaks to him with usted.",
+   "lines": [
+    "Mariana: Buenas tardes, habla Mariana. ¿En qué le puedo ayudar?",
+    "Héctor: Buenas tardes. Lo que pasa es que mi celular no carga bien.",
+    "Mariana: ¿Desde cuándo tiene el problema?",
+    "Héctor: Desde ayer. Lo cargo toda la noche y en la mañana la batería está casi en cero.",
+    "Mariana: ¿Actualizó el sistema hace poco?",
+    "Héctor: Sí, el lunes. Y también descargué muchas apps nuevas.",
+    "Mariana: Entonces lo que necesita es borrar las apps que no usa y apagar el celular un momento.",
+    "Héctor: ¿Y mis fotos? No quiero perder las fotos de mi hija.",
+    "Mariana: No se preocupe: antes de borrar nada, guarde sus archivos en la nube."
+   ]
+  },
+  "es.stim.b1-u8-hermanos": {
+   "setting": "Natalia and her younger brother Julián, at home in Bogotá.",
+   "lines": [
+    "Natalia: Julián, ¿otra vez con el celular? Llevas dos horas en las redes sociales.",
+    "Julián: Es que estoy viendo los comentarios de la foto que publiqué ayer.",
+    "Natalia: ¿La foto de la fiesta? Mamá me dijo que no le gustó.",
+    "Julián: ¿Cuál? ¿La que compartí con mis amigos? Esa no es para mamá.",
+    "Natalia: Lo que publicas en internet lo puede ver todo el mundo.",
+    "Julián: Eso no es cierto: mi cuenta es privada.",
+    "Natalia: Bueno, pero yo en tu lugar, borraría esa foto.",
+    "Julián: Tú también pasas mucho tiempo en internet, ¿o no?",
+    "Natalia: Sí, pero yo uso las redes sociales para cosas del trabajo."
+   ]
+  },
+  "es.stim.b1-u8-clase": {
+   "setting": "An email from Inés, a Spanish teacher in Lima, to her students the day before an online class.",
+   "lines": [
+    "Mañana la clase es por videollamada.",
+    "Primero, descarguen la app que usamos en la escuela y actualícenla.",
+    "Diez minutos antes de la clase, les mando el enlace por correo.",
+    "Quien no reciba el enlace puede escribirme un mensaje.",
+    "Es mejor que la computadora esté cargada antes de empezar.",
+    "Al final, guarden el archivo con la tarea en la carpeta donde están las otras tareas.",
+    "¡Nos vemos mañana!"
+   ]
+  }
+ }
+}

@@ -1,0 +1,1395 @@
+{
+ "unit": "a1-u06",
+ "level": "A1",
+ "titleTarget": "La casa",
+ "strings": [
+  {
+   "id": "fbccda060e",
+   "es": "At home",
+   "kinds": [
+    "unit.title",
+    "exercise.option"
+   ],
+   "target": "La casa"
+  },
+  {
+   "id": "9158f83ac3",
+   "es": "Describe a house or an apartment with hay / no hay, ask where things are with ¿dónde está?, and place them with en, arriba de, debajo de, al lado de, enfrente de and detrás de.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "152ebc3194",
+   "es": "You can describe the rooms of a home, say what there is and isn’t, and ask and say where things are.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "2c230e2360",
+   "es": "Hay · estar for location · prepositions of place",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "5ea3cea9ec",
+   "es": "Hay means both there is and there are, and it never changes: hay una cama, hay dos ventanas; the negative is no hay. After hay you use un / una, a number or no article, never el or la: hay una cocina (not hay la cocina). To say where a specific thing is, use estar: ¿dónde está la llave? — está en la mesa; for plurals, están. This is the first difference between Spanish’s two verbs for “to be”: ser says what something is or is like (la cocina es grande), estar says where it is (la cocina está al lado de la sala). Places: en (in, on, at), arriba de (on top of), debajo de (under), al lado de (next to), enfrente de (opposite) and detrás de (behind; in everyday speech you will also hear atrás de). De + el becomes del: al lado del baño.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "5262272f2d",
+   "es": "There are two bedrooms in the apartment.",
+   "kinds": [
+    "example"
+   ],
+   "target": "En el apartamento hay dos dormitorios."
+  },
+  {
+   "id": "615dc3104f",
+   "es": "Where is the bathroom? — It’s next to the kitchen.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Dónde está el baño? — Está al lado de la cocina."
+  },
+  {
+   "id": "d98b031c22",
+   "es": "The cat is under the bed.",
+   "kinds": [
+    "example"
+   ],
+   "target": "El gato está debajo de la cama."
+  },
+  {
+   "id": "f9b82ecf6c",
+   "es": "the house",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "la casa"
+  },
+  {
+   "id": "4ea1405881",
+   "es": "home",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la casa"
+  },
+  {
+   "id": "092b12efb1",
+   "es": "My house is big.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi casa es grande."
+  },
+  {
+   "id": "83351f7bf4",
+   "es": "the apartment",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "el apartamento"
+  },
+  {
+   "id": "0608e89105",
+   "es": "the flat",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el apartamento"
+  },
+  {
+   "id": "ebbb0e6375",
+   "es": "I live in a small apartment.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vivo en un apartamento chico."
+  },
+  {
+   "id": "183026d526",
+   "es": "the bedroom",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el dormitorio"
+  },
+  {
+   "id": "2157bb5e09",
+   "es": "There is a bed in the bedroom.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "En el dormitorio hay una cama."
+  },
+  {
+   "id": "d7d8edf7e7",
+   "es": "the kitchen",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la cocina"
+  },
+  {
+   "id": "dfb8be5c03",
+   "es": "The kitchen is next to the living room.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La cocina está al lado de la sala."
+  },
+  {
+   "id": "1a00b7754e",
+   "es": "the bathroom",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el baño"
+  },
+  {
+   "id": "8844bebd8b",
+   "es": "the toilet",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el baño"
+  },
+  {
+   "id": "fe57b20a9e",
+   "es": "Where is the bathroom?",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "¿Dónde está el baño?"
+  },
+  {
+   "id": "4971bded93",
+   "es": "the living room",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la sala"
+  },
+  {
+   "id": "1a0e4831fe",
+   "es": "the lounge",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la sala"
+  },
+  {
+   "id": "070b7609eb",
+   "es": "The living room has two windows.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La sala tiene dos ventanas."
+  },
+  {
+   "id": "fa33608958",
+   "es": "the bed",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la cama"
+  },
+  {
+   "id": "7619a06eab",
+   "es": "The cat is on the bed.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El gato está en la cama."
+  },
+  {
+   "id": "d402ddddbb",
+   "es": "the window",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la ventana"
+  },
+  {
+   "id": "b3878e636d",
+   "es": "There are three windows.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Hay tres ventanas."
+  },
+  {
+   "id": "3a55d61bd1",
+   "es": "the door",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la puerta"
+  },
+  {
+   "id": "20af603676",
+   "es": "The door is green.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La puerta es verde."
+  },
+  {
+   "id": "d193d7f0d6",
+   "es": "there is",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "hay"
+  },
+  {
+   "id": "4263585796",
+   "es": "there are",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "hay"
+  },
+  {
+   "id": "de2814ae3b",
+   "es": "There is a table in the kitchen.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Hay una mesa en la cocina."
+  },
+  {
+   "id": "b0dd27f7d4",
+   "es": "there isn't",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "no hay"
+  },
+  {
+   "id": "eb94b9ed05",
+   "es": "there aren't",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "no hay"
+  },
+  {
+   "id": "e0eaebf628",
+   "es": "there is no",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "no hay"
+  },
+  {
+   "id": "721db7c7ad",
+   "es": "There are no chairs.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "No hay sillas."
+  },
+  {
+   "id": "1100dcceb9",
+   "es": "it is (located)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "está"
+  },
+  {
+   "id": "fe7f6dde1c",
+   "es": "it's (located)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "está"
+  },
+  {
+   "id": "be90c8b8c0",
+   "es": "My phone is on the table.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi celular está en la mesa."
+  },
+  {
+   "id": "4540a8b7ea",
+   "es": "where is it?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "¿dónde está?"
+  },
+  {
+   "id": "92772c4d39",
+   "es": "where is?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "¿dónde está?"
+  },
+  {
+   "id": "81c52d22cf",
+   "es": "Where is my key?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Dónde está mi llave?"
+  },
+  {
+   "id": "582967534d",
+   "es": "in",
+   "kinds": [
+    "word.translation",
+    "word.accepted"
+   ],
+   "target": "en"
+  },
+  {
+   "id": "b1d6b91b67",
+   "es": "at",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "en"
+  },
+  {
+   "id": "db2288e00c",
+   "es": "The book is in the backpack.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El libro está en la mochila."
+  },
+  {
+   "id": "1fba66d7c9",
+   "es": "on top of",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "arriba de"
+  },
+  {
+   "id": "b8d31e8527",
+   "es": "on",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "arriba de"
+  },
+  {
+   "id": "88c7f08d0b",
+   "es": "above",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "arriba de"
+  },
+  {
+   "id": "1513cc39f3",
+   "es": "The pen is on top of the table.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El bolígrafo está arriba de la mesa."
+  },
+  {
+   "id": "d767748a60",
+   "es": "under",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "debajo de"
+  },
+  {
+   "id": "49e7635616",
+   "es": "underneath",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "debajo de"
+  },
+  {
+   "id": "8ada24bf6b",
+   "es": "below",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "debajo de"
+  },
+  {
+   "id": "9ddff8313a",
+   "es": "The dog is under the bed.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El perro está debajo de la cama."
+  },
+  {
+   "id": "b032a8abd9",
+   "es": "next to",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "al lado de"
+  },
+  {
+   "id": "5bcaffed4d",
+   "es": "beside",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "al lado de"
+  },
+  {
+   "id": "96f48d8069",
+   "es": "The bathroom is next to the bedroom.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "El baño está al lado del dormitorio."
+  },
+  {
+   "id": "d9f62c2ad0",
+   "es": "opposite",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "enfrente de"
+  },
+  {
+   "id": "f0b3e61950",
+   "es": "across from",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "enfrente de"
+  },
+  {
+   "id": "4d8ec8b91d",
+   "es": "in front of",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "enfrente de"
+  },
+  {
+   "id": "547f73ed4f",
+   "es": "The kitchen is opposite the bathroom.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La cocina está enfrente del baño."
+  },
+  {
+   "id": "b1b886ce5f",
+   "es": "behind",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "detrás de"
+  },
+  {
+   "id": "7788509b86",
+   "es": "The backpack is behind the door.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La mochila está detrás de la puerta."
+  },
+  {
+   "id": "051652a1c8",
+   "es": "La casa",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "0ff0b4e4a6",
+   "es": "Name the rooms of a house or an apartment.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9e1dd3c3bf",
+   "es": "In big Latin American cities many people live in un apartamento (an apartment; in Argentina and Mexico you will also hear departamento, and in Spain piso). The rooms: la sala (the living room), la cocina (the kitchen), el dormitorio (the bedroom) and el baño (the bathroom). The ñ in baño sounds like the ny in canyon, so baño and año are different words.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "46d788429a",
+   "es": "My apartment is small.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mi apartamento es chico."
+  },
+  {
+   "id": "1f4b95112f",
+   "es": "The kitchen is big.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "La cocina es grande."
+  },
+  {
+   "id": "6ffa7a892b",
+   "es": "You name the rooms: la sala, la cocina, el dormitorio, el baño.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "59b8b6d7b4",
+   "es": "You say apartamento for an apartment.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "90569f7821",
+   "es": "What does “la casa” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fab395f556",
+   "es": "What does “el apartamento” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bc36fbbd15",
+   "es": "Cocina ends in -a and is feminine: la cocina.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "La"
+  },
+  {
+   "id": "43c710acb3",
+   "es": "My house is small.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi casa es chica."
+  },
+  {
+   "id": "4c133690f0",
+   "es": "Casa is feminine and singular, so the adjective is chica.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "chica"
+  },
+  {
+   "id": "49ad065988",
+   "es": "The living room is big.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "La sala es grande."
+  },
+  {
+   "id": "b56d456448",
+   "es": "The bathroom is small.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "El baño es chico."
+  },
+  {
+   "id": "a19e4df72d",
+   "es": "My apartment is big.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mi apartamento es grande."
+  },
+  {
+   "id": "0efb8a0e51",
+   "es": "Hay…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "72fc0b6e03",
+   "es": "Say what there is and what there isn’t in a room.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "525fd8e6e3",
+   "es": "Hay means there is and there are, and it never changes: hay una cama, hay dos ventanas. The h is silent, so hay sounds like the English word eye. The negative is no hay. After hay you use un / una, a number or no article, never el or la: hay una cocina (not hay la cocina). With no hay you usually drop the article: no hay puerta.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "01adf2531d",
+   "es": "There are no windows in the bathroom.",
+   "kinds": [
+    "example"
+   ],
+   "target": "No hay ventanas en el baño."
+  },
+  {
+   "id": "5c29b2ed8c",
+   "es": "You use hay for there is and there are.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2ee05f9300",
+   "es": "You never put el or la after hay.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2cc6b3ee2c",
+   "es": "What does “hay” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cc7070830e",
+   "es": "What does “la ventana” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "09b4f9dfc5",
+   "es": "To say that something exists in a place, use hay: hay una mesa.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "hay"
+  },
+  {
+   "id": "ee90508ce4",
+   "es": "After hay you never use el, la, los or las. Use a number, un / una or nothing.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tres"
+  },
+  {
+   "id": "4e52312e27",
+   "es": "There is no window in the bathroom.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "En el baño no hay ventana."
+  },
+  {
+   "id": "f13761174b",
+   "es": "No hay is there isn’t / there are no. With no hay the article is usually dropped.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "no hay"
+  },
+  {
+   "id": "fc895096ee",
+   "es": "There are two beds in the bedroom.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "En el dormitorio hay dos camas."
+  },
+  {
+   "id": "097601ce8e",
+   "es": "There is no kitchen.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "No hay cocina."
+  },
+  {
+   "id": "e045043ef7",
+   "es": "¿Dónde está?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f1c4037d43",
+   "es": "Ask and say where something is with estar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "cdc7a67d9b",
+   "es": "To say where something is, use estar: ¿dónde está la llave? — Está en la mesa. For more than one thing: están. Spanish has two verbs for “to be”: ser for what something is or is like (la cocina es grande) and estar for where it is (la cocina está al lado de la sala). En means in, on or at: en la mesa, en el baño. Hay says that something exists; está says where a specific thing is: hay una mesa, but la mesa está en la cocina.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "70243aa530",
+   "es": "Where is the cat? — It’s on the bed.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Dónde está el gato? — Está en la cama."
+  },
+  {
+   "id": "6ccf122313",
+   "es": "My keys are in the kitchen.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mis llaves están en la cocina."
+  },
+  {
+   "id": "dd9891169e",
+   "es": "You ask ¿dónde está…? and answer está en…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "267111021e",
+   "es": "You use ser for what something is like and estar for where it is.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0612d9ae14",
+   "es": "What does “¿dónde está?” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "08b3061d00",
+   "es": "What does “está” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c15ae8d2c8",
+   "es": "Where is the key?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Dónde está la llave?"
+  },
+  {
+   "id": "bf5d92ac21",
+   "es": "For location you use estar: ¿dónde está…? Not ser.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "está"
+  },
+  {
+   "id": "1164e792f6",
+   "es": "The cat is in the living room.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "El gato está en la sala."
+  },
+  {
+   "id": "1f41528243",
+   "es": "En means in, on or at: en la sala, en la mesa.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "en"
+  },
+  {
+   "id": "8a6dc7df3f",
+   "es": "Grande describes what the kitchen is like, so you use ser: es grande. Estar is for where it is.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es"
+  },
+  {
+   "id": "ba8953fe46",
+   "es": "My keys are on the table.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mis llaves están en la mesa."
+  },
+  {
+   "id": "55078ba51c",
+   "es": "Llaves is plural, so estar becomes están.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "están"
+  },
+  {
+   "id": "22ce258e80",
+   "es": "The dog is in the living room.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "El perro está en la sala."
+  },
+  {
+   "id": "3f927b1729",
+   "es": "Say it is in the kitchen (start with «Está…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Dónde está tu celular?"
+  },
+  {
+   "id": "1de6e23413",
+   "es": "Arriba, debajo, al lado",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9577658880",
+   "es": "Place things with prepositions of place.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b657c28405",
+   "es": "Prepositions of place: arriba de (on top of), debajo de (under), al lado de (next to), enfrente de (opposite, across from) and detrás de (behind; in everyday speech you will also hear atrás de). De + el becomes del: al lado del baño. With la nothing changes: al lado de la cocina.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8b6d6ef61a",
+   "es": "The cat is under the table.",
+   "kinds": [
+    "example"
+   ],
+   "target": "El gato está debajo de la mesa."
+  },
+  {
+   "id": "bccfa33e80",
+   "es": "You place things with arriba de, debajo de, al lado de, enfrente de and detrás de.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ab6ef83549",
+   "es": "You say del, never de el: al lado del baño.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "97aa1eb7af",
+   "es": "What does “debajo de” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9e770459f6",
+   "es": "The book is on top of the table.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "El libro está arriba de la mesa."
+  },
+  {
+   "id": "86cd25f709",
+   "es": "Arriba de is on top of; debajo de is under.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "arriba"
+  },
+  {
+   "id": "d9b4db2e2b",
+   "es": "Dormitorio is masculine (el dormitorio), and de + el always becomes del.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "del"
+  },
+  {
+   "id": "0b634597d8",
+   "es": "The kitchen is opposite the living room.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "La cocina está enfrente de la sala."
+  },
+  {
+   "id": "04d0337e09",
+   "es": "Enfrente de is opposite or across from: enfrente de la sala.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "enfrente"
+  },
+  {
+   "id": "5476c1fa98",
+   "es": "The backpack is under the chair.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "La mochila está debajo de la silla."
+  },
+  {
+   "id": "641aebd7f2",
+   "es": "The cat is behind the door.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "El gato está detrás de la puerta."
+  },
+  {
+   "id": "bf71b890e4",
+   "es": "My phone is next to the bed.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mi celular está al lado de la cama."
+  },
+  {
+   "id": "59fcbdb13f",
+   "es": "Mi casa",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6645100fe5",
+   "es": "Understand a description of a home and a conversation about where things are.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "da3c365c90",
+   "es": "Hay and estar together describe a home: hay dos dormitorios; la cocina está al lado de la sala. Spanish uses a double negative: no hay nada (there is nothing), no hay camas ni mesas (there are no beds or tables).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f44704c1aa",
+   "es": "There are three bedrooms in my house.",
+   "kinds": [
+    "example"
+   ],
+   "target": "En mi casa hay tres dormitorios."
+  },
+  {
+   "id": "4588ec42c6",
+   "es": "There is nothing on the table.",
+   "kinds": [
+    "example"
+   ],
+   "target": "No hay nada en la mesa."
+  },
+  {
+   "id": "1bcfcac451",
+   "es": "You understand an ad for an apartment.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3e40f167ee",
+   "es": "You follow a short conversation about where things are.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "47ca3ccfb5",
+   "es": "An online ad for an apartment for rent in Miraflores, Lima.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u6-aviso"
+  },
+  {
+   "id": "e2466c0c24",
+   "es": "How many bedrooms does the apartment have?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u6-aviso"
+  },
+  {
+   "id": "7623769499",
+   "es": "It doesn’t say",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "93330f5707",
+   "es": "The ad says “Hay dos dormitorios”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u6-aviso"
+  },
+  {
+   "id": "8c4ba0ee17",
+   "es": "Which room is big?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u6-aviso"
+  },
+  {
+   "id": "82bbccbc48",
+   "es": "The living room",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u6-aviso"
+  },
+  {
+   "id": "c1fe1d9cbc",
+   "es": "The kitchen",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "142fb8b43f",
+   "es": "The bathroom",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3d10c9cc5a",
+   "es": "The bedroom",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0eb82f2861",
+   "es": "It mentions “una cocina chica y una sala grande”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u6-aviso"
+  },
+  {
+   "id": "447e0fa60d",
+   "es": "How many windows does the living room have?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u6-aviso"
+  },
+  {
+   "id": "dc937b5989",
+   "es": "None",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e3f294781f",
+   "es": "The ad says “La sala tiene tres ventanas”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u6-aviso"
+  },
+  {
+   "id": "ed86b8a501",
+   "es": "What does the apartment not have?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u6-aviso"
+  },
+  {
+   "id": "2833d90ab3",
+   "es": "Beds and tables",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u6-aviso"
+  },
+  {
+   "id": "d3bf684ca4",
+   "es": "A bathroom",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d598026a9c",
+   "es": "Windows",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fd12b89db7",
+   "es": "A kitchen",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d26dce4f81",
+   "es": "The last line says “No hay camas ni mesas”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u6-aviso"
+  },
+  {
+   "id": "b9280ac8d9",
+   "es": "Martín can’t find his keys at home and asks his sister Sofía.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u6-llaves"
+  },
+  {
+   "id": "39072a9fc2",
+   "es": "What is on the living room table?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u6-llaves"
+  },
+  {
+   "id": "67e1bca088",
+   "es": "Nothing",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u6-llaves"
+  },
+  {
+   "id": "840c4b6a02",
+   "es": "Martín’s keys",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ba3a0021dc",
+   "es": "A phone",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9d61331227",
+   "es": "Martín says “en la mesa no hay nada”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u6-llaves"
+  },
+  {
+   "id": "aec28e7eaf",
+   "es": "Where are Martín’s keys in the end?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u6-llaves"
+  },
+  {
+   "id": "e7e9af8b05",
+   "es": "Under the bed",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u6-llaves"
+  },
+  {
+   "id": "f60b6fac5d",
+   "es": "On the table",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bc118fcd28",
+   "es": "Next to the bed",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "78b0bf6ac0",
+   "es": "In the kitchen",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "90d8456eea",
+   "es": "Martín finds them: “Están debajo de la cama”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u6-llaves"
+  },
+  {
+   "id": "4ae450c3ee",
+   "es": "The kitchen is next to the bathroom.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "La cocina está al lado del baño."
+  },
+  {
+   "id": "3512d14648",
+   "es": "Next to is al lado de (a + el = al). Here it is followed by del baño.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "al"
+  },
+  {
+   "id": "4cbae92ce7",
+   "es": "Say there are two (start with «Hay…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cuántos dormitorios hay en tu casa?"
+  },
+  {
+   "id": "048880c4f3",
+   "es": "In my apartment there is a big kitchen.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "En mi apartamento hay una cocina grande."
+  },
+  {
+   "id": "b9e4df82e8",
+   "es": "Your home",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "eed3866c04",
+   "es": "Describe your house or apartment: what rooms it has, what there is in them and where things are.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "14e4c81b63",
+   "es": "You say what there is with hay (or no hay)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "a0d364f623",
+   "es": "You say where something is with está (está al lado de…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "52716e0386",
+   "es": "I use hay to say what there is (hay una cama).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "5b190b3b4d",
+   "es": "I use está to say where something is (la mesa está…).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "es.stim.a1-u6-aviso": {
+   "setting": "An online ad for an apartment for rent in Miraflores, Lima.",
+   "lines": [
+    "Apartamento en Miraflores",
+    "Hay dos dormitorios, un baño, una cocina chica y una sala grande.",
+    "La sala tiene tres ventanas.",
+    "No hay camas ni mesas."
+   ]
+  },
+  "es.stim.a1-u6-llaves": {
+   "setting": "Martín can’t find his keys at home and asks his sister Sofía.",
+   "lines": [
+    "Martín: Sofía, ¿dónde están mis llaves?",
+    "Sofía: ¿No están en la mesa de la sala?",
+    "Martín: No, en la mesa no hay nada.",
+    "Sofía: ¿Y en el dormitorio? ¿Debajo de la cama?",
+    "Martín: ¡Sí! Están debajo de la cama. ¡Gracias!"
+   ]
+  }
+ }
+}

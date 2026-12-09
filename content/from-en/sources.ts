@@ -130,6 +130,8 @@ const SOURCES: Partial<Record<CourseKey, () => TargetSource>> = {
     units: fromLevels(ES_LEVELS),
     writing: withUnits('es', [...ES_WRITING_TASKS, ...ES_B1_WRITING_TASKS]),
   }),
+  // Español para lusófonos: el mismo origen que el español para francófonos.
+  'es-pt': () => SOURCES['es-fr']!(),
 };
 
 const cache = new Map<CourseKey, TargetSource>();

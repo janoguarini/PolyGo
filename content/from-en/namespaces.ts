@@ -58,6 +58,9 @@ export const OTHER_LOCALIZED = {
   // Alemán para francófonos: el alemán desde español con el apoyo en francés. Como de-from-en, sin
   // curso en shared/courses.ts (el alemán sigue oculto).
   'de-fr': { target: 'de', namespace: 'def', support: 'fr', targetName: 'allemand' },
+  // Español para lusófonos (portugués de Brasil): el español de siempre (apoyo en inglés) con el
+  // apoyo en portugués.
+  'es-pt': { target: 'es', namespace: 'esp', support: 'pt', targetName: 'espanhol' },
 } as const;
 
 type OtherKey = keyof typeof OTHER_LOCALIZED;
@@ -72,7 +75,7 @@ export interface CourseSpec {
   /** Espacio de ids del curso (fre, esf…). */
   namespace: string;
   /** Idioma de la capa de apoyo localizada. */
-  support: 'en' | 'fr';
+  support: 'en' | 'fr' | 'pt';
   /** fr-from-en, es-from-fr. */
   code: string;
 }

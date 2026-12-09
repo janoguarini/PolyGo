@@ -1,0 +1,1447 @@
+{
+ "unit": "a2-u12",
+ "level": "A2",
+ "titleTarget": "Opiniones",
+ "strings": [
+  {
+   "id": "f0d8dc7429",
+   "es": "Opinions and solutions",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Opiniones"
+  },
+  {
+   "id": "d6281299c0",
+   "es": "Give your opinion and agree or disagree, give advice with deberías and podríamos, talk about conditions with si llueve, link ideas with sin embargo and por eso, use por and para, and report what people say.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "57c4a61b8d",
+   "es": "You can say what you think, agree or disagree politely, suggest solutions to a problem, say what you will do if something happens and report what someone said.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "bc880f4f3f",
+   "es": "Opinions · deberías, podríamos · si + present · por and para",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "915c585103",
+   "es": "To give an opinion: creo que, me parece que or para mí + a sentence. To agree: estoy de acuerdo (with estar) or tienes razón; to disagree: no estoy de acuerdo. For advice and suggestions, use the conditional, which ends in -ía: deberías + infinitive (you should), podríamos + infinitive (we could). For a real condition, use si (without an accent: if) + present, and the present or ir a in the other half: si llueve, vamos al cine. Connectors: porque (because), por eso (that’s why), sin embargo (however). Para expresses purpose, destination or who something is for (para aprender, para ti); por expresses a cause or a means (por la lluvia, por teléfono). To report: dice que…, me dijo que… Ojalá (que) is followed by a special verb form, the subjunctive; for now, learn it as a fixed expression: ¡ojalá que no llueva! After a preposition, tú becomes ti (para ti), and con + tú is contigo.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "7d4d3da94c",
+   "es": "In my opinion, you should talk to him.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Para mí, deberías hablar con él."
+  },
+  {
+   "id": "86fed5fd6c",
+   "es": "If it rains, we could go to the cinema.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Si llueve, podríamos ir al cine."
+  },
+  {
+   "id": "5eaaad85a1",
+   "es": "He told me that he has no money.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Me dijo que no tiene dinero."
+  },
+  {
+   "id": "d3cc3186b6",
+   "es": "I think that",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "creo que"
+  },
+  {
+   "id": "d20f0ff2bc",
+   "es": "I believe",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "creo que"
+  },
+  {
+   "id": "efe280ae65",
+   "es": "I think it’s going to rain.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Creo que va a llover."
+  },
+  {
+   "id": "c3708ea080",
+   "es": "it seems to me that",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "me parece que"
+  },
+  {
+   "id": "a539b40e94",
+   "es": "It seems to me that it’s very expensive.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Me parece que es muy caro."
+  },
+  {
+   "id": "99955b75e0",
+   "es": "I agree",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "estoy de acuerdo"
+  },
+  {
+   "id": "5afba10f4f",
+   "es": "I agree with you.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Estoy de acuerdo contigo."
+  },
+  {
+   "id": "b79d1134cc",
+   "es": "in my opinion",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "para mí"
+  },
+  {
+   "id": "3834b70813",
+   "es": "for me",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "para mí"
+  },
+  {
+   "id": "ee05331480",
+   "es": "In my opinion, tea is better than coffee.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Para mí, el té es mejor que el café."
+  },
+  {
+   "id": "ad7d2c569f",
+   "es": "you should",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "deberías"
+  },
+  {
+   "id": "1c7aef0a9f",
+   "es": "You should call your mom.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Deberías llamar a tu mamá."
+  },
+  {
+   "id": "74dbc3b3f7",
+   "es": "we could",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "podríamos"
+  },
+  {
+   "id": "1f53e8a214",
+   "es": "We could go to the cinema.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Podríamos ir al cine."
+  },
+  {
+   "id": "cc030daae2",
+   "es": "if it rains",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "si llueve"
+  },
+  {
+   "id": "3cad4f7f01",
+   "es": "If it rains, we’ll stay at home.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Si llueve, nos quedamos en casa."
+  },
+  {
+   "id": "47951833ec",
+   "es": "however",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "sin embargo"
+  },
+  {
+   "id": "2d8cbea4c1",
+   "es": "It’s expensive. However, I like it.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Es caro. Sin embargo, me gusta."
+  },
+  {
+   "id": "8ec05902a7",
+   "es": "that's why",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "por eso"
+  },
+  {
+   "id": "c14389887c",
+   "es": "I’m sick, that’s why I’m not going to college.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Estoy enfermo, por eso no voy a la facultad."
+  },
+  {
+   "id": "937373a89e",
+   "es": "the problem",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el problema"
+  },
+  {
+   "id": "f8ed5880b5",
+   "es": "The problem is money.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El problema es el dinero."
+  },
+  {
+   "id": "f9006061a6",
+   "es": "the solution",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la solución"
+  },
+  {
+   "id": "f13036d1cc",
+   "es": "What is the solution?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Cuál es la solución?"
+  },
+  {
+   "id": "8d423f7688",
+   "es": "to give back",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "devolver"
+  },
+  {
+   "id": "9bc9808696",
+   "es": "to return (something)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "devolver"
+  },
+  {
+   "id": "b4e54dd486",
+   "es": "I’ll give you back the book tomorrow.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Mañana te devuelvo el libro."
+  },
+  {
+   "id": "8d2ac8b58e",
+   "es": "money",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "el dinero"
+  },
+  {
+   "id": "7ab4179f87",
+   "es": "the money",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el dinero"
+  },
+  {
+   "id": "99ca5b695b",
+   "es": "I don’t have money for the trip.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "No tengo dinero para el viaje."
+  },
+  {
+   "id": "d1cc1657a1",
+   "es": "he says that",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "dice que"
+  },
+  {
+   "id": "1df23b5e70",
+   "es": "she says that",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "dice que"
+  },
+  {
+   "id": "5fad7e7e76",
+   "es": "Ana says that it’s cold.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ana dice que hace frío."
+  },
+  {
+   "id": "847d8e3326",
+   "es": "he told me that",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "me dijo que"
+  },
+  {
+   "id": "6d433625a7",
+   "es": "she told me that",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "me dijo que"
+  },
+  {
+   "id": "23d511191c",
+   "es": "Juan told me that he’s sick.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Juan me dijo que está enfermo."
+  },
+  {
+   "id": "1ab570937c",
+   "es": "hopefully",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ojalá"
+  },
+  {
+   "id": "b3a9c772c6",
+   "es": "I hope so",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ojalá"
+  },
+  {
+   "id": "3672fb6c44",
+   "es": "Hopefully it won’t rain!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "¡Ojalá que no llueva!"
+  },
+  {
+   "id": "a729b0bf3d",
+   "es": "for (a purpose)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "para"
+  },
+  {
+   "id": "4c57a6e7eb",
+   "es": "in order to",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "para"
+  },
+  {
+   "id": "8366209317",
+   "es": "I study Spanish in order to travel.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Estudio español para viajar."
+  },
+  {
+   "id": "09ad4653b3",
+   "es": "because of",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "por"
+  },
+  {
+   "id": "9c6725dc26",
+   "es": "through",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "por"
+  },
+  {
+   "id": "a7e2d26e8d",
+   "es": "by",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "por"
+  },
+  {
+   "id": "3fbfd43886",
+   "es": "I didn’t go to the beach because of the rain.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "No fui a la playa por la lluvia."
+  },
+  {
+   "id": "0f7868b80f",
+   "es": "Creo que, para mí",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1eb82fe107",
+   "es": "Give your opinion and say whether you agree.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "17febb18c5",
+   "es": "To give your opinion, start with creo que (I think that), me parece que (it seems to me that) or para mí (in my opinion), followed by a normal sentence. Para mí has an accent on mí (me), which tells it apart from mi (my). To agree: estoy de acuerdo, literally “I am in agreement”, with estar (not a verb like in English), or tienes razón (you’re right; to usted: tiene razón). To disagree: no estoy de acuerdo. An opinion is said with a falling tone at the end, like a statement; to disagree politely, people slow down and soften it first: Mmm… para mí, no.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "503c54ab07",
+   "es": "I think the bus is better than the subway.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Creo que el autobús es mejor que el metro."
+  },
+  {
+   "id": "4feac1ac45",
+   "es": "Do you agree? — Yes, you’re right.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Estás de acuerdo? — Sí, tienes razón."
+  },
+  {
+   "id": "60b74ed9ea",
+   "es": "You give your opinion with creo que, me parece que and para mí.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8037397cf3",
+   "es": "You agree with estoy de acuerdo or tienes razón, and disagree with no estoy de acuerdo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "80b27a5418",
+   "es": "What does “creo que” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d75c65f442",
+   "es": "What does “estoy de acuerdo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d5c7db0241",
+   "es": "Me parece que works like me gusta: the verb is parece and me shows who has the opinion.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "parece"
+  },
+  {
+   "id": "fec9e2be24",
+   "es": "I don’t agree with you.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "No estoy de acuerdo contigo."
+  },
+  {
+   "id": "6537d65748",
+   "es": "To agree is estar de acuerdo (con alguien; with you: contigo). Razón goes with tener: tienes razón (you’re right).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "acuerdo"
+  },
+  {
+   "id": "facd23a808",
+   "es": "Creo que + sentence: I think that… In Spanish the que is never dropped.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Creo"
+  },
+  {
+   "id": "cb0ea2393f",
+   "es": "Say you agree (use «estoy de acuerdo»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "El metro es mejor que el autobús. ¿Estás de acuerdo?"
+  },
+  {
+   "id": "f18d0c7118",
+   "es": "Deberías, podríamos",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "dfd1f35acc",
+   "es": "Give advice and suggest solutions to a problem.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3e5ec9d988",
+   "es": "For advice, use deberías + infinitive (you should); for a suggestion that includes you, podríamos + infinitive (we could). Both are in the conditional, which ends in -ía: debería (I should), deberías, podríamos. The accent on the í means the i is a separate, stressed syllable: de-be-RÍ-as, po-DRÍ-a-mos. Watch out: el problema is masculine even though it ends in -a, like el día. La solución is feminine.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "290de8da21",
+   "es": "You give advice with deberías and make suggestions with podríamos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "65f28d0912",
+   "es": "You talk about el problema and la solución.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "28f468ae4d",
+   "es": "What does “deberías” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8f7aec0d74",
+   "es": "What does “la solución” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d10197682f",
+   "es": "the question",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f7180fc982",
+   "es": "The problem is big.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "El problema es grande."
+  },
+  {
+   "id": "75a48d41dc",
+   "es": "Problema ends in -a but is masculine: el problema, like el día.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "El"
+  },
+  {
+   "id": "9a83597093",
+   "es": "You’re very tired: you should rest.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Estás muy cansado: deberías descansar."
+  },
+  {
+   "id": "fb41793313",
+   "es": "Advice to a friend (tú): deberías + infinitive. Debería is “I should” (or usted should) and podríamos is “we could”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "deberías"
+  },
+  {
+   "id": "7b89ee94f5",
+   "es": "What’s the solution? — We could take the subway.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cuál es la solución? — Podríamos tomar el metro."
+  },
+  {
+   "id": "6a0627aceb",
+   "es": "The answer proposes a solution: la solución. Problema is masculine (el problema), so “la problema” is wrong.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "solución"
+  },
+  {
+   "id": "9ebef1fc25",
+   "es": "Give advice with «deberías» (e.g. to rest: descansar).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Me duele la cabeza."
+  },
+  {
+   "id": "2bb8212ee9",
+   "es": "Si llueve…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c5cd2334c7",
+   "es": "Talk about conditions, link ideas and say what you hope.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "417d633341",
+   "es": "For a real condition, use si (if, without an accent; sí with an accent is yes) + present, and the present or ir a in the other half: si llueve, nos quedamos en casa. To link ideas: porque (because), por eso (that’s why) and sin embargo (however), which is a bit more formal than pero. Dice que + sentence reports what someone says. Ojalá (hopefully, I hope) comes from Arabic; it is followed by a special verb form, so learn it as a block: ¡ojalá que no llueva!",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "71b0297762",
+   "es": "You make conditions with si + present: si llueve, vamos al cine.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2060cb543a",
+   "es": "You link ideas with por eso and sin embargo, and hope with ojalá.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "63daa53e91",
+   "es": "What does “sin embargo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "69ddb965cb",
+   "es": "What does “ojalá” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "77cf9ae2eb",
+   "es": "If it rains, we’ll go to the cinema.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Si llueve, vamos al cine."
+  },
+  {
+   "id": "fc01e037a7",
+   "es": "If is si, without an accent (sí with an accent means yes). After si, use the present: si llueve.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Si"
+  },
+  {
+   "id": "33f24d0edb",
+   "es": "I’m tired, that’s why I’m not going to the party.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Estoy cansado, por eso no voy a la fiesta."
+  },
+  {
+   "id": "abe5a617cb",
+   "es": "Por eso introduces the result (that’s why). Porque introduces the cause, and sin embargo a contrast.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "por eso"
+  },
+  {
+   "id": "b9e632b77e",
+   "es": "Dice que + sentence reports what someone says: Ana dice que…",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dice"
+  },
+  {
+   "id": "0cc7918230",
+   "es": "Sofía writes in her neighborhood’s online group.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a2-u12-barrio"
+  },
+  {
+   "id": "2daf324088",
+   "es": "What is the problem with the neighborhood party?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u12-barrio"
+  },
+  {
+   "id": "a0077ea679",
+   "es": "The forecast says it’s going to rain",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u12-barrio"
+  },
+  {
+   "id": "a26aecf8a6",
+   "es": "The square is closed",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1d0184c78e",
+   "es": "Nobody can come",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "21b168ddd5",
+   "es": "It is too expensive",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5e673883bf",
+   "es": "Sofía writes “Sin embargo, el pronóstico dice que va a llover”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u12-barrio"
+  },
+  {
+   "id": "4f3e5f6a84",
+   "es": "What does Sofía suggest?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u12-barrio"
+  },
+  {
+   "id": "e023048a5d",
+   "es": "Having the party at the club",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u12-barrio"
+  },
+  {
+   "id": "b2f75faec4",
+   "es": "Cancelling the party",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f8dab9bda8",
+   "es": "Moving it to Sunday",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "95d4885750",
+   "es": "Going to the cinema",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "774e6f6a0e",
+   "es": "She writes “Me parece que podríamos hacer la fiesta en el club”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u12-barrio"
+  },
+  {
+   "id": "f5ce0e2f58",
+   "es": "Por y para · el dinero",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "012d87882d",
+   "es": "Use por and para, talk about money and report what someone told you.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a7c6993870",
+   "es": "Para looks ahead: purpose (estudio para aprender), destination or the person something is for (es para ti, es para usted). Por looks back to a cause or shows the means: por la lluvia (because of the rain), por teléfono (by phone), por mensaje. Money is el dinero; in much of South America people also say la plata (literally silver). Devolver (to give back) changes o to ue: devuelvo, devuelves, devuelve (but devolvemos). Me dijo que reports what someone told you: me dijo que no tiene dinero.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "468f85b4f4",
+   "es": "You use para for purpose and recipients, and por for causes and means.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6eeb3b7da7",
+   "es": "You report what someone said with dice que and me dijo que.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "738474ddff",
+   "es": "What does “el dinero” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "22168aacbb",
+   "es": "What does “devolver” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "17e1a0f242",
+   "es": "Purpose (in order to) is para + infinitive: para viajar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "para"
+  },
+  {
+   "id": "5e60c6c1fd",
+   "es": "A cause (because of) is por: por la lluvia.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "por"
+  },
+  {
+   "id": "97c040e143",
+   "es": "Devolver changes o to ue in the yo form: devuelvo. Devolvió is “he gave back”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "devuelvo"
+  },
+  {
+   "id": "3cc379afba",
+   "es": "Martín tells his friend Lucía about a problem with money.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a2-u12-prestamo"
+  },
+  {
+   "id": "af4e8d3d13",
+   "es": "What is Martín’s problem?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u12-prestamo"
+  },
+  {
+   "id": "73b94dff78",
+   "es": "Diego hasn’t given back the money Martín lent him",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u12-prestamo"
+  },
+  {
+   "id": "95d7fd5fab",
+   "es": "Diego stole his wallet",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0b5df3c249",
+   "es": "Martín lost his job",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7ae47bb577",
+   "es": "Martín has no money for a trip",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "980ad3f2b7",
+   "es": "Martín says “Le presté dinero a Diego hace un mes y todavía no me lo devolvió”: lo is el dinero.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u12-prestamo"
+  },
+  {
+   "id": "640825e4d4",
+   "es": "Why can’t Diego pay the money back?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u12-prestamo"
+  },
+  {
+   "id": "9328a0e4a4",
+   "es": "He doesn’t have a job",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u12-prestamo"
+  },
+  {
+   "id": "c68f596ee6",
+   "es": "He is sick",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dd69096fa7",
+   "es": "He forgot",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d0fa75ecef",
+   "es": "Martín says “Me dijo que no tiene trabajo. Por eso no puede”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u12-prestamo"
+  },
+  {
+   "id": "63851249bf",
+   "es": "This is for you.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Esto es para ti."
+  },
+  {
+   "id": "068e830942",
+   "es": "She told me that she’s sick.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Me dijo que está enferma."
+  },
+  {
+   "id": "2e6561e672",
+   "es": "¿Qué hacemos?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "84c3aaf5c0",
+   "es": "Discuss a problem, disagree politely and agree on a solution.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f7974f7868",
+   "es": "When friends discuss a problem, they combine everything: an opinion (para mí…), advice (deberías…), a suggestion (podríamos…) and a condition (si llueve…). Questions rise at the end and statements fall. A polite disagreement usually starts softly and more slowly, with tienes razón, pero… or no sé, para mí… Oye (literally “hear!”) is an informal way to get a friend’s attention.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1745543bbb",
+   "es": "You’re right, but I think it’s expensive.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Tienes razón, pero creo que es caro."
+  },
+  {
+   "id": "5237bcaa18",
+   "es": "I think we could call him on the phone.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Me parece que podríamos llamarlo por teléfono."
+  },
+  {
+   "id": "b2ef2a83b9",
+   "es": "You discuss a problem and propose a solution.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "031f380db8",
+   "es": "You disagree politely by softening your opinion.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3109944927",
+   "es": "What does Lucía suggest?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u12-prestamo"
+  },
+  {
+   "id": "7ef113127a",
+   "es": "Talking to Diego and inviting him to eat",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u12-prestamo"
+  },
+  {
+   "id": "bc9ddffe73",
+   "es": "Calling the police",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bcf263e117",
+   "es": "Forgetting about the money",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "916b078a79",
+   "es": "Lending Diego more money",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2e38d08079",
+   "es": "Lucía says “deberías hablar con él. Podríamos invitarlo a comer y buscar una solución”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u12-prestamo"
+  },
+  {
+   "id": "1d79d0e2d1",
+   "es": "How does Martín react to Lucía’s advice?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u12-prestamo"
+  },
+  {
+   "id": "781568680b",
+   "es": "He agrees and will call Diego tonight",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u12-prestamo"
+  },
+  {
+   "id": "a3149bdf76",
+   "es": "He disagrees with her",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f35a77deda",
+   "es": "He will write Diego an email",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2a3c748fd3",
+   "es": "He will talk to Diego next week",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "30f0bd526a",
+   "es": "Martín answers “Tienes razón. Lo llamo esta noche”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u12-prestamo"
+  },
+  {
+   "id": "becafd9c14",
+   "es": "Where will the party be if it doesn’t rain?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u12-barrio"
+  },
+  {
+   "id": "544e159325",
+   "es": "In the square",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u12-barrio"
+  },
+  {
+   "id": "7dacb468bc",
+   "es": "At the club",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "07fbb11163",
+   "es": "At Sofía’s house",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "73250c424c",
+   "es": "At the cinema",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e228193176",
+   "es": "Sofía writes “Si llueve, vamos al club; si no, a la plaza”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u12-barrio"
+  },
+  {
+   "id": "7b4c814b82",
+   "es": "What does Sofía hope at the end of her post?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u12-barrio"
+  },
+  {
+   "id": "e91f673576",
+   "es": "That it won’t rain",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u12-barrio"
+  },
+  {
+   "id": "009285e8e7",
+   "es": "That everyone goes to the club",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a4abb27f99",
+   "es": "That it rains a lot",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "accbc5fdc8",
+   "es": "That the party is on Sunday",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "edac8ce3d9",
+   "es": "She ends with “¡Ojalá que no llueva!”: hopefully it won’t rain.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u12-barrio"
+  },
+  {
+   "id": "c883784ff2",
+   "es": "I’ll call him on the phone.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Lo llamo por teléfono."
+  },
+  {
+   "id": "32beca7acc",
+   "es": "The means of communication takes por: por teléfono, por mensaje.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "por"
+  },
+  {
+   "id": "04094a5f82",
+   "es": "In my opinion, you should give back the money.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Para mí, deberías devolver el dinero."
+  },
+  {
+   "id": "889bceab98",
+   "es": "Suggest going to the cinema if it rains (use «si llueve» and «podríamos»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Va a llover el sábado. ¿Qué hacemos?"
+  },
+  {
+   "id": "f5af3bbd96",
+   "es": "Your opinion",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "2d59274d17",
+   "es": "Describe a problem in your city, at work or at home, give your opinion and suggest a solution.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "34cacd1555",
+   "es": "You give your opinion (creo que, me parece que, para mí…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "0d173b8a9b",
+   "es": "You suggest a solution (deberías, podríamos, si…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "acb6113654",
+   "es": "I give my opinion with creo que, me parece que or para mí.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "716f0cb87b",
+   "es": "I suggest with the conditional: podríamos, deberías.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "801b333a89",
+   "es": "Free writing: a day you won’t forget",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "253a087287",
+   "es": "Write about a special day in your life: where you were, what it was like, what happened and what you think of that day now. There is no right answer: compare your text with the model and go through the checklist.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "fafaa0ea1b",
+   "es": "Tip: describe the scene with the imperfect (era, había, llovía…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "7001ebba36",
+   "es": "Tip: give your opinion today (creo que, para mí…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "2446a81cfe",
+   "es": "Tip: about 70 words",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "37f5d9816b",
+   "es": "I describe the scene with the imperfect and tell the events with the simple past.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "31f1f1252a",
+   "es": "I use connectors: de repente, por suerte.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "9c5a99574d",
+   "es": "I end with my opinion today.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "es.stim.a2-u12-barrio": {
+   "setting": "Sofía writes in her neighborhood’s online group.",
+   "lines": [
+    "¡Hola, vecinos!",
+    "El sábado es la fiesta del barrio en la plaza.",
+    "Sin embargo, el pronóstico dice que va a llover.",
+    "Me parece que podríamos hacer la fiesta en el club.",
+    "Si llueve, vamos al club; si no, a la plaza.",
+    "¿Están de acuerdo?",
+    "¡Ojalá que no llueva!"
+   ]
+  },
+  "es.stim.a2-u12-prestamo": {
+   "setting": "Martín tells his friend Lucía about a problem with money.",
+   "lines": [
+    "Martín: Oye, Lucía, tengo un problema. Le presté dinero a Diego hace un mes y todavía no me lo devolvió.",
+    "Lucía: ¿Y qué dice él?",
+    "Martín: Me dijo que no tiene trabajo. Por eso no puede.",
+    "Lucía: Para mí, deberías hablar con él. Podríamos invitarlo a comer y buscar una solución.",
+    "Martín: Tienes razón. Lo llamo esta noche."
+   ]
+  }
+ }
+}

@@ -7,9 +7,18 @@
  */
 import { writeFileSync } from 'node:fs';
 
-import { esWordRushFrenchSql, wordRushSentenceTranslationsSql } from '../content/word-rush/sql';
+import {
+  esWordRushFrenchSql,
+  esWordRushSupportSql,
+  wordRushSentenceTranslationsSql,
+} from '../content/word-rush/sql';
 
-if (process.argv.includes('--es-fr')) {
+if (process.argv.includes('--es-pt')) {
+  // Lusófonos (es-from-pt): sólo las consignas en portugués del banco de español.
+  const out = 'supabase/pending/20270322120300_word_rush_es_pt.sql';
+  writeFileSync(out, esWordRushSupportSql('pt'), 'utf8');
+  console.log(`Escrito ${out}`);
+} else if (process.argv.includes('--es-fr')) {
   // Francófonos (es-from-fr): sólo las consignas en francés del banco de español.
   const out = 'supabase/pending/20270321120100_word_rush_es_fr.sql';
   writeFileSync(out, esWordRushFrenchSql(), 'utf8');

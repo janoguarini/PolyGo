@@ -90,6 +90,19 @@ const COURSES = [
     word: ['esf-hola', /salut|bonjour/i],
     publish: '20270314120200_publish_es_from_fr.sql',
   },
+  // Español para lusófonos (20270322120000_es_from_pt_course.sql): apoyo en portugués de Brasil.
+  {
+    code: 'es-from-pt',
+    target: 'es',
+    source: 'pt',
+    prefix: 'esp',
+    levels: [['A1', 17], ['A2', 12], ['B1', 12]],
+    lessons: 470,
+    words: 737,
+    exercises: 4091,
+    word: ['esp-hola', /olá|oi/i],
+    publish: '20270322120200_publish_es_from_pt.sql',
+  },
   // Italiano para francófonos (20270315120000_it_from_fr_course.sql).
   {
     code: 'it-from-fr',

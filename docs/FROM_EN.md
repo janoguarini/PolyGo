@@ -282,3 +282,33 @@ migración en NEUTRAL_MIGRATIONS (scripts/neutral-patch.ts): las pruebas de las 
 - de-from-en y de-from-fr regenerados con las traducciones movidas a las claves nuevas.
 - Validador (content/supplement-checks.ts): las fichas de ordenar van sin comas, así que una respuesta
   con coma ya no se toma por «fichas en orden».
+
+## 7. Cursos para lusófonos: español (es-from-pt)
+
+Estado (2026-12-09): **listo en local**, oculto, nada aplicado en producción. El curso de español de
+siempre (apoyo en inglés) con la capa de apoyo en **portugués de Brasil**: mismo mecanismo que es-fr.
+
+- Clave `es-pt` en `content/from-en/namespaces.ts` (`OTHER_LOCALIZED`): destino `es`, espacio de ids
+  `esp`, apoyo `pt` (el tipo `support` admite `'pt'` en namespaces.ts y shared/languages.ts). Consignas
+  y títulos generados en portugués (`content/en-src/texts.ts`: «Traduza para o espanhol», «Revisão 1»,
+  los mismos textos que ept).
+- Catálogo `content/from-en/catalog/es-pt/` (7.649 textos, idéntico al de es-fr) y traducciones
+  `content/from-en/es-pt/`, según `content/from-en/BRIEF_ES_PT.md` (você = tú, o senhor = usted,
+  vocês = ustedes; sin artículo antes del posesivo; el futuro del subjuntivo no existe; géneros
+  distintos; falsos amigos). El validador busca restos de inglés (`ENGLISH_PT`: sin «for», que es
+  portugués).
+- Alta: `supabase/migrations/20270322120000_es_from_pt_course.sql` (prefijo esp, posición 24; requiere
+  20270319120000). Carga: `20270322120100_es_from_pt.sql` (41 unidades · 470 lecciones · 737 palabras
+  · 4.091 ejercicios, sin publicar). Publicación: `supabase/pending/20270322120200_publish_es_from_pt.sql`.
+- Ranked: `content/ranked-bank/es/support-pt.ts` (974 textos) y `content/word-rush/es-support-pt.ts`
+  (132 frases); cargas en `supabase/pending/20270322120300_word_rush_es_pt.sql` y
+  `20270322120400_ranked_bank_es_pt.sql` (el banco entero; sólo cambian las filas del español).
+- App: `es-from-pt` oculto en shared/courses.ts; `courseLanguageConfig` le da apoyo en portugués;
+  escritura en `content/from-en/generated/writing-es-pt.ts` (39 tareas). Nivelación: `es-pt` en
+  content/placement/select.ts (el banco se genera al dejar el curso visible).
+- Para habilitarlo: aplicar alta + carga (ocultas), con la build que lo muestre publicar, aplicar las
+  dos cargas de Ranked, poner `status: 'available'` en shared/courses.ts y regenerar la nivelación.
+- Pruebas: `content/__tests__/fromPt.test.ts`, `supabase/tests/fromEnContent.test.mjs`.
+- Notas para la revisión nativa (en `notes` de cada unidad): «once/doce» reescrito para
+  brasileños (a1-u03), *la guitarra* = violão, «anécdota» = caso, *a lo mejor* = vai ver, *La testigo*
+  (b1-u10 9d9ca9e3c6) debería aceptarse también, ejercicios con «(use he + particípio)».

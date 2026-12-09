@@ -1,0 +1,1473 @@
+{
+ "unit": "a1-u17",
+ "level": "A1",
+ "titleTarget": "Transporte y planes",
+ "strings": [
+  {
+   "id": "c8c91d4892",
+   "es": "Transport and plans",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Transporte y planes"
+  },
+  {
+   "id": "4d60a995eb",
+   "es": "Say how you get around (en autobús, en metro, a pie) with tomar, and talk about plans with ir a + infinitive and quedarse.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "e45eff854f",
+   "es": "You can say how you travel, talk about your plans for tonight, the weekend or next week with voy a + verb, and say where you are staying.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "17e76b3b9d",
+   "es": "Ir a + infinitive · en autobús",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "5bd672797e",
+   "es": "To say how you travel: en + vehicle, with no article (en autobús, en metro, en tren, en carro, en avión, en bicicleta), but a pie (on foot). With transport, Latin Americans use tomar: tomo el autobús, ¿tomas el metro? (in Spain people say coger, but in much of Latin America that verb is vulgar, so stick to tomar). For plans, use ir a + infinitive, like English “going to”: voy a viajar, vas a visitar, vamos a tomar el tren. Only ir changes (yo voy, tú vas, él / ella / usted va, nosotros vamos, ellos / ustedes van); the second verb stays as it is. Quedarse (to stay) comes with me, te, se: me quedo, te quedas, se queda. Transport words change from country to country: you will also hear el camión (bus, Mexico), el colectivo (bus, Argentina), el subte (the Buenos Aires subway), el auto (car, Chile and Argentina), el coche (car, Spain) and el boleto or el billete (ticket). B and v sound exactly the same: viaje, bici.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "b5db589176",
+   "es": "I’m going to travel by plane.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Voy a viajar en avión."
+  },
+  {
+   "id": "fe8cde8f1d",
+   "es": "This weekend we’re going to visit Lima.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Este fin de semana vamos a visitar Lima."
+  },
+  {
+   "id": "f694a4e4bf",
+   "es": "Tonight I’m staying home.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Esta noche me quedo en casa."
+  },
+  {
+   "id": "7155485b28",
+   "es": "the bus",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el autobús"
+  },
+  {
+   "id": "04e027e499",
+   "es": "bus",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el autobús"
+  },
+  {
+   "id": "e062ec2ac2",
+   "es": "I take the bus every day.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Tomo el autobús todos los días."
+  },
+  {
+   "id": "03da4c8421",
+   "es": "the train",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el tren"
+  },
+  {
+   "id": "116f54c41d",
+   "es": "train",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el tren"
+  },
+  {
+   "id": "a67871149c",
+   "es": "We go to Cusco by train.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vamos a Cusco en tren."
+  },
+  {
+   "id": "7367d0e6be",
+   "es": "the car",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el carro"
+  },
+  {
+   "id": "2b2961a431",
+   "es": "car",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el carro"
+  },
+  {
+   "id": "502980334a",
+   "es": "My dad has a red car.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi papá tiene un carro rojo."
+  },
+  {
+   "id": "f83e1d01a2",
+   "es": "the plane",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el avión"
+  },
+  {
+   "id": "245b436a4d",
+   "es": "the airplane",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el avión"
+  },
+  {
+   "id": "fad900280c",
+   "es": "plane",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el avión"
+  },
+  {
+   "id": "9f2f564ccc",
+   "es": "I go to Lima by plane.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Voy a Lima en avión."
+  },
+  {
+   "id": "19ee05e117",
+   "es": "the subway",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el metro"
+  },
+  {
+   "id": "af9b34bfc2",
+   "es": "the underground",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el metro"
+  },
+  {
+   "id": "cdd1525be1",
+   "es": "the metro",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el metro"
+  },
+  {
+   "id": "69dc77a9a7",
+   "es": "In Mexico City I take the subway.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "En la Ciudad de México tomo el metro."
+  },
+  {
+   "id": "551770fe54",
+   "es": "the bicycle",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la bicicleta"
+  },
+  {
+   "id": "966498ed54",
+   "es": "the bike",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la bicicleta"
+  },
+  {
+   "id": "c470a68389",
+   "es": "I go to college by bicycle.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Voy a la facultad en bicicleta."
+  },
+  {
+   "id": "e984cac918",
+   "es": "on foot",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "a pie"
+  },
+  {
+   "id": "37ff205839",
+   "es": "walking",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "a pie"
+  },
+  {
+   "id": "766c62f0ad",
+   "es": "I walk to work.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Voy al trabajo a pie."
+  },
+  {
+   "id": "4ee6804b8d",
+   "es": "to take",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "tomar"
+  },
+  {
+   "id": "fe77871429",
+   "es": "to catch",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tomar"
+  },
+  {
+   "id": "289f8846c4",
+   "es": "Are you going to take the train?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Vas a tomar el tren?"
+  },
+  {
+   "id": "db2df313b8",
+   "es": "the ticket",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el pasaje"
+  },
+  {
+   "id": "1406942915",
+   "es": "ticket",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el pasaje"
+  },
+  {
+   "id": "820d9b05b5",
+   "es": "How much is the ticket?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Cuánto cuesta el pasaje?"
+  },
+  {
+   "id": "44d02a2c35",
+   "es": "to stay",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "quedarse"
+  },
+  {
+   "id": "f221142cc9",
+   "es": "to visit",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "visitar"
+  },
+  {
+   "id": "7bfb3dda4d",
+   "es": "I’m going to visit my grandmother.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Voy a visitar a mi abuela."
+  },
+  {
+   "id": "2769fc2045",
+   "es": "tonight",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "esta noche"
+  },
+  {
+   "id": "9660a4beb7",
+   "es": "Tonight we’re going to the cinema.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Esta noche vamos al cine."
+  },
+  {
+   "id": "1f78830bfa",
+   "es": "this weekend",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "este fin de semana"
+  },
+  {
+   "id": "f6f18ba2f9",
+   "es": "This weekend I’m going to travel.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Este fin de semana voy a viajar."
+  },
+  {
+   "id": "326d83d3d4",
+   "es": "next week",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la semana que viene"
+  },
+  {
+   "id": "fb74064dd4",
+   "es": "Next week I’m going to Monterrey.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La semana que viene voy a Monterrey."
+  },
+  {
+   "id": "df83eef477",
+   "es": "the trip",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el viaje"
+  },
+  {
+   "id": "a2af589e83",
+   "es": "the journey",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el viaje"
+  },
+  {
+   "id": "34a389d790",
+   "es": "trip",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el viaje"
+  },
+  {
+   "id": "607320c4f8",
+   "es": "The train trip is very long.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El viaje en tren es muy largo."
+  },
+  {
+   "id": "f0602be86a",
+   "es": "the holidays",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "las vacaciones"
+  },
+  {
+   "id": "1b24e0c17e",
+   "es": "vacation",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "las vacaciones"
+  },
+  {
+   "id": "9973edfb18",
+   "es": "the vacation",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "las vacaciones"
+  },
+  {
+   "id": "474c12b01f",
+   "es": "holidays",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "las vacaciones"
+  },
+  {
+   "id": "0526b06181",
+   "es": "On holiday we go to the beach.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "En las vacaciones vamos a la playa."
+  },
+  {
+   "id": "a4cce3280c",
+   "es": "I'm going to",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "voy a"
+  },
+  {
+   "id": "4ed80db308",
+   "es": "I am going to",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "voy a"
+  },
+  {
+   "id": "3ec4427091",
+   "es": "Tomorrow I’m going to travel.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Mañana voy a viajar."
+  },
+  {
+   "id": "ed5eb9a37e",
+   "es": "now",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "ahora"
+  },
+  {
+   "id": "118443b1d9",
+   "es": "right now",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ahora"
+  },
+  {
+   "id": "700c90d2b6",
+   "es": "I’m on the bus now.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ahora estoy en el autobús."
+  },
+  {
+   "id": "1e344416aa",
+   "es": "En autobús, en metro",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a68e183941",
+   "es": "Say how you get around: by bus, train, car, bike or on foot.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7af97bc9ed",
+   "es": "To say how you travel, use en + vehicle with no article: en autobús (by bus), en metro (by subway), en tren, en carro, en bicicleta (or en bici). The exception is a pie (on foot). Some of these words change from country to country: in Mexico the city bus is also el camión, in Argentina el colectivo; for car you will also hear el auto (Chile, Argentina) and el coche (Spain). B and v sound exactly the same: bicicleta, voy, autobús.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "822a10560c",
+   "es": "I go to college by bus.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Voy a la facultad en autobús."
+  },
+  {
+   "id": "d3b5f15110",
+   "es": "My sister walks to work.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mi hermana va al trabajo a pie."
+  },
+  {
+   "id": "73a3a38acb",
+   "es": "You say how you travel with en + vehicle: en autobús, en metro.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7ba4764764",
+   "es": "You say on foot with a pie.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7edd1054fc",
+   "es": "What does “el autobús” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6b70d09c2b",
+   "es": "I go to work by subway.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Voy al trabajo en metro."
+  },
+  {
+   "id": "94ad369022",
+   "es": "By + vehicle = en, with no article: en metro, en autobús, en tren.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "en"
+  },
+  {
+   "id": "0e2ed13f38",
+   "es": "I don’t go by car. I go on foot.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "No voy en carro. Voy a pie."
+  },
+  {
+   "id": "7f44e35091",
+   "es": "On foot is a pie. With a vehicle you use en: en tren, en metro.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pie"
+  },
+  {
+   "id": "51c34d4e70",
+   "es": "What does “a pie” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bc559c55a2",
+   "es": "by car",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e72b8dbfc4",
+   "es": "by bus",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d98c68bd63",
+   "es": "by train",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f4f6ec30d4",
+   "es": "My dad goes to work by bicycle.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi papá va al trabajo en bicicleta."
+  },
+  {
+   "id": "f5f1003224",
+   "es": "Say you go by subway (use «Voy en…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cómo vas al trabajo?"
+  },
+  {
+   "id": "56f145f2b7",
+   "es": "Tomar el autobús",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1cab194c20",
+   "es": "Say which transport you take, and talk about tickets and planes.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "806e150055",
+   "es": "With transport, use tomar: tomo el autobús (I take the bus), tomas el metro (you take, tú), toma el tren (he, she or usted takes). In Spain people say coger, but in much of Latin America that verb is vulgar, so always say tomar. For a plane or a long-distance bus you need a pasaje (ticket; in Mexico people say el boleto, in Spain el billete). Ahora means now; the h is silent.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "84d0ec2057",
+   "es": "Now I’m taking the subway.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ahora tomo el metro."
+  },
+  {
+   "id": "9f3135464a",
+   "es": "Do you take the bus? — No, I walk.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Tomas el autobús? — No, voy a pie."
+  },
+  {
+   "id": "9b76fd431d",
+   "es": "You say tomar for transport: tomo el autobús, tomas el metro.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "47f50fb0c1",
+   "es": "You know el avión, el pasaje and ahora.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a46d826d90",
+   "es": "What does “tomar” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b8161fb782",
+   "es": "I take = tomo. Tomas is for tú and toma for él, ella or usted.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tomo"
+  },
+  {
+   "id": "eecbdd34fa",
+   "es": "What does “el pasaje” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9b359f43b4",
+   "es": "Do you take the subway?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Tú tomas el metro?"
+  },
+  {
+   "id": "97225c3bac",
+   "es": "With tú the verb ends in -s: tú tomas (like tú vas, tú tienes). Tomo is for yo, toma for él, ella or usted.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tomas"
+  },
+  {
+   "id": "55a0fc69fe",
+   "es": "Now I’m taking the bus.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ahora tomo el autobús."
+  },
+  {
+   "id": "c2a12486ea",
+   "es": "Where is the ticket?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "¿Dónde está el pasaje?"
+  },
+  {
+   "id": "bf83f9aa6a",
+   "es": "My brother takes the plane today.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mi hermano toma el avión hoy."
+  },
+  {
+   "id": "f78660fb9c",
+   "es": "Voy a viajar",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f9c154229a",
+   "es": "Talk about plans with ir a + infinitive.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e11d12375a",
+   "es": "For plans, use ir a + infinitive, just like English “going to”: voy a viajar (I’m going to travel), vas a visitar (you’re going to visit), vamos a tomar el tren. Only ir changes: voy, vas, va, vamos, van + a + the verb as it is. To visit a person, add a: voy a visitar a mi abuela. Viaje, visitar and vacaciones start with v, but it sounds just like a b.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9d85ebafd4",
+   "es": "We’re going to visit my grandparents.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Vamos a visitar a mis abuelos."
+  },
+  {
+   "id": "9a4a34a166",
+   "es": "You talk about plans with voy a, vas a, vamos a + verb.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d91b1b2358",
+   "es": "You talk about trips and holidays: el viaje, las vacaciones.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c90dc91114",
+   "es": "What does “voy a” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1a77f6ba8e",
+   "es": "Plans: ir + a + infinitive. Don’t forget the a: voy a viajar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "a"
+  },
+  {
+   "id": "1094214983",
+   "es": "My parents are going to visit Monterrey.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mis padres van a visitar Monterrey."
+  },
+  {
+   "id": "95e4062983",
+   "es": "Mis padres = ellos, so ir is van: van a visitar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "van"
+  },
+  {
+   "id": "080ac2cd52",
+   "es": "What does “las vacaciones” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4f5165b4a4",
+   "es": "Are you going to take the plane?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Tú vas a tomar el avión?"
+  },
+  {
+   "id": "12e0338298",
+   "es": "With tú, ir is vas: ¿vas a tomar el avión? Va is for él, ella or usted.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vas"
+  },
+  {
+   "id": "24ef8c25d7",
+   "es": "We're going to visit Cusco.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Vamos a visitar Cusco."
+  },
+  {
+   "id": "313250f037",
+   "es": "Say you are going to travel (use «Voy a…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué vas a hacer en las vacaciones?"
+  },
+  {
+   "id": "1177bbb914",
+   "es": "Este fin de semana",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6cba9e25af",
+   "es": "Say when your plans are and whether you are staying or going.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "86ac7e2398",
+   "es": "Time words for plans: esta noche (tonight), este fin de semana (this weekend), la semana que viene (next week) and mañana. Quedarse means to stay, and it comes with a small word that changes with the person: me quedo (I stay), te quedas (you stay, tú), se queda (he, she or usted stays). Me quedo en casa = I’m staying home.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4bc261e9bb",
+   "es": "Next week I’m going to visit my grandmother.",
+   "kinds": [
+    "example"
+   ],
+   "target": "La semana que viene voy a visitar a mi abuela."
+  },
+  {
+   "id": "3b7e73ee73",
+   "es": "You say when with esta noche, este fin de semana and la semana que viene.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1df5d5ff64",
+   "es": "You say you are staying with me quedo, te quedas, se queda.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "780d3f05e6",
+   "es": "What does “esta noche” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "73e98a7022",
+   "es": "This weekend I’m staying home.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Este fin de semana me quedo en casa."
+  },
+  {
+   "id": "79ff4a9173",
+   "es": "With me (I): me quedo. Te quedas is for tú and se queda for él, ella or usted.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "quedo"
+  },
+  {
+   "id": "69edf1cb3f",
+   "es": "Are you staying in Lima?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Te quedas en Lima?"
+  },
+  {
+   "id": "0eeff6f70e",
+   "es": "Te goes with tú, so the verb is te quedas. Me quedo is for yo and se queda for él, ella or usted.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "quedas"
+  },
+  {
+   "id": "02a372e50a",
+   "es": "What does “la semana que viene” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bee09f375e",
+   "es": "On Friday in Mexico City, Diego and Valentina talk about their plans for the weekend.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u17-planes"
+  },
+  {
+   "id": "740fa99aeb",
+   "es": "What is Valentina going to do this weekend?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u17-planes"
+  },
+  {
+   "id": "4ae4ff1aae",
+   "es": "Visit her grandparents in Querétaro",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u17-planes"
+  },
+  {
+   "id": "fe01f2b42f",
+   "es": "Stay at home",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "29eebf41b0",
+   "es": "Go to the cinema",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "364ccb1918",
+   "es": "Travel to Querétaro by car",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fa0bd7ee42",
+   "es": "Valentina says “Voy a visitar a mis abuelos en Querétaro”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u17-planes"
+  },
+  {
+   "id": "829ac0455d",
+   "es": "Next week I am going to visit my grandmother.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "La semana que viene voy a visitar a mi abuela."
+  },
+  {
+   "id": "69704addbb",
+   "es": "Say you are staying home (use «Me quedo…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué vas a hacer esta noche?"
+  },
+  {
+   "id": "38a8ac351c",
+   "es": "Planes de viaje",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6c56db32d8",
+   "es": "Understand plans and trips in a conversation and a message.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "fba55834a7",
+   "es": "Put it together: how you travel (en tren, a pie), what you are going to do (voy a + verb) and when (esta noche, la semana que viene). In much of Latin America, long trips between cities are often by long-distance bus; big cities such as Mexico City, Santiago or Buenos Aires also have a metro.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c3530ff1ce",
+   "es": "Next week I’m going to travel by plane.",
+   "kinds": [
+    "example"
+   ],
+   "target": "La semana que viene voy a viajar en avión."
+  },
+  {
+   "id": "b3863b0678",
+   "es": "Now I’m taking the subway and then I’ll walk.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ahora tomo el metro y después voy a pie."
+  },
+  {
+   "id": "d985855d37",
+   "es": "You understand someone’s plans in a conversation and a message.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d7ab4ed1ad",
+   "es": "You say what you are going to do, when and how you will travel.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c722c0819f",
+   "es": "How is Valentina going to travel?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u17-planes"
+  },
+  {
+   "id": "65e1d39750",
+   "es": "By bus",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u17-planes"
+  },
+  {
+   "id": "0d540da120",
+   "es": "By car",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8b8af6d38d",
+   "es": "By plane",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6e3612aced",
+   "es": "On foot",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "066e82174c",
+   "es": "Diego asks “¿Vas en carro?” and Valentina answers “No, voy a tomar el autobús”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u17-planes"
+  },
+  {
+   "id": "98c02b5ae3",
+   "es": "What are Diego’s plans?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u17-planes"
+  },
+  {
+   "id": "0866564a07",
+   "es": "To stay home and go to the cinema tonight",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u17-planes"
+  },
+  {
+   "id": "90a1b3d299",
+   "es": "To visit his grandparents",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "532a23ca95",
+   "es": "To take the bus to Querétaro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "09b78ecd6c",
+   "es": "To travel by car",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9c1e8bafc6",
+   "es": "Diego says “Yo me quedo en casa. Esta noche voy al cine”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u17-planes"
+  },
+  {
+   "id": "e29bbeaccd",
+   "es": "Mateo sends a message to his friend Lucía about his holidays.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u17-mensaje"
+  },
+  {
+   "id": "5fbe2e93b9",
+   "es": "When is Mateo going on holiday?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u17-mensaje"
+  },
+  {
+   "id": "21fbde19cf",
+   "es": "Next week",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u17-mensaje"
+  },
+  {
+   "id": "8a7adbce0a",
+   "es": "Tonight",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d8aa850259",
+   "es": "This weekend",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fe18013d93",
+   "es": "Now",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "08bc9b6daf",
+   "es": "Mateo writes “La semana que viene voy de vacaciones”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u17-mensaje"
+  },
+  {
+   "id": "2781d0a3b7",
+   "es": "How is Mateo going to travel to Cusco?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u17-mensaje"
+  },
+  {
+   "id": "b9fbee3d7f",
+   "es": "By train",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e61d2ed236",
+   "es": "Mateo writes “Voy a viajar a Cusco en avión”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u17-mensaje"
+  },
+  {
+   "id": "1599209fff",
+   "es": "How long is Mateo going to stay in the mountains?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u17-mensaje"
+  },
+  {
+   "id": "a2f81034eb",
+   "es": "A week",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u17-mensaje"
+  },
+  {
+   "id": "8a1c7e4789",
+   "es": "A weekend",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c46731afe5",
+   "es": "A month",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1362a4373b",
+   "es": "One night",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "08e358a840",
+   "es": "Mateo writes “Me quedo una semana en la montaña”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u17-mensaje"
+  },
+  {
+   "id": "1667665430",
+   "es": "I already have the ticket for the trip.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ya tengo el pasaje para el viaje."
+  },
+  {
+   "id": "9a2fd3d3d9",
+   "es": "The ticket for a trip is el pasaje (el boleto in Mexico).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pasaje"
+  },
+  {
+   "id": "c95c1dc4f7",
+   "es": "Tonight I'm going to take the subway.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Esta noche voy a tomar el metro."
+  },
+  {
+   "id": "8fe2e34c77",
+   "es": "Say you are going to visit Monterrey by car (use «Voy a visitar…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué vas a hacer este fin de semana?"
+  },
+  {
+   "id": "d7eed0c612",
+   "es": "Your plans",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "8e4ffa3a87",
+   "es": "Write about your plans for the weekend or the holidays: where you are going, with whom and how you will travel.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "2829c81dc1",
+   "es": "You use ir a + infinitive (voy a viajar, vamos a tomar…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "5294cf11f4",
+   "es": "You mention a means of transport (en tren, en autobús, a pie…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "19190db743",
+   "es": "I use ir (voy, vamos) + a + infinitive for plans.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "32b3eb1271",
+   "es": "I use en with vehicles (en tren, en autobús) but a pie.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "55303afe21",
+   "es": "Free writing: about me",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "241c2b274c",
+   "es": "Write freely about yourself: who you are, your family, your day, what you like and your plans. There is no right answer: compare your text with the model and go through the checklist.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "8a04522386",
+   "es": "Cartagena",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "Cartagena"
+  },
+  {
+   "id": "52304aacf8",
+   "es": "Tip: say something you like (me gusta…, me encanta…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "1be6f0d0f5",
+   "es": "Tip: say what you are going to do (voy a + infinitive)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "8ed3f2db8b",
+   "es": "Tip: about 40 words",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "48ff3e454c",
+   "es": "I introduce myself and talk about my family.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "55cb8951b4",
+   "es": "I talk about what I like with me gusta / me encanta.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "d5901ebb4c",
+   "es": "I talk about a plan with voy a + infinitive.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "es.stim.a1-u17-planes": {
+   "setting": "On Friday in Mexico City, Diego and Valentina talk about their plans for the weekend.",
+   "lines": [
+    "Diego: Valentina, ¿qué vas a hacer este fin de semana?",
+    "Valentina: Voy a visitar a mis abuelos en Querétaro.",
+    "Diego: ¿Vas en carro?",
+    "Valentina: No, voy a tomar el autobús. ¿Y tú?",
+    "Diego: Yo me quedo en casa. Esta noche voy al cine."
+   ]
+  },
+  "es.stim.a1-u17-mensaje": {
+   "setting": "Mateo sends a message to his friend Lucía about his holidays.",
+   "lines": [
+    "¡Hola, Lucía!",
+    "La semana que viene voy de vacaciones.",
+    "Voy a viajar a Cusco en avión.",
+    "Ya tengo el pasaje.",
+    "Me quedo una semana en la montaña.",
+    "¿Y tú? ¿Qué vas a hacer?",
+    "Mateo"
+   ]
+  }
+ }
+}

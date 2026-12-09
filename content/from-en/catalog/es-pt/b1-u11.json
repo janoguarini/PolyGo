@@ -1,0 +1,1903 @@
+{
+ "unit": "b1-u11",
+ "level": "B1",
+ "titleTarget": "Opiniones y relaciones",
+ "strings": [
+  {
+   "id": "cfc035e9c6",
+   "es": "Opinions and relationships",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Opiniones y relaciones"
+  },
+  {
+   "id": "1003fdb496",
+   "es": "Give your opinion with arguments for and against, contrast points of view, disagree politely, talk about friendship and trust, and imagine unreal situations with si tuviera, si pudiera and si fuera.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "158c180923",
+   "es": "You can give an opinion with arguments, accept or reject someone else’s politely, give advice with si yo fuera tú and imagine what you would do in a hypothetical situation.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "ee715c1772",
+   "es": "Si + imperfect subjunctive + conditional · por un lado / por otro lado · en cambio",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "3116d6c40b",
+   "es": "To imagine something unreal or unlikely now, Spanish uses si + imperfect subjunctive in one half and the conditional in the other: si tuviera tiempo, iría (if I had time, I would go). The imperfect subjunctive is built from the ellos form of the preterite: drop -ron and add -ra (yo, él / ella, usted), -ras (tú), -ramos (nosotros), -ran (ellos, ustedes): tuvieron → tuviera, pudieron → pudiera, fueron → fuera, estuvieron → estuviera, vivieron → viviera. Fuera serves both ser and ir, because their preterites are the same (fueron); context tells them apart. The nosotros form carries a written accent: tuviéramos. You will also hear and read forms in -se (tuviese, pudiese): they mean the same and are more common in Spain and in writing. The conditional adds -ía, -ías, -ía, -íamos, -ían to the infinitive (viviría, trabajaría, iría, sería); a few verbs use the irregular stem of the future: hacer → haría, tener → tendría, poder → podría, decir → diría. Never put the conditional right after si (si tuviera, not si tendría), and the halves can swap places without a comma: iría si pudiera. Compare with A2: si llueve, vamos is a real, possible condition; si tuviera, iría is imagined. To build an argument, open with por un lado (on the one hand) and continue with por otro lado (on the other hand); en cambio (whereas, by contrast) compares two people or things; estar en contra de means to be against.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "25c7e008ed",
+   "es": "If I had more time, I would go to the gym.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Si tuviera más tiempo, iría al gimnasio."
+  },
+  {
+   "id": "1c9a0fd80c",
+   "es": "If I were you, I would talk to her.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Si yo fuera tú, hablaría con ella."
+  },
+  {
+   "id": "dd6da9994a",
+   "es": "On the one hand, the city has many advantages; on the other hand, there is a lot of noise.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Por un lado, la ciudad tiene muchas ventajas; por otro lado, hay mucho ruido."
+  },
+  {
+   "id": "40f1a8b557",
+   "es": "to give an opinion",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "opinar"
+  },
+  {
+   "id": "2175e9fbad",
+   "es": "to have an opinion",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "opinar"
+  },
+  {
+   "id": "3e45a4de8b",
+   "es": "to express an opinion",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "opinar"
+  },
+  {
+   "id": "93688e8167",
+   "es": "Who wants to give their opinion first?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Quién quiere opinar primero?"
+  },
+  {
+   "id": "a847f7b77b",
+   "es": "to argue, to discuss",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "discutir"
+  },
+  {
+   "id": "643b168439",
+   "es": "to discuss",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "discutir"
+  },
+  {
+   "id": "d3cb0d3296",
+   "es": "I don’t like arguing with my brother.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "No me gusta discutir con mi hermano."
+  },
+  {
+   "id": "8370e748d4",
+   "es": "to convince",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "convencer"
+  },
+  {
+   "id": "e490370249",
+   "es": "to persuade",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "convencer"
+  },
+  {
+   "id": "c918294c7c",
+   "es": "I can’t convince my dad.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "No puedo convencer a mi papá."
+  },
+  {
+   "id": "7db0558a5c",
+   "es": "advantage",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la ventaja"
+  },
+  {
+   "id": "c7fbae3625",
+   "es": "the advantage",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la ventaja"
+  },
+  {
+   "id": "42ca1616f2",
+   "es": "One advantage of the city is the subway.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Una ventaja de la ciudad es el metro."
+  },
+  {
+   "id": "28c03d30bb",
+   "es": "disadvantage",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la desventaja"
+  },
+  {
+   "id": "ab148d45ed",
+   "es": "the disadvantage",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la desventaja"
+  },
+  {
+   "id": "a4234d9e2e",
+   "es": "drawback",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la desventaja"
+  },
+  {
+   "id": "acd18923c8",
+   "es": "The disadvantage is that there is a lot of noise.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La desventaja es que hay mucho ruido."
+  },
+  {
+   "id": "99e7b076a7",
+   "es": "to be against",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "estar en contra"
+  },
+  {
+   "id": "38829f4882",
+   "es": "to oppose",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "estar en contra"
+  },
+  {
+   "id": "976507bc7f",
+   "es": "My grandmother is against cell phones at the table.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi abuela está en contra de los celulares en la mesa."
+  },
+  {
+   "id": "05473bad8d",
+   "es": "on the one hand",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "por un lado"
+  },
+  {
+   "id": "2cd165dcc1",
+   "es": "On the one hand, I like my job; on the other hand, the salary is low.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Por un lado, me gusta mi trabajo; por otro lado, el sueldo es bajo."
+  },
+  {
+   "id": "1d19d96bfe",
+   "es": "on the other hand",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "por otro lado"
+  },
+  {
+   "id": "f5c0612d0b",
+   "es": "It’s expensive. On the other hand, it’s very good.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Es caro. Por otro lado, es muy bueno."
+  },
+  {
+   "id": "f01afc359e",
+   "es": "however, on the other hand",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "en cambio"
+  },
+  {
+   "id": "a97541517d",
+   "es": "whereas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "en cambio"
+  },
+  {
+   "id": "c3c64750a3",
+   "es": "by contrast",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "en cambio"
+  },
+  {
+   "id": "a75fad50f8",
+   "es": "I prefer the countryside; my sister, on the other hand, prefers the city.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Yo prefiero el campo; mi hermana, en cambio, prefiere la ciudad."
+  },
+  {
+   "id": "cf1e2d3e3e",
+   "es": "if I had",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "si tuviera"
+  },
+  {
+   "id": "27b0569584",
+   "es": "if she had",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "si tuviera"
+  },
+  {
+   "id": "76a2393a5c",
+   "es": "if he had",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "si tuviera"
+  },
+  {
+   "id": "4b4a516853",
+   "es": "If I had money, I would go to Madrid.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Si tuviera dinero, iría a Madrid."
+  },
+  {
+   "id": "60412a959f",
+   "es": "if I could",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "si pudiera"
+  },
+  {
+   "id": "ca04ce5ea6",
+   "es": "if she could",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "si pudiera"
+  },
+  {
+   "id": "37636947b3",
+   "es": "if he could",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "si pudiera"
+  },
+  {
+   "id": "d8cf0d9b54",
+   "es": "If I could, I would live near the sea.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Si pudiera, viviría cerca del mar."
+  },
+  {
+   "id": "417a90b300",
+   "es": "if it were, if I were",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "si fuera"
+  },
+  {
+   "id": "c135212b80",
+   "es": "if I were",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "si fuera"
+  },
+  {
+   "id": "79e00a0fe7",
+   "es": "if it were",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "si fuera"
+  },
+  {
+   "id": "a187d52218",
+   "es": "if I was",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "si fuera"
+  },
+  {
+   "id": "b2b00f0308",
+   "es": "if it was",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "si fuera"
+  },
+  {
+   "id": "2cb7d22ed8",
+   "es": "If I were you, I wouldn’t go.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Si yo fuera tú, no iría."
+  },
+  {
+   "id": "6a29d84fa2",
+   "es": "I would go",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "iría"
+  },
+  {
+   "id": "bf020eb604",
+   "es": "she would go",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "iría"
+  },
+  {
+   "id": "1804524a67",
+   "es": "he would go",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "iría"
+  },
+  {
+   "id": "a692e53fde",
+   "es": "I would go with you, but I have to work.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Iría contigo, pero tengo que trabajar."
+  },
+  {
+   "id": "22ed1e54e6",
+   "es": "I would do",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "haría"
+  },
+  {
+   "id": "1e660ad9c2",
+   "es": "I would make",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "haría"
+  },
+  {
+   "id": "b681dabcc5",
+   "es": "she would do",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "haría"
+  },
+  {
+   "id": "60d6c92380",
+   "es": "he would do",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "haría"
+  },
+  {
+   "id": "5aabfb8496",
+   "es": "I wouldn’t do that.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Yo no haría eso."
+  },
+  {
+   "id": "4b529ac375",
+   "es": "friendship",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la amistad"
+  },
+  {
+   "id": "dd13db8845",
+   "es": "the friendship",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la amistad"
+  },
+  {
+   "id": "3b25f60442",
+   "es": "Friendship is very important to me.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La amistad es muy importante para mí."
+  },
+  {
+   "id": "c0de60eb19",
+   "es": "to trust",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "confiar"
+  },
+  {
+   "id": "6b6058ad8a",
+   "es": "to rely on",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "confiar"
+  },
+  {
+   "id": "7f4c767022",
+   "es": "You can trust me.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Puedes confiar en mí."
+  },
+  {
+   "id": "0c3e015009",
+   "es": "respect",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el respeto"
+  },
+  {
+   "id": "a29e091bf2",
+   "es": "the respect",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el respeto"
+  },
+  {
+   "id": "9e64d3bf27",
+   "es": "With all due respect, I don’t agree.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Con todo respeto, no estoy de acuerdo."
+  },
+  {
+   "id": "309ab68b72",
+   "es": "Ventajas y desventajas",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "537e8ee530",
+   "es": "Give your opinion and weigh up the advantages and disadvantages of something.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "463167471c",
+   "es": "Opinar means to give an opinion: ¿quién quiere opinar? To weigh up a topic, list la ventaja (advantage) and la desventaja (disadvantage): both are feminine (las ventajas, las desventajas), and des- works like English dis-. Organize two arguments with por un lado… (on the one hand) and por otro lado… (on the other hand): por un lado opens the first argument and por otro lado the second, usually after a comma or a semicolon. Keep using what you learned in A2 to frame your opinion: creo que, me parece que, para mí. Pronunciation: v sounds exactly like b, and j is a strong breathy sound: ven-TA-ja.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b694c67f95",
+   "es": "On the one hand, the city is expensive; on the other hand, there is a lot of work.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Por un lado, la ciudad es cara; por otro lado, hay mucho trabajo."
+  },
+  {
+   "id": "04f44ba3e4",
+   "es": "One disadvantage of the countryside is that there are no cinemas.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Una desventaja del campo es que no hay cines."
+  },
+  {
+   "id": "7e3fab97eb",
+   "es": "You give your opinion and talk about la ventaja and la desventaja.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2e8418f9eb",
+   "es": "You organize two arguments with por un lado… por otro lado….",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ea33baf786",
+   "es": "What does “la ventaja” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4379105aca",
+   "es": "opinion",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8270f28241",
+   "es": "solution",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b8eddf59f9",
+   "es": "What does “opinar” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "454739e66e",
+   "es": "to agree",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "37b5cb8c41",
+   "es": "On the one hand, the apartment is cheap; on the other hand, it’s very far away.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Por un lado, el apartamento es barato; por otro lado, está muy lejos."
+  },
+  {
+   "id": "c7999fb83c",
+   "es": "The second argument is introduced by por otro lado. Por un lado only opens the first one, so it isn’t repeated.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "otro"
+  },
+  {
+   "id": "51eccab933",
+   "es": "The disadvantage of the countryside is that there are no cinemas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "La desventaja del campo es que no hay cines."
+  },
+  {
+   "id": "35f63ecc85",
+   "es": "Having no cinemas is a negative point: la desventaja. Des- gives the opposite meaning, like English dis-.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "desventaja"
+  },
+  {
+   "id": "bacec6952d",
+   "es": "I think the city has more advantages.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Creo que la ciudad tiene más ventajas."
+  },
+  {
+   "id": "763aafa2ff",
+   "es": "After más with something you can count, use the plural, as in English: más ventajas (more advantages).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ventajas"
+  },
+  {
+   "id": "34bb753f00",
+   "es": "My dad always wants to give his opinion.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi papá siempre quiere opinar."
+  },
+  {
+   "id": "04a1734fc4",
+   "es": "On the one hand, it’s cheap; on the other hand, it’s far away.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Por un lado, es barato; por otro lado, está lejos."
+  },
+  {
+   "id": "866dfd144b",
+   "es": "Name one advantage of the city (start with «Una ventaja es…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cuál es una ventaja de la ciudad?"
+  },
+  {
+   "id": "cc339f0694",
+   "es": "Estoy en contra · en cambio",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b1436d469f",
+   "es": "Say you are against something, contrast two points of view and talk about arguing and convincing.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d500136da5",
+   "es": "Estar en contra de means to be against something. Conjugate estar (estoy, estás, está en contra) and remember that de + el becomes del: estoy en contra del plan. En cambio contrasts two people or things (whereas, by contrast): mi hermano prefiere el campo; yo, en cambio, prefiero la ciudad. It often goes right after the second subject, between commas. Don’t mix it up with por otro lado, which adds a second argument to the same opinion. Discutir is a false friend: it usually means to argue (to have a disagreement), and only sometimes to discuss a topic calmly; context tells you which. Convencer means to convince: ¿Valeria te convenció? (did Valeria convince you?), ¡me convenciste! (you convinced me!). In Mexico and much of Latin America a direct “no” can sound rude, so people soften a disagreement: tienes razón, pero…",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c4160f4b68",
+   "es": "I’m against working on Sundays.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Estoy en contra de trabajar los domingos."
+  },
+  {
+   "id": "1fbaddd8aa",
+   "es": "Andrés prefers the countryside, whereas Paula prefers the city.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Andrés prefiere el campo; Paula, en cambio, prefiere la ciudad."
+  },
+  {
+   "id": "e800198755",
+   "es": "You say you are against something with estar en contra de.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "09b7a0e47c",
+   "es": "You contrast two points of view with en cambio and talk about discutir and convencer.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1293127f80",
+   "es": "What does “estar en contra” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cf5876e0e9",
+   "es": "to be right",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f068c2a219",
+   "es": "I’m against the plan.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Estoy en contra del plan."
+  },
+  {
+   "id": "d4721b3730",
+   "es": "Estar en contra is followed by de, and de + el always contracts to del, just as a + el becomes al.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "del"
+  },
+  {
+   "id": "994baede37",
+   "es": "My brother prefers the countryside; I, on the other hand, prefer the city.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi hermano prefiere el campo; yo, en cambio, prefiero la ciudad."
+  },
+  {
+   "id": "3cea0c52ba",
+   "es": "En cambio contrasts two people or things: mi hermano… yo, en cambio… En contra means against, and lado only works in por un lado / por otro lado.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "cambio"
+  },
+  {
+   "id": "785a60d436",
+   "es": "whereas, by contrast",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "en cambio"
+  },
+  {
+   "id": "6c54edffca",
+   "es": "In a Spanish class in Monterrey, the teacher and three students debate working from home.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u11-debate"
+  },
+  {
+   "id": "c8e1b1b157",
+   "es": "Profesora",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.b1-u11-debate"
+  },
+  {
+   "id": "d62ab489c5",
+   "es": "Paula",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.b1-u11-debate"
+  },
+  {
+   "id": "1a5e915bbe",
+   "es": "What is Andrés’s position on working from home?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u11-debate"
+  },
+  {
+   "id": "550e24d6b3",
+   "es": "He is against working from home all the time",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u11-debate"
+  },
+  {
+   "id": "14a5639d8b",
+   "es": "He wants to work from home every day",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2484b3e4e6",
+   "es": "He doesn’t have an opinion",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1c0461cf95",
+   "es": "He prefers to work on Sundays",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "58ff83a334",
+   "es": "Andrés says “por otro lado, te sientes muy solo. Yo estoy en contra de trabajar siempre desde casa”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u11-debate"
+  },
+  {
+   "id": "d58408e4c0",
+   "es": "According to Paula, what is the biggest disadvantage?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u11-debate"
+  },
+  {
+   "id": "c543549a2c",
+   "es": "You hardly talk to your team",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u11-debate"
+  },
+  {
+   "id": "6f2ab0fdfa",
+   "es": "You spend more money",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b3c7f4d8e0",
+   "es": "You have to take the bus",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6f2068b683",
+   "es": "You have less time for your family",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d648fc3b63",
+   "es": "Paula says “la desventaja más grande es que casi no hablas con tu equipo”: casi no means hardly.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u11-debate"
+  },
+  {
+   "id": "713294d66d",
+   "es": "My parents are against the trip.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mis padres están en contra del viaje."
+  },
+  {
+   "id": "02b2871432",
+   "es": "My sister, on the other hand, prefers the city.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mi hermana, en cambio, prefiere la ciudad."
+  },
+  {
+   "id": "2178309263",
+   "es": "Say that you are against it (use «estoy en contra»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Estás en contra de trabajar los sábados?"
+  },
+  {
+   "id": "2fc96114a6",
+   "es": "Si tuviera…, iría",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "02001f8984",
+   "es": "Imagine unreal situations with si + imperfect subjunctive and the conditional.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "58c9b22ec1",
+   "es": "To talk about something unreal or unlikely, use si + imperfect subjunctive, then the conditional: si tuviera dinero, iría a Italia (if I had money, I would go to Italy). The imperfect subjunctive comes from the ellos form of the preterite: tuvieron → tuviera, pudieron → pudiera, fueron → fuera, estuvieron → estuviera, vivieron → viviera. The yo and él / ella forms are the same (si yo tuviera, si ella tuviera); for tú, add -s: si tuvieras. The conditional adds -ía to the infinitive (viviría, trabajaría, iría), and a few verbs have an irregular stem: hacer → haría, tener → tendría, poder → podría; for tú, add -s again: harías, irías. Never use the conditional after si: si tuviera, not si tendría. Listen to the stress: tu-VIE-ra, pu-DIE-ra, but i-RÍ-a, ha-RÍ-a: the written accent keeps the i and the a in separate syllables.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d4471f834d",
+   "es": "If I had money, I would go to Italy.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Si tuviera dinero, iría a Italia."
+  },
+  {
+   "id": "d5ab5411b7",
+   "es": "If I could, I would work fewer hours.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Si pudiera, trabajaría menos horas."
+  },
+  {
+   "id": "a216d54c38",
+   "es": "You imagine unreal situations with si tuviera, si pudiera or si fuera + the conditional.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f33bf9837c",
+   "es": "You form the imperfect subjunctive from the preterite: tuvieron → tuviera.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "194b29d443",
+   "es": "If I had time, I would go to the gym.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Si tuviera tiempo, iría al gimnasio."
+  },
+  {
+   "id": "2fc8cf8692",
+   "es": "An unreal condition takes the imperfect subjunctive after si: si tuviera. The conditional (tendría) never goes after si, and si tengo is a real condition (si tengo tiempo, voy).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tuviera"
+  },
+  {
+   "id": "91f9ec7670",
+   "es": "If I lived near the sea, I would go to the beach every day.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Si viviera cerca del mar, iría a la playa todos los días."
+  },
+  {
+   "id": "933d1e7146",
+   "es": "Viviera follows the same pattern as tuviera: vivieron → viviera. After si, use it, not the conditional viviría (which goes in the other half) or the imperfect vivía.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "viviera"
+  },
+  {
+   "id": "713156c9d1",
+   "es": "What would you do if you had a month of vacation?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué harías si tuvieras un mes de vacaciones?"
+  },
+  {
+   "id": "b80e582cec",
+   "es": "For tú, the conditional adds -s: harías (you would do). Haría is the yo or él / ella form. Notice that tuviera also takes -s for tú: si tuvieras.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "harías"
+  },
+  {
+   "id": "1553519de0",
+   "es": "Three friends in Puebla imagine what they would do with a lot of money.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u11-premio"
+  },
+  {
+   "id": "339112d9d5",
+   "es": "What would Sofía do if she had a lot of money?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u11-premio"
+  },
+  {
+   "id": "52ee112bb2",
+   "es": "Travel to Italy with her whole family",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u11-premio"
+  },
+  {
+   "id": "67731eb750",
+   "es": "Buy a house in the countryside",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9063241a77",
+   "es": "Quit her job",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5d0a863a9a",
+   "es": "Sleep all day",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f52f1fd2cc",
+   "es": "Sofía says “Si tuviera mucho dinero, iría a Italia con toda mi familia”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u11-premio"
+  },
+  {
+   "id": "94519f54c9",
+   "es": "What would Sofía change about her job?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u11-premio"
+  },
+  {
+   "id": "8414b2768d",
+   "es": "She would work fewer hours",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u11-premio"
+  },
+  {
+   "id": "ab86f4c01a",
+   "es": "She would quit it",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "18bb171e6d",
+   "es": "She would work from home",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "15e6b1faa5",
+   "es": "She would ask for more money",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ba7b81e7e9",
+   "es": "She doesn’t want to quit (“No, me gusta mucho”), but says “si pudiera, trabajaría menos horas”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u11-premio"
+  },
+  {
+   "id": "2a047d75ec",
+   "es": "I would go with you if I had time.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Iría contigo si tuviera tiempo."
+  },
+  {
+   "id": "0edcc71358",
+   "es": "If she had time, she would go to the gym.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Si tuviera tiempo, iría al gimnasio."
+  },
+  {
+   "id": "3c04a9ccf7",
+   "es": "Say where you would go, for example to Italy (use «iría a…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Si pudieras vivir en otro país, ¿adónde irías?"
+  },
+  {
+   "id": "b4e37a370c",
+   "es": "Si yo fuera tú…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "75c594447f",
+   "es": "Give advice with si yo fuera tú and talk about friendship, trust and respect.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d1b48f1c2e",
+   "es": "Si yo fuera tú (if I were you) + the conditional is a gentle, very common way to give advice: si yo fuera tú, hablaría con él. Fuera comes from ser here (fueron → fuera), so it covers both “if I were” and “if it were”. You already know two other ways to say it: yo que tú and en tu lugar (en tu lugar, no iría). Confiar (to trust) needs en: confiar en alguien, puedes confiar en mí. In the present it has a written accent on the í: confío, confías, confía. La amistad (friendship) is feminine, like most nouns in -dad (la ciudad), while el respeto (respect) is masculine. With all due respect is con todo respeto, a polite way to introduce a disagreement.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a3ffe7ac7e",
+   "es": "You give advice with si yo fuera tú + the conditional.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bcfee006e4",
+   "es": "You talk about la amistad, el respeto and confiar en alguien.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1ce7323776",
+   "es": "What does “la amistad” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "686f746a95",
+   "es": "love",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a7edfbea3a",
+   "es": "If I were you, I would talk to Rodrigo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Si yo fuera tú, hablaría con Rodrigo."
+  },
+  {
+   "id": "3720a0ea3b",
+   "es": "Si yo fuera tú is the fixed way to say “if I were you”: after si, use the imperfect subjunctive fuera, not the conditional sería. Era is the imperfect indicative (I was / used to be).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fuera"
+  },
+  {
+   "id": "dc2ea8d05d",
+   "es": "After puedes, use the infinitive: puedes confiar. Confiar goes with en (confiar en alguien); convencer takes a, not en (convencer a alguien).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "confiar"
+  },
+  {
+   "id": "e8fee29c81",
+   "es": "Mateo writes to Carmen, who answers readers’ letters in an advice column.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u11-carta"
+  },
+  {
+   "id": "ad52f68550",
+   "es": "What is Mateo’s problem with Rodrigo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u11-carta"
+  },
+  {
+   "id": "192fe2c6e9",
+   "es": "Rodrigo always cancels their plans at the last minute",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u11-carta"
+  },
+  {
+   "id": "d0413f1ed3",
+   "es": "Rodrigo owes him money",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "db57c47e1b",
+   "es": "Rodrigo never answers his messages",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "609874ed99",
+   "es": "Rodrigo moved to another city",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e1c87008e2",
+   "es": "Mateo writes “Mi mejor amigo, Rodrigo, siempre cancela los planes en el último momento”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u11-carta"
+  },
+  {
+   "id": "73837e6d1d",
+   "es": "Why hasn’t Mateo talked to Rodrigo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u11-carta"
+  },
+  {
+   "id": "2b17003e66",
+   "es": "He doesn’t want to argue with him",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u11-carta"
+  },
+  {
+   "id": "e09294023e",
+   "es": "He is too busy at work",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ad093eaf81",
+   "es": "His sister told him not to",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "77e5a70071",
+   "es": "Rodrigo is angry with him",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7198ee5734",
+   "es": "He writes “Mi hermana dice que debería hablar con él, pero no quiero discutir”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u11-carta"
+  },
+  {
+   "id": "ff3ed546fd",
+   "es": "Carmen answers Mateo’s letter in her advice column.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u11-respuesta"
+  },
+  {
+   "id": "c26c3890ea",
+   "es": "What would Carmen do in Mateo’s place?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u11-respuesta"
+  },
+  {
+   "id": "e8c8e16253",
+   "es": "Talk to Rodrigo and tell him how he feels",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u11-respuesta"
+  },
+  {
+   "id": "d6f3e35301",
+   "es": "Stop seeing Rodrigo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "10d73917eb",
+   "es": "Wait and say nothing",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7dcf7258ee",
+   "es": "Ask Mateo’s sister for help",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a7de8cfba9",
+   "es": "Carmen writes “Si yo fuera tú, hablaría con Rodrigo y le diría cómo te sientes”: diría is the conditional of decir.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u11-respuesta"
+  },
+  {
+   "id": "3f928bcb55",
+   "es": "Say yes, they can trust you (use «puedes confiar en mí»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Puedo confiar en ti?"
+  },
+  {
+   "id": "fa2b32eebb",
+   "es": "¿Qué harías tú?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "4c9b0b54e6",
+   "es": "Defend an opinion with arguments, react politely to other opinions and imagine alternatives.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ce0444209a",
+   "es": "Now put it all together: present the topic, give arguments with por un lado… por otro lado…, compare with en cambio, take a position (estoy de acuerdo, estoy en contra) and imagine alternatives with si + imperfect subjunctive. In a discussion, react to the other person before you disagree: tienes razón, pero… or, more formally, con todo respeto… The si half can also go second, with no comma: iría si pudiera. In a hypothesis, the voice usually rises at the end of the si half and falls at the end of the sentence: si tuviera tiempo (↗), iría (↘).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1c0d3d7239",
+   "es": "You’re right, but if I were the boss, I wouldn’t do that.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Tienes razón, pero si yo fuera el jefe, no haría eso."
+  },
+  {
+   "id": "bf3993c6fb",
+   "es": "On the one hand, I love the city; on the other hand, if I could, I would live in the countryside.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Por un lado, me encanta la ciudad; por otro lado, si pudiera, viviría en el campo."
+  },
+  {
+   "id": "b2a7b7eef8",
+   "es": "You defend an opinion with arguments and connectors.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ee1717ca04",
+   "es": "You disagree politely and imagine what you would do in a different situation.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e1ea6b6215",
+   "es": "Three people answer a question in an online forum.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u11-foro"
+  },
+  {
+   "id": "729c793fa0",
+   "es": "Why does Valeria prefer the city?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u11-foro"
+  },
+  {
+   "id": "e85d666292",
+   "es": "There is work, there are cinemas and museums",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u11-foro"
+  },
+  {
+   "id": "c0ea6b6d6b",
+   "es": "It is quiet",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ef7089aaed",
+   "es": "People trust their neighbors",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ea6ff75e80",
+   "es": "It is cheaper",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b8a3c2cf67",
+   "es": "Valeria writes “la ciudad tiene más ventajas: hay trabajo, cines y museos”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u11-foro"
+  },
+  {
+   "id": "978c5c7e9c",
+   "es": "What does Andrés like about his town?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u11-foro"
+  },
+  {
+   "id": "52ce613942",
+   "es": "You can trust your neighbors",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u11-foro"
+  },
+  {
+   "id": "e1cea15523",
+   "es": "There is a lot of work",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c6e8fa1efc",
+   "es": "There are many cinemas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e94ff82bd9",
+   "es": "It is near the sea",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "061bcf7e21",
+   "es": "Andrés is against city life because of the noise and stress, and writes “En mi pueblo, puedes confiar en tus vecinos”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u11-foro"
+  },
+  {
+   "id": "1c3fa98b6e",
+   "es": "What would Paula need to move to the countryside?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u11-foro"
+  },
+  {
+   "id": "64c61a07f6",
+   "es": "A job she could do from home",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u11-foro"
+  },
+  {
+   "id": "503a6f1711",
+   "es": "More dogs",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8fb74ff3a3",
+   "es": "A bigger house in the city",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cc86c9216b",
+   "es": "Her family’s permission",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "91d355703f",
+   "es": "Paula writes “Si tuviera un trabajo desde casa, me iría mañana”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u11-foro"
+  },
+  {
+   "id": "a830a97af6",
+   "es": "According to Carmen, what is a friendship without respect?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u11-respuesta"
+  },
+  {
+   "id": "a98edf1877",
+   "es": "It isn’t really a friendship",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u11-respuesta"
+  },
+  {
+   "id": "11b6c115a9",
+   "es": "The best kind of friendship",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "94bf23a57d",
+   "es": "A normal friendship",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2b311bf84c",
+   "es": "A problem that is easy to fix",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "05439e8739",
+   "es": "Carmen writes “una amistad sin respeto no es una amistad”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u11-respuesta"
+  },
+  {
+   "id": "6444d9499a",
+   "es": "What would Diego do with a lot of money?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u11-premio"
+  },
+  {
+   "id": "4f67a7cf04",
+   "es": "Nothing: he would sleep all day",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u11-premio"
+  },
+  {
+   "id": "3ccf551a08",
+   "es": "Travel to Italy",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "00a9d9e419",
+   "es": "Live in the countryside",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9af82c8d2a",
+   "es": "Work fewer hours",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e3906c0694",
+   "es": "Diego says “Yo no haría nada. ¡Dormiría todo el día!”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u11-premio"
+  },
+  {
+   "id": "01d29e7158",
+   "es": "What does Andrés propose at the end of the debate?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u11-debate"
+  },
+  {
+   "id": "79008aa719",
+   "es": "Working two days at home and three at the office",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u11-debate"
+  },
+  {
+   "id": "0e7f27c16c",
+   "es": "Working from home every day",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "026f2f24e4",
+   "es": "Working only at the office",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fe77c76a3e",
+   "es": "Working on Saturdays",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a9102ad98b",
+   "es": "When the teacher asks “¿Valeria te convenció?”, Andrés says “Un poco. Creo que lo mejor es trabajar dos días en casa y tres en la oficina”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u11-debate"
+  },
+  {
+   "id": "358629a928",
+   "es": "You’ve convinced me: now I agree with you.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Me convenciste: ahora estoy de acuerdo contigo."
+  },
+  {
+   "id": "4319b1d1bd",
+   "es": "Convenciste is the tú form of the preterite of convencer: me convenciste (you convinced me). After me you need a conjugated verb, not an infinitive.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "convenciste"
+  },
+  {
+   "id": "40c70a9dac",
+   "es": "If I could, I would live in the countryside.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Si pudiera, viviría en el campo."
+  },
+  {
+   "id": "e476a769c4",
+   "es": "Say what you would do, for example go to Oaxaca (use «iría» or «haría»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué harías si tuvieras un mes libre?"
+  },
+  {
+   "id": "59207ca143",
+   "es": "Give your opinion on a topic (working from home, living in the city or the countryside, cell phones at the table…). Give one argument on each side with por un lado / por otro lado, take a position and say what you would do if things were different (si tuviera…, si pudiera…).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "79edfdab55",
+   "es": "You give a first argument with por un lado",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "6d0da3e6ea",
+   "es": "You give a second argument with por otro lado or en cambio",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "a087be2fb4",
+   "es": "You imagine an unreal situation with si + tuviera, pudiera, fuera, estuviera…",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "9009c97d5c",
+   "es": "You say what you would do with the conditional (iría, haría, sería, trabajaría…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "06a41d99e9",
+   "es": "I open my first argument with por un lado and the second with por otro lado.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "480fe0e706",
+   "es": "After si I use the imperfect subjunctive (tuviera, pudiera, fuera), never the conditional.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "de8c03bc0e",
+   "es": "I say what I would do with the conditional: iría, haría, trabajaría.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "es.stim.b1-u11-debate": {
+   "setting": "In a Spanish class in Monterrey, the teacher and three students debate working from home.",
+   "lines": [
+    "Profesora: Hoy vamos a discutir un tema: trabajar desde casa. ¿Quién quiere opinar primero?",
+    "Valeria: Yo. Por un lado, trabajar desde casa tiene muchas ventajas: no tienes que tomar el autobús y es más barato.",
+    "Andrés: Tienes razón, pero por otro lado, te sientes muy solo. Yo estoy en contra de trabajar siempre desde casa.",
+    "Paula: Para mí, la desventaja más grande es que casi no hablas con tu equipo.",
+    "Valeria: En cambio, en casa tengo más tiempo para mi familia y para hacer ejercicio.",
+    "Profesora: Muy bien. Andrés, ¿Valeria te convenció?",
+    "Andrés: Un poco. Creo que lo mejor es trabajar dos días en casa y tres en la oficina.",
+    "Paula: ¡Estoy de acuerdo! Es la mejor solución."
+   ]
+  },
+  "es.stim.b1-u11-premio": {
+   "setting": "Three friends in Puebla imagine what they would do with a lot of money.",
+   "lines": [
+    "Diego: Oye, Sofía, si tuvieras mucho dinero, ¿qué harías?",
+    "Sofía: Si tuviera mucho dinero, iría a Italia con toda mi familia.",
+    "Diego: ¿Y tu trabajo? ¿Lo dejarías?",
+    "Sofía: No, me gusta mucho. Pero si pudiera, trabajaría menos horas.",
+    "Nico: Yo viviría en el campo, cerca del mar, en una casa grande.",
+    "Diego: Yo no haría nada. ¡Dormiría todo el día!",
+    "Nico: Si yo fuera tú, iría a Italia con Sofía. ¡Es un plan mucho mejor!"
+   ]
+  },
+  "es.stim.b1-u11-carta": {
+   "setting": "Mateo writes to Carmen, who answers readers’ letters in an advice column.",
+   "lines": [
+    "Querida Carmen:",
+    "Mi mejor amigo, Rodrigo, siempre cancela los planes en el último momento.",
+    "Por un lado, él trabaja mucho; por otro lado, ya no puedo confiar en él.",
+    "Mi hermana dice que debería hablar con él, pero no quiero discutir.",
+    "Su amistad es muy importante para mí.",
+    "Si tú estuvieras en mi lugar, ¿qué harías?"
+   ]
+  },
+  "es.stim.b1-u11-respuesta": {
+   "setting": "Carmen answers Mateo’s letter in her advice column.",
+   "lines": [
+    "Querido Mateo:",
+    "Gracias por confiar en mí.",
+    "Para mí, una amistad sin respeto no es una amistad.",
+    "Si yo fuera tú, hablaría con Rodrigo y le diría cómo te sientes.",
+    "Por un lado, él tiene mucho trabajo; por otro lado, tu tiempo también es importante.",
+    "Si es un buen amigo, no va a cancelar más planes.",
+    "Mucha suerte."
+   ]
+  },
+  "es.stim.b1-u11-foro": {
+   "setting": "Three people answer a question in an online forum.",
+   "lines": [
+    "Valeria, de Ciudad de México: Para mí, la ciudad tiene más ventajas: hay trabajo, cines y museos.",
+    "En cambio, en el campo casi no hay nada que hacer.",
+    "Andrés, de Oaxaca: No estoy de acuerdo. Yo vivo en un pueblo y estoy en contra de la vida en la ciudad: hay mucho ruido y mucho estrés.",
+    "En mi pueblo, puedes confiar en tus vecinos.",
+    "Paula, de Lima: Por un lado, me encanta la ciudad; por otro lado, si pudiera, viviría en el campo con mis perros.",
+    "Si tuviera un trabajo desde casa, me iría mañana."
+   ]
+  }
+ }
+}

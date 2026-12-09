@@ -1,0 +1,1372 @@
+{
+ "unit": "a1-u11",
+ "level": "A1",
+ "titleTarget": "Gustos y tiempo libre",
+ "strings": [
+  {
+   "id": "c8b96beb7e",
+   "es": "Likes and free time",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Gustos y tiempo libre"
+  },
+  {
+   "id": "2d0c50f785",
+   "es": "Say what you like, love, hate and prefer with me gusta, me gustan, me encanta, odio and prefiero, and talk about sports, music and free time with jugar, tocar and salir.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "9268d5c873",
+   "es": "You can say what you like and don’t like, ask a friend about their likes, and talk about your hobbies, the sports you play and what you do in your free time.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "966a459f70",
+   "es": "Gustar: me gusta, me gustan · jugar and tocar",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "f44bc5575b",
+   "es": "Gustar works “backwards”: the thing you like is the subject. Me gusta + one thing or a verb in the infinitive (me gusta la música, me gusta leer); me gustan + several things (me gustan los gatos). Keep the article: me gusta el fútbol, not me gusta fútbol. To ask a friend: ¿te gusta…? For he or she: le gusta. Me encanta (I love) works the same way. Odio (I hate) and prefiero (I prefer) are normal verbs. Preferir changes e to ie in yo, tú and él / ella / usted: prefiero, prefieres, prefiere. Jugar changes u to ue in the same persons: juego, juegas, juega (but nosotros jugamos). Play a sport is jugar al (a + el) fútbol (in Mexico you will also hear jugar fútbol), and play an instrument is tocar: toco la guitarra, ¿tocas la guitarra?",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "cda3686eaa",
+   "es": "I like music. I like cats.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Me gusta la música. Me gustan los gatos."
+  },
+  {
+   "id": "cd24e70e0f",
+   "es": "Do you like dancing? — Yes, I love it.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Te gusta bailar? — Sí, me encanta."
+  },
+  {
+   "id": "b4c68f12ae",
+   "es": "I play football and I play the guitar.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Juego al fútbol y toco la guitarra."
+  },
+  {
+   "id": "3f91c4de5f",
+   "es": "I like",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "me gusta"
+  },
+  {
+   "id": "22c4379059",
+   "es": "I like music.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Me gusta la música."
+  },
+  {
+   "id": "0344d28d35",
+   "es": "I love",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "me encanta"
+  },
+  {
+   "id": "285de8d959",
+   "es": "I really like",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "me encanta"
+  },
+  {
+   "id": "b6888d40f6",
+   "es": "I love coffee.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Me encanta el café."
+  },
+  {
+   "id": "c8e0df3b8e",
+   "es": "I hate",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "odio"
+  },
+  {
+   "id": "c5ed53a305",
+   "es": "I hate milk.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Odio la leche."
+  },
+  {
+   "id": "4ed8d18bc5",
+   "es": "I prefer",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "prefiero"
+  },
+  {
+   "id": "0b848d5bac",
+   "es": "I prefer tea.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Prefiero el té."
+  },
+  {
+   "id": "7974e5f020",
+   "es": "do you like?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "¿te gusta?"
+  },
+  {
+   "id": "105f5138c9",
+   "es": "do you like it?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "¿te gusta?"
+  },
+  {
+   "id": "21d010d895",
+   "es": "Do you like football?",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "¿Te gusta el fútbol?"
+  },
+  {
+   "id": "ec450786e2",
+   "es": "sport",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el deporte"
+  },
+  {
+   "id": "1cb542228c",
+   "es": "sports",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el deporte"
+  },
+  {
+   "id": "8cd4c53768",
+   "es": "the sport",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el deporte"
+  },
+  {
+   "id": "dc08b4f3ee",
+   "es": "I don’t like sport.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "No me gusta el deporte."
+  },
+  {
+   "id": "80f189984e",
+   "es": "music",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "la música"
+  },
+  {
+   "id": "9cea924d43",
+   "es": "the music",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la música"
+  },
+  {
+   "id": "78ac37aa37",
+   "es": "I listen to music every day.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Escucho música todos los días."
+  },
+  {
+   "id": "6382deaf1f",
+   "es": "football",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el fútbol"
+  },
+  {
+   "id": "8f27f432fc",
+   "es": "soccer",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el fútbol"
+  },
+  {
+   "id": "f9693e226d",
+   "es": "I play football on Saturdays.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Juego al fútbol los sábados."
+  },
+  {
+   "id": "78489a3219",
+   "es": "the guitar",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "la guitarra"
+  },
+  {
+   "id": "2e7a564f71",
+   "es": "My brother plays the guitar.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Mi hermano toca la guitarra."
+  },
+  {
+   "id": "3909c2f0b1",
+   "es": "to read",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "leer"
+  },
+  {
+   "id": "928ce13f2c",
+   "es": "I like reading.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Me gusta leer."
+  },
+  {
+   "id": "6089ce7ebc",
+   "es": "to dance",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "bailar"
+  },
+  {
+   "id": "304a6e6336",
+   "es": "I love dancing salsa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Me encanta bailar salsa."
+  },
+  {
+   "id": "c23ae7782d",
+   "es": "to travel",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "viajar"
+  },
+  {
+   "id": "cd29466c28",
+   "es": "I want to travel to Italy.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Quiero viajar a Italia."
+  },
+  {
+   "id": "a946373850",
+   "es": "to cook",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "cocinar"
+  },
+  {
+   "id": "808290ec2b",
+   "es": "I like cooking with my mom.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Me gusta cocinar con mi mamá."
+  },
+  {
+   "id": "6ffb153912",
+   "es": "I play",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "juego"
+  },
+  {
+   "id": "d94bb60492",
+   "es": "I play football with my friends.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Juego al fútbol con mis amigos."
+  },
+  {
+   "id": "24237e96e5",
+   "es": "to play",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "jugar"
+  },
+  {
+   "id": "77fe47fe0f",
+   "es": "Do you like playing football?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Te gusta jugar al fútbol?"
+  },
+  {
+   "id": "d440a63a20",
+   "es": "not at all",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "para nada"
+  },
+  {
+   "id": "4d80cddb82",
+   "es": "I don’t like it at all.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "No me gusta para nada."
+  },
+  {
+   "id": "7330059355",
+   "es": "free time",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "el tiempo libre"
+  },
+  {
+   "id": "2d9c4c7322",
+   "es": "spare time",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el tiempo libre"
+  },
+  {
+   "id": "6b8114106a",
+   "es": "In my free time I read.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "En mi tiempo libre leo."
+  },
+  {
+   "id": "0695b563ac",
+   "es": "with",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "con"
+  },
+  {
+   "id": "8ef1868427",
+   "es": "I go to the cinema with Ana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Voy al cine con Ana."
+  },
+  {
+   "id": "b4e4d54a2c",
+   "es": "to go out",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "salir"
+  },
+  {
+   "id": "07d38715c5",
+   "es": "I like going out on Fridays.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Me gusta salir los viernes."
+  },
+  {
+   "id": "14a20a7c7a",
+   "es": "Me gusta…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6b8fdcd8cd",
+   "es": "Say what you like and don’t like, and ask a friend.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e8ac29998d",
+   "es": "To say you like something: me gusta + the thing, with its article: me gusta la música, me gusta el fútbol (English drops the article; Spanish keeps it). To say you don’t: no me gusta. To ask a friend: ¿te gusta…? A strong no: no me gusta para nada (I don’t like it at all). The g in gusta is hard, like the g in go.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1f99a0a4e2",
+   "es": "Do you like football? — No, not at all.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Te gusta el fútbol? — No, para nada."
+  },
+  {
+   "id": "5190cd406b",
+   "es": "You say what you like with me gusta + el / la + noun.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fbe5c360f3",
+   "es": "You ask a friend ¿te gusta…? and answer no, para nada.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5d7ac03645",
+   "es": "What does “me gusta” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8326081116",
+   "es": "What does “la música” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "dbcd3d2850",
+   "es": "Spanish keeps the article after gustar: me gusta la música (not me gusta música). Música is feminine, so la.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "la"
+  },
+  {
+   "id": "1fd5bd177e",
+   "es": "Do you like sport?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Te gusta el deporte?"
+  },
+  {
+   "id": "d31f00cf7b",
+   "es": "To ask a friend if they like something: ¿te gusta…? Gusto appears in mucho gusto, but it is not the form you need here.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "gusta"
+  },
+  {
+   "id": "57419644ef",
+   "es": "Say that you like it a lot (e.g. «Sí, me gusta mucho.»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Te gusta la música?"
+  },
+  {
+   "id": "11ea520f59",
+   "es": "Me gustan, me encanta, odio",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "db29ed8bb3",
+   "es": "Talk about things you like in the plural, and say you love or hate something.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "aa8a001f09",
+   "es": "When you like several things, gustar goes plural: me gustan los perros. Me encanta (I love) works the same way: me encanta el café, me encantan los libros. Odio (I hate) is a normal verb: odio el té. For he or she, use le: a mi papá le gusta el fútbol. Listen to the end of the word: gusta or gustan.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0834dc8075",
+   "es": "I like dogs.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Me gustan los perros."
+  },
+  {
+   "id": "33904fc1d0",
+   "es": "I love coffee, but I hate tea.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Me encanta el café, pero odio el té."
+  },
+  {
+   "id": "e1e9b8a700",
+   "es": "You use me gustan and me encantan with plural things.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1c393a98a1",
+   "es": "You say you hate something with odio.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "717de0e560",
+   "es": "What does “me encanta” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f509107046",
+   "es": "I like cats.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Me gustan los gatos."
+  },
+  {
+   "id": "58714fb6dd",
+   "es": "Los gatos is plural, so the verb is plural too: me gustan los gatos. With one thing: me gusta el gato.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "gustan"
+  },
+  {
+   "id": "1accf3e8a2",
+   "es": "What does “odio” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bfcccf7ea1",
+   "es": "My dad likes football.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A mi papá le gusta el fútbol."
+  },
+  {
+   "id": "ad21550ebc",
+   "es": "For he or she: le gusta. El fútbol is one thing, so gusta, not gustan.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "gusta"
+  },
+  {
+   "id": "4903bf3610",
+   "es": "I hate vegetables.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Odio las verduras."
+  },
+  {
+   "id": "3b7b92af9e",
+   "es": "Spanish uses the article when you talk about things in general: odio las verduras. Verduras is feminine plural, so las.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "las"
+  },
+  {
+   "id": "0009ac7da5",
+   "es": "I love books.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Me encantan los libros."
+  },
+  {
+   "id": "89005c0e95",
+   "es": "I like cats, but I hate dogs.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Me gustan los gatos, pero odio los perros."
+  },
+  {
+   "id": "c6005974e4",
+   "es": "Me gusta leer",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "0112a347fb",
+   "es": "Talk about free-time activities with me gusta + a verb.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "95b702142a",
+   "es": "To say you like doing something, use the infinitive (the basic form of the verb, ending in -ar, -er or -ir) and always gusta, never gustan: me gusta leer, me gusta bailar y cocinar. English uses the -ing form (I like reading); Spanish uses the infinitive. Your free time is el tiempo libre. Every country has its dances: salsa in Cali, tango in Buenos Aires, cumbia almost everywhere.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6c4667f496",
+   "es": "In my free time I love dancing.",
+   "kinds": [
+    "example"
+   ],
+   "target": "En mi tiempo libre me encanta bailar."
+  },
+  {
+   "id": "5e9c0af2f9",
+   "es": "You say what you like doing with me gusta + infinitive.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a453ef2493",
+   "es": "You talk about your free time: en mi tiempo libre…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ed835bff93",
+   "es": "What does “leer” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1772aa6bf4",
+   "es": "I like dancing and cooking.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Me gusta bailar y cocinar."
+  },
+  {
+   "id": "61af7a4f20",
+   "es": "With verbs, gustar is always singular, even with two of them: me gusta bailar y cocinar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "gusta"
+  },
+  {
+   "id": "65f09887e0",
+   "es": "What does “el tiempo libre” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bedcf92cea",
+   "es": "In my free time I like reading.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "En mi tiempo libre me gusta leer."
+  },
+  {
+   "id": "1f6c0ae905",
+   "es": "Two friends talk about what they like doing in their free time.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u11-tiempo-libre"
+  },
+  {
+   "id": "23dc5b5562",
+   "es": "How does Mateo feel about reading?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u11-tiempo-libre"
+  },
+  {
+   "id": "d39cc4ddca",
+   "es": "He loves it",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u11-tiempo-libre"
+  },
+  {
+   "id": "00251caefe",
+   "es": "He hates it",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0278ea4503",
+   "es": "He doesn’t like it at all",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d849c19798",
+   "es": "He prefers dancing",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a2a9373b08",
+   "es": "Ana asks “¿te gusta leer?” and Mateo answers “Sí, me encanta”: yes, I love it.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u11-tiempo-libre"
+  },
+  {
+   "id": "75d2661944",
+   "es": "What does Ana love doing?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u11-tiempo-libre"
+  },
+  {
+   "id": "9879cda2fe",
+   "es": "Dancing",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u11-tiempo-libre"
+  },
+  {
+   "id": "463816d070",
+   "es": "Reading",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d3bdb65e5d",
+   "es": "Cooking",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0d05eabc25",
+   "es": "Travelling",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d6ea4039e5",
+   "es": "Ana says “Me encanta bailar”, and she dances salsa on Fridays.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u11-tiempo-libre"
+  },
+  {
+   "id": "b1ae52b1c4",
+   "es": "I like cooking.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Me gusta cocinar."
+  },
+  {
+   "id": "6856c96f06",
+   "es": "Say yes, you love it (e.g. «Sí, me encanta.»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Te gusta viajar?"
+  },
+  {
+   "id": "a17ea0b34f",
+   "es": "Juego al fútbol",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "605bce6af0",
+   "es": "Say which sports and instruments you play, with jugar and tocar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "39f681a32c",
+   "es": "English “play” is two verbs in Spanish: jugar for games and sports (juego al fútbol: a + el becomes al) and tocar for instruments (toco la guitarra). Jugar changes u to ue: yo juego, tú juegas, él / ella / usted juega (only nosotros keeps the u: jugamos). In Mexico people often drop the al: juego fútbol. Pronunciation: in guitarra the u is silent and the g is hard, like the g in give; the j in juego and jugar sounds like a strong English h.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "28ed69c223",
+   "es": "I play football on Sundays.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Juego al fútbol los domingos."
+  },
+  {
+   "id": "a2415feeb8",
+   "es": "My sister plays the guitar.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mi hermana toca la guitarra."
+  },
+  {
+   "id": "a4303e313c",
+   "es": "You play sports with jugar al… (juego, tú juegas).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "00a47d9c90",
+   "es": "You play instruments with tocar: toco la guitarra.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8b67f5325f",
+   "es": "What does “jugar” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a68c9a01b8",
+   "es": "With yo, jugar becomes juego (u → ue). Juegas is for tú and juega for él, ella or usted.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "juego"
+  },
+  {
+   "id": "47b1e501e6",
+   "es": "Do you play football?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Tú juegas al fútbol?"
+  },
+  {
+   "id": "70e8f86235",
+   "es": "With tú: juegas. The u changes to ue, as in juego: yo juego, tú juegas, usted juega.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "juegas"
+  },
+  {
+   "id": "d675dcd901",
+   "es": "For instruments Spanish uses tocar, not jugar: toca la guitarra. Toco is for yo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "toca"
+  },
+  {
+   "id": "1640b9a6d7",
+   "es": "Martín asks Sofía about football and music.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u11-futbol"
+  },
+  {
+   "id": "30cf018cfe",
+   "es": "What instrument does Sofía play?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u11-futbol"
+  },
+  {
+   "id": "d117ec1d93",
+   "es": "The guitar",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u11-futbol"
+  },
+  {
+   "id": "bcf8822b64",
+   "es": "The piano",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ee9aa6b195",
+   "es": "The drums",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e97eec1f3d",
+   "es": "She doesn’t play an instrument",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3ba67dc415",
+   "es": "Sofía says “toco la guitarra todos los días”: I play the guitar every day.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u11-futbol"
+  },
+  {
+   "id": "da01dba063",
+   "es": "When does Martín play football?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u11-futbol"
+  },
+  {
+   "id": "7ab9aa24a7",
+   "es": "On Saturdays",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u11-futbol"
+  },
+  {
+   "id": "c4e42b974c",
+   "es": "Every day",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "249668adfc",
+   "es": "On Sundays",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "14548d5a46",
+   "es": "He doesn’t play football",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "49cc1f7c0a",
+   "es": "Martín says “Yo juego al fútbol los sábados”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u11-futbol"
+  },
+  {
+   "id": "f208eb8579",
+   "es": "I play football with my brother.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Juego al fútbol con mi hermano."
+  },
+  {
+   "id": "0e3f284676",
+   "es": "Say yes, you play on Sundays (e.g. «Sí, juego los domingos.»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Juegas al fútbol?"
+  },
+  {
+   "id": "84df8bd5c7",
+   "es": "Prefiero salir",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c2b0dcefc0",
+   "es": "Say what you prefer, talk about going out with friends, and understand a post.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "90375c88e9",
+   "es": "Prefiero (I prefer) changes e to ie, and so does the tú form: yo prefiero, tú prefieres, él / ella / usted prefiere. To ask a friend: ¿prefieres el té o el café? Salir is to go out: salir con amigos (con = with). In many Spanish-speaking cities, from Madrid to Bogotá, people go out with friends late, especially on Fridays and Saturdays.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "dcab6f09e3",
+   "es": "I prefer going out with my friends.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Prefiero salir con mis amigos."
+  },
+  {
+   "id": "d320d119d7",
+   "es": "Do you prefer tea or coffee?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "¿Prefieres el té o el café?"
+  },
+  {
+   "id": "7ff2c6a2a8",
+   "es": "You say what you prefer with prefiero and ask a friend ¿prefieres…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5cc0f43a9c",
+   "es": "You talk about going out with friends: salir con amigos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "04a4fc1999",
+   "es": "What does “prefiero” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a5945dfbff",
+   "es": "What does “salir” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "60580a76db",
+   "es": "With tú: prefieres, with the same e → ie change as prefiero. Prefiero is for yo and prefiere for usted.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "prefieres"
+  },
+  {
+   "id": "216d27e43e",
+   "es": "Diego writes a short post about his free time.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u11-diego"
+  },
+  {
+   "id": "f67acfaa99",
+   "es": "What does Diego love doing in his free time?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u11-diego"
+  },
+  {
+   "id": "644d9e46bc",
+   "es": "Cooking and travelling",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u11-diego"
+  },
+  {
+   "id": "dbd66f1c4b",
+   "es": "Playing football",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f7906f00e1",
+   "es": "Reading and dancing",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f648ba575d",
+   "es": "Playing the guitar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2adca4d5a2",
+   "es": "He writes “En mi tiempo libre me encanta cocinar y viajar”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u11-diego"
+  },
+  {
+   "id": "8e03a4c0f5",
+   "es": "What does Diego think of football?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u11-diego"
+  },
+  {
+   "id": "a8638b31c3",
+   "es": "He plays it on Fridays",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8aeaf2875f",
+   "es": "He prefers it to cooking",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9d9b6a6022",
+   "es": "He writes “No me gustan los deportes: odio el fútbol”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u11-diego"
+  },
+  {
+   "id": "c049d2fdc0",
+   "es": "What does Diego prefer doing on Fridays?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u11-diego"
+  },
+  {
+   "id": "372d25b738",
+   "es": "Going out with his friends",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u11-diego"
+  },
+  {
+   "id": "e40be4dd30",
+   "es": "Cooking with his family",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1280762ed6",
+   "es": "Watching football",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "41e5a4e20b",
+   "es": "Staying at home",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "93fd378807",
+   "es": "He writes “Prefiero salir con mis amigos los viernes”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u11-diego"
+  },
+  {
+   "id": "82e8da8784",
+   "es": "I like going out with my friends.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Me gusta salir con mis amigos."
+  },
+  {
+   "id": "371ebd4de4",
+   "es": "Say you don’t like it at all (e.g. «No, no me gusta para nada.»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Te gusta el fútbol?"
+  },
+  {
+   "id": "bbfb937734",
+   "es": "Your free time",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "6ca498828e",
+   "es": "Say what you like and don’t like doing in your free time. Remember: me gusta el fútbol (with the article), me gustan los libros (plural).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "d38ffb8a4d",
+   "es": "You say what you like (me gusta, me encanta, prefiero…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "0010f1c634",
+   "es": "You mention an activity (jugar al fútbol, leer, bailar, viajar…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "e3922a96a2",
+   "es": "I use me gusta with one thing or a verb, and me gustan with plural things.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "e3301941e1",
+   "es": "I keep the article: me gusta el fútbol.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "es.stim.a1-u11-tiempo-libre": {
+   "setting": "Two friends talk about what they like doing in their free time.",
+   "lines": [
+    "Ana: Mateo, ¿te gusta leer?",
+    "Mateo: Sí, me encanta. Leo todos los días.",
+    "Ana: A mí no me gusta para nada. Me encanta bailar.",
+    "Mateo: ¿Bailas salsa?",
+    "Ana: Sí, los viernes."
+   ]
+  },
+  "es.stim.a1-u11-futbol": {
+   "setting": "Martín asks Sofía about football and music.",
+   "lines": [
+    "Martín: Sofía, ¿te gusta el fútbol?",
+    "Sofía: No, para nada. Me gusta la música.",
+    "Martín: ¿Tocas la guitarra?",
+    "Sofía: Sí, toco la guitarra todos los días. ¿Y tú?",
+    "Martín: Yo juego al fútbol los sábados."
+   ]
+  },
+  "es.stim.a1-u11-diego": {
+   "setting": "Diego writes a short post about his free time.",
+   "lines": [
+    "¡Hola! Me llamo Diego y vivo en Cali.",
+    "En mi tiempo libre me encanta cocinar y viajar.",
+    "No me gustan los deportes: odio el fútbol.",
+    "Prefiero salir con mis amigos los viernes."
+   ]
+  }
+ }
+}

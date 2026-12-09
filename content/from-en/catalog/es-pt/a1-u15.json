@@ -1,0 +1,1234 @@
+{
+ "unit": "a1-u15",
+ "level": "A1",
+ "titleTarget": "Fechas y cumpleaños",
+ "strings": [
+  {
+   "id": "d178e81ede",
+   "es": "Months and dates",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Fechas y cumpleaños"
+  },
+  {
+   "id": "c643761eec",
+   "es": "Learn the months, say and ask the date, talk about birthdays and say when and where you were born.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "de815364cb",
+   "es": "You can say the months and the date, ask what the date is, talk about birthdays and say when and where you were born.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "6950a1fa04",
+   "es": "Dates: el + number + de + month",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "c9380da604",
+   "es": "Months are written with a lowercase letter: enero, julio, diciembre. In a month = en + month: en diciembre. A date is el + number + de + month, with the day first: el 9 de julio (July 9). For the first day of the month most of Latin America says el primero (el primero de mayo); in Spain and some other places people say el uno. To ask the date: ¿qué fecha es hoy? — Hoy es el 20 de junio. To ask a friend about their birthday: ¿cuándo es tu cumpleaños? — Es el 3 de marzo. Nací means I was born: nací el 3 de marzo, nací en Bogotá (he or she was born: nació; you were born, with tú: naciste — ¿cuándo naciste?). The months don’t tell you the season everywhere: diciembre is summer in Chile and Argentina, but winter in Mexico and Spain.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "648f92ee1f",
+   "es": "Today is July 9.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Hoy es el 9 de julio."
+  },
+  {
+   "id": "db7a3a9d52",
+   "es": "I was born on March 1.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Nací el primero de marzo."
+  },
+  {
+   "id": "8c3ed274d0",
+   "es": "My birthday is in December.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mi cumpleaños es en diciembre."
+  },
+  {
+   "id": "37082e68df",
+   "es": "January",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "enero"
+  },
+  {
+   "id": "f28fb97351",
+   "es": "My birthday is in January.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi cumpleaños es en enero."
+  },
+  {
+   "id": "c877c6ff40",
+   "es": "February",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "febrero"
+  },
+  {
+   "id": "24a5ca8395",
+   "es": "February is a short month.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Febrero es un mes corto."
+  },
+  {
+   "id": "9d95a2cf0d",
+   "es": "March",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "marzo"
+  },
+  {
+   "id": "6ea75758d5",
+   "es": "I was born on March 3.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Nací el 3 de marzo."
+  },
+  {
+   "id": "4afe6ea150",
+   "es": "April",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "abril"
+  },
+  {
+   "id": "9fec5aab42",
+   "es": "In April I study a lot.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "En abril estudio mucho."
+  },
+  {
+   "id": "8c78fe5b99",
+   "es": "May",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "mayo"
+  },
+  {
+   "id": "13747f5e79",
+   "es": "May 10 is Mother’s Day in Mexico.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El 10 de mayo es el Día de la Madre en México."
+  },
+  {
+   "id": "d5808c0e0a",
+   "es": "June",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "junio"
+  },
+  {
+   "id": "bddfac1ad0",
+   "es": "In June I have a lot of work.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "En junio tengo mucho trabajo."
+  },
+  {
+   "id": "e9cf7a1ca4",
+   "es": "July",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "julio"
+  },
+  {
+   "id": "3bae28f2a1",
+   "es": "My sister was born on July 9.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi hermana nació el 9 de julio."
+  },
+  {
+   "id": "a66d8970e5",
+   "es": "August",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "agosto"
+  },
+  {
+   "id": "c1cc6cc666",
+   "es": "In August I go to Cusco.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "En agosto voy a Cusco."
+  },
+  {
+   "id": "cd559ea0ab",
+   "es": "September",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "septiembre"
+  },
+  {
+   "id": "1706a4245d",
+   "es": "I was born in September.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Nací en septiembre."
+  },
+  {
+   "id": "fdd791787b",
+   "es": "October",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "octubre"
+  },
+  {
+   "id": "ff3d40ea5c",
+   "es": "My grandmother was born in October.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi abuela nació en octubre."
+  },
+  {
+   "id": "9de6fe1d72",
+   "es": "November",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "noviembre"
+  },
+  {
+   "id": "c64f90b1e8",
+   "es": "Today is November 14.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hoy es el 14 de noviembre."
+  },
+  {
+   "id": "8fb204ca46",
+   "es": "December",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "diciembre"
+  },
+  {
+   "id": "0ab5c2f8fe",
+   "es": "December 25 is Christmas.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El 25 de diciembre es Navidad."
+  },
+  {
+   "id": "6eeed2577a",
+   "es": "the month",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el mes"
+  },
+  {
+   "id": "a5c7d1719e",
+   "es": "month",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el mes"
+  },
+  {
+   "id": "6385139e57",
+   "es": "I work the whole month.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Trabajo todo el mes."
+  },
+  {
+   "id": "6c7e473067",
+   "es": "the birthday",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el cumpleaños"
+  },
+  {
+   "id": "0422d42c68",
+   "es": "birthday",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el cumpleaños"
+  },
+  {
+   "id": "62620d13ff",
+   "es": "When is your birthday?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "¿Cuándo es tu cumpleaños?"
+  },
+  {
+   "id": "801f34b2b0",
+   "es": "happy birthday!",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "¡feliz cumpleaños!"
+  },
+  {
+   "id": "2e0c03ab4a",
+   "es": "Happy birthday, Sofía!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¡Feliz cumpleaños, Sofía!"
+  },
+  {
+   "id": "6bf130b129",
+   "es": "what's the date today?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "¿qué fecha es hoy?"
+  },
+  {
+   "id": "1f2bb878bd",
+   "es": "what is today's date?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "¿qué fecha es hoy?"
+  },
+  {
+   "id": "3e9b90367a",
+   "es": "what's today's date?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "¿qué fecha es hoy?"
+  },
+  {
+   "id": "232a61c894",
+   "es": "What’s the date today? — It’s May 2.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Qué fecha es hoy? — Es el 2 de mayo."
+  },
+  {
+   "id": "6fa2c9ea02",
+   "es": "the first",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "el primero"
+  },
+  {
+   "id": "557e9400ae",
+   "es": "the 1st",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el primero"
+  },
+  {
+   "id": "68f27447ce",
+   "es": "Today is June 1.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hoy es el primero de junio."
+  },
+  {
+   "id": "926a99047f",
+   "es": "I was born",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "nací"
+  },
+  {
+   "id": "9fc1e972e9",
+   "es": "I was born in Guadalajara.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Nací en Guadalajara."
+  },
+  {
+   "id": "c2556e0a95",
+   "es": "Enero, febrero, marzo…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c271a40b00",
+   "es": "Say the months from January to June and use en + month.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9251b4e38e",
+   "es": "Spanish months are written with a lowercase letter: enero, febrero, marzo, abril, mayo, junio. To say “in” a month, use en: en marzo. The j in junio sounds like a strong h, and the y in mayo sounds like the y in English yes. The school year doesn’t start in the same month everywhere: in Mexico it starts in agosto, but in Chile and Argentina it starts in marzo, after the southern summer holidays.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "06b4301a75",
+   "es": "I don’t work in January.",
+   "kinds": [
+    "example"
+   ],
+   "target": "En enero no trabajo."
+  },
+  {
+   "id": "8bc50a7cc2",
+   "es": "You know the months from enero to junio, written in lowercase.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9dd490ffe1",
+   "es": "You say “in” a month with en: en marzo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "14cb641f21",
+   "es": "What does “enero” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4ecb6b7303",
+   "es": "In mayo the y sounds like the y in yes; in junio the j is a strong h; marzo has an r and a z (said like s).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mayo"
+  },
+  {
+   "id": "a5e9eb8b09",
+   "es": "El mes is the month; el año is the year and la semana is the week.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mes"
+  },
+  {
+   "id": "d2b2af58c5",
+   "es": "What does “junio” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5a1d5a557f",
+   "es": "I study a lot in April.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Estudio mucho en abril."
+  },
+  {
+   "id": "e29cc73d0e",
+   "es": "In + month = en + month, with no article: en abril.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "en"
+  },
+  {
+   "id": "e7c4e0dd1c",
+   "es": "What does “mayo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "180e46aa1c",
+   "es": "I work a lot in June.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Trabajo mucho en junio."
+  },
+  {
+   "id": "351518ad59",
+   "es": "Julio, agosto…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3e8c41ed42",
+   "es": "Say the months from July to December.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "dee9720d2e",
+   "es": "The second half of the year: julio, agosto, septiembre (also written setiembre), octubre, noviembre, diciembre. Junio and julio differ only in n and l, so listen carefully. Seasons depend on the hemisphere: in Mexico and Spain julio is summer and diciembre is winter, but in Chile and Argentina it is the other way round, so Christmas there is hot!",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e8dda131a8",
+   "es": "In July I go to Cusco.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "En julio voy a Cusco."
+  },
+  {
+   "id": "647a28ff1d",
+   "es": "I don’t work in December.",
+   "kinds": [
+    "example"
+   ],
+   "target": "En diciembre no trabajo."
+  },
+  {
+   "id": "c79ae6f490",
+   "es": "You know the months from julio to diciembre.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9e373a8267",
+   "es": "You can hear the difference between junio and julio.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8b4718b583",
+   "es": "What does “julio” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3d07d1e695",
+   "es": "Julio has an l; junio has an n. Both start with a strong h sound (j).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "julio"
+  },
+  {
+   "id": "cd7e056567",
+   "es": "July is julio; junio is June.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "julio"
+  },
+  {
+   "id": "1d664ec207",
+   "es": "What does “diciembre” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fb91a398fa",
+   "es": "In December I go to Cartagena.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "En diciembre voy a Cartagena."
+  },
+  {
+   "id": "d8b562fcd9",
+   "es": "September, October and November.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Septiembre, octubre y noviembre."
+  },
+  {
+   "id": "5116111daf",
+   "es": "After octubre comes noviembre.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "noviembre"
+  },
+  {
+   "id": "d4a5f5d47b",
+   "es": "I don't work in August.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "No trabajo en agosto."
+  },
+  {
+   "id": "b2cdba36ca",
+   "es": "My sister goes to Bogotá in September.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mi hermana va a Bogotá en septiembre."
+  },
+  {
+   "id": "6dbaed39e8",
+   "es": "¿Qué fecha es hoy?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "0923b4f2e6",
+   "es": "Ask and say the date.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ec842c03ca",
+   "es": "To ask the date: ¿qué fecha es hoy? Answer with el + number + de + month: hoy es el 9 de julio. Unlike English, the day comes before the month. For the first day of the month say el primero: el primero de mayo (in Spain and some other places people also say el uno de mayo). From the 2nd on, use the normal numbers: el dos, el tres…",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "02d40a4c25",
+   "es": "What’s the date today? — It’s June 20.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Qué fecha es hoy? — Es el 20 de junio."
+  },
+  {
+   "id": "164c37a895",
+   "es": "Today is October 1.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Hoy es el primero de octubre."
+  },
+  {
+   "id": "eeb53c7a5d",
+   "es": "You ask the date with ¿qué fecha es hoy?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "67b81e1068",
+   "es": "You say a date with el + number + de + month, and el primero for the 1st.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "787b3f2c17",
+   "es": "What does “¿qué fecha es hoy?” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d512179bd5",
+   "es": "A date is el + number + de + month: el 9 de julio.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de"
+  },
+  {
+   "id": "846da73d75",
+   "es": "Today is the first of May.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hoy es el primero de mayo."
+  },
+  {
+   "id": "30d56b8835",
+   "es": "The first day of the month is el primero (also el uno).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "primero"
+  },
+  {
+   "id": "488bda9431",
+   "es": "What does “el primero” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a270cbbd84",
+   "es": "Today is April 1.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hoy es el primero de abril."
+  },
+  {
+   "id": "f4a41fb2d2",
+   "es": "What’s the date today? — It’s August 15.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué fecha es hoy? — Es el 15 de agosto."
+  },
+  {
+   "id": "cbb6bc21fc",
+   "es": "The answer is a date, so the question is ¿qué fecha es hoy? ¿Qué hora es? asks the time.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fecha"
+  },
+  {
+   "id": "c6dd2916a8",
+   "es": "Answer: today is March 3 (start with «Hoy es…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué fecha es hoy?"
+  },
+  {
+   "id": "f6b7d54153",
+   "es": "Today is May 1.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Hoy es el primero de mayo."
+  },
+  {
+   "id": "9d7a0f5744",
+   "es": "El cumpleaños",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9c9619170c",
+   "es": "Talk about birthdays and say when and where you were born.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d5d8949202",
+   "es": "To ask a friend about their birthday: ¿cuándo es tu cumpleaños? — Es el 9 de julio (or es en julio). Informally, many people say el cumple. On the day you say ¡feliz cumpleaños! To say when or where you were born: nací el 3 de marzo, nací en Bogotá. For another person (or usted): nació; to ask a friend (tú): ¿cuándo naciste?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f01dc30862",
+   "es": "When is your birthday? — It’s July 9.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Cuándo es tu cumpleaños? — Es el 9 de julio."
+  },
+  {
+   "id": "94065a99d4",
+   "es": "I was born in Bogotá, in October.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Nací en Bogotá, en octubre."
+  },
+  {
+   "id": "c60cb89e1a",
+   "es": "You ask ¿cuándo es tu cumpleaños? and say ¡feliz cumpleaños!",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "96382b5b0e",
+   "es": "You say when and where you were born with nací.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6d277b53e1",
+   "es": "What does “el cumpleaños” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "45e15c1a55",
+   "es": "Birthday is el cumpleaños.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "cumpleaños"
+  },
+  {
+   "id": "c64e932ca2",
+   "es": "I was born in Bogotá, in April.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Nací en Bogotá, en abril."
+  },
+  {
+   "id": "738d109eec",
+   "es": "Nací = I was born. Nació is he, she or usted was born; naciste is you were born (tú).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Nací"
+  },
+  {
+   "id": "d0a9ecbccf",
+   "es": "What does “nací” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ba824b6158",
+   "es": "Camila and Tomás talk about their birthdays at school.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u15-cumple"
+  },
+  {
+   "id": "75083a40f9",
+   "es": "When is Camila’s birthday?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u15-cumple"
+  },
+  {
+   "id": "5bb6dd04c4",
+   "es": "July 9",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u15-cumple"
+  },
+  {
+   "id": "d4eff82bff",
+   "es": "March 1",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "805bef327a",
+   "es": "February 28",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "df485da0bf",
+   "es": "May 25",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "db933892a8",
+   "es": "Tomás asks “¿Cuándo es tu cumpleaños?” and Camila answers “Es el 9 de julio”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u15-cumple"
+  },
+  {
+   "id": "6ac0769910",
+   "es": "Answer: it is in December (start with «Es en…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cuándo es tu cumpleaños?"
+  },
+  {
+   "id": "a022cca514",
+   "es": "Fechas patrias",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "20c84a78f6",
+   "es": "Understand dates and birthdays in a conversation and a post.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2c010a1250",
+   "es": "Every Spanish-speaking country has its own fechas patrias (national holidays). Independence Day is el 16 de septiembre in Mexico, el 20 de julio in Colombia, el 28 de julio in Peru and el 9 de julio in Argentina. Many countries also have a holiday on el primero de mayo (Labor Day). Remember: dates are el + number + de + month, and months go in lowercase.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6f3779627a",
+   "es": "September 16 is a national holiday in Mexico.",
+   "kinds": [
+    "example"
+   ],
+   "target": "El 16 de septiembre es una fecha patria en México."
+  },
+  {
+   "id": "ca20250409",
+   "es": "I don’t work on July 9.",
+   "kinds": [
+    "example"
+   ],
+   "target": "El 9 de julio no trabajo."
+  },
+  {
+   "id": "907e6de185",
+   "es": "You understand dates and birthdays in a conversation and a post.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "54a13e120e",
+   "es": "You know some national holidays of Spanish-speaking countries.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a40a17c497",
+   "es": "Lucía writes a post on social media.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u15-posteo"
+  },
+  {
+   "id": "f8d1e6dbb2",
+   "es": "When is Lucía’s birthday?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u15-posteo"
+  },
+  {
+   "id": "5a9463aa9f",
+   "es": "October 15",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u15-posteo"
+  },
+  {
+   "id": "9bf7f1ad35",
+   "es": "May 15",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bdebce5a6f",
+   "es": "October 5",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "09de39df9f",
+   "es": "December 15",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d79284aa91",
+   "es": "She writes “¡Hoy es mi cumpleaños!” and “Nací el 15 de octubre”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u15-posteo"
+  },
+  {
+   "id": "3405849096",
+   "es": "Where was Lucía born?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u15-posteo"
+  },
+  {
+   "id": "d7f7135b93",
+   "es": "In Guadalajara",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u15-posteo"
+  },
+  {
+   "id": "2a93a0084f",
+   "es": "In Cusco",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "76f89c53cc",
+   "es": "In Cartagena",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "38f01ca4a1",
+   "es": "She writes “Nací el 15 de octubre en Guadalajara”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u15-posteo"
+  },
+  {
+   "id": "4d073907dc",
+   "es": "How old is Lucía today?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u15-posteo"
+  },
+  {
+   "id": "f0c661fee0",
+   "es": "Fifteen",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3c50891472",
+   "es": "Thirty",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0be6e9b881",
+   "es": "She writes “Hoy tengo veinte años”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u15-posteo"
+  },
+  {
+   "id": "4be1249eef",
+   "es": "When was Tomás born?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u15-cumple"
+  },
+  {
+   "id": "ec7db32585",
+   "es": "On March 1",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u15-cumple"
+  },
+  {
+   "id": "d4fd18d2c1",
+   "es": "On February 28",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1aa2368f0a",
+   "es": "On July 9",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2718e8bda9",
+   "es": "On May 1",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e442018f38",
+   "es": "Tomás says “Yo nací el primero de marzo”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u15-cumple"
+  },
+  {
+   "id": "7d4bdc9886",
+   "es": "What is the date in the conversation?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u15-cumple"
+  },
+  {
+   "id": "18ffdb2e1d",
+   "es": "December 28",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c0912e0aa4",
+   "es": "Camila asks “¿Qué fecha es hoy?” and Tomás answers “Hoy es el 28 de febrero”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u15-cumple"
+  },
+  {
+   "id": "c7bfeefc57",
+   "es": "My birthday is in November.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi cumpleaños es en noviembre."
+  },
+  {
+   "id": "5e5fd9dd1e",
+   "es": "In a month = en: en noviembre. With a day: el 3 de noviembre.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "en"
+  },
+  {
+   "id": "29c0e8e680",
+   "es": "Happy birthday, Martín!",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "¡Feliz cumpleaños, Martín!"
+  },
+  {
+   "id": "00f4cac076",
+   "es": "Answer: you were born on July 9 (start with «Nací…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cuándo naciste?"
+  }
+ ],
+ "stimuli": {
+  "es.stim.a1-u15-cumple": {
+   "setting": "Camila and Tomás talk about their birthdays at school.",
+   "lines": [
+    "Tomás: Camila, ¿cuándo es tu cumpleaños?",
+    "Camila: Es el 9 de julio. ¿Y tú?",
+    "Tomás: Yo nací el primero de marzo.",
+    "Camila: ¿Qué fecha es hoy?",
+    "Tomás: Hoy es el 28 de febrero.",
+    "Camila: ¡Mañana es tu cumpleaños!"
+   ]
+  },
+  "es.stim.a1-u15-posteo": {
+   "setting": "Lucía writes a post on social media.",
+   "lines": [
+    "¡Hoy es mi cumpleaños!",
+    "Nací el 15 de octubre en Guadalajara.",
+    "Hoy tengo veinte años.",
+    "El sábado hay una fiesta con mi familia.",
+    "¡Gracias a todos!",
+    "Lucía"
+   ]
+  }
+ }
+}

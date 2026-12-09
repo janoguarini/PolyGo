@@ -46,6 +46,7 @@ import {
   type RankedBankLevel,
 } from './types';
 import { ES_BANK_FR } from './es/support-fr';
+import { ES_BANK_PT } from './es/support-pt';
 import { FR_BANK_EN } from './fr/support-en';
 import { IT_BANK_EN } from './it/support-en';
 import { IT_BANK_FR } from './it/support-fr';
@@ -79,11 +80,11 @@ const ROW_SOURCES: Record<RankedBankLanguage, readonly string[]> = {
 
 /**
  * Idiomas de apoyo que van aparte (support-<idioma>.ts, texto → traducción): los de los cursos para
- * angloparlantes y francófonos (es-from-fr, fr-from-en, it/pt/zh-from-en y -from-fr).
+ * angloparlantes y francófonos (es-from-fr, es-from-pt, fr-from-en, it/pt/zh-from-en y -from-fr).
  */
 const EXTRA_SUPPORT: Record<RankedBankLanguage, Readonly<Record<string, BankSupport>>> = {
   en: {},
-  es: { fr: ES_BANK_FR },
+  es: { fr: ES_BANK_FR, pt: ES_BANK_PT },
   fr: { en: FR_BANK_EN },
   it: { en: IT_BANK_EN, fr: IT_BANK_FR },
   pt: { en: PT_BANK_EN, fr: PT_BANK_FR },

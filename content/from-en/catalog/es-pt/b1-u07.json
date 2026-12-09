@@ -1,0 +1,1616 @@
+{
+ "unit": "b1-u07",
+ "level": "B1",
+ "titleTarget": "Salud y bienestar",
+ "strings": [
+  {
+   "id": "88684ba4fb",
+   "es": "Health and well-being",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Salud y bienestar"
+  },
+  {
+   "id": "53e2c7398b",
+   "es": "Give and ask for health advice with the conditional (yo que tú, sería mejor), talk about diet, exercise, sleep and stress, and react to other people’s news with me alegra que and me preocupa que + subjunctive.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "9a32c83e47",
+   "es": "You can give and ask for health advice, talk about stress and healthy habits, say that the more you do something the better (or worse) you feel, and react with emotion to what another person tells you.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "6737571ab0",
+   "es": "Advice with the conditional · me alegra que / me preocupa que + subjunctive · cuanto más…",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "15e03e7749",
+   "es": "To give advice, Spanish softens it with the conditional. You already know deberías (you should) + infinitive. To put yourself in the other person’s place, say yo que tú (literally “I, than you”: if I were you) or yo en tu lugar (in your place), followed by a verb in the conditional: yo que tú, descansaría. The conditional is easy to form: take the whole infinitive and add -ía, -ías, -ía, -íamos, -ían, the same endings for -ar, -er and -ir verbs (hablaría, comería, dormiría). The í always carries a written accent. Verbs with an irregular future use the same stem (tendría, podría, saldría). Sería mejor (it would be better) is followed by an infinitive: sería mejor caminar. Verbs of emotion such as me alegra que (I’m glad that) and me preocupa que (it worries me that) take the subjunctive when someone else does the action: me alegra que estés mejor, me preocupa que no duermas. If there is no change of person, use the infinitive: me preocupa dormir poco. The subjunctive “swaps” the vowel: -ar verbs take -e (trabajes, fumes) and -er / -ir verbs take -a (duermas, comas). Finally, to say that two things grow together, use cuanto más…, más / mejor / peor…: cuanto más duermo, mejor me siento (the more I sleep, the better I feel). In Mexico you will hear mientras más… with the same meaning. Cada vez más means more and more: tengo cada vez más estrés.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "4195c64922",
+   "es": "If I were you, I’d rest a bit more.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Yo que tú, descansaría un poco más."
+  },
+  {
+   "id": "f8afe31907",
+   "es": "It worries me that you don’t sleep well.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Me preocupa que no duermas bien."
+  },
+  {
+   "id": "3b9463ebf1",
+   "es": "The more I sleep, the better I feel.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Cuanto más duermo, mejor me siento."
+  },
+  {
+   "id": "0c083d9490",
+   "es": "if I were you",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "yo que tú"
+  },
+  {
+   "id": "5aa4073261",
+   "es": "if I was you",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "yo que tú"
+  },
+  {
+   "id": "64ebe3dd97",
+   "es": "in your place",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "en tu lugar"
+  },
+  {
+   "id": "555aafde22",
+   "es": "in your shoes",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "en tu lugar"
+  },
+  {
+   "id": "34cdb2dfe0",
+   "es": "In your place, I’d talk to the doctor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Yo en tu lugar, hablaría con el médico."
+  },
+  {
+   "id": "44653c3033",
+   "es": "it would be better",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "sería mejor"
+  },
+  {
+   "id": "9ea48bb25d",
+   "es": "It would be better to go to the doctor today.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Sería mejor ir al médico hoy."
+  },
+  {
+   "id": "9f863aca5a",
+   "es": "I'm glad that",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "me alegra que"
+  },
+  {
+   "id": "f338aeb875",
+   "es": "it makes me happy that",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "me alegra que"
+  },
+  {
+   "id": "ea35334985",
+   "es": "I’m glad you’re feeling better.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Me alegra que estés mejor."
+  },
+  {
+   "id": "5f8416e89c",
+   "es": "it worries me that",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "me preocupa que"
+  },
+  {
+   "id": "36e76b5eab",
+   "es": "I'm worried that",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "me preocupa que"
+  },
+  {
+   "id": "62484e22a6",
+   "es": "health",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "la salud"
+  },
+  {
+   "id": "e45e917990",
+   "es": "Smoking is very bad for your health.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Fumar es muy malo para la salud."
+  },
+  {
+   "id": "f43dc8790e",
+   "es": "stress",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el estrés"
+  },
+  {
+   "id": "8b98761bf0",
+   "es": "I have a lot of stress at work.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tengo mucho estrés en el trabajo."
+  },
+  {
+   "id": "a36c443337",
+   "es": "diet",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "la dieta"
+  },
+  {
+   "id": "0ed223466f",
+   "es": "My diet has lots of vegetables and little meat.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi dieta tiene muchas verduras y poca carne."
+  },
+  {
+   "id": "87695fdac8",
+   "es": "healthy",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "sano"
+  },
+  {
+   "id": "d06b129d9a",
+   "es": "I want a healthier life.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Quiero una vida más sana."
+  },
+  {
+   "id": "f55101cb5e",
+   "es": "exercise",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "el ejercicio"
+  },
+  {
+   "id": "9c1f4671ba",
+   "es": "I exercise three times a week.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Hago ejercicio tres veces por semana."
+  },
+  {
+   "id": "d8b32bb5d1",
+   "es": "to look after oneself",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "cuidarse"
+  },
+  {
+   "id": "cd0cba6849",
+   "es": "to take care of oneself",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "cuidarse"
+  },
+  {
+   "id": "a383d7f2a6",
+   "es": "When there is a lot of stress, it’s important to look after yourself.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Cuando hay mucho estrés, es importante cuidarse."
+  },
+  {
+   "id": "4159d71f68",
+   "es": "to lose weight",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "bajar de peso"
+  },
+  {
+   "id": "8c58173d76",
+   "es": "My dad wants to lose weight before the summer.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi papá quiere bajar de peso antes del verano."
+  },
+  {
+   "id": "8535028f48",
+   "es": "to smoke",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "fumar"
+  },
+  {
+   "id": "ac241a3bcf",
+   "es": "I stopped smoking two years ago.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Dejé de fumar hace dos años."
+  },
+  {
+   "id": "ea4c55ca1f",
+   "es": "exhausted",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "agotado"
+  },
+  {
+   "id": "ff43bbb38a",
+   "es": "worn out",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "agotado"
+  },
+  {
+   "id": "85080364a7",
+   "es": "I work twelve hours a day and I’m exhausted.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Trabajo doce horas al día y estoy agotado."
+  },
+  {
+   "id": "2bbcc060da",
+   "es": "well-being",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "el bienestar"
+  },
+  {
+   "id": "25c15cb3e6",
+   "es": "wellbeing",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el bienestar"
+  },
+  {
+   "id": "bc90a50b2f",
+   "es": "wellness",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el bienestar"
+  },
+  {
+   "id": "1a7db6e9a1",
+   "es": "For my well-being, I need free time.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Para mi bienestar, necesito tiempo libre."
+  },
+  {
+   "id": "fee37903fe",
+   "es": "the more",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "cuanto más"
+  },
+  {
+   "id": "249d48b523",
+   "es": "to meditate",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "meditar"
+  },
+  {
+   "id": "ef0a44a28e",
+   "es": "I like to meditate in the morning, before work.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Me gusta meditar por la mañana, antes del trabajo."
+  },
+  {
+   "id": "34838d236f",
+   "es": "Yo que tú, descansaría",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "83d4586fe0",
+   "es": "Give advice with yo que tú, yo en tu lugar and sería mejor.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a550c2c894",
+   "es": "You already give advice with deberías + infinitive (deberías descansar). To sound like a friend who puts themselves in your place, Spanish says yo que tú (if I were you) or yo en tu lugar (in your place) + a verb in the conditional. The conditional is the whole infinitive + -ía: descansar → descansaría, comer → comería, dormir → dormiría. The í has a written accent, and the stress falls on it: des-can-sa-RÍ-a. Sería mejor (it would be better) goes with an infinitive: sería mejor ir al médico.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "bd74ca48fe",
+   "es": "You’re exhausted. If I were you, I’d rest a little.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Estás agotado. Yo que tú, descansaría un poco."
+  },
+  {
+   "id": "863862362c",
+   "es": "You give advice with yo que tú or yo en tu lugar + a verb ending in -ía.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "84e727d928",
+   "es": "You suggest a better option with sería mejor + infinitive.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "51497e8522",
+   "es": "What does “yo que tú” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "62a8a7b871",
+   "es": "me too",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e99f58b0c2",
+   "es": "you and me",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dcc2c0653f",
+   "es": "I think so",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d01bceeeb5",
+   "es": "After yo que tú the verb goes in the conditional: infinitive + -ía → descansaría (I would rest). Descanso is the present and descansar is the infinitive.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "descansaría"
+  },
+  {
+   "id": "09a1369621",
+   "es": "What does “agotado” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2601290190",
+   "es": "My back hurts a lot. — It would be better to go to the doctor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Me duele mucho la espalda. — Sería mejor ir al médico."
+  },
+  {
+   "id": "490d93754e",
+   "es": "Sería mejor goes straight before an infinitive: sería mejor ir. Sería mejor que needs a conjugated verb after it, and yo que tú also needs a conjugated verb (yo que tú, iría…).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Sería mejor"
+  },
+  {
+   "id": "d96788a327",
+   "es": "In your place, I would sleep more.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Yo en tu lugar, dormiría más."
+  },
+  {
+   "id": "1dd56fa28a",
+   "es": "Yo en tu lugar means “me in your place”: it works just like yo que tú, with a verb in the conditional (dormiría).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "lugar"
+  },
+  {
+   "id": "387b2a078e",
+   "es": "In your place, I’d look for another doctor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Yo en tu lugar buscaría otro médico."
+  },
+  {
+   "id": "992a2e2f5e",
+   "es": "If I were you, I’d talk to the doctor.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Yo que tú, hablaría con el médico."
+  },
+  {
+   "id": "e2868f04b6",
+   "es": "Your friend is exhausted. Give advice with «Yo que tú…» and the conditional of descansar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Estoy agotado. ¿Qué hago?"
+  },
+  {
+   "id": "a9a2ef06e7",
+   "es": "Una dieta sana",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "509b6336a7",
+   "es": "Talk about diet, exercise, weight and smoking.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5f4b58b17b",
+   "es": "La dieta is what you usually eat (una dieta sana, a healthy diet); estar a dieta means to be on a diet. Sano means healthy and agrees like any adjective: una vida sana; comer sano (to eat healthily) is also very common. To exercise is hacer ejercicio, with no article. To lose weight is bajar de peso (the opposite is subir de peso). And to stop smoking is dejar de fumar: dejé de fumar hace un año.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e3f773d35a",
+   "es": "I want to lose weight: I’m going to eat more healthily.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Quiero bajar de peso: voy a comer más sano."
+  },
+  {
+   "id": "26f6b92deb",
+   "es": "You talk about your diet and say you exercise with hacer ejercicio.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "505ec3a08f",
+   "es": "You say someone wants to lose weight or stopped smoking.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "19d732bf69",
+   "es": "To exercise is hacer ejercicio, with no article: hago ejercicio. Salud is health and peso is weight.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ejercicio"
+  },
+  {
+   "id": "2ef631c543",
+   "es": "Ricardo sees Daniela, his nutritionist in Monterrey. They have known each other for a long time and speak with tú.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u7-nutriologa"
+  },
+  {
+   "id": "6568e11589",
+   "es": "Ricardo",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.b1-u7-nutriologa"
+  },
+  {
+   "id": "863e541120",
+   "es": "What does Ricardo still do that is not healthy?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u7-nutriologa"
+  },
+  {
+   "id": "bb0d9e4d45",
+   "es": "He drinks soft drinks every day",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u7-nutriologa"
+  },
+  {
+   "id": "d44866b95a",
+   "es": "He eats too much meat",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e67d9085b0",
+   "es": "He smokes after work",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dac47c2c2b",
+   "es": "He eats no vegetables",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0afb0d0c9d",
+   "es": "Ricardo says “Como más verduras, pero sigo tomando refrescos todos los días”, and Daniela answers that soft drinks are not healthy at all.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u7-nutriologa"
+  },
+  {
+   "id": "a6724eb324",
+   "es": "Why doesn’t Ricardo exercise?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u7-nutriologa"
+  },
+  {
+   "id": "2dbbf01dbb",
+   "es": "He gets home from work exhausted and has no time",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u7-nutriologa"
+  },
+  {
+   "id": "dca255c497",
+   "es": "He doesn’t like sport",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f0909bb1fa",
+   "es": "His back hurts",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cda39a3bc9",
+   "es": "He works in the mornings",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "11d3e9d6eb",
+   "es": "He says “llego del trabajo agotado y no tengo tiempo”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u7-nutriologa"
+  },
+  {
+   "id": "03f4f9f9d1",
+   "es": "What does Daniela suggest about exercise?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u7-nutriologa"
+  },
+  {
+   "id": "8bdc08222a",
+   "es": "Walking for half an hour in the morning, before work",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u7-nutriologa"
+  },
+  {
+   "id": "36a996df88",
+   "es": "Going to the gym at night",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9ffd93f632",
+   "es": "Swimming on weekends",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b397d413ec",
+   "es": "Running after dinner",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2e0ce6d530",
+   "es": "Daniela says “sería mejor caminar media hora por la mañana, antes del trabajo”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u7-nutriologa"
+  },
+  {
+   "id": "5de31629b3",
+   "es": "My sister wants to lose weight: she eats more vegetables and less bread.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi hermana quiere bajar de peso: come más verduras y menos pan."
+  },
+  {
+   "id": "1d76265f13",
+   "es": "To lose weight is bajar de peso (literally “to go down in weight”).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "bajar"
+  },
+  {
+   "id": "a59feb939b",
+   "es": "I want a healthier diet.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quiero una dieta más sana."
+  },
+  {
+   "id": "38088abf84",
+   "es": "Smoking is bad for your health.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Fumar es malo para la salud."
+  },
+  {
+   "id": "9c7b91036f",
+   "es": "Say yes: you exercise three times a week.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Haces ejercicio?"
+  },
+  {
+   "id": "ca5cf3fe3d",
+   "es": "Cuanto más duermes…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f8271a1ac4",
+   "es": "Say that two things grow together with cuanto más… and cada vez más.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8938e81bb6",
+   "es": "To say that one thing grows with another, Spanish uses cuanto más + verb or noun, and then más, menos, mejor or peor: cuanto más duermo, mejor me siento (the more I sleep, the better I feel). There is no word for “the”. With a noun, cuanto agrees: cuanto más café, cuanta más agua. In Mexico people often say mientras más with the same meaning. To say “more and more”, use cada vez más: tengo cada vez más estrés. Dormir changes o to ue: duermo, duermes, duerme.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f0443edaef",
+   "es": "I have more and more stress.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Tengo cada vez más estrés."
+  },
+  {
+   "id": "7a6fbe6d99",
+   "es": "You say the more…, the better… with cuanto más…, mejor…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a7ff79fe2e",
+   "es": "You talk about stress and sleep, and say cada vez más for more and more.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b6675cc6cf",
+   "es": "What does “el estrés” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2e09d5210d",
+   "es": "rest",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "98490f4eed",
+   "es": "The more coffee you drink, the worse you sleep.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cuanto más café tomas, peor duermes."
+  },
+  {
+   "id": "bdc3e8abf3",
+   "es": "After cuanto más… the second part starts with más, menos, mejor or peor. More coffee means worse sleep: peor duermes.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "peor"
+  },
+  {
+   "id": "b13f6235b7",
+   "es": "A short article from a health website.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u7-dormir"
+  },
+  {
+   "id": "71f81cc351",
+   "es": "According to the article, when should you stop drinking coffee?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u7-dormir"
+  },
+  {
+   "id": "c45e2ef8a9",
+   "es": "After five in the afternoon",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u7-dormir"
+  },
+  {
+   "id": "738c058325",
+   "es": "After lunch",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1bc1d315a9",
+   "es": "One hour before bed",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "450537a5cc",
+   "es": "After dinner",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cfcf398f16",
+   "es": "The article says “no tomes café después de las cinco de la tarde”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u7-dormir"
+  },
+  {
+   "id": "940fd594db",
+   "es": "Why should you switch off your phone an hour before bed?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u7-dormir"
+  },
+  {
+   "id": "bf2e0cfa35",
+   "es": "Because the more you look at the screen, the worse you sleep",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u7-dormir"
+  },
+  {
+   "id": "a8ec82f84c",
+   "es": "Because the light wakes up the family",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7f1680267d",
+   "es": "Because messages cause stress",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f6004b4444",
+   "es": "Because it uses a lot of battery",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "089c97a2da",
+   "es": "It says “cuanto más miras la pantalla, peor duermes”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u7-dormir"
+  },
+  {
+   "id": "056ee8ca7f",
+   "es": "What does the article recommend if you have a lot of stress?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u7-dormir"
+  },
+  {
+   "id": "9a49ed5b25",
+   "es": "Writing your problems in a notebook before going to bed",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u7-dormir"
+  },
+  {
+   "id": "f931ff57ce",
+   "es": "Taking a long walk",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "82d8c25d64",
+   "es": "Talking to a doctor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4f2b6b74b2",
+   "es": "Sleeping in the afternoon",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0b6b43a8ef",
+   "es": "The article says “si tienes mucho estrés, escribe tus problemas en un cuaderno antes de acostarte”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u7-dormir"
+  },
+  {
+   "id": "d1e165fc75",
+   "es": "I have more and more stress at work.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tengo cada vez más estrés en el trabajo."
+  },
+  {
+   "id": "b57622f01c",
+   "es": "More and more is cada vez más: tengo cada vez más estrés.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "más"
+  },
+  {
+   "id": "8a11470d73",
+   "es": "Say you have a lot of stress at work (start with «Tengo»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Por qué estás agotada?"
+  },
+  {
+   "id": "95ee868ff7",
+   "es": "Me preocupa que trabajes tanto",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e60667dad2",
+   "es": "Express worry with me preocupa que + subjunctive and talk about looking after yourself.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "97eb392655",
+   "es": "When you react to what another person does, the verb after que goes in the subjunctive: me preocupa que trabajes tanto (it worries me that you work so much). The subjunctive swaps the vowel of the present: trabajas → trabajes, fumas → fumes, duermes → duermas. If you talk about yourself, use the infinitive: me preocupa dormir poco. Cuidarse (to look after oneself) is reflexive: me cuido, te cuidas, and to a friend, ¡cuídate! (take care!). Meditar is to meditate.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "21103acfe9",
+   "es": "You have to look after yourself more.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Tienes que cuidarte más."
+  },
+  {
+   "id": "795b06a44c",
+   "es": "You say what worries you about someone with me preocupa que + subjunctive.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "adee425671",
+   "es": "You tell a friend to look after themselves and talk about meditating.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6e70782bf3",
+   "es": "What does “me preocupa que” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1fa220a3c7",
+   "es": "I hope that",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bab28a7734",
+   "es": "Me preocupa que + another person takes the subjunctive: duermes → duermas. The infinitive dormir only works without que (me preocupa dormir poco).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "duermas"
+  },
+  {
+   "id": "db3e88d2c8",
+   "es": "Adriana and Paola, two friends who work in the same office in Mexico City, talk at lunchtime.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u7-estres"
+  },
+  {
+   "id": "ee6aa9381e",
+   "es": "Adriana",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.b1-u7-estres"
+  },
+  {
+   "id": "1e03ad2efe",
+   "es": "Paola",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.b1-u7-estres"
+  },
+  {
+   "id": "fb7e92132d",
+   "es": "What worries Adriana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u7-estres"
+  },
+  {
+   "id": "9c2ebbd01b",
+   "es": "That Paola works so many hours",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u7-estres"
+  },
+  {
+   "id": "01e264700c",
+   "es": "That Paola eats badly",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6306691d6c",
+   "es": "That Paola wants to change jobs",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3fcaaf1ca5",
+   "es": "That Paola smokes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "323b133cc3",
+   "es": "Adriana says “Me preocupa que trabajes tantas horas” and adds that Paola left the office at ten.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u7-estres"
+  },
+  {
+   "id": "34dadfe6ae",
+   "es": "What does Adriana advise Paola to do?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u7-estres"
+  },
+  {
+   "id": "dfbe9b1dcc",
+   "es": "To talk to her boss",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u7-estres"
+  },
+  {
+   "id": "7a99ffcf39",
+   "es": "To finish the project on Friday",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "844e9d8cb4",
+   "es": "To change offices",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "971bdf9b20",
+   "es": "She says “tienes que cuidarte. Yo que tú, hablaría con él”, and él is Paola’s boss.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u7-estres"
+  },
+  {
+   "id": "5525e0355a",
+   "es": "How does Adriana deal with stress?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u7-estres"
+  },
+  {
+   "id": "8b5d4c948b",
+   "es": "She meditates for ten minutes every morning",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u7-estres"
+  },
+  {
+   "id": "6b44ffbabc",
+   "es": "She swims after work",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c55c15af0d",
+   "es": "She sleeps in the afternoon",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f3e368fcb5",
+   "es": "She walks to the office",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "51ffc6414a",
+   "es": "Adriana says “Medito diez minutos todas las mañanas”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u7-estres"
+  },
+  {
+   "id": "3968cee4ff",
+   "es": "It worries me that you smoke so much.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Me preocupa que fumes tanto."
+  },
+  {
+   "id": "edad5a0dd6",
+   "es": "After me preocupa que the verb of the other person goes in the subjunctive: fumas → fumes (-ar verbs take -e).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fumes"
+  },
+  {
+   "id": "a39e43a84d",
+   "es": "It worries me that you work so much.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Me preocupa que trabajes tanto."
+  },
+  {
+   "id": "360fa85b62",
+   "es": "Say you meditate every morning (start with «Medito»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué haces para cuidarte?"
+  },
+  {
+   "id": "ac2c13663c",
+   "es": "Me alegra que te cuides",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1095609b8d",
+   "es": "React to good news with me alegra que + subjunctive and talk about well-being.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f82907864b",
+   "es": "Me alegra que (I’m glad that) works like me preocupa que: when someone else does the action, the verb goes in the subjunctive. Estar becomes estés, hacer becomes hagas, cuidarse becomes te cuides: me alegra que estés mejor. You will also hear me alegro de que and, very often in Mexico, ¡qué bueno que…! with the same subjunctive. El bienestar (well-being) is more than health: sleep, free time, friends.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "cb1beea030",
+   "es": "You react to good news with me alegra que + subjunctive.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5517fdbfe9",
+   "es": "You talk about well-being and encourage a friend.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f47631de79",
+   "es": "What does “me alegra que” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f763471763",
+   "es": "Me alegra que + another person takes the subjunctive: estás → estés. Eres (ser) is for who you are, not how you feel.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "estés"
+  },
+  {
+   "id": "36d3c72c60",
+   "es": "A message from Gabriel to his friend Sergio, who had a difficult year.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u7-animo"
+  },
+  {
+   "id": "462c5a17b0",
+   "es": "How does Gabriel know that Sergio is better?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u7-animo"
+  },
+  {
+   "id": "0759de61ac",
+   "es": "Sergio’s sister told him",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u7-animo"
+  },
+  {
+   "id": "019e905f76",
+   "es": "Sergio called him",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b8fcdecb11",
+   "es": "He saw him at work",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b9eada2360",
+   "es": "Sergio’s doctor told him",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cc51f5ecd3",
+   "es": "Gabriel writes “Tu hermana me dijo que estás mejor”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u7-animo"
+  },
+  {
+   "id": "b2389e63a7",
+   "es": "What has Sergio changed in his life?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u7-animo"
+  },
+  {
+   "id": "9bd0f036eb",
+   "es": "He stopped smoking, he exercises and he eats better",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u7-animo"
+  },
+  {
+   "id": "f6f4d60ed9",
+   "es": "He changed jobs and moved house",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7bf127645e",
+   "es": "He started meditating and sleeps more",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f39ba5d581",
+   "es": "He works less and goes on holiday",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0dd8256d81",
+   "es": "Gabriel writes “dejaste de fumar, haces ejercicio y comes mejor”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u7-animo"
+  },
+  {
+   "id": "1315d4565b",
+   "es": "What still worries Gabriel?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u7-animo"
+  },
+  {
+   "id": "42b849061b",
+   "es": "That Sergio is working too much again",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u7-animo"
+  },
+  {
+   "id": "8f7f8978ba",
+   "es": "That Sergio doesn’t sleep",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "acba3b33b5",
+   "es": "That Sergio smokes again",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c90ac8c365",
+   "es": "That Sergio is alone",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a79aef4056",
+   "es": "He writes “me preocupa que trabajes tanto otra vez” and reminds him that his well-being comes first.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u7-animo"
+  },
+  {
+   "id": "9caae1dda4",
+   "es": "What does “el bienestar” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3ccc45ca5b",
+   "es": "I’m really glad you’re looking after yourself.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Me alegra mucho que te cuides."
+  },
+  {
+   "id": "2bb1a828e9",
+   "es": "Your friend tells you some good news. React with «Me alegra que…».",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ahora hago ejercicio todos los días."
+  },
+  {
+   "id": "b509b1b6ff",
+   "es": "Advice for a stressed friend",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "f7c75ea3bc",
+   "es": "A friend tells you they are exhausted and stressed. Write them a message: react to what they tell you, say what worries you and give them advice with the conditional.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "acc20ce1d7",
+   "es": "You give advice with the conditional (yo que tú…, yo en tu lugar…, sería mejor…, deberías…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "94ed5e17f2",
+   "es": "You react with me preocupa que or me alegra que + subjunctive",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "18b63bac87",
+   "es": "You mention a healthy habit (el ejercicio, dormir, meditar, la dieta, cuidarte…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "50b88226a5",
+   "es": "After yo que tú / yo en tu lugar I use a verb in -ía (hablaría, descansaría).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "db227606f7",
+   "es": "After sería mejor I use an infinitive (sería mejor caminar).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "925c8ae987",
+   "es": "After me preocupa que / me alegra que the other person’s verb is in the subjunctive (trabajes, duermas, estés).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "es.stim.b1-u7-nutriologa": {
+   "setting": "Ricardo sees Daniela, his nutritionist in Monterrey. They have known each other for a long time and speak with tú.",
+   "lines": [
+    "Daniela: Hola, Ricardo. ¿Cómo vas con la dieta?",
+    "Ricardo: Más o menos. Como más verduras, pero sigo tomando refrescos todos los días.",
+    "Daniela: Los refrescos no son nada sanos. Yo que tú, tomaría más agua.",
+    "Ricardo: Está bien. Es que quiero bajar de peso antes del verano.",
+    "Daniela: Para bajar de peso, también es importante hacer ejercicio.",
+    "Ricardo: Ya lo sé, pero llego del trabajo agotado y no tengo tiempo.",
+    "Daniela: Entonces sería mejor caminar media hora por la mañana, antes del trabajo.",
+    "Ricardo: Bueno, voy a probar. ¿Y la carne?",
+    "Daniela: Sí, pero poca. Yo en tu lugar, comería más pescado."
+   ]
+  },
+  "es.stim.b1-u7-dormir": {
+   "setting": "A short article from a health website.",
+   "lines": [
+    "Muchas personas duermen poco y están agotadas todo el día.",
+    "Dormir bien es muy importante para la salud, y no es tan difícil.",
+    "Primero, no tomes café después de las cinco de la tarde.",
+    "También es mejor cenar temprano y poco.",
+    "Apaga el celular una hora antes de dormir: cuanto más miras la pantalla, peor duermes.",
+    "Y si tienes mucho estrés, escribe tus problemas en un cuaderno antes de acostarte.",
+    "Cuanto más tranquila es tu noche, mejor duermes."
+   ]
+  },
+  "es.stim.b1-u7-estres": {
+   "setting": "Adriana and Paola, two friends who work in the same office in Mexico City, talk at lunchtime.",
+   "lines": [
+    "Adriana: Paola, te veo muy cansada. ¿Estás bien?",
+    "Paola: No mucho. Tengo mucho estrés en el trabajo y duermo muy mal.",
+    "Adriana: Me preocupa que trabajes tantas horas. Ayer saliste de la oficina a las diez.",
+    "Paola: Es que mi jefe quiere el proyecto para el viernes.",
+    "Adriana: Te entiendo, pero tienes que cuidarte. Yo que tú, hablaría con él.",
+    "Paola: Tienes razón. ¿Y tú qué haces cuando tienes estrés?",
+    "Adriana: Medito diez minutos todas las mañanas. Cuanto más medito, más tranquila estoy.",
+    "Paola: ¿Meditar? Nunca lo he probado.",
+    "Adriana: Es fácil. Esta noche te mando una app para empezar."
+   ]
+  },
+  "es.stim.b1-u7-animo": {
+   "setting": "A message from Gabriel to his friend Sergio, who had a difficult year.",
+   "lines": [
+    "¡Hola, Sergio!",
+    "Tu hermana me dijo que estás mejor y que ya volviste al trabajo.",
+    "¡Me alegra mucho que te cuides!",
+    "Ahora tienes una vida más sana: dejaste de fumar, haces ejercicio y comes mejor.",
+    "Pero me preocupa que trabajes tanto otra vez.",
+    "Recuerda: tu bienestar es lo primero. ¡Cuídate!",
+    "¿Por qué no vamos a nadar el sábado?",
+    "Un abrazo, Gabriel"
+   ]
+  }
+ }
+}

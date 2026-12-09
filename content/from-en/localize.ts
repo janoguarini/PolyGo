@@ -45,6 +45,8 @@ const ENGLISH = new RegExp(
   String.raw`(?<![-\p{L}])(the|and|you|your|with|what|this|that|which|is|are|means|mean|word|words|sentence|spanish|when|how|also|very|please|thank|thanks|hello|of|it's|don't|say|said|for|from|here|there|then|they|we|she|his|her|have|to|in|into|answer|translate|write|listen)(?![-\p{L}])`,
   'iu',
 );
+/** Restos del inglés en el portugués (es-pt): como ENGLISH sin «for» («se for», «quando for»). */
+const ENGLISH_PT = new RegExp(ENGLISH.source.replace('|for|', '|'), 'iu');
 const SPANISH: Record<CourseKey, RegExp> = {
   fr: residueRe('ñ¿¡áíóú', 'significa|para|porque|está'),
   it: residueRe('ñ¿¡áíú', 'y|para|porque|está'),
@@ -54,6 +56,7 @@ const SPANISH: Record<CourseKey, RegExp> = {
   de: residueRe('ñ¿¡áéíóú', 'y|para|porque|está|significa'),
   ja: residueRe('ñ¿¡áéíóú', 'y|para|porque|está|significa'),
   'es-fr': ENGLISH,
+  'es-pt': ENGLISH_PT,
   // Restos del español en el francés: el francés no usa á í ó ú ni ñ ¿ ¡ (la «y» es francesa).
   'it-fr': residueRe('ñ¿¡áíóú', 'para|porque|está|significa|qué|cómo|una|pero|muy'),
   // El portugués usa á í ó ú: sólo signos y palabras que no son portuguesas ni francesas.
@@ -78,12 +81,17 @@ const unquoted = (s: string) => s.replace(/\*[^*]*\*|“[^”]*”|«[^»]*»|"[
  */
 const WHO: Record<string, string> = { 'un hombre': 'a man', 'una mujer': 'a woman' };
 const WHO_FR: Record<string, string> = { 'un hombre': 'un homme', 'una mujer': 'une femme' };
-export const targetNotes = (text: string, support: 'en' | 'fr' = 'en') =>
+const WHO_PT: Record<string, string> = { 'un hombre': 'um homem', 'una mujer': 'uma mulher' };
+export const targetNotes = (text: string, support: 'en' | 'fr' | 'pt' = 'en') =>
   text.replace(/\((?:lo|la) dice ([^)]+)\)/g, (_, who: string) =>
-    support === 'fr' ? `(dit par ${WHO_FR[who] ?? who})` : `(said by ${WHO[who] ?? who})`,
+    support === 'fr'
+      ? `(dit par ${WHO_FR[who] ?? who})`
+      : support === 'pt'
+        ? `(dito por ${WHO_PT[who] ?? who})`
+        : `(said by ${WHO[who] ?? who})`,
   );
 
-const withTargetNotes = (u: UnitDef, support: 'en' | 'fr'): UnitDef => {
+const withTargetNotes = (u: UnitDef, support: 'en' | 'fr' | 'pt'): UnitDef => {
   const ex = (list: ExampleDef[]) =>
     list.map((e) => ({ ...e, target: targetNotes(e.target, support) }));
   return {
@@ -175,9 +183,9 @@ export function localizeFromEn(target: CourseKey, only?: readonly string[]): Loc
     .map((u) => {
       const accepted = readFromEnTranslation(target, u.source)?.accepted ?? {};
       const mapped = mapSupport(u.unit, (text) => all.get(supportId(text)) ?? text);
-      // Las notas «(lo dice …)» son del contenido desde español; el español (es-fr) no las tiene.
-      const unit =
-        target === 'es-fr' ? mapped : withTargetNotes(mapped, courseSpec(target).support);
+      // Las notas «(lo dice …)» son del contenido desde español; el español (es-fr, es-pt) no las tiene.
+      const spec = courseSpec(target);
+      const unit = spec.target === 'es' ? mapped : withTargetNotes(mapped, spec.support);
       unit.words = unit.words.map((w) => {
         const list = [
           ...new Set([...(w.acceptedTranslations ?? []), ...(accepted[w.text] ?? [])]),

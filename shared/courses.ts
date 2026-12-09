@@ -226,6 +226,16 @@ const EXTRA_COURSES: CourseDef[] = [
     status: 'available',
     levels: ['A1', 'A2', 'B1'],
   },
+  /** Español para lusófonos (docs/FROM_EN.md §7; prefijo esp). Oculto hasta la próxima versión. */
+  {
+    code: 'es-from-pt',
+    target: 'es',
+    source: 'pt',
+    isDefault: false,
+    position: 24,
+    status: 'hidden',
+    levels: ['A1', 'A2', 'B1'],
+  },
 ];
 
 /** Todos los cursos, también los ocultos (para reconocer un curso activo o inscripto). */
@@ -258,6 +268,11 @@ const FRENCH_NAMES: Record<string, string> = {
   ja: 'japonais',
 };
 
+/** Nombre en portugués del idioma de destino (curso con apoyo en portugués: es-from-pt). */
+const PORTUGUESE_NAMES: Record<string, string> = {
+  es: 'espanhol',
+};
+
 /**
  * Configuración del idioma que se estudia en un curso: la del destino y, si el curso se enseña desde
  * el inglés sin que el idioma lo declare (fr-from-en, docs/FROM_EN.md), el apoyo en inglés; si se
@@ -269,6 +284,11 @@ export function courseLanguageConfig(course: CourseDef | undefined): LanguageCon
     return {
       ...language,
       support: { code: 'fr', targetName: FRENCH_NAMES[language.code] ?? language.code },
+    };
+  if (course?.source === 'pt' && course.target in PORTUGUESE_NAMES && language.support?.code !== 'pt')
+    return {
+      ...language,
+      support: { code: 'pt', targetName: PORTUGUESE_NAMES[language.code] ?? language.code },
     };
   if (!course || course.source !== 'en' || language.support) return language;
   return {

@@ -5,7 +5,7 @@ import { test, describe, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 
-import { COURSES, courseStatus } from '../../shared/courses.ts';
+import { ALL_COURSES, COURSES, courseStatus } from '../../shared/courses.ts';
 import { createDb, createUser, as } from './harness.mjs';
 
 const MIGRATION = '20261223120000_course_model.sql';
@@ -128,7 +128,8 @@ describe('catálogo', () => {
     assert.deepEqual(
       rows,
       // Las columnas del espejo; status: el de la base (null = el del idioma) frente al del curso.
-      COURSES.map(({ code, target, source, isDefault, position, status }) => ({
+      // Todos, también los ocultos que ya tienen alta en la base (es-from-pt hasta la próxima versión).
+      ALL_COURSES.map(({ code, target, source, isDefault, position, status }) => ({
         code,
         target,
         source,
@@ -137,7 +138,7 @@ describe('catálogo', () => {
         status: status ?? null,
       })),
     );
-    // Ninguno oculto: el espejo es el catálogo entero.
+    // Los visibles de la app no están ocultos en la base.
     for (const c of COURSES) assert.notEqual(courseStatus(c), 'hidden', c.code);
   });
 
@@ -507,9 +508,9 @@ describe('RLS y permisos', () => {
 
   test('el catálogo se lee sin sesión y no se escribe', async () => {
     const { rows } = await as(db, 'anon', null, () => db.query('select code from public.courses'));
-    // Los 23 de shared/courses.ts: cada carga de supabase/migrations/ agrega el suyo (en esta base,
+    // Los 24 de shared/courses.ts (23 visibles + es-from-pt oculto): cada carga de supabase/migrations/ agrega el suyo (en esta base,
     // sin las publicaciones de supabase/pending/, los nuevos siguen ocultos pero se listan igual).
-    assert.equal(rows.length, 23);
+    assert.equal(rows.length, 24);
     await rejects(
       rpc(db, u, `update public.courses set is_default = false where code = 'en-from-es'`),
       'permission denied',

@@ -1,0 +1,212 @@
+{
+  "unit": "a1-u03",
+  "strings": {
+    "2376275696": "Tomás",
+    "406aec9f32": "Números e idade",
+    "bdb9981b1f": "Conte de um a doze e diga vinte, use tener (tengo, tienes, tiene) e diga e pergunte a idade de alguém.",
+    "2cb42cef90": "Você consegue contar de um a doze, dizer vinte, dizer quantos anos tem e perguntar a idade de outras pessoas.",
+    "743e736df9": "Tener · a idade com tener · un año",
+    "c50eef863d": "Tener (ter) no singular: yo tengo, tú tienes, él / ella / usted tiene. É irregular de duas formas: yo tem um g (tengo), e em tienes e tiene o e do radical vira ie (ten- → tien-). A idade funciona igual ao português, com ter: tengo veinte años (tenho vinte anos). Para perguntar a um amigo: ¿cuántos años tienes?; com usted: ¿cuántos años tiene? Uno vira un antes de um substantivo masculino: un año, mas uno, dos, tres quando você conta. Año tem ñ (soa como o nh de “banho”): escreva sempre, porque sem o ñ vira outra palavra, bem constrangedora. O v de veinte e de nueve soa exatamente como b, e o r de tres e de cuatro é uma batida rápida, como o r de “caro”.",
+    "64061a58e5": "Tenho vinte anos.",
+    "36e9745f27": "Quantos anos você tem? — Tenho doze.",
+    "affeb16c13": "O Thiago tem um ano.",
+    "7692c3ad35": "um",
+    "3fc4ccfe74": "dois",
+    "7651cdfead": "Falo dois idiomas.",
+    "8b5b9db0c1": "três",
+    "0deaa6cf9f": "O Tomás tem três anos.",
+    "04efaf080f": "quatro",
+    "8128055389": "Dois e dois são quatro.",
+    "222b0bd51f": "cinco",
+    "ebb267156b": "A Valentina tem cinco anos.",
+    "44778d8236": "seis",
+    "cf49ec9e28": "O Mateo tem seis anos.",
+    "3ba8d02b16": "sete",
+    "a764f71297": "A Sofía tem sete anos.",
+    "c195d2d875": "oito",
+    "517ab2d216": "O Diego tem oito anos.",
+    "edcd8e701a": "nove",
+    "91909c5585": "A Camila tem nove anos.",
+    "e4432baa90": "dez",
+    "f144c97c43": "Ela tem dez anos.",
+    "e979074ebd": "onze",
+    "764ebc22ec": "A Claire tem onze anos.",
+    "d1a749ad87": "doze",
+    "c129db187f": "Um ano tem doze meses.",
+    "7c2c4df740": "vinte",
+    "df30aa02f7": "Tenho vinte anos.",
+    "9759ba9bd9": "eu tenho",
+    "f59f938be8": "Tenho vinte anos e sou estudante.",
+    "63cbc0b28f": "você tem",
+    "2ef30f4256": "Você tem doze anos?",
+    "47317c4adc": "ele tem",
+    "e9365808bf": "ela tem",
+    "28ea19f755": "o senhor / a senhora tem",
+    "3d88ae7826": "Ele tem onze anos.",
+    "9dca3fae63": "quantos anos você tem?",
+    "72d347496a": "Oi! Quantos anos você tem?",
+    "fce2c2f492": "o ano",
+    "4cb4ea2558": "ano",
+    "10d66192e8": "Uno, dos, tres",
+    "45944a994d": "Conte de um a seis.",
+    "be2331a7ae": "De um a seis: uno, dos, tres, cuatro, cinco, seis. Todas as vogais se pronunciam: cu-a-tro. Sem som nasal: uno não é “um”. O r de tres e de cuatro é uma batida rápida da língua, como o r de “caro”. O ei de seis soa como em português.",
+    "ff8685c92f": "Um, dois, três, quatro, cinco, seis.",
+    "d0eea26f75": "Você conta de um a seis.",
+    "148bb80233": "Você coloca o número antes do substantivo: dos idiomas.",
+    "fd67da20b1": "O que a imagem mostra?",
+    "6210372ff9": "O que significa “cinco”?",
+    "f3def6120d": "Um, dois, três, quatro.",
+    "1072f47d2b": "Uno, dos, tres, cuatro: um, dois, três, quatro.",
+    "685b5d023a": "Dos y dos son cuatro: 2 + 2 = 4.",
+    "28371fc2fc": "Escreva o próximo número por extenso.",
+    "d23c5109d0": "Siete, ocho… ¡veinte!",
+    "9db8e629b2": "Conte de sete a doze e diga vinte.",
+    "04d8c633b5": "De sete a doze: siete, ocho, nueve, diez, once, doce. E vinte: veinte. Cuidado com doce: em espanhol é o número doze (o doce de comer é dulce). O v de nueve e de veinte soa exatamente como b, e o z de diez soa como s. Doce (doze) tem duas sílabas e dos (dois) tem uma: preste atenção no e do final, que se pronuncia “e”, não “i”.",
+    "01dbf1a4e6": "Sete, oito, nove, dez.",
+    "bc6047755c": "Onze, doze… vinte!",
+    "aec4786e50": "Você conta de sete a doze e diz veinte.",
+    "e894ca3fad": "Você lembra que once é onze e doce é doze.",
+    "134cd0219a": "O que significa “once”?",
+    "6e9ab6f71f": "Once quer dizer onze: parece com o português, mas com c e terminado em e.",
+    "27965df039": "Oito, nove, dez, onze.",
+    "5093979168": "Ocho, nueve, diez, once: 8, 9, 10, 11.",
+    "b3f0014f23": "Dez e dez são vinte.",
+    "9375307f5d": "Diez y diez son veinte: 10 + 10 = 20. O v soa como b.",
+    "1e598c3b7e": "O que significa “veinte”?",
+    "a02c11f74c": "doze estudantes",
+    "5dcb48bcd6": "Tengo veinte años",
+    "614e79cd60": "Diga quantos anos você tem com tener.",
+    "5ec0198b8a": "Como em português, a idade se diz com ter: tengo veinte años (tenho vinte anos). Nunca diga soy veinte. Tengo quer dizer tenho. Año (ano) tem ñ, como o nh de “banho”: escreva sempre, porque sem o ñ vira outra palavra. Para um ano, uno vira un: tengo un año.",
+    "2f84b37532": "Sou estudante e tenho vinte anos.",
+    "5a22873b1d": "Você diz a sua idade com tengo + número + años.",
+    "810a64b118": "Você diz un año, e não uno año.",
+    "a3cfc37010": "O que significa “tengo”?",
+    "e396e723ed": "A idade vai com tener, e não com ser ou estar: tengo veinte años (tenho vinte anos), igual ao português.",
+    "2e8f50ac86": "O que significa “el año”?",
+    "0263c9382e": "o estudante",
+    "7272b949ef": "Tenho um ano.",
+    "c6bd8e6b1d": "Um ano é singular: un año. Uno vira un antes de um substantivo masculino. Años é o plural.",
+    "48a25817fd": "Tenho oito anos.",
+    "3b4e2b8b5f": "Sou estudante e tenho vinte anos.",
+    "9652f1030d": "¿Cuántos años tienes?",
+    "1b8027b5a5": "Pergunte a idade de alguém com tú ou usted e fale da idade de outras pessoas.",
+    "2f7f316395": "Tener com outras pessoas: tú tienes (para um amigo) e él, ella e usted tiene. Repare na mudança: tengo tem g, e em tienes e tiene o e vira ie. A única diferença entre tienes e tiene é o s final: preste atenção nele. Para perguntar a um amigo: ¿cuántos años tienes? Com usted (o senhor / a senhora): ¿cuántos años tiene?",
+    "bd850b235a": "Quantos anos você tem? — Tenho vinte.",
+    "81cac5344e": "A Valentina tem seis anos.",
+    "088fbc804d": "Você pergunta a um amigo ¿cuántos años tienes?",
+    "bb27037175": "Você diz yo tengo, tú tienes e él, ella ou usted tiene.",
+    "3d928d2342": "O que significa “¿cuántos años tienes?”?",
+    "2a6065d2b0": "Quantos anos você tem, Sofía?",
+    "21d77e0381": "Para um amigo você usa tú: ¿cuántos años tienes? Tiene (sem s final) é para él, ella ou usted.",
+    "d6f65269a6": "Com ella (Valentina) o verbo é tiene. A idade sempre vai com tener.",
+    "02bacd94c6": "Duas mães conversam num parquinho em Lima enquanto os filhos brincam.",
+    "dea210f058": "Ana",
+    "77b2602955": "Quantos anos a Valentina tem?",
+    "58ea8edc90": "Seis",
+    "7f9966f447": "Oito",
+    "926f52d1c1": "Três",
+    "9092f16963": "Sete",
+    "c65998e589": "Ana diz “Ella es Valentina. Tiene seis años”.",
+    "531f8b74da": "Quantos anos o Mateo tem?",
+    "5b0be09ee6": "Onze",
+    "f846237bef": "Camila diz “Él es Mateo. Tiene ocho años”.",
+    "ff379a072b": "Quem tem três anos?",
+    "8272dcce0d": "Mateo",
+    "3ccaf21610": "Camila diz “Él es Tomás. Tiene tres años”.",
+    "1de93af92d": "Diga que você tem vinte anos (por exemplo, «Tengo veinte años»).",
+    "0c885ec84b": "Uno, dos, tres… ¡veinte!",
+    "97a7cb0ff5": "Entenda idades e números numa conversa e numa ficha.",
+    "7b7f1b94de": "Em quase todos os países de língua espanhola, as crianças começam o ensino fundamental aos seis anos. Numa ficha você costuma ver nombre (nome), nacionalidad (nacionalidade) e edad (idade). E lembre: un año tiene doce meses — um ano tem doze meses.",
+    "1f0a13cbaf": "O Mateo tem sete anos.",
+    "b477795e64": "Você entende idades numa conversa curta e numa ficha.",
+    "14d8ae81e4": "Você pergunta e responde sobre a idade com tú e com usted.",
+    "30a4d0b12b": "Kevin, um estudante de intercâmbio, conversa com Mateo, o filho pequeno da família que o hospeda.",
+    "2d4cf62b7e": "Vinte",
+    "3db9db22f2": "Mateo diz “Yo tengo siete”.",
+    "2b12faa67b": "Quantos anos o Kevin tem?",
+    "b9e0b590c2": "Doze",
+    "91617f4849": "Dez",
+    "4c24086dd1": "Kevin diz “Tengo veinte años”.",
+    "46955daecb": "O que Mateo pergunta ao Kevin?",
+    "b43dd63697": "Quantos anos ele tem",
+    "a868ca2761": "De onde ele é",
+    "1f9b3d272a": "Como ele está",
+    "57a47b0cb4": "Qual é o nome dele",
+    "9d01859560": "Mateo pergunta “¿Cuántos años tienes?”.",
+    "ec5ba0a8a8": "Uma ficha de inscrição num curso de espanhol para crianças em Bogotá.",
+    "52efd6be7d": "Quantos anos a Claire tem?",
+    "8b12507783": "Um",
+    "dde220b1e0": "A ficha diz “Edad: once años”. Once quer dizer onze, e não um.",
+    "dbe17a9c9d": "Quantas línguas a Claire fala?",
+    "94a72c074c": "Duas",
+    "12f5aedc5d": "Quatro",
+    "ce3cee5a2d": "A ficha diz “francés, inglés y un poco de español”: três línguas.",
+    "a6152100fd": "Um ano tem doze meses: doce meses.",
+    "be7e5e1b7e": "Um senhor pergunta para você de modo formal. Diga que você tem vinte anos (por exemplo, «Tengo veinte años»)."
+  },
+  "accepted": {
+    "uno": [
+      "1",
+      "uma"
+    ],
+    "dos": [
+      "2",
+      "duas"
+    ],
+    "tres": [
+      "3"
+    ],
+    "cuatro": [
+      "4"
+    ],
+    "cinco": [
+      "5"
+    ],
+    "seis": [
+      "6"
+    ],
+    "siete": [
+      "7"
+    ],
+    "ocho": [
+      "8"
+    ],
+    "nueve": [
+      "9"
+    ],
+    "diez": [
+      "10"
+    ],
+    "once": [
+      "11"
+    ],
+    "doce": [
+      "12"
+    ],
+    "veinte": [
+      "20"
+    ],
+    "tengo": [
+      "tenho"
+    ],
+    "tienes": [
+      "tu tens",
+      "você tem"
+    ],
+    "tiene": [
+      "ela tem",
+      "você tem",
+      "o senhor tem",
+      "a senhora tem"
+    ],
+    "¿cuántos años tienes?": [
+      "quantos anos tu tens?",
+      "qual é a sua idade?",
+      "qual a sua idade?"
+    ],
+    "el año": [
+      "ano"
+    ]
+  },
+  "notes": "Edad con tener: en portugués es igual («tenho vinte anos»), así que se quitó el contraste con el inglés. El falso amigo inglés «once» se reemplazó por el falso amigo portugués doce (= doze; el dulce es dulce) en 04d8c633b5; e894ca3fad dice «once é onze e doce é doze». 6e9ab6f71f: «Once is a false friend» se adaptó (para un brasileño once ≈ onze, no es falso amigo). La «tt de butter» → «r de caro». Advertencia año/ano con eufemismo. En 2a6065d2b0 se quitó «(to a friend)»: você ya indica tú. «tiene» = «ele tem» con aceptadas «ela tem», «o senhor / a senhora tem»."
+}

@@ -1,0 +1,1482 @@
+{
+ "unit": "a1-u04",
+ "level": "A1",
+ "titleTarget": "La familia",
+ "strings": [
+  {
+   "id": "bd2d677b2e",
+   "es": "Family",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "La familia"
+  },
+  {
+   "id": "7a13d58a27",
+   "es": "Talk about your family and pets with el / la / los / las, the possessives mi, tu and su, and se llama.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "b3abfd55a3",
+   "es": "You can introduce the people in your family and your pets, say their names and ages, and ask about someone else’s family.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "044ddfdf13",
+   "es": "el / la / los / las · mi, tu, su",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "6e7e193bd3",
+   "es": "Every noun has a gender: el padre, el hermano (masculine); la madre, la hermana (feminine). In the plural: los and las. A mixed group uses the masculine plural: los padres (father and mother), los hermanos (brothers and sisters, siblings), los hijos (children). Careful: parents is padres; parientes means relatives. Possessives: mi / mis (my), tu / tus (your, for someone you call tú — no accent: tu hermana is your sister, while tú with an accent is the pronoun you), su / sus (his, her, their, and your for usted). Add -s when the noun is plural: mis padres, tus hermanos, sus hijos. Papá and mamá (stress on the last syllable) are the everyday words; padre and madre sound more formal. To say someone’s name: se llama (se llaman in the plural).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "0269c6f4b9",
+   "es": "My parents are from Córdoba.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mis padres son de Córdoba."
+  },
+  {
+   "id": "548e7142f2",
+   "es": "What’s your sister’s name? — Her name is Camila.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Cómo se llama tu hermana? — Se llama Camila."
+  },
+  {
+   "id": "4d3e2050c0",
+   "es": "Lucía lives with her grandmother.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Lucía vive con su abuela."
+  },
+  {
+   "id": "b790867d36",
+   "es": "the family",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la familia"
+  },
+  {
+   "id": "d34a569ab7",
+   "es": "family",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la familia"
+  },
+  {
+   "id": "b8f37a2336",
+   "es": "My family is from Lima.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Mi familia es de Lima."
+  },
+  {
+   "id": "6fe8ecbc1d",
+   "es": "dad",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el papá"
+  },
+  {
+   "id": "569d7dc161",
+   "es": "daddy",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el papá"
+  },
+  {
+   "id": "90871c0680",
+   "es": "My dad’s name is Juan.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi papá se llama Juan."
+  },
+  {
+   "id": "d034bbbe17",
+   "es": "the father",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el padre"
+  },
+  {
+   "id": "88a1881f00",
+   "es": "father",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el padre"
+  },
+  {
+   "id": "e3565f7431",
+   "es": "Lucía’s father is Italian.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El padre de Lucía es italiano."
+  },
+  {
+   "id": "bcb9dae6ea",
+   "es": "mom",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la mamá"
+  },
+  {
+   "id": "f2d758f9e3",
+   "es": "mum",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la mamá"
+  },
+  {
+   "id": "2f55add438",
+   "es": "My mom has two sisters.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi mamá tiene dos hermanas."
+  },
+  {
+   "id": "7133b93b58",
+   "es": "the mother",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la madre"
+  },
+  {
+   "id": "cf0622ef2a",
+   "es": "mother",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la madre"
+  },
+  {
+   "id": "7d491cf954",
+   "es": "Tomás’s mother is French.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La madre de Tomás es francesa."
+  },
+  {
+   "id": "7fdcf1d54f",
+   "es": "the parents",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "los padres"
+  },
+  {
+   "id": "6ce8341395",
+   "es": "parents",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "los padres"
+  },
+  {
+   "id": "c28e611f81",
+   "es": "My parents live in Córdoba.",
+   "kinds": [
+    "word.example",
+    "exercise.translation",
+    "example"
+   ],
+   "target": "Mis padres viven en Córdoba."
+  },
+  {
+   "id": "4f033a602f",
+   "es": "the brother",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el hermano"
+  },
+  {
+   "id": "0b4bd77cec",
+   "es": "brother",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el hermano"
+  },
+  {
+   "id": "2af5f3f053",
+   "es": "I have a brother.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tengo un hermano."
+  },
+  {
+   "id": "ab260c4dd3",
+   "es": "the sister",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la hermana"
+  },
+  {
+   "id": "1980d3927f",
+   "es": "sister",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la hermana"
+  },
+  {
+   "id": "43a94150da",
+   "es": "My sister is eleven years old.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi hermana tiene once años."
+  },
+  {
+   "id": "49b259129d",
+   "es": "the son",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "el hijo"
+  },
+  {
+   "id": "98aa667548",
+   "es": "son",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el hijo"
+  },
+  {
+   "id": "b07457f886",
+   "es": "Her son’s name is Mateo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Su hijo se llama Mateo."
+  },
+  {
+   "id": "625bd09884",
+   "es": "the daughter",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la hija"
+  },
+  {
+   "id": "4ed28f82ca",
+   "es": "daughter",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la hija"
+  },
+  {
+   "id": "67618dc9e6",
+   "es": "Ana has a daughter.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ana tiene una hija."
+  },
+  {
+   "id": "6f3d5817d2",
+   "es": "the grandfather",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "el abuelo"
+  },
+  {
+   "id": "1eb4d6a000",
+   "es": "grandpa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el abuelo"
+  },
+  {
+   "id": "7ab7049973",
+   "es": "grandfather",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el abuelo"
+  },
+  {
+   "id": "1deb0e19fc",
+   "es": "My grandfather is Italian.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Mi abuelo es italiano."
+  },
+  {
+   "id": "e76191d6aa",
+   "es": "the grandmother",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "la abuela"
+  },
+  {
+   "id": "ba8d3e6a2d",
+   "es": "grandma",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la abuela"
+  },
+  {
+   "id": "c04d87aa70",
+   "es": "grandmother",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la abuela"
+  },
+  {
+   "id": "46ba3fe21b",
+   "es": "My grandmother lives in Mendoza.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Mi abuela vive en Mendoza."
+  },
+  {
+   "id": "2af9849007",
+   "es": "the husband",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "el esposo"
+  },
+  {
+   "id": "9fee8f88b9",
+   "es": "husband",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el esposo"
+  },
+  {
+   "id": "c43e225045",
+   "es": "Her husband is Brazilian.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Su esposo es brasileño."
+  },
+  {
+   "id": "5b9e6e2859",
+   "es": "the wife",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la esposa"
+  },
+  {
+   "id": "9d52a3c8e4",
+   "es": "wife",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la esposa"
+  },
+  {
+   "id": "0429bba5c7",
+   "es": "Diego’s wife’s name is Ana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La esposa de Diego se llama Ana."
+  },
+  {
+   "id": "038468518a",
+   "es": "my",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "mi"
+  },
+  {
+   "id": "cba0b204fa",
+   "es": "She is my mom.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ella es mi mamá."
+  },
+  {
+   "id": "87a667b3d5",
+   "es": "your, informal",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "tu"
+  },
+  {
+   "id": "78f45a9049",
+   "es": "What’s your brother’s name?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Cómo se llama tu hermano?"
+  },
+  {
+   "id": "73c9c98668",
+   "es": "his",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "su"
+  },
+  {
+   "id": "354cbfc814",
+   "es": "her",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "su"
+  },
+  {
+   "id": "fd963e4fd4",
+   "es": "their",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "su"
+  },
+  {
+   "id": "c3c3273db0",
+   "es": "your, formal",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "su"
+  },
+  {
+   "id": "80570b5a8a",
+   "es": "his name is",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "se llama"
+  },
+  {
+   "id": "b13d2f2e75",
+   "es": "her name is",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "se llama"
+  },
+  {
+   "id": "452537a363",
+   "es": "My sister’s name is Camila.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi hermana se llama Camila."
+  },
+  {
+   "id": "296e32fbb6",
+   "es": "the dog",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "el perro"
+  },
+  {
+   "id": "cd6357efdd",
+   "es": "dog",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el perro"
+  },
+  {
+   "id": "89da5d8211",
+   "es": "I have a dog and two cats.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Tengo un perro y dos gatos."
+  },
+  {
+   "id": "70a48cc5ea",
+   "es": "the cat",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "el gato"
+  },
+  {
+   "id": "77af778b51",
+   "es": "cat",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el gato"
+  },
+  {
+   "id": "bd0a3beff8",
+   "es": "Sofía’s cat is called Pancho.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El gato de Sofía se llama Pancho."
+  },
+  {
+   "id": "ee3d80cbf3",
+   "es": "Mi familia",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "0ee371c347",
+   "es": "Name your parents and use el, la, los, las and mi / mis.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8dd06396d4",
+   "es": "El goes with masculine nouns (el padre) and la with feminine ones (la madre, la familia). In the plural: los and las. A mixed group uses the masculine: los padres means father and mother together. Careful: parents is padres; parientes means relatives. Mi is my, and mis goes before a plural: mis padres. To say whose: el padre de Lucía (Lucía’s father).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "34e352e8ac",
+   "es": "My parents are Mexican.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mis padres son mexicanos."
+  },
+  {
+   "id": "fdfc9234e7",
+   "es": "You use el, la, los and las, and los padres for father and mother.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "81c2777f49",
+   "es": "You say mi with one person and mis with more than one.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1bea77e906",
+   "es": "What does “la familia” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f01d331c7d",
+   "es": "My father is Italian.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi padre es italiano."
+  },
+  {
+   "id": "633c9296e4",
+   "es": "One father: mi padre. Mis is for plurals: mis padres.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Mi"
+  },
+  {
+   "id": "de9dcb1aaa",
+   "es": "Mis needs a plural noun: mis padres (my father and my mother). Padre and madre are singular.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "padres"
+  },
+  {
+   "id": "c48b972e68",
+   "es": "What does “los padres” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8cdfaa9527",
+   "es": "the relatives",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "25dd5c8272",
+   "es": "Los padres are your father and mother. False friend: parientes means relatives.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "los padres"
+  },
+  {
+   "id": "1df117c8e6",
+   "es": "Lucía’s mother is Argentine.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "La madre de Lucía es argentina."
+  },
+  {
+   "id": "7eb5098b50",
+   "es": "Madre is feminine and singular: la madre. To say whose, use de: la madre de Lucía.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "La"
+  },
+  {
+   "id": "81416b6bb7",
+   "es": "My parents are Argentine.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mis padres son argentinos."
+  },
+  {
+   "id": "f55cd2fdcb",
+   "es": "Lucía's father is Italian.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "El padre de Lucía es italiano."
+  },
+  {
+   "id": "958034e1bf",
+   "es": "Papá, mamá y hermanos",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b17b8163de",
+   "es": "Talk about your mom, dad, brothers and sisters, and ask about a friend’s.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "50e406c10f",
+   "es": "Papá and mamá are what people say every day; padre and madre sound more formal. Both have the stress on the last syllable, marked with the accent. Los hermanos means brothers, or brothers and sisters together. Tu is your for someone you call tú (tus before a plural) — with no accent: tu hermana (your sister), but ¿y tú? (and you?). And se llama tells you someone’s name: mi mamá se llama Ana.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8a50f7094f",
+   "es": "My mom’s name is Ana.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Mi mamá se llama Ana."
+  },
+  {
+   "id": "0eb466c54b",
+   "es": "Do you have any siblings? — Yes, I have a sister.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Tienes hermanos? — Sí, tengo una hermana."
+  },
+  {
+   "id": "1e45b47a4c",
+   "es": "You say papá, mamá, hermano and hermana.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4604e75f6a",
+   "es": "You ask a friend about family with tu: ¿cómo se llama tu hermano?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "59a25f0137",
+   "es": "What does “el hermano” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "00767bfa63",
+   "es": "What’s your sister’s name? (to a friend)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cómo se llama tu hermana?"
+  },
+  {
+   "id": "fe0afd074d",
+   "es": "Your (to a friend) is tu, and with one sister it is singular: tu hermana. Tus goes before a plural.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tu"
+  },
+  {
+   "id": "e1629e1494",
+   "es": "What does “se llama” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "252a1a4e04",
+   "es": "For another person (él, ella): se llama. Me llamo is for yourself and te llamas for tú.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "se llama"
+  },
+  {
+   "id": "b82091c46d",
+   "es": "Do you have siblings? — Yes, a brother and a sister.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Tienes hermanos? — Sí, un hermano y una hermana."
+  },
+  {
+   "id": "cef6a7fbf1",
+   "es": "A brother and a sister together are hermanos: the masculine plural includes everyone.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "hermanos"
+  },
+  {
+   "id": "62925e120f",
+   "es": "My dad is Brazilian.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mi papá es brasileño."
+  },
+  {
+   "id": "22cd68176a",
+   "es": "Answer with the name Lucía (e.g. «Se llama Lucía»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cómo se llama tu mamá?"
+  },
+  {
+   "id": "972bf12769",
+   "es": "Abuelos, hijos y su",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "466b111e59",
+   "es": "Talk about grandparents, children and partners, and use su / sus.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7cf8686280",
+   "es": "Su means his, her or their, and also your when you speak to someone as usted: su hijo can be his son, her son or your son. Sus goes before a plural: sus hijos. Los hijos means children (sons and daughters); los abuelos, grandparents. In Argentina and Uruguay many families have Italian or Spanish grandparents.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "02c3e338a4",
+   "es": "Diego has a daughter and a son.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Diego tiene una hija y un hijo."
+  },
+  {
+   "id": "717dc3ed7d",
+   "es": "You talk about abuelos, hijos, esposo and esposa.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4359e4ee02",
+   "es": "You use su / sus for his, her, their and your (usted).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "dbcee152aa",
+   "es": "What does “la abuela” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8e77eaaaa4",
+   "es": "Her (Lucía’s) is su, and with one grandmother it is singular: su abuela.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "su"
+  },
+  {
+   "id": "ce4a646ba1",
+   "es": "What does “el esposo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "dbfdbe64aa",
+   "es": "Hija is feminine: una hija. Hijo is masculine: un hijo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "una"
+  },
+  {
+   "id": "f40db24068",
+   "es": "Madam, do your children live in Córdoba?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Señora, ¿sus hijos viven en Córdoba?"
+  },
+  {
+   "id": "6595dd6bc0",
+   "es": "With usted (señora), your is su, and before a plural it is sus: sus hijos. Tus is for tú.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sus"
+  },
+  {
+   "id": "e7b0955175",
+   "es": "His wife is French.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Su esposa es francesa."
+  },
+  {
+   "id": "73a7581931",
+   "es": "I have a son and a daughter.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Tengo un hijo y una hija."
+  },
+  {
+   "id": "722c60ab21",
+   "es": "El perro y el gato",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "241e7a3676",
+   "es": "Talk about pets and pronounce rr and ll.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "898f4dcbac",
+   "es": "Perro (dog) has a strong, trilled rr; pero (but) has a single quick tap, like the tt in American butter: two different words. In Latin America ll and y sound the same, like the y in yes: ella, se llama, yo. People often ask ¿tienes perro? without un.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "89ab30f70d",
+   "es": "My dog’s name is Toto.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mi perro se llama Toto."
+  },
+  {
+   "id": "8758ffc164",
+   "es": "You say el perro and el gato, and los gatos in the plural.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "140653c452",
+   "es": "You trill the rr in perro and say ll like the y in yes.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9f70575f1d",
+   "es": "What does “el gato” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "98f8cbda2b",
+   "es": "After dos the noun is plural: dos gatos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "gatos"
+  },
+  {
+   "id": "4c716e44b0",
+   "es": "Martín and Sofía look at photos on Sofía’s phone.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u4-foto"
+  },
+  {
+   "id": "13eb307c49",
+   "es": "Who is Camila?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u4-foto"
+  },
+  {
+   "id": "c0007c25ee",
+   "es": "Sofía’s sister",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u4-foto"
+  },
+  {
+   "id": "3504ca76dd",
+   "es": "Sofía’s mother",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bbe978cb66",
+   "es": "Sofía’s daughter",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "19bd74249c",
+   "es": "Martín’s sister",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1e7b6b2019",
+   "es": "Martín asks “¿Ella es tu hermana?” and Sofía answers “Sí, se llama Camila”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u4-foto"
+  },
+  {
+   "id": "f541fca446",
+   "es": "Who is Juan?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u4-foto"
+  },
+  {
+   "id": "d1a0e18898",
+   "es": "Sofía’s grandfather",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u4-foto"
+  },
+  {
+   "id": "541bce939a",
+   "es": "Sofía’s dad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a524e8a515",
+   "es": "Sofía’s brother",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a4551576de",
+   "es": "Sofía’s son",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e4a08eb1f1",
+   "es": "Sofía says “No, es mi abuelo. Se llama Juan”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u4-foto"
+  },
+  {
+   "id": "b900d4d920",
+   "es": "Does Sofía have a dog?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u4-foto"
+  },
+  {
+   "id": "735b0d1983",
+   "es": "No, but she has two cats",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u4-foto"
+  },
+  {
+   "id": "f6a4a76b49",
+   "es": "Yes, one dog",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1824b2ecef",
+   "es": "Yes, two dogs",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cece76cb60",
+   "es": "No, she has no pets",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c3fcdccbea",
+   "es": "Sofía answers “No, pero tengo dos gatos”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u4-foto"
+  },
+  {
+   "id": "e3bf3b4ca6",
+   "es": "My cat's name is Pancho.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mi gato se llama Pancho."
+  },
+  {
+   "id": "fed4d5dba0",
+   "es": "Say no, but that you have a cat (e.g. «No, pero tengo un gato»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Tienes perro?"
+  },
+  {
+   "id": "b97a63679c",
+   "es": "¡Mi familia!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a6665fac9d",
+   "es": "Understand a family post and a conversation, and describe your family.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "53a3d6e2d8",
+   "es": "In much of Latin America Sunday is a family day: many families meet at the grandparents’ house for a long lunch (in Argentina and Uruguay, often an asado, a barbecue). When you introduce several people, use the plural: mis padres, mis hijos, se llaman.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "667989fadc",
+   "es": "My children are called Mateo and Valentina.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Mis hijos se llaman Mateo y Valentina."
+  },
+  {
+   "id": "877bbae457",
+   "es": "You understand a short post about a family.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0a62209800",
+   "es": "You say the names of several people with se llaman.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c36194c9bf",
+   "es": "Diego posts a family photo on social media.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u4-post"
+  },
+  {
+   "id": "7dd9414dcb",
+   "es": "What is Diego’s wife’s name?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u4-post"
+  },
+  {
+   "id": "42d69947ef",
+   "es": "Diego writes “Mi esposa, Ana”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u4-post"
+  },
+  {
+   "id": "343db9872d",
+   "es": "How many children does Diego have?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u4-post"
+  },
+  {
+   "id": "00e2e32e84",
+   "es": "Two: a son and a daughter",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u4-post"
+  },
+  {
+   "id": "a1b0df910f",
+   "es": "One son",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8ffb1a22ac",
+   "es": "Two daughters",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8d9fefe56b",
+   "es": "Three children",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4e3e2b9cb0",
+   "es": "He writes “mis hijos, Mateo y Valentina”: hijos includes a son and a daughter.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u4-post"
+  },
+  {
+   "id": "a65359138e",
+   "es": "Where do Diego’s parents live?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u4-post"
+  },
+  {
+   "id": "be2bbe0364",
+   "es": "In Córdoba",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u4-post"
+  },
+  {
+   "id": "0407d91ac2",
+   "es": "In Rosario",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dfe040b677",
+   "es": "With Diego",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d80369c0c6",
+   "es": "In Mendoza",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "17d6d833e3",
+   "es": "He writes “Mis padres viven en Córdoba”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u4-post"
+  },
+  {
+   "id": "89f69afb67",
+   "es": "Who is Toto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u4-post"
+  },
+  {
+   "id": "6b9e5ff242",
+   "es": "The family dog",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u4-post"
+  },
+  {
+   "id": "f9aa1e29d5",
+   "es": "Diego’s son",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3b586b4c9c",
+   "es": "The family cat",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d3edb8a97a",
+   "es": "Diego’s father",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8033171496",
+   "es": "The post ends “¡Y el perro se llama Toto!”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u4-post"
+  },
+  {
+   "id": "540aa3ce1e",
+   "es": "How old is Sofía’s sister?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u4-foto"
+  },
+  {
+   "id": "8428755a9f",
+   "es": "Sofía says “se llama Camila. Tiene doce años”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u4-foto"
+  },
+  {
+   "id": "080fdc5d26",
+   "es": "his, her, their",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "su"
+  },
+  {
+   "id": "50f3819a2e",
+   "es": "For two or more people the verb is plural: se llaman.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "se llaman"
+  },
+  {
+   "id": "54cabf16eb",
+   "es": "My wife's name is Ana.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mi esposa se llama Ana."
+  },
+  {
+   "id": "e462ac83ae",
+   "es": "Answer that your parents are called Ana and Juan (e.g. «Se llaman Ana y Juan»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cómo se llaman tus padres?"
+  },
+  {
+   "id": "0c634bf498",
+   "es": "Your family",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "a296adf910",
+   "es": "Introduce your family: who they are, what their names are and how old they are. Use mi and mis.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "0f9d694e54",
+   "es": "You use mi or mis (mi papá, mis hermanos…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "5eaa7ce809",
+   "es": "You say what someone is called (se llama…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "dea3378021",
+   "es": "I use mi with one person and mis with more than one.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "8df2354ab8",
+   "es": "For age I use tener: tiene doce años.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "es.stim.a1-u4-foto": {
+   "setting": "Martín and Sofía look at photos on Sofía’s phone.",
+   "lines": [
+    "Martín: ¿Ella es tu hermana?",
+    "Sofía: Sí, se llama Camila. Tiene doce años.",
+    "Martín: ¿Y él es tu papá?",
+    "Sofía: No, es mi abuelo. Se llama Juan.",
+    "Martín: ¿Tienes perro?",
+    "Sofía: No, pero tengo dos gatos."
+   ]
+  },
+  "es.stim.a1-u4-post": {
+   "setting": "Diego posts a family photo on social media.",
+   "lines": [
+    "¡Mi familia!",
+    "Mi esposa, Ana, y mis hijos, Mateo y Valentina.",
+    "Mateo tiene ocho años y Valentina tiene cinco.",
+    "Mis padres viven en Córdoba.",
+    "¡Y el perro se llama Toto!"
+   ]
+  }
+ }
+}

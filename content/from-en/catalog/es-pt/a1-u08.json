@@ -1,0 +1,1382 @@
+{
+ "unit": "a1-u08",
+ "level": "A1",
+ "titleTarget": "Mi día",
+ "strings": [
+  {
+   "id": "1b2fffea95",
+   "es": "My day",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Mi día"
+  },
+  {
+   "id": "710e038289",
+   "es": "Talk about your daily routine: regular -ar, -er and -ir verbs in the present for every person, reflexive verbs like me levanto, parts of the day, meals, first and then, always and sometimes.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "2163110e1b",
+   "es": "You can describe your daily routine and other people’s: when you get up, work, eat and go to bed, in what order and how often.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "c88ae96297",
+   "es": "Present tense: -ar, -er, -ir · me levanto",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "b9eec44e54",
+   "es": "Regular verbs change their ending for each person: yo, tú, él / ella / usted, nosotros, ustedes / ellos. -ar (trabajar): trabajo, trabajas, trabaja, trabajamos, trabajan. -er (comer): como, comes, come, comemos, comen. -ir (vivir): vivo, vives, vive, vivimos, viven. The tú form ends in -s (trabajas, comes, vives). Usted, él and ella share a form (trabaja), and so do ustedes and ellos (trabajan). In Latin America ustedes is the plural of both tú and usted; in Spain friends say vosotros, which you only need to recognise. Some verbs come with me, te, se (reflexive): me levanto (I get up), te levantas, se levanta; me acuesto (I go to bed), te acuestas, se acuesta. Acostarse changes o to ue in these forms: acuesto, acuestas, acuesta. Spanish often drops the subject pronoun, because the ending already says who it is: trabajo = I work.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "bd6613f199",
+   "es": "I work, you work and she works.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Yo trabajo, tú trabajas y ella trabaja."
+  },
+  {
+   "id": "3343472aeb",
+   "es": "We live in Guadalajara and they live in Lima.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Nosotros vivimos en Guadalajara y ellos viven en Lima."
+  },
+  {
+   "id": "ead2e25560",
+   "es": "First I get up, then I take a shower.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Primero me levanto, después me ducho."
+  },
+  {
+   "id": "3b2dfce77f",
+   "es": "the morning",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la mañana"
+  },
+  {
+   "id": "3d8a63578f",
+   "es": "I drink café in the morning.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tomo café por la mañana."
+  },
+  {
+   "id": "09d1314de0",
+   "es": "the afternoon",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la tarde"
+  },
+  {
+   "id": "9233c73c2c",
+   "es": "In the afternoon I work at home.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Por la tarde trabajo en casa."
+  },
+  {
+   "id": "17ab690786",
+   "es": "the night",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la noche"
+  },
+  {
+   "id": "5fd63cd2fb",
+   "es": "the evening",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la noche"
+  },
+  {
+   "id": "4a7f5fa4f5",
+   "es": "In the evening I watch TV.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Por la noche miro la tele."
+  },
+  {
+   "id": "18f722d472",
+   "es": "I get up",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "me levanto"
+  },
+  {
+   "id": "ca50a7cdc8",
+   "es": "I get up and have a coffee.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Me levanto y tomo un café."
+  },
+  {
+   "id": "8e3b92842b",
+   "es": "I go to bed",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "me acuesto"
+  },
+  {
+   "id": "36080da55d",
+   "es": "I go to bed very late.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Me acuesto muy tarde."
+  },
+  {
+   "id": "de45c4a153",
+   "es": "I work",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "trabajo"
+  },
+  {
+   "id": "51cf20720e",
+   "es": "I work in Bogotá.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Trabajo en Bogotá."
+  },
+  {
+   "id": "5fd5be65c5",
+   "es": "I watch",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "miro"
+  },
+  {
+   "id": "3c25525cb0",
+   "es": "I look at",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "miro"
+  },
+  {
+   "id": "4c103a1310",
+   "es": "Sometimes I watch a movie.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A veces miro una película."
+  },
+  {
+   "id": "938ac1ef89",
+   "es": "I listen to",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "escucho"
+  },
+  {
+   "id": "276ecc3852",
+   "es": "I listen",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "escucho"
+  },
+  {
+   "id": "b250b7c7e4",
+   "es": "I listen to music in the kitchen.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Escucho música en la cocina."
+  },
+  {
+   "id": "dc7c811b95",
+   "es": "we",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "nosotros"
+  },
+  {
+   "id": "1e88513ffc",
+   "es": "We live in Lima.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Nosotros vivimos en Lima."
+  },
+  {
+   "id": "151e58a831",
+   "es": "they",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ellos"
+  },
+  {
+   "id": "b2e3674fe7",
+   "es": "They speak English.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ellos hablan inglés."
+  },
+  {
+   "id": "e711e085ac",
+   "es": "you all",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ustedes"
+  },
+  {
+   "id": "8a58bb4e67",
+   "es": "you (plural)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ustedes"
+  },
+  {
+   "id": "7b202da3e0",
+   "es": "Do you all live in Guadalajara?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Ustedes viven en Guadalajara?"
+  },
+  {
+   "id": "a7937b64b8",
+   "es": "first",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "primero"
+  },
+  {
+   "id": "052cd8bd09",
+   "es": "First I get up, then I drink café.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Primero me levanto, después tomo café."
+  },
+  {
+   "id": "21af6f1260",
+   "es": "then",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "después"
+  },
+  {
+   "id": "f39592393e",
+   "es": "after",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "después"
+  },
+  {
+   "id": "9d45cbf87d",
+   "es": "afterwards",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "después"
+  },
+  {
+   "id": "43b50e3ba4",
+   "es": "After lunch I work.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Después del almuerzo trabajo."
+  },
+  {
+   "id": "ed28f6cae0",
+   "es": "every day",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "todos los días"
+  },
+  {
+   "id": "c6fe8bfcad",
+   "es": "I drink café every day.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tomo café todos los días."
+  },
+  {
+   "id": "7c58ea2536",
+   "es": "breakfast",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el desayuno"
+  },
+  {
+   "id": "d629b8016d",
+   "es": "the breakfast",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el desayuno"
+  },
+  {
+   "id": "e26222cad3",
+   "es": "Breakfast is coffee with milk and croissants.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El desayuno es café con leche y croissants."
+  },
+  {
+   "id": "f3bb79e48a",
+   "es": "lunch",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el almuerzo"
+  },
+  {
+   "id": "67b3bc4150",
+   "es": "the lunch",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el almuerzo"
+  },
+  {
+   "id": "80253968e1",
+   "es": "For lunch I eat meat and vegetables.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "En el almuerzo como carne y verduras."
+  },
+  {
+   "id": "dda209044a",
+   "es": "dinner",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "la cena"
+  },
+  {
+   "id": "77697d89e9",
+   "es": "the dinner",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "la cena"
+  },
+  {
+   "id": "64199f675b",
+   "es": "supper",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la cena"
+  },
+  {
+   "id": "b0df478b18",
+   "es": "At home, dinner is very late.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "En mi casa la cena es muy tarde."
+  },
+  {
+   "id": "9cdc6c47aa",
+   "es": "always",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "siempre"
+  },
+  {
+   "id": "c01bda5d30",
+   "es": "I always have breakfast at home.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Siempre desayuno en casa."
+  },
+  {
+   "id": "28e5c06605",
+   "es": "sometimes",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "a veces"
+  },
+  {
+   "id": "9accc6c22d",
+   "es": "Sometimes I listen to the radio.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "A veces escucho la radio."
+  },
+  {
+   "id": "059d24ec1a",
+   "es": "La mañana, la tarde, la noche",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "014d9a91e5",
+   "es": "Talk about the parts of the day and the meals.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "be6c990b87",
+   "es": "La mañana is the morning, la tarde the afternoon and la noche the evening or night. To say “in the morning”, say por la mañana (por la tarde, por la noche); in Argentina and Uruguay you will also hear a la mañana. The meals: el desayuno (breakfast), el almuerzo (lunch; in Mexico people usually call the midday meal la comida) and la cena (dinner). Meal times change from country to country: in Spain and Argentina dinner is late, often after nine in the evening. Careful: la mañana is the morning, but mañana on its own means tomorrow. The ñ sounds like the ny in canyon.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "46af6a51e9",
+   "es": "I drink coffee in the morning.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Tomo café por la mañana."
+  },
+  {
+   "id": "f6d36d8ddc",
+   "es": "Dinner is in the evening.",
+   "kinds": [
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "La cena es por la noche."
+  },
+  {
+   "id": "f5646ea92c",
+   "es": "You say when you do something with por la mañana, por la tarde and por la noche.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a63706343f",
+   "es": "You name the meals: el desayuno, el almuerzo and la cena.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3bab9f1d26",
+   "es": "What does “la mañana” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9d3b8843bc",
+   "es": "What does “el desayuno” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7f313a7293",
+   "es": "Breakfast is in the morning.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "El desayuno es por la mañana."
+  },
+  {
+   "id": "61b0261581",
+   "es": "El desayuno is breakfast, the morning meal. El almuerzo is lunch, at midday.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "desayuno"
+  },
+  {
+   "id": "c79ca9f7a2",
+   "es": "What does “el almuerzo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bee847fe32",
+   "es": "La cena is dinner. In Spain and Argentina it is late: many people have dinner after nine.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "cena"
+  },
+  {
+   "id": "5f6d71b249",
+   "es": "Sometimes I drink coffee in the afternoon.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "A veces tomo café por la tarde."
+  },
+  {
+   "id": "e02814113d",
+   "es": "Me levanto, me acuesto",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "35a6ad8fcf",
+   "es": "Say when you get up and go to bed, and in what order you do things.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1cc8f88194",
+   "es": "Some verbs come with me, te or se: they are reflexive, a bit like “get yourself up”. Me levanto is I get up and me acuesto is I go to bed; me ducho is I take a shower. With tú: te levantas, te acuestas. Notice the ue: acostarse changes o to ue in yo, tú and él / ella (me acuesto, te acuestas, se acuesta). With él, ella or usted: se levanta, se acuesta. To put things in order: primero (first) and después (then, afterwards). Two handy extras: tarde also means late (me acuesto tarde), and desayuno also means I have breakfast.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "278af45724",
+   "es": "You use me levanto and me acuesto, and te levantas, te acuestas with tú.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8de9782214",
+   "es": "You order your day with primero and después.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2f5cf79091",
+   "es": "What does “me levanto” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "79514be414",
+   "es": "What does “me acuesto” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "810abd92dd",
+   "es": "Me levanto is I get up. Me acuesto would be I go to bed, which does not come before your morning coffee.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "levanto"
+  },
+  {
+   "id": "4cabb850d7",
+   "es": "You go to bed very late.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tú te acuestas muy tarde."
+  },
+  {
+   "id": "a48a11d365",
+   "es": "With tú: te acuestas, with -as and the o → ue change. Yo me acuesto, ella se acuesta.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "acuestas"
+  },
+  {
+   "id": "63af6276a3",
+   "es": "Martín gets up and then drinks café.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Martín se levanta y después toma café."
+  },
+  {
+   "id": "b0c22783ac",
+   "es": "With él, ella or usted the reflexive word is se: se levanta. Me is for yo and te for tú.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "se"
+  },
+  {
+   "id": "7ac0a5d030",
+   "es": "First I get up and then I take a shower.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Primero me levanto y después me ducho."
+  },
+  {
+   "id": "9dcc37d461",
+   "es": "Answer that yes, you get up late (start with «Sí, me levanto»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Te levantas tarde?"
+  },
+  {
+   "id": "1033d46fb7",
+   "es": "First I get up, then I have breakfast.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Primero me levanto, después desayuno."
+  },
+  {
+   "id": "a81c730430",
+   "es": "Trabajo, miro, escucho",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6efb420c8d",
+   "es": "Say what you and others do, with yo, tú and él or ella, and how often.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9c437ffad0",
+   "es": "Verbs ending in -ar (trabajar, mirar, escuchar) change their ending for each person: yo trabajo, tú trabajas, él, ella or usted trabaja. The stress stays in the same place (tra-BA-jo, tra-BA-jas, tra-BA-ja), so listen for the ending: -o is I, -as is you, -a is he, she or usted. Mirar means to watch or look at and escuchar to listen to, with no extra word for “at” or “to”: miro la tele, escucho música. Siempre (always) and a veces (sometimes) usually go before the verb.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5a7c61bb72",
+   "es": "I always listen to music.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Siempre escucho música."
+  },
+  {
+   "id": "91f017961d",
+   "es": "Do you work in Bogotá?",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Trabajas en Bogotá?"
+  },
+  {
+   "id": "3cc4fdd6f6",
+   "es": "You conjugate -ar verbs for yo, tú and él or ella: trabajo, trabajas, trabaja.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0f045c4b8b",
+   "es": "You say how often with siempre and a veces.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "84dde7bb26",
+   "es": "What does “trabajo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e32d4d6b5e",
+   "es": "You listen to music in the evening.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tú escuchas música por la noche."
+  },
+  {
+   "id": "d8e0840e5a",
+   "es": "With tú the ending is -as: escuchas. Escucho is for yo and escucha for él or ella.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "escuchas"
+  },
+  {
+   "id": "1d1331cbec",
+   "es": "Lucía watches a series in the evening.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Lucía mira una serie por la noche."
+  },
+  {
+   "id": "84aab151ac",
+   "es": "With ella (Lucía) the -ar ending is -a: mira. Miro is for yo and miras for tú.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mira"
+  },
+  {
+   "id": "d566990677",
+   "es": "Two friends talk about when they work.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u8-manana"
+  },
+  {
+   "id": "c4fe836850",
+   "es": "When does Sofía work?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u8-manana"
+  },
+  {
+   "id": "6c8642531d",
+   "es": "Only sometimes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "af70dbff96",
+   "es": "Sofía answers “Sí, siempre trabajo por la mañana”: she always works in the morning.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u8-manana"
+  },
+  {
+   "id": "9be1128102",
+   "es": "What does Martín do in the morning?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u8-manana"
+  },
+  {
+   "id": "7be8e50b07",
+   "es": "He watches series",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u8-manana"
+  },
+  {
+   "id": "d0a9bed005",
+   "es": "He works",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1dbcbe9464",
+   "es": "He listens to music",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7752550894",
+   "es": "He has dinner with his parents",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "354e74c8cb",
+   "es": "Martín works in the afternoon; he says “Por la mañana miro series”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u8-manana"
+  },
+  {
+   "id": "c2d4dbdcc0",
+   "es": "Answer that yes, you work in the morning (start with «Sí, trabajo»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Trabajas por la mañana?"
+  },
+  {
+   "id": "ff78175ea8",
+   "es": "I always watch TV in the evening.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Siempre miro la tele por la noche."
+  },
+  {
+   "id": "cf891ad14d",
+   "es": "Nosotros, ustedes, ellos",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "44a9997858",
+   "es": "Talk about what we, you all and they do, with -ar, -er and -ir verbs.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b2e888d12d",
+   "es": "The plural persons are nosotros (we; nosotras if they are all women), ustedes (you all) and ellos (they; ellas for women). In Latin America ustedes is the plural of both tú and usted (in Spain friends say vosotros, which this course does not practise), and ustedes and ellos share the same verb form. -ar: trabajamos, trabajan. Verbs in -er and -ir follow the same idea: comer → como, comes, come, comemos, comen; vivir → vivo, vives, vive, vivimos, viven. Todos los días means every day.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "dbb4184085",
+   "es": "We eat at home every day.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Nosotros comemos en casa todos los días."
+  },
+  {
+   "id": "1ac1b9ab4b",
+   "es": "Do you all live in Guadalajara? — No, we live in Monterrey.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Ustedes viven en Guadalajara? — No, vivimos en Monterrey."
+  },
+  {
+   "id": "b69755d1bc",
+   "es": "You use nosotros, ustedes and ellos with their endings: -amos / -emos / -imos and -an / -en.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a7ae68b5f5",
+   "es": "You say that something happens every day with todos los días.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7e6a35b06f",
+   "es": "What does “nosotros” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a83dd0ccbf",
+   "es": "I",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2276aa6581",
+   "es": "With nosotros, -ir verbs end in -imos: vivimos. Viven is for ustedes or ellos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vivimos"
+  },
+  {
+   "id": "e40ec361a3",
+   "es": "Do you all eat meat?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Ustedes comen carne?"
+  },
+  {
+   "id": "32c779ad69",
+   "es": "Ustedes takes the same ending as ellos: comen. In Latin America ustedes is the only plural “you”; in Spain friends would say vosotros.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "comen"
+  },
+  {
+   "id": "23a3f3641e",
+   "es": "What does “todos los días” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0dd065ab0f",
+   "es": "They speak English every day.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ellas hablan inglés todos los días."
+  },
+  {
+   "id": "753b454e32",
+   "es": "With ellos or ellas, -ar verbs end in -an: hablan.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "hablan"
+  },
+  {
+   "id": "59e95816c5",
+   "es": "Answer that no, you live in Monterrey (start with «No, vivimos»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Ustedes viven en Guadalajara?"
+  },
+  {
+   "id": "05a65ee800",
+   "es": "Mi día",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5604c932b8",
+   "es": "Understand and tell a short description of someone’s day.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "306b701ccd",
+   "es": "To tell your day, put the actions in order with primero and después, and add when (por la mañana, por la tarde, por la noche) and how often (siempre, a veces, todos los días). Routines change from country to country: in Mexico the big meal (la comida) is around two or three in the afternoon, and in Spain and Argentina dinner is very late.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1cd9224de7",
+   "es": "Every day I get up early and drink café.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Todos los días me levanto temprano y tomo café."
+  },
+  {
+   "id": "7348987064",
+   "es": "In the evening I have dinner and then I go to bed.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Por la noche ceno y después me acuesto."
+  },
+  {
+   "id": "8d81bda586",
+   "es": "You understand a short text about someone’s routine.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6f6a80ef8d",
+   "es": "You tell your own day in order, with when and how often.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "509ea0e611",
+   "es": "Valentina writes a short post about her day.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u8-mi-dia"
+  },
+  {
+   "id": "0e400f43b5",
+   "es": "What does Valentina do first?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u8-mi-dia"
+  },
+  {
+   "id": "37836a621d",
+   "es": "She drinks coffee",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u8-mi-dia"
+  },
+  {
+   "id": "709b7da6cd",
+   "es": "She works at home",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b8d396eee1",
+   "es": "She listens to music",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c404b57b84",
+   "es": "She has lunch with her sister",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "47bce4e849",
+   "es": "She writes “Primero tomo café, después trabajo en casa”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u8-mi-dia"
+  },
+  {
+   "id": "8b82058818",
+   "es": "Where does Valentina work?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u8-mi-dia"
+  },
+  {
+   "id": "3f5be9a35d",
+   "es": "At her sister’s",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8e697e66e5",
+   "es": "She doesn’t work",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "31774160af",
+   "es": "She writes “después trabajo en casa”: she works at home.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u8-mi-dia"
+  },
+  {
+   "id": "25d4a25980",
+   "es": "Who does she have lunch with?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u8-mi-dia"
+  },
+  {
+   "id": "9f0589579d",
+   "es": "Her sister",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u8-mi-dia"
+  },
+  {
+   "id": "3d71101d66",
+   "es": "Her mother",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "477e5920a3",
+   "es": "Her brother",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "13758a65cf",
+   "es": "Alone",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "819b2036b4",
+   "es": "She writes “El almuerzo es con mi hermana”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u8-mi-dia"
+  },
+  {
+   "id": "ba847fe6bc",
+   "es": "What does she say about dinner?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u8-mi-dia"
+  },
+  {
+   "id": "b290073e4a",
+   "es": "It is very late",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u8-mi-dia"
+  },
+  {
+   "id": "508607e5f0",
+   "es": "It is very early",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0ab5f76f32",
+   "es": "It is with her sister",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d5ddd6ffc6",
+   "es": "She doesn’t have dinner",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b629d2b4c7",
+   "es": "She writes “La cena es muy tarde y después me acuesto”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u8-mi-dia"
+  },
+  {
+   "id": "4ceea154fc",
+   "es": "Who does Martín sometimes have dinner with?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u8-manana"
+  },
+  {
+   "id": "96f656b4af",
+   "es": "His parents",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u8-manana"
+  },
+  {
+   "id": "e78d033dba",
+   "es": "His sister",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8056d44ddb",
+   "es": "His friends from work",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "02813a0c04",
+   "es": "Martín says “A veces ceno con mis padres”: sometimes he has dinner with his parents.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u8-manana"
+  },
+  {
+   "id": "7ae6dce766",
+   "es": "In the afternoon, Valentina listens to music.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Por la tarde, Valentina escucha música."
+  },
+  {
+   "id": "63f7612c26",
+   "es": "With ella (Valentina): escucha. Escuchan is for ellos or ustedes.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "escucha"
+  },
+  {
+   "id": "286f5b8cfe",
+   "es": "Sometimes we listen to music in the evening.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "A veces escuchamos música por la noche."
+  },
+  {
+   "id": "023e7de7c2",
+   "es": "Say that in the evening you watch a series (start with «Por la noche»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué haces por la noche?"
+  },
+  {
+   "id": "b5b35eb8c8",
+   "es": "Your day",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "2469629637",
+   "es": "Describe a normal day: what you do in the morning, in the afternoon and at night. Put the actions in order with primero and después.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "8e57827b27",
+   "es": "You use a verb with me (me levanto, me acuesto)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "d9c05160a6",
+   "es": "You put things in order with primero or después",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "2f1f767484",
+   "es": "You write at least 4 sentences",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "5ee6a0a5c4",
+   "es": "I use yo + present tense verbs (trabajo, miro).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "09e5a842e1",
+   "es": "I order my day with primero, después, por la mañana and por la noche.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "es.stim.a1-u8-manana": {
+   "setting": "Two friends talk about when they work.",
+   "lines": [
+    "Martín: ¿Trabajas por la mañana?",
+    "Sofía: Sí, siempre trabajo por la mañana. ¿Y tú?",
+    "Martín: Yo trabajo por la tarde. Por la mañana miro series.",
+    "Sofía: ¡Qué bien! ¿Y por la noche?",
+    "Martín: A veces ceno con mis padres."
+   ]
+  },
+  "es.stim.a1-u8-mi-dia": {
+   "setting": "Valentina writes a short post about her day.",
+   "lines": [
+    "Todos los días me levanto temprano.",
+    "Primero tomo café, después trabajo en casa.",
+    "El almuerzo es con mi hermana.",
+    "Por la tarde escucho música.",
+    "La cena es muy tarde y después me acuesto."
+   ]
+  }
+ }
+}
