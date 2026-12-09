@@ -1,7 +1,10 @@
+import { hasKana } from '@shared/japanese';
 import { hasHan, readingDictionary, type ReadingDictionary } from '@shared/readings';
 import { generateQuestions, type RushWord } from '@shared/wordRush';
 
 import type { WordProgressEntry, WordRow } from '@/features/learning/api';
+import { JA_EXTRA_READINGS } from '@/features/learning/jaExtraReadings.generated';
+import { jaDisplaySegments } from '@/features/learning/jaReadings';
 import { zhDisplaySegments } from '@/features/learning/zhFallbackReadings';
 import { seededRandom } from '@/features/learning/random';
 import { getStrings } from '@/i18n';
@@ -49,6 +52,10 @@ export interface QuizQuestion {
   direction: 'en_es' | 'es_en';
   options: string[];
   correct: number;
+  /** Chino / japonés: pinyin o romaji de la pregunta (opcional: las props viejas no lo traen). */
+  promptReading?: string;
+  /** Chino / japonés: lectura de cada opción ('' si esa opción no lleva). */
+  optionReadings?: string[];
 }
 
 /** Textos fijos del widget de preguntas, en el idioma de la interfaz al sincronizar. */
@@ -130,18 +137,44 @@ export function pinyinLine(text: string, dict: ReadingDictionary): string {
     .trim();
 }
 
-/** Chino: agrega el pinyin del ejemplo a cada tarjeta (con el diccionario del curso). */
+/** Lectura de un texto del curso (pinyin o romaji); null si no es de ese idioma o no se puede leer. */
+export type TextReader = (text: string) => string | null;
+
+/**
+ * Lector del curso según su banco de palabras: japonés (hay kana) → romaji, palabra por palabra y
+ * sólo si se lee entera (mejor nada que un romaji equivocado); chino (hay caracteres Han, sin kana)
+ * → pinyin. Otros idiomas: null. El banco es de un solo curso, así que el idioma no se confunde:
+ * los kanji japoneses nunca pasan por el pinyin.
+ */
+export function widgetReader(pool: readonly WordRow[]): TextReader | null {
+  if (pool.some((w) => hasKana(w.text))) {
+    const dict = new Map<string, string>(JA_EXTRA_READINGS);
+    for (const w of pool) if (w.romanization) dict.set(w.text, w.romanization);
+    return (text) => {
+      if (!hasHan(text) && !hasKana(text)) return null;
+      const segments = jaDisplaySegments(text, dict);
+      if (segments.length === 0 || segments.some((s) => !s.reading)) return null;
+      return segments.map((s) => s.reading).join(' ');
+    };
+  }
+  if (pool.some((w) => hasHan(w.text))) {
+    const dict = readingDictionary(pool);
+    return (text) => (hasHan(text) ? pinyinLine(text, dict) || null : null);
+  }
+  return null;
+}
+
+/** Chino y japonés: agrega la lectura (pinyin o romaji) del ejemplo a cada tarjeta. */
 export function withExamplePinyin(
   timeline: { date: Date; props: WordCardProps }[],
   pool: readonly WordRow[],
 ): { date: Date; props: WordCardProps }[] {
-  if (!timeline.some((e) => hasHan(e.props.example))) return timeline;
-  const dict = readingDictionary(pool);
-  return timeline.map((e) =>
-    hasHan(e.props.example)
-      ? { ...e, props: { ...e.props, examplePinyin: pinyinLine(e.props.example, dict) } }
-      : e,
-  );
+  const read = widgetReader(pool);
+  if (!read) return timeline;
+  return timeline.map((e) => {
+    const reading = e.props.example ? read(e.props.example) : null;
+    return reading ? { ...e, props: { ...e.props, examplePinyin: reading } } : e;
+  });
 }
 
 /**
@@ -389,13 +422,21 @@ export function buildQuiz(
   } catch {
     return null;
   }
+  // Chino y japonés: la lectura debajo de la pregunta y en cada opción del idioma que se aprende.
+  const read = widgetReader(pool);
   return {
-    questions: questions.map((q) => ({
-      prompt: q.prompt,
-      direction: q.direction,
-      options: q.options,
-      correct: q.correctOption,
-    })),
+    questions: questions.map((q) => {
+      const promptReading = read?.(q.prompt) ?? null;
+      const optionReadings = read ? q.options.map((o) => read(o) ?? '') : [];
+      return {
+        prompt: q.prompt,
+        direction: q.direction,
+        options: q.options,
+        correct: q.correctOption,
+        ...(promptReading ? { promptReading } : {}),
+        ...(optionReadings.some(Boolean) ? { optionReadings } : {}),
+      };
+    }),
     ui: getStrings(widgetStrings).quiz,
     index: 0,
     chosen: -1,

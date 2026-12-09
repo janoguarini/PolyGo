@@ -65,6 +65,12 @@ const PolygoQuiz = (props: QuizProps) => {
   const q = props.questions[props.index]!;
   const answered = props.chosen >= 0;
   const right = props.chosen === q.correct;
+  // Chino / japonés: pinyin o romaji al lado de cada opción y debajo de la pregunta.
+  const withReading = (i: number) => {
+    const text = q.options[i] ?? '';
+    const reading = q.optionReadings?.[i];
+    return reading ? `${text} · ${reading}` : text;
+  };
   const option = (i: number) => (
     <Button
       key={`opt-${i}`}
@@ -76,7 +82,7 @@ const PolygoQuiz = (props: QuizProps) => {
         correctCount: props.correctCount + (i === q.correct ? 1 : 0),
       })}
     >
-      <Text maxLines={1}>{q.options[i] ?? ''}</Text>
+      <Text maxLines={1}>{withReading(i)}</Text>
     </Button>
   );
 
@@ -94,6 +100,11 @@ const PolygoQuiz = (props: QuizProps) => {
       <Text color="#FFFFFF" maxLines={1} style={{ fontSize: 22, fontWeight: '800' }}>
         {q.prompt}
       </Text>
+      {q.promptReading ? (
+        <Text color="#8D88B5" maxLines={1} style={{ fontSize: 12 }}>
+          {q.promptReading}
+        </Text>
+      ) : null}
       <Spacer modifiers={[height(4)]} />
       {answered ? (
         <Column modifiers={[fillMaxWidth()]}>
@@ -102,7 +113,7 @@ const PolygoQuiz = (props: QuizProps) => {
             maxLines={1}
             style={{ fontSize: 15, fontWeight: '600' }}
           >
-            {right ? ui.correct : `${ui.was} ${q.options[q.correct] ?? ''}`}
+            {right ? ui.correct : `${ui.was} ${withReading(q.correct)}`}
           </Text>
           <Button
             colors={primaryColors}

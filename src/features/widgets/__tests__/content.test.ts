@@ -232,5 +232,50 @@ describe('chino en el widget', () => {
   it('en otros idiomas no cambia nada', () => {
     const timeline = [{ date: new Date(0), props: toWordCard(POOL[0]!, 'daily') }];
     expect(withExamplePinyin(timeline, POOL)).toBe(timeline);
+    const quiz = buildQuiz([], POOL, 'seed-1')!;
+    for (const q of quiz.questions) {
+      expect(q.promptReading).toBeUndefined();
+      expect(q.optionReadings).toBeUndefined();
+    }
+  });
+
+  it('el widget de preguntas lleva pinyin en la pregunta y en las opciones en chino', () => {
+    const quiz = buildQuiz([], pool, 'seed-1')!;
+    expect(quiz.questions.length).toBeGreaterThan(0);
+    for (const q of quiz.questions) {
+      if (/[一-鿿]/.test(q.prompt)) expect(q.promptReading).toMatch(/[a-zāáǎàēéěèīíǐìōóǒòūúǔù]/);
+      else expect(q.promptReading).toBeUndefined();
+      q.options.forEach((o, i) => {
+        if (/[一-鿿]/.test(o)) expect(q.optionReadings?.[i]).toBeTruthy();
+      });
+    }
+  });
+});
+
+describe('japonés en el widget', () => {
+  const jaPool = [
+    word('gakusei', '学生', 'estudiante', { ipa: null, romanization: 'gakusei' }),
+    word('watashi', 'わたし', 'yo', { ipa: null, romanization: 'watashi' }),
+    word('desu', 'です', 'ser', { ipa: null, romanization: 'desu' }),
+    word('neko', 'ねこ', 'gato', { ipa: null, romanization: 'neko' }),
+    word('inu', 'いぬ', 'perro', { ipa: null, romanization: 'inu' }),
+  ];
+
+  it('el ejemplo va en romaji, nunca con el pinyin del chino', () => {
+    const card = toWordCard({ ...jaPool[0]!, example_en: 'わたし は 学生 です。' }, 'daily');
+    const [first] = withExamplePinyin([{ date: new Date(0), props: card }], jaPool);
+    expect(first!.props.examplePinyin).toBe('watashi wa gakusei desu');
+  });
+
+  it('si una palabra no se puede leer, el ejemplo va sin romaji', () => {
+    const card = toWordCard({ ...jaPool[0]!, example_en: '先生 は 学生 です。' }, 'daily');
+    const [first] = withExamplePinyin([{ date: new Date(0), props: card }], jaPool);
+    expect(first!.props.examplePinyin).toBeUndefined();
+  });
+
+  it('el widget de preguntas lleva romaji en japonés', () => {
+    const quiz = buildQuiz([], jaPool, 'seed-1')!;
+    const ja = quiz.questions.find((q) => /[぀-ヿ一-鿿]/.test(q.prompt));
+    expect(ja?.promptReading).toBeTruthy();
   });
 });

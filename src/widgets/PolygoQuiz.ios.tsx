@@ -70,10 +70,16 @@ const PolygoQuiz = (props: QuizProps) => {
   const q = props.questions[props.index]!;
   const answered = props.chosen >= 0;
   const right = props.chosen === q.correct;
+  // Chino / japonés: pinyin o romaji al lado de cada opción y debajo de la pregunta.
+  const withReading = (i: number) => {
+    const text = q.options[i] ?? '';
+    const reading = q.optionReadings?.[i];
+    return reading ? `${text} · ${reading}` : text;
+  };
   const option = (i: number) => (
     <Button
       key={`opt-${i}`}
-      label={q.options[i] ?? ''}
+      label={withReading(i)}
       target={`opt-${i}`}
       onPress={() => ({
         ...props,
@@ -105,6 +111,18 @@ const PolygoQuiz = (props: QuizProps) => {
       >
         {q.prompt}
       </Text>
+      {q.promptReading ? (
+        <Text
+          modifiers={[
+            font({ size: 12, weight: 'medium' }),
+            foregroundStyle(muted),
+            lineLimit(1),
+            minimumScaleFactor(0.6),
+          ]}
+        >
+          {q.promptReading}
+        </Text>
+      ) : null}
       {answered ? (
         <VStack alignment="leading" spacing={6}>
           <Text
@@ -115,7 +133,7 @@ const PolygoQuiz = (props: QuizProps) => {
               minimumScaleFactor(0.6),
             ]}
           >
-            {right ? ui.correct : `${ui.was} ${q.options[q.correct] ?? ''}`}
+            {right ? ui.correct : `${ui.was} ${withReading(q.correct)}`}
           </Text>
           <Button
             label={props.index + 1 >= total ? ui.result : ui.next}
