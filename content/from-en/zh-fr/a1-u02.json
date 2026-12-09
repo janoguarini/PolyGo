@@ -1,0 +1,149 @@
+{
+  "unit": "a1-u02",
+  "strings": {
+    "1043682903": "Chine",
+    "1968474906": "是 (shì), c’est « être », et il reste pareil pour tout le monde : 我是, 你是, 他是 (pas de « suis / es / est » comme en français). Pour ton nom, tu connais déjà 叫 ; 是 sert à dire ce que tu es : étudiant, professeur, d’où tu viens.",
+    "12542aaa8b": "Qui es-tu et d’où viens-tu ?",
+    "3368c155d1": "Être avec 是, la négation avec 不, les questions avec 吗 et ta nationalité.",
+    "ff08229ebd": "Tu sais dire ce que tu es et d’où tu viens, dire non, poser des questions fermées (oui ou non) et parler de quelqu’un avec 他 et 她.",
+    "cea58bdece": "是, 不 et 吗",
+    "36a1d96eac": "是 (shì) relie deux noms : 我是学生 « je suis étudiant ». Pour la négation, 不 devant le verbe : 我不是老师. Pour une question fermée, 吗 à la fin : 你是学生吗？ Le verbe ne change jamais, contrairement au français (suis, es, est…).",
+    "86871caec2": "Je suis étudiant.",
+    "3a50be555f": "Je ne suis pas professeur.",
+    "0eb5c1690f": "Tu es chinois(e) ?",
+    "f0e948db59": "être",
+    "c0bc1e08f9": "est",
+    "e676b5103a": "suis",
+    "c0946106b7": "",
+    "0710ec7b46": "es",
+    "2c05764750": "ne… pas (négation)",
+    "42be001b9e": "particule interrogative",
+    "387fad957e": "Tu es étudiant ?",
+    "5e815286bc": "personne",
+    "eed03d4a42": "Je suis argentin(e).",
+    "3d7d8fcad4": "Il est chinois.",
+    "ea0b937ea3": "Argentine",
+    "f85c9fe369": "Espagne",
+    "9a1ca54eda": "Elle est espagnole.",
+    "6f7fbf5319": "Mexique",
+    "8c1c23ccc0": "Il est mexicain.",
+    "a4166f8d2a": "quel ?",
+    "b5822b35bb": "lequel ?",
+    "dea9e84f01": "Tu es de quel pays ?",
+    "a5e60c4fcc": "pays",
+    "b45513fe30": "étudiant",
+    "018576b803": "il",
+    "a8ecc6c3f6": "C’est mon ami.",
+    "fb2cb45b6b": "elle",
+    "49afaed992": "Elle est professeure.",
+    "03117c3f9d": "ami(e)",
+    "a29bb351ab": "ami",
+    "d0711972e2": "amie",
+    "cd3e14f106": "我是学生",
+    "2d68de8baf": "Dire ce que tu es avec 是.",
+    "2f23e0cd54": "Tu es professeur.",
+    "7dd852c615": "Tu dis ce que tu es avec 是.",
+    "77239836da": "Tu utilises 叫 pour le nom et 是 pour le reste.",
+    "72b6f3b9b1": "Que veut dire « 是 » ?",
+    "82dba6153a": "Que veut dire « 学生 » ?",
+    "8ee1afc91b": "Pour dire ce que tu es, on utilise 是. 叫 sert seulement pour le nom : 我叫王明.",
+    "1e1d16c750": "Je suis professeur.",
+    "789a63565e": "Étudiant",
+    "95266ef95c": "不 et 吗",
+    "85246c47ad": "Dire non avec 不 et poser une question avec 吗.",
+    "5b40945fba": "Pour la négation, 不 (bù) se place devant le verbe : 我不是老师. Devant un 4e ton comme 是, il se prononce bú. Pour une question fermée (oui ou non), tu ajoutes 吗 (ma) à la fin, sans changer l’ordre : pas d’inversion ni de « est-ce que ».",
+    "d73115f739": "bú shì",
+    "5820f9ba9c": "Tu fais la négation avec 不 devant le verbe.",
+    "83eadabc62": "Tu poses une question fermée avec 吗 à la fin.",
+    "bbf42187c1": "Que veut dire « 不 » ?",
+    "2390847b6e": "不 se place juste devant le verbe : 我不是….",
+    "1f309a8242": "吗 à la fin transforme la phrase en question fermée (oui ou non). 呢 sert pour « et toi ? ».",
+    "64ca342406": "Tu es professeur ?",
+    "2921afb56a": "Seul, 不 est au 4e ton (bù). Devant un autre 4e ton, comme 是, il monte : bú shì.",
+    "356fbca8ed": "Je ne suis pas étudiant.",
+    "00c2f5c529": "不 devant 是 se dit bú (il monte) : wǒ bú shì.",
+    "a885e62e85": "Tu es professeur ?",
+    "7cc74d8c1b": "他 et 她",
+    "642be64ba4": "Parler d’autres personnes.",
+    "4d4e1088b2": "他 (il) et 她 (elle) se prononcent pareil : tā. On ne les distingue qu’à l’écrit : 她 contient 女, « femme ». 朋友, c’est ami ou amie.",
+    "05e9f4b3fa": "Tu parles de quelqu’un avec 他 ou 她.",
+    "7645ae4d9e": "Tu présentes un ami avec 他是我朋友.",
+    "99b05fc158": "Que veut dire « 他 » ?",
+    "7f8e010957": "Que veut dire « 她 » ?",
+    "e1350dad97": "她 a 女 (femme) à gauche : c’est « elle ».",
+    "931020df3f": "Que veut dire « 朋友 » ?",
+    "a469e055dc": "C’est mon amie.",
+    "c54f79dbf3": "À l’oral, 他 et 她 se prononcent pareil (tā) ; à l’écrit, « elle » s’écrit 她.",
+    "77abee9164": "Il est étudiant.",
+    "dfdf1ff8c7": "Ami",
+    "83b38794f2": "中国人",
+    "390a0c2926": "Dire ta nationalité : pays + 人.",
+    "4e5814f7cb": "La nationalité se forme avec le pays + 人 (personne) : 中国人 « personne de Chine », 阿根廷人 « argentin(e) ». Elle ne change pas au masculin ni au féminin.",
+    "ccc33f1431": "Tu dis ta nationalité avec pays + 人.",
+    "1320a15ea5": "Tu sais qu’elle ne change pas au masculin ni au féminin.",
+    "07196bfed8": "Que veut dire « 中国 » ?",
+    "e6d61f2150": "Que veut dire « 人 » ?",
+    "758e2e007b": "Nationalité = pays + 人 : 阿根廷人.",
+    "b290a43765": "Il est espagnol.",
+    "6e663ecf1b": "Je suis argentin.",
+    "295e1c1172": "你是哪国人？",
+    "f6e07a98a8": "Demander et dire de quel pays tu es.",
+    "3b49354020": "哪 (nǎ) veut dire « quel ? ». 你是哪国人？, c’est « tu es de quel pays ? » (littéralement « tu es personne de quel pays ? »). On répond en mettant le pays à la place de 哪国.",
+    "23a0040cb7": "Je suis mexicain(e).",
+    "1e4f0afdac": "Tu demandes la nationalité avec 你是哪国人？",
+    "5a3852f532": "Tu réponds avec 我是 + pays + 人.",
+    "f4dda51478": "Que veut dire « 哪 » ?",
+    "5f434dd73f": "Que veut dire « 国 » ?",
+    "1f41313cd6": "Pour le pays, on demande avec 哪国. Avec 哪, pas besoin de 吗 : c’est déjà une question.",
+    "dd8c28afff": "À l’oral, on dit aussi něi guó.",
+    "2afe364c40": "Je suis mexicain.",
+    "eee9a6695a": "Présente-toi",
+    "25436b0721": "Présente-toi en chinois (avec des infos vraies ou inventées) : salue, dis comment tu t’appelles, d’où tu viens et ce que tu es. Tu peux écrire en caractères ou en pinyin séparé par mots (avec accents de ton, avec chiffres ou sans tons).",
+    "a4f1b64813": "Anna (prénom)",
+    "bbd9304a28": "Tu dis comment tu t’appelles (我叫…)",
+    "99caa76040": "Tu dis ce que tu es ou d’où tu viens (我是…)",
+    "713aac97b9": "Tu écris au moins 3 phrases",
+    "9f69406c9c": "Tu termines par 。, ！ ou ？ (ou par un point)",
+    "9ad18cf36b": "Je salue avec 你好.",
+    "95513e4405": "Je dis mon nom avec 我叫 et d’où je viens avec 我是…人."
+  },
+  "accepted": {
+    "是": [
+      "c’est"
+    ],
+    "人": [
+      "gens"
+    ],
+    "中国": [
+      "la Chine"
+    ],
+    "阿根廷": [
+      "l’Argentine"
+    ],
+    "西班牙": [
+      "l’Espagne"
+    ],
+    "墨西哥": [
+      "le Mexique"
+    ],
+    "哪": [
+      "quelle ?",
+      "quel"
+    ],
+    "国": [
+      "le pays"
+    ],
+    "学生": [
+      "étudiante",
+      "élève"
+    ],
+    "他": [
+      "lui"
+    ],
+    "朋友": [
+      "copain",
+      "copine"
+    ]
+  },
+  "notes": "a1-u02: «sos» (voseo) queda vacío. Las nacionalidades con «/a» se pasaron a «(e)» (argentin(e), mexicain(e), chinois(e)). 他是我朋友 / 她是我朋友 se tradujeron «C'est mon ami / mon amie» (natural en francés para presentar a alguien)."
+}

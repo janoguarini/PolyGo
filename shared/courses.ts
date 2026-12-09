@@ -155,6 +155,16 @@ const EXTRA_COURSES: CourseDef[] = [
     status: 'hidden',
     levels: ['A1', 'A2', 'B1'],
   },
+  /** Chino mandarín para francófonos (docs/FROM_EN.md §6; prefijo zhf). Oculto. */
+  {
+    code: 'zh-from-fr',
+    target: 'zh',
+    source: 'fr',
+    isDefault: false,
+    position: 21,
+    status: 'hidden',
+    levels: ['A1', 'A2', 'B1'],
+  },
 ];
 
 /** Todos los cursos, también los ocultos (para reconocer un curso activo o inscripto). */
@@ -175,7 +185,7 @@ const ENGLISH_NAMES: Record<string, string> = {
 };
 
 /** Nombre en francés del idioma de destino (curso con apoyo en francés: es-from-fr). */
-const FRENCH_NAMES: Record<string, string> = { es: 'espagnol', it: 'italien', pt: 'portugais' };
+const FRENCH_NAMES: Record<string, string> = { es: 'espagnol', it: 'italien', pt: 'portugais', zh: 'chinois' };
 
 /**
  * Configuración del idioma que se estudia en un curso: la del destino y, si el curso se enseña desde

@@ -1,0 +1,1477 @@
+{
+ "unit": "b1-u04",
+ "level": "B1",
+ "titleTarget": "计划 Plans",
+ "strings": [
+  {
+   "id": "c9477fafae",
+   "es": "Planes y metas",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "计划 Plans"
+  },
+  {
+   "id": "b5e5575e07",
+   "es": "Habla de tus metas con 计划, 希望 y 将来, di para qué haces algo con 为了 y qué harás cuando algo pase (…以后就, 一…就, 快…了).",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "7e4819d9e3",
+   "es": "Puedes hablar de tus metas y planes, decir para qué haces algo, qué harás cuando pase algo y qué está por ocurrir.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "608460be2b",
+   "es": "计划 / 打算 / 希望 · 为了 · …以后就 · 一…就 · 快…了",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "87a9bb10b4",
+   "es": "计划 (plan, planear) es un poco más formal que 打算: 我计划明年去中国. 希望 (esperar, desear) va con un verbo o con una oración entera: 我希望你来. 将来 es el futuro o «en el futuro». 为了 + meta va al principio de la oración: 为了去中国留学，我每天学中文 (para ir a estudiar…). Para lo que harás cuando algo pase: (等) + acción + 以后，… 就 …: 等我毕业以后，我就去中国. 一 + acción 1 + 就 + acción 2 es «en cuanto»: 我一下班就回家. 快…了 o (就)要…了 dicen que algo está por pasar: 我快毕业了, 爸爸明年就要退休了.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "578aa6dfac",
+   "es": "Para ir a estudiar a China, estudio chino todos los días.",
+   "kinds": [
+    "example"
+   ],
+   "target": "为了去中国留学，我每天学中文。"
+  },
+  {
+   "id": "3f4d0f580a",
+   "es": "Cuando me gradúe, me voy a China.",
+   "kinds": [
+    "example"
+   ],
+   "target": "等我毕业以后，我就去中国。"
+  },
+  {
+   "id": "7eb08938d0",
+   "es": "Mi papá está por jubilarse.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "我爸爸快退休了。"
+  },
+  {
+   "id": "5ea3cc5a1a",
+   "es": "plan, planear",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "计划"
+  },
+  {
+   "id": "64879f7d6b",
+   "es": "plan",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "计划"
+  },
+  {
+   "id": "87786d9aaa",
+   "es": "planificar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "计划"
+  },
+  {
+   "id": "22bcf08b8d",
+   "es": "Planeo ir a China el año que viene.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我计划明年去中国。"
+  },
+  {
+   "id": "f173e195fb",
+   "es": "futuro",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "将来"
+  },
+  {
+   "id": "a27c6d3a41",
+   "es": "el futuro",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "将来"
+  },
+  {
+   "id": "03208f2cc2",
+   "es": "¿Qué quieres hacer en el futuro?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "你将来想做什么？"
+  },
+  {
+   "id": "8157ee4d4f",
+   "es": "esperar, desear",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "希望"
+  },
+  {
+   "id": "59802883bd",
+   "es": "desear",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "希望"
+  },
+  {
+   "id": "2e305924ce",
+   "es": "esperanza",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "希望"
+  },
+  {
+   "id": "c1b5b5e654",
+   "es": "Espero que vengas a China el año que viene.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我希望你明年来中国。"
+  },
+  {
+   "id": "090a477066",
+   "es": "meta, objetivo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "目标"
+  },
+  {
+   "id": "ea3bd73e2b",
+   "es": "meta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "目标"
+  },
+  {
+   "id": "dfe62c1beb",
+   "es": "objetivo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "目标"
+  },
+  {
+   "id": "0d50d28e79",
+   "es": "Mi meta es hablar bien chino.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "我的目标是说好中文。"
+  },
+  {
+   "id": "6d75098b87",
+   "es": "para (con el fin de)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "为了"
+  },
+  {
+   "id": "66c0fc87f5",
+   "es": "con el fin de",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "为了"
+  },
+  {
+   "id": "9169141696",
+   "es": "Para comprar una casa, ahorro todos los meses.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "为了买房子，我每个月都存钱。"
+  },
+  {
+   "id": "b2d3f48c69",
+   "es": "ahorrar dinero",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "存钱"
+  },
+  {
+   "id": "38039a4821",
+   "es": "ahorrar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "存钱"
+  },
+  {
+   "id": "bd86462235",
+   "es": "Estamos ahorrando.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我们在存钱。"
+  },
+  {
+   "id": "601fd3a9f7",
+   "es": "mudarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "搬家"
+  },
+  {
+   "id": "e5f8b23286",
+   "es": "mudanza",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "搬家"
+  },
+  {
+   "id": "fa320ade22",
+   "es": "Nos mudamos a fin de año.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我们年底搬家。"
+  },
+  {
+   "id": "5eaa9eb3ab",
+   "es": "vivienda",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "房子"
+  },
+  {
+   "id": "54fa43b274",
+   "es": "Las casas en Shenzhen son muy caras.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "深圳的房子很贵。"
+  },
+  {
+   "id": "fc30aea15a",
+   "es": "tener éxito",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "成功"
+  },
+  {
+   "id": "de826342fb",
+   "es": "éxito",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "成功"
+  },
+  {
+   "id": "b2005e1e51",
+   "es": "lograrlo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "成功"
+  },
+  {
+   "id": "ce8724590d",
+   "es": "¡Espero que tengas éxito!",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我希望你成功！"
+  },
+  {
+   "id": "f2f9980d6b",
+   "es": "esforzarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "努力"
+  },
+  {
+   "id": "899dca38fa",
+   "es": "esfuerzo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "努力"
+  },
+  {
+   "id": "2323d4b2ea",
+   "es": "esforzado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "努力"
+  },
+  {
+   "id": "3889b1a142",
+   "es": "Estudia con mucho esfuerzo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "他学习很努力。"
+  },
+  {
+   "id": "76b9987407",
+   "es": "decidir",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "决定"
+  },
+  {
+   "id": "3271238c5f",
+   "es": "decisión",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "决定"
+  },
+  {
+   "id": "406943170a",
+   "es": "Decidimos mudarnos a fin de año.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "我们决定年底搬家。"
+  },
+  {
+   "id": "c52eb849c6",
+   "es": "jubilarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "退休"
+  },
+  {
+   "id": "835d5d78a9",
+   "es": "retirarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "退休"
+  },
+  {
+   "id": "c6855e1205",
+   "es": "jubilación",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "退休"
+  },
+  {
+   "id": "8fa15691e8",
+   "es": "uno mismo, propio",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "自己"
+  },
+  {
+   "id": "91c8a582f7",
+   "es": "uno mismo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "自己"
+  },
+  {
+   "id": "098361f4e3",
+   "es": "propio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "自己"
+  },
+  {
+   "id": "ff3e7379be",
+   "es": "sí mismo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "自己"
+  },
+  {
+   "id": "5f9ce10a97",
+   "es": "Quiero hacer un trabajo que me guste a mí.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "我想做自己喜欢的工作。"
+  },
+  {
+   "id": "ef26a07e10",
+   "es": "cafetería",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "咖啡馆"
+  },
+  {
+   "id": "e311ac1b76",
+   "es": "Quiero abrir una cafetería.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "我想开一家咖啡馆。"
+  },
+  {
+   "id": "b030c985de",
+   "es": "fin de año",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "年底"
+  },
+  {
+   "id": "eff2cc8edc",
+   "es": "a fin de año",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "年底"
+  },
+  {
+   "id": "ada1f1818b",
+   "es": "final del año",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "年底"
+  },
+  {
+   "id": "611dafdd25",
+   "es": "A fin de año nos vamos de viaje.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "年底我们去旅游。"
+  },
+  {
+   "id": "f093f38b7e",
+   "es": "elegir, elección",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "选择"
+  },
+  {
+   "id": "1fb6d676b4",
+   "es": "elección",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "选择"
+  },
+  {
+   "id": "2c267c1691",
+   "es": "opción",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "选择"
+  },
+  {
+   "id": "1a5c819b46",
+   "es": "Es una decisión muy grande.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "这是一个很大的选择。"
+  },
+  {
+   "id": "69db2fdfc5",
+   "es": "cambio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "改变"
+  },
+  {
+   "id": "ffa78d5336",
+   "es": "transformar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "改变"
+  },
+  {
+   "id": "eed26ba79a",
+   "es": "Quiero cambiar muchas cosas.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我想改变很多事。"
+  },
+  {
+   "id": "e704864a88",
+   "es": "我的计划",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5ea19826a4",
+   "es": "Contar tus planes y lo que esperas del futuro.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d22676bbbc",
+   "es": "计划 es plan y también planear: 我的计划是…, 我计划明年去中国 (un poco más formal que 打算). 希望 es esperar o desear, con un verbo o con una oración: 我希望你来. 将来 es el futuro o «en el futuro»: 你将来想做什么？ 目标 es la meta.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f13fbb82e4",
+   "es": "Cuentas tus planes con 计划 y tus deseos con 希望.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4bae95e66c",
+   "es": "Preguntas por el futuro con 将来.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7bf7fedba1",
+   "es": "¿Qué significa «计划»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fb0db6c82e",
+   "es": "将来 (en el futuro) va antes del verbo, como otras palabras de tiempo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "将来"
+  },
+  {
+   "id": "aed8de6024",
+   "es": "希望 puede llevar una oración entera: 我希望 + 你明年来中国.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "希望"
+  },
+  {
+   "id": "a336c8a6a2",
+   "es": "Di qué quieres hacer en el futuro (我将来想…).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你将来想做什么？"
+  },
+  {
+   "id": "0848d11445",
+   "es": "为了…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "417010dcca",
+   "es": "Decir para qué haces algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2c069a99fe",
+   "es": "为了 + meta (para…, con el fin de…) va al principio de la oración: 为了买房子，我每个月都存钱. No lo confundas con 因为 (porque), que da la causa. 存钱 es ahorrar dinero, 努力 esforzarse (努力学习) y 成功 tener éxito: 我希望你成功！",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "95ff49df30",
+   "es": "Dices para qué haces algo con 为了 al principio.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ed331971f4",
+   "es": "Hablas de esfuerzo y éxito con 努力 y 成功.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5fa13dfc88",
+   "es": "¿Qué significa «为了»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "afe7f67ee9",
+   "es": "为了 + meta, al principio: para comprar una casa…",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "为了"
+  },
+  {
+   "id": "f48b4fd265",
+   "es": "Estudia con mucho esfuerzo; todos los días estudia hasta tarde.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "他学习很努力，每天都学到很晚。"
+  },
+  {
+   "id": "6a4fe6be50",
+   "es": "学习很努力: estudia con esfuerzo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "努力"
+  },
+  {
+   "id": "e7e2cd11cf",
+   "es": "¿Qué significa «存钱»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3253d5ea95",
+   "es": "Para ir a China, estudio chino todos los días.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wèile qù Zhōngguó, wǒ měitiān xué Zhōngwén"
+  },
+  {
+   "id": "36bbc656c4",
+   "es": "Responde con 为了…: para viajar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你为什么存钱？"
+  },
+  {
+   "id": "b5ec6e0e55",
+   "es": "…以后就… · 一…就…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f9035be93d",
+   "es": "Decir qué harás cuando pase algo y qué haces en cuanto pasa.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5e4e9934b0",
+   "es": "Para lo que harás cuando algo pase: (等) + acción + 以后，… + 就 + …: 等我毕业以后，我就去中国. 就 marca que una cosa sigue a la otra. 一 + acción 1 + 就 + acción 2 es «en cuanto»: 我一下班就回家. 决定 es decidir, 自己 uno mismo o propio (自己的房子), 年底 fin de año y 搬家 mudarse.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c1553fe0f8",
+   "es": "En cuanto nos mudemos, te invitamos a venir.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我们一搬家就请你来玩。"
+  },
+  {
+   "id": "bc83b1c5f6",
+   "es": "Dices qué harás cuando algo pase con …以后就.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ebea3fd76f",
+   "es": "Dices «en cuanto» con 一…就.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9456ff869d",
+   "es": "¿Qué significa «决定»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4966a69583",
+   "es": "Cuando me gradúe, me voy a estudiar a China.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "等我毕业以后，我就去中国留学。"
+  },
+  {
+   "id": "9ea8b03049",
+   "es": "…以后，(sujeto) 就 + verbo: 就 marca lo que sigue.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "就"
+  },
+  {
+   "id": "5c859cef78",
+   "es": "一…就…: en cuanto pasa una cosa, pasa la otra.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "一"
+  },
+  {
+   "id": "a48dc85abe",
+   "es": "决定 + lo que decides hacer: 决定年底搬家.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "决定"
+  },
+  {
+   "id": "cd5789c8c9",
+   "es": "Zhang Li y Li Hua, una pareja, hablan de mudarse a Shenzhen.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u4-banjia"
+  },
+  {
+   "id": "40445a8ef8",
+   "es": "¿Cuándo quieren mudarse?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u4-banjia"
+  },
+  {
+   "id": "fa3395541b",
+   "es": "A fin de año",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u4-banjia"
+  },
+  {
+   "id": "4239fd7430",
+   "es": "El mes que viene",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d426125fd0",
+   "es": "Cuando se jubilen",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5857ec3f1f",
+   "es": "En cinco años",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9735e2f4b8",
+   "es": "Zhang Li propone 我们年底搬家吧！ y al final deciden 年底搬家！",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u4-banjia"
+  },
+  {
+   "id": "891e539f14",
+   "es": "¿Qué van a hacer primero?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u4-banjia"
+  },
+  {
+   "id": "51f95b9690",
+   "es": "Buscar una casa chica y comprar más adelante",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u4-banjia"
+  },
+  {
+   "id": "d3eb93c757",
+   "es": "Comprar enseguida una casa grande",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6f92f26387",
+   "es": "Quedarse en su ciudad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c56162b17d",
+   "es": "Abrir una cafetería",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ca5f3a6503",
+   "es": "Zhang Li dice 我们先找一个小房子，以后再买.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u4-banjia"
+  },
+  {
+   "id": "95b02fb00f",
+   "es": "Decidí ir a China después de graduarme.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ juédìng bìyè yǐhòu qù Zhōngguó"
+  },
+  {
+   "id": "b05dfbee49",
+   "es": "Responde que se mudan a fin de año.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你们什么时候搬家？"
+  },
+  {
+   "id": "bae94cdcd1",
+   "es": "快…了",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "fb2d2ee38f",
+   "es": "Decir que algo está por pasar y hablar de grandes decisiones.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8407b831ce",
+   "es": "快…了 y (就)要…了 dicen que algo está por pasar: 我快毕业了 (estoy por graduarme), 爸爸明年就要退休了. Con una fecha concreta se usa 就要…了, no 快…了. 退休 es jubilarse, 改变 cambiar (algo importante), 选择 elegir o elección, y 咖啡馆 cafetería.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3b61ba72fa",
+   "es": "Dices que algo está por pasar con 快…了 o 要…了.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b51adf5e1f",
+   "es": "Hablas de cambios y decisiones con 改变 y 选择.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ecb820c401",
+   "es": "¿Qué significa «选择»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "195210c990",
+   "es": "快…了: algo está por pasar. El 了 final es obligatorio.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "了"
+  },
+  {
+   "id": "ced6547553",
+   "es": "开一家咖啡馆: abrir una cafetería (家 es el clasificador de negocios).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "咖啡馆"
+  },
+  {
+   "id": "5e59ebd19b",
+   "es": "El profesor Chen habla con Lin Xiaoyu sobre su futuro.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u4-jianglai"
+  },
+  {
+   "id": "1ce81bb2e4",
+   "es": "¿Qué está por hacer Lin Xiaoyu?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u4-jianglai"
+  },
+  {
+   "id": "5cab1509d5",
+   "es": "Graduarse",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u4-jianglai"
+  },
+  {
+   "id": "abb91e53cf",
+   "es": "Jubilarse",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "88592e739c",
+   "es": "Mudarse a Shenzhen",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7fc2bb5acf",
+   "es": "Casarse",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7ee16ae99c",
+   "es": "El profesor Chen dice 小雨，你快毕业了: está por graduarse.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u4-jianglai"
+  },
+  {
+   "id": "4a374b5d57",
+   "es": "¿Qué le aconseja el profesor Chen?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u4-jianglai"
+  },
+  {
+   "id": "c50916f1fb",
+   "es": "Trabajar primero en una cafetería para ver si le gusta",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u4-jianglai"
+  },
+  {
+   "id": "5d07ac0a45",
+   "es": "Ser profesora como él",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c24ff58485",
+   "es": "Abrir ya su propia cafetería",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c6a094a11d",
+   "es": "Estudiar en el extranjero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "62930e1c2b",
+   "es": "El profesor le dice 你可以先去咖啡馆工作，看看你是不是喜欢.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u4-jianglai"
+  },
+  {
+   "id": "30f0ec15c4",
+   "es": "Responde que sí, que te gusta mucho tu elección.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你喜欢你的选择吗？"
+  },
+  {
+   "id": "07508ae0a2",
+   "es": "五年以后",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a6452ef66e",
+   "es": "Contar cómo imaginas tu vida dentro de unos años.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "344ac75810",
+   "es": "Para hablar de tu vida dentro de unos años, combina lo que viste: tiempo + 以后 (五年以后), 希望 o 打算 + lo que quieres, 为了 + la meta y lo que haces ahora para lograrla. 自己 (propio) aparece mucho: 自己的房子, 自己喜欢的工作.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "684e56e962",
+   "es": "Dentro de cinco años quiero cambiar muchas cosas.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "五年以后，我想改变很多事。"
+  },
+  {
+   "id": "12bdd5ddb5",
+   "es": "Para esta meta, ahorro todos los meses.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "为了这个目标，我每个月都存钱。"
+  },
+  {
+   "id": "19eb463e1a",
+   "es": "Imaginas tu futuro con 以后, 希望 y 自己.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "abd3d6f785",
+   "es": "Explicas qué haces hoy para tu meta con 为了.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "95f749a908",
+   "es": "改变很多事: cambiar muchas cosas.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "改变"
+  },
+  {
+   "id": "03559b5c75",
+   "es": "自己喜欢的工作: un trabajo que a uno mismo le gusta.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "自己"
+  },
+  {
+   "id": "a9794ce7b9",
+   "es": "Mark publica sus propósitos para el año nuevo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u4-xinnian"
+  },
+  {
+   "id": "92e45e666a",
+   "es": "¿Para qué quiere estudiar mucho chino Mark?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u4-xinnian"
+  },
+  {
+   "id": "ac71a260e8",
+   "es": "Para ir a estudiar a China",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u4-xinnian"
+  },
+  {
+   "id": "268b520a2a",
+   "es": "Para trabajar en una cafetería",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8605d1c8c3",
+   "es": "Para mudarse a Shenzhen",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f099c7f5bf",
+   "es": "Para leer el diario",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d8b6da34e6",
+   "es": "Mark escribe 为了去中国留学，我要努力学中文.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u4-xinnian"
+  },
+  {
+   "id": "060b36230e",
+   "es": "Liu Yang escribe cómo imagina su vida dentro de cinco años.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u4-wunian"
+  },
+  {
+   "id": "9c8a97fbd7",
+   "es": "¿Qué va a pasar con el papá de Liu Yang?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u4-wunian"
+  },
+  {
+   "id": "aaffabb046",
+   "es": "Se jubila el año que viene",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u4-wunian"
+  },
+  {
+   "id": "8b7225b8b4",
+   "es": "Se muda a una ciudad chica",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b894df4fb5",
+   "es": "Abre una cafetería",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d4cdb60013",
+   "es": "Cambia de trabajo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "249bc9cea8",
+   "es": "Liu Yang escribe 我爸爸明年就要退休了.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u4-wunian"
+  },
+  {
+   "id": "d5ce9fce0f",
+   "es": "¿Qué hace Liu Yang para alcanzar su meta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u4-wunian"
+  },
+  {
+   "id": "6c48458335",
+   "es": "Ahorra todos los meses",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u4-wunian"
+  },
+  {
+   "id": "dd177c88e7",
+   "es": "Estudia chino todos los días",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d769ab4e03",
+   "es": "Trabaja los fines de semana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b140951a09",
+   "es": "Vende su casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d82a5441c5",
+   "es": "Él escribe 为了这个目标，我每个月都存钱.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u4-wunian"
+  },
+  {
+   "id": "4387f151ce",
+   "es": "Quiero tener mi propia casa.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ xiǎng yǒu zìjǐ de fángzi"
+  },
+  {
+   "id": "681ed1f994",
+   "es": "Responde con 我希望… (por ejemplo, trabajar en China).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "五年以后，你希望做什么？"
+  },
+  {
+   "id": "45e465db5d",
+   "es": "Tus metas",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "ed5246ffb6",
+   "es": "Cuenta una meta tuya: qué quieres lograr, para qué, qué haces para conseguirlo y qué harás cuando pase algo (…以后就). Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "f60f75bea8",
+   "es": "Cuentas tus planes (计划, 打算, 希望)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "fd4dfeb9be",
+   "es": "Dices para qué con 为了",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "5a42b5daa5",
+   "es": "Dices qué harás cuando pase algo (…以后 o 一…就)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "9158e9b211",
+   "es": "Digo cuál es mi meta y para qué (为了).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "0271802b1d",
+   "es": "Cuento qué hago ahora para lograrla.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "9464cd662d",
+   "es": "Uso …以后就 o 一…就 para lo que haré después.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "5675dcac2a",
+   "es": "Tu vida dentro de diez años",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "0002d62260",
+   "es": "Imagina tu vida dentro de diez años: dónde vives, qué haces, qué cambió y qué sueños cumpliste. Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "aed9f29d13",
+   "es": "Pista: habla del futuro (将来, 希望, 计划)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "18b474f4a2",
+   "es": "Pista: di qué cambió (改变, 搬家, 退休)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "d5b8c83433",
+   "es": "Cuento dónde estoy y qué hago dentro de diez años.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "59313d069e",
+   "es": "Digo qué cambió en mi vida.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "e9aee7d240",
+   "es": "Termino con un deseo (我希望…).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "zh.stim.b1-u4-banjia": {
+   "setting": "Zhang Li y Li Hua, una pareja, hablan de mudarse a Shenzhen.",
+   "lines": [
+    "张丽: 李华，我们年底搬家吧！",
+    "李华: 你想搬到哪儿？",
+    "张丽: 搬到深圳。深圳一家公司给了我一个工作机会。",
+    "李华: 太好了！可是深圳的房子很贵。",
+    "张丽: 对，所以我们要努力存钱。",
+    "李华: 我希望将来我们能买自己的房子。",
+    "张丽: 一定可以！我们先找一个小房子，以后再买。",
+    "李华: 好，那我们决定了：年底搬家！"
+   ]
+  },
+  "zh.stim.b1-u4-jianglai": {
+   "setting": "El profesor Chen habla con Lin Xiaoyu sobre su futuro.",
+   "lines": [
+    "陈老师: 小雨，你快毕业了。你将来想做什么？",
+    "林小雨: 我还没决定。我想做老师，也想开一家咖啡馆。",
+    "陈老师: 你的目标是什么？",
+    "林小雨: 我希望做自己喜欢的工作。",
+    "陈老师: 这是一个很大的选择。你可以先去咖啡馆工作，看看你是不是喜欢。",
+    "林小雨: 好，我毕业以后就去试试。"
+   ]
+  },
+  "zh.stim.b1-u4-xinnian": {
+   "setting": "Mark publica sus propósitos para el año nuevo.",
+   "lines": [
+    "新的一年开始了！这是我的计划：",
+    "我要每天锻炼半个小时。",
+    "为了去中国留学，我要努力学中文。",
+    "我要多看书，不想天天看手机了。",
+    "我还要存钱，年底去云南旅游。",
+    "我希望我的计划都能成功！"
+   ]
+  },
+  "zh.stim.b1-u4-wunian": {
+   "setting": "Liu Yang escribe cómo imagina su vida dentro de cinco años.",
+   "lines": [
+    "我今年二十八岁。五年以后，我想改变很多事。",
+    "我要换一个工作，做我自己喜欢的事。",
+    "为了这个目标，我每个月都存钱。",
+    "我打算三十岁以前搬家，搬到一个小城市。",
+    "我爸爸明年就要退休了，我希望可以常常回家看他。"
+   ]
+  }
+ }
+}

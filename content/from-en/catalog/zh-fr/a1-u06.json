@@ -1,0 +1,781 @@
+{
+ "unit": "a1-u06",
+ "level": "A1",
+ "titleTarget": "你在哪儿？",
+ "strings": [
+  {
+   "id": "051652a1c8",
+   "es": "La casa",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "你在哪儿？"
+  },
+  {
+   "id": "0500e02aca",
+   "es": "Decir dónde está algo o alguien con 在, preguntar con 哪儿 y ubicar con 里, 上 y 下.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "f35c6b8040",
+   "es": "Puedes decir y preguntar dónde está algo o alguien con 在 y 哪儿, ubicarlo con 里, 上 y 下, y decir qué hay en un lugar con 有.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "baa2e0d72a",
+   "es": "在 + lugar + 里 / 上 / 下",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "31ebdfecdc",
+   "es": "在 (zài) es «estar en»: cosa + 在 + lugar. Para precisar, la palabra de posición va DESPUÉS del lugar: 在包里 «en el bolso», 在桌子上 «sobre la mesa». Para «hay» se invierte el orden: lugar + 有 + cosa.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "8e2e079d19",
+   "es": "Estoy en casa.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "我在家。"
+  },
+  {
+   "id": "8d0f4da6d7",
+   "es": "El celular está sobre la mesa.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "手机在桌子上。"
+  },
+  {
+   "id": "8ef8527943",
+   "es": "Sobre la mesa hay un libro.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "桌子上有一本书。"
+  },
+  {
+   "id": "548b1d2017",
+   "es": "estar en",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "在"
+  },
+  {
+   "id": "d58646be57",
+   "es": "estar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "在"
+  },
+  {
+   "id": "cd8781997b",
+   "es": "dónde",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "word.accepted"
+   ],
+   "target": "哪儿"
+  },
+  {
+   "id": "e3726aef79",
+   "es": "¿dónde?",
+   "kinds": [
+    "word.accepted",
+    "exercise.option",
+    "word.translation"
+   ],
+   "target": "哪儿"
+  },
+  {
+   "id": "0ab1c91058",
+   "es": "¿Dónde estás?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "你在哪儿？"
+  },
+  {
+   "id": "1ccb361834",
+   "es": "aquí",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "这儿"
+  },
+  {
+   "id": "dfcddc5a26",
+   "es": "acá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "这儿"
+  },
+  {
+   "id": "47bb63d3b4",
+   "es": "Estoy aquí.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "我在这儿。"
+  },
+  {
+   "id": "528b1a5483",
+   "es": "allá",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "那儿"
+  },
+  {
+   "id": "d7a38df7d0",
+   "es": "ahí",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "那儿"
+  },
+  {
+   "id": "011d4c0b7e",
+   "es": "allí",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "那儿"
+  },
+  {
+   "id": "5280d48745",
+   "es": "Tu libro está allá.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "你的书在那儿。"
+  },
+  {
+   "id": "c58756cb25",
+   "es": "dentro de",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "里"
+  },
+  {
+   "id": "ef2fe91ca2",
+   "es": "adentro",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "里"
+  },
+  {
+   "id": "20206ce8d6",
+   "es": "El libro está en el bolso.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "书在包里。"
+  },
+  {
+   "id": "7c7227e4e1",
+   "es": "encima de",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "上"
+  },
+  {
+   "id": "6919d6353a",
+   "es": "sobre",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "上"
+  },
+  {
+   "id": "bd6ad98f1a",
+   "es": "arriba",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "上"
+  },
+  {
+   "id": "2793fdc348",
+   "es": "debajo de",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "下"
+  },
+  {
+   "id": "f89d50de5e",
+   "es": "abajo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "下"
+  },
+  {
+   "id": "0816100a38",
+   "es": "El perro está debajo de la mesa.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "狗在桌子下。"
+  },
+  {
+   "id": "73e29454bd",
+   "es": "mesa",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "桌子"
+  },
+  {
+   "id": "80d7e5aa33",
+   "es": "silla",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "椅子"
+  },
+  {
+   "id": "46e93c1ff2",
+   "es": "El gato está en la silla.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "猫在椅子上。"
+  },
+  {
+   "id": "8edc043893",
+   "es": "cama",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "床"
+  },
+  {
+   "id": "01b049da4a",
+   "es": "El gato está en la cama.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "猫在床上。"
+  },
+  {
+   "id": "b61071ff60",
+   "es": "habitación",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "房间"
+  },
+  {
+   "id": "b1d9f25b1b",
+   "es": "cuarto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "房间"
+  },
+  {
+   "id": "cbb0e40889",
+   "es": "dormitorio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "房间"
+  },
+  {
+   "id": "50c325844f",
+   "es": "Estoy en la habitación.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我在房间里。"
+  },
+  {
+   "id": "91ca29a365",
+   "es": "cocina",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "厨房"
+  },
+  {
+   "id": "af93da8e10",
+   "es": "Mamá está en la cocina.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "妈妈在厨房。"
+  },
+  {
+   "id": "d4e8973e04",
+   "es": "gato",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "猫"
+  },
+  {
+   "id": "8fc9c94f02",
+   "es": "perro",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "狗"
+  },
+  {
+   "id": "bbc173dc7c",
+   "es": "¿Dónde está el perro?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "狗在哪儿？"
+  },
+  {
+   "id": "e424d9409d",
+   "es": "你在哪儿？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8a257bfc4e",
+   "es": "Decir y preguntar dónde está alguien.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "62034fbb38",
+   "es": "在 (zài) es «estar en» un lugar: 我在家 «estoy en casa». Para preguntar dónde: 你在哪儿？ El lugar va siempre después de 在, y 哪儿 ocupa el lugar de la respuesta.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9222f71d87",
+   "es": "Dices dónde estás con 在.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "610d49ac89",
+   "es": "Preguntas dónde con 哪儿.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0a858cdc38",
+   "es": "¿Qué significa «在»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9720fdfda9",
+   "es": "¿Qué significa «哪儿»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e8891d4601",
+   "es": "哪儿 (nǎr, tercer tono) es «dónde»; 那儿 (nàr, cuarto) es «allá».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "nǎr"
+  },
+  {
+   "id": "1ef5bf9e5b",
+   "es": "«Estar en» un lugar es 在. 是 une dos sustantivos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "在"
+  },
+  {
+   "id": "f88cbcd568",
+   "es": "¿Dónde está mamá?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "妈妈在哪儿？"
+  },
+  {
+   "id": "f739c2d8a7",
+   "es": "这儿、那儿",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "26b0ee7faa",
+   "es": "Decir aquí y allá.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "849b69f081",
+   "es": "这儿 (zhèr) es «aquí» y 那儿 (nàr) «allá»: son 这 y 那 con 儿, la terminación típica del norte de China. 我在这儿 «estoy aquí».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4b2f432537",
+   "es": "Dices aquí con 这儿 y allá con 那儿.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "58d3204639",
+   "es": "Distingues 那儿 (nàr) de 哪儿 (nǎr).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a87f6c8061",
+   "es": "¿Qué significa «这儿»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "39f1301d1e",
+   "es": "¿Qué significa «那儿»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "532ad85424",
+   "es": "Tu celular está allá.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你的手机在那儿。"
+  },
+  {
+   "id": "8e261b6d41",
+   "es": "Mi bolso está aquí.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我的包在这儿。"
+  },
+  {
+   "id": "14d5a65dd7",
+   "es": "Mi papá está allá.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ bàba zài nàr"
+  },
+  {
+   "id": "060cd1619a",
+   "es": "房间、厨房",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d5b9f85b88",
+   "es": "Nombrar partes y muebles de la casa.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "bf151e1721",
+   "es": "房间 es la habitación y 厨房 la cocina. Muchas palabras de objetos terminan en 子 (zi, tono neutro): 桌子 mesa, 椅子 silla.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "98155cc565",
+   "es": "Nombras habitación, cocina y muebles.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0f03959f11",
+   "es": "Reconoces el 子 neutro de 桌子 y 椅子.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "93b36b0158",
+   "es": "¿Qué significa «厨房»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "72cb1b5bf7",
+   "es": "¿Qué significa «房间»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e465ce7824",
+   "es": "Mesa",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "zhuōzi"
+  },
+  {
+   "id": "431b01aba5",
+   "es": "里 y 上",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "724810017a",
+   "es": "Decir que algo está dentro o encima de otra cosa.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0ff2dc4a75",
+   "es": "里 (lǐ) es «dentro de» y 上 (shàng) «encima de». Van después del lugar: 书在包里 «el libro está en el bolso», 手机在桌子上 «el celular está sobre la mesa». Detrás del lugar suelen sonar en tono neutro (bāo li).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3c97773842",
+   "es": "Ubicas cosas con 里 y 上.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5f16c3a60c",
+   "es": "Pones la posición después del lugar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "277c7de086",
+   "es": "¿Qué significa «里»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7f31e7c17d",
+   "es": "¿Qué significa «上»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bebcbbc2ae",
+   "es": "Dentro del bolso: 包里.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "里"
+  },
+  {
+   "id": "ff14d3e73f",
+   "es": "Encima de la mesa: 桌子上.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "上"
+  },
+  {
+   "id": "9eb2af7014",
+   "es": "El agua está sobre la mesa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "水在桌子上。"
+  },
+  {
+   "id": "2d6a80afe7",
+   "es": "El gato está sobre la cama.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "māo zài chuáng shàng"
+  },
+  {
+   "id": "3db8ed106b",
+   "es": "下 y 有",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "df528789dd",
+   "es": "Decir que algo está debajo y qué hay en un lugar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b9a1a2ff6d",
+   "es": "下 (xià) es «debajo de»: 狗在桌子下 «el perro está debajo de la mesa». Para decir «hay» se pone primero el lugar y después 有: 桌子上有一本书 «sobre la mesa hay un libro».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "93aeb9310f",
+   "es": "¿Hay un gato en la cocina?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "厨房里有猫吗？"
+  },
+  {
+   "id": "a10c0f2db4",
+   "es": "Ubicas cosas debajo con 下.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5d038e6c44",
+   "es": "Dices qué hay con lugar + 有.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "82ac394df9",
+   "es": "¿Qué significa «下»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "daf50fdc68",
+   "es": "Para «hay», el lugar va primero y después 有: 桌子上有….",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "有"
+  },
+  {
+   "id": "5c69bbeb44",
+   "es": "El perro está debajo de la cama.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "gǒu zài chuáng xià"
+  },
+  {
+   "id": "1b152e9b15",
+   "es": "Tu cuarto",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "8b110a2c14",
+   "es": "Describe tu cuarto: qué hay y dónde están las cosas. Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "fdb6b11996",
+   "es": "Dices qué hay (…里有 / …上有)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "a2ca0808af",
+   "es": "Dices dónde está algo con 在",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "ff5d67a00c",
+   "es": "Uso 里, 上 o 下 después del lugar.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "8b31d06101",
+   "es": "Uso 有 para «hay» y 在 para «está».",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {}
+}

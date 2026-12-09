@@ -119,6 +119,8 @@ const SOURCES: Partial<Record<CourseKey, () => TargetSource>> = {
   'it-fr': () => SOURCES.it!(),
   // Portugués para francófonos: el mismo origen que el portugués para angloparlantes.
   'pt-fr': () => SOURCES.pt!(),
+  // Chino para francófonos: el mismo origen que el chino para angloparlantes.
+  'zh-fr': () => SOURCES.zh!(),
   // Español para francófonos: el curso de español (apoyo en inglés) A1, A2 y B1 (content/es-course.ts).
   'es-fr': () => ({
     units: fromLevels(ES_LEVELS),

@@ -123,7 +123,7 @@ prefijos y da de alta `fr-from-en` **oculto** (posición 12). Rollback en `supab
 - Revisión nativa de las notas de cada unidad.
 - Visto de paso: las cargas de alemán B1 y japonés B1 (ocultas) no pasaron por las lecciones cortas.
 
-## 6. Cursos para francófonos: español (es-from-fr), italiano (it-from-fr) y portugués (pt-from-fr)
+## 6. Cursos para francófonos: español (es-from-fr), italiano (it-from-fr), portugués (pt-from-fr) y chino (zh-from-fr)
 
 Estado (2026-12-08): **listo en local**, oculto, nada aplicado en producción. Mismo mecanismo con
 otro idioma de apoyo: el curso de español de siempre (apoyo en inglés) con la capa de apoyo en
@@ -166,7 +166,7 @@ francés.
   20270314120000). Carga: `20270315120100_it_from_fr.sql` (8,9 MB: 40 unidades · 460 lecciones · 700
   palabras · 3.827 ejercicios · 3.049 ítems). Publicación: `supabase/pending/20270315120200_publish_it_from_fr.sql`.
 - App: `it-from-fr` oculto; escritura en `content/from-en/generated/writing-it-fr.ts` (36 tareas).
-- Pruebas: `content/__tests__/fromFr.test.ts` (los dos cursos para francófonos), `supabase/tests/fromEnContent.test.mjs`.
+- Pruebas: `content/__tests__/fromFr.test.ts` (todos los cursos para francófonos), `supabase/tests/fromEnContent.test.mjs`.
 - Visto en el curso de italiano desde español (en producción, sin tocar): la tarea de escritura de A1 U6
   pide «nel / nella» con habitaciones mientras la lección enseña «in cucina»; en B1 U11 una explicación
   cita «adesso non ci parliamo» y el audio dice «non ci sentiamo più»; en B1 U10 una explicación
@@ -190,3 +190,28 @@ francés.
   «apagar (la luz)» también es portugués correcto; en B1 U8 (e6cbed552a) la consigna dice «ustedes»
   pero la respuesta usa «a gente»; en A2 U5 «llegué» aceptado para *chegou* (3.ª persona); en A2 U1–U4
   tres textos que son a la vez opción incorrecta y traducción aceptada («pasar», «llevar», «acostumbro»).
+
+### Chino para francófonos (zh-from-fr)
+
+Estado (2026-12-09): **listo en local**, oculto, nada aplicado en producción. El chino de siempre
+(desde español: el mismo origen que zh-from-en) con la capa de apoyo traducida del **español** al
+francés.
+
+- Clave `zh-fr`, espacio de ids `zhf`; consignas generadas en francés («Écris en pinyin»,
+  «Réponds en pinyin»).
+- Catálogo `content/from-en/catalog/zh-fr/` (5.951 textos) y traducciones `content/from-en/zh-fr/`,
+  según `content/from-en/BRIEF_ZH_FR.md` (tonos, pinyin frente a la ortografía francesa,
+  clasificadores, orden de palabras; « (poli) » para 您 y « (plusieurs personnes) » para 你们).
+- Alta: `supabase/migrations/20270317120000_zh_from_fr_course.sql` (prefijo zhf, posición 21; requiere
+  20270316120000). Carga: `20270317120100_zh_from_fr.sql` (8,3 MB: 40 unidades · 460 lecciones · 641
+  palabras · 3.825 ejercicios · 2.969 ítems). Publicación: `supabase/pending/20270317120200_publish_zh_from_fr.sql`.
+- App: `zh-from-fr` oculto; escritura en `content/from-en/generated/writing-zh-fr.ts` (37 tareas).
+- Generador (content/from-en/course.ts): un repaso generado igual a un ejercicio escrito usa el
+  escrito con sus respuestas aceptadas, como en japonés. En zh-fr «Chine» → Zhōngguó salía dos veces
+  con distintas respuestas aceptadas; las demás cargas no cambian.
+- Para la revisión nativa: pisos (三楼 = « troisième étage » literal; en Francia sería el 2e), 感冒
+  traducido « grippe » (es más bien un resfrío), « TGV » para 高铁, 讨论 = « débattre » para no
+  confundirlo con 吵架, y 过 / 已经 ambos con « déjà ».
+- Visto en el chino desde español (en producción, sin tocar): en B1 U1 (dce7dabf86) el español dice
+  «Zhao Jing cumple treinta años» y el chino 下个月就三十岁了 (el mes que viene); en B1 U12 un grupo de
+  opciones (llamada al servicio al cliente) no tiene pregunta en el catálogo.

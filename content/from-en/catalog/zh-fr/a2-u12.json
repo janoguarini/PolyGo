@@ -1,0 +1,1364 @@
+{
+ "unit": "a2-u12",
+ "level": "A2",
+ "titleTarget": "问题和办法 Problems and solutions",
+ "strings": [
+  {
+   "id": "c94470af14",
+   "es": "Opiniones, problemas y soluciones",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "问题和办法 Problems and solutions"
+  },
+  {
+   "id": "a8dcf6e475",
+   "es": "Dar tu opinión, contar un problema (se rompió, lo perdí, me lo robaron) y buscar una solución.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "15bfb090b9",
+   "es": "Puedes dar tu opinión y decir si estás de acuerdo, contar qué te pasó (丢了, 坏了, 被偷了), proponer una solución y hablar de condiciones con 如果…就….",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "53426236ec",
+   "es": "觉得 · 但是 · 被 · 如果…就…",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "bd68ee1305",
+   "es": "觉得 da una opinión (我觉得…) y 但是 es «pero». Con 被 algo sufre la acción, casi siempre algo malo: 我的手机被偷了. 如果…就… es «si…, (entonces)…»: 如果下雨，我就不去; 就 va antes del verbo. 怎么了？ es «¿qué pasó?» y 怎么办？, «¿qué hago?».",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "f20ec79974",
+   "es": "Me parece muy bueno, pero es medio caro.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我觉得这个很好，但是有点儿贵。"
+  },
+  {
+   "id": "3a2de08f9a",
+   "es": "¡Me robaron el celular!",
+   "kinds": [
+    "example"
+   ],
+   "target": "我的手机被偷了！"
+  },
+  {
+   "id": "dc9f9f941f",
+   "es": "Si llueve, no voy.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "如果下雨，我就不去。"
+  },
+  {
+   "id": "1e0ce2a337",
+   "es": "parecer (opinar)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "觉得"
+  },
+  {
+   "id": "e1adbee564",
+   "es": "opinar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "觉得"
+  },
+  {
+   "id": "d9efa28123",
+   "es": "creer",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "觉得"
+  },
+  {
+   "id": "e899b297eb",
+   "es": "parecer",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "觉得"
+  },
+  {
+   "id": "5a1b091c8b",
+   "es": "Me parece que este está muy bien.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我觉得这个很好。"
+  },
+  {
+   "id": "e98bc86c88",
+   "es": "sin embargo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "但是"
+  },
+  {
+   "id": "84949a5479",
+   "es": "Estoy de acuerdo, pero es caro.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "我同意，但是很贵。"
+  },
+  {
+   "id": "989ba1bae4",
+   "es": "estar de acuerdo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "同意"
+  },
+  {
+   "id": "e6efd0b64f",
+   "es": "Estoy de acuerdo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我同意。"
+  },
+  {
+   "id": "e94c0074c1",
+   "es": "¿qué pasó?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "怎么了"
+  },
+  {
+   "id": "f1f7479a51",
+   "es": "qué pasó",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "怎么了"
+  },
+  {
+   "id": "d01087db4a",
+   "es": "¿qué te pasa?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "怎么了"
+  },
+  {
+   "id": "d344ba8ee1",
+   "es": "¿Qué te pasa?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "你怎么了？"
+  },
+  {
+   "id": "23ae237186",
+   "es": "perder",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "丢"
+  },
+  {
+   "id": "bb005202bc",
+   "es": "perderse",
+   "kinds": [
+    "word.accepted",
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "丢"
+  },
+  {
+   "id": "b33f54dd19",
+   "es": "¡Perdí el pasaporte!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我的护照丢了！"
+  },
+  {
+   "id": "99ebd8326e",
+   "es": "roto (romperse)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "坏"
+  },
+  {
+   "id": "add0320bf9",
+   "es": "roto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "坏"
+  },
+  {
+   "id": "f6eb5116b1",
+   "es": "romperse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "坏"
+  },
+  {
+   "id": "7d17453551",
+   "es": "malo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "坏"
+  },
+  {
+   "id": "3223f4778e",
+   "es": "Se me rompió la computadora.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我的电脑坏了。"
+  },
+  {
+   "id": "efe5e79f97",
+   "es": "olvidar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "忘"
+  },
+  {
+   "id": "30b94ff555",
+   "es": "olvidarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "忘"
+  },
+  {
+   "id": "ac0aa22dac",
+   "es": "Me olvidé.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "我忘了。"
+  },
+  {
+   "id": "5934f98e79",
+   "es": "partícula pasiva (被)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "被"
+  },
+  {
+   "id": "1e5ea672cf",
+   "es": "partícula 被",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "被"
+  },
+  {
+   "id": "9123c1f9ba",
+   "es": "Me robaron el celular.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我的手机被偷了。"
+  },
+  {
+   "id": "19be68581d",
+   "es": "robar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "偷"
+  },
+  {
+   "id": "01948cb5e9",
+   "es": "¿qué hago?",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "怎么办"
+  },
+  {
+   "id": "c1fb93a11f",
+   "es": "qué hago",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "怎么办"
+  },
+  {
+   "id": "8bfdff3641",
+   "es": "¿qué hacemos?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "怎么办"
+  },
+  {
+   "id": "4d454cd75a",
+   "es": "Se me rompió la computadora, ¿qué hago?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我的电脑坏了，怎么办？"
+  },
+  {
+   "id": "b3ae38a6be",
+   "es": "solución (manera)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "办法"
+  },
+  {
+   "id": "be9fb31de2",
+   "es": "solución",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "办法"
+  },
+  {
+   "id": "eae452a221",
+   "es": "manera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "办法"
+  },
+  {
+   "id": "a2a78ada26",
+   "es": "forma",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "办法"
+  },
+  {
+   "id": "d763d8dc48",
+   "es": "Tengo una solución.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "我有一个办法。"
+  },
+  {
+   "id": "df348514de",
+   "es": "arreglar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "word.accepted"
+   ],
+   "target": "修"
+  },
+  {
+   "id": "1275f7f105",
+   "es": "reparar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "修"
+  },
+  {
+   "id": "4911d9983b",
+   "es": "Mi hermano sabe arreglar computadoras.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "我哥哥会修电脑。"
+  },
+  {
+   "id": "7689da0297",
+   "es": "tal vez",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "可能"
+  },
+  {
+   "id": "bca1c5906f",
+   "es": "quizás",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "可能"
+  },
+  {
+   "id": "c4da78cfbc",
+   "es": "puede ser",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "可能"
+  },
+  {
+   "id": "33f14d5be6",
+   "es": "posible",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "可能"
+  },
+  {
+   "id": "81e51c4a99",
+   "es": "Tal vez es un problema de carga.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "可能是充电的问题。"
+  },
+  {
+   "id": "40054ab672",
+   "es": "si (condición)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "如果"
+  },
+  {
+   "id": "97a62ad21d",
+   "es": "si",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "如果"
+  },
+  {
+   "id": "4faab31eba",
+   "es": "entonces (就)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "就"
+  },
+  {
+   "id": "f556e2492f",
+   "es": "preocuparse",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "担心"
+  },
+  {
+   "id": "cf0a2530f9",
+   "es": "estar preocupado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "担心"
+  },
+  {
+   "id": "0bfefb5f4c",
+   "es": "preocupación",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "担心"
+  },
+  {
+   "id": "b70a2cf1f5",
+   "es": "¡No te preocupes!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "别担心！"
+  },
+  {
+   "id": "e4271ae4ee",
+   "es": "我觉得…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f8c71b6f43",
+   "es": "Dar tu opinión y decir si estás de acuerdo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "24c339f2bd",
+   "es": "觉得 es «parecer, opinar»: 我觉得这个很好 (me parece que está muy bien). 但是 es «pero» (un poco más fuerte que 可是). 同意 es estar de acuerdo: 我同意 / 我不同意.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0b2a899ddb",
+   "es": "Me parece que el chino es muy interesante.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我觉得中文很有意思。"
+  },
+  {
+   "id": "c0fa84df8a",
+   "es": "Estoy de acuerdo, pero es medio caro.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我同意，但是有点儿贵。"
+  },
+  {
+   "id": "14e1835c0d",
+   "es": "Opinas con 我觉得….",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8066a13eb2",
+   "es": "Dices si estás de acuerdo con 同意 y matizas con 但是.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a4593f7679",
+   "es": "¿Qué significa «觉得»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ea41ca62a8",
+   "es": "¿Qué significa «同意»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3fa618f485",
+   "es": "Esta ropa es muy linda, pero medio cara.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "这件衣服很漂亮，但是有点儿贵。"
+  },
+  {
+   "id": "231f4c4e56",
+   "es": "A: Me parece que comprar por internet es muy práctico. B: Estoy de acuerdo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A：我觉得网上买东西很方便。 B：我同意。"
+  },
+  {
+   "id": "68e1d07da5",
+   "es": "¿Qué te parece el chino? (Responde que te parece muy interesante.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你觉得中文怎么样？"
+  },
+  {
+   "id": "8f7c12c4ae",
+   "es": "你怎么了？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5c19e306dd",
+   "es": "Preguntar qué pasó y contar un problema.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "140dbad21a",
+   "es": "怎么了？ es «¿qué pasó?, ¿qué te pasa?». Los problemas se cuentan con 了 (cambio): 我的护照丢了 (perdí el pasaporte), 电脑坏了 (se rompió la computadora), 我忘了 (me olvidé).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0d3417465c",
+   "es": "¿Qué te pasa? — ¡Perdí el pasaporte!",
+   "kinds": [
+    "example"
+   ],
+   "target": "你怎么了？——我的护照丢了！"
+  },
+  {
+   "id": "7433027739",
+   "es": "Preguntas 怎么了？",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4e87e043b4",
+   "es": "Cuentas que algo se perdió, se rompió o te lo olvidaste.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4ce2c5d6a1",
+   "es": "¿Qué significa «怎么了»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7eae26a902",
+   "es": "¿Qué significa «坏»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "57ded807d1",
+   "es": "Se me rompió la computadora: ya no prende.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我的电脑坏了，不能开了。"
+  },
+  {
+   "id": "4487fe1e25",
+   "es": "Perdón, me olvidé tu nombre.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "对不起，我忘了你的名字。"
+  },
+  {
+   "id": "abbf3826d5",
+   "es": "Se me rompió el celular.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我的手机坏了。"
+  },
+  {
+   "id": "17283f2707",
+   "es": "¿Qué te pasa? (Responde que perdiste el pasaporte.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你怎么了？"
+  },
+  {
+   "id": "f9b0cd86d7",
+   "es": "被偷了",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ae0949682b",
+   "es": "Contar algo malo que te pasó con 被.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "fe6df72ede",
+   "es": "Con 被 la cosa sufre la acción, casi siempre algo malo: 我的手机被偷了 (me robaron el celular). Estructura: cosa + 被 (+ quién) + verbo + 了: 我的月饼被弟弟吃了.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ec26e0f9e2",
+   "es": "Mi hermano se comió mi pastel de luna.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我的月饼被弟弟吃了。"
+  },
+  {
+   "id": "eb00dedaeb",
+   "es": "Cuentas algo que te hicieron con 被.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "be86eddd18",
+   "es": "Usas 被 + (quién) + verbo + 了.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0e7322e277",
+   "es": "¿Qué significa «偷»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7e90b55f45",
+   "es": "¡Me robaron el dinero!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我的钱被偷了！"
+  },
+  {
+   "id": "821ca66730",
+   "es": "Con 被 la cosa sufre la acción: 我的钱被偷了.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "被"
+  },
+  {
+   "id": "45acf759be",
+   "es": "Con 被 el verbo termina con 了: 被吃了.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "了"
+  },
+  {
+   "id": "61b2afaa9a",
+   "es": "Me robaron la computadora.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我的电脑被偷了。"
+  },
+  {
+   "id": "aa12c9419a",
+   "es": "¿Y tu celular? (Responde que te lo robaron.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你的手机呢？"
+  },
+  {
+   "id": "94c0233e88",
+   "es": "Me robaron el pasaporte.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ de hùzhào bèi tōu le"
+  },
+  {
+   "id": "46433e0d3b",
+   "es": "怎么办？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8552a740af",
+   "es": "Pedir y proponer una solución.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f251c502ba",
+   "es": "怎么办？ es «¿qué hago?, ¿qué hacemos?». 办法 es la solución o la manera: 我有一个办法. 修 es arreglar. 可能 es «tal vez, puede ser»: 可能是充电的问题.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b1da0a13b2",
+   "es": "Pides ayuda con 怎么办？",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a3e8f2a42e",
+   "es": "Propones una solución con 办法 y 修.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3796117dcc",
+   "es": "¿Qué significa «办法»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5dee3b8b0d",
+   "es": "¿Qué significa «修»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "23a86cb580",
+   "es": "romper",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5e7ad8fa57",
+   "es": "No vino: tal vez está enfermo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "他没来，可能生病了。"
+  },
+  {
+   "id": "2e92ca0f2b",
+   "es": "Wang Ming tiene un problema con la computadora.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a2-u12-diannao"
+  },
+  {
+   "id": "c0216f7bc5",
+   "es": "¿Qué problema tiene Wang Ming?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u12-diannao"
+  },
+  {
+   "id": "7191d43e4c",
+   "es": "Se le rompió la computadora y no prende",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u12-diannao"
+  },
+  {
+   "id": "bc07035a6e",
+   "es": "Perdió la computadora",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "76468592bc",
+   "es": "Le robaron la computadora",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a155622f80",
+   "es": "No sabe usar la computadora",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5f36970c81",
+   "es": "Wang Ming dice: «我的电脑坏了，不能开了».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u12-diannao"
+  },
+  {
+   "id": "5f8ed16fda",
+   "es": "¿Qué solución propone Li Hua?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u12-diannao"
+  },
+  {
+   "id": "581a5be138",
+   "es": "Ir a ver a su hermano, que sabe arreglar computadoras",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u12-diannao"
+  },
+  {
+   "id": "0975854e30",
+   "es": "Comprar una computadora nueva",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d4e3621e8c",
+   "es": "Cargar la computadora",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a0439d17c0",
+   "es": "Llamar a la tienda",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "820e742a70",
+   "es": "Li Hua dice: «我有个办法：我们去找我哥哥，他会修电脑».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u12-diannao"
+  },
+  {
+   "id": "48cbee4a42",
+   "es": "Se me rompió el celular, ¿qué hago? (Aconséjale que lo lleve a arreglar.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我的手机坏了，怎么办？"
+  },
+  {
+   "id": "4d5a2deaf4",
+   "es": "如果…就…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "045935d4a8",
+   "es": "Hablar de condiciones y tranquilizar a alguien.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "002b2f4da6",
+   "es": "如果…就… es «si…, (entonces)…»: 如果下雨，我就不去 (si llueve, no voy). 就 va después de la persona y antes del verbo. 担心 es preocuparse: 别担心 (no te preocupes).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1fcff86a41",
+   "es": "No te preocupes, tengo una solución.",
+   "kinds": [
+    "example"
+   ],
+   "target": "别担心，我有办法。"
+  },
+  {
+   "id": "5668da63e8",
+   "es": "Dices condiciones con 如果…就….",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "82be57c058",
+   "es": "Tranquilizas a alguien con 别担心.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "716bc485f7",
+   "es": "¿Qué significa «担心»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8d0e1e306d",
+   "es": "¿Qué significa «如果»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "24d018c93a",
+   "es": "Si tienes tiempo, vamos juntos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "如果你有空，我们就一起去吧。"
+  },
+  {
+   "id": "f73988c740",
+   "es": "En 如果…就…, 就 va antes del verbo de la segunda parte.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "就"
+  },
+  {
+   "id": "16e3b6b945",
+   "es": "A Anna le pasó algo en un café.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a2-u12-shouji"
+  },
+  {
+   "id": "58a59a1bfc",
+   "es": "¿Qué le pasó a Anna?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u12-shouji"
+  },
+  {
+   "id": "d603d33189",
+   "es": "Le robaron el celular",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u12-shouji"
+  },
+  {
+   "id": "d1d09057ac",
+   "es": "Perdió el pasaporte",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1cbe1f87da",
+   "es": "Se le rompió el celular",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d062ce36a7",
+   "es": "Se olvidó el celular en casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "231754b024",
+   "es": "Anna dice: «我的手机被偷了！».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u12-shouji"
+  },
+  {
+   "id": "43ea96464d",
+   "es": "¿Qué hacen primero, según Zhang Li?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u12-shouji"
+  },
+  {
+   "id": "5eb01a3e99",
+   "es": "Preguntarle al mesero",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u12-shouji"
+  },
+  {
+   "id": "329996d0db",
+   "es": "Ir a comprar otro celular",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "093701bc4b",
+   "es": "Volver a casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8d740e666a",
+   "es": "Llamar a la mamá de Anna",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "600a913e1e",
+   "es": "Zhang Li dice: «别担心。我们先去问问服务员吧».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u12-shouji"
+  },
+  {
+   "id": "1ddc3bf70a",
+   "es": "¿Por qué está preocupada Anna?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u12-shouji"
+  },
+  {
+   "id": "425b7db822",
+   "es": "Porque sin celular no puede trabajar",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u12-shouji"
+  },
+  {
+   "id": "d122c05fe5",
+   "es": "Porque el celular era nuevo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "90b390f378",
+   "es": "Porque tenía fotos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7e5f1e98b0",
+   "es": "Porque era de su hermana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "adae6cc1c8",
+   "es": "Anna dice: «如果没有手机，我就不能工作了».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u12-shouji"
+  },
+  {
+   "id": "54e72cc848",
+   "es": "Li Hua opina sobre las compras por internet.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a2-u12-wangshang"
+  },
+  {
+   "id": "1bd1a7a3c2",
+   "es": "¿Qué opina Li Hua de comprar por internet?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u12-wangshang"
+  },
+  {
+   "id": "ec4a2e960d",
+   "es": "Que es práctico, pero a veces las cosas llegan rotas; se pueden cambiar",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u12-wangshang"
+  },
+  {
+   "id": "dea1ac923d",
+   "es": "Que es caro y peligroso",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f6a3272519",
+   "es": "Que nunca hay problemas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "73aac1d673",
+   "es": "Que no se pueden cambiar las cosas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9b607b916c",
+   "es": "Li Hua escribe: «我觉得在网上买东西很方便。但是有的时候东西是坏的。如果东西坏了，就可以换».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u12-wangshang"
+  },
+  {
+   "id": "9ba1362ed3",
+   "es": "Si mañana llueve, ¿vas? (Responde que si llueve, no vas.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "如果明天下雨，你去吗？"
+  },
+  {
+   "id": "6110274dc7",
+   "es": "No te preocupes.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "bié dānxīn"
+  },
+  {
+   "id": "3d0db8e222",
+   "es": "Tu opinión",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "09f228d5c1",
+   "es": "Opina sobre comprar por internet (o sobre otro tema): qué te parece, un problema y qué se puede hacer. Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "bbb9d9a752",
+   "es": "Das tu opinión con 我觉得",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "86359eb7ae",
+   "es": "Matizas con 但是",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "d3f72cb3bf",
+   "es": "Empiezo con 我觉得.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "1996b99bbe",
+   "es": "Uso 但是 y, si puedo, 如果…就.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "b8f4929ded",
+   "es": "Un problema que tuviste",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "a3925d2727",
+   "es": "Terminaste el A2: cuenta un problema que tuviste (algo que perdiste, se rompió o te robaron), qué hiciste y cómo terminó. Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "50ecdbb930",
+   "es": "Pista: cuenta qué pasó (丢了 / 坏了 / 被…了)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "610889a3a0",
+   "es": "Pista: cuenta la solución (办法)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "b9227ce132",
+   "es": "Cuento qué pasó con 了 o 被.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "e93bf3eb64",
+   "es": "Cuento qué hice y cómo terminó.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "96c784f60f",
+   "es": "Uso 但是 o 因为 para unir ideas.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "zh.stim.a2-u12-diannao": {
+   "setting": "Wang Ming tiene un problema con la computadora.",
+   "lines": [
+    "王明: 我的电脑坏了，不能开了。",
+    "李华: 你觉得是什么问题？",
+    "王明: 不知道。可能是充电的问题。",
+    "李华: 我有个办法：我们去找我哥哥，他会修电脑。"
+   ]
+  },
+  "zh.stim.a2-u12-shouji": {
+   "setting": "A Anna le pasó algo en un café.",
+   "lines": [
+    "张丽: 安娜，你怎么了？",
+    "安娜: 我的手机被偷了！怎么办？",
+    "张丽: 别担心。我们先去问问服务员吧。",
+    "安娜: 好。如果没有手机，我就不能工作了。"
+   ]
+  },
+  "zh.stim.a2-u12-wangshang": {
+   "setting": "Li Hua opina sobre las compras por internet.",
+   "lines": [
+    "我觉得在网上买东西很方便。",
+    "但是有的时候东西是坏的。",
+    "如果东西坏了，就可以换。",
+    "你们同意吗？"
+   ]
+  }
+ }
+}

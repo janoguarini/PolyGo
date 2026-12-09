@@ -1,0 +1,792 @@
+{
+ "unit": "a1-u04",
+ "level": "A1",
+ "titleTarget": "我的家",
+ "strings": [
+  {
+   "id": "90a8f76cc1",
+   "es": "La familia",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "我的家"
+  },
+  {
+   "id": "81daff47c2",
+   "es": "Nombrar a tu familia, decir cuántos hermanos tienes y de quién es algo.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "0a43bca35d",
+   "es": "Puedes nombrar a tu familia, decir cuántos hermanos tienes (o que no tienes) y marcar de quién es algo con 的.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "4ccae72fd5",
+   "es": "有 / 没有 y el clasificador 个",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "fb60d4bb44",
+   "es": "有 es «tener» y se niega con 没: 没有 (nunca 不有). Para contar personas, entre el número y la palabra va un clasificador: 两个哥哥. 个 es el más común.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "4f4ab3ad4c",
+   "es": "Tengo dos hermanos mayores.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "我有两个哥哥。"
+  },
+  {
+   "id": "81791282a8",
+   "es": "No tengo hermanas menores.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "我没有妹妹。"
+  },
+  {
+   "id": "b058a80c06",
+   "es": "familia / casa",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "家"
+  },
+  {
+   "id": "d368c2ac7f",
+   "es": "familia",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "家"
+  },
+  {
+   "id": "b3813027ed",
+   "es": "casa",
+   "kinds": [
+    "word.accepted",
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "家"
+  },
+  {
+   "id": "24ee3c4794",
+   "es": "En mi familia somos cuatro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我家有四个人。"
+  },
+  {
+   "id": "d193df4aee",
+   "es": "papá",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "爸爸"
+  },
+  {
+   "id": "26709765e7",
+   "es": "padre",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "爸爸"
+  },
+  {
+   "id": "ff53d9df69",
+   "es": "Mi papá es profesor.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我爸爸是老师。"
+  },
+  {
+   "id": "d99468a541",
+   "es": "madre",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "妈妈"
+  },
+  {
+   "id": "efa04f1aa9",
+   "es": "Mi mamá está bien.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我妈妈很好。"
+  },
+  {
+   "id": "fbca9e883d",
+   "es": "hermano mayor",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "哥哥"
+  },
+  {
+   "id": "6e060ae23e",
+   "es": "Él es mi hermano mayor.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "他是我哥哥。"
+  },
+  {
+   "id": "8a6fff92da",
+   "es": "hermana mayor",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "姐姐"
+  },
+  {
+   "id": "014f8f68ee",
+   "es": "Tengo una hermana mayor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我有一个姐姐。"
+  },
+  {
+   "id": "dc115ce4c2",
+   "es": "hermano menor",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "弟弟"
+  },
+  {
+   "id": "9df541eadf",
+   "es": "Mi hermano menor tiene ocho años.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我弟弟八岁。"
+  },
+  {
+   "id": "07b703cea4",
+   "es": "hermana menor",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "妹妹"
+  },
+  {
+   "id": "1e8b4a94a3",
+   "es": "Ella es mi hermana menor.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "她是我妹妹。"
+  },
+  {
+   "id": "dcbf611fa5",
+   "es": "tener",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "有"
+  },
+  {
+   "id": "fbda56f6ef",
+   "es": "no tener",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "没有"
+  },
+  {
+   "id": "6cf445d10d",
+   "es": "clasificador (personas y cosas)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "个"
+  },
+  {
+   "id": "d2ab9dc65c",
+   "es": "clasificador",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "个"
+  },
+  {
+   "id": "c9ea410900",
+   "es": "dos hermanas mayores",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "两个姐姐"
+  },
+  {
+   "id": "dff24396cd",
+   "es": "de (posesión)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "的"
+  },
+  {
+   "id": "717ce6a67f",
+   "es": "mi amigo",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我的朋友"
+  },
+  {
+   "id": "9159402996",
+   "es": "nosotros",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "我们"
+  },
+  {
+   "id": "a3db55ab78",
+   "es": "nosotras",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "我们"
+  },
+  {
+   "id": "e14fdbf57c",
+   "es": "Somos amigos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我们是朋友。"
+  },
+  {
+   "id": "868a925d82",
+   "es": "爸爸妈妈",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3a998247a4",
+   "es": "Nombrar a tu papá y tu mamá.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "97570920d5",
+   "es": "爸爸 (bàba) y 妈妈 (māma) son papá y mamá; la segunda sílaba es neutra. Con la familia cercana se dice 我妈妈 «mi mamá», sin nada en el medio. 家 es «familia» o «casa».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5057007417",
+   "es": "Nombras a tu papá y tu mamá.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d141ba5f8b",
+   "es": "Dices «mi mamá» con 我妈妈.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "22054ddd44",
+   "es": "¿Qué significa «爸爸»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f4cbb245df",
+   "es": "¿Qué significa «妈妈»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5d47b0a35d",
+   "es": "妈 es primer tono (mā); la segunda sílaba es neutra.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "māma"
+  },
+  {
+   "id": "d76a410409",
+   "es": "Mi mamá es profesora.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我妈妈是老师。"
+  },
+  {
+   "id": "014d7fe5e3",
+   "es": "Mi mamá",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ māma"
+  },
+  {
+   "id": "fe4cc6cb53",
+   "es": "Papá",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "bàba"
+  },
+  {
+   "id": "e72b22a402",
+   "es": "哥哥、姐姐、弟弟、妹妹",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e40e824e03",
+   "es": "Nombrar a tus hermanos según la edad.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b7c3c493a4",
+   "es": "En chino no hay una palabra para «hermano»: se dice si es mayor o menor. 哥哥 hermano mayor, 姐姐 hermana mayor, 弟弟 hermano menor, 妹妹 hermana menor.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b35c52d15f",
+   "es": "Nombras a tus hermanos según si son mayores o menores.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "218182e49f",
+   "es": "Presentas a un hermano con 他是我….",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0136f6118b",
+   "es": "¿Qué significa «哥哥»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ebb1cf0147",
+   "es": "¿Qué significa «妹妹»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "98acdfe72f",
+   "es": "哥哥 es el hermano mayor; 弟弟, el menor.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "哥哥"
+  },
+  {
+   "id": "fda209d7c6",
+   "es": "Hermano mayor",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "gēge"
+  },
+  {
+   "id": "154017a22b",
+   "es": "我有…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a9b0c3c460",
+   "es": "Decir cuántos hermanos tienes con 有 y 个.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b52bfb4324",
+   "es": "有 (yǒu) es «tener». Para contar personas, entre el número y la palabra va 个: 两个哥哥 «dos hermanos mayores». «Dos» aquí es 两. Antes de 个, 一 se dice yí: 一个 (yí ge).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3b161cbda4",
+   "es": "Tengo un hermano menor.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "我有一个弟弟。"
+  },
+  {
+   "id": "2e29611012",
+   "es": "yí ge",
+   "kinds": [
+    "example.note"
+   ],
+   "target": "我有一个弟弟。"
+  },
+  {
+   "id": "d05aa41428",
+   "es": "Dices que tienes algo con 有.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e4a8bc9f21",
+   "es": "Cuentas personas con número + 个.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7c81518b3a",
+   "es": "¿Qué significa «有»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "203744c14f",
+   "es": "«Tener» es 有. 是 es «ser».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "有"
+  },
+  {
+   "id": "9fd73a82dd",
+   "es": "Tengo dos hermanas mayores.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我有两个姐姐。"
+  },
+  {
+   "id": "353414bba4",
+   "es": "Entre el número y la persona va el clasificador 个: 两个姐姐.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "个"
+  },
+  {
+   "id": "38008ff505",
+   "es": "Tengo dos hermanas menores.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我有两个妹妹。"
+  },
+  {
+   "id": "b54d89acf2",
+   "es": "一 antes de 个 se dice yí: yí ge.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "wǒ yǒu yí ge dìdi"
+  },
+  {
+   "id": "d70d5205a0",
+   "es": "«Dos» antes de 个 es 两 (liǎng), no 二.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "wǒ yǒu liǎng ge gēge"
+  },
+  {
+   "id": "f127804b92",
+   "es": "没有",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9b0f4de053",
+   "es": "Decir que no tienes algo y preguntar si alguien tiene.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6298e6d266",
+   "es": "有 se niega siempre con 没: 没有 (méiyǒu). «不有» no existe. Para preguntar: 你有姐姐吗？",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ce2403ddd7",
+   "es": "¿Tienes una hermana mayor?",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "你有姐姐吗？"
+  },
+  {
+   "id": "263045b40b",
+   "es": "Niegas 有 con 没有.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0d19251576",
+   "es": "Preguntas si alguien tiene algo con 有…吗？",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "52eca0fbd7",
+   "es": "¿Qué significa «没有»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "26a27987ec",
+   "es": "No tengo hermanas mayores.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我没有姐姐。"
+  },
+  {
+   "id": "3464f47881",
+   "es": "有 se niega con 没: 没有. «不有» es un error muy común.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "没有"
+  },
+  {
+   "id": "4312844b3d",
+   "es": "No tengo hermanos mayores.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我没有哥哥。"
+  },
+  {
+   "id": "738119fced",
+   "es": "¿Tienes un hermano menor?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你有弟弟吗？"
+  },
+  {
+   "id": "39cbfc30c8",
+   "es": "No tengo hermanos menores.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ méiyǒu dìdi"
+  },
+  {
+   "id": "d94b487ae3",
+   "es": "Con 有 la negación es 没: 我没有弟弟.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "wǒ méiyǒu dìdi"
+  },
+  {
+   "id": "a09d8f0034",
+   "es": "我的 y 我们家",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "899d497c6f",
+   "es": "Marcar de quién es algo con 的 y contar a tu familia.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "92f4750d0e",
+   "es": "的 (de) marca de quién es algo: 我的朋友 «mi amigo», 老师的家 «la casa del profesor». Con la familia cercana se suele omitir: 我妈妈. 我们家 es «nuestra familia».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3e556130e1",
+   "es": "En nuestra familia somos cuatro.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "我们家有四个人。"
+  },
+  {
+   "id": "23b267b13c",
+   "es": "Marcas de quién es algo con 的.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b48e1625d8",
+   "es": "Dices cuántos son en tu familia con 家有 … 个人.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e049fd50c3",
+   "es": "¿Qué significa «的»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d5ee1f8585",
+   "es": "¿Qué significa «我们»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ae2a1157f8",
+   "es": "的 une al dueño con lo que tiene: 我的朋友 «mi amigo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "的"
+  },
+  {
+   "id": "138b60989c",
+   "es": "En nuestra familia somos cinco.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我们家有五个人。"
+  },
+  {
+   "id": "e56b8590e9",
+   "es": "Mi amigo",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ de péngyou"
+  },
+  {
+   "id": "d2dab6d1df",
+   "es": "También se dice 四口人, con el clasificador 口 que se usa para la familia.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "wǒmen jiā yǒu sì ge rén"
+  },
+  {
+   "id": "1beda43ddd",
+   "es": "Tu familia",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "4594d8f7dd",
+   "es": "Cuenta cómo es tu familia: cuántos son, qué hermanos tienes y cuáles no. Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "06644df724",
+   "es": "Dices qué tienes con 有 + número + 个",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "5a9912294e",
+   "es": "Dices algo que no tienes (没有)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "18f5685776",
+   "es": "Uso 个 después del número.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "cdf294967c",
+   "es": "Niego 有 con 没有 (nunca 不有).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {}
+}

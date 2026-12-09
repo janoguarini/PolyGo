@@ -6,12 +6,13 @@ import { fromEnCourse, fromEnWritingTasks } from '../from-en/course';
 import { ES_FROM_FR_WRITING_TASKS } from '../from-en/generated/writing-es-fr';
 import { IT_FROM_FR_WRITING_TASKS } from '../from-en/generated/writing-it-fr';
 import { PT_FROM_FR_WRITING_TASKS } from '../from-en/generated/writing-pt-fr';
+import { ZH_FROM_FR_WRITING_TASKS } from '../from-en/generated/writing-zh-fr';
 import { contentLanguage, courseSpec, type CourseKey } from '../from-en/namespaces';
 import { targetSource } from '../from-en/sources';
 import { fromEnSql } from '../../scripts/build-from-en-sql';
 
 /**
- * Cursos para francófonos (docs/FROM_EN.md §6): el español, el italiano y el portugués de siempre con el apoyo en
+ * Cursos para francófonos (docs/FROM_EN.md §6): el español, el italiano, el portugués y el chino de siempre con el apoyo en
  * francés.
  */
 
@@ -42,6 +43,13 @@ const CASES: {
     name: 'portugais',
     migration: '20270316120100_pt_from_fr.sql',
     writing: PT_FROM_FR_WRITING_TASKS,
+  },
+  {
+    key: 'zh-fr',
+    units: 40,
+    name: 'chinois',
+    migration: '20270317120100_zh_from_fr.sql',
+    writing: ZH_FROM_FR_WRITING_TASKS,
   },
 ];
 

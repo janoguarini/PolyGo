@@ -116,6 +116,19 @@ const COURSES = [
     word: ['ptf-obrigado', /merci/i],
     publish: '20270316120200_publish_pt_from_fr.sql',
   },
+  // Chino para francófonos (20270317120000_zh_from_fr_course.sql).
+  {
+    code: 'zh-from-fr',
+    target: 'zh',
+    source: 'fr',
+    prefix: 'zhf',
+    levels: [['A1', 16], ['A2', 12], ['B1', 12]],
+    lessons: 460,
+    words: 641,
+    exercises: 3825,
+    word: ['zhf-xie-xie', /merci/i],
+    publish: '20270317120200_publish_zh_from_fr.sql',
+  },
 ];
 
 async function levelsOf(db, { code, target, prefix }) {

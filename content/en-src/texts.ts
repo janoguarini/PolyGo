@@ -38,9 +38,10 @@ const guillemets = (t: string) => `« ${t} »`;
 
 /**
  * Otros cursos localizados con consignas generadas propias (content/from-en/namespaces.ts
- * OTHER_LOCALIZED): esf = español, itf = italiano y ptf = portugués para francófonos.
+ * OTHER_LOCALIZED): esf = español, itf = italiano, ptf = portugués y zhf = chino para
+ * francófonos.
  */
-type Namespace = EnSrcNamespace | 'esf' | 'itf' | 'ptf';
+type Namespace = EnSrcNamespace | 'esf' | 'itf' | 'ptf' | 'zhf';
 
 const PROMPTS: Record<Namespace, PromptTexts> = {
   ept: {
@@ -109,6 +110,18 @@ const PROMPTS: Record<Namespace, PromptTexts> = {
     match: 'Associe chaque mot à sa signification',
     answer: 'Réponds en portugais',
   },
+  // Chino: lo que se escribe es el pinyin (como «Escribe en pinyin» del curso desde español).
+  zhf: {
+    image: 'Que montre l’image ?',
+    meaning: (w) => `Que veut dire ${guillemets(w)} ?`,
+    translate: 'Écris en pinyin',
+    complete: 'Écris le mot en entier',
+    fill: 'Complète la phrase',
+    order: 'Remets les mots dans l’ordre',
+    listen: 'Écoute et choisis ce que tu entends',
+    match: 'Associe chaque mot à sa signification',
+    answer: 'Réponds en pinyin',
+  },
 };
 
 /** Títulos de las lecciones generadas en francés (inglés y español para francófonos). */
@@ -148,6 +161,7 @@ const PATH: Record<Namespace, PathTexts> = {
   esf: FR_PATH,
   itf: FR_PATH,
   ptf: FR_PATH,
+  zhf: FR_PATH,
 };
 
 const isNamespace = (language: string): language is Namespace => language in PROMPTS;

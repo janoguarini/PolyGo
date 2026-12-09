@@ -1,0 +1,154 @@
+{
+  "unit": "a1-u05",
+  "strings": {
+    "54a54a384f": "Les objets",
+    "109d5d1376": "Demander ce qu’est quelque chose avec 这 et 那, compter des choses avec 本, 个 et 杯, et dire à qui c’est.",
+    "47118e5f60": "Tu sais demander ce qu’est quelque chose avec 这 / 那 et 什么, compter des choses avec le bon classificateur (本, 个, 杯) et demander à qui est quelque chose avec 谁的.",
+    "46e4743216": "这 / 那 et les classificateurs",
+    "4d2f684139": "这 (zhè), c’est « ceci / ce…-ci » et 那 (nà), « cela / ce…-là ». Entre un nombre (ou 这 / 那) et la chose, on met un classificateur : 本 pour les livres, 杯 pour les boissons et 个 pour presque tout le reste. 一 change de ton : yì běn, yì bēi, mais yí ge.",
+    "01ce2ba790": "Qu’est-ce que c’est, ceci ?",
+    "92691815f3": "J’ai trois livres.",
+    "7310f51fce": "un verre d’eau",
+    "53ae28b28b": "yì bēi",
+    "9462bd58da": "ceci / ce",
+    "be39af6105": "ceci",
+    "b3aa33b34e": "ce",
+    "2d98c0c559": "cette",
+    "b298634cc5": "cela / ça",
+    "f45140f001": "ça",
+    "b7505a8df3": "cela",
+    "fde99480a4": "",
+    "bab36672e7": "celui-là",
+    "4f08e56b9f": "Ça, c’est mon livre.",
+    "4a1e8c16a9": "livre",
+    "4b5b7eeebe": "Ceci, c’est mon livre.",
+    "3654cc25fa": "stylo",
+    "11f2d84bf4": "",
+    "dc8beaca31": "",
+    "0d9f83bf96": "crayon",
+    "f61fafe806": "Ça, c’est un stylo.",
+    "c3ada42de2": "portable",
+    "c368f6c7b6": "téléphone",
+    "47b7f7507a": "Ceci, c’est mon portable.",
+    "1cae840503": "sac",
+    "87d3b9ce32": "sac à main",
+    "a4f6433a1b": "sac à dos",
+    "c5fa8aba36": "sacoche",
+    "f1b6e8de06": "Ça, c’est mon sac.",
+    "0c3f93b4c0": "ordinateur",
+    "91f002035d": "Ceci, c’est mon ordinateur.",
+    "eeaf0bb1f9": "chose",
+    "fa8075da67": "Qu’est-ce que c’est, cette chose-là ?",
+    "e85cf5438b": "classificateur des livres",
+    "a7a1c38002": "verre / tasse",
+    "a0739df1d6": "verre",
+    "a619c02c7f": "tasse",
+    "9647f77ab7": "J’ai un verre d’eau.",
+    "5f1da0912e": "eau",
+    "fbc7949ffd": "qui",
+    "f7a529b6ab": "qui ?",
+    "a4f0983479": "Qui est-ce, lui ?",
+    "b221e5ae94": "chinois (langue)",
+    "cd7e4d47ce": "chinois",
+    "ba0fa7879f": "langue chinoise",
+    "c3fe2773df": "C’est un livre en chinois.",
+    "a9e51f28b7": "这是什么？",
+    "9ca22505a4": "Demander ce qu’est quelque chose avec 这 et 那.",
+    "37f243441c": "这 (zhè), c’est « ceci / ce…-ci » et 那 (nà), « cela / ce…-là ». Pour demander ce qu’est quelque chose : 这是什么？ On répond avec la même structure : 这是书 « c’est un livre ». Attention : 那 (nà, 4e ton) n’est pas 哪 (nǎ, « quel ? »).",
+    "c81c2af67c": "Tu demandes ce qu’est quelque chose avec 这是什么？",
+    "6f99bdcf19": "Tu distingues 那 (nà) de 哪 (nǎ).",
+    "f65c8b5c8b": "Que veut dire « 这 » ?",
+    "6e9fcad691": "那 (nà, 4e ton), c’est « cela » ; 哪 (nǎ, 3e ton), c’est « quel ? ».",
+    "823278cada": "Ça, c’est un livre.",
+    "953be99a63": "手机、包、电脑",
+    "0537b66853": "Nommer les choses que tu as sur toi.",
+    "25459740b2": "东西 (dōngxi) veut dire « chose » : 那是什么东西？ « qu’est-ce que c’est, cette chose-là ? ». Avec 的, tu dis à qui c’est : 我的手机 « mon portable ».",
+    "90924b543b": "Tu nommes le portable, le sac et l’ordinateur.",
+    "bd35bf9a75": "Tu demandes ce qu’est une chose avec 什么东西.",
+    "a07dcbf2a2": "Que veut dire « 包 » ?",
+    "0e66b1f591": "Que veut dire « 东西 » ?",
+    "7f8275613a": "Mon portable",
+    "26e6cfc82f": "三本书",
+    "1ad6477bae": "Compter des choses avec 本 et 个.",
+    "cbdad03a9c": "Pour compter des choses, on met un classificateur entre le nombre et le mot. Les livres utilisent 本 (běn) : 三本书. Pour presque tout le reste, 个 suffit : 一个包. Avec 这 et 那 aussi : 这本书 « ce livre ».",
+    "c596df978d": "Ce livre est un livre en chinois.",
+    "a3b46b1a43": "Tu comptes les livres avec 本.",
+    "e80aa6b14d": "Tu utilises 个 pour presque tout le reste.",
+    "30c0ce2366": "Que veut dire « 本 » ?",
+    "6eacb26dc8": "J’ai deux livres.",
+    "04371f7e40": "Les livres se comptent avec 本 : 两本书.",
+    "28be657acf": "J’ai un sac.",
+    "d5d7f09a14": "Pour un sac, le classificateur général 个 suffit.",
+    "4d13093d74": "Que veut dire « 中文 » ?",
+    "7adcbaec84": "J’ai trois livres en chinois.",
+    "9ff4106be6": "Ce livre-ci",
+    "79fbbebc76": "一杯水",
+    "1387c9ff0b": "Compter des boissons avec 杯.",
+    "66bbb7292a": "杯 (bēi), c’est « verre / tasse », et il sert aussi à compter les boissons : 一杯水 « un verre d’eau », comme « un verre de » ou « une tasse de » en français. Devant 杯 (1er ton), 一 se prononce yì : yì bēi.",
+    "f009558ae5": "C’est ton eau ?",
+    "d3365e32cd": "Tu comptes les boissons avec 杯.",
+    "e11d935b60": "Tu prononces 一杯 yì bēi.",
+    "233c75c935": "Que veut dire « 杯 » ?",
+    "808820a532": "J’ai deux verres d’eau.",
+    "fc6cf7991f": "C’est mon eau.",
+    "c3e4ba2772": "Un verre d’eau",
+    "23aa57ce09": "Devant un 1er ton, 一 se prononce yì : yì bēi.",
+    "aeecb9217f": "谁的？",
+    "ec42154760": "Demander qui est quelqu’un et à qui est quelque chose.",
+    "f194527b00": "谁 (shéi, on entend aussi shuí), c’est « qui ». 谁的, c’est « à qui » : 这是谁的手机？ On répond en mettant le propriétaire avec 的 : 是我的 « c’est à moi ».",
+    "e78977a105": "À qui est ce livre ?",
+    "0ed311a909": "C’est à moi.",
+    "6f92d5d0e6": "Tu demandes qui est quelqu’un avec 谁.",
+    "81890ba58a": "Tu demandes à qui est quelque chose avec 谁的.",
+    "51b9a4f88d": "Que veut dire « 谁 » ?",
+    "28dfe1b196": "À qui est cet ordinateur ?",
+    "4f4388c7b5": "À qui est ce sac-là ?",
+    "b3df7b695b": "À qui est ce portable ?"
+  },
+  "accepted": {
+    "这": [
+      "celui-ci",
+      "celle-ci"
+    ],
+    "那": [
+      "celle-là",
+      "ce…-là"
+    ],
+    "书": [
+      "le livre"
+    ],
+    "笔": [
+      "le stylo"
+    ],
+    "手机": [
+      "téléphone portable",
+      "mobile",
+      "smartphone"
+    ],
+    "包": [
+      "le sac"
+    ],
+    "电脑": [
+      "ordi",
+      "l’ordinateur"
+    ],
+    "东西": [
+      "la chose",
+      "truc"
+    ],
+    "杯": [
+      "tasse",
+      "verre"
+    ],
+    "水": [
+      "l’eau"
+    ],
+    "谁": [
+      "qui ?"
+    ],
+    "中文": [
+      "le chinois"
+    ]
+  },
+  "notes": "a1-u05: 这/那 se tradujeron «ceci / ce…-ci» y «cela / ça / ce…-là»; en las frases a traducir al chino se usa «ceci» para 这 y «ça / -là» para 那 para que se distingan. «lapicera», «birome» y «esa» quedan vacíos (sin equivalente distinto). celular → «portable» (Francia). a4f0983479 (他是谁？, exercise.source) se tradujo «Qui est-ce, lui ?» para forzar 他."
+}

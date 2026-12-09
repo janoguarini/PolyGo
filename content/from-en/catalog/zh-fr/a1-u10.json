@@ -1,0 +1,777 @@
+{
+ "unit": "a1-u10",
+ "level": "A1",
+ "titleTarget": "去",
+ "strings": [
+  {
+   "id": "97fd017df7",
+   "es": "Ir a lugares",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "去"
+  },
+  {
+   "id": "223dad552f",
+   "es": "Decir adónde vas con 去, lugares de la ciudad, cómo vas (坐地铁, 走路) y si queda cerca o lejos.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "55972f21ad",
+   "es": "Puedes decir adónde vas (我去商店), cómo vas (我坐地铁去学校), preguntar 怎么去？ y decir si un lugar queda cerca (近) o lejos (远).",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "983614d32d",
+   "es": "去 + lugar y 坐 + vehículo + 去",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "366ccc82a6",
+   "es": "去 (qù) es «ir» y va directo con el lugar, sin preposición: 我去学校. El medio de transporte va antes: 坐 (zuò, «tomar, ir sentado en») + vehículo + 去 + lugar: 我坐地铁去学校. Para preguntar cómo: 你怎么去？",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "560d362dbd",
+   "es": "¿Adónde vas? Voy a la tienda.",
+   "kinds": [
+    "example"
+   ],
+   "target": "你去哪儿？我去商店。"
+  },
+  {
+   "id": "7dd0932c27",
+   "es": "Voy a la escuela en metro.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "我坐地铁去学校。"
+  },
+  {
+   "id": "960b699d9c",
+   "es": "¿El hospital queda lejos? No, queda muy cerca.",
+   "kinds": [
+    "example"
+   ],
+   "target": "医院远吗？不远，很近。"
+  },
+  {
+   "id": "08c85bd37c",
+   "es": "ir",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "去"
+  },
+  {
+   "id": "55736691e5",
+   "es": "Voy a la escuela.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "我去学校。"
+  },
+  {
+   "id": "4e467f2a42",
+   "es": "venir",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "来"
+  },
+  {
+   "id": "b0e9cfb33c",
+   "es": "¿Vienes a mi casa?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "你来我家吗？"
+  },
+  {
+   "id": "cb0d84d0f0",
+   "es": "tienda",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "商店"
+  },
+  {
+   "id": "c0d9e31e42",
+   "es": "Voy a la tienda.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "我去商店。"
+  },
+  {
+   "id": "cc22b26e63",
+   "es": "supermercado",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "超市"
+  },
+  {
+   "id": "5f803c2a2c",
+   "es": "El supermercado queda muy cerca.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "超市很近。"
+  },
+  {
+   "id": "8afe3c83de",
+   "es": "hospital",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "医院"
+  },
+  {
+   "id": "93c19d3ed8",
+   "es": "¿Dónde está el hospital?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "医院在哪儿？"
+  },
+  {
+   "id": "56e5fa72ae",
+   "es": "escuela",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "学校"
+  },
+  {
+   "id": "36eff028d6",
+   "es": "colegio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "学校"
+  },
+  {
+   "id": "6ebac15514",
+   "es": "restaurante",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "饭馆"
+  },
+  {
+   "id": "82f416c6c9",
+   "es": "El restaurante está allá.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "饭馆在那儿。"
+  },
+  {
+   "id": "3866b7b713",
+   "es": "Pekín",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "北京"
+  },
+  {
+   "id": "65bb46ed07",
+   "es": "Beijing",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "北京"
+  },
+  {
+   "id": "37d86af88d",
+   "es": "Voy a Pekín.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "我去北京。"
+  },
+  {
+   "id": "a7137a0772",
+   "es": "tomar (un transporte)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "坐"
+  },
+  {
+   "id": "706f2912c9",
+   "es": "sentarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "坐"
+  },
+  {
+   "id": "c668cc3ec4",
+   "es": "ir en",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "坐"
+  },
+  {
+   "id": "0bc851d8e8",
+   "es": "metro",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "地铁"
+  },
+  {
+   "id": "e63c542b95",
+   "es": "subte",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "地铁"
+  },
+  {
+   "id": "2cfe02a4fb",
+   "es": "subterráneo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "地铁"
+  },
+  {
+   "id": "cf1ee3c464",
+   "es": "Tomo el metro.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "我坐地铁。"
+  },
+  {
+   "id": "b393c0a2e1",
+   "es": "autobús",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "公交车"
+  },
+  {
+   "id": "af964e9821",
+   "es": "colectivo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "公交车"
+  },
+  {
+   "id": "04e027e499",
+   "es": "bus",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "公交车"
+  },
+  {
+   "id": "186641861d",
+   "es": "micro",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "公交车"
+  },
+  {
+   "id": "81b6eba065",
+   "es": "Voy a la tienda en autobús.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我坐公交车去商店。"
+  },
+  {
+   "id": "12796d3d5f",
+   "es": "taxi",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "出租车"
+  },
+  {
+   "id": "496425b353",
+   "es": "Voy al hospital en taxi.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我坐出租车去医院。"
+  },
+  {
+   "id": "efb62f29e8",
+   "es": "caminar",
+   "kinds": [
+    "word.translation",
+    "word.accepted"
+   ],
+   "target": "走路"
+  },
+  {
+   "id": "bc349ea357",
+   "es": "ir a pie",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "走路"
+  },
+  {
+   "id": "79ae0dbe41",
+   "es": "ir caminando",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "走路"
+  },
+  {
+   "id": "84a8127381",
+   "es": "Voy al supermercado caminando.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "我走路去超市。"
+  },
+  {
+   "id": "b8a3b552fe",
+   "es": "¿cómo?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "怎么"
+  },
+  {
+   "id": "0aaeb54e26",
+   "es": "¿Cómo vas?",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "你怎么去？"
+  },
+  {
+   "id": "bbd6749e09",
+   "es": "lejos",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "远"
+  },
+  {
+   "id": "0ef8466e3c",
+   "es": "El hospital queda muy lejos.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "医院很远。"
+  },
+  {
+   "id": "2e2793f16d",
+   "es": "cerca",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "近"
+  },
+  {
+   "id": "a8fcfe47bb",
+   "es": "你去哪儿？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "eb29a88828",
+   "es": "Decir adónde vas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "51b884e224",
+   "es": "去 (qù) es «ir». Va directo con el lugar, sin «a»: 我去商店 «voy a la tienda». Para preguntar adónde: 你去哪儿？ (哪儿 va donde iría el lugar).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a83c161276",
+   "es": "¿Adónde vas?",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "你去哪儿？"
+  },
+  {
+   "id": "23605382b3",
+   "es": "Dices adónde vas con 去 + lugar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ae5af9efe4",
+   "es": "Preguntas adónde con 去哪儿？",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "59535fb634",
+   "es": "¿Qué significa «去»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f8fb5bfdc4",
+   "es": "去 va directo con el lugar: 我去商店.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "去"
+  },
+  {
+   "id": "e38a0bf550",
+   "es": "Voy al supermercado.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我去超市。"
+  },
+  {
+   "id": "892f882470",
+   "es": "医院和饭馆",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "79c6c25dbc",
+   "es": "Nombrar más lugares y decir que alguien viene.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ede9f0e91c",
+   "es": "医院 (yīyuàn) es «hospital» y 饭馆 (fànguǎn) «restaurante» (饭 es comida, como en 米饭). 来 (lái) es «venir»: 你来我家吗？ Las ciudades van igual: 我去北京.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "09a84790d1",
+   "es": "Nombras hospital y restaurante.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e10f484f17",
+   "es": "Distingues 去 (ir) y 来 (venir).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "eb1ae38ef9",
+   "es": "¿Qué significa «饭馆»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5209e58f89",
+   "es": "¿Qué significa «来»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "61a20f9f7d",
+   "es": "来 es venir (hacia aquí); 去 es ir (hacia allá).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "来"
+  },
+  {
+   "id": "e3db988867",
+   "es": "¿Dónde está el restaurante?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "fànguǎn zài nǎr"
+  },
+  {
+   "id": "7a80e2742b",
+   "es": "坐地铁",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "89f16b0371",
+   "es": "Decir en qué vas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "460e51e2d4",
+   "es": "坐 (zuò) es «sentarse» y también «tomar» un transporte: 坐地铁 «tomar el metro», 坐公交车 «tomar el autobús», 坐出租车 «tomar un taxi». El transporte va antes de 去: 我坐地铁去学校.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8f1d6458c9",
+   "es": "Nombras metro, autobús y taxi.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "674da7d54f",
+   "es": "Dices en qué vas con 坐 + vehículo + 去.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0b39da8930",
+   "es": "¿Qué significa «公交车»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "125f87de16",
+   "es": "Primero cómo (坐出租车), después adónde (去医院).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "我坐出租车去医院。"
+  },
+  {
+   "id": "dd2b939f4c",
+   "es": "Voy a la escuela en autobús.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ zuò gōngjiāochē qù xuéxiào"
+  },
+  {
+   "id": "64bbe29dbb",
+   "es": "怎么去？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "628a3bd7b9",
+   "es": "Preguntar y decir cómo vas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6c7f4fbc0a",
+   "es": "怎么 (zěnme) es «¿cómo?» y va antes del verbo: 你怎么去？ «¿cómo vas?». Para decir que vas caminando: 走路 (zǒulù) + 去: 我走路去超市.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "fa565571dd",
+   "es": "¿Cómo vas a la escuela?",
+   "kinds": [
+    "example"
+   ],
+   "target": "你怎么去学校？"
+  },
+  {
+   "id": "e9ac447aa0",
+   "es": "Voy caminando.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我走路去。"
+  },
+  {
+   "id": "517e1cb8e4",
+   "es": "Preguntas cómo con 怎么 + verbo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4018f8c14b",
+   "es": "Dices que vas caminando con 走路去.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "053b576bc4",
+   "es": "¿Qué significa «怎么»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "93aa534bb8",
+   "es": "¿Cómo vas al supermercado?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你怎么去超市？"
+  },
+  {
+   "id": "bce9c41359",
+   "es": "«¿Cómo?» es 怎么 y va antes del verbo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "怎么"
+  },
+  {
+   "id": "ca2d80d749",
+   "es": "Voy caminando a la tienda.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ zǒulù qù shāngdiàn"
+  },
+  {
+   "id": "3ea60fa407",
+   "es": "远吗？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6121f32c16",
+   "es": "Decir si un lugar queda cerca o lejos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4e9b01a414",
+   "es": "远 (yuǎn) es «lejos» y 近 (jìn) «cerca». Como los adjetivos, van con 很 y sin 是: 医院很远 «el hospital queda (muy) lejos». Se niegan con 不: 不远.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5417cbe721",
+   "es": "¿El hospital queda lejos? No.",
+   "kinds": [
+    "example"
+   ],
+   "target": "医院远吗？不远。"
+  },
+  {
+   "id": "2a5c61488f",
+   "es": "Dices si algo está cerca o lejos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bb55a87265",
+   "es": "Usas 很 y no 是 con 远 y 近.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "369536f9da",
+   "es": "¿Qué significa «远»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "34ca6bb103",
+   "es": "grande",
+   "kinds": [
+    "exercise.option",
+    "word.translation",
+    "exercise.pair"
+   ]
+  },
+  {
+   "id": "02c27bc27e",
+   "es": "¿Qué significa «近»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bd8ee72150",
+   "es": "¿El restaurante queda lejos?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "饭馆远吗？"
+  },
+  {
+   "id": "74ff9faea8",
+   "es": "La escuela no queda lejos.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "xuéxiào bù yuǎn"
+  }
+ ],
+ "stimuli": {}
+}

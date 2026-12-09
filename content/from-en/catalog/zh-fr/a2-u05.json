@@ -1,0 +1,1290 @@
+{
+ "unit": "a2-u05",
+ "level": "A2",
+ "titleTarget": "身体 Health",
+ "strings": [
+  {
+   "id": "5839914705",
+   "es": "Salud y bienestar",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "身体 Health"
+  },
+  {
+   "id": "ff2c02b03f",
+   "es": "Decir qué te duele, contar que te enfermaste, ir al médico y dar consejos.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "b7d230a1ff",
+   "es": "Puedes decir qué te duele y cómo te sientes, avisar que estás enfermo, entender al médico y dar consejos con 应该 y 别.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "5bdf86ad17",
+   "es": "Parte del cuerpo + 疼 · 应该 · 别 · 多 + verbo",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "af53218647",
+   "es": "Lo que duele va antes de 疼: 我头疼. 感冒了 / 生病了 cuentan un cambio (me resfrié, me enfermé). 应该 + verbo es un consejo (deberías); 别 + verbo pide que no se haga algo; 多 + verbo es «haz más…»: 多喝水.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "12c388e4b1",
+   "es": "Me duele la cabeza y también la garganta.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我头疼，嗓子也疼。"
+  },
+  {
+   "id": "a1502c1c9a",
+   "es": "Deberías descansar más.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "你应该多休息。"
+  },
+  {
+   "id": "3a2956a6f5",
+   "es": "¡No comas picante!",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "别吃辣的！"
+  },
+  {
+   "id": "f5cbe7d881",
+   "es": "cabeza",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "头"
+  },
+  {
+   "id": "cfff26e228",
+   "es": "Me duele la cabeza.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我头疼。"
+  },
+  {
+   "id": "e7ec931fce",
+   "es": "panza",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "肚子"
+  },
+  {
+   "id": "e0dc16b8b4",
+   "es": "estómago",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "肚子"
+  },
+  {
+   "id": "c4d40cfb3a",
+   "es": "barriga",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "肚子"
+  },
+  {
+   "id": "51b0760574",
+   "es": "Me duele un poco la panza.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我肚子有点儿疼。"
+  },
+  {
+   "id": "ab07f6b269",
+   "es": "garganta",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "嗓子"
+  },
+  {
+   "id": "f49ea3fca0",
+   "es": "Me duele la garganta.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "我嗓子疼。"
+  },
+  {
+   "id": "df5e74fcba",
+   "es": "doler",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "疼"
+  },
+  {
+   "id": "67f047db15",
+   "es": "dolor",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "疼"
+  },
+  {
+   "id": "1889236da2",
+   "es": "duele",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "疼"
+  },
+  {
+   "id": "5e38a8f23f",
+   "es": "resfriado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "感冒"
+  },
+  {
+   "id": "d9809f0559",
+   "es": "resfrío",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "感冒"
+  },
+  {
+   "id": "27f53a4880",
+   "es": "resfriarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "感冒"
+  },
+  {
+   "id": "f31681fbe0",
+   "es": "gripe",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "感冒"
+  },
+  {
+   "id": "b5f7ac12ee",
+   "es": "Me resfrié.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我感冒了。"
+  },
+  {
+   "id": "9504e8aad1",
+   "es": "tener fiebre",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "发烧"
+  },
+  {
+   "id": "12f47127ad",
+   "es": "fiebre",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "发烧"
+  },
+  {
+   "id": "8c5adecd9a",
+   "es": "Tengo un poco de fiebre.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我有点儿发烧。"
+  },
+  {
+   "id": "42622ae401",
+   "es": "enfermarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "生病"
+  },
+  {
+   "id": "47d4bff2e9",
+   "es": "estar enfermo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "生病"
+  },
+  {
+   "id": "fc20a91979",
+   "es": "enfermo",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "生病"
+  },
+  {
+   "id": "af5c358153",
+   "es": "Me enfermé.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我生病了。"
+  },
+  {
+   "id": "309e0f7e33",
+   "es": "cómodo (sentirse bien)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "舒服"
+  },
+  {
+   "id": "27fc5e1bf0",
+   "es": "a gusto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "舒服"
+  },
+  {
+   "id": "9e60dc64a2",
+   "es": "Hoy me siento mal.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我今天不舒服。"
+  },
+  {
+   "id": "22521a87b2",
+   "es": "remedio",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "药"
+  },
+  {
+   "id": "647bfaaf05",
+   "es": "medicamento",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "药"
+  },
+  {
+   "id": "bed9ae713b",
+   "es": "medicina",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "药"
+  },
+  {
+   "id": "8b39decbac",
+   "es": "¿Tomaste el remedio?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "你吃药了吗？"
+  },
+  {
+   "id": "f423960d8c",
+   "es": "ir al médico",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "看病"
+  },
+  {
+   "id": "c27cc444dd",
+   "es": "ver al médico",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "看病"
+  },
+  {
+   "id": "386f7dcad8",
+   "es": "consultar al médico",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "看病"
+  },
+  {
+   "id": "db7b791984",
+   "es": "Voy al hospital a que me vea un médico.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我去医院看病。"
+  },
+  {
+   "id": "7e97ac6f4a",
+   "es": "cuerpo (la salud)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "身体"
+  },
+  {
+   "id": "b35eaa0e49",
+   "es": "cuerpo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "身体"
+  },
+  {
+   "id": "0c9cccf940",
+   "es": "salud",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "身体"
+  },
+  {
+   "id": "cb1b02e836",
+   "es": "¿Cómo andas de salud?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "你身体好吗？"
+  },
+  {
+   "id": "50717e9cbf",
+   "es": "deber (consejo)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "应该"
+  },
+  {
+   "id": "62f2650a40",
+   "es": "deberías",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "应该"
+  },
+  {
+   "id": "b9496b859b",
+   "es": "tener que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "应该"
+  },
+  {
+   "id": "83c4caaf56",
+   "es": "no (prohibición)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "别"
+  },
+  {
+   "id": "6637263cc8",
+   "es": "no hagas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "别"
+  },
+  {
+   "id": "556bdeaced",
+   "es": "hacer ejercicio",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "word.accepted"
+   ],
+   "target": "运动"
+  },
+  {
+   "id": "c1bd80f603",
+   "es": "deporte",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "运动"
+  },
+  {
+   "id": "5c13325c1f",
+   "es": "ejercicio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "运动"
+  },
+  {
+   "id": "4bf3a119c0",
+   "es": "Hago ejercicio todos los días.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我每天运动。"
+  },
+  {
+   "id": "9633903bb7",
+   "es": "sano (la salud)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "健康"
+  },
+  {
+   "id": "b278a37566",
+   "es": "sano",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "健康"
+  },
+  {
+   "id": "20e2034241",
+   "es": "saludable",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "健康"
+  },
+  {
+   "id": "b4d95d4118",
+   "es": "Él es muy sano.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "他身体很健康。"
+  },
+  {
+   "id": "a21b92222c",
+   "es": "我头疼",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c83e71636e",
+   "es": "Decir qué te duele.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4b939e552e",
+   "es": "Para decir que algo duele: parte del cuerpo + 疼: 我头疼 («yo, la cabeza duele»). Con 有点儿 es «me duele un poco»: 我肚子有点儿疼.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "337ce1a4a3",
+   "es": "Nombras la cabeza, la panza y la garganta.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1899272baa",
+   "es": "Dices qué te duele con 疼.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2dcf88b729",
+   "es": "¿Qué significa «头»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "75909ba964",
+   "es": "¿Qué significa «疼»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7206a2f00d",
+   "es": "Me duele un poco la garganta.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我嗓子有点儿疼。"
+  },
+  {
+   "id": "e38aa2a3d7",
+   "es": "¿Qué te duele? (Responde que la cabeza.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你哪儿疼？"
+  },
+  {
+   "id": "8979a17732",
+   "es": "我感冒了",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9af735be7e",
+   "es": "Contar que te enfermaste y cómo te sientes.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1bd7c7cce5",
+   "es": "感冒 es el resfriado y 发烧, tener fiebre. Con 了 se cuenta el cambio: 我感冒了 (me resfrié), 我生病了 (me enfermé). 不舒服 es «sentirse mal».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "aa5dd7d578",
+   "es": "Cuentas que te enfermaste con 了.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d0b95737df",
+   "es": "Dices que te sientes mal con 不舒服.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c289721917",
+   "es": "¿Qué significa «感冒»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f53e563d99",
+   "es": "dolor de cabeza",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "51f997ca23",
+   "es": "¿Qué significa «舒服»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0715d7a44b",
+   "es": "Hoy me siento mal: no tengo ganas de comer.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我今天不舒服，不想吃饭。"
+  },
+  {
+   "id": "3d7a8af670",
+   "es": "Se enfermó y hoy no puede venir.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "她生病了，今天不能来。"
+  },
+  {
+   "id": "7df4b8a439",
+   "es": "了 cuenta el cambio: antes estaba bien y ahora está enferma.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "了"
+  },
+  {
+   "id": "5b297c244a",
+   "es": "¿Cómo es que hoy no vienes a la escuela? (Responde que te resfriaste.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你今天怎么不来学校？"
+  },
+  {
+   "id": "9375ed96b3",
+   "es": "Me siento mal.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ bù shūfu"
+  },
+  {
+   "id": "8d0d7fb666",
+   "es": "看病和吃药",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f96077a7ac",
+   "es": "Ir al médico y hablar de remedios.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4e0fbf19fe",
+   "es": "看病 es ir al médico (y, si lo dice el médico, atender). 药 es el remedio; «tomar un remedio» se dice 吃药 («comer remedio»). 身体 es el cuerpo y, en general, la salud: 你身体好吗？",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "dacb31957b",
+   "es": "Dices que vas al médico con 看病.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8ddbb310c4",
+   "es": "Dices «tomar un remedio» con 吃药.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "64c997841a",
+   "es": "¿Qué significa «药»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5b6180e7df",
+   "es": "¿Qué significa «看病»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "09d06bde0c",
+   "es": "visitar a un amigo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2bd51af61d",
+   "es": "Tomo el remedio dos veces por día.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我每天吃两次药。"
+  },
+  {
+   "id": "e32b308060",
+   "es": "Los remedios «se comen»: 吃药.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "吃"
+  },
+  {
+   "id": "3643576711",
+   "es": "Voy al hospital a ver al médico.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我去医院看病。"
+  },
+  {
+   "id": "4642ec1619",
+   "es": "¿Cómo andas de salud? (Responde que muy bien.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你身体怎么样？"
+  },
+  {
+   "id": "03b89119ea",
+   "es": "Tomé el remedio.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ chī yào le"
+  },
+  {
+   "id": "7052f20cfe",
+   "es": "应该 y 别",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b747358313",
+   "es": "Dar consejos y pedir que no hagan algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "01dd9d22a0",
+   "es": "应该 + verbo es un consejo, «deberías»: 你应该多休息. 别 + verbo pide que alguien no haga algo: 别去！ 多 + verbo es «haz más…»: 多喝水 (toma mucha agua).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4366a76e38",
+   "es": "Deberías tomar mucha agua.",
+   "kinds": [
+    "example"
+   ],
+   "target": "你应该多喝水。"
+  },
+  {
+   "id": "67de9e4d85",
+   "es": "Aconsejas con 应该 y 多 + verbo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3245e42c63",
+   "es": "Pides que no hagan algo con 别.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8c283b3ce7",
+   "es": "¿Qué significa «应该»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cb33bbc849",
+   "es": "¿Qué significa «别»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e01975298b",
+   "es": "Tienes fiebre: no vayas a la escuela.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你发烧了，别去学校了。"
+  },
+  {
+   "id": "e3e53b699a",
+   "es": "别 + verbo pide que alguien no haga algo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "别"
+  },
+  {
+   "id": "21c63eefe7",
+   "es": "Estás resfriado: deberías tomar mucha agua.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你感冒了，应该多喝水。"
+  },
+  {
+   "id": "7663cebe12",
+   "es": "Li Hua va al médico.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a2-u5-yisheng"
+  },
+  {
+   "id": "e8ec877c8d",
+   "es": "医生",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "zh.stim.a2-u5-yisheng"
+  },
+  {
+   "id": "dfddc293dd",
+   "es": "¿Qué le duele a Li Hua?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u5-yisheng"
+  },
+  {
+   "id": "358dd6e953",
+   "es": "La cabeza y la garganta",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u5-yisheng"
+  },
+  {
+   "id": "e675592d9b",
+   "es": "La panza",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6de87f870e",
+   "es": "La cabeza y la panza",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "797d44f8d2",
+   "es": "Sólo la garganta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2c4db84a3d",
+   "es": "Li Hua dice: «我头疼，嗓子也疼».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u5-yisheng"
+  },
+  {
+   "id": "78e96ec6a8",
+   "es": "¿Qué le aconseja el médico?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u5-yisheng"
+  },
+  {
+   "id": "06a535708d",
+   "es": "Tomar mucha agua, descansar y no trabajar dos días",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u5-yisheng"
+  },
+  {
+   "id": "75921aeca7",
+   "es": "Tomar un remedio y trabajar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2a37053d75",
+   "es": "Hacer ejercicio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ddb35d0458",
+   "es": "Comer mucho",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2a242667d0",
+   "es": "El médico dice: «你应该多喝水，多休息。今天和明天别工作了».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u5-yisheng"
+  },
+  {
+   "id": "8df5396c10",
+   "es": "Estoy resfriado. (Aconséjale que descanse más.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我感冒了。"
+  },
+  {
+   "id": "aa18b6dcd8",
+   "es": "健康",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1a4fd49d46",
+   "es": "Hablar de hábitos sanos y entender avisos y consejos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "bce87f8b2b",
+   "es": "运动 es hacer ejercicio o deporte, y 健康, sano o la salud: 他身体很健康. Hábitos sanos: 每天运动, 多喝水, 早睡觉.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "fa00523cdb",
+   "es": "Hago ejercicio media hora por día.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我每天运动半个小时。"
+  },
+  {
+   "id": "911eef5efc",
+   "es": "Hablas de hábitos sanos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "37b7a82e74",
+   "es": "Entiendes un aviso de enfermedad y consejos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "728c381710",
+   "es": "¿Qué significa «运动»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "32493b5fbe",
+   "es": "Anna le escribe a su profesor.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a2-u5-qingjia"
+  },
+  {
+   "id": "d00dba1962",
+   "es": "¿Por qué Anna no va a la escuela?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u5-qingjia"
+  },
+  {
+   "id": "b18c205bd4",
+   "es": "Se enfermó y tiene fiebre",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u5-qingjia"
+  },
+  {
+   "id": "04a317458b",
+   "es": "Le duele la panza",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "47da4c0538",
+   "es": "Tiene que trabajar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "190fe37323",
+   "es": "Se quedó dormida",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7007ceaa24",
+   "es": "Anna escribe: «我生病了，发烧，今天不能来学校».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u5-qingjia"
+  },
+  {
+   "id": "065112869a",
+   "es": "¿A quién le escribe Anna?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u5-qingjia"
+  },
+  {
+   "id": "4ad9be0323",
+   "es": "Al profesor Chen",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u5-qingjia"
+  },
+  {
+   "id": "a7ab337821",
+   "es": "A su mamá",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8e1055fcdf",
+   "es": "A Li Hua",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "356556bbee",
+   "es": "Al médico",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3afe58c20b",
+   "es": "El mensaje empieza: «陈老师，您好！».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u5-qingjia"
+  },
+  {
+   "id": "0cc195d445",
+   "es": "Una publicación con consejos de salud.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a2-u5-jiankang"
+  },
+  {
+   "id": "607b942d26",
+   "es": "¿Cuánto ejercicio recomienda la publicación?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u5-jiankang"
+  },
+  {
+   "id": "1544b7d46e",
+   "es": "Media hora por día",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u5-jiankang"
+  },
+  {
+   "id": "600f7e03d3",
+   "es": "Una hora por día",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "21527390e2",
+   "es": "Media hora por semana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "11fc1f3360",
+   "es": "Dos horas por día",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5a005661e8",
+   "es": "La publicación dice: «每天运动半个小时».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u5-jiankang"
+  },
+  {
+   "id": "f0f2b7280d",
+   "es": "¿Qué pide la publicación que NO hagas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u5-jiankang"
+  },
+  {
+   "id": "1921554969",
+   "es": "Jugar videojuegos todos los días",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u5-jiankang"
+  },
+  {
+   "id": "0f854e68ea",
+   "es": "Tomar agua",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f4661bed29",
+   "es": "Dormir temprano",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8b97d59780",
+   "es": "La publicación dice: «别每天玩游戏！».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u5-jiankang"
+  },
+  {
+   "id": "667952619f",
+   "es": "¿Haces ejercicio todos los días? (Responde que sí, media hora.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你每天运动吗？"
+  },
+  {
+   "id": "0c5ba631bf",
+   "es": "Mi mamá es muy sana.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ māma shēntǐ hěn jiànkāng"
+  },
+  {
+   "id": "6cc16f1ec7",
+   "es": "Consejos para un amigo",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "e07296a538",
+   "es": "Un amigo se resfrió. Escríbele consejos: qué debería hacer y qué no. Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "71c8258824",
+   "es": "Aconsejas con 应该",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "3369ef80d7",
+   "es": "Pides que no haga algo con 别",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "092ec1128a",
+   "es": "Uso 应该 + verbo para aconsejar.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "2e18c36be4",
+   "es": "Uso 别 + verbo para lo que no tiene que hacer.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "zh.stim.a2-u5-yisheng": {
+   "setting": "Li Hua va al médico.",
+   "lines": [
+    "医生: 你哪儿不舒服？",
+    "李华: 我头疼，嗓子也疼。",
+    "医生: 发烧吗？",
+    "李华: 有点儿发烧。",
+    "医生: 你感冒了。你应该多喝水，多休息。今天和明天别工作了。"
+   ]
+  },
+  "zh.stim.a2-u5-qingjia": {
+   "setting": "Anna le escribe a su profesor.",
+   "lines": [
+    "陈老师，您好！",
+    "我生病了，发烧，今天不能来学校。",
+    "对不起！"
+   ]
+  },
+  "zh.stim.a2-u5-jiankang": {
+   "setting": "Una publicación con consejos de salud.",
+   "lines": [
+    "你想身体健康吗？",
+    "每天运动半个小时。",
+    "多喝水，早睡觉。",
+    "别每天玩游戏！"
+   ]
+  }
+ }
+}

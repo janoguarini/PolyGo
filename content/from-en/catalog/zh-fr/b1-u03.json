@@ -1,0 +1,1552 @@
+{
+ "unit": "b1-u03",
+ "level": "B1",
+ "titleTarget": "故事 Stories",
+ "strings": [
+  {
+   "id": "e37795da1e",
+   "es": "Anécdotas",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "故事 Stories"
+  },
+  {
+   "id": "d3e2f08a6e",
+   "es": "Cuenta una anécdota en orden con 突然, 后来, 终于, 结果 y 原来, y di cómo te sentiste (害怕, 尴尬, 吓了一跳).",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "ca5283e6b9",
+   "es": "Puedes contar una anécdota en orden, describir la escena y lo que sentiste, y reaccionar a la historia de otra persona.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "04b2e53a69",
+   "es": "…的时候 · 突然 · 后来 · 终于 · 结果 · 原来",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "0239666d36",
+   "es": "Una anécdota suele empezar con la escena: 那天…, …的时候 o 正在…的时候 (estábamos haciendo algo cuando…). Lo inesperado entra con 突然 (de repente). Para seguir: 后来 (después, más tarde: sólo en relatos del pasado), 终于 (por fin, después de esperar o de esforzarse), 结果 (al final, como resultado, muchas veces inesperado). 原来 es «resulta que…»: cuando descubres lo que de verdad pasaba. En el relato conviven 了 (lo que pasó), 过 (una experiencia anterior) y 着 (el fondo: 他看着我笑).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "d6b6b433db",
+   "es": "Estábamos comiendo cuando de repente empezó a llover.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我们正在吃饭的时候，突然下雨了。"
+  },
+  {
+   "id": "0021c03628",
+   "es": "Esperamos dos horas y por fin llegó el avión.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我们等了两个小时，飞机终于来了。"
+  },
+  {
+   "id": "3f070b2334",
+   "es": "Busqué una hora y resulta que la llave estaba en la mochila.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我找了一个小时，原来钥匙在包里！"
+  },
+  {
+   "id": "0edd68d768",
+   "es": "historia, cuento",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "故事"
+  },
+  {
+   "id": "874900292a",
+   "es": "historia",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "故事"
+  },
+  {
+   "id": "46dfd5f9ec",
+   "es": "cuento",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "故事"
+  },
+  {
+   "id": "52912ec10d",
+   "es": "anécdota",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "故事"
+  },
+  {
+   "id": "cafc2caec5",
+   "es": "Esta historia es muy interesante.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "这个故事很有意思。"
+  },
+  {
+   "id": "124c7e65b0",
+   "es": "de repente",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "突然"
+  },
+  {
+   "id": "19b498cec0",
+   "es": "de pronto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "突然"
+  },
+  {
+   "id": "f09983a7a0",
+   "es": "repentinamente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "突然"
+  },
+  {
+   "id": "d7960e4f56",
+   "es": "De repente empezó a llover.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "突然下雨了。"
+  },
+  {
+   "id": "7134f5e393",
+   "es": "después, más tarde",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "后来"
+  },
+  {
+   "id": "49c6b0482f",
+   "es": "más tarde",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "后来"
+  },
+  {
+   "id": "97223f926f",
+   "es": "Me perdí; después le pregunté a alguien.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我迷路了，后来问了一个人。"
+  },
+  {
+   "id": "de0ff9ecc4",
+   "es": "por fin",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "终于"
+  },
+  {
+   "id": "bc65fe9945",
+   "es": "finalmente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "终于"
+  },
+  {
+   "id": "322f73da29",
+   "es": "al fin",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "终于"
+  },
+  {
+   "id": "e5b2d85181",
+   "es": "¡Por fin llegamos!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我们终于到了！"
+  },
+  {
+   "id": "6ca5541e17",
+   "es": "al final, como resultado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "结果"
+  },
+  {
+   "id": "f35d1a958e",
+   "es": "al final",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "结果"
+  },
+  {
+   "id": "7ada3b67c8",
+   "es": "resultado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "结果"
+  },
+  {
+   "id": "bcf8201930",
+   "es": "Lo esperé dos horas y al final no vino.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我等了他两个小时，结果他没来。"
+  },
+  {
+   "id": "545690e705",
+   "es": "resulta que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "原来"
+  },
+  {
+   "id": "f32e1ee366",
+   "es": "en realidad",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "原来"
+  },
+  {
+   "id": "637d8d3a20",
+   "es": "¡Resulta que es mi vecino!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "原来他是我的邻居！"
+  },
+  {
+   "id": "8e650dcc5b",
+   "es": "pasar, ocurrir",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "发生"
+  },
+  {
+   "id": "7c30a24516",
+   "es": "pasar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "发生"
+  },
+  {
+   "id": "20718dabaf",
+   "es": "ocurrir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "发生"
+  },
+  {
+   "id": "1b0e8907e3",
+   "es": "suceder",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "发生"
+  },
+  {
+   "id": "d5b0b69f7c",
+   "es": "¿Qué pasó ayer?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "昨天发生了什么事？"
+  },
+  {
+   "id": "1ca1f2f19e",
+   "es": "recordar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "记得"
+  },
+  {
+   "id": "3dd592588c",
+   "es": "acordarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "记得"
+  },
+  {
+   "id": "1ac52a607b",
+   "es": "Recuerdo esa historia.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我记得那个故事。"
+  },
+  {
+   "id": "3c5dd2c724",
+   "es": "tener miedo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "害怕"
+  },
+  {
+   "id": "6f7ac65f01",
+   "es": "miedo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "害怕"
+  },
+  {
+   "id": "7f8f05e613",
+   "es": "temer",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "害怕"
+  },
+  {
+   "id": "8f73b282e2",
+   "es": "Les tengo miedo a los perros.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我害怕狗。"
+  },
+  {
+   "id": "a1be29c28b",
+   "es": "asustar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "吓"
+  },
+  {
+   "id": "321e78b942",
+   "es": "¡Me asustaste!",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "你吓了我一跳！"
+  },
+  {
+   "id": "ea68175563",
+   "es": "incómodo, vergonzoso",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "尴尬"
+  },
+  {
+   "id": "b2bd625c64",
+   "es": "incómodo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "尴尬"
+  },
+  {
+   "id": "58a8c4bffe",
+   "es": "vergonzoso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "尴尬"
+  },
+  {
+   "id": "5ab1c03c41",
+   "es": "violento",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "尴尬"
+  },
+  {
+   "id": "97b796bd91",
+   "es": "Todos me miraban; me sentí muy incómodo.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "大家都看着我，我觉得很尴尬。"
+  },
+  {
+   "id": "950ad7904c",
+   "es": "llorar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "哭"
+  },
+  {
+   "id": "79d39987f6",
+   "es": "El niño se puso a llorar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "孩子哭了。"
+  },
+  {
+   "id": "70d0c72fbe",
+   "es": "perderse en el camino",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "迷路"
+  },
+  {
+   "id": "31202bf3bf",
+   "es": "Me perdí en Pekín.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我在北京迷路了。"
+  },
+  {
+   "id": "d3598d9fa1",
+   "es": "llave",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "钥匙"
+  },
+  {
+   "id": "3c71f6d661",
+   "es": "llaves",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "钥匙"
+  },
+  {
+   "id": "79ab195fb6",
+   "es": "Mi llave está en la mochila.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我的钥匙在包里。"
+  },
+  {
+   "id": "e1534634f2",
+   "es": "paraguas",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "雨伞"
+  },
+  {
+   "id": "b0200de658",
+   "es": "Está lloviendo, ¿trajiste paraguas?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "下雨了，你带雨伞了吗？"
+  },
+  {
+   "id": "46882e9edd",
+   "es": "en ese momento",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "当时"
+  },
+  {
+   "id": "16e76960a4",
+   "es": "en aquel momento",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "当时"
+  },
+  {
+   "id": "b40a1bb54b",
+   "es": "En ese momento tenía mucho miedo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "当时我很害怕。"
+  },
+  {
+   "id": "0a68fa874e",
+   "es": "¡qué mal!, terrible",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "糟糕"
+  },
+  {
+   "id": "fcfebb572f",
+   "es": "terrible",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "糟糕"
+  },
+  {
+   "id": "de4f11488d",
+   "es": "qué mal",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "糟糕"
+  },
+  {
+   "id": "1853772c61",
+   "es": "qué desastre",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "糟糕"
+  },
+  {
+   "id": "0a478dbf95",
+   "es": "¡Qué mal! No traje la llave.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "糟糕！我没带钥匙。"
+  },
+  {
+   "id": "2c7b623906",
+   "es": "那天发生了什么？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "550b2e5cc0",
+   "es": "Empezar una anécdota: la escena y lo que pasó de repente.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "357a0453af",
+   "es": "Una anécdota empieza con la escena: 那天…, …的时候, 正在…的时候. Lo inesperado entra con 突然 (de repente): 我们正在吃饭的时候，突然下雨了. 发生 es pasar, ocurrir: 发生了什么事？ 当时 es «en ese momento» (siempre en el pasado) y 记得 recordar: 我记得那天….",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "dd52c155fa",
+   "es": "Ese día pasó algo muy curioso.",
+   "kinds": [
+    "example"
+   ],
+   "target": "那天发生了一件很有意思的事。"
+  },
+  {
+   "id": "08f16f7be2",
+   "es": "Presentas la escena con …的时候 y lo inesperado con 突然.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c276449ef1",
+   "es": "Preguntas qué pasó con 发生了什么事？",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "be3fb2948c",
+   "es": "¿Qué significa «突然»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "af18bfdbff",
+   "es": "发生了什么事？ es la pregunta de siempre: ¿qué pasó?",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "事"
+  },
+  {
+   "id": "158faf5855",
+   "es": "突然 introduce lo inesperado que interrumpe la escena.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "突然"
+  },
+  {
+   "id": "9aa982c311",
+   "es": "En ese momento yo estaba muy contento.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "当时我很高兴。"
+  },
+  {
+   "id": "a1711f29bb",
+   "es": "¿Qué pasó?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "fāshēng le shénme shì"
+  },
+  {
+   "id": "9b8df9302f",
+   "es": "Responde que sí, que lo recuerdas (记得).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你记得你的小学老师吗？"
+  },
+  {
+   "id": "2affe81a9c",
+   "es": "后来…终于…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5048130c69",
+   "es": "Seguir el relato en orden hasta el final.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c03cb41c18",
+   "es": "Para avanzar en el relato: 后来 (después, más tarde; sólo para el pasado, a diferencia de 然后), 终于 (por fin, después de esperar o de esforzarte) y 结果 (al final, como resultado; muchas veces algo inesperado). 迷路 es perderse: 我迷路了.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4e87aafaf1",
+   "es": "Ordenas el relato con 后来, 终于 y 结果.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4ebf262945",
+   "es": "Cuentas que te perdiste con 迷路.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4b45a25cee",
+   "es": "¿Qué significa «终于»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0c054ce11e",
+   "es": "Después de esperar, 终于: por fin.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "终于"
+  },
+  {
+   "id": "9cc1359517",
+   "es": "Me perdí en Pekín y no sabía hacia dónde ir.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我在北京迷路了，不知道往哪儿走。"
+  },
+  {
+   "id": "bdf24fb208",
+   "es": "迷路了: me perdí.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "迷路"
+  },
+  {
+   "id": "81cd3d8906",
+   "es": "Anna y Wang Ming recuerdan la primera vez que ella fue a Pekín.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u3-milu"
+  },
+  {
+   "id": "5c0a2b8f02",
+   "es": "¿Qué le pasó a Anna la primera vez que fue a Pekín?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u3-milu"
+  },
+  {
+   "id": "208afd9cca",
+   "es": "Se perdió y caminó dos horas",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u3-milu"
+  },
+  {
+   "id": "becb6bb7c1",
+   "es": "Llegó tarde al aeropuerto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "09bdcb54d2",
+   "es": "Se quedó en el metro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "24f2f4291c",
+   "es": "Wang Ming recuerda 那天你迷路了, y Anna cuenta 我问了很多人，走了两个小时.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u3-milu"
+  },
+  {
+   "id": "fb05d3c42e",
+   "es": "¿Cómo terminó la historia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u3-milu"
+  },
+  {
+   "id": "b220f23742",
+   "es": "Por fin llegó a la casa de Wang Ming, pero él no estaba",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u3-milu"
+  },
+  {
+   "id": "9639304d89",
+   "es": "Volvió al metro y se fue al hotel",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bae71abb07",
+   "es": "Wang Ming la fue a buscar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "382a9398ea",
+   "es": "Tomó un taxi al aeropuerto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3cdb436881",
+   "es": "Anna dice 结果我终于到了你家，可是你不在家！",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u3-milu"
+  },
+  {
+   "id": "8bb984001f",
+   "es": "Por fin llegamos.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒmen zhōngyú dào le"
+  },
+  {
+   "id": "178f689f7d",
+   "es": "Sigue la historia: di que después tomaste un taxi para volver a casa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "后来呢？"
+  },
+  {
+   "id": "5b1860774f",
+   "es": "原来…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "830c341efc",
+   "es": "Contar qué descubriste al final y reaccionar a un problema.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e5a40fd3e6",
+   "es": "原来 es «resulta que…, así que era eso»: lo dices cuando descubres lo que de verdad pasaba: 原来钥匙在包里！ (También significa «al principio, antes», pero eso lo verás más adelante.) 糟糕 es la reacción ante un problema: ¡qué mal!, ¡qué desastre!: 糟糕，我没带钥匙！ 带 es llevar algo contigo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7f53caee3e",
+   "es": "¡Qué mal! No traje paraguas.",
+   "kinds": [
+    "example"
+   ],
+   "target": "糟糕！我没带雨伞。"
+  },
+  {
+   "id": "d3ef49f7e7",
+   "es": "Cuentas lo que descubriste con 原来.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "dc490ba15b",
+   "es": "Reaccionas a un problema con 糟糕.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b07abd7ed4",
+   "es": "¿Qué significa «原来»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e5936d4913",
+   "es": "原来 presenta lo que descubres: resulta que estaba en la mochila.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "原来"
+  },
+  {
+   "id": "d7091f964e",
+   "es": "Está lloviendo y no traje paraguas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "下雨了，可是我没带雨伞。"
+  },
+  {
+   "id": "b7bb4526e1",
+   "es": "Con lluvia lo que te falta es el paraguas: 雨伞.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "雨伞"
+  },
+  {
+   "id": "4d64859441",
+   "es": "Lin Xiaoyu les escribe a sus amigos lo que le pasó ayer.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u3-yaoshi"
+  },
+  {
+   "id": "fc814291ff",
+   "es": "¿Por qué no pudo entrar Xiaoyu a su casa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u3-yaoshi"
+  },
+  {
+   "id": "64b722104c",
+   "es": "No tenía la llave",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u3-yaoshi"
+  },
+  {
+   "id": "147bee9b18",
+   "es": "La puerta estaba rota",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4df891fdfb",
+   "es": "El vecino no la dejaba entrar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "62fd9ad280",
+   "es": "Llegó demasiado temprano",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e6e7cef48b",
+   "es": "Ella escribe 到了门口，发现钥匙也不在包里, y tuvo que esperar una hora en la puerta.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u3-yaoshi"
+  },
+  {
+   "id": "b048eb2ff1",
+   "es": "¿Dónde estaba la llave?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u3-yaoshi"
+  },
+  {
+   "id": "10bb7b7002",
+   "es": "En la casa del vecino: ella se la había dado y lo olvidó",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u3-yaoshi"
+  },
+  {
+   "id": "18cc84949a",
+   "es": "En su mochila",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "21af201f7e",
+   "es": "Debajo del paraguas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "588c0651d6",
+   "es": "En la oficina",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3fc13ccfec",
+   "es": "Ella cuenta 原来早上我把钥匙给他了，可是我忘了！",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u3-yaoshi"
+  },
+  {
+   "id": "ba47634053",
+   "es": "Resulta que él es mi vecino.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "yuánlái tā shì wǒ de línjū"
+  },
+  {
+   "id": "f7e5126a01",
+   "es": "Responde que no trajiste paraguas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "下雨了！你带雨伞了吗？"
+  },
+  {
+   "id": "ad1deadf27",
+   "es": "你吓了我一跳！",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "cf17e90661",
+   "es": "Decir qué sentiste: miedo, susto, vergüenza, ganas de llorar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b3462dde66",
+   "es": "害怕 es tener miedo: 我很害怕, 我害怕狗. 吓 es asustar: 你吓了我一跳！ (¡me asustaste!, literalmente «me hiciste dar un salto»); sin culpable: 我吓了一跳 (me asusté). 哭 es llorar y 笑 reír. 尴尬 es la incomodidad de una situación que da vergüenza: 太尴尬了！",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "00bf3ba540",
+   "es": "Dices que te asustaste con 吓了一跳 y que tienes miedo con 害怕.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e5d7596b33",
+   "es": "Describes una situación incómoda con 尴尬.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a9831006ab",
+   "es": "¿Qué significa «尴尬»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "95b1b4ebdf",
+   "es": "吓了我一跳: me asustaste (me hiciste dar un salto).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "吓"
+  },
+  {
+   "id": "00ca696120",
+   "es": "El niño no veía a su mamá y se puso a llorar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "孩子没看到妈妈，就哭了。"
+  },
+  {
+   "id": "f4c803392d",
+   "es": "哭了: se puso a llorar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "哭"
+  },
+  {
+   "id": "3ac5b46aaa",
+   "es": "Dos colegas, Li Hua y Zhang Li, recuerdan un susto.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u3-xia"
+  },
+  {
+   "id": "00409bc0f1",
+   "es": "¿Por qué se asustó Li Hua?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u3-xia"
+  },
+  {
+   "id": "115d585ec3",
+   "es": "Alguien lo llamó por su nombre desde atrás en la calle",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u3-xia"
+  },
+  {
+   "id": "a4385237ab",
+   "es": "Vio un perro grande",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e68ed5984f",
+   "es": "Se perdió de noche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b55d83d324",
+   "es": "Perdió la llave de su casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7bc7332b2a",
+   "es": "Li Hua cuenta 突然后面有人叫我的名字 y 我吓了一跳.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u3-xia"
+  },
+  {
+   "id": "a0109156a0",
+   "es": "¿Quién lo había llamado?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u3-xia"
+  },
+  {
+   "id": "0d9166553d",
+   "es": "Su gerente, que también volvía caminando",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u3-xia"
+  },
+  {
+   "id": "dc926a1ffa",
+   "es": "Un policía",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6f51b03c34",
+   "es": "Zhang Li",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "aca4533fe3",
+   "es": "Un vecino",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bc2433b602",
+   "es": "Li Hua dice 原来是我们的经理！他也走路回家.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u3-xia"
+  },
+  {
+   "id": "c8fb48f35d",
+   "es": "Di qué te da miedo (por ejemplo, los perros).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你害怕什么？"
+  },
+  {
+   "id": "ea42896f11",
+   "es": "了、过、着",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5ca1aeabe6",
+   "es": "Contar una anécdota completa mezclando 了, 过 y 着.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6e242180f2",
+   "es": "En un relato conviven las tres partículas: 了 cuenta lo que pasó (我们吃了饭), 过 una experiencia anterior (我来过这儿) y 着 el fondo o el modo (他看着我笑). Con 后来, 终于, 结果 y 原来 ordenas todo y con 当时 dices cómo te sentías en ese momento.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "be9a26affb",
+   "es": "Ya había venido aquí antes, pero ese día me perdí.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我以前来过这儿，可是那天我迷路了。"
+  },
+  {
+   "id": "465230aa8a",
+   "es": "Me miró y se rió: «¡Así que tú también estás aquí!»",
+   "kinds": [
+    "example"
+   ],
+   "target": "他看着我笑了：“原来你也在这儿！”"
+  },
+  {
+   "id": "c5d8f16b1c",
+   "es": "Mezclas 了, 过 y 着 en un relato.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d22f0dcfee",
+   "es": "Cuentas una anécdota de principio a fin.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b27d9523dd",
+   "es": "Una experiencia anterior se cuenta con 过: 我以前来过这儿.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "过"
+  },
+  {
+   "id": "c7325563e1",
+   "es": "Me miró y se rió.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "他看着我笑了。"
+  },
+  {
+   "id": "4f9918fc48",
+   "es": "看着我笑: se reía mirándome. 着 describe el modo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "着"
+  },
+  {
+   "id": "522b7d795f",
+   "es": "Después, por fin llegamos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "后来我们终于到了。"
+  },
+  {
+   "id": "76279517c3",
+   "es": "Mark le cuenta a Zhao Jing lo que le pasó en el metro de Pekín.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u3-ditie"
+  },
+  {
+   "id": "f0a0882698",
+   "es": "¿Dónde estaba la mochila de Mark?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u3-ditie"
+  },
+  {
+   "id": "79226a2700",
+   "es": "Debajo de su asiento",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u3-ditie"
+  },
+  {
+   "id": "98470d4fe1",
+   "es": "En la casa de Zhao Jing",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1e0ab3a022",
+   "es": "Se la había robado alguien",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bef211ada5",
+   "es": "Mark cuenta 原来包在我的椅子下面！旁边的人都看着我笑.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u3-ditie"
+  },
+  {
+   "id": "3c699b33d6",
+   "es": "Zhao Jing cuenta la boda de su hermana en el pueblo de la familia.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u3-jiehun"
+  },
+  {
+   "id": "fbc17f5294",
+   "es": "¿Por qué lloró la mamá de Zhao Jing?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u3-jiehun"
+  },
+  {
+   "id": "c19f1bc92f",
+   "es": "Porque estaba muy feliz",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u3-jiehun"
+  },
+  {
+   "id": "9125643a63",
+   "es": "Porque estaba enferma",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8024d05090",
+   "es": "Porque llovía",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "46409ef85e",
+   "es": "Porque se perdió",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4861a55ad9",
+   "es": "Zhao Jing escribe 我妈妈哭了…原来她太高兴了！",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u3-jiehun"
+  },
+  {
+   "id": "59befd456f",
+   "es": "¿Qué hicieron después?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u3-jiehun"
+  },
+  {
+   "id": "7c364aea3f",
+   "es": "Comieron, cantaron y bailaron todos juntos",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u3-jiehun"
+  },
+  {
+   "id": "747c2da7c4",
+   "es": "Se fueron a dormir",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1054f0dbdd",
+   "es": "Volvieron a la ciudad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ef9d361252",
+   "es": "Fueron al hospital",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "30318658c7",
+   "es": "Ella cuenta 后来，我们一起吃饭，一起唱歌，一起跳舞.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u3-jiehun"
+  },
+  {
+   "id": "4d36b76110",
+   "es": "Ese día fue terrible.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "nà tiān tài zāogāo le"
+  },
+  {
+   "id": "e889919356",
+   "es": "Termina la historia: di que al final todo salió bien (结果很好).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "后来呢？结果怎么样？"
+  },
+  {
+   "id": "ce9f4edbdc",
+   "es": "Una anécdota",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "3f26cf5650",
+   "es": "Cuenta una anécdota (real o inventada) en orden: dónde estabas, qué pasó de repente, qué hiciste después y cómo terminó. Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "a12e75a3c3",
+   "es": "Ordenas el relato (突然, 后来, 终于, 结果)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "f99084bba0",
+   "es": "Cuentas lo que pasó con 了",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "e62cb0b3fe",
+   "es": "Empiezo con la escena (那天, …的时候).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "151dbd339d",
+   "es": "Ordeno el relato con 突然, 后来, 终于 o 结果.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "ed08c01b6a",
+   "es": "Digo cómo me sentí o cómo terminó.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "zh.stim.b1-u3-milu": {
+   "setting": "Anna y Wang Ming recuerdan la primera vez que ella fue a Pekín.",
+   "lines": [
+    "安娜: 王明，你记得我第一次来北京的时候吗？",
+    "王明: 记得！那天你迷路了。",
+    "安娜: 对。我下了地铁，可是不知道往哪儿走。",
+    "王明: 后来呢？",
+    "安娜: 我问了很多人，走了两个小时。",
+    "王明: 结果呢？",
+    "安娜: 结果我终于到了你家，可是你不在家！"
+   ]
+  },
+  "zh.stim.b1-u3-yaoshi": {
+   "setting": "Lin Xiaoyu les escribe a sus amigos lo que le pasó ayer.",
+   "lines": [
+    "昨天的事太糟糕了！",
+    "下午下雨了，可是我没带雨伞。",
+    "我跑回家，到了门口，发现钥匙也不在包里。",
+    "我在门口等了一个小时。",
+    "结果邻居回来了。原来早上我把钥匙给他了，可是我忘了！",
+    "下次我一定记得！"
+   ]
+  },
+  "zh.stim.b1-u3-xia": {
+   "setting": "Dos colegas, Li Hua y Zhang Li, recuerdan un susto.",
+   "lines": [
+    "李华: 张丽，你记得上个星期五晚上的事吗？",
+    "张丽: 记得，我们在公司工作到十点。",
+    "李华: 对。我一个人走路回家的时候，突然后面有人叫我的名字。",
+    "张丽: 你害怕吗？",
+    "李华: 特别害怕！我吓了一跳。",
+    "张丽: 是谁？",
+    "李华: 原来是我们的经理！他也走路回家。",
+    "张丽: 太好笑了！"
+   ]
+  },
+  "zh.stim.b1-u3-ditie": {
+   "setting": "Mark le cuenta a Zhao Jing lo que le pasó en el metro de Pekín.",
+   "lines": [
+    "赵静: 马克，你怎么了？",
+    "马克: 今天早上发生了一件很尴尬的事。",
+    "赵静: 什么事？",
+    "马克: 我坐地铁去公司，在地铁上一直看着手机。突然，我发现我的包不在了！",
+    "赵静: 你当时害怕吗？",
+    "马克: 特别害怕！我问旁边的人：“你看到我的包了吗？”",
+    "赵静: 后来呢？",
+    "马克: 原来包在我的椅子下面！旁边的人都看着我笑。",
+    "赵静: 太尴尬了！"
+   ]
+  },
+  "zh.stim.b1-u3-jiehun": {
+   "setting": "Zhao Jing cuenta la boda de su hermana en el pueblo de la familia.",
+   "lines": [
+    "去年十月，我姐姐在老家结婚了。",
+    "那天早上，大家都很忙。",
+    "突然，我妈妈哭了。我当时很害怕，问她怎么了。",
+    "原来她太高兴了！",
+    "后来，我们一起吃饭，一起唱歌，一起跳舞。",
+    "这个故事我一直记得。"
+   ]
+  }
+ }
+}

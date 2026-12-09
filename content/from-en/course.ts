@@ -30,6 +30,20 @@ function itemSuffix(seed: string): string {
   return Array.from(bytes.subarray(0, 14), (b) => ALPHABET[b % ALPHABET.length]).join('');
 }
 
+const copyKey = (e: ExerciseDef) => JSON.stringify([e.type, e.payload, e.answer]);
+
+/** Como withAuthoredCopies (content/ja-course.ts) sin el romaji. */
+function sameAsAuthored(unit: UnitDef, lessons: PathUnit['lessons']): PathUnit['lessons'] {
+  const authored = new Map(
+    unit.lessons.flatMap((l) => l.exercises).map((e) => [copyKey(e), e] as const),
+  );
+  return lessons.map((l) =>
+    l.kind === 'lesson'
+      ? l
+      : { ...l, exercises: l.exercises.map((e) => authored.get(copyKey(e)) ?? e) },
+  );
+}
+
 /** Partes por lección escrita (como SHORT_LESSON_PARTS de scripts/build-short-lessons-sql.ts). */
 const SHORT_PARTS: Partial<Record<string, number>> = { B1: 2, B2: 3 };
 
@@ -94,7 +108,12 @@ export function fromEnCourse(key: CourseKey) {
     );
     // Japonés: un repaso igual a un ejercicio escrito usa el escrito, y los generados suman el romaji
     // (content/ja-course.ts), como el curso desde español.
-    const lessons = (key === 'ja' ? withAuthoredCopies(unit, generated) : generated).map((l) => ({
+    // Los demás: un repaso generado igual a un escrito (mismo tipo, payload y respuesta) usa el escrito
+    // con sus respuestas aceptadas; si no, el ítem tendría dos contenidos (content/versions.ts §5).
+    // Pasa en zh-fr: «Chine» → Zhōngguó escrito (acepta «Zhōng guó») y generado de la palabra.
+    const lessons = (
+      key === 'ja' ? withAuthoredCopies(unit, generated) : sameAsAuthored(unit, generated)
+    ).map((l) => ({
       ...l,
       exercises: l.exercises.map(samePairs),
     }));

@@ -58,6 +58,8 @@ const SPANISH: Record<CourseKey, RegExp> = {
   'it-fr': residueRe('ñ¿¡áíóú', 'para|porque|está|significa|qué|cómo|una|pero|muy'),
   // El portugués usa á í ó ú: sólo signos y palabras que no son portuguesas ni francesas.
   'pt-fr': residueRe('ñ¿¡', 'significa|qué|cómo|una|pero|muy|cuando|también'),
+  // El pinyin lleva tildes (má, nín): sólo signos y palabras del español.
+  'zh-fr': residueRe('ñ¿¡', 'para|porque|está|significa|qué|cómo|una|pero|muy|cuando'),
 };
 
 /**
