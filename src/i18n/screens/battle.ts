@@ -9,6 +9,8 @@ const PT_LANGUAGE_NAMES: Record<string, string> = {
   it: 'italiano',
   pt: 'português',
   zh: 'chinês (mandarim)',
+  de: 'alemão',
+  ja: 'japonês',
   fr: 'francês',
   es: 'espanhol',
 };
@@ -17,6 +19,8 @@ const IT_LANGUAGE_NAMES: Record<string, string> = {
   it: 'italiano',
   pt: 'portoghese',
   zh: 'cinese (mandarino)',
+  de: 'tedesco',
+  ja: 'giapponese',
   fr: 'francese',
   es: 'spagnolo',
 };

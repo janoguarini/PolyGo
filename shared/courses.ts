@@ -53,6 +53,27 @@ const DEFAULT_COURSES: CourseDef[] = ORDER.map((target, i) => {
  * 20270112120*_en_from_*_b2 + pending/20270112130*_publish_en_from_*_b2.
  */
 const EXTRA_COURSES: CourseDef[] = [
+  /**
+   * Alemán y japonés para hispanohablantes: cursos por defecto de su idioma, pero después de los tres
+   * de inglés (public.courses.position 10 y 11; 20270306120000_de_a1_a2.sql, 20270310120000_ja_a1_a2.sql).
+   * Abiertos con supabase/pending/20270321120000_enable_de_ja.sql.
+   */
+  {
+    code: 'de-from-es',
+    target: 'de',
+    source: 'es',
+    isDefault: true,
+    position: 10,
+    status: 'available',
+  },
+  {
+    code: 'ja-from-es',
+    target: 'ja',
+    source: 'es',
+    isDefault: true,
+    position: 11,
+    status: 'available',
+  },
   {
     code: 'en-from-pt',
     target: 'en',
@@ -82,7 +103,7 @@ const EXTRA_COURSES: CourseDef[] = [
   },
   /**
    * Francés para angloparlantes (docs/FROM_EN.md; prefijo fre, 20270313120000_from_en_courses.sql):
-   * el francés de siempre con el apoyo en inglés. Oculto hasta cargarlo y publicarlo.
+   * el francés de siempre con el apoyo en inglés. Abierto con la versión 1.0.
    */
   {
     code: 'fr-from-en',
@@ -90,27 +111,27 @@ const EXTRA_COURSES: CourseDef[] = [
     source: 'en',
     isDefault: false,
     position: 12,
-    status: 'hidden',
+    status: 'available',
     levels: ['A1', 'A2', 'B1'],
   },
-  /** Portugués de Brasil para angloparlantes (docs/FROM_EN.md; prefijo pte). Oculto. */
+  /** Portugués de Brasil para angloparlantes (docs/FROM_EN.md; prefijo pte). */
   {
     code: 'pt-from-en',
     target: 'pt',
     source: 'en',
     isDefault: false,
     position: 13,
-    status: 'hidden',
+    status: 'available',
     levels: ['A1', 'A2', 'B1'],
   },
-  /** Italiano para angloparlantes (docs/FROM_EN.md; prefijo ite). Oculto. */
+  /** Italiano para angloparlantes (docs/FROM_EN.md; prefijo ite). */
   {
     code: 'it-from-en',
     target: 'it',
     source: 'en',
     isDefault: false,
     position: 14,
-    status: 'hidden',
+    status: 'available',
     levels: ['A1', 'A2', 'B1'],
   },
   {
@@ -119,12 +140,32 @@ const EXTRA_COURSES: CourseDef[] = [
     source: 'en',
     isDefault: false,
     position: 15,
-    status: 'hidden',
+    status: 'available',
+    levels: ['A1', 'A2', 'B1'],
+  },
+  /** Alemán para angloparlantes (docs/FROM_EN.md; prefijo dee). */
+  {
+    code: 'de-from-en',
+    target: 'de',
+    source: 'en',
+    isDefault: false,
+    position: 16,
+    status: 'available',
+    levels: ['A1', 'A2', 'B1'],
+  },
+  /** Japonés para angloparlantes (docs/FROM_EN.md; prefijo jae). */
+  {
+    code: 'ja-from-en',
+    target: 'ja',
+    source: 'en',
+    isDefault: false,
+    position: 17,
+    status: 'available',
     levels: ['A1', 'A2', 'B1'],
   },
   /**
    * Español para francófonos (docs/FROM_EN.md §6; prefijo esf, 20270314120000_es_from_fr_course.sql):
-   * el español de siempre con el apoyo en francés. Oculto hasta cargarlo y publicarlo.
+   * el español de siempre con el apoyo en francés. Abierto con la versión 1.0.
    */
   {
     code: 'es-from-fr',
@@ -132,43 +173,66 @@ const EXTRA_COURSES: CourseDef[] = [
     source: 'fr',
     isDefault: false,
     position: 18,
-    status: 'hidden',
+    status: 'available',
     levels: ['A1', 'A2', 'B1'],
   },
-  /** Italiano para francófonos (docs/FROM_EN.md §6; prefijo itf). Oculto hasta cargarlo y publicarlo. */
+  /** Italiano para francófonos (docs/FROM_EN.md §6; prefijo itf). Abierto con la versión 1.0. */
   {
     code: 'it-from-fr',
     target: 'it',
     source: 'fr',
     isDefault: false,
     position: 19,
-    status: 'hidden',
+    status: 'available',
     levels: ['A1', 'A2', 'B1'],
   },
-  /** Portugués de Brasil para francófonos (docs/FROM_EN.md §6; prefijo ptf). Oculto. */
+  /** Portugués de Brasil para francófonos (docs/FROM_EN.md §6; prefijo ptf). */
   {
     code: 'pt-from-fr',
     target: 'pt',
     source: 'fr',
     isDefault: false,
     position: 20,
-    status: 'hidden',
+    status: 'available',
     levels: ['A1', 'A2', 'B1'],
   },
-  /** Chino mandarín para francófonos (docs/FROM_EN.md §6; prefijo zhf). Oculto. */
+  /** Chino mandarín para francófonos (docs/FROM_EN.md §6; prefijo zhf). */
   {
     code: 'zh-from-fr',
     target: 'zh',
     source: 'fr',
     isDefault: false,
     position: 21,
-    status: 'hidden',
+    status: 'available',
+    levels: ['A1', 'A2', 'B1'],
+  },
+  /** Japonés para francófonos (docs/FROM_EN.md §6; prefijo jaf). */
+  {
+    code: 'ja-from-fr',
+    target: 'ja',
+    source: 'fr',
+    isDefault: false,
+    position: 22,
+    status: 'available',
+    levels: ['A1', 'A2', 'B1'],
+  },
+  /** Alemán para francófonos (docs/FROM_EN.md §6; prefijo def). */
+  {
+    code: 'de-from-fr',
+    target: 'de',
+    source: 'fr',
+    isDefault: false,
+    position: 23,
+    status: 'available',
     levels: ['A1', 'A2', 'B1'],
   },
 ];
 
 /** Todos los cursos, también los ocultos (para reconocer un curso activo o inscripto). */
-export const ALL_COURSES: readonly CourseDef[] = [...DEFAULT_COURSES, ...EXTRA_COURSES];
+// Ordenados por public.courses.position (alemán y japonés por defecto van en 10 y 11, después de los de inglés).
+export const ALL_COURSES: readonly CourseDef[] = [...DEFAULT_COURSES, ...EXTRA_COURSES].sort(
+  (a, b) => a.position - b.position,
+);
 
 /** Idioma de destino de un curso (con su configuración). */
 export const courseLanguage = (course: CourseDef): LanguageConfig => languageConfig(course.target);
@@ -185,7 +249,14 @@ const ENGLISH_NAMES: Record<string, string> = {
 };
 
 /** Nombre en francés del idioma de destino (curso con apoyo en francés: es-from-fr). */
-const FRENCH_NAMES: Record<string, string> = { es: 'espagnol', it: 'italien', pt: 'portugais', zh: 'chinois' };
+const FRENCH_NAMES: Record<string, string> = {
+  es: 'espagnol',
+  it: 'italien',
+  pt: 'portugais',
+  zh: 'chinois',
+  de: 'allemand',
+  ja: 'japonais',
+};
 
 /**
  * Configuración del idioma que se estudia en un curso: la del destino y, si el curso se enseña desde

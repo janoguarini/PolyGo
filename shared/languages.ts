@@ -135,39 +135,34 @@ export const LANGUAGES: readonly LanguageConfig[] = [
     support: { code: 'en', targetName: 'Spanish' },
   },
   {
-    // Alemán A1 U1–U17 y A2 U1–U13 en preparación (docs/DE_A1_A2.md), para una versión futura de
-    // la app: oculto hasta que el curso esté completo, cargado y publicado. Sin curso en
-    // shared/courses.ts ni Ranked todavía. Para habilitarlo: status 'available', levels ['A1', 'A2'],
-    // 'de' en el ORDER de shared/courses.ts y la fila en public.languages / public.courses.
+    // Alemán A1–B1 (docs/DE_A1_A2.md, docs/DE_B1.md): abierto con la versión 1.0 de la app. Sin
+    // Ranked (no hay banco de Word Rush en alemán): la pestaña muestra «Próximamente».
     code: 'de',
     name: 'Alemán',
     inName: 'en alemán',
     alName: 'al alemán',
     flag: '🇩🇪',
-    status: 'hidden',
+    status: 'available',
     ranked: false,
     speechLocale: 'de-DE',
     script: 'latin',
     variant: 'Alemán estándar de Alemania',
-    levels: [],
+    levels: ['A1', 'A2', 'B1'],
   },
   {
-    // Japonés A1 y A2 en preparación (docs/JA_A1_A2.md), para una versión futura de la app: oculto
-    // hasta que el curso esté completo, cargado y publicado, como el alemán. Sin curso en
-    // shared/courses.ts ni Ranked. Para habilitarlo: status 'available', levels ['A1', 'A2'], 'ja' en
-    // el ORDER de shared/courses.ts, la fila en public.languages / public.courses y el romaji encima
-    // en la app (docs/JA_A1_A2.md §6).
+    // Japonés A1–B1 (docs/JA_A1_A2.md, docs/JA_B1.md), con romaji encima: abierto con la versión 1.0
+    // de la app. Sin Ranked, como el alemán.
     code: 'ja',
     name: 'Japonés',
     inName: 'en japonés',
     alName: 'al japonés',
     flag: '🇯🇵',
-    status: 'hidden',
+    status: 'available',
     ranked: false,
     speechLocale: 'ja-JP',
     script: 'ja',
     variant: 'Japonés estándar (hiragana, katakana y kanji básicos, con romaji)',
-    levels: [],
+    levels: ['A1', 'A2', 'B1'],
   },
 ];
 

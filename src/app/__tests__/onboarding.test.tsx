@@ -219,7 +219,7 @@ describe('registro en otros idiomas de interfaz', () => {
     await press('Vamos lá! 🚀');
     // El italiano (para hablantes de español) está en su sección, cerrada: se abre con un toque.
     await fireEvent.press(
-      screen.getByRole('button', { name: 'Para quem fala espanhol, 5 cursos' }),
+      screen.getByRole('button', { name: 'Para quem fala espanhol, 7 cursos' }),
     );
     await fireEvent.press(screen.getByLabelText('Italiano, A1–B1'));
     await press('Continuar');
@@ -241,36 +241,76 @@ describe('registro en otros idiomas de interfaz', () => {
     expect(mockSaveUi).toHaveBeenCalledWith('pt-BR');
   });
 
-  it('en inglés: el curso de español arriba y abierto; los de español, cerrados y a un toque', async () => {
+  it('en inglés: los cursos para angloparlantes arriba y abiertos; los de español, cerrados y a un toque', async () => {
     __setInterfaceLanguageForTests('en');
     await render(<OnboardingScreen />);
     await press('Let’s go! 🚀');
     const sections = screen.getAllByRole('button', { name: /^For .* speakers, / });
     expect(sections.map((x) => x.props.accessibilityLabel)).toEqual([
-      'For English speakers, 1 course',
-      'For Spanish speakers, 5 courses',
+      'For English speakers, 7 courses',
+      'For Spanish speakers, 7 courses',
       'For Portuguese speakers, 1 course',
       'For Italian speakers, 1 course',
-      'For French speakers, 1 course',
+      'For French speakers, 7 courses',
     ]);
+    // Abierta, la sección de angloparlantes: el español y los cursos nuevos desde inglés.
     expect(screen.getByLabelText('Spanish, A1–B1')).toBeTruthy();
-    expect(screen.queryByLabelText('Italian, A1–B1')).toBeNull();
+    expect(screen.getByLabelText('Italian, A1–B1')).toBeTruthy();
+    expect(screen.getByLabelText('German, A1–B1')).toBeTruthy();
+    // El inglés sólo se enseña desde otros idiomas: está en la sección de español, cerrada.
+    expect(screen.queryByLabelText('English, A1–B2')).toBeNull();
     await fireEvent.press(sections[1]!);
-    await fireEvent.press(screen.getByLabelText('Italian, A1–B1'));
+    await fireEvent.press(screen.getByLabelText('English, A1–B2'));
     for (let i = 0; i < 4; i++) await press('Continue');
     await fireEvent.changeText(screen.getByLabelText('Player name'), 'yankee');
-    expect(screen.getByText('Italian')).toBeTruthy();
+    expect(screen.getByText('English')).toBeTruthy();
   });
 
   it('los cursos del registro: agrupados por origen, primero el de la app y abierto', () => {
     const view = (ui: Parameters<typeof onboardingCourses>[0]) =>
       onboardingCourses(ui).map((s) => [s.source, s.expanded, s.courses.map((c) => c.course.code)]);
     expect(view('es')).toEqual([
-      ['es', true, ['en-from-es', 'fr-from-es', 'it-from-es', 'pt-from-es', 'zh-from-es']],
-      ['en', false, ['es-from-en']],
+      [
+        'es',
+        true,
+        [
+          'en-from-es',
+          'fr-from-es',
+          'it-from-es',
+          'pt-from-es',
+          'zh-from-es',
+          'de-from-es',
+          'ja-from-es',
+        ],
+      ],
+      [
+        'en',
+        false,
+        [
+          'es-from-en',
+          'fr-from-en',
+          'pt-from-en',
+          'it-from-en',
+          'zh-from-en',
+          'de-from-en',
+          'ja-from-en',
+        ],
+      ],
       ['pt', false, ['en-from-pt']],
       ['it', false, ['en-from-it']],
-      ['fr', false, ['en-from-fr']],
+      [
+        'fr',
+        false,
+        [
+          'en-from-fr',
+          'es-from-fr',
+          'it-from-fr',
+          'pt-from-fr',
+          'zh-from-fr',
+          'ja-from-fr',
+          'de-from-fr',
+        ],
+      ],
     ]);
     expect(view('en').map(([s, e]) => [s, e])).toEqual([
       ['en', true],
@@ -279,14 +319,29 @@ describe('registro en otros idiomas de interfaz', () => {
       ['it', false],
       ['fr', false],
     ]);
-    // Portugués, italiano y francés: su sección arriba y abierta, con el único curso (inglés).
+    // Portugués, italiano y francés: su sección arriba y abierta, con el inglés primero (en
+    // portugués e italiano, el único curso; en francés, seguido de los cursos para francófonos).
     for (const [ui, source] of [
       ['pt-BR', 'pt'],
       ['it', 'it'],
       ['fr', 'fr'],
     ] as const) {
       const sections = view(ui);
-      expect(sections[0]).toEqual([source, true, [`en-from-${source}`]]);
+      expect(sections[0]).toEqual([
+        source,
+        true,
+        source === 'fr'
+          ? [
+              'en-from-fr',
+              'es-from-fr',
+              'it-from-fr',
+              'pt-from-fr',
+              'zh-from-fr',
+              'ja-from-fr',
+              'de-from-fr',
+            ]
+          : [`en-from-${source}`],
+      ]);
       expect(sections.slice(1).map(([s, e]) => [s, e])).toEqual(
         (['es', 'en', 'pt', 'it', 'fr'] as const)
           .filter((s) => s !== source)

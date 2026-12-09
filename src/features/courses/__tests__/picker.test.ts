@@ -15,6 +15,30 @@ import {
 /** Inglés para hablantes de portugués, italiano y francés (publicados el 2026-11-27). */
 const NEW = ['en-from-pt', 'en-from-it', 'en-from-fr'];
 
+/** Desde español, además de los cinco de siempre: el alemán y el japonés (versión 1.0). */
+const FROM_ES = [
+  'en-from-es',
+  'fr-from-es',
+  'it-from-es',
+  'pt-from-es',
+  'zh-from-es',
+  'de-from-es',
+  'ja-from-es',
+];
+/** Desde inglés: el español y los cursos para angloparlantes (versión 1.0). */
+const FROM_EN = [
+  'es-from-en',
+  'fr-from-en',
+  'pt-from-en',
+  'it-from-en',
+  'zh-from-en',
+  'de-from-en',
+  'ja-from-en',
+];
+/** Cursos para francófonos (versión 1.0), después del inglés. */
+const FOR_FR = ['es-from-fr', 'it-from-fr', 'pt-from-fr', 'zh-from-fr', 'ja-from-fr', 'de-from-fr'];
+const FROM_FR = ['en-from-fr', ...FOR_FR];
+
 function withStatus<T>(codes: string[], status: LanguageStatus, run: () => T): T {
   const courses = codes.map((c) => courseByCode(c) as CourseDef & { status?: LanguageStatus });
   const before = courses.map((c) => c.status);
@@ -46,15 +70,11 @@ describe('selector de cursos agrupado por idioma de origen', () => {
 
   it('interfaz en español: primero (y abierta) la de hispanohablantes; las demás debajo, cerradas', () => {
     expect(view({ ui: 'es' })).toEqual([
-      {
-        source: 'es',
-        expanded: true,
-        codes: ['en-from-es', 'fr-from-es', 'it-from-es', 'pt-from-es', 'zh-from-es'],
-      },
-      { source: 'en', expanded: false, codes: ['es-from-en'] },
+      { source: 'es', expanded: true, codes: FROM_ES },
+      { source: 'en', expanded: false, codes: FROM_EN },
       { source: 'pt', expanded: false, codes: ['en-from-pt'] },
       { source: 'it', expanded: false, codes: ['en-from-it'] },
-      { source: 'fr', expanded: false, codes: ['en-from-fr'] },
+      { source: 'fr', expanded: false, codes: FROM_FR },
     ]);
   });
 
@@ -71,19 +91,20 @@ describe('selector de cursos agrupado por idioma de origen', () => {
   it('cada interfaz pone su origen arriba y el resto en orden', () => {
     expect(view({ ui: 'pt-BR' }).map((s) => [s.source, s.expanded, s.codes])).toEqual([
       ['pt', true, ['en-from-pt']],
-      ['es', false, ['en-from-es', 'fr-from-es', 'it-from-es', 'pt-from-es', 'zh-from-es']],
-      ['en', false, ['es-from-en']],
+      ['es', false, FROM_ES],
+      ['en', false, FROM_EN],
       ['it', false, ['en-from-it']],
-      ['fr', false, ['en-from-fr']],
+      ['fr', false, FROM_FR],
     ]);
     expect(view({ ui: 'it' }).map((s) => s.source)).toEqual(['it', 'es', 'en', 'pt', 'fr']);
     expect(view({ ui: 'fr' }).map((s) => s.source)).toEqual(['fr', 'es', 'en', 'pt', 'it']);
-    // Aunque su sección tenga un solo curso, es la primera y la que se abre.
+    // La sección de la interfaz es la primera y la que se abre (en francés, con el inglés primero).
     expect(view({ ui: 'fr' })[0]).toMatchObject({
       source: 'fr',
       expanded: true,
-      codes: ['en-from-fr'],
+      codes: FROM_FR,
     });
+    // Aunque su sección tenga un solo curso, es la primera y la que se abre.
     expect(view({ ui: 'it' })[0]).toMatchObject({
       source: 'it',
       expanded: true,
@@ -96,7 +117,8 @@ describe('selector de cursos agrupado por idioma de origen', () => {
   });
 
   it('una sección sin cursos no aparece; si es la de la interfaz, se abre la primera que quede', () => {
-    withStatus(NEW, 'hidden', () => {
+    // Sin el inglés para pt / it / fr ni los cursos para francófonos, esas tres secciones quedan vacías.
+    withStatus([...NEW, ...FOR_FR], 'hidden', () => {
       for (const ui of ['pt-BR', 'it', 'fr'] as const) {
         expect(view({ ui }).map((s) => [s.source, s.expanded])).toEqual([
           ['es', true],
@@ -143,10 +165,13 @@ describe('selector de cursos agrupado por idioma de origen', () => {
       ['it-from-es', true, false],
       ['pt-from-es', false, false],
       ['zh-from-es', false, false],
+      ['de-from-es', false, false],
+      ['ja-from-es', false, false],
       ['es-from-en', true, false],
+      ...FROM_EN.slice(1).map((code) => [code, false, false]),
       ['en-from-pt', false, false],
       ['en-from-it', false, false],
-      ['en-from-fr', false, false],
+      ...FROM_FR.map((code) => [code, false, false]),
     ]);
   });
 

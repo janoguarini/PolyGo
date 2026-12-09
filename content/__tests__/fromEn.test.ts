@@ -1,7 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { ALL_COURSES, COURSES, courseLanguageConfig } from '../../shared/courses';
+import {
+  ALL_COURSES,
+  COURSES,
+  courseLanguageConfig,
+  selectableCoursesFor,
+} from '../../shared/courses';
 import { fromEnCourse, fromEnWritingTasks } from '../from-en/course';
 import { DE_FROM_EN_WRITING_TASKS } from '../from-en/generated/writing-de';
 import { FR_FROM_EN_WRITING_TASKS } from '../from-en/generated/writing-fr';
@@ -151,15 +156,28 @@ describe.each(CASES)(
 );
 
 describe('cursos desde inglés en la app', () => {
-  it('los cursos desde inglés están ocultos en la app y con apoyo en inglés', () => {
-    for (const code of ['fr-from-en', 'pt-from-en', 'it-from-en', 'zh-from-en']) {
+  it('los cursos desde inglés están abiertos en la app con A1–B1 y con apoyo en inglés', () => {
+    const codes = [
+      'fr-from-en',
+      'pt-from-en',
+      'it-from-en',
+      'zh-from-en',
+      'de-from-en',
+      'ja-from-en',
+    ];
+    for (const code of codes) {
       const c = ALL_COURSES.find((x) => x.code === code)!;
-      expect([c.source, c.status, c.isDefault]).toEqual(['en', 'hidden', false]);
-      expect(COURSES.some((x) => x.code === code)).toBe(false);
+      expect([c.source, c.status, c.isDefault, c.levels]).toEqual([
+        'en',
+        'available',
+        false,
+        ['A1', 'A2', 'B1'],
+      ]);
+      expect(COURSES.some((x) => x.code === code)).toBe(true);
       expect(courseLanguageConfig(c).support?.code).toBe('en');
     }
-    // El alemán y el japonés siguen sin cursos en la app (content/__tests__/de.test.ts): de-from-en sólo en la base.
-    expect(ALL_COURSES.some((x) => x.code === 'de-from-en' || x.code === 'ja-from-en')).toBe(false);
+    // Desde inglés se eligen el español (por defecto, A1–B2) y los seis nuevos, por posición.
+    expect(selectableCoursesFor('en').map((x) => x.code)).toEqual(['es-from-en', ...codes]);
     // Los cursos de siempre no cambian.
     const frEs = ALL_COURSES.find((x) => x.code === 'fr-from-es')!;
     expect(courseLanguageConfig(frEs).support).toBeUndefined();

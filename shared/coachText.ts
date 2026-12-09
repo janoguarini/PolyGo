@@ -132,6 +132,8 @@ const ES_NAMES: Names = {
   fr: 'francés',
   pt: 'portugués',
   zh: 'chino',
+  de: 'alemán',
+  ja: 'japonés',
 };
 
 const ES: CoachText = {
@@ -184,6 +186,8 @@ const EN_NAMES: Names = {
   fr: 'French',
   pt: 'Portuguese',
   zh: 'Chinese',
+  de: 'German',
+  ja: 'Japanese',
 };
 
 const EN: CoachText = {
@@ -234,6 +238,8 @@ const IT_NAMES: Names = {
   fr: 'francese',
   pt: 'portoghese',
   zh: 'cinese',
+  de: 'tedesco',
+  ja: 'giapponese',
 };
 
 const IT: CoachText = {
@@ -287,6 +293,8 @@ const FR_NAMES: Names = {
   fr: 'français',
   pt: 'portugais',
   zh: 'chinois',
+  de: 'allemand',
+  ja: 'japonais',
 };
 
 const FR: CoachText = {
@@ -341,6 +349,8 @@ const PT_NAMES: Names = {
   fr: 'francês',
   pt: 'português',
   zh: 'chinês',
+  de: 'alemão',
+  ja: 'japonês',
 };
 
 const PT: CoachText = {

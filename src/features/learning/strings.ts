@@ -20,6 +20,8 @@ const PT_NAMES: Record<string, string> = {
   it: 'italiano',
   pt: 'português',
   zh: 'chinês',
+  de: 'alemão',
+  ja: 'japonês',
   fr: 'francês',
   es: 'espanhol',
 };
@@ -28,6 +30,8 @@ const IT_NAMES: Record<string, string> = {
   it: 'italiano',
   pt: 'portoghese',
   zh: 'cinese',
+  de: 'tedesco',
+  ja: 'giapponese',
   fr: 'francese',
   es: 'spagnolo',
 };
@@ -45,6 +49,8 @@ const FR_NAMES: Record<string, string> = {
   it: 'italien',
   pt: 'portugais',
   zh: 'chinois',
+  de: 'allemand',
+  ja: 'japonais',
   fr: 'français',
   es: 'espagnol',
 };

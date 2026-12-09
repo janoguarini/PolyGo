@@ -15,6 +15,8 @@ const PT_LANGUAGES: Record<string, { name: string; short: string }> = {
   it: { name: 'italiano', short: 'italiano' },
   pt: { name: 'português', short: 'português' },
   zh: { name: 'chinês (mandarim)', short: 'chinês' },
+  de: { name: 'alemão', short: 'alemão' },
+  ja: { name: 'japonês', short: 'japonês' },
   fr: { name: 'francês', short: 'francês' },
   es: { name: 'espanhol', short: 'espanhol' },
 };
@@ -23,6 +25,8 @@ const IT_LANGUAGES: Record<string, { name: string; short: string }> = {
   it: { name: 'italiano', short: 'italiano' },
   pt: { name: 'portoghese', short: 'portoghese' },
   zh: { name: 'cinese (mandarino)', short: 'cinese' },
+  de: { name: 'tedesco', short: 'tedesco' },
+  ja: { name: 'giapponese', short: 'giapponese' },
   fr: { name: 'francese', short: 'francese' },
   es: { name: 'spagnolo', short: 'spagnolo' },
 };

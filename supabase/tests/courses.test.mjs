@@ -91,6 +91,25 @@ const PUBLISH_EN_FROM = [
   '20270112130000_publish_en_from_pt_b2.sql',
   '20270112130100_publish_en_from_it_b2.sql',
   '20270112130200_publish_en_from_fr_b2.sql',
+  // Versión 1.0: alemán y japonés (desde español, abiertos con enable_de_ja) y los cursos para
+  // angloparlantes y francófonos (cada publicación abre su curso).
+  '20270307120000_publish_de_a1_a2.sql',
+  '20270309120100_publish_de_b1.sql',
+  '20270310120100_publish_ja_a1_a2.sql',
+  '20270312120100_publish_ja_b1.sql',
+  '20270321120000_enable_de_ja.sql',
+  '20270313120200_publish_fr_from_en.sql',
+  '20270313120400_publish_pt_from_en.sql',
+  '20270313120600_publish_it_from_en.sql',
+  '20270313120800_publish_zh_from_en.sql',
+  '20270313121000_publish_de_from_en.sql',
+  '20270313121200_publish_ja_from_en.sql',
+  '20270314120200_publish_es_from_fr.sql',
+  '20270315120200_publish_it_from_fr.sql',
+  '20270316120200_publish_pt_from_fr.sql',
+  '20270317120200_publish_zh_from_fr.sql',
+  '20270318120200_publish_ja_from_fr.sql',
+  '20270319120200_publish_de_from_fr.sql',
 ];
 
 describe('catálogo', () => {
@@ -488,9 +507,9 @@ describe('RLS y permisos', () => {
 
   test('el catálogo se lee sin sesión y no se escribe', async () => {
     const { rows } = await as(db, 'anon', null, () => db.query('select code from public.courses'));
-    // 6 cursos por defecto + en-from-pt/it/fr (20270108120000_courses_per_language; en esta base,
-    // sin las publicaciones de supabase/pending/, siguen ocultos pero se listan igual).
-    assert.equal(rows.length, 9);
+    // Los 23 de shared/courses.ts: cada carga de supabase/migrations/ agrega el suyo (en esta base,
+    // sin las publicaciones de supabase/pending/, los nuevos siguen ocultos pero se listan igual).
+    assert.equal(rows.length, 23);
     await rejects(
       rpc(db, u, `update public.courses set is_default = false where code = 'en-from-es'`),
       'permission denied',

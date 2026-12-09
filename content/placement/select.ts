@@ -13,7 +13,10 @@ import {
 import { B1_PATH } from '../b1';
 import { B2_PATH } from '../b2';
 import { enSrcCourse } from '../en-src/course';
+import { DE_B1_PATH, DE_PATH } from '../de-course';
 import { ES_B1_PATH, ES_PATH } from '../es-course';
+import { fromEnCourse } from '../from-en/course';
+import { JA_B1_PATH, JA_PATH } from '../ja-course';
 import { FR_B1_PATH, FR_PATH } from '../fr-course';
 import { CURRICULUM_PATH, type PathUnit } from '../index';
 import { IT_B1_PATH, IT_PATH } from '../it-course';
@@ -83,6 +86,31 @@ const SOURCES: Record<string, CourseSource> = {
   'en-from-pt': { path: enSrcCourse('pt').path, declaredIdsPublished: true },
   'en-from-it': { path: enSrcCourse('it').path, declaredIdsPublished: true },
   'en-from-fr': { path: enSrcCourse('fr').path, declaredIdsPublished: true },
+  // Alemán y japonés A1–B1 para hispanohablantes, y los cursos para angloparlantes y francófonos
+  // (docs/FROM_EN.md): cada uno cargado y publicado entero junto, con ids declarados.
+  'de-from-es': { path: [...DE_PATH, ...DE_B1_PATH], declaredIdsPublished: true },
+  'ja-from-es': { path: [...JA_PATH, ...JA_B1_PATH], declaredIdsPublished: true },
+  ...Object.fromEntries(
+    (
+      [
+        'fr',
+        'pt',
+        'it',
+        'zh',
+        'de',
+        'ja',
+        'es-fr',
+        'it-fr',
+        'pt-fr',
+        'zh-fr',
+        'ja-fr',
+        'de-fr',
+      ] as const
+    ).map((key) => {
+      const course = fromEnCourse(key);
+      return [course.code, { path: course.path, declaredIdsPublished: true }];
+    }),
+  ),
 };
 
 /** Dimensiones de las tres preguntas de cada banda, de la más fácil a la más difícil. */
@@ -204,7 +232,10 @@ export function buildPlacementBank(courseCode: string): PlacementBank | null {
         const order = [...half.slice(start), ...half.slice(0, start)];
         const pool = order
           .flatMap((u) =>
-            candidates(u, source.declaredIdsPublished || !!source.declaredLevels?.includes(u.level)),
+            candidates(
+              u,
+              source.declaredIdsPublished || !!source.declaredLevels?.includes(u.level),
+            ),
           )
           .filter(
             (c) =>

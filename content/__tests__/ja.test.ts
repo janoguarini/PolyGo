@@ -12,7 +12,7 @@ import { jaProblems } from '../ja-checks';
 import { AUTHORED_ID } from '../ids-lock';
 
 /**
- * Japonés A1 U1–U16 y A2 U1–U12 (docs/JA_A1_A2.md). Oculto en la app hasta una versión futura.
+ * Japonés A1 U1–U16 y A2 U1–U12 (docs/JA_A1_A2.md). Abierto en la app desde la versión 1.0 (A1–B1, sin Ranked).
  */
 
 const a1 = JA_COURSE.find((l) => l.level === 'A1')!;
@@ -26,19 +26,22 @@ describe('japonés A1 y A2 (content/ja-course.ts)', () => {
     expect(jaProblems()).toEqual([]);
   });
 
-  it('el idioma existe pero está oculto: sin curso, sin Ranked y sin niveles', () => {
+  it('el idioma está abierto en la app con A1–B1 y su curso desde español, pero sin Ranked', () => {
     const ja = languageConfig('ja');
     expect([ja.code, ja.status, ja.ranked, ja.speechLocale, ja.script, [...ja.levels]]).toEqual([
       'ja',
-      'hidden',
+      'available',
       false,
       'ja-JP',
       'ja',
-      [],
+      ['A1', 'A2', 'B1'],
     ]);
     expect(LANGUAGES.map((l) => l.code)).toContain('ja');
-    expect(VISIBLE_LANGUAGES.map((l) => l.code)).not.toContain('ja');
-    expect(ALL_COURSES.some((c) => c.target === 'ja')).toBe(false);
+    expect(VISIBLE_LANGUAGES.map((l) => l.code)).toContain('ja');
+    expect(ALL_COURSES.find((c) => c.target === 'ja' && c.isDefault)).toMatchObject({
+      code: 'ja-from-es',
+      source: 'es',
+    });
     expect(TTS_VOICES.ja?.googleLocale).toBe('ja-JP');
   });
 
@@ -113,11 +116,11 @@ describe('japonés A1 y A2 (content/ja-course.ts)', () => {
     expect(ttsSpeechText('Ich heiße Anna.')).toBe('Ich heiße Anna.');
   });
 
-  it('el Zorro Japonés no aparece en Personalizar mientras el japonés esté oculto (salvo a quien lo tenga)', () => {
+  it('el Zorro Japonés aparece en Personalizar ahora que el japonés está abierto', () => {
     const ids = (owned: string[]) => visibleCosmetics('skin', new Set(owned)).map((c) => c.id);
-    expect(ids([])).not.toContain('skin-japanese');
+    expect(ids([])).toContain('skin-japanese');
     expect(ids(['skin-japanese'])).toContain('skin-japanese');
-    expect(isHiddenCourseItem({ id: 'skin-japanese', source: 'course' })).toBe(true);
+    expect(isHiddenCourseItem({ id: 'skin-japanese', source: 'course' })).toBe(false);
   });
 
   it('el romaji del corrector sólo reconoce ids de japonés', () => {

@@ -62,11 +62,30 @@ describe('varios cursos por idioma (shared/courses.ts)', () => {
       ['en-from-pt', 7, false],
       ['en-from-it', 8, false],
       ['en-from-fr', 9, false],
+      // Alemán y japonés para hispanohablantes: por defecto de su idioma, abiertos con la versión 1.0.
+      ['de-from-es', 10, true],
+      ['ja-from-es', 11, true],
+      // Desde inglés y desde francés (docs/FROM_EN.md), abiertos con la versión 1.0.
+      ['fr-from-en', 12, false],
+      ['pt-from-en', 13, false],
+      ['it-from-en', 14, false],
+      ['zh-from-en', 15, false],
+      ['de-from-en', 16, false],
+      ['ja-from-en', 17, false],
+      ['es-from-fr', 18, false],
+      ['it-from-fr', 19, false],
+      ['pt-from-fr', 20, false],
+      ['zh-from-fr', 21, false],
+      ['ja-from-fr', 22, false],
+      ['de-from-fr', 23, false],
     ]);
     for (const c of COURSES.filter((x) => x.isDefault)) {
-      // Sin status ni niveles propios: heredan los del idioma.
-      expect([c.code, c.status, c.levels]).toEqual([c.code, undefined, undefined]);
       const language = LANGUAGES.find((l) => l.code === c.target)!;
+      // Los seis de siempre no declaran status; el alemán y el japonés declaran el mismo del idioma.
+      if (c.target === 'de' || c.target === 'ja') expect(c.status).toBe(language.status);
+      else expect([c.code, c.status]).toEqual([c.code, undefined]);
+      // Sin niveles propios: heredan los del idioma.
+      expect([c.code, c.levels]).toEqual([c.code, undefined]);
       expect(courseStatus(c)).toBe(language.status);
       expect(courseLevels(c)).toEqual(language.levels);
     }
@@ -89,7 +108,16 @@ describe('varios cursos por idioma (shared/courses.ts)', () => {
     expect(courseByCode('en-from-fr')!.source).toBe('fr');
     expect(selectableCoursesFor('pt').map((c) => c.code)).toEqual(['en-from-pt']);
     expect(selectableCoursesFor('it').map((c) => c.code)).toEqual(['en-from-it']);
-    expect(selectableCoursesFor('fr').map((c) => c.code)).toEqual(['en-from-fr']);
+    // Desde francés, el inglés primero y después los cursos para francófonos (docs/FROM_EN.md §6).
+    expect(selectableCoursesFor('fr').map((c) => c.code)).toEqual([
+      'en-from-fr',
+      'es-from-fr',
+      'it-from-fr',
+      'pt-from-fr',
+      'zh-from-fr',
+      'ja-from-fr',
+      'de-from-fr',
+    ]);
     // El curso por defecto del inglés sigue siendo el de español.
     expect(defaultCourseFor('en').code).toBe('en-from-es');
   });
@@ -103,7 +131,13 @@ describe('varios cursos por idioma (shared/courses.ts)', () => {
       expect(selectableCoursesFor('it')).toEqual([]);
       expect(selectableCoursesFor('it', true).map((c) => c.code)).toEqual(['en-from-it']);
     });
-    withStatus('en-from-fr', 'soon', () => expect(selectableCoursesFor('fr', true)).toEqual([]));
+    withStatus('en-from-fr', 'soon', () =>
+      expect(selectableCoursesFor('fr', true).map((c) => c.code)).not.toContain('en-from-fr'),
+    );
+    // Cerrar (ocultar) un curso lo saca del selector de su origen.
+    withStatus('de-from-fr', 'hidden', () =>
+      expect(selectableCoursesFor('fr', true).map((c) => c.code)).not.toContain('de-from-fr'),
+    );
   });
 
   it('la disponibilidad del curso manda sobre la del idioma', () => {

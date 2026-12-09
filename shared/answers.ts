@@ -195,11 +195,14 @@ export const TEXT_RULES_V1: TextRules = { apostropheTypo: false };
  */
 export const TEXT_RULES: TextRules = { apostropheTypo: true, flexible: true, wordTypos: true };
 
-/** Contenido del curso de alemán: ítems «de.ex.…» y ejercicios / palabras «de-…» (ids de content/de). */
-export const isGermanContent = (id: string | null | undefined) => !!id && /^de[.-]/.test(id);
+/**
+ * Contenido de alemán: ítems «de.ex.…» y ejercicios / palabras «de-…» (content/de) y sus cursos para
+ * angloparlantes y francófonos («dee.…», «def.…», content/from-en).
+ */
+export const isGermanContent = (id: string | null | undefined) => !!id && /^de[ef]?[.-]/.test(id);
 
-/** Contenido del curso de japonés: ítems «ja.ex.…» y ejercicios / palabras «ja-…» (ids de content/ja). */
-export const isJapaneseContent = (id: string | null | undefined) => !!id && /^ja[.-]/.test(id);
+/** Contenido de japonés: «ja.ex.…» / «ja-…» (content/ja) y los cursos desde inglés y francés («jae», «jaf»). */
+export const isJapaneseContent = (id: string | null | undefined) => !!id && /^ja[ef]?[.-]/.test(id);
 
 /**
  * Las reglas para un ítem o ejercicio: la ortografía alemana (germanSpelling, corrector 1.3.0) sólo en

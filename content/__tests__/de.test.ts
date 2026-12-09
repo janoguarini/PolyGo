@@ -12,7 +12,7 @@ import { deLemmas, deProblems, deWritingProblems } from '../de-checks';
 import { AUTHORED_ID } from '../ids-lock';
 
 /**
- * Alemán A1 U1–U17 y A2 U1–U13 (docs/DE_A1_A2.md). Oculto en la app hasta una versión futura.
+ * Alemán A1 U1–U17 y A2 U1–U13 (docs/DE_A1_A2.md). Abierto en la app desde la versión 1.0 (A1–B1, sin Ranked).
  */
 
 const a1 = DE_COURSE.find((l) => l.level === 'A1')!;
@@ -27,18 +27,21 @@ describe('alemán A1 y A2 (content/de-course.ts)', () => {
     expect(deWritingProblems()).toEqual([]);
   });
 
-  it('el idioma existe pero está oculto: sin curso, sin Ranked y sin niveles', () => {
+  it('el idioma está abierto en la app con A1–B1 y su curso desde español, pero sin Ranked', () => {
     const de = languageConfig('de');
     expect([de.code, de.status, de.ranked, de.speechLocale, [...de.levels]]).toEqual([
       'de',
-      'hidden',
+      'available',
       false,
       'de-DE',
-      [],
+      ['A1', 'A2', 'B1'],
     ]);
     expect(LANGUAGES.map((l) => l.code)).toContain('de');
-    expect(VISIBLE_LANGUAGES.map((l) => l.code)).not.toContain('de');
-    expect(ALL_COURSES.some((c) => c.target === 'de')).toBe(false);
+    expect(VISIBLE_LANGUAGES.map((l) => l.code)).toContain('de');
+    expect(ALL_COURSES.find((c) => c.target === 'de' && c.isDefault)).toMatchObject({
+      code: 'de-from-es',
+      source: 'es',
+    });
     expect(TTS_VOICES.de?.googleLocale).toBe('de-DE');
   });
 
@@ -79,9 +82,10 @@ describe('alemán A1 y A2 (content/de-course.ts)', () => {
     expect(deLemmas('katze')).not.toContain('kind');
   });
 
-  it('el Zorro Alemán no aparece en Personalizar mientras el alemán esté oculto (salvo a quien lo tenga)', () => {
+  it('el Zorro Alemán aparece en Personalizar ahora que el alemán está abierto', () => {
     const ids = (owned: string[]) => visibleCosmetics('skin', new Set(owned)).map((c) => c.id);
-    expect(ids([])).not.toContain('skin-german');
+    expect(ids([])).toContain('skin-german');
+    expect(isHiddenCourseItem({ id: 'skin-german', source: 'course' })).toBe(false);
     expect(ids([])).toContain('skin-spanish');
     expect(ids(['skin-german'])).toContain('skin-german');
     expect(isHiddenCourseItem({ id: 'skin-french', source: 'course' })).toBe(false);

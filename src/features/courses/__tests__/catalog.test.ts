@@ -54,14 +54,34 @@ describe('lista de cursos (buildCourseList)', () => {
       'it-from-es',
       'pt-from-es',
       'zh-from-es',
+      'de-from-es',
+      'ja-from-es',
     ]);
-    // El español se enseña desde el inglés: aparece en el grupo «desde inglés».
-    expect(codes(available[1]!.courses)).toEqual(['es-from-en']);
-    // Inglés para hablantes de portugués, italiano y francés: uno por grupo.
+    // El español se enseña desde el inglés: aparece en el grupo «desde inglés», con los demás
+    // cursos para angloparlantes.
+    expect(codes(available[1]!.courses)).toEqual([
+      'es-from-en',
+      'fr-from-en',
+      'pt-from-en',
+      'it-from-en',
+      'zh-from-en',
+      'de-from-en',
+      'ja-from-en',
+    ]);
+    // Inglés para hablantes de portugués e italiano: uno por grupo; desde francés, además los
+    // cursos para francófonos.
     expect(available.slice(2).map((g) => codes(g.courses))).toEqual([
       ['en-from-pt'],
       ['en-from-it'],
-      ['en-from-fr'],
+      [
+        'en-from-fr',
+        'es-from-fr',
+        'it-from-fr',
+        'pt-from-fr',
+        'zh-from-fr',
+        'ja-from-fr',
+        'de-from-fr',
+      ],
     ]);
   });
 
@@ -109,10 +129,24 @@ describe('lista de cursos (buildCourseList)', () => {
     expect(codes(list.available.flatMap((g) => g.courses))).toEqual([
       'fr-from-es',
       'pt-from-es',
+      'de-from-es',
+      'ja-from-es',
       'es-from-en',
+      'fr-from-en',
+      'pt-from-en',
+      'it-from-en',
+      'zh-from-en',
+      'de-from-en',
+      'ja-from-en',
       'en-from-pt',
       'en-from-it',
       'en-from-fr',
+      'es-from-fr',
+      'it-from-fr',
+      'pt-from-fr',
+      'zh-from-fr',
+      'ja-from-fr',
+      'de-from-fr',
     ]);
   });
 
@@ -178,9 +212,14 @@ describe('lista de cursos (buildCourseList)', () => {
     const list = buildCourseList(
       input({
         enrollments: [
-          ...['en', 'fr', 'it', 'pt', 'zh'].map((l) => enrollment(`${l}-from-es`, 'A1')),
-          enrollment('es-from-en', 'A1'),
+          ...['en', 'fr', 'it', 'pt', 'zh', 'de', 'ja'].map((l) =>
+            enrollment(`${l}-from-es`, 'A1'),
+          ),
+          ...['es', 'fr', 'pt', 'it', 'zh', 'de', 'ja'].map((l) =>
+            enrollment(`${l}-from-en`, 'A1'),
+          ),
           ...['pt', 'it', 'fr'].map((s) => enrollment(`en-from-${s}`, 'A1')),
+          ...['es', 'it', 'pt', 'zh', 'ja', 'de'].map((l) => enrollment(`${l}-from-fr`, 'A1')),
         ],
       }),
     );

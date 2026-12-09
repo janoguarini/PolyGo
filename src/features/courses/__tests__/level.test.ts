@@ -25,7 +25,7 @@ const enrollment = (course_code: string, start_level: string): CourseEnrollment 
 });
 
 describe('catálogo de cursos (shared/courses.ts)', () => {
-  it('un curso por defecto por idioma, con el origen que dice su contenido; más los de inglés', () => {
+  it('un curso por defecto por idioma, con el origen que dice su contenido; más los de otros orígenes', () => {
     expect(COURSES.map((c) => c.code)).toEqual([
       'en-from-es',
       'fr-from-es',
@@ -36,8 +36,22 @@ describe('catálogo de cursos (shared/courses.ts)', () => {
       'en-from-pt',
       'en-from-it',
       'en-from-fr',
+      'de-from-es',
+      'ja-from-es',
+      'fr-from-en',
+      'pt-from-en',
+      'it-from-en',
+      'zh-from-en',
+      'de-from-en',
+      'ja-from-en',
+      'es-from-fr',
+      'it-from-fr',
+      'pt-from-fr',
+      'zh-from-fr',
+      'ja-from-fr',
+      'de-from-fr',
     ]);
-    // Los idiomas ocultos (en preparación, p. ej. el alemán) todavía no tienen curso.
+    // Cada idioma visible tiene curso (el alemán y el japonés, abiertos con la versión 1.0, también).
     expect(new Set(COURSES.map((c) => c.target))).toEqual(
       new Set(VISIBLE_LANGUAGES.map((l) => l.code)),
     );
@@ -49,15 +63,25 @@ describe('catálogo de cursos (shared/courses.ts)', () => {
     expect(defaultCourseFor('en').source).toBe('es');
   });
 
-  it('desde español se eligen los cinco cursos con niveles; desde inglés, el de español', () => {
+  it('desde español se eligen los siete cursos con niveles; desde inglés, el de español y los seis nuevos', () => {
     expect(selectableCoursesFor('es').map((c) => c.code)).toEqual([
       'en-from-es',
       'fr-from-es',
       'it-from-es',
       'pt-from-es',
       'zh-from-es',
+      'de-from-es',
+      'ja-from-es',
     ]);
-    expect(selectableCoursesFor('en').map((c) => c.code)).toEqual(['es-from-en']);
+    expect(selectableCoursesFor('en').map((c) => c.code)).toEqual([
+      'es-from-en',
+      'fr-from-en',
+      'pt-from-en',
+      'it-from-en',
+      'zh-from-en',
+      'de-from-en',
+      'ja-from-en',
+    ]);
   });
 
   it('curso activo: el guardado si coincide con el idioma; si no (o sin migración), el por defecto', () => {

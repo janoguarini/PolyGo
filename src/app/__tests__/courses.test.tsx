@@ -104,14 +104,18 @@ it('«Agregar curso» abre el selector por idioma de origen: el del teléfono ab
   await render(<CoursesScreen />);
   await fireEvent.press(screen.getByText('Agregar curso'));
   expect(screen.getByText('EMPEZAR UN CURSO NUEVO')).toBeTruthy();
-  const es = screen.getByRole('button', { name: 'Idiomas para hablantes de español, 5 cursos' });
-  const en = screen.getByRole('button', { name: 'Idiomas para hablantes de inglés, 1 curso' });
+  const es = screen.getByRole('button', { name: 'Idiomas para hablantes de español, 7 cursos' });
+  const en = screen.getByRole('button', { name: 'Idiomas para hablantes de inglés, 7 cursos' });
   expect(es.props.accessibilityState).toMatchObject({ expanded: true });
   expect(en.props.accessibilityState).toMatchObject({ expanded: false });
-  // Inglés para hablantes de portugués, italiano y francés: una sección cada uno, cerrada.
-  for (const name of ['portugués', 'italiano', 'francés']) {
+  // Portugués e italiano: el inglés para ellos (1 curso); francés: el inglés y los 6 desde francés.
+  for (const [name, count] of [
+    ['portugués', '1 curso'],
+    ['italiano', '1 curso'],
+    ['francés', '7 cursos'],
+  ]) {
     const section = screen.getByRole('button', {
-      name: `Idiomas para hablantes de ${name}, 1 curso`,
+      name: `Idiomas para hablantes de ${name}, ${count}`,
     });
     expect(section.props.accessibilityState).toMatchObject({ expanded: false });
   }
@@ -125,10 +129,11 @@ it('«Agregar curso» abre el selector por idioma de origen: el del teléfono ab
   expect(screen.queryByRole('button', { name: 'Español, A1–B1' })).toBeNull();
   await fireEvent.press(en);
   expect(screen.getByRole('button', { name: 'Español, A1–B1' })).toBeTruthy();
-  expect(screen.getByRole('button', { name: 'Chino mandarín, A1–B1' })).toBeTruthy();
-  // Y se vuelve a cerrar.
+  // El chino está en las dos secciones abiertas (desde español y desde inglés).
+  expect(screen.getAllByRole('button', { name: 'Chino mandarín, A1–B1' })).toHaveLength(2);
+  // Y se vuelve a cerrar: queda sólo el de la sección de inglés.
   await fireEvent.press(es);
-  expect(screen.queryByRole('button', { name: 'Chino mandarín, A1–B1' })).toBeNull();
+  expect(screen.getAllByRole('button', { name: 'Chino mandarín, A1–B1' })).toHaveLength(1);
 });
 
 it('tocar uno de mis cursos lo elige y vuelve a Aprender; uno nuevo abre por dónde empezar', async () => {
@@ -210,14 +215,15 @@ it('en inglés: textos, idiomas y etiquetas de accesibilidad en inglés', async 
   await fireEvent.press(screen.getByText('Add a course'));
   const sections = screen.getAllByRole('button', { name: /^For .* speakers, / });
   expect(sections.map((s) => s.props.accessibilityLabel)).toEqual([
-    'For English speakers, 1 course',
-    'For Spanish speakers, 5 courses',
+    'For English speakers, 7 courses',
+    'For Spanish speakers, 7 courses',
     'For Portuguese speakers, 1 course',
     'For Italian speakers, 1 course',
-    'For French speakers, 1 course',
+    'For French speakers, 7 courses',
   ]);
   expect(sections[0]!.props.accessibilityState).toMatchObject({ expanded: true });
   expect(sections[1]!.props.accessibilityState).toMatchObject({ expanded: false });
   expect(screen.getByRole('button', { name: 'Spanish, A1–B1' })).toBeTruthy();
-  expect(screen.queryByRole('button', { name: /^Italian, / })).toBeNull();
+  // La sección abierta es la de angloparlantes: también trae italiano (it-from-en) y alemán.
+  expect(screen.getByRole('button', { name: 'German, A1–B1' })).toBeTruthy();
 });

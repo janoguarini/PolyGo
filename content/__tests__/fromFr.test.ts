@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { ALL_COURSES, COURSES, courseLanguageConfig } from '../../shared/courses';
+import { ALL_COURSES, COURSES, courseLanguageConfig, selectableCoursesFor } from '../../shared/courses';
 import { fromEnCourse, fromEnWritingTasks } from '../from-en/course';
 import { DE_FROM_FR_WRITING_TASKS } from '../from-en/generated/writing-de-fr';
 import { ES_FROM_FR_WRITING_TASKS } from '../from-en/generated/writing-es-fr';
@@ -23,8 +23,6 @@ const CASES: {
   name: string;
   migration: string;
   writing: typeof ES_FROM_FR_WRITING_TASKS;
-  /** Sin curso en shared/courses.ts: el japonés y el alemán siguen ocultos (como ja/de-from-en). */
-  notInApp?: boolean;
 }[] = [
   {
     key: 'es-fr',
@@ -60,7 +58,6 @@ const CASES: {
     name: 'japonais',
     migration: '20270318120100_ja_from_fr.sql',
     writing: [],
-    notInApp: true,
   },
   {
     key: 'de-fr',
@@ -68,11 +65,10 @@ const CASES: {
     name: 'allemand',
     migration: '20270319120100_de_from_fr.sql',
     writing: DE_FROM_FR_WRITING_TASKS,
-    notInApp: true,
   },
 ];
 
-describe.each(CASES)('$key (content/from-en)', ({ key, units, name, migration, writing, notInApp }) => {
+describe.each(CASES)('$key (content/from-en)', ({ key, units, name, migration, writing }) => {
   const { namespace: ns, code } = courseSpec(key);
   const course = fromEnCourse(key);
   const lessons = course.path.flatMap((p) => p.lessons);
@@ -134,16 +130,12 @@ describe.each(CASES)('$key (content/from-en)', ({ key, units, name, migration, w
     for (const t of writing) expect(t.id.startsWith(`${ns}.`)).toBe(true);
   });
 
-  it('el curso está oculto en la app y con apoyo en francés', () => {
-    if (notInApp) {
-      expect(ALL_COURSES.some((x) => x.code === code || x.target === courseSpec(key).target)).toBe(
-        false,
-      );
-      return;
-    }
+  it('el curso está abierto en la app con A1–B1 y con apoyo en francés', () => {
     const c = ALL_COURSES.find((x) => x.code === code)!;
-    expect([c.source, c.status, c.isDefault]).toEqual(['fr', 'hidden', false]);
-    expect(COURSES.some((x) => x.code === code)).toBe(false);
+    expect(c.target).toBe(courseSpec(key).target);
+    expect([c.source, c.status, c.isDefault, c.levels]).toEqual(['fr', 'available', false, ['A1', 'A2', 'B1']]);
+    expect(COURSES.some((x) => x.code === code)).toBe(true);
+    expect(selectableCoursesFor('fr').some((x) => x.code === code)).toBe(true);
     expect(courseLanguageConfig(c).support).toEqual({ code: 'fr', targetName: name });
   });
 });

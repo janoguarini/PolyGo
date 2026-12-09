@@ -1,4 +1,6 @@
 import { checkAnswer } from '@shared/answers';
+import { DE_B1_PATH, DE_PATH } from '../de-course';
+import { JA_B1_PATH, JA_PATH } from '../ja-course';
 import type { Exercise, UserAnswer } from '@shared/exercises';
 
 import { HAN, LANGUAGES, languageConfig } from '@shared/languages';
@@ -96,6 +98,9 @@ describe('estructura del currículo', () => {
       it: union(pilot('it'), IT_LEVELS),
       pt: union(pilot('pt'), PT_LEVELS),
       zh: union(pilot('zh'), ZH_LEVELS),
+      // Alemán y japonés: su propio camino A1–A2 y B1 (content/de-course.ts, content/ja-course.ts).
+      de: union(DE_PATH, DE_B1_PATH),
+      ja: union(JA_PATH, JA_B1_PATH),
       en: union(
         pilot('en'),
         [...B1_PATH, ...B2_PATH].filter((u) => u.language === 'en'),
