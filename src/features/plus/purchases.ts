@@ -20,11 +20,13 @@ import Purchases, {
   type PurchasesStoreProduct,
 } from 'react-native-purchases';
 
+import { track } from '@/lib/analytics';
 import { requireSupabase } from '@/lib/supabase';
 
 import {
   offerErrorReason,
   outcomeOfError,
+  storeErrorDetails,
   type OfferState,
   type PurchaseOutcome,
   type RestoreOutcome,
@@ -188,10 +190,14 @@ export async function purchase(
   wants: 'plus' | 'ad_free',
 ): Promise<PurchaseOutcome> {
   const pkg = packages.get(plan.packageId);
-  if (!pkg) return 'error';
+  if (!pkg) {
+    track('store_purchase_error', { product_id: plan.productId, code: 'package_not_loaded' });
+    return 'error';
+  }
   try {
     await Purchases.purchasePackage(pkg);
   } catch (e) {
+    track('store_purchase_error', { product_id: plan.productId, ...storeErrorDetails(e) });
     return outcomeOfError(e);
   }
   const confirmed = await syncEntitlementsWithServer();
@@ -286,6 +292,11 @@ export async function acceptRetentionOffer(): Promise<PurchaseOutcome> {
   try {
     await Purchases.purchaseDiscountedProduct(pending.product, pending.promo);
   } catch (e) {
+    track('store_purchase_error', {
+      product_id: pending.product.identifier,
+      retention: true,
+      ...storeErrorDetails(e),
+    });
     return outcomeOfError(e);
   }
   pendingRetention = null;

@@ -14,8 +14,9 @@ import Purchases, { PRODUCT_CATEGORY, type PurchasesStoreProduct } from 'react-n
 
 import { POLY_PACKS, POLY_PRODUCT_IDS, type PolyPack, type PolyProductId } from '@shared/polyPacks';
 
-import { outcomeOfError } from '@/features/plus/store';
+import { outcomeOfError, storeErrorDetails } from '@/features/plus/store';
 import { purchaserReady } from '@/features/plus/purchases';
+import { track } from '@/lib/analytics';
 import { requireSupabase } from '@/lib/supabase';
 
 export interface PolyPackOffer extends PolyPack {
@@ -109,10 +110,14 @@ export async function buyPolyPack(
 ): Promise<BuyPolysOutcome> {
   const product = products.get(productId);
   const pack = POLY_PACKS.find((p) => p.productId === productId);
-  if (!product || !pack) return { status: 'unavailable' };
+  if (!product || !pack) {
+    track('store_purchase_error', { product_id: productId, code: 'product_not_loaded' });
+    return { status: 'unavailable' };
+  }
   try {
     await Purchases.purchaseStoreProduct(product);
   } catch (e) {
+    track('store_purchase_error', { product_id: productId, ...storeErrorDetails(e) });
     const outcome = outcomeOfError(e);
     return { status: outcome === 'success' || outcome === 'confirming' ? 'error' : outcome };
   }

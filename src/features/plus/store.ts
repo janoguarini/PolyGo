@@ -97,6 +97,29 @@ export function offerErrorReason(error: unknown): 'network' | 'store' {
 }
 
 /** Clasifica un error lanzado por el SDK de RevenueCat. */
+/**
+ * Detalle de un error de la tienda para la analítica (App Store 2.1(b): saber por qué falló una
+ * compra). Sólo códigos y el mensaje de StoreKit / Play, nunca datos de la cuenta.
+ */
+export function storeErrorDetails(error: unknown): Record<string, string | boolean | null> {
+  const e = error as {
+    code?: unknown;
+    readableErrorCode?: unknown;
+    underlyingErrorMessage?: unknown;
+    message?: unknown;
+    userCancelled?: unknown;
+  } | null;
+  const str = (v: unknown) =>
+    typeof v === 'string' || typeof v === 'number' ? String(v).slice(0, 300) : null;
+  return {
+    code: str(e?.code),
+    readable_code: str(e?.readableErrorCode),
+    underlying: str(e?.underlyingErrorMessage),
+    message: str(e?.message),
+    cancelled: e?.userCancelled === true,
+  };
+}
+
 export function outcomeOfError(error: unknown): PurchaseOutcome {
   const e = error as { code?: unknown; userCancelled?: unknown } | null;
   if (e?.userCancelled === true) return 'cancelled';
