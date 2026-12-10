@@ -326,6 +326,16 @@ const EXTRA_COURSES: CourseDef[] = [
     status: 'hidden',
     levels: ['A1', 'A2', 'B1'],
   },
+  /** Alemán para italohablantes (docs/FROM_EN.md §8; prefijo dei). Oculto hasta la próxima versión. */
+  {
+    code: 'de-from-it',
+    target: 'de',
+    source: 'it',
+    isDefault: false,
+    position: 34,
+    status: 'hidden',
+    levels: ['A1', 'A2', 'B1'],
+  },
 ];
 
 /** Todos los cursos, también los ocultos (para reconocer un curso activo o inscripto). */
@@ -374,6 +384,7 @@ const ITALIAN_NAMES: Record<string, string> = {
   fr: 'francese',
   pt: 'portoghese',
   zh: 'cinese',
+  de: 'tedesco',
 };
 
 /**

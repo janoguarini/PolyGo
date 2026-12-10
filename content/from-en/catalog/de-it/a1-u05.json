@@ -1,0 +1,1320 @@
+{
+ "unit": "a1-u05",
+ "level": "A1",
+ "titleTarget": "Was ist das?",
+ "strings": [
+  {
+   "id": "ddb41b8e4e",
+   "es": "Objetos y colores",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Was ist das?"
+  },
+  {
+   "id": "33c40a396f",
+   "es": "Was ist das? / das ist…, der / die / das, ein / eine, kein / keine y nicht, y los colores después de sein.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "ff1f9ab6cd",
+   "es": "Puedes preguntar qué es algo, nombrar objetos de todos los días con su artículo, decir de qué color y tamaño son, y negar con kein o nicht.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "6d3bf7e311",
+   "es": "Der / die / das · ein / kein · adjetivo con sein",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "217b234792",
+   "es": "Cada sustantivo tiene género: der (masculino), die (femenino) o das (neutro), y muchas veces no coincide con el español: der Tisch (la mesa), die Uhr (el reloj). Por eso se aprenden con artículo. Ein (un, una) va con der y das; eine, con die. Kein / keine niega un sustantivo (das ist kein Buch); nicht niega lo demás (das ist nicht mein Buch). Das ist… no cambia con el género: das ist der Tisch, das ist die Tasche. Después de sein el adjetivo no lleva terminación: die Tasche ist rot, der Tisch ist groß.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "dcd6360d0c",
+   "es": "¿Qué es esto? — Es una llave.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Was ist das? — Das ist ein Schlüssel."
+  },
+  {
+   "id": "708b9bc797",
+   "es": "No es un celular. Es un reloj.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Das ist kein Handy. Das ist eine Uhr."
+  },
+  {
+   "id": "58f1185436",
+   "es": "El bolso es rojo.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Die Tasche ist rot."
+  },
+  {
+   "id": "3142ddf7e3",
+   "es": "esto es",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "das ist"
+  },
+  {
+   "id": "4b8909d7a1",
+   "es": "eso es",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "das ist"
+  },
+  {
+   "id": "062226f0dd",
+   "es": "este es",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "das ist"
+  },
+  {
+   "id": "8619c6129b",
+   "es": "esta es",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "das ist"
+  },
+  {
+   "id": "4b5b7eeebe",
+   "es": "Este es mi libro.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Das ist mein Buch."
+  },
+  {
+   "id": "12c4a27de4",
+   "es": "¿qué es esto?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "was ist das?"
+  },
+  {
+   "id": "dc68a15f5c",
+   "es": "¿qué es eso?",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "was ist das?"
+  },
+  {
+   "id": "3de373b5b2",
+   "es": "¿Qué es esto? — Es una silla.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Was ist das? — Das ist ein Stuhl."
+  },
+  {
+   "id": "daaeb4c54c",
+   "es": "el libro",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Buch"
+  },
+  {
+   "id": "622e523eee",
+   "es": "El libro es rojo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das Buch ist rot."
+  },
+  {
+   "id": "24627e2a95",
+   "es": "la mesa",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Tisch"
+  },
+  {
+   "id": "ddadeea541",
+   "es": "La mesa es grande.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Der Tisch ist groß."
+  },
+  {
+   "id": "6742ca0d2a",
+   "es": "la silla",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Stuhl"
+  },
+  {
+   "id": "0ff76738c2",
+   "es": "La silla es pequeña.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Der Stuhl ist klein."
+  },
+  {
+   "id": "5f6908165e",
+   "es": "el bolso",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Tasche"
+  },
+  {
+   "id": "473367ee4f",
+   "es": "la bolsa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Tasche"
+  },
+  {
+   "id": "374b496154",
+   "es": "la cartera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Tasche"
+  },
+  {
+   "id": "b51555a9b9",
+   "es": "Mi bolso es negro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Meine Tasche ist schwarz."
+  },
+  {
+   "id": "b016c8100e",
+   "es": "el celular",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Handy"
+  },
+  {
+   "id": "56aabeeff5",
+   "es": "el teléfono móvil",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "das Handy"
+  },
+  {
+   "id": "f6f580cd3c",
+   "es": "el móvil",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "das Handy"
+  },
+  {
+   "id": "9d5a071838",
+   "es": "¿Es tu celular?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ist das dein Handy?"
+  },
+  {
+   "id": "fe84cddf73",
+   "es": "la llave",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Schlüssel"
+  },
+  {
+   "id": "b59e3d29a7",
+   "es": "Esta es mi llave.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das ist mein Schlüssel."
+  },
+  {
+   "id": "89f83861a7",
+   "es": "el reloj",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Uhr"
+  },
+  {
+   "id": "981782c5c7",
+   "es": "El reloj es blanco.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Uhr ist weiß."
+  },
+  {
+   "id": "68bca10eea",
+   "es": "un",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ein"
+  },
+  {
+   "id": "161f0e5ed4",
+   "es": "una",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ein"
+  },
+  {
+   "id": "4be9c408ff",
+   "es": "Es una mesa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das ist ein Tisch."
+  },
+  {
+   "id": "982c3e3f44",
+   "es": "ningún (no… un)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "kein"
+  },
+  {
+   "id": "308b666bfd",
+   "es": "ninguna",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "kein"
+  },
+  {
+   "id": "bd6724696d",
+   "es": "No es un celular.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das ist kein Handy."
+  },
+  {
+   "id": "49bfb8998b",
+   "es": "rojo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "rot"
+  },
+  {
+   "id": "a691c809be",
+   "es": "roja",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "rot"
+  },
+  {
+   "id": "a4bd1d3a69",
+   "es": "azul",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "blau"
+  },
+  {
+   "id": "7e07fdbebc",
+   "es": "Mi celular es azul.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mein Handy ist blau."
+  },
+  {
+   "id": "ec061fafb7",
+   "es": "verde",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "grün"
+  },
+  {
+   "id": "9e2574c73a",
+   "es": "La silla es verde.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Der Stuhl ist grün."
+  },
+  {
+   "id": "e07198ba05",
+   "es": "amarillo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "gelb"
+  },
+  {
+   "id": "1a2c31244f",
+   "es": "amarilla",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "gelb"
+  },
+  {
+   "id": "f192bd3b67",
+   "es": "El libro es amarillo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das Buch ist gelb."
+  },
+  {
+   "id": "f59e28f8bb",
+   "es": "negro",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "schwarz"
+  },
+  {
+   "id": "ef9ab3d75b",
+   "es": "negra",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "schwarz"
+  },
+  {
+   "id": "6fb898134e",
+   "es": "El reloj es negro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Uhr ist schwarz."
+  },
+  {
+   "id": "d599668f93",
+   "es": "blanco",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "weiß"
+  },
+  {
+   "id": "91262d0ed1",
+   "es": "blanca",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "weiß"
+  },
+  {
+   "id": "80257131b4",
+   "es": "La mesa es blanca.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Der Tisch ist weiß."
+  },
+  {
+   "id": "34ca6bb103",
+   "es": "grande",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "groß"
+  },
+  {
+   "id": "98d165e03b",
+   "es": "El bolso es grande.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Tasche ist groß."
+  },
+  {
+   "id": "8d34b7b6ce",
+   "es": "pequeño",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "klein"
+  },
+  {
+   "id": "91b00b35a1",
+   "es": "pequeña",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "klein"
+  },
+  {
+   "id": "5a7e7a8a9b",
+   "es": "chico",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "klein"
+  },
+  {
+   "id": "e7c3a02d98",
+   "es": "Mi celular es pequeño.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mein Handy ist klein."
+  },
+  {
+   "id": "1f95da836b",
+   "es": "Was ist das?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c467a1fd8f",
+   "es": "Preguntar qué es algo y responder con das ist.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "dd79130dd8",
+   "es": "Was ist das? es ¿qué es esto? (la w suena v: «vas») y se responde das ist… Das no cambia: das ist der Tisch, das ist mein Buch. Cada sustantivo tiene su artículo y muchas veces no coincide con el español: der Tisch es masculino, pero la mesa es femenina; der Stuhl (la silla), también. Por eso conviene aprender siempre el artículo con la palabra.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "fd7e0737c3",
+   "es": "¿Qué es esto? — Es la mesa.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Was ist das? — Das ist der Tisch."
+  },
+  {
+   "id": "fb860ae7be",
+   "es": "Preguntas was ist das? y respondes das ist…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6867f26c81",
+   "es": "Aprendes cada sustantivo con su artículo: der Tisch, der Stuhl, das Buch.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "98ad632f77",
+   "es": "¿Qué significa «was ist das?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a24c38278f",
+   "es": "¿Qué significa «der Tisch»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2254587fee",
+   "es": "Der Tisch es masculino en alemán, aunque la mesa sea femenina en español.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "der Tisch"
+  },
+  {
+   "id": "382c022a86",
+   "es": "¿Qué es esto? — Es la silla.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was ist das? — Das ist der Stuhl."
+  },
+  {
+   "id": "af79c4a961",
+   "es": "Was? es ¿qué?; wo?, ¿dónde?; wie?, ¿cómo?",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Was"
+  },
+  {
+   "id": "5b4db4bce5",
+   "es": "Esta es la mesa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Das ist der Tisch."
+  },
+  {
+   "id": "521c94dc7a",
+   "es": "Tisch es masculino en alemán: der Tisch (en español, la mesa).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "der"
+  },
+  {
+   "id": "0dcd73f1b1",
+   "es": "Este es el libro.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Das ist das Buch."
+  },
+  {
+   "id": "c6ad918cc2",
+   "es": "Buch es neutro: das Buch.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "das"
+  },
+  {
+   "id": "831cc46b5b",
+   "es": "Esta es mi silla.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Das ist mein Stuhl."
+  },
+  {
+   "id": "5d257409ef",
+   "es": "¿Qué es esto? — Es mi libro.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Was ist das? — Das ist mein Buch."
+  },
+  {
+   "id": "5bb8f7bf09",
+   "es": "¿Qué es esto? (Responde que es el libro.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was ist das? 📖"
+  },
+  {
+   "id": "cd3e57cada",
+   "es": "Ein Handy, eine Tasche",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "58cb69d5ea",
+   "es": "Nombrar objetos de todos los días con ein / eine.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a27617669c",
+   "es": "Ein es un / una: ein con der y das (ein Schlüssel, ein Handy), eine con die (eine Tasche, eine Uhr). Das Handy es el celular: parece inglés, pero en inglés no se dice así. Otra vez el género cambia: der Schlüssel es la llave y die Uhr, el reloj (y también la hora).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "24ea5644d3",
+   "es": "Es un bolso.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Das ist eine Tasche."
+  },
+  {
+   "id": "8f2be8c260",
+   "es": "Usas ein con der y das, y eine con die.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bd4552ef0b",
+   "es": "Nombras la llave, el reloj, el bolso y el celular con su artículo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "12435f6ab8",
+   "es": "¿Qué significa «das Handy»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "421500cc6f",
+   "es": "Handy es la palabra alemana para el celular, aunque parezca inglés.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "das Handy"
+  },
+  {
+   "id": "84e362db59",
+   "es": "¿Qué significa «der Schlüssel»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b7f209224f",
+   "es": "Tasche es femenino (die Tasche): eine Tasche.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "eine"
+  },
+  {
+   "id": "573669bf80",
+   "es": "Es una llave.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Das ist ein Schlüssel."
+  },
+  {
+   "id": "91d6eda3fb",
+   "es": "Schlüssel es masculino (der Schlüssel): ein Schlüssel, aunque «una» llave.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ein"
+  },
+  {
+   "id": "3e31850b7b",
+   "es": "Esto es una llave y esto es un libro.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Das ist ein Schlüssel und das ist ein Buch."
+  },
+  {
+   "id": "55f4f52b7c",
+   "es": "¿Qué es esto? (Responde que es un celular.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was ist das? 📱"
+  },
+  {
+   "id": "8ff2282a3a",
+   "es": "Kein, groß, klein",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c3c8a06393",
+   "es": "Negar con kein o nicht y decir si algo es grande o pequeño.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a757578b62",
+   "es": "Kein niega un sustantivo que iría con ein: das ist kein Buch (no es un libro); con die, keine: das ist keine Tasche. Nicht niega lo demás: das ist nicht mein Buch, der Tisch ist nicht groß. Después de sein el adjetivo no cambia: der Tisch ist groß, die Tasche ist groß. La ß de groß suena como una s.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8e47c15152",
+   "es": "La mesa es grande, pero la silla es pequeña.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Der Tisch ist groß, aber der Stuhl ist klein."
+  },
+  {
+   "id": "2d1952e2f3",
+   "es": "Niegas un sustantivo con kein / keine y lo demás con nicht.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2ace3b4025",
+   "es": "Dices el tamaño con ist groß / ist klein, sin terminación.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9dd61d792a",
+   "es": "¿Qué significa «Das ist kein Buch.»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "da1be84508",
+   "es": "No es un libro.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "Das ist kein Buch."
+  },
+  {
+   "id": "f63ef30a45",
+   "es": "Es un libro.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "62555e6683",
+   "es": "No es mi libro.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6251445ca6",
+   "es": "No es una llave.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "40311ee01f",
+   "es": "Kein Buch = no… un libro. «No es mi libro» sería nicht mein Buch.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Das ist kein Buch."
+  },
+  {
+   "id": "706af13f4c",
+   "es": "¿Qué significa «groß»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d6622b6b61",
+   "es": "Un sustantivo con ein se niega con kein; Handy es neutro: kein Handy.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "kein"
+  },
+  {
+   "id": "11b3c2b119",
+   "es": "No es un bolso.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Das ist keine Tasche."
+  },
+  {
+   "id": "268a17dd44",
+   "es": "Tasche es femenino: eine Tasche → keine Tasche.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "keine"
+  },
+  {
+   "id": "5c557a81a3",
+   "es": "No es mi llave.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Das ist nicht mein Schlüssel."
+  },
+  {
+   "id": "9693734d3a",
+   "es": "Con mein / dein no va kein: se niega con nicht (nicht mein Schlüssel).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "nicht"
+  },
+  {
+   "id": "a998bf7746",
+   "es": "La mesa no es grande.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Der Tisch ist nicht groß."
+  },
+  {
+   "id": "65e288571a",
+   "es": "La silla es pequeña, pero la mesa es grande.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Der Stuhl ist klein, aber der Tisch ist groß."
+  },
+  {
+   "id": "7bd5ecbe40",
+   "es": "¿Es un libro? (Responde que no, que no es un libro: es una llave.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ist das ein Buch? 🔑"
+  },
+  {
+   "id": "1ed17d98e3",
+   "es": "Rot, blau, grün",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5db9264dcf",
+   "es": "Decir de qué color es algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f60ee397fa",
+   "es": "Después de sein los colores no cambian: der Stuhl ist rot, die Tasche ist rot, das Buch ist rot (en español cambia: rojo, roja). Pronunciación: grün lleva ü; weiß suena «vais» (w = v, ei = «ai», ß = s); en schwarz, sch suena «sh» y z, «ts». Cultura: en Alemania los buzones de correo son amarillos: gelb.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2626134bdd",
+   "es": "Mi celular es negro y blanco.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Mein Handy ist schwarz und weiß."
+  },
+  {
+   "id": "224928b075",
+   "es": "Nombras seis colores: rot, blau, grün, gelb, schwarz, weiß.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9e59220e34",
+   "es": "Después de ist el color va sin terminación: die Uhr ist schwarz.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "70930e5368",
+   "es": "¿Qué significa «gelb»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "14ec6ca2ef",
+   "es": "La llave es amarilla.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Der Schlüssel ist gelb."
+  },
+  {
+   "id": "7fc182e9fa",
+   "es": "Después de ist el color no lleva terminación: ist gelb, nunca «ist gelbe».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "gelb"
+  },
+  {
+   "id": "339081f18c",
+   "es": "La mesa es blanca y la silla es verde.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Der Tisch ist weiß und der Stuhl ist grün."
+  },
+  {
+   "id": "1dc15f470a",
+   "es": "¿Tu bolso es rojo? (Responde que no, que es azul.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ist deine Tasche rot?"
+  },
+  {
+   "id": "9aa2a45d84",
+   "es": "¿Es tuyo?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e3c16e76b6",
+   "es": "Reconocer y describir tus cosas: qué son, de quién, color y tamaño.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4d53dc0b32",
+   "es": "Ya puedes describir tus cosas: qué son (das ist ein Schlüssel), de quién (mein, dein), cómo son (groß, klein, rot…). Para no repetir el sustantivo se usa el pronombre de su género: die Tasche → sie (sie ist blau), der Schlüssel → er, das Handy → es. Y recuerda: ist das dein Handy? — Nein, das ist nicht mein Handy.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "86f1494f97",
+   "es": "Tengo tu bolso. Es azul.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich habe deine Tasche. Sie ist blau."
+  },
+  {
+   "id": "aca621e343",
+   "es": "No, no es mi llave.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Nein, das ist nicht mein Schlüssel."
+  },
+  {
+   "id": "ef6333e244",
+   "es": "Describes un objeto: qué es, de quién es, su color y su tamaño.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ea71c244a0",
+   "es": "Reemplazas el sustantivo por er, sie o es según su género.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9eed440ec7",
+   "es": "Lena y Jonas ordenan las cosas después de una clase.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u5-sachen"
+  },
+  {
+   "id": "bb57ea67eb",
+   "es": "¿La llave es de Jonas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u5-sachen"
+  },
+  {
+   "id": "28c73fcc23",
+   "es": "No: la llave de Jonas es pequeña.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u5-sachen"
+  },
+  {
+   "id": "c804880ec0",
+   "es": "Sí, es su llave.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d131ceda3f",
+   "es": "Sí, y es grande.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d41ae3d594",
+   "es": "Jonas dice «Nein, das ist nicht mein Schlüssel. Mein Schlüssel ist klein».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u5-sachen"
+  },
+  {
+   "id": "9ca929f069",
+   "es": "¿De qué color es el bolso de Jonas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u5-sachen"
+  },
+  {
+   "id": "c0d366d488",
+   "es": "Negro.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u5-sachen"
+  },
+  {
+   "id": "9d2ed74ffd",
+   "es": "Blanco.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fa626aee76",
+   "es": "Rojo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d91386a5bb",
+   "es": "Amarillo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1c472ce707",
+   "es": "Jonas dice «Die Tasche ist schwarz. Das ist meine Tasche».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u5-sachen"
+  },
+  {
+   "id": "e4c4c54a21",
+   "es": "Max le escribe a Anna, que olvidó algo en la clase.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u5-nachricht"
+  },
+  {
+   "id": "a23376e576",
+   "es": "¿Cómo es el bolso de Anna?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u5-nachricht"
+  },
+  {
+   "id": "04c21ba4e9",
+   "es": "Azul y pequeño.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u5-nachricht"
+  },
+  {
+   "id": "72aca86005",
+   "es": "Negro y grande.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "580e85736e",
+   "es": "Azul y grande.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "08f81e281b",
+   "es": "Rojo y pequeño.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7a9606633c",
+   "es": "Max escribe «Sie ist blau und klein»: sie es la Tasche.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u5-nachricht"
+  },
+  {
+   "id": "a8382dcca1",
+   "es": "¿Qué hay en el bolso?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u5-nachricht"
+  },
+  {
+   "id": "039ae4a183",
+   "es": "El celular de Anna.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u5-nachricht"
+  },
+  {
+   "id": "f73a54613d",
+   "es": "La llave de Anna.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f7ad8b01d5",
+   "es": "Un libro.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a4aeef7ba5",
+   "es": "Nada.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d9831328a5",
+   "es": "Max escribe «Dein Handy ist auch in der Tasche» y que la llave no está.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u5-nachricht"
+  },
+  {
+   "id": "56bda96ebb",
+   "es": "El libro es grande.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Das Buch ist groß."
+  },
+  {
+   "id": "a7d527fcc9",
+   "es": "Después de ist el adjetivo va sin terminación: ist groß.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "groß"
+  },
+  {
+   "id": "d1f6dbed50",
+   "es": "¿Qué significa «klein»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c92d94a912",
+   "es": "¿Es tu llave?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ist das dein Schlüssel?"
+  },
+  {
+   "id": "9ca8df9dc2",
+   "es": "Mi celular es negro y mi bolso es rojo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mein Handy ist schwarz und meine Tasche ist rot."
+  },
+  {
+   "id": "abf478b895",
+   "es": "¿Es tu celular? (Responde que no, que tu celular es negro.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ist das dein Handy?"
+  }
+ ],
+ "stimuli": {
+  "de.stim.a1-u5-sachen": {
+   "setting": "Lena y Jonas ordenan las cosas después de una clase.",
+   "lines": [
+    "Lena: Jonas, was ist das? Ist das dein Schlüssel?",
+    "Jonas: Nein, das ist nicht mein Schlüssel. Mein Schlüssel ist klein.",
+    "Lena: Und die Tasche? Ist das deine Tasche?",
+    "Jonas: Ja! Die Tasche ist schwarz. Das ist meine Tasche."
+   ]
+  },
+  "de.stim.a1-u5-nachricht": {
+   "setting": "Max le escribe a Anna, que olvidó algo en la clase.",
+   "lines": [
+    "Hallo, Anna!",
+    "Ich habe deine Tasche. Sie ist blau und klein.",
+    "Dein Handy ist auch in der Tasche.",
+    "Dein Schlüssel ist nicht in der Tasche.",
+    "Bis bald! Max"
+   ]
+  }
+ }
+}

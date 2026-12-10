@@ -1,0 +1,1459 @@
+{
+ "unit": "b1-u03",
+ "level": "B1",
+ "titleTarget": "Geschichten erzählen",
+ "strings": [
+  {
+   "id": "e37795da1e",
+   "es": "Anécdotas",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Geschichten erzählen"
+  },
+  {
+   "id": "09c11ac922",
+   "es": "Cuenta anécdotas: lo que había pasado antes con el Plusquamperfekt y nachdem, lo que pasó antes o mientras con bevor y während, y sorpresas, sustos, casualidades y momentos vergonzosos.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "aaf17cadc5",
+   "es": "Puedes contar una anécdota en orden, decir qué había pasado antes y qué pasó mientras tanto, y expresar sorpresa, susto o vergüenza.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "d67cb5bebd",
+   "es": "Plusquamperfekt con nachdem · bevor, während, als",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "f9853f4731",
+   "es": "El Plusquamperfekt cuenta algo que pasó antes de otro hecho pasado (como «había comido»): hatte o war + participio al final, con el mismo auxiliar que el Perfekt: ich hatte gegessen, ich war gegangen. Va sobre todo con nachdem (después de que): nachdem ich gegessen hatte, ging ich ins Kino. Nachdem, bevor (antes de que), während (mientras) y als (cuando, una sola vez en el pasado) mandan el verbo al final; si la subordinada va primero, la oración principal empieza con el verbo: Als ich nach Hause kam, riefen alle «Überraschung!». En español se dice «después de comer» o «antes de salir»; en alemán hace falta sujeto y verbo: nachdem ich gegessen hatte, bevor ich gehe.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "4946b2ae96",
+   "es": "Después de comer, fui al cine.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Nachdem ich gegessen hatte, ging ich ins Kino."
+  },
+  {
+   "id": "f923e2427e",
+   "es": "Antes de que llegara el tren, compré un café.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Bevor der Zug kam, kaufte ich einen Kaffee."
+  },
+  {
+   "id": "357f360982",
+   "es": "Cuando llegué a casa, todos gritaron «¡Sorpresa!».",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Als ich nach Hause kam, riefen alle „Überraschung!“."
+  },
+  {
+   "id": "bab36ad00d",
+   "es": "después de que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "nachdem"
+  },
+  {
+   "id": "fc082fd149",
+   "es": "después de",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "nachdem"
+  },
+  {
+   "id": "f1269eeb95",
+   "es": "antes de que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "bevor"
+  },
+  {
+   "id": "a22b00e31c",
+   "es": "antes de",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "bevor"
+  },
+  {
+   "id": "15ca0f74ce",
+   "es": "Antes de ir a la oficina, tomo un café.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Bevor ich ins Büro gehe, trinke ich einen Kaffee."
+  },
+  {
+   "id": "bd831b0636",
+   "es": "mientras",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "während"
+  },
+  {
+   "id": "738f761f6c",
+   "es": "mientras que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "während"
+  },
+  {
+   "id": "d7a8afc5c0",
+   "es": "Mientras cocino, escucho música.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Während ich koche, höre ich Musik."
+  },
+  {
+   "id": "4632327b30",
+   "es": "mientras tanto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "inzwischen"
+  },
+  {
+   "id": "68a7636b5f",
+   "es": "entretanto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "inzwischen"
+  },
+  {
+   "id": "5c93bc9bbb",
+   "es": "Estuve dos horas en la oficina. Mientras tanto, mi hermano cocinó.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ich war zwei Stunden im Büro. Inzwischen hat mein Bruder gekocht."
+  },
+  {
+   "id": "6cc3f11d4c",
+   "es": "enseguida",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "sofort"
+  },
+  {
+   "id": "fe980cac17",
+   "es": "inmediatamente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sofort"
+  },
+  {
+   "id": "d2da24bdc7",
+   "es": "de inmediato",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sofort"
+  },
+  {
+   "id": "06ce8e23a7",
+   "es": "¡Ven enseguida, por favor!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Komm bitte sofort!"
+  },
+  {
+   "id": "1055e068d2",
+   "es": "De repente, el tren ya no estaba.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Auf einmal war der Zug weg."
+  },
+  {
+   "id": "2889efb6b0",
+   "es": "sin querer",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "aus Versehen"
+  },
+  {
+   "id": "de32c5c596",
+   "es": "por error",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "aus Versehen"
+  },
+  {
+   "id": "d7588455c4",
+   "es": "por equivocación",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "aus Versehen"
+  },
+  {
+   "id": "c1b0d7d9f8",
+   "es": "Sin querer me tomé tu café.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich habe aus Versehen deinen Kaffee getrunken."
+  },
+  {
+   "id": "58a8c4bffe",
+   "es": "vergonzoso",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "peinlich"
+  },
+  {
+   "id": "9ea83fa0aa",
+   "es": "embarazoso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "peinlich"
+  },
+  {
+   "id": "b2bd625c64",
+   "es": "incómodo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "peinlich"
+  },
+  {
+   "id": "ec2529c257",
+   "es": "Me dio mucha vergüenza.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das war mir sehr peinlich."
+  },
+  {
+   "id": "8891413f50",
+   "es": "asustado",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "erschrocken"
+  },
+  {
+   "id": "4d5b40d23d",
+   "es": "Me asusté cuando vi al perro.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ich war erschrocken, als ich den Hund sah."
+  },
+  {
+   "id": "90e9120e7d",
+   "es": "sorprendido",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "überrascht"
+  },
+  {
+   "id": "f2c234824b",
+   "es": "Estaba muy sorprendido.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Ich war sehr überrascht."
+  },
+  {
+   "id": "793b15ccd3",
+   "es": "la sorpresa",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "die Überraschung"
+  },
+  {
+   "id": "bb7314251e",
+   "es": "La fiesta fue una sorpresa para mí.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Party war eine Überraschung für mich."
+  },
+  {
+   "id": "604aedb1b4",
+   "es": "la casualidad",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "der Zufall"
+  },
+  {
+   "id": "09b23af750",
+   "es": "¡Qué casualidad! ¿Qué haces aquí?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "So ein Zufall! Was machst du hier?"
+  },
+  {
+   "id": "4a363d4565",
+   "es": "por casualidad",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "zufällig"
+  },
+  {
+   "id": "055a9e4b04",
+   "es": "Me encontré por casualidad con mi maestra en el supermercado.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ich habe meine Lehrerin zufällig im Supermarkt getroffen."
+  },
+  {
+   "id": "edcf92bd0f",
+   "es": "perderse (caminando)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "sich verlaufen"
+  },
+  {
+   "id": "bb005202bc",
+   "es": "perderse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sich verlaufen"
+  },
+  {
+   "id": "6a4c57694f",
+   "es": "Me perdí en Hamburgo.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ich habe mich in Hamburg verlaufen."
+  },
+  {
+   "id": "9b0bb8d703",
+   "es": "perdido (tren, autobús)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "verpasst"
+  },
+  {
+   "id": "27c9ab46db",
+   "es": "Perdí el autobús.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich habe den Bus verpasst."
+  },
+  {
+   "id": "d23547f254",
+   "es": "contar (una historia)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "erzählen"
+  },
+  {
+   "id": "45d07a2566",
+   "es": "narrar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "erzählen"
+  },
+  {
+   "id": "bc2e595178",
+   "es": "Te cuento una historia divertida.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ich erzähle dir eine lustige Geschichte."
+  },
+  {
+   "id": "24a8cb5e78",
+   "es": "la historia",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "die Geschichte"
+  },
+  {
+   "id": "44eaf92e41",
+   "es": "el cuento",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Geschichte"
+  },
+  {
+   "id": "d5d13f00a2",
+   "es": "Al abuelo le gusta contar historias de antes.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Opa erzählt gern Geschichten von früher."
+  },
+  {
+   "id": "1e56ffaf02",
+   "es": "Eine Geschichte erzählen",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a06db1aef8",
+   "es": "Contar una historia en orden con als, auf einmal, sofort e inzwischen.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "54ffb18a85",
+   "es": "Erzählen es «contar» una historia (no confundir con zählen, contar números): ich erzähle dir eine Geschichte. Para ordenar el relato: zuerst, dann, auf einmal (de repente), sofort (enseguida), inzwischen (mientras tanto). Als es «cuando» para un hecho único del pasado y manda el verbo al final: als ich nach Hause kam, … Si la oración empieza con als …, la siguiente parte empieza con el verbo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f81317a739",
+   "es": "Cuando llegué a casa, de repente se puso a llover.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Als ich nach Hause kam, regnete es auf einmal."
+  },
+  {
+   "id": "4f67de9a58",
+   "es": "Cuentas una historia con erzählen y los conectores auf einmal, sofort e inzwischen.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b02628f625",
+   "es": "Con als (cuando, en el pasado), el verbo va al final.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0c60c52d8c",
+   "es": "¿Qué significa «erzählen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d4260ec5f7",
+   "es": "Erzählen es contar una historia; zählen, contar números (eins, zwei, drei).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "erzählen"
+  },
+  {
+   "id": "122ad46dbc",
+   "es": "¿Qué significa «auf einmal»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "465a1c5be0",
+   "es": "Cuando era chico, vivía en Dresde.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Als ich klein war, wohnte ich in Dresden."
+  },
+  {
+   "id": "f47850c04a",
+   "es": "Als (cuando, en el pasado) manda el verbo al final: als ich klein war.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "war"
+  },
+  {
+   "id": "b070335d22",
+   "es": "El jefe te llama. ¡Ven enseguida, por favor!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Der Chef ruft dich. Komm bitte sofort!"
+  },
+  {
+   "id": "6f9d367422",
+   "es": "Inzwischen ocupa el primer lugar: el verbo (hat) va justo después.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Inzwischen"
+  },
+  {
+   "id": "92f846affa",
+   "es": "De repente vi a mi amigo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Auf einmal sah ich meinen Freund."
+  },
+  {
+   "id": "658a62360f",
+   "es": "¿Me cuentas una historia? (Responde que sí, que con gusto le cuentas una historia.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Erzählst du mir eine Geschichte?"
+  },
+  {
+   "id": "799ce105fa",
+   "es": "Nachdem ich … hatte",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d1490e5bbb",
+   "es": "Decir qué había pasado antes con el Plusquamperfekt y nachdem.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "55433962e2",
+   "es": "El Plusquamperfekt es el «había hecho» del español: hatte o war + participio al final (hatte con los verbos que llevan haben en el Perfekt; war con los de movimiento o cambio): ich hatte gegessen, ich war angekommen. Va casi siempre con nachdem (después de que), que manda el verbo al final: nachdem ich gegessen hatte, ging ich ins Kino. Verpasst es «perdido» para un tren, un autobús o una cita: ich habe den Zug verpasst. Sich verlaufen es perderse caminando; su participio no cambia: ich habe mich verlaufen.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1eba415cac",
+   "es": "Me había perdido y llegué tarde.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich hatte mich verlaufen und kam zu spät."
+  },
+  {
+   "id": "9b221bb710",
+   "es": "Dices qué había pasado antes con hatte / war + participio.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2ad3da22bc",
+   "es": "Usas nachdem con el Plusquamperfekt y el verbo al final.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9617623eb1",
+   "es": "¿Qué significa «nachdem»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1f94273ed7",
+   "es": "¿Qué significa «verpasst»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0f54e44645",
+   "es": "Verpasst: un tren, un autobús o una cita que no alcanzaste. Para un objeto se dice verloren.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "verpasst"
+  },
+  {
+   "id": "fe4569316d",
+   "es": "Essen lleva haben: en el Plusquamperfekt, hatte + gegessen.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "hatte"
+  },
+  {
+   "id": "4b20aefb58",
+   "es": "Después de llegar a Berlín, fuimos al hotel.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Nachdem wir in Berlin angekommen waren, gingen wir ins Hotel."
+  },
+  {
+   "id": "bcf3e10497",
+   "es": "Ankommen lleva sein: en el Plusquamperfekt, waren + angekommen.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "waren"
+  },
+  {
+   "id": "f29025133e",
+   "es": "El participio de sich verlaufen es igual al infinitivo: verlaufen.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "verlaufen"
+  },
+  {
+   "id": "3f3b6f95e6",
+   "es": "Lukas llega tarde a una reunión de trabajo con su compañera Anna en Stuttgart.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u3-zug"
+  },
+  {
+   "id": "7c95405a14",
+   "es": "¿Por qué perdió Lukas el tren?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u3-zug"
+  },
+  {
+   "id": "af3ce7e568",
+   "es": "Porque esperó diez minutos por un café.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u3-zug"
+  },
+  {
+   "id": "3627b42618",
+   "es": "Porque se perdió en la ciudad.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "943cfc7954",
+   "es": "Porque se despertó tarde.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "658e4b07b9",
+   "es": "Porque el tren salió antes de hora.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3a9e9be33d",
+   "es": "Lukas dice «Ich habe zehn Minuten auf meinen Kaffee gewartet, und auf einmal war der Zug weg!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u3-zug"
+  },
+  {
+   "id": "ddac58e81d",
+   "es": "¿Qué hizo Lukas después de perder el tren?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u3-zug"
+  },
+  {
+   "id": "046690e168",
+   "es": "Tomó un taxi enseguida.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u3-zug"
+  },
+  {
+   "id": "181dfe63dc",
+   "es": "Esperó el próximo tren.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "643b8f4803",
+   "es": "Llamó a Anna por teléfono.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d5146f9180",
+   "es": "Volvió a su casa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4aec6b66f3",
+   "es": "Lukas dice «Ich habe sofort ein Taxi genommen».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u3-zug"
+  },
+  {
+   "id": "a717ebb768",
+   "es": "Perdí el tren.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich habe den Zug verpasst."
+  },
+  {
+   "id": "c310fc66ac",
+   "es": "¿Qué hiciste después de perder el tren? (Responde que tomaste un taxi.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was hast du gemacht, nachdem du den Zug verpasst hattest?"
+  },
+  {
+   "id": "0cbd4f1753",
+   "es": "Bevor, während",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "086f5f8df5",
+   "es": "Decir qué pasó antes o mientras, y contar un momento vergonzoso.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a232dbbdf8",
+   "es": "Bevor (antes de que) y während (mientras) mandan el verbo al final, como nachdem: bevor ich ins Büro gehe…, während ich koche… En español decimos «antes de ir»; en alemán hace falta sujeto y verbo: bevor ich gehe. Aus Versehen es «sin querer, por error»: ich habe aus Versehen deinen Kaffee getrunken. Peinlich es «vergonzoso»: das war mir peinlich (me dio vergüenza).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a39b36f7f9",
+   "es": "Dices qué pasa antes o mientras con bevor y während + verbo al final.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d5656cbf33",
+   "es": "Cuentas un error con aus Versehen y dices que fue peinlich.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9452c7c1f5",
+   "es": "¿Qué significa «aus Versehen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a1930beb6c",
+   "es": "Bevor manda el verbo al final: bevor ich ins Büro gehe.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "gehe"
+  },
+  {
+   "id": "4d2db940fa",
+   "es": "Sin querer me tomé tu café. ¡Perdón!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich habe aus Versehen deinen Kaffee getrunken. Entschuldigung!"
+  },
+  {
+   "id": "f76cd4f5b7",
+   "es": "Lina cuenta en una red social lo que le pasó en una entrevista de trabajo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u3-peinlich"
+  },
+  {
+   "id": "823899717d",
+   "es": "¿Por qué llegó tarde Lina a la entrevista?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u3-peinlich"
+  },
+  {
+   "id": "2274a8c0c4",
+   "es": "Porque se había perdido en la ciudad.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u3-peinlich"
+  },
+  {
+   "id": "ebc0074c16",
+   "es": "Porque perdió el tren.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ad4cae346b",
+   "es": "Porque estaba comiendo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0747a2980c",
+   "es": "Porque fue a otra entrevista.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eacc453304",
+   "es": "Lina escribe «Nachdem ich mich in der Stadt verlaufen hatte, kam ich zu spät».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u3-peinlich"
+  },
+  {
+   "id": "a3cd114802",
+   "es": "¿Quién era el hombre que comía un pancito?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u3-peinlich"
+  },
+  {
+   "id": "9500ea8552",
+   "es": "El jefe de la entrevista.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u3-peinlich"
+  },
+  {
+   "id": "e279a4e6b7",
+   "es": "Otro candidato.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "efdec4bda4",
+   "es": "Un compañero de Lina.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fd7f82ed2b",
+   "es": "El mesero de un café.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bded4eb1f5",
+   "es": "Lina escribe «Zehn Minuten später kam der Chef: Es war der Mann mit dem Brötchen!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u3-peinlich"
+  },
+  {
+   "id": "9f6896ba7d",
+   "es": "¡Fue muy vergonzoso!",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Das war sehr peinlich!"
+  },
+  {
+   "id": "e475e3cf2c",
+   "es": "¿Qué haces antes de irte a la cama? (Responde que lees un libro.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was machst du, bevor du ins Bett gehst?"
+  },
+  {
+   "id": "6166ed5458",
+   "es": "Überraschung!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "54a35014cb",
+   "es": "Contar una sorpresa o un susto y decir cómo te sentiste.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a8a9d87d30",
+   "es": "Überrascht es «sorprendido»: ich war sehr überrascht. Die Überraschung es «la sorpresa»; en una fiesta sorpresa todos gritan: Überraschung! Erschrocken es «asustado» (un susto de golpe): ich war erschrocken, als ich den Hund sah. Si no tienes diéresis en el teclado, puedes escribir ueberrascht.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a93bda5cd0",
+   "es": "Estaba muy sorprendida.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich war sehr überrascht."
+  },
+  {
+   "id": "d54c1fb91b",
+   "es": "Dices que estabas sorprendido o asustado con überrascht y erschrocken.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "aaa5e97039",
+   "es": "Cuentas una sorpresa con als + Präteritum: als ich nach Hause kam…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b32c0f7468",
+   "es": "¿Qué significa «überrascht»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bbca7cb490",
+   "es": "aburrido",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c8128f7c05",
+   "es": "¿Qué significa «erschrocken»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "64241b1601",
+   "es": "¿Qué significa «die Überraschung»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3542eeeef8",
+   "es": "¡Feliz cumpleaños! Es una sorpresa para ti.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Alles Gute zum Geburtstag! Das ist eine Überraschung für dich."
+  },
+  {
+   "id": "9da550e1e1",
+   "es": "Als + Präteritum, con el verbo al final: als ich nach Hause kam.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "kam"
+  },
+  {
+   "id": "b4327f9503",
+   "es": "Mia le escribe a su amiga Sophie sobre su cumpleaños.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u3-geburtstag"
+  },
+  {
+   "id": "3573e2afcf",
+   "es": "¿Qué pasó cuando Mia abrió la puerta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u3-geburtstag"
+  },
+  {
+   "id": "7f67ed6852",
+   "es": "Veinte personas gritaron «¡Sorpresa!».",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u3-geburtstag"
+  },
+  {
+   "id": "51bddf6e72",
+   "es": "Su novio estaba solo en casa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b356879eb5",
+   "es": "No había nadie en casa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6afc58d242",
+   "es": "Su perro la asustó.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d432ea8d0a",
+   "es": "Mia escribe «Ich machte die Tür auf, und auf einmal riefen zwanzig Leute: „Überraschung!“».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u3-geburtstag"
+  },
+  {
+   "id": "37f9821f08",
+   "es": "¿Cuándo preparó la fiesta el novio de Mia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u3-geburtstag"
+  },
+  {
+   "id": "571dc13742",
+   "es": "Mientras ella estaba en la oficina.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u3-geburtstag"
+  },
+  {
+   "id": "cfd591571c",
+   "es": "El domingo por la mañana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9fe3a9fa36",
+   "es": "Por la noche, mientras ella dormía.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fb5b5a8e06",
+   "es": "Una semana antes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "12ba67a4c8",
+   "es": "Mia escribe «Mein Freund hatte alles organisiert, während ich im Büro war».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u3-geburtstag"
+  },
+  {
+   "id": "7c92f449f3",
+   "es": "¿Estabas sorprendida? (Responde que sí, mucho, y que también estabas un poco asustada.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Warst du überrascht?"
+  },
+  {
+   "id": "2236216c07",
+   "es": "So ein Zufall!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "813eb0a8ba",
+   "es": "Contar un encuentro por casualidad y repasar los conectores del relato.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "15f1899630",
+   "es": "Der Zufall es «la casualidad»: so ein Zufall! (¡qué casualidad!). Zufällig es «por casualidad»: ich habe ihn zufällig getroffen. No lo confundas con aus Versehen (sin querer, por error). Para ordenar la anécdota: nachdem (+ Plusquamperfekt), bevor, während, als, auf einmal, sofort e inzwischen.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a0c224dac4",
+   "es": "Me lo encontré por casualidad en Viena.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich habe ihn zufällig in Wien getroffen."
+  },
+  {
+   "id": "58d6367c97",
+   "es": "Cuentas un encuentro por casualidad con zufällig y so ein Zufall!",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "24f7d424e4",
+   "es": "Ordenas la anécdota con nachdem, bevor, während e inzwischen.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "aa6e407a7b",
+   "es": "¿Qué significa «der Zufall»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "30388beb3b",
+   "es": "¿Qué significa «zufällig»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1aba0b225a",
+   "es": "Zufällig: por casualidad. Aus Versehen: sin querer, por error.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zufällig"
+  },
+  {
+   "id": "37c1d965bf",
+   "es": "Julia y Felix, que fueron juntos a la escuela, se encuentran en una calle de Viena.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u3-zufall"
+  },
+  {
+   "id": "e89fe62ec8",
+   "es": "Julia",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.b1-u3-zufall"
+  },
+  {
+   "id": "e70ed4889a",
+   "es": "¿Por qué está Felix en Viena?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u3-zufall"
+  },
+  {
+   "id": "9c7f2a9309",
+   "es": "Por trabajo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u3-zufall"
+  },
+  {
+   "id": "5fbf854ae3",
+   "es": "De vacaciones.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b2ae7942a0",
+   "es": "Para estudiar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1f365a2f42",
+   "es": "Para visitar a Julia.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0e9c3f6737",
+   "es": "Felix dice «Ich bin für die Arbeit hier, seit Montag»; la que está de vacaciones es Julia.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u3-zufall"
+  },
+  {
+   "id": "967b97ecf1",
+   "es": "¿Cuándo se vieron por última vez Julia y Felix?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u3-zufall"
+  },
+  {
+   "id": "2361e71781",
+   "es": "En la escuela, hace quince años.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u3-zufall"
+  },
+  {
+   "id": "a7b44257d4",
+   "es": "El año pasado, en Hamburgo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6a498449f0",
+   "es": "Hace cinco años, en Viena.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6a3e4af291",
+   "es": "El lunes, en el trabajo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1a0dbf66db",
+   "es": "Felix dice «Wir haben uns seit der Schule nicht gesehen» y Julia, «das war vor fünfzehn Jahren».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u3-zufall"
+  },
+  {
+   "id": "4b716bddbd",
+   "es": "El abuelo nos contó una historia de antes.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Opa erzählte uns eine Geschichte von früher."
+  },
+  {
+   "id": "3292aa6f8b",
+   "es": "Por casualidad vi a mi profesor en el tren.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Zufällig habe ich meinen Lehrer im Zug gesehen."
+  },
+  {
+   "id": "eae63d717d",
+   "es": "¿Dónde te encontraste con tu amigo? (Responde que te lo encontraste por casualidad en el parque.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wo hast du deinen Freund getroffen?"
+  },
+  {
+   "id": "ce9f4edbdc",
+   "es": "Una anécdota",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "c94e8dde52",
+   "es": "Escribe una anécdota (real o inventada): algo divertido, vergonzoso o una casualidad. Como es un relato escrito, usa el Präteritum (ging, kam, sah, war…), al menos una vez el Plusquamperfekt (nachdem ich … angekommen war / … gegessen hatte) y conectores como bevor, während, als, auf einmal, sofort o inzwischen. Termina diciendo cómo te sentiste (überrascht, erschrocken, peinlich…).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "f9be4cfe2d",
+   "es": "Usas el Plusquamperfekt (… angekommen war, … gegessen hatte)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "3adf6012d8",
+   "es": "Usas nachdem",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "9ff7145eeb",
+   "es": "Usas bevor, während, als, auf einmal, sofort o inzwischen",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "71b1143a7f",
+   "es": "Escribo el relato en Präteritum y uso el Plusquamperfekt para lo que había pasado antes (nachdem ich … war / hatte).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "4ae8bfbb70",
+   "es": "Ordeno la historia con bevor, während, als, auf einmal, sofort o inzwischen, con el verbo al final después de nachdem, bevor, während y als.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "39bc0776b7",
+   "es": "Digo cómo me sentí (überrascht, erschrocken, peinlich).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "de.stim.b1-u3-zug": {
+   "setting": "Lukas llega tarde a una reunión de trabajo con su compañera Anna en Stuttgart.",
+   "lines": [
+    "Anna: Lukas, endlich! Was ist passiert?",
+    "Lukas: Ich habe den Zug verpasst. Was für eine Geschichte!",
+    "Anna: Erzähl!",
+    "Lukas: Nachdem ich am Bahnhof angekommen war, wollte ich noch schnell einen Kaffee kaufen.",
+    "Anna: Und dann?",
+    "Lukas: Ich habe zehn Minuten auf meinen Kaffee gewartet, und auf einmal war der Zug weg!",
+    "Anna: Oh nein! Was hast du dann gemacht?",
+    "Lukas: Ich habe sofort ein Taxi genommen. Aber inzwischen war es schon zehn Uhr.",
+    "Anna: Kein Problem. Jetzt bist du hier, und wir können anfangen."
+   ]
+  },
+  "de.stim.b1-u3-peinlich": {
+   "setting": "Lina cuenta en una red social lo que le pasó en una entrevista de trabajo.",
+   "lines": [
+    "Letzte Woche hatte ich ein Vorstellungsgespräch in Stuttgart.",
+    "Nachdem ich mich in der Stadt verlaufen hatte, kam ich zu spät.",
+    "Ich war nervös und ging aus Versehen in das falsche Büro.",
+    "Dort saß ein Mann und aß ein Brötchen.",
+    "Ich sagte „Entschuldigung!“ und machte sofort die Tür zu.",
+    "Zehn Minuten später kam der Chef: Es war der Mann mit dem Brötchen!",
+    "Das war so peinlich! Aber er war sehr nett, und ich habe die Stelle bekommen."
+   ]
+  },
+  "de.stim.b1-u3-geburtstag": {
+   "setting": "Mia le escribe a su amiga Sophie sobre su cumpleaños.",
+   "lines": [
+    "Hallo Sophie,",
+    "ich muss dir von meinem Geburtstag erzählen!",
+    "Am Samstag kam ich müde von der Arbeit nach Hause.",
+    "Ich machte die Tür auf, und auf einmal riefen zwanzig Leute: „Überraschung!“",
+    "Zuerst war ich erschrocken, dann sehr glücklich.",
+    "Mein Freund hatte alles organisiert, während ich im Büro war.",
+    "Es war ein sehr schöner Abend. Bis bald!"
+   ]
+  },
+  "de.stim.b1-u3-zufall": {
+   "setting": "Julia y Felix, que fueron juntos a la escuela, se encuentran en una calle de Viena.",
+   "lines": [
+    "Julia: Felix? So ein Zufall! Was machst du hier in Wien?",
+    "Felix: Julia! Ich bin für die Arbeit hier, seit Montag. Und du?",
+    "Julia: Ich mache hier Urlaub. Ich bin sehr überrascht!",
+    "Felix: Ich auch! Wir haben uns seit der Schule nicht gesehen, oder?",
+    "Julia: Ja, das war vor fünfzehn Jahren! Was hast du inzwischen gemacht?",
+    "Felix: Oh, viel! Nachdem ich mit der Schule fertig war, habe ich in Hamburg studiert. Jetzt arbeite ich als Ingenieur.",
+    "Julia: Komm, wir trinken zusammen einen Kaffee, und du erzählst mir alles!"
+   ]
+  }
+ }
+}

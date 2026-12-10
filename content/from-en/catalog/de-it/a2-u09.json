@@ -1,0 +1,1199 @@
+{
+ "unit": "a2-u09",
+ "level": "A2",
+ "titleTarget": "Vergleiche",
+ "strings": [
+  {
+   "id": "6b50bd164d",
+   "es": "Comprar y comparar",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Vergleiche"
+  },
+  {
+   "id": "a2a2592196",
+   "es": "El comparativo (größer, billiger als), el superlativo (am besten, am billigsten), gern → lieber → am liebsten, mehr / weniger y genauso … wie. Ofertas, precios y calidad.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "4df23fd9a4",
+   "es": "Puedes comparar productos, precios y opciones, decir qué prefieres y qué te gusta más, y entender una oferta en una tienda o un supermercado.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "52e4103c3f",
+   "es": "Größer als · am besten · genauso … wie",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "b7d83f8d0f",
+   "es": "El comparativo se forma con -er, en una sola palabra: klein → kleiner (más pequeño). «Que» se dice als: das Handy ist kleiner als die Uhr. Muchos adjetivos cortos ponen diéresis: groß → größer, alt → älter, jung → jünger. Teuer pierde la e: teurer. El superlativo después del verbo se dice con am + -sten: am billigsten, am größten. Hay irregulares, como en español «bueno → mejor»: gut → besser → am besten, gern → lieber → am liebsten, viel → mehr. Para decir que dos cosas son iguales se usa genauso … wie (tan … como): ojo, con igualdad va wie y con diferencia, als.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "15c16b4ac4",
+   "es": "El autobús es más barato que el tren.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Der Bus ist billiger als der Zug."
+  },
+  {
+   "id": "2855208417",
+   "es": "Este celular es el mejor.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Das Handy ist am besten."
+  },
+  {
+   "id": "b8d8c9cb75",
+   "es": "La chaqueta es tan cara como el pantalón.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Die Jacke ist genauso teuer wie die Hose."
+  },
+  {
+   "id": "35bc39d940",
+   "es": "más grande",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "größer"
+  },
+  {
+   "id": "dd51a825d0",
+   "es": "mayor",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "größer"
+  },
+  {
+   "id": "6217fee0b4",
+   "es": "Berlín es más grande que Múnich.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Berlin ist größer als München."
+  },
+  {
+   "id": "8c4914754c",
+   "es": "más pequeño",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "kleiner"
+  },
+  {
+   "id": "b9b80a1c76",
+   "es": "más chico",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "kleiner"
+  },
+  {
+   "id": "a07bf0d1d8",
+   "es": "más bajo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "kleiner"
+  },
+  {
+   "id": "7bc3722712",
+   "es": "Mi hermano es más bajo que yo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mein Bruder ist kleiner als ich."
+  },
+  {
+   "id": "569e997df6",
+   "es": "más caro",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "teurer"
+  },
+  {
+   "id": "1b12cb4f26",
+   "es": "La chaqueta es más cara que el suéter.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Die Jacke ist teurer als der Pullover."
+  },
+  {
+   "id": "9484969617",
+   "es": "más barato",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "billiger"
+  },
+  {
+   "id": "a922247821",
+   "es": "mejor",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "besser"
+  },
+  {
+   "id": "3288d0ebff",
+   "es": "Hoy me siento mejor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Heute geht es mir besser."
+  },
+  {
+   "id": "d4324d19ec",
+   "es": "lo mejor",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "am besten"
+  },
+  {
+   "id": "e0c95ed969",
+   "es": "el mejor",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "am besten"
+  },
+  {
+   "id": "651b5d2aea",
+   "es": "con más gusto",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "lieber"
+  },
+  {
+   "id": "85970e17a4",
+   "es": "prefiero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "lieber"
+  },
+  {
+   "id": "81f5183142",
+   "es": "Prefiero el té al café.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Ich trinke lieber Tee als Kaffee."
+  },
+  {
+   "id": "3b655f48d6",
+   "es": "lo que más me gusta",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "am liebsten"
+  },
+  {
+   "id": "f63069d759",
+   "es": "Lo que más me gusta comer es queso.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Am liebsten esse ich Käse."
+  },
+  {
+   "id": "5abe317bcd",
+   "es": "más",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "mehr"
+  },
+  {
+   "id": "7010f37486",
+   "es": "Quiero más tiempo para mi familia.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich möchte mehr Zeit für meine Familie."
+  },
+  {
+   "id": "0705e4d613",
+   "es": "menos",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "weniger"
+  },
+  {
+   "id": "b3a5de385d",
+   "es": "El autobús cuesta menos que el tren.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Der Bus kostet weniger als der Zug."
+  },
+  {
+   "id": "041e32a1a2",
+   "es": "que (al comparar)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "als"
+  },
+  {
+   "id": "ca4f2167f8",
+   "es": "Anna es mayor que Paul.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Anna ist älter als Paul."
+  },
+  {
+   "id": "a71b267069",
+   "es": "igual de",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "genauso"
+  },
+  {
+   "id": "0e5123df11",
+   "es": "tan",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "genauso"
+  },
+  {
+   "id": "a8bf73f4ab",
+   "es": "El té es igual de bueno que el café.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Der Tee ist genauso gut wie der Kaffee."
+  },
+  {
+   "id": "3e46580cdd",
+   "es": "económico",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "günstig"
+  },
+  {
+   "id": "cfe25f3678",
+   "es": "conveniente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "günstig"
+  },
+  {
+   "id": "9c7149588d",
+   "es": "La habitación es pequeña, pero económica.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das Zimmer ist klein, aber günstig."
+  },
+  {
+   "id": "45c20f989e",
+   "es": "la oferta",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Angebot"
+  },
+  {
+   "id": "0f2132b118",
+   "es": "Los zapatos están en oferta.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Die Schuhe sind im Angebot."
+  },
+  {
+   "id": "8e3b21b8a1",
+   "es": "la calidad",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Qualität"
+  },
+  {
+   "id": "f2b0eef1a6",
+   "es": "La calidad es muy buena.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Qualität ist sehr gut."
+  },
+  {
+   "id": "d850f0b072",
+   "es": "Größer als, kleiner als",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "0e494e04aa",
+   "es": "Comparar dos cosas o personas con el comparativo y als.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ed70f5354a",
+   "es": "En alemán «más grande» es una sola palabra: groß → größer. Se agrega -er al adjetivo: klein → kleiner, schön → schöner. Y «que» se dice als: Berlin ist größer als München. Muchos adjetivos cortos con a, o, u ponen diéresis: groß → größer, alt → älter, jung → jünger, warm → wärmer. Si no tienes ß en el teclado, escribe grösser.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1700938648",
+   "es": "Formas el comparativo con -er: kleiner, größer, älter.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9570fa2467",
+   "es": "Comparas dos cosas con als: größer als.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "de16c061ec",
+   "es": "¿Qué significa «größer»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7675b80abc",
+   "es": "el más grande",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b33b88ac82",
+   "es": "¿Qué significa «kleiner»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a7f6484448",
+   "es": "La cocina es más pequeña que la sala.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Die Küche ist kleiner als das Wohnzimmer."
+  },
+  {
+   "id": "4a21b687de",
+   "es": "Con el comparativo, «que» se dice als: kleiner als.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "als"
+  },
+  {
+   "id": "b395b8a63d",
+   "es": "Alt pone diéresis en el comparativo: älter.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "älter"
+  },
+  {
+   "id": "58316036ba",
+   "es": "menor",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "jünger"
+  },
+  {
+   "id": "af3b232d26",
+   "es": "La casa es más grande que el departamento.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Das Haus ist größer als die Wohnung."
+  },
+  {
+   "id": "a1be3b8e19",
+   "es": "Mi hermana es más pequeña que yo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Meine Schwester ist kleiner als ich."
+  },
+  {
+   "id": "b31257d35a",
+   "es": "Teurer oder billiger?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8f4725bb2b",
+   "es": "Comparar precios y entender una oferta.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "89524cdaec",
+   "es": "Para comparar precios: teuer → teurer (pierde la e: no se dice «teuerer») y billig → billiger. Günstig también es barato, pero suena mejor: algo günstig tiene buen precio, y billig puede sonar a «de mala calidad». Das Angebot es la oferta: im Angebot (en oferta). En Alemania los supermercados publican cada semana sus ofertas (Angebote der Woche), y muchas personas todavía pagan en efectivo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "18265917c1",
+   "es": "Comparas precios con teurer y billiger als.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9e923993a7",
+   "es": "Entiendes günstig e im Angebot en una tienda.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "92da69f65a",
+   "es": "¿Qué significa «teurer»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "442b6df793",
+   "es": "¿Qué significa «das Angebot»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2347abc951",
+   "es": "Teuer pierde la e en el comparativo: teurer, no «teuerer».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "teurer"
+  },
+  {
+   "id": "8c53c7a96d",
+   "es": "Un cartel en la entrada de un supermercado.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u9-angebot"
+  },
+  {
+   "id": "6c29a94856",
+   "es": "¿Cuál es la oferta del supermercado esta semana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u9-angebot"
+  },
+  {
+   "id": "ec0e7ccfec",
+   "es": "Las manzanas a 1,99 euros y el queso más barato que la semana pasada.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u9-angebot"
+  },
+  {
+   "id": "da291943ea",
+   "es": "El café a mitad de precio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b85a9f0e20",
+   "es": "Todo más barato solo el lunes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "607ce9a5b2",
+   "es": "El queso más caro que la semana pasada.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c1f27ac619",
+   "es": "El cartel dice «Äpfel nur 1,99 Euro» y «Der Käse ist billiger als letzte Woche».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u9-angebot"
+  },
+  {
+   "id": "687b377877",
+   "es": "¿Cómo es el café comparado con el del otro supermercado?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u9-angebot"
+  },
+  {
+   "id": "4a9f8b9fa0",
+   "es": "Igual de económico, pero de mejor calidad.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u9-angebot"
+  },
+  {
+   "id": "972117892f",
+   "es": "Más caro, pero mejor.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cdf82ba21e",
+   "es": "Más barato y de peor calidad.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "89623bd159",
+   "es": "No lo compara.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8b7776aa3d",
+   "es": "Dice «genauso günstig wie im Supermarkt in der Nähe, aber die Qualität ist besser».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u9-angebot"
+  },
+  {
+   "id": "85629439a9",
+   "es": "La chaqueta está en oferta.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Die Jacke ist im Angebot."
+  },
+  {
+   "id": "c1f9ea972e",
+   "es": "Besser, am besten",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "12579ba6e4",
+   "es": "Decir qué es mejor y qué es lo mejor.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b2c90e45ac",
+   "es": "Gut es irregular, como «bueno → mejor» en español: gut → besser → am besten. El superlativo después del verbo se dice con am + -sten: am billigsten, am teuersten, am größten (con la misma diéresis del comparativo). Die Qualität es la calidad: die Qualität ist besser. Para preguntar en una tienda: Was ist besser? (¿qué es mejor?).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "561764a354",
+   "es": "El celular es mejor, pero más caro.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Das Handy ist besser, aber teurer."
+  },
+  {
+   "id": "4006c935ae",
+   "es": "El tren es lo mejor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Der Zug ist am besten."
+  },
+  {
+   "id": "12397e5993",
+   "es": "Usas el irregular gut → besser → am besten.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cce1976efe",
+   "es": "Formas el superlativo con am + -sten: am billigsten.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a25dee2b92",
+   "es": "¿Qué significa «besser»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b6992b33b1",
+   "es": "¿Qué significa «die Qualität»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1ef6415360",
+   "es": "El pan de aquí es mejor que el del supermercado.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Das Brot hier ist besser als im Supermarkt."
+  },
+  {
+   "id": "5ce8e05233",
+   "es": "Gut es irregular: el comparativo es besser, no «guter».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "besser"
+  },
+  {
+   "id": "7bf2bf4de4",
+   "es": "El superlativo de gut es am besten.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "besten"
+  },
+  {
+   "id": "3ea7bee855",
+   "es": "bueno",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "gut"
+  },
+  {
+   "id": "efe1969834",
+   "es": "Sophie quiere comprar un celular nuevo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u9-handy"
+  },
+  {
+   "id": "c420812d05",
+   "es": "Verkäufer",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.a2-u9-handy"
+  },
+  {
+   "id": "93656c3b94",
+   "es": "¿Cómo es el celular de 500 euros?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u9-handy"
+  },
+  {
+   "id": "c4bfffc67a",
+   "es": "Más grande, con mejor cámara y más caro.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u9-handy"
+  },
+  {
+   "id": "958dd83761",
+   "es": "Más pequeño y más barato.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "db7daf8e5b",
+   "es": "Igual de caro que el otro.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c5bce86767",
+   "es": "Está en oferta esta semana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bec3462d66",
+   "es": "El vendedor dice «Das hier ist größer und die Kamera ist besser. Aber es ist auch teurer».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u9-handy"
+  },
+  {
+   "id": "dafa07c75a",
+   "es": "¿Qué celular compra Sophie y por qué?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u9-handy"
+  },
+  {
+   "id": "d33f571b9a",
+   "es": "El pequeño: es más barato, está en oferta y la calidad es buena.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u9-handy"
+  },
+  {
+   "id": "30a955b56b",
+   "es": "El grande, porque la cámara es mejor.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2a780a7c1f",
+   "es": "Ninguno: los dos son muy caros.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "208beb1494",
+   "es": "El grande, porque está en oferta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "de16e12839",
+   "es": "El pequeño cuesta «nur 200 Euro», está «im Angebot» y «für den Preis ist es am besten»; Sophie dice «dann nehme ich das kleine Handy».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u9-handy"
+  },
+  {
+   "id": "bb966201a4",
+   "es": "La calidad es mejor.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Die Qualität ist besser."
+  },
+  {
+   "id": "a79673a3d9",
+   "es": "¿Qué es lo más barato: el autobús, el tren o el avión? (Responde que el autobús.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was ist am billigsten: der Bus, der Zug oder das Flugzeug?"
+  },
+  {
+   "id": "e1dc619edd",
+   "es": "Lieber, am liebsten",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d075be7d4e",
+   "es": "Decir qué prefieres y qué te gusta más.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f91bd2499b",
+   "es": "En español se dice «prefiero»; en alemán se usa gern en comparativo: gern → lieber → am liebsten. Ich trinke gern Tee (me gusta tomar té), ich trinke lieber Kaffee (prefiero tomar café), am liebsten trinke ich Saft (lo que más me gusta tomar es jugo). Lieber va después del verbo, como gern. Si am liebsten va primero, el verbo sigue en segundo lugar: Am liebsten esse ich Käse.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "10a3e5954b",
+   "es": "Lo que más me gusta es ir en bicicleta.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Am liebsten fahre ich mit dem Fahrrad."
+  },
+  {
+   "id": "cb0e25c567",
+   "es": "Dices qué prefieres con lieber: ich trinke lieber Tee.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "18aba96083",
+   "es": "Dices qué te gusta más con am liebsten, con el verbo en segundo lugar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6aa3974509",
+   "es": "¿Qué significa «am liebsten»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "18618e8bc8",
+   "es": "¿Qué significa «lieber»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2b61721170",
+   "es": "Lieber es el comparativo de gern: ich trinke lieber Tee = prefiero tomar té.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "lieber"
+  },
+  {
+   "id": "77b9e66670",
+   "es": "Me gusta el té, pero prefiero el café.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich trinke gern Tee, aber ich trinke lieber Kaffee."
+  },
+  {
+   "id": "e5bb1808ed",
+   "es": "Para preferencias se usa lieber (de gern), no besser (de gut).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "lieber"
+  },
+  {
+   "id": "bd1017c996",
+   "es": "Lo que más me gusta es jugar al fútbol.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Am liebsten spiele ich Fußball."
+  },
+  {
+   "id": "54059715d3",
+   "es": "Si am liebsten va primero, el verbo va en segundo lugar: am liebsten spiele ich.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "spiele"
+  },
+  {
+   "id": "0a2c636cd7",
+   "es": "Max y Lena planean un viaje de Berlín a Múnich.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u9-reise"
+  },
+  {
+   "id": "def93654c4",
+   "es": "¿Por qué prefiere Lena el tren?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u9-reise"
+  },
+  {
+   "id": "c304c28972",
+   "es": "Porque es mejor, aunque el autobús es más barato.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u9-reise"
+  },
+  {
+   "id": "650b11b017",
+   "es": "Porque es más barato que el autobús.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "39390c93a3",
+   "es": "Porque es más rápido que el avión.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ed2ad4add9",
+   "es": "Porque no tienen auto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8f1d303ec1",
+   "es": "Dice «Der Bus ist billiger, aber der Zug ist besser. Ich fahre lieber mit dem Zug».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u9-reise"
+  },
+  {
+   "id": "43d02d2ceb",
+   "es": "¿Cómo le gusta viajar más a Max?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u9-reise"
+  },
+  {
+   "id": "e77e38bc33",
+   "es": "En auto, pero no tienen uno.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u9-reise"
+  },
+  {
+   "id": "22a7fa3705",
+   "es": "En avión.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d1d219a885",
+   "es": "En tren.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "415f8ccf4a",
+   "es": "Max dice «Ich fahre am liebsten mit dem Auto, aber wir haben kein Auto».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u9-reise"
+  },
+  {
+   "id": "95ed65a595",
+   "es": "¿Qué es lo que más te gusta tomar? (Responde que el té.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was trinkst du am liebsten?"
+  },
+  {
+   "id": "d82ca3d325",
+   "es": "Mehr, weniger, genauso",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "813a436133",
+   "es": "Comparar cantidades y decir que dos cosas son iguales.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c2ff69835a",
+   "es": "Viel es irregular: viel → mehr (más); lo contrario es weniger (menos): der Bus kostet weniger als der Zug. Para la igualdad se usa genauso + adjetivo + wie (tan … como): die Jacke ist genauso teuer wie die Hose. Ojo con un error típico: con diferencia va als (größer als) y con igualdad, wie (genauso groß wie). En español usamos «que» y «como»; en alemán, als y wie.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "558b654bc7",
+   "es": "Trabajo más que tú.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ich arbeite mehr als du."
+  },
+  {
+   "id": "481c970faf",
+   "es": "Paul tiene la misma edad que Anna.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Paul ist genauso alt wie Anna."
+  },
+  {
+   "id": "05c5d4af51",
+   "es": "Comparas cantidades con mehr als y weniger als.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f0e541479d",
+   "es": "Dices que dos cosas son iguales con genauso … wie.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7b0e837fac",
+   "es": "¿Qué significa «weniger»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6fef5a9eb4",
+   "es": "¿Qué significa «mehr»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a577d24180",
+   "es": "Con genauso (igualdad) va wie; als es para la diferencia.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "wie"
+  },
+  {
+   "id": "1cbb81b895",
+   "es": "El té es tan bueno como el café.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Der Tee ist genauso gut wie der Kaffee."
+  },
+  {
+   "id": "433987b401",
+   "es": "Quiero trabajar menos.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich will weniger arbeiten."
+  }
+ ],
+ "stimuli": {
+  "de.stim.a2-u9-angebot": {
+   "setting": "Un cartel en la entrada de un supermercado.",
+   "lines": [
+    "Diese Woche: Äpfel nur 1,99 Euro!",
+    "Der Käse ist billiger als letzte Woche.",
+    "Der Kaffee ist genauso günstig wie im Supermarkt in der Nähe, aber die Qualität ist besser.",
+    "Am Samstag ist alles noch günstiger!"
+   ]
+  },
+  "de.stim.a2-u9-handy": {
+   "setting": "Sophie quiere comprar un celular nuevo.",
+   "lines": [
+    "Sophie: Guten Tag! Ich brauche ein neues Handy. Was ist besser: das hier oder das dort?",
+    "Verkäufer: Das hier ist größer und die Kamera ist besser. Aber es ist auch teurer: 500 Euro.",
+    "Sophie: Hm, das ist teuer. Und das dort?",
+    "Verkäufer: Das ist kleiner und billiger, nur 200 Euro. Und diese Woche ist es im Angebot.",
+    "Sophie: Ist die Qualität gut?",
+    "Verkäufer: Ja, für den Preis ist es am besten.",
+    "Sophie: Gut, dann nehme ich das kleine Handy."
+   ]
+  },
+  "de.stim.a2-u9-reise": {
+   "setting": "Max y Lena planean un viaje de Berlín a Múnich.",
+   "lines": [
+    "Max: Fahren wir mit dem Zug oder mit dem Bus?",
+    "Lena: Der Bus ist billiger, aber der Zug ist besser. Ich fahre lieber mit dem Zug.",
+    "Max: Und das Flugzeug?",
+    "Lena: Das Flugzeug ist am teuersten. Und ich fliege nicht gern.",
+    "Max: Ich fahre am liebsten mit dem Auto, aber wir haben kein Auto.",
+    "Lena: Also nehmen wir den Zug!"
+   ]
+  }
+ }
+}

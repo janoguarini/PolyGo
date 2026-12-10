@@ -542,3 +542,30 @@ que zh-from-en, zh-from-fr y zh-from-pt) con la capa de apoyo traducida del **es
   8a2dae1924 la consigna es una pregunta y la respuesta la frase completa; a2-u12 24c339f2bd «但是 más
   fuerte que 可是» (es más bien registro); b1-u01 dce7dabf86 «cumple treinta» por 下个月就三十岁了;
   b1-u06 a78e3c058d atribuye a Wang Ming una frase de Anna; b1-u07 81816d716b «a la una» por 一点多.
+
+### Alemán para italohablantes (de-from-it)
+
+Estado (2026-12-10): **listo en local**, oculto. El alemán de siempre (desde español, el mismo origen
+que de-from-en, de-from-fr y de-from-pt) con la capa de apoyo traducida del **español** al italiano.
+
+- Clave `de-it`, espacio de ids `dei`; consignas en italiano («Traduci in tedesco», «Rispondi in
+  tedesco»).
+- Catálogo `content/from-en/catalog/de-it/` (7.220 textos) y traducciones `content/from-en/de-it/`,
+  según `content/from-en/BRIEF_DE_IT.md` (Perfekt ≈ passato prossimo, con el auxiliar casi siempre
+  igual; du / Sie / ihr = tu / Lei / voi; sujeto obligatorio; ob / wenn frente al «se» italiano;
+  falsos amigos: also, Chef, Termin, bald, Brief, Rock…).
+- Alta: `supabase/migrations/20270401120000_de_from_it_course.sql` (prefijo dei, posición 34; requiere
+  20270331120000). Carga: `20270401120100_de_from_it.sql` (42 unidades · 480 lecciones · 705 palabras ·
+  4.199 ejercicios, sin publicar). Publicación: `supabase/pending/20270401120200_publish_de_from_it.sql`.
+- Ranked: el alemán no tiene banco avanzado propio (como de-from-fr y de-from-pt).
+- App: `de-from-it` oculto en shared/courses.ts (posición 34); escritura en
+  `content/from-en/generated/writing-de-it.ts` (15 tareas).
+- Para la revisión nativa: hallo / tschüss = «ciao» / «ciao (quando te ne vai)»; ich werde / du wirst =
+  «io … (futuro)» / «tu … (futuro)»; Schloss = «il palazzo» (acepta «il castello»), Burg = «il
+  castello»; Brötchen = «il panino»; das Dorf = «il villaggio» (acepta «il paese»); je … desto =
+  «quanto (più)» / «tanto (più)»; Pfandflasche = «bottiglia con vuoto a rendere».
+- Visto en el alemán desde español (en producción, sin tocar): A1 U16 (82044730f9, 9d175dfea4) dice
+  que las estaciones «van al revés» en el hemisferio norte (es el sur; corregido en la traducción, como
+  en de-fr); A2 U9 a79673a3d9 «(Responde que el autobús.)» y el alemán sólo trae la pregunta; A2 U13
+  el grupo de opciones de 85891c4cd7 no tiene context.question; B1 U9 59ffd47c4b «para ahorrar» lleva
+  a um … zu y la respuesta es «damit ich Strom spare» (se agregó «(con damit)»).

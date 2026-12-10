@@ -1,0 +1,1255 @@
+{
+ "unit": "a2-u02",
+ "level": "A2",
+ "titleTarget": "Reisen",
+ "strings": [
+  {
+   "id": "f9d45bddd7",
+   "es": "Viajes",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Reisen"
+  },
+  {
+   "id": "fc951e675f",
+   "es": "El Perfekt con sein: ich bin gefahren, wir sind geflogen, er ist geblieben. angekommen, vor zwei Jahren, Urlaub, Meer, Strand, Berg y Koffer.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "6d9e5f600d",
+   "es": "Puedes contar un viaje: adónde fuiste, cómo, cuándo llegaste, cuánto tiempo te quedaste y qué visitaste.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "352a57060e",
+   "es": "El Perfekt con sein · vor + tiempo",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "9e942a0505",
+   "es": "Los verbos de movimiento de un lugar a otro (fahren, gehen, fliegen, kommen, ankommen) y bleiben forman el Perfekt con sein, no con haben: ich bin gefahren, du bist gegangen, er ist geflogen, wir sind gekommen. En español siempre decimos «haber»; en alemán hay que elegir. En los verbos separables, ge- va en el medio: ankommen → angekommen. Para decir «hace» + tiempo se usa vor: vor zwei Jahren (hace dos años), vor einer Woche (hace una semana).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "83e531a71d",
+   "es": "Fui a Berlín.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich bin nach Berlin gefahren."
+  },
+  {
+   "id": "2c4e54cbb1",
+   "es": "Hace dos años volamos a España.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Vor zwei Jahren sind wir nach Spanien geflogen."
+  },
+  {
+   "id": "457883b0db",
+   "es": "¿Cuándo llegaste?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Wann bist du angekommen?"
+  },
+  {
+   "id": "b5f5708b80",
+   "es": "ido en vehículo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "gefahren"
+  },
+  {
+   "id": "93a01124cb",
+   "es": "viajado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "gefahren"
+  },
+  {
+   "id": "9dc42d5dbb",
+   "es": "manejado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "gefahren"
+  },
+  {
+   "id": "7e7fb978e2",
+   "es": "Fuimos a España (en coche, en tren…).",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Wir sind nach Spanien gefahren."
+  },
+  {
+   "id": "0bd7668e29",
+   "es": "ido",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "gegangen"
+  },
+  {
+   "id": "34d145743b",
+   "es": "ido a pie",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "gegangen"
+  },
+  {
+   "id": "9fbd024543",
+   "es": "Ayer fui a pie.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Gestern bin ich zu Fuß gegangen."
+  },
+  {
+   "id": "dc84c3ee56",
+   "es": "volado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "geflogen"
+  },
+  {
+   "id": "bea87f1628",
+   "es": "ido en avión",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "geflogen"
+  },
+  {
+   "id": "a6b0987a05",
+   "es": "Volé a Argentina.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich bin nach Argentinien geflogen."
+  },
+  {
+   "id": "25a899c107",
+   "es": "venido",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "gekommen"
+  },
+  {
+   "id": "5577248e7d",
+   "es": "Paul vino hace una semana.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Paul ist vor einer Woche gekommen."
+  },
+  {
+   "id": "d9d7b71f1d",
+   "es": "quedado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "geblieben"
+  },
+  {
+   "id": "d50fc2834f",
+   "es": "Me quedé en casa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich bin zu Hause geblieben."
+  },
+  {
+   "id": "0b2151c5a1",
+   "es": "llegado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "angekommen"
+  },
+  {
+   "id": "c2889d6734",
+   "es": "Llegamos a las diez.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Wir sind um zehn Uhr angekommen."
+  },
+  {
+   "id": "213c9bf7cb",
+   "es": "el viaje",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Reise"
+  },
+  {
+   "id": "690e03a352",
+   "es": "El viaje es largo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Reise ist lang."
+  },
+  {
+   "id": "2dd32e5487",
+   "es": "las vacaciones",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Urlaub"
+  },
+  {
+   "id": "b90873205a",
+   "es": "Tuvimos vacaciones en el mar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Wir haben Urlaub am Meer gemacht."
+  },
+  {
+   "id": "425ac55670",
+   "es": "el mar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Meer"
+  },
+  {
+   "id": "d48c87f621",
+   "es": "Fuimos al mar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Wir sind ans Meer gefahren."
+  },
+  {
+   "id": "69726d4584",
+   "es": "la montaña",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Berg"
+  },
+  {
+   "id": "d8ea8d3978",
+   "es": "Fuimos a la montaña.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Wir sind in die Berge gefahren."
+  },
+  {
+   "id": "7c9d973216",
+   "es": "la playa",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Strand"
+  },
+  {
+   "id": "35d4ce1f37",
+   "es": "Fuimos a la playa.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Wir sind zum Strand gegangen."
+  },
+  {
+   "id": "b090996268",
+   "es": "la maleta",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Koffer"
+  },
+  {
+   "id": "d054552d9f",
+   "es": "la valija",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Koffer"
+  },
+  {
+   "id": "271c99ce0d",
+   "es": "Mi maleta es muy grande.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Mein Koffer ist sehr groß."
+  },
+  {
+   "id": "f27ea2ff59",
+   "es": "el extranjero",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "das Ausland"
+  },
+  {
+   "id": "15e7268aa3",
+   "es": "Viajé al extranjero.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ich bin ins Ausland gefahren."
+  },
+  {
+   "id": "9da9393afd",
+   "es": "visitar (un lugar)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "besichtigen"
+  },
+  {
+   "id": "450d000473",
+   "es": "recorrer",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "besichtigen"
+  },
+  {
+   "id": "53bac7ab4b",
+   "es": "Visitamos un museo.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Wir haben ein Museum besichtigt."
+  },
+  {
+   "id": "a2efdc2e94",
+   "es": "hace (vor zwei Jahren)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "vor"
+  },
+  {
+   "id": "d6c18ba445",
+   "es": "Hace dos años fui a Berlín.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vor zwei Jahren bin ich nach Berlin gefahren."
+  },
+  {
+   "id": "59735ae367",
+   "es": "Ich bin gefahren",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "34211933ee",
+   "es": "Contar adónde fuiste con el Perfekt con sein.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "12ba45e0fd",
+   "es": "Con los verbos de movimiento, el Perfekt se arma con sein, no con haben: ich bin gefahren, wir sind gegangen. En español siempre usamos «haber»; en alemán, si alguien va de un lugar a otro, va sein. Fahren es ir en un vehículo (coche, tren, autobús) y gehen, ir a pie o a un lugar. Para ir a una ciudad o un país se usa nach: nach Berlin, nach Spanien.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2162a44dca",
+   "es": "Usas sein con los verbos de movimiento: ich bin gefahren, wir sind gegangen.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bc82923df5",
+   "es": "Dices adónde fuiste con nach + ciudad o país.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "915f5561b5",
+   "es": "¿Qué significa «gegangen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a6caaaa754",
+   "es": "¿Qué significa «der Urlaub»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cf9e0cebb3",
+   "es": "Fui a pie.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich bin zu Fuß gegangen."
+  },
+  {
+   "id": "ae815de566",
+   "es": "gehen es un verbo de movimiento: Perfekt con sein → ich bin gegangen.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "bin"
+  },
+  {
+   "id": "7721219457",
+   "es": "El verano pasado nos fuimos de vacaciones.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Letzten Sommer sind wir in den Urlaub gefahren."
+  },
+  {
+   "id": "8654248570",
+   "es": "Irse de vacaciones: in den Urlaub fahren → wir sind gefahren.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "gefahren"
+  },
+  {
+   "id": "b943abbef9",
+   "es": "El sábado fui a Berlín (en tren o en coche).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Am Samstag bin ich nach Berlin gefahren."
+  },
+  {
+   "id": "170e765202",
+   "es": "Ayer fuimos a Hamburgo (en coche).",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Gestern sind wir nach Hamburg gefahren."
+  },
+  {
+   "id": "5210449223",
+   "es": "¿Ayer manejaste? (Responde que no, que fuiste a pie.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Bist du gestern Auto gefahren?"
+  },
+  {
+   "id": "75bba3618e",
+   "es": "Vor zwei Jahren",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "444aecd672",
+   "es": "Decir cuándo viajaste con vor y cuándo llegaste.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c6f5c53501",
+   "es": "Vor + tiempo es nuestro «hace»: vor zwei Jahren (hace dos años), vor einer Woche (hace una semana). Fliegen y kommen también van con sein: ich bin geflogen, er ist gekommen. Ankommen (llegar) es separable: en el participio, ge- va en el medio: angekommen. La pregunta típica: Wann bist du angekommen?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b0d9435836",
+   "es": "Hace dos años volé a España.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Vor zwei Jahren bin ich nach Spanien geflogen."
+  },
+  {
+   "id": "09fb0179bf",
+   "es": "Dices hace cuánto con vor: vor zwei Jahren, vor einer Woche.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7329bc5430",
+   "es": "Usas geflogen, gekommen y angekommen con sein.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1deae27df9",
+   "es": "¿Qué significa «geflogen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "adf073d918",
+   "es": "¿Qué significa «vor zwei Jahren»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e5c18a3e1c",
+   "es": "hace dos años",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "vor zwei Jahren"
+  },
+  {
+   "id": "a6703019e0",
+   "es": "dentro de dos años",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1c346aab39",
+   "es": "tiene dos años",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8e20175900",
+   "es": "cada dos años",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0deb529a9e",
+   "es": "Vor + tiempo es «hace»: vor zwei Jahren = hace dos años.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vor zwei Jahren"
+  },
+  {
+   "id": "806a95a140",
+   "es": "hace una semana",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "vor einer Woche"
+  },
+  {
+   "id": "c9e4931724",
+   "es": "El tren llegó a las ocho.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Der Zug ist um acht Uhr angekommen."
+  },
+  {
+   "id": "e4e2ec8c13",
+   "es": "Llegar es ankommen; el participio lleva ge- en el medio: angekommen.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "angekommen"
+  },
+  {
+   "id": "4cb62a5583",
+   "es": "Hace tres años volé a Argentina.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich bin vor drei Jahren nach Argentinien geflogen."
+  },
+  {
+   "id": "4e973d4c44",
+   "es": "«Hace» + tiempo: vor einer Woche.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vor"
+  },
+  {
+   "id": "2ef2dd22f6",
+   "es": "¿Cuándo llegaste a casa?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wann bist du nach Hause gekommen?"
+  },
+  {
+   "id": "31acb853d7",
+   "es": "Hace dos años volé a Alemania.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Vor zwei Jahren bin ich nach Deutschland geflogen."
+  },
+  {
+   "id": "86347b7fb7",
+   "es": "¿Cuándo llegaste? (Responde que llegaste hace una hora.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wann bist du angekommen?"
+  },
+  {
+   "id": "86847df312",
+   "es": "Am Meer, in den Bergen",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "afad235329",
+   "es": "Contar dónde estuviste de vacaciones y cuánto te quedaste.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f2e5605bdc",
+   "es": "Das Meer es el mar; der Strand, la playa, y der Berg, la montaña (en plural, die Berge). Para decir adónde: ans Meer, zum Strand, in die Berge. Bleiben (quedarse) también va con sein, aunque no haya movimiento: ich bin geblieben. En español «me quedé»; en alemán, ich bin geblieben.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "351f909272",
+   "es": "Nos quedamos dos semanas en el mar.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Wir sind zwei Wochen am Meer geblieben."
+  },
+  {
+   "id": "dd0ff0c1b8",
+   "es": "Nombras lugares de vacaciones: das Meer, der Strand, der Berg.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f6a73e78f1",
+   "es": "Dices que te quedaste con ich bin geblieben.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "948f87c562",
+   "es": "¿Qué significa «das Meer»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6410041678",
+   "es": "¿Qué significa «geblieben»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "786f8dae20",
+   "es": "El domingo me quedé en casa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Am Sonntag bin ich zu Hause geblieben."
+  },
+  {
+   "id": "ae781cbf26",
+   "es": "bleiben va con sein aunque no haya movimiento: ich bin geblieben.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "bin"
+  },
+  {
+   "id": "740f099a61",
+   "es": "Lena y Paul se cuentan sus vacaciones de verano.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u2-sommer"
+  },
+  {
+   "id": "c3651f7763",
+   "es": "¿Cuánto tiempo se quedó Paul en el mar?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u2-sommer"
+  },
+  {
+   "id": "8aa0b6b2a9",
+   "es": "Dos semanas.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u2-sommer"
+  },
+  {
+   "id": "cec4c68aa7",
+   "es": "Una semana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "36c88ba5d4",
+   "es": "Dos días.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1eaf6c8076",
+   "es": "Un mes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1763cdcd90",
+   "es": "Paul dice «Wir sind zwei Wochen am Meer geblieben».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u2-sommer"
+  },
+  {
+   "id": "bd74c0ebe8",
+   "es": "¿Adónde fue Lena?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u2-sommer"
+  },
+  {
+   "id": "c3fb1606e9",
+   "es": "A la montaña, en Austria, con su hermana.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u2-sommer"
+  },
+  {
+   "id": "da65afc6aa",
+   "es": "Al mar, en España.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b7597e8c3e",
+   "es": "A la playa con Paul.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "81544ea000",
+   "es": "A Berlín con sus padres.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f2f57117f7",
+   "es": "Lena cuenta «Ich bin mit meiner Schwester in die Berge gefahren, nach Österreich».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u2-sommer"
+  },
+  {
+   "id": "3d3cc8e6d4",
+   "es": "El fin de semana pasado fuimos a la montaña.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Letztes Wochenende sind wir in die Berge gefahren."
+  },
+  {
+   "id": "0b71e9f638",
+   "es": "¿Te quedaste en casa? (Responde que no, que fuiste a la playa.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Bist du zu Hause geblieben?"
+  },
+  {
+   "id": "d421062025",
+   "es": "Die Reise ins Ausland",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a35c8a84df",
+   "es": "Hablar del viaje, la maleta y el extranjero.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "985b2b7075",
+   "es": "Die Reise es el viaje; der Koffer, la maleta. Das Ausland es «el extranjero»: ins Ausland (al extranjero, con movimiento) e im Ausland (en el extranjero). Ojo con el género: der Koffer es masculino, aunque «maleta» sea femenino. Para desear buen viaje se dice gute Reise!",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f03bffa0c2",
+   "es": "Mi maleta no llegó.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mein Koffer ist nicht angekommen."
+  },
+  {
+   "id": "80c0c50be5",
+   "es": "Hablas del viaje con die Reise, der Koffer y das Ausland.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "83f12ab8d9",
+   "es": "Distingues ins Ausland (adónde) e im Ausland (dónde).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "25f253ec39",
+   "es": "¿Qué significa «die Reise»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "72e642b202",
+   "es": "¿Qué significa «der Koffer»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8aee7af1c2",
+   "es": "El año pasado viajé al extranjero.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Letztes Jahr bin ich ins Ausland gefahren."
+  },
+  {
+   "id": "ac0807eb4d",
+   "es": "Hicimos un viaje al extranjero.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wir haben eine Reise ins Ausland gemacht."
+  },
+  {
+   "id": "ffbff5f6f7",
+   "es": "Anna le escribe a Lukas desde Roma.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u2-koffer"
+  },
+  {
+   "id": "ddd452e0eb",
+   "es": "¿Qué problema tuvo Anna?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u2-koffer"
+  },
+  {
+   "id": "110cf6acef",
+   "es": "Su maleta no llegó.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u2-koffer"
+  },
+  {
+   "id": "31d59a25e6",
+   "es": "Perdió el tren.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "07300c5ac6",
+   "es": "No tiene hotel.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1d03223d52",
+   "es": "Llegó tarde a Roma.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a844c5b197",
+   "es": "Anna escribe «Aber mein Koffer ist nicht angekommen».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u2-koffer"
+  },
+  {
+   "id": "043b50da98",
+   "es": "¿Qué hizo Anna hoy?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u2-koffer"
+  },
+  {
+   "id": "7512aa5f95",
+   "es": "Compró un pantalón y una camisa.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u2-koffer"
+  },
+  {
+   "id": "e47b323dda",
+   "es": "Visitó un museo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bf70c2c199",
+   "es": "Volvió a casa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f6672efd04",
+   "es": "Compró una maleta nueva.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "09f1a55c2b",
+   "es": "Escribe «Heute habe ich eine Hose und ein Hemd gekauft»: no tiene su ropa.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u2-koffer"
+  },
+  {
+   "id": "e2759faef0",
+   "es": "¿Cuándo viajaste al extranjero? (Responde: hace un año.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wann bist du ins Ausland gefahren?"
+  },
+  {
+   "id": "7993aae677",
+   "es": "Was hast du besichtigt?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "13f6ee0117",
+   "es": "Contar qué visitaste y armar el relato completo de un viaje.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a7338bc849",
+   "es": "Besichtigen es visitar un lugar (un museo, una ciudad); besuchen, visitar a una persona. Como no es movimiento, va con haben y su participio no lleva ge-: wir haben das Museum besichtigt. En un mismo relato se mezclan los dos auxiliares: Wir sind nach Köln gefahren und haben das Museum besichtigt.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7315f0ab34",
+   "es": "Fui a Colonia y visité a mi abuela.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich bin nach Köln gefahren und habe meine Oma besucht."
+  },
+  {
+   "id": "6f6080bb4c",
+   "es": "Usas besichtigen para lugares y besuchen para personas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "841b2e18a2",
+   "es": "Eliges haben o sein según el verbo en un mismo relato.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b2ff84d373",
+   "es": "Jonas se encuentra con Sophie después de sus vacaciones.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u2-wien"
+  },
+  {
+   "id": "609241bb98",
+   "es": "¿Cuándo volvió Sophie?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u2-wien"
+  },
+  {
+   "id": "88fedaded4",
+   "es": "Ayer por la noche.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u2-wien"
+  },
+  {
+   "id": "1fde3700ec",
+   "es": "Hace una semana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fb26faabae",
+   "es": "Hoy a la mañana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ea33ac99a1",
+   "es": "Todavía no volvió.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "18aff3b38e",
+   "es": "Jonas pregunta «Wann bist du angekommen?» y ella responde «Gestern Abend».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u2-wien"
+  },
+  {
+   "id": "ba94c54f0d",
+   "es": "¿Qué hizo el hermano de Sophie?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u2-wien"
+  },
+  {
+   "id": "a026065ec6",
+   "es": "Se quedó en Viena: ahora trabaja allí.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u2-wien"
+  },
+  {
+   "id": "887638e8d9",
+   "es": "Volvió con Sophie.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bee40fd905",
+   "es": "Voló a Viena ayer.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "aafe0e6e4e",
+   "es": "Sophie dice «Er ist in Wien geblieben. Er arbeitet jetzt dort!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u2-wien"
+  },
+  {
+   "id": "cbc675c813",
+   "es": "¿Qué significa «besichtigen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e702f3b939",
+   "es": "quedarse",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d941605f11",
+   "es": "Visitamos el museo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wir haben das Museum besichtigt."
+  },
+  {
+   "id": "75838ca4cc",
+   "es": "besichtigen → besichtigt, sin ge- (como besuchen → besucht).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "besichtigt"
+  },
+  {
+   "id": "b5134a1356",
+   "es": "Ayer visitamos el museo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Gestern haben wir das Museum besichtigt."
+  },
+  {
+   "id": "2564c160f5",
+   "es": "besichtigen no es un verbo de movimiento: va con haben.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "haben"
+  },
+  {
+   "id": "ccc3f54ed1",
+   "es": "Hace un año volamos a España.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vor einem Jahr sind wir nach Spanien geflogen."
+  },
+  {
+   "id": "bd3119fdef",
+   "es": "El verano pasado fuimos a Alemania y visitamos Berlín.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Letzten Sommer sind wir nach Deutschland gefahren und haben Berlin besichtigt."
+  },
+  {
+   "id": "5bcd7c7409",
+   "es": "¿Qué hiciste en las vacaciones? (Responde que fuiste al mar.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was hast du im Urlaub gemacht?"
+  }
+ ],
+ "stimuli": {
+  "de.stim.a2-u2-sommer": {
+   "setting": "Lena y Paul se cuentan sus vacaciones de verano.",
+   "lines": [
+    "Lena: Hallo, Paul! Wo hast du Urlaub gemacht?",
+    "Paul: Ich bin mit meinen Eltern nach Spanien geflogen. Wir sind zwei Wochen am Meer geblieben.",
+    "Lena: Schön! Seid ihr oft zum Strand gegangen?",
+    "Paul: Ja, immer! Und du?",
+    "Lena: Ich bin mit meiner Schwester in die Berge gefahren, nach Österreich. Wir sind viel zu Fuß gegangen."
+   ]
+  },
+  "de.stim.a2-u2-koffer": {
+   "setting": "Anna le escribe a Lukas desde Roma.",
+   "lines": [
+    "Hallo, Lukas!",
+    "Gestern bin ich in Rom angekommen. Es ist meine erste Reise ins Ausland!",
+    "Aber mein Koffer ist nicht angekommen.",
+    "Heute habe ich eine Hose und ein Hemd gekauft.",
+    "Bis bald, Anna"
+   ]
+  },
+  "de.stim.a2-u2-wien": {
+   "setting": "Jonas se encuentra con Sophie después de sus vacaciones.",
+   "lines": [
+    "Jonas: Hallo, Sophie! Wann bist du angekommen?",
+    "Sophie: Gestern Abend. Wir sind vor einer Woche nach Wien geflogen.",
+    "Jonas: Und was habt ihr gemacht?",
+    "Sophie: Wir haben ein Museum besichtigt und viel Kaffee getrunken. Ich habe auch Schuhe gekauft.",
+    "Jonas: Und dein Bruder?",
+    "Sophie: Er ist in Wien geblieben. Er arbeitet jetzt dort!"
+   ]
+  }
+ }
+}

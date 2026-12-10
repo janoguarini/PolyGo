@@ -1,0 +1,1510 @@
+{
+ "unit": "b1-u11",
+ "level": "B1",
+ "titleTarget": "Meinungen und Diskussionen",
+ "strings": [
+  {
+   "id": "73990545c0",
+   "es": "Opinar y discutir",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Meinungen und Diskussionen"
+  },
+  {
+   "id": "15584ef8b7",
+   "es": "Comparar ventajas y desventajas, dar razones, estar a favor o en contra, dar la razón o contradecir y proponer algo con cortesía: obwohl, einerseits … andererseits, zwar … aber, Wäre es nicht besser …?",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "3fbaf2a0b9",
+   "es": "Puedes comparar ventajas y desventajas, defender tu punto de vista con razones, dar la razón o contradecir y proponer algo con cortesía en una discusión.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "d1463bbd19",
+   "es": "obwohl · einerseits … andererseits · zwar … aber · Wäre es nicht besser …?",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "22b84fc3de",
+   "es": "Obwohl (aunque) introduce una subordinada: el verbo va al final (obwohl es regnet). Si la frase empieza con obwohl, la principal empieza con el verbo: obwohl es regnet, gehen wir in den Park. Einerseits … andererseits (por un lado … por otro) y zwar … aber (es cierto que … pero) ordenan los argumentos; einerseits, andererseits y zwar, si van primero, llevan el verbo justo después (einerseits ist die Stadt schön …); zwar también puede ir después del verbo (die Wohnung ist zwar klein, aber …). Zustimmen y widersprechen van con dativo: ich stimme dir zu, ich muss Ihnen widersprechen. Para proponer algo con cortesía se usa el Konjunktiv II: Wäre es nicht besser, … zu …? Könnten wir …?",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "cfd346f281",
+   "es": "Aunque llueve, vamos al parque.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Obwohl es regnet, gehen wir in den Park."
+  },
+  {
+   "id": "9758ddf89a",
+   "es": "Por un lado la ciudad es linda; por otro, es muy cara.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Einerseits ist die Stadt schön, andererseits ist sie sehr teuer."
+  },
+  {
+   "id": "de540ef72b",
+   "es": "¿No sería mejor ir en tren?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Wäre es nicht besser, mit dem Zug zu fahren?"
+  },
+  {
+   "id": "d320086613",
+   "es": "a pesar de que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "obwohl"
+  },
+  {
+   "id": "8c0858af6b",
+   "es": "por un lado",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "einerseits"
+  },
+  {
+   "id": "e54b8bcc72",
+   "es": "por una parte",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "einerseits"
+  },
+  {
+   "id": "3cb0b60b56",
+   "es": "por otro lado",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "andererseits"
+  },
+  {
+   "id": "990d509cdd",
+   "es": "por otra parte",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "andererseits"
+  },
+  {
+   "id": "ae706b5716",
+   "es": "El pueblo es lindo. Por otro lado, ahí no hay trabajo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das Dorf ist schön. Andererseits gibt es dort keine Arbeit."
+  },
+  {
+   "id": "f9089105bb",
+   "es": "es cierto que",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "zwar"
+  },
+  {
+   "id": "e8198312c2",
+   "es": "si bien",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "zwar"
+  },
+  {
+   "id": "ef7d3e0c9b",
+   "es": "Es cierto que el apartamento es pequeño, pero es barato.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Die Wohnung ist zwar klein, aber sie ist billig."
+  },
+  {
+   "id": "8b6af852f9",
+   "es": "la ventaja",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Vorteil"
+  },
+  {
+   "id": "14622e46c8",
+   "es": "Una gran ventaja: el aire es mejor.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ein großer Vorteil: Die Luft ist besser."
+  },
+  {
+   "id": "737f03689b",
+   "es": "la desventaja",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Nachteil"
+  },
+  {
+   "id": "1abd11eae0",
+   "es": "La desventaja es que el apartamento es muy caro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Der Nachteil ist: Die Wohnung ist sehr teuer."
+  },
+  {
+   "id": "95f5aa92cb",
+   "es": "la razón",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Grund"
+  },
+  {
+   "id": "a49bf0aecb",
+   "es": "el motivo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Grund"
+  },
+  {
+   "id": "0356583973",
+   "es": "¿Cuál es la razón? — No tengo tiempo.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Was ist der Grund? — Ich habe keine Zeit."
+  },
+  {
+   "id": "e832263a65",
+   "es": "convencer",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "überzeugen"
+  },
+  {
+   "id": "917652bf49",
+   "es": "La solución no me convence.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Die Lösung überzeugt mich nicht."
+  },
+  {
+   "id": "aa4251b944",
+   "es": "convencido",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "überzeugt"
+  },
+  {
+   "id": "c6e6701917",
+   "es": "convencida",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "überzeugt"
+  },
+  {
+   "id": "4a753173fe",
+   "es": "No estoy convencido.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Ich bin nicht überzeugt."
+  },
+  {
+   "id": "989ba1bae4",
+   "es": "estar de acuerdo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "zustimmen"
+  },
+  {
+   "id": "c1967285a1",
+   "es": "dar la razón",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "zustimmen"
+  },
+  {
+   "id": "38a5a82769",
+   "es": "Estoy de acuerdo contigo.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ich stimme dir zu."
+  },
+  {
+   "id": "537534e07b",
+   "es": "contradecir",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "widersprechen"
+  },
+  {
+   "id": "adf7413eb3",
+   "es": "Tengo que contradecirte.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Ich muss dir widersprechen."
+  },
+  {
+   "id": "be05c05d51",
+   "es": "afirmar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "behaupten"
+  },
+  {
+   "id": "6fd9a6027e",
+   "es": "sostener",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "behaupten"
+  },
+  {
+   "id": "0264c410ad",
+   "es": "Mi hermano afirma que nunca está enfermo.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Mein Bruder behauptet, dass er nie krank ist."
+  },
+  {
+   "id": "f32e1ee366",
+   "es": "en realidad",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "eigentlich"
+  },
+  {
+   "id": "d5d20a3cd2",
+   "es": "en principio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "eigentlich"
+  },
+  {
+   "id": "00b7f43204",
+   "es": "En realidad quería quedarme en casa.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Eigentlich wollte ich zu Hause bleiben."
+  },
+  {
+   "id": "98bf7aa3f7",
+   "es": "a favor",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "dafür"
+  },
+  {
+   "id": "2a761d44c6",
+   "es": "Estoy a favor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich bin dafür."
+  },
+  {
+   "id": "399dcd08d8",
+   "es": "en contra",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "dagegen"
+  },
+  {
+   "id": "af27afb9b4",
+   "es": "Mi hermano está en contra.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mein Bruder ist dagegen."
+  },
+  {
+   "id": "53346eaf75",
+   "es": "el punto de vista",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "die Ansicht"
+  },
+  {
+   "id": "cda697dc75",
+   "es": "Desde mi punto de vista, eso no tiene sentido.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Meiner Ansicht nach ist das nicht sinnvoll."
+  },
+  {
+   "id": "72f92eebbb",
+   "es": "sensato",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "sinnvoll"
+  },
+  {
+   "id": "b1c35e1761",
+   "es": "que tiene sentido",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sinnvoll"
+  },
+  {
+   "id": "1aa32edce3",
+   "es": "útil",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sinnvoll"
+  },
+  {
+   "id": "9be7c3f33c",
+   "es": "Me parece muy sensato.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich finde das sehr sinnvoll."
+  },
+  {
+   "id": "5c4fcfef1b",
+   "es": "Vorteile und Nachteile",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "001b89f82d",
+   "es": "Comparar ventajas y desventajas con einerseits … andererseits.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "097833fabf",
+   "es": "Der Vorteil es la ventaja; der Nachteil, la desventaja. Einerseits … andererseits (por un lado … por otro) ordena los argumentos. Si van primero, el verbo va justo después: einerseits ist die Stadt schön, andererseits ist sie teuer. Sinnvoll es «sensato, que tiene sentido»: ich finde das sinnvoll.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "12835544e0",
+   "es": "Puedes nombrar ventajas y desventajas con der Vorteil y der Nachteil.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "68e9fccbb7",
+   "es": "Puedes comparar dos lados de un tema con einerseits … andererseits.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "66561cac34",
+   "es": "¿Qué significa «der Vorteil»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "21baca8241",
+   "es": "¿Qué significa «sinnvoll»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8d9116aac0",
+   "es": "Por un lado la ciudad es linda; por otro, es cara.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Einerseits ist die Stadt schön, andererseits ist sie teuer."
+  },
+  {
+   "id": "9c80d1f00d",
+   "es": "Einerseits ocupa el primer lugar: el verbo va justo después y el sujeto, detrás (einerseits ist die Stadt …).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ist"
+  },
+  {
+   "id": "5cda08e8ea",
+   "es": "Una desventaja de la ciudad: los apartamentos son muy caros.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ein Nachteil der Stadt: Die Wohnungen sind sehr teuer."
+  },
+  {
+   "id": "7cf7a40919",
+   "es": "Moritz escribe en un foro de vecinos de Friburgo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u11-forum"
+  },
+  {
+   "id": "641045af5a",
+   "es": "¿Qué ventaja ve Moritz en el plan de la ciudad?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u11-forum"
+  },
+  {
+   "id": "e2d41c4cd6",
+   "es": "Que los niños pueden jugar en la calle.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u11-forum"
+  },
+  {
+   "id": "94f8c715ff",
+   "es": "Que las tiendas van a tener más clientes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3352b8c596",
+   "es": "Que las personas mayores pueden ir en auto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f959a61594",
+   "es": "Que los apartamentos van a ser más baratos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "297cfdada3",
+   "es": "Moritz escribe «Ein großer Vorteil: Die Kinder können auf der Straße spielen». También dice que el aire va a ser mejor.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u11-forum"
+  },
+  {
+   "id": "79d0271be7",
+   "es": "¿Para quiénes es el plan una desventaja, según Moritz?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u11-forum"
+  },
+  {
+   "id": "c92be0300b",
+   "es": "Para las personas mayores y para las tiendas.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u11-forum"
+  },
+  {
+   "id": "3168815235",
+   "es": "Para los niños y las familias.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "18d10a59e5",
+   "es": "Para los que van en bicicleta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f0aa6751c5",
+   "es": "Para nadie: sólo ve ventajas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ab96d29a69",
+   "es": "Escribe «Andererseits ist es ein Nachteil für alte Leute» y que las tiendas tienen miedo de tener menos clientes.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u11-forum"
+  },
+  {
+   "id": "4f081b982a",
+   "es": "Una ventaja es que se puede ir a pie.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ein Vorteil ist, dass man zu Fuß gehen kann."
+  },
+  {
+   "id": "46a01c2a82",
+   "es": "¿Tiene sentido ir en bicicleta? (Responde que sí, que te parece muy sensato.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ist es sinnvoll, mit dem Fahrrad zu fahren?"
+  },
+  {
+   "id": "8e9dea99a3",
+   "es": "Obwohl…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "397067456b",
+   "es": "Dar razones y decir «aunque» con obwohl.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a8458a8de2",
+   "es": "Obwohl (aunque) introduce una subordinada: el verbo va al final, como con weil y dass: ich gehe zur Arbeit, obwohl ich krank bin. Si la frase empieza con obwohl, la principal empieza con el verbo: obwohl es regnet, gehen wir in den Park. Compara con trotzdem (A2): es regnet. Trotzdem gehen wir … Der Grund es la razón; eigentlich, «en realidad, en principio».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c0697dd7ac",
+   "es": "Puedes decir «aunque» con obwohl y el verbo al final.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "db7323d714",
+   "es": "Puedes preguntar y dar la razón de algo con der Grund y eigentlich.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d120a34505",
+   "es": "¿Qué significa «obwohl»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "07d8bfc993",
+   "es": "¿Qué significa «eigentlich»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "afd3888bd2",
+   "es": "Si la frase empieza con obwohl, la principal empieza con el verbo: …, gehen wir in den Park.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "gehen wir"
+  },
+  {
+   "id": "0319a0806c",
+   "es": "Voy a trabajar aunque estoy enfermo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich gehe zur Arbeit, obwohl ich krank bin."
+  },
+  {
+   "id": "9efde39b52",
+   "es": "Obwohl manda el verbo al final: …, obwohl ich krank bin.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "bin"
+  },
+  {
+   "id": "d764f54185",
+   "es": "Nina y Jonas trabajan en la misma empresa de Stuttgart.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u11-homeoffice"
+  },
+  {
+   "id": "add9adadd9",
+   "es": "¿Por qué Jonas prefiere trabajar desde casa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u11-homeoffice"
+  },
+  {
+   "id": "b13c081bf6",
+   "es": "Porque vive lejos: en tren tarda una hora hasta la oficina.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u11-homeoffice"
+  },
+  {
+   "id": "ad66119e12",
+   "es": "Porque no le gusta su oficina.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e32db6d5a8",
+   "es": "Porque en casa tiene una computadora mejor.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "718d64d226",
+   "es": "Porque no se lleva bien con sus colegas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "16c2d07bff",
+   "es": "Jonas dice «Obwohl ich mein Büro mag …» y da la razón: «Mit dem Zug brauche ich eine Stunde ins Büro».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u11-homeoffice"
+  },
+  {
+   "id": "5db884ed4b",
+   "es": "¿Por qué a Nina le gusta ir a la oficina?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u11-homeoffice"
+  },
+  {
+   "id": "679deef62c",
+   "es": "Porque ve a sus colegas y almuerzan juntos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u11-homeoffice"
+  },
+  {
+   "id": "ec2cac87b7",
+   "es": "Porque vive muy cerca de la oficina.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d4fdd5f682",
+   "es": "Porque en casa no tiene internet.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7bddc601a6",
+   "es": "Porque su jefe se lo pide.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "50ee9eb861",
+   "es": "Nina dice «Hier sehe ich meine Kollegen, und mittags essen wir zusammen», aunque la oficina también le queda lejos («obwohl es auch weit ist»).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u11-homeoffice"
+  },
+  {
+   "id": "8c2b1c7aae",
+   "es": "Aunque es caro, compro el libro.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Obwohl es teuer ist, kaufe ich das Buch."
+  },
+  {
+   "id": "b656d84e08",
+   "es": "¿Por qué no vienes? (Responde que en realidad no tienes tiempo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Warum kommst du nicht mit?"
+  },
+  {
+   "id": "640f3b894e",
+   "es": "Ich bin dafür!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2d527768e8",
+   "es": "Estar a favor o en contra, dar la razón o contradecir.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "fca8b73fa8",
+   "es": "Ich bin dafür es «estoy a favor»; ich bin dagegen, «estoy en contra». Meiner Ansicht nach funciona como meiner Meinung nach: el verbo va justo después. Zustimmen (estar de acuerdo, dar la razón) y widersprechen (contradecir) van con dativo: ich stimme dir zu (zustimmen es separable: el zu va al final), ich muss dir widersprechen.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ad01d57a5b",
+   "es": "Yo estoy a favor, pero mi hermano está en contra.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich bin dafür, aber mein Bruder ist dagegen."
+  },
+  {
+   "id": "a6db11bdfe",
+   "es": "Puedes decir si estás a favor o en contra con ich bin dafür / dagegen.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ef8f2a1795",
+   "es": "Puedes dar la razón con ich stimme dir zu o contradecir con ich muss dir widersprechen.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "085af4b9c5",
+   "es": "¿Qué significa «die Ansicht»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "edb256069f",
+   "es": "¿Nada de autos en el casco antiguo? Estoy a favor: el aire va a ser mejor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Keine Autos in der Altstadt? Ich bin dafür: Die Luft wird besser."
+  },
+  {
+   "id": "30849c7721",
+   "es": "Estoy de acuerdo contigo: es una buena solución.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich stimme dir zu: Das ist eine gute Lösung."
+  },
+  {
+   "id": "05f6cd4198",
+   "es": "Zustimmen es separable: ich stimme dir zu (el zu va al final).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "stimme"
+  },
+  {
+   "id": "48b217bd9c",
+   "es": "Meiner Ansicht nach ocupa el primer lugar: el verbo (ist) va justo después.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ist"
+  },
+  {
+   "id": "a773dcf433",
+   "es": "Lukas y Sara van a una escuela de Zúrich, que quiere cambiar una regla.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u11-diskussion"
+  },
+  {
+   "id": "04c5c5ec67",
+   "es": "¿Qué opina Sara de prohibir los celulares en la escuela?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u11-diskussion"
+  },
+  {
+   "id": "fa9e114265",
+   "es": "Está a favor: cree que así aprenden más.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u11-diskussion"
+  },
+  {
+   "id": "b2b87c4427",
+   "es": "Está en contra: con el celular aprenden inglés.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "363d81aa66",
+   "es": "No le interesa el tema.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e320eadb0d",
+   "es": "Cree que los profesores también juegan.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "071bda06c7",
+   "es": "Sara dice «Ich bin dafür. Meiner Ansicht nach lernen wir dann mehr».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u11-diskussion"
+  },
+  {
+   "id": "adc921ec38",
+   "es": "¿En qué terminan de acuerdo Lukas y Sara?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u11-diskussion"
+  },
+  {
+   "id": "c16eaa1d87",
+   "es": "En usar los celulares sólo después de la escuela.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u11-diskussion"
+  },
+  {
+   "id": "82a477218f",
+   "es": "En prohibir los celulares también en casa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f869f2ca05",
+   "es": "En usar el celular sólo para aprender inglés.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e6eab07ffa",
+   "es": "En no cambiar nada.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f27f284543",
+   "es": "Lukas primero la contradice («Ich muss dir widersprechen»), pero después le da la razón y propone «Handys nur nach der Schule»; Sara está de acuerdo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u11-diskussion"
+  },
+  {
+   "id": "1d7d3b6307",
+   "es": "Nada de celulares en la escuela. ¿Estás a favor o en contra? (Responde que estás en contra.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Keine Handys in der Schule. Bist du dafür oder dagegen?"
+  },
+  {
+   "id": "864c80b9d3",
+   "es": "Zwar …, aber …",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e17061aea2",
+   "es": "Conceder algo y contradecirlo con zwar … aber; afirmar y convencer.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3ddc8a32b6",
+   "es": "Zwar … aber (es cierto que … pero) concede algo y después lo contradice: die Wohnung ist zwar klein, aber sie ist billig. Si zwar va primero, el verbo va justo después: zwar ist die Wohnung klein, aber … Behaupten (afirmar, sostener) se usa cuando no sabemos si es verdad: er behauptet, dass … Überzeugen es convencer (das überzeugt mich nicht); überzeugt, convencido (ich bin nicht überzeugt).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6efb651a5e",
+   "es": "Puedes conceder algo y contradecirlo con zwar … aber.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "18131c033c",
+   "es": "Puedes decir qué te convence y qué no con überzeugen y überzeugt.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "98bbe2c6e2",
+   "es": "¿Qué significa «behaupten»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "58d99c73eb",
+   "es": "Es cierto que el hotel es caro, pero es muy lindo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Das Hotel ist zwar teuer, aber es ist sehr schön."
+  },
+  {
+   "id": "d10d494b92",
+   "es": "Afirma que nunca está enfermo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Er behauptet, dass er nie krank ist."
+  },
+  {
+   "id": "a33c2f8692",
+   "es": "Katrin le escribe al diario de su ciudad después de leer un artículo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u11-leserbrief"
+  },
+  {
+   "id": "608ef11f95",
+   "es": "¿Qué afirma el diario, según Katrin?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u11-leserbrief"
+  },
+  {
+   "id": "2a6f960b74",
+   "es": "Que la semana de cuatro días resuelve muchos problemas.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u11-leserbrief"
+  },
+  {
+   "id": "87c0d13377",
+   "es": "Que la semana de cuatro días es una mala idea.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1c89643f1b",
+   "es": "Que la gente trabaja demasiado poco.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c8b9059066",
+   "es": "Que las empresas no quieren la semana de cuatro días.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e647975f68",
+   "es": "Katrin escribe «Die Zeitung behauptet, die Vier-Tage-Woche sei die Lösung für viele Probleme».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u11-leserbrief"
+  },
+  {
+   "id": "a0ab25375d",
+   "es": "¿Qué piensa Katrin después de probarlo un año?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u11-leserbrief"
+  },
+  {
+   "id": "71b25fc7c8",
+   "es": "Ya no está convencida: tienen menos días, pero no menos trabajo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u11-leserbrief"
+  },
+  {
+   "id": "955289a602",
+   "es": "Está más convencida que antes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d4cb191791",
+   "es": "Quiere trabajar cinco días por semana y menos horas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1783071c43",
+   "es": "Siempre estuvo en contra.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0a22c34d47",
+   "es": "Escribe «Eigentlich war ich dafür, aber jetzt bin ich nicht mehr überzeugt» y «Zwar haben die Mitarbeiter dann mehr Freizeit, aber sie haben nicht weniger Arbeit».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u11-leserbrief"
+  },
+  {
+   "id": "d85c1eb4fc",
+   "es": "Es cierto que la ciudad es cara, pero es muy linda.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Die Stadt ist zwar teuer, aber sie ist sehr schön."
+  },
+  {
+   "id": "f9a176fea6",
+   "es": "Wäre es nicht besser…?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "074060a479",
+   "es": "Proponer algo con cortesía en una discusión y repasar la unidad.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "67a6a2880d",
+   "es": "En una discusión, para proponer algo sin imponerlo se usa el Konjunktiv II: Wäre es nicht besser, … zu …? (¿no sería mejor …?) con el infinitivo con zu al final; Könnten wir …? (¿podríamos …?) con el infinitivo al final. Suena más amable que «Wir machen das im Juni!».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "731fe0a66a",
+   "es": "¿Podríamos hacer la fiesta en junio?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Könnten wir das Fest im Juni machen?"
+  },
+  {
+   "id": "cfcc876cda",
+   "es": "Puedes proponer algo con cortesía con Wäre es nicht besser, … zu …? y Könnten wir …?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d08ba6d172",
+   "es": "Puedes discutir un plan: dar razones, conceder y convencer.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5a80365720",
+   "es": "Stefan y Julia organizan la fiesta de verano de su club en Graz.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u11-sitzung"
+  },
+  {
+   "id": "0d80da8020",
+   "es": "Stefan",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.b1-u11-sitzung"
+  },
+  {
+   "id": "7d1c2fd948",
+   "es": "¿Por qué Julia propone hacer la fiesta en junio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u11-sitzung"
+  },
+  {
+   "id": "98bb3da181",
+   "es": "Porque en julio mucha gente está de vacaciones.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u11-sitzung"
+  },
+  {
+   "id": "4595fe3eec",
+   "es": "Porque en julio llueve mucho.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9d19e56c32",
+   "es": "Porque en junio el restaurante es más barato.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eda59e1c3d",
+   "es": "Porque en junio es su cumpleaños.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a86c73c07f",
+   "es": "Julia dice «Wäre es nicht besser, das Fest im Juni zu machen? Im Juli sind viele im Urlaub».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u11-sitzung"
+  },
+  {
+   "id": "6a06476c89",
+   "es": "¿Cómo deciden al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u11-sitzung"
+  },
+  {
+   "id": "69b83412b7",
+   "es": "Con una encuesta en el club.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u11-sitzung"
+  },
+  {
+   "id": "5ede41a556",
+   "es": "Stefan decide solo: en el parque.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fc7c2dcb22",
+   "es": "Hacen la fiesta en el restaurante de Paul.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "75af2dc584",
+   "es": "No hacen fiesta este año.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3128c76b3e",
+   "es": "Julia propone «Dann machen wir eine Umfrage im Verein» y Stefan responde «Einverstanden! Du hast mich überzeugt».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u11-sitzung"
+  },
+  {
+   "id": "0fed3f7a3f",
+   "es": "¿Qué significa «Wäre es nicht besser?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e5b57feddf",
+   "es": "¿No sería mejor?",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "Wäre es nicht besser?"
+  },
+  {
+   "id": "5be5808147",
+   "es": "¿No es mejor?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f18d799885",
+   "es": "¿No era mejor?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7bab491c0e",
+   "es": "¿No va a ser mejor?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8302aaa227",
+   "es": "Wäre es nicht besser …? es el Konjunktiv II de sein: «¿no sería mejor …?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Wäre es nicht besser?"
+  },
+  {
+   "id": "c539f9bd7f",
+   "es": "¿Podríamos …? = Könnten wir …? (Konjunktiv II, con diéresis).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Könnten"
+  },
+  {
+   "id": "ef6d6ba2a3",
+   "es": "La encuesta me convenció.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Die Umfrage hat mich überzeugt."
+  },
+  {
+   "id": "462cfeab0d",
+   "es": "¿No sería mejor ir en bicicleta?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Wäre es nicht besser, mit dem Fahrrad zu fahren?"
+  },
+  {
+   "id": "bc8c1542e2",
+   "es": "¿Hacemos la fiesta en el parque? (Propón con cortesía: ¿no sería mejor hacerla en el restaurante?)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sollen wir das Fest im Park machen?"
+  },
+  {
+   "id": "3f167947c9",
+   "es": "Tu opinión en un foro",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "90c42577ec",
+   "es": "Un foro pregunta: «¿Trabajar sólo cuatro días por semana?» (o elige otro tema: autos fuera del centro, celulares en la escuela…). Escribe tu opinión: da una ventaja y una desventaja con einerseits … andererseits, concede algo con zwar … aber u obwohl y di si estás a favor o en contra.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "8e138c2939",
+   "es": "Comparas dos lados con einerseits … andererseits",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "2cee926586",
+   "es": "Concedes algo con zwar … aber u obwohl",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "841e9640f0",
+   "es": "Dices tu posición (ich bin dafür / dagegen, meiner Ansicht nach…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "9d9663f4f3",
+   "es": "Doy al menos una ventaja y una desventaja (einerseits … andererseits, der Vorteil, der Nachteil).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "2439cfe2fe",
+   "es": "Concedo algo con zwar … aber u obwohl (con el verbo al final después de obwohl).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "cff49478ff",
+   "es": "Digo claramente si estoy a favor o en contra y por qué.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "de.stim.b1-u11-forum": {
+   "setting": "Moritz escribe en un foro de vecinos de Friburgo.",
+   "lines": [
+    "Die Stadt Freiburg will keine Autos mehr in der Altstadt.",
+    "Einerseits finde ich das sinnvoll: Die Luft wird besser, und man kann mit dem Fahrrad fahren.",
+    "Ein großer Vorteil: Die Kinder können auf der Straße spielen.",
+    "Andererseits ist es ein Nachteil für alte Leute, weil sie nicht mehr gut zu Fuß sind.",
+    "Auch die Geschäfte haben Angst, dass dann weniger Kunden kommen.",
+    "Was meint ihr? Ist das sinnvoll oder nicht?"
+   ]
+  },
+  "de.stim.b1-u11-homeoffice": {
+   "setting": "Nina y Jonas trabajan en la misma empresa de Stuttgart.",
+   "lines": [
+    "Nina: Jonas, arbeitest du morgen zu Hause?",
+    "Jonas: Ja. Obwohl ich mein Büro mag, arbeite ich lieber zu Hause.",
+    "Nina: Warum? Was ist der Grund?",
+    "Jonas: Ich wohne nicht in Stuttgart. Mit dem Zug brauche ich eine Stunde ins Büro.",
+    "Nina: Das stimmt, das ist weit. Ich komme eigentlich gern ins Büro, obwohl es auch weit ist.",
+    "Jonas: Und warum?",
+    "Nina: Hier sehe ich meine Kollegen, und mittags essen wir zusammen. Das finde ich wichtig."
+   ]
+  },
+  "de.stim.b1-u11-diskussion": {
+   "setting": "Lukas y Sara van a una escuela de Zúrich, que quiere cambiar una regla.",
+   "lines": [
+    "Lukas: Die Schule sagt: Keine Handys mehr in der Schule. Bist du dafür oder dagegen?",
+    "Sara: Ich bin dafür. Meiner Ansicht nach lernen wir dann mehr.",
+    "Lukas: Ich muss dir widersprechen. Mit dem Handy können wir auch lernen, zum Beispiel Englisch.",
+    "Sara: Das stimmt. Aber viele spielen in der Schule nur mit dem Handy.",
+    "Lukas: Ich stimme dir zu. Vielleicht ist das sinnvoll: Handys nur nach der Schule.",
+    "Sara: Super! Dann sind wir einverstanden."
+   ]
+  },
+  "de.stim.b1-u11-leserbrief": {
+   "setting": "Katrin le escribe al diario de su ciudad después de leer un artículo.",
+   "lines": [
+    "Die Zeitung behauptet, die Vier-Tage-Woche sei die Lösung für viele Probleme.",
+    "Zwar haben die Mitarbeiter dann mehr Freizeit, aber sie haben nicht weniger Arbeit.",
+    "Viele müssen an vier Tagen zehn Stunden arbeiten.",
+    "Ich habe es in meiner Firma ein Jahr lang versucht.",
+    "Eigentlich war ich dafür, aber jetzt bin ich nicht mehr überzeugt.",
+    "Die Vier-Tage-Woche ist zwar schön, aber sie überzeugt mich nicht."
+   ]
+  },
+  "de.stim.b1-u11-sitzung": {
+   "setting": "Stefan y Julia organizan la fiesta de verano de su club en Graz.",
+   "lines": [
+    "Stefan: Ich möchte das Fest im Juli im Park machen.",
+    "Julia: Wäre es nicht besser, das Fest im Juni zu machen? Im Juli sind viele im Urlaub.",
+    "Stefan: Das ist ein guter Grund. Aber im Juni regnet es oft.",
+    "Julia: Könnten wir dann nicht im Restaurant von Paul feiern? Es ist groß und nicht teuer.",
+    "Stefan: Hm. Einerseits ist das sinnvoll, andererseits ist der Park viel schöner.",
+    "Julia: Dann machen wir eine Umfrage im Verein. Einverstanden?",
+    "Stefan: Einverstanden! Du hast mich überzeugt."
+   ]
+  }
+ }
+}

@@ -1,0 +1,1718 @@
+{
+ "unit": "b1-u05",
+ "level": "B1",
+ "titleTarget": "Die Arbeitswelt",
+ "strings": [
+  {
+   "id": "f0481f79e8",
+   "es": "El mundo del trabajo",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Die Arbeitswelt"
+  },
+  {
+   "id": "e5ed093241",
+   "es": "Habla de tu trabajo: la empresa, los departamentos, los clientes, el horario y las tareas. Describe personas y cosas con oraciones de relativo (der Kollege, der…; den…; dem…) y pregunta con cortesía con preguntas indirectas (Können Sie mir sagen, wann…?; Ich weiß nicht, ob…).",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "44d5b0b86b",
+   "es": "Puedes describir tu trabajo y a tus colegas, hablar de tu horario y tus tareas, postularte a un puesto y hacer preguntas indirectas con cortesía.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "43c03b3fe1",
+   "es": "Oraciones de relativo (der, die, das; den, dem) · preguntas indirectas con W-Wort y ob",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "ef39b69cbd",
+   "es": "La oración de relativo describe a una persona o una cosa; va entre comas y con el verbo al final. El relativo tiene el género de la palabra a la que se refiere y el caso de su propia oración: der Kollege, der aus Wien kommt (sujeto); der Kunde, den ich anrufe (acusativo: sólo cambia el masculino); der Kollege, dem ich helfe (dativo); die Kollegin, mit der ich arbeite (con preposición, que va delante). Las preguntas indirectas también llevan el verbo al final: con una palabra interrogativa (Können Sie mir sagen, wann die Besprechung ist?) o, si la pregunta es de sí o no, con ob (Ich weiß nicht, ob er kommt = «no sé si viene»). Ob no es wenn: wenn es «si» de condición.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "9045941543",
+   "es": "Tengo un colega que es de Viena.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ich habe einen Kollegen, der aus Wien kommt."
+  },
+  {
+   "id": "5520f7b2b4",
+   "es": "¿Puede decirme cuándo es la reunión?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Können Sie mir sagen, wann die Besprechung ist?"
+  },
+  {
+   "id": "303f94d8f1",
+   "es": "No sé si debería renunciar.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich weiß nicht, ob ich kündigen soll."
+  },
+  {
+   "id": "499311f039",
+   "es": "el horario de trabajo",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "die Arbeitszeit"
+  },
+  {
+   "id": "6ea84665de",
+   "es": "la jornada laboral",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Arbeitszeit"
+  },
+  {
+   "id": "ba1f58fd57",
+   "es": "el horario laboral",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Arbeitszeit"
+  },
+  {
+   "id": "c93eccd47f",
+   "es": "Mi horario de trabajo es de nueve a cinco.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Meine Arbeitszeit ist von neun bis fünf."
+  },
+  {
+   "id": "19fdeafc66",
+   "es": "la compañía",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "das Unternehmen"
+  },
+  {
+   "id": "2fef7ca5f1",
+   "es": "La empresa tiene 200 empleados.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das Unternehmen hat 200 Mitarbeiter."
+  },
+  {
+   "id": "61a73d3a82",
+   "es": "el empleado",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "der Mitarbeiter"
+  },
+  {
+   "id": "1b6cfc1efe",
+   "es": "el trabajador",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Mitarbeiter"
+  },
+  {
+   "id": "8c313f2371",
+   "es": "el colaborador",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Mitarbeiter"
+  },
+  {
+   "id": "9384c704fd",
+   "es": "La empresa busca empleados nuevos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Firma sucht neue Mitarbeiter."
+  },
+  {
+   "id": "d0b6cb521f",
+   "es": "el área",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Abteilung"
+  },
+  {
+   "id": "9e0892cf47",
+   "es": "la sección",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Abteilung"
+  },
+  {
+   "id": "db72097e3b",
+   "es": "Ella trabaja en otro departamento.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sie arbeitet in einer anderen Abteilung."
+  },
+  {
+   "id": "6668e6aa7a",
+   "es": "la reunión",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Besprechung"
+  },
+  {
+   "id": "d8682d6989",
+   "es": "A las diez tenemos una reunión.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Um zehn Uhr haben wir eine Besprechung."
+  },
+  {
+   "id": "1507e873c4",
+   "es": "la tarea",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Aufgabe"
+  },
+  {
+   "id": "09345ce383",
+   "es": "Es una tarea importante.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das ist eine wichtige Aufgabe."
+  },
+  {
+   "id": "c2c121e023",
+   "es": "encargado",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "zuständig"
+  },
+  {
+   "id": "a397fab237",
+   "es": "responsable",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "zuständig"
+  },
+  {
+   "id": "099d32cbb2",
+   "es": "a cargo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "zuständig"
+  },
+  {
+   "id": "19b717f36a",
+   "es": "¿Quién se encarga de los clientes?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Wer ist für die Kunden zuständig?"
+  },
+  {
+   "id": "439c363507",
+   "es": "resolver",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "erledigen"
+  },
+  {
+   "id": "9ab06b2072",
+   "es": "hacer",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "erledigen"
+  },
+  {
+   "id": "beb3653fa5",
+   "es": "encargarse de",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "erledigen"
+  },
+  {
+   "id": "2f6b479b7c",
+   "es": "Lo resuelvo hoy.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich erledige das heute."
+  },
+  {
+   "id": "a5cefdc81f",
+   "es": "las horas extra",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "die Überstunden"
+  },
+  {
+   "id": "e57830abfc",
+   "es": "Esta semana hice muchas horas extra.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Diese Woche habe ich viele Überstunden gemacht."
+  },
+  {
+   "id": "3fb70128ec",
+   "es": "la media jornada",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "die Teilzeit"
+  },
+  {
+   "id": "6615f02a2c",
+   "es": "el tiempo parcial",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Teilzeit"
+  },
+  {
+   "id": "dc824b765b",
+   "es": "Trabajo a media jornada.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Ich arbeite in Teilzeit."
+  },
+  {
+   "id": "f185e06212",
+   "es": "la jornada completa",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "die Vollzeit"
+  },
+  {
+   "id": "c3dd808364",
+   "es": "el tiempo completo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Vollzeit"
+  },
+  {
+   "id": "fbd48a56bb",
+   "es": "Mi hermana trabaja a jornada completa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Meine Schwester arbeitet in Vollzeit."
+  },
+  {
+   "id": "532eab1f55",
+   "es": "el currículum",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "der Lebenslauf"
+  },
+  {
+   "id": "e9fcd5869a",
+   "es": "el currículo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Lebenslauf"
+  },
+  {
+   "id": "419e90821e",
+   "es": "el CV",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Lebenslauf"
+  },
+  {
+   "id": "d468c204c8",
+   "es": "Le envío mi currículum.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Ich schicke Ihnen meinen Lebenslauf."
+  },
+  {
+   "id": "44970d8564",
+   "es": "postularse",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "sich bewerben"
+  },
+  {
+   "id": "43d776c819",
+   "es": "presentarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sich bewerben"
+  },
+  {
+   "id": "1a7a7764ea",
+   "es": "solicitar un puesto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sich bewerben"
+  },
+  {
+   "id": "7a2f02cb1e",
+   "es": "Me postulo en una empresa de Viena.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ich bewerbe mich bei einem Unternehmen in Wien."
+  },
+  {
+   "id": "f52848f8c0",
+   "es": "renunciar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "kündigen"
+  },
+  {
+   "id": "3774e271d6",
+   "es": "dejar el trabajo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "kündigen"
+  },
+  {
+   "id": "897d151847",
+   "es": "despedir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "kündigen"
+  },
+  {
+   "id": "4d936a7f79",
+   "es": "Mi colega renunció.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mein Kollege hat gekündigt."
+  },
+  {
+   "id": "30b7b60d6f",
+   "es": "el cliente",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "der Kunde"
+  },
+  {
+   "id": "477982d1fc",
+   "es": "El cliente de Zúrich viene hoy.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Der Kunde aus Zürich kommt heute."
+  },
+  {
+   "id": "ca1c8d9cb7",
+   "es": "No sé si viene hoy.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich weiß nicht, ob er heute kommt."
+  },
+  {
+   "id": "963ec8e439",
+   "es": "el contrato",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "der Vertrag"
+  },
+  {
+   "id": "651e4de274",
+   "es": "Firmé el contrato.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich habe den Vertrag unterschrieben."
+  },
+  {
+   "id": "5302144187",
+   "es": "Ein Unternehmen, das…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "eb0b86c062",
+   "es": "Presentar una empresa y a sus empleados con oraciones de relativo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "191cc0ac33",
+   "es": "Para describir a alguien o algo, el alemán usa una oración de relativo: va después de una coma y con el verbo al final. El relativo tiene el género de la palabra a la que se refiere: der Kollege, der…; die Kollegin, die…; das Unternehmen, das…; en plural, die. En español casi siempre es «que».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a64fd9da30",
+   "es": "Es una empresa que fabrica bicicletas.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Das ist ein Unternehmen, das Fahrräder baut."
+  },
+  {
+   "id": "6382258b9a",
+   "es": "Describes personas y cosas con der, die, das + verbo al final.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d9b48a8595",
+   "es": "Hablas de una empresa, sus empleados, sus departamentos y sus clientes.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "315ef4f33f",
+   "es": "¿Qué significa «das Unternehmen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9d2ae6c4cb",
+   "es": "Der Kollege es masculino y es el sujeto de kommt: der.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "der"
+  },
+  {
+   "id": "57a56583f2",
+   "es": "Das Unternehmen es neutro: das.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "das"
+  },
+  {
+   "id": "eb8c98fae5",
+   "es": "Tenemos una clienta que vive en Zúrich.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wir haben eine Kundin, die in Zürich wohnt."
+  },
+  {
+   "id": "0f2f063df9",
+   "es": "En la oración de relativo, el verbo va al final y concuerda con la clienta: wohnt.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "wohnt"
+  },
+  {
+   "id": "95a4eacc55",
+   "es": "En la página web de una empresa de Stuttgart, la sección «Sobre nosotros».",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u5-firma"
+  },
+  {
+   "id": "82582a4537",
+   "es": "¿Qué hace la empresa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u5-firma"
+  },
+  {
+   "id": "292c319b49",
+   "es": "Fabrica bicicletas.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u5-firma"
+  },
+  {
+   "id": "dfd62ea9a9",
+   "es": "Vende autos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "af45305e44",
+   "es": "Organiza viajes en bicicleta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ed099a1ee2",
+   "es": "Enseña inglés.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "81776b563e",
+   "es": "El texto dice «Wir sind ein kleines Unternehmen in Stuttgart, das Fahrräder baut».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u5-firma"
+  },
+  {
+   "id": "1c01923d8f",
+   "es": "¿Qué empleado busca la empresa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u5-firma"
+  },
+  {
+   "id": "7af3f5bd1a",
+   "es": "Uno que hable bien inglés.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u5-firma"
+  },
+  {
+   "id": "d3466698a4",
+   "es": "Uno que viva en Stuttgart.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "56af1f1855",
+   "es": "Uno que ande mucho en bicicleta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "63d747a1e6",
+   "es": "Uno que trabaje en los tres departamentos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e4d913c8bd",
+   "es": "El texto termina con «Jetzt suchen wir einen Mitarbeiter, der gut Englisch spricht».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u5-firma"
+  },
+  {
+   "id": "5a5bc12de1",
+   "es": "Tengo una colega que habla muy bien inglés.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich habe eine Kollegin, die sehr gut Englisch spricht."
+  },
+  {
+   "id": "b7a5c497fa",
+   "es": "¿Qué tipo de empresa es? (Responde que es una empresa que fabrica bicicletas.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was für ein Unternehmen ist das?"
+  },
+  {
+   "id": "fc80a74ca7",
+   "es": "Teilzeit oder Vollzeit?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "592c0edbd3",
+   "es": "Hablar de tu horario de trabajo y usar el relativo en acusativo (den).",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c6919d8a3b",
+   "es": "In Teilzeit arbeiten es trabajar a media jornada; in Vollzeit, a jornada completa. Die Überstunden (siempre en plural) son las horas extra: Überstunden machen. Si el relativo es el complemento directo de su oración, va en acusativo, y sólo cambia el masculino: der Kunde, den ich anrufe («el cliente al que llamo»); die Arbeitszeit, die ich möchte; das Auto, das ich kaufe.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e61c76ee5d",
+   "es": "Ese es el cliente al que llamo hoy.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Das ist der Kunde, den ich heute anrufe."
+  },
+  {
+   "id": "464c0ee111",
+   "es": "Hablas de tu horario con Arbeitszeit, Teilzeit, Vollzeit y Überstunden.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "73eb486ca0",
+   "es": "Usas den en el relativo cuando la persona o cosa masculina es el complemento.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "85c9f76625",
+   "es": "¿Qué significa «die Überstunden»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "48fd03687f",
+   "es": "¿Qué significa «die Teilzeit»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bf3f92a4c7",
+   "es": "Der Kunde es el complemento de anrufe (ich rufe den Kunden an): acusativo masculino, den.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "den"
+  },
+  {
+   "id": "64b37aba8b",
+   "es": "En una oficina de Múnich, Sara le cuenta a su colega Jonas que quiere trabajar menos.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u5-teilzeit"
+  },
+  {
+   "id": "81f276424b",
+   "es": "¿Qué problema tiene Sara?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u5-teilzeit"
+  },
+  {
+   "id": "cd035942a7",
+   "es": "Trabaja a jornada completa y hace horas extra todas las semanas.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u5-teilzeit"
+  },
+  {
+   "id": "2a724ff144",
+   "es": "Trabaja a media jornada y gana poco.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5d5590e2e4",
+   "es": "Su jefa no es amable.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "77fd435c27",
+   "es": "No tiene trabajo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3f9ecd1207",
+   "es": "Sara dice «Ich arbeite in Vollzeit und mache jede Woche Überstunden. Das ist zu viel!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u5-teilzeit"
+  },
+  {
+   "id": "cb088e2ac2",
+   "es": "¿Qué desventaja ve Sara en trabajar a media jornada?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u5-teilzeit"
+  },
+  {
+   "id": "ddc2657a73",
+   "es": "Que ganaría menos dinero.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u5-teilzeit"
+  },
+  {
+   "id": "6ec8771e80",
+   "es": "Que tendría menos tiempo para sus hijos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7105394e23",
+   "es": "Que tendría que hablar con la jefa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4af140a9cc",
+   "es": "Que trabajaría sólo por la noche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "920aea3375",
+   "es": "Sara dice «Aber dann verdiene ich weniger Geld».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u5-teilzeit"
+  },
+  {
+   "id": "916ff2646b",
+   "es": "¿Cuál es el horario de trabajo de Jonas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u5-teilzeit"
+  },
+  {
+   "id": "b312d4f8e8",
+   "es": "De ocho a doce, sólo por la mañana.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u5-teilzeit"
+  },
+  {
+   "id": "8f21b6929b",
+   "es": "De ocho a cinco.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5fb510c827",
+   "es": "Sólo por la tarde.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8c986f3acd",
+   "es": "De nueve a cinco.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "22eec77c68",
+   "es": "Jonas dice «Ich arbeite nur morgens, von acht bis zwölf».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u5-teilzeit"
+  },
+  {
+   "id": "66f830237e",
+   "es": "¿Cuál es tu horario de trabajo? (Responde que trabajas de nueve a cinco.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wie ist deine Arbeitszeit?"
+  },
+  {
+   "id": "44cf6d8414",
+   "es": "Wer ist zuständig?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ed3577af41",
+   "es": "Hablar de tareas, reuniones y de quién se encarga de qué.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "76121d7f6a",
+   "es": "Die Aufgabe es la tarea; erledigen, resolverla o terminarla (eine Aufgabe erledigen). Zuständig für + acusativo es «encargado de»: ich bin für die Kunden zuständig. Die Besprechung es la reunión de trabajo. En el relativo, si el verbo o la preposición piden dativo, el relativo va en dativo: der Kollege, dem ich helfe; die Kollegin, mit der ich arbeite (la preposición va delante del relativo).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c4cb3636d5",
+   "es": "La colega con la que trabajo es muy amable.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Die Kollegin, mit der ich arbeite, ist sehr nett."
+  },
+  {
+   "id": "3bfa7c0d4c",
+   "es": "Dices quién se encarga de qué con zuständig für.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "57c3f01bb6",
+   "es": "Usas dem / der en el relativo después de mit, für… o con verbos como helfen.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bb117931b7",
+   "es": "¿Qué significa «die Aufgabe»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7ab560caf9",
+   "es": "Mit pide dativo; die Kollegin es femenino: mit der.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "der"
+  },
+  {
+   "id": "4f67c96cc6",
+   "es": "El colega al que ayudo es nuevo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Der Kollege, dem ich helfe, ist neu."
+  },
+  {
+   "id": "ae9d91e3fa",
+   "es": "Helfen va con dativo (ich helfe dem Kollegen): dem.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dem"
+  },
+  {
+   "id": "de90766ca9",
+   "es": "Tengo que terminar esta tarea hoy.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich muss diese Aufgabe heute erledigen."
+  },
+  {
+   "id": "adb52cf690",
+   "es": "Después de muss, el infinitivo va al final.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "erledigen"
+  },
+  {
+   "id": "ad9afe0fb5",
+   "es": "Claudia, la jefa de un departamento, le escribe un correo a su equipo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u5-team"
+  },
+  {
+   "id": "5a0a44e16d",
+   "es": "¿Quién se encarga del cliente nuevo de Viena?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u5-team"
+  },
+  {
+   "id": "03d642054b",
+   "es": "Max.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fd4f314600",
+   "es": "Claudia.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "20e2068966",
+   "es": "Una colega de otro departamento.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eaab0ad6a6",
+   "es": "Claudia escribe «Anna ist für diesen Kunden zuständig».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u5-team"
+  },
+  {
+   "id": "221ff30b10",
+   "es": "¿Qué tiene que hacer Max antes del miércoles?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u5-team"
+  },
+  {
+   "id": "569ce2369a",
+   "es": "Terminar las tareas de las que hablaron la semana pasada.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u5-team"
+  },
+  {
+   "id": "06dede349f",
+   "es": "Preparar la reunión del jueves.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0ae7b6f660",
+   "es": "Llamar al cliente de Viena.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e688599516",
+   "es": "Pedir 500 bicicletas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "70f00e6140",
+   "es": "Claudia le pide «bis Mittwoch die Aufgaben erledigen, über die wir letzte Woche gesprochen haben».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u5-team"
+  },
+  {
+   "id": "4066bce603",
+   "es": "¿Quién se encarga de la reunión?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Wer ist für die Besprechung zuständig?"
+  },
+  {
+   "id": "75cee6e36d",
+   "es": "¿Cuándo es la reunión? (Responde que es el jueves a las diez.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wann ist die Besprechung?"
+  },
+  {
+   "id": "5f531e50a7",
+   "es": "Die Bewerbung",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e78808e6fa",
+   "es": "Postularte a un puesto y hacer preguntas indirectas con cortesía.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ba5a957e22",
+   "es": "Sich bewerben es postularse: ich bewerbe mich bei einem Unternehmen (en una empresa); en Perfekt, ich habe mich beworben. Para la postulación mandas tu Lebenslauf (currículum), y al final firmas el Vertrag (contrato). Para preguntar con cortesía, el alemán usa preguntas indirectas: Können Sie mir sagen, wann…? La palabra interrogativa va primero y el verbo, al final: wie lange der Vertrag ist.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f894a1da27",
+   "es": "¿Puede decirme cuánto dura el contrato?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Können Sie mir sagen, wie lange der Vertrag ist?"
+  },
+  {
+   "id": "5644921d33",
+   "es": "Te postulas con sich bewerben bei y hablas del currículum y del contrato.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3488909e66",
+   "es": "Preguntas con cortesía: Können Sie mir sagen, wann / wo / wie… + verbo al final?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "96c2bf819b",
+   "es": "¿Qué significa «der Lebenslauf»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b7f666dfe2",
+   "es": "¿Qué significa «sich bewerben»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2fad32ffb2",
+   "es": "despedirse",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "625765147f",
+   "es": "Sich bewerben es reflexivo: ich bewerbe mich.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mich"
+  },
+  {
+   "id": "3e617f162b",
+   "es": "En la pregunta indirecta, el verbo va al final: wann die Besprechung ist.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ist"
+  },
+  {
+   "id": "2bed0377bf",
+   "es": "No sé dónde está mi currículum.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich weiß nicht, wo mein Lebenslauf ist."
+  },
+  {
+   "id": "cf9babf7da",
+   "es": "En Viena, Elena, de España, tiene una entrevista de trabajo con el señor Huber.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u5-gespraech"
+  },
+  {
+   "id": "3cc4cc132c",
+   "es": "Herr Huber",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.b1-u5-gespraech"
+  },
+  {
+   "id": "63704e5863",
+   "es": "Elena",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.b1-u5-gespraech"
+  },
+  {
+   "id": "c3a8efe96c",
+   "es": "¿Por qué se postula Elena?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u5-gespraech"
+  },
+  {
+   "id": "82c06970ef",
+   "es": "Quiere trabajar en una empresa internacional.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u5-gespraech"
+  },
+  {
+   "id": "e5163e0c53",
+   "es": "Quiere volver a Madrid.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6293d4f95e",
+   "es": "Quiere trabajar a media jornada.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "02082344c0",
+   "es": "No le gusta su trabajo en Viena.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "69edf90acb",
+   "es": "Elena dice «Jetzt möchte ich in einem internationalen Unternehmen arbeiten».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u5-gespraech"
+  },
+  {
+   "id": "d8c69400ab",
+   "es": "¿Cuánto dura el contrato al principio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u5-gespraech"
+  },
+  {
+   "id": "437d62180e",
+   "es": "Hasta marzo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "97a7c34d33",
+   "es": "Elena pregunta cuánto dura el contrato y el señor Huber responde «Zuerst ein Jahr».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u5-gespraech"
+  },
+  {
+   "id": "b60e000b99",
+   "es": "¿Dónde se postuló? (Responde que te postulaste en una empresa de Berlín.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wo haben Sie sich beworben?"
+  },
+  {
+   "id": "531693f156",
+   "es": "Ob ich kündigen soll?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f8136af25e",
+   "es": "Hacer preguntas indirectas de sí o no con ob y hablar de renunciar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "cb867d0b84",
+   "es": "Si la pregunta es de sí o no, la pregunta indirecta va con ob («si»): Kommt er? → Ich weiß nicht, ob er kommt. El verbo va al final. Ojo: el «si» de condición es wenn (wenn ich Zeit habe…); el «si» de una pregunta indirecta es ob. Kündigen es renunciar (ich kündige, ich habe gekündigt); si lo hace la empresa, es despedir.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "fac653ea2e",
+   "es": "¿Sabes si el cliente viene hoy?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Weißt du, ob der Kunde heute kommt?"
+  },
+  {
+   "id": "1fde5e6663",
+   "es": "Preguntas de forma indirecta con ob + verbo al final.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2484494a1c",
+   "es": "Distingues ob (pregunta) de wenn (condición), y hablas de renunciar con kündigen.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5c54306a2d",
+   "es": "¿Qué significa «kündigen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "758a7f95bd",
+   "es": "firmar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "43588ad347",
+   "es": "¿Qué significa «ob»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1a0729f2a6",
+   "es": "cuando",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3f5a9fbf5c",
+   "es": "Ob es el «si» de una pregunta indirecta (no sé si…).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ob"
+  },
+  {
+   "id": "0e0c469dcb",
+   "es": "Es una pregunta de sí o no dentro de otra: ob. Wenn es el «si» de condición.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ob"
+  },
+  {
+   "id": "e227559a4f",
+   "es": "¿Puedes decirme si el jefe está hoy en la oficina?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Kannst du mir sagen, ob der Chef heute im Büro ist?"
+  },
+  {
+   "id": "b514d23be8",
+   "es": "Después de ob, el verbo va al final: ob der Chef … ist.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ist"
+  },
+  {
+   "id": "07fb9620e8",
+   "es": "En Basilea, Felix le cuenta a su amiga Nina que piensa renunciar.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u5-kuendigen"
+  },
+  {
+   "id": "675fc69c86",
+   "es": "Nina",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.b1-u5-kuendigen"
+  },
+  {
+   "id": "0026142bdf",
+   "es": "¿Por qué Felix piensa renunciar?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u5-kuendigen"
+  },
+  {
+   "id": "418f9e3305",
+   "es": "Su jefe le da tareas que no le corresponden y hace muchas horas extra.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u5-kuendigen"
+  },
+  {
+   "id": "8324b85330",
+   "es": "Gana muy poco dinero.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0e65b7b02e",
+   "es": "Quiere trabajar por su cuenta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c004c64895",
+   "es": "Su empresa se va a otra ciudad.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fa80a5854c",
+   "es": "Felix dice «Mein Chef gibt mir immer Aufgaben, für die ich nicht zuständig bin. Und ich mache jede Woche zehn Überstunden».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u5-kuendigen"
+  },
+  {
+   "id": "14ca8304b3",
+   "es": "¿Qué hizo Felix ya?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u5-kuendigen"
+  },
+  {
+   "id": "31f7d5f6da",
+   "es": "Se postuló en otra empresa.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u5-kuendigen"
+  },
+  {
+   "id": "a680e12285",
+   "es": "Renunció.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2227514e61",
+   "es": "Firmó un contrato nuevo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2ef4a4b53c",
+   "es": "Habló con la otra empresa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "07eecf7295",
+   "es": "Felix dice «Deshalb habe ich mich schon bei einer anderen Firma beworben».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u5-kuendigen"
+  },
+  {
+   "id": "7003ad9e8d",
+   "es": "¿Qué no sabe Felix todavía?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u5-kuendigen"
+  },
+  {
+   "id": "16cbfaa6dc",
+   "es": "Si la otra empresa lo va a contratar.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u5-kuendigen"
+  },
+  {
+   "id": "0420a10131",
+   "es": "Si su jefe está enojado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2d10405f7f",
+   "es": "Dónde está la otra empresa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ad74588c42",
+   "es": "Si quiere renunciar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e92cbc8c53",
+   "es": "Nina pregunta «Weißt du schon, ob sie dich nehmen?» y Felix responde «Noch nicht».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u5-kuendigen"
+  },
+  {
+   "id": "f27f5f4b86",
+   "es": "No sé si quiero renunciar.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich weiß nicht, ob ich kündigen will."
+  },
+  {
+   "id": "8ea2fddc85",
+   "es": "¿Sabes si Anna viene hoy? (Responde que no sabes si viene.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Weißt du, ob Anna heute kommt?"
+  },
+  {
+   "id": "d475758770",
+   "es": "Tu trabajo",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "40c51603fb",
+   "es": "Describe tu trabajo (real o inventado) o el trabajo que te gustaría tener: la empresa, tu horario, tus tareas y tus colegas. Usa al menos una oración de relativo (eine Kollegin, die…; ein Unternehmen, das…) y una pregunta indirecta (ich weiß nicht, ob…; können Sie mir sagen, wann…?).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "33e6521013",
+   "es": "interesante",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "interessant"
+  },
+  {
+   "id": "7346770125",
+   "es": "países (das Land, die Länder)",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "Ländern"
+  },
+  {
+   "id": "2913ba04e2",
+   "es": "a veces",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "manchmal"
+  },
+  {
+   "id": "baad42d8de",
+   "es": "próximo (nächstes Jahr = el año que viene)",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "nächstes"
+  },
+  {
+   "id": "60c5c31c1b",
+   "es": "la una (von acht bis eins = de ocho a una)",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "eins"
+  },
+  {
+   "id": "05578ffba4",
+   "es": "Describes a alguien o algo con una oración de relativo (eine Kollegin, die…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "3fd36d53af",
+   "es": "Haces una pregunta indirecta (ich weiß nicht, ob…; sagen, wann…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "383fcab182",
+   "es": "Hablas de tu horario o tus tareas (Arbeitszeit, Teilzeit, Überstunden, Aufgabe…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "4c9f77dd4c",
+   "es": "En la oración de relativo, el relativo tiene el género de la palabra (der, die, das) y el verbo va al final.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "34725bc76d",
+   "es": "Después de ob o de una palabra interrogativa en una pregunta indirecta, el verbo va al final.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "136d0537de",
+   "es": "Hablo de mi horario y de mis tareas con el vocabulario de la unidad.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "de.stim.b1-u5-firma": {
+   "setting": "En la página web de una empresa de Stuttgart, la sección «Sobre nosotros».",
+   "lines": [
+    "Wir sind ein kleines Unternehmen in Stuttgart, das Fahrräder baut.",
+    "Wir haben 40 Mitarbeiter, die in drei Abteilungen arbeiten.",
+    "Unsere Kunden sind Menschen, die gern Fahrrad fahren.",
+    "Viele Kunden kommen aus Deutschland, aus Österreich und aus der Schweiz.",
+    "Jetzt suchen wir einen Mitarbeiter, der gut Englisch spricht."
+   ]
+  },
+  "de.stim.b1-u5-teilzeit": {
+   "setting": "En una oficina de Múnich, Sara le cuenta a su colega Jonas que quiere trabajar menos.",
+   "lines": [
+    "Sara: Jonas, du arbeitest in Teilzeit, oder?",
+    "Jonas: Ja, seit einem Jahr. Ich arbeite nur morgens, von acht bis zwölf.",
+    "Sara: Ich arbeite in Vollzeit und mache jede Woche Überstunden. Das ist zu viel!",
+    "Jonas: Dann solltest du mit der Chefin sprechen. Sie ist sehr nett.",
+    "Sara: Aber dann verdiene ich weniger Geld.",
+    "Jonas: Das stimmt. Aber du hast mehr Zeit für deine Kinder. Für mich ist das die Arbeitszeit, die ich immer wollte."
+   ]
+  },
+  "de.stim.b1-u5-team": {
+   "setting": "Claudia, la jefa de un departamento, le escribe un correo a su equipo.",
+   "lines": [
+    "Liebes Team,",
+    "am Donnerstag um zehn Uhr haben wir eine Besprechung.",
+    "Wir sprechen über den neuen Kunden aus Wien, der 500 Fahrräder bestellt hat.",
+    "Anna ist für diesen Kunden zuständig.",
+    "Max, kannst du bitte bis Mittwoch die Aufgaben erledigen, über die wir letzte Woche gesprochen haben?",
+    "Die Kollegin aus der anderen Abteilung, mit der ich gestern gesprochen habe, kommt auch.",
+    "Bis Donnerstag! Claudia"
+   ]
+  },
+  "de.stim.b1-u5-gespraech": {
+   "setting": "En Viena, Elena, de España, tiene una entrevista de trabajo con el señor Huber.",
+   "lines": [
+    "Herr Huber: Guten Tag, Frau Ruiz. Danke für Ihre Bewerbung und Ihren Lebenslauf.",
+    "Elena: Guten Tag! Ich freue mich, dass ich hier bin.",
+    "Herr Huber: Warum bewerben Sie sich bei uns?",
+    "Elena: Ich habe drei Jahre in einem Hotel in Madrid gearbeitet. Jetzt möchte ich in einem internationalen Unternehmen arbeiten.",
+    "Herr Huber: Sehr gut. Haben Sie noch Fragen?",
+    "Elena: Ja. Können Sie mir sagen, wie lange der Vertrag ist?",
+    "Herr Huber: Zuerst ein Jahr. Danach sehen wir weiter.",
+    "Elena: Und wann könnte ich anfangen?",
+    "Herr Huber: Am ersten März, wenn alles gut geht."
+   ]
+  },
+  "de.stim.b1-u5-kuendigen": {
+   "setting": "En Basilea, Felix le cuenta a su amiga Nina que piensa renunciar.",
+   "lines": [
+    "Felix: Nina, ich weiß nicht, ob ich kündigen soll.",
+    "Nina: Warum? Was ist passiert?",
+    "Felix: Mein Chef gibt mir immer Aufgaben, für die ich nicht zuständig bin. Und ich mache jede Woche zehn Überstunden.",
+    "Nina: Hast du schon mit ihm gesprochen?",
+    "Felix: Ja, aber nichts ist passiert. Deshalb habe ich mich schon bei einer anderen Firma beworben.",
+    "Nina: Und? Weißt du schon, ob sie dich nehmen?",
+    "Felix: Noch nicht. Ich frage mich, wann sie antworten."
+   ]
+  }
+ }
+}

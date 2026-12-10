@@ -220,6 +220,19 @@ const COURSES = [
     word: ['zhi-xie-xie', /grazie/i],
     publish: '20270331120200_publish_zh_from_it.sql',
   },
+  // Alemán para italohablantes (20270401120000_de_from_it_course.sql).
+  {
+    code: 'de-from-it',
+    target: 'de',
+    source: 'it',
+    prefix: 'dei',
+    levels: [['A1', 17], ['A2', 13], ['B1', 12]],
+    lessons: 480,
+    words: 705,
+    exercises: 4199,
+    word: ['dei-danke', /grazie/i],
+    publish: '20270401120200_publish_de_from_it.sql',
+  },
   // Italiano para francófonos (20270315120000_it_from_fr_course.sql).
   {
     code: 'it-from-fr',

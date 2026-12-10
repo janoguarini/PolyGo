@@ -5,6 +5,7 @@ import { ALL_COURSES, COURSES, courseLanguageConfig } from '../../shared/courses
 import { fromEnCourse, fromEnWritingTasks } from '../from-en/course';
 import { ES_FROM_IT_WRITING_TASKS } from '../from-en/generated/writing-es-it';
 import { FR_FROM_IT_WRITING_TASKS } from '../from-en/generated/writing-fr-it';
+import { DE_FROM_IT_WRITING_TASKS } from '../from-en/generated/writing-de-it';
 import { ZH_FROM_IT_WRITING_TASKS } from '../from-en/generated/writing-zh-it';
 import { PT_FROM_IT_WRITING_TASKS } from '../from-en/generated/writing-pt-it';
 import { contentLanguage, courseSpec, type CourseKey } from '../from-en/namespaces';
@@ -53,6 +54,13 @@ const CASES: {
     name: 'cinese',
     migration: '20270331120100_zh_from_it.sql',
     writing: ZH_FROM_IT_WRITING_TASKS,
+  },
+  {
+    key: 'de-it',
+    units: 42,
+    name: 'tedesco',
+    migration: '20270401120100_de_from_it.sql',
+    writing: DE_FROM_IT_WRITING_TASKS,
   },
 ];
 
