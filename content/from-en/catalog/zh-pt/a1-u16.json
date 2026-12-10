@@ -1,0 +1,1320 @@
+{
+ "unit": "a1-u16",
+ "level": "A1",
+ "titleTarget": "方向 Directions and plans",
+ "strings": [
+  {
+   "id": "2f337883b0",
+   "es": "Direcciones, planes y lo que hice",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "方向 Directions and plans"
+  },
+  {
+   "id": "62738c9726",
+   "es": "Ubicar lugares, dar indicaciones, pedir permiso, proponer planes y contar lo que hiciste.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "258ebd4a82",
+   "es": "Puedes decir dónde está un lugar y cómo llegar, pedir permiso, proponer un plan y contar lo que hiciste (o no) ayer.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "adb7e5115e",
+   "es": "Lugar + 旁边 · 往 · 可以 · 吧 · 了 y 没",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "4cebb1738c",
+   "es": "Para ubicar: cosa + 在 + lugar + 旁边 / 左边 / 前面. Para indicar: 一直走, 往左走. 可以 pide o da permiso. 吧 al final propone: 我们走吧. 了 después del verbo cuenta una acción terminada (我买了…) y 没 la niega, sin 了 (我没去).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "c055061f5d",
+   "es": "El banco está al lado del parque.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "银行在公园旁边。"
+  },
+  {
+   "id": "e37c20dd05",
+   "es": "¡Vamos juntos!",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "我们一起去吧！"
+  },
+  {
+   "id": "18b75e7cc8",
+   "es": "Ayer no fui al banco.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "我昨天没去银行。"
+  },
+  {
+   "id": "fc58cf9386",
+   "es": "izquierda",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "左边"
+  },
+  {
+   "id": "c9a14c6519",
+   "es": "a la izquierda",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "左边"
+  },
+  {
+   "id": "3bd9f3c4b3",
+   "es": "El súper está a la izquierda del banco.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "超市在银行左边。"
+  },
+  {
+   "id": "1d59f535cb",
+   "es": "derecha",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "右边"
+  },
+  {
+   "id": "251fb720fd",
+   "es": "a la derecha",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "右边"
+  },
+  {
+   "id": "64368b3de5",
+   "es": "El parque está a la derecha.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "公园在右边。"
+  },
+  {
+   "id": "d0355cec89",
+   "es": "adelante",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "前面"
+  },
+  {
+   "id": "6a63fd77f3",
+   "es": "delante",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "前面"
+  },
+  {
+   "id": "449f270d8f",
+   "es": "enfrente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "前面"
+  },
+  {
+   "id": "f096cb8e33",
+   "es": "La estación está adelante.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "火车站在前面。"
+  },
+  {
+   "id": "f6ddf4aafe",
+   "es": "atrás",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "后面"
+  },
+  {
+   "id": "9ff236377f",
+   "es": "detrás",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "后面"
+  },
+  {
+   "id": "6cbdcb753e",
+   "es": "El parque está detrás de la escuela.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "公园在学校后面。"
+  },
+  {
+   "id": "00957bfab2",
+   "es": "al lado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "旁边"
+  },
+  {
+   "id": "e7d576c962",
+   "es": "al lado de",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "旁边"
+  },
+  {
+   "id": "61d4128810",
+   "es": "derecho (sin doblar)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "一直"
+  },
+  {
+   "id": "bf11f5652f",
+   "es": "derecho",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "一直"
+  },
+  {
+   "id": "e0775a2513",
+   "es": "todo recto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "一直"
+  },
+  {
+   "id": "536679e3f6",
+   "es": "Sigue derecho.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "一直走。"
+  },
+  {
+   "id": "854cf9b64e",
+   "es": "hacia",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "word.accepted"
+   ],
+   "target": "往"
+  },
+  {
+   "id": "a1453f380f",
+   "es": "para",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "往"
+  },
+  {
+   "id": "f95a9d0298",
+   "es": "Ve hacia la derecha.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "往右走。"
+  },
+  {
+   "id": "4964210858",
+   "es": "andar (irse)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "走"
+  },
+  {
+   "id": "c7775e500f",
+   "es": "irse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "走"
+  },
+  {
+   "id": "3bf3af0591",
+   "es": "andar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "走"
+  },
+  {
+   "id": "68b4a47d75",
+   "es": "Vamos.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "我们走吧。"
+  },
+  {
+   "id": "74e724c91d",
+   "es": "banco",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "银行"
+  },
+  {
+   "id": "e2a4e102d1",
+   "es": "parque",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "公园"
+  },
+  {
+   "id": "a7ad214b29",
+   "es": "¡Vamos juntos al parque!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我们一起去公园吧！"
+  },
+  {
+   "id": "b6f87cafe2",
+   "es": "estación de tren",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "火车站"
+  },
+  {
+   "id": "d8f4401053",
+   "es": "estación",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "火车站"
+  },
+  {
+   "id": "6bf76ba609",
+   "es": "La estación de tren está adelante.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "火车站在前面。"
+  },
+  {
+   "id": "3a7c5b16ac",
+   "es": "avión",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "飞机"
+  },
+  {
+   "id": "5d3e242bb6",
+   "es": "Voy a Pekín en avión.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "我坐飞机去北京。"
+  },
+  {
+   "id": "17a3769b61",
+   "es": "poder (tener permiso)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "可以"
+  },
+  {
+   "id": "1322b0a074",
+   "es": "se puede",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "可以"
+  },
+  {
+   "id": "693e2d1240",
+   "es": "¿Me puedo sentar aquí?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "我可以坐这儿吗？"
+  },
+  {
+   "id": "652cf40110",
+   "es": "partícula de propuesta (吧)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "吧"
+  },
+  {
+   "id": "b0656055a0",
+   "es": "partícula 吧",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "吧"
+  },
+  {
+   "id": "841bb71f99",
+   "es": "juntos",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "一起"
+  },
+  {
+   "id": "d41bd6647e",
+   "es": "juntas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "一起"
+  },
+  {
+   "id": "87e206a2f1",
+   "es": "no (en pasado)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "没"
+  },
+  {
+   "id": "9390298f3f",
+   "es": "no",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "没"
+  },
+  {
+   "id": "e695bae679",
+   "es": "在公园旁边",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "241e8639ff",
+   "es": "Decir dónde está un lugar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "27fd44eb77",
+   "es": "左边 (izquierda), 右边 (derecha), 旁边 (al lado). Para ubicar algo: cosa + 在 + lugar + 旁边 / 左边: 银行在公园旁边 («el banco está al lado del parque»).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "948d743f45",
+   "es": "Ubicas lugares con 左边, 右边 y 旁边.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "adfc38a297",
+   "es": "Nombras el banco y el parque.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "72d15102d6",
+   "es": "¿Qué significa «左边»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4dbe6bec39",
+   "es": "¿Qué significa «银行»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a2887b4657",
+   "es": "El súper está a la derecha del banco.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "超市在银行右边。"
+  },
+  {
+   "id": "3bb6c393f0",
+   "es": "¿Dónde está el hospital? (Responde que al lado del banco.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "医院在哪儿？"
+  },
+  {
+   "id": "5e392a2550",
+   "es": "El banco está a la izquierda del parque.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "yínháng zài gōngyuán zuǒbian"
+  },
+  {
+   "id": "f4136fc8c3",
+   "es": "一直走",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "44bd4b7691",
+   "es": "Dar y entender indicaciones.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7edfb9998f",
+   "es": "一直走 es «sigue derecho». 往 + dirección + 走 es «ve hacia»: 往左走 (dobla a la izquierda). 前面 es adelante y 后面, atrás: 火车站在前面.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8cfbe613ad",
+   "es": "Sigue derecho y después dobla a la derecha.",
+   "kinds": [
+    "example"
+   ],
+   "target": "一直走，然后往右走。"
+  },
+  {
+   "id": "ac184e1c17",
+   "es": "Indicas el camino con 一直走 y 往左 / 往右走.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c426a0bdf2",
+   "es": "Usas 前面 y 后面.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f2bb3983c3",
+   "es": "¿Qué significa «一直»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "094c414cf6",
+   "es": "¿Qué significa «火车站»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ccb63db9a3",
+   "es": "La estación está delante del banco, no atrás.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "火车站在银行前面，不在后面。"
+  },
+  {
+   "id": "fdd767bf74",
+   "es": "往 + dirección + 走: «ve hacia…».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "往"
+  },
+  {
+   "id": "d42589fa4a",
+   "es": "Anna le pregunta a Li Hua cómo llegar al banco.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a1-u16-yinhang"
+  },
+  {
+   "id": "84640799a3",
+   "es": "¿Cómo se llega al banco?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a1-u16-yinhang"
+  },
+  {
+   "id": "aca74eae83",
+   "es": "Derecho y después a la izquierda",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a1-u16-yinhang"
+  },
+  {
+   "id": "4c93719fc5",
+   "es": "Derecho y después a la derecha",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "11917f6fad",
+   "es": "A la izquierda y después derecho",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0ecfc7c563",
+   "es": "En taxi",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b76888b4e7",
+   "es": "Li Hua dice: «一直走，然后往左走».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a1-u16-yinhang"
+  },
+  {
+   "id": "3c6952dd01",
+   "es": "¿Dónde está el banco y queda lejos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a1-u16-yinhang"
+  },
+  {
+   "id": "3f44ade481",
+   "es": "Al lado del parque, y queda cerca",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a1-u16-yinhang"
+  },
+  {
+   "id": "c3ae5849d4",
+   "es": "Al lado del parque, y queda lejos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a410c0afe9",
+   "es": "Detrás de la escuela, y queda cerca",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9010746c94",
+   "es": "Adelante del hospital, y queda lejos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "19a80b73bd",
+   "es": "Li Hua dice: «银行在公园旁边» y «不远，很近».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a1-u16-yinhang"
+  },
+  {
+   "id": "4339cae90e",
+   "es": "¿La estación queda lejos? (Responde que no, que está adelante.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "火车站远吗？"
+  },
+  {
+   "id": "d45196d116",
+   "es": "我可以…吗？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "aeee18cb1e",
+   "es": "Pedir y dar permiso; viajar en avión.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0b543f3122",
+   "es": "可以 es «poder» en el sentido de tener permiso: 我可以坐这儿吗？ (¿me puedo sentar aquí?). 不可以 es «no se puede». 能 (U11) es poder porque hay tiempo o capacidad.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "92ccd56658",
+   "es": "¿Me puedo sentar aquí? — Sí.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我可以坐这儿吗？——可以。"
+  },
+  {
+   "id": "9ff01b0617",
+   "es": "Aquí no se puede comer.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "这儿不可以吃东西。"
+  },
+  {
+   "id": "14727f94bb",
+   "es": "Pides permiso con 我可以…吗？",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "284ee0d4ed",
+   "es": "Dices que algo no se puede con 不可以.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "eea0a2a69a",
+   "es": "¿Qué significa «可以»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b0161ce831",
+   "es": "¿Qué significa «飞机»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "76abef6399",
+   "es": "tren",
+   "kinds": [
+    "exercise.option",
+    "word.translation"
+   ]
+  },
+  {
+   "id": "182fee4d1e",
+   "es": "Un permiso o una prohibición se dice con 可以 / 不可以.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "可以"
+  },
+  {
+   "id": "164fb6f524",
+   "es": "¿Puedo mirar tu libro? (Responde que sí.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我可以看你的书吗？"
+  },
+  {
+   "id": "84eeecb7f3",
+   "es": "¿Puedo ir?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ kěyǐ qù ma"
+  },
+  {
+   "id": "7a2a87953e",
+   "es": "一起…吧！",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b13947525b",
+   "es": "Proponer un plan.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9ac131e47e",
+   "es": "吧 al final convierte la frase en una propuesta: 我们走吧 (vamos). 一起 es «juntos» y va antes del verbo: 我们一起去吧！ Con 吗 sería una pregunta; con 吧, una invitación.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "db11d05cf8",
+   "es": "Propones planes con 吧.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ac4245882d",
+   "es": "Dices «juntos» con 一起, antes del verbo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4def47dfd2",
+   "es": "¿Qué significa «一起»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d053d469a9",
+   "es": "solos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e8dc60830a",
+   "es": "¡Comamos juntos!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我们一起吃饭吧！"
+  },
+  {
+   "id": "2240ff26c3",
+   "es": "吧 al final es una propuesta; con 吗 sería una pregunta.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "吧"
+  },
+  {
+   "id": "7c8c22b540",
+   "es": "Vamos juntos al súper.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我们一起去超市吧。"
+  },
+  {
+   "id": "062e2d30aa",
+   "es": "Vamos juntos al parque.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我们一起去公园吧。"
+  },
+  {
+   "id": "1f54d1441a",
+   "es": "Zhang Li le propone un plan a Wang Ming.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a1-u16-gongyuan"
+  },
+  {
+   "id": "d86a1fd8eb",
+   "es": "¿Qué propone Zhang Li para mañana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a1-u16-gongyuan"
+  },
+  {
+   "id": "c384659e71",
+   "es": "Ir juntos al parque",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a1-u16-gongyuan"
+  },
+  {
+   "id": "a94fa990be",
+   "es": "Ir juntos al banco",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "71b14e190b",
+   "es": "Comer en su casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c5ac67c8ed",
+   "es": "Ir a la estación de tren",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bbd18c77f1",
+   "es": "Zhang Li escribe: «我们一起去公园吧！».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a1-u16-gongyuan"
+  },
+  {
+   "id": "146f8abfd0",
+   "es": "¿Dónde pueden comer al mediodía?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a1-u16-gongyuan"
+  },
+  {
+   "id": "7e8cba2e62",
+   "es": "En un restaurante al lado del parque",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a1-u16-gongyuan"
+  },
+  {
+   "id": "b451887f12",
+   "es": "En el parque",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a71189b102",
+   "es": "En la casa de Zhang Li",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a464301a4f",
+   "es": "En un restaurante al lado del banco",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d26daffa83",
+   "es": "Zhang Li escribe: «中午我们可以在公园旁边的饭馆吃饭».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a1-u16-gongyuan"
+  },
+  {
+   "id": "60518ef5f0",
+   "es": "Mañana vamos juntos al parque, ¿de acuerdo? (Responde que sí, que vayan juntos.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "明天我们一起去公园，好吗？"
+  },
+  {
+   "id": "ca9f1adea9",
+   "es": "我去了… / 我没去",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "05efccb380",
+   "es": "Contar lo que hiciste y lo que no hiciste.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1172ce2a7c",
+   "es": "了 después del verbo cuenta una acción terminada: 我买了一件衣服 (compré una prenda). El pasado se niega con 没, sin 了: 我没去 (no fui). 不去 es «no voy» (presente o costumbre).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "44556d34ad",
+   "es": "Ayer fui al súper.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我昨天去了超市。"
+  },
+  {
+   "id": "e95b6f21ca",
+   "es": "No fui al banco.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我没去银行。"
+  },
+  {
+   "id": "394a9c6ae9",
+   "es": "Cuentas algo que hiciste con verbo + 了.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7ae08dc702",
+   "es": "Lo niegas con 没, sin 了.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a6ec873689",
+   "es": "¿Qué significa «没»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "07765e7fd4",
+   "es": "Ayer no fui al súper.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我昨天没去超市。"
+  },
+  {
+   "id": "27fc4efbe9",
+   "es": "El pasado se niega con 没: 没去. 不去 es «no voy».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "没"
+  },
+  {
+   "id": "d96bf11f0e",
+   "es": "Compré una prenda.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我买了一件衣服。"
+  },
+  {
+   "id": "24eb345638",
+   "es": "了 después del verbo marca la acción terminada: 买了.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "了"
+  },
+  {
+   "id": "3b35f158b2",
+   "es": "Zhang Li le pregunta a Li Hua qué hizo ayer.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a1-u16-zuotian"
+  },
+  {
+   "id": "f6a989f7d7",
+   "es": "¿Qué compró Li Hua ayer?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a1-u16-zuotian"
+  },
+  {
+   "id": "89a5c312ed",
+   "es": "Una prenda de ropa",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a1-u16-zuotian"
+  },
+  {
+   "id": "744e18c13f",
+   "es": "Zapatos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bda1db2c68",
+   "es": "Un libro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b74e081363",
+   "es": "Nada",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6b6eb027f3",
+   "es": "Li Hua dice: «我去了超市，买了一件衣服».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a1-u16-zuotian"
+  },
+  {
+   "id": "41edb87e28",
+   "es": "¿Fue Li Hua al banco?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a1-u16-zuotian"
+  },
+  {
+   "id": "24e628d214",
+   "es": "No, porque estaba muy ocupado",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a1-u16-zuotian"
+  },
+  {
+   "id": "c40818d611",
+   "es": "Sí, por la mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "255448c411",
+   "es": "Sí, con Zhang Li",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "18237f785c",
+   "es": "No, porque el banco queda lejos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6c79d5b04d",
+   "es": "Li Hua dice: «没去，太忙了».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a1-u16-zuotian"
+  },
+  {
+   "id": "5516819630",
+   "es": "¿Fuiste ayer al parque? (Responde que no fuiste.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你昨天去公园了吗？"
+  },
+  {
+   "id": "a102730167",
+   "es": "Ayer fui al banco.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ zuótiān qù le yínháng"
+  },
+  {
+   "id": "8c1c50558f",
+   "es": "Un mensaje para salir",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "449dcad2f2",
+   "es": "Escríbele un mensaje a un amigo para proponerle un plan: qué día, adónde van y dónde pueden comer. Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "54261d061f",
+   "es": "Propones hacer algo juntos (一起)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "e49fd2fd28",
+   "es": "Cierras la propuesta con 吧",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "05d193b4dc",
+   "es": "Propongo con 一起…吧.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "5f7fcd1297",
+   "es": "Pregunto si puede venir con 可以…吗？",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "dc32db8b80",
+   "es": "Escribe sobre ti",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "ff0240af2b",
+   "es": "Terminaste el A1: escribe un texto sobre ti con todo lo que aprendiste (quién eres, tu familia, qué te gusta y qué hiciste ayer). Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "928b3e84c0",
+   "es": "Pista: di cómo te llamas (我叫…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "5a3c0f03ec",
+   "es": "Pista: cuenta qué te gusta (喜欢)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "72a85bb000",
+   "es": "Pista: cuenta algo que hiciste (…了)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "3890f476b1",
+   "es": "Escribes al menos 5 oraciones",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "48d5cda112",
+   "es": "Me presento y digo de dónde soy.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "404609e20e",
+   "es": "Cuento algo de mi familia y lo que me gusta.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "779f04fbdb",
+   "es": "Cuento algo que hice con 了.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "zh.stim.a1-u16-yinhang": {
+   "setting": "Anna le pregunta a Li Hua cómo llegar al banco.",
+   "lines": [
+    "安娜: 请问，银行在哪儿？",
+    "李华: 一直走，然后往左走。银行在公园旁边。",
+    "安娜: 远吗？",
+    "李华: 不远，很近。"
+   ]
+  },
+  "zh.stim.a1-u16-gongyuan": {
+   "setting": "Zhang Li le propone un plan a Wang Ming.",
+   "lines": [
+    "王明，明天是星期六。我们一起去公园吧！",
+    "中午我们可以在公园旁边的饭馆吃饭。",
+    "你可以来吗？"
+   ]
+  },
+  "zh.stim.a1-u16-zuotian": {
+   "setting": "Zhang Li le pregunta a Li Hua qué hizo ayer.",
+   "lines": [
+    "张丽: 你昨天去哪儿了？",
+    "李华: 我去了超市，买了一件衣服。",
+    "张丽: 你去银行了吗？",
+    "李华: 没去，太忙了。"
+   ]
+  }
+ }
+}

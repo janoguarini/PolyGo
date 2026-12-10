@@ -1,0 +1,1291 @@
+{
+ "unit": "a2-u08",
+ "level": "A2",
+ "titleTarget": "买东西 Shopping",
+ "strings": [
+  {
+   "id": "8856b6ae43",
+   "es": "Compras y comparaciones",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "买东西 Shopping"
+  },
+  {
+   "id": "62ec44c03d",
+   "es": "Probarse ropa, cambiar y elegir, comparar con 更, 最 y 没有…那么, descuentos y pagos.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "c400fa6faa",
+   "es": "Puedes probarte ropa y decir si te queda bien, cambiar algo, comparar precios y productos, entender un descuento y decir cómo pagas.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "33819c466e",
+   "es": "比…一点儿 / 多了 · 更 · 最 · 没有…那么",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "3ca92d37c0",
+   "es": "Con 比 se dice cuánto: 比…一点儿 (un poco más), 比…多了 (mucho más). 更 es «aún más» y 最, «el más», ambos antes del adjetivo. A 没有 B 那么 + adjetivo es «A no es tan… como B». 打八折 no es 80 % de descuento: pagas el 80 %.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "afcc84b259",
+   "es": "Este es mucho más caro que aquel.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "这个比那个贵多了。"
+  },
+  {
+   "id": "7370c7f62b",
+   "es": "El rojo es el más barato.",
+   "kinds": [
+    "example"
+   ],
+   "target": "红色的最便宜。"
+  },
+  {
+   "id": "bf36580ef4",
+   "es": "Esta no es tan cara como aquella.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "这件没有那件那么贵。"
+  },
+  {
+   "id": "3e15c11478",
+   "es": "pantalón",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "裤子"
+  },
+  {
+   "id": "b9a352a319",
+   "es": "pantalones",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "裤子"
+  },
+  {
+   "id": "ae6bbfb546",
+   "es": "Este pantalón me queda muy bien.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "这条裤子很合适。"
+  },
+  {
+   "id": "215e563b87",
+   "es": "falda",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "裙子"
+  },
+  {
+   "id": "b0d42c9fdf",
+   "es": "pollera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "裙子"
+  },
+  {
+   "id": "1f728f997a",
+   "es": "Quiero comprar una falda.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "我想买一条裙子。"
+  },
+  {
+   "id": "33c0b9ae4a",
+   "es": "gorro",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "帽子"
+  },
+  {
+   "id": "a1ef919687",
+   "es": "sombrero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "帽子"
+  },
+  {
+   "id": "2dc56434dc",
+   "es": "gorra",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "帽子"
+  },
+  {
+   "id": "8fbe2745ed",
+   "es": "Este gorro es muy lindo.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "这个帽子很漂亮。"
+  },
+  {
+   "id": "2452ed9cae",
+   "es": "probar (ropa)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "试"
+  },
+  {
+   "id": "4a5fd17708",
+   "es": "probarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "试"
+  },
+  {
+   "id": "e0ea7cf2ee",
+   "es": "intentar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "试"
+  },
+  {
+   "id": "6b3af24fc2",
+   "es": "¿Me lo puedo probar?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我可以试试吗？"
+  },
+  {
+   "id": "b7825d7b3b",
+   "es": "quedar bien",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "合适"
+  },
+  {
+   "id": "8a4a354184",
+   "es": "adecuado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "合适"
+  },
+  {
+   "id": "f786fe3953",
+   "es": "que queda bien",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "合适"
+  },
+  {
+   "id": "d3fd787ac1",
+   "es": "cambiar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "换"
+  },
+  {
+   "id": "a481c8468d",
+   "es": "Quiero cambiarlo por otro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我想换一条。"
+  },
+  {
+   "id": "c995ad229f",
+   "es": "elegir",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "word.accepted"
+   ],
+   "target": "选"
+  },
+  {
+   "id": "ff8e6bf526",
+   "es": "escoger",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "选"
+  },
+  {
+   "id": "1cda6d9649",
+   "es": "¿Cuál eliges?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "你选哪个？"
+  },
+  {
+   "id": "89ca94f76b",
+   "es": "aún más",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "更"
+  },
+  {
+   "id": "27f9a0022b",
+   "es": "todavía más",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "更"
+  },
+  {
+   "id": "5abe317bcd",
+   "es": "más",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "更"
+  },
+  {
+   "id": "94ac5502b7",
+   "es": "Aquel es todavía mejor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "那个更好。"
+  },
+  {
+   "id": "6bf3455094",
+   "es": "el más",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "最"
+  },
+  {
+   "id": "05314723ac",
+   "es": "lo más",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "最"
+  },
+  {
+   "id": "869383a195",
+   "es": "la más",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "最"
+  },
+  {
+   "id": "35f6d49e00",
+   "es": "El blanco es el más barato.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "白色的最便宜。"
+  },
+  {
+   "id": "0e5123df11",
+   "es": "tan",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "那么"
+  },
+  {
+   "id": "96dffc0734",
+   "es": "tanto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "那么"
+  },
+  {
+   "id": "427bf2415d",
+   "es": "por internet",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "网上"
+  },
+  {
+   "id": "874a555887",
+   "es": "en internet",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "网上"
+  },
+  {
+   "id": "f6fc84c9f2",
+   "es": "online",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "网上"
+  },
+  {
+   "id": "d581f11282",
+   "es": "Compro seguido por internet.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我常常在网上买东西。"
+  },
+  {
+   "id": "84725a39ef",
+   "es": "descuento",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "打折"
+  },
+  {
+   "id": "6ff3d04412",
+   "es": "hacer descuento",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "打折"
+  },
+  {
+   "id": "4a62a44171",
+   "es": "rebaja",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "打折"
+  },
+  {
+   "id": "a13fee0279",
+   "es": "oferta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "打折"
+  },
+  {
+   "id": "49aa78a540",
+   "es": "Hoy pagas el 80 % (20 % de descuento).",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "今天打八折。"
+  },
+  {
+   "id": "78984d52ad",
+   "es": "tarjeta",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "卡"
+  },
+  {
+   "id": "e1e915c381",
+   "es": "Se puede pagar en efectivo o con tarjeta.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "现金和卡都可以。"
+  },
+  {
+   "id": "eedcc32175",
+   "es": "efectivo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "现金"
+  },
+  {
+   "id": "e8d834298a",
+   "es": "Pago en efectivo.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我付现金。"
+  },
+  {
+   "id": "60bb0d14da",
+   "es": "pagar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "付"
+  },
+  {
+   "id": "e06490bc54",
+   "es": "裤子、裙子、帽子",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "722c72a80a",
+   "es": "Nombrar ropa y pedir probártela.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b4b2683ac5",
+   "es": "Ropa: 裤子 (pantalón), 裙子 (falda), 帽子 (gorro). Las prendas largas se cuentan con 条: 一条裤子. 试 es probar(se); repetido, 试试, suena amable: 我可以试试吗？",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "442dd6c08d",
+   "es": "¿Me puedo probar este pantalón?",
+   "kinds": [
+    "example"
+   ],
+   "target": "我可以试试这条裤子吗？"
+  },
+  {
+   "id": "bfefab814e",
+   "es": "Nombras pantalones, faldas y gorros.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "abc2b3504a",
+   "es": "Pides probarte algo con 试试.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "928a97bf48",
+   "es": "¿Qué significa «裙子»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "19c3cec8f1",
+   "es": "Las prendas largas (pantalones, faldas) se cuentan con 条.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "条"
+  },
+  {
+   "id": "49dcd925d9",
+   "es": "¿Te lo quieres probar? (Responde que sí.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你想试试吗？"
+  },
+  {
+   "id": "1aa2098ec8",
+   "es": "¿Me puedo probar esta falda?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ kěyǐ shìshi zhè tiáo qúnzi ma"
+  },
+  {
+   "id": "5310ac15e6",
+   "es": "合适吗？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b3af75c007",
+   "es": "Decir si algo te queda bien, cambiarlo y elegir.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2dd8636acd",
+   "es": "合适 es «quedar bien» (de talle o en general): 这条裤子很合适. 换 es cambiar una cosa por otra: 我想换一条. 选 es elegir: 你选哪个？",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8812f9f5e1",
+   "es": "Este pantalón no me queda bien; quiero cambiarlo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "这条裤子不合适，我想换一条。"
+  },
+  {
+   "id": "0e344f6ea5",
+   "es": "Dices si algo te queda bien con 合适.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d9fc312ee3",
+   "es": "Cambias y eliges con 换 y 选.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "84f0c4da40",
+   "es": "¿Qué significa «合适»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4e6fc422bb",
+   "es": "¿Qué significa «换»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c6f8fa222a",
+   "es": "Esta falda es muy grande: quiero cambiarla por una más chica.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "这条裙子太大了，我想换一条小的。"
+  },
+  {
+   "id": "13af4bc0c5",
+   "es": "El rojo y el blanco: ¿cuál eliges?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "红色的和白色的，你选哪个？"
+  },
+  {
+   "id": "46a3322751",
+   "es": "Anna se prueba un pantalón.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a2-u8-kuzi"
+  },
+  {
+   "id": "53060dc17e",
+   "es": "¿Qué problema tiene el primer pantalón?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u8-kuzi"
+  },
+  {
+   "id": "13e2dce3b3",
+   "es": "Le queda medio grande",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u8-kuzi"
+  },
+  {
+   "id": "f79a75f723",
+   "es": "Le queda chico",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f82608780c",
+   "es": "Es muy caro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "928132a7ec",
+   "es": "No le gusta el color",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3e4e769279",
+   "es": "Anna dice: «有点儿大。有没有小一点儿的？».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u8-kuzi"
+  },
+  {
+   "id": "f02411fcb1",
+   "es": "¿Cuánto cuesta el pantalón que le queda bien?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u8-kuzi"
+  },
+  {
+   "id": "10bcee8423",
+   "es": "200 yuanes",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u8-kuzi"
+  },
+  {
+   "id": "38cd981967",
+   "es": "100 yuanes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fc5b384f78",
+   "es": "20 yuanes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "28bd4f4a30",
+   "es": "El vendedor dice: «两百块».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u8-kuzi"
+  },
+  {
+   "id": "b8d61a55ac",
+   "es": "¿Qué tal este pantalón? (Responde que te queda muy bien.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "这条裤子怎么样？"
+  },
+  {
+   "id": "1e50b94cd1",
+   "es": "Quiero cambiar estos zapatos.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ xiǎng huàn zhè shuāng xié"
+  },
+  {
+   "id": "64275610de",
+   "es": "更 y 最",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5a33b34265",
+   "es": "Comparar con 比, 更 y 最.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "cca2f43867",
+   "es": "Con 比 se puede decir cuánto: 比…一点儿 (un poco más), 比…多了 (mucho más): 这个比那个贵多了. 更 es «aún más» y va antes del adjetivo: 那个更好. 最 es «el más»: 这个最便宜.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "90e42b84a8",
+   "es": "Este es un poco más barato que aquel.",
+   "kinds": [
+    "example"
+   ],
+   "target": "这个比那个便宜一点儿。"
+  },
+  {
+   "id": "1352065092",
+   "es": "Esta es la más cara.",
+   "kinds": [
+    "example"
+   ],
+   "target": "这件最贵。"
+  },
+  {
+   "id": "99bdeca3d9",
+   "es": "Comparas con 比…一点儿 y 比…多了.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "67886b0421",
+   "es": "Usas 更 (aún más) y 最 (el más).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "654d9a5c60",
+   "es": "¿Qué significa «最»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bd2cf62f39",
+   "es": "¿Qué significa «更»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9884675b8e",
+   "es": "De estas tres prendas, la roja es la más barata.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "这三件衣服，红色的最便宜。"
+  },
+  {
+   "id": "ac3c328060",
+   "es": "Este es bueno, pero aquel es todavía mejor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "这个很好，那个更好。"
+  },
+  {
+   "id": "01c8d2c461",
+   "es": "更 compara con algo ya dicho: «todavía más».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "更"
+  },
+  {
+   "id": "8e79139fc3",
+   "es": "Este pantalón es un poco más grande que aquel.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "这条裤子比那条大一点儿。"
+  },
+  {
+   "id": "a3787ae3df",
+   "es": "Con 比, «un poco más» va después: 大一点儿. 有点儿 y 很 no se usan con 比.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "一点儿"
+  },
+  {
+   "id": "8682d5f653",
+   "es": "De estos tres, ¿cuál es el más barato? (Responde que el blanco.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "这三个，哪个最便宜？"
+  },
+  {
+   "id": "f14bca5af7",
+   "es": "没有…那么",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6efcd0387b",
+   "es": "Decir que algo no es tan… como otra cosa; comprar por internet.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "bef8124f5b",
+   "es": "A 没有 B 那么 + adjetivo es «A no es tan… como B»: 网上的没有商店的那么贵. 网上 es «por internet, en internet»: 我在网上买衣服.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3cb52f7895",
+   "es": "Dices «no tan… como» con 没有…那么.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "23c00693ee",
+   "es": "Hablas de compras por internet.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "981919288f",
+   "es": "¿Qué significa «网上»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e68d3e1a61",
+   "es": "en la tienda",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "af8a726763",
+   "es": "por teléfono",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7edfcb6405",
+   "es": "en efectivo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f41f445d17",
+   "es": "¿Qué significa «那么»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9997d30edb",
+   "es": "Mi hermana no es tan alta como yo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我妹妹没有我那么高。"
+  },
+  {
+   "id": "888c2c23f4",
+   "es": "«No tan… como» es 没有…那么.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "没有"
+  },
+  {
+   "id": "6cb6fe3c9f",
+   "es": "Li Hua y Zhang Li hablan de compras.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a2-u8-wangshang"
+  },
+  {
+   "id": "0761e0be91",
+   "es": "¿Dónde compró Zhang Li el gorro?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u8-wangshang"
+  },
+  {
+   "id": "a0f41150ce",
+   "es": "Por internet",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u8-wangshang"
+  },
+  {
+   "id": "d63766da05",
+   "es": "En una tienda",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d6df42ca80",
+   "es": "En el súper",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "875d4ead68",
+   "es": "Se lo regalaron",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fd50a19224",
+   "es": "Zhang Li dice: «在网上买的».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u8-wangshang"
+  },
+  {
+   "id": "81cbde6308",
+   "es": "¿Qué opina Zhang Li de comprar por internet?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u8-wangshang"
+  },
+  {
+   "id": "01572b1757",
+   "es": "Es mucho más barato, aunque no todo es bueno",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u8-wangshang"
+  },
+  {
+   "id": "2db4095d75",
+   "es": "Es más caro, pero todo es bueno",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e46d8a354e",
+   "es": "Es igual que en las tiendas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "15bd1a18a1",
+   "es": "Es más barato y todo es bueno",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a12be05e44",
+   "es": "Zhang Li dice: «网上比商店便宜多了» y «不是都好».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u8-wangshang"
+  },
+  {
+   "id": "d310cc48a3",
+   "es": "¿Las cosas por internet son caras? (Responde que no son tan caras como en la tienda.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "网上的东西贵吗？"
+  },
+  {
+   "id": "ff41edd93d",
+   "es": "Compro ropa por internet.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ zài wǎngshang mǎi yīfu"
+  },
+  {
+   "id": "6f84dbe874",
+   "es": "打折和付钱",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "18c5f06f17",
+   "es": "Entender descuentos y decir cómo pagas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d4d9fe6e9c",
+   "es": "打折 es hacer descuento. Ojo: 打八折 no es 80 % de descuento: pagas el 80 % (o sea, 20 % menos); 打五折 es la mitad. 付 es pagar, con 现金 (efectivo) o con 卡 (tarjeta).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4fabd16078",
+   "es": "Entiendes 打八折 y 打五折.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "adb77cbecf",
+   "es": "Dices si pagas en efectivo o con tarjeta.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "49b67eb4be",
+   "es": "¿Qué significa «现金»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4afc1798ce",
+   "es": "vuelto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fad8f82f97",
+   "es": "¿Qué significa «打折»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ddad19e3db",
+   "es": "¿Puedo pagar en efectivo?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我可以付现金吗？"
+  },
+  {
+   "id": "8a2dae1924",
+   "es": "Una prenda de 100 yuanes con «打八折»: ¿cuánto pagas?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "一百块的衣服打八折，你付八十块。"
+  },
+  {
+   "id": "74fa0f5a7c",
+   "es": "打八折 es pagar el 80 %: de 100 yuanes pagas 80.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "八十"
+  },
+  {
+   "id": "c58aafcdb8",
+   "es": "Un cartel en la puerta de una tienda de ropa.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a2-u8-dazhe"
+  },
+  {
+   "id": "aa01878a7f",
+   "es": "¿Cómo se puede pagar en la tienda?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u8-dazhe"
+  },
+  {
+   "id": "30fccc9af9",
+   "es": "En efectivo o con tarjeta",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u8-dazhe"
+  },
+  {
+   "id": "615a5bacf2",
+   "es": "Sólo en efectivo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3356ebdde3",
+   "es": "Sólo con tarjeta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "804be8080b",
+   "es": "Sólo por internet",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b418af21cf",
+   "es": "El cartel dice: «现金和卡都可以».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u8-dazhe"
+  },
+  {
+   "id": "1f7433c50c",
+   "es": "¿Qué tiene el descuento más grande?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u8-dazhe"
+  },
+  {
+   "id": "7dce67a436",
+   "es": "Los pantalones: se paga la mitad",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u8-dazhe"
+  },
+  {
+   "id": "c50e3c1b3e",
+   "es": "Las faldas: se paga la mitad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "97e4e80d08",
+   "es": "Los gorros: se paga el 50 %",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cd51a8f545",
+   "es": "Todo tiene el mismo descuento",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6c9477e5de",
+   "es": "El cartel dice: «裙子、帽子打八折，裤子打五折»: 打五折 es pagar el 50 %.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u8-dazhe"
+  },
+  {
+   "id": "5320525af4",
+   "es": "¿Pagas en efectivo? (Responde que sí.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你付现金吗？"
+  },
+  {
+   "id": "08abb37185",
+   "es": "Hoy hay descuento.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "jīntiān dǎzhé"
+  },
+  {
+   "id": "4c30a0dd40",
+   "es": "Recomienda una tienda",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "5bc3d481e5",
+   "es": "Recomienda un lugar para comprar ropa y compáralo con otros. Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "b6ebc0485d",
+   "es": "Dices cuál es el mejor o el más… (最)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "4060121a45",
+   "es": "Uso 比 + adjetivo sin 很.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "fa5beca062",
+   "es": "Uso 最 para lo que más me gusta.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "zh.stim.a2-u8-kuzi": {
+   "setting": "Anna se prueba un pantalón.",
+   "lines": [
+    "安娜: 我可以试试这条裤子吗？",
+    "服务员: 可以。",
+    "安娜: 有点儿大。有没有小一点儿的？",
+    "服务员: 有，这条比那条小一点儿。",
+    "安娜: 这条很合适！多少钱？",
+    "服务员: 两百块。"
+   ]
+  },
+  "zh.stim.a2-u8-wangshang": {
+   "setting": "Li Hua y Zhang Li hablan de compras.",
+   "lines": [
+    "李华: 你在哪儿买的这个帽子？",
+    "张丽: 在网上买的。网上比商店便宜多了。",
+    "李华: 网上的东西都好吗？",
+    "张丽: 不是都好。可是网上的没有商店的那么贵。"
+   ]
+  },
+  "zh.stim.a2-u8-dazhe": {
+   "setting": "Un cartel en la puerta de una tienda de ropa.",
+   "lines": [
+    "周末打折！",
+    "裙子、帽子打八折，裤子打五折。",
+    "现金和卡都可以。"
+   ]
+  }
+ }
+}

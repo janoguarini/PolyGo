@@ -129,6 +129,19 @@ const COURSES = [
     word: ['itp-grazie', /obrigad/i],
     publish: '20270324120200_publish_it_from_pt.sql',
   },
+  // Chino para lusófonos (20270325120000_zh_from_pt_course.sql).
+  {
+    code: 'zh-from-pt',
+    target: 'zh',
+    source: 'pt',
+    prefix: 'zhp',
+    levels: [['A1', 16], ['A2', 12], ['B1', 12]],
+    lessons: 460,
+    words: 641,
+    exercises: 3825,
+    word: ['zhp-xie-xie', /obrigad/i],
+    publish: '20270325120200_publish_zh_from_pt.sql',
+  },
   // Italiano para francófonos (20270315120000_it_from_fr_course.sql).
   {
     code: 'it-from-fr',

@@ -354,3 +354,29 @@ que it-from-en) con la capa de apoyo traducida del **español** al portugués de
 - Visto en el italiano desde español (en producción, sin tocar): A2 U10 «la veo» / «lo llamo» aceptados
   con el género cambiado; B1 U11 la cita («non ci parliamo») no coincide con el estímulo; A1 U6
   nel/nella frente a «in cucina».
+
+### Chino para lusófonos (zh-from-pt)
+
+Estado (2026-12-10): **listo en local**, oculto. El chino de siempre (desde español: el mismo origen
+que zh-from-en y zh-from-fr) con la capa de apoyo traducida del **español** al portugués de Brasil.
+
+- Clave `zh-pt`, espacio de ids `zhp`; consignas generadas en portugués («Escreva em pinyin»,
+  «Responda em pinyin»).
+- Catálogo `content/from-en/catalog/zh-pt/` (5.951 textos, idéntico al de zh) y traducciones
+  `content/from-en/zh-pt/`, según `content/from-en/BRIEF_ZH_PT.md` (pinyin comparado con la
+  pronunciación brasileña, 您 = o senhor, 过 = «já», sin 是 antes de adjetivos).
+- Alta: `supabase/migrations/20270325120000_zh_from_pt_course.sql` (prefijo zhp, posición 27; requiere
+  20270324120000). Carga: `20270325120100_zh_from_pt.sql` (40 unidades · 460 lecciones · 641 palabras ·
+  3.825 ejercicios, sin publicar). Publicación: `supabase/pending/20270325120200_publish_zh_from_pt.sql`.
+- Ranked: `content/ranked-bank/zh/support-pt.ts` (1.203 textos, dichos con su equivalente brasileño).
+  `supabase/pending/20270325120300_ranked_bank_zh_pt.sql` es el banco entero (incluye el portugués de
+  es, fr e it).
+- App: `zh-from-pt` oculto en shared/courses.ts (posición 27); escritura en
+  `content/from-en/generated/writing-zh-pt.ts` (37 tareas).
+- Para la revisión nativa: pisos (三楼 = «terceiro andar» literal; en Brasil sería el segundo), 感冒
+  como «gripe» / «resfriado», ejemplos con argentinos (阿根廷人) donde a un brasileño le quedaría mejor
+  巴西人, «em frente» aceptado para 一直 y para 前面.
+- Visto en el chino desde español (en producción, sin tocar): A1 U13 y U14 tienen títulos con inglés
+  en el campo chino («工作 Work and languages», «颜色 Colors and descriptions»); A2 U8 (8a2dae1924) el
+  español pregunta «¿cuánto pagas?» y el chino afirma 你付八十块; A1 U3 (01bcd38124) el español omite
+  «este año» aunque la respuesta lleva 今年.

@@ -256,6 +256,16 @@ const EXTRA_COURSES: CourseDef[] = [
     status: 'hidden',
     levels: ['A1', 'A2', 'B1'],
   },
+  /** Chino mandarín para lusófonos (docs/FROM_EN.md §7; prefijo zhp). Oculto hasta la próxima versión. */
+  {
+    code: 'zh-from-pt',
+    target: 'zh',
+    source: 'pt',
+    isDefault: false,
+    position: 27,
+    status: 'hidden',
+    levels: ['A1', 'A2', 'B1'],
+  },
 ];
 
 /** Todos los cursos, también los ocultos (para reconocer un curso activo o inscripto). */
@@ -293,6 +303,7 @@ const PORTUGUESE_NAMES: Record<string, string> = {
   es: 'espanhol',
   fr: 'francês',
   it: 'italiano',
+  zh: 'chinês',
 };
 
 /**

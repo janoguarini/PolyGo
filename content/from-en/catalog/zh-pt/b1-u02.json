@@ -1,0 +1,1468 @@
+{
+ "unit": "b1-u02",
+ "level": "B1",
+ "titleTarget": "爱好 Hobbies",
+ "strings": [
+  {
+   "id": "2b5c916e9f",
+   "es": "Hábitos y pasatiempos",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "爱好 Hobbies"
+  },
+  {
+   "id": "b0bcf2d6cc",
+   "es": "Habla de tus pasatiempos con 对…感兴趣, cuenta desde hace cuánto haces algo con 了…了 y describe acciones con 着.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "e02e68842e",
+   "es": "Puedes hablar de tus pasatiempos y costumbres, decir desde hace cuánto haces algo y qué te interesa, y describir cómo haces las cosas (听着音乐, 笑着说).",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "fa2ab96dcd",
+   "es": "着 · 了…了 (hasta hoy) · 对…感兴趣 · 每…都",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "ef168ac902",
+   "es": "着 (zhe, tono neutro) después del verbo describe un estado que sigue (电脑开着: la computadora está prendida) o una acción que acompaña a otra: verbo 1 + 着 + verbo 2 (听着音乐跑步, 笑着说). Para decir desde hace cuánto haces algo y que sigues haciéndolo: verbo + 了 + tiempo + 了 (我锻炼了一年了); con objeto se repite el verbo (我学书法学了两年了). 对 + algo + 感兴趣 es interesarse por algo (我对书法很感兴趣; negación: 不感兴趣). 每 + tiempo + 都: 每天都, 每个星期六都. 一直 es «todo el tiempo, sin parar» y 坚持 «seguir con algo aunque cueste».",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "20b37b0a5d",
+   "es": "Me gusta correr escuchando música.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我喜欢听着音乐跑步。"
+  },
+  {
+   "id": "f939c73098",
+   "es": "Hace dos años que estudio caligrafía.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我学书法学了两年了。"
+  },
+  {
+   "id": "ddd6eca16c",
+   "es": "Me interesa mucho el taichí.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我对太极拳很感兴趣。"
+  },
+  {
+   "id": "eecee24608",
+   "es": "pasatiempo, afición",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "爱好"
+  },
+  {
+   "id": "311fb18489",
+   "es": "pasatiempo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "爱好"
+  },
+  {
+   "id": "03bc892b84",
+   "es": "afición",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "爱好"
+  },
+  {
+   "id": "0834a044f5",
+   "es": "hobby",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "爱好"
+  },
+  {
+   "id": "a905093d3f",
+   "es": "Mi pasatiempo es jugar al ajedrez.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我的爱好是下棋。"
+  },
+  {
+   "id": "bc85c39af9",
+   "es": "interesarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "感兴趣"
+  },
+  {
+   "id": "49e435da90",
+   "es": "estar interesado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "感兴趣"
+  },
+  {
+   "id": "023f6bfa48",
+   "es": "interesar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "感兴趣"
+  },
+  {
+   "id": "e113c5f78d",
+   "es": "Me interesa mucho la caligrafía.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我对书法很感兴趣。"
+  },
+  {
+   "id": "6f1b7957d8",
+   "es": "a, por, hacia (对…感兴趣)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "对"
+  },
+  {
+   "id": "3ea6bc47a6",
+   "es": "por",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "对"
+  },
+  {
+   "id": "44a390ff69",
+   "es": "Le interesa mucho la cultura china.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "他对中国文化很感兴趣。"
+  },
+  {
+   "id": "0f1f8f9b03",
+   "es": "partícula de estado (着)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "着"
+  },
+  {
+   "id": "2695e20f24",
+   "es": "partícula 着",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "着"
+  },
+  {
+   "id": "4493e7acf9",
+   "es": "Dijo sonriendo: «¡No pasa nada!»",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "她笑着说：“没关系！”"
+  },
+  {
+   "id": "ada6e86e6d",
+   "es": "seguir con, perseverar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "坚持"
+  },
+  {
+   "id": "13b2f01309",
+   "es": "perseverar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "坚持"
+  },
+  {
+   "id": "3a3499ad31",
+   "es": "seguir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "坚持"
+  },
+  {
+   "id": "cc6d830ef2",
+   "es": "Sigo haciendo ejercicio todos los días.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我每天坚持锻炼。"
+  },
+  {
+   "id": "3cefdbb74c",
+   "es": "hacer ejercicio, entrenar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "锻炼"
+  },
+  {
+   "id": "fb1e9c0a61",
+   "es": "entrenar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "锻炼"
+  },
+  {
+   "id": "759fb935a2",
+   "es": "Hace un año que hago ejercicio.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我锻炼了一年了。"
+  },
+  {
+   "id": "8980bb138a",
+   "es": "gimnasio",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "健身房"
+  },
+  {
+   "id": "eeb6247f60",
+   "es": "Después del trabajo voy al gimnasio.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我下班以后去健身房。"
+  },
+  {
+   "id": "b0c5a5cd45",
+   "es": "dibujar, pintar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "画画"
+  },
+  {
+   "id": "417ef4ef28",
+   "es": "dibujar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "画画"
+  },
+  {
+   "id": "5474f3b03f",
+   "es": "pintar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "画画"
+  },
+  {
+   "id": "ce9d35fae8",
+   "es": "Los fines de semana suelo dibujar en el parque.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "周末我常常在公园画画。"
+  },
+  {
+   "id": "cc7f5b0571",
+   "es": "tocar el piano",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "弹钢琴"
+  },
+  {
+   "id": "d40f41a6ba",
+   "es": "Toca muy bien el piano.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "她弹钢琴弹得很好。"
+  },
+  {
+   "id": "af1a77c807",
+   "es": "caligrafía",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "书法"
+  },
+  {
+   "id": "1d2281d78c",
+   "es": "La caligrafía es parte de la cultura tradicional china.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "书法是中国的传统文化。"
+  },
+  {
+   "id": "0cc73edc4a",
+   "es": "taichí",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "太极拳"
+  },
+  {
+   "id": "e7fe847806",
+   "es": "tai chi",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "太极拳"
+  },
+  {
+   "id": "f4c755a59f",
+   "es": "En el parque hay gente que hace taichí todas las mañanas.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "公园里每天早上都有人打太极拳。"
+  },
+  {
+   "id": "5a7c23202c",
+   "es": "jugar al ajedrez",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "下棋"
+  },
+  {
+   "id": "415f705cd5",
+   "es": "jugar ajedrez",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "下棋"
+  },
+  {
+   "id": "284974b8ab",
+   "es": "Mi amigo y yo jugamos a menudo al ajedrez.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我和朋友常常下棋。"
+  },
+  {
+   "id": "29a8b25521",
+   "es": "relajarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "放松"
+  },
+  {
+   "id": "f2a91b37b3",
+   "es": "relajar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "放松"
+  },
+  {
+   "id": "34a8e37aa8",
+   "es": "Escuchar música te ayuda a relajarte.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "听音乐可以放松。"
+  },
+  {
+   "id": "a071e3b098",
+   "es": "Estar solo en casa es demasiado aburrido.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "一个人在家太无聊了。"
+  },
+  {
+   "id": "ce7a36fce5",
+   "es": "tiempo libre (业余时间)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "业余"
+  },
+  {
+   "id": "1d259971bc",
+   "es": "tiempo libre",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "业余"
+  },
+  {
+   "id": "a03dd72ce6",
+   "es": "aficionado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "业余"
+  },
+  {
+   "id": "863d551abf",
+   "es": "¿Qué te gusta hacer en tu tiempo libre?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "你业余时间喜欢做什么？"
+  },
+  {
+   "id": "9aa3ac447d",
+   "es": "inscribirse",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "报名"
+  },
+  {
+   "id": "46b71622bc",
+   "es": "anotarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "报名"
+  },
+  {
+   "id": "5ed52ee167",
+   "es": "inscribir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "报名"
+  },
+  {
+   "id": "e156a22e60",
+   "es": "Me inscribí para aprender taichí.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我报名学太极拳了。"
+  },
+  {
+   "id": "398f4bcb7c",
+   "es": "baile en la plaza",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "广场舞"
+  },
+  {
+   "id": "c812324a3b",
+   "es": "La abuela baila en la plaza todas las noches.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "奶奶每天晚上跳广场舞。"
+  },
+  {
+   "id": "de5156a924",
+   "es": "reír, sonreír",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "笑"
+  },
+  {
+   "id": "1df0606c44",
+   "es": "reír",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "笑"
+  },
+  {
+   "id": "2c130660ee",
+   "es": "sonreír",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "笑"
+  },
+  {
+   "id": "1882b10d3f",
+   "es": "¿Por qué te ríes?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "你为什么笑？"
+  },
+  {
+   "id": "cff4654ee8",
+   "es": "我的爱好",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "fb0735f62d",
+   "es": "Contar qué haces en tu tiempo libre.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f40d9f40bb",
+   "es": "爱好 es pasatiempo o afición: 我的爱好是下棋. Para preguntar por el tiempo libre se usa 业余时间: 你业余时间喜欢做什么？ Fíjate que en 爱好 el carácter 好 se lee con cuarto tono (hào), no como en 你好. Pasatiempos: 画画 (dibujar, pintar), 弹钢琴 (tocar el piano), 下棋 (jugar al ajedrez).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7ca4aed9fe",
+   "es": "Dices cuál es tu pasatiempo con 我的爱好是….",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "318bea7eb8",
+   "es": "Preguntas qué hace alguien en su tiempo libre (业余时间).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fdf61fbca8",
+   "es": "¿Qué significa «爱好»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "682020ca50",
+   "es": "¿Qué te gusta hacer en tu tiempo libre? — Me gusta tocar el piano.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你业余时间喜欢做什么？——我喜欢弹钢琴。"
+  },
+  {
+   "id": "ee5cada3a0",
+   "es": "Tocar el piano es 弹钢琴; 下棋 es jugar al ajedrez y 画画 dibujar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "弹钢琴"
+  },
+  {
+   "id": "e966debe36",
+   "es": "我的爱好是… presenta tu pasatiempo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "爱好"
+  },
+  {
+   "id": "d38f516e66",
+   "es": "En 爱好, 好 se lee hào (cuarto tono), no hǎo como en 你好.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "àihào"
+  },
+  {
+   "id": "39993577df",
+   "es": "Mi pasatiempo es tocar el piano.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ de àihào shì tán gāngqín"
+  },
+  {
+   "id": "62ea82fa80",
+   "es": "Responde con tu pasatiempo (我的爱好是…).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你的爱好是什么？"
+  },
+  {
+   "id": "48dbd9a4f2",
+   "es": "对…感兴趣",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f8d535000c",
+   "es": "Decir qué te interesa y qué te aburre.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "71034f8ab6",
+   "es": "Para decir que algo te interesa: 对 + algo + 感兴趣: 我对书法很感兴趣. La negación va antes de 感兴趣: 我对下棋不感兴趣. Pregunta: 你对什么感兴趣？ 对 también aparece en 对身体很好 (bueno para la salud). 无聊 es aburrido: 一个人在家太无聊了. 书法 es la caligrafía china y 太极拳 el taichí.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d45eec03e9",
+   "es": "A él no le interesa el ajedrez.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "他对下棋不感兴趣。"
+  },
+  {
+   "id": "bce5643488",
+   "es": "Dices qué te interesa con 对…感兴趣.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a34171c6da",
+   "es": "Dices que algo es aburrido con 无聊.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c13782e610",
+   "es": "¿Qué significa «感兴趣»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "94e2fa7562",
+   "es": "Se dice 对 + algo + 感兴趣: 对书法感兴趣.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "对"
+  },
+  {
+   "id": "cc077ec855",
+   "es": "对…不感兴趣: la negación va justo antes de 感兴趣.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "感兴趣"
+  },
+  {
+   "id": "0469fd8f54",
+   "es": "¿Qué significa «无聊»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cd55b4d66d",
+   "es": "Me interesa la cultura china.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ duì Zhōngguó wénhuà hěn gǎn xìngqù"
+  },
+  {
+   "id": "b7b3a566e0",
+   "es": "Di qué te interesa con 我对…感兴趣.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你对什么感兴趣？"
+  },
+  {
+   "id": "81e99eba79",
+   "es": "听着音乐跑步",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e7b5ba4c5d",
+   "es": "Describir un estado y una acción que acompaña a otra con 着.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0999965b3a",
+   "es": "着 (tono neutro) después del verbo tiene dos usos frecuentes: (1) un estado que sigue: 电脑开着 (la computadora está prendida); (2) una acción que acompaña a otra: verbo 1 + 着 + verbo 2, como 听着音乐跑步 (corre escuchando música) o 笑着说 (dice sonriendo). No es lo mismo que 在 / 正在, que dicen qué está pasando ahora. 放松 es relajarse y 广场舞 el baile en las plazas: grupos, muchas veces de señoras mayores, que bailan cada noche en plazas y parques.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "335efda18c",
+   "es": "Describes un estado con verbo + 着 (开着).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0223f2b145",
+   "es": "Dices cómo haces algo con verbo + 着 + verbo (听着音乐跑步).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e01c23b3ca",
+   "es": "¿Qué significa «放松»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "57f99b847e",
+   "es": "Verbo + 着 + otro verbo: la primera acción acompaña a la segunda (escuchando música mientras corro).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "着"
+  },
+  {
+   "id": "61e29f8943",
+   "es": "笑着说 es «decir sonriendo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "笑"
+  },
+  {
+   "id": "20a972a133",
+   "es": "Zhao Jing entrevista a una abuela que baila en la plaza de su barrio.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u2-guangchang"
+  },
+  {
+   "id": "602317e476",
+   "es": "赵静",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "zh.stim.b1-u2-guangchang"
+  },
+  {
+   "id": "b50dde9bb8",
+   "es": "奶奶",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "zh.stim.b1-u2-guangchang"
+  },
+  {
+   "id": "37dfb23cb9",
+   "es": "¿Desde hace cuánto baila la abuela en la plaza?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u2-guangchang"
+  },
+  {
+   "id": "592f05160b",
+   "es": "Desde hace cinco años",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u2-guangchang"
+  },
+  {
+   "id": "607d33586a",
+   "es": "Desde hace un año",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e4a71ab6a7",
+   "es": "Empezó esta semana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "266e2c8c6b",
+   "es": "Desde hace siete años",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "06ae19a3cb",
+   "es": "Ella dice 我跳了五年了: hace cinco años que baila (y sigue). 七点 es la hora del baile.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u2-guangchang"
+  },
+  {
+   "id": "7876adc394",
+   "es": "¿Por qué le gusta bailar en la plaza?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u2-guangchang"
+  },
+  {
+   "id": "000af3f5ad",
+   "es": "Porque la relaja y conoce a mucha gente",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u2-guangchang"
+  },
+  {
+   "id": "868bea089e",
+   "es": "Porque es barato",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fcd9b1067d",
+   "es": "Porque su hija es profesora de baile",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e824ef03ef",
+   "es": "Porque no le gusta la música",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0e8cdda818",
+   "es": "Ella explica 因为很放松，也可以认识很多朋友.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u2-guangchang"
+  },
+  {
+   "id": "c2f577cd08",
+   "es": "Corro escuchando música.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ tīng zhe yīnyuè pǎobù"
+  },
+  {
+   "id": "780153bb3b",
+   "es": "Cuenta cómo te relajas (por ejemplo, escuchando música).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你怎么放松？"
+  },
+  {
+   "id": "d6fb1e17fe",
+   "es": "我锻炼了一年了",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f07d2abe90",
+   "es": "Decir desde hace cuánto haces algo y que sigues haciéndolo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "08e5066ec0",
+   "es": "Para decir desde hace cuánto haces algo y que todavía lo haces: verbo + 了 + tiempo + 了: 我锻炼了一年了 (hace un año que hago ejercicio). Con objeto, el verbo se repite: 我学书法学了两年了, 我弹钢琴弹了三年了. Sin el 了 final, la acción ya terminó. 坚持 es seguir con algo aunque cueste; 一直 es «todo el tiempo, sin parar»; 每天都 es «todos los días».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "024c4a461b",
+   "es": "Dices desde hace cuánto haces algo con 了…了.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "72f8f6beb2",
+   "es": "Cuentas que sigues con algo con 坚持 y 每天都.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4bf5df55b0",
+   "es": "¿Qué significa «锻炼»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "38aa452e66",
+   "es": "Hace un año que hago ejercicio (y sigo).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我锻炼了一年了。"
+  },
+  {
+   "id": "6d6b51ef4e",
+   "es": "El segundo 了, al final, dice que la acción sigue hasta hoy: 锻炼了一年了.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "了"
+  },
+  {
+   "id": "6859ec3018",
+   "es": "Voy al gimnasio a entrenar todos los días.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我每天都去健身房锻炼。"
+  },
+  {
+   "id": "7a392cefad",
+   "es": "去 + lugar: el gimnasio es 健身房.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "健身房"
+  },
+  {
+   "id": "33af8ca68a",
+   "es": "Wang Ming y Liu Yang hablan de hacer ejercicio.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u2-jianshen"
+  },
+  {
+   "id": "4a092c50b5",
+   "es": "¿Desde hace cuánto entrena Liu Yang?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u2-jianshen"
+  },
+  {
+   "id": "96eb98dc3e",
+   "es": "Desde hace un mes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "682e24060f",
+   "es": "Empezó ayer",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8deb12c808",
+   "es": "Liu Yang dice 我锻炼了一年了, y que siguió aunque al principio se cansaba (我一直坚持).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u2-jianshen"
+  },
+  {
+   "id": "79d067a471",
+   "es": "Un cartel en un centro cultural de Hangzhou.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u2-baoming"
+  },
+  {
+   "id": "c67be35184",
+   "es": "¿Hasta cuándo hay que inscribirse?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u2-baoming"
+  },
+  {
+   "id": "12d218a80e",
+   "es": "Antes del viernes",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u2-baoming"
+  },
+  {
+   "id": "b303a43d75",
+   "es": "El sábado a las dos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d464f7f0ff",
+   "es": "Antes de fin de mes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3112e1a10e",
+   "es": "No hace falta inscribirse",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5e9ae8a488",
+   "es": "El cartel dice 请星期五以前报名. Las clases son los sábados de dos a cuatro.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u2-baoming"
+  },
+  {
+   "id": "71e2604582",
+   "es": "Hace tres años que hago taichí.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ dǎ tàijíquán dǎ le sān nián le"
+  },
+  {
+   "id": "4e67c5e8d4",
+   "es": "Responde que sí, que haces ejercicio todos los días (每天都).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你坚持锻炼吗？"
+  },
+  {
+   "id": "624e761192",
+   "es": "我的新爱好",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6f39c336b6",
+   "es": "Contar un pasatiempo nuevo: cómo empezaste, desde cuándo y por qué te gusta.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "887176240e",
+   "es": "Para contar un pasatiempo nuevo une lo que aprendiste: 我报名学了… (me inscribí), …了…了 (desde hace cuánto), 我一直坚持 (sigo con eso) y 对…感兴趣 o 放松 (por qué te gusta). 每…都 da la frecuencia: 每个星期六都去.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "bad6a3f67c",
+   "es": "Me inscribí en taichí y voy todos los sábados.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我报名学了太极拳，每个星期六都去。"
+  },
+  {
+   "id": "3591cfa52e",
+   "es": "Hace dos años que aprendo a dibujar; nunca lo dejé.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我学画画学了两年了，我一直坚持。"
+  },
+  {
+   "id": "97bec64732",
+   "es": "Cuentas cómo empezaste un pasatiempo con 报名.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1c53a520c9",
+   "es": "Unes 了…了, 坚持 y 每…都 en un relato corto.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "934dd9578e",
+   "es": "¿Qué significa «报名»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ba87539487",
+   "es": "Quiero inscribirme para aprender taichí.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我想报名学太极拳。"
+  },
+  {
+   "id": "2c9e0c6e8f",
+   "es": "报名 + 学… es inscribirse para aprender algo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "报名"
+  },
+  {
+   "id": "8a991281ba",
+   "es": "¿Qué le recomienda Liu Yang a Wang Ming?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u2-jianshen"
+  },
+  {
+   "id": "c8446a6a58",
+   "es": "Aprender taichí en el parque",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u2-jianshen"
+  },
+  {
+   "id": "3d1a5c7d31",
+   "es": "Ir al gimnasio con él",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2f5589045c",
+   "es": "Bailar en la plaza",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "600b1fe899",
+   "es": "Tocar el piano",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5ae711c58c",
+   "es": "Wang Ming dice que el gimnasio le aburre, y Liu Yang le contesta 那你可以学太极拳。公园里每天早上都有人打太极拳.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u2-jianshen"
+  },
+  {
+   "id": "1b3581234f",
+   "es": "En un foro, varias personas cuentan qué pasatiempo empezaron este año.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u2-xin-aihao"
+  },
+  {
+   "id": "ebf07d6f07",
+   "es": "¿Qué empezó a estudiar Mark este año?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u2-xin-aihao"
+  },
+  {
+   "id": "a2211100d4",
+   "es": "Caligrafía",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u2-xin-aihao"
+  },
+  {
+   "id": "fa2bd181d8",
+   "es": "Piano",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9b289c2876",
+   "es": "Taichí",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c50eec6bcd",
+   "es": "Ajedrez",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c8bd5a1d4a",
+   "es": "Mark escribe 我今年开始学书法了.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u2-xin-aihao"
+  },
+  {
+   "id": "90cefd946f",
+   "es": "¿Por qué Li Hua no tiene un pasatiempo nuevo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u2-xin-aihao"
+  },
+  {
+   "id": "4d5fb6b117",
+   "es": "Porque después del trabajo está muy cansado",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u2-xin-aihao"
+  },
+  {
+   "id": "efbd12f5a8",
+   "es": "Porque no le interesa nada",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a2999af1c6",
+   "es": "Porque no tiene dinero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9cc2d8c43c",
+   "es": "Porque ya tiene muchos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5b6a0a81e1",
+   "es": "Li Hua escribe 下班以后我太累了，就想在家睡觉.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u2-xin-aihao"
+  },
+  {
+   "id": "2e0031bad8",
+   "es": "¿Qué dice la familia de la abuela?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u2-guangchang"
+  },
+  {
+   "id": "ab3cf68743",
+   "es": "Que bailar es bueno para la salud",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u2-guangchang"
+  },
+  {
+   "id": "9222903b94",
+   "es": "Que bailar es aburrido",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "36a3cf37c1",
+   "es": "Que es muy caro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dcd25527ae",
+   "es": "Que baila demasiado tarde",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "91c46939a5",
+   "es": "La abuela cuenta 他们都说跳舞对身体很好！",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u2-guangchang"
+  },
+  {
+   "id": "db85cc3c62",
+   "es": "Responde con 学了…了 (por ejemplo, un año).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你学中文学了多长时间了？"
+  },
+  {
+   "id": "c0c088a1dd",
+   "es": "Mi pasatiempo",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "ae2c0e65a5",
+   "es": "Cuenta tu pasatiempo (real o inventado): qué es, desde hace cuánto lo haces (了…了), por qué te interesa y cómo lo haces (着). Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "1b304487f6",
+   "es": "Dices tu pasatiempo (爱好 o 对…感兴趣)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "7aa21b9023",
+   "es": "Dices desde hace cuánto (…年了, …个月了)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "8a502665f7",
+   "es": "Usas 着 (听着, 笑着…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "6631c25863",
+   "es": "Digo cuál es mi pasatiempo y por qué me interesa.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "23ac6d680a",
+   "es": "Digo desde hace cuánto lo hago con 了…了.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "4540c0d8fb",
+   "es": "Uso 着 para describir cómo lo hago.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "zh.stim.b1-u2-guangchang": {
+   "setting": "Zhao Jing entrevista a una abuela que baila en la plaza de su barrio.",
+   "lines": [
+    "赵静: 奶奶，您每天都来这儿跳广场舞吗？",
+    "奶奶: 对，我跳了五年了。每天晚上七点，我们都在这儿跳。",
+    "赵静: 您为什么喜欢跳广场舞？",
+    "奶奶: 因为很放松，也可以认识很多朋友。一个人在家太无聊了！",
+    "赵静: 跳舞的时候，你们听着什么音乐？",
+    "奶奶: 我们听着中国音乐跳，大家都笑着跳。",
+    "赵静: 您的家人觉得怎么样？",
+    "奶奶: 他们都说跳舞对身体很好！"
+   ]
+  },
+  "zh.stim.b1-u2-jianshen": {
+   "setting": "Wang Ming y Liu Yang hablan de hacer ejercicio.",
+   "lines": [
+    "王明: 刘洋，你最近常常去健身房吗？",
+    "刘洋: 对，我每天下班以后都去锻炼。",
+    "王明: 你锻炼了多长时间了？",
+    "刘洋: 我锻炼了一年了。开始的时候很累，可是我一直坚持。",
+    "王明: 我也想锻炼，可是我觉得健身房很无聊。",
+    "刘洋: 那你可以学太极拳。公园里每天早上都有人打太极拳。",
+    "王明: 太好了，我明天就去试试。"
+   ]
+  },
+  "zh.stim.b1-u2-baoming": {
+   "setting": "Un cartel en un centro cultural de Hangzhou.",
+   "lines": [
+    "你对中国文化感兴趣吗？",
+    "我们有书法、画画、下棋和太极拳。",
+    "每个星期六下午两点到四点。",
+    "老师都很好，学生都很喜欢。",
+    "想参加的朋友，请星期五以前报名。",
+    "一个月三百块。"
+   ]
+  },
+  "zh.stim.b1-u2-xin-aihao": {
+   "setting": "En un foro, varias personas cuentan qué pasatiempo empezaron este año.",
+   "lines": [
+    "马克：我今年开始学书法了。写字很有意思。",
+    "林小雨：我报名学了弹钢琴。我每天都坚持学半个小时。",
+    "张丽：我对画画感兴趣，周末常常在公园画画。",
+    "李华：我没有新爱好。下班以后我太累了，就想在家睡觉。"
+   ]
+  }
+ }
+}

@@ -1,0 +1,1414 @@
+{
+ "unit": "b1-u10",
+ "level": "B1",
+ "titleTarget": "新闻 News",
+ "strings": [
+  {
+   "id": "e0f9c7fc95",
+   "es": "Noticias y medios",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "新闻 News"
+  },
+  {
+   "id": "03e398a185",
+   "es": "Cuenta una noticia y lo que te dijeron con 听说, 据说 y 告诉, transmite preguntas (问我是不是…) y pedidos (让我…).",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "a3c5e525a8",
+   "es": "Puedes contar una noticia, transmitir lo que dijo, preguntó o pidió otra persona y hablar de los medios que consultas.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "a8d0fe9c49",
+   "es": "Estilo indirecto: 听说 · 据说 · 告诉 · 问…是不是 · 让",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "b5e11236c6",
+   "es": "En chino el estilo indirecto es simple: no cambian los tiempos ni los pronombres como en español. 听说 + oración (dicen que, oí que): 听说明天有台风; con la fuente: 我听朋友说…. 据说 (según dicen) es más formal y 根据 + fuente es «según»: 根据新闻…. 告诉 lleva a la persona: 他告诉我明天不上课. Una pregunta indirecta no lleva 吗: se usa la forma A-不-A o una palabra interrogativa: 他问我是不是学生, 他问我有没有时间, 他问我在哪儿工作. 让 + persona + verbo es pedirle, hacerle o dejarle hacer algo: 老师让我们写作业, 妈妈不让我熬夜.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "709d9c073f",
+   "es": "Dicen que mañana viene un tifón.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "听说明天有台风。"
+  },
+  {
+   "id": "06cea2d7b6",
+   "es": "El policía me preguntó si había visto el accidente.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "警察问我是不是看见了事故。"
+  },
+  {
+   "id": "5cba26ff7a",
+   "es": "El profesor nos pidió que le mandemos la tarea antes del viernes.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "老师让我们星期五以前把作业发给他。"
+  },
+  {
+   "id": "0c0080a0a2",
+   "es": "noticias",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "新闻"
+  },
+  {
+   "id": "ff851b0a5d",
+   "es": "noticiero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "新闻"
+  },
+  {
+   "id": "00fb1aa849",
+   "es": "Todas las mañanas miro las noticias.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我每天早上看新闻。"
+  },
+  {
+   "id": "91e6b6a758",
+   "es": "periódico",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "报纸"
+  },
+  {
+   "id": "1123e12d3a",
+   "es": "diario",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "报纸"
+  },
+  {
+   "id": "7408eb7d2a",
+   "es": "Mi papá lee el periódico todos los días.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "我爸爸每天看报纸。"
+  },
+  {
+   "id": "df7ef32cd4",
+   "es": "periodista",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "记者"
+  },
+  {
+   "id": "f11f0d951c",
+   "es": "reportero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "记者"
+  },
+  {
+   "id": "a61d6cb0ab",
+   "es": "Mi hermana es periodista.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我姐姐是记者。"
+  },
+  {
+   "id": "84125a71f3",
+   "es": "dicen que, oí que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "听说"
+  },
+  {
+   "id": "7d24f9185d",
+   "es": "dicen que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "听说"
+  },
+  {
+   "id": "5957b94d1e",
+   "es": "oí que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "听说"
+  },
+  {
+   "id": "d0c27daae8",
+   "es": "escuché que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "听说"
+  },
+  {
+   "id": "382ffd7af8",
+   "es": "según dicen",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "据说"
+  },
+  {
+   "id": "d62075ebf5",
+   "es": "se dice que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "据说"
+  },
+  {
+   "id": "db31dbe8e2",
+   "es": "Según dicen, este invierno va a ser muy frío.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "据说今年冬天会很冷。"
+  },
+  {
+   "id": "b4a41988cc",
+   "es": "decirle a alguien, contar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "告诉"
+  },
+  {
+   "id": "b47aed6ab5",
+   "es": "contar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "告诉"
+  },
+  {
+   "id": "dc3db87d6f",
+   "es": "avisar a alguien",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "告诉"
+  },
+  {
+   "id": "ad0eba32b4",
+   "es": "El profesor nos dijo que la semana que viene hay examen.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "老师告诉我们下个星期考试。"
+  },
+  {
+   "id": "2c5630cec0",
+   "es": "avisar, aviso",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "通知"
+  },
+  {
+   "id": "6b446a6914",
+   "es": "avisar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "通知"
+  },
+  {
+   "id": "10305710cd",
+   "es": "aviso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "通知"
+  },
+  {
+   "id": "078ca4a269",
+   "es": "notificar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "通知"
+  },
+  {
+   "id": "78b27add77",
+   "es": "El gobierno avisó a todos que no salgan.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "政府通知大家别出去。"
+  },
+  {
+   "id": "4e62516677",
+   "es": "hacer que, pedir que",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "让"
+  },
+  {
+   "id": "13e0f743ae",
+   "es": "dejar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "让"
+  },
+  {
+   "id": "4d81094473",
+   "es": "pedir que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "让"
+  },
+  {
+   "id": "b4c0f17675",
+   "es": "hacer que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "让"
+  },
+  {
+   "id": "b3695955f7",
+   "es": "Mi mamá no me deja desvelarme.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "妈妈不让我熬夜。"
+  },
+  {
+   "id": "5e1a8711a4",
+   "es": "accidente",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "事故"
+  },
+  {
+   "id": "f664f9bd3d",
+   "es": "Ayer hubo un accidente.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "昨天发生了一个事故。"
+  },
+  {
+   "id": "22c39a6780",
+   "es": "policía",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "警察"
+  },
+  {
+   "id": "ea4a36f2ad",
+   "es": "terremoto",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "地震"
+  },
+  {
+   "id": "ffa41b1119",
+   "es": "sismo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "地震"
+  },
+  {
+   "id": "bd65ef2105",
+   "es": "Ayer hubo un terremoto en Japón.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "昨天日本发生了地震。"
+  },
+  {
+   "id": "f05a0f0f72",
+   "es": "tifón",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "台风"
+  },
+  {
+   "id": "8849721976",
+   "es": "huracán",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "台风"
+  },
+  {
+   "id": "6006879eb3",
+   "es": "El tifón llega a Cantón por la noche.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "台风晚上到广州。"
+  },
+  {
+   "id": "14fa115999",
+   "es": "herirse, resultar herido",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "受伤"
+  },
+  {
+   "id": "b340776ba5",
+   "es": "lastimarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "受伤"
+  },
+  {
+   "id": "99ed773ddd",
+   "es": "herido",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "受伤"
+  },
+  {
+   "id": "9e4471d829",
+   "es": "Dos personas resultaron heridas.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "两个人受伤了。"
+  },
+  {
+   "id": "d1638f2a89",
+   "es": "gobierno",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "政府"
+  },
+  {
+   "id": "d936a7883a",
+   "es": "El gobierno avisó a todos que hoy vuelvan temprano a casa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "政府通知大家今天早一点儿回家。"
+  },
+  {
+   "id": "e020d48508",
+   "es": "anunciar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "宣布"
+  },
+  {
+   "id": "ec69c3ceea",
+   "es": "anunciar oficialmente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "宣布"
+  },
+  {
+   "id": "f750bd22c9",
+   "es": "declarar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "宣布"
+  },
+  {
+   "id": "7031d1644e",
+   "es": "El gerente anunció una buena noticia.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "经理宣布了一个好消息。"
+  },
+  {
+   "id": "9da3e47b2f",
+   "es": "programa (de radio o TV)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "节目"
+  },
+  {
+   "id": "d5448fce3f",
+   "es": "Este programa es muy interesante.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "这个节目很有意思。"
+  },
+  {
+   "id": "bee37b9559",
+   "es": "según",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "根据"
+  },
+  {
+   "id": "846146d30e",
+   "es": "de acuerdo con",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "根据"
+  },
+  {
+   "id": "4d460e8a1a",
+   "es": "Según las noticias, el tifón llega por la noche.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "根据新闻，台风晚上到。"
+  },
+  {
+   "id": "e41808e90e",
+   "es": "新闻和报纸",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "63d5c3313d",
+   "es": "Hablar de los medios que consultas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "400d5991a9",
+   "es": "新闻 son las noticias: 看新闻 (en la tele o el celular), 听新闻 (en la radio). 报纸 es el periódico (看报纸: leer el periódico; 看 sirve para leer). 节目 es un programa de radio o TV y 记者 el periodista.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6864907a28",
+   "es": "Cuentas cómo te informas (看新闻, 看报纸).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6259ebbb09",
+   "es": "Hablas de programas y periodistas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e80ecb6b8d",
+   "es": "¿Qué significa «新闻»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e9e2bb085e",
+   "es": "看报纸: leer el periódico.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "报纸"
+  },
+  {
+   "id": "18e9e34f0e",
+   "es": "Este programa es muy interesante; lo miro todas las semanas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "这个节目很有意思，我每个星期都看。"
+  },
+  {
+   "id": "ccc2200759",
+   "es": "节目: un programa de radio o TV.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "节目"
+  },
+  {
+   "id": "9ae14ba378",
+   "es": "听说 · 据说",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "87320f6d56",
+   "es": "Contar algo que oíste y decir según quién.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "696fe6e030",
+   "es": "听说 + oración es «dicen que, oí que»: 听说明天有台风. Para nombrar la fuente: 我听朋友说…. 据说 (según dicen) es más formal y no dice quién lo dijo. 根据 + fuente es «según»: 根据新闻…. 台风 es el tifón, frecuente en verano y otoño en el sur de China.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "610a0f3395",
+   "es": "Cuentas lo que oíste con 听说 o 据说.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e0553c263c",
+   "es": "Das la fuente con 根据 o 我听…说.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5271626516",
+   "es": "¿Qué significa «据说»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6637bca600",
+   "es": "Dicen que mañana viene un tifón; mejor no salgas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "听说明天有台风，你别出去了。"
+  },
+  {
+   "id": "6cb16d6a78",
+   "es": "听说 + oración: dicen que…. 根据 necesita una fuente (根据新闻).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "听说"
+  },
+  {
+   "id": "5bac50d565",
+   "es": "根据 + fuente: según….",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "根据"
+  },
+  {
+   "id": "84ef1bd170",
+   "es": "Le oí decir a un amigo que ese programa es muy interesante.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我听朋友说，那个节目很有意思。"
+  },
+  {
+   "id": "c4dc96bfec",
+   "es": "我听 + persona + 说…: se lo oí decir a alguien.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "听"
+  },
+  {
+   "id": "fe6dd7713e",
+   "es": "Dicen que mañana va a llover.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "tīngshuō míngtiān huì xià yǔ"
+  },
+  {
+   "id": "23e99f6690",
+   "es": "Responde que sí, que ya te enteraste (听说了).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你听说了吗？明天有台风！"
+  },
+  {
+   "id": "3da332c607",
+   "es": "他告诉我…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "058309445a",
+   "es": "Transmitir lo que alguien te dijo o anunció.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0982791557",
+   "es": "告诉 + persona + lo que se dice: 他告诉我明天不上课. (说 no lleva a la persona directamente: 他说…, 他跟我说….) En chino no cambian los tiempos al contar lo que dijo otro. 通知 es avisar de forma oficial o un aviso: 学校通知大家…. 宣布 es anunciar algo importante y 政府 el gobierno.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1e50c470df",
+   "es": "Transmites lo que te dijeron con 告诉 + persona.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "141f8985ca",
+   "es": "Hablas de avisos y anuncios (通知, 宣布).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "68110a3199",
+   "es": "¿Qué significa «告诉»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "00148ba2fe",
+   "es": "告诉 + persona + lo que se dice.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "告诉"
+  },
+  {
+   "id": "578c6259b1",
+   "es": "El gobierno avisó a todos que hoy no salgan.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "政府通知大家今天别出去。"
+  },
+  {
+   "id": "349c5a6e39",
+   "es": "通知 + personas + lo que deben hacer: un aviso oficial.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "通知"
+  },
+  {
+   "id": "5317c379df",
+   "es": "El gerente anunció una buena noticia: ¡todos tienen vacaciones!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "经理宣布了一个好消息：大家都放假！"
+  },
+  {
+   "id": "93d3a3210b",
+   "es": "宣布: anunciar (algo importante, ante todos).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "宣布"
+  },
+  {
+   "id": "275f676912",
+   "es": "Un noticiero de radio: Liu Yang habla con un periodista que está en Cantón.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u10-taifeng"
+  },
+  {
+   "id": "5df8707c1e",
+   "es": "记者",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "zh.stim.b1-u10-taifeng"
+  },
+  {
+   "id": "d903ffb086",
+   "es": "¿Qué les pidió el gobierno a todos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u10-taifeng"
+  },
+  {
+   "id": "af1edb4815",
+   "es": "Volver temprano a casa y no salir",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u10-taifeng"
+  },
+  {
+   "id": "597cf4da84",
+   "es": "Ir a trabajar como siempre",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c7d879cb36",
+   "es": "Comprar comida",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b12b7c9d0e",
+   "es": "Viajar en tren",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "32e420e2fe",
+   "es": "El periodista dice 政府通知大家今天下午早一点儿回家，别出去.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u10-taifeng"
+  },
+  {
+   "id": "cd836c537a",
+   "es": "¿Qué pasa con los vuelos de esta noche?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u10-taifeng"
+  },
+  {
+   "id": "97373e4fb4",
+   "es": "Se cancelaron todos",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u10-taifeng"
+  },
+  {
+   "id": "f37c2b9989",
+   "es": "Salen con retraso",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "af01a6bad7",
+   "es": "Salen normalmente",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fb1df7f655",
+   "es": "Sólo se cancelaron algunos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "91c4982c48",
+   "es": "El periodista dice 根据机场的通知，今天晚上的飞机都取消了.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u10-taifeng"
+  },
+  {
+   "id": "686581662c",
+   "es": "Ella me dijo que mañana no viene.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "tā gàosu wǒ míngtiān bù lái"
+  },
+  {
+   "id": "27afd84a7e",
+   "es": "Responde que te lo dijo tu profesor (我的老师告诉我的).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "谁告诉你的？"
+  },
+  {
+   "id": "0696be2756",
+   "es": "他问我…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d1abeb4f99",
+   "es": "Contar lo que alguien te preguntó.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "fc1b669f37",
+   "es": "Para contar una pregunta: 问 + persona + la pregunta sin 吗. Si era de sí o no, se usa la forma A-不-A: 他问我是不是学生 (si era estudiante), 他问我有没有时间, 他问我能不能来. Si tenía una palabra interrogativa, queda igual: 他问我在哪儿工作. 事故 es un accidente, 警察 la policía y 受伤 lastimarse o resultar herido.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e50ddc0627",
+   "es": "Me preguntó si me había lastimado.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "他问我有没有受伤。"
+  },
+  {
+   "id": "87cb80bdbb",
+   "es": "Cuentas preguntas con 问 + 是不是 / 有没有.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "35477db3f6",
+   "es": "Hablas de accidentes y heridos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d8e814a8f6",
+   "es": "¿Qué significa «事故»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9f3f5220ed",
+   "es": "En una pregunta indirecta no va 吗: 问我是不是….",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "是不是"
+  },
+  {
+   "id": "cea017db09",
+   "es": "有没有受伤: si me lastimé o no.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "受伤"
+  },
+  {
+   "id": "4938d18941",
+   "es": "Los titulares del día en una app de noticias.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u10-toutiao"
+  },
+  {
+   "id": "b74bbe6ae6",
+   "es": "¿Qué hizo un alumno de primaria en Shanghái?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u10-toutiao"
+  },
+  {
+   "id": "63a931afe7",
+   "es": "Encontró una billetera y se la dio a la policía",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u10-toutiao"
+  },
+  {
+   "id": "b2bd87d260",
+   "es": "Ganó un premio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "39d5aa756b",
+   "es": "Tuvo un accidente",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bf694e6ca8",
+   "es": "Vio un panda",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c2bb09559d",
+   "es": "El titular dice 一个小学生找到了一个钱包，把钱包给了警察.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u10-toutiao"
+  },
+  {
+   "id": "24e84885d5",
+   "es": "¿Qué pasó en Shenzhen?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u10-toutiao"
+  },
+  {
+   "id": "cfa36bc0f9",
+   "es": "Hubo un accidente y dos personas resultaron heridas",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u10-toutiao"
+  },
+  {
+   "id": "495a0319da",
+   "es": "Hubo un terremoto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "114e313d1b",
+   "es": "Llegó un tifón",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ce1518a997",
+   "es": "Abrieron un museo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6b39268977",
+   "es": "El titular dice 昨天发生了一个事故，两个人受伤了.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u10-toutiao"
+  },
+  {
+   "id": "f3d32ab718",
+   "es": "El policía me preguntó si tenía tiempo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "jǐngchá wèn wǒ yǒu méiyǒu shíjiān"
+  },
+  {
+   "id": "ac360761a4",
+   "es": "Responde que no, que no te lastimaste.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你受伤了吗？"
+  },
+  {
+   "id": "8e476e45d9",
+   "es": "让我…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ceb454e1da",
+   "es": "Contar lo que alguien te pidió o no te deja hacer.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "90ee303916",
+   "es": "让 + persona + verbo es pedirle, hacerle o dejarle hacer algo a alguien: 老师让我们写作业 (el profesor nos pidió hacer la tarea), 妈妈不让我熬夜 (mi mamá no me deja desvelarme). En el habla también se usa 叫 de la misma forma. 地震 es un terremoto.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "659df32288",
+   "es": "La policía me pidió que les contara qué pasó.",
+   "kinds": [
+    "example"
+   ],
+   "target": "警察让我告诉他们发生了什么。"
+  },
+  {
+   "id": "500d94a45d",
+   "es": "Transmites pedidos con 让 + persona + verbo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a3f5291320",
+   "es": "Cuentas una noticia completa con lo que dijeron, preguntaron y pidieron.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b727cfc989",
+   "es": "¿Qué significa «让»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "57583257b3",
+   "es": "让 + persona + verbo: pedirle a alguien que haga algo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "让"
+  },
+  {
+   "id": "2915b4204a",
+   "es": "发生了地震: hubo un terremoto.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "地震"
+  },
+  {
+   "id": "4d3845f1d9",
+   "es": "Zhao Jing, periodista, habla con Wang Ming, que vio un accidente.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u10-shigu"
+  },
+  {
+   "id": "6b412fa1d3",
+   "es": "¿Qué vio Wang Ming?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u10-shigu"
+  },
+  {
+   "id": "debf746af9",
+   "es": "Un taxi chocó a una persona que iba en bicicleta",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u10-shigu"
+  },
+  {
+   "id": "533982282b",
+   "es": "Dos autobuses chocaron",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "13bc5fc0a7",
+   "es": "Un incendio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c3b81da800",
+   "es": "Un robo en el metro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c1a991d4df",
+   "es": "Wang Ming cuenta 一个出租车撞了一个骑自行车的人.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u10-shigu"
+  },
+  {
+   "id": "44c12a3e54",
+   "es": "¿Qué le pidió la policía a Wang Ming?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u10-shigu"
+  },
+  {
+   "id": "646a939459",
+   "es": "Que les contara qué había pasado",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u10-shigu"
+  },
+  {
+   "id": "e0a3b45bb7",
+   "es": "Que llevara al herido al hospital",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "db43ecd57a",
+   "es": "Que se fuera a su casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "78bd06054e",
+   "es": "Que llamara a un periodista",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0e74a46edb",
+   "es": "Wang Ming dice 警察问我是不是看见了，让我告诉他们发生了什么.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u10-shigu"
+  },
+  {
+   "id": "fbbce01908",
+   "es": "Lin Xiaoyu les resume a sus compañeros lo que dijo el profesor en la reunión.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u10-kaihui"
+  },
+  {
+   "id": "7e008deb5d",
+   "es": "¿Qué les pidió el profesor Chen?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u10-kaihui"
+  },
+  {
+   "id": "a5eb620059",
+   "es": "Mandarle la tarea antes del viernes",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u10-kaihui"
+  },
+  {
+   "id": "ccea6d09ca",
+   "es": "Venir el sábado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1c0e594f67",
+   "es": "Leer el periódico",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "002bafa3ed",
+   "es": "No hacer preguntas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "200e58f5fc",
+   "es": "Xiaoyu escribe 他还让我们星期五以前把作业发给他. El examen es el lunes.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u10-kaihui"
+  },
+  {
+   "id": "ef357cc993",
+   "es": "Responde que el profesor les pidió hacer la tarea (写作业).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "老师让你们做什么？"
+  },
+  {
+   "id": "3b5eb4ad91",
+   "es": "Lo que te contaron",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "e3219255cc",
+   "es": "Cuenta una noticia que oíste o leíste y lo que te dijeron, preguntaron o pidieron otras personas (听说, 告诉, 问, 让). Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "93547a9a23",
+   "es": "Cuentas lo que oíste o te dijeron (听说, 告诉, 据说)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "f976f46482",
+   "es": "Cuentas qué te preguntaron o pidieron (问 o 让)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "249c96fdbc",
+   "es": "Cuento la noticia con 听说 o 据说.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "52848ab5f5",
+   "es": "Transmito lo que me dijeron con 告诉.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "1a6822bb07",
+   "es": "Cuento una pregunta (问我…) o un pedido (让我…).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "zh.stim.b1-u10-taifeng": {
+   "setting": "Un noticiero de radio: Liu Yang habla con un periodista que está en Cantón.",
+   "lines": [
+    "刘洋: 大家好，现在是早上八点的新闻。今天晚上台风要到广州了。",
+    "刘洋: 我们的记者现在在广州。你好！",
+    "记者: 你好。这儿已经开始下雨了。",
+    "刘洋: 政府有什么通知？",
+    "记者: 政府通知大家今天下午早一点儿回家，别出去。学校也放假了。",
+    "刘洋: 高铁和飞机呢？",
+    "记者: 根据机场的通知，今天晚上的飞机都取消了。"
+   ]
+  },
+  "zh.stim.b1-u10-toutiao": {
+   "setting": "Los titulares del día en una app de noticias.",
+   "lines": [
+    "一、北京：明天开始，地铁晚上开到十二点。",
+    "二、上海：一个小学生找到了一个钱包，把钱包给了警察。",
+    "三、成都：熊猫“小雨”今天一岁了！",
+    "四、深圳：昨天发生了一个事故，两个人受伤了。",
+    "五、据说今年冬天会很冷。"
+   ]
+  },
+  "zh.stim.b1-u10-shigu": {
+   "setting": "Zhao Jing, periodista, habla con Wang Ming, que vio un accidente.",
+   "lines": [
+    "赵静: 您好，我是记者。您看见那个事故了吗？",
+    "王明: 看见了。一个出租车撞了一个骑自行车的人。",
+    "赵静: 那个人受伤了吗？",
+    "王明: 受伤了，可是没有什么大问题。",
+    "赵静: 警察来了吗？",
+    "王明: 来了。警察问我是不是看见了，让我告诉他们发生了什么。",
+    "赵静: 谢谢您告诉我们。"
+   ]
+  },
+  "zh.stim.b1-u10-kaihui": {
+   "setting": "Lin Xiaoyu les resume a sus compañeros lo que dijo el profesor en la reunión.",
+   "lines": [
+    "大家好！今天开会的时候，陈老师说下个星期一要考试。",
+    "他告诉我们，考试以前要多看书。",
+    "老师问大家有没有问题。",
+    "他还让我们星期五以前把作业发给他。",
+    "听说这次考试是一个小时。"
+   ]
+  }
+ }
+}

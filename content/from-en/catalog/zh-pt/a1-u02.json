@@ -1,0 +1,840 @@
+{
+ "unit": "a1-u02",
+ "level": "A1",
+ "titleTarget": "你是哪国人？",
+ "strings": [
+  {
+   "id": "12542aaa8b",
+   "es": "¿Quién eres y de dónde eres?",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "你是哪国人？"
+  },
+  {
+   "id": "3368c155d1",
+   "es": "Ser con 是, negar con 不, preguntar con 吗 y decir tu nacionalidad.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "ff08229ebd",
+   "es": "Puedes decir qué eres y de dónde eres, negar, hacer preguntas de sí o no y hablar de alguien con 他 y 她.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "cea58bdece",
+   "es": "是, 不 y 吗",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "36a1d96eac",
+   "es": "是 (shì) une dos sustantivos: 我是学生 «yo soy estudiante». Para negar, 不 antes del verbo: 我不是老师. Para preguntar sí o no, 吗 al final: 你是学生吗？ El verbo no cambia nunca.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "86871caec2",
+   "es": "Soy estudiante.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "我是学生。"
+  },
+  {
+   "id": "3a50be555f",
+   "es": "No soy profesor/a.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "我不是老师。"
+  },
+  {
+   "id": "0eb5c1690f",
+   "es": "¿Eres chino/a?",
+   "kinds": [
+    "example"
+   ],
+   "target": "你是中国人吗？"
+  },
+  {
+   "id": "f0e948db59",
+   "es": "ser",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "是"
+  },
+  {
+   "id": "c0bc1e08f9",
+   "es": "es",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "是"
+  },
+  {
+   "id": "e676b5103a",
+   "es": "soy",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "是"
+  },
+  {
+   "id": "c0946106b7",
+   "es": "sos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "是"
+  },
+  {
+   "id": "0710ec7b46",
+   "es": "eres",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "是"
+  },
+  {
+   "id": "2c05764750",
+   "es": "no (negación)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "不"
+  },
+  {
+   "id": "42be001b9e",
+   "es": "partícula de pregunta",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "吗"
+  },
+  {
+   "id": "387fad957e",
+   "es": "¿Eres estudiante?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "你是学生吗？"
+  },
+  {
+   "id": "5e815286bc",
+   "es": "persona",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "人"
+  },
+  {
+   "id": "eed03d4a42",
+   "es": "Soy argentino/a.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我是阿根廷人。"
+  },
+  {
+   "id": "1043682903",
+   "es": "China",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair",
+    "exercise.source"
+   ],
+   "target": "中国"
+  },
+  {
+   "id": "3d7d8fcad4",
+   "es": "Él es chino.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "他是中国人。"
+  },
+  {
+   "id": "ea0b937ea3",
+   "es": "Argentina",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "阿根廷"
+  },
+  {
+   "id": "f85c9fe369",
+   "es": "España",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "西班牙"
+  },
+  {
+   "id": "9a1ca54eda",
+   "es": "Ella es española.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "她是西班牙人。"
+  },
+  {
+   "id": "6f7fbf5319",
+   "es": "México",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "墨西哥"
+  },
+  {
+   "id": "8c1c23ccc0",
+   "es": "Él es mexicano.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "他是墨西哥人。"
+  },
+  {
+   "id": "a4166f8d2a",
+   "es": "¿cuál?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "哪"
+  },
+  {
+   "id": "b5822b35bb",
+   "es": "¿qué?",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "哪"
+  },
+  {
+   "id": "dea9e84f01",
+   "es": "¿De qué país eres?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "你是哪国人？"
+  },
+  {
+   "id": "a5e60c4fcc",
+   "es": "país",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "国"
+  },
+  {
+   "id": "b45513fe30",
+   "es": "estudiante",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "学生"
+  },
+  {
+   "id": "018576b803",
+   "es": "él",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "他"
+  },
+  {
+   "id": "a8ecc6c3f6",
+   "es": "Él es mi amigo.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "他是我朋友。"
+  },
+  {
+   "id": "fb2cb45b6b",
+   "es": "ella",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "她"
+  },
+  {
+   "id": "49afaed992",
+   "es": "Ella es profesora.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "她是老师。"
+  },
+  {
+   "id": "03117c3f9d",
+   "es": "amigo/a",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "朋友"
+  },
+  {
+   "id": "a29bb351ab",
+   "es": "amigo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "朋友"
+  },
+  {
+   "id": "d0711972e2",
+   "es": "amiga",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "朋友"
+  },
+  {
+   "id": "cd3e14f106",
+   "es": "我是学生",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2d68de8baf",
+   "es": "Decir qué eres con 是.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1968474906",
+   "es": "是 (shì) es «ser» y sirve para todas las personas: 我是, 你是, 他是. Para tu nombre ya conoces 叫; 是 es para lo que eres: estudiante, profesor, de dónde.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2f23e0cd54",
+   "es": "Tú eres profesor/a.",
+   "kinds": [
+    "example"
+   ],
+   "target": "你是老师。"
+  },
+  {
+   "id": "7dd852c615",
+   "es": "Dices qué eres con 是.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "77239836da",
+   "es": "Usas 叫 para el nombre y 是 para lo demás.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "72b6f3b9b1",
+   "es": "¿Qué significa «是»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "82dba6153a",
+   "es": "¿Qué significa «学生»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8ee1afc91b",
+   "es": "Para decir qué eres se usa 是. 叫 es sólo para el nombre: 我叫王明.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "是"
+  },
+  {
+   "id": "1e1d16c750",
+   "es": "Soy profesor/a.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我是老师。"
+  },
+  {
+   "id": "789a63565e",
+   "es": "Estudiante",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "xuésheng"
+  },
+  {
+   "id": "95266ef95c",
+   "es": "不 y 吗",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "85246c47ad",
+   "es": "Negar con 不 y preguntar con 吗.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5b40945fba",
+   "es": "Para negar, 不 (bù) va antes del verbo: 我不是老师. Antes de un cuarto tono como 是 se pronuncia bú. Para una pregunta de sí o no, agregas 吗 (ma) al final, sin cambiar el orden.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d73115f739",
+   "es": "bú shì",
+   "kinds": [
+    "example.note"
+   ],
+   "target": "我不是老师。"
+  },
+  {
+   "id": "5820f9ba9c",
+   "es": "Niegas con 不 antes del verbo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "83eadabc62",
+   "es": "Preguntas sí o no con 吗 al final.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bbf42187c1",
+   "es": "¿Qué significa «不»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2390847b6e",
+   "es": "不 va justo antes del verbo: 我不是….",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "不"
+  },
+  {
+   "id": "1f309a8242",
+   "es": "吗 al final convierte la oración en pregunta de sí o no. 呢 es para «¿y tú?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "吗"
+  },
+  {
+   "id": "64ca342406",
+   "es": "¿Eres profesor/a?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你是老师吗？"
+  },
+  {
+   "id": "2921afb56a",
+   "es": "Solo, 不 es cuarto tono (bù). Antes de otro cuarto tono, como 是, sube: bú shì.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "bù"
+  },
+  {
+   "id": "356fbca8ed",
+   "es": "No soy estudiante.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ bú shì xuésheng"
+  },
+  {
+   "id": "00c2f5c529",
+   "es": "不 antes de 是 se dice bú (sube): wǒ bú shì.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "wǒ bú shì xuésheng"
+  },
+  {
+   "id": "a885e62e85",
+   "es": "¿Eres profesor?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "nǐ shì lǎoshī ma"
+  },
+  {
+   "id": "7cc74d8c1b",
+   "es": "他 y 她",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "642be64ba4",
+   "es": "Hablar de otras personas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4d4e1088b2",
+   "es": "他 (él) y 她 (ella) se pronuncian igual: tā. Sólo se distinguen por escrito: 她 lleva 女, «mujer». 朋友 es amigo o amiga.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "05e9f4b3fa",
+   "es": "Hablas de alguien con 他 o 她.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7645ae4d9e",
+   "es": "Presentas a un amigo con 他是我朋友.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "99b05fc158",
+   "es": "¿Qué significa «他»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7f8e010957",
+   "es": "¿Qué significa «她»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e1350dad97",
+   "es": "她 tiene 女 (mujer) a la izquierda: es «ella».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "她"
+  },
+  {
+   "id": "931020df3f",
+   "es": "¿Qué significa «朋友»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a469e055dc",
+   "es": "Ella es mi amiga.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "她是我朋友。"
+  },
+  {
+   "id": "c54f79dbf3",
+   "es": "En voz alta 他 y 她 suenan igual (tā); por escrito, «ella» es 她.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "她"
+  },
+  {
+   "id": "77abee9164",
+   "es": "Él es estudiante.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "tā shì xuésheng"
+  },
+  {
+   "id": "dfdf1ff8c7",
+   "es": "Amigo",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "péngyou"
+  },
+  {
+   "id": "83b38794f2",
+   "es": "中国人",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "390a0c2926",
+   "es": "Decir tu nacionalidad: país + 人.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4e5814f7cb",
+   "es": "La nacionalidad se arma con el país + 人 (persona): 中国人 «persona de China», 阿根廷人 «argentino/a». No cambia para varón o mujer.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ccc33f1431",
+   "es": "Dices tu nacionalidad con país + 人.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1320a15ea5",
+   "es": "Sabes que no cambia para varón o mujer.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "07196bfed8",
+   "es": "¿Qué significa «中国»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e6d61f2150",
+   "es": "¿Qué significa «人»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "758e2e007b",
+   "es": "Nacionalidad = país + 人: 阿根廷人.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "人"
+  },
+  {
+   "id": "b290a43765",
+   "es": "Él es español.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "他是西班牙人。"
+  },
+  {
+   "id": "6e663ecf1b",
+   "es": "Soy argentino.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ shì Āgēntíng rén"
+  },
+  {
+   "id": "295e1c1172",
+   "es": "你是哪国人？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f6e07a98a8",
+   "es": "Preguntar y decir de qué país eres.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3b49354020",
+   "es": "哪 (nǎ) es «¿cuál?». 你是哪国人？ es «¿de qué país eres?» (literalmente «¿eres persona de qué país?»). Se responde poniendo el país donde estaba 哪国.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "23a0040cb7",
+   "es": "Soy mexicano/a.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我是墨西哥人。"
+  },
+  {
+   "id": "1e4f0afdac",
+   "es": "Preguntas la nacionalidad con 你是哪国人？",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5a3852f532",
+   "es": "Respondes con 我是 + país + 人.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f4dda51478",
+   "es": "¿Qué significa «哪»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5f434dd73f",
+   "es": "¿Qué significa «国»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1f41313cd6",
+   "es": "Para el país se pregunta con 哪国. Con 哪 no hace falta 吗: ya es una pregunta.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "哪"
+  },
+  {
+   "id": "dd8c28afff",
+   "es": "En el habla también se dice něi guó.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "nǐ shì nǎ guó rén"
+  },
+  {
+   "id": "2afe364c40",
+   "es": "Soy mexicano.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ shì Mòxīgē rén"
+  },
+  {
+   "id": "eee9a6695a",
+   "es": "Preséntate",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "25436b0721",
+   "es": "Preséntate en chino (con datos reales o inventados): saluda, di cómo te llamas, de dónde eres y qué eres. Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "a4f1b64813",
+   "es": "Anna (nombre)",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "安娜"
+  },
+  {
+   "id": "bbd9304a28",
+   "es": "Dices cómo te llamas (我叫…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "99caa76040",
+   "es": "Dices qué o de dónde eres (我是…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "713aac97b9",
+   "es": "Escribes al menos 3 oraciones",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "9f69406c9c",
+   "es": "Terminas con 。, ！ o ？ (o con punto)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "9ad18cf36b",
+   "es": "Saludo con 你好.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "95513e4405",
+   "es": "Digo mi nombre con 我叫 y de dónde soy con 我是…人.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {}
+}

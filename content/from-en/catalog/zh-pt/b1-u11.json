@@ -1,0 +1,1455 @@
+{
+ "unit": "b1-u11",
+ "level": "B1",
+ "titleTarget": "观点 Opinions",
+ "strings": [
+  {
+   "id": "a42eddee79",
+   "es": "Opiniones y relaciones",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "观点 Opinions"
+  },
+  {
+   "id": "9c54e53e90",
+   "es": "Da tu opinión con 我认为 y 对…来说, compara con 比…得多, 没有…那么 y 不如, resalta con 连…都 y habla de amistad.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "09623333df",
+   "es": "Puedes dar una opinión con argumentos, comparar dos opciones, aceptar o rechazar la opinión de otro con cortesía y hablar de amistad y confianza.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "1c2b5a29f6",
+   "es": "Comparar (比…得多, 没有…那么, 不如) · 连…都 · 我认为 · 对…来说",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "7403fb3ed1",
+   "es": "Para comparar: A 比 B + adjetivo + 得多 / 多了 (mucho más) o + 一点儿 (un poco más); A 比 B 更 + adjetivo; A 跟 B 一样 / 不一样; A 没有 B 那么 + adjetivo (A no es tan… como B); A 不如 B (+ adjetivo): A no es tan bueno (o tan… ) como B. Con 比 nunca va 很: 城市比农村热闹得多. 连 A 都 / 也 + verbo es «incluso A, hasta A»: 他连早饭都没吃 (ni siquiera desayunó). Para opinar: 我认为… (más formal que 我觉得) y 对 + persona + 来说 (para…, desde el punto de vista de…).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "66a8f3d6d1",
+   "es": "La ciudad es mucho más animada que el campo.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "城市比农村热闹得多。"
+  },
+  {
+   "id": "2fd2111025",
+   "es": "El autobús no es tan rápido como el metro.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "坐公交车不如坐地铁快。"
+  },
+  {
+   "id": "f95e3394cd",
+   "es": "Estaba tan ocupado que ni siquiera desayunó.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "他太忙了，连早饭都没吃。"
+  },
+  {
+   "id": "0e2c84227b",
+   "es": "opinar, considerar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "认为"
+  },
+  {
+   "id": "a572694c81",
+   "es": "considerar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "认为"
+  },
+  {
+   "id": "418cbf4e45",
+   "es": "Opino que trabajar desde casa es muy práctico.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我认为在家工作很方便。"
+  },
+  {
+   "id": "233808eb4e",
+   "es": "no ser tan bueno como",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "不如"
+  },
+  {
+   "id": "c7a4100a1e",
+   "es": "no ser tan… como",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "不如"
+  },
+  {
+   "id": "49a393ffe2",
+   "es": "ser peor que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "不如"
+  },
+  {
+   "id": "2734e2e901",
+   "es": "incluso (连…都)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "连"
+  },
+  {
+   "id": "c373bffb00",
+   "es": "incluso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "连"
+  },
+  {
+   "id": "a3c1f13544",
+   "es": "ni siquiera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "连"
+  },
+  {
+   "id": "cc48ae0fa1",
+   "es": "punto de vista",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "观点"
+  },
+  {
+   "id": "9ea4c003f1",
+   "es": "opinión",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "观点"
+  },
+  {
+   "id": "6ad5449bd9",
+   "es": "perspectiva",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "观点"
+  },
+  {
+   "id": "d6be52f24a",
+   "es": "Apoyo tu punto de vista.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我支持你的观点。"
+  },
+  {
+   "id": "5f3f4660ea",
+   "es": "ventaja, punto fuerte",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "优点"
+  },
+  {
+   "id": "73d78a0dd2",
+   "es": "ventaja",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "优点"
+  },
+  {
+   "id": "501484bd8d",
+   "es": "virtud",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "优点"
+  },
+  {
+   "id": "31697bdeff",
+   "es": "punto fuerte",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "优点"
+  },
+  {
+   "id": "70285c37bc",
+   "es": "Trabajar desde casa tiene muchas ventajas.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "在家工作有很多优点。"
+  },
+  {
+   "id": "cea5ee4aa6",
+   "es": "desventaja, defecto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "缺点"
+  },
+  {
+   "id": "c47bfe6bd4",
+   "es": "desventaja",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "缺点"
+  },
+  {
+   "id": "0c69949a49",
+   "es": "defecto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "缺点"
+  },
+  {
+   "id": "1bcbe31be1",
+   "es": "punto débil",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "缺点"
+  },
+  {
+   "id": "988f337d85",
+   "es": "Para mí, eso no es una desventaja.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "对我来说，这不是缺点。"
+  },
+  {
+   "id": "9d778f9d0d",
+   "es": "apoyar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "支持"
+  },
+  {
+   "id": "cc19d5752d",
+   "es": "estar a favor",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "支持"
+  },
+  {
+   "id": "ba9132d9bd",
+   "es": "apoyo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "支持"
+  },
+  {
+   "id": "c4336f2d30",
+   "es": "Estoy a favor de trabajar desde casa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我支持在家工作。"
+  },
+  {
+   "id": "9b7c66f852",
+   "es": "estar en contra",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "反对"
+  },
+  {
+   "id": "5c4a08ead3",
+   "es": "oponerse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "反对"
+  },
+  {
+   "id": "399dcd08d8",
+   "es": "en contra",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "反对"
+  },
+  {
+   "id": "109d69e804",
+   "es": "Estoy en contra de este plan.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我反对这个计划。"
+  },
+  {
+   "id": "0b614a3e2c",
+   "es": "debatir",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "讨论"
+  },
+  {
+   "id": "c0a7ac803a",
+   "es": "discutir un tema",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "讨论"
+  },
+  {
+   "id": "6f7a9000cc",
+   "es": "debate",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "讨论"
+  },
+  {
+   "id": "ea6447f3c6",
+   "es": "Hoy debatimos este tema.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我们今天讨论这个问题。"
+  },
+  {
+   "id": "05878d591b",
+   "es": "amistad",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "友谊"
+  },
+  {
+   "id": "6e5b4cd670",
+   "es": "Nuestra amistad ya tiene diez años.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我们的友谊已经十年了。"
+  },
+  {
+   "id": "6ca772ed75",
+   "es": "confiar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "信任"
+  },
+  {
+   "id": "fe9ac39d94",
+   "es": "confianza",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "信任"
+  },
+  {
+   "id": "4336925e52",
+   "es": "confiar en",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "信任"
+  },
+  {
+   "id": "cc9907ca14",
+   "es": "Confío mucho en mis amigos.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我很信任我的朋友。"
+  },
+  {
+   "id": "0e5ceb38d0",
+   "es": "respeto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "尊重"
+  },
+  {
+   "id": "19262497eb",
+   "es": "Respeto tu decisión.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我尊重你的选择。"
+  },
+  {
+   "id": "c139576c98",
+   "es": "pelearse",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "吵架"
+  },
+  {
+   "id": "da85544205",
+   "es": "discutir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "吵架"
+  },
+  {
+   "id": "7770280844",
+   "es": "pelear",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "吵架"
+  },
+  {
+   "id": "fd2037c2c3",
+   "es": "Ayer se pelearon.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "他们昨天吵架了。"
+  },
+  {
+   "id": "e9baeca171",
+   "es": "comprensión",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "理解"
+  },
+  {
+   "id": "1ed9f87f14",
+   "es": "No pensamos igual, pero te entiendo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我们的观点不一样，可是我理解你。"
+  },
+  {
+   "id": "e2dc7c3c38",
+   "es": "el campo (zona rural)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "农村"
+  },
+  {
+   "id": "b1a593c350",
+   "es": "campo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "农村"
+  },
+  {
+   "id": "9ee514846b",
+   "es": "zona rural",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "农村"
+  },
+  {
+   "id": "2ec9415faa",
+   "es": "Mi abuela vive en el campo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我奶奶住在农村。"
+  },
+  {
+   "id": "cbc7a5cc3f",
+   "es": "tranquilo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "安静"
+  },
+  {
+   "id": "5e948ff3fd",
+   "es": "silencioso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "安静"
+  },
+  {
+   "id": "a7496639d8",
+   "es": "El campo es muy tranquilo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "农村很安静。"
+  },
+  {
+   "id": "d96847dcb2",
+   "es": "animado, bullicioso",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "热闹"
+  },
+  {
+   "id": "78f90f5ea9",
+   "es": "animado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "热闹"
+  },
+  {
+   "id": "d0af6446d1",
+   "es": "bullicioso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "热闹"
+  },
+  {
+   "id": "9b0d89d46c",
+   "es": "con mucho movimiento",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "热闹"
+  },
+  {
+   "id": "1c6bd562c8",
+   "es": "我认为…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c2d6571e86",
+   "es": "Dar tu opinión y decir si estás a favor o en contra.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "53bc8cf2f8",
+   "es": "认为 es opinar o considerar, un poco más formal que 觉得: 我认为…. 观点 es el punto de vista. 讨论 es debatir o discutir un tema (sin pelearse). 支持 es apoyar o estar a favor y 反对 estar en contra: 你支持还是反对？",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "10e768f741",
+   "es": "Das tu opinión con 我认为.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e85d2964a3",
+   "es": "Dices si estás a favor (支持) o en contra (反对).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5b9de9a8c1",
+   "es": "¿Qué significa «认为»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4bc1fd4ad2",
+   "es": "我认为 + oración: opino que….",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "认为"
+  },
+  {
+   "id": "e0278a8c2e",
+   "es": "¿Estás a favor o en contra?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你支持还是反对？"
+  },
+  {
+   "id": "1e79904142",
+   "es": "支持 (a favor) es lo contrario de 反对 (en contra).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "支持"
+  },
+  {
+   "id": "ae76117806",
+   "es": "Estoy en contra.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ fǎnduì"
+  },
+  {
+   "id": "bd60ec5db7",
+   "es": "Da tu opinión con 我认为… (por ejemplo, que es muy práctico).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你认为在家工作好吗？"
+  },
+  {
+   "id": "508cf32a27",
+   "es": "优点和缺点",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e201b75096",
+   "es": "Hablar de ventajas y desventajas, y decir qué es mejor para ti.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2ef6dfb830",
+   "es": "优点 es una ventaja o virtud y 缺点 una desventaja o defecto: 每个人都有优点和缺点. 对 + persona + 来说 es «para…, desde el punto de vista de…»: 对我来说，在家工作更好. (El 对 de 对…感兴趣 ya lo conoces.)",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "65e4fd9ea7",
+   "es": "Hablas de ventajas (优点) y desventajas (缺点).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "33ca5b8d4f",
+   "es": "Dices qué es mejor para ti con 对我来说.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "557db36fc6",
+   "es": "¿Qué significa «缺点»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9f560b461d",
+   "es": "优点: ventaja.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "优点"
+  },
+  {
+   "id": "642f31e597",
+   "es": "对 + persona + 来说: para alguien.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "来说"
+  },
+  {
+   "id": "8d6932d2c4",
+   "es": "Toda persona tiene virtudes y defectos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "每个人都有优点和缺点。"
+  },
+  {
+   "id": "35dbe3b592",
+   "es": "¿Qué significa «优点»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "eca018f1db",
+   "es": "Para mí, trabajar desde casa es mejor.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "duì wǒ lái shuō, zài jiā gōngzuò gèng hǎo"
+  },
+  {
+   "id": "110171ca51",
+   "es": "Da una desventaja (por ejemplo, que es aburrido: 很无聊).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "在家工作有什么缺点？"
+  },
+  {
+   "id": "85505464b3",
+   "es": "比…得多 · 没有…那么 · 不如",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7797ef3cbc",
+   "es": "Comparar dos lugares u opciones con matices.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e08b16fb27",
+   "es": "Ya sabes comparar con 比. Ahora con matices: A 比 B + adjetivo + 得多 / 多了 (mucho más) o + 一点儿 (un poco más). A 没有 B 那么 + adjetivo: A no es tan… como B. A 不如 B (+ adjetivo): A no es tan bueno (o tan…) como B. Con 比 nunca va 很. 农村 es el campo, 安静 tranquilo, 热闹 animado, con mucho movimiento, y 理解 comprender a alguien.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "861b389b11",
+   "es": "La ciudad no es tan tranquila como el campo.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "城市没有农村那么安静。"
+  },
+  {
+   "id": "3575d4622a",
+   "es": "Comparas con 比…得多 / 多了.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a5024a2c66",
+   "es": "Dices que algo no es tan… como otra cosa con 没有…那么 o 不如.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6b459724c6",
+   "es": "¿Qué significa «不如»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bb857f1d94",
+   "es": "A 比 B + adjetivo + 得多: mucho más.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "得多"
+  },
+  {
+   "id": "0f19ec9049",
+   "es": "A 没有 B 那么 + adjetivo: A no es tan… como B.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "没有"
+  },
+  {
+   "id": "6fa3757f3b",
+   "es": "A 不如 B + adjetivo: A no es tan… como B.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "不如"
+  },
+  {
+   "id": "635171e662",
+   "es": "Anna y Wang Ming comparan vivir en la ciudad o en el campo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u11-nongcun"
+  },
+  {
+   "id": "b792f7dd23",
+   "es": "¿Por qué prefiere Wang Ming la ciudad?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u11-nongcun"
+  },
+  {
+   "id": "142bd54a78",
+   "es": "Porque es mucho más animada y práctica que el campo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u11-nongcun"
+  },
+  {
+   "id": "895d53766e",
+   "es": "Porque es más tranquila",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3d5b725603",
+   "es": "Porque el aire es mejor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3e4bf25361",
+   "es": "Porque vive su familia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "27d7462f14",
+   "es": "Wang Ming dice 城市比农村热闹得多，也方便多了.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u11-nongcun"
+  },
+  {
+   "id": "545a7fae62",
+   "es": "¿Qué dice Wang Ming al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u11-nongcun"
+  },
+  {
+   "id": "3984b0045b",
+   "es": "Que piensan distinto, pero que la entiende",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u11-nongcun"
+  },
+  {
+   "id": "d8af43853b",
+   "es": "Que ella tiene razón",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ef2a12159a",
+   "es": "Que se va a mudar al campo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d9060533f3",
+   "es": "Que no quiere hablar más",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "303f7b721d",
+   "es": "Wang Ming dice 我们的观点不一样，可是我理解你.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u11-nongcun"
+  },
+  {
+   "id": "d15144d6d8",
+   "es": "El campo no es tan animado como la ciudad.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "nóngcūn méiyǒu chéngshì nàme rènao"
+  },
+  {
+   "id": "2cd68c99dc",
+   "es": "Responde que prefieres el campo porque es más tranquilo (农村比城市安静).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你喜欢城市还是农村？"
+  },
+  {
+   "id": "593be4358e",
+   "es": "连…都…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d17b7e87b7",
+   "es": "Resaltar algo sorprendente con 连…都 y defender una postura en un debate.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "17490b345f",
+   "es": "连 A 都 (o 也) + verbo es «incluso A, hasta A»: resalta algo sorprendente o extremo. 他连早饭都没吃 (ni siquiera desayunó), 连我妈妈都会用微信 (hasta mi mamá sabe usar WeChat). 吵架 es pelearse con enojo, distinto de 讨论 (debatir).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ff6699bcc0",
+   "es": "Hasta mi mamá sabe usar WeChat.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "连我妈妈都会用微信。"
+  },
+  {
+   "id": "e3c7479a2e",
+   "es": "Resaltas algo sorprendente con 连…都.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e9fde4c346",
+   "es": "Distingues 讨论 (debatir) de 吵架 (pelearse).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "400ef5e681",
+   "es": "¿Qué significa «连»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e689713263",
+   "es": "连 + lo sorprendente + 都 + verbo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "连"
+  },
+  {
+   "id": "8299f05eaf",
+   "es": "连 va con 都 o 也.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "都"
+  },
+  {
+   "id": "ed4d90a3d7",
+   "es": "Ayer se pelearon y todavía están enojados.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "他们昨天吵架了，现在还不高兴。"
+  },
+  {
+   "id": "5a8f2a7627",
+   "es": "吵架了: se pelearon.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "吵架"
+  },
+  {
+   "id": "c7949d74f4",
+   "es": "En clase, el profesor Chen propone un debate sobre trabajar desde casa.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u11-taolun"
+  },
+  {
+   "id": "50f11cc5ab",
+   "es": "¿Qué opina Mark del trabajo desde casa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u11-taolun"
+  },
+  {
+   "id": "b4d74a1243",
+   "es": "Está a favor: le parece mucho más práctico",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u11-taolun"
+  },
+  {
+   "id": "900fc403e7",
+   "es": "Está en contra: le parece aburrido",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2bfd329a5a",
+   "es": "No tiene opinión",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ce69d82b36",
+   "es": "Prefiere trabajar en un café",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8cb3b02236",
+   "es": "Mark dice 我支持在家工作。我认为在家工作比在公司方便得多.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u11-taolun"
+  },
+  {
+   "id": "6afca56005",
+   "es": "¿Por qué está en contra Lin Xiaoyu?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u11-taolun"
+  },
+  {
+   "id": "9c13e7650a",
+   "es": "Porque en casa no hay tanto movimiento como en la oficina y se aburre",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u11-taolun"
+  },
+  {
+   "id": "82f432281b",
+   "es": "Porque su casa es chica",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b980e7caf4",
+   "es": "Porque no tiene internet",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e041e2fb91",
+   "es": "Porque vive lejos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "73a3543e79",
+   "es": "Ella dice 在家工作没有在公司那么热闹，我觉得很无聊.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u11-taolun"
+  },
+  {
+   "id": "f8ffb517cb",
+   "es": "Ni siquiera desayuné.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ lián zǎofàn dōu méi chī"
+  },
+  {
+   "id": "ab397de80d",
+   "es": "Responde que no, que nunca se pelean (从来不吵架).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你常常跟朋友吵架吗？"
+  },
+  {
+   "id": "edc4eb1557",
+   "es": "友谊",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d615b5f3f9",
+   "es": "Hablar de amistad, confianza y respeto, y opinar con cortesía.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "da6c60193f",
+   "es": "友谊 es la amistad. 信任 es confiar en alguien (y la confianza). 尊重 es respetar a las personas o sus decisiones. Para no estar de acuerdo con cortesía: 我理解你的观点，但是…, 我尊重你的选择.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a2d783f799",
+   "es": "Hablas de amistad y confianza (友谊, 信任).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1f6c2a1974",
+   "es": "Muestras respeto aunque no estés de acuerdo (尊重, 理解).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7a2d69c080",
+   "es": "¿Qué significa «友谊»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6fa58f9452",
+   "es": "信任 + persona: confiar en alguien.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "信任"
+  },
+  {
+   "id": "430de56e7b",
+   "es": "尊重你的选择: respetar tu decisión.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "尊重"
+  },
+  {
+   "id": "13165fa3ae",
+   "es": "Zhao Jing le escribe a una columna de consejos.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u11-chaojia"
+  },
+  {
+   "id": "8399948d24",
+   "es": "¿Por qué se pelearon Zhao Jing y su amiga?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u11-chaojia"
+  },
+  {
+   "id": "500ebb6392",
+   "es": "Porque la amiga no le contó que se mudaba",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u11-chaojia"
+  },
+  {
+   "id": "c5a8787b0f",
+   "es": "Porque la amiga se olvidó de su cumpleaños",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "525f84073c",
+   "es": "Por dinero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0be7b6d610",
+   "es": "Por un novio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6a8b4b7f63",
+   "es": "Zhao Jing escribe 我们吵架了，因为她没有告诉我她要搬家.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u11-chaojia"
+  },
+  {
+   "id": "d769c0d825",
+   "es": "¿Qué siente Zhao Jing?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u11-chaojia"
+  },
+  {
+   "id": "c5fcd8bd6e",
+   "es": "Que su amiga no confía en ella",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u11-chaojia"
+  },
+  {
+   "id": "c3d39052fe",
+   "es": "Que su amiga tiene razón",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "23df10329b",
+   "es": "Que ya no quiere verla",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0d4a85270d",
+   "es": "Que está muy feliz",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7d29d8d105",
+   "es": "Ella escribe 我觉得她不信任我.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u11-chaojia"
+  },
+  {
+   "id": "45d6c177d3",
+   "es": "En un foro, varias personas opinan sobre vivir en la ciudad o en el campo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u11-chengshi"
+  },
+  {
+   "id": "f0602fd87b",
+   "es": "¿Qué opina Zhao Jing en el foro?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u11-chengshi"
+  },
+  {
+   "id": "ac80b617e3",
+   "es": "Que la ciudad y el campo tienen ventajas y desventajas",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u11-chengshi"
+  },
+  {
+   "id": "56b6c99d86",
+   "es": "Que la ciudad es mucho mejor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "72d32c315c",
+   "es": "Que el campo es aburrido",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8ffd476023",
+   "es": "Que no le importa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "603d11e90a",
+   "es": "Zhao Jing escribe 我觉得城市和农村都有优点，也都有缺点.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u11-chengshi"
+  },
+  {
+   "id": "606439c9f1",
+   "es": "Respeto tu punto de vista.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ zūnzhòng nǐ de guāndiǎn"
+  },
+  {
+   "id": "67a29f8e80",
+   "es": "Responde que sí, que confías mucho en ellos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你信任你的朋友吗？"
+  },
+  {
+   "id": "582b6814bc",
+   "es": "¿Ciudad o campo? (o elige otro tema: trabajar en casa o en la oficina). Da tu opinión, compara las dos opciones con ventajas y desventajas y muestra respeto por la opinión contraria. Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "641d1480a6",
+   "es": "Das tu opinión (我认为 o 对我来说)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "41a79f68a5",
+   "es": "Comparas (比, 没有…那么 o 不如)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "a41043352d",
+   "es": "Doy mi opinión con 我认为 o 对我来说.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "7730b71fee",
+   "es": "Comparo con 比, 没有…那么 o 不如.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "921c1ab382",
+   "es": "Termino mostrando respeto (理解, 尊重).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "zh.stim.b1-u11-nongcun": {
+   "setting": "Anna y Wang Ming comparan vivir en la ciudad o en el campo.",
+   "lines": [
+    "安娜: 王明，你喜欢住在城市还是农村？",
+    "王明: 我喜欢城市。城市比农村热闹得多，也方便多了。",
+    "安娜: 可是城市没有农村那么安静。我觉得农村的空气也比城市好。",
+    "王明: 对，可是农村的工作不如城市多。",
+    "安娜: 对我来说，安静比热闹好。",
+    "王明: 我们的观点不一样，可是我理解你。"
+   ]
+  },
+  "zh.stim.b1-u11-taolun": {
+   "setting": "En clase, el profesor Chen propone un debate sobre trabajar desde casa.",
+   "lines": [
+    "陈老师: 今天我们讨论一个问题：在家工作好不好？",
+    "马克: 我支持在家工作。我认为在家工作比在公司方便得多。",
+    "林小雨: 我反对。在家工作没有在公司那么热闹，我觉得很无聊。",
+    "马克: 可是在家工作不用坐地铁，连早饭都可以在家吃。",
+    "林小雨: 对我来说，跟同事一起工作更有意思。",
+    "陈老师: 你们的观点都很好。"
+   ]
+  },
+  "zh.stim.b1-u11-chaojia": {
+   "setting": "Zhao Jing le escribe a una columna de consejos.",
+   "lines": [
+    "我和我的好朋友认识十年了。",
+    "上个星期我们吵架了，因为她没有告诉我她要搬家。",
+    "我觉得她不信任我。",
+    "可是她说她太忙了，忘了。",
+    "我不理解：连搬家这样的大事，她都不告诉我！",
+    "我应该怎么办？"
+   ]
+  },
+  "zh.stim.b1-u11-chengshi": {
+   "setting": "En un foro, varias personas opinan sobre vivir en la ciudad o en el campo.",
+   "lines": [
+    "刘洋：我认为城市更好。工作机会多，买东西也方便。",
+    "张丽：我不同意。城市太热闹了，连晚上都有很多人。",
+    "李华：农村的空气比城市好得多，可是去医院很不方便。",
+    "赵静：我觉得城市和农村都有优点，也都有缺点。"
+   ]
+  }
+ }
+}

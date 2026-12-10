@@ -1,0 +1,1363 @@
+{
+ "unit": "a2-u06",
+ "level": "A2",
+ "titleTarget": "邀请 Invitations",
+ "strings": [
+  {
+   "id": "f1581f9d36",
+   "es": "Invitaciones y planes",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "邀请 Invitations"
+  },
+  {
+   "id": "065c3eb999",
+   "es": "Preguntar si alguien puede, contar planes, invitar, aceptar o rechazar y recibir visitas.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "63d8348f3b",
+   "es": "Puedes preguntar si alguien tiene tiempo, contar tus planes, invitar, aceptar o rechazar con amabilidad y recibir a alguien en tu casa.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "33cd2c1913",
+   "es": "A-不-A · 打算 · 还是 · 进来 / 出去",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "d02d46c18b",
+   "es": "Se pregunta repitiendo el verbo con 不 (去不去, 想不想) o con 没 si es 有 (有没有空), sin 吗. 打算 + verbo es un plan. 还是 es «o» en preguntas. Después de un verbo de movimiento, 来 indica hacia quien habla y 去, hacia afuera: 进来, 出去, 回来, 上来.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "d3bf345b8f",
+   "es": "¿Tienes tiempo?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "你有没有空？"
+  },
+  {
+   "id": "6e0a23548f",
+   "es": "¿Tomas té o café?",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "你喝茶还是喝咖啡？"
+  },
+  {
+   "id": "efb99c30d5",
+   "es": "¡Bienvenido! ¡Pasa!",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "欢迎，欢迎！请进来！"
+  },
+  {
+   "id": "7f294525fb",
+   "es": "tener tiempo libre",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "有空"
+  },
+  {
+   "id": "d5a9d34c96",
+   "es": "estar libre",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "有空"
+  },
+  {
+   "id": "07ffb6faf9",
+   "es": "¿Mañana tienes tiempo?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "你明天有没有空？"
+  },
+  {
+   "id": "edf0fc1813",
+   "es": "Hoy no tengo tiempo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我今天没有时间。"
+  },
+  {
+   "id": "658a7b3f1e",
+   "es": "la semana que viene",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "下个星期"
+  },
+  {
+   "id": "d78f5353d6",
+   "es": "semana que viene",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "下个星期"
+  },
+  {
+   "id": "f4b2612b54",
+   "es": "la próxima semana",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "下个星期"
+  },
+  {
+   "id": "6a0dec75f3",
+   "es": "La semana que viene tengo tiempo.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "下个星期我有时间。"
+  },
+  {
+   "id": "5204927ee8",
+   "es": "pensar hacer (planear)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "打算"
+  },
+  {
+   "id": "e449fcf8f8",
+   "es": "planear",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "打算"
+  },
+  {
+   "id": "098be94630",
+   "es": "tener pensado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "打算"
+  },
+  {
+   "id": "bc8bab65f1",
+   "es": "¿Qué tienes pensado hacer el fin de semana?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "周末你打算做什么？"
+  },
+  {
+   "id": "fc94d58e94",
+   "es": "reunión (juntada)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "聚会"
+  },
+  {
+   "id": "d72c264f24",
+   "es": "reunión",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "聚会"
+  },
+  {
+   "id": "5964c2391e",
+   "es": "juntada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "聚会"
+  },
+  {
+   "id": "4eb6a2948c",
+   "es": "Hay una reunión en mi casa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我家有个聚会。"
+  },
+  {
+   "id": "c09329c29b",
+   "es": "participar (ir a)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "参加"
+  },
+  {
+   "id": "c8acdd96ae",
+   "es": "participar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "参加"
+  },
+  {
+   "id": "60c00b0e9f",
+   "es": "Quiero ir a tu reunión.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我想参加你的聚会。"
+  },
+  {
+   "id": "417ceacfc9",
+   "es": "o (en preguntas)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "还是"
+  },
+  {
+   "id": "65c74c15a6",
+   "es": "o",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "还是"
+  },
+  {
+   "id": "bdae5d555c",
+   "es": "claro",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "当然"
+  },
+  {
+   "id": "0cbb220710",
+   "es": "por supuesto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "当然"
+  },
+  {
+   "id": "296a630196",
+   "es": "obvio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "当然"
+  },
+  {
+   "id": "feb3991323",
+   "es": "¡Claro que quiero!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "当然想！"
+  },
+  {
+   "id": "38e32b6821",
+   "es": "qué lástima",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "可惜"
+  },
+  {
+   "id": "578c21de37",
+   "es": "lástima",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "可惜"
+  },
+  {
+   "id": "6bba268e0b",
+   "es": "qué pena",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "可惜"
+  },
+  {
+   "id": "2d016560dd",
+   "es": "Qué lástima, tengo algo que hacer.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "可惜我有事。"
+  },
+  {
+   "id": "01f11df122",
+   "es": "bienvenido",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "欢迎"
+  },
+  {
+   "id": "aec18d0272",
+   "es": "bienvenida",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "欢迎"
+  },
+  {
+   "id": "083b1b1273",
+   "es": "bienvenidos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "欢迎"
+  },
+  {
+   "id": "b37128440c",
+   "es": "¡Bienvenido!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "欢迎，欢迎！"
+  },
+  {
+   "id": "496578659e",
+   "es": "pasar (entrar)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "进来"
+  },
+  {
+   "id": "ff24436dc6",
+   "es": "entrar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "进来"
+  },
+  {
+   "id": "0cd582ef95",
+   "es": "pasá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "进来"
+  },
+  {
+   "id": "6efa459a35",
+   "es": "pasa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "进来"
+  },
+  {
+   "id": "164a3318fb",
+   "es": "¡Pasa!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "请进来！"
+  },
+  {
+   "id": "045c42e8a7",
+   "es": "salir",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "word.accepted"
+   ],
+   "target": "出去"
+  },
+  {
+   "id": "33c9406bf4",
+   "es": "Salgamos a comer.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我们出去吃饭吧。"
+  },
+  {
+   "id": "9fb42438a0",
+   "es": "volver (aquí)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "回来"
+  },
+  {
+   "id": "c626bd14f5",
+   "es": "volver (acá)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "回来"
+  },
+  {
+   "id": "aede405063",
+   "es": "Mamá, ¿a qué hora vuelves?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "妈妈，你几点回来？"
+  },
+  {
+   "id": "4f0a3a3240",
+   "es": "subir (aquí)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "上来"
+  },
+  {
+   "id": "f2df514513",
+   "es": "subir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "上来"
+  },
+  {
+   "id": "e7daf17584",
+   "es": "subir (acá)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "上来"
+  },
+  {
+   "id": "58ec2e2001",
+   "es": "Estoy en el tercer piso, ¡sube!",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "我在三楼，你上来吧！"
+  },
+  {
+   "id": "da605ff5ff",
+   "es": "la próxima vez",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "下次"
+  },
+  {
+   "id": "0e51b2d7bc",
+   "es": "próxima vez",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "下次"
+  },
+  {
+   "id": "f85192044d",
+   "es": "¡La próxima vez vamos juntos!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "下次我们一起去吧！"
+  },
+  {
+   "id": "9e3ba7b134",
+   "es": "你有没有空？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "79917732b0",
+   "es": "Preguntar si alguien tiene tiempo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "74d83f96a5",
+   "es": "Una forma muy común de preguntar es repetir el verbo con 不 en el medio: 你去不去？ (¿vas o no?), 你想不想来？ Con 有 se usa 没: 你有没有空？ Estas preguntas no llevan 吗.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f1dc333144",
+   "es": "¿La semana que viene tienes tiempo?",
+   "kinds": [
+    "example"
+   ],
+   "target": "你下个星期有没有空？"
+  },
+  {
+   "id": "465ea44eae",
+   "es": "¿Quieres ir?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "你想不想去？"
+  },
+  {
+   "id": "3f626771bd",
+   "es": "Preguntas con 去不去 y 有没有.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4c55fa0d04",
+   "es": "Hablas de tu tiempo libre con 有空.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1ff3f62f85",
+   "es": "¿Qué significa «有空»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a11100d956",
+   "es": "estar cansado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "20616e2c87",
+   "es": "¿Qué significa «时间»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c07d65c20d",
+   "es": "Con 有 la pregunta es 有没有; con otros verbos, 去不去, 想不想.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "没"
+  },
+  {
+   "id": "7d3a412eed",
+   "es": "Pregunta A-不-A: 想不想, sin 吗 al final.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "不"
+  },
+  {
+   "id": "831ea74c9b",
+   "es": "¿Mañana tienes tiempo? (Responde que sí.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你明天有没有空？"
+  },
+  {
+   "id": "ee1d8aa185",
+   "es": "你打算做什么？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1673d64252",
+   "es": "Contar planes y hablar de reuniones.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "bd891e923d",
+   "es": "打算 + verbo es «tener pensado, planear»: 我打算去北京. 聚会 es una reunión o juntada, y 参加 es ir a algo organizado o participar: 参加聚会.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4db4a088a1",
+   "es": "Cuentas planes con 打算.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bdb736174e",
+   "es": "Dices que vas a una reunión con 参加.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a24dc8c49a",
+   "es": "¿Qué significa «聚会»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "af197166e4",
+   "es": "clase",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "990bfdda5c",
+   "es": "viaje",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b436da51c6",
+   "es": "¿Qué significa «参加»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3a5c3e16ce",
+   "es": "Tengo pensado ir a estudiar a China el año que viene.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我打算明年去中国学习。"
+  },
+  {
+   "id": "54be4988ce",
+   "es": "¿Quieres venir a nuestra reunión?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你想参加我们的聚会吗？"
+  },
+  {
+   "id": "dd32d19929",
+   "es": "Tengo pensado ir a la montaña el sábado.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我打算星期六去爬山。"
+  },
+  {
+   "id": "cf4b53a24f",
+   "es": "¿Qué tienes pensado hacer el fin de semana? (Responde que vas a ir a una reunión.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "周末你打算做什么？"
+  },
+  {
+   "id": "513ad2a71e",
+   "es": "Tengo pensado descansar.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ dǎsuan xiūxi"
+  },
+  {
+   "id": "f13ee9437c",
+   "es": "还是、当然、可惜",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "fd55aca9b6",
+   "es": "Elegir entre opciones, aceptar y rechazar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c2bfad2ccb",
+   "es": "还是 es «o» en una pregunta con dos opciones: 你喝茶还是喝咖啡？ Para aceptar: 当然！ (¡claro!). Para rechazar con amabilidad: 可惜我有事 (qué lástima, tengo algo que hacer).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "932acfbd88",
+   "es": "Qué lástima, el sábado tengo algo que hacer.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "可惜我星期六有事。"
+  },
+  {
+   "id": "b9d28e1a00",
+   "es": "Ofreces opciones con 还是.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8930404246",
+   "es": "Aceptas con 当然 y rechazas con 可惜.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d466f493c9",
+   "es": "¿Qué significa «还是»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d15f3c2cb4",
+   "es": "¿Qué significa «可惜»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f0b94728af",
+   "es": "¿Vas hoy o mañana?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你今天去还是明天去？"
+  },
+  {
+   "id": "9678e11e64",
+   "es": "En una pregunta con dos opciones, «o» es 还是; 和 une cosas («y»).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "还是"
+  },
+  {
+   "id": "992d8cd722",
+   "es": "A: ¿Quieres venir? B: ¡Claro que sí!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A：你想来吗？ B：当然想！"
+  },
+  {
+   "id": "1e4d3417b0",
+   "es": "¿Tomas té o café? (Responde que té.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你喝茶还是喝咖啡？"
+  },
+  {
+   "id": "be5a6fab6c",
+   "es": "进来、出去",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3673f68cfa",
+   "es": "Recibir visitas e indicar movimientos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ca0f15c190",
+   "es": "Después de un verbo de movimiento, 来 indica hacia quien habla y 去, hacia afuera o lejos: 进来 (pasa, entra aquí), 出去 (salir), 回来 (volver aquí), 上来 (sube). Al recibir a alguien: 欢迎！请进来！",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b464fcf29b",
+   "es": "Recibes con 欢迎 y 请进来.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3906521b43",
+   "es": "Usas 来 y 去 según la dirección.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "daf9a0a2af",
+   "es": "¿Qué significa «欢迎»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e38614687e",
+   "es": "¿Qué significa «出去»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0ab8634230",
+   "es": "Wang Ming llega a la casa de Anna.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a2-u6-huanying"
+  },
+  {
+   "id": "f8e4403622",
+   "es": "¿Qué le ofrece Anna a Wang Ming?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u6-huanying"
+  },
+  {
+   "id": "cd828904cc",
+   "es": "Té o café",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u6-huanying"
+  },
+  {
+   "id": "b0eff2343d",
+   "es": "Té o agua",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6ddf23be10",
+   "es": "Café o leche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d22340fbd5",
+   "es": "Algo de comer",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "66ef529c15",
+   "es": "Anna pregunta: «你喝茶还是喝咖啡？».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u6-huanying"
+  },
+  {
+   "id": "ec91af58ec",
+   "es": "¿Qué elige Wang Ming?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u6-huanying"
+  },
+  {
+   "id": "5a4fdea798",
+   "es": "Té",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u6-huanying"
+  },
+  {
+   "id": "b86ac17304",
+   "es": "Agua",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "413def8ae6",
+   "es": "Wang Ming dice: «茶吧，谢谢».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u6-huanying"
+  },
+  {
+   "id": "01b2dc6300",
+   "es": "¿Salimos a comer? (Responde que bueno, que salgan.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我们出去吃饭吧？"
+  },
+  {
+   "id": "e77d55a4ca",
+   "es": "下次吧",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c8841a5fd2",
+   "es": "Entender invitaciones y respuestas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7b819da931",
+   "es": "下次 es «la próxima vez»: 下次我们一起去吧. Para invitar: 你想不想来…？; para aceptar: 当然！; para rechazar sin cortar el plan: 可惜我有事，下次吧.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e197f0a27e",
+   "es": "Qué lástima, tengo algo que hacer; la próxima.",
+   "kinds": [
+    "example"
+   ],
+   "target": "可惜我有事，下次吧。"
+  },
+  {
+   "id": "53abd47cb4",
+   "es": "Propones otra vez con 下次.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "aa62dad18a",
+   "es": "Entiendes si alguien acepta o rechaza.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a13c4de2d8",
+   "es": "¿Qué significa «下次»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "044c574bb0",
+   "es": "Anna llama a Wang Ming para invitarlo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a2-u6-juhui"
+  },
+  {
+   "id": "e126cbd496",
+   "es": "¿Para qué llama Anna a Wang Ming?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u6-juhui"
+  },
+  {
+   "id": "794c129271",
+   "es": "Para invitarlo a una reunión en su casa",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u6-juhui"
+  },
+  {
+   "id": "9cb38fa7b4",
+   "es": "Para pedirle ayuda",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7ba1a661cc",
+   "es": "Para ir juntos a la montaña",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a6fe25d104",
+   "es": "Para invitarlo a un restaurante",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0620e615f1",
+   "es": "Anna dice: «我家有个聚会，你想不想来？».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u6-juhui"
+  },
+  {
+   "id": "254bdd04bd",
+   "es": "¿A qué hora es la reunión?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u6-juhui"
+  },
+  {
+   "id": "ff2452e2d5",
+   "es": "A las siete de la noche",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u6-juhui"
+  },
+  {
+   "id": "47d11a8883",
+   "es": "A las siete de la mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b5859e58b2",
+   "es": "A las seis de la tarde",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "245fd40535",
+   "es": "A las ocho de la noche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b102bff08e",
+   "es": "Anna dice: «晚上七点».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u6-juhui"
+  },
+  {
+   "id": "da6f5c7f47",
+   "es": "¿Qué responde Wang Ming a la invitación?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u6-juhui"
+  },
+  {
+   "id": "1c5b303f23",
+   "es": "Que claro que quiere ir",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u6-juhui"
+  },
+  {
+   "id": "d0b0e97f15",
+   "es": "Que no puede",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "970802c42a",
+   "es": "Que tal vez",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "79cddf9eed",
+   "es": "Que la próxima vez",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b71bc7ee96",
+   "es": "Wang Ming dice: «当然想！».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u6-juhui"
+  },
+  {
+   "id": "cc5490b77a",
+   "es": "Li Hua le contesta a Anna.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a2-u6-kexi"
+  },
+  {
+   "id": "c36c0b2f29",
+   "es": "¿Va Li Hua a la reunión?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u6-kexi"
+  },
+  {
+   "id": "1d803d8b32",
+   "es": "No, porque el sábado tiene algo que hacer",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u6-kexi"
+  },
+  {
+   "id": "c1a4aebbc0",
+   "es": "Sí, llega a las siete",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b735e75a57",
+   "es": "No, porque está enfermo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "afaeb61bfb",
+   "es": "Sí, con un amigo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8d46670dd6",
+   "es": "Li Hua escribe: «可惜星期六我有事，不能去».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u6-kexi"
+  },
+  {
+   "id": "762aa30324",
+   "es": "¿Qué propone Li Hua?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u6-kexi"
+  },
+  {
+   "id": "055a7745bd",
+   "es": "Salir juntos otra vez",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u6-kexi"
+  },
+  {
+   "id": "7bb98650da",
+   "es": "Ir a la próxima reunión de Anna",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0c771024e7",
+   "es": "Llamarla mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b8a6638f73",
+   "es": "Comer juntos el sábado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3c0eb8bc08",
+   "es": "Li Hua escribe: «下次我们一起出去玩吧！».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u6-kexi"
+  },
+  {
+   "id": "1f9c6d3d48",
+   "es": "¿Vienes el sábado a mi casa? (Rechaza con amabilidad: qué lástima, tienes algo que hacer, la próxima.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "星期六你来不来我家？"
+  },
+  {
+   "id": "37709dab3a",
+   "es": "La próxima vez vamos juntos.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "xià cì wǒmen yìqǐ qù"
+  },
+  {
+   "id": "f3201e3dc6",
+   "es": "Invita a alguien",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "cac2339a29",
+   "es": "Invita a un amigo a una reunión: pregúntale si tiene tiempo, si quiere venir y dile a qué hora. Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "88010428e8",
+   "es": "Zhang Li (nombre)",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "张丽"
+  },
+  {
+   "id": "432c4a4036",
+   "es": "Preguntas con A-不-A (有没有 / 想不想 / 来不来)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "bf8d9291aa",
+   "es": "Nombras la reunión (聚会)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "f1bf237ac2",
+   "es": "Las preguntas A-不-A no llevan 吗.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "57cec7def8",
+   "es": "Digo el día y la hora.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "25f47ec0b0",
+   "es": "Organiza un viaje",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "baf54a283b",
+   "es": "Cuenta un viaje que tienes pensado: adónde, cómo vas, cuánto tarda, dónde duermes y qué quieres hacer. Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "aefd6cd675",
+   "es": "Pista: cuenta tu plan con 打算",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "2c5878ba07",
+   "es": "Pista: di de dónde a dónde (从…到…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "4ad1be5e01",
+   "es": "Digo adónde y cuándo voy.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "63cb537530",
+   "es": "Cuento cómo viajo y dónde duermo.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "57b7da9a44",
+   "es": "Cuento qué quiero hacer.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "zh.stim.a2-u6-huanying": {
+   "setting": "Wang Ming llega a la casa de Anna.",
+   "lines": [
+    "安娜: 欢迎，欢迎！请进来！",
+    "王明: 谢谢！这是给你的。",
+    "安娜: 太好了！你喝茶还是喝咖啡？",
+    "王明: 茶吧，谢谢。"
+   ]
+  },
+  "zh.stim.a2-u6-juhui": {
+   "setting": "Anna llama a Wang Ming para invitarlo.",
+   "lines": [
+    "安娜: 王明，你这个星期六有没有空？",
+    "王明: 有空。你打算做什么？",
+    "安娜: 我家有个聚会，你想不想来？",
+    "王明: 当然想！几点？",
+    "安娜: 晚上七点。"
+   ]
+  },
+  "zh.stim.a2-u6-kexi": {
+   "setting": "Li Hua le contesta a Anna.",
+   "lines": [
+    "安娜，谢谢你请我参加聚会！",
+    "可惜星期六我有事，不能去。",
+    "下次我们一起出去玩吧！"
+   ]
+  }
+ }
+}

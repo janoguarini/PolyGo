@@ -1,0 +1,1233 @@
+{
+ "unit": "a2-u04",
+ "level": "A2",
+ "titleTarget": "打电话 On the phone",
+ "strings": [
+  {
+   "id": "8baa130591",
+   "es": "¿Qué estás haciendo?",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "打电话 On the phone"
+  },
+  {
+   "id": "3559eca8e4",
+   "es": "Acciones en curso con 在 y 正在, llamadas, esperar y encontrarse en un lugar.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "884030d443",
+   "es": "Puedes decir qué estás haciendo ahora, atender y hacer una llamada, pedir que te esperen y decir dónde estás.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "93518052f1",
+   "es": "在 / 正在 + verbo (+ 呢) · 给 + persona + 打电话",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "5cccd9784a",
+   "es": "Una acción en curso se dice con 在 o 正在 antes del verbo, muchas veces con 呢 al final: 我在做饭呢. Se niega con 没在. Para llamar a alguien: 给 + persona + 打电话. Al atender se dice 喂 (wéi).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "6fca9a0030",
+   "es": "¿Qué estás haciendo? — Estoy corriendo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "你在做什么呢？——我在跑步。"
+  },
+  {
+   "id": "afc3263431",
+   "es": "Se está bañando.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "她正在洗澡呢。"
+  },
+  {
+   "id": "ad102cc3d8",
+   "es": "Por la noche te llamo.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我晚上给你打电话。"
+  },
+  {
+   "id": "e70fe9b8ea",
+   "es": "estar (haciendo algo)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "正在"
+  },
+  {
+   "id": "aaa7a28654",
+   "es": "estar haciendo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "正在"
+  },
+  {
+   "id": "4533eba61a",
+   "es": "correr",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "跑步"
+  },
+  {
+   "id": "08515d04ba",
+   "es": "salir a correr",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "跑步"
+  },
+  {
+   "id": "adde1dfc89",
+   "es": "Estoy corriendo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我在跑步。"
+  },
+  {
+   "id": "249a6890a9",
+   "es": "juego",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "游戏"
+  },
+  {
+   "id": "4267c4eddc",
+   "es": "videojuego",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "游戏"
+  },
+  {
+   "id": "982c466f29",
+   "es": "Estoy jugando a un juego.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我在玩游戏。"
+  },
+  {
+   "id": "11371198cc",
+   "es": "llamar por teléfono",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "打电话"
+  },
+  {
+   "id": "93984397fb",
+   "es": "llamar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "打电话"
+  },
+  {
+   "id": "e7e4eca82d",
+   "es": "Llamo a mi mamá.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我给妈妈打电话。"
+  },
+  {
+   "id": "746707ddb5",
+   "es": "¿hola? (al teléfono)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "喂"
+  },
+  {
+   "id": "df12c41aaf",
+   "es": "hola (al teléfono)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "喂"
+  },
+  {
+   "id": "dbb2d4e4ed",
+   "es": "¿sí?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "喂"
+  },
+  {
+   "id": "877cd50485",
+   "es": "¿Hola? ¡Buenas!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "喂，你好！"
+  },
+  {
+   "id": "021181d13e",
+   "es": "buscar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "找"
+  },
+  {
+   "id": "a50acd1e92",
+   "es": "¿Con quién quieres hablar?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "你找谁？"
+  },
+  {
+   "id": "94fb693851",
+   "es": "esperar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair",
+    "word.accepted"
+   ],
+   "target": "等"
+  },
+  {
+   "id": "7832981c06",
+   "es": "Espera un ratito, por favor.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "请等一会儿。"
+  },
+  {
+   "id": "b164c65021",
+   "es": "un ratito",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "一会儿"
+  },
+  {
+   "id": "0307c18a03",
+   "es": "un rato",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "一会儿"
+  },
+  {
+   "id": "4c9dcd6ab7",
+   "es": "en un rato",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "一会儿"
+  },
+  {
+   "id": "b122e15e48",
+   "es": "Ella te llama en un ratito.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "她一会儿给你打电话。"
+  },
+  {
+   "id": "6cc3f11d4c",
+   "es": "enseguida",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair",
+    "word.accepted"
+   ],
+   "target": "马上"
+  },
+  {
+   "id": "9b6cb7ef88",
+   "es": "ya mismo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "马上"
+  },
+  {
+   "id": "fe980cac17",
+   "es": "inmediatamente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "马上"
+  },
+  {
+   "id": "0e40fbea59",
+   "es": "¡Ya voy!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我马上来！"
+  },
+  {
+   "id": "86817da339",
+   "es": "la puerta (la entrada)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "门口"
+  },
+  {
+   "id": "6217c3d5db",
+   "es": "la puerta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "门口"
+  },
+  {
+   "id": "88d4763fc6",
+   "es": "la entrada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "门口"
+  },
+  {
+   "id": "8c672a4e47",
+   "es": "Te espero en la puerta.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "我在门口等你。"
+  },
+  {
+   "id": "97389d635a",
+   "es": "piso (edificio)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "楼"
+  },
+  {
+   "id": "28a5a7578a",
+   "es": "piso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "楼"
+  },
+  {
+   "id": "ed0e1bd73a",
+   "es": "edificio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "楼"
+  },
+  {
+   "id": "0905c83186",
+   "es": "Vivo en el tercer piso.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我家在三楼。"
+  },
+  {
+   "id": "a2957e2edb",
+   "es": "bañarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "洗澡"
+  },
+  {
+   "id": "d107587ece",
+   "es": "ducharse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "洗澡"
+  },
+  {
+   "id": "661dd66ffa",
+   "es": "conveniente (cómodo)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "方便"
+  },
+  {
+   "id": "cfe25f3678",
+   "es": "conveniente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "方便"
+  },
+  {
+   "id": "65d6ce8fe3",
+   "es": "cómodo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "方便"
+  },
+  {
+   "id": "4794e4081a",
+   "es": "práctico",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "方便"
+  },
+  {
+   "id": "c597d6b6a9",
+   "es": "¿Puedes hablar ahora?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "你现在方便吗？"
+  },
+  {
+   "id": "374363a40f",
+   "es": "tener algo que hacer",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "有事"
+  },
+  {
+   "id": "f58044ccc8",
+   "es": "estar ocupado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "有事"
+  },
+  {
+   "id": "723d483a4a",
+   "es": "tener un compromiso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "有事"
+  },
+  {
+   "id": "2bafee5933",
+   "es": "Perdón, hoy tengo algo que hacer.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "对不起，我今天有事。"
+  },
+  {
+   "id": "be1291476a",
+   "es": "你在做什么呢？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "4f95af756b",
+   "es": "Decir qué estás haciendo ahora.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "76b24b06cd",
+   "es": "Una acción en curso se dice con 在 + verbo, muchas veces con 呢 al final: 我在做饭呢 (estoy cocinando). 正在 subraya «justo ahora». Se niega con 没在: 我没在睡觉.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "df11436086",
+   "es": "Está jugando a un juego.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "他正在玩游戏。"
+  },
+  {
+   "id": "561562ac34",
+   "es": "Dices lo que haces ahora con 在 / 正在.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b1e33bb985",
+   "es": "Lo niegas con 没在.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "947294dea3",
+   "es": "¿Qué significa «正在»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e39a59098f",
+   "es": "Acción en curso: 在 + verbo (+ 呢).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "在"
+  },
+  {
+   "id": "4eec0cd1f0",
+   "es": "A: ¿Estás durmiendo? B: No, estoy leyendo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A：你在睡觉吗？ B：我没在睡觉，我在看书。"
+  },
+  {
+   "id": "590a047548",
+   "es": "Una acción en curso se niega con 没在.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "没"
+  },
+  {
+   "id": "7526a0b25c",
+   "es": "¿Qué estás haciendo? (Responde que estás corriendo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你在做什么呢？"
+  },
+  {
+   "id": "5e68272ccd",
+   "es": "Estoy cocinando.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ zài zuò fàn ne"
+  },
+  {
+   "id": "8441342dd8",
+   "es": "喂，你找谁？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5ad537a2d0",
+   "es": "Hacer y atender una llamada.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a6eb881fef",
+   "es": "打电话 es llamar por teléfono, y a quién se llama va con 给: 给妈妈打电话. Al atender se dice 喂 (wéi). 你找谁？ es «¿con quién quieres hablar?» (literalmente, «¿a quién buscas?»).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1adc1eb58f",
+   "es": "Atiendes con 喂 y preguntas 你找谁？",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "21b15ed7c3",
+   "es": "Dices a quién llamas con 给…打电话.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "31a4ec62ca",
+   "es": "¿Qué significa «打电话»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "127d73baf3",
+   "es": "¿Qué significa «找»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3903574b18",
+   "es": "A quién se llama va con 给: 给妈妈打电话.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "给"
+  },
+  {
+   "id": "cc6079001f",
+   "es": "A: ¿Hola? ¿Con quién quieres hablar? B: Con Li Hua.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A：喂，你找谁？ B：我找李华。"
+  },
+  {
+   "id": "b4214a82ec",
+   "es": "Al teléfono 喂 se dice con segundo tono: wéi.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "wéi"
+  },
+  {
+   "id": "d46b52d5ed",
+   "es": "¿Hola? ¿Con quién quieres hablar? (Di que buscas a Wang Ming.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "喂，你找谁？"
+  },
+  {
+   "id": "5698b233d7",
+   "es": "Llamo a mi papá.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ gěi bàba dǎ diànhuà"
+  },
+  {
+   "id": "68045003ff",
+   "es": "等一会儿",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a67e4d0631",
+   "es": "Pedir que te esperen y decir que ya vas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4544a42c1e",
+   "es": "等 es esperar: 等我！ 一会儿 es «un ratito»: 请等一会儿. 马上 es «enseguida»: 我马上来 (¡ya voy!).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "bd0bb6f7a6",
+   "es": "Pides que te esperen con 等一会儿.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "106e02c3e7",
+   "es": "Dices «ya voy» con 马上.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d3ff0fd5e6",
+   "es": "¿Qué significa «等»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f3501e9a83",
+   "es": "¿Qué significa «马上»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2abdcef31a",
+   "es": "Espérame, ¡ya voy!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你等我，我马上来！"
+  },
+  {
+   "id": "3dacc500a9",
+   "es": "¿Cuándo vienes? (Responde que enseguida.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你什么时候来？"
+  },
+  {
+   "id": "8184441fca",
+   "es": "Espérame un ratito.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "děng wǒ yíhuìr"
+  },
+  {
+   "id": "88ee7be6f4",
+   "es": "门口和楼",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "528761a4c0",
+   "es": "Decir dónde estás o dónde te espero.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "538dcabf5e",
+   "es": "门口 es la puerta de entrada: 我在门口等你. 楼 es el edificio y también el piso: 我家在三楼 (vivo en el tercer piso). 洗澡 es bañarse o ducharse.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "eaee9bda60",
+   "es": "Dices dónde esperas con 在门口.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "02509c958a",
+   "es": "Dices el piso con número + 楼.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "69ab97a329",
+   "es": "¿Qué significa «门口»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2035cb531b",
+   "es": "¿Qué significa «洗澡»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "891e6d3fb6",
+   "es": "Se está bañando; espera un rato.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "他正在洗澡呢，等一会儿吧。"
+  },
+  {
+   "id": "0046564386",
+   "es": "Vivo en el quinto piso.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我家在五楼。"
+  },
+  {
+   "id": "9b43b002b1",
+   "es": "Li Hua le escribe a Anna.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a2-u4-menkou"
+  },
+  {
+   "id": "421817b777",
+   "es": "¿Dónde está Li Hua?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u4-menkou"
+  },
+  {
+   "id": "935969af5c",
+   "es": "En la puerta de la casa de Anna",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u4-menkou"
+  },
+  {
+   "id": "4a8ed7d2c2",
+   "es": "En su casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "77a716e540",
+   "es": "En la escuela",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a2a9df2522",
+   "es": "En el tercer piso",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4f3ad4de7d",
+   "es": "Li Hua escribe: «我已经在你家门口了».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u4-menkou"
+  },
+  {
+   "id": "660ed1044f",
+   "es": "¿Qué va a hacer Li Hua?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u4-menkou"
+  },
+  {
+   "id": "a18878c9be",
+   "es": "Esperarla un rato",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u4-menkou"
+  },
+  {
+   "id": "c4c495058a",
+   "es": "Irse enseguida",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dc1426c6f6",
+   "es": "Llamarla por la noche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "64cd98579d",
+   "es": "Volver mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0247ce2657",
+   "es": "Li Hua escribe: «我等你一会儿».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u4-menkou"
+  },
+  {
+   "id": "bc08d28b4a",
+   "es": "¿En qué piso vives? (Responde: en el tercero.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你家在几楼？"
+  },
+  {
+   "id": "094a9de98e",
+   "es": "你现在方便吗？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a6a27f0c88",
+   "es": "Preguntar si alguien puede hablar y entender llamadas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5073acad05",
+   "es": "方便 es «cómodo, conveniente»: 你现在方便吗？ (¿puedes hablar ahora?). 有事 es «tener algo que hacer o que decir»: 我有事. Para que el otro hable: 你说吧 (adelante, dime).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f3e6ef642a",
+   "es": "Preguntas si es buen momento con 方便吗？",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4e75b3c1f5",
+   "es": "Entiendes quién hace qué en una llamada.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7fb9d621cf",
+   "es": "¿Qué significa «方便»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7793968095",
+   "es": "Perdón, hoy tengo algo que hacer: no puedo ir.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "对不起，我今天有事，不能去。"
+  },
+  {
+   "id": "7443a1f1a5",
+   "es": "Wang Ming llama a la casa de Zhang Li.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a2-u4-dianhua"
+  },
+  {
+   "id": "eed9dd3b90",
+   "es": "张丽的妈妈",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "zh.stim.a2-u4-dianhua"
+  },
+  {
+   "id": "3f07280900",
+   "es": "¿Qué está haciendo Zhang Li?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u4-dianhua"
+  },
+  {
+   "id": "151d59a97e",
+   "es": "Se está bañando",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u4-dianhua"
+  },
+  {
+   "id": "c2573fdad9",
+   "es": "Está durmiendo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "132c34ff4d",
+   "es": "Está corriendo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "31522e7558",
+   "es": "Está en la escuela",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "017d310b47",
+   "es": "La mamá dice: «她正在洗澡呢».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u4-dianhua"
+  },
+  {
+   "id": "5f285bd0ce",
+   "es": "¿Qué va a pasar después?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u4-dianhua"
+  },
+  {
+   "id": "fcd729d06e",
+   "es": "Zhang Li va a llamar a Wang Ming en un rato",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u4-dianhua"
+  },
+  {
+   "id": "435305eafb",
+   "es": "Wang Ming va a volver a llamar mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "518c66780c",
+   "es": "Wang Ming va a ir a la casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8477e1ca79",
+   "es": "La mamá le va a escribir",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3851e02c66",
+   "es": "La mamá dice: «她一会儿给你打电话».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u4-dianhua"
+  },
+  {
+   "id": "47a2a9957d",
+   "es": "Anna llama a Li Hua.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a2-u4-paobu"
+  },
+  {
+   "id": "247da7ba67",
+   "es": "¿Qué está haciendo Anna?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u4-paobu"
+  },
+  {
+   "id": "e63f32880f",
+   "es": "Está corriendo y está medio cansada",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u4-paobu"
+  },
+  {
+   "id": "e12b22c3b1",
+   "es": "Está jugando a un juego",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a1f59e2f30",
+   "es": "Está descansando",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "79cb266f16",
+   "es": "Está corriendo y está muy bien",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b077536018",
+   "es": "Anna dice: «我正在跑步，有点儿累».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u4-paobu"
+  },
+  {
+   "id": "ccd5159fb4",
+   "es": "¿Por qué pregunta Anna si Li Hua puede hablar?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u4-paobu"
+  },
+  {
+   "id": "fde06faedf",
+   "es": "Porque tiene algo que decirle",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u4-paobu"
+  },
+  {
+   "id": "542bd1afb8",
+   "es": "Porque está aburrida",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "95618f3151",
+   "es": "Porque quiere jugar con él",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ffae0678b9",
+   "es": "Porque está muy cansada",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "724c6ab984",
+   "es": "Anna dice: «你现在方便吗？我有事».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u4-paobu"
+  },
+  {
+   "id": "4265849577",
+   "es": "¿Puedes hablar ahora? (Responde que sí, que te diga.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你现在方便吗？"
+  },
+  {
+   "id": "6141e4d058",
+   "es": "Hoy tengo algo que hacer.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ jīntiān yǒu shì"
+  },
+  {
+   "id": "ab1f0fba0d",
+   "es": "¿Qué están haciendo?",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "524ef0cb75",
+   "es": "Cuéntale a un amigo qué está haciendo cada uno en tu casa ahora. Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "7c07ccd29b",
+   "es": "Cuentas qué está haciendo alguien (正在 / 在 + verbo)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "9411cb6b10",
+   "es": "Preguntas qué está haciendo él (…呢？)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "e747ac066c",
+   "es": "Uso 在 / 正在 antes del verbo.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "6c4a223f53",
+   "es": "Pregunto con 呢 al final.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "zh.stim.a2-u4-menkou": {
+   "setting": "Li Hua le escribe a Anna.",
+   "lines": [
+    "我已经在你家门口了。",
+    "你在做什么呢？",
+    "我等你一会儿。"
+   ]
+  },
+  "zh.stim.a2-u4-dianhua": {
+   "setting": "Wang Ming llama a la casa de Zhang Li.",
+   "lines": [
+    "王明: 喂，你好！请问，张丽在吗？",
+    "张丽的妈妈: 她正在洗澡呢。你是谁？",
+    "王明: 我是她的同学王明。",
+    "张丽的妈妈: 好，她一会儿给你打电话。"
+   ]
+  },
+  "zh.stim.a2-u4-paobu": {
+   "setting": "Anna llama a Li Hua.",
+   "lines": [
+    "安娜: 你在做什么呢？",
+    "李华: 我在玩游戏。你呢？",
+    "安娜: 我正在跑步，有点儿累。你现在方便吗？我有事。",
+    "李华: 方便，你说吧。"
+   ]
+  }
+ }
+}

@@ -1,0 +1,1176 @@
+{
+ "unit": "a2-u03",
+ "level": "A2",
+ "titleTarget": "饭馆 Restaurants and hotels",
+ "strings": [
+  {
+   "id": "867790bd61",
+   "es": "Restaurante y hotel",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "饭馆 Restaurants and hotels"
+  },
+  {
+   "id": "39c9bf9b1b",
+   "es": "Leer un menú, pedir, decir cómo es la comida, pedir la cuenta y llegar a un hotel.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "673d391158",
+   "es": "Puedes leer un menú sencillo, pedir con 来 y 请, decir si algo es picante o dulce, pedir la cuenta y hacer el check-in en un hotel.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "ff61887047",
+   "es": "请 · 给 + persona · 来 + cantidad · verbo repetido",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "efac5a1a83",
+   "es": "请 + verbo es «por favor»: 请给我菜单. 给 es «dar» y, antes de una persona, «a / para»: 给我一双筷子. En un restaurante, 来 + cantidad es pedir: 来一碗米饭. El verbo repetido suaviza: 尝尝 (prueba un poco).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "fa6e9ee368",
+   "es": "El menú, por favor.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "请给我菜单。"
+  },
+  {
+   "id": "798ad7c454",
+   "es": "Dos platos de arroz, por favor.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "来两碗米饭。"
+  },
+  {
+   "id": "32c45a3570",
+   "es": "¡Prueba un poco!",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "你尝尝！"
+  },
+  {
+   "id": "474a2c1ed6",
+   "es": "plato (de comida)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "菜"
+  },
+  {
+   "id": "41824414be",
+   "es": "comida",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "菜"
+  },
+  {
+   "id": "87e4571bc7",
+   "es": "plato",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "菜"
+  },
+  {
+   "id": "01ad2a972c",
+   "es": "Este plato es muy rico.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "这个菜很好吃。"
+  },
+  {
+   "id": "2672e12bfd",
+   "es": "menú",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "菜单"
+  },
+  {
+   "id": "f0d7b63c6c",
+   "es": "carta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "菜单"
+  },
+  {
+   "id": "674d48c4db",
+   "es": "Este es el menú.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "这是菜单。"
+  },
+  {
+   "id": "f362352e75",
+   "es": "pedir (comida)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "点菜"
+  },
+  {
+   "id": "dd58189110",
+   "es": "ordenar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "点菜"
+  },
+  {
+   "id": "f673aa2617",
+   "es": "¡Mesero, queremos pedir!",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "服务员，我们点菜！"
+  },
+  {
+   "id": "ac445d6161",
+   "es": "pescado",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "鱼"
+  },
+  {
+   "id": "472353467f",
+   "es": "pez",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "鱼"
+  },
+  {
+   "id": "d9363fef3b",
+   "es": "No como carne, como pescado.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我不吃肉，我吃鱼。"
+  },
+  {
+   "id": "e7b5b3f001",
+   "es": "carne",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "肉"
+  },
+  {
+   "id": "0788348aca",
+   "es": "No como carne.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我不吃肉。"
+  },
+  {
+   "id": "31a12dd0e5",
+   "es": "huevo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "鸡蛋"
+  },
+  {
+   "id": "a5f45b392a",
+   "es": "Quiero fideos con huevo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我要鸡蛋面条。"
+  },
+  {
+   "id": "e6bec88423",
+   "es": "picante",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "辣"
+  },
+  {
+   "id": "fe566e87a2",
+   "es": "Este plato es medio picante.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "这个菜有点儿辣。"
+  },
+  {
+   "id": "3ae2eb72af",
+   "es": "dulce",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "甜"
+  },
+  {
+   "id": "5479df0f6f",
+   "es": "Este pescado es un poco dulce.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "这个鱼有点儿甜。"
+  },
+  {
+   "id": "d368f88b4d",
+   "es": "probar (comida)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "尝"
+  },
+  {
+   "id": "1a2bf4b26a",
+   "es": "probar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "尝"
+  },
+  {
+   "id": "3af41244e4",
+   "es": "degustar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "尝"
+  },
+  {
+   "id": "1bc1c05471",
+   "es": "tazón (clasificador)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "碗"
+  },
+  {
+   "id": "b9a0abf1e0",
+   "es": "tazón",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "碗"
+  },
+  {
+   "id": "cd8b78cd37",
+   "es": "bol",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "碗"
+  },
+  {
+   "id": "98811d1ce0",
+   "es": "plato hondo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "碗"
+  },
+  {
+   "id": "ead8782ce4",
+   "es": "por favor (invitar)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "请"
+  },
+  {
+   "id": "87d73033cc",
+   "es": "por favor",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "请"
+  },
+  {
+   "id": "770eae3bd2",
+   "es": "invitar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "请"
+  },
+  {
+   "id": "14d3efa1bd",
+   "es": "dar (a, para)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "给"
+  },
+  {
+   "id": "5d9c970dcd",
+   "es": "dar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "给"
+  },
+  {
+   "id": "f3945e9e44",
+   "es": "Por favor, dame unos palitos.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "请给我一双筷子。"
+  },
+  {
+   "id": "394e8a32d6",
+   "es": "palitos",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "筷子"
+  },
+  {
+   "id": "a96877223f",
+   "es": "palillos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "筷子"
+  },
+  {
+   "id": "83a5e408b6",
+   "es": "la cuenta (pagar)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "买单"
+  },
+  {
+   "id": "d7d37e8943",
+   "es": "la cuenta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "买单"
+  },
+  {
+   "id": "56c8a9f74b",
+   "es": "pagar la cuenta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "买单"
+  },
+  {
+   "id": "7b77c94627",
+   "es": "¡Mesero, la cuenta!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "服务员，买单！"
+  },
+  {
+   "id": "8d53a3e367",
+   "es": "hotel",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "宾馆"
+  },
+  {
+   "id": "5029a97317",
+   "es": "Estoy en el hotel.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我在宾馆。"
+  },
+  {
+   "id": "2f005a4f22",
+   "es": "reservar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "预订"
+  },
+  {
+   "id": "d81b5bbc77",
+   "es": "hacer una reserva",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "预订"
+  },
+  {
+   "id": "5a8a9cd0e7",
+   "es": "Reservé una habitación.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我预订了一个房间。"
+  },
+  {
+   "id": "4ce4cafdd0",
+   "es": "菜单",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "23b15230b5",
+   "es": "Leer los platos básicos de un menú.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "44512e1a46",
+   "es": "菜 es un plato de comida (y también la verdura); 菜单 es el menú. Algunos platos: 鱼 (pescado), 肉 (carne), 鸡蛋 (huevo).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "21ce8f2c5a",
+   "es": "Reconoces 鱼, 肉 y 鸡蛋 en un menú.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b808a09dc5",
+   "es": "Dices qué comes y qué no.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "41bf7900af",
+   "es": "¿Qué significa «菜单»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a37090364b",
+   "es": "La comida de este restaurante es muy rica.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "这个饭馆的菜很好吃。"
+  },
+  {
+   "id": "fb2a5e5432",
+   "es": "¿Comes carne? (Responde que no, que comes pescado.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你吃肉吗？"
+  },
+  {
+   "id": "111bb0cd52",
+   "es": "点菜",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "38ab604fe3",
+   "es": "Pedir en un restaurante.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c31cd09811",
+   "es": "Para llamar al mesero y pedir: 服务员，我们点菜！ 请 + verbo es «por favor»: 请给我菜单. En un restaurante, 来 + cantidad es pedir algo: 来一碗米饭. 碗 es el tazón o plato hondo y se usa para contar arroz, fideos y sopa.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1bbc960f89",
+   "es": "Pides con 来 + cantidad.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "de21c4e77d",
+   "es": "Usas 请 para pedir con cortesía.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "507a277666",
+   "es": "¿Qué significa «点菜»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3ab01365a8",
+   "es": "¿Qué significa «请»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "61c142bf28",
+   "es": "Quiero un plato de fideos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我要一碗面条。"
+  },
+  {
+   "id": "0df385b7c5",
+   "es": "El arroz, los fideos y la sopa se cuentan con 碗.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "碗"
+  },
+  {
+   "id": "ae2c9615fe",
+   "es": "¿Qué van a pedir? (Pide un plato de fideos.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你们要什么？"
+  },
+  {
+   "id": "9018950e94",
+   "es": "辣、甜、尝尝",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "581f27f0ae",
+   "es": "Decir cómo es la comida y ofrecer probar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a379a2fdb2",
+   "es": "辣 es picante y 甜, dulce. 尝 es probar comida; repetido (尝尝) suena más suave: «prueba un poquito». Muchos verbos se repiten así: 看看 (mira un poco).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f7a1238a8f",
+   "es": "Dices si algo es picante o dulce.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4773f8dc3d",
+   "es": "Suavizas un verbo repitiéndolo: 尝尝.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6269669ffd",
+   "es": "¿Qué significa «辣»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f253171bdb",
+   "es": "¿Qué significa «甜»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "03f17b1053",
+   "es": "Prueba un poquito: ¡es muy rico!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你尝尝，很好吃！"
+  },
+  {
+   "id": "7798412523",
+   "es": "El verbo repetido suaviza el pedido: 尝尝 = «prueba un poco».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "尝"
+  },
+  {
+   "id": "9d5ff9ab32",
+   "es": "No puedo comer cosas picantes.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我不能吃辣的。"
+  },
+  {
+   "id": "75ee7360e0",
+   "es": "¿Este plato es picante? (Responde que es medio picante.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "这个菜辣吗？"
+  },
+  {
+   "id": "8975a24f5e",
+   "es": "Prueba esto.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "nǐ chángchang zhège"
+  },
+  {
+   "id": "239381ce2a",
+   "es": "给我… · 买单！",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f06323c114",
+   "es": "Pedir cosas en la mesa y pedir la cuenta.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c8fdbf5dd3",
+   "es": "给 es «dar»; antes de una persona es «a / para»: 请给我一双筷子 (dame unos palitos), 妈妈给我做饭 (mamá cocina para mí). Para pedir la cuenta: 服务员，买单！ En China quien invita suele pagar todo: dividir la cuenta es menos común.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f5f5286a9b",
+   "es": "Pides cosas con 给我….",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "626e23a694",
+   "es": "Pides la cuenta con 买单.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d57c5e34bb",
+   "es": "¿Qué significa «买单»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "097f737b07",
+   "es": "Mamá cocina para mí.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "妈妈给我做饭。"
+  },
+  {
+   "id": "b8ebc3837a",
+   "es": "给 + persona antes del verbo: «para alguien».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "给"
+  },
+  {
+   "id": "1c3255cc14",
+   "es": "El menú de un restaurante chico.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a2-u3-caidan"
+  },
+  {
+   "id": "6faa439d98",
+   "es": "¿Cuánto cuesta el pescado?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u3-caidan"
+  },
+  {
+   "id": "adbed639e9",
+   "es": "58 yuanes",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u3-caidan"
+  },
+  {
+   "id": "7b28fef1d1",
+   "es": "18 yuanes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d6686fef4c",
+   "es": "10 yuanes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5a2f56101d",
+   "es": "2 yuanes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d861b0ccc1",
+   "es": "El menú dice: «鱼 58块».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u3-caidan"
+  },
+  {
+   "id": "4a6f0a5946",
+   "es": "¿Cuánto salen dos platos de arroz?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u3-caidan"
+  },
+  {
+   "id": "d23401b355",
+   "es": "4 yuanes",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u3-caidan"
+  },
+  {
+   "id": "c5be460855",
+   "es": "El menú dice «米饭 2块一碗»: dos platos son 4 yuanes.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u3-caidan"
+  },
+  {
+   "id": "3a19774462",
+   "es": "¿Algo más? (Pide la cuenta.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你们还要什么？"
+  },
+  {
+   "id": "bfee318b4e",
+   "es": "Dame el menú, por favor.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "qǐng gěi wǒ càidān"
+  },
+  {
+   "id": "29f05dd902",
+   "es": "在宾馆",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f94675ee60",
+   "es": "Hacer el check-in y entender una charla en un restaurante.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e4881ee0c5",
+   "es": "宾馆 es el hotel. 预订 es reservar: 我预订了一个房间. En el mostrador te van a pedir el pasaporte: 请给我你的护照. Los números de habitación se leen cifra por cifra: 526 = 五二六.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "834deef675",
+   "es": "Su pasaporte, por favor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "请给我你的护照。"
+  },
+  {
+   "id": "3ce14d4f2c",
+   "es": "Haces el check-in en un hotel.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "448ce4d72b",
+   "es": "Entiendes un pedido en un restaurante.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "eebddbf46b",
+   "es": "¿Qué significa «宾馆»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3e532f9d56",
+   "es": "¿Qué significa «预订»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "13ba8b4aa9",
+   "es": "Anna llega a un hotel.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a2-u3-binguan"
+  },
+  {
+   "id": "44e25c0e7e",
+   "es": "¿Qué número de habitación tiene Anna?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u3-binguan"
+  },
+  {
+   "id": "f7c2599681",
+   "es": "526",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u3-binguan"
+  },
+  {
+   "id": "51e8ea280b",
+   "es": "256",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4eef24c6b8",
+   "es": "562",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ad723f42c7",
+   "es": "625",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "081aed4843",
+   "es": "El empleado dice: «你的房间是五二六号».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u3-binguan"
+  },
+  {
+   "id": "2b4a9b09e0",
+   "es": "¿Qué le pide el empleado a Anna?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u3-binguan"
+  },
+  {
+   "id": "f049121b5b",
+   "es": "El pasaporte",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u3-binguan"
+  },
+  {
+   "id": "3ce973018f",
+   "es": "Dinero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "81bc0ec2bc",
+   "es": "Su número de teléfono",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "10d4a731cd",
+   "es": "El nombre del hotel",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3467d6c463",
+   "es": "El empleado dice: «请给我你的护照».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u3-binguan"
+  },
+  {
+   "id": "82f01d687f",
+   "es": "Zhang Li pide en un restaurante.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a2-u3-dianci"
+  },
+  {
+   "id": "ae070aad53",
+   "es": "¿Cómo es el pescado, según el mesero?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u3-dianci"
+  },
+  {
+   "id": "0b3884d60a",
+   "es": "No es picante; es un poco dulce",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u3-dianci"
+  },
+  {
+   "id": "788cb9e10c",
+   "es": "Es muy picante",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "043e67a2e0",
+   "es": "Es medio picante",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7951e65cb4",
+   "es": "No es dulce",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d224a5f642",
+   "es": "El mesero dice: «不辣，有点儿甜».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u3-dianci"
+  },
+  {
+   "id": "4c9902fc4c",
+   "es": "¿Qué pide Zhang Li?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u3-dianci"
+  },
+  {
+   "id": "ebe732d516",
+   "es": "El pescado y dos platos de arroz",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u3-dianci"
+  },
+  {
+   "id": "9148808ebb",
+   "es": "El pescado y dos platos de fideos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5c56d4c73d",
+   "es": "Carne y arroz",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ff985f1194",
+   "es": "Sólo el pescado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f15f3532ab",
+   "es": "Zhang Li dice: «我们要这个鱼和两碗米饭».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u3-dianci"
+  },
+  {
+   "id": "1b8b22c33b",
+   "es": "¿Reservaste la habitación? (Responde que sí, que ya reservaste.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你预订房间了吗？"
+  },
+  {
+   "id": "2f9834774a",
+   "es": "Reservé una habitación en el hotel.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ zài bīnguǎn yùdìng le yí ge fángjiān"
+  },
+  {
+   "id": "93bcc0e6ef",
+   "es": "Un mensaje para reservar",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "8f002c9e93",
+   "es": "Escríbele al hotel para reservar una habitación: cuántos son, qué días y cuánto cuesta. Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "47be4411ae",
+   "es": "Dices que quieres reservar (预订)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "1f0a0e9092",
+   "es": "Preguntas con cortesía (请问 / 请)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "c88dc4adc2",
+   "es": "Saludo y digo qué quiero.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "258ce192e4",
+   "es": "Pregunto el precio con 请问.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "zh.stim.a2-u3-caidan": {
+   "setting": "El menú de un restaurante chico.",
+   "lines": [
+    "鱼 58块",
+    "鸡蛋面条 18块",
+    "米饭 2块一碗",
+    "茶 10块一杯"
+   ]
+  },
+  "zh.stim.a2-u3-binguan": {
+   "setting": "Anna llega a un hotel.",
+   "lines": [
+    "安娜: 你好，我预订了一个房间。我叫安娜。",
+    "服务员: 你好！请给我你的护照。",
+    "安娜: 在这儿。",
+    "服务员: 谢谢。你的房间是五二六号。"
+   ]
+  },
+  "zh.stim.a2-u3-dianci": {
+   "setting": "Zhang Li pide en un restaurante.",
+   "lines": [
+    "服务员: 你们好！这是菜单。",
+    "张丽: 这个鱼辣吗？",
+    "服务员: 不辣，有点儿甜。",
+    "张丽: 好，我们要这个鱼和两碗米饭。",
+    "服务员: 还要别的吗？",
+    "张丽: 不要了，谢谢！"
+   ]
+  }
+ }
+}

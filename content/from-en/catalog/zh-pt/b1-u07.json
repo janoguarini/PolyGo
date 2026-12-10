@@ -1,0 +1,1479 @@
+{
+ "unit": "b1-u07",
+ "level": "B1",
+ "titleTarget": "健康 Health",
+ "strings": [
+  {
+   "id": "6dff400d65",
+   "es": "Da consejos de salud, habla del estrés y pon condiciones con 只要…就, 只有…才, 越…越 y 要是…就.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "c2c0890bd0",
+   "es": "Puedes dar y pedir consejos de salud, hablar del estrés y de hábitos sanos, y poner condiciones (basta con…, sólo si…, cuanto más…).",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "386435f82b",
+   "es": "只要…就 · 只有…才 · 越…越 · 要是…就 · 千万别",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "1634a00ab1",
+   "es": "只要 A，就 B: con tal de que pase A, pasa B (basta con A): 只要每天散步，就能睡得更好. 只有 A，才 B: sólo si pasa A, pasa B (A es imprescindible): 只有按时睡觉，身体才能好. Con 只有 va 才, nunca 就. 才 solo también es «recién» (más tarde de lo esperado): 他十二点才睡觉. 越 A 越 B es «cuanto más A, más B»: 越运动，身体越好 (越来越, de A2, es «cada vez más»). 要是…(的话)，就… es como 如果…就, más coloquial. 千万 + 别 es «por nada del mundo»: 千万别熬夜！",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "689a4f5455",
+   "es": "Con sólo caminar todos los días, vas a dormir mejor.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "只要每天散步，就能睡得更好。"
+  },
+  {
+   "id": "d013abec66",
+   "es": "Sólo si duermes a la hora vas a estar bien de salud.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "只有按时睡觉，身体才能好。"
+  },
+  {
+   "id": "8b4f8be8b7",
+   "es": "Cuanto más ejercicio haces, mejor estás.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "越运动，身体越好。"
+  },
+  {
+   "id": "923b8b053c",
+   "es": "con tal de que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "只要"
+  },
+  {
+   "id": "9f3d158556",
+   "es": "siempre que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "只要"
+  },
+  {
+   "id": "0453408d47",
+   "es": "basta con",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "只要"
+  },
+  {
+   "id": "4f766dc264",
+   "es": "sólo si",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "只有"
+  },
+  {
+   "id": "07eee92a3d",
+   "es": "solo si",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "只有"
+  },
+  {
+   "id": "848fe2c8fe",
+   "es": "únicamente si",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "只有"
+  },
+  {
+   "id": "b20883f937",
+   "es": "recién, sólo entonces",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "才"
+  },
+  {
+   "id": "cfec4c4341",
+   "es": "sólo entonces",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "才"
+  },
+  {
+   "id": "5f593cb79b",
+   "es": "apenas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "才"
+  },
+  {
+   "id": "ba7cbf386d",
+   "es": "Ayer recién se acostó a las doce.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "他昨天十二点才睡觉。"
+  },
+  {
+   "id": "38ba12dd41",
+   "es": "cuanto más (越…越)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "越"
+  },
+  {
+   "id": "84eef3c667",
+   "es": "cuanto más",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "越"
+  },
+  {
+   "id": "4b07c5cf5f",
+   "es": "si (coloquial)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "要是"
+  },
+  {
+   "id": "60e9b631e8",
+   "es": "Si estás cansado, descansa un poco.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "要是你累了，就休息一下。"
+  },
+  {
+   "id": "62ed47fc56",
+   "es": "estrés, presión",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "压力"
+  },
+  {
+   "id": "fc9945280c",
+   "es": "estrés",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "压力"
+  },
+  {
+   "id": "5aa18cdc76",
+   "es": "presión",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "压力"
+  },
+  {
+   "id": "1db7ddb747",
+   "es": "Últimamente tengo mucho estrés.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "我最近压力很大。"
+  },
+  {
+   "id": "e04f59f2bc",
+   "es": "bajar de peso",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "减肥"
+  },
+  {
+   "id": "a021e1c974",
+   "es": "adelgazar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "减肥"
+  },
+  {
+   "id": "295f28382e",
+   "es": "hacer dieta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "减肥"
+  },
+  {
+   "id": "1862ee43c0",
+   "es": "Quiere bajar de peso.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "他想减肥。"
+  },
+  {
+   "id": "7caabcdefa",
+   "es": "fumar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "抽烟"
+  },
+  {
+   "id": "0ef2ff34a8",
+   "es": "Fumar hace muy mal.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "抽烟对身体很不好。"
+  },
+  {
+   "id": "29292a650c",
+   "es": "desvelarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "熬夜"
+  },
+  {
+   "id": "2529126980",
+   "es": "trasnochar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "熬夜"
+  },
+  {
+   "id": "ab857aa818",
+   "es": "quedarse despierto hasta tarde",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "熬夜"
+  },
+  {
+   "id": "ccc11bf429",
+   "es": "No te desveles, hace mal.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "别熬夜，对身体不好。"
+  },
+  {
+   "id": "10ddcf60dc",
+   "es": "estado de ánimo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "心情"
+  },
+  {
+   "id": "0e37fab728",
+   "es": "ánimo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "心情"
+  },
+  {
+   "id": "c50a5e4de8",
+   "es": "humor",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "心情"
+  },
+  {
+   "id": "489bc69000",
+   "es": "Hoy estoy de muy buen ánimo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我今天心情很好。"
+  },
+  {
+   "id": "8b5478c70f",
+   "es": "nutrición",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "营养"
+  },
+  {
+   "id": "f1714bb3ea",
+   "es": "nutrientes",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "营养"
+  },
+  {
+   "id": "a27a5561cf",
+   "es": "La fruta es muy nutritiva.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "水果很有营养。"
+  },
+  {
+   "id": "27b1a1e485",
+   "es": "verduras",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "蔬菜"
+  },
+  {
+   "id": "c3891e4f23",
+   "es": "verdura",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "蔬菜"
+  },
+  {
+   "id": "a4988c732d",
+   "es": "vegetales",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "蔬菜"
+  },
+  {
+   "id": "ba478134d3",
+   "es": "Tienes que comer más verduras.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "你要多吃蔬菜。"
+  },
+  {
+   "id": "842eac58c5",
+   "es": "fruta",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "水果"
+  },
+  {
+   "id": "c2a59c1125",
+   "es": "frutas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "水果"
+  },
+  {
+   "id": "d113c86f6a",
+   "es": "Como fruta todos los días.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我每天都吃水果。"
+  },
+  {
+   "id": "a2b5187572",
+   "es": "pasear, caminar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "散步"
+  },
+  {
+   "id": "76bbe8620d",
+   "es": "dar un paseo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "散步"
+  },
+  {
+   "id": "dd2a062234",
+   "es": "Después de comer, vamos a pasear al parque.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "吃饭以后，我们去公园散步吧。"
+  },
+  {
+   "id": "4e274831f1",
+   "es": "sin falta (千万别: de ninguna manera)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "千万"
+  },
+  {
+   "id": "114f75779f",
+   "es": "sin falta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "千万"
+  },
+  {
+   "id": "25c6f9f739",
+   "es": "de ninguna manera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "千万"
+  },
+  {
+   "id": "69c24afac6",
+   "es": "¡Por nada del mundo fumes!",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "你千万别抽烟！"
+  },
+  {
+   "id": "7883dad187",
+   "es": "medicina china",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "中医"
+  },
+  {
+   "id": "a10440e3cd",
+   "es": "medicina tradicional china",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "中医"
+  },
+  {
+   "id": "e37156c9c3",
+   "es": "médico de medicina china",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "中医"
+  },
+  {
+   "id": "ef139185a5",
+   "es": "Mi abuela suele ir al médico de medicina china.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我奶奶常常看中医。"
+  },
+  {
+   "id": "4e77296d53",
+   "es": "a tiempo, a la hora",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "按时"
+  },
+  {
+   "id": "916fa5f842",
+   "es": "puntualmente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "按时"
+  },
+  {
+   "id": "97b41a945f",
+   "es": "a la hora",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "按时"
+  },
+  {
+   "id": "fdeae72f0e",
+   "es": "Tienes que tomar el remedio a la hora.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "你要按时吃药。"
+  },
+  {
+   "id": "320ff282b3",
+   "es": "压力和心情",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "582d938384",
+   "es": "Hablar del estrés, del ánimo y de hábitos que ayudan.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0cf6e7c676",
+   "es": "压力 es presión o estrés: 工作压力很大 (hay mucha presión en el trabajo). 心情 es el estado de ánimo: 心情很好 / 心情不好. 熬夜 es quedarse despierto hasta muy tarde y 散步 pasear o caminar sin apuro; en China mucha gente sale a caminar después de cenar.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8d1141a1c4",
+   "es": "Últimamente hay mucha presión en el trabajo; a menudo me quedo despierto hasta tarde.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "最近工作压力很大，我常常熬夜。"
+  },
+  {
+   "id": "de9f8a1ff2",
+   "es": "Hablas del estrés con 压力 y del ánimo con 心情.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "93bfeb84bf",
+   "es": "Cuentas hábitos buenos y malos (散步, 熬夜).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ef0e4f49f0",
+   "es": "¿Qué significa «压力»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e84194f3a6",
+   "es": "工作压力很大: hay mucha presión en el trabajo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "压力"
+  },
+  {
+   "id": "031ece0fc5",
+   "es": "去公园散步: ir a pasear al parque.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "散步"
+  },
+  {
+   "id": "ae7035984c",
+   "es": "Cuenta qué haces (por ejemplo, salir a caminar).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你心情不好的时候做什么？"
+  },
+  {
+   "id": "782ae6175c",
+   "es": "只要…就…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "07bcdc7345",
+   "es": "Decir que basta con algo para conseguir un resultado.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "299dc7e80f",
+   "es": "只要 A，就 B: con tal de que pase A, pasa B; basta con A: 只要每天散步，就能睡得更好. 按时 es a la hora, puntualmente: 按时吃饭, 按时吃药. 蔬菜 son las verduras y 水果 la fruta.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "eaef873655",
+   "es": "Con sólo caminar media hora por día, vas a dormir mejor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "只要每天散步半个小时，就能睡得更好。"
+  },
+  {
+   "id": "7c460de871",
+   "es": "Dices que basta con algo con 只要…就.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8c063795ff",
+   "es": "Hablas de comer bien y a la hora (蔬菜, 水果, 按时).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "764bf1b0d8",
+   "es": "¿Qué significa «只要»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f82017a8ef",
+   "es": "Con tal de que comas más verduras, vas a estar bien.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "只要你多吃蔬菜，身体就会好。"
+  },
+  {
+   "id": "e26051abac",
+   "es": "只要 va con 就: 只要…，就….",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "就"
+  },
+  {
+   "id": "1c49155564",
+   "es": "按时 + verbo: hacer algo a la hora.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "按时"
+  },
+  {
+   "id": "8ec6fae67e",
+   "es": "Un artículo con consejos para dormir mejor.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u7-shuimian"
+  },
+  {
+   "id": "90a3b449f4",
+   "es": "Según el artículo, ¿qué no conviene hacer antes de dormir?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u7-shuimian"
+  },
+  {
+   "id": "c33f6beee7",
+   "es": "Mirar el celular",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u7-shuimian"
+  },
+  {
+   "id": "c4aa3f2f14",
+   "es": "Escuchar música",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b5c9c8e68e",
+   "es": "Caminar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bfa9ec5a61",
+   "es": "Leer un libro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f4d8bd70c0",
+   "es": "El artículo dice 睡觉以前别看手机.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u7-shuimian"
+  },
+  {
+   "id": "8d5aa9d314",
+   "es": "¿Qué pasa si caminas media hora por día?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u7-shuimian"
+  },
+  {
+   "id": "c0de0e440b",
+   "es": "Duermes mejor",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u7-shuimian"
+  },
+  {
+   "id": "667012bda1",
+   "es": "Bajas de peso enseguida",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e29207b95f",
+   "es": "Ya no tienes estrés",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7686c45c21",
+   "es": "Puedes tomar café de noche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "19eda012c7",
+   "es": "El artículo dice 只要每天散步半个小时，就能睡得更好.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u7-shuimian"
+  },
+  {
+   "id": "5a1f86467c",
+   "es": "Como mucha fruta.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ chī hěn duō shuǐguǒ"
+  },
+  {
+   "id": "8296ab918c",
+   "es": "Responde que sí, que comes a la hora todos los días.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你按时吃饭吗？"
+  },
+  {
+   "id": "3516f4a377",
+   "es": "只有…才…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d1e31b29f3",
+   "es": "Decir que algo es imprescindible, y que algo pasó más tarde de lo esperado.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7158328d50",
+   "es": "只有 A，才 B: sólo si pasa A, pasa B; A es imprescindible: 只有按时睡觉，身体才能好. Con 只有 va 才, nunca 就. 才 solo también es «recién», cuando algo pasa más tarde de lo esperado: 他十二点才睡觉. 中医 es la medicina china (看中医: ir al médico de medicina china) y 营养 la nutrición: 很有营养 (muy nutritivo).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ed3dc5e5bb",
+   "es": "Dices que algo es imprescindible con 只有…才.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5507584738",
+   "es": "Dices que algo pasó tarde con 才.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1049987ba1",
+   "es": "¿Qué significa «才»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f482405039",
+   "es": "只有 va con 才: 只有…，才…. 就 va con 只要.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "才"
+  },
+  {
+   "id": "3498a729fd",
+   "es": "才 + verbo: recién, más tarde de lo esperado.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "才"
+  },
+  {
+   "id": "39ad3de961",
+   "es": "Tienes que comer más fruta; la fruta es muy nutritiva.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你要多吃水果，水果很有营养。"
+  },
+  {
+   "id": "5c1d703b91",
+   "es": "很有营养: muy nutritivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "营养"
+  },
+  {
+   "id": "0555b5f746",
+   "es": "Li Hua va a la consulta de una doctora porque duerme mal.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u7-yisheng"
+  },
+  {
+   "id": "a08339ee1e",
+   "es": "¿Por qué duerme mal Li Hua?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u7-yisheng"
+  },
+  {
+   "id": "d84405e557",
+   "es": "Tiene mucho estrés en el trabajo y se desvela",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u7-yisheng"
+  },
+  {
+   "id": "daa358ba45",
+   "es": "Toma demasiado té",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "93a210b9bf",
+   "es": "Tiene un perro que hace ruido",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a6252cfeb9",
+   "es": "Trabaja de noche en un hospital",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "81816d716b",
+   "es": "Li Hua dice 工作压力很大，我常常熬夜, y que se acuesta a la una (一点多才睡觉).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u7-yisheng"
+  },
+  {
+   "id": "f0fc022a4c",
+   "es": "¿Qué le dice la doctora sobre el sueño?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u7-yisheng"
+  },
+  {
+   "id": "b77d45376d",
+   "es": "Que sólo si se acuesta a la hora va a estar bien",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u7-yisheng"
+  },
+  {
+   "id": "e366bee27b",
+   "es": "Que duerma la siesta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c6c47186d1",
+   "es": "Que tome un remedio para dormir",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5af5d491ba",
+   "es": "Que tome más café",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2e7becd485",
+   "es": "La doctora dice 只有按时睡觉，身体才能好。你要早一点儿睡.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u7-yisheng"
+  },
+  {
+   "id": "20e2c76bab",
+   "es": "Sólo si te esfuerzas vas a tener éxito.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "zhǐyǒu nǔlì, cái néng chénggōng"
+  },
+  {
+   "id": "66ffb70626",
+   "es": "Responde que sí, que fuiste alguna vez (看过).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你看过中医吗？"
+  },
+  {
+   "id": "0355571cb7",
+   "es": "越…越…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2149ea97a6",
+   "es": "Decir «cuanto más…, más…» y hablar de malos hábitos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "098cc9261e",
+   "es": "越 A 越 B es «cuanto más A, más B»: 越运动，身体越好; 越累越要运动 (cuanto más cansado, más tienes que moverte). No lo confundas con 越来越 (A2), «cada vez más»: 他越来越累. 减肥 es bajar de peso y 抽烟 fumar.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "17b05d1bae",
+   "es": "Cuanto más estudio chino, más me gusta.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我越学越喜欢中文。"
+  },
+  {
+   "id": "55d5832498",
+   "es": "Dices «cuanto más…, más…» con 越…越.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4f66facc7e",
+   "es": "Hablas de bajar de peso y de dejar de fumar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fb71954bea",
+   "es": "¿Qué significa «越»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "85add37b46",
+   "es": "越 A 越 B: cuanto más A, más B.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "越"
+  },
+  {
+   "id": "0e3c1f169e",
+   "es": "Quiere bajar de peso, así que dejó de comer carne.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "他想减肥，所以不吃肉了。"
+  },
+  {
+   "id": "e211c49367",
+   "es": "Deja la carne porque quiere bajar de peso: 减肥.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "减肥"
+  },
+  {
+   "id": "30ac014f58",
+   "es": "Fumar hace muy mal; deja de fumar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "抽烟对身体很不好，你别抽烟了。"
+  },
+  {
+   "id": "bd45257df0",
+   "es": "别 + verbo + 了: deja de hacerlo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "抽烟"
+  },
+  {
+   "id": "c8d02f6b66",
+   "es": "¿Qué le recomienda la doctora, además de acostarse a la hora?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u7-yisheng"
+  },
+  {
+   "id": "cae606d806",
+   "es": "Caminar media hora por día y comer más verduras y fruta",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u7-yisheng"
+  },
+  {
+   "id": "444364383c",
+   "es": "Hacer horas extra",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3ce1de5a40",
+   "es": "Tomar más café",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d330362516",
+   "es": "Ir al gimnasio de noche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b91e2de018",
+   "es": "La doctora dice 你最好每天散步半个小时，多吃蔬菜和水果。咖啡别喝太多.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u7-yisheng"
+  },
+  {
+   "id": "5d86e8ba30",
+   "es": "Cuanto más estudio, más me gusta.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ yuè xué yuè xǐhuan"
+  },
+  {
+   "id": "e7ac081d6d",
+   "es": "Responde que no, que no fumas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你抽烟吗？"
+  },
+  {
+   "id": "0df4a6b7ed",
+   "es": "要是…就… · 千万别…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "cda66243df",
+   "es": "Poner condiciones en la conversación y dar consejos firmes.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "da078c5409",
+   "es": "要是…(的话)，就… es como 如果…就, pero más coloquial: 要是你跟我一起去，我就去. 千万 + 别 o 不 es «por nada del mundo»: 千万别熬夜！ y 千万要… es «sí o sí». Junto con 最好 y 应该, sirve para dar consejos de salud.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0bf54bad10",
+   "es": "Pones condiciones con 要是…就.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bdc13e8c9c",
+   "es": "Das consejos firmes con 千万别.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3dc0566986",
+   "es": "¿Qué significa «要是»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fe9bca3a81",
+   "es": "要是…，就…: si…, entonces….",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "要是"
+  },
+  {
+   "id": "b429930a0b",
+   "es": "¡Por nada del mundo te desveles!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你千万别熬夜！"
+  },
+  {
+   "id": "a1b9811976",
+   "es": "千万别 + verbo: por nada del mundo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "千万"
+  },
+  {
+   "id": "aa6c500ff9",
+   "es": "Zhang Li ve muy cansada a su amiga Zhao Jing.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u7-yali"
+  },
+  {
+   "id": "fc2df91d65",
+   "es": "¿Por qué está cansada Zhao Jing?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u7-yali"
+  },
+  {
+   "id": "030465bc16",
+   "es": "Tiene mucho estrés y hace horas extra todos los días",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u7-yali"
+  },
+  {
+   "id": "73050ba223",
+   "es": "Hace mucho deporte",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "254fefb4a4",
+   "es": "Se mudó hace poco",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9b430aa66c",
+   "es": "Está enferma",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1028e0ac50",
+   "es": "Zhao Jing dice 最近工作压力太大了，天天加班.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u7-yali"
+  },
+  {
+   "id": "3613bb2483",
+   "es": "¿Con qué condición acepta ir a la montaña?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u7-yali"
+  },
+  {
+   "id": "c692505bd9",
+   "es": "Si Zhang Li va con ella",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u7-yali"
+  },
+  {
+   "id": "d3a5222912",
+   "es": "Si no llueve",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "77ca414073",
+   "es": "Si van en tren",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "13d03909a0",
+   "es": "Si vuelven temprano",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d115ea1890",
+   "es": "Zhao Jing dice 要是你跟我一起去，我就去.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u7-yali"
+  },
+  {
+   "id": "e1474dd4c7",
+   "es": "Liu Yang le manda un mensaje de ánimo a Mark, que empezó a bajar de peso.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u7-jianfei"
+  },
+  {
+   "id": "8bbb66055d",
+   "es": "¿Qué le pide Liu Yang a Mark que no haga por nada del mundo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u7-jianfei"
+  },
+  {
+   "id": "a284fa4713",
+   "es": "Dejar de comer y fumar",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u7-jianfei"
+  },
+  {
+   "id": "e2faedb619",
+   "es": "Comer verduras",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d7fcb63c9b",
+   "es": "Caminar todos los días",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6322fcbf78",
+   "es": "Liu Yang escribe 千万别不吃饭 y 千万别抽烟了.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u7-jianfei"
+  },
+  {
+   "id": "9285eae520",
+   "es": "Responde con 要是…就 (por ejemplo, salir a caminar).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "要是你压力很大，你会做什么？"
+  },
+  {
+   "id": "024ce3a328",
+   "es": "Consejos para un amigo con estrés",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "1cb8243c3f",
+   "es": "Escríbele a un amigo que tiene mucho estrés y duerme mal: dale consejos de salud y ponle condiciones (只要…就, 只有…才, 要是…就). Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "ee152a77b0",
+   "es": "Pones una condición (只要…就, 只有…才, 要是…就)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "82760023fb",
+   "es": "Das un consejo (最好, 应该, 千万别)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "c4a9b5991e",
+   "es": "Le digo a mi amigo que entiendo su problema.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "c41a09c438",
+   "es": "Pongo una condición con 只要…就, 只有…才 o 要是…就.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "93a74305b0",
+   "es": "Doy consejos con 最好, 应该 o 千万别.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "zh.stim.b1-u7-shuimian": {
+   "setting": "Un artículo con consejos para dormir mejor.",
+   "lines": [
+    "很多人晚上睡不好。下面是几个建议：",
+    "一、每天按时睡觉，按时起床。",
+    "二、睡觉以前别看手机。",
+    "三、晚上别喝咖啡和茶。",
+    "四、只要每天散步半个小时，就能睡得更好。",
+    "五、心情不好的时候，可以听听音乐。"
+   ]
+  },
+  "zh.stim.b1-u7-yisheng": {
+   "setting": "Li Hua va a la consulta de una doctora porque duerme mal.",
+   "lines": [
+    "医生: 你哪儿不舒服？",
+    "李华: 我最近睡不好，心情也不好。",
+    "医生: 你晚上几点睡觉？",
+    "李华: 常常一点多才睡觉。工作压力很大，我常常熬夜。",
+    "医生: 只有按时睡觉，身体才能好。你要早一点儿睡。",
+    "李华: 我还常常头疼。",
+    "医生: 你最好每天散步半个小时，多吃蔬菜和水果。咖啡别喝太多。",
+    "李华: 好，谢谢医生。"
+   ]
+  },
+  "zh.stim.b1-u7-yali": {
+   "setting": "Zhang Li ve muy cansada a su amiga Zhao Jing.",
+   "lines": [
+    "张丽: 赵静，你怎么了？我看你很累。",
+    "赵静: 最近工作压力太大了，天天加班。",
+    "张丽: 你要放松一下。我们周末一起去爬山吧！",
+    "赵静: 我太累了，周末就想在家睡觉。",
+    "张丽: 越累越要运动！运动以后，心情会越来越好。",
+    "赵静: 要是你跟我一起去，我就去。",
+    "张丽: 太好了！星期六早上我给你打电话。"
+   ]
+  },
+  "zh.stim.b1-u7-jianfei": {
+   "setting": "Liu Yang le manda un mensaje de ánimo a Mark, que empezó a bajar de peso.",
+   "lines": [
+    "马克，你开始减肥了，太好了！",
+    "减肥的时候，心情常常不好。",
+    "可是你千万别不吃饭！",
+    "你要多吃蔬菜和水果，别吃太多肉。",
+    "还有，千万别抽烟了，抽烟对身体很不好。",
+    "只要你坚持，就一定能成功！"
+   ]
+  }
+ }
+}
