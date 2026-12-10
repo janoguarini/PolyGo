@@ -63,6 +63,13 @@ const CASES: {
     migration: '20270326120100_de_from_pt.sql',
     writing: DE_FROM_PT_WRITING_TASKS,
   },
+  {
+    key: 'ja-pt',
+    units: 40,
+    name: 'japonês',
+    migration: '20270327120100_ja_from_pt.sql',
+    writing: [],
+  },
 ];
 
 describe.each(CASES)('$key (content/from-en)', ({ key, units, name, migration, writing }) => {

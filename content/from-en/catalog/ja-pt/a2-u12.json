@@ -1,0 +1,1320 @@
+{
+ "unit": "a2-u12",
+ "level": "A2",
+ "titleTarget": "あめが ふったら",
+ "strings": [
+  {
+   "id": "4868e09621",
+   "es": "Si y cuando",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "あめが ふったら"
+  },
+  {
+   "id": "6f41154a9a",
+   "es": "Decir qué pasa si… o cuando… con たら y とき, ordenar acciones con まえ に y あと で, y hablar de horarios: llegar, salir, empezar, terminar y llegar a tiempo.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "45497e6198",
+   "es": "Puedes decir qué harás si pasa algo, contar qué haces antes y después de otra cosa y avisar si llegas tarde o a tiempo.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "034fa6bb04",
+   "es": "たら · とき · まえ に / あと で",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "4a51323e0b",
+   "es": "たら se forma con el pasado plano + ら (ふった → ふったら, 行った → 行ったら, あった → あったら) y significa «si…» o «cuando…, después…»: la segunda parte pasa después de la primera. もし al principio subraya que es una suposición: もし あめ が ふったら. とき es «cuando» en el sentido de «el momento en que»: va después de la forma plana, de un adjetivo -i, de un adjetivo -na con な o de un sustantivo con の (こども の とき, ひまな とき). Para «antes de…»: forma de diccionario + まえ に (でる まえ に); para «después de…»: forma た + あと で (食べた あと で). Con sustantivos: しごと の まえ に, しごと の あと で.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "8672231e3d",
+   "es": "Si llueve, me quedo en casa.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "あめ が ふったら、 いえ に います。"
+  },
+  {
+   "id": "2b8ad3a3ab",
+   "es": "Cuando tengo tiempo libre, veo películas.",
+   "kinds": [
+    "example"
+   ],
+   "target": "ひまな とき、 えいが を 見ます。"
+  },
+  {
+   "id": "9ee77ebfc9",
+   "es": "Antes de dormir, leo un libro.",
+   "kinds": [
+    "example"
+   ],
+   "target": "ねる まえ に、 本 を よみます。"
+  },
+  {
+   "id": "5ca62df631",
+   "es": "cuando, momento",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "とき"
+  },
+  {
+   "id": "1a0729f2a6",
+   "es": "cuando",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "とき"
+  },
+  {
+   "id": "4c55ca155f",
+   "es": "Cuando tengo tiempo libre, leo manga.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "ひまな とき、 まんが を よみます。"
+  },
+  {
+   "id": "e73c8c4f3a",
+   "es": "después",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "あと"
+  },
+  {
+   "id": "5ac675ba63",
+   "es": "luego",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "あと"
+  },
+  {
+   "id": "3f714a8876",
+   "es": "Después del trabajo me encuentro con un amigo.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "しごと の あと で、 ともだち に あいます。"
+  },
+  {
+   "id": "b458bfc7c4",
+   "es": "si (hipótesis)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "もし"
+  },
+  {
+   "id": "97a62ad21d",
+   "es": "si",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "もし"
+  },
+  {
+   "id": "23ec818031",
+   "es": "tiempo (horas)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "じかん"
+  },
+  {
+   "id": "666a9f6761",
+   "es": "tiempo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "じかん"
+  },
+  {
+   "id": "edf0fc1813",
+   "es": "Hoy no tengo tiempo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "きょう は じかん が ありません。"
+  },
+  {
+   "id": "843981aea1",
+   "es": "llegar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "つきます"
+  },
+  {
+   "id": "10827c35cf",
+   "es": "Cuando llegue a la estación, te aviso.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "えき に ついたら、 れんらく します。"
+  },
+  {
+   "id": "045c42e8a7",
+   "es": "salir",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "でます"
+  },
+  {
+   "id": "9bfcf4d4e5",
+   "es": "Salgo de casa a las 8.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "8時 に いえ を でます。"
+  },
+  {
+   "id": "a77e805516",
+   "es": "terminar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair",
+    "word.accepted"
+   ],
+   "target": "おわります"
+  },
+  {
+   "id": "6484627d63",
+   "es": "acabar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "おわります"
+  },
+  {
+   "id": "ec7abdaf6c",
+   "es": "El trabajo termina a las 6.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "しごと は 6時 に おわります。"
+  },
+  {
+   "id": "6ed975550c",
+   "es": "empezar (algo empieza)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "はじまります"
+  },
+  {
+   "id": "f92633e0a1",
+   "es": "La película empieza a las 7.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "えいが は 7時 に はじまります。"
+  },
+  {
+   "id": "30b94ff555",
+   "es": "olvidarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "わすれます"
+  },
+  {
+   "id": "2c99bc1496",
+   "es": "No te olvides del paraguas, por favor.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "かさ を わすれないで ください。"
+  },
+  {
+   "id": "3bc9a44117",
+   "es": "recordar, memorizar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "おぼえます"
+  },
+  {
+   "id": "0200caad6f",
+   "es": "memorizar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "おぼえます"
+  },
+  {
+   "id": "bd0fca3623",
+   "es": "aprenderse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "おぼえます"
+  },
+  {
+   "id": "52ebebfe3b",
+   "es": "Me aprendí el nombre del profesor.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "先生 の なまえ を おぼえました。"
+  },
+  {
+   "id": "0bfefb5f4c",
+   "es": "preocupación",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "しんぱい"
+  },
+  {
+   "id": "ee9565a565",
+   "es": "preocupado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "しんぱい"
+  },
+  {
+   "id": "6110274dc7",
+   "es": "No te preocupes.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "しんぱい しないで ください。"
+  },
+  {
+   "id": "69238c2fd2",
+   "es": "llegada tarde",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ちこく"
+  },
+  {
+   "id": "73d7a3aaf7",
+   "es": "retraso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ちこく"
+  },
+  {
+   "id": "65c7845e2e",
+   "es": "tardanza",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ちこく"
+  },
+  {
+   "id": "cc93551d47",
+   "es": "Mañana no llegues tarde, por favor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あした は ちこく しないで ください。"
+  },
+  {
+   "id": "4132a97d33",
+   "es": "llegar a tiempo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "まにあいます"
+  },
+  {
+   "id": "4020b717c5",
+   "es": "alcanzar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "まにあいます"
+  },
+  {
+   "id": "380fd419a9",
+   "es": "Corrí y llegué a tiempo al tren.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "はしって、 でんしゃ に まにあいました。"
+  },
+  {
+   "id": "6cc3f11d4c",
+   "es": "enseguida",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "すぐ"
+  },
+  {
+   "id": "bdabe857f2",
+   "es": "en seguida",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "すぐ"
+  },
+  {
+   "id": "5f14a26bd0",
+   "es": "pronto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "すぐ"
+  },
+  {
+   "id": "fe980cac17",
+   "es": "inmediatamente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "すぐ"
+  },
+  {
+   "id": "eee2ebc0c0",
+   "es": "¡Voy enseguida!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "すぐ 行きます！"
+  },
+  {
+   "id": "30a2259518",
+   "es": "preparación",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ようい"
+  },
+  {
+   "id": "41d8a78878",
+   "es": "preparativos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ようい"
+  },
+  {
+   "id": "f9277a150f",
+   "es": "Preparo las cosas del viaje.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "りょこう の ようい を します。"
+  },
+  {
+   "id": "6c6df16608",
+   "es": "contacto, aviso",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "れんらく"
+  },
+  {
+   "id": "10305710cd",
+   "es": "aviso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "れんらく"
+  },
+  {
+   "id": "e2064ada03",
+   "es": "contacto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "れんらく"
+  },
+  {
+   "id": "bf62717e3a",
+   "es": "Te aviso después.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あと で れんらく します。"
+  },
+  {
+   "id": "07ec38aeda",
+   "es": "もし あめ が ふったら",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7062d3fbd8",
+   "es": "Decir qué haces si pasa algo, con たら y もし.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "51974ac3fb",
+   "es": "たら se forma con el pasado plano + ら: ふった → ふったら, あった → あったら, 行った → 行ったら. Significa «si…»: primero va la condición y después lo que pasa. もし al principio de la frase subraya que es una suposición (como «si por casualidad…»), pero la que hace la condición es たら. すぐ es «enseguida».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "523faaeae1",
+   "es": "Si tenemos tiempo, vamos juntos.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "じかん が あったら、 いっしょに 行きましょう。"
+  },
+  {
+   "id": "7e7939696d",
+   "es": "Puedes decir qué haces si pasa algo con たら.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4b1bd3e11d",
+   "es": "Puedes marcar una suposición con もし.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a057ebc15d",
+   "es": "¿Qué significa «もし»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "52bd49700a",
+   "es": "¿Qué significa «じかん»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2fbf0ea075",
+   "es": "día de la semana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "298e0b122f",
+   "es": "Si llueve, veo una película en casa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あめ が ふったら、 いえ で えいが を 見ます。"
+  },
+  {
+   "id": "56654428a9",
+   "es": "たら = pasado plano (ふった) + ら: «si llueve».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ふったら"
+  },
+  {
+   "id": "0af33e0e67",
+   "es": "あります → pasado plano あった → あったら (si hay, si tenemos).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "あったら"
+  },
+  {
+   "id": "41cdccea16",
+   "es": "Sí, entendido. ¡Voy enseguida!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "はい、 わかりました。 すぐ 行きます！"
+  },
+  {
+   "id": "b007018642",
+   "es": "Si tienes tiempo, avísame, por favor.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "じかん が あったら、 れんらく して ください。"
+  },
+  {
+   "id": "581e32b6cf",
+   "es": "Si mañana llueve, ¿qué haces? (Responde: si llueve, me quedo en casa.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あした あめ が ふったら、 どう します か？"
+  },
+  {
+   "id": "300353a926",
+   "es": "ついたら、 れんらく します",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "433a0c7895",
+   "es": "Decir qué haces cuando termina o llega algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5bb4d339a9",
+   "es": "たら también sirve para algo que seguro va a pasar: «cuando…, (después)…». えき に ついたら、 れんらく します (cuando llegue a la estación, te aviso). La segunda parte pasa siempre después de la primera. はじまります es «empezar» cuando algo empieza solo (えいが が はじまります); はじめます es empezar algo uno mismo (べんきょう を はじめます).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "cd7acdf0a3",
+   "es": "Cuando termino el trabajo, vuelvo enseguida.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "しごと が おわったら、 すぐ かえります。"
+  },
+  {
+   "id": "75e32de226",
+   "es": "Puedes decir qué haces cuando algo termina o llega, con たら.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "af38aa1d6a",
+   "es": "Puedes decir a qué hora empieza y termina algo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "519d7d34a5",
+   "es": "¿Qué significa «つきます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ee621b559d",
+   "es": "¿Qué significa «おわります»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f8c6d9885b",
+   "es": "つきます → pasado plano ついた → ついたら: «cuando llegue».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ついたら"
+  },
+  {
+   "id": "84b85bd476",
+   "es": "El examen empieza a las 9.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "しけん は 9時 に はじまります。"
+  },
+  {
+   "id": "6f2dfe4085",
+   "es": "El examen empieza solo: はじまります (しけん が はじまります). はじめます es cuando alguien empieza algo (べんきょう を はじめます).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "はじまります"
+  },
+  {
+   "id": "7ad9ccb599",
+   "es": "Cuando llegue a casa, te aviso.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "いえ に ついたら、 れんらく します。"
+  },
+  {
+   "id": "827ab62873",
+   "es": "¿A qué hora termina tu trabajo? (Responde: termina a las 6.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "しごと は なんじ に おわります か？"
+  },
+  {
+   "id": "d19e2a9a51",
+   "es": "こども の とき",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3bb7a7af4e",
+   "es": "Decir cuándo pasa algo con とき.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "38d9879001",
+   "es": "とき es «cuando» en el sentido de «el momento en que»: va después de la forma plana (ひま が ある とき), de un adjetivo -i (いそがしい とき), de un adjetivo -na con な (ひまな とき) o de un sustantivo con の (こども の とき). Diferencia con たら: たら dice «si… / después de que…»; とき sólo marca el momento. «Cuando era niño» es siempre こども の とき, nunca con たら.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "87316e996d",
+   "es": "Cuando era niño, nadaba mucho en el mar.",
+   "kinds": [
+    "example"
+   ],
+   "target": "こども の とき、 よく うみ で およぎました。"
+  },
+  {
+   "id": "f432082a9e",
+   "es": "Puedes decir cuándo haces algo con とき.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5aa0a8519e",
+   "es": "Puedes pedir que no se olviden de algo y decir que no se preocupen.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ddca1b05d1",
+   "es": "¿Qué significa «とき»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7e5cd7a922",
+   "es": "¿Qué significa «わすれます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ee9c83a5e7",
+   "es": "Cuando era niño, estaba en Japón.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "こども の とき、 日本 に いました。"
+  },
+  {
+   "id": "35d2deffc2",
+   "es": "Sustantivo + の + とき: こども の とき. Con adjetivos -na se usa な: ひまな とき.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "の"
+  },
+  {
+   "id": "94cc72faf0",
+   "es": "Forma ない + で ください: «no…, por favor». わすれないで ください = no te olvides.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "わすれないで"
+  },
+  {
+   "id": "d138a9cab6",
+   "es": "No te preocupes. Todo está bien.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "しんぱい しないで ください。 だいじょうぶ です よ。"
+  },
+  {
+   "id": "77cf891f8b",
+   "es": "しんぱい します es «preocuparse»; しんぱい しないで ください, «no te preocupes».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "しないで"
+  },
+  {
+   "id": "516527c4b7",
+   "es": "Cuando eras niño, ¿jugabas mucho al fútbol? (Responde que sí, que jugabas mucho.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "こども の とき、 よく サッカー を しました か？"
+  },
+  {
+   "id": "88e17d5b2e",
+   "es": "でる まえ に",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "4163d5b223",
+   "es": "Ordenar acciones con まえ に y あと で.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1c52e0174d",
+   "es": "«Antes de…»: forma de diccionario + まえ に (でる まえ に, ねる まえ に), aunque la frase esté en pasado. «Después de…»: forma た + あと で (食べた あと で). Con sustantivos se usa の: しごと の まえ に, しごと の あと で. ようい es «preparación» (ようい を します: prepararse) y ちこく, «llegada tarde» (ちこく します: llegar tarde).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6740624f4f",
+   "es": "Antes de salir de casa, apago la luz.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "いえ を でる まえ に、 でんき を けします。"
+  },
+  {
+   "id": "66604d8c15",
+   "es": "Puedes decir qué haces antes de algo con まえ に.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c2e62850f0",
+   "es": "Puedes decir qué haces después de algo con あと で.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6974d8858e",
+   "es": "¿Qué significa «あと»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "60a6c2661d",
+   "es": "antes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "888fc0b6a9",
+   "es": "Antes de: forma de diccionario + まえ に (でる まえ に).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "でる"
+  },
+  {
+   "id": "0ae6551bb2",
+   "es": "Después de comer, tomo el remedio.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ごはん を 食べた あと で、 くすり を 飲みます。"
+  },
+  {
+   "id": "6492890a80",
+   "es": "Después de: forma た + あと で (食べた あと で).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "食べた"
+  },
+  {
+   "id": "288d1837fb",
+   "es": "Un aviso de la escuela para el día del examen.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a2-u12-shiken"
+  },
+  {
+   "id": "b665fb8570",
+   "es": "Según el aviso, ¿qué pasa si llegas tarde?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u12-shiken"
+  },
+  {
+   "id": "bd61b2fc5c",
+   "es": "No puedes rendir el examen.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u12-shiken"
+  },
+  {
+   "id": "6f821dbcef",
+   "es": "Puedes entrar a las 9.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "da9eb4c7e7",
+   "es": "Tienes que llamar a la escuela.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bb2784a996",
+   "es": "Rindes el examen otro día.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "00a70c46db",
+   "es": "El aviso dice «ちこく したら、 しけん を うける こと が できません».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u12-shiken"
+  },
+  {
+   "id": "2487080dc2",
+   "es": "¿Cuándo hay que apagar el celular?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u12-shiken"
+  },
+  {
+   "id": "bf1696b5ec",
+   "es": "Antes de entrar.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u12-shiken"
+  },
+  {
+   "id": "9492dd3421",
+   "es": "Después del examen.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1f1e782aa6",
+   "es": "Cuando empieza el examen.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "317bffcf6a",
+   "es": "A las 8:50.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4cabd8a9e0",
+   "es": "El aviso dice «けいたい は はいる まえ に けして ください» (forma de diccionario + まえ に).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u12-shiken"
+  },
+  {
+   "id": "28b60435e9",
+   "es": "Antes de salir, me preparo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "でる まえ に、 ようい を します。"
+  },
+  {
+   "id": "ea2751eff8",
+   "es": "¿Te encuentras con amigos después del trabajo? (Responde que sí, que después del trabajo te encuentras con un amigo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "しごと の あと で、 ともだち に あいます か？"
+  },
+  {
+   "id": "43ccd464fd",
+   "es": "まにあいます！",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1cd49e3904",
+   "es": "Avisar si llegas tarde o a tiempo y entender planes con たら y とき.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b526f7f63e",
+   "es": "まにあいます es «llegar a tiempo»: lo que no quieres perder lleva に (でんしゃ に まにあいました). ちこく します es «llegar tarde». En Japón la puntualidad es muy importante: si vas a llegar tarde, lo normal es avisar antes con れんらく します.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "15ce5ad2ca",
+   "es": "Si sales ahora, llegas a tiempo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "いま でたら、 まにあいます。"
+  },
+  {
+   "id": "78d9b64acb",
+   "es": "Disculpa, voy a llegar un poco tarde.",
+   "kinds": [
+    "example"
+   ],
+   "target": "すみません、 ちょっと ちこく します。"
+  },
+  {
+   "id": "81269a0999",
+   "es": "Puedes avisar si llegas tarde o a tiempo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "63c2d7e0f3",
+   "es": "Puedes entender planes con たら, とき y まえ に.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6f12873c9c",
+   "es": "¿Qué significa «まにあいます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b5e991a4c2",
+   "es": "llegar tarde",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4e411676fe",
+   "es": "Kenta llama a Sakura: van a ir al cine.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a2-u12-chikoku"
+  },
+  {
+   "id": "48117956a1",
+   "es": "¿A qué hora empieza la película?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u12-chikoku"
+  },
+  {
+   "id": "8b68abd405",
+   "es": "A las 7.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u12-chikoku"
+  },
+  {
+   "id": "9ea57990a1",
+   "es": "A las 6 y media.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0dc9c3915d",
+   "es": "A las 6:45.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "65bed8eb0d",
+   "es": "A las 8.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3f5d85a40d",
+   "es": "Sakura dice «えいが は 7時 に はじまります»; Kenta cree que llega a las 6:45, así que llega a tiempo (まにあいます).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u12-chikoku"
+  },
+  {
+   "id": "fa857169d6",
+   "es": "¿Qué le pide Sakura a Kenta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u12-chikoku"
+  },
+  {
+   "id": "4558992c17",
+   "es": "Que le avise cuando llegue a la estación.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u12-chikoku"
+  },
+  {
+   "id": "a1abe60ce8",
+   "es": "Que no llegue tarde.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "42fb9030c2",
+   "es": "Que compre las entradas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cae544bda1",
+   "es": "Que la espere en el cine.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "93cd8e4a79",
+   "es": "Sakura dice «えき に ついたら、 れんらく して ください».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u12-chikoku"
+  },
+  {
+   "id": "210e84bc84",
+   "es": "María y Tanaka hacen planes para mañana.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a2-u12-ryokou"
+  },
+  {
+   "id": "1cfb908ccd",
+   "es": "¿Qué van a hacer si llueve?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u12-ryokou"
+  },
+  {
+   "id": "f0b40989ef",
+   "es": "Ir a un museo de arte.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u12-ryokou"
+  },
+  {
+   "id": "93de393f44",
+   "es": "Ir al mar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2ca1601a70",
+   "es": "Quedarse en casa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f1f8f87c8c",
+   "es": "Ir a la biblioteca.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "413a700237",
+   "es": "Tanaka dice «あめ が ふったら、 びじゅつかん に 行きましょう».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u12-ryokou"
+  },
+  {
+   "id": "4afe97b263",
+   "es": "¿Qué le pide Tanaka a María?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u12-ryokou"
+  },
+  {
+   "id": "6ed5d0615d",
+   "es": "Que no se olvide del agua y del sombrero.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u12-ryokou"
+  },
+  {
+   "id": "7ef64c2ac3",
+   "es": "Que llegue a las 8 al mar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "28f8792bb3",
+   "es": "Que lleve un paraguas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7b3851d42d",
+   "es": "Que le avise si llueve.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1b98a15691",
+   "es": "Tanaka dice «水 と ぼうし を わすれないで ください ね».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u12-ryokou"
+  },
+  {
+   "id": "a32d88fb4c",
+   "es": "Lo siento, no llegué a tiempo al tren.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "すみません、 でんしゃ に まにあいませんでした。"
+  },
+  {
+   "id": "9889787266",
+   "es": "Lo siento, voy a llegar tarde.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "すみません、 ちこく します。"
+  },
+  {
+   "id": "1b71fc38f2",
+   "es": "¿Llegas a tiempo al tren de las 7? (Responde que sí, que si sales ahora llegas a tiempo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "7時 の でんしゃ に まにあいます か？"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.a2-u12-shiken": {
+   "setting": "Un aviso de la escuela para el día del examen.",
+   "lines": [
+    "しけん は 9時 に はじまります。",
+    "8時 50分 まで に がっこう に 来て ください。",
+    "ちこく したら、 しけん を うける こと が できません。",
+    "けいたい は はいる まえ に けして ください。",
+    "ペン を わすれないで ください。",
+    "しけん が おわったら、 すぐ かえって も いい です。"
+   ]
+  },
+  "ja.stim.a2-u12-chikoku": {
+   "setting": "Kenta llama a Sakura: van a ir al cine.",
+   "lines": [
+    "けんた: さくら さん、 すみません。 ちょっと ちこく します。",
+    "さくら: だいじょうぶ です よ。 えいが は 7時 に はじまります。",
+    "けんた: いま 6時 はん です ね。 6時 45分 に つく と おもいます。",
+    "さくら: じゃあ、 まにあいます ね。 えき に ついたら、 れんらく して ください。",
+    "けんた: はい、 ついたら すぐ れんらく します。"
+   ]
+  },
+  "ja.stim.a2-u12-ryokou": {
+   "setting": "María y Tanaka hacen planes para mañana.",
+   "lines": [
+    "マリア: あした、 もし あめ が ふったら、 どう します か？",
+    "田中: あめ が ふったら、 びじゅつかん に 行きましょう。",
+    "マリア: いい です ね。 はれ の とき は？",
+    "田中: てんき が いい とき は、 うみ に 行きましょう。 あさ 8時 に いえ を でます。",
+    "マリア: はやい です ね！ でる まえ に、 れんらく します。",
+    "田中: はい。 水 と ぼうし を わすれないで ください ね。"
+   ]
+  }
+ }
+}

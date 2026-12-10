@@ -67,6 +67,7 @@ export const OTHER_LOCALIZED = {
   'it-pt': { target: 'it', namespace: 'itp', support: 'pt', targetName: 'italiano' },
   'zh-pt': { target: 'zh', namespace: 'zhp', support: 'pt', targetName: 'chinês' },
   'de-pt': { target: 'de', namespace: 'dep', support: 'pt', targetName: 'alemão' },
+  'ja-pt': { target: 'ja', namespace: 'jpt', support: 'pt', targetName: 'japonês' },
 } as const;
 
 type OtherKey = keyof typeof OTHER_LOCALIZED;

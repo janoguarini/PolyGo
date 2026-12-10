@@ -1,0 +1,1789 @@
+{
+ "unit": "b1-u03",
+ "level": "B1",
+ "titleTarget": "あしたから はやおきしよう",
+ "strings": [
+  {
+   "id": "667d59a327",
+   "es": "Propósitos y decisiones",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "あしたから はやおきしよう"
+  },
+  {
+   "id": "7de8b0b90d",
+   "es": "Proponer planes con la forma volitiva (行こう, しよう), contar tus intenciones, decir lo que decidiste y lo que procuras hacer para cuidar tu salud.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "d45c14d306",
+   "es": "Puedes proponer planes a un amigo, contar tus intenciones y decisiones, y hablar de tus hábitos y metas.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "b3e3fe6ecf",
+   "es": "Volitiva · 〜(よ)う と おもって います · 〜こと に しました · 〜よう に して います",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "8f856196b7",
+   "es": "La volitiva es la forma llana de ましょう. Grupo 1: -u → -ō (行く → 行こう, 飲む → 飲もう, がんばる → がんばろう). Grupo 2: る → よう (食べる → 食べよう, おきる → おきよう). Irregulares: する → しよう, 来る → 来よう. Entre amigos sirve para proponer (いっしょに 行こう) o anunciar lo que vas a hacer (そろそろ かえろう). Volitiva + と おもって います = una intención que tienes desde hace un tiempo. Diccionario + こと に しました = una decisión ya tomada. Diccionario o ない + よう に して います = lo que procuras hacer como hábito.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "bdfbfba11a",
+   "es": "Pienso madrugar a partir de mañana.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "あした から はやおき しよう と おもって います。"
+  },
+  {
+   "id": "c8abc05ebf",
+   "es": "Decidí mudarme a Kioto el año que viene.",
+   "kinds": [
+    "example"
+   ],
+   "target": "らいねん、 京都 に ひっこす こと に しました。"
+  },
+  {
+   "id": "3eb7ba91b9",
+   "es": "Procuro no comer dulces.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "あまい おかし を 食べない よう に して います。"
+  },
+  {
+   "id": "082ba13050",
+   "es": "mudarse de casa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ひっこします"
+  },
+  {
+   "id": "60b28aa83d",
+   "es": "La semana que viene me mudo a una casa nueva.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "らいしゅう、 あたらしい いえ に ひっこします。"
+  },
+  {
+   "id": "0c7c890802",
+   "es": "ahorro (de dinero)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ちょきん"
+  },
+  {
+   "id": "a6538cc4b2",
+   "es": "ahorro",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ちょきん"
+  },
+  {
+   "id": "38039a4821",
+   "es": "ahorrar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ちょきん"
+  },
+  {
+   "id": "06045c930f",
+   "es": "Estoy ahorrando porque quiero comprar un auto.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "くるま を かいたい ので、 ちょきん して います。"
+  },
+  {
+   "id": "0c9cccf940",
+   "es": "salud",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "けんこう"
+  },
+  {
+   "id": "3958118122",
+   "es": "la salud",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "けんこう"
+  },
+  {
+   "id": "6d9a6b5e0b",
+   "es": "Las verduras son buenas para la salud.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "やさい は けんこう に いい です。"
+  },
+  {
+   "id": "225a32a1bb",
+   "es": "ejercicio físico",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "うんどう"
+  },
+  {
+   "id": "5c13325c1f",
+   "es": "ejercicio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "うんどう"
+  },
+  {
+   "id": "aa29ef404e",
+   "es": "Es mejor hacer un poco de ejercicio todos los días.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "まいにち ちょっと うんどう した ほう が いい です よ。"
+  },
+  {
+   "id": "d584df7802",
+   "es": "dieta (para adelgazar)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ダイエット"
+  },
+  {
+   "id": "39450f1e7b",
+   "es": "dieta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ダイエット"
+  },
+  {
+   "id": "1ec1482ce4",
+   "es": "régimen",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ダイエット"
+  },
+  {
+   "id": "4617a409af",
+   "es": "A partir de mañana me pongo a dieta.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あした から ダイエット を します。"
+  },
+  {
+   "id": "76b9987407",
+   "es": "decidir",
+   "kinds": [
+    "word.translation",
+    "word.accepted"
+   ],
+   "target": "きめます"
+  },
+  {
+   "id": "c995ad229f",
+   "es": "elegir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "きめます"
+  },
+  {
+   "id": "a4448774f0",
+   "es": "Decidí adónde ir en el viaje.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "りょこう で どこ に 行く か きめました。"
+  },
+  {
+   "id": "ae531cd20c",
+   "es": "madrugar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "はやおき"
+  },
+  {
+   "id": "4416c14a9a",
+   "es": "levantarse temprano",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "はやおき"
+  },
+  {
+   "id": "369e728daa",
+   "es": "Madrugar es bueno para la salud.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "はやおき は けんこう に いい です。"
+  },
+  {
+   "id": "ae39011c03",
+   "es": "quedarse dormido",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ねぼう"
+  },
+  {
+   "id": "637752713e",
+   "es": "dormirse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ねぼう"
+  },
+  {
+   "id": "f33c2a5596",
+   "es": "no despertarse a tiempo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ねぼう"
+  },
+  {
+   "id": "4d848dd8c8",
+   "es": "Hoy me quedé dormido y llegué tarde.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "きょう は ねぼう して、 ちこく しました。"
+  },
+  {
+   "id": "c771db4970",
+   "es": "hábito, costumbre",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "しゅうかん"
+  },
+  {
+   "id": "d69b696dc8",
+   "es": "hábito",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "しゅうかん"
+  },
+  {
+   "id": "41930ce4d1",
+   "es": "costumbre",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "しゅうかん"
+  },
+  {
+   "id": "fadbb83837",
+   "es": "Correr todas las mañanas es un buen hábito.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "まいあさ はしる の は いい しゅうかん です。"
+  },
+  {
+   "id": "d55f0689cd",
+   "es": "todas las mañanas",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "まいあさ"
+  },
+  {
+   "id": "e9c277dd32",
+   "es": "cada mañana",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "まいあさ"
+  },
+  {
+   "id": "a423e587c8",
+   "es": "Tomo café todas las mañanas.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "まいあさ コーヒー を 飲みます。"
+  },
+  {
+   "id": "8980bb138a",
+   "es": "gimnasio",
+   "kinds": [
+    "word.translation",
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "ジム"
+  },
+  {
+   "id": "e326cff641",
+   "es": "gym",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ジム"
+  },
+  {
+   "id": "eeb6247f60",
+   "es": "Después del trabajo voy al gimnasio.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "しごと の あと で ジム に 行きます。"
+  },
+  {
+   "id": "64879f7d6b",
+   "es": "plan",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "けいかく"
+  },
+  {
+   "id": "b28ad89a06",
+   "es": "proyecto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "けいかく"
+  },
+  {
+   "id": "c84dd041c8",
+   "es": "planificación",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "けいかく"
+  },
+  {
+   "id": "bb797b84f4",
+   "es": "Hagamos el plan para las vacaciones de verano.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "なつやすみ の けいかく を たてましょう。"
+  },
+  {
+   "id": "090a477066",
+   "es": "meta, objetivo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "もくひょう"
+  },
+  {
+   "id": "ea3bd73e2b",
+   "es": "meta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "もくひょう"
+  },
+  {
+   "id": "dfe62c1beb",
+   "es": "objetivo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "もくひょう"
+  },
+  {
+   "id": "ddd0ba578b",
+   "es": "Mi meta para el año que viene es ir a Japón.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "らいねん の もくひょう は 日本 に 行く こと です。"
+  },
+  {
+   "id": "f2f9980d6b",
+   "es": "esforzarse",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "がんばります"
+  },
+  {
+   "id": "498b533681",
+   "es": "echarle ganas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "がんばります"
+  },
+  {
+   "id": "b1acea87fc",
+   "es": "hacer lo mejor posible",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "がんばります"
+  },
+  {
+   "id": "6c04605d43",
+   "es": "Mucha suerte en el examen. (¡Esfuérzate!)",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "しけん、 がんばって ください。"
+  },
+  {
+   "id": "df2710f8b8",
+   "es": "ya va siendo hora",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "そろそろ"
+  },
+  {
+   "id": "9668ec1b62",
+   "es": "ya es hora",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "そろそろ"
+  },
+  {
+   "id": "e83d94a57b",
+   "es": "¿Ya nos vamos a casa?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "そろそろ かえりましょう か。"
+  },
+  {
+   "id": "353080aaa9",
+   "es": "hacer (un plan)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "たてます"
+  },
+  {
+   "id": "fae8feb7c4",
+   "es": "trazar (un plan)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "たてます"
+  },
+  {
+   "id": "3a43576d73",
+   "es": "armar (un plan)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "たてます"
+  },
+  {
+   "id": "815f5d7172",
+   "es": "Hice el plan del viaje.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "りょこう の けいかく を たてました。"
+  },
+  {
+   "id": "60cb8f395d",
+   "es": "いっしょに 行こう！",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b77488ef7a",
+   "es": "Proponer algo a un amigo con la forma volitiva.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d8155328a4",
+   "es": "La volitiva es la forma llana de ましょう: 行きましょう → 行こう, 食べましょう → 食べよう. Grupo 1: -u → -ō (行く → 行こう, がんばる → がんばろう, 飲む → 飲もう). Grupo 2: る → よう (食べる → 食べよう). する → しよう, 来る → 来よう. Entre amigos sirve para proponer (いっしょに 行こう) o anunciar lo que vas a hacer. そろそろ es «ya va siendo hora»: そろそろ かえろう.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1309d0f281",
+   "es": "Ya va siendo hora de volver.",
+   "kinds": [
+    "example"
+   ],
+   "target": "そろそろ かえろう。"
+  },
+  {
+   "id": "7208138239",
+   "es": "Vamos juntos al gimnasio.",
+   "kinds": [
+    "example"
+   ],
+   "target": "いっしょに ジム に 行こう よ。"
+  },
+  {
+   "id": "4355d04020",
+   "es": "Puedes proponer algo a un amigo con la volitiva (行こう, しよう).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d90966a17e",
+   "es": "Puedes decir que ya es hora con そろそろ.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8509d570d2",
+   "es": "¿Qué significa «そろそろ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b5b28f1600",
+   "es": "¿Qué significa «うんどう»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "445f1090c8",
+   "es": "vamos (a ir)",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "行こう"
+  },
+  {
+   "id": "d66779465e",
+   "es": "comamos",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "食べよう"
+  },
+  {
+   "id": "4708e013ae",
+   "es": "hagamos",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "しよう"
+  },
+  {
+   "id": "efd50773ef",
+   "es": "esforcémonos",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "がんばろう"
+  },
+  {
+   "id": "cf2fd513ff",
+   "es": "Hagamos ejercicio juntos a partir de mañana.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あした から いっしょに うんどう しよう よ。"
+  },
+  {
+   "id": "d0da305b84",
+   "es": "La volitiva de する es しよう: うんどう しよう = «hagamos ejercicio».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "しよう"
+  },
+  {
+   "id": "e8a08a767c",
+   "es": "El examen es mañana. ¡Esforcémonos juntos!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "しけん は あした です。 いっしょに がんばろう！"
+  },
+  {
+   "id": "64e4c2820b",
+   "es": "がんばる es del grupo 1: る → ろう. がんばろう = «esforcémonos, ¡ánimo!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "がんばろう"
+  },
+  {
+   "id": "c762df0a1c",
+   "es": "Sakura y Haruto, compañeros y amigos, salen de la oficina.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u3-jimu"
+  },
+  {
+   "id": "5e9cd23c72",
+   "es": "¿Adónde va Haruto después del trabajo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u3-jimu"
+  },
+  {
+   "id": "d2bb371d5e",
+   "es": "Al gimnasio que está frente a la estación.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u3-jimu"
+  },
+  {
+   "id": "d0cce81c28",
+   "es": "A su casa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d60e4efa1f",
+   "es": "A cenar con Sakura.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "77a78b7c69",
+   "es": "A correr en el parque.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "642d8520b3",
+   "es": "Sakura propone «そろそろ かえろう», pero Haruto dice «きょう は これ から ジム に 行く». Al final van a «えき の まえ の ジム».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u3-jimu"
+  },
+  {
+   "id": "9087930359",
+   "es": "¿Por qué Haruto quiere ir al gimnasio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u3-jimu"
+  },
+  {
+   "id": "9f486314b9",
+   "es": "Porque con tanto trabajo no hace nada de ejercicio.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u3-jimu"
+  },
+  {
+   "id": "39c3c94f59",
+   "es": "Porque quiere ponerse a dieta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fb44a903cd",
+   "es": "Porque Sakura se lo pidió.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "273bfa1cd8",
+   "es": "Porque su médico se lo dijo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "67e7683d2a",
+   "es": "Haruto explica «しごと が いそがしくて、 ぜんぜん うんどう して いない から».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u3-jimu"
+  },
+  {
+   "id": "e96663880c",
+   "es": "Ya va siendo hora de volver. (a un amigo)",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "そろそろ かえろう。"
+  },
+  {
+   "id": "bc396bd22d",
+   "es": "¿Vas mañana al gimnasio? (Responde a tu amigo: sí, ¡vamos juntos!)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あした、 ジム に 行く？"
+  },
+  {
+   "id": "3e2444bb14",
+   "es": "はやおき しよう と おもって います",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a6f5d9c7c2",
+   "es": "Contar tus intenciones con 〜(よ)う と おもって います.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c1048f8326",
+   "es": "Volitiva + と おもって います = «pienso…, tengo la intención de…», algo que vienes pensando desde hace un tiempo: あした から はやおき しよう と おもって います. Con と おもいます es una decisión que tomas en ese momento. はやおき (します) es «madrugar» y ねぼう (します), «quedarse dormido». まいあさ es «todas las mañanas» y ダイエット, la dieta para adelgazar.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ab0033e914",
+   "es": "Ayer me quedé dormido y llegué tarde al trabajo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "きのう は ねぼう して、 しごと に ちこく しました。"
+  },
+  {
+   "id": "227a9bb228",
+   "es": "Puedes contar lo que piensas hacer con 〜(よ)う と おもって います.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3417b1b9da",
+   "es": "Puedes hablar de madrugar, quedarte dormido y hacer dieta.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "920d34dd0b",
+   "es": "¿Qué significa «はやおき»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "54b9e67f72",
+   "es": "acostarse tarde",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "43cda2170c",
+   "es": "desayunar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ba8c4ec4aa",
+   "es": "¿Qué significa «ねぼう»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3fed973041",
+   "es": "llegar temprano",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "24d6f7fdeb",
+   "es": "soñar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b3daee11b6",
+   "es": "Pienso ponerme a dieta a partir de mañana.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あした から ダイエット を しよう と おもって います。"
+  },
+  {
+   "id": "6d9ac1265c",
+   "es": "Una intención: volitiva + と おもって います. La volitiva de する es しよう.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "しよう"
+  },
+  {
+   "id": "87951bbca5",
+   "es": "Ayer me quedé dormido y llegué tarde a la escuela.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "きのう は ねぼう して、 がっこう に ちこく しました。"
+  },
+  {
+   "id": "4e9f8032be",
+   "es": "Ayaka y Daisuke, dos amigos de la universidad, se encuentran en clase.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u3-hayaoki"
+  },
+  {
+   "id": "507008d048",
+   "es": "だいすけ",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "ja.stim.b1-u3-hayaoki"
+  },
+  {
+   "id": "ee89d91c67",
+   "es": "¿Por qué Daisuke llega tarde a clase?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u3-hayaoki"
+  },
+  {
+   "id": "47aea8d380",
+   "es": "Se queda dormido: juega videojuegos de noche y se acuesta tarde.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u3-hayaoki"
+  },
+  {
+   "id": "3dc643504b",
+   "es": "Vive muy lejos de la universidad.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "112c657128",
+   "es": "Trabaja todas las mañanas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1e4012ba77",
+   "es": "Su tren siempre llega tarde.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4f80dff2c5",
+   "es": "Daisuke dice «また ねぼう した» y explica «よる、 ゲーム を して、 おそく ねる から».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u3-hayaoki"
+  },
+  {
+   "id": "7e303c246d",
+   "es": "¿Qué piensa hacer Daisuke a partir de mañana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u3-hayaoki"
+  },
+  {
+   "id": "7c75305766",
+   "es": "Levantarse a las 6.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u3-hayaoki"
+  },
+  {
+   "id": "31e4a52ffc",
+   "es": "Dejar los videojuegos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "56e3a598fb",
+   "es": "Ponerse a dieta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e720994b4d",
+   "es": "Ir a la universidad en autobús.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1262d81b02",
+   "es": "Ayaka le dice «はやおき しよう よ» y él responde «あした から 6時 に おきよう と おもう».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u3-hayaoki"
+  },
+  {
+   "id": "7543ecab01",
+   "es": "¿Qué piensas hacer en las vacaciones de verano? (Responde: pienso ir a Kioto.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "なつやすみ に なに を しよう と おもって います か？"
+  },
+  {
+   "id": "b645b381c2",
+   "es": "ひっこす こと に しました",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "0917a1410c",
+   "es": "Contar una decisión con 〜こと に しました y きめます.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9e28b90f37",
+   "es": "Diccionario + こと に しました = «decidí…»: una decisión propia que ya está tomada. らいねん、 東京 に ひっこす こと に しました. En negativo: たばこ を すわない こと に しました. きめます es «decidir» algo concreto: よてい を きめました, どこ に 行く か きめました. ひっこします es «mudarse» y ちょきん (します), «ahorrar».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "cb3380e282",
+   "es": "Decidí mudarme a Tokio el año que viene.",
+   "kinds": [
+    "example"
+   ],
+   "target": "らいねん、 東京 に ひっこす こと に しました。"
+  },
+  {
+   "id": "bf5d213fdb",
+   "es": "Como voy a comprar un auto, estoy ahorrando.",
+   "kinds": [
+    "example"
+   ],
+   "target": "くるま を かう ので、 ちょきん して います。"
+  },
+  {
+   "id": "61ed45283d",
+   "es": "Puedes contar lo que decidiste con こと に しました.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "307f6ea53d",
+   "es": "Puedes hablar de mudarte y de ahorrar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c998766cbc",
+   "es": "¿Qué significa «ひっこします»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2279e634f5",
+   "es": "viajar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6096da581b",
+   "es": "¿Qué significa «ちょきん»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4b4523c57d",
+   "es": "préstamo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b7543b3bcc",
+   "es": "sueldo",
+   "kinds": [
+    "exercise.option",
+    "word.translation",
+    "exercise.pair"
+   ]
+  },
+  {
+   "id": "4e1e229041",
+   "es": "compra",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "93d0a001d9",
+   "es": "Decidí dejar de fumar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "たばこ を やめる こと に しました。"
+  },
+  {
+   "id": "04fc380771",
+   "es": "Una decisión: diccionario + こと に しました. よう に して います es otra cosa: «procuro».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "こと"
+  },
+  {
+   "id": "37658a3585",
+   "es": "Como quiero comprar una casa, estoy ahorrando.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "いえ を かいたい ので、 ちょきん して います。"
+  },
+  {
+   "id": "9de01a10e7",
+   "es": "¿Ya decidiste adónde te mudas?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "どこ に ひっこす か、 もう きめました か？"
+  },
+  {
+   "id": "9137476ef8",
+   "es": "Pregunta cortés en pasado: もう きめました か？ (¿ya decidiste?).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "きめました"
+  },
+  {
+   "id": "b95015a496",
+   "es": "Yamada y María, compañeras de trabajo, conversan en la oficina.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u3-hikkoshi"
+  },
+  {
+   "id": "6dd586ece5",
+   "es": "¿Qué decidió María?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u3-hikkoshi"
+  },
+  {
+   "id": "6b60742129",
+   "es": "Mudarse a Kioto la próxima primavera.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u3-hikkoshi"
+  },
+  {
+   "id": "eab1d3c628",
+   "es": "Comprar una casa en Kioto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1ced503788",
+   "es": "Dejar la universidad.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "49b61bfe03",
+   "es": "Mudarse a Tokio el próximo verano.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "08f1630030",
+   "es": "María dice «らいねん の はる、 京都 に ひっこす こと に しました».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u3-hikkoshi"
+  },
+  {
+   "id": "35a6f071f9",
+   "es": "¿Ya sabe María cuándo se muda?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u3-hikkoshi"
+  },
+  {
+   "id": "44e82bd9e5",
+   "es": "No, todavía no lo decidió.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u3-hikkoshi"
+  },
+  {
+   "id": "a880ab623e",
+   "es": "Sí, en marzo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "58498f1755",
+   "es": "Sí, la semana que viene.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "18cc858474",
+   "es": "No, porque no tiene dinero.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "03c0628dc3",
+   "es": "Yamada pregunta «いつ ひっこす か、 もう きめました か？» y María responde «いいえ、 まだ きめて いません».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u3-hikkoshi"
+  },
+  {
+   "id": "9ebc70870a",
+   "es": "Decidí mudarme a Tokio.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "東京 に ひっこす こと に しました。"
+  },
+  {
+   "id": "7151bad76a",
+   "es": "¿Por qué estás ahorrando? (Responde: porque quiero ir a Japón.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "どうして ちょきん して います か？"
+  },
+  {
+   "id": "1b7d1794a8",
+   "es": "よう に して います",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8b26499d84",
+   "es": "Contar lo que procuras hacer por tu salud con 〜よう に して います.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "629de2880b",
+   "es": "Diccionario + よう に して います = «procuro…, trato de… (como costumbre)»: まいにち やさい を 食べる よう に して います. Con ない, lo que procuras no hacer: よる は コーヒー を 飲まない よう に して います. けんこう es «salud» (けんこう に いい = bueno para la salud) y しゅうかん, «hábito, costumbre».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "88b1ca66a8",
+   "es": "Procuro comer verduras todos los días.",
+   "kinds": [
+    "example"
+   ],
+   "target": "まいにち やさい を 食べる よう に して います。"
+  },
+  {
+   "id": "4c98a496b0",
+   "es": "De noche procuro no tomar café.",
+   "kinds": [
+    "example"
+   ],
+   "target": "よる は コーヒー を 飲まない よう に して います。"
+  },
+  {
+   "id": "27b2ace484",
+   "es": "Puedes contar lo que procuras hacer o no hacer con よう に して います.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cb8fc1c740",
+   "es": "Puedes hablar de salud y de buenos hábitos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "88ce13931a",
+   "es": "¿Qué significa «けんこう»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bf7e5b4657",
+   "es": "¿Qué significa «しゅうかん»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "02fe327721",
+   "es": "semana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2909b889c6",
+   "es": "Procuro correr todos los días.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "まいにち はしる よう に して います。"
+  },
+  {
+   "id": "08dd2c4f98",
+   "es": "Lo que procuras hacer como hábito: diccionario + よう に して います.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "よう"
+  },
+  {
+   "id": "6010579be1",
+   "es": "Nakamura cuenta en su blog cómo cambió sus hábitos.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u3-kenkou"
+  },
+  {
+   "id": "5b496eaea6",
+   "es": "¿Qué hace Nakamura todas las mañanas ahora?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u3-kenkou"
+  },
+  {
+   "id": "27776bf81e",
+   "es": "Se levanta a las 6 y corre en el parque.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u3-kenkou"
+  },
+  {
+   "id": "b28bf6f6d0",
+   "es": "Va al gimnasio antes del trabajo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3794a10371",
+   "es": "Duerme hasta tarde.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "43e640ec56",
+   "es": "Desayuna verduras.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5eb52c51a2",
+   "es": "Escribe «いま は まいあさ 6時 に おきて、 こうえん を はしる よう に して います».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u3-kenkou"
+  },
+  {
+   "id": "a644a59b74",
+   "es": "¿Qué procura no hacer Nakamura?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u3-kenkou"
+  },
+  {
+   "id": "85fe2b0071",
+   "es": "Comer dulces.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u3-kenkou"
+  },
+  {
+   "id": "3bc729ba97",
+   "es": "Tomar café de noche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2208cd6f2c",
+   "es": "Acostarse después de las 11.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8aa41b6280",
+   "es": "Trabajar los fines de semana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "178e2f864c",
+   "es": "Escribe «あまい おかし を 食べない よう に して います». Lo de las 11 es al revés: procura acostarse antes de esa hora.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u3-kenkou"
+  },
+  {
+   "id": "766f45564f",
+   "es": "¿Haces ejercicio todos los días? (Responde: sí, procuro correr todos los días.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "まいにち うんどう して います か？"
+  },
+  {
+   "id": "00781d3fc0",
+   "es": "らいねん の もくひょう",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "136fee970f",
+   "es": "Hablar de tus metas y planes para el futuro.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b29a7db3e7",
+   "es": "もくひょう es «meta, objetivo»: らいねん の もくひょう は 日本 に 行く こと です. けいかく es «plan», y para «hacer un plan» se usa たてます: けいかく を たてました. Para hablar de tus metas puedes combinar todo: la intención (しよう と おもって います), la decisión (する こと に しました) y el hábito (する よう に して います).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1f3ac1b64a",
+   "es": "Hice el plan para las vacaciones de verano.",
+   "kinds": [
+    "example"
+   ],
+   "target": "なつやすみ の けいかく を たてました。"
+  },
+  {
+   "id": "5d6f7e747c",
+   "es": "Puedes contar tus metas con もくひょう y hacer planes con けいかく を たてます.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e12542b71b",
+   "es": "Puedes combinar intenciones, decisiones y hábitos al hablar del futuro.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c9370c5e67",
+   "es": "«Hacer un plan» se dice けいかく を たてます.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "たてました"
+  },
+  {
+   "id": "93f7381ccf",
+   "es": "Yui y Haruto, dos amigos, hablan a fin de año de sus metas.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u3-keikaku"
+  },
+  {
+   "id": "01e4dae429",
+   "es": "¿Cuál es la meta de Haruto para el año que viene?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u3-keikaku"
+  },
+  {
+   "id": "930f570424",
+   "es": "Presentar el examen de japonés.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u3-keikaku"
+  },
+  {
+   "id": "b4b41ac218",
+   "es": "Mudarse cerca del mar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "06b4c3fabe",
+   "es": "Ir a Japón de vacaciones.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b838b5e6b6",
+   "es": "Haruto dice «らいねん は 日本語 の しけん を うけよう と おもって いる».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u3-keikaku"
+  },
+  {
+   "id": "8847dc0e6d",
+   "es": "¿Qué plan hizo Haruto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u3-keikaku"
+  },
+  {
+   "id": "b3f711db0b",
+   "es": "Estudiar una hora todos los días.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u3-keikaku"
+  },
+  {
+   "id": "38d6a27b68",
+   "es": "Ir a clases los fines de semana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dc723e01b5",
+   "es": "Estudiar con Yui.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "46ea341549",
+   "es": "Todavía no tiene plan.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9f7a1b5592",
+   "es": "A «けいかく も たてた？» responde «まいにち 1じかん べんきょう する こと に した».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u3-keikaku"
+  },
+  {
+   "id": "f2d3eadb63",
+   "es": "¿Por qué va a ahorrar Yui?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u3-keikaku"
+  },
+  {
+   "id": "e5a3e2b738",
+   "es": "Porque quiere mudarse en verano.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u3-keikaku"
+  },
+  {
+   "id": "83ede342f4",
+   "es": "Porque quiere viajar al mar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "74f42b98f1",
+   "es": "Porque va a presentar un examen.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1d82e1c4d7",
+   "es": "Porque quiere comprar un auto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f114c54b4f",
+   "es": "Yui dice «わたし は ちょきん を がんばる。 なつ に ひっこしたい から». Todavía no decidió adónde.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u3-keikaku"
+  },
+  {
+   "id": "b4d7f299c3",
+   "es": "¿Qué le propone Ayaka a Daisuke?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u3-hayaoki"
+  },
+  {
+   "id": "1d1c5c8840",
+   "es": "Correr juntos por la mañana.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u3-hayaoki"
+  },
+  {
+   "id": "ae2a5ad649",
+   "es": "Jugar videojuegos juntos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d935a44de5",
+   "es": "Ponerse a dieta los dos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9d7828c84a",
+   "es": "Ir juntos al gimnasio de noche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "287e847ecb",
+   "es": "Ayaka dice «じゃあ、 いっしょに あさ はしろう» y agrega que también le sirve de dieta (ダイエット に も なる よ).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u3-hayaoki"
+  },
+  {
+   "id": "6c8fcf828a",
+   "es": "¿Cómo se siente Nakamura ahora?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u3-kenkou"
+  },
+  {
+   "id": "cf368da109",
+   "es": "Con más energía que antes.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u3-kenkou"
+  },
+  {
+   "id": "f106354192",
+   "es": "Muy cansado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7fe7776057",
+   "es": "Igual que antes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3899def3dc",
+   "es": "Con ganas de dejar todo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "987a09e457",
+   "es": "Madrugar le costó (はやおき は むずかしかった です), pero «いま は まえ より げんき です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u3-kenkou"
+  },
+  {
+   "id": "cef7c2eb81",
+   "es": "¿Ya hiciste el plan de las vacaciones de verano? (Responde que sí: decidiste ir a Okinawa.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "なつやすみ の けいかく は もう たてました か？"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.b1-u3-jimu": {
+   "setting": "Sakura y Haruto, compañeros y amigos, salen de la oficina.",
+   "lines": [
+    "さくら: はると、 もう 7時 だ よ。 そろそろ かえろう。",
+    "はると: うん。 でも、 きょう は これ から ジム に 行く。",
+    "さくら: ジム？ はると が？",
+    "はると: うん。 しごと が いそがしくて、 ぜんぜん うんどう して いない から。",
+    "さくら: いい ね。 わたし も 行きたい。 いっしょに 行こう！",
+    "はると: じゃあ、 えき の まえ の ジム に 行こう。",
+    "さくら: うん。 がんばろう！"
+   ]
+  },
+  "ja.stim.b1-u3-hayaoki": {
+   "setting": "Ayaka y Daisuke, dos amigos de la universidad, se encuentran en clase.",
+   "lines": [
+    "あやか: だいすけ、 きょう も ちこく？",
+    "だいすけ: うん…。 また ねぼう した。",
+    "あやか: まいあさ なんじ に おきて いる の？",
+    "だいすけ: 8時 ごろ。 よる、 ゲーム を して、 おそく ねる から。",
+    "あやか: それ は だめ だ よ。 はやく ねて、 はやおき しよう よ。",
+    "だいすけ: そう だ ね。 あした から 6時 に おきよう と おもう。",
+    "あやか: ほんとう？ じゃあ、 いっしょに あさ はしろう。 ダイエット に も なる よ。"
+   ]
+  },
+  "ja.stim.b1-u3-hikkoshi": {
+   "setting": "Yamada y María, compañeras de trabajo, conversan en la oficina.",
+   "lines": [
+    "山田: マリア さん、 ひっこす と ききました。 ほんとう です か？",
+    "マリア: はい。 らいねん の はる、 京都 に ひっこす こと に しました。",
+    "山田: 京都 です か。 いい です ね。 どうして です か？",
+    "マリア: 京都 の だいがく で べんきょう しよう と おもって います。",
+    "山田: そう です か。 おかね は だいじょうぶ です か？",
+    "マリア: はい。 ずっと ちょきん して いました から。",
+    "山田: いつ ひっこす か、 もう きめました か？",
+    "マリア: いいえ、 まだ きめて いません。"
+   ]
+  },
+  "ja.stim.b1-u3-kenkou": {
+   "setting": "Nakamura cuenta en su blog cómo cambió sus hábitos.",
+   "lines": [
+    "わたし は しごと が いそがしくて、 よく ねぼう して いました。",
+    "からだ に も わるい ので、 いい しゅうかん を つくる こと に しました。",
+    "いま は まいあさ 6時 に おきて、 こうえん を はしる よう に して います。",
+    "よる は 11時 まで に ねる よう に して います。",
+    "それ から、 あまい おかし を 食べない よう に して います。",
+    "はやおき は むずかしかった です が、 いま は まえ より げんき です。",
+    "けんこう が いちばん です ね。"
+   ]
+  },
+  "ja.stim.b1-u3-keikaku": {
+   "setting": "Yui y Haruto, dos amigos, hablan a fin de año de sus metas.",
+   "lines": [
+    "ゆい: はると、 らいねん の もくひょう、 もう きめた？",
+    "はると: うん。 らいねん は 日本語 の しけん を うけよう と おもって いる。",
+    "ゆい: いい ね。 けいかく も たてた？",
+    "はると: うん。 まいにち 1じかん べんきょう する こと に した。",
+    "ゆい: わたし は ちょきん を がんばる。 なつ に ひっこしたい から。",
+    "はると: そう。 どこ に ひっこす の？",
+    "ゆい: まだ きめて いない。 でも、 うみ の ちかく が いい。"
+   ]
+  }
+ }
+}

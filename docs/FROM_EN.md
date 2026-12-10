@@ -404,3 +404,28 @@ que de-from-en y de-from-fr) con la capa de apoyo traducida del **español** al 
 - Visto en el alemán desde español (en producción, sin tocar): B1 U10 (4428266ccd) el español dice
   «allí» y el alemán «hier». (B1 U4 «gastar» no es error: el mismo texto es distractor de *sparen* y
   traducción aceptada de *verbrauchen* en B1 U9, y el catálogo los junta en un id.)
+
+### Japonés para lusófonos (ja-from-pt)
+
+Estado (2026-12-10): **listo en local**, oculto. El japonés de siempre (desde español: el mismo origen
+que ja-from-en y ja-from-fr, con el romaji aceptado) con la capa de apoyo traducida del **español** al
+portugués de Brasil.
+
+- Clave `ja-pt`, espacio de ids `jpt` (no «jap»); consignas generadas en portugués («Traduza para o
+  japonês», «Responda em japonês»). Los repasos usan withAuthoredCopies como ja-from-en.
+- Catálogo `content/from-en/catalog/ja-pt/` (6.616 textos) y traducciones `content/from-en/ja-pt/`,
+  según `content/from-en/BRIEF_JA_PT.md` (pronunciación comparada con la brasileña, こ/そ/あ = este /
+  esse / aquele, ね = «né?», palabras que el japonés tomó del portugués: パン, ボタン, カルタ, タバコ).
+- Alta: `supabase/migrations/20270327120000_ja_from_pt_course.sql` (prefijo jpt, posición 29; requiere
+  20270326120000). Carga: `20270327120100_ja_from_pt.sql` (40 unidades · 460 lecciones · 648 palabras ·
+  3.938 ejercicios, sin publicar). Publicación: `supabase/pending/20270327120200_publish_ja_from_pt.sql`.
+- Ranked: el japonés no tiene banco avanzado propio. App: `ja-from-pt` oculto en shared/courses.ts
+  (posición 29); sin tareas de escritura (como ja-from-fr).
+- Para la revisión nativa: pisos (1かい = «térreo»; 5かい = «o nosso 4º andar»), こんばんは = «boa noite
+  (ao chegar)» y おやすみなさい = «durma bem» (ambos aceptan «boa noite»), «quedarse» de なります pasó
+  a «permanecer» (el mismo texto es distractor y respuesta aceptada; «ficar» queda aceptada), いぬ に
+  なかれました = «latiu».
+- Visto en el japonés desde español (en producción, sin tocar), además de lo ya anotado: A2 U1
+  (6feb921804) la opción correcta «La tarea de japonés en su casa.» no tiene verbo; varios diálogos
+  hablan del español (スペイン語) y a un brasileño le quedaría mejor ポルトガル語; B1 U12 (a7a356679b)
+  falta el 「？」 final.

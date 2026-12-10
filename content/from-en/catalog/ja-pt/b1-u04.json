@@ -1,0 +1,1545 @@
+{
+ "unit": "b1-u04",
+ "level": "B1",
+ "titleTarget": "しりょうを ださなければ なりません",
+ "strings": [
+  {
+   "id": "a127f47bf6",
+   "es": "En el trabajo",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "しりょうを ださなければ なりません"
+  },
+  {
+   "id": "7ac8d9f928",
+   "es": "La vida en la oficina: reuniones, documentos, plazos, horas extra y viajes de trabajo. Decir lo que tienes que hacer (〜なければ なりません), lo que no hace falta (〜なくても いい です), el plazo con 〜まで に y la forma coloquial 〜なきゃ.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "c6f2dcff98",
+   "es": "Puedes hablar de tu trabajo, decir qué tienes que hacer y para cuándo, y qué no hace falta hacer, con tu jefe en estilo cortés y con amigos en estilo llano.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "7477225624",
+   "es": "〜なければ なりません · 〜なくても いい です · 〜なきゃ · 〜まで に",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "d369f13dac",
+   "es": "Obligación: forma ない sin la い final + ければ なりません: 行かない → 行かなければ なりません (tengo que ir), しない → しなければ なりません, 食べない → 食べなければ なりません. Para decir que algo no hace falta: forma ない sin い + くても いい です: いそがない → いそがなくても いい です (no hace falta que te apures). Entre amigos, なければ se acorta a なきゃ y la frase termina ahí: 行かなきゃ (tengo que ir). El plazo se marca con まで に (a más tardar, antes de): きんようび まで に だします. まで solo es «hasta» (algo que dura): 9時 まで はたらきます.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "e0a5cd5d16",
+   "es": "Tengo que entregar los documentos antes del viernes.",
+   "kinds": [
+    "example"
+   ],
+   "target": "しりょう を きんようび まで に ださなければ なりません。"
+  },
+  {
+   "id": "d33232a14a",
+   "es": "Mañana no hace falta hacer horas extra.",
+   "kinds": [
+    "example"
+   ],
+   "target": "あした は ざんぎょう しなくても いい です。"
+  },
+  {
+   "id": "3b55ee52bc",
+   "es": "Ya son las ocho. ¡Tengo que ir a la empresa!",
+   "kinds": [
+    "example"
+   ],
+   "target": "もう 8時 だ。 かいしゃ に 行かなきゃ！"
+  },
+  {
+   "id": "833e124bdd",
+   "es": "reunión de trabajo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "会議"
+  },
+  {
+   "id": "d72c264f24",
+   "es": "reunión",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "会議"
+  },
+  {
+   "id": "837a9dcc1a",
+   "es": "junta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "会議"
+  },
+  {
+   "id": "987fd49264",
+   "es": "La reunión es a partir de las diez.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "会議 は 10時 から です。"
+  },
+  {
+   "id": "ca6e417f47",
+   "es": "documentos, material",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "しりょう"
+  },
+  {
+   "id": "df9fb22618",
+   "es": "documentos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "しりょう"
+  },
+  {
+   "id": "40b30b4e8f",
+   "es": "material",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "しりょう"
+  },
+  {
+   "id": "9c512d54de",
+   "es": "Preparé los documentos para la reunión.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "会議 の しりょう を つくりました。"
+  },
+  {
+   "id": "98c726dc79",
+   "es": "horas extra",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ざんぎょう"
+  },
+  {
+   "id": "7fc4528a89",
+   "es": "trabajo extra",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ざんぎょう"
+  },
+  {
+   "id": "5aca5e9358",
+   "es": "Ayer hice horas extra hasta las nueve.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "きのう は 9時 まで ざんぎょう しました。"
+  },
+  {
+   "id": "69d5e047f3",
+   "es": "jefe, superior",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "じょうし"
+  },
+  {
+   "id": "452b889d10",
+   "es": "jefe",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "じょうし"
+  },
+  {
+   "id": "fc4d6c9e87",
+   "es": "superior",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "じょうし"
+  },
+  {
+   "id": "752f0d2ec0",
+   "es": "jefa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "じょうし"
+  },
+  {
+   "id": "21b62fde56",
+   "es": "Me comuniqué con mi jefe por teléfono.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "じょうし に でんわ で れんらく しました。"
+  },
+  {
+   "id": "2b95df9f30",
+   "es": "colega",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "どうりょう"
+  },
+  {
+   "id": "23f18bef93",
+   "es": "compañera de trabajo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "どうりょう"
+  },
+  {
+   "id": "446e385893",
+   "es": "Comí ramen con un compañero de trabajo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "どうりょう と いっしょに ラーメン を 食べました。"
+  },
+  {
+   "id": "cec2dbf1d3",
+   "es": "salario",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "きゅうりょう"
+  },
+  {
+   "id": "ea27bc4d9f",
+   "es": "Esta empresa paga buen sueldo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "この かいしゃ は きゅうりょう が いい です。"
+  },
+  {
+   "id": "7fa34a433b",
+   "es": "entrevista (de trabajo)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "めんせつ"
+  },
+  {
+   "id": "6e80bb3110",
+   "es": "entrevista",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "めんせつ"
+  },
+  {
+   "id": "1f1347bfe0",
+   "es": "Mañana tengo una entrevista de trabajo.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "あした めんせつ を うけます。"
+  },
+  {
+   "id": "e0f4ce44bc",
+   "es": "currículum",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "りれきしょ"
+  },
+  {
+   "id": "03f6c97e29",
+   "es": "currículo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "りれきしょ"
+  },
+  {
+   "id": "0f5fed1791",
+   "es": "CV",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "りれきしょ"
+  },
+  {
+   "id": "f607230b1d",
+   "es": "Mandé el currículum por correo electrónico.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "りれきしょ を メール で おくりました。"
+  },
+  {
+   "id": "98038194cd",
+   "es": "fecha límite",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "しめきり"
+  },
+  {
+   "id": "b4f78ae860",
+   "es": "plazo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "しめきり"
+  },
+  {
+   "id": "fd02e305c8",
+   "es": "La fecha límite es el viernes.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "しめきり は きんようび です。"
+  },
+  {
+   "id": "152534f375",
+   "es": "visita",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "おきゃくさん"
+  },
+  {
+   "id": "978e394680",
+   "es": "clienta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "おきゃくさん"
+  },
+  {
+   "id": "3f071f967d",
+   "es": "A las tres viene un cliente.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "3時 に おきゃくさん が 来ます。"
+  },
+  {
+   "id": "e2500407ac",
+   "es": "viaje de trabajo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "しゅっちょう"
+  },
+  {
+   "id": "ab50281a9d",
+   "es": "viaje de negocios",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "しゅっちょう"
+  },
+  {
+   "id": "48dae1c8c0",
+   "es": "La semana que viene viajo a Osaka por trabajo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "らいしゅう 大阪 へ しゅっちょう します。"
+  },
+  {
+   "id": "cf16cee734",
+   "es": "entregar, presentar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "だします"
+  },
+  {
+   "id": "e3ecd142c1",
+   "es": "entregar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "だします"
+  },
+  {
+   "id": "d7fc6ddb9c",
+   "es": "presentar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "だします"
+  },
+  {
+   "id": "b7ff8a0df0",
+   "es": "Entrega los documentos a más tardar mañana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "しりょう を あした まで に だして ください。"
+  },
+  {
+   "id": "2b4909afd8",
+   "es": "cumplir, proteger",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "まもります"
+  },
+  {
+   "id": "90278cd99a",
+   "es": "cumplir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "まもります"
+  },
+  {
+   "id": "9792626300",
+   "es": "proteger",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "まもります"
+  },
+  {
+   "id": "209a9791f8",
+   "es": "respetar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "まもります"
+  },
+  {
+   "id": "abac09c89b",
+   "es": "Hay que cumplir la fecha límite.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "しめきり は まもらなければ なりません。"
+  },
+  {
+   "id": "dd8ca4bb0a",
+   "es": "informe",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "ほうこく"
+  },
+  {
+   "id": "203046813a",
+   "es": "reporte",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ほうこく"
+  },
+  {
+   "id": "199838b977",
+   "es": "Le informé a mi jefe.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "じょうし に ほうこく しました。"
+  },
+  {
+   "id": "1c47000ade",
+   "es": "apurarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "いそぎます"
+  },
+  {
+   "id": "29ad8fc584",
+   "es": "darse prisa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "いそぎます"
+  },
+  {
+   "id": "2e36f8bd72",
+   "es": "No hace falta que te apures.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "いそがなくても いい です よ。"
+  },
+  {
+   "id": "307ca7a624",
+   "es": "empresa",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "かいしゃ"
+  },
+  {
+   "id": "705ac92922",
+   "es": "compañía",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "かいしゃ"
+  },
+  {
+   "id": "0aec0b5b86",
+   "es": "oficina",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "かいしゃ"
+  },
+  {
+   "id": "84f95f4c3c",
+   "es": "Mi padre trabaja en una empresa de Tokio.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ちち は 東京 の かいしゃ で はたらいて います。"
+  },
+  {
+   "id": "6bbe7dc8ca",
+   "es": "会議 が あります",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7af18d74fb",
+   "es": "Hablar de la empresa, el jefe y los compañeros, y decir lo que tienes que hacer.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "bb66a977a7",
+   "es": "Para decir «tengo que…», toma la forma ない del verbo, quita la い final y agrega ければ なりません: つくらない → つくらなければ なりません (tengo que hacerlo), 行かない → 行かなければ なりません, しない → しなければ なりません. En el trabajo, con la jefa y los compañeros, se habla con です / ます. じょうし es tu jefe o superior; どうりょう, un compañero de trabajo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2aeebcebad",
+   "es": "Mañana hay una reunión.",
+   "kinds": [
+    "example"
+   ],
+   "target": "あした 会議 が あります。"
+  },
+  {
+   "id": "ff0b622d61",
+   "es": "Tengo que preparar los documentos de la reunión.",
+   "kinds": [
+    "example"
+   ],
+   "target": "会議 の しりょう を つくらなければ なりません。"
+  },
+  {
+   "id": "f76bc4a0d6",
+   "es": "Puedes hablar de tu empresa, tu jefe y tus compañeros de trabajo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1960358a93",
+   "es": "Puedes decir lo que tienes que hacer con 〜なければ なりません.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7558b5ba03",
+   "es": "¿Qué significa «かいしゃ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e528569797",
+   "es": "¿Qué significa «会議»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "af197166e4",
+   "es": "clase",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "611140050d",
+   "es": "Tengo que preparar los documentos para mañana.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あした まで に しりょう を つくらなければ なりません。"
+  },
+  {
+   "id": "bc1824c663",
+   "es": "Obligación: forma ない sin い + ければ なりません. つくらない → つくらなければ なりません.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "つくらなければ"
+  },
+  {
+   "id": "bd7de4a864",
+   "es": "Mi jefa es la señora Tanaka. Mi compañero es el señor Suzuki.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "わたし の じょうし は 田中 さん です。 どうりょう は 鈴木 さん です。"
+  },
+  {
+   "id": "0fd7596b61",
+   "es": "Mañana hay reunión, así que tengo que ir temprano a la empresa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あした は 会議 が あります から、 はやく かいしゃ に 行かなければ なりません。"
+  },
+  {
+   "id": "12c14443f0",
+   "es": "行かない → 行かなければ なりません (tengo que ir).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "行かなければ"
+  },
+  {
+   "id": "03be0e498d",
+   "es": "Voy a la reunión con un compañero de trabajo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "どうりょう と いっしょに 会議 に でます"
+  },
+  {
+   "id": "1aac93fa53",
+   "es": "Tengo que ir a la reunión.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "会議 に 行かなければ なりません。"
+  },
+  {
+   "id": "7d6622a8c1",
+   "es": "¿Qué tienes que hacer mañana? (Responde: tengo que preparar los documentos de la reunión.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あした は なに を しなければ なりません か？"
+  },
+  {
+   "id": "01c8bb0ecf",
+   "es": "しめきり を まもります",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "957d929e45",
+   "es": "Hablar de plazos con まで に y de entregar informes y documentos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8ca60c5ba5",
+   "es": "まで es «hasta» (algo que dura): 9時 まで はたらきます. まで に marca el plazo, «a más tardar, antes de»: きんようび まで に だします (lo entrego antes del viernes). しめきり es la fecha límite; しめきり を まもります es cumplirla. だします es entregar o presentar (un informe, documentos, el currículum) y ほうこく, el informe.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2b3d0e58dd",
+   "es": "Entrega los documentos a más tardar el viernes.",
+   "kinds": [
+    "example"
+   ],
+   "target": "しりょう は きんようび まで に だして ください。"
+  },
+  {
+   "id": "d57b3e892f",
+   "es": "Puedes decir para cuándo hay que hacer algo con まで に.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ace9ba230e",
+   "es": "Puedes hablar de entregar informes y cumplir plazos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3deeabcfc5",
+   "es": "¿Qué significa «しめきり»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "69a8820679",
+   "es": "horario",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5dc9d35aeb",
+   "es": "¿Qué significa «だします»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e9578afce1",
+   "es": "Entrega estos documentos a más tardar mañana.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "この しりょう は あした まで に だして ください。"
+  },
+  {
+   "id": "0c9d86f3fa",
+   "es": "Para un plazo se usa まで に (a más tardar). まで solo es «hasta» y va con algo que dura: 9時 まで はたらきます.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "まで に"
+  },
+  {
+   "id": "f9de0a1d25",
+   "es": "まもらない → まもらなければ なりません (hay que cumplirla).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "まもらなければ"
+  },
+  {
+   "id": "50ac3da9a2",
+   "es": "Ayer trabajé en la empresa hasta las nueve.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "きのう 9時 まで かいしゃ で はたらきました。"
+  },
+  {
+   "id": "56f0e1f070",
+   "es": "Trabajar es algo que dura: «hasta las nueve» es 9時 まで, sin に.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "まで"
+  },
+  {
+   "id": "a607ff582d",
+   "es": "Entrego el informe antes del lunes.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "げつようび まで に ほうこく を だします"
+  },
+  {
+   "id": "deda3521d9",
+   "es": "Tengo que entregar el informe antes del viernes.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "きんようび まで に ほうこく を ださなければ なりません。"
+  },
+  {
+   "id": "dd6af9286e",
+   "es": "¿Para cuándo entregas los documentos? (Responde: los entrego a más tardar el viernes.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "しりょう は なんようび まで に だします か？"
+  },
+  {
+   "id": "c2bbec02ea",
+   "es": "いそがなくても いい です",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "89c3b260c4",
+   "es": "Decir que algo no hace falta con 〜なくても いい です.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ab917f073a",
+   "es": "Para decir «no hace falta…», toma la forma ない, quita la い y agrega くても いい です: いそがない → いそがなくても いい です (no hace falta que te apures), しない → しなくても いい です. Es la respuesta natural a 〜なければ なりません か？: — いいえ、 〜なくても いい です. ざんぎょう (horas extra) se usa con します: ざんぎょう します.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0e8b2920cc",
+   "es": "¿Mañana también tengo que hacer horas extra?",
+   "kinds": [
+    "example"
+   ],
+   "target": "あした も ざんぎょう しなければ なりません か？"
+  },
+  {
+   "id": "0949f94fe2",
+   "es": "No, no hace falta.",
+   "kinds": [
+    "example"
+   ],
+   "target": "いいえ、 しなくても いい です よ。"
+  },
+  {
+   "id": "88d062c56e",
+   "es": "Puedes decir que algo no hace falta con 〜なくても いい です.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "20762d7e64",
+   "es": "Puedes hablar de horas extra, sueldo y clientes.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "007a5b07d6",
+   "es": "¿Qué significa «ざんぎょう»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3081329ee2",
+   "es": "¿Qué significa «いそぎます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "855ef2202b",
+   "es": "Hoy no hace falta que hagas horas extra.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "きょう は ざんぎょう しなくても いい です よ。"
+  },
+  {
+   "id": "c1f2e60b8b",
+   "es": "しない → しなくても いい です: «no hace falta hacerlo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "しなくても"
+  },
+  {
+   "id": "b5b717af83",
+   "es": "La jefa Tanaka habla con Luis el día antes de una reunión con clientes.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u4-kaigi"
+  },
+  {
+   "id": "bfca127477",
+   "es": "¿Para cuándo tiene que entregar Luis los documentos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u4-kaigi"
+  },
+  {
+   "id": "00ed38d036",
+   "es": "Mañana antes de las nueve de la mañana.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u4-kaigi"
+  },
+  {
+   "id": "ed4c826058",
+   "es": "Hoy antes de las cinco.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "72859d13d8",
+   "es": "Mañana a las diez, en la reunión.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3883466aa7",
+   "es": "La jefa le dice «しりょう は あさ 9時 まで に わたし に だして ください»: a más tardar a las nueve de la mañana. Las cinco de hoy es lo que Luis planea, no el plazo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u4-kaigi"
+  },
+  {
+   "id": "7ae3dc6e51",
+   "es": "¿Por qué no hace falta preparar los documentos en español?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u4-kaigi"
+  },
+  {
+   "id": "a37ac350c8",
+   "es": "Porque los clientes entienden japonés.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u4-kaigi"
+  },
+  {
+   "id": "6110908879",
+   "es": "Porque no vienen clientes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9f300c24bb",
+   "es": "Porque la jefa habla español.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c3b25674b8",
+   "es": "Porque la reunión se canceló.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b73764aed9",
+   "es": "Tanaka responde «おきゃくさん は 日本語 が わかります から、 つくらなくても いい です よ».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u4-kaigi"
+  },
+  {
+   "id": "6a7a202794",
+   "es": "Esta empresa paga buen sueldo, así que quiero entrar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "この かいしゃ は きゅうりょう が いい です から、 はいりたい です。"
+  },
+  {
+   "id": "3eab11a836",
+   "es": "¿Mañana también tengo que hacer horas extra? (Responde: no, no hace falta.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あした も ざんぎょう しなければ なりません か？"
+  },
+  {
+   "id": "d330e16804",
+   "es": "めんせつ と しゅっちょう",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1041587c79",
+   "es": "Hablar de buscar trabajo (currículum, entrevista) y de viajes de trabajo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0c058cf7d3",
+   "es": "Para buscar trabajo: りれきしょ を だします (presentas el currículum) y めんせつ を うけます (tienes una entrevista). しゅっちょう es un viaje de trabajo: 大阪 へ しゅっちょう します o しゅっちょう に 行きます. Con 〜なければ なりません y 〜なくても いい です puedes explicar qué hace falta y qué no.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c80ac36338",
+   "es": "El currículum hay que entregarlo por correo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "りれきしょ は メール で ださなければ なりません。"
+  },
+  {
+   "id": "265f70c372",
+   "es": "Puedes hablar de currículum, entrevistas y viajes de trabajo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "05aaefb189",
+   "es": "Puedes entender un correo con la fecha y las instrucciones de una entrevista.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b3c22acb23",
+   "es": "¿Qué significa «めんせつ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "deb8f5b505",
+   "es": "¿Qué significa «りれきしょ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "35b56a901c",
+   "es": "¿Qué significa «しゅっちょう»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fa4989b2d4",
+   "es": "Antes de la entrevista de mañana, vuelvo a leer mi currículum.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あした の めんせつ の まえ に、 りれきしょ を もう いちど よみます。"
+  },
+  {
+   "id": "138e1fa89e",
+   "es": "Carlos recibe un correo de una empresa a la que mandó su currículum.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u4-mensetsu"
+  },
+  {
+   "id": "6711130a22",
+   "es": "¿A qué hora tiene que llegar Carlos a la empresa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u4-mensetsu"
+  },
+  {
+   "id": "8d7245b2a2",
+   "es": "Antes de la una y cincuenta.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u4-mensetsu"
+  },
+  {
+   "id": "ef66b8101b",
+   "es": "A las dos en punto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "512c6dcea8",
+   "es": "Antes de la una.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c1210a0346",
+   "es": "A las dos y media.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ef38ef5b56",
+   "es": "La entrevista es a las dos (2時 から), pero el correo dice «1時 50分 まで に かいしゃ に 来なければ なりません».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u4-mensetsu"
+  },
+  {
+   "id": "d892ff1052",
+   "es": "¿Qué tiene que llevar Carlos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u4-mensetsu"
+  },
+  {
+   "id": "dee3d3d3c3",
+   "es": "Un bolígrafo, porque hay un examen de japonés.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u4-mensetsu"
+  },
+  {
+   "id": "c4685d850a",
+   "es": "Otra copia de su currículum.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d9135618bb",
+   "es": "Una foto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9ac490aaf6",
+   "es": "Un diccionario.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7739f98f45",
+   "es": "El currículum ya lo tienen (もう いちど ださなくても いい です); hay un examen de japonés, así que «ペン を わすれないで ください».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u4-mensetsu"
+  },
+  {
+   "id": "a0648d88a9",
+   "es": "Tengo que enviar el currículum por correo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "りれきしょ を メール で おくらなければ なりません"
+  },
+  {
+   "id": "85c0c9b191",
+   "es": "¿Adónde vas de viaje de trabajo? (Responde: voy a Osaka.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "しゅっちょう で どこ へ 行きます か？"
+  },
+  {
+   "id": "c315a8b0e8",
+   "es": "もう 行かなきゃ！",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "361acdd01a",
+   "es": "Usar 〜なきゃ entre amigos y entender textos sobre el trabajo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "010223a0d7",
+   "es": "Entre amigos y en familia, 〜なければ なりません se acorta a 〜なきゃ y la frase termina ahí: 行かなきゃ (tengo que ir), かかなきゃ (tengo que escribirlo). Lo mismo pasa con 〜なくても いい: sin です (行かなくても いい). Con la jefa o con clientes, sigue con なければ なりません y です.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7398ef4f4a",
+   "es": "Puedes decir lo que tienes que hacer en estilo llano con 〜なきゃ.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8003da16fa",
+   "es": "Puedes entender una conversación y una agenda sobre el trabajo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3783155c7e",
+   "es": "Ya son las nueve. ¡Tengo que apurarme!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "もう 9時 だ。 いそがなきゃ！"
+  },
+  {
+   "id": "de9bb1fb9c",
+   "es": "Entre amigos, いそがなければ なりません se acorta a いそがなきゃ.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "いそがなきゃ"
+  },
+  {
+   "id": "8c85d4adbd",
+   "es": "Sakura llama por teléfono a su amigo Kenta, que sigue en la oficina a las nueve de la noche.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u4-zangyou"
+  },
+  {
+   "id": "5bd77ede5b",
+   "es": "¿Por qué Kenta hace horas extra hoy?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u4-zangyou"
+  },
+  {
+   "id": "1837a84f02",
+   "es": "Porque mañana por la mañana vence el plazo del informe.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u4-zangyou"
+  },
+  {
+   "id": "b422fb22ef",
+   "es": "Porque su jefe se enojó.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ca7b8e60c6",
+   "es": "Porque quiere ganar más dinero.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "af4a8784ff",
+   "es": "Porque mañana tiene una entrevista.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "40b5ee9dcb",
+   "es": "Kenta dice «しめきり が あした の あさ だ から、 この ほうこく を かかなきゃ».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u4-zangyou"
+  },
+  {
+   "id": "0de7903902",
+   "es": "¿Qué dice Kenta de su trabajo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u4-zangyou"
+  },
+  {
+   "id": "dee05bb118",
+   "es": "Que el sueldo no es muy bueno, pero el trabajo es interesante.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u4-zangyou"
+  },
+  {
+   "id": "567cd55eb0",
+   "es": "Que el sueldo es muy bueno.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b8d6b93b9a",
+   "es": "Que el trabajo es aburrido.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "135c5df704",
+   "es": "Que quiere dejar la empresa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "982e5ccc80",
+   "es": "A «きゅうりょう は いい の？» responde «ううん、 あまり よくない。 でも、 しごと は おもしろい よ».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u4-zangyou"
+  },
+  {
+   "id": "a513735d4a",
+   "es": "¿Qué van a hacer mañana Sakura y Kenta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u4-zangyou"
+  },
+  {
+   "id": "948986de7a",
+   "es": "Comer juntos, porque Kenta no tiene que ir a la empresa.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u4-zangyou"
+  },
+  {
+   "id": "bb2fa606a6",
+   "es": "Ir juntos a la empresa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "524f3e8eca",
+   "es": "Trabajar en el informe.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4d3451317d",
+   "es": "Nada: Kenta trabaja.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "340cea33fe",
+   "es": "Kenta no tiene que ir (かいしゃ に 行かなくても いい) y Sakura propone «あした いっしょに ごはん を 食べよう».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u4-zangyou"
+  },
+  {
+   "id": "7522b18697",
+   "es": "Luis anota en su agenda un viaje de trabajo a Fukuoka.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u4-shutchou"
+  },
+  {
+   "id": "8841f413d0",
+   "es": "¿Cómo viaja Luis a Fukuoka?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u4-shutchou"
+  },
+  {
+   "id": "267608af40",
+   "es": "En avión, el lunes a las ocho de la mañana.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u4-shutchou"
+  },
+  {
+   "id": "3b8538fffa",
+   "es": "En tren, el lunes por la tarde.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e8b3c28832",
+   "es": "En avión, el martes a las diez.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "653ce15801",
+   "es": "En autobús, el lunes de noche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7230b0c863",
+   "es": "La agenda dice «げつようび、 あさ 8時 の ひこうき で 福岡 へ 行きます». El martes a las diez vuelve a Tokio.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u4-shutchou"
+  },
+  {
+   "id": "3668662234",
+   "es": "¿Qué tiene que hacer Luis después de volver?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u4-shutchou"
+  },
+  {
+   "id": "3c7364b323",
+   "es": "Informar a su jefe sobre el viaje y entregar los documentos antes del miércoles.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u4-shutchou"
+  },
+  {
+   "id": "fef214cbe9",
+   "es": "Cenar con los clientes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "61574eab54",
+   "es": "Volver a Fukuoka el miércoles.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "52f792520f",
+   "es": "Hacer una entrevista de trabajo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c2dfc038ad",
+   "es": "Al volver, «じょうし に しゅっちょう の ほうこく を しなければ なりません» y los documentos van «すいようび まで に».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u4-shutchou"
+  },
+  {
+   "id": "71c4f6e375",
+   "es": "Hoy tengo que escribir el informe.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "きょう は ほうこく を かかなきゃ"
+  },
+  {
+   "id": "3d8f177861",
+   "es": "Hoy tengo que entregar el informe. (a un amigo)",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "きょう ほうこく を ださなきゃ。"
+  },
+  {
+   "id": "54d973e99a",
+   "es": "¿Mañana también vas a la empresa? (Responde como entre amigos: no, no hace falta ir.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あした も かいしゃ に 行く の？"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.b1-u4-kaigi": {
+   "setting": "La jefa Tanaka habla con Luis el día antes de una reunión con clientes.",
+   "lines": [
+    "田中: ルイス さん、 あした の 会議 の しりょう は もう できました か？",
+    "ルイス: すみません、 まだ です。 きょう の 5時 まで に つくります。",
+    "田中: そう です か。 あした は おきゃくさん が 4にん 来ます。",
+    "田中: だから、 しりょう は あさ 9時 まで に わたし に だして ください。",
+    "ルイス: わかりました。 スペイン語 の しりょう も つくらなければ なりません か？",
+    "田中: いいえ、 おきゃくさん は 日本語 が わかります から、 つくらなくても いい です よ。",
+    "ルイス: よかった です。 じゃあ、 いそいで つくります。"
+   ]
+  },
+  "ja.stim.b1-u4-mensetsu": {
+   "setting": "Carlos recibe un correo de una empresa a la que mandó su currículum.",
+   "lines": [
+    "カルロス さん、 りれきしょ を ありがとう ございます。",
+    "めんせつ は らいしゅう の かようび、 2時 から です。",
+    "1時 50分 まで に かいしゃ に 来なければ なりません。",
+    "りれきしょ は もう もらいました から、 もう いちど ださなくても いい です。",
+    "めんせつ の あと で、 日本語 の しけん が あります。",
+    "ですから、 ペン を わすれないで ください。",
+    "めんせつ は ぜんぶ 日本語 です。 がんばって ください。"
+   ]
+  },
+  "ja.stim.b1-u4-zangyou": {
+   "setting": "Sakura llama por teléfono a su amigo Kenta, que sigue en la oficina a las nueve de la noche.",
+   "lines": [
+    "さくら: けんた、 きょう も ざんぎょう？",
+    "けんた: うん。 しめきり が あした の あさ だ から、 この ほうこく を かかなきゃ。",
+    "さくら: たいへん だ ね。 きゅうりょう は いい の？",
+    "けんた: ううん、 あまり よくない。 でも、 しごと は おもしろい よ。",
+    "さくら: あした は やすみ でしょう？",
+    "けんた: うん、 あした は かいしゃ に 行かなくても いい。 だから、 きょう は がんばらなきゃ。",
+    "さくら: じゃあ、 あした いっしょに ごはん を 食べよう！",
+    "けんた: うん、 いい ね！"
+   ]
+  },
+  "ja.stim.b1-u4-shutchou": {
+   "setting": "Luis anota en su agenda un viaje de trabajo a Fukuoka.",
+   "lines": [
+    "げつようび、 あさ 8時 の ひこうき で 福岡 へ 行きます。",
+    "2時 から おきゃくさん の かいしゃ で 会議 が あります。",
+    "よる は おきゃくさん と いっしょに ごはん を 食べます。",
+    "かようび、 10時 に 東京 に かえります。",
+    "かえった あと で、 じょうし に しゅっちょう の ほうこく を しなければ なりません。",
+    "しゅっちょう の しりょう は すいようび まで に だします。"
+   ]
+  }
+ }
+}

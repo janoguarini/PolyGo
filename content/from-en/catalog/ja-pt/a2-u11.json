@@ -1,0 +1,1331 @@
+{
+ "unit": "a2-u11",
+ "level": "A2",
+ "titleTarget": "プレゼントを もらいました",
+ "strings": [
+  {
+   "id": "3099447aa1",
+   "es": "Regalos y favores",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "プレゼントを もらいました"
+  },
+  {
+   "id": "9706f2b68b",
+   "es": "Dar, recibir y regalar (あげます, もらいます, くれます), hacer y pedir favores con la forma て, prestar y devolver cosas, y felicitar y agradecer como en Japón.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "b80bf57317",
+   "es": "Puedes contar quién le dio qué a quién, agradecer un favor, pedir algo prestado y felicitar a alguien.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "521eac4bb4",
+   "es": "あげます · もらいます · くれます (y con la forma て)",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "07e5417d9d",
+   "es": "Los tres significan «dar / recibir», pero cambian según la dirección. あげます: yo (u otra persona) le doy algo a otro: わたし は さくら さん に はな を あげました. もらいます: el que recibe es el sujeto y quien da lleva に: さくら さん に ケーキ を もらいました. くれます: alguien me da a mí (o a alguien de mi familia o grupo): さくら さん が ケーキ を くれました. Nunca se usa あげます hacia mí. Con la forma て hablan de favores: おしえて あげます (le enseño), おしえて もらいます (alguien me enseña, porque se lo pedí), おしえて くれます (alguien me enseña).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "7df54fbee3",
+   "es": "Le regalé flores a Sakura.",
+   "kinds": [
+    "example"
+   ],
+   "target": "わたし は さくら さん に はな を あげました。"
+  },
+  {
+   "id": "0e7e3d1c0d",
+   "es": "Recibí una torta de Sakura.",
+   "kinds": [
+    "example"
+   ],
+   "target": "さくら さん に ケーキ を もらいました。"
+  },
+  {
+   "id": "ad3de5507e",
+   "es": "Sakura me hizo una torta.",
+   "kinds": [
+    "example"
+   ],
+   "target": "さくら さん が ケーキ を つくって くれました。"
+  },
+  {
+   "id": "a01cc3e844",
+   "es": "dar, regalar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "あげます"
+  },
+  {
+   "id": "e78523ff55",
+   "es": "regalar",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "あげます"
+  },
+  {
+   "id": "5d9c970dcd",
+   "es": "dar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "あげます"
+  },
+  {
+   "id": "f59ea486ce",
+   "es": "Le regalé flores a mi amigo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "わたし は ともだち に はな を あげました。"
+  },
+  {
+   "id": "74d137a723",
+   "es": "recibir",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "もらいます"
+  },
+  {
+   "id": "e45db0e2b1",
+   "es": "Recibí un reloj de mi padre.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "ちち に とけい を もらいました。"
+  },
+  {
+   "id": "b0090053bf",
+   "es": "darme",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "くれます"
+  },
+  {
+   "id": "4e53a95f90",
+   "es": "regalarme",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "くれます"
+  },
+  {
+   "id": "56f2bb288d",
+   "es": "Un amigo me regaló dulces.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "ともだち が わたし に おかし を くれました。"
+  },
+  {
+   "id": "1a78c2c9d1",
+   "es": "regalo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "プレゼント"
+  },
+  {
+   "id": "9508b0c1e5",
+   "es": "presente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "プレゼント"
+  },
+  {
+   "id": "9091d28e1b",
+   "es": "Recibí un regalo de cumpleaños.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "たんじょうび に プレゼント を もらいました。"
+  },
+  {
+   "id": "1aedac41cf",
+   "es": "flor",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "はな"
+  },
+  {
+   "id": "810c4dc129",
+   "es": "flores",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "はな"
+  },
+  {
+   "id": "ba4d7a14dd",
+   "es": "Le regalo flores a mi madre.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "はは に はな を あげます。"
+  },
+  {
+   "id": "3aac657e22",
+   "es": "dulces, golosinas",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "おかし"
+  },
+  {
+   "id": "5e72253738",
+   "es": "dulces",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "おかし"
+  },
+  {
+   "id": "9714689d8e",
+   "es": "golosinas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "おかし"
+  },
+  {
+   "id": "94081a97dd",
+   "es": "A los niños les gustan los dulces.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "こども は おかし が すき です。"
+  },
+  {
+   "id": "055fbcbe7b",
+   "es": "torta",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "ケーキ"
+  },
+  {
+   "id": "1a3a22660f",
+   "es": "pastel",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ケーキ"
+  },
+  {
+   "id": "64b6eb4f5b",
+   "es": "tarta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ケーキ"
+  },
+  {
+   "id": "f011bde76b",
+   "es": "pastel (torta)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ケーキ"
+  },
+  {
+   "id": "e3b9c8153c",
+   "es": "Comí torta en mi cumpleaños.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "たんじょうび に ケーキ を 食べました。"
+  },
+  {
+   "id": "2a54933cbc",
+   "es": "prestar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "かします"
+  },
+  {
+   "id": "8ca5160a7f",
+   "es": "Le presté un libro a un amigo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ともだち に 本 を かしました。"
+  },
+  {
+   "id": "ea9aebfddb",
+   "es": "pedir prestado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "かります"
+  },
+  {
+   "id": "c2a655170c",
+   "es": "tomar prestado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "かります"
+  },
+  {
+   "id": "510415f7bb",
+   "es": "Saqué un libro prestado de la biblioteca.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "としょかん で 本 を かりました。"
+  },
+  {
+   "id": "509fa5619e",
+   "es": "devolver",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "かえします"
+  },
+  {
+   "id": "ffca5c65a4",
+   "es": "Mañana devuelvo el libro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あした 本 を かえします。"
+  },
+  {
+   "id": "4ed33f9103",
+   "es": "enviar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "おくります"
+  },
+  {
+   "id": "287aff41e1",
+   "es": "mandar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "おくります"
+  },
+  {
+   "id": "4fde8448e5",
+   "es": "Le envié un mail a mi madre.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "はは に メール を おくりました。"
+  },
+  {
+   "id": "6753976901",
+   "es": "contento, feliz",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "うれしい"
+  },
+  {
+   "id": "0e02f47425",
+   "es": "contento",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "うれしい"
+  },
+  {
+   "id": "9f1bd57ca8",
+   "es": "feliz",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "うれしい"
+  },
+  {
+   "id": "80dbfc87f5",
+   "es": "alegre",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "うれしい"
+  },
+  {
+   "id": "37a8609376",
+   "es": "Recibí un regalo y estoy muy contento.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "プレゼント を もらって、 とても うれしい です。"
+  },
+  {
+   "id": "fb41f5dd94",
+   "es": "agradecimiento",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "おれい"
+  },
+  {
+   "id": "a2265b28c8",
+   "es": "agradecimientos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "おれい"
+  },
+  {
+   "id": "e7d234167c",
+   "es": "Escribí una carta de agradecimiento.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "おれい の てがみ を かきました。"
+  },
+  {
+   "id": "a26260843b",
+   "es": "Navidad",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "クリスマス"
+  },
+  {
+   "id": "d815413cc4",
+   "es": "En Japón se come torta en Navidad.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "日本 で は クリスマス に ケーキ を 食べます。"
+  },
+  {
+   "id": "9794f28eca",
+   "es": "¡felicidades!",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "おめでとう"
+  },
+  {
+   "id": "d925b67ade",
+   "es": "¡felicitaciones!",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "おめでとう"
+  },
+  {
+   "id": "ced713856b",
+   "es": "¡Feliz cumpleaños!",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "たんじょうび おめでとう！"
+  },
+  {
+   "id": "ceeda0e109",
+   "es": "alguien",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "だれか"
+  },
+  {
+   "id": "f3ac3be9f6",
+   "es": "Que alguien me preste un bolígrafo, por favor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "だれか ペン を かして ください。"
+  },
+  {
+   "id": "835763739a",
+   "es": "あげます",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8d439cde7b",
+   "es": "Decir qué le regalas a alguien con あげます.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a761321540",
+   "es": "あげます es «dar, regalar» hacia otra persona: el que da lleva は (o が), el que recibe lleva に y la cosa, を: わたし は はは に はな を あげます. Sirve para «yo le doy» y para «alguien le da a otro», pero nunca para «me dan a mí» (eso es くれます, en la próxima lección).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a069226262",
+   "es": "Kenta le regaló dulces a Yui.",
+   "kinds": [
+    "example"
+   ],
+   "target": "けんた さん は ゆい さん に おかし を あげました。"
+  },
+  {
+   "id": "1e99d68ad4",
+   "es": "Puedes decir qué le regalas a alguien con に y あげます.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "08bb97fa76",
+   "es": "Puedes nombrar regalos: プレゼント, はな, おかし.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a50d5e2ea5",
+   "es": "¿Qué significa «あげます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "087c923704",
+   "es": "Le regalé dulces a mi amigo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "わたし は ともだち に おかし を あげました。"
+  },
+  {
+   "id": "fb853ebb2b",
+   "es": "La persona que recibe lleva に: ともだち に あげます.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "に"
+  },
+  {
+   "id": "79c3dc2c96",
+   "es": "Kenta le regaló flores a Yui.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "けんた さん は ゆい さん に はな を あげました"
+  },
+  {
+   "id": "11ba3aee22",
+   "es": "Le regalé un libro a mi amigo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "わたし は ともだち に 本 を あげました。"
+  },
+  {
+   "id": "abcb452bee",
+   "es": "¿Le vas a regalar flores a tu madre por su cumpleaños? (Responde que sí, que le regalas flores.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "おかあさん の たんじょうび に はな を あげます か？"
+  },
+  {
+   "id": "c656caa5e5",
+   "es": "もらいます y くれます",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "97d64923a0",
+   "es": "Contar qué recibiste y quién te lo dio.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5c28e0deca",
+   "es": "もらいます es «recibir»: el que recibe es el sujeto y quien da lleva に (o から): ちち に とけい を もらいました. くれます es «darme»: alguien me da algo a mí (o a alguien de mi familia): ちち が とけい を くれました. Las dos frases cuentan lo mismo desde dos lados. Hacia mí nunca se usa あげます.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "dcf9f4059b",
+   "es": "Mi padre me regaló un reloj.",
+   "kinds": [
+    "example"
+   ],
+   "target": "ちち が とけい を くれました。"
+  },
+  {
+   "id": "9f4bd5293b",
+   "es": "Puedes decir qué recibiste con もらいます.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c8bc8b3aa5",
+   "es": "Puedes decir quién te dio algo con くれます.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "65a87f50ee",
+   "es": "¿Qué significa «もらいます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "65ec972eb0",
+   "es": "¿Qué significa «くれます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ed12822773",
+   "es": "Cuando alguien me da algo a mí, se usa くれます: ともだち が くれました. あげます va hacia otra persona y もらいます se dice desde el que recibe.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "くれました"
+  },
+  {
+   "id": "fa80c3eda0",
+   "es": "Recibí un regalo de Sakura.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "わたし は さくら さん に プレゼント を もらいました。"
+  },
+  {
+   "id": "f28f2e45b8",
+   "es": "Con もらいます, la persona que da lleva に (o から): さくら さん に もらいました.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "に"
+  },
+  {
+   "id": "b8f0482371",
+   "es": "Recibí flores de mi madre.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "はは に はな を もらいました。"
+  },
+  {
+   "id": "0f88405f1e",
+   "es": "¿Recibiste regalos en Navidad? (Responde que sí, que tu padre te regaló un reloj.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "クリスマス に プレゼント を もらいました か？"
+  },
+  {
+   "id": "6fcbda4d47",
+   "es": "つくって くれました",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7e04d67f17",
+   "es": "Hablar de favores con て あげます, て もらいます y て くれます.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d9207bbe4f",
+   "es": "Con la forma て, あげます, もらいます y くれます hablan de favores, con la misma dirección: いもうと に 日本語 を おしえて あげました (le enseñé japonés a mi hermana); ともだち に しゃしん を とって もらいました (le pedí a un amigo que me sacara una foto); はは が ケーキ を つくって くれました (mi madre me hizo una torta). Ojo: decirle a alguien «て あげます» a la cara puede sonar a «te hago el favor»; con くれます y もらいます, en cambio, muestras agradecimiento.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "35011d4e00",
+   "es": "Un amigo me sacó una foto (se lo pedí).",
+   "kinds": [
+    "example"
+   ],
+   "target": "ともだち に しゃしん を とって もらいました。"
+  },
+  {
+   "id": "fea1ab079f",
+   "es": "Puedes agradecer un favor con forma て + くれました.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1ff3868910",
+   "es": "Puedes contar favores con て あげます y て もらいます.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fcde1b4a18",
+   "es": "¿Qué significa «おくります»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "409e46aeed",
+   "es": "Mi madre me hizo una torta.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "はは が ケーキ を つくって くれました。"
+  },
+  {
+   "id": "0c8cfeb28e",
+   "es": "Alguien hace algo por mí: forma て + くれます (つくって くれました).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "くれました"
+  },
+  {
+   "id": "42fafbe3b8",
+   "es": "Le pedí a un amigo que me sacara una foto (y me la sacó).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ともだち に しゃしん を とって もらいました。"
+  },
+  {
+   "id": "0bd3d0932b",
+   "es": "Persona + に + forma て + もらいます: recibo el favor de esa persona (ともだち に とって もらいました).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "もらいました"
+  },
+  {
+   "id": "e4c78e52d4",
+   "es": "Le enseñé japonés a mi hermana menor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "わたし は いもうと に 日本語 を おしえて あげました。"
+  },
+  {
+   "id": "96968c2173",
+   "es": "Yo hago el favor a otra persona: forma て + あげます.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "あげました"
+  },
+  {
+   "id": "ba23c1f37a",
+   "es": "me lo hizo",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "つくって くれました"
+  },
+  {
+   "id": "5673da5d6c",
+   "es": "le enseñé",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "おしえて あげました"
+  },
+  {
+   "id": "439c335abe",
+   "es": "me la sacó (se lo pedí)",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "とって もらいました"
+  },
+  {
+   "id": "74cbbc9add",
+   "es": "Mi amigo me enseñó japonés.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "ともだち が 日本語 を おしえて くれました。"
+  },
+  {
+   "id": "1e1260ec8e",
+   "es": "¿Quién te hizo la torta de cumpleaños? (Responde: me la hizo mi madre.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "たんじょうび に だれ が ケーキ を つくって くれました か？"
+  },
+  {
+   "id": "a1d300778a",
+   "es": "かして ください",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "92dc7bf43e",
+   "es": "Prestar, pedir prestado y devolver.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0ebaf5936f",
+   "es": "かします es «prestar» (lo doy por un tiempo): ともだち に 本 を かします. かります es «pedir prestado, tomar prestado»: ともだち に 本 を かります, としょかん で 本 を かります. かえします es «devolver». Para pedir algo: かして ください (préstame, por favor). だれか es «alguien»: だれか かさ を かして ください.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4d576391c8",
+   "es": "Préstame un bolígrafo, por favor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "ペン を かして ください。"
+  },
+  {
+   "id": "663d8ff28e",
+   "es": "Puedes pedir algo prestado con かして ください.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "363d3d031a",
+   "es": "Puedes decir cuándo devuelves algo con かえします.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4bad176dd0",
+   "es": "¿Qué significa «かします»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "82d0e16269",
+   "es": "¿Qué significa «かります»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1c5bb5d806",
+   "es": "Disculpa, préstame un bolígrafo, por favor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "すみません、 ペン を かして ください。"
+  },
+  {
+   "id": "ef93ee9aee",
+   "es": "Para pedir que te presten algo: かして ください (forma て de かします). かりて ください sería «pídelo prestado».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "かして"
+  },
+  {
+   "id": "4e3d6ca287",
+   "es": "En la biblioteca tú tomas el libro prestado: かります.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "かりました"
+  },
+  {
+   "id": "2924970805",
+   "es": "Llueve y Kenta no tiene paraguas.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a2-u11-kasa"
+  },
+  {
+   "id": "61dfc4122d",
+   "es": "¿Qué le presta Yui a Kenta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u11-kasa"
+  },
+  {
+   "id": "917730c626",
+   "es": "Un paraguas.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u11-kasa"
+  },
+  {
+   "id": "37a7b721f7",
+   "es": "Un celular.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "937d645016",
+   "es": "Dinero.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "24848c417b",
+   "es": "Kenta no tiene paraguas y Yui le ofrece el suyo: «わたし の かさ を かしましょう か？».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u11-kasa"
+  },
+  {
+   "id": "81850744e6",
+   "es": "¿Cuándo va a devolverlo Kenta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u11-kasa"
+  },
+  {
+   "id": "7505a0b793",
+   "es": "La semana que viene.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u11-kasa"
+  },
+  {
+   "id": "c77badc05c",
+   "es": "Mañana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9fb4fb83d6",
+   "es": "Hoy a la noche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1e3fdcccf3",
+   "es": "El fin de semana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "816d819d25",
+   "es": "Kenta quería devolverlo mañana, pero Yui está ocupada y le dice «らいしゅう で いい です よ»; él responde «らいしゅう かえします».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u11-kasa"
+  },
+  {
+   "id": "05eaae4271",
+   "es": "Que alguien me preste un paraguas, por favor.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "だれか かさ を かして ください。"
+  },
+  {
+   "id": "ae08646700",
+   "es": "¿Devuelves este libro mañana? (Responde que sí, que lo devuelves mañana.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "この 本 を あした かえします か？"
+  },
+  {
+   "id": "c2ff178b85",
+   "es": "おめでとう！",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2064224887",
+   "es": "Felicitar, agradecer y entender cómo se regala en Japón.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6081789ed3",
+   "es": "Para felicitar: おめでとう (con ございます, más cortés): たんじょうび おめでとう ございます. Al recibir un regalo, en Japón es común dar una おかえし (un regalo de vuelta, más sencillo) o hacer una おれい (un agradecimiento: unas palabras, un mensaje o un detalle). Al volver de un viaje se llevan おみやげ, casi siempre dulces, para la familia y los compañeros. Y para decir que no con cortesía, no se dice いいえ de golpe: se deja la frase sin terminar, すみません、 あした は ちょっと…",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "29ea129343",
+   "es": "Le di dulces para agradecerle.",
+   "kinds": [
+    "example"
+   ],
+   "target": "おれい に おかし を あげました。"
+  },
+  {
+   "id": "167557d3c0",
+   "es": "Puedes felicitar a alguien con おめでとう.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6a1f729b90",
+   "es": "Puedes agradecer un regalo y decir que no con cortesía.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4c29c0fcea",
+   "es": "¿Qué significa «おめでとう»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9b1450c93e",
+   "es": "¡gracias!",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fbb5e21669",
+   "es": "¡disculpe!",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d844ac4435",
+   "es": "¡hasta luego!",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d9ceafccf6",
+   "es": "Sakura le da un regalo de cumpleaños a María.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a2-u11-tanjoubi"
+  },
+  {
+   "id": "1b2e1ed2c4",
+   "es": "¿Quién hizo la torta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u11-tanjoubi"
+  },
+  {
+   "id": "4d137b9ecd",
+   "es": "Kenta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "54afa0b1fc",
+   "es": "La compraron en una tienda.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3c8888ede7",
+   "es": "Sakura dice «ケーキ は わたし が つくりました».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u11-tanjoubi"
+  },
+  {
+   "id": "5e51b6368a",
+   "es": "¿Qué va a hacer María?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u11-tanjoubi"
+  },
+  {
+   "id": "f0de66d7bf",
+   "es": "Mandarle a Kenta un mensaje para agradecerle.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u11-tanjoubi"
+  },
+  {
+   "id": "812d846582",
+   "es": "Comprarle flores a Kenta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "93f26f266d",
+   "es": "Devolverle el regalo a Sakura.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "860b10f80f",
+   "es": "Hacerle una torta a Kenta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6e3795e1c5",
+   "es": "Kenta compró las flores, y María dice «けんた さん に も おれい の メール を おくります».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u11-tanjoubi"
+  },
+  {
+   "id": "1249086899",
+   "es": "Un texto breve sobre los regalos en Japón.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a2-u11-omiyage"
+  },
+  {
+   "id": "a651b63ad5",
+   "es": "Según el texto, ¿qué hacen en Japón al ir de viaje?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u11-omiyage"
+  },
+  {
+   "id": "8c69ab18a9",
+   "es": "Compran recuerdos y les regalan dulces a los compañeros y amigos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u11-omiyage"
+  },
+  {
+   "id": "58e9d52b0a",
+   "es": "Les mandan fotos a sus amigos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0bd4c3a967",
+   "es": "Les piden dinero prestado a sus amigos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f447cf5501",
+   "es": "Les regalan flores a sus padres.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ac610b33c3",
+   "es": "El texto dice que al viajar compran おみやげ y les dan おかし a los compañeros de trabajo y a los amigos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u11-omiyage"
+  },
+  {
+   "id": "5dcbbe4a83",
+   "es": "¿Qué se hace al recibir un regalo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u11-omiyage"
+  },
+  {
+   "id": "81d7a0dd15",
+   "es": "Se da un regalo de vuelta que no sea caro.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u11-omiyage"
+  },
+  {
+   "id": "e6ce030b6b",
+   "es": "Se devuelve el regalo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "413cffc1f3",
+   "es": "Se come una torta en familia.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bb700aeb03",
+   "es": "Se manda una carta larga.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a1ce4376c9",
+   "es": "Dice «プレゼント を もらったら、 おかえし を します» y que la おかえし son dulces no muy caros (たかくない おかし). La torta en familia es en Navidad.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u11-omiyage"
+  },
+  {
+   "id": "c406f0d549",
+   "es": "¿Vamos juntos? — Lo siento, mañana es un poco…",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "いっしょに 行きません か？ — すみません、 あした は ちょっと…"
+  },
+  {
+   "id": "657338e575",
+   "es": "Para decir que no con cortesía, se deja la frase sin terminar: あした は ちょっと… (mañana es un poco…). El otro entiende que no puedes.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ちょっと"
+  },
+  {
+   "id": "100c9f28ed",
+   "es": "Le di dulces como agradecimiento.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "おれい に おかし を あげました。"
+  },
+  {
+   "id": "44a0a80318",
+   "es": "おれい に = «como agradecimiento, para agradecer».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "に"
+  },
+  {
+   "id": "632d436e72",
+   "es": "Toma, es un regalo. (Responde: ¡Muchas gracias! Estoy muy contento.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "これ、 プレゼント です。"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.a2-u11-kasa": {
+   "setting": "Llueve y Kenta no tiene paraguas.",
+   "lines": [
+    "けんた: あめ が ふって います ね。 かさ が ありません。",
+    "ゆい: わたし の かさ を かしましょう か？ ふたつ あります から。",
+    "けんた: いい です か？ ありがとう ございます。 あした かえします。",
+    "ゆい: はい。 あした は いそがしい ので、 らいしゅう で いい です よ。",
+    "けんた: じゃあ、 らいしゅう かえします。 ほんとうに ありがとう ございます。"
+   ]
+  },
+  "ja.stim.a2-u11-tanjoubi": {
+   "setting": "Sakura le da un regalo de cumpleaños a María.",
+   "lines": [
+    "さくら: マリア さん、 たんじょうび おめでとう！ これ、 プレゼント です。",
+    "マリア: ありがとう ございます！ とても うれしい です。 あけて も いい です か？",
+    "さくら: はい、 あけて ください。 ケーキ と はな です。 ケーキ は わたし が つくりました。",
+    "マリア: ほんとう です か？ いっしょに 食べましょう！",
+    "さくら: はな は けんた さん が かって くれました。",
+    "マリア: そう です か。 けんた さん に も おれい の メール を おくります。"
+   ]
+  },
+  "ja.stim.a2-u11-omiyage": {
+   "setting": "Un texto breve sobre los regalos en Japón.",
+   "lines": [
+    "日本 で は りょこう に 行ったら、 おみやげ を かいます。",
+    "しごと の ひと と ともだち に おかし を あげます。",
+    "プレゼント を もらったら、 おかえし を します。",
+    "おかえし に は、 たかくない おかし を あげます。",
+    "クリスマス に は、 かぞく で ケーキ を 食べます。"
+   ]
+  }
+ }
+}

@@ -1,0 +1,1335 @@
+{
+ "unit": "a1-u01",
+ "level": "A1",
+ "titleTarget": "はじめまして",
+ "strings": [
+  {
+   "id": "f09b2f0644",
+   "es": "Saludos y presentaciones",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "はじめまして"
+  },
+  {
+   "id": "455131be52",
+   "es": "Saludar según la hora, agradecer y disculparse, presentarse con はじめまして y X は Y です. Cómo se lee el romaji: は suena wa.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "1440d51f95",
+   "es": "Puedes saludar según la hora del día, agradecer, disculparte, presentarte con tu nombre y despedirte.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "d8095a12f1",
+   "es": "X は Y です · さん",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "7de7a64920",
+   "es": "Para decir quién eres: わたし は + nombre + です («yo soy…»). は marca el tema de la frase y, aunque se escribe con la letra ha, se lee wa. です va siempre al final. Si ya se entiende de quién hablas, わたし se omite: 田中 です. さん va después del apellido o del nombre de otra persona (田中 さん: señor o señora Tanaka), nunca con tu propio nombre. En este curso el japonés se escribe con un espacio entre cada palabra para que puedas leer el romaji de cada una.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "9ad49cca5f",
+   "es": "Yo soy María.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "わたし は マリア です。"
+  },
+  {
+   "id": "cae91bfcf7",
+   "es": "Mucho gusto. Soy Tanaka.",
+   "kinds": [
+    "example"
+   ],
+   "target": "はじめまして。田中 です。"
+  },
+  {
+   "id": "58372d5735",
+   "es": "Hola, señora Suzuki.",
+   "kinds": [
+    "example"
+   ],
+   "target": "こんにちは、鈴木 さん。"
+  },
+  {
+   "id": "b221d9dbb0",
+   "es": "hola",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "こんにちは"
+  },
+  {
+   "id": "0de6a7102e",
+   "es": "buenas tardes",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "こんにちは"
+  },
+  {
+   "id": "4940fdd007",
+   "es": "buen día",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "こんにちは"
+  },
+  {
+   "id": "80a8544d97",
+   "es": "Hola, señor Tanaka.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "こんにちは、田中 さん。"
+  },
+  {
+   "id": "5ab4d7f1fc",
+   "es": "buenos días",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "おはよう ございます"
+  },
+  {
+   "id": "440d60099f",
+   "es": "Buenos días, señora Suzuki.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "おはよう ございます、鈴木 さん。"
+  },
+  {
+   "id": "444931423f",
+   "es": "buenas noches (al llegar)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "こんばんは"
+  },
+  {
+   "id": "8a8a20f3b3",
+   "es": "Buenas noches, señor Yamada.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "こんばんは、山田 さん。"
+  },
+  {
+   "id": "b21b0777c6",
+   "es": "adiós",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "さようなら"
+  },
+  {
+   "id": "a65c58f096",
+   "es": "Adiós, señora Satō.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "さようなら、佐藤 さん。"
+  },
+  {
+   "id": "a27f1c75b6",
+   "es": "muchas gracias",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ありがとう ございます"
+  },
+  {
+   "id": "3f8852329b",
+   "es": "gracias",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "ありがとう ございます"
+  },
+  {
+   "id": "55ede14675",
+   "es": "Muchísimas gracias.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "どうも ありがとう ございます。"
+  },
+  {
+   "id": "a0dfd1fd97",
+   "es": "disculpe",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "すみません"
+  },
+  {
+   "id": "7864ddcc9f",
+   "es": "perdón",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "すみません"
+  },
+  {
+   "id": "147d195cf8",
+   "es": "disculpa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "すみません"
+  },
+  {
+   "id": "c45c134225",
+   "es": "con permiso",
+   "kinds": [
+    "word.accepted",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "すみません"
+  },
+  {
+   "id": "4fd49ccd8e",
+   "es": "Disculpe, señor Tanaka.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "すみません、田中 さん。"
+  },
+  {
+   "id": "4f87498b67",
+   "es": "sí",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair",
+    "word.accepted"
+   ],
+   "target": "はい"
+  },
+  {
+   "id": "3ae3595923",
+   "es": "Sí, muchas gracias.",
+   "kinds": [
+    "word.example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "はい、ありがとう ございます。"
+  },
+  {
+   "id": "9390298f3f",
+   "es": "no",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair",
+    "word.accepted"
+   ],
+   "target": "いいえ"
+  },
+  {
+   "id": "847c9e5d00",
+   "es": "de nada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "いいえ"
+  },
+  {
+   "id": "62ca27e355",
+   "es": "—Muchas gracias. —De nada.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ありがとう ございます。— いいえ。"
+  },
+  {
+   "id": "e9058ab198",
+   "es": "yo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "わたし"
+  },
+  {
+   "id": "0bfe93928a",
+   "es": "nombre",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "なまえ"
+  },
+  {
+   "id": "0faac78368",
+   "es": "Me llamo Kenta.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "なまえ は けんた です。"
+  },
+  {
+   "id": "4d17c35987",
+   "es": "mucho gusto",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "はじめまして"
+  },
+  {
+   "id": "7ba55c25e9",
+   "es": "encantado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "はじめまして"
+  },
+  {
+   "id": "5b308c2d7d",
+   "es": "encantada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "はじめまして"
+  },
+  {
+   "id": "7847c415a6",
+   "es": "Mucho gusto, soy Carlos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "はじめまして、カルロス です。"
+  },
+  {
+   "id": "0f510bdb10",
+   "es": "encantado de conocerte",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "よろしく おねがいします"
+  },
+  {
+   "id": "86d2409821",
+   "es": "encantada de conocerte",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "よろしく おねがいします"
+  },
+  {
+   "id": "9748afaa90",
+   "es": "un placer",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "よろしく おねがいします"
+  },
+  {
+   "id": "c2a5d817f1",
+   "es": "Mucho gusto. Encantado de conocerte.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "はじめまして。よろしく おねがいします。"
+  },
+  {
+   "id": "2d1355e284",
+   "es": "señor, señora (después del nombre)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "さん"
+  },
+  {
+   "id": "d6fa37d7f5",
+   "es": "Hola, Sakura.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "こんにちは、さくら さん。"
+  },
+  {
+   "id": "eda181064d",
+   "es": "ser (es, soy)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "です"
+  },
+  {
+   "id": "f46015fefc",
+   "es": "Yo soy Ana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "わたし は アナ です。"
+  },
+  {
+   "id": "6c60d59c50",
+   "es": "hasta luego",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "じゃあ また"
+  },
+  {
+   "id": "12fd25d505",
+   "es": "nos vemos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "じゃあ また"
+  },
+  {
+   "id": "266dd25dac",
+   "es": "chao",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "じゃあ また"
+  },
+  {
+   "id": "8ab91816a9",
+   "es": "Hasta luego, Yui.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "じゃあ また、ゆい さん。"
+  },
+  {
+   "id": "f8356bbdb8",
+   "es": "que descanses",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "おやすみなさい"
+  },
+  {
+   "id": "5921609a93",
+   "es": "que duermas bien",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "おやすみなさい"
+  },
+  {
+   "id": "6694770150",
+   "es": "hasta mañana",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "おやすみなさい"
+  },
+  {
+   "id": "3c2eec93fc",
+   "es": "Que descanses, Kenta.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "おやすみなさい、けんた さん。"
+  },
+  {
+   "id": "9ffccced45",
+   "es": "partícula de tema",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "は"
+  },
+  {
+   "id": "9a94378b49",
+   "es": "Yo soy Satō.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "わたし は 佐藤 です。"
+  },
+  {
+   "id": "00e5d3f8d3",
+   "es": "こんにちは: saludar según la hora",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a76a470383",
+   "es": "Saludar por la mañana, durante el día y por la noche.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c16fe9d8f6",
+   "es": "おはよう ございます es «buenos días» (hasta media mañana); こんにちは, «hola», durante el día; こんばんは, «buenas noches» al llegar o al encontrarte con alguien de noche. En こんにちは y こんばんは la última letra es は y se lee wa. Entre amigos, おはよう solo, sin ございます. Para nombrar a otra persona se agrega さん después del apellido: 田中 さん (señor o señora Tanaka).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "edc670979e",
+   "es": "Puedes saludar con おはよう ございます, こんにちは o こんばんは según la hora.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b2f164fa13",
+   "es": "Puedes nombrar a otra persona con su apellido y さん.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5e79deac7e",
+   "es": "¿Qué significa «こんにちは»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c6c759a75e",
+   "es": "¿Qué significa «おはよう ございます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d2406c38fa",
+   "es": "¿Qué muestra la imagen?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fae62217be",
+   "es": "Une cada palabra con su significado",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "37d09b151a",
+   "es": "señor, señora",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "さん"
+  },
+  {
+   "id": "c20f2db3aa",
+   "es": "Escucha y elige lo que oyes",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "68e1933344",
+   "es": "Completa la frase",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "02221dbfb5",
+   "es": "Por la mañana se saluda con おはよう ございます.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "おはよう ございます"
+  },
+  {
+   "id": "f450413c6c",
+   "es": "さん va después del apellido, separado: 山田 さん.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "さん"
+  },
+  {
+   "id": "3d9c6f4f63",
+   "es": "Traduce al japonés",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d58a2016f2",
+   "es": "Buenas noches, señora Suzuki. (Al llegar.)",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "こんばんは、鈴木 さん。"
+  },
+  {
+   "id": "3df937b873",
+   "es": "ありがとう ございます, すみません",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1a1f3c89a9",
+   "es": "Agradecer, disculparse y responder sí o no.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "cba199584b",
+   "es": "ありがとう ございます es «muchas gracias»; con どうも delante, どうも ありがとう ございます, es todavía más amable. Entre amigos alcanza con ありがとう. すみません sirve para llamar a alguien («disculpe»), para pedir perdón y hasta para agradecer una molestia. はい es «sí» y いいえ, «no»; いいえ también es la respuesta modesta a un «gracias», como nuestro «de nada».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f25d687b91",
+   "es": "—Muchísimas gracias. —De nada.",
+   "kinds": [
+    "example"
+   ],
+   "target": "どうも ありがとう ございます。— いいえ。"
+  },
+  {
+   "id": "bf085238ca",
+   "es": "Puedes agradecer con ありがとう ございます y responder いいえ.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "984f852ad5",
+   "es": "Puedes llamar a alguien o disculparte con すみません, y decir はい o いいえ.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ea310390f7",
+   "es": "¿Qué significa «ありがとう ございます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8dbb1928ee",
+   "es": "¿Qué significa «すみません»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2395e49690",
+   "es": "すみません sirve para llamar la atención, pedir perdón y también agradecer una molestia.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "すみません"
+  },
+  {
+   "id": "94473c714f",
+   "es": "Escucha y responde",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "67951c8061",
+   "es": "Por la mañana, la señora Suzuki busca a su vecino, el señor Yamada, para agradecerle un favor.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u1-asa"
+  },
+  {
+   "id": "3f8b3eb4a9",
+   "es": "鈴木",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "ja.stim.a1-u1-asa"
+  },
+  {
+   "id": "5f34cd8399",
+   "es": "山田",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "ja.stim.a1-u1-asa"
+  },
+  {
+   "id": "3b9a4e16c1",
+   "es": "¿En qué momento del día hablan?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u1-asa"
+  },
+  {
+   "id": "e3e4f0efe0",
+   "es": "Por la mañana.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u1-asa"
+  },
+  {
+   "id": "d2e4459692",
+   "es": "Por la noche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "57e6b55b82",
+   "es": "Por la tarde.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "849b31ad18",
+   "es": "No se sabe.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "20851ab4df",
+   "es": "La señora Suzuki saluda con «おはよう ございます», que se dice por la mañana.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u1-asa"
+  },
+  {
+   "id": "27e9612c8c",
+   "es": "¿Qué le responde el señor Yamada al «gracias»?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u1-asa"
+  },
+  {
+   "id": "e65e97e9a4",
+   "es": "Que no es nada.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u1-asa"
+  },
+  {
+   "id": "3c9a598018",
+   "es": "Que sí, gracias.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bf3ec25833",
+   "es": "Que se va a dormir.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dfc80c724d",
+   "es": "Que lo disculpe.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7bcd9abed4",
+   "es": "Responde «いいえ»: después de un «gracias» equivale a «de nada».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u1-asa"
+  },
+  {
+   "id": "a602298fdd",
+   "es": "Responde en japonés",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4b53769afc",
+   "es": "Muchas gracias. (Responde con modestia: «no es nada».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ありがとう ございます。"
+  },
+  {
+   "id": "76b4de65f6",
+   "es": "わたし は マリア です",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "60be9eeb9c",
+   "es": "Decir tu nombre con X は Y です.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5ac1e184a7",
+   "es": "わたし は + nombre + です = «yo soy…». La partícula は se escribe con la letra ha pero se lee wa: watashi wa Maria desu. です va al final y en la conversación su u casi no se oye («des»). También puedes decir なまえ は + nombre + です («mi nombre es…»). Para preguntar el nombre con cortesía: おなまえ は？ (la お de adelante es de respeto). Con tu propio nombre nunca va さん.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1e37a96186",
+   "es": "¿Cómo te llamas? —Soy Kenta.",
+   "kinds": [
+    "example"
+   ],
+   "target": "おなまえ は？ — けんた です。"
+  },
+  {
+   "id": "8d8edbebde",
+   "es": "Puedes decir tu nombre con わたし は … です.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5d4342e9da",
+   "es": "Puedes preguntar el nombre con おなまえ は？ y sabes que は se lee wa.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fcca63b437",
+   "es": "¿Qué significa «わたし»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "28924b5a22",
+   "es": "¿Qué significa «なまえ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1267f5913f",
+   "es": "Yo soy Kenta.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "わたし は けんた です。"
+  },
+  {
+   "id": "274bad3d96",
+   "es": "は marca el tema y se lee wa, aunque se escribe con la letra ha.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "は"
+  },
+  {
+   "id": "734b051f76",
+   "es": "です va al final. Con tu propio nombre nunca se dice さん.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "です"
+  },
+  {
+   "id": "ea74947052",
+   "es": "Ordena las palabras",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2f0be0dfc8",
+   "es": "Yo soy Carlos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "わたし は カルロス です"
+  },
+  {
+   "id": "5743bc7ee7",
+   "es": "¿Cómo te llamas? (Responde que te llamas Ana.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "おなまえ は？"
+  },
+  {
+   "id": "b7cd76f65e",
+   "es": "Yo soy Yamada.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "わたし は 山田 です。"
+  },
+  {
+   "id": "1a7b00c205",
+   "es": "はじめまして",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "fdd215e5cf",
+   "es": "Presentarse al conocer a alguien.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7d9c5848bf",
+   "es": "Una presentación japonesa tiene tres partes: はじめまして (literalmente «por primera vez»: mucho gusto), el nombre (わたし は … です o solo … です) y よろしく おねがいします, que cierra la presentación: «encantado de conocerte, cuento contigo». La otra persona responde lo mismo. Al presentarse se suele hacer una pequeña reverencia.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d1a4efa5f6",
+   "es": "Mucho gusto. Soy Ana. Encantada de conocerte.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "はじめまして。わたし は アナ です。よろしく おねがいします。"
+  },
+  {
+   "id": "751f07df79",
+   "es": "Puedes presentarte con はじめまして, tu nombre y よろしく おねがいします.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d9f7349d0c",
+   "es": "Puedes responder a una presentación con よろしく おねがいします.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1089847923",
+   "es": "¿Qué significa «はじめまして»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b9ad3e708a",
+   "es": "¿Qué significa «よろしく おねがいします»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1e4867beaf",
+   "es": "Literalmente «te pido que me trates bien»; se dice al final de una presentación.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "よろしく おねがいします"
+  },
+  {
+   "id": "abb3cf5a9a",
+   "es": "Mucho gusto. Soy María. Encantada de conocerte.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "はじめまして。わたし は マリア です。よろしく おねがいします。"
+  },
+  {
+   "id": "36af2b354f",
+   "es": "Me llamo Sakura.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "なまえ は さくら です"
+  },
+  {
+   "id": "60b20cef87",
+   "es": "Dos personas se conocen en una reunión de trabajo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u1-hajimete"
+  },
+  {
+   "id": "1806496bcb",
+   "es": "田中",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "ja.stim.a1-u1-hajimete"
+  },
+  {
+   "id": "c9c663346f",
+   "es": "マリア",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "ja.stim.a1-u1-hajimete"
+  },
+  {
+   "id": "a69a0a18b7",
+   "es": "¿Cómo se llama la mujer?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u1-hajimete"
+  },
+  {
+   "id": "e38ffb518a",
+   "es": "María.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u1-hajimete"
+  },
+  {
+   "id": "ea478aba2e",
+   "es": "Tanaka.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b941a86403",
+   "es": "Sakura.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b26dec2cb0",
+   "es": "No lo dice.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f2acb70f7d",
+   "es": "Ella dice «わたし は マリア です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u1-hajimete"
+  },
+  {
+   "id": "4d3e29f202",
+   "es": "¿Qué se dicen los dos al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u1-hajimete"
+  },
+  {
+   "id": "b33ffbd263",
+   "es": "Que están encantados de conocerse.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u1-hajimete"
+  },
+  {
+   "id": "996ef39224",
+   "es": "Que ya se conocen.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1755ec1f11",
+   "es": "Que se van a dormir.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d33dbb2907",
+   "es": "Que se piden perdón.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "90324001d4",
+   "es": "Los dos dicen «よろしく おねがいします», la frase que cierra una presentación.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u1-hajimete"
+  },
+  {
+   "id": "01acd1ab5e",
+   "es": "Mucho gusto. Soy Yamada. (Preséntate: eres Carlos.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "はじめまして。山田 です。"
+  },
+  {
+   "id": "ea5dfb23fa",
+   "es": "じゃあ また: despedirse",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "444bc6545f",
+   "es": "Despedirse según la situación.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "db32e06819",
+   "es": "さようなら es «adiós», pero suena formal o definitivo: se usa con un profesor o con alguien que no vas a ver por un tiempo. Con amigos y compañeros es más común じゃあ また («hasta luego», «nos vemos»). おやすみなさい se dice de noche, antes de ir a dormir o al despedirse muy tarde: «que descanses». Para saludar de noche, en cambio, こんばんは.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c3d3feb380",
+   "es": "Puedes despedirte con さようなら, じゃあ また u おやすみなさい.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b8374ff874",
+   "es": "Puedes elegir entre こんばんは y おやすみなさい según llegues o te vayas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e861c833eb",
+   "es": "¿Qué significa «さようなら»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a5934135a7",
+   "es": "さようなら suena formal o definitivo; entre amigos se dice じゃあ また.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "さようなら"
+  },
+  {
+   "id": "c9b63c7bbe",
+   "es": "¿Qué significa «じゃあ また»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9e4a27efbc",
+   "es": "Lee y responde",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "aab5a9a7ed",
+   "es": "Un mensaje de Yui a su amiga Sakura.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u1-messeji"
+  },
+  {
+   "id": "6751022fe5",
+   "es": "¿Qué hace Yui en el mensaje?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u1-messeji"
+  },
+  {
+   "id": "0c0e2a6a17",
+   "es": "Le da las gracias a Sakura.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u1-messeji"
+  },
+  {
+   "id": "6fc8d29d53",
+   "es": "Le pide perdón a Sakura.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "44852f3a41",
+   "es": "Se presenta por primera vez.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "02fc66bbfd",
+   "es": "Le pregunta el nombre.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b0bf0ff3e6",
+   "es": "Escribe «どうも ありがとう ございます».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u1-messeji"
+  },
+  {
+   "id": "e6a91cd5de",
+   "es": "¿En qué momento del día escribe Yui?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u1-messeji"
+  },
+  {
+   "id": "d109fe1a46",
+   "es": "De noche.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u1-messeji"
+  },
+  {
+   "id": "55aecb2272",
+   "es": "De mañana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3fa1d9e2d0",
+   "es": "Al mediodía.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b219a81c23",
+   "es": "Saluda con «こんばんは» y se despide con «おやすみなさい».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u1-messeji"
+  },
+  {
+   "id": "4fa6d8aa9b",
+   "es": "Hasta luego.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "じゃあ また。"
+  },
+  {
+   "id": "f228df404e",
+   "es": "Adiós, señor Tanaka.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "さようなら、田中 さん。"
+  },
+  {
+   "id": "8aa5c3cc33",
+   "es": "Que descanses. (Responde lo mismo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "おやすみなさい。"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.a1-u1-asa": {
+   "setting": "Por la mañana, la señora Suzuki busca a su vecino, el señor Yamada, para agradecerle un favor.",
+   "lines": [
+    "鈴木: すみません。山田 さん？",
+    "山田: はい。",
+    "鈴木: おはよう ございます。どうも ありがとう ございます。",
+    "山田: いいえ。"
+   ]
+  },
+  "ja.stim.a1-u1-hajimete": {
+   "setting": "Dos personas se conocen en una reunión de trabajo.",
+   "lines": [
+    "田中: はじめまして。田中 です。",
+    "マリア: はじめまして。わたし は マリア です。",
+    "田中: マリア さん、よろしく おねがいします。",
+    "マリア: よろしく おねがいします。"
+   ]
+  },
+  "ja.stim.a1-u1-messeji": {
+   "setting": "Un mensaje de Yui a su amiga Sakura.",
+   "lines": [
+    "さくら さん、こんばんは。",
+    "どうも ありがとう ございます！",
+    "じゃあ また。",
+    "おやすみなさい。",
+    "ゆい"
+   ]
+  }
+ }
+}

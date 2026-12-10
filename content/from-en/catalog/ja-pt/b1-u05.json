@@ -1,0 +1,1499 @@
+{
+ "unit": "b1-u05",
+ "level": "B1",
+ "titleTarget": "しんかんせんで 行けば はやいです",
+ "strings": [
+  {
+   "id": "47d2e41a3c",
+   "es": "Viajar por Japón",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "しんかんせんで 行けば はやいです"
+  },
+  {
+   "id": "f269002d75",
+   "es": "Moverse por Japón: boletos y reservas, el tren bala, transbordos en el metro, posadas japonesas y el aeropuerto. Poner condiciones con 〜ば, hablar de un tema con なら y lamentar lo que no hiciste con 〜ば よかった.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "bb8d9a5178",
+   "es": "Puedes preguntar y explicar cómo llegar a un lugar, reservar transporte y alojamiento, poner condiciones con 〜ば y なら, y decir qué deberías haber hecho con 〜ば よかった.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "753191e32e",
+   "es": "〜ば · なら · 〜ば よかった",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "505a14a248",
+   "es": "Condicional ば: en los verbos godan, la u final pasa a e + ば (行く → 行けば, かう → かえば, のる → のれば); en los ichidan, る → れば (見る → 見れば, のりかえる → のりかえれば); する → すれば, 来る → 来れば. En los adjetivos -i, い → ければ (やすい → やすければ, いい → よければ). En negativo, ない → なければ (いそがなければ, si no te apuras). どう 〜ば いい です か？ pide un consejo (¿cómo debería…?). なら va después de un sustantivo, un adjetivo -na o la forma plana y significa «si se trata de…, si es así»: 京都 なら、 りょかん が いい です. 〜ば よかった lamenta lo que no hiciste: よやく すれば よかった (debería haber reservado).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "abb818c5da",
+   "es": "Si vas en tren bala, es rápido.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "しんかんせん で 行けば、 はやい です。"
+  },
+  {
+   "id": "40f0bed90d",
+   "es": "Si es Kioto, alójate en un ryokan.",
+   "kinds": [
+    "example"
+   ],
+   "target": "京都 なら、 りょかん に とまって ください。"
+  },
+  {
+   "id": "0574d0b447",
+   "es": "Debería haber reservado el boleto.",
+   "kinds": [
+    "example"
+   ],
+   "target": "きっぷ を よやく すれば よかった。"
+  },
+  {
+   "id": "a2d5331ede",
+   "es": "reserva",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "よやく"
+  },
+  {
+   "id": "2ba29dfc47",
+   "es": "reservación",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "よやく"
+  },
+  {
+   "id": "2f005a4f22",
+   "es": "reservar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "よやく"
+  },
+  {
+   "id": "cbbf3e103a",
+   "es": "Hice la reserva de la posada.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "りょかん の よやく を しました。"
+  },
+  {
+   "id": "e0a6ab36e4",
+   "es": "boleto (de tren)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "きっぷ"
+  },
+  {
+   "id": "2860a0d319",
+   "es": "boleto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "きっぷ"
+  },
+  {
+   "id": "ecc57f0503",
+   "es": "billete",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "きっぷ"
+  },
+  {
+   "id": "72fced00a1",
+   "es": "pasaje",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "きっぷ"
+  },
+  {
+   "id": "3dcf56519a",
+   "es": "Compré el boleto en la estación.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "えき で きっぷ を かいました。"
+  },
+  {
+   "id": "68a702229b",
+   "es": "tren bala",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "しんかんせん"
+  },
+  {
+   "id": "4915692306",
+   "es": "shinkansen",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "しんかんせん"
+  },
+  {
+   "id": "06f0b5286d",
+   "es": "Voy a Osaka en tren bala.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "しんかんせん で 大阪 へ 行きます。"
+  },
+  {
+   "id": "73e7d2a5d9",
+   "es": "hacer transbordo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "のりかえます"
+  },
+  {
+   "id": "ae6e1d51fe",
+   "es": "cambiar de tren",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "のりかえます"
+  },
+  {
+   "id": "cfa71574bc",
+   "es": "transbordar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "のりかえます"
+  },
+  {
+   "id": "9a1c403b02",
+   "es": "En la estación de Tokio hago transbordo al metro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "東京 えき で ちかてつ に のりかえます。"
+  },
+  {
+   "id": "2738e1f7f1",
+   "es": "mapa",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "ちず"
+  },
+  {
+   "id": "1a1b1e94a3",
+   "es": "Mira el mapa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ちず を 見て ください。"
+  },
+  {
+   "id": "f09ebc929b",
+   "es": "turismo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "かんこう"
+  },
+  {
+   "id": "1b45fad327",
+   "es": "paseo turístico",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "かんこう"
+  },
+  {
+   "id": "b6c4abe6ec",
+   "es": "Hice turismo en Kioto.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "京都 で かんこう を しました。"
+  },
+  {
+   "id": "7f4c2f8792",
+   "es": "guía, información",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "あんない"
+  },
+  {
+   "id": "1461e7d9cb",
+   "es": "guía",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "あんない"
+  },
+  {
+   "id": "33679d9691",
+   "es": "información",
+   "kinds": [
+    "word.accepted",
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "あんない"
+  },
+  {
+   "id": "bde10fc8a2",
+   "es": "guiar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "あんない"
+  },
+  {
+   "id": "3e3825cb4a",
+   "es": "Un amigo me guió por Kioto.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "ともだち が 京都 を あんない して くれました。"
+  },
+  {
+   "id": "13e7420ed1",
+   "es": "posada japonesa",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "りょかん"
+  },
+  {
+   "id": "6e578a3c14",
+   "es": "ryokan",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "りょかん"
+  },
+  {
+   "id": "605c1b00d1",
+   "es": "hostal japonés",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "りょかん"
+  },
+  {
+   "id": "0921e92f9b",
+   "es": "Me alojé en una posada japonesa y me bañé en las aguas termales.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "りょかん に とまって、 おんせん に はいりました。"
+  },
+  {
+   "id": "98bc41589e",
+   "es": "alojarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "とまります"
+  },
+  {
+   "id": "d942f897a6",
+   "es": "hospedarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "とまります"
+  },
+  {
+   "id": "dbeac0b3a5",
+   "es": "Hoy me alojo en un hotel de Kioto.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "きょう は 京都 の ホテル に とまります。"
+  },
+  {
+   "id": "0bc851d8e8",
+   "es": "metro",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ちかてつ"
+  },
+  {
+   "id": "e63c542b95",
+   "es": "subte",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ちかてつ"
+  },
+  {
+   "id": "2cfe02a4fb",
+   "es": "subterráneo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ちかてつ"
+  },
+  {
+   "id": "4bf3128524",
+   "es": "El metro es práctico.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ちかてつ は べんり です。"
+  },
+  {
+   "id": "4ed130c30d",
+   "es": "equipaje",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "にもつ"
+  },
+  {
+   "id": "f8d4774c04",
+   "es": "maleta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "にもつ"
+  },
+  {
+   "id": "5690e1fb9d",
+   "es": "bulto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "にもつ"
+  },
+  {
+   "id": "bb6a64dc39",
+   "es": "El equipaje pesa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "にもつ が おもい です。"
+  },
+  {
+   "id": "bf90404bfc",
+   "es": "pasaporte",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "パスポート"
+  },
+  {
+   "id": "b5dcf5100f",
+   "es": "No olvides el pasaporte.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "パスポート を わすれないで ください。"
+  },
+  {
+   "id": "a191b1334e",
+   "es": "aeropuerto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "くうこう"
+  },
+  {
+   "id": "c6c5045da4",
+   "es": "Al aeropuerto hay una hora en autobús.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "くうこう まで バス で 1じかん です。"
+  },
+  {
+   "id": "be45ed134d",
+   "es": "si es así, en cuanto a",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "なら"
+  },
+  {
+   "id": "0b2924d44b",
+   "es": "si se trata de",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "なら"
+  },
+  {
+   "id": "641a9ff026",
+   "es": "en cuanto a",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "なら"
+  },
+  {
+   "id": "fa746fa576",
+   "es": "Si es a Kioto, el tren bala es rápido.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "京都 なら、 しんかんせん が はやい です よ。"
+  },
+  {
+   "id": "0066aae015",
+   "es": "lugar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ばしょ"
+  },
+  {
+   "id": "87060a3155",
+   "es": "sitio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ばしょ"
+  },
+  {
+   "id": "ffb6fc0fc1",
+   "es": "Este es un lugar tranquilo, ¿no?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ここ は しずかな ばしょ です ね。"
+  },
+  {
+   "id": "a859725c89",
+   "es": "andén",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ホーム"
+  },
+  {
+   "id": "f7cb38b143",
+   "es": "plataforma",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ホーム"
+  },
+  {
+   "id": "aafa2834d4",
+   "es": "¿Dónde está el andén del tren bala?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "しんかんせん の ホーム は どこ です か？"
+  },
+  {
+   "id": "d824b9bf74",
+   "es": "しんかんせん で 行けば",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "71193a2357",
+   "es": "Hablar de boletos, reservas y el tren bala, y poner condiciones con 〜ば.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "df629072a6",
+   "es": "La forma ば dice «si…»: en los verbos godan, la u final pasa a e + ば (行く → 行けば, かう → かえば); en los ichidan, る → れば (見る → 見れば); する → すれば y 来る → 来れば. Para pedir un consejo: どう 行けば いい です か？ (¿cómo debería ir?), どこ で かえば いい です か？ (¿dónde debería comprarlo?).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "009b1cc0a6",
+   "es": "¿Dónde debería comprar el boleto?",
+   "kinds": [
+    "example"
+   ],
+   "target": "きっぷ は どこ で かえば いい です か？"
+  },
+  {
+   "id": "bb5d881170",
+   "es": "Puedes poner una condición con la forma ば de los verbos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3dffd462b2",
+   "es": "Puedes pedir consejo con 〜ば いい です か.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9407d9a5a8",
+   "es": "¿Qué significa «しんかんせん»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "719f780aae",
+   "es": "Si vas en tren bala, llegas a Kioto en dos horas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "しんかんせん で 行けば、 2じかん で 京都 に つきます。"
+  },
+  {
+   "id": "c4c4de0d9f",
+   "es": "行く es godan: la u pasa a e + ば → 行けば (si vas).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "行けば"
+  },
+  {
+   "id": "6c8649082e",
+   "es": "Si reservas, puedes ir sentado.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "よやく すれば、 すわれます よ。"
+  },
+  {
+   "id": "755e9d83fb",
+   "es": "する es irregular: su forma ば es すれば.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "すれば"
+  },
+  {
+   "id": "c0cde3bf3b",
+   "es": "Reservé el boleto del tren bala.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "しんかんせん の きっぷ を よやく しました"
+  },
+  {
+   "id": "4bd6f341cb",
+   "es": "¿Cómo debería ir hasta Kioto? (Responde: si vas en tren bala, es rápido.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "京都 まで どう 行けば いい です か？"
+  },
+  {
+   "id": "3f6476caca",
+   "es": "ちかてつ に のりかえます",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "426d6fd0e3",
+   "es": "Explicar transbordos y usar 〜ば con adjetivos y en negativo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "63fd53a8b9",
+   "es": "Los adjetivos -i también tienen forma ば: い → ければ (とおい → とおければ, si está lejos; いい → よければ). En negativo, la forma ない pasa a なければ: いそがない → いそがなければ (si no te apuras). のりかえます (hacer transbordo) lleva に para el transporte nuevo: ちかてつ に のりかえます.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a2943be818",
+   "es": "En Nagoya hago transbordo al metro.",
+   "kinds": [
+    "example"
+   ],
+   "target": "名古屋 で ちかてつ に のりかえます。"
+  },
+  {
+   "id": "159505f518",
+   "es": "Si miras el mapa, lo entiendes enseguida.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "ちず を 見れば、 すぐ わかります よ。"
+  },
+  {
+   "id": "53b91ff511",
+   "es": "Puedes explicar dónde hacer transbordo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ed21edfcd5",
+   "es": "Puedes poner condiciones con adjetivos (〜ければ) y en negativo (〜なければ).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c1a4cf3d82",
+   "es": "¿Qué significa «のりかえます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "041e6ffb6a",
+   "es": "subirse",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d1f13aa45c",
+   "es": "¿Qué significa «ちかてつ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "15df5baac2",
+   "es": "見る es ichidan: る → れば → 見れば.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "見れば"
+  },
+  {
+   "id": "5428ddfd88",
+   "es": "Si ese lugar está lejos de la estación, vamos en autobús.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "その ばしょ が えき から とおければ、 バス で 行きましょう。"
+  },
+  {
+   "id": "b5f364b564",
+   "es": "Adjetivo -i: い → ければ. とおい → とおければ (si está lejos).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "とおければ"
+  },
+  {
+   "id": "982178ddb2",
+   "es": "Este lugar es tranquilo, así que leo libros aquí a menudo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "この ばしょ は しずか です から、 よく 本 を よみます。"
+  },
+  {
+   "id": "35c05508a2",
+   "es": "Si haces transbordo al metro, llegas enseguida.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "ちかてつ に のりかえれば、 すぐ つきます。"
+  },
+  {
+   "id": "3d40698d31",
+   "es": "¿Dónde haces transbordo al metro? (Responde: en Nagoya.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "どこ で ちかてつ に のりかえます か？"
+  },
+  {
+   "id": "eb59c67e90",
+   "es": "京都 なら、 りょかん",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "96b0c2711a",
+   "es": "Recomendar lugares y alojamiento con なら.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5048012011",
+   "es": "なら va después de un sustantivo, un adjetivo -na o la forma plana de un verbo y significa «si se trata de…, si es así»: sirve para recomendar algo sobre lo que dijo el otro. — 京都 へ 行きたい です。 — 京都 なら、 りょかん が いい です よ. Con un verbo: 京都 へ 行く なら、 よやく した ほう が いい です (si vas a ir a Kioto, mejor reserva). とまります es «alojarse» y lleva に: りょかん に とまります.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "184b3852ef",
+   "es": "Si es Kioto, una posada japonesa es buena opción.",
+   "kinds": [
+    "example"
+   ],
+   "target": "京都 なら、 りょかん が いい です よ。"
+  },
+  {
+   "id": "8e8b438eac",
+   "es": "Si vas a alojarte en un ryokan, reserva pronto.",
+   "kinds": [
+    "example"
+   ],
+   "target": "りょかん に とまる なら、 はやく よやく して ください。"
+  },
+  {
+   "id": "7f23bf40c1",
+   "es": "Puedes recomendar algo con なら (si se trata de…).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "90b57c8dfe",
+   "es": "Puedes hablar de alojarte en una posada japonesa y de hacer turismo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fe99136b34",
+   "es": "¿Qué significa «りょかん»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "942a56d7cf",
+   "es": "¿Qué significa «とまります»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "203caab592",
+   "es": "Si se trata de aguas termales, Hakone es buena opción.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "おんせん なら、 箱根 が いい です よ。"
+  },
+  {
+   "id": "8a8e104e58",
+   "es": "なら toma el tema que dijo el otro y da una recomendación: おんせん なら (si se trata de aguas termales).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "なら"
+  },
+  {
+   "id": "a88fcdc246",
+   "es": "María le pregunta a Suzuki, un compañero de clase, cómo ir de Tokio a Kioto.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u5-shinkansen"
+  },
+  {
+   "id": "f1a14fdd61",
+   "es": "¿Cuánto tarda el tren bala de Tokio a Kioto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u5-shinkansen"
+  },
+  {
+   "id": "ab0df4b7b4",
+   "es": "Dos horas.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u5-shinkansen"
+  },
+  {
+   "id": "be6f9faee6",
+   "es": "Siete horas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0edab3d01f",
+   "es": "Una hora.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bda35ca10f",
+   "es": "Toda la noche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "995b258458",
+   "es": "Suzuki dice «しんかんせん で 行けば、 2じかん で つきます よ».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u5-shinkansen"
+  },
+  {
+   "id": "0aa91b4491",
+   "es": "¿Qué le aconseja Suzuki sobre el boleto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u5-shinkansen"
+  },
+  {
+   "id": "19272247a1",
+   "es": "Reservarlo si viaja el fin de semana, porque viaja mucha gente.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u5-shinkansen"
+  },
+  {
+   "id": "951fb78bca",
+   "es": "No hace falta reservar nunca.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "71dedffa21",
+   "es": "Comprarlo en el tren.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "60f598e8e2",
+   "es": "Tomar el autobús de noche porque es barato.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "73fe9ca31d",
+   "es": "Suzuki responde «しゅうまつ なら、 よやく した ほう が いい です。 ひと が たくさん のります から».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u5-shinkansen"
+  },
+  {
+   "id": "4cd1805b15",
+   "es": "Si vas a Kioto, es mejor alojarte en una posada japonesa.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "京都 へ 行く なら、 りょかん に とまった ほう が いい です。"
+  },
+  {
+   "id": "a2e1825997",
+   "es": "Para hacer turismo, ¿qué lugar es bueno? (Responde: si es para turismo, Nara es bueno.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "かんこう なら、 どこ が いい です か？"
+  },
+  {
+   "id": "657e9ae143",
+   "es": "よやく すれば よかった",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5a2b1987fe",
+   "es": "Moverte por el aeropuerto y lamentar lo que no hiciste con 〜ば よかった.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ad434045d4",
+   "es": "〜ば よかった dice «debería haber…»: lamentas algo que no hiciste. Forma ば + よかった: はやく おきれば よかった (debería haberme levantado temprano), よやく すれば よかった (debería haber reservado). Con です suena más cortés: 〜ば よかった です. Para el aeropuerto: くうこう, パスポート y にもつ (el equipaje).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "002d9cbb53",
+   "es": "Debería haber llegado temprano al aeropuerto.",
+   "kinds": [
+    "example"
+   ],
+   "target": "くうこう に はやく 来れば よかった。"
+  },
+  {
+   "id": "e944171254",
+   "es": "Puedes lamentar lo que no hiciste con 〜ば よかった.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "73b9c852fc",
+   "es": "Puedes hablar del aeropuerto, el pasaporte y el equipaje.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1436ed6a9e",
+   "es": "¿Qué significa «くうこう»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cf6f0c3063",
+   "es": "puerto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d7b1a77b4e",
+   "es": "¿Qué significa «パスポート»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cb5625468b",
+   "es": "billetera",
+   "kinds": [
+    "exercise.option",
+    "word.translation",
+    "exercise.pair"
+   ]
+  },
+  {
+   "id": "97df6c2bac",
+   "es": "Olvidé el pasaporte. Debería haber revisado bien el equipaje.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "パスポート を わすれました。 にもつ を よく 見れば よかった。"
+  },
+  {
+   "id": "9022a596bd",
+   "es": "Lamento: forma ば + よかった. 見る → 見れば よかった (debería haberlo revisado).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "見れば"
+  },
+  {
+   "id": "1f25e093b4",
+   "es": "Ayaka y Haruto, dos amigos, llegan corriendo al aeropuerto.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u5-kuukou"
+  },
+  {
+   "id": "e0cdc30866",
+   "es": "¿Qué lamenta Haruto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u5-kuukou"
+  },
+  {
+   "id": "558981681f",
+   "es": "No haberse levantado temprano.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u5-kuukou"
+  },
+  {
+   "id": "a1649bac41",
+   "es": "Haber olvidado el pasaporte.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eda484cbb2",
+   "es": "Haber perdido el avión.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fd775c711d",
+   "es": "No haber reservado el hotel.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fba59055c6",
+   "es": "Haruto dice «あさ も、 はやく おきれば よかった»: debería haberse levantado temprano. El pasaporte lo tiene (ここ に ある).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u5-kuukou"
+  },
+  {
+   "id": "b988683d03",
+   "es": "¿Por qué dice Ayaka que no hay problema?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u5-kuukou"
+  },
+  {
+   "id": "ccf2bc7fc5",
+   "es": "Porque todavía falta una hora.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u5-kuukou"
+  },
+  {
+   "id": "d9dbfe6f54",
+   "es": "Porque el avión sale a las once.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b3e89b1c36",
+   "es": "Porque Haruto lleva poco equipaje.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7bd913bc96",
+   "es": "Porque van en tren bala.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "65deb3188f",
+   "es": "Ayaka dice «まだ 1じかん ある から、 だいじょうぶ だ よ».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u5-kuukou"
+  },
+  {
+   "id": "c6cce253fc",
+   "es": "Debería haber reservado.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "よやく すれば よかった。"
+  },
+  {
+   "id": "e9b8213242",
+   "es": "¿Dónde está el pasaporte? (Responde: está en el equipaje.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "パスポート は どこ です か？"
+  },
+  {
+   "id": "7e016ccaa1",
+   "es": "りょこう の けいかく",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "cd94f65ded",
+   "es": "Entender un anuncio y unas indicaciones de viaje, y combinar ば, なら y ば よかった.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a1b2cc7498",
+   "es": "Para planear un viaje se combinan las tres formas: ば para las condiciones (にもつ が おもければ、 バス で 行きます), なら para recomendar sobre un tema (しゅうまつ に とまる なら、 よやく して ください) y 〜ば よかった para lamentar después (よやく すれば よかった). Lee los anuncios y las indicaciones buscando esas condiciones.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "51ba2a4fee",
+   "es": "Si el equipaje pesa, llama por teléfono.",
+   "kinds": [
+    "example"
+   ],
+   "target": "にもつ が おもければ、 でんわ して ください。"
+  },
+  {
+   "id": "55cd50908a",
+   "es": "Si no tienes pasaporte, no puedes subir al avión.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "パスポート が なければ、 ひこうき に のれません。"
+  },
+  {
+   "id": "60e6340aa7",
+   "es": "Puedes entender las condiciones de un anuncio y unas indicaciones.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e6f603a38b",
+   "es": "Puedes explicar un viaje con ば, なら y 〜ば よかった.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "205cfd55fa",
+   "es": "Anuncio de una posada japonesa en Hakone.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u5-ryokan"
+  },
+  {
+   "id": "cae4c09a06",
+   "es": "¿Hasta qué hora se pueden usar las aguas termales?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u5-ryokan"
+  },
+  {
+   "id": "c4279eaa78",
+   "es": "Hasta las once de la noche.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u5-ryokan"
+  },
+  {
+   "id": "fb98c80fb0",
+   "es": "Hasta las siete de la tarde.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "722b130e60",
+   "es": "Hasta las seis de la mañana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eca472ffbe",
+   "es": "Todo el día.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f1ec3ba8aa",
+   "es": "El anuncio dice «おんせん は あさ 6時 から よる 11時 まで はいれます».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u5-ryokan"
+  },
+  {
+   "id": "7d0ae30515",
+   "es": "¿Qué recomienda el anuncio si quieres alojarte el fin de semana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u5-ryokan"
+  },
+  {
+   "id": "e78b3906c8",
+   "es": "Reservar pronto.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u5-ryokan"
+  },
+  {
+   "id": "a313896adb",
+   "es": "Llegar en autobús.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "77157c767e",
+   "es": "Llamar desde la estación.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "14fa080605",
+   "es": "Llevar poco equipaje.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c7381584b0",
+   "es": "La última línea dice «しゅうまつ に とまる なら、 はやく よやく して ください».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u5-ryokan"
+  },
+  {
+   "id": "cc527816bf",
+   "es": "Yui le explica a María cómo llegar a su casa desde el aeropuerto de Nagoya.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u5-norikae"
+  },
+  {
+   "id": "be39ff2236",
+   "es": "¿Dónde tiene que hacer transbordo María?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u5-norikae"
+  },
+  {
+   "id": "03b5784e25",
+   "es": "En la estación de Nagoya, al metro.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u5-norikae"
+  },
+  {
+   "id": "8dda34b5c8",
+   "es": "En el aeropuerto, al autobús.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ff790c4f14",
+   "es": "En la estación de Tokio, al tren bala.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e127689f73",
+   "es": "Cerca de la casa de Yui.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "175b76a9f1",
+   "es": "Yui escribe «名古屋 えき で ちかてつ に のりかえます».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u5-norikae"
+  },
+  {
+   "id": "814197cc03",
+   "es": "¿Qué tiene que hacer María si el equipaje le pesa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u5-norikae"
+  },
+  {
+   "id": "3be2622432",
+   "es": "Llamar a Yui, que va a ir a buscarla a la estación.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u5-norikae"
+  },
+  {
+   "id": "2b4f75ffea",
+   "es": "Tomar un taxi.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c5fe26fc2b",
+   "es": "Dejar el equipaje en el aeropuerto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "417f593ac3",
+   "es": "Mirar el mapa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "23ab2cd98a",
+   "es": "Yui escribe «にもつ が おもければ、 でんわ して ください。 えき まで 行きます».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u5-norikae"
+  },
+  {
+   "id": "1521682bbf",
+   "es": "Debería haber reservado antes. Ya no quedan boletos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "はやく よやく すれば よかった。 もう きっぷ が ありません。"
+  },
+  {
+   "id": "93fc4cf28d",
+   "es": "Lamento: forma ば + よかった. する → すれば よかった.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "すれば"
+  },
+  {
+   "id": "da91ce40ed",
+   "es": "¿Qué significa «なら»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0ecb91a89d",
+   "es": "porque",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "36c4f05a4f",
+   "es": "En la estación de Tokio hago transbordo al tren bala.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "東京 えき で しんかんせん に のりかえます"
+  },
+  {
+   "id": "4cbce427ac",
+   "es": "¿Dónde te alojas en el próximo viaje? (Responde: en una posada japonesa de Hakone.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "こんど の りょこう、 どこ に とまります か？"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.b1-u5-shinkansen": {
+   "setting": "María le pregunta a Suzuki, un compañero de clase, cómo ir de Tokio a Kioto.",
+   "lines": [
+    "マリア: 鈴木 さん、 東京 から 京都 まで、 どう 行けば いい です か？",
+    "鈴木: しんかんせん で 行けば、 2じかん で つきます よ。",
+    "マリア: はやい です ね。 バス は どう です か？",
+    "鈴木: バス なら、 やすい です。 でも、 よる の バス です から、 とても つかれます よ。",
+    "マリア: じゃあ、 しんかんせん に します。 きっぷ は よやく しなければ なりません か？",
+    "鈴木: しゅうまつ なら、 よやく した ほう が いい です。 ひと が たくさん のります から。",
+    "マリア: わかりました。 きょう よやく します。"
+   ]
+  },
+  "ja.stim.b1-u5-kuukou": {
+   "setting": "Ayaka y Haruto, dos amigos, llegan corriendo al aeropuerto.",
+   "lines": [
+    "あやか: はると、 はやく！ ひこうき は 10時 だ よ。",
+    "はると: わかって いる よ。 でも、 にもつ が おもくて…",
+    "あやか: パスポート は ある？",
+    "はると: うん、 ここ に ある。 だいじょうぶ。",
+    "あやか: きのう の よる、 にもつ を ようい すれば よかった ね。",
+    "はると: うん。 あさ も、 はやく おきれば よかった。",
+    "あやか: でも、 まだ 1じかん ある から、 だいじょうぶ だ よ。",
+    "はると: じゃあ、 くうこう で コーヒー を 飲もう！"
+   ]
+  },
+  "ja.stim.b1-u5-ryokan": {
+   "setting": "Anuncio de una posada japonesa en Hakone.",
+   "lines": [
+    "しずかな やま の なか の りょかん です。",
+    "へや から 見る 富士山 は とても きれい です。",
+    "おんせん は あさ 6時 から よる 11時 まで はいれます。",
+    "りょうり は 7時 から です。 箱根 の やさい と さかな を どうぞ。",
+    "えき から あるいて 30分 です。 にもつ が おもければ、 バス も あります。",
+    "しゅうまつ に とまる なら、 はやく よやく して ください。"
+   ]
+  },
+  "ja.stim.b1-u5-norikae": {
+   "setting": "Yui le explica a María cómo llegar a su casa desde el aeropuerto de Nagoya.",
+   "lines": [
+    "くうこう から でんしゃ で 名古屋 えき まで 来て ください。",
+    "名古屋 えき で ちかてつ に のりかえます。",
+    "ちかてつ の ホーム は ちょっと とおい です が、 ちず を 見れば すぐ わかります。",
+    "ちかてつ で 10分 です。 えき から わたし の いえ まで は あるいて 5分 です。",
+    "にもつ が おもければ、 でんわ して ください。 えき まで 行きます。",
+    "わからなければ、 れんらく して ください。"
+   ]
+  }
+ }
+}

@@ -1,0 +1,1316 @@
+{
+ "unit": "a2-u03",
+ "level": "A2",
+ "titleTarget": "しゅみは なんですか",
+ "strings": [
+  {
+   "id": "36a72117ad",
+   "es": "Mis pasatiempos",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "しゅみは なんですか"
+  },
+  {
+   "id": "dcabb52cd6",
+   "es": "La forma de diccionario y la forma ない: しゅみ は 〜 こと です, 〜 の が すき です y el habla informal entre amigos. いつも, ときどき y ぜんぜん + negativo.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "9d8ae50d98",
+   "es": "Puedes contar cuáles son tus pasatiempos, decir qué te gusta hacer y con qué frecuencia, y entender una conversación informal entre amigos.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "1e99627982",
+   "es": "Forma de diccionario y forma ない · こと · の が すき",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "ba825205d3",
+   "es": "La forma de diccionario es la forma simple del verbo. Grupo 2 (ichidan): ます → る (見ます → 見る, 食べます → 食べる). Grupo 1 (godan): la sílaba antes de ます pasa de la fila i a la fila u (ひきます → ひく, よみます → よむ, うたいます → うたう, つくります → つくる). Grupo 3: します → する, 来ます → 来る. La forma ない es el negativo simple: grupo 2 ます → ない (見ない); grupo 1 fila i → fila a + ない (ひかない, よまない; ojo: い → わ, うたわない); します → しない, 来ます → 来ない. Con la forma de diccionario un verbo funciona como sustantivo: しゅみ は ギター を ひく こと です (mi pasatiempo es tocar la guitarra) y え を かく の が すき です (me gusta dibujar). Entre amigos se habla con estas formas: アニメ を 見る？ — ううん、 ぜんぜん 見ない. ぜんぜん (para nada) va siempre con negativo.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "fef3ce40d1",
+   "es": "Mi pasatiempo es tocar la guitarra.",
+   "kinds": [
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "しゅみ は ギター を ひく こと です。"
+  },
+  {
+   "id": "5b85a16d35",
+   "es": "Me gusta dibujar.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "わたし は え を かく の が すき です。"
+  },
+  {
+   "id": "aab2ccb41b",
+   "es": "No veo anime para nada.",
+   "kinds": [
+    "example"
+   ],
+   "target": "アニメ は ぜんぜん 見ない。"
+  },
+  {
+   "id": "311fb18489",
+   "es": "pasatiempo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "しゅみ"
+  },
+  {
+   "id": "0834a044f5",
+   "es": "hobby",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "しゅみ"
+  },
+  {
+   "id": "03bc892b84",
+   "es": "afición",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "しゅみ"
+  },
+  {
+   "id": "5dfdeb48e7",
+   "es": "Mi pasatiempo es la cocina.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "わたし の しゅみ は りょうり です。"
+  },
+  {
+   "id": "8bab396a28",
+   "es": "cosa (abstracta), el hecho de",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "こと"
+  },
+  {
+   "id": "ad5d08442e",
+   "es": "Mi pasatiempo es leer libros.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "しゅみ は 本 を よむ こと です。"
+  },
+  {
+   "id": "ac5baaa888",
+   "es": "hacer, preparar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "つくります"
+  },
+  {
+   "id": "350c9835f3",
+   "es": "preparar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "つくります"
+  },
+  {
+   "id": "91956dc45f",
+   "es": "Los domingos preparo comida.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "にちようび に りょうり を つくります。"
+  },
+  {
+   "id": "c8f1fc284c",
+   "es": "cantar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "うたいます"
+  },
+  {
+   "id": "bd096fc564",
+   "es": "Canto canciones con mis amigos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ともだち と うた を うたいます。"
+  },
+  {
+   "id": "52e9833dc9",
+   "es": "bailar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "おどります"
+  },
+  {
+   "id": "e6d6288e9b",
+   "es": "Bailo en las fiestas.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "パーティー で おどります。"
+  },
+  {
+   "id": "440abaa351",
+   "es": "tocar (un instrumento)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "ひきます"
+  },
+  {
+   "id": "d32b90abcb",
+   "es": "tocar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ひきます"
+  },
+  {
+   "id": "2d5af71133",
+   "es": "Toco la guitarra todos los días.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "まいにち ギター を ひきます。"
+  },
+  {
+   "id": "a0dd395584",
+   "es": "guitarra",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ギター"
+  },
+  {
+   "id": "9fd03dee30",
+   "es": "Mi hermano mayor toca muy bien la guitarra.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あに は ギター が じょうず です。"
+  },
+  {
+   "id": "1d78e018e4",
+   "es": "piano",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ピアノ"
+  },
+  {
+   "id": "bb2b5f5a58",
+   "es": "A mi hermana menor le gusta tocar el piano.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "いもうと は ピアノ を ひく の が すき です。"
+  },
+  {
+   "id": "a18e2dbe4b",
+   "es": "dibujo, pintura",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "え"
+  },
+  {
+   "id": "476b73bb96",
+   "es": "dibujo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "え"
+  },
+  {
+   "id": "a0d8645d0f",
+   "es": "pintura",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "え"
+  },
+  {
+   "id": "7333ac4a9a",
+   "es": "cuadro",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "え"
+  },
+  {
+   "id": "669f5a39cb",
+   "es": "manga, historieta",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "まんが"
+  },
+  {
+   "id": "05b44f4aa0",
+   "es": "manga",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "まんが"
+  },
+  {
+   "id": "074a5b6208",
+   "es": "historieta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "まんが"
+  },
+  {
+   "id": "aec09fe6b3",
+   "es": "cómic",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "まんが"
+  },
+  {
+   "id": "bd976e17fe",
+   "es": "Leo manga en el tren.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "でんしゃ で まんが を よみます。"
+  },
+  {
+   "id": "d26751d387",
+   "es": "anime, dibujos animados",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "アニメ"
+  },
+  {
+   "id": "242ab4ac31",
+   "es": "anime",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "アニメ"
+  },
+  {
+   "id": "3c43f387b5",
+   "es": "dibujos animados",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "アニメ"
+  },
+  {
+   "id": "6285d2852a",
+   "es": "caricaturas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "アニメ"
+  },
+  {
+   "id": "1d7ddedcdb",
+   "es": "Veo anime japonés a menudo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "日本 の アニメ を よく 見ます。"
+  },
+  {
+   "id": "4533eba61a",
+   "es": "correr",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "はしります"
+  },
+  {
+   "id": "a5505e8c99",
+   "es": "Corro en el parque todos los días.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "まいにち こうえん を はしります。"
+  },
+  {
+   "id": "2913ba04e2",
+   "es": "a veces",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ときどき"
+  },
+  {
+   "id": "4e7610ec95",
+   "es": "de vez en cuando",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ときどき"
+  },
+  {
+   "id": "674726b228",
+   "es": "A veces veo películas.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ときどき えいが を 見ます。"
+  },
+  {
+   "id": "8d6b69638b",
+   "es": "siempre",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "いつも"
+  },
+  {
+   "id": "3a9799c543",
+   "es": "En la mañana siempre tomo café.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あさ は いつも コーヒー を 飲みます。"
+  },
+  {
+   "id": "a3dbb6dc04",
+   "es": "nada, para nada (con negativo)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ぜんぜん"
+  },
+  {
+   "id": "3fece71631",
+   "es": "para nada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ぜんぜん"
+  },
+  {
+   "id": "acdef08fd6",
+   "es": "en absoluto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ぜんぜん"
+  },
+  {
+   "id": "8a6f43b9f2",
+   "es": "No bailo para nada.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "わたし は ぜんぜん おどりません。"
+  },
+  {
+   "id": "97caf2be47",
+   "es": "librería",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ほんや"
+  },
+  {
+   "id": "daffb9e062",
+   "es": "Compré un manga en la librería.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ほんや で まんが を かいました。"
+  },
+  {
+   "id": "e88b1231f1",
+   "es": "しゅみ は なん です か",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8fd33a77d3",
+   "es": "Decir cuál es tu pasatiempo con la forma de diccionario + こと です.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1c763f8060",
+   "es": "La forma de diccionario es la forma simple del verbo, la que aparece en el diccionario. En el grupo 1, la sílaba antes de ます pasa de la fila i a la fila u: ひきます → ひく, よみます → よむ. En el grupo 2, ます → る: 見ます → 見る. Para decir tu pasatiempo: しゅみ は + verbo en forma de diccionario + こと です. こと convierte la acción en «el hecho de»: ギター を ひく こと = tocar la guitarra.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3ccd70a04a",
+   "es": "¿Cuál es tu pasatiempo?",
+   "kinds": [
+    "example"
+   ],
+   "target": "しゅみ は なん です か？"
+  },
+  {
+   "id": "45095f7b97",
+   "es": "Puedes formar la forma de diccionario: ひきます → ひく, 見ます → 見る.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d137eb06ff",
+   "es": "Puedes decir tu pasatiempo con しゅみ は 〜 こと です.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "29c36d0e0f",
+   "es": "¿Qué significa «しゅみ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "972f636021",
+   "es": "Antes de こと va la forma de diccionario. ひきます: き (fila i) pasa a く (fila u) → ひく.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ひく"
+  },
+  {
+   "id": "b62f3a628d",
+   "es": "しゅみ は + verbo + こと です: こと convierte la acción en sustantivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "こと"
+  },
+  {
+   "id": "0c773d67a0",
+   "es": "Mi pasatiempo es ver películas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "しゅみ は えいが を 見る こと です。"
+  },
+  {
+   "id": "147190e428",
+   "es": "見ます es del grupo 2: ます → る → 見る.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "見る"
+  },
+  {
+   "id": "39993577df",
+   "es": "Mi pasatiempo es tocar el piano.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "わたし の しゅみ は ピアノ を ひく こと です"
+  },
+  {
+   "id": "87517cba8d",
+   "es": "¿Cuál es tu pasatiempo? (Responde que es leer libros.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "しゅみ は なん です か？"
+  },
+  {
+   "id": "15223aaa36",
+   "es": "うたう の が すき です",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9ab78bfa38",
+   "es": "Decir qué te gusta hacer y qué haces bien con の が すき / じょうず です.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "bebe5218bf",
+   "es": "Para decir que te gusta hacer algo, pon el verbo en forma de diccionario + の が すき です: うたう の が すき です (me gusta cantar). Con じょうず: おどる の が じょうず です (baila bien). Más formas de diccionario: うたいます → うたう, おどります → おどる, つくります → つくる, かきます → かく. え を かく es dibujar.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0997eea93a",
+   "es": "Me gusta cantar.",
+   "kinds": [
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "わたし は うたう の が すき です。"
+  },
+  {
+   "id": "4804812539",
+   "es": "Puedes decir qué te gusta hacer con 〜 の が すき です.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bb1a32f6af",
+   "es": "Puedes decir que alguien hace algo bien con 〜 の が じょうず です.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d9f84a416f",
+   "es": "¿Qué significa «おどります»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "426d1eff4b",
+   "es": "Verbo en forma de diccionario + の が すき です = me gusta + verbo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "の"
+  },
+  {
+   "id": "ccadf469bb",
+   "es": "Mi hermana menor baila bien.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "いもうと は おどる の が じょうず です。"
+  },
+  {
+   "id": "646a17e8a6",
+   "es": "Antes de の va la forma de diccionario: おどります → おどる.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "おどる"
+  },
+  {
+   "id": "2c0a0a9988",
+   "es": "Sofía y Haruto se conocen en una clase de idiomas y hablan de sus pasatiempos.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a2-u3-shumi"
+  },
+  {
+   "id": "a8d1a08df6",
+   "es": "¿Cuál es el pasatiempo de Haruto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u3-shumi"
+  },
+  {
+   "id": "dbb8b8e844",
+   "es": "Tocar la guitarra.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u3-shumi"
+  },
+  {
+   "id": "15b5de9fd6",
+   "es": "Tocar el piano.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4f6bceb269",
+   "es": "Dibujar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "89002f3e8e",
+   "es": "Leer manga.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3e7ffc1dc6",
+   "es": "Haruto dice «わたし の しゅみ は ギター を ひく こと です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u3-shumi"
+  },
+  {
+   "id": "5dbefc8bf8",
+   "es": "¿Qué le gusta hacer a Sofía?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u3-shumi"
+  },
+  {
+   "id": "b39bb91788",
+   "es": "Dibujar, también manga.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u3-shumi"
+  },
+  {
+   "id": "520bbffb96",
+   "es": "Cantar y bailar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b5c866fe12",
+   "es": "Leer manga en el tren.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ebaa4a07bf",
+   "es": "Sofía dice «え を かく の が すき です。 まんが も かきます».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u3-shumi"
+  },
+  {
+   "id": "4325f4df53",
+   "es": "A mi papá le gusta cocinar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ちち は りょうり を つくる の が すき です"
+  },
+  {
+   "id": "0ea4d499de",
+   "es": "¿Qué te gusta hacer? (Responde que te gusta bailar.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "なに を する の が すき です か？"
+  },
+  {
+   "id": "605f4c86c5",
+   "es": "いつも、 ときどき",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "44a95b44c3",
+   "es": "Decir con qué frecuencia haces tus pasatiempos con いつも y ときどき.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9cdc71cd32",
+   "es": "Para la frecuencia: いつも (siempre), よく (a menudo), ときどき (a veces). Van antes del verbo, normalmente cerca del principio: ときどき まんが を よみます. はしります (correr) parece del grupo 2, pero es del grupo 1: はしる, はしって. アニメ y まんが son palabras que el español tomó del japonés.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "841de95b64",
+   "es": "A veces veo anime.",
+   "kinds": [
+    "example"
+   ],
+   "target": "ときどき アニメ を 見ます。"
+  },
+  {
+   "id": "6e03cc0ab0",
+   "es": "Corro en el parque todas las mañanas.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "まいにち あさ こうえん を はしります。"
+  },
+  {
+   "id": "45a5b4fbb2",
+   "es": "Puedes decir con qué frecuencia haces algo: いつも, よく, ときどき.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "725fc74656",
+   "es": "Puedes usar はしります, del grupo 1: はしる, はしって.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a1272b0fda",
+   "es": "¿Qué significa «いつも»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9710f8aec1",
+   "es": "Mi pasatiempo es correr.",
+   "kinds": [
+    "exercise.translation",
+    "example"
+   ],
+   "target": "しゅみ は はしる こと です。"
+  },
+  {
+   "id": "bf72c51c4b",
+   "es": "はしります es del grupo 1: り (fila i) pasa a る → はしる.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "はしる"
+  },
+  {
+   "id": "4df6a75f38",
+   "es": "En el tren siempre leo manga.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "でんしゃ で いつも まんが を よみます。"
+  },
+  {
+   "id": "32d6289589",
+   "es": "いつも = siempre. あまり va con negativo (あまり よみません).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "いつも"
+  },
+  {
+   "id": "9bdca562a6",
+   "es": "Hiroshi cuenta sus pasatiempos en una red social.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a2-u3-nikki"
+  },
+  {
+   "id": "83560708b0",
+   "es": "¿Qué hace Hiroshi todas las mañanas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u3-nikki"
+  },
+  {
+   "id": "185bf31048",
+   "es": "Corre en el parque.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u3-nikki"
+  },
+  {
+   "id": "582f4c5173",
+   "es": "Cocina para su familia.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e051baf4aa",
+   "es": "Canta en el parque.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e7b3663759",
+   "es": "Lee el periódico.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4f8ce61fa6",
+   "es": "Hiroshi escribe «まいにち あさ こうえん を はしります».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u3-nikki"
+  },
+  {
+   "id": "41d1333b67",
+   "es": "¿Qué no le gusta mucho a Hiroshi?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u3-nikki"
+  },
+  {
+   "id": "51dd32e6e1",
+   "es": "Cantar.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u3-nikki"
+  },
+  {
+   "id": "61a46ed403",
+   "es": "Correr.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1a753ee141",
+   "es": "Ir al parque.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a5b3589618",
+   "es": "Dice «うたう の は あまり すき じゃ ありません»; cocinar lo hace ときどき (a veces).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u3-nikki"
+  },
+  {
+   "id": "990d9e91a6",
+   "es": "A veces leo manga.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "ときどき まんが を よみます。"
+  },
+  {
+   "id": "2cb890addd",
+   "es": "¿Ves anime a menudo? (Responde que a veces.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "よく アニメ を 見ます か？"
+  },
+  {
+   "id": "eeb94f5b59",
+   "es": "ぜんぜん 見ない",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "475cae89bf",
+   "es": "Formar la forma ない y hablar de manera informal con amigos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6752243d0a",
+   "es": "La forma ない es el negativo simple. Grupo 2: ます → ない (見ます → 見ない). Grupo 1: la sílaba de la fila i pasa a la fila a + ない (よみます → よまない, はしります → はしらない); si es い, pasa a わ: うたいます → うたわない. Irregulares: します → しない, 来ます → 来ない. Entre amigos se habla con la forma de diccionario y la ない: アニメ を 見る？ — うん (sí) / ううん (no). ぜんぜん (para nada) va siempre con un verbo negativo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "aab4fd0529",
+   "es": "¿Ves anime?",
+   "kinds": [
+    "example"
+   ],
+   "target": "アニメ を 見る？"
+  },
+  {
+   "id": "1ef9c2b35c",
+   "es": "No, no veo para nada.",
+   "kinds": [
+    "example"
+   ],
+   "target": "ううん、 ぜんぜん 見ない。"
+  },
+  {
+   "id": "f8acd5fa24",
+   "es": "Puedes formar el negativo simple: 見ない, よまない, うたわない, しない.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "554a8319ba",
+   "es": "Puedes decir «para nada» con ぜんぜん + negativo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7fe4d3d641",
+   "es": "¿Qué significa «ぜんぜん»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5ac60e2db5",
+   "es": "Yui no ve anime para nada.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ゆい は アニメ を ぜんぜん 見ない。"
+  },
+  {
+   "id": "899002923a",
+   "es": "ぜんぜん va con negativo. 見ます es del grupo 2: ます → ない → 見ない.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "見ない"
+  },
+  {
+   "id": "de2c48004c",
+   "es": "Yo no canto para nada.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "わたし は ぜんぜん うたわない。"
+  },
+  {
+   "id": "a8e36eebbc",
+   "es": "En el grupo 1, い pasa a わ antes de ない: うたいます → うたわない.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "うたわない"
+  },
+  {
+   "id": "3b4b26df9b",
+   "es": "no ver",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "見ない"
+  },
+  {
+   "id": "0a83ed9b1d",
+   "es": "no hacer",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "しない"
+  },
+  {
+   "id": "ffdfa968d3",
+   "es": "no escribir",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "かかない"
+  },
+  {
+   "id": "543f9d7ada",
+   "es": "no cantar",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "うたわない"
+  },
+  {
+   "id": "3c08f1c4f2",
+   "es": "Yui y Diego son amigos y hablan de manera informal después de clase.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a2-u3-tomodachi"
+  },
+  {
+   "id": "6596f5fae2",
+   "es": "ディエゴ",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "ja.stim.a2-u3-tomodachi"
+  },
+  {
+   "id": "7a788ce9ad",
+   "es": "¿Con qué frecuencia ve anime Yui?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u3-tomodachi"
+  },
+  {
+   "id": "d1f9084d70",
+   "es": "Nunca, no lo ve para nada.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u3-tomodachi"
+  },
+  {
+   "id": "aba54f41f1",
+   "es": "Siempre.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "03f7996ba3",
+   "es": "A veces.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f0af6f3b1a",
+   "es": "Todos los días con Diego.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8632882836",
+   "es": "Yui dice «わたし は ぜんぜん 見ない»; Diego es el que lo ve siempre (いつも).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u3-tomodachi"
+  },
+  {
+   "id": "cee1a23c35",
+   "es": "¿Qué van a hacer mañana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u3-tomodachi"
+  },
+  {
+   "id": "c878f4ef35",
+   "es": "Ir juntos a una librería.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u3-tomodachi"
+  },
+  {
+   "id": "d4df6f0d77",
+   "es": "Ver anime en casa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b72ddb5586",
+   "es": "Ir al parque a correr.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9d6cf7d174",
+   "es": "Diego pregunta «あした いっしょに ほんや に 行く？» y Yui dice «うん、 行く！».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u3-tomodachi"
+  },
+  {
+   "id": "9a74d25a79",
+   "es": "No leo manga para nada.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "わたし は まんが を ぜんぜん よまない"
+  },
+  {
+   "id": "c4b3311766",
+   "es": "¿Ves anime? (Responde en forma informal que no lo ves para nada.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "アニメ を 見る？"
+  },
+  {
+   "id": "b2d6723793",
+   "es": "ほんや で まんが を かう",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7ef7fb680a",
+   "es": "Combinar la forma de diccionario, こと, の が すき y la frecuencia para hablar de ti.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b3c78ff525",
+   "es": "Repaso: la forma de diccionario va antes de こと (しゅみ は はしる こと です) y antes de の (かう の が すき です). Con いつも, ときどき y ぜんぜん dices la frecuencia. かいます (comprar) tiene い antes de ます: かう, かわない. ほんや es la librería (la tienda de libros; la biblioteca es としょかん).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d6a1f0e9a3",
+   "es": "Me gusta comprar manga en la librería.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "ほんや で まんが を かう の が すき です。"
+  },
+  {
+   "id": "0c2f9a1d2a",
+   "es": "Puedes contar tus pasatiempos y gustos con こと y の が すき.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "47fa187408",
+   "es": "Puedes distinguir ほんや (librería) de としょかん (biblioteca).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b4981cd50f",
+   "es": "¿Qué significa «ほんや»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "45f4a56d06",
+   "es": "Antes de の va la forma de diccionario: かいます → かう.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "かう"
+  },
+  {
+   "id": "16f17f4a87",
+   "es": "Mi hermana mayor siempre prepara comida rica.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あね は いつも おいしい りょうり を つくります。"
+  },
+  {
+   "id": "123df12fa8",
+   "es": "Al final de una frase cortés va la forma ます: つくります.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "つくります"
+  },
+  {
+   "id": "2191933466",
+   "es": "A veces compro manga en la librería.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "わたし は ときどき ほんや で まんが を かいます"
+  },
+  {
+   "id": "38601b5859",
+   "es": "Mi pasatiempo es dibujar.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "わたし の しゅみ は え を かく こと です。"
+  },
+  {
+   "id": "e85e84f363",
+   "es": "¿Qué te gusta hacer los fines de semana? (Responde que te gusta correr en el parque.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "しゅうまつ は なに を する の が すき です か？"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.a2-u3-shumi": {
+   "setting": "Sofía y Haruto se conocen en una clase de idiomas y hablan de sus pasatiempos.",
+   "lines": [
+    "ソフィア: はると さん の しゅみ は なん です か？",
+    "はると: わたし の しゅみ は ギター を ひく こと です。 ソフィア さん は？",
+    "ソフィア: わたし は え を かく の が すき です。 まんが も かきます。",
+    "はると: いい です ね！"
+   ]
+  },
+  "ja.stim.a2-u3-nikki": {
+   "setting": "Hiroshi cuenta sus pasatiempos en una red social.",
+   "lines": [
+    "わたし の しゅみ は はしる こと です。",
+    "まいにち あさ こうえん を はしります。",
+    "しゅうまつ は ときどき りょうり を つくります。",
+    "でも うたう の は あまり すき じゃ ありません。"
+   ]
+  },
+  "ja.stim.a2-u3-tomodachi": {
+   "setting": "Yui y Diego son amigos y hablan de manera informal después de clase.",
+   "lines": [
+    "ゆい: ディエゴ、 アニメ を 見る？",
+    "ディエゴ: うん、 いつも 見る よ。 ゆい は？",
+    "ゆい: わたし は ぜんぜん 見ない。 でも まんが は ときどき よむ よ。",
+    "ディエゴ: じゃあ、 あした いっしょに ほんや に 行く？",
+    "ゆい: うん、 行く！"
+   ]
+  }
+ }
+}

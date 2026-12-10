@@ -276,6 +276,16 @@ const EXTRA_COURSES: CourseDef[] = [
     status: 'hidden',
     levels: ['A1', 'A2', 'B1'],
   },
+  /** Japonés para lusófonos (docs/FROM_EN.md §7; prefijo jpt). Oculto hasta la próxima versión. */
+  {
+    code: 'ja-from-pt',
+    target: 'ja',
+    source: 'pt',
+    isDefault: false,
+    position: 29,
+    status: 'hidden',
+    levels: ['A1', 'A2', 'B1'],
+  },
 ];
 
 /** Todos los cursos, también los ocultos (para reconocer un curso activo o inscripto). */
@@ -315,6 +325,7 @@ const PORTUGUESE_NAMES: Record<string, string> = {
   it: 'italiano',
   zh: 'chinês',
   de: 'alemão',
+  ja: 'japonês',
 };
 
 /**

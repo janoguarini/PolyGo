@@ -155,6 +155,19 @@ const COURSES = [
     word: ['dep-danke', /obrigad/i],
     publish: '20270326120200_publish_de_from_pt.sql',
   },
+  // Japonés para lusófonos (20270327120000_ja_from_pt_course.sql).
+  {
+    code: 'ja-from-pt',
+    target: 'ja',
+    source: 'pt',
+    prefix: 'jpt',
+    levels: [['A1', 16], ['A2', 12], ['B1', 12]],
+    lessons: 460,
+    words: 648,
+    exercises: 3938,
+    word: ['jpt-arigatou-gozaimasu', /obrigad/i],
+    publish: '20270327120200_publish_ja_from_pt.sql',
+  },
   // Italiano para francófonos (20270315120000_it_from_fr_course.sql).
   {
     code: 'it-from-fr',

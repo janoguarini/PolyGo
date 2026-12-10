@@ -1,0 +1,1134 @@
+{
+ "unit": "a1-u16",
+ "level": "A1",
+ "titleTarget": "りょこうは どうでしたか",
+ "strings": [
+  {
+   "id": "6e0281a810",
+   "es": "Lo que hice: un viaje",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "りょこうは どうでしたか"
+  },
+  {
+   "id": "288de348ce",
+   "es": "Contar un viaje en pasado: どう でした か, たのしかった です, しゃしん を とりました, おみやげ を かいました, うみ で およぎました. で para el lugar de la acción y las おみやげ.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "6ecc936b63",
+   "es": "Puedes contar un viaje: adónde fuiste, qué hiciste, qué compraste y qué tal estuvo, y preguntarle a otra persona por el suyo.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "75719f427d",
+   "es": "ました · かった · でした · で (lugar de la acción)",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "f14fb52fb4",
+   "es": "Para contar lo que hiciste, el verbo va en ました: 行きました, しゃしん を とりました, おみやげ を かいました; en negativo, ませんでした. Los adjetivos -i van en かった (たのしかった です) y los adjetivos -na y los sustantivos, en でした (きれい でした, はれ でした). Para preguntar qué tal estuvo algo: どう でした か？ El lugar donde haces algo lleva で: うみ で およぎました; el lugar adonde vas, へ o に. あいます (encontrarse con) va con に: ともだち に あいました. Y cuando estás cansado se dice つかれました, en pasado.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "3f4f08f231",
+   "es": "¿Qué tal estuvo el viaje? — Muy divertido.",
+   "kinds": [
+    "example"
+   ],
+   "target": "りょこう は どう でした か？ — とても たのしかった です。"
+  },
+  {
+   "id": "c68801a2db",
+   "es": "Nadé en el mar.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "うみ で およぎました。"
+  },
+  {
+   "id": "80d4f269ff",
+   "es": "Le compré recuerdos a mi familia.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "かぞく に おみやげ を かいました。"
+  },
+  {
+   "id": "990bfdda5c",
+   "es": "viaje",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "りょこう"
+  },
+  {
+   "id": "db7464645e",
+   "es": "¿Qué tal estuvo el viaje?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "りょこう は どう でした か？"
+  },
+  {
+   "id": "51609286fb",
+   "es": "mar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "うみ"
+  },
+  {
+   "id": "57b124867e",
+   "es": "playa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "うみ"
+  },
+  {
+   "id": "02e9c11a8e",
+   "es": "En verano fui al mar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "なつ に うみ へ 行きました。"
+  },
+  {
+   "id": "febd11d281",
+   "es": "montaña",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "やま"
+  },
+  {
+   "id": "20101550c1",
+   "es": "La montaña estaba muy linda.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "やま は とても きれい でした。"
+  },
+  {
+   "id": "6187eb884a",
+   "es": "foto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "しゃしん"
+  },
+  {
+   "id": "08e81d4e64",
+   "es": "fotografía",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "しゃしん"
+  },
+  {
+   "id": "d91deed2a2",
+   "es": "Saquemos una foto aquí.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ここ で しゃしん を とりましょう。"
+  },
+  {
+   "id": "3e19fdc61d",
+   "es": "sacar (una foto); tomar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "とります"
+  },
+  {
+   "id": "d720dcf3a4",
+   "es": "sacar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "とります"
+  },
+  {
+   "id": "43a4caf12a",
+   "es": "tomar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "とります"
+  },
+  {
+   "id": "0c1253be1e",
+   "es": "Saqué muchas fotos.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "しゃしん を たくさん とりました。"
+  },
+  {
+   "id": "37e4f313e9",
+   "es": "comprar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "かいます"
+  },
+  {
+   "id": "073b86a34a",
+   "es": "Compré recuerdos en la estación.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "えき で おみやげ を かいました。"
+  },
+  {
+   "id": "cddb117963",
+   "es": "encontrarse con, ver a",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "あいます"
+  },
+  {
+   "id": "42a2ab07d8",
+   "es": "encontrarse con",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "あいます"
+  },
+  {
+   "id": "bc1fea504c",
+   "es": "ver a alguien",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "あいます"
+  },
+  {
+   "id": "279863f41c",
+   "es": "Me encontré con un amigo en la estación.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "えき で ともだち に あいました。"
+  },
+  {
+   "id": "7f4b5b713a",
+   "es": "divertida",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "たのしい"
+  },
+  {
+   "id": "dae7cbd759",
+   "es": "entretenido",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "たのしい"
+  },
+  {
+   "id": "be7d0aa340",
+   "es": "El viaje fue muy divertido.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "りょこう は とても たのしかった です。"
+  },
+  {
+   "id": "c152d51831",
+   "es": "¿cómo? (qué tal)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "どう"
+  },
+  {
+   "id": "d72c07a48b",
+   "es": "¿qué tal?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "どう"
+  },
+  {
+   "id": "74a11e586a",
+   "es": "¿Qué tal estuvo el tiempo?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "てんき は どう でした か？"
+  },
+  {
+   "id": "d68dab640b",
+   "es": "recuerdo, regalo de viaje",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "おみやげ"
+  },
+  {
+   "id": "b539dc0c70",
+   "es": "recuerdo",
+   "kinds": [
+    "word.accepted",
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "おみやげ"
+  },
+  {
+   "id": "15dacf6574",
+   "es": "souvenir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "おみやげ"
+  },
+  {
+   "id": "8d53a3e367",
+   "es": "hotel",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ホテル"
+  },
+  {
+   "id": "7f1997ccab",
+   "es": "El hotel estaba cerca de la estación.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ホテル は えき の ちかく でした。"
+  },
+  {
+   "id": "2ca48f4690",
+   "es": "aguas termales",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "おんせん"
+  },
+  {
+   "id": "070889d514",
+   "es": "termas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "おんせん"
+  },
+  {
+   "id": "09d60e1ca3",
+   "es": "Las aguas termales del hotel estuvieron muy buenas.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "ホテル の おんせん は とても よかった です。"
+  },
+  {
+   "id": "f804c8bb8f",
+   "es": "divertirse, salir",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "あそびます"
+  },
+  {
+   "id": "cc5ab36046",
+   "es": "divertirse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "あそびます"
+  },
+  {
+   "id": "b9f58376bf",
+   "es": "jugar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "あそびます"
+  },
+  {
+   "id": "fbdcbe4c88",
+   "es": "pasarla bien",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "あそびます"
+  },
+  {
+   "id": "4cae700b94",
+   "es": "Me divertí con mis amigos en el mar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ともだち と うみ で あそびました。"
+  },
+  {
+   "id": "3f5c5d6ba9",
+   "es": "nadar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "およぎます"
+  },
+  {
+   "id": "0b8c8f7c06",
+   "es": "cansarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "つかれます"
+  },
+  {
+   "id": "a11100d956",
+   "es": "estar cansado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "つかれます"
+  },
+  {
+   "id": "9e429abca8",
+   "es": "Hoy estoy muy cansado.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "きょう は とても つかれました。"
+  },
+  {
+   "id": "eb981ab02c",
+   "es": "りょこう は どう でしたか",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ab9f417ed0",
+   "es": "Preguntar y decir qué tal estuvo un viaje.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c220b6147d",
+   "es": "Para preguntar qué tal estuvo algo: X は どう でした か？ (どう = ¿qué tal?, でした = pasado de です). Para responder con un adjetivo -i, い cambia por かった: たのしい → たのしかった です (fue divertido). Con un adjetivo -na, でした: きれい でした. りょこう es viaje; うみ, el mar; やま, la montaña.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f9e791f4c4",
+   "es": "Fue muy divertido.",
+   "kinds": [
+    "example"
+   ],
+   "target": "とても たのしかった です。"
+  },
+  {
+   "id": "58afe13dd8",
+   "es": "Puedes preguntar qué tal estuvo algo con どう でした か.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "07261c1013",
+   "es": "Puedes decir que fue divertido con たのしかった です.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "869f60feb1",
+   "es": "¿Qué significa «りょこう»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f63a3b83c2",
+   "es": "¿Qué significa «うみ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e8c3c77560",
+   "es": "Pasado de un adjetivo -i: たのしい → たのしかった です.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "たのしかった"
+  },
+  {
+   "id": "1079255259",
+   "es": "¿Qué tal estuvo la montaña?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "やま は どう でした か？"
+  },
+  {
+   "id": "6932707e3a",
+   "es": "El mar estaba muy lindo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "うみ は とても きれい でした"
+  },
+  {
+   "id": "abb5ca622c",
+   "es": "¿Qué tal estuvo el viaje? (Responde que fue muy divertido.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "りょこう は どう でした か？"
+  },
+  {
+   "id": "1daea40393",
+   "es": "しゃしん と おみやげ",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c2fa4d5cf2",
+   "es": "Contar que sacaste fotos y compraste recuerdos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e5a8b9f9e5",
+   "es": "Para contar lo que hiciste, el verbo va en ました: とります → とりました (saqué), かいます → かいました (compré). しゃしん を とります es sacar una foto. En Japón, al volver de un viaje se traen おみやげ, casi siempre algo de comer típico del lugar, para la familia y para los compañeros de trabajo: es casi una obligación.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2df71d61a6",
+   "es": "Puedes contar lo que hiciste con el verbo en ました.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4459f7182c",
+   "es": "Puedes decir que sacaste fotos y compraste おみやげ.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "aca26737cd",
+   "es": "¿Qué significa «しゃしん»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "28365726e3",
+   "es": "¿Qué significa «おみやげ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "310056ff14",
+   "es": "おみやげ es lo que traes de un viaje para la familia o los compañeros.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "おみやげ"
+  },
+  {
+   "id": "7c02feb068",
+   "es": "Ayer compré recuerdos en la estación.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "きのう えき で おみやげ を かいました。"
+  },
+  {
+   "id": "d858a8108d",
+   "es": "Con きのう (ayer), el verbo va en pasado: かいました.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "かいました"
+  },
+  {
+   "id": "4775eb4136",
+   "es": "Saca una foto aquí, por favor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ここ で しゃしん を とって ください。"
+  },
+  {
+   "id": "d9d2609d61",
+   "es": "Delante de ください va la forma て: とります → とって.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "とって"
+  },
+  {
+   "id": "ab5f84fa69",
+   "es": "Le compré un recuerdo a mi amigo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ともだち に おみやげ を かいました"
+  },
+  {
+   "id": "547377bc45",
+   "es": "¿Compraste recuerdos? (Responde que sí, que le compraste recuerdos a tu familia.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "おみやげ を かいました か？"
+  },
+  {
+   "id": "b10a2a410d",
+   "es": "ホテル と おんせん",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f88f04d2a9",
+   "es": "Hablar del hotel, de las aguas termales y de estar cansado.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "55ab69443a",
+   "es": "El おんせん (aguas termales) es una de las grandes costumbres de Japón: muchos hoteles tienen uno. Uno se lava antes de entrar al agua y se baña sin ropa, separados hombres y mujeres. Para decir que estás cansado se usa el pasado: つかれました (literalmente «me cansé»), porque el cansancio ya llegó.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "205d0895d5",
+   "es": "Puedes hablar del hotel y de las aguas termales (おんせん).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4882f55847",
+   "es": "Puedes decir que estás cansado con つかれました.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d232b26222",
+   "es": "¿Qué significa «おんせん»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f4e7b16ebd",
+   "es": "¿Qué significa «ホテル»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bd58bf0baf",
+   "es": "Caminé mucho y me cansé mucho.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "たくさん あるいて、 とても つかれました。"
+  },
+  {
+   "id": "2b883b8f26",
+   "es": "El cansancio ya llegó: se dice en pasado, つかれました.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "つかれました"
+  },
+  {
+   "id": "dc1e548124",
+   "es": "Hiroshi le escribe una postal a Sakura desde un pueblo de aguas termales.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u16-hagaki"
+  },
+  {
+   "id": "6442cd8aa9",
+   "es": "¿Por qué está cansado Hiroshi?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u16-hagaki"
+  },
+  {
+   "id": "fce859789a",
+   "es": "Porque ayer caminó mucho en la montaña.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u16-hagaki"
+  },
+  {
+   "id": "462e4a1b77",
+   "es": "Porque nadó en el mar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0bbe444fe6",
+   "es": "Porque trabajó mucho.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c15df78d41",
+   "es": "Porque el hotel era malo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f0c400aee1",
+   "es": "Escribe «きのう は やま へ 行きました» y «たくさん あるいて、 とても つかれました».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u16-hagaki"
+  },
+  {
+   "id": "3a3d43ce12",
+   "es": "¿Qué le parecieron a Hiroshi las aguas termales del hotel?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u16-hagaki"
+  },
+  {
+   "id": "13ad8b580d",
+   "es": "Muy buenas.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u16-hagaki"
+  },
+  {
+   "id": "299e3fe682",
+   "es": "Malas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "27a3a2f1ce",
+   "es": "Muy caras.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "af4814f167",
+   "es": "No fue a las aguas termales.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3bef16c8ca",
+   "es": "Dice «ホテル の おんせん は とても よかった です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u16-hagaki"
+  },
+  {
+   "id": "2a79c2cb4b",
+   "es": "En el hotel de la montaña hay aguas termales.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "やま の ホテル に おんせん が あります"
+  },
+  {
+   "id": "db64595c47",
+   "es": "Estoy cansado.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "つかれました。"
+  },
+  {
+   "id": "8194ed9366",
+   "es": "¿Qué tal estuvo el hotel? (Responde que el hotel era viejo, pero las aguas termales estuvieron muy buenas.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ホテル は どう でした か？"
+  },
+  {
+   "id": "55f6d201ad",
+   "es": "うみ で およぎました",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "908c28fc92",
+   "es": "Contar qué hiciste y dónde, con で y に あいます.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "cce099e964",
+   "es": "El lugar donde haces algo lleva で: うみ で およぎました (nadé en el mar), こうえん で あそびました. No lo confundas con に o へ, que marcan adónde vas. あいます (encontrarse con alguien) va con に: ともだち に あいました. あそびます es pasarla bien, salir o jugar con amigos.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "fc14a64f3a",
+   "es": "Puedes decir dónde hiciste algo con で.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0baf619b06",
+   "es": "Puedes contar que te encontraste con alguien con に あいました.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d9ec64f741",
+   "es": "¿Qué significa «およぎます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a7c96145ba",
+   "es": "¿Qué significa «あいます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7c4aa5cbfb",
+   "es": "Me divertí con los niños en el parque.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "こうえん で こども と あそびました。"
+  },
+  {
+   "id": "6a495c0d03",
+   "es": "で marca el lugar donde pasa la acción: こうえん で あそびました.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "で"
+  },
+  {
+   "id": "286f95d8b1",
+   "es": "あいます va con に: ともだち に あいました.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "に"
+  },
+  {
+   "id": "f212756dc1",
+   "es": "El fin de semana salí con mis amigos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "しゅうまつ に ともだち と あそびました"
+  },
+  {
+   "id": "b408b137d0",
+   "es": "¿Qué hiciste ayer? (Responde que te encontraste con un amigo en Tokio.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "きのう なに を しました か？"
+  },
+  {
+   "id": "dad5376668",
+   "es": "Mi viaje",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "0494c4ddcd",
+   "es": "Contar un viaje completo y preguntar por el viaje de otro.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1844632051",
+   "es": "Para contar un viaje, combina todo: adónde fuiste (沖縄 へ 行きました), qué hiciste y dónde (うみ で およぎました), qué tal estuvo (たのしかった です, はれ でした) y qué trajiste (おみやげ を かいました). Para unir dos acciones, la primera va en forma て: うみ で およいで、 おみやげ を かいました.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1d7582cd54",
+   "es": "El fin de semana fui a la montaña.",
+   "kinds": [
+    "example"
+   ],
+   "target": "しゅうまつ に やま へ 行きました。"
+  },
+  {
+   "id": "11abf6e8cc",
+   "es": "Nadé en el mar y saqué fotos.",
+   "kinds": [
+    "example"
+   ],
+   "target": "うみ で およいで、 しゃしん を とりました。"
+  },
+  {
+   "id": "05df4f23c8",
+   "es": "Puedes contar un viaje: adónde fuiste, qué hiciste y qué tal estuvo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "58f8699eaa",
+   "es": "Puedes preguntar por el viaje de otro con どう でした か y なに を しました か.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5f140bac8a",
+   "es": "El lunes, en la oficina, el señor Yamada le pregunta a Ana por su viaje.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u16-kaiwa"
+  },
+  {
+   "id": "c93d4479a2",
+   "es": "¿Qué hizo Ana en Okinawa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u16-kaiwa"
+  },
+  {
+   "id": "1bdd952137",
+   "es": "Nadó en el mar y sacó muchas fotos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u16-kaiwa"
+  },
+  {
+   "id": "352154686a",
+   "es": "Fue a la montaña y a las aguas termales.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "62c139198c",
+   "es": "Compró recuerdos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c3924a63ab",
+   "es": "Trabajó.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "91289c25c3",
+   "es": "Ana dice «うみ で およぎました» y «しゃしん も たくさん とりました».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u16-kaiwa"
+  },
+  {
+   "id": "92bdd9f2bd",
+   "es": "¿Qué tiempo hizo en Okinawa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u16-kaiwa"
+  },
+  {
+   "id": "24ba29dd26",
+   "es": "Estuvo soleado todos los días, pero hizo un poco de calor.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u16-kaiwa"
+  },
+  {
+   "id": "05e5072977",
+   "es": "Llovió todos los días.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "44f64ac31d",
+   "es": "Hizo frío.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "34c1d53d1f",
+   "es": "Estuvo nublado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "abed700331",
+   "es": "Ana dice «まいにち はれ でした。 でも、 ちょっと あつかった です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u16-kaiwa"
+  },
+  {
+   "id": "673b178a6f",
+   "es": "¿Qué tal estuvo el viaje? Muy divertido.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "りょこう は どう でした か？ とても たのしかった です。"
+  },
+  {
+   "id": "7e23bb0016",
+   "es": "¿Qué significa «たのしい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "13446aa955",
+   "es": "Nadé mucho en el mar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "うみ で たくさん およぎました"
+  },
+  {
+   "id": "4077111338",
+   "es": "El fin de semana fui a la montaña. Fue muy divertido.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "しゅうまつ に やま へ 行きました。 とても たのしかった です。"
+  },
+  {
+   "id": "daa57e3f46",
+   "es": "¿Qué tal estuvo el viaje? ¿Qué hiciste? (Responde que fue divertido: nadaste en el mar y compraste recuerdos.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "りょこう は どう でした か？ なに を しました か？"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.a1-u16-hagaki": {
+   "setting": "Hiroshi le escribe una postal a Sakura desde un pueblo de aguas termales.",
+   "lines": [
+    "さくら さん、 こんにちは。",
+    "いま 箱根 に います。",
+    "きのう は やま へ 行きました。",
+    "たくさん あるいて、 とても つかれました。",
+    "でも、 ホテル の おんせん は とても よかった です。",
+    "おみやげ も かいました よ。"
+   ]
+  },
+  "ja.stim.a1-u16-kaiwa": {
+   "setting": "El lunes, en la oficina, el señor Yamada le pregunta a Ana por su viaje.",
+   "lines": [
+    "山田: アナ さん、 りょこう は どう でした か？",
+    "アナ: とても たのしかった です。 沖縄 へ 行きました。",
+    "山田: いい です ね！ なに を しました か？",
+    "アナ: うみ で およぎました。 しゃしん も たくさん とりました。",
+    "山田: てんき は どう でした か？",
+    "アナ: まいにち はれ でした。 でも、 ちょっと あつかった です。"
+   ]
+  }
+ }
+}

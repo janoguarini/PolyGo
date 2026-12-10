@@ -1,0 +1,1406 @@
+{
+ "unit": "a1-u12",
+ "level": "A1",
+ "titleTarget": "なにが すきですか",
+ "strings": [
+  {
+   "id": "51e93a8f92",
+   "es": "Gustos y habilidades",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "なにが すきですか"
+  },
+  {
+   "id": "300743db38",
+   "es": "Qué te gusta y qué sabes hacer: が すき / きらい, じょうず / へた, できます, 見ます, ききます, どんな, よく y ちょっと.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "64ea460af9",
+   "es": "Puedes decir qué te gusta y qué no, en qué eres bueno o malo y qué sabes hacer, contar qué ves o escuchas a menudo y preguntar qué tipo de música, deporte o película le gusta a alguien.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "b07999d312",
+   "es": "X が すき / じょうず です · X が できます · どんな",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "ec4620e70a",
+   "es": "すき (gustar), きらい (no gustar), じょうず (ser bueno en) y へた (ser malo en) son adjetivos -na: lo que gusta o lo que se hace bien va con が, no con を: サッカー が すき です (me gusta el fútbol). La persona va con は: あに は サッカー が じょうず です. できます (saber hacer, poder) también lleva が: 日本語 が できます. Para preguntar el tipo de algo: どんな + sustantivo (どんな おんがく?). 見ます (ver) y ききます (escuchar) sí llevan を: えいが を 見ます. Ojo: じょうず no se dice de uno mismo; para ti usa ちょっと できます o へた です.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "76b75c93f1",
+   "es": "Me gusta el fútbol.",
+   "kinds": [
+    "example"
+   ],
+   "target": "わたし は サッカー が すき です。"
+  },
+  {
+   "id": "23a9045d7c",
+   "es": "Mi madre cocina bien.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "はは は りょうり が じょうず です。"
+  },
+  {
+   "id": "34d01722d0",
+   "es": "¿Qué tipo de música escuchas?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "どんな おんがく を ききます か？"
+  },
+  {
+   "id": "17ae8f0615",
+   "es": "gustar (me gusta)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "すき"
+  },
+  {
+   "id": "7bf1380633",
+   "es": "me gusta",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "すき"
+  },
+  {
+   "id": "a2a5023c57",
+   "es": "gustar",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "すき"
+  },
+  {
+   "id": "f0a88e36a8",
+   "es": "Me gustan los gatos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "わたし は ねこ が すき です。"
+  },
+  {
+   "id": "178f2bb8f6",
+   "es": "no gustar, odiar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "きらい"
+  },
+  {
+   "id": "b5f88dde76",
+   "es": "no me gusta",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "きらい"
+  },
+  {
+   "id": "0ee31c0fe5",
+   "es": "odiar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "きらい"
+  },
+  {
+   "id": "86f4be3be3",
+   "es": "detestar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "きらい"
+  },
+  {
+   "id": "9d63cbd36a",
+   "es": "A mi hermana menor no le gustan las verduras.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "いもうと は やさい が きらい です。"
+  },
+  {
+   "id": "5f149f8201",
+   "es": "hábil, bueno en",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "じょうず"
+  },
+  {
+   "id": "32e2824479",
+   "es": "hábil",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "じょうず"
+  },
+  {
+   "id": "05bf784c20",
+   "es": "bueno en algo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "じょうず"
+  },
+  {
+   "id": "33eec64554",
+   "es": "malo en, torpe",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "へた"
+  },
+  {
+   "id": "69331dc24b",
+   "es": "torpe",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "へた"
+  },
+  {
+   "id": "ecdc1a0846",
+   "es": "malo en algo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "へた"
+  },
+  {
+   "id": "adffbfbef1",
+   "es": "Canto mal.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "わたし は うた が へた です。"
+  },
+  {
+   "id": "6a480794c3",
+   "es": "poder, saber hacer",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "できます"
+  },
+  {
+   "id": "8c2128df69",
+   "es": "poder",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "できます"
+  },
+  {
+   "id": "e5880b24ff",
+   "es": "saber hacer",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "できます"
+  },
+  {
+   "id": "e4c3c15369",
+   "es": "saber",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "できます"
+  },
+  {
+   "id": "1c9fa816c3",
+   "es": "Mi hermano mayor sabe japonés.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あに は 日本語 が できます。"
+  },
+  {
+   "id": "c1bd80f603",
+   "es": "deporte",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option",
+    "word.accepted"
+   ],
+   "target": "スポーツ"
+  },
+  {
+   "id": "8b77b4e1ff",
+   "es": "deportes",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "スポーツ"
+  },
+  {
+   "id": "50fb8243c1",
+   "es": "¿Te gustan los deportes?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "スポーツ が すき です か？"
+  },
+  {
+   "id": "88752b6636",
+   "es": "música",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "おんがく"
+  },
+  {
+   "id": "8da7d683ae",
+   "es": "Por la noche escucho música.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "よる おんがく を ききます。"
+  },
+  {
+   "id": "5367db38d0",
+   "es": "película",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "えいが"
+  },
+  {
+   "id": "1694f83179",
+   "es": "cine",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "えいが"
+  },
+  {
+   "id": "e2fcf11071",
+   "es": "películas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "えいが"
+  },
+  {
+   "id": "8352236531",
+   "es": "Ayer vi una película.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "きのう えいが を 見ました。"
+  },
+  {
+   "id": "fe9aeccb85",
+   "es": "canción",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "うた"
+  },
+  {
+   "id": "ac80f10639",
+   "es": "canciones",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "うた"
+  },
+  {
+   "id": "428796657c",
+   "es": "canto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "うた"
+  },
+  {
+   "id": "3ed631a8a0",
+   "es": "Me gusta esta canción.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "この うた が すき です。"
+  },
+  {
+   "id": "666002eb98",
+   "es": "fútbol",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "サッカー"
+  },
+  {
+   "id": "7adcd5719f",
+   "es": "Juego al fútbol todos los días.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "まいにち サッカー を します。"
+  },
+  {
+   "id": "83570125ff",
+   "es": "¿qué tipo de?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "どんな"
+  },
+  {
+   "id": "60a92e4d20",
+   "es": "¿qué clase de?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "どんな"
+  },
+  {
+   "id": "83e61b7193",
+   "es": "qué tipo de",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "どんな"
+  },
+  {
+   "id": "4674d3efa1",
+   "es": "¿Qué tipo de películas te gustan?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "どんな えいが が すき です か？"
+  },
+  {
+   "id": "186aee9baa",
+   "es": "a menudo; bien",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "よく"
+  },
+  {
+   "id": "505511e9c3",
+   "es": "a menudo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "よく"
+  },
+  {
+   "id": "1fc9374e66",
+   "es": "seguido",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "よく"
+  },
+  {
+   "id": "5762581dec",
+   "es": "Tomo café a menudo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "よく コーヒー を 飲みます。"
+  },
+  {
+   "id": "b87f0b5f9d",
+   "es": "un poco",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "word.accepted"
+   ],
+   "target": "ちょっと"
+  },
+  {
+   "id": "1548605def",
+   "es": "un poquito",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ちょっと"
+  },
+  {
+   "id": "ef716b4c6c",
+   "es": "Sé un poco de español.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "スペイン語 が ちょっと できます。"
+  },
+  {
+   "id": "4267c4eddc",
+   "es": "videojuego",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "ゲーム"
+  },
+  {
+   "id": "55bfdcc684",
+   "es": "videojuegos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ゲーム"
+  },
+  {
+   "id": "249a6890a9",
+   "es": "juego",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ゲーム"
+  },
+  {
+   "id": "55b84e4867",
+   "es": "Mi hermano menor juega videojuegos a menudo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "おとうと は よく ゲーム を します。"
+  },
+  {
+   "id": "401583bc0c",
+   "es": "cocina, comida",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "りょうり"
+  },
+  {
+   "id": "91ca29a365",
+   "es": "cocina",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "りょうり"
+  },
+  {
+   "id": "41824414be",
+   "es": "comida",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "りょうり"
+  },
+  {
+   "id": "7057dc0f3b",
+   "es": "cocinar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "りょうり"
+  },
+  {
+   "id": "25f5eb1712",
+   "es": "La comida de mi padre es rica.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ちち の りょうり は おいしい です。"
+  },
+  {
+   "id": "45123323d1",
+   "es": "ver, mirar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "見ます"
+  },
+  {
+   "id": "cf542ada13",
+   "es": "ver",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "見ます"
+  },
+  {
+   "id": "d57ff0a999",
+   "es": "mirar",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "見ます"
+  },
+  {
+   "id": "929496035f",
+   "es": "Por la noche veo películas.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "よる えいが を 見ます。"
+  },
+  {
+   "id": "0173e9385b",
+   "es": "escuchar; preguntar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ききます"
+  },
+  {
+   "id": "3ba5486a28",
+   "es": "escuchar",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "ききます"
+  },
+  {
+   "id": "867a81954c",
+   "es": "oír",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ききます"
+  },
+  {
+   "id": "34318baaeb",
+   "es": "preguntar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ききます"
+  },
+  {
+   "id": "6d994ced97",
+   "es": "Escucho música en el tren.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "でんしゃ で おんがく を ききます。"
+  },
+  {
+   "id": "73c32f4877",
+   "es": "すき, きらい",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2a67400725",
+   "es": "Decir qué te gusta y qué no.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5052233c7e",
+   "es": "すき es «gustar» y きらい, «no gustar» u «odiar». Las dos son adjetivos -na, y lo que gusta va con が (no con を): おんがく が すき です (me gusta la música). La persona a quien le gusta va con は: いもうと は ねこ が すき です. Para decir que no te gusta algo, más suave que きらい: すき じゃ ありません. Para preguntar: なに が すき です か？",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "759aadd7ab",
+   "es": "Me gusta la música.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "わたし は おんがく が すき です。"
+  },
+  {
+   "id": "0bdf648295",
+   "es": "A mi hermana menor no le gustan los deportes.",
+   "kinds": [
+    "example"
+   ],
+   "target": "いもうと は スポーツ が きらい です。"
+  },
+  {
+   "id": "c5c6096bf4",
+   "es": "Puedes decir qué te gusta con X が すき です.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8ed2be70f4",
+   "es": "Puedes decir qué no te gusta con きらい o すき じゃ ありません.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "16133bad47",
+   "es": "¿Qué significa «すき»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9239e630e9",
+   "es": "¿Qué significa «きらい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "aa7bfd52b3",
+   "es": "きらい es fuerte; más suave: すき じゃ ありません.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "きらい"
+  },
+  {
+   "id": "07498ad314",
+   "es": "Me gustan los deportes.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "わたし は スポーツ が すき です。"
+  },
+  {
+   "id": "e50a530d51",
+   "es": "Con すき, lo que gusta va con が, no con を: スポーツ が すき です.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "が"
+  },
+  {
+   "id": "64c09de10b",
+   "es": "No me gusta la carne.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "にく は すき じゃ ありません。"
+  },
+  {
+   "id": "26e8183504",
+   "es": "すき es -na: con じゃ ありません va sin な. すき じゃ ありません = no me gusta.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "すき"
+  },
+  {
+   "id": "aa3e5aba2a",
+   "es": "A mi hermana menor le gustan los gatos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "いもうと は ねこ が すき です"
+  },
+  {
+   "id": "9c49940d89",
+   "es": "¿Qué te gusta? (Responde que te gusta el sushi.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "なに が すき です か？"
+  },
+  {
+   "id": "06e45b57a2",
+   "es": "見ます, ききます",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1f9cfde012",
+   "es": "Contar qué ves y qué escuchas, y con qué frecuencia.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7ccc57a531",
+   "es": "見ます (se lee «mimasu») es ver o mirar: えいが を 見ます (veo una película). ききます es escuchar (おんがく を ききます) y también preguntar. Estos verbos sí llevan を. よく delante del verbo es «a menudo»: よく えいが を 見ます (veo películas a menudo).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c8d0577b77",
+   "es": "Veo películas a menudo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "よく えいが を 見ます。"
+  },
+  {
+   "id": "fdf520f672",
+   "es": "Escucho música todos los días.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "まいにち おんがく を ききます。"
+  },
+  {
+   "id": "8a9b4314c0",
+   "es": "Puedes contar qué ves y qué escuchas con を 見ます y を ききます.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c9c3396e55",
+   "es": "Puedes decir que haces algo a menudo con よく.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "26ac3f824f",
+   "es": "¿Qué significa «見ます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4ea7cb1339",
+   "es": "Escucho canciones japonesas a menudo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "日本 の うた を よく ききます。"
+  },
+  {
+   "id": "4cd5102df6",
+   "es": "A menudo es よく. あまり iría con negativo (ききません).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "よく"
+  },
+  {
+   "id": "88358d0f33",
+   "es": "Kenta y María hablan de lo que les gusta.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u12-maria"
+  },
+  {
+   "id": "7e3070a6ec",
+   "es": "¿Qué hace María todos los días?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u12-maria"
+  },
+  {
+   "id": "7f69d29e36",
+   "es": "Escucha música.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u12-maria"
+  },
+  {
+   "id": "26981b22aa",
+   "es": "Ve una película.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "16d320e4e1",
+   "es": "Hace deporte.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6f99aefc0e",
+   "es": "Canta canciones.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a5fbca5675",
+   "es": "María dice «まいにち おんがく を ききます».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u12-maria"
+  },
+  {
+   "id": "1542ef3fe4",
+   "es": "¿Qué no le gusta a María?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u12-maria"
+  },
+  {
+   "id": "9adaf25ffd",
+   "es": "Los deportes.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u12-maria"
+  },
+  {
+   "id": "c613cb812d",
+   "es": "Las películas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "32ae91c62d",
+   "es": "La música.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "91e8bfda0d",
+   "es": "María dice «でも、 スポーツ は きらい です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u12-maria"
+  },
+  {
+   "id": "cb43fc374e",
+   "es": "¿Escuchas música a menudo? (Responde que sí, que escuchas a menudo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "よく おんがく を ききます か？"
+  },
+  {
+   "id": "09af465b7b",
+   "es": "じょうず, へた",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c9a170280b",
+   "es": "Decir en qué es bueno o malo alguien, con modestia cuando hablas de ti.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1abc8f49b4",
+   "es": "じょうず es ser bueno en algo y へた, ser malo. Como すき, llevan が: あに は サッカー が じょうず です (mi hermano juega bien al fútbol). En Japón no se dice じょうず de uno mismo: suena a presumir. Si alguien te elogia («日本語 が じょうず です»), lo habitual es responder con modestia: いいえ、 へた です.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "08b8eec5ec",
+   "es": "No, lo hago mal.",
+   "kinds": [
+    "example"
+   ],
+   "target": "いいえ、 へた です。"
+  },
+  {
+   "id": "dcaf1452bb",
+   "es": "Puedes decir en qué es bueno o malo alguien con が じょうず / へた です.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "05ffba7a8b",
+   "es": "Puedes responder a un elogio con modestia: いいえ、 へた です.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "71b9bb9b18",
+   "es": "¿Qué significa «じょうず»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4e4de8d4e5",
+   "es": "¿Qué significa «へた»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cd5c116e27",
+   "es": "Mi hermano mayor juega bien al fútbol.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あに は サッカー が じょうず です。"
+  },
+  {
+   "id": "3abce6e9c6",
+   "es": "じょうず lleva が, como すき: サッカー が じょうず です.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "が"
+  },
+  {
+   "id": "760b8906cc",
+   "es": "Cocino mal.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "わたし は りょうり が へた です。"
+  },
+  {
+   "id": "ddf0d19aa6",
+   "es": "María canta bien.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "マリア さん は うた が じょうず です"
+  },
+  {
+   "id": "1e1eedebe2",
+   "es": "Mi madre cocina muy bien.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "はは は りょうり が とても じょうず です。"
+  },
+  {
+   "id": "f78418bdeb",
+   "es": "¿Juegas bien al fútbol? (Responde con modestia: no, juegas mal.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "サッカー が じょうず です か？"
+  },
+  {
+   "id": "6a79738227",
+   "es": "ちょっと できます",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9fe57c245e",
+   "es": "Decir qué sabes hacer y cuánto.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "903ae0a9ae",
+   "es": "できます es poder o saber hacer algo, y también lleva が: 日本語 が できます (sé japonés). El negativo es できません. ちょっと es «un poco»: 日本語 が ちょっと できます (sé un poco de japonés). Es la forma modesta de hablar de lo que sabes hacer.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5720fe9a80",
+   "es": "Sé un poco de japonés.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "日本語 が ちょっと できます。"
+  },
+  {
+   "id": "75328989fa",
+   "es": "Mi hermano menor no sabe jugar al fútbol.",
+   "kinds": [
+    "example"
+   ],
+   "target": "おとうと は サッカー が できません。"
+  },
+  {
+   "id": "f30eaef1b4",
+   "es": "Puedes decir qué sabes hacer con X が できます y lo que no, con できません.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fd0c1626d7",
+   "es": "Puedes decir «un poco» con ちょっと.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0253cf4d10",
+   "es": "¿Qué significa «できます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "45c8f6a4c4",
+   "es": "¿Qué significa «ちょっと»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c77907deab",
+   "es": "No sé jugar al fútbol.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "わたし は サッカー が できません。"
+  },
+  {
+   "id": "04b0133ede",
+   "es": "No sé (ahora): できません, negativo presente.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "できません"
+  },
+  {
+   "id": "ad6970f862",
+   "es": "Sakura describe a su hermano mayor en una tarea de la escuela.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u12-ani"
+  },
+  {
+   "id": "b795c9a43a",
+   "es": "¿En qué es bueno el hermano de Sakura?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u12-ani"
+  },
+  {
+   "id": "552ab6d3ec",
+   "es": "En el fútbol.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u12-ani"
+  },
+  {
+   "id": "a0fc40048d",
+   "es": "En la cocina.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "740f9f6b8a",
+   "es": "En los videojuegos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "05e64eaa20",
+   "es": "En el canto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f2396d472e",
+   "es": "Sakura escribe «サッカー が とても じょうず です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u12-ani"
+  },
+  {
+   "id": "ab199948bb",
+   "es": "¿Qué hace mal el hermano de Sakura?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u12-ani"
+  },
+  {
+   "id": "f50b2d39b8",
+   "es": "Cocinar.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u12-ani"
+  },
+  {
+   "id": "464cda9cc7",
+   "es": "Jugar al fútbol.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0e838e661b",
+   "es": "Jugar videojuegos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a4aeef7ba5",
+   "es": "Nada.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a02097530d",
+   "es": "Sakura escribe «でも、 りょうり は へた です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u12-ani"
+  },
+  {
+   "id": "2725b8bac7",
+   "es": "¿Sabes jugar videojuegos? (Responde que sí, un poco.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ゲーム が できます か？"
+  },
+  {
+   "id": "9863c62621",
+   "es": "どんな おんがく が すき です か",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "05a4768346",
+   "es": "Preguntar qué tipo de cosas le gustan a alguien y contar tus gustos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "32bb5ff17e",
+   "es": "どんな va delante de un sustantivo y pregunta el tipo: どんな おんがく が すき です か？ (¿qué tipo de música te gusta?). Para responder, cambia どんな por lo que te gusta: ロック が すき です. だいすき es «me encanta»: ゲーム が だいすき です.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b1551545e8",
+   "es": "¿Qué tipo de deporte te gusta?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "どんな スポーツ が すき です か？"
+  },
+  {
+   "id": "f28ad60ffc",
+   "es": "Me encanta el tenis.",
+   "kinds": [
+    "example"
+   ],
+   "target": "テニス が だいすき です。"
+  },
+  {
+   "id": "3ea4d0b860",
+   "es": "Puedes preguntar el tipo de algo con どんな + sustantivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e921eaed5f",
+   "es": "Puedes contar tus gustos con すき y だいすき.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "80e5f267f1",
+   "es": "¿Qué significa «どんな»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bff30ce2b1",
+   "es": "El señor Tanaka y Sofía conversan en un descanso del trabajo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u12-tenisu"
+  },
+  {
+   "id": "16db98f22d",
+   "es": "¿Qué deporte le gusta a Sofía?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u12-tenisu"
+  },
+  {
+   "id": "e14b973aae",
+   "es": "El tenis.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u12-tenisu"
+  },
+  {
+   "id": "7ddcd16c29",
+   "es": "El fútbol.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "79444e4be4",
+   "es": "Sofía responde «テニス が すき です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u12-tenisu"
+  },
+  {
+   "id": "9f07a83aa7",
+   "es": "¿Qué música escucha a menudo el señor Tanaka?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u12-tenisu"
+  },
+  {
+   "id": "96b2e79ec9",
+   "es": "Rock.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u12-tenisu"
+  },
+  {
+   "id": "cc16f9c2a3",
+   "es": "Música japonesa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a102b93518",
+   "es": "No escucha música.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c736719b0d",
+   "es": "Las canciones de Sofía.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0b25ed5ceb",
+   "es": "El señor Tanaka dice «ロック を よく ききます».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u12-tenisu"
+  },
+  {
+   "id": "0fe4d028d5",
+   "es": "¿Qué significa «よく»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "11301c8eab",
+   "es": "Me encantan los videojuegos.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "ゲーム が だいすき です。"
+  },
+  {
+   "id": "a0e7fe4d3c",
+   "es": "¿Qué tipo de comida te gusta? (Responde que te gusta la comida japonesa.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "どんな りょうり が すき です か？"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.a1-u12-maria": {
+   "setting": "Kenta y María hablan de lo que les gusta.",
+   "lines": [
+    "けんた: マリア さん は おんがく が すき です か？",
+    "マリア: はい、 すき です。 まいにち おんがく を ききます。",
+    "けんた: えいが も すき です か？",
+    "マリア: はい。 よく えいが を 見ます。 でも、 スポーツ は きらい です。"
+   ]
+  },
+  "ja.stim.a1-u12-ani": {
+   "setting": "Sakura describe a su hermano mayor en una tarea de la escuela.",
+   "lines": [
+    "あに は サッカー が だいすき です。",
+    "サッカー が とても じょうず です。",
+    "でも、 りょうり は へた です。",
+    "わたし は りょうり が すき です。",
+    "ゲーム は ちょっと できます。"
+   ]
+  },
+  "ja.stim.a1-u12-tenisu": {
+   "setting": "El señor Tanaka y Sofía conversan en un descanso del trabajo.",
+   "lines": [
+    "田中: ソフィア さん、 どんな スポーツ が すき です か？",
+    "ソフィア: テニス が すき です。 でも、 あまり じょうず じゃ ありません。",
+    "田中: そう です か。 わたし は サッカー が すき です。",
+    "ソフィア: 田中 さん は どんな おんがく を ききます か？",
+    "田中: ロック を よく ききます。"
+   ]
+  }
+ }
+}
