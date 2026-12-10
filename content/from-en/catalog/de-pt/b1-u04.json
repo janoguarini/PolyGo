@@ -1,0 +1,1913 @@
+{
+ "unit": "b1-u04",
+ "level": "B1",
+ "titleTarget": "Träume und Pläne",
+ "strings": [
+  {
+   "id": "af1d61765e",
+   "es": "Sueños y planes",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Träume und Pläne"
+  },
+  {
+   "id": "721ffadf5b",
+   "es": "Habla de tus deseos, tus metas y tus planes: qué harías si tuvieras tiempo o dinero (Konjunktiv II: wäre, hätte, könnte, würde), qué deseas (ich wünsche mir…), qué tienes pensado hacer (vorhaben) y qué harás algún día.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "e9f29db6d6",
+   "es": "Puedes decir qué harías en una situación imaginaria, contar tus deseos y tus metas y explicar qué tienes pensado hacer en el futuro.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "196996ab5c",
+   "es": "Konjunktiv II: wäre, hätte, könnte, würde + infinitivo",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "21a8d19b1b",
+   "es": "Para deseos y condiciones irreales, el alemán usa el Konjunktiv II en las dos partes: Wenn ich Zeit hätte, würde ich mehr reisen («si tuviera tiempo, viajaría más»). Con sein y haben se usan wäre y hätte (ich wäre, du wärst; ich hätte, du hättest); con los modales, könnte («podría»); con casi todos los demás verbos, würde + infinitivo al final. Wenn manda el verbo al final de su parte (wenn ich reich wäre) y, si la oración empieza con wenn, la otra parte empieza con el verbo (…, würde ich…). Wäre y hätte llevan diéresis: sin ella son pasado (war, hatte).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "9977ccd137",
+   "es": "Si tuviera tiempo, viajaría más.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Wenn ich Zeit hätte, würde ich mehr reisen."
+  },
+  {
+   "id": "0308c6c05c",
+   "es": "Si fuera rico, ya no trabajaría.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Wenn ich reich wäre, würde ich nicht mehr arbeiten."
+  },
+  {
+   "id": "d2af2900b1",
+   "es": "Podría ir a Zúrich en verano.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Ich könnte im Sommer nach Zürich fahren."
+  },
+  {
+   "id": "0db77454d2",
+   "es": "yo sería",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ich wäre"
+  },
+  {
+   "id": "665a4e39e3",
+   "es": "yo estaría",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ich wäre"
+  },
+  {
+   "id": "7a45fef779",
+   "es": "sería",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ich wäre"
+  },
+  {
+   "id": "72053e2956",
+   "es": "estaría",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ich wäre"
+  },
+  {
+   "id": "3ee600a99e",
+   "es": "Ahora me gustaría estar en Viena.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich wäre jetzt gern in Wien."
+  },
+  {
+   "id": "2623272d00",
+   "es": "tú serías",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "du wärst"
+  },
+  {
+   "id": "15e63f9fa6",
+   "es": "tú estarías",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "du wärst"
+  },
+  {
+   "id": "5072ca3e25",
+   "es": "serías",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "du wärst"
+  },
+  {
+   "id": "a6084c252e",
+   "es": "estarías",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "du wärst"
+  },
+  {
+   "id": "f736674e1d",
+   "es": "Serías una buena profesora.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Du wärst eine gute Lehrerin."
+  },
+  {
+   "id": "72b1a19f93",
+   "es": "yo tendría",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ich hätte"
+  },
+  {
+   "id": "7e47b6a654",
+   "es": "tendría",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ich hätte"
+  },
+  {
+   "id": "e5c0195b40",
+   "es": "yo tuviera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ich hätte"
+  },
+  {
+   "id": "c250c6f90a",
+   "es": "Si tuviera más tiempo, leería más.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Wenn ich mehr Zeit hätte, würde ich mehr lesen."
+  },
+  {
+   "id": "0e8e2e34dc",
+   "es": "yo podría",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ich könnte"
+  },
+  {
+   "id": "1a78d8ca90",
+   "es": "el deseo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "der Wunsch"
+  },
+  {
+   "id": "138c038a81",
+   "es": "Mi mayor deseo es dar la vuelta al mundo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mein größter Wunsch ist eine Weltreise."
+  },
+  {
+   "id": "59802883bd",
+   "es": "desear",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "sich wünschen"
+  },
+  {
+   "id": "c3ae114397",
+   "es": "Deseo una casa con jardín.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich wünsche mir ein Haus mit Garten."
+  },
+  {
+   "id": "a27c6d3a41",
+   "es": "el futuro",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Zukunft"
+  },
+  {
+   "id": "2047aea234",
+   "es": "En el futuro quiero vivir en Salzburgo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "In der Zukunft möchte ich in Salzburg wohnen."
+  },
+  {
+   "id": "687e587d97",
+   "es": "la meta",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "das Ziel"
+  },
+  {
+   "id": "169b346e36",
+   "es": "el objetivo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "das Ziel"
+  },
+  {
+   "id": "f4348516c6",
+   "es": "Mi meta es hablar bien alemán.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mein Ziel ist, gut Deutsch zu sprechen."
+  },
+  {
+   "id": "ed7cb60185",
+   "es": "lograr",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "erreichen"
+  },
+  {
+   "id": "4020b717c5",
+   "es": "alcanzar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "erreichen"
+  },
+  {
+   "id": "17cd4391c8",
+   "es": "conseguir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "erreichen"
+  },
+  {
+   "id": "6da072ab96",
+   "es": "Quiero lograr mi meta.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ich möchte mein Ziel erreichen."
+  },
+  {
+   "id": "098be94630",
+   "es": "tener pensado",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "vorhaben"
+  },
+  {
+   "id": "e449fcf8f8",
+   "es": "planear",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "vorhaben"
+  },
+  {
+   "id": "6e5e915799",
+   "es": "tener previsto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "vorhaben"
+  },
+  {
+   "id": "bc8bab65f1",
+   "es": "¿Qué tienes pensado hacer el fin de semana?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Was hast du am Wochenende vor?"
+  },
+  {
+   "id": "2bdf020140",
+   "es": "en algún momento",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "irgendwann"
+  },
+  {
+   "id": "52512ebaed",
+   "es": "tarde o temprano",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "irgendwann"
+  },
+  {
+   "id": "e3a77f5e34",
+   "es": "En algún momento voy a ir a Japón.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Irgendwann fahre ich nach Japan."
+  },
+  {
+   "id": "6cd31dec38",
+   "es": "algún día",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "eines Tages"
+  },
+  {
+   "id": "b5f229a1d5",
+   "es": "un día",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "eines Tages"
+  },
+  {
+   "id": "8372d35a63",
+   "es": "Algún día quiero vivir en Suiza.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Eines Tages möchte ich in der Schweiz wohnen."
+  },
+  {
+   "id": "1d1514beb8",
+   "es": "sí o sí",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "unbedingt"
+  },
+  {
+   "id": "114f75779f",
+   "es": "sin falta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "unbedingt"
+  },
+  {
+   "id": "afba4648ee",
+   "es": "a toda costa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "unbedingt"
+  },
+  {
+   "id": "84808549d7",
+   "es": "absolutamente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "unbedingt"
+  },
+  {
+   "id": "4fb75d0885",
+   "es": "Quiero ir a Viena sí o sí.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich möchte unbedingt nach Wien fahren."
+  },
+  {
+   "id": "38039a4821",
+   "es": "ahorrar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "sparen"
+  },
+  {
+   "id": "b41c4ba10c",
+   "es": "Ahorro para dar la vuelta al mundo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich spare für eine Weltreise."
+  },
+  {
+   "id": "4c9557af4b",
+   "es": "emigrar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "auswandern"
+  },
+  {
+   "id": "65aac58ffa",
+   "es": "Mi hermano quiere emigrar a Canadá.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mein Bruder möchte nach Kanada auswandern."
+  },
+  {
+   "id": "53946ba3c3",
+   "es": "independiente",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "selbstständig"
+  },
+  {
+   "id": "15550feda5",
+   "es": "autónomo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "selbstständig"
+  },
+  {
+   "id": "25f0d9b8f1",
+   "es": "por cuenta propia",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "selbstständig"
+  },
+  {
+   "id": "e794337686",
+   "es": "Quiero trabajar por cuenta propia.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich möchte selbstständig arbeiten."
+  },
+  {
+   "id": "80da986b2e",
+   "es": "la vuelta al mundo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "die Weltreise"
+  },
+  {
+   "id": "d02b2ad00f",
+   "es": "el viaje alrededor del mundo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Weltreise"
+  },
+  {
+   "id": "ed6b0f4089",
+   "es": "Ahorramos para dar la vuelta al mundo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Wir sparen für eine Weltreise."
+  },
+  {
+   "id": "99695b3cc6",
+   "es": "Wenn ich Zeit hätte…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1675d71228",
+   "es": "Decir qué harías en una situación imaginaria con wäre, hätte y würde.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ce1d92d4c8",
+   "es": "Para algo que no es real (o que imaginas), el alemán usa el Konjunktiv II: ich hätte («yo tendría / si yo tuviera»), ich wäre («yo sería / estaría»), du wärst; y para los demás verbos, würde + infinitivo al final: ich würde reisen («viajaría»). En la condición con wenn, el verbo va al final: wenn ich Zeit hätte. Si la oración empieza con wenn, la segunda parte empieza con el verbo: …, würde ich mehr lesen. Ojo: hätte y wäre con diéresis; sin ella (hatte, war) son pasado.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "58d66aa2cc",
+   "es": "Si tuviera tiempo, leería más.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Wenn ich Zeit hätte, würde ich mehr lesen."
+  },
+  {
+   "id": "2fb985d4da",
+   "es": "Si estuviera en Viena, iría al museo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Wenn ich in Wien wäre, würde ich ins Museum gehen."
+  },
+  {
+   "id": "5c8f48edd2",
+   "es": "Dices qué harías con würde + infinitivo, y con wäre y hätte para sein y haben.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6a2f6bcc94",
+   "es": "Imaginas una condición con wenn + verbo al final: wenn ich Zeit hätte…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6f55ced01f",
+   "es": "¿Qué significa «ich hätte»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "331852c828",
+   "es": "yo tenía",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ef95754108",
+   "es": "yo tengo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7ea1b44594",
+   "es": "yo tuve",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "20e7efe364",
+   "es": "Hätte (con diéresis) es el Konjunktiv II de haben; hatte, sin diéresis, es el pasado.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ich hätte"
+  },
+  {
+   "id": "aaaf477434",
+   "es": "¿Qué significa «ich wäre»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "27744b3b41",
+   "es": "yo era",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ddaaacecc9",
+   "es": "yo fui",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "78b52b93e3",
+   "es": "Wäre (con diéresis) es el Konjunktiv II de sein; war es el pasado.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ich wäre"
+  },
+  {
+   "id": "26af846990",
+   "es": "En un café de Hamburgo, Lukas y Mia imaginan qué harían con mucho dinero.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u4-geld"
+  },
+  {
+   "id": "2994ae1c34",
+   "es": "¿Qué haría Lukas con mucho dinero?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u4-geld"
+  },
+  {
+   "id": "c1bf15a898",
+   "es": "Dejaría de trabajar y estaría todos los días en la playa.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u4-geld"
+  },
+  {
+   "id": "a5d185a337",
+   "es": "Les compraría una casa a sus padres.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "12baa39fb9",
+   "es": "Daría la vuelta al mundo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "97f943c7c0",
+   "es": "Ahorraría todo el dinero.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "207543b473",
+   "es": "Lukas dice «Ich würde nicht mehr arbeiten! Ich wäre jeden Tag am Strand».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u4-geld"
+  },
+  {
+   "id": "886b31e82d",
+   "es": "¿Qué haría Mia con mucho dinero?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u4-geld"
+  },
+  {
+   "id": "e886cb980d",
+   "es": "Les compraría una casa a sus padres y tendría tiempo para su música.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u4-geld"
+  },
+  {
+   "id": "8a8459c1a6",
+   "es": "Estaría todos los días en la playa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "62b9dd065a",
+   "es": "Dejaría de trabajar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "44624ba1a2",
+   "es": "Se compraría un auto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4e3cf5e68c",
+   "es": "Mia dice «Ich würde meinen Eltern ein Haus kaufen. Und ich hätte endlich Zeit für meine Musik».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u4-geld"
+  },
+  {
+   "id": "e3cc22f4a7",
+   "es": "Si tuviera más dinero, me compraría un auto.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wenn ich mehr Geld hätte, würde ich ein Auto kaufen."
+  },
+  {
+   "id": "07b6c4b5cf",
+   "es": "Es una condición imaginaria: Konjunktiv II de haben (hätte), al final de la parte con wenn.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "hätte"
+  },
+  {
+   "id": "b540e0518c",
+   "es": "Si estuvieras aquí, todo sería mejor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wenn du hier wärst, wäre alles besser."
+  },
+  {
+   "id": "e9085f14da",
+   "es": "Con du, el Konjunktiv II de sein es wärst (si estuvieras).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "wärst"
+  },
+  {
+   "id": "b5c447b3cb",
+   "es": "«Trabajaría» = würde + arbeiten. La segunda parte empieza con el verbo porque la oración empieza con wenn.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "würde"
+  },
+  {
+   "id": "55991fd4ea",
+   "es": "¿Qué harías si fueras rico? (Responde que viajarías mucho.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was würdest du machen, wenn du reich wärst?"
+  },
+  {
+   "id": "f40de7fb2a",
+   "es": "Ich könnte…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1f9504d0d1",
+   "es": "Decir qué podrías hacer, qué quieres sí o sí y para qué ahorras.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0bc42d9c97",
+   "es": "Ich könnte es «yo podría»: una posibilidad (ich könnte im Sommer fahren) o una propuesta amable (wir könnten ins Kino gehen). Viene de konnte, con diéresis. Unbedingt refuerza un deseo: ich möchte unbedingt… («quiero… sí o sí», «sin falta»). Sparen es ahorrar; para qué, con für: ich spare für eine Weltreise («para dar la vuelta al mundo»).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a59e83ece7",
+   "es": "Quiero dar la vuelta al mundo sí o sí.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich möchte unbedingt eine Weltreise machen."
+  },
+  {
+   "id": "f449e8171a",
+   "es": "Propones o imaginas posibilidades con ich könnte / wir könnten.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "41fdcaf9da",
+   "es": "Dices para qué ahorras con sparen für y refuerzas un deseo con unbedingt.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e964f880f9",
+   "es": "¿Qué significa «ich könnte»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f4bde715df",
+   "es": "yo pude",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "20d82ec49c",
+   "es": "yo quiero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c141f547c6",
+   "es": "Könnte (con diéresis) = podría; konnte (sin diéresis) = pude / podía.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ich könnte"
+  },
+  {
+   "id": "3589bd5403",
+   "es": "¿Qué significa «sparen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3e23b615e2",
+   "es": "gastar",
+   "kinds": [
+    "exercise.option",
+    "word.accepted"
+   ]
+  },
+  {
+   "id": "de97b71a30",
+   "es": "ganar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "666c355e1d",
+   "es": "Podríamos ir al cine el sábado.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wir könnten am Samstag ins Kino gehen."
+  },
+  {
+   "id": "b3677dbd46",
+   "es": "Una propuesta amable: wir könnten (podríamos), con diéresis.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "könnten"
+  },
+  {
+   "id": "9607715b0b",
+   "es": "Ahorro 100 euros al mes para las vacaciones.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich spare jeden Monat 100 Euro für den Urlaub."
+  },
+  {
+   "id": "439637595b",
+   "es": "Con ich, el verbo termina en -e: ich spare.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "spare"
+  },
+  {
+   "id": "713db49abe",
+   "es": "Jana, de Leipzig, cuenta en una red social para qué está ahorrando.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u4-weltreise"
+  },
+  {
+   "id": "42c929c942",
+   "es": "¿Para qué ahorra Jana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u4-weltreise"
+  },
+  {
+   "id": "b88f95e958",
+   "es": "Para dar la vuelta al mundo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u4-weltreise"
+  },
+  {
+   "id": "51a3812f99",
+   "es": "Para comprar un supermercado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bf0841acdb",
+   "es": "Para estudiar en Japón.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "77ffd077f2",
+   "es": "Para comprar un apartamento en Leipzig.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "da58f9bdb7",
+   "es": "Jana escribe «Seit zwei Jahren spare ich für eine Weltreise».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u4-weltreise"
+  },
+  {
+   "id": "532d475256",
+   "es": "¿Por qué Jana no puede viajar todavía?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u4-weltreise"
+  },
+  {
+   "id": "6374275ab2",
+   "es": "Porque todavía no tiene suficiente dinero.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u4-weltreise"
+  },
+  {
+   "id": "ddbaf1c46e",
+   "es": "Porque no tiene vacaciones hasta mayo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bd00580302",
+   "es": "Porque no quiere viajar sola.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2ee2a15e29",
+   "es": "Porque tiene que trabajar en el extranjero.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "748c4c770d",
+   "es": "Jana escribe «Wenn ich mehr Geld hätte, könnte ich schon im Mai fliegen. Aber ich habe noch nicht genug Geld».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u4-weltreise"
+  },
+  {
+   "id": "0df3661f9d",
+   "es": "¿Qué quieres hacer sí o sí alguna vez? (Responde que quieres dar la vuelta al mundo sí o sí.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was möchtest du unbedingt einmal machen?"
+  },
+  {
+   "id": "1c19ef62f6",
+   "es": "Mein größter Wunsch",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ca490f7990",
+   "es": "Contar tus deseos y lo que harás algún día.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "fdc3518c02",
+   "es": "Der Wunsch es el deseo; sich wünschen, desear, y se usa con dativo: ich wünsche mir…, du wünschst dir… («deseo…», también «quiero que me regalen…»). Para el futuro sin fecha: irgendwann («en algún momento, tarde o temprano») y eines Tages («algún día», un poco más literario). Los dos ocupan un lugar en la oración: si van primero, el verbo va justo después (eines Tages möchte ich…).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "497fcddbd6",
+   "es": "Para mi cumpleaños deseo una bicicleta.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich wünsche mir ein Fahrrad zum Geburtstag."
+  },
+  {
+   "id": "a69c20a6fc",
+   "es": "Algún día quiero vivir en Viena.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Eines Tages möchte ich in Wien wohnen."
+  },
+  {
+   "id": "6957a5c496",
+   "es": "Cuentas un deseo con ich wünsche mir… o mein größter Wunsch ist…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "60f876cb07",
+   "es": "Hablas del futuro sin fecha con irgendwann y eines Tages + verbo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "784b560cc1",
+   "es": "¿Qué significa «der Wunsch»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "77fe318e16",
+   "es": "Der Wunsch = el deseo; der Traum = el sueño.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "der Wunsch"
+  },
+  {
+   "id": "7500a09ccb",
+   "es": "¿Qué significa «irgendwann»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "da255ce0c2",
+   "es": "ahora mismo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6df536c8f6",
+   "es": "todos los días",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7c65147a17",
+   "es": "Deseo un gato.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich wünsche mir eine Katze."
+  },
+  {
+   "id": "83bd2efedb",
+   "es": "Sich wünschen va con dativo: ich wünsche mir, du wünschst dir.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mir"
+  },
+  {
+   "id": "5c614462fc",
+   "es": "¿Qué deseas para tu cumpleaños?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was wünschst du dir zum Geburtstag?"
+  },
+  {
+   "id": "835aba02c0",
+   "es": "Con du, el dativo es dir: du wünschst dir.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dir"
+  },
+  {
+   "id": "08456785fe",
+   "es": "En el cumpleaños de Paul, en Colonia, su hermana Emma le pregunta qué desea.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u4-geburtstag"
+  },
+  {
+   "id": "b8be4c45c0",
+   "es": "¿Cuál es el mayor deseo de Paul?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u4-geburtstag"
+  },
+  {
+   "id": "d7b2a002d4",
+   "es": "Vivir algún día en Canadá.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u4-geburtstag"
+  },
+  {
+   "id": "d25c5feef7",
+   "es": "Recibir muchos regalos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a70bcf129a",
+   "es": "Visitar a su hermana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4da1e13855",
+   "es": "Tener un perro.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0cbf28d242",
+   "es": "Paul dice «Eines Tages möchte ich in Kanada wohnen. Das ist mein größter Wunsch».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u4-geburtstag"
+  },
+  {
+   "id": "c63a278e50",
+   "es": "¿Qué responde Paul la primera vez que Emma le pregunta qué desea?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u4-geburtstag"
+  },
+  {
+   "id": "8ee8c0ff92",
+   "es": "Que no desea nada porque ya tiene todo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u4-geburtstag"
+  },
+  {
+   "id": "d01fa8986d",
+   "es": "Que desea un viaje a Canadá.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dce54689d6",
+   "es": "Que desea una fiesta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "17fd8d2331",
+   "es": "Que todavía no lo sabe.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bea3eff873",
+   "es": "Paul dice «Ich wünsche mir nichts. Ich habe schon alles».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u4-geburtstag"
+  },
+  {
+   "id": "b2b37d45b3",
+   "es": "¿Qué deseas para tu cumpleaños? (Responde que deseas una bicicleta nueva.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was wünschst du dir zum Geburtstag?"
+  },
+  {
+   "id": "7ee377efd5",
+   "es": "Ziele und Pläne",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3d43efd2bd",
+   "es": "Hablar de tus metas y de lo que tienes pensado hacer.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "943a3b3592",
+   "es": "Das Ziel es la meta y erreichen, lograrla: ein Ziel erreichen. Vorhaben («tener pensado») es separable: Was hast du vor? («¿qué tienes pensado?»), ich habe am Samstag etwas vor. Con otro verbo, va con zu + infinitivo al final: ich habe vor, Spanisch zu lernen. Lo mismo con mein Ziel ist, …: mein Ziel ist, gut Deutsch zu sprechen. Die Zukunft es el futuro: in der Zukunft.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8fd503443a",
+   "es": "Tengo pensado aprender español.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich habe vor, Spanisch zu lernen."
+  },
+  {
+   "id": "f5a4b6164f",
+   "es": "Cuentas tus planes con vorhaben: ich habe vor, … zu + infinitivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "008058aba4",
+   "es": "Hablas de tus metas con das Ziel, erreichen y die Zukunft.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e144b87271",
+   "es": "¿Qué significa «die Zukunft»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "84043b53e8",
+   "es": "el pasado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2400a7d588",
+   "es": "el presente",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8e530a3779",
+   "es": "Tengo pensado ir a Berlín en verano.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich habe vor, im Sommer nach Berlin zu fahren."
+  },
+  {
+   "id": "c86708fe67",
+   "es": "Ich habe vor, … zu + infinitivo al final: zu fahren.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zu"
+  },
+  {
+   "id": "6c62fcd186",
+   "es": "Después de möchte, el verbo va en infinitivo y al final.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "erreichen"
+  },
+  {
+   "id": "33fbdce36c",
+   "es": "A principios de enero, en Stuttgart, Tim y Klara hablan de sus metas para el año.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u4-ziele"
+  },
+  {
+   "id": "2b15c2ea2b",
+   "es": "¿Qué tiene pensado hacer Klara este año?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u4-ziele"
+  },
+  {
+   "id": "dce5344fb5",
+   "es": "Aprender español.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u4-ziele"
+  },
+  {
+   "id": "0c96ac3c01",
+   "es": "Tomar menos café.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "db83f8a38b",
+   "es": "Vivir en Madrid.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8b205467a2",
+   "es": "Trabajar con una profesora.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5935519e73",
+   "es": "Klara dice «Ich habe vor, Spanisch zu lernen».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u4-ziele"
+  },
+  {
+   "id": "2e5da8b46a",
+   "es": "¿Cómo quiere Klara lograr su meta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u4-ziele"
+  },
+  {
+   "id": "81011c814c",
+   "es": "Estudia una hora todas las noches y los sábados con una profesora.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u4-ziele"
+  },
+  {
+   "id": "a7f8a0e038",
+   "es": "Viaja a Madrid todos los meses.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ccf11acf0b",
+   "es": "Habla con Tim todos los días.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b57d13d6cf",
+   "es": "Estudia todo el sábado sola.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "39a878e483",
+   "es": "Klara dice «Ich lerne jeden Abend eine Stunde, und am Samstag lerne ich mit einer Lehrerin».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u4-ziele"
+  },
+  {
+   "id": "0bfe8a9118",
+   "es": "¿Qué meta tiene Tim al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u4-ziele"
+  },
+  {
+   "id": "108bbd2f32",
+   "es": "No tener ninguna meta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bacee57aa0",
+   "es": "Pensar más en el futuro.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "955877680c",
+   "es": "Al principio dice que no tiene metas, pero al final: «Dann habe ich jetzt ein Ziel: weniger Kaffee!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u4-ziele"
+  },
+  {
+   "id": "5d6ac8fa1b",
+   "es": "Mi meta es aprender alemán.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mein Ziel ist, Deutsch zu lernen."
+  },
+  {
+   "id": "15dfa401a1",
+   "es": "¿Qué tienes pensado hacer el fin de semana? (Responde que tienes pensado visitar a tus padres.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was hast du am Wochenende vor?"
+  },
+  {
+   "id": "cc57efbe3a",
+   "es": "Ein neues Leben",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "159112055c",
+   "es": "Hablar de emigrar y de trabajar por tu cuenta, y repasar la unidad.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "664f47cf6e",
+   "es": "Auswandern es emigrar (irse a vivir a otro país). Es separable: ich wandere nach Kanada aus; en Perfekt va con sein: er ist ausgewandert; con zu: ich habe vor, auszuwandern. Selbstständig es independiente; selbstständig arbeiten es trabajar por cuenta propia (sin jefe). Con el Konjunktiv II puedes imaginar esa vida: wenn ich selbstständig wäre, könnte ich zu Hause arbeiten.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a6fefdfabe",
+   "es": "Mi hermano emigró a Canadá.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mein Bruder ist nach Kanada ausgewandert."
+  },
+  {
+   "id": "a7600fcdab",
+   "es": "Si trabajara por mi cuenta, podría trabajar en casa.",
+   "kinds": [
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Wenn ich selbstständig wäre, könnte ich zu Hause arbeiten."
+  },
+  {
+   "id": "e3e69f61d7",
+   "es": "Hablas de emigrar con auswandern (ich wandere aus, ich bin ausgewandert).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1bd0795f77",
+   "es": "Imaginas otra vida con wenn + wäre / hätte y würde o könnte.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ab96bb5b71",
+   "es": "¿Qué significa «auswandern»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fda91b664d",
+   "es": "volver",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "92449346a2",
+   "es": "mudarse de apartamento",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "64f7329b74",
+   "es": "¿Qué significa «selbstständig»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0baff97ff7",
+   "es": "empleado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c1208bbf62",
+   "es": "En otoño emigro a Viena.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Im Herbst wandere ich nach Wien aus."
+  },
+  {
+   "id": "8d196e6221",
+   "es": "Auswandern es separable: la partícula aus va al final (ich wandere … aus).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "aus"
+  },
+  {
+   "id": "1c006dcf6f",
+   "es": "Condición imaginaria: wenn ich … wäre (Konjunktiv II de sein).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "wäre"
+  },
+  {
+   "id": "3ac4488f67",
+   "es": "Laura le escribe a su amiga Hanna desde Friburgo para contarle un gran plan.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u4-zuerich"
+  },
+  {
+   "id": "a0b2e92d83",
+   "es": "¿Qué tiene pensado hacer Laura en otoño?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u4-zuerich"
+  },
+  {
+   "id": "b0741a7205",
+   "es": "Emigrar a Zúrich.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u4-zuerich"
+  },
+  {
+   "id": "2af07a8d9c",
+   "es": "Visitar a Hanna.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5a2dc1c690",
+   "es": "Abrir un restaurante en Friburgo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "17b103ca23",
+   "es": "Dar la vuelta al mundo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "566a146852",
+   "es": "Laura escribe «ich habe vor, im Herbst nach Zürich auszuwandern!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u4-zuerich"
+  },
+  {
+   "id": "a3188a56bf",
+   "es": "¿Cómo quiere trabajar Laura en Suiza?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u4-zuerich"
+  },
+  {
+   "id": "9b767abd0c",
+   "es": "Por cuenta propia, como cocinera.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u4-zuerich"
+  },
+  {
+   "id": "31a2437fd4",
+   "es": "En un hotel, como mesera.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "15714ddf33",
+   "es": "No quiere trabajar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "82715c124c",
+   "es": "Laura escribe «Dort möchte ich selbstständig als Köchin arbeiten».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u4-zuerich"
+  },
+  {
+   "id": "3cf5aff50d",
+   "es": "¿Qué haría Laura si tuviera más dinero?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u4-zuerich"
+  },
+  {
+   "id": "78211a3ba1",
+   "es": "Compraría un restaurante pequeño.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u4-zuerich"
+  },
+  {
+   "id": "65f1e88d99",
+   "es": "Volvería a Friburgo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9ba0c623e8",
+   "es": "Laura escribe «Wenn ich mehr Geld hätte, würde ich ein kleines Restaurant kaufen».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u4-zuerich"
+  },
+  {
+   "id": "5b4cdb9380",
+   "es": "¿Te gustaría emigrar? ¿Adónde? (Responde que te gustaría emigrar a Austria.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Würdest du gern auswandern? Wohin?"
+  },
+  {
+   "id": "a7b927a404",
+   "es": "Tus sueños y tus planes",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "9d340c420e",
+   "es": "Cuenta tus sueños y tus planes (reales o inventados): qué harías si tuvieras más tiempo o más dinero, cuál es tu mayor deseo y qué tienes pensado hacer. Usa el Konjunktiv II (wäre, hätte, könnte, würde + infinitivo), una condición con wenn y una palabra de deseo o de meta (der Wunsch, das Ziel, ich wünsche mir…).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "29daa7d439",
+   "es": "japonés (el idioma)",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "Japanisch"
+  },
+  {
+   "id": "284af85d6f",
+   "es": "Usas el Konjunktiv II (ich wäre, ich hätte, ich könnte, ich würde…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "b0f13d4a6f",
+   "es": "Imaginas una condición con wenn (Wenn ich Zeit hätte, …)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "807add1adb",
+   "es": "Hablas de un deseo o una meta (Wunsch, Ziel, ich wünsche mir, eines Tages…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "1a0ceeb92c",
+   "es": "Uso wäre y hätte para sein y haben, y würde + infinitivo para los demás verbos.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "bdf898c985",
+   "es": "En la parte con wenn, el verbo va al final; la otra parte empieza con el verbo (…, würde ich…).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "8ca17b56fe",
+   "es": "Cuento un deseo o una meta con der Wunsch, das Ziel o ich wünsche mir.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "9071880b02",
+   "es": "Escritura libre: tu vida dentro de diez años",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "ddf468f5ac",
+   "es": "Imagina tu vida dentro de diez años: dónde vivirás, en qué trabajarás, con quién estarás y qué metas habrás logrado. Puedes decir también qué harías si pudieras elegir. No hay una respuesta correcta: compara tu texto con el modelo y repasa la lista de control.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "b6c9a570e4",
+   "es": "seguro, sin duda",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "bestimmt"
+  },
+  {
+   "id": "8188e92110",
+   "es": "Pista: di cuándo (in zehn Jahren, eines Tages, irgendwann…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "6eb5dc4cd2",
+   "es": "Pista: habla del futuro con werden (ich werde … wohnen) o con el presente",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "4badc0310a",
+   "es": "Pista: imagina con el Konjunktiv II (wenn ich … hätte, würde ich…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "ee43255f7d",
+   "es": "Pista: unas 80 palabras",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "fc0406f4e0",
+   "es": "Digo cuándo: in zehn Jahren, eines Tages, irgendwann.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "f3a85854b4",
+   "es": "Hablo del futuro con ich werde + infinitivo (o con el presente y una marca de tiempo).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "d00b7822ef",
+   "es": "Imagino con wenn + hätte / wäre y würde + infinitivo, con el verbo al final después de wenn.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "de.stim.b1-u4-geld": {
+   "setting": "En un café de Hamburgo, Lukas y Mia imaginan qué harían con mucho dinero.",
+   "lines": [
+    "Mia: Lukas, was würdest du machen, wenn du sehr viel Geld hättest?",
+    "Lukas: Ich würde nicht mehr arbeiten! Ich wäre jeden Tag am Strand.",
+    "Mia: Wirklich? Ich glaube, das wäre langweilig.",
+    "Lukas: Vielleicht. Und du? Was würdest du machen?",
+    "Mia: Ich würde meinen Eltern ein Haus kaufen. Und ich hätte endlich Zeit für meine Musik.",
+    "Lukas: Das ist schön. Dann würdest du jeden Abend singen!",
+    "Mia: Genau! Aber zuerst brauche ich das Geld …"
+   ]
+  },
+  "de.stim.b1-u4-weltreise": {
+   "setting": "Jana, de Leipzig, cuenta en una red social para qué está ahorrando.",
+   "lines": [
+    "Seit zwei Jahren spare ich für eine Weltreise.",
+    "Ich arbeite in einem Supermarkt in Leipzig, und jeden Monat spare ich 200 Euro.",
+    "Ich möchte unbedingt nach Japan und nach Argentinien reisen.",
+    "Wenn ich mehr Geld hätte, könnte ich schon im Mai fliegen.",
+    "Aber ich habe noch nicht genug Geld.",
+    "Vielleicht könnte ich auch im Ausland arbeiten. Was meint ihr?"
+   ]
+  },
+  "de.stim.b1-u4-geburtstag": {
+   "setting": "En el cumpleaños de Paul, en Colonia, su hermana Emma le pregunta qué desea.",
+   "lines": [
+    "Emma: Alles Gute zum Geburtstag, Paul! Was wünschst du dir?",
+    "Paul: Ich wünsche mir nichts. Ich habe schon alles.",
+    "Emma: Das glaube ich nicht. Hast du keinen Wunsch?",
+    "Paul: Hm … Eines Tages möchte ich in Kanada wohnen. Das ist mein größter Wunsch.",
+    "Emma: Kanada? Das ist sehr weit!",
+    "Paul: Ja, aber irgendwann mache ich das. Und du kannst mich dort besuchen.",
+    "Emma: Gut, dann komme ich irgendwann im Sommer!"
+   ]
+  },
+  "de.stim.b1-u4-ziele": {
+   "setting": "A principios de enero, en Stuttgart, Tim y Klara hablan de sus metas para el año.",
+   "lines": [
+    "Tim: Klara, hast du Ziele für das neue Jahr?",
+    "Klara: Ja! Ich habe vor, Spanisch zu lernen. Im Sommer fahre ich nach Madrid.",
+    "Tim: Super! Und wie willst du das Ziel erreichen?",
+    "Klara: Ich lerne jeden Abend eine Stunde, und am Samstag lerne ich mit einer Lehrerin.",
+    "Tim: Ich habe keine Ziele. Ich finde, die Zukunft ist nicht so wichtig.",
+    "Klara: Wirklich? Ich glaube, ohne Ziele ist das Leben langweilig.",
+    "Tim: Vielleicht stimmt das. Dann habe ich jetzt ein Ziel: weniger Kaffee!"
+   ]
+  },
+  "de.stim.b1-u4-zuerich": {
+   "setting": "Laura le escribe a su amiga Hanna desde Friburgo para contarle un gran plan.",
+   "lines": [
+    "Liebe Hanna,",
+    "ich habe vor, im Herbst nach Zürich auszuwandern!",
+    "Dort möchte ich selbstständig als Köchin arbeiten.",
+    "In der Schweiz verdient man mehr, aber das Leben ist auch teurer.",
+    "Wenn ich mehr Geld hätte, würde ich ein kleines Restaurant kaufen.",
+    "Seit einem Jahr spare ich jeden Monat.",
+    "Wenn du Lust hast, besuchst du mich im Winter, ja? Bis bald!"
+   ]
+  }
+ }
+}

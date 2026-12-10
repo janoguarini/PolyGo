@@ -63,6 +63,8 @@ const SPANISH: Record<CourseKey, RegExp> = {
   'it-pt': residueRe('ñ¿¡', 'qué|cómo|unos|unas|ella|ellos|nosotros|ahora|aquí|esto|eso|tienes|quiero'),
   // Chino para lusófonos: el pinyin lleva tildes; mismas palabras que fr-pt.
   'zh-pt': residueRe('ñ¿¡', 'qué|cómo|unos|unas|ella|ellos|nosotros|ahora|aquí|esto|eso|tienes|quiero'),
+  // Alemán para lusófonos: mismas palabras que fr-pt.
+  'de-pt': residueRe('ñ¿¡', 'qué|cómo|unos|unas|ella|ellos|nosotros|ahora|aquí|esto|eso|tienes|quiero'),
   'fr-pt': residueRe('ñ¿¡', 'qué|cómo|unos|unas|ella|ellos|nosotros|ahora|aquí|esto|eso|tienes|quiero'),
   // Restos del español en el francés: el francés no usa á í ó ú ni ñ ¿ ¡ (la «y» es francesa).
   'it-fr': residueRe('ñ¿¡áíóú', 'para|porque|está|significa|qué|cómo|una|pero|muy'),

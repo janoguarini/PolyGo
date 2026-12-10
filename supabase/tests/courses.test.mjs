@@ -508,9 +508,9 @@ describe('RLS y permisos', () => {
 
   test('el catálogo se lee sin sesión y no se escribe', async () => {
     const { rows } = await as(db, 'anon', null, () => db.query('select code from public.courses'));
-    // Los 27 de shared/courses.ts (23 visibles + es-, fr-, it- y zh-from-pt ocultos): cada carga de supabase/migrations/ agrega el suyo (en esta base,
+    // Los 28 de shared/courses.ts (23 visibles + es-, fr-, it-, zh- y de-from-pt ocultos): cada carga de supabase/migrations/ agrega el suyo (en esta base,
     // sin las publicaciones de supabase/pending/, los nuevos siguen ocultos pero se listan igual).
-    assert.equal(rows.length, 27);
+    assert.equal(rows.length, 28);
     await rejects(
       rpc(db, u, `update public.courses set is_default = false where code = 'en-from-es'`),
       'permission denied',

@@ -1,0 +1,1245 @@
+{
+ "unit": "a1-u04",
+ "level": "A1",
+ "titleTarget": "Meine Familie",
+ "strings": [
+  {
+   "id": "90a8f76cc1",
+   "es": "La familia",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Meine Familie"
+  },
+  {
+   "id": "ac8e50a23e",
+   "es": "Padres, hermanos, hijos, pareja y abuelos con su artículo; mein / meine, dein / deine; er hat y wir haben; plurales de familia.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "c9e2a8c019",
+   "es": "Puedes presentar a tu familia, decir cómo se llaman, cuántos años tienen y dónde viven, y preguntar por la familia de otra persona.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "5f9ca5aeb6",
+   "es": "Mein / meine · er hat · wir haben",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "4201c01dd2",
+   "es": "Cada sustantivo tiene su artículo: der (masculino), die (femenino), das (neutro); die es también el artículo del plural. Mein (mi) y dein (tu) llevan -e con femenino y plural: mein Vater, meine Mutter, meine Eltern. Haben es irregular con er / sie: er hat; con wir: wir haben. Los plurales de familia cambian: Brüder (con ü), Schwestern, Kinder, Söhne, Töchter. Ojo con el género: das Kind es neutro.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "f42e749eca",
+   "es": "Mi padre se llama Paul.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Mein Vater heißt Paul."
+  },
+  {
+   "id": "a6756d807e",
+   "es": "Mis padres viven en Hamburgo.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Meine Eltern wohnen in Hamburg."
+  },
+  {
+   "id": "0de04434a0",
+   "es": "Tenemos dos hijos.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Wir haben zwei Kinder."
+  },
+  {
+   "id": "f233cbc91c",
+   "es": "la familia",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Familie"
+  },
+  {
+   "id": "93a475f12b",
+   "es": "Mi familia vive en Berlín.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Meine Familie wohnt in Berlin."
+  },
+  {
+   "id": "623555d4f5",
+   "es": "la madre",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Mutter"
+  },
+  {
+   "id": "c8db4ff686",
+   "es": "la mamá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Mutter"
+  },
+  {
+   "id": "be2dc44b39",
+   "es": "Mi madre se llama Anna.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Meine Mutter heißt Anna."
+  },
+  {
+   "id": "3baef21b5d",
+   "es": "el padre",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Vater"
+  },
+  {
+   "id": "a31c14aca6",
+   "es": "el papá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Vater"
+  },
+  {
+   "id": "7adcd270ac",
+   "es": "Mi padre es de España.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mein Vater kommt aus Spanien."
+  },
+  {
+   "id": "4184e68671",
+   "es": "los padres",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Eltern"
+  },
+  {
+   "id": "4190bfab22",
+   "es": "el hermano",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Bruder"
+  },
+  {
+   "id": "afc6cc42ea",
+   "es": "Tengo dos hermanos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich habe zwei Brüder."
+  },
+  {
+   "id": "30b1ec65de",
+   "es": "la hermana",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Schwester"
+  },
+  {
+   "id": "8f642a65fd",
+   "es": "Mi hermana tiene doce años.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Meine Schwester ist zwölf Jahre alt."
+  },
+  {
+   "id": "35ef75cc91",
+   "es": "los hermanos (y hermanas)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Geschwister"
+  },
+  {
+   "id": "5222cf49c5",
+   "es": "¿Tienes hermanos?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Hast du Geschwister?"
+  },
+  {
+   "id": "3f9ffe939f",
+   "es": "el hijo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Sohn"
+  },
+  {
+   "id": "2ca170f54b",
+   "es": "Mi hijo se llama Max.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Mein Sohn heißt Max."
+  },
+  {
+   "id": "375e8fddcf",
+   "es": "la hija",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Tochter"
+  },
+  {
+   "id": "706cde85a6",
+   "es": "Mi hija habla alemán.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Meine Tochter spricht Deutsch."
+  },
+  {
+   "id": "67203e4769",
+   "es": "el niño",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Kind"
+  },
+  {
+   "id": "22f7ef7928",
+   "es": "la niña",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "das Kind"
+  },
+  {
+   "id": "0bcc1d7c2f",
+   "es": "el hijo o la hija",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "das Kind"
+  },
+  {
+   "id": "83f7ac877e",
+   "es": "Tenemos tres hijos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Wir haben drei Kinder."
+  },
+  {
+   "id": "be6a6f8f0f",
+   "es": "el esposo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "der Ehemann"
+  },
+  {
+   "id": "20ec21200a",
+   "es": "el marido",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Ehemann"
+  },
+  {
+   "id": "2e45a2eff9",
+   "es": "Mi esposo se llama Jonas.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Mein Ehemann heißt Jonas."
+  },
+  {
+   "id": "ee144dbdbf",
+   "es": "la esposa",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Ehefrau"
+  },
+  {
+   "id": "47861d7468",
+   "es": "la mujer (esposa)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Ehefrau"
+  },
+  {
+   "id": "f7905595fd",
+   "es": "Mi esposa es de Argentina.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Meine Ehefrau kommt aus Argentinien."
+  },
+  {
+   "id": "226e511b75",
+   "es": "la abuela",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Oma"
+  },
+  {
+   "id": "38bf5c515e",
+   "es": "Mi abuela vive en Múnich.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Meine Oma wohnt in München."
+  },
+  {
+   "id": "f4a43dfe40",
+   "es": "el abuelo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Opa"
+  },
+  {
+   "id": "84096f3a8d",
+   "es": "Mi abuelo habla español.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mein Opa spricht Spanisch."
+  },
+  {
+   "id": "eee1c1ade6",
+   "es": "mi",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "mein"
+  },
+  {
+   "id": "764c4c7b78",
+   "es": "tu",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "dein"
+  },
+  {
+   "id": "1258327071",
+   "es": "¿Cómo se llama tu madre?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Wie heißt deine Mutter?"
+  },
+  {
+   "id": "ea862a54fa",
+   "es": "casado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "verheiratet"
+  },
+  {
+   "id": "07e09c24fb",
+   "es": "casada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "verheiratet"
+  },
+  {
+   "id": "70a731f641",
+   "es": "Estoy casado.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ich bin verheiratet."
+  },
+  {
+   "id": "3a984c5295",
+   "es": "él tiene",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "er hat"
+  },
+  {
+   "id": "afe20d6b23",
+   "es": "Él tiene dos hijos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Er hat zwei Kinder."
+  },
+  {
+   "id": "0274465c7b",
+   "es": "tenemos",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "wir haben"
+  },
+  {
+   "id": "d85666bca2",
+   "es": "Tenemos una hija.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Wir haben eine Tochter."
+  },
+  {
+   "id": "2b6e5f48dc",
+   "es": "Meine Familie",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b4bb9f9d68",
+   "es": "Nombrar a los padres y usar mein / dein.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c39d92dd72",
+   "es": "Los sustantivos se aprenden con su artículo: der Vater (masculino), die Mutter (femenino); die es también el plural: die Eltern. Mein (mi) y dein (tu) llevan -e con femenino y plural: mein Vater, meine Mutter, meine Eltern; dein Vater, deine Mutter. Ojo: die Eltern son los padres, mamá y papá juntos; der Vater es sólo el padre.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "44bc626773",
+   "es": "Nombras a tu familia con su artículo: der Vater, die Mutter, die Eltern.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e24ed88630",
+   "es": "Usas mein / dein con masculino y meine / deine con femenino y plural.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "80cdf8f22a",
+   "es": "¿Qué significa «die Mutter»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6840af6fd5",
+   "es": "¿Qué significa «die Eltern»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a0526fa197",
+   "es": "Die Eltern son mamá y papá juntos. El padre solo es der Vater.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "die Eltern"
+  },
+  {
+   "id": "514a4a6e0e",
+   "es": "Vater es masculino (der Vater): mein Vater, sin -e.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Mein"
+  },
+  {
+   "id": "548c36cdd7",
+   "es": "Mi madre es de España.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Meine Mutter kommt aus Spanien."
+  },
+  {
+   "id": "90eda8ced0",
+   "es": "Mutter es femenino (die Mutter): meine Mutter, con -e.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Meine"
+  },
+  {
+   "id": "294878aa48",
+   "es": "Mis padres viven en Berlín.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Meine Eltern wohnen in Berlin."
+  },
+  {
+   "id": "78dd167558",
+   "es": "Wohnen (plural) pide un plural: meine Eltern wohnen.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Eltern"
+  },
+  {
+   "id": "6518a718d4",
+   "es": "Mi familia vive en Hamburgo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Meine Familie wohnt in Hamburg."
+  },
+  {
+   "id": "9153fe38fb",
+   "es": "Mi madre se llama Lena.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Meine Mutter heißt Lena."
+  },
+  {
+   "id": "64665d4e55",
+   "es": "¿Cómo se llama tu madre? (Responde que se llama Ana.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wie heißt deine Mutter?"
+  },
+  {
+   "id": "a7277c6188",
+   "es": "Hast du Geschwister?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8fe7f272f2",
+   "es": "Hablar de hermanos y hermanas, con er hat.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "878742eea9",
+   "es": "Die Geschwister son los hermanos en general, varones y mujeres; der Bruder es el hermano y die Schwester, la hermana. Los plurales cambian: zwei Brüder (con ü), zwei Schwestern. Con er / sie, haben es irregular: er hat, sie hat. Para «un / una» se dice einen Bruder y eine Schwester (lo verás en detalle en la unidad 5).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "159d8cfec6",
+   "es": "¿Tienes hermanos? — Sí, tengo dos hermanos.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Hast du Geschwister? — Ja, ich habe zwei Brüder."
+  },
+  {
+   "id": "98182b05fc",
+   "es": "Lena tiene una hermana.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Lena hat eine Schwester."
+  },
+  {
+   "id": "48464870c6",
+   "es": "Preguntas hast du Geschwister? y respondes con Brüder o Schwestern.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fa0a38d3c0",
+   "es": "Usas er / sie hat para la tercera persona.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0f8fa07afc",
+   "es": "¿Qué significa «die Geschwister»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "56e269fa19",
+   "es": "las hermanas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "43247e261a",
+   "es": "los abuelos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "df5efc9812",
+   "es": "¿Qué significa «die Schwester»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bb853dd2e7",
+   "es": "Para preguntar por hermanos y hermanas a la vez: Geschwister.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Geschwister"
+  },
+  {
+   "id": "7b90c7be57",
+   "es": "Max tiene una hermana.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Max hat eine Schwester."
+  },
+  {
+   "id": "a560865018",
+   "es": "Con er / sie (o un nombre): hat.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "hat"
+  },
+  {
+   "id": "598d8824a6",
+   "es": "Tengo dos hermanos (varones).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich habe zwei Brüder."
+  },
+  {
+   "id": "e777420603",
+   "es": "Con zwei va el plural: der Bruder → zwei Brüder, con diéresis.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Brüder"
+  },
+  {
+   "id": "0db869c7c2",
+   "es": "Ella tiene un hermano.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sie hat einen Bruder."
+  },
+  {
+   "id": "e686c8adeb",
+   "es": "Tengo un hermano y una hermana.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich habe einen Bruder und eine Schwester."
+  },
+  {
+   "id": "462d338345",
+   "es": "¿Tienes hermanos? (Responde que sí, que tienes dos hermanas.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hast du Geschwister?"
+  },
+  {
+   "id": "b8bcdb04f3",
+   "es": "Söhne, Töchter, Kinder",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "bae9319912",
+   "es": "Hablar de hijos e hijas, con wir haben.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "105b625864",
+   "es": "Das Kind (el niño, también el hijo o la hija) es neutro, con das, y su plural es die Kinder: wir haben zwei Kinder (tenemos dos hijos). Der Sohn (el hijo) y die Tochter (la hija) cambian en plural: Söhne, Töchter. Wir haben es tenemos. Curiosidad: Kindergarten, «jardín de niños», es una palabra alemana.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a255384693",
+   "es": "Mi hijo tiene diez años.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mein Sohn ist zehn Jahre alt."
+  },
+  {
+   "id": "5e19cf7aa9",
+   "es": "Hablas de tus hijos con der Sohn, die Tochter y die Kinder.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f7b6feffe1",
+   "es": "Dices lo que tienen tú y otros con wir haben.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0935245c3e",
+   "es": "¿Qué significa «die Tochter»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "70c812ba26",
+   "es": "¿Qué significa «das Kind»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e3f0e4aafa",
+   "es": "Das Kind es neutro: el niño o la niña, y también el hijo o la hija.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "das Kind"
+  },
+  {
+   "id": "65f64fd026",
+   "es": "Tenemos dos hijas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wir haben zwei Töchter."
+  },
+  {
+   "id": "24c7a539f3",
+   "es": "Con wir: wir haben.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "haben"
+  },
+  {
+   "id": "b6c9083f61",
+   "es": "Mi hijo tiene doce años.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mein Sohn ist zwölf Jahre alt."
+  },
+  {
+   "id": "e042e8ce98",
+   "es": "Mein sin -e va con un masculino: der Sohn → mein Sohn.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Sohn"
+  },
+  {
+   "id": "61d30fef64",
+   "es": "La señora Müller tiene tres hijos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Frau Müller hat drei Kinder."
+  },
+  {
+   "id": "353f4f1b19",
+   "es": "Plural de das Kind: die Kinder.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Kinder"
+  },
+  {
+   "id": "5e1ede5e15",
+   "es": "Tenemos un hijo y una hija.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Wir haben einen Sohn und eine Tochter."
+  },
+  {
+   "id": "0eb6919b5e",
+   "es": "¿Tienes hijos? (Responde que sí, que tienes un hijo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hast du Kinder?"
+  },
+  {
+   "id": "265689127b",
+   "es": "Ich bin verheiratet",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "17337018a1",
+   "es": "Hablar de la pareja y decir si estás casado.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e64c4f951d",
+   "es": "Verheiratet es casado o casada: no cambia (ich bin verheiratet). Der Ehemann es el esposo y die Ehefrau, la esposa; en la conversación diaria se dice más mein Mann y meine Frau (Frau es mujer, esposa y señora). Preguntar Bist du verheiratet? es algo personal: con alguien que recién conoces, mejor no.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "cd9573bd4d",
+   "es": "Dices si estás casado con ich bin (nicht) verheiratet.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "19266a13fc",
+   "es": "Presentas a tu pareja con mein Ehemann / meine Ehefrau.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "10204cd958",
+   "es": "¿Qué significa «verheiratet»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f04ce5c9de",
+   "es": "hermano",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "26709765e7",
+   "es": "padre",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d6108ffef0",
+   "es": "niño",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "157e3df709",
+   "es": "¿Qué significa «die Ehefrau»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7b5f964bff",
+   "es": "Estoy casado. Mi esposa se llama Lena.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich bin verheiratet. Meine Ehefrau heißt Lena."
+  },
+  {
+   "id": "99cb2f0778",
+   "es": "Mi esposo es de Alemania.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mein Ehemann kommt aus Deutschland."
+  },
+  {
+   "id": "4936a0339d",
+   "es": "Mein sin -e va con masculino: der Ehemann → mein Ehemann.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Ehemann"
+  },
+  {
+   "id": "d3f46ae3aa",
+   "es": "Max presenta a su familia en una red social.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u4-familie"
+  },
+  {
+   "id": "e24ba0099d",
+   "es": "¿Cómo se llama la esposa de Max?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u4-familie"
+  },
+  {
+   "id": "6ddc2e59a0",
+   "es": "Anna.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4856209b34",
+   "es": "Max escribe «Meine Ehefrau heißt Sophie». Lena es su hija.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u4-familie"
+  },
+  {
+   "id": "f603344133",
+   "es": "¿Cuántos años tiene Lena?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u4-familie"
+  },
+  {
+   "id": "23f663630e",
+   "es": "4.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u4-familie"
+  },
+  {
+   "id": "a50aa8b9a9",
+   "es": "7.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "45d873d4bf",
+   "es": "14.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "205f7bda7a",
+   "es": "Max escribe «Paul ist sieben und Lena ist vier».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u4-familie"
+  },
+  {
+   "id": "cd299c6ff4",
+   "es": "Estoy casada. Mi esposo se llama Paul.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich bin verheiratet. Mein Ehemann heißt Paul."
+  },
+  {
+   "id": "3c136e1616",
+   "es": "¿Estás casado? (Responde que sí y que tu esposa se llama Anna.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Bist du verheiratet?"
+  },
+  {
+   "id": "10581592ba",
+   "es": "Oma und Opa",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a901745560",
+   "es": "Hablar de los abuelos y repasar la familia.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "68eff4c675",
+   "es": "Die Oma (la abuela) y der Opa (el abuelo) son las palabras de todos los días; Großmutter y Großvater suenan más formales. Repaso: mein / dein con masculino (mein Opa), meine / deine con femenino y plural (meine Oma, deine Eltern), y haben: ich habe, du hast, er / sie hat, wir haben.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "95f68b84ff",
+   "es": "Mi abuelo habla alemán y español.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mein Opa spricht Deutsch und Spanisch."
+  },
+  {
+   "id": "42aea25c6e",
+   "es": "Hablas de tus abuelos con die Oma y der Opa.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d3cd13224a",
+   "es": "Presentas a toda tu familia con mein / meine y haben.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "11cc7fd9c0",
+   "es": "¿Qué significa «die Oma»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e0a9436191",
+   "es": "Lukas le pregunta a Ana por su familia.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u4-grosseltern"
+  },
+  {
+   "id": "9bc9e34875",
+   "es": "Lukas",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.a1-u4-grosseltern"
+  },
+  {
+   "id": "dea210f058",
+   "es": "Ana",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.a1-u4-grosseltern"
+  },
+  {
+   "id": "45737b0ce4",
+   "es": "¿Dónde viven los abuelos de Ana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u4-grosseltern"
+  },
+  {
+   "id": "dd8319012d",
+   "es": "En Buenos Aires.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u4-grosseltern"
+  },
+  {
+   "id": "15ecedac6a",
+   "es": "En Madrid.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bb7d98d15e",
+   "es": "Ana dice «Sie wohnen in Buenos Aires». En Madrid viven sus padres.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u4-grosseltern"
+  },
+  {
+   "id": "07a25299c3",
+   "es": "¿Cuántos años tiene el abuelo de Ana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u4-grosseltern"
+  },
+  {
+   "id": "3da0f3f9c0",
+   "es": "90.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u4-grosseltern"
+  },
+  {
+   "id": "d621b8e989",
+   "es": "80.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "99a1b84b98",
+   "es": "9.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6b7ffa7fdc",
+   "es": "Ana dice «Mein Opa ist neunzig»: neun + -zig, 90. Su abuela tiene achtzig (80).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u4-grosseltern"
+  },
+  {
+   "id": "cf23634120",
+   "es": "¿Cómo se llama tu abuela?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wie heißt deine Oma?"
+  },
+  {
+   "id": "c2e444b365",
+   "es": "Oma es femenino (die Oma): deine Oma, con -e.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "deine"
+  },
+  {
+   "id": "34a1c75746",
+   "es": "Mi abuelo tiene tres hijos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mein Opa hat drei Kinder."
+  },
+  {
+   "id": "f7ce762622",
+   "es": "Mein Opa es él (er): er hat.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "hat"
+  },
+  {
+   "id": "ae45743413",
+   "es": "Mi abuela habla alemán.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Meine Oma spricht Deutsch."
+  },
+  {
+   "id": "e23c2fd244",
+   "es": "Mi abuelo se llama Paul y mi abuela se llama Anna.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mein Opa heißt Paul und meine Oma heißt Anna."
+  },
+  {
+   "id": "35a1b53266",
+   "es": "¿Dónde vive tu abuela? (Responde que vive en Berlín.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wo wohnt deine Oma?"
+  }
+ ],
+ "stimuli": {
+  "de.stim.a1-u4-familie": {
+   "setting": "Max presenta a su familia en una red social.",
+   "lines": [
+    "Ich bin Max und ich bin dreißig Jahre alt.",
+    "Ich bin verheiratet. Meine Ehefrau heißt Sophie.",
+    "Wir haben zwei Kinder: Paul und Lena.",
+    "Paul ist sieben und Lena ist vier.",
+    "Meine Eltern wohnen in Hamburg."
+   ]
+  },
+  "de.stim.a1-u4-grosseltern": {
+   "setting": "Lukas le pregunta a Ana por su familia.",
+   "lines": [
+    "Lukas: Ana, wo wohnt deine Familie?",
+    "Ana: Meine Eltern wohnen in Madrid.",
+    "Lukas: Und deine Oma und dein Opa?",
+    "Ana: Sie wohnen in Buenos Aires. Mein Opa ist neunzig!",
+    "Lukas: Und deine Oma?",
+    "Ana: Sie ist achtzig."
+   ]
+  }
+ }
+}

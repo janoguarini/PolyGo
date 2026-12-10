@@ -66,6 +66,7 @@ export const OTHER_LOCALIZED = {
   // Italiano para lusófonos: el italiano desde español (apoyo en español) con el apoyo en portugués.
   'it-pt': { target: 'it', namespace: 'itp', support: 'pt', targetName: 'italiano' },
   'zh-pt': { target: 'zh', namespace: 'zhp', support: 'pt', targetName: 'chinês' },
+  'de-pt': { target: 'de', namespace: 'dep', support: 'pt', targetName: 'alemão' },
 } as const;
 
 type OtherKey = keyof typeof OTHER_LOCALIZED;

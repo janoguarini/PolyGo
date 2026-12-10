@@ -1,0 +1,1339 @@
+{
+ "unit": "a2-u04",
+ "level": "A2",
+ "titleTarget": "Als Kind",
+ "strings": [
+  {
+   "id": "db63265dc8",
+   "es": "Cuando era chico",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Als Kind"
+  },
+  {
+   "id": "dc222a77bf",
+   "es": "El Präteritum de sein y haben (ich war, wir waren, ich hatte) y de los modales (ich konnte, ich musste, ich wollte); als Kind, früher, damals y es gab. Hund, Katze, Spielzeug, Dorf y Stadt.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "886203ce55",
+   "es": "Puedes contar cómo eras de chico, qué tenías, qué podías, tenías que o querías hacer, dónde vivías y comparar antes y ahora.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "487d4bdf34",
+   "es": "Präteritum de sein, haben y los modales",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "44dbfc3c56",
+   "es": "Con sein, haben y los verbos modales, el pasado se dice casi siempre en Präteritum, también hablando: ich war, du warst, er war, wir waren, ihr wart; ich hatte, du hattest, wir hatten. Los modales pierden la diéresis y llevan -te: können → ich konnte, müssen → ich musste, wollen → ich wollte; el infinitivo va al final (als Kind konnte ich gut schwimmen). Ich y er tienen la misma forma: ich war, er war. El alemán no distingue «era» de «fui» ni «tenía» de «tuve»: war y hatte sirven para todo. Los demás verbos siguen en Perfekt: früher habe ich in einem Dorf gewohnt.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "1d2c0def2c",
+   "es": "De niño era muy feliz.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Als Kind war ich sehr glücklich."
+  },
+  {
+   "id": "cc2baeab59",
+   "es": "De niño tenía un perro.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Als Kind hatte ich einen Hund."
+  },
+  {
+   "id": "4ce59cba94",
+   "es": "Tenía que levantarme a las seis.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ich musste um sechs Uhr aufstehen."
+  },
+  {
+   "id": "788a1a1609",
+   "es": "era (yo)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ich war"
+  },
+  {
+   "id": "fe32f47ebc",
+   "es": "estaba",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ich war"
+  },
+  {
+   "id": "73405777e7",
+   "es": "fui",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ich war"
+  },
+  {
+   "id": "89da15a63c",
+   "es": "estuve",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "ich war"
+  },
+  {
+   "id": "012e14fbb0",
+   "es": "De niño estaba enfermo a menudo.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Als Kind war ich oft krank."
+  },
+  {
+   "id": "5ede2c1fed",
+   "es": "eras (tú)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "du warst"
+  },
+  {
+   "id": "7e89f25971",
+   "es": "estabas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "du warst"
+  },
+  {
+   "id": "c7e3b7ae9a",
+   "es": "estuviste",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "du warst"
+  },
+  {
+   "id": "9756fbe825",
+   "es": "¿Dónde estuviste ayer?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Wo warst du gestern?"
+  },
+  {
+   "id": "c1aa1f48a7",
+   "es": "éramos",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "wir waren"
+  },
+  {
+   "id": "eac612bd89",
+   "es": "estábamos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "wir waren"
+  },
+  {
+   "id": "a87ddba3db",
+   "es": "estuvimos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "wir waren"
+  },
+  {
+   "id": "ddd30a3cd1",
+   "es": "En ese entonces éramos muy felices.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Damals waren wir sehr glücklich."
+  },
+  {
+   "id": "e70286a1ba",
+   "es": "tenía (yo)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ich hatte"
+  },
+  {
+   "id": "8da27ba5a3",
+   "es": "tuve",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ich hatte"
+  },
+  {
+   "id": "f2311d5653",
+   "es": "podía (yo)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ich konnte"
+  },
+  {
+   "id": "ef65ee1072",
+   "es": "sabía",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ich konnte"
+  },
+  {
+   "id": "556c0a3e79",
+   "es": "pude",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ich konnte"
+  },
+  {
+   "id": "36d92569dc",
+   "es": "De niño sabía nadar bien.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Als Kind konnte ich gut schwimmen."
+  },
+  {
+   "id": "d6c417c311",
+   "es": "tenía que (yo)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ich musste"
+  },
+  {
+   "id": "5bbe19429c",
+   "es": "tuve que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ich musste"
+  },
+  {
+   "id": "2450c2a63a",
+   "es": "debía",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ich musste"
+  },
+  {
+   "id": "9a681205cd",
+   "es": "quería (yo)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ich wollte"
+  },
+  {
+   "id": "916c0d5548",
+   "es": "quise",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ich wollte"
+  },
+  {
+   "id": "15a3bcd0dc",
+   "es": "Siempre quería jugar al fútbol.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ich wollte immer Fußball spielen."
+  },
+  {
+   "id": "132014bedf",
+   "es": "de niño",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "als Kind"
+  },
+  {
+   "id": "ec101009e1",
+   "es": "de niña",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "als Kind"
+  },
+  {
+   "id": "ed53d23092",
+   "es": "cuando era niño",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "als Kind"
+  },
+  {
+   "id": "24e810f00d",
+   "es": "De niño era muy divertido.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Als Kind war ich sehr lustig."
+  },
+  {
+   "id": "60a6c2661d",
+   "es": "antes",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "früher"
+  },
+  {
+   "id": "84e95a42d5",
+   "es": "antiguamente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "früher"
+  },
+  {
+   "id": "65e3200abf",
+   "es": "Antes vivía en un pueblo.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Früher habe ich in einem Dorf gewohnt."
+  },
+  {
+   "id": "0a00ce4cac",
+   "es": "en ese entonces",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "damals"
+  },
+  {
+   "id": "3790d5f833",
+   "es": "en aquella época",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "damals"
+  },
+  {
+   "id": "2315f28398",
+   "es": "en ese tiempo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "damals"
+  },
+  {
+   "id": "eca0d9ee79",
+   "es": "En ese entonces no había parque infantil.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Damals gab es keinen Spielplatz."
+  },
+  {
+   "id": "6a54d3d425",
+   "es": "el juguete",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Spielzeug"
+  },
+  {
+   "id": "2f35849f8c",
+   "es": "los juguetes",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "das Spielzeug"
+  },
+  {
+   "id": "0d2f8c95a7",
+   "es": "No tenía muchos juguetes.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich hatte nicht viel Spielzeug."
+  },
+  {
+   "id": "a7f46645e4",
+   "es": "el parque infantil",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "der Spielplatz"
+  },
+  {
+   "id": "f2707ec8fa",
+   "es": "los juegos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Spielplatz"
+  },
+  {
+   "id": "5c328eb7e2",
+   "es": "la plaza de juegos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Spielplatz"
+  },
+  {
+   "id": "b869764908",
+   "es": "En el parque hay un parque infantil.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Im Park gibt es einen Spielplatz."
+  },
+  {
+   "id": "cb88ce50aa",
+   "es": "el pueblo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Dorf"
+  },
+  {
+   "id": "cc2a8f98ed",
+   "es": "la aldea",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "das Dorf"
+  },
+  {
+   "id": "b030dc3e2c",
+   "es": "El pueblo es pequeño.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das Dorf ist klein."
+  },
+  {
+   "id": "e5ec74fc5f",
+   "es": "la ciudad",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Stadt"
+  },
+  {
+   "id": "c625df287a",
+   "es": "Hoy vivo en la ciudad.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Heute wohne ich in der Stadt."
+  },
+  {
+   "id": "cccb324f6d",
+   "es": "el perro",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Hund"
+  },
+  {
+   "id": "397578cf13",
+   "es": "Mi perro es negro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mein Hund ist schwarz."
+  },
+  {
+   "id": "b7860db99d",
+   "es": "el gato",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Katze"
+  },
+  {
+   "id": "f8e4175790",
+   "es": "la gata",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Katze"
+  },
+  {
+   "id": "a6b8cd4d60",
+   "es": "El gato es blanco.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Katze ist weiß."
+  },
+  {
+   "id": "1ef6daea2d",
+   "es": "Als Kind war ich…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7d92d622bb",
+   "es": "Contar cómo eras y dónde estabas con el pasado de sein.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2fc9131b34",
+   "es": "Para el pasado de sein se usa el Präteritum, también hablando: ich war, du warst, er war, wir waren, ihr wart. El alemán no distingue «era», «estaba» y «fui»: todo es war. Als Kind es «de niño» o «de niña». Si la frase empieza con als Kind, el verbo sigue en segundo lugar: Als Kind war ich…",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d91b55e060",
+   "es": "Usas ich war, du warst y wir waren para el pasado de sein.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4ba6545f01",
+   "es": "Hablas de tu infancia con als Kind y el verbo en segundo lugar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "003ce46c14",
+   "es": "¿Qué significa «ich war»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cc31275c4e",
+   "es": "soy (yo)",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b9ee941e13",
+   "es": "¿Qué significa «als Kind»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b5442c4f47",
+   "es": "con un niño",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "76d17969ef",
+   "es": "para el niño",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2703a90767",
+   "es": "Con du: du warst (pasado de du bist).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "warst"
+  },
+  {
+   "id": "83cede0798",
+   "es": "La semana pasada estuvimos en Berlín.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wir waren letzte Woche in Berlin."
+  },
+  {
+   "id": "b651445a08",
+   "es": "Con wir: wir waren (pasado de wir sind).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "waren"
+  },
+  {
+   "id": "5cac3f77f3",
+   "es": "Ayer estuve en casa.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Gestern war ich zu Hause."
+  },
+  {
+   "id": "1c6fcdce2c",
+   "es": "¿Cómo eras de niño? (Responde que eras muy divertido.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wie warst du als Kind?"
+  },
+  {
+   "id": "dcc0d8db05",
+   "es": "Ich hatte einen Hund",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b98e04ec66",
+   "es": "Contar qué tenías de chico con el pasado de haben.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a59cf1fe22",
+   "es": "El pasado de haben también va en Präteritum: ich hatte, du hattest, er hatte, wir hatten. Lo que tenías va en acusativo, como en presente: ich hatte einen Hund (der Hund), eine Katze (die Katze). Das Spielzeug es «el juguete», pero se usa mucho para todos los juguetes juntos: viel Spielzeug (muchos juguetes).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "65e6ce469b",
+   "es": "¿Tenías un gato?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Hattest du eine Katze?"
+  },
+  {
+   "id": "70ae586b81",
+   "es": "Dices qué tenías con ich hatte + acusativo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "20da214d5c",
+   "es": "Preguntas con Hattest du…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6df94575a3",
+   "es": "¿Qué significa «der Hund»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3dc0d58dd7",
+   "es": "¿Qué significa «ich hatte»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fd7cca0d23",
+   "es": "der Hund es masculino: en acusativo, einen Hund.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "einen"
+  },
+  {
+   "id": "79cc42c282",
+   "es": "¿Tenías muchos juguetes de niño?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hattest du als Kind viel Spielzeug?"
+  },
+  {
+   "id": "aaa4717777",
+   "es": "Con du: du hattest (pasado de du hast).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Hattest"
+  },
+  {
+   "id": "c8a80267b9",
+   "es": "Mia mira una foto vieja con su abuela.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u4-foto"
+  },
+  {
+   "id": "4c2827f592",
+   "es": "¿Cuántos años tenía la abuela en la foto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u4-foto"
+  },
+  {
+   "id": "297ec63f2e",
+   "es": "Siete.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u4-foto"
+  },
+  {
+   "id": "fe25bc2aa5",
+   "es": "Diez.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0fd3627ae5",
+   "es": "Doce.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6a10b32cd6",
+   "es": "La abuela dice «Ich war sieben Jahre alt».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u4-foto"
+  },
+  {
+   "id": "44fe4f73b9",
+   "es": "¿Tenía la abuela muchos juguetes?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u4-foto"
+  },
+  {
+   "id": "a765457cd4",
+   "es": "No, pocos, pero era muy feliz.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u4-foto"
+  },
+  {
+   "id": "187d8b5882",
+   "es": "Sí, tenía muchos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1a171065b5",
+   "es": "No tenía ninguno y estaba triste.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "63bb343ddf",
+   "es": "Tenía muchos, pero no le gustaban.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0026e1a7c5",
+   "es": "Responde «Nein, nicht viel. Aber ich war sehr glücklich».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u4-foto"
+  },
+  {
+   "id": "ed6429440d",
+   "es": "De niño tenía un gato.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Als Kind hatte ich eine Katze."
+  },
+  {
+   "id": "2bad774e48",
+   "es": "¿Tenías un perro de niño? (Responde que no, que tenías un gato.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hattest du als Kind einen Hund?"
+  },
+  {
+   "id": "8707d88055",
+   "es": "Ich konnte, ich musste, ich wollte",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ef3aee934d",
+   "es": "Contar qué podías, qué tenías que hacer y qué querías de chico.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "df62863d27",
+   "es": "Los modales en pasado pierden la diéresis y llevan -te: können → ich konnte (podía, sabía), müssen → ich musste (tenía que), wollen → ich wollte (quería). Como en presente, el otro verbo va al final en infinitivo: Ich musste um sechs Uhr aufstehen. Können también es «saber» hacer algo: Ich konnte gut schwimmen (sabía nadar bien).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a2853c4801",
+   "es": "Usas ich konnte, ich musste e ich wollte con el infinitivo al final.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "08ee58cdcd",
+   "es": "Dices lo que sabías hacer con konnte: ich konnte gut schwimmen.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9c2147e367",
+   "es": "¿Qué significa «ich musste»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a7cc4dfd61",
+   "es": "¿Qué significa «ich wollte»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1ebb0c739b",
+   "es": "Después de un modal, el otro verbo va al final en infinitivo: aufstehen.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "aufstehen"
+  },
+  {
+   "id": "80515975d6",
+   "es": "«Quería» es ich wollte; ich will es el presente (quiero).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "wollte"
+  },
+  {
+   "id": "fbf74f0ef6",
+   "es": "Jonas le pregunta a su abuelo por su infancia.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u4-schule"
+  },
+  {
+   "id": "d5968db704",
+   "es": "Opa",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.a2-u4-schule"
+  },
+  {
+   "id": "fc1a6ab6d2",
+   "es": "¿Por qué se levantaba temprano el abuelo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u4-schule"
+  },
+  {
+   "id": "f8dfb5467b",
+   "es": "La escuela estaba lejos y no había autobús.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u4-schule"
+  },
+  {
+   "id": "8b59a2d18a",
+   "es": "Tenía que trabajar en el jardín.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dd849b2255",
+   "es": "Quería jugar al fútbol antes de clase.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "54943983f8",
+   "es": "Iba a nadar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6338e7e792",
+   "es": "Dice «Ich musste um sechs Uhr aufstehen. Die Schule war weit und es gab keinen Bus».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u4-schule"
+  },
+  {
+   "id": "f5ba6664e4",
+   "es": "¿Qué hacía el abuelo después de la escuela?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u4-schule"
+  },
+  {
+   "id": "48c9ab0dcf",
+   "es": "Quería jugar al fútbol, pero tenía que trabajar en el jardín.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u4-schule"
+  },
+  {
+   "id": "a55b66c55f",
+   "es": "Jugaba al fútbol todos los días.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e087baa173",
+   "es": "Nadaba con sus amigos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f1a2493c5e",
+   "es": "Dormía hasta la noche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "04980b493c",
+   "es": "Cuenta «Ich wollte immer Fußball spielen. Aber ich musste im Garten arbeiten».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u4-schule"
+  },
+  {
+   "id": "8a4bdee2a5",
+   "es": "De niño no sabía nadar.",
+   "kinds": [
+    "exercise.source",
+    "exercise.translation"
+   ],
+   "target": "Als Kind konnte ich nicht schwimmen."
+  },
+  {
+   "id": "d8bf32f3d0",
+   "es": "¿Sabías nadar de niño? (Responde que sí, que sabías nadar bien.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Konntest du als Kind schwimmen?"
+  },
+  {
+   "id": "7dfa4e695f",
+   "es": "Früher im Dorf",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "91f4a779b3",
+   "es": "Contar dónde vivías y cómo era el lugar con früher, damals y es gab.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b3495dd739",
+   "es": "Früher es «antes» (en otra época) y damals, «en ese entonces» (un momento concreto del pasado). Es gab es el pasado de es gibt: «había». Con los verbos que no son sein, haben ni modales se sigue usando el Perfekt: Früher habe ich in einem Dorf gewohnt (antes vivía en un pueblo). Das Dorf es el pueblo; die Stadt, la ciudad.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1b63192a1c",
+   "es": "Hablas de otra época con früher y damals.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "df3b61b4cc",
+   "es": "Dices qué había con es gab.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ef22e7d3cc",
+   "es": "¿Qué significa «das Dorf»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "858bad2629",
+   "es": "¿Qué significa «früher»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f4adf42554",
+   "es": "wohnen hace el Perfekt con haben: ich habe gewohnt, en segundo lugar después de früher.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "habe"
+  },
+  {
+   "id": "4570bab915",
+   "es": "Es gab es el pasado de es gibt: había.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "gab"
+  },
+  {
+   "id": "328eb8f11b",
+   "es": "Lukas publica un recuerdo de su infancia.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u4-dorf"
+  },
+  {
+   "id": "7ab755ef7d",
+   "es": "¿Qué había en el pueblo de Lukas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u4-dorf"
+  },
+  {
+   "id": "f51e5d7d89",
+   "es": "Un parque infantil, un parque y muchos gatos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u4-dorf"
+  },
+  {
+   "id": "0766868820",
+   "es": "Un supermercado y un cine.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "96021d3d9a",
+   "es": "Muchos perros.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ac23cd6508",
+   "es": "Nada: era muy pequeño.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f9fec4edd9",
+   "es": "Escribe «Es gab einen Spielplatz, einen Park und viele Katzen».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u4-dorf"
+  },
+  {
+   "id": "1bed84efd5",
+   "es": "¿Dónde vive Lukas hoy?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u4-dorf"
+  },
+  {
+   "id": "3bca97fd10",
+   "es": "En la ciudad.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u4-dorf"
+  },
+  {
+   "id": "3389c00136",
+   "es": "En el mismo pueblo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b660bcbf29",
+   "es": "En otro pueblo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bcb5f2aefd",
+   "es": "En la casa de sus padres.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "83c47c95b8",
+   "es": "Cuenta «Heute wohne ich in der Stadt».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u4-dorf"
+  },
+  {
+   "id": "da780d7a24",
+   "es": "¿Dónde vivías de niño? (Responde que vivías en un pueblo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wo hast du als Kind gewohnt?"
+  },
+  {
+   "id": "d5a6f3b81a",
+   "es": "Früher und heute",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8961793345",
+   "es": "Comparar cómo era tu vida antes y cómo es ahora.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f7e89c3788",
+   "es": "Para comparar antes y ahora se combinan los tiempos: Früher hatte ich einen Hund, heute habe ich eine Katze. Recuerda: sein, haben y los modales van en Präteritum (war, hatte, konnte); los demás verbos, en Perfekt (habe gewohnt, habe gespielt). Damals y früher van al principio y el verbo sigue en segundo lugar.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4967e73187",
+   "es": "Antes tenía un perro; hoy tengo un gato.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Früher hatte ich einen Hund, heute habe ich eine Katze."
+  },
+  {
+   "id": "db8ea77164",
+   "es": "En ese entonces no sabía nadar.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Damals konnte ich nicht schwimmen."
+  },
+  {
+   "id": "08f5aae9e0",
+   "es": "Comparas antes y ahora: früher war…, heute ist…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6269133112",
+   "es": "Eliges Präteritum (war, hatte, konnte) o Perfekt según el verbo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ee01b44ae6",
+   "es": "¿Qué significa «damals»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7b8433d698",
+   "es": "¿Qué significa «die Stadt»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c13532c938",
+   "es": "el país",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4b68bb84f2",
+   "es": "«Tenía» es ich hatte, el pasado de ich habe.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "hatte"
+  },
+  {
+   "id": "2abd36cd1b",
+   "es": "«Sabía» (nadar) es ich konnte; ich kann es el presente.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "konnte"
+  },
+  {
+   "id": "843f3622b6",
+   "es": "Antes tenía muchos juguetes.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Früher hatte ich viel Spielzeug."
+  },
+  {
+   "id": "369f6b1be5",
+   "es": "De niño quería un perro.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Als Kind wollte ich einen Hund."
+  },
+  {
+   "id": "1be54db922",
+   "es": "¿Dónde estuviste ayer? (Responde que estuviste en la ciudad.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wo warst du gestern?"
+  }
+ ],
+ "stimuli": {
+  "de.stim.a2-u4-foto": {
+   "setting": "Mia mira una foto vieja con su abuela.",
+   "lines": [
+    "Mia: Oma, wer ist das?",
+    "Oma: Das bin ich! Ich war sieben Jahre alt.",
+    "Mia: Und der Hund?",
+    "Oma: Das war mein Hund. Wir hatten auch zwei Katzen.",
+    "Mia: Hattest du viel Spielzeug?",
+    "Oma: Nein, nicht viel. Aber ich war sehr glücklich."
+   ]
+  },
+  "de.stim.a2-u4-schule": {
+   "setting": "Jonas le pregunta a su abuelo por su infancia.",
+   "lines": [
+    "Jonas: Opa, wie war deine Schule?",
+    "Opa: Ich musste um sechs Uhr aufstehen. Die Schule war weit und es gab keinen Bus.",
+    "Jonas: Und nach der Schule?",
+    "Opa: Ich wollte immer Fußball spielen. Aber ich musste im Garten arbeiten.",
+    "Jonas: Konntest du schwimmen?",
+    "Opa: Nein, das konnte ich nicht."
+   ]
+  },
+  "de.stim.a2-u4-dorf": {
+   "setting": "Lukas publica un recuerdo de su infancia.",
+   "lines": [
+    "Als Kind habe ich in einem kleinen Dorf gewohnt.",
+    "Es gab einen Spielplatz, einen Park und viele Katzen.",
+    "Damals hatte ich kein Handy, aber ich war immer im Garten.",
+    "Heute wohne ich in der Stadt. Die Stadt ist schön, aber das Dorf war auch schön."
+   ]
+  }
+ }
+}

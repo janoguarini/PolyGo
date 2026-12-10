@@ -7,6 +7,7 @@ import { ES_FROM_PT_WRITING_TASKS } from '../from-en/generated/writing-es-pt';
 import { FR_FROM_PT_WRITING_TASKS } from '../from-en/generated/writing-fr-pt';
 import { IT_FROM_PT_WRITING_TASKS } from '../from-en/generated/writing-it-pt';
 import { ZH_FROM_PT_WRITING_TASKS } from '../from-en/generated/writing-zh-pt';
+import { DE_FROM_PT_WRITING_TASKS } from '../from-en/generated/writing-de-pt';
 import { contentLanguage, courseSpec, type CourseKey } from '../from-en/namespaces';
 import { targetSource } from '../from-en/sources';
 import { RANKED_BANK_SOURCES } from '../ranked-bank';
@@ -54,6 +55,13 @@ const CASES: {
     name: 'chinês',
     migration: '20270325120100_zh_from_pt.sql',
     writing: ZH_FROM_PT_WRITING_TASKS,
+  },
+  {
+    key: 'de-pt',
+    units: 42,
+    name: 'alemão',
+    migration: '20270326120100_de_from_pt.sql',
+    writing: DE_FROM_PT_WRITING_TASKS,
   },
 ];
 
@@ -120,9 +128,13 @@ describe.each(CASES)('$key (content/from-en)', ({ key, units, name, migration, w
     expect(courseLanguageConfig(c).support).toEqual({ code: 'pt', targetName: name });
   });
 
-  it('Ranked: el banco avanzado del idioma tiene consignas en portugués', () => {
-    expect(RANKED_BANK_SOURCES[target as 'es' | 'fr' | 'it' | 'zh']).toContain('pt');
-  });
+  // El alemán no tiene banco avanzado propio (RANKED_BANK_LANGUAGES).
+  (target in RANKED_BANK_SOURCES ? it : it.skip)(
+    'Ranked: el banco avanzado del idioma tiene consignas en portugués',
+    () => {
+      expect(RANKED_BANK_SOURCES[target as keyof typeof RANKED_BANK_SOURCES]).toContain('pt');
+    },
+  );
 });
 
 describe('Ranked del español para lusófonos', () => {

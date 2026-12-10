@@ -1,0 +1,1691 @@
+{
+ "unit": "b1-u12",
+ "level": "B1",
+ "titleTarget": "Beschwerden und Lösungen",
+ "strings": [
+  {
+   "id": "1a3e3d7896",
+   "es": "Reclamos y soluciones",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Beschwerden und Lösungen"
+  },
+  {
+   "id": "cb5dd65988",
+   "es": "Quejarte de un producto, una entrega o un hotel, pedir que cambien algo o que te reembolsen el precio, disculparte y ofrecer una solución, y escribir un correo formal: Sehr geehrte Damen und Herren, falls, sodass, Mit freundlichen Grüßen.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "1773224ae4",
+   "es": "Puedes quejarte con cortesía, pedir un cambio o un reembolso, responder a un reclamo con una disculpa y una solución, y escribir un correo formal de reclamo.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "d111c948a4",
+   "es": "Carta formal · sich beschweren über · falls · sodass",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "979a5bd1e5",
+   "es": "Un correo formal empieza con Sehr geehrte Damen und Herren, (si no sabes el nombre) o con Sehr geehrte Frau … / Sehr geehrter Herr …; después de la coma, la primera palabra va en minúscula (ich habe …). Usa siempre Sie, Ihnen, Ihr con mayúscula y termina con Mit freundlichen Grüßen y tu nombre. Sich beschweren (quejarse) va con über + acusativo: ich beschwere mich über das Zimmer; sich entschuldigen (disculparse), con für: wir entschuldigen uns für die Verspätung. Falls (en caso de que, si) y sodass (de modo que) llevan el verbo al final: falls Sie keine Quittung haben, …; …, sodass ich den Termin verpasst habe. Después de falls, el alemán usa el indicativo, donde el español usa el subjuntivo.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "40f3344baa",
+   "es": "Estimados señores: quiero quejarme de la entrega.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Sehr geehrte Damen und Herren, ich möchte mich über die Lieferung beschweren."
+  },
+  {
+   "id": "fc813d1b5e",
+   "es": "En caso de que no tenga el recibo, no podemos reembolsarle el precio.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Falls Sie keine Quittung haben, können wir den Preis nicht erstatten."
+  },
+  {
+   "id": "55254dd9d4",
+   "es": "El tren llegó tarde, de modo que perdí la cita.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Der Zug kam zu spät, sodass ich den Termin verpasst habe."
+  },
+  {
+   "id": "881b04f25e",
+   "es": "Estimados señores",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "Sehr geehrte Damen und Herren"
+  },
+  {
+   "id": "0b45a78cae",
+   "es": "A quien corresponda",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "Sehr geehrte Damen und Herren"
+  },
+  {
+   "id": "fcbc18dd05",
+   "es": "Estimadas señoras y señores",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "Sehr geehrte Damen und Herren"
+  },
+  {
+   "id": "50823330a9",
+   "es": "Estimados señores: les escribo por la entrega.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Sehr geehrte Damen und Herren, ich schreibe Ihnen wegen der Lieferung."
+  },
+  {
+   "id": "93dd859e16",
+   "es": "Saludos cordiales",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.translation"
+   ],
+   "target": "Mit freundlichen Grüßen"
+  },
+  {
+   "id": "504d8891e3",
+   "es": "Atentamente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "Mit freundlichen Grüßen"
+  },
+  {
+   "id": "528ed6702a",
+   "es": "Saludos cordiales, Anna Schmidt",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mit freundlichen Grüßen, Anna Schmidt"
+  },
+  {
+   "id": "47d32cc55c",
+   "es": "quejarse",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "sich beschweren"
+  },
+  {
+   "id": "a2b189196c",
+   "es": "reclamar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sich beschweren"
+  },
+  {
+   "id": "f71bbab93f",
+   "es": "Quiero quejarme de la habitación.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ich möchte mich über das Zimmer beschweren."
+  },
+  {
+   "id": "46e062d5da",
+   "es": "el reclamo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Beschwerde"
+  },
+  {
+   "id": "56c620ec51",
+   "es": "la queja",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Beschwerde"
+  },
+  {
+   "id": "f21728d92c",
+   "es": "Tengo un reclamo: la habitación está fría.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich habe eine Beschwerde: Das Zimmer ist kalt."
+  },
+  {
+   "id": "d3fd787ac1",
+   "es": "cambiar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "umtauschen"
+  },
+  {
+   "id": "a14a9fb1b9",
+   "es": "cambiar un producto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "umtauschen"
+  },
+  {
+   "id": "a9caa08987",
+   "es": "Quiero cambiar la chaqueta.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ich möchte die Jacke umtauschen."
+  },
+  {
+   "id": "49a4b6a0c6",
+   "es": "reembolsar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "erstatten"
+  },
+  {
+   "id": "f57c734c38",
+   "es": "devolver el dinero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "erstatten"
+  },
+  {
+   "id": "d5b14b3ee3",
+   "es": "¿Me puede reembolsar el precio?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Können Sie mir den Preis erstatten?"
+  },
+  {
+   "id": "5711cb3570",
+   "es": "la entrega",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "die Lieferung"
+  },
+  {
+   "id": "96e0c5ba18",
+   "es": "el envío",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Lieferung"
+  },
+  {
+   "id": "686f588169",
+   "es": "La entrega llegó dos semanas tarde.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Die Lieferung kam zwei Wochen zu spät."
+  },
+  {
+   "id": "e3ecd142c1",
+   "es": "entregar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "liefern"
+  },
+  {
+   "id": "013b0ccd1d",
+   "es": "repartir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "liefern"
+  },
+  {
+   "id": "d4ec5ed784",
+   "es": "Entregamos la mesa el viernes.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Wir liefern den Tisch am Freitag."
+  },
+  {
+   "id": "4d6fb6eae3",
+   "es": "dañado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "beschädigt"
+  },
+  {
+   "id": "aab81816e0",
+   "es": "dañada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "beschädigt"
+  },
+  {
+   "id": "047f3db113",
+   "es": "La maleta está dañada.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Der Koffer ist beschädigt."
+  },
+  {
+   "id": "83fcab84ca",
+   "es": "en caso de que",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "falls"
+  },
+  {
+   "id": "0c2dc93d6a",
+   "es": "por si",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "falls"
+  },
+  {
+   "id": "3375224da6",
+   "es": "En caso de que la entrega no llegue, llámenos, por favor.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Falls die Lieferung nicht kommt, rufen Sie uns bitte an."
+  },
+  {
+   "id": "ef0b9d7a3c",
+   "es": "de modo que",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "sodass"
+  },
+  {
+   "id": "7e4a70cfe9",
+   "es": "de manera que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sodass"
+  },
+  {
+   "id": "c38e30ff24",
+   "es": "así que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sodass"
+  },
+  {
+   "id": "2086bee5c6",
+   "es": "decepcionado",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "enttäuscht"
+  },
+  {
+   "id": "e787a38959",
+   "es": "decepcionada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "enttäuscht"
+  },
+  {
+   "id": "42b365a6f6",
+   "es": "Estoy muy decepcionado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich bin sehr enttäuscht."
+  },
+  {
+   "id": "103f2886c8",
+   "es": "disculparse",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "sich entschuldigen"
+  },
+  {
+   "id": "29e4b62f38",
+   "es": "pedir perdón",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sich entschuldigen"
+  },
+  {
+   "id": "beb3fefc69",
+   "es": "pedir disculpas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sich entschuldigen"
+  },
+  {
+   "id": "6415bb26d4",
+   "es": "Le pedimos disculpas por el retraso.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Wir entschuldigen uns für die Verspätung."
+  },
+  {
+   "id": "1ef3a0c653",
+   "es": "el reemplazo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "der Ersatz"
+  },
+  {
+   "id": "501efb271a",
+   "es": "el repuesto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Ersatz"
+  },
+  {
+   "id": "1988fa5e7b",
+   "es": "Le enviamos una maleta nueva como reemplazo.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Wir schicken Ihnen einen neuen Koffer als Ersatz."
+  },
+  {
+   "id": "74e0a6dc02",
+   "es": "el plazo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "die Frist"
+  },
+  {
+   "id": "67e5ca3b39",
+   "es": "Tiene dos semanas: ese es el plazo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sie haben zwei Wochen Zeit: Das ist die Frist."
+  },
+  {
+   "id": "dca0d629e7",
+   "es": "el recibo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "die Quittung"
+  },
+  {
+   "id": "22b0f9a1a8",
+   "es": "el comprobante",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Quittung"
+  },
+  {
+   "id": "92127f353b",
+   "es": "el ticket",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Quittung"
+  },
+  {
+   "id": "25f1c3797b",
+   "es": "¿Tiene el recibo?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Haben Sie die Quittung?"
+  },
+  {
+   "id": "5f316df494",
+   "es": "insatisfecho",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "unzufrieden"
+  },
+  {
+   "id": "2ca8a9fb92",
+   "es": "insatisfecha",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "unzufrieden"
+  },
+  {
+   "id": "cb6f8b1393",
+   "es": "descontento",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "unzufrieden"
+  },
+  {
+   "id": "c6c7946772",
+   "es": "Estoy muy insatisfecho con el hotel.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Ich bin mit dem Hotel sehr unzufrieden."
+  },
+  {
+   "id": "afb971f353",
+   "es": "Ich möchte mich beschweren",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c2097003c3",
+   "es": "Quejarte con cortesía y decir cómo te sientes.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f39ed00fe3",
+   "es": "Sich beschweren (quejarse, reclamar) es reflexivo y va con über + acusativo: ich beschwere mich über das Zimmer. Con cortesía: ich möchte mich über … beschweren. Die Beschwerde es el reclamo. Para decir cómo te sientes: ich bin unzufrieden (insatisfecho) mit + dativo, ich bin enttäuscht (decepcionado).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "16ea180096",
+   "es": "Puedes quejarte con cortesía con ich möchte mich über … beschweren.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "635865f084",
+   "es": "Puedes decir que estás insatisfecho o decepcionado.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b13d9a00bb",
+   "es": "¿Qué significa «die Beschwerde»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "23f16aaa9f",
+   "es": "Sich beschweren es reflexivo: ich beschwere mich, ich möchte mich … beschweren.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mich"
+  },
+  {
+   "id": "1c2b132862",
+   "es": "Nos quejamos de la comida.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wir beschweren uns über das Essen."
+  },
+  {
+   "id": "22e78bd63d",
+   "es": "Sich beschweren über + acusativo (en español, «quejarse de»).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "über"
+  },
+  {
+   "id": "49fe033ba6",
+   "es": "El hotel era caro, pero la habitación estaba fría. Estoy muy decepcionado.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Das Hotel war teuer, aber das Zimmer war kalt. Ich bin sehr enttäuscht."
+  },
+  {
+   "id": "3ea54eda8c",
+   "es": "En la recepción de un hotel de Innsbruck, la señora Becker habla con el señor Gruber.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u12-hotel"
+  },
+  {
+   "id": "40723b60b8",
+   "es": "Frau Becker",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.b1-u12-hotel"
+  },
+  {
+   "id": "8e38dfb5ae",
+   "es": "Herr Gruber",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.b1-u12-hotel"
+  },
+  {
+   "id": "d049811a35",
+   "es": "¿De qué se queja la señora Becker?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u12-hotel"
+  },
+  {
+   "id": "28e9582dce",
+   "es": "Su habitación está muy fría y el wifi no funciona.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u12-hotel"
+  },
+  {
+   "id": "f5661947b2",
+   "es": "La habitación es demasiado pequeña.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ff7d103635",
+   "es": "El desayuno estaba frío.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d9e22c97d6",
+   "es": "El hotel es demasiado ruidoso.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "13de6fcb44",
+   "es": "Dice «In meinem Zimmer ist es sehr kalt, und das WLAN funktioniert nicht» y «Ich bin sehr unzufrieden».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u12-hotel"
+  },
+  {
+   "id": "2ebf587cd6",
+   "es": "¿Qué solución le ofrece el señor Gruber?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u12-hotel"
+  },
+  {
+   "id": "be2f3f1fa4",
+   "es": "Otra habitación, más grande y cálida, enseguida.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u12-hotel"
+  },
+  {
+   "id": "c76056ee56",
+   "es": "Una noche gratis.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "55f5e2b9b6",
+   "es": "Arreglar el wifi mañana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4baea49460",
+   "es": "Ninguna: le dice que vuelva mañana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "41929629cc",
+   "es": "Gruber dice «Sie können sofort ein anderes Zimmer haben. Es ist größer und warm».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u12-hotel"
+  },
+  {
+   "id": "1ae2373221",
+   "es": "¡Buenos días! ¿Qué puedo hacer por usted? (Responde con cortesía que quieres quejarte de la habitación.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Guten Tag! Was kann ich für Sie tun?"
+  },
+  {
+   "id": "b9ee59376e",
+   "es": "Die Lieferung",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a8f99e8da6",
+   "es": "Contar un problema con una entrega y sus consecuencias con sodass.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a26774a1c8",
+   "es": "Liefern es entregar (un producto a domicilio); die Lieferung, la entrega o el envío. Beschädigt es dañado: der Tisch ist beschädigt. Sodass (de modo que, así que) introduce una consecuencia y lleva el verbo al final: der Zug kam zu spät, sodass ich den Termin verpasst habe.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d6cff54593",
+   "es": "Puedes contar un problema con una entrega: die Lieferung, liefern, beschädigt.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "427528f986",
+   "es": "Puedes decir la consecuencia de algo con sodass y el verbo al final.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "600add7267",
+   "es": "¿Qué significa «liefern»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8edd67e79e",
+   "es": "¿Qué significa «beschädigt»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e406d7e883",
+   "es": "La mesa estaba dañada: una pata estaba rota.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Der Tisch war beschädigt: Ein Bein war kaputt."
+  },
+  {
+   "id": "337d5d28fa",
+   "es": "Sodass manda el verbo al final: …, sodass ich den Termin verpasst habe.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "habe"
+  },
+  {
+   "id": "1c4a390cf1",
+   "es": "Tobias, de Bremen, escribe una reseña en la página de una tienda de muebles.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u12-lieferung"
+  },
+  {
+   "id": "0e5f062ab7",
+   "es": "¿Qué problemas tuvo Tobias con su pedido?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u12-lieferung"
+  },
+  {
+   "id": "66205f678e",
+   "es": "La mesa llegó dos semanas tarde y con una pata rota.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u12-lieferung"
+  },
+  {
+   "id": "d0a39619ce",
+   "es": "La mesa nunca llegó.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0e067f69a9",
+   "es": "Le enviaron una mesa equivocada.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eaf4723e37",
+   "es": "La mesa era más cara de lo que decía la tienda.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4793aa7729",
+   "es": "Tobias escribe «Die Lieferung kam zwei Wochen zu spät» y «der Tisch war beschädigt: Ein Bein war kaputt».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u12-lieferung"
+  },
+  {
+   "id": "a9a47123e7",
+   "es": "¿Qué hace ahora la tienda?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u12-lieferung"
+  },
+  {
+   "id": "86578eb081",
+   "es": "Le va a entregar una mesa nueva, pero tiene que esperar un mes.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u12-lieferung"
+  },
+  {
+   "id": "0147e2a804",
+   "es": "Le reembolsa el precio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "811eb554db",
+   "es": "Le entrega una mesa nueva mañana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e269a9f660",
+   "es": "No hace nada.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b19c16bfa3",
+   "es": "Tobias escribe «Jetzt liefern sie einen neuen Tisch, aber ich muss einen Monat warten».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u12-lieferung"
+  },
+  {
+   "id": "d2fbc782de",
+   "es": "La entrega llegó tarde.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Die Lieferung kam zu spät."
+  },
+  {
+   "id": "ef5ffce8bc",
+   "es": "¿Cuándo entregan la mesa? (Responde como la tienda: la entregamos el viernes.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wann liefern Sie den Tisch?"
+  },
+  {
+   "id": "3fd4420af4",
+   "es": "Umtauschen oder erstatten?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e9d3949fac",
+   "es": "Pedir que cambien un producto o que te reembolsen el precio.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9224fa4ae0",
+   "es": "Umtauschen (cambiar un producto por otro) es separable: ich tausche die Jacke um. Erstatten es reembolsar: können Sie mir den Preis erstatten? Para eso casi siempre hace falta die Quittung (el recibo). Der Ersatz es el reemplazo: als Ersatz (como reemplazo).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5e689f88fa",
+   "es": "Puedes pedir un cambio con umtauschen o un reembolso con erstatten.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "993ea7cf5c",
+   "es": "Puedes hablar del recibo (die Quittung) y de un reemplazo (der Ersatz).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f37956e65f",
+   "es": "¿Qué significa «umtauschen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a5bea94901",
+   "es": "Umtauschen es cambiar un producto por otro en la tienda.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "umtauschen"
+  },
+  {
+   "id": "0dee8020a1",
+   "es": "La chaqueta es demasiado pequeña. La cambio.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Die Jacke ist zu klein. Ich tausche sie um."
+  },
+  {
+   "id": "a6a87f8984",
+   "es": "Umtauschen es separable: ich tausche … um (el um va al final).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tausche"
+  },
+  {
+   "id": "cf48b10f13",
+   "es": "Sin el recibo, lamentablemente no puedo reembolsar el precio.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ohne Quittung kann ich den Preis leider nicht erstatten."
+  },
+  {
+   "id": "317cc923ac",
+   "es": "Laura vuelve a una tienda de ropa de Berna con una chaqueta.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u12-umtausch"
+  },
+  {
+   "id": "a2ff4186e2",
+   "es": "Herr Meier",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.b1-u12-umtausch"
+  },
+  {
+   "id": "0374b4286e",
+   "es": "¿Qué quería Laura al principio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u12-umtausch"
+  },
+  {
+   "id": "bc187b526a",
+   "es": "Que le reembolsaran el precio de la chaqueta.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u12-umtausch"
+  },
+  {
+   "id": "4c7832b2a4",
+   "es": "Cambiar la chaqueta por una más chica.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5daa1e11f2",
+   "es": "Comprar otra chaqueta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fe5c99a1d5",
+   "es": "Quejarse del vendedor.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f45a651823",
+   "es": "Laura dice «Eigentlich nicht. Können Sie mir den Preis erstatten?» cuando el vendedor le ofrece cambiarla.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u12-umtausch"
+  },
+  {
+   "id": "c172f671ba",
+   "es": "¿Por qué al final cambia la chaqueta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u12-umtausch"
+  },
+  {
+   "id": "bb067b33e9",
+   "es": "Porque olvidó el recibo en casa.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u12-umtausch"
+  },
+  {
+   "id": "fd3dce3028",
+   "es": "Porque la chaqueta nueva es más barata.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "56d042e3c2",
+   "es": "Porque la tienda no tiene dinero.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4c7e5037ed",
+   "es": "Porque prefiere otro color.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b49e9deb7f",
+   "es": "Laura dejó el recibo en casa («die habe ich zu Hause vergessen») y sin recibo el vendedor no puede reembolsar el precio, sólo cambiarla.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u12-umtausch"
+  },
+  {
+   "id": "a1bdd96020",
+   "es": "¿Quiere cambiar la chaqueta? (Responde que sí, que quieres cambiarla.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Möchten Sie die Jacke umtauschen?"
+  },
+  {
+   "id": "f1ff7c4c5a",
+   "es": "Sehr geehrte Damen und Herren",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "95d1b8904e",
+   "es": "Escribir un correo formal: saludo, disculpa, plazo y despedida.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "44df2b644d",
+   "es": "Un correo formal empieza con Sehr geehrte Damen und Herren, (si no sabes el nombre) o con Sehr geehrte Frau … / Sehr geehrter Herr … Después de la coma, la primera palabra va en minúscula. Termina con Mit freundlichen Grüßen y tu nombre. Siempre Sie, Ihnen, Ihr con mayúscula. Sich entschuldigen (disculparse) va con für: wir entschuldigen uns für die Verspätung. Die Frist es el plazo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5f5194de2c",
+   "es": "Puedes empezar y terminar un correo formal (Sehr geehrte …, Mit freundlichen Grüßen).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6fbe72ed3b",
+   "es": "Puedes disculparte con sich entschuldigen für y hablar de un plazo (die Frist).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cb07d917d1",
+   "es": "¿Qué significa «die Frist»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8b7f186bdb",
+   "es": "Sich entschuldigen es reflexivo: wir entschuldigen uns, ich entschuldige mich.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "uns"
+  },
+  {
+   "id": "c0ba195e36",
+   "es": "Estimados señores:",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sehr geehrte Damen und Herren,"
+  },
+  {
+   "id": "2afb7caf4d",
+   "es": "Con Damen und Herren: Sehr geehrte. A un hombre: Sehr geehrter Herr Müller; a una mujer: Sehr geehrte Frau Müller.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "geehrte"
+  },
+  {
+   "id": "657a8a72d7",
+   "es": "Petra, del servicio al cliente de una tienda de maletas, le responde al señor Müller.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u12-antwort"
+  },
+  {
+   "id": "7f93085ffb",
+   "es": "¿Qué le ofrece la tienda al señor Müller?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u12-antwort"
+  },
+  {
+   "id": "76ce23789f",
+   "es": "Una maleta nueva como reemplazo, en tres días.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u12-antwort"
+  },
+  {
+   "id": "d3f87285bd",
+   "es": "Reembolsarle el precio de la maleta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6f06ba700d",
+   "es": "Arreglar la maleta vieja.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dc91cc1bf4",
+   "es": "Un descuento en la próxima compra.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "29766f4be0",
+   "es": "Petra escribe «Wir entschuldigen uns für den beschädigten Koffer» y «Wir schicken Ihnen in drei Tagen einen neuen Koffer als Ersatz».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u12-antwort"
+  },
+  {
+   "id": "ab473d1cec",
+   "es": "¿Qué tiene que hacer el señor Müller antes del 30 de mayo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u12-antwort"
+  },
+  {
+   "id": "43b3994e3a",
+   "es": "Enviar la maleta vieja a la tienda.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u12-antwort"
+  },
+  {
+   "id": "4f946a3138",
+   "es": "Mandar el recibo por correo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "256e3c3c86",
+   "es": "Llamar a la tienda.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ec390a63e6",
+   "es": "Ir a buscar la maleta nueva.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "600135922e",
+   "es": "La tienda le pide «Bitte schicken Sie uns den alten Koffer bis zum 30. Mai» y dice que después de ese plazo ya no se puede.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u12-antwort"
+  },
+  {
+   "id": "a65a176667",
+   "es": "Falls Sie …",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9223d31f58",
+   "es": "Poner condiciones con falls, pedir con cortesía y repasar la unidad.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "003d86017c",
+   "es": "Falls (en caso de que, si) funciona como wenn, pero para algo que puede pasar o no; lleva el verbo al final y, a diferencia del español, el indicativo: falls die Lieferung nicht kommt, … («en caso de que no llegue»). En un reclamo, pide con cortesía: Ich möchte Sie bitten, … zu … (quisiera pedirle que …) o Könnten Sie …?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a3f468bda2",
+   "es": "Quisiera pedirle que me reembolse el precio.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich möchte Sie bitten, mir den Preis zu erstatten."
+  },
+  {
+   "id": "75e92a7743",
+   "es": "Puedes poner una condición con falls y el verbo al final.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9d33754089",
+   "es": "Puedes escribir un reclamo formal completo y pedir una solución con cortesía.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a7032bbfb5",
+   "es": "Sara le escribe al hotel de Zúrich donde pasó dos noches.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u12-beschwerde"
+  },
+  {
+   "id": "5aca2af5b7",
+   "es": "¿Por qué le escribe Sara al hotel?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u12-beschwerde"
+  },
+  {
+   "id": "9924d53cd4",
+   "es": "La habitación era pequeña y fría, y el wifi no funcionaba.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u12-beschwerde"
+  },
+  {
+   "id": "f5e3fbe2b3",
+   "es": "Perdió una maleta en el hotel.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2f04fcc7ed",
+   "es": "El hotel le cobró una noche de más.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2540230a23",
+   "es": "No le gustó el desayuno.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4bb5f4c804",
+   "es": "Sara escribe «Leider war das Zimmer sehr klein und kalt, und das WLAN hat nicht funktioniert».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u12-beschwerde"
+  },
+  {
+   "id": "6c6ced3bee",
+   "es": "¿Qué le pide Sara al hotel?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u12-beschwerde"
+  },
+  {
+   "id": "53ecbaed32",
+   "es": "Que le reembolsen cincuenta euros.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u12-beschwerde"
+  },
+  {
+   "id": "7aa44d3306",
+   "es": "Una noche gratis en mayo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e733f44552",
+   "es": "Una habitación más grande la próxima vez.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8c085006b5",
+   "es": "Que le pidan disculpas por teléfono.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "844407a496",
+   "es": "Escribe «Ich möchte Sie deshalb bitten, mir fünfzig Euro zu erstatten».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u12-beschwerde"
+  },
+  {
+   "id": "7eadddb703",
+   "es": "¿Qué va a hacer Sara si no tiene respuesta antes del viernes?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u12-beschwerde"
+  },
+  {
+   "id": "836a58962b",
+   "es": "Va a escribir otra vez.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u12-beschwerde"
+  },
+  {
+   "id": "0a80a8f70b",
+   "es": "Va a ir al hotel.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dea22b5d73",
+   "es": "Va a escribir al diario.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b2bac7be0a",
+   "es": "No va a hacer nada.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e1b50499eb",
+   "es": "Escribe «Falls ich bis Freitag keine Antwort habe, schreibe ich Ihnen noch einmal».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u12-beschwerde"
+  },
+  {
+   "id": "a850f482c0",
+   "es": "¿Qué significa «falls»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fc7dedff78",
+   "es": "Falls manda el verbo al final y va con indicativo (kommt), aunque en español digamos «llegue».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "kommt"
+  },
+  {
+   "id": "3afd631771",
+   "es": "La entrega llegó tarde, de modo que tuve que esperar dos días.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Die Lieferung kam zu spät, sodass ich zwei Tage warten musste."
+  },
+  {
+   "id": "d0617e6473",
+   "es": "Quiero quejarme de la entrega.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich möchte mich über die Lieferung beschweren."
+  },
+  {
+   "id": "55c64baa07",
+   "es": "Si no tiene el recibo, no podemos cambiar la chaqueta.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Falls Sie keine Quittung haben, können wir die Jacke nicht umtauschen."
+  },
+  {
+   "id": "1ff6cafce5",
+   "es": "¿Qué desea? (Pide con cortesía que te reembolsen el precio.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was möchten Sie?"
+  },
+  {
+   "id": "e9ccd74bab",
+   "es": "Responder a un reclamo",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "9419d46007",
+   "es": "Trabajas en una tienda en línea. Un cliente se queja porque su mesa llegó tarde y dañada. Respóndele con un correo formal: saluda con Sehr geehrter Herr … o Sehr geehrte Frau …, discúlpate (wir entschuldigen uns für …), ofrece una solución (Ersatz, umtauschen o erstatten) con una condición con falls y despídete con Mit freundlichen Grüßen y tu nombre.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "70ebd2ae71",
+   "es": "Saludas con Sehr geehrte … / Sehr geehrter …",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "d0a91eebcf",
+   "es": "Te disculpas (wir entschuldigen uns, ich entschuldige mich…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "b414edbe1d",
+   "es": "Pones una condición con falls",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "5b08dfb365",
+   "es": "Te despides con Mit freundlichen Grüßen",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "ff42b1e678",
+   "es": "Saludo con Sehr geehrter Herr … / Sehr geehrte Frau … y sigo con minúscula después de la coma.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "3d99cd2c86",
+   "es": "Uso Sie, Ihnen e Ihr con mayúscula en todo el correo.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "482a8db44b",
+   "es": "Me disculpo, ofrezco una solución clara y termino con Mit freundlichen Grüßen y mi nombre.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "4e24dac0e3",
+   "es": "Escritura libre: un correo formal de reclamo",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "e6312d62f7",
+   "es": "Escribe un correo formal de reclamo a una tienda, un hotel o una empresa (real o inventada): qué compraste o reservaste y cuándo, qué problema hubo y qué consecuencias tuvo, y qué solución pides (cambiar, reembolsar, un reemplazo). No hay una respuesta correcta: compara tu texto con el modelo y repasa la lista de control.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "a25651871b",
+   "es": "Pista: saluda con Sehr geehrte Damen und Herren,",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "49c18d569b",
+   "es": "Pista: une las ideas con sodass, falls, obwohl o weil",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "793fac07a8",
+   "es": "Pista: despídete con Mit freundlichen Grüßen",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "61dc19ba2b",
+   "es": "Empiezo con Sehr geehrte Damen und Herren, y termino con Mit freundlichen Grüßen y mi nombre.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "ddf7b1d472",
+   "es": "Cuento qué pasó y qué consecuencia tuvo (sodass, weil) y uso Sie, Ihnen, Ihr.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "1cc4111583",
+   "es": "Pido una solución concreta con cortesía (Ich möchte Sie bitten, … zu …; falls …).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "de.stim.b1-u12-hotel": {
+   "setting": "En la recepción de un hotel de Innsbruck, la señora Becker habla con el señor Gruber.",
+   "lines": [
+    "Frau Becker: Guten Morgen. Ich möchte mich beschweren.",
+    "Herr Gruber: Guten Morgen. Was ist passiert?",
+    "Frau Becker: In meinem Zimmer ist es sehr kalt, und das WLAN funktioniert nicht.",
+    "Herr Gruber: Oh, das tut mir leid. Seit wann ist das so?",
+    "Frau Becker: Seit gestern Abend. Ich bin sehr unzufrieden. Das Hotel ist ja nicht billig!",
+    "Herr Gruber: Sie können sofort ein anderes Zimmer haben. Es ist größer und warm.",
+    "Frau Becker: Danke, das ist eine gute Lösung."
+   ]
+  },
+  "de.stim.b1-u12-lieferung": {
+   "setting": "Tobias, de Bremen, escribe una reseña en la página de una tienda de muebles.",
+   "lines": [
+    "Ich habe im März einen Tisch für meinen Geburtstag bestellt.",
+    "Die Lieferung kam zwei Wochen zu spät, sodass meine Party ohne Tisch war.",
+    "Außerdem war der Tisch beschädigt: Ein Bein war kaputt.",
+    "Ich habe die Firma sofort angerufen.",
+    "Jetzt liefern sie einen neuen Tisch, aber ich muss einen Monat warten.",
+    "Ich bin sehr enttäuscht und bestelle hier nicht mehr."
+   ]
+  },
+  "de.stim.b1-u12-umtausch": {
+   "setting": "Laura vuelve a una tienda de ropa de Berna con una chaqueta.",
+   "lines": [
+    "Laura: Guten Tag. Ich habe diese Jacke letzte Woche gekauft, aber sie ist zu klein.",
+    "Herr Meier: Möchten Sie die Jacke umtauschen?",
+    "Laura: Eigentlich nicht. Können Sie mir den Preis erstatten?",
+    "Herr Meier: Ja, natürlich. Haben Sie die Quittung?",
+    "Laura: Oh nein, die habe ich zu Hause vergessen.",
+    "Herr Meier: Ohne Quittung kann ich den Preis leider nicht erstatten. Aber Sie können die Jacke umtauschen.",
+    "Laura: Gut, dann nehme ich die Jacke in Größe vierzig."
+   ]
+  },
+  "de.stim.b1-u12-antwort": {
+   "setting": "Petra, del servicio al cliente de una tienda de maletas, le responde al señor Müller.",
+   "lines": [
+    "Sehr geehrter Herr Müller,",
+    "vielen Dank für Ihre E-Mail.",
+    "Wir entschuldigen uns für den beschädigten Koffer.",
+    "Wir schicken Ihnen in drei Tagen einen neuen Koffer als Ersatz.",
+    "Bitte schicken Sie uns den alten Koffer bis zum 30. Mai.",
+    "Nach dieser Frist geht das leider nicht mehr.",
+    "Mit freundlichen Grüßen",
+    "Petra Schulz"
+   ]
+  },
+  "de.stim.b1-u12-beschwerde": {
+   "setting": "Sara le escribe al hotel de Zúrich donde pasó dos noches.",
+   "lines": [
+    "Sehr geehrte Damen und Herren,",
+    "ich habe vom 3. bis 5. Mai ein Doppelzimmer in Ihrem Hotel in Zürich reserviert.",
+    "Leider war das Zimmer sehr klein und kalt, und das WLAN hat nicht funktioniert.",
+    "Ich habe mich sofort beschwert, aber das Hotel hatte kein anderes Zimmer.",
+    "Ich bin sehr enttäuscht, weil das Hotel nicht billig war.",
+    "Ich möchte Sie deshalb bitten, mir fünfzig Euro zu erstatten.",
+    "Falls ich bis Freitag keine Antwort habe, schreibe ich Ihnen noch einmal.",
+    "Mit freundlichen Grüßen",
+    "Sara"
+   ]
+  }
+ }
+}

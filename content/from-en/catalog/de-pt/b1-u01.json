@@ -1,0 +1,1544 @@
+{
+ "unit": "b1-u01",
+ "level": "B1",
+ "titleTarget": "Erlebnisse",
+ "strings": [
+  {
+   "id": "4f37915cec",
+   "es": "Experiencias de vida",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Erlebnisse"
+  },
+  {
+   "id": "c8988f6b44",
+   "es": "Cuenta tus experiencias con schon einmal, noch nie, mehrmals y zum ersten Mal, escribe un relato con el Präteritum (ging, kam, sah, fand, blieb) y habla de lo que viviste y de quién conociste.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "c40d75d283",
+   "es": "Puedes contar experiencias de tu vida, preguntar si alguien hizo algo alguna vez y escribir un relato corto en pasado.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "22329eba5b",
+   "es": "Präteritum: ging, kam, sah, fand, blieb · schon einmal / noch nie",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "0c595515e9",
+   "es": "Al hablar, el alemán cuenta el pasado con el Perfekt (ich bin gegangen, ich habe gesehen); al escribir un relato (un blog, un cuento, un correo largo), usa el Präteritum: ich ging (fui), ich kam (vine), ich sah (vi), ich fand (encontré), ich blieb (me quedé). Los verbos fuertes cambian la vocal y no llevan -te; ich y er/sie tienen la misma forma (ich ging, er ging) y en plural se agrega -en (wir gingen). Los verbos regulares agregan -te: ich machte, ich wohnte. Para preguntar por experiencias: schon einmal (alguna vez); para responder: noch nie (nunca), mehrmals (varias veces), zum ersten Mal (por primera vez).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "8ef4197444",
+   "es": "El año pasado fui por primera vez al extranjero.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Letztes Jahr ging ich zum ersten Mal ins Ausland."
+  },
+  {
+   "id": "da26a67f97",
+   "es": "¿Alguna vez estuviste en Viena? — No, nunca.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Warst du schon einmal in Wien? — Nein, noch nie."
+  },
+  {
+   "id": "e920139320",
+   "es": "Por la tarde vi el mar y me quedé mucho tiempo en la playa.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Am Abend sah ich das Meer und blieb lange am Strand."
+  },
+  {
+   "id": "49fbe52cdd",
+   "es": "la vivencia",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "das Erlebnis"
+  },
+  {
+   "id": "91964d6dfd",
+   "es": "El viaje a Japón fue una linda vivencia.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Reise nach Japan war ein schönes Erlebnis."
+  },
+  {
+   "id": "8420e9b03c",
+   "es": "alguna vez",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair",
+    "word.accepted"
+   ],
+   "target": "schon einmal"
+  },
+  {
+   "id": "34d9b7e5c1",
+   "es": "ya una vez",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "schon einmal"
+  },
+  {
+   "id": "c9a25b5a62",
+   "es": "¿Alguna vez estuviste en Viena?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Warst du schon einmal in Wien?"
+  },
+  {
+   "id": "ba8be19bcb",
+   "es": "todavía no, nunca",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "noch nie"
+  },
+  {
+   "id": "1f7795657b",
+   "es": "Nunca estuve en Japón.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich war noch nie in Japan."
+  },
+  {
+   "id": "2596acd5ff",
+   "es": "por primera vez",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "zum ersten Mal"
+  },
+  {
+   "id": "9b23c6c7c6",
+   "es": "El año pasado estuve por primera vez en el extranjero.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Letztes Jahr war ich zum ersten Mal im Ausland."
+  },
+  {
+   "id": "f62c40f81c",
+   "es": "varias veces",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "mehrmals"
+  },
+  {
+   "id": "d0e79c5e12",
+   "es": "Ya estuve varias veces en Berlín.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich war schon mehrmals in Berlin."
+  },
+  {
+   "id": "397e7e0eea",
+   "es": "fui (ir)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ging"
+  },
+  {
+   "id": "cac4e74fa2",
+   "es": "fue",
+   "kinds": [
+    "word.accepted",
+    "word.translation"
+   ],
+   "target": "ging"
+  },
+  {
+   "id": "3b596eb588",
+   "es": "iba",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ging"
+  },
+  {
+   "id": "e87c88498c",
+   "es": "Por la tarde fui al cine.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Am Abend ging ich ins Kino."
+  },
+  {
+   "id": "3958765b23",
+   "es": "vine",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "kam"
+  },
+  {
+   "id": "130eb7a718",
+   "es": "vino",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "kam"
+  },
+  {
+   "id": "5b1463aade",
+   "es": "llegué",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "kam"
+  },
+  {
+   "id": "da2c23e818",
+   "es": "Hace dos años vine a Hamburgo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vor zwei Jahren kam ich nach Hamburg."
+  },
+  {
+   "id": "c0ff93ea89",
+   "es": "vi",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "sah"
+  },
+  {
+   "id": "5a722354f0",
+   "es": "vio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sah"
+  },
+  {
+   "id": "f00b50c5a3",
+   "es": "veía",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sah"
+  },
+  {
+   "id": "c2f7b853b2",
+   "es": "En las vacaciones vi el mar por primera vez.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Im Urlaub sah ich zum ersten Mal das Meer."
+  },
+  {
+   "id": "cbc871ec08",
+   "es": "me pareció",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "fand"
+  },
+  {
+   "id": "d5b14013c5",
+   "es": "encontró",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "fand"
+  },
+  {
+   "id": "ddc325e116",
+   "es": "La película me pareció muy divertida.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ich fand den Film sehr lustig."
+  },
+  {
+   "id": "b4e483047a",
+   "es": "me quedé",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "blieb"
+  },
+  {
+   "id": "5fd2ded5be",
+   "es": "se quedó",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "blieb"
+  },
+  {
+   "id": "083ad11909",
+   "es": "Me quedé dos semanas en Viena.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich blieb zwei Wochen in Wien."
+  },
+  {
+   "id": "eccc11d23e",
+   "es": "vivido",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "erlebt"
+  },
+  {
+   "id": "ad7d769e12",
+   "es": "experimentado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "erlebt"
+  },
+  {
+   "id": "699e8a2876",
+   "es": "En las vacaciones viví muchas cosas.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Im Urlaub habe ich viel erlebt."
+  },
+  {
+   "id": "4e3ee5ae9a",
+   "es": "Conocí a mi esposa en Colonia.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich habe meine Frau in Köln kennengelernt."
+  },
+  {
+   "id": "0a83cc5770",
+   "es": "inolvidable",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "unvergesslich"
+  },
+  {
+   "id": "bf8d4234cb",
+   "es": "Fue un día inolvidable.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das war ein unvergesslicher Tag."
+  },
+  {
+   "id": "4a27c5ddfd",
+   "es": "el sueño",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Traum"
+  },
+  {
+   "id": "03d2ee7b76",
+   "es": "Mi sueño es un viaje a Japón.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Mein Traum ist eine Reise nach Japan."
+  },
+  {
+   "id": "3dd592588c",
+   "es": "acordarse",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "sich erinnern"
+  },
+  {
+   "id": "1ca1f2f19e",
+   "es": "recordar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sich erinnern"
+  },
+  {
+   "id": "f40886a27a",
+   "es": "Me acuerdo bien de mi primer día en la escuela.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich erinnere mich gut an meinen ersten Tag in der Schule."
+  },
+  {
+   "id": "dd4d62010a",
+   "es": "valiente",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "mutig"
+  },
+  {
+   "id": "37b69d5025",
+   "es": "Tenía miedo, pero fui valiente.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ich hatte Angst, aber ich war mutig."
+  },
+  {
+   "id": "c186b860a8",
+   "es": "el idioma extranjero",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Fremdsprache"
+  },
+  {
+   "id": "cbe8f4cdea",
+   "es": "la lengua extranjera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Fremdsprache"
+  },
+  {
+   "id": "423f9411c9",
+   "es": "Hablo dos idiomas extranjeros: inglés y alemán.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich spreche zwei Fremdsprachen: Englisch und Deutsch."
+  },
+  {
+   "id": "7d2e2a98c8",
+   "es": "Schon einmal? Noch nie!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b06c739681",
+   "es": "Preguntar y responder si alguna vez hiciste algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5dc2d2036a",
+   "es": "Para preguntar por una experiencia: schon einmal (alguna vez): Warst du schon einmal in Wien? Para responder: ja, mehrmals (sí, varias veces), noch nie (nunca, todavía nunca) o zum ersten Mal (por primera vez). Al hablar se usa el Perfekt o war / hatte: ich war noch nie in Japan. Das Erlebnis es algo concreto que viviste (una vivencia); die Erfahrung, la experiencia que ganas con el tiempo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "cd2908c93f",
+   "es": "No, nunca estuve en Viena.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Nein, ich war noch nie in Wien."
+  },
+  {
+   "id": "b6b98e81e4",
+   "es": "Preguntas por experiencias con schon einmal.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8cc5721f81",
+   "es": "Respondes con mehrmals, noch nie o zum ersten Mal.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d7442f5b54",
+   "es": "¿Qué significa «schon einmal»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3ae4a67651",
+   "es": "¿Qué significa «noch nie»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8cc4027411",
+   "es": "todavía",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "667cdb1e8a",
+   "es": "Nunca estuve en Japón, pero me gustaría ir de vacaciones allí alguna vez.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich war noch nie in Japan, aber ich möchte gern einmal dort Urlaub machen."
+  },
+  {
+   "id": "509fb517d2",
+   "es": "A los 20 años estuve en el extranjero por primera vez.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mit 20 Jahren war ich zum ersten Mal im Ausland."
+  },
+  {
+   "id": "eb7e018c4a",
+   "es": "¿Qué significa «das Erlebnis»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "874cbed730",
+   "es": "Das Erlebnis es algo que viviste (un hecho concreto); die Erfahrung, la experiencia que ganas.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "das Erlebnis"
+  },
+  {
+   "id": "378eb8d594",
+   "es": "Ya estuve una vez en Suiza.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich war schon einmal in der Schweiz."
+  },
+  {
+   "id": "8b1608ccce",
+   "es": "Nunca estuve en Viena.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich war noch nie in Wien."
+  },
+  {
+   "id": "b2f81c6f45",
+   "es": "¿Alguna vez estuviste en Berlín? (Responde que sí, varias veces.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Warst du schon einmal in Berlin?"
+  },
+  {
+   "id": "6f3c06bae0",
+   "es": "Ging, kam, blieb",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "88cbf35156",
+   "es": "Contar en un relato escrito adónde fuiste, cuándo llegaste y cuánto te quedaste.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "11b03e9ce3",
+   "es": "Al escribir un relato, el alemán usa el Präteritum. Los verbos fuertes cambian la vocal y no llevan terminación con ich ni con er/sie: gehen → ich ging (fui), kommen → ich kam (vine), bleiben → ich blieb (me quedé). Con wir, sie y Sie se agrega -en: wir gingen, sie kamen. Al hablar, lo normal sigue siendo el Perfekt: ich bin gegangen, ich bin geblieben.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2008acce76",
+   "es": "Ayer fui al cine.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Gestern ging ich ins Kino."
+  },
+  {
+   "id": "d2844b4fdc",
+   "es": "Por la noche vino mi hermano y se quedó hasta medianoche.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Am Abend kam mein Bruder und blieb bis Mitternacht."
+  },
+  {
+   "id": "978cec9918",
+   "es": "Escribes en pasado con ging, kam y blieb.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2fc2c415c0",
+   "es": "Con wir y sie agregas -en: gingen, kamen, blieben.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c51106baa4",
+   "es": "¿Qué significa «ging»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c9b1f1d77a",
+   "es": "Ging es el Präteritum de gehen (ir): ich ging = fui.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ging"
+  },
+  {
+   "id": "330bd1d676",
+   "es": "¿Qué significa «kam»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2ae1b3dfe1",
+   "es": "¿Qué significa «blieb»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fb5b1236f8",
+   "es": "Con ich, el Präteritum fuerte no lleva terminación: ich ging.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ging"
+  },
+  {
+   "id": "7caf3ebd2e",
+   "es": "Nos quedamos dos semanas en Viena.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wir blieben zwei Wochen in Wien."
+  },
+  {
+   "id": "db0377b03d",
+   "es": "Con wir se agrega -en: wir blieben.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "blieben"
+  },
+  {
+   "id": "d6a7e9d720",
+   "es": "Después de comer me fui a casa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Nach dem Essen ging ich nach Hause."
+  },
+  {
+   "id": "59e94e1bbf",
+   "es": "Ayer vino mi hermana y se quedó hasta las diez.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Gestern kam meine Schwester und blieb bis zehn Uhr."
+  },
+  {
+   "id": "209b0bb4c6",
+   "es": "Fuimos al restaurante y nos quedamos tres horas.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Wir gingen ins Restaurant und blieben drei Stunden."
+  },
+  {
+   "id": "476a042ee7",
+   "es": "Sah, fand: un relato",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "77b9d3b43f",
+   "es": "Leer y escribir un relato corto con sah, fand y los verbos en -te.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "10967dc428",
+   "es": "Más verbos fuertes del relato: sehen → ich sah (vi), finden → ich fand (encontré). Fand también sirve para opinar en pasado: ich fand den Film lustig (la película me pareció divertida). Los verbos regulares agregan -te: machen → ich machte, wohnen → ich wohnte, lernen → ich lernte. Con wir: wir sahen, wir fanden, wir wohnten.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3dac537974",
+   "es": "Escribes lo que viste y encontraste con sah y fand.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6c936f8706",
+   "es": "Con fand dices qué te pareció algo en el pasado.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "19e5370934",
+   "es": "¿Qué significa «sah»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "34b63ceed6",
+   "es": "¿Qué significa «fand»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bc1760d495",
+   "es": "Fand es el Präteritum de finden: encontré, y también «me pareció».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fand"
+  },
+  {
+   "id": "843412ee03",
+   "es": "En las vacaciones veíamos el mar todos los días.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Im Urlaub sahen wir jeden Tag das Meer."
+  },
+  {
+   "id": "4a9256427f",
+   "es": "Con wir: wir sahen.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sahen"
+  },
+  {
+   "id": "f19aa0c0ac",
+   "es": "¿Qué te pareció la película? — ¡Muy divertida!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wie fandst du den Film? — Sehr lustig!"
+  },
+  {
+   "id": "aebc4dd55f",
+   "es": "Con du, el Präteritum lleva -st: du fandst. Findest es presente (¿qué te parece?).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fandst"
+  },
+  {
+   "id": "aaf338e89e",
+   "es": "En esa época vivía en Colonia.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Damals wohnte ich in Köln."
+  },
+  {
+   "id": "c86f896f58",
+   "es": "Los verbos regulares agregan -te en el Präteritum: ich wohnte.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "wohnte"
+  },
+  {
+   "id": "526b135bc1",
+   "es": "Nora escribe en su blog sobre su primer año en Hamburgo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u1-blog"
+  },
+  {
+   "id": "62fc44bdb2",
+   "es": "¿Por qué vino Nora a Hamburgo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u1-blog"
+  },
+  {
+   "id": "9bc7206253",
+   "es": "Para hacer una pasantía.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u1-blog"
+  },
+  {
+   "id": "925d0d8c86",
+   "es": "Para estudiar en la universidad.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "89edfcd1e5",
+   "es": "Para vivir con una amiga.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b2dc41b5c1",
+   "es": "Para ir a la playa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1bf7e9bd94",
+   "es": "Escribe «Vor zwei Jahren kam ich zum ersten Mal nach Hamburg, für ein Praktikum».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u1-blog"
+  },
+  {
+   "id": "0514ef4fc7",
+   "es": "¿Qué hizo Nora cuando terminó la pasantía?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u1-blog"
+  },
+  {
+   "id": "72c069f01f",
+   "es": "Se quedó a vivir en Hamburgo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u1-blog"
+  },
+  {
+   "id": "beb07aec2e",
+   "es": "Volvió a su ciudad.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "027a5cfb02",
+   "es": "Se mudó con Mia a otra ciudad.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "96c02f88cd",
+   "es": "Buscó un apartamento más barato.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c6d273b7ee",
+   "es": "Escribe «Das Praktikum war nur für sechs Monate, aber ich blieb» y «Heute wohne ich immer noch in Hamburg».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u1-blog"
+  },
+  {
+   "id": "083e2e4ccc",
+   "es": "Por primera vez vi el mar.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Zum ersten Mal sah ich das Meer."
+  },
+  {
+   "id": "61c508dd0f",
+   "es": "¿Qué te pareció la película? (Responde que te pareció muy buena.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wie fandst du den Film?"
+  },
+  {
+   "id": "17b641f51d",
+   "es": "Erlebt und kennengelernt",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3b4f960868",
+   "es": "Contar en una conversación lo que viviste, a quién conociste y de qué te acuerdas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7c81eaa213",
+   "es": "En una conversación se usa el Perfekt: ich habe viel erlebt (viví muchas cosas), ich habe meine Frau kennengelernt (conocí a mi esposa). Kennenlernen es «conocer a alguien por primera vez»; el ge- va en el medio: kennengelernt. Acordarse de algo es sich erinnern an + acusativo: ich erinnere mich an den Tag. Die Fremdsprache es un idioma extranjero.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "849e1ccd1f",
+   "es": "Me acuerdo de mi primer día en la escuela.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich erinnere mich an meinen ersten Tag in der Schule."
+  },
+  {
+   "id": "dbc5f9f8ad",
+   "es": "Cuentas lo que viviste con erlebt y a quién conociste con kennengelernt.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "233c269344",
+   "es": "Dices de qué te acuerdas con ich erinnere mich an + acusativo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "242e41ba41",
+   "es": "¿Qué significa «die Fremdsprache»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "37024031f7",
+   "es": "Me acuerdo bien del día.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich erinnere mich gut an den Tag."
+  },
+  {
+   "id": "5d326455d1",
+   "es": "Con ich, el pronombre es mich: ich erinnere mich.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mich"
+  },
+  {
+   "id": "fccb971086",
+   "es": "¿Te acuerdas de tus primeras vacaciones?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Erinnerst du dich an deinen ersten Urlaub?"
+  },
+  {
+   "id": "ea6a2dc88e",
+   "es": "Sich erinnern va con an + acusativo: an deinen ersten Urlaub.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "an"
+  },
+  {
+   "id": "d275feccd2",
+   "es": "¿Qué viviste en Japón? — ¡Muchísimo!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was hast du in Japan erlebt? — Sehr viel!"
+  },
+  {
+   "id": "739a2f2f9c",
+   "es": "Perfekt: haben + participio al final (habe … erlebt).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "erlebt"
+  },
+  {
+   "id": "24014f7fce",
+   "es": "Ben y Jana conversan en un café de Leipzig sobre aprender idiomas en el extranjero.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u1-sprache"
+  },
+  {
+   "id": "030d756286",
+   "es": "Ben",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.b1-u1-sprache"
+  },
+  {
+   "id": "2324ba724e",
+   "es": "Jana",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.b1-u1-sprache"
+  },
+  {
+   "id": "00a051533a",
+   "es": "¿Por qué Ben nunca estudió un idioma en el extranjero?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u1-sprache"
+  },
+  {
+   "id": "229c6ed650",
+   "es": "Porque tiene un poco de miedo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u1-sprache"
+  },
+  {
+   "id": "b56e010a21",
+   "es": "Porque no tiene dinero.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a2c3040304",
+   "es": "Porque no le gustan los idiomas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c54207501f",
+   "es": "Porque no tiene tiempo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d8f9c244df",
+   "es": "Ben dice «Ich noch nie. Ich habe ein bisschen Angst».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u1-sprache"
+  },
+  {
+   "id": "b521368fd9",
+   "es": "¿Qué le pasó a Jana su primer día en España?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u1-sprache"
+  },
+  {
+   "id": "98b14e2a4f",
+   "es": "Pidió un té y el mesero le trajo una cerveza.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u1-sprache"
+  },
+  {
+   "id": "8b25f7448c",
+   "es": "Pidió una cerveza y le trajeron un té.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8246b444e8",
+   "es": "No entendió nada en el restaurante.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7b7ea42723",
+   "es": "Conoció a un mesero muy simpático.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6ef07732da",
+   "es": "Jana dice «Ich habe im Restaurant einen Tee bestellt, aber der Kellner hat mir ein Bier gebracht».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u1-sprache"
+  },
+  {
+   "id": "ddf03b3d7f",
+   "es": "Conocí a mi novia en Berlín.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich habe meine Freundin in Berlin kennengelernt."
+  },
+  {
+   "id": "be474fcf8a",
+   "es": "¿Te acuerdas de tu primer maestro? (Responde que sí, que te acuerdas muy bien de él.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Erinnerst du dich an deinen ersten Lehrer?"
+  },
+  {
+   "id": "bb049effb4",
+   "es": "Mein Traum",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f466be1e5a",
+   "es": "Hablar de una vivencia inolvidable, de tu valentía y de tus sueños.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "bc1a8fe75e",
+   "es": "Der Traum es el sueño (el que tienes al dormir y el que deseas): mein Traum ist eine Reise nach Japan. Unvergesslich es «inolvidable» (vergessen = olvidar): ein unvergessliches Erlebnis. Mutig es «valiente»: ich hatte Angst, aber ich war mutig. Recuerda: en el relato escrito, Präteritum (ich ging); en la conversación, Perfekt (ich bin gegangen).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a6386ad4b2",
+   "es": "¡Fue una vivencia inolvidable!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Das war ein unvergessliches Erlebnis!"
+  },
+  {
+   "id": "401c5cbf1c",
+   "es": "Cuentas una vivencia inolvidable y dices si fuiste valiente.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2f0a39836b",
+   "es": "Hablas de tu sueño con mein Traum ist…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2d6e32f24d",
+   "es": "¿Qué significa «der Traum»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cdfc325e2c",
+   "es": "¿Qué significa «mutig»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d4385e96ac",
+   "es": "Paul cuenta en un foro de viajes una excursión a la montaña.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u1-berg"
+  },
+  {
+   "id": "0b71d709e7",
+   "es": "¿Por qué Paul y su hermano se quedaron en el hotel el primer día?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u1-berg"
+  },
+  {
+   "id": "7fcfc86856",
+   "es": "Porque llovió.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u1-berg"
+  },
+  {
+   "id": "fc3bc45656",
+   "es": "Porque Paul tenía miedo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "962470da65",
+   "es": "Porque hacía mucho calor.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "09d307abbe",
+   "es": "Porque estaban cansados.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f4a75d9b4b",
+   "es": "Paul escribe «Am ersten Tag regnete es, deshalb blieben wir im Hotel».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u1-berg"
+  },
+  {
+   "id": "c0563fa41d",
+   "es": "¿Cómo se sintió Paul en la montaña?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u1-berg"
+  },
+  {
+   "id": "6005e91619",
+   "es": "Tenía un poco de miedo, pero fue valiente.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u1-berg"
+  },
+  {
+   "id": "5bab592afe",
+   "es": "No tenía nada de miedo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e75d07c991",
+   "es": "Estaba muy cansado y triste.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d18d1e2391",
+   "es": "Tenía miedo y volvió al hotel.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e88da52591",
+   "es": "Paul escribe «Ich hatte ein bisschen Angst, aber ich war mutig».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u1-berg"
+  },
+  {
+   "id": "dd1a48a5c2",
+   "es": "En un pódcast de viajes, Lea entrevista a David, un viajero de Dresde.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u1-podcast"
+  },
+  {
+   "id": "4c09541413",
+   "es": "Lea",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.b1-u1-podcast"
+  },
+  {
+   "id": "a6b54c20a7",
+   "es": "David",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.b1-u1-podcast"
+  },
+  {
+   "id": "3279bac4b0",
+   "es": "¿Cuánto tiempo se quedó David en Japón?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u1-podcast"
+  },
+  {
+   "id": "205f3ab9ed",
+   "es": "Tres meses, y no solo dos semanas.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u1-podcast"
+  },
+  {
+   "id": "5b7eee5766",
+   "es": "Dos meses.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "29dc1d07d8",
+   "es": "David dice «Deshalb bin ich drei Monate geblieben und nicht nur zwei Wochen».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u1-podcast"
+  },
+  {
+   "id": "7cdc7b5da3",
+   "es": "¿Cuál es el sueño de David?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u1-podcast"
+  },
+  {
+   "id": "bda5893a26",
+   "es": "Ir a Argentina.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u1-podcast"
+  },
+  {
+   "id": "4afe072a53",
+   "es": "Volver a Japón.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a0571bdf91",
+   "es": "Aprender japonés.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b5c3de10e8",
+   "es": "Conocer a su esposa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "14683f1bc4",
+   "es": "David dice «Ich war noch nie in Argentinien. Das ist mein Traum!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u1-podcast"
+  },
+  {
+   "id": "1e6aa9cc9d",
+   "es": "¿Cuál fue tu vivencia más linda? (Responde que fue tu primer viaje al extranjero.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was war dein schönstes Erlebnis?"
+  },
+  {
+   "id": "9fc8e73a96",
+   "es": "Una vivencia inolvidable",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "7fb514c7e2",
+   "es": "Escribe un relato corto (real o inventado) sobre una vivencia inolvidable: cuándo y dónde pasó, qué hiciste por primera vez y cómo te sentiste. Como es un texto escrito, usa el Präteritum (ging, kam, sah, fand, blieb, war, hatte), una marca de experiencia (zum ersten Mal, noch nie, schon einmal, mehrmals) y una marca de tiempo (vor drei Jahren, letzten Sommer, im Juli…).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "050c1ee221",
+   "es": "Usas el Präteritum de un verbo fuerte (ging, kam, sah, fand, blieb…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "72466a5b3b",
+   "es": "Usas zum ersten Mal, noch nie, schon einmal o mehrmals",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "25f20972af",
+   "es": "Dices cuándo pasó (vor drei Jahren, letzten Sommer, im Juli, damals…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "3890f476b1",
+   "es": "Escribes al menos 5 oraciones",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "c44fcadcbe",
+   "es": "Cada oración empieza con mayúscula",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "ff2c119731",
+   "es": "Terminas con punto, signo de exclamación o de pregunta",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "1ac0c12473",
+   "es": "Escribo el relato en Präteritum (ging, kam, sah, fand, blieb, war, hatte), como un texto escrito.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "461f85246f",
+   "es": "Digo cuándo pasó (vor drei Jahren, letzten Sommer) y si fue la primera vez (zum ersten Mal, noch nie).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "a0ddda70fe",
+   "es": "Cuento cómo me sentí (mutig, Angst, unvergesslich).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "de.stim.b1-u1-blog": {
+   "setting": "Nora escribe en su blog sobre su primer año en Hamburgo.",
+   "lines": [
+    "Vor zwei Jahren kam ich zum ersten Mal nach Hamburg, für ein Praktikum.",
+    "Ich fand schnell eine kleine Wohnung, aber sie war sehr teuer.",
+    "In der ersten Woche war ich oft allein.",
+    "Dann lernte ich im Büro meine Kollegin Mia kennen.",
+    "Mit ihr ging ich jeden Samstag ins Kino oder an den Strand.",
+    "Das Praktikum war nur für sechs Monate, aber ich blieb.",
+    "Heute wohne ich immer noch in Hamburg."
+   ]
+  },
+  "de.stim.b1-u1-sprache": {
+   "setting": "Ben y Jana conversan en un café de Leipzig sobre aprender idiomas en el extranjero.",
+   "lines": [
+    "Ben: Jana, hast du schon einmal im Ausland eine Fremdsprache gelernt?",
+    "Jana: Ja, mehrmals! Ich war in Spanien und in Italien. Und du?",
+    "Ben: Ich noch nie. Ich habe ein bisschen Angst.",
+    "Jana: Keine Angst! Zuerst verstehst du nichts, aber nach zwei Wochen geht es besser.",
+    "Ben: Erinnerst du dich an deinen ersten Tag in Spanien?",
+    "Jana: Ja, sehr gut! Ich habe im Restaurant einen Tee bestellt, aber der Kellner hat mir ein Bier gebracht.",
+    "Ben: Das ist lustig! Vielleicht mache ich nächsten Sommer einen Kurs in Wien."
+   ]
+  },
+  "de.stim.b1-u1-berg": {
+   "setting": "Paul cuenta en un foro de viajes una excursión a la montaña.",
+   "lines": [
+    "Letzten Sommer ging ich mit meinem Bruder in die Berge, in der Schweiz.",
+    "Am ersten Tag regnete es, deshalb blieben wir im Hotel.",
+    "Am zweiten Tag war das Wetter super, und wir gingen schon um fünf Uhr morgens zum Berg.",
+    "Ich hatte ein bisschen Angst, aber ich war mutig.",
+    "Um zehn Uhr waren wir oben und sahen die Sonne über den Bergen.",
+    "Das war ein unvergessliches Erlebnis!"
+   ]
+  },
+  "de.stim.b1-u1-podcast": {
+   "setting": "En un pódcast de viajes, Lea entrevista a David, un viajero de Dresde.",
+   "lines": [
+    "Lea: Hallo David! Du bist viel gereist. Was war dein schönstes Erlebnis?",
+    "David: Das war in Japan. Vor drei Jahren war ich zum ersten Mal dort.",
+    "Lea: Und was hast du dort erlebt?",
+    "David: Ich habe jeden Tag etwas Neues gesehen. Deshalb bin ich drei Monate geblieben und nicht nur zwei Wochen.",
+    "Lea: Hast du dort auch eine Fremdsprache gelernt?",
+    "David: Ja, ein bisschen Japanisch. Und ich habe dort meine Frau kennengelernt!",
+    "Lea: Unvergesslich! Gibt es etwas, was du noch nie gemacht hast?",
+    "David: Ich war noch nie in Argentinien. Das ist mein Traum!"
+   ]
+  }
+ }
+}

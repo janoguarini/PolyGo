@@ -380,3 +380,27 @@ que zh-from-en y zh-from-fr) con la capa de apoyo traducida del **español** al 
   en el campo chino («工作 Work and languages», «颜色 Colors and descriptions»); A2 U8 (8a2dae1924) el
   español pregunta «¿cuánto pagas?» y el chino afirma 你付八十块; A1 U3 (01bcd38124) el español omite
   «este año» aunque la respuesta lleva 今年.
+
+### Alemán para lusófonos (de-from-pt)
+
+Estado (2026-12-10): **listo en local**, oculto. El alemán de siempre (desde español: el mismo origen
+que de-from-en y de-from-fr) con la capa de apoyo traducida del **español** al portugués de Brasil.
+
+- Clave `de-pt`, espacio de ids `dep`; consignas generadas en portugués («Traduza para o alemão»,
+  «Responda em alemão»).
+- Catálogo `content/from-en/catalog/de-pt/` (7.220 textos) y traducciones `content/from-en/de-pt/`,
+  según `content/from-en/BRIEF_DE_PT.md` (Perfekt frente al pretérito perfeito, du / Sie = você / o
+  senhor, sujeto obligatorio, sin futuro do subjuntivo, falsos amigos: also, bald, Brief, Tablett…).
+- Alta: `supabase/migrations/20270326120000_de_from_pt_course.sql` (prefijo dep, posición 28; requiere
+  20270325120000). Carga: `20270326120100_de_from_pt.sql` (42 unidades · 480 lecciones · 705 palabras ·
+  4.199 ejercicios, sin publicar). Publicación: `supabase/pending/20270326120200_publish_de_from_pt.sql`.
+- Ranked: el alemán no tiene banco avanzado propio (como de-from-fr).
+- App: `de-from-pt` oculto en shared/courses.ts (posición 28); escritura en
+  `content/from-en/generated/writing-de-pt.ts` (15 tareas).
+- Para la revisión nativa: Guten Tag = «boa tarde» (acepta «bom dia» y «olá»; en portugués no hay un
+  saludo de todo el día); finde = «eu acho» y glaube = «eu acredito» (acepta «acho») para separar los
+  pares; A2 U5 (a28420bcb7) «er» se refiere a der Schlüssel (« a chave »): «Eu sei que ela estava no
+  carro (a chave)»; Schloss = «palácio», Burg = «castelo».
+- Visto en el alemán desde español (en producción, sin tocar): B1 U10 (4428266ccd) el español dice
+  «allí» y el alemán «hier». (B1 U4 «gastar» no es error: el mismo texto es distractor de *sparen* y
+  traducción aceptada de *verbrauchen* en B1 U9, y el catálogo los junta en un id.)

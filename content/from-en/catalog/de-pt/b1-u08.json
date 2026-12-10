@@ -1,0 +1,1705 @@
+{
+ "unit": "b1-u08",
+ "level": "B1",
+ "titleTarget": "Medien und Technik",
+ "strings": [
+  {
+   "id": "a43c771d44",
+   "es": "Medios y tecnología",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Medien und Technik"
+  },
+  {
+   "id": "d6cc76d04f",
+   "es": "La tele, las revistas y la publicidad; aparatos y datos (speichern, löschen, hochladen, teilen). La pasiva en pasado (wurde gelöscht), warten auf y darüber / worüber.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "8d4c0a7bf1",
+   "es": "Puedes hablar de los medios y aparatos que usas, contar qué se hizo con tus datos y tus fotos, y opinar sobre la dependencia del celular.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "fa07edc86c",
+   "es": "Passiv Präteritum (wurde gemacht) · warten auf · darüber / worüber",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "d55a753e4b",
+   "es": "La pasiva en pasado se arma con wurde (singular) o wurden (plural) + participio al final: das Foto wurde gelöscht, die Daten wurden gespeichert. Es típica de los textos escritos y de la historia. Muchos verbos van con una preposición fija: warten auf + acusativo (esperar), sich beschäftigen mit + dativo (ocuparse de), sprechen über (hablar de). Para preguntar por una cosa se usa wo(r) + preposición (worüber? worauf?), y para retomarla, da(r) + preposición (darüber, darauf); la r aparece delante de vocal.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "ff2603aad6",
+   "es": "El video se subió ayer.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Das Video wurde gestern hochgeladen."
+  },
+  {
+   "id": "3d3a86f8d7",
+   "es": "Espero un mensaje.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich warte auf eine Nachricht."
+  },
+  {
+   "id": "08eb12b6e1",
+   "es": "¿De qué hablan? — De eso hablamos después.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Worüber sprecht ihr? — Darüber sprechen wir später."
+  },
+  {
+   "id": "ae5f1cee12",
+   "es": "el programa",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Sendung"
+  },
+  {
+   "id": "bf2b1c22f8",
+   "es": "la emisión",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Sendung"
+  },
+  {
+   "id": "b999940e0a",
+   "es": "el programa de televisión",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Sendung"
+  },
+  {
+   "id": "3e97925ce3",
+   "es": "A las ocho dan un programa sobre Colonia.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Um acht kommt eine Sendung über Köln."
+  },
+  {
+   "id": "8f9d2c4585",
+   "es": "la publicidad",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Werbung"
+  },
+  {
+   "id": "3707d732da",
+   "es": "los anuncios",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Werbung"
+  },
+  {
+   "id": "f245a9d7d6",
+   "es": "la propaganda",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Werbung"
+  },
+  {
+   "id": "3f1db21fce",
+   "es": "En la tele hay demasiada publicidad.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Im Fernsehen gibt es zu viel Werbung."
+  },
+  {
+   "id": "9f69ea7371",
+   "es": "la revista",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Zeitschrift"
+  },
+  {
+   "id": "4ede6c91ff",
+   "es": "Leo todas las semanas una revista de música.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ich lese jede Woche eine Zeitschrift über Musik."
+  },
+  {
+   "id": "a699ce55e4",
+   "es": "la pantalla",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Bildschirm"
+  },
+  {
+   "id": "9d6a6c5cf5",
+   "es": "La pantalla de mi celular está rota.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Der Bildschirm von meinem Handy ist kaputt."
+  },
+  {
+   "id": "f7ec663dc5",
+   "es": "el aparato",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "das Gerät"
+  },
+  {
+   "id": "8d5ab5c1a6",
+   "es": "el dispositivo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "das Gerät"
+  },
+  {
+   "id": "a45f4df2c9",
+   "es": "Tengo tres aparatos: un celular, una computadora y un televisor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich habe drei Geräte: ein Handy, einen Computer und einen Fernseher."
+  },
+  {
+   "id": "1e493951d4",
+   "es": "los datos",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Daten"
+  },
+  {
+   "id": "e30286933a",
+   "es": "Mis datos se guardan en internet.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Meine Daten werden im Internet gespeichert."
+  },
+  {
+   "id": "2fcad64bb1",
+   "es": "guardar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "speichern"
+  },
+  {
+   "id": "0a854bbefe",
+   "es": "almacenar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "speichern"
+  },
+  {
+   "id": "22d124dd83",
+   "es": "Guardo las fotos en la computadora.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich speichere die Fotos auf dem Computer."
+  },
+  {
+   "id": "3b12bcee5c",
+   "es": "borrar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "löschen"
+  },
+  {
+   "id": "9146d32959",
+   "es": "eliminar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "löschen"
+  },
+  {
+   "id": "8bfcccfe1e",
+   "es": "Deberías borrar las fotos viejas.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Du solltest alte Fotos löschen."
+  },
+  {
+   "id": "f2df514513",
+   "es": "subir",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "hochladen"
+  },
+  {
+   "id": "d74f7c2042",
+   "es": "subir a internet",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "hochladen"
+  },
+  {
+   "id": "eebfcb74f1",
+   "es": "cargar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "hochladen"
+  },
+  {
+   "id": "6c175291ef",
+   "es": "Subo el video a internet.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich lade das Video ins Internet hoch."
+  },
+  {
+   "id": "24aa517bc5",
+   "es": "compartir",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "teilen"
+  },
+  {
+   "id": "8a3a681972",
+   "es": "Comparto la foto con mi familia.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Ich teile das Foto mit meiner Familie."
+  },
+  {
+   "id": "2d93e9c4a2",
+   "es": "esperar a",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "warten auf"
+  },
+  {
+   "id": "af80ef9c30",
+   "es": "Espero un mensaje de Anna.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ich warte auf eine Nachricht von Anna."
+  },
+  {
+   "id": "ca77598c16",
+   "es": "ocuparse",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "sich beschäftigen"
+  },
+  {
+   "id": "2769e12528",
+   "es": "ocuparse de",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sich beschäftigen"
+  },
+  {
+   "id": "1116ae356f",
+   "es": "dedicarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sich beschäftigen"
+  },
+  {
+   "id": "6c1459493b",
+   "es": "Me dedico mucho a la música.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich beschäftige mich viel mit Musik."
+  },
+  {
+   "id": "53c27db2cb",
+   "es": "dependiente",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "abhängig"
+  },
+  {
+   "id": "801bc3d565",
+   "es": "adicto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "abhängig"
+  },
+  {
+   "id": "98557d89d0",
+   "es": "Depende de su celular.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Er ist abhängig von seinem Handy."
+  },
+  {
+   "id": "7e63f2d4c8",
+   "es": "de eso",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "darüber"
+  },
+  {
+   "id": "988191b676",
+   "es": "sobre eso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "darüber"
+  },
+  {
+   "id": "8b5885f2ad",
+   "es": "El programa estuvo genial. De eso hablamos mañana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Sendung war super. Darüber sprechen wir morgen."
+  },
+  {
+   "id": "6e02a5decf",
+   "es": "¿de qué?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "worüber"
+  },
+  {
+   "id": "53eb333687",
+   "es": "¿sobre qué?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "worüber"
+  },
+  {
+   "id": "becfa40953",
+   "es": "¿De qué hablan?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Worüber sprecht ihr?"
+  },
+  {
+   "id": "99b0764cb7",
+   "es": "se volvió",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "wurde"
+  },
+  {
+   "id": "18548e1baf",
+   "es": "La foto se borró ayer.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Das Foto wurde gestern gelöscht."
+  },
+  {
+   "id": "349da82407",
+   "es": "localizable",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "erreichbar"
+  },
+  {
+   "id": "bef2411504",
+   "es": "disponible",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "erreichbar"
+  },
+  {
+   "id": "c05a667f92",
+   "es": "ubicable",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "erreichbar"
+  },
+  {
+   "id": "0477366509",
+   "es": "El fin de semana no estoy disponible.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Am Wochenende bin ich nicht erreichbar."
+  },
+  {
+   "id": "7afe61d4c0",
+   "es": "Fernsehen und Zeitschriften",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "0719bd2ae1",
+   "es": "Hablar de la tele, las revistas y los aparatos que usas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "632cac3ca9",
+   "es": "Die Sendung es un programa de televisión o de radio; die Werbung, la publicidad (siempre en singular: viel Werbung); die Zeitschrift, la revista; der Bildschirm, la pantalla; das Gerät, el aparato (das Handy, der Computer, der Fernseher). Para decir de qué trata algo: über + acusativo (eine Sendung über Köln, eine Zeitschrift über Musik).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f5bd137569",
+   "es": "Leo una revista de música.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich lese eine Zeitschrift über Musik."
+  },
+  {
+   "id": "e2f74342a6",
+   "es": "Nombras medios y aparatos: die Sendung, die Zeitschrift, das Gerät, der Bildschirm.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "63da444325",
+   "es": "Dices de qué trata algo con über (eine Sendung über Köln).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c47318015e",
+   "es": "¿Qué significa «die Sendung»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0443f783fa",
+   "es": "¿Qué significa «das Gerät»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "128fc1c3f7",
+   "es": "Mi celular está roto: la pantalla está negra.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mein Handy ist kaputt: Der Bildschirm ist schwarz."
+  },
+  {
+   "id": "5e7b165aff",
+   "es": "Der va con un sustantivo masculino: der Bildschirm (die Werbung, das Gerät).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Bildschirm"
+  },
+  {
+   "id": "b3f7461f09",
+   "es": "Lea, de Leipzig, cuenta en una red social qué medios usa.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u8-medien"
+  },
+  {
+   "id": "f8f59c77a8",
+   "es": "¿Por qué a Lea no le gusta ver televisión?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u8-medien"
+  },
+  {
+   "id": "74dc0a3784",
+   "es": "Porque hay demasiada publicidad.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u8-medien"
+  },
+  {
+   "id": "e880d0c49c",
+   "es": "Porque no tiene televisor.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ffe346edb2",
+   "es": "Porque los programas son muy cortos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a0f56acb26",
+   "es": "Porque prefiere la radio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "32cc140f70",
+   "es": "Escribe «fernsehen finde ich langweilig: Es gibt zu viel Werbung».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u8-medien"
+  },
+  {
+   "id": "565db3305e",
+   "es": "¿Cómo lee Lea su revista de música?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u8-medien"
+  },
+  {
+   "id": "3b1401af91",
+   "es": "En papel, porque en la pantalla se le cansan los ojos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u8-medien"
+  },
+  {
+   "id": "73d891f6f4",
+   "es": "En la computadora.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6e9a79b5c6",
+   "es": "En el celular, los domingos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9c468fb3ee",
+   "es": "No lee revistas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b20b725d2f",
+   "es": "Lea escribe «Ich lese sie auf Papier, nicht auf dem Bildschirm. Am Bildschirm werden meine Augen schnell müde».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u8-medien"
+  },
+  {
+   "id": "61ab9a5993",
+   "es": "Este aparato es muy caro.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Dieses Gerät ist sehr teuer."
+  },
+  {
+   "id": "81d04a78c1",
+   "es": "¿Lees alguna revista? (Responde que sí, una revista de música.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Liest du eine Zeitschrift?"
+  },
+  {
+   "id": "07399205be",
+   "es": "Speichern, löschen, teilen",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "393034aa2c",
+   "es": "Hablar de lo que haces con tus fotos y tus datos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b973c2afef",
+   "es": "Speichern (guardar), löschen (borrar) y teilen (compartir) son regulares: ich speichere, du löschst, er teilt. Hochladen (subir a internet) es separable, como herunterladen: ich lade das Foto hoch; en Perfekt, ich habe das Foto hochgeladen. Die Daten (los datos) va en plural: die Daten sind…",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8f7deaa993",
+   "es": "Subo la foto a internet.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich lade das Foto ins Internet hoch."
+  },
+  {
+   "id": "1efd9f981d",
+   "es": "Hablas de archivos con speichern, löschen, hochladen y teilen.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4876cff1cc",
+   "es": "Usas hochladen como separable: ich lade das Foto hoch.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "eaef7d2565",
+   "es": "¿Qué significa «löschen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "501bb41a1a",
+   "es": "¿Qué significa «hochladen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a5cdcff652",
+   "es": "Hoy a la noche subo el video.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich lade das Video heute Abend hoch."
+  },
+  {
+   "id": "6100ea6a32",
+   "es": "Hochladen es separable: el hoch va al final (ich lade … hoch).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "hoch"
+  },
+  {
+   "id": "b042291de5",
+   "es": "Mi celular está lleno. Tengo que borrar fotos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mein Handy ist voll. Ich muss Fotos löschen."
+  },
+  {
+   "id": "f07838c858",
+   "es": "En Berna, Luca no puede sacar más fotos y le pide ayuda a su hermana Sara.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u8-handy"
+  },
+  {
+   "id": "91ce7d8f81",
+   "es": "Luca",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.b1-u8-handy"
+  },
+  {
+   "id": "740a01c613",
+   "es": "¿Cuál es el problema del celular de Luca?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u8-handy"
+  },
+  {
+   "id": "6ae75621b9",
+   "es": "Está lleno: no guarda más fotos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u8-handy"
+  },
+  {
+   "id": "7099ff93b8",
+   "es": "La pantalla está rota.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "429bd87333",
+   "es": "No tiene internet.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7156069310",
+   "es": "Se borraron todas las fotos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9fc8eb6dab",
+   "es": "Luca dice «mein Handy speichert keine Fotos mehr» y Sara responde «Dein Handy ist voll!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u8-handy"
+  },
+  {
+   "id": "3273683014",
+   "es": "¿Qué le aconseja Sara?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u8-handy"
+  },
+  {
+   "id": "fa0d310f16",
+   "es": "Subir las fotos a internet y borrar las malas.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u8-handy"
+  },
+  {
+   "id": "9aca79ea54",
+   "es": "Comprar un celular nuevo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d4d1ea3a6a",
+   "es": "Compartir las fotos con todos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "28939259dc",
+   "es": "Borrar todos los videos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "be854e9e1c",
+   "es": "Sara dice «Dann lade sie ins Internet hoch» y «die schlechten Fotos solltest du löschen».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u8-handy"
+  },
+  {
+   "id": "8bac60367d",
+   "es": "¿Dónde guardas tus fotos? (Responde que las guardas en la computadora.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wo speicherst du deine Fotos?"
+  },
+  {
+   "id": "f9e54d733e",
+   "es": "Das Foto wurde gelöscht",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3528b99713",
+   "es": "Contar lo que se hizo con la pasiva en pasado.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "23dde50c9a",
+   "es": "La pasiva en pasado se arma con wurde (singular) o wurden (plural) + participio al final: das Foto wurde gelöscht (borraron la foto), die Daten wurden gespeichert. Es la forma típica de los textos escritos y de la historia: das erste Telefon wurde 1861 gezeigt. Compara: das Foto wird gelöscht (ahora) y das Foto wurde gelöscht (antes).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "713a71afd8",
+   "es": "El primer teléfono se presentó en 1861.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Das erste Telefon wurde 1861 gezeigt."
+  },
+  {
+   "id": "faeb8b0d1c",
+   "es": "Cuentas lo que se hizo con la pasiva en pasado: wurde / wurden + participio.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e97f96fa32",
+   "es": "Distingues wird gelöscht (ahora) de wurde gelöscht (antes).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6444085c30",
+   "es": "¿Qué significa «wurde gelöscht»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e09589bab6",
+   "es": "se borró",
+   "kinds": [
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "wurde gelöscht"
+  },
+  {
+   "id": "99aadd0430",
+   "es": "se borra",
+   "kinds": [
+    "exercise.option",
+    "exercise.pair"
+   ]
+  },
+  {
+   "id": "c8e87d2d85",
+   "es": "se va a borrar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8c10f583f0",
+   "es": "lo borro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2899c88e51",
+   "es": "Wurde + participio es la pasiva en pasado: alguien lo borró antes.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "wurde gelöscht"
+  },
+  {
+   "id": "01bdcf1cf6",
+   "es": "Gestern pide el pasado, y el sujeto es singular (das Foto): wurde.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "wurde"
+  },
+  {
+   "id": "711302b4cf",
+   "es": "Los datos se guardaron ayer.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Die Daten wurden gestern gespeichert."
+  },
+  {
+   "id": "a8909c605e",
+   "es": "Die Daten es plural: wurden + participio.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "wurden"
+  },
+  {
+   "id": "ae1f06d8d9",
+   "es": "se guarda",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "wird gespeichert"
+  },
+  {
+   "id": "7a229331cb",
+   "es": "se guardó",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "wurde gespeichert"
+  },
+  {
+   "id": "c3322d2e5b",
+   "es": "Un cartel del Museo de la Comunicación de Fráncfort cuenta la historia del teléfono.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u8-geschichte"
+  },
+  {
+   "id": "6e91d7d3c3",
+   "es": "¿Dónde y cuándo se presentó el primer teléfono?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u8-geschichte"
+  },
+  {
+   "id": "994f09df93",
+   "es": "En Fráncfort, en 1861.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u8-geschichte"
+  },
+  {
+   "id": "42a7e4280c",
+   "es": "En Berlín, en 1861.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e2a836f15c",
+   "es": "En Fráncfort, en 1961.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c348e603b1",
+   "es": "El cartel dice «Das erste Telefon wurde 1861 in Frankfurt gezeigt».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u8-geschichte"
+  },
+  {
+   "id": "a1592dba53",
+   "es": "¿Qué pasó después con los teléfonos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u8-geschichte"
+  },
+  {
+   "id": "5ba52b0a06",
+   "es": "Se volvieron más chicos y cada vez más baratos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u8-geschichte"
+  },
+  {
+   "id": "8e4e062dc7",
+   "es": "Se volvieron más grandes y más caros.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "45fa24a94f",
+   "es": "Sólo los tenía poca gente.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3759685a3b",
+   "es": "Los llevaron a todos al museo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ed6e34209f",
+   "es": "«Später wurden die Telefone kleiner, und sie wurden immer billiger»: aquí wurden es «se volvieron».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u8-geschichte"
+  },
+  {
+   "id": "3c3fcdd3d6",
+   "es": "¿Dónde está la foto? (Responde con la pasiva en pasado que la foto se borró.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wo ist das Foto?"
+  },
+  {
+   "id": "4685acfe2e",
+   "es": "Worüber sprecht ihr?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2b0bfad898",
+   "es": "Usar verbos con preposición y preguntar con worüber.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c9b0b4044a",
+   "es": "Muchos verbos van con una preposición fija que no coincide con el español: warten auf + acusativo (esperar algo o a alguien), sich beschäftigen mit + dativo (ocuparse de, dedicarse a), sprechen über (hablar de). Para preguntar por una cosa: wo(r) + preposición: worüber? (¿de qué?), worauf? (¿qué… esperas?). Para retomar una cosa ya dicha: da(r) + preposición: darüber (de eso), darauf (eso). La r aparece cuando la preposición empieza con vocal: wo-r-über, da-r-auf.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "fc4302aaae",
+   "es": "¿De qué hablan? — Del programa de ayer.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Worüber sprecht ihr? — Über die Sendung von gestern."
+  },
+  {
+   "id": "5e4e5be7e7",
+   "es": "Usas verbos con preposición fija: warten auf, sich beschäftigen mit, sprechen über.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "efcb123569",
+   "es": "Preguntas con worüber / worauf y respondes con darüber / darauf.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "25d30de352",
+   "es": "¿Qué significa «worüber?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7fde2ecf12",
+   "es": "¿por qué?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "75131eca10",
+   "es": "Warten va con auf + acusativo: ich warte auf eine Nachricht (no für).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "auf"
+  },
+  {
+   "id": "2b6d29214b",
+   "es": "Me dedico mucho al fútbol.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich beschäftige mich viel mit Fußball."
+  },
+  {
+   "id": "4f728b1635",
+   "es": "Sich beschäftigen es reflexivo y va con mit: ich beschäftige mich mit…",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mich"
+  },
+  {
+   "id": "f2ea969bc2",
+   "es": "Para preguntar por una cosa con sprechen über: worüber?",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Worüber"
+  },
+  {
+   "id": "2ac2b5949d",
+   "es": "El programa estuvo genial. Mañana hablo de eso con Paul.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Die Sendung war super. Darüber spreche ich morgen mit Paul."
+  },
+  {
+   "id": "77bcb98d20",
+   "es": "Darüber reemplaza «über die Sendung»: da(r) + preposición para una cosa ya dicha.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Darüber"
+  },
+  {
+   "id": "ff7c519f4b",
+   "es": "En Colonia, Jan y su abuela están en la sala a la noche.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u8-fernsehen"
+  },
+  {
+   "id": "5c5db120cb",
+   "es": "Jan",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.b1-u8-fernsehen"
+  },
+  {
+   "id": "1d4a780eca",
+   "es": "¿Qué espera la abuela desde hace días?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u8-fernsehen"
+  },
+  {
+   "id": "803ff264ab",
+   "es": "Un programa sobre Colonia.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u8-fernsehen"
+  },
+  {
+   "id": "fa6d150185",
+   "es": "Un video de Jan.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "389589d812",
+   "es": "Un partido de fútbol.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1565aac44b",
+   "es": "Una revista nueva.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e8c8265457",
+   "es": "La abuela dice «um acht kommt eine Sendung über Köln. Darauf warte ich schon seit Tagen!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u8-fernsehen"
+  },
+  {
+   "id": "852ff22e15",
+   "es": "¿De qué hablan los videos que mira Jan?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u8-fernsehen"
+  },
+  {
+   "id": "a70a14fb6b",
+   "es": "De fútbol.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u8-fernsehen"
+  },
+  {
+   "id": "cdc2fcabf7",
+   "es": "De Colonia.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4ba4ba14ac",
+   "es": "De computadoras.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9e79710bec",
+   "es": "De música.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1fb9a4192d",
+   "es": "A la pregunta «worüber sprechen die Leute in deinen Videos?», Jan responde «Über Fußball. Ich beschäftige mich viel mit Fußball».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u8-fernsehen"
+  },
+  {
+   "id": "acda6dbd08",
+   "es": "Te espero delante del cine.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich warte vor dem Kino auf dich."
+  },
+  {
+   "id": "406a49a32d",
+   "es": "¿De qué te gusta hablar con tus amigos? (Responde que de fútbol.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Worüber sprichst du gern mit deinen Freunden?"
+  },
+  {
+   "id": "58680a5be0",
+   "es": "Immer erreichbar?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "24827bcf40",
+   "es": "Opinar sobre la dependencia del celular y repasar la unidad.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6ec71af959",
+   "es": "Abhängig von + dativo es «dependiente de»: er ist abhängig von seinem Handy (depende de su celular). Erreichbar es «localizable, disponible»: ich bin immer erreichbar (siempre me pueden ubicar), am Wochenende bin ich nicht erreichbar. Con la unidad completa ya puedes contar qué haces con tus aparatos, qué se hizo con tus datos (wurde gelöscht) y qué esperas (ich warte auf…).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0fc5c0f92c",
+   "es": "Hablas de la dependencia del celular con abhängig von y erreichbar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4c14e87926",
+   "es": "Combinas medios, datos, la pasiva en pasado y los verbos con preposición.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4b2fa903ee",
+   "es": "¿Qué significa «abhängig»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "615144215d",
+   "es": "peligroso",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "71ddd8f564",
+   "es": "¿Qué significa «erreichbar»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fee981365e",
+   "es": "listo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ec293ad4ad",
+   "es": "Abhängig va con von + dativo: von seinem Handy.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "von"
+  },
+  {
+   "id": "41897764a6",
+   "es": "Una revista de Múnich cuenta la experiencia de Felix, que pasó una semana sin celular.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u8-detox"
+  },
+  {
+   "id": "71252befff",
+   "es": "¿Qué problema tenía Felix?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u8-detox"
+  },
+  {
+   "id": "f359177fba",
+   "es": "Dependía del celular y estaba siempre localizable, también de noche.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u8-detox"
+  },
+  {
+   "id": "e5f68bf3fe",
+   "es": "No tenía celular.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9865778fa4",
+   "es": "Su celular estaba roto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fb516abae5",
+   "es": "No podía dormir por el trabajo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "61fa35c212",
+   "es": "El artículo dice «Felix aus München war abhängig von seinem Handy. Er war immer erreichbar, auch nachts».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u8-detox"
+  },
+  {
+   "id": "44b2099733",
+   "es": "¿Qué cambió después de tres días sin celular?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u8-detox"
+  },
+  {
+   "id": "98251371db",
+   "es": "Leyó más y durmió mejor.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u8-detox"
+  },
+  {
+   "id": "f5ee71b914",
+   "es": "Compró un celular nuevo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "43375c4205",
+   "es": "Miró más televisión.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3290d2aecb",
+   "es": "No cambió nada.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e87a9e259b",
+   "es": "«Aber nach drei Tagen hat er mehr gelesen und besser geschlafen».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u8-detox"
+  },
+  {
+   "id": "693dd037e9",
+   "es": "No dependo de mi celular.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich bin nicht von meinem Handy abhängig."
+  },
+  {
+   "id": "132e87e6b4",
+   "es": "¿Dependes de tu celular? (Responde que no: el fin de semana no estás disponible.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Bist du abhängig von deinem Handy?"
+  },
+  {
+   "id": "43a7c1546b",
+   "es": "Tus aparatos y tus datos",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "c6c2b9ca07",
+   "es": "Cuenta qué aparatos tienes y qué haces con ellos (guardar, borrar, subir o compartir fotos…), algo que pasó con tus datos o tus fotos (usa la pasiva en pasado: wurde gelöscht, wurden gespeichert) y a qué te dedicas o qué esperas (sich beschäftigen mit, warten auf).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "8c3b17c133",
+   "es": "Usas la pasiva en pasado (wurde gelöscht, wurden gespeichert…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "c3d0b5bbe2",
+   "es": "Usas un verbo con preposición (warten auf, sich beschäftigen mit) o darüber / worüber",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "48796c73c6",
+   "es": "Usas una palabra de la unidad (das Gerät, speichern, löschen, hochladen, teilen…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "b85bf7dac6",
+   "es": "Uso la pasiva en pasado con wurde / wurden + participio al final.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "7568b6b501",
+   "es": "Uso verbos con su preposición: warten auf, sich beschäftigen mit, sprechen über.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "9b8f60266b",
+   "es": "Uso hochladen como separable (ich lade … hoch).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "25d41e44f3",
+   "es": "Escritura libre: ¿podríamos vivir sin el celular?",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "799f87a163",
+   "es": "Escribe tu opinión: ¿podrías vivir sin el celular? Cuenta para qué lo usas, cuánto tiempo pasas frente a la pantalla, qué harías si no lo tuvieras una semana y si crees que dependes de él. No hay una respuesta correcta: compara tu texto con el modelo y repasa la lista.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "32b9f3266c",
+   "es": "Pista: da tu opinión (ich glaube, ich finde, meiner Meinung nach…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "bc98421c13",
+   "es": "Pista: di qué harías sin celular (ich würde…, ich könnte…, wenn ich … hätte)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "033d0d2e0c",
+   "es": "Pista: usa palabras de la unidad (abhängig, erreichbar, der Bildschirm, speichern…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "3927f8ff1d",
+   "es": "Pista: unas 90 palabras",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "98f9652052",
+   "es": "Doy mi opinión (ich glaube, meiner Meinung nach) y la justifico con un ejemplo.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "421346c755",
+   "es": "Digo qué haría sin celular con el Konjunktiv II (ich würde…, wenn ich … hätte).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "4a94e7d784",
+   "es": "Uso palabras de la unidad: abhängig, erreichbar, der Bildschirm, speichern, teilen.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "de.stim.b1-u8-medien": {
+   "setting": "Lea, de Leipzig, cuenta en una red social qué medios usa.",
+   "lines": [
+    "Ich habe drei Geräte: ein Handy, einen Computer und einen Fernseher.",
+    "Aber fernsehen finde ich langweilig: Es gibt zu viel Werbung.",
+    "Nur eine Sendung sehe ich jeden Sonntag: einen Krimi aus Österreich.",
+    "Ich lese jede Woche eine Zeitschrift über Musik.",
+    "Ich lese sie auf Papier, nicht auf dem Bildschirm.",
+    "Am Bildschirm werden meine Augen schnell müde."
+   ]
+  },
+  "de.stim.b1-u8-handy": {
+   "setting": "En Berna, Luca no puede sacar más fotos y le pide ayuda a su hermana Sara.",
+   "lines": [
+    "Luca: Sara, mein Handy speichert keine Fotos mehr. Was ist passiert?",
+    "Sara: Zeig mal. Dein Handy ist voll! Du hast so viele Fotos und Videos.",
+    "Luca: Ja, aber ich möchte keine Fotos löschen.",
+    "Sara: Dann lade sie ins Internet hoch. Dort werden die Daten gespeichert.",
+    "Luca: Und dann sieht jeder meine Fotos? Ich will sie nicht teilen.",
+    "Sara: Keine Angst, nur du kannst sie sehen. Und die schlechten Fotos solltest du löschen.",
+    "Luca: Gut, das mache ich heute Abend."
+   ]
+  },
+  "de.stim.b1-u8-geschichte": {
+   "setting": "Un cartel del Museo de la Comunicación de Fráncfort cuenta la historia del teléfono.",
+   "lines": [
+    "Das erste Telefon wurde 1861 in Frankfurt gezeigt.",
+    "Der Lehrer Philipp Reis hat es gebaut.",
+    "Damals hatten nicht viele Leute ein Telefon.",
+    "Später wurden die Telefone kleiner, und sie wurden immer billiger.",
+    "Heute hat jeder ein Handy.",
+    "Im Museum können Sie viele alte Geräte sehen."
+   ]
+  },
+  "de.stim.b1-u8-fernsehen": {
+   "setting": "En Colonia, Jan y su abuela están en la sala a la noche.",
+   "lines": [
+    "Oma: Jan, um acht kommt eine Sendung über Köln. Darauf warte ich schon seit Tagen!",
+    "Jan: Fernsehen? Ich sehe lieber Videos auf dem Handy.",
+    "Oma: Auf dem Handy? Der Bildschirm ist so klein!",
+    "Jan: Ja, aber dort gibt es keine Werbung. Im Fernsehen gibt es so viel Werbung.",
+    "Oma: Das stimmt. Und worüber sprechen die Leute in deinen Videos?",
+    "Jan: Über Fußball. Ich beschäftige mich viel mit Fußball. Darüber spreche ich gern.",
+    "Oma: Gut. Dann sehen wir zuerst meine Sendung, und danach zeigst du mir dein Video."
+   ]
+  },
+  "de.stim.b1-u8-detox": {
+   "setting": "Una revista de Múnich cuenta la experiencia de Felix, que pasó una semana sin celular.",
+   "lines": [
+    "Felix aus München war abhängig von seinem Handy.",
+    "Er war immer erreichbar, auch nachts.",
+    "Jeden Tag hat er vier Stunden auf den Bildschirm gesehen.",
+    "Dann hat er einen Test gemacht: eine Woche ohne Handy.",
+    "Am Anfang war es schwer: Er hat immer auf Nachrichten gewartet.",
+    "Aber nach drei Tagen hat er mehr gelesen und besser geschlafen.",
+    "Jetzt ist sein Handy abends aus."
+   ]
+  }
+ }
+}

@@ -1,0 +1,1393 @@
+{
+ "unit": "a1-u06",
+ "level": "A1",
+ "titleTarget": "Meine Wohnung",
+ "strings": [
+  {
+   "id": "051652a1c8",
+   "es": "La casa",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Meine Wohnung"
+  },
+  {
+   "id": "38450e695e",
+   "es": "Casa y apartamento, las habitaciones, es gibt + einen, wo ist…?, hier y dort, im / in der.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "831f6eeae1",
+   "es": "Puedes describir tu casa o tu apartamento, decir qué hay y qué no hay, y preguntar y decir dónde está algo.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "2aebb117d3",
+   "es": "Es gibt + einen · wo ist…? · im / in der",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "7be8f581bb",
+   "es": "Es gibt es «hay» y siempre va igual, con una cosa o con varias. Lo que viene después va en acusativo: sólo cambia el masculino (der Garten → es gibt einen Garten; kein → keinen); eine Küche y ein Bad no cambian. Para preguntar dónde está algo se usa wo ist…? (¿dónde está…?), como en español «hay» frente a «está». En + el lugar se dice im con der y das (im Bad, im Garten) e in der con die (in der Küche). Ojo con el género: das Zimmer, das Bett, das Fenster y die Tür no coinciden con el español.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "ae8c143397",
+   "es": "Hay un jardín.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Es gibt einen Garten."
+  },
+  {
+   "id": "8f01654722",
+   "es": "¿Dónde está el baño? — Allí.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Wo ist das Bad? — Dort."
+  },
+  {
+   "id": "ddfdd0e707",
+   "es": "La bolsa está en la cocina.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Die Tasche ist in der Küche."
+  },
+  {
+   "id": "f097c80ab3",
+   "es": "el apartamento",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "die Wohnung"
+  },
+  {
+   "id": "74afb9dd34",
+   "es": "el departamento",
+   "kinds": [
+    "word.accepted",
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "die Wohnung"
+  },
+  {
+   "id": "64a1aaad25",
+   "es": "el piso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Wohnung"
+  },
+  {
+   "id": "6fd5935053",
+   "es": "El apartamento es pequeño.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Wohnung ist klein."
+  },
+  {
+   "id": "b18f7dad45",
+   "es": "la casa",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Haus"
+  },
+  {
+   "id": "bccd854fcd",
+   "es": "La casa es grande.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das Haus ist groß."
+  },
+  {
+   "id": "e7a69b437d",
+   "es": "la habitación",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Zimmer"
+  },
+  {
+   "id": "2e5da19e9f",
+   "es": "el cuarto",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "das Zimmer"
+  },
+  {
+   "id": "5ddd8a2321",
+   "es": "El apartamento tiene tres habitaciones.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Wohnung hat drei Zimmer."
+  },
+  {
+   "id": "a3c54011d0",
+   "es": "la cocina",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Küche"
+  },
+  {
+   "id": "a94bda1f51",
+   "es": "La cocina está aquí.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Küche ist hier."
+  },
+  {
+   "id": "af4798ee7f",
+   "es": "el baño",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Bad"
+  },
+  {
+   "id": "3b84beb896",
+   "es": "¿Dónde está el baño?",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Wo ist das Bad?"
+  },
+  {
+   "id": "407164cf03",
+   "es": "el dormitorio",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Schlafzimmer"
+  },
+  {
+   "id": "c3b49c62de",
+   "es": "la recámara",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "das Schlafzimmer"
+  },
+  {
+   "id": "2efb8c8ce9",
+   "es": "El dormitorio es pequeño.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das Schlafzimmer ist klein."
+  },
+  {
+   "id": "d90cab5cdf",
+   "es": "la sala",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Wohnzimmer"
+  },
+  {
+   "id": "159df7ace1",
+   "es": "el living",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "das Wohnzimmer"
+  },
+  {
+   "id": "0f2b7b5d24",
+   "es": "la sala de estar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "das Wohnzimmer"
+  },
+  {
+   "id": "197494b91a",
+   "es": "La sala es bonita.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das Wohnzimmer ist schön."
+  },
+  {
+   "id": "e24ede0a01",
+   "es": "la cama",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "das Bett"
+  },
+  {
+   "id": "095fa72920",
+   "es": "La cama es nueva.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Das Bett ist neu."
+  },
+  {
+   "id": "5b8fb928df",
+   "es": "la ventana",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "das Fenster"
+  },
+  {
+   "id": "92cc75fd1c",
+   "es": "La habitación tiene dos ventanas.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das Zimmer hat zwei Fenster."
+  },
+  {
+   "id": "6217c3d5db",
+   "es": "la puerta",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Tür"
+  },
+  {
+   "id": "4850208503",
+   "es": "La puerta es roja.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Tür ist rot."
+  },
+  {
+   "id": "2ed4f6f3fa",
+   "es": "el jardín",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Garten"
+  },
+  {
+   "id": "4e30ea25cd",
+   "es": "hay",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "es gibt"
+  },
+  {
+   "id": "a1975acda9",
+   "es": "Hay una cocina y un baño.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Es gibt eine Küche und ein Bad."
+  },
+  {
+   "id": "1ccb361834",
+   "es": "aquí",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "hier"
+  },
+  {
+   "id": "dfcddc5a26",
+   "es": "acá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "hier"
+  },
+  {
+   "id": "fc302ca0c9",
+   "es": "Aquí está la cocina.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hier ist die Küche."
+  },
+  {
+   "id": "011d4c0b7e",
+   "es": "allí",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "dort"
+  },
+  {
+   "id": "528b1a5483",
+   "es": "allá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "dort"
+  },
+  {
+   "id": "d7a38df7d0",
+   "es": "ahí",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "dort"
+  },
+  {
+   "id": "5fec9b961d",
+   "es": "El baño está allí.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das Bad ist dort."
+  },
+  {
+   "id": "0e19bd1726",
+   "es": "bonito",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option",
+    "word.accepted"
+   ],
+   "target": "schön"
+  },
+  {
+   "id": "955cd2727e",
+   "es": "lindo",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "schön"
+  },
+  {
+   "id": "0de2516452",
+   "es": "hermoso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "schön"
+  },
+  {
+   "id": "d3ef6182c9",
+   "es": "bonita",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "schön"
+  },
+  {
+   "id": "23c40555b2",
+   "es": "El apartamento es bonito.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Wohnung ist schön."
+  },
+  {
+   "id": "238b4429a6",
+   "es": "nuevo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "neu"
+  },
+  {
+   "id": "dda7c10869",
+   "es": "nueva",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "neu"
+  },
+  {
+   "id": "b25e05b22f",
+   "es": "La casa es nueva.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das Haus ist neu."
+  },
+  {
+   "id": "b3d59a6fe4",
+   "es": "viejo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "alt"
+  },
+  {
+   "id": "29124d08ab",
+   "es": "vieja",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "alt"
+  },
+  {
+   "id": "9fbe44a59a",
+   "es": "antiguo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "alt"
+  },
+  {
+   "id": "97983285ce",
+   "es": "La ventana es vieja.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das Fenster ist alt."
+  },
+  {
+   "id": "3f5aa38a63",
+   "es": "¿dónde está?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "wo ist?"
+  },
+  {
+   "id": "2737ad2e72",
+   "es": "¿Dónde está mi llave?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Wo ist mein Schlüssel?"
+  },
+  {
+   "id": "5e9f5d989c",
+   "es": "Das Haus, die Wohnung",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e204c3a559",
+   "es": "Decir dónde vives y nombrar las partes de la casa.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "76d9c5781b",
+   "es": "Das Haus es la casa y die Wohnung, el apartamento. Cada sustantivo trae su artículo y no siempre coincide con el español: das Zimmer (la habitación) y das Bad (el baño) son neutros; die Küche (la cocina) es femenino. Apréndelos siempre con el artículo. Para decir dónde vives: ich wohne in einer Wohnung (die) o in einem Haus (das).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "df0a3609a8",
+   "es": "Este es mi apartamento.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Das ist meine Wohnung."
+  },
+  {
+   "id": "7372977238",
+   "es": "Vivo en una casa.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich wohne in einem Haus."
+  },
+  {
+   "id": "c5fff5b94b",
+   "es": "Nombras la casa con das Haus, die Wohnung, das Zimmer, die Küche y das Bad.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "478b4f3a93",
+   "es": "Dices dónde vives con ich wohne in einer Wohnung o in einem Haus.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "53cdd8b0b8",
+   "es": "¿Qué significa «die Wohnung»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "78e21ba4aa",
+   "es": "¿Qué significa «das Haus»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "784f5b0080",
+   "es": "Esta es la cocina.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Das ist die Küche."
+  },
+  {
+   "id": "35d656eff6",
+   "es": "Küche es femenino, como «la cocina»: die Küche.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "die"
+  },
+  {
+   "id": "d09e150eca",
+   "es": "Este es el baño.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Das ist das Bad."
+  },
+  {
+   "id": "4e38553adb",
+   "es": "Bad es neutro: das Bad, aunque en español «el baño» sea masculino.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "das"
+  },
+  {
+   "id": "9b17d2bed5",
+   "es": "¿Qué significa «das Zimmer»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "35d36dc2c7",
+   "es": "Zimmer es neutro: das Zimmer. El plural es igual: drei Zimmer.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "das Zimmer"
+  },
+  {
+   "id": "1c16f0f2e5",
+   "es": "Vivo en un apartamento.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich wohne in einer Wohnung."
+  },
+  {
+   "id": "0288d85cc7",
+   "es": "¿Vives en una casa? (Responde que no, que vives en un apartamento.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wohnst du in einem Haus?"
+  },
+  {
+   "id": "dfd9b36849",
+   "es": "Es gibt einen Garten",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c74d42dd0f",
+   "es": "Decir qué hay y qué no hay en una casa.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "fbf360bbbb",
+   "es": "Es gibt es «hay». Lo que hay va en acusativo, y en el acusativo sólo cambia el masculino: der Garten → es gibt einen Garten. Femenino y neutro no cambian: es gibt eine Küche, es gibt ein Bad. Para decir que no hay: keinen Garten, keine Küche, kein Bad. Dato útil: en un anuncio, «drei Zimmer» son tres habitaciones (sala y dormitorios), sin contar la cocina ni el baño.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ee0b95f780",
+   "es": "No hay jardín.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Es gibt keinen Garten."
+  },
+  {
+   "id": "c831161a1d",
+   "es": "Dices qué hay con es gibt + einen, eine o ein.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fd5cfaf86e",
+   "es": "Dices qué no hay con keinen, keine o kein.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c259d1e778",
+   "es": "¿Qué significa «es gibt»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c0bc1e08f9",
+   "es": "es",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6dac4e252d",
+   "es": "tiene",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d898de0fb9",
+   "es": "está",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "98f456dc54",
+   "es": "¿Qué significa «das Schlafzimmer»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7d8591b5be",
+   "es": "Schlafzimmer = schlafen (dormir) + Zimmer: el cuarto para dormir.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "das Schlafzimmer"
+  },
+  {
+   "id": "b4b54e04c8",
+   "es": "Garten es masculino (der Garten): después de es gibt, ein pasa a einen.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "einen"
+  },
+  {
+   "id": "b93b577100",
+   "es": "El apartamento no tiene jardín.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Die Wohnung hat keinen Garten."
+  },
+  {
+   "id": "48deb3ac68",
+   "es": "Con un sustantivo se niega con kein, no con nicht. Garten es masculino: keinen Garten.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "keinen"
+  },
+  {
+   "id": "b8fc4dd824",
+   "es": "Max visita el apartamento nuevo de Lena.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u6-wohnung"
+  },
+  {
+   "id": "a1a5936d3b",
+   "es": "Max",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.a1-u6-wohnung"
+  },
+  {
+   "id": "2efdd24ca9",
+   "es": "¿Hay jardín en el apartamento de Lena?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u6-wohnung"
+  },
+  {
+   "id": "3cea9a4e2a",
+   "es": "No, no hay jardín.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u6-wohnung"
+  },
+  {
+   "id": "5d83682c2e",
+   "es": "Sí, hay un jardín.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0f236b003d",
+   "es": "Sí, hay dos jardines.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8d7a63fd80",
+   "es": "Lena dice «Nein, es gibt keinen Garten».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u6-wohnung"
+  },
+  {
+   "id": "c24d7a494d",
+   "es": "¿Cuántos dormitorios tiene el apartamento?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u6-wohnung"
+  },
+  {
+   "id": "1d8355504c",
+   "es": "Dos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u6-wohnung"
+  },
+  {
+   "id": "0673a9e3bc",
+   "es": "Uno.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "65166cd0b9",
+   "es": "Tres.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "35b4763106",
+   "es": "Ninguno.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4e32fdbfeb",
+   "es": "Lena dice «zwei Schlafzimmer». Las tres habitaciones (drei Zimmer) son la sala y los dos dormitorios.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u6-wohnung"
+  },
+  {
+   "id": "0176625294",
+   "es": "Hay un jardín y una cocina.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Es gibt einen Garten und eine Küche."
+  },
+  {
+   "id": "31a118d60b",
+   "es": "¿Hay sala? (Responde que sí, que hay una sala.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Gibt es ein Wohnzimmer?"
+  },
+  {
+   "id": "d23dc5dc9a",
+   "es": "Das Bett ist neu",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c98a2065e8",
+   "es": "Describir los muebles y las partes de la casa.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e5bf7a7cb5",
+   "es": "Das Bett (la cama) y das Fenster (la ventana) son neutros; die Tür (la puerta) es femenino. Después de ist, el adjetivo va sin terminación, aunque en español concuerde: das Bett ist neu (la cama es nueva), die Tür ist alt (la puerta es vieja). Alt sirve para personas (Jahre alt) y para cosas: lo contrario de neu.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ec378bcddf",
+   "es": "La casa es vieja, pero bonita.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Das Haus ist alt, aber schön."
+  },
+  {
+   "id": "a52952867e",
+   "es": "Nombras das Bett, das Fenster y die Tür con su artículo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b58dace6d0",
+   "es": "Describes con ist + schön, neu, alt o un color, sin terminación.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "349f5a27bc",
+   "es": "¿Qué significa «das Bett»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "15b952f059",
+   "es": "¿Qué significa «das Fenster»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7387e45f15",
+   "es": "Después de ist el adjetivo no lleva terminación: das Bett ist neu, aunque en español digas «nueva».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "neu"
+  },
+  {
+   "id": "ea182483d9",
+   "es": "La puerta es azul.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Die Tür ist blau."
+  },
+  {
+   "id": "217daf224f",
+   "es": "Tür es femenino, como «la puerta»: die Tür.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Die"
+  },
+  {
+   "id": "a24995b700",
+   "es": "Mi habitación tiene dos ventanas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mein Zimmer hat zwei Fenster."
+  },
+  {
+   "id": "4913ab1ce0",
+   "es": "La cama es nueva y bonita.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Das Bett ist neu und schön."
+  },
+  {
+   "id": "2296dfbb46",
+   "es": "¿Tu casa es nueva? (Responde que no, que es vieja pero bonita.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ist dein Haus neu?"
+  },
+  {
+   "id": "8c04dd53ef",
+   "es": "Wo ist das Bad?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ed5940c6ca",
+   "es": "Preguntar y decir dónde está algo en la casa.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9589961198",
+   "es": "Wo ist…? es ¿dónde está…?, y se responde con hier (aquí) o dort (allí). Igual que en español, «hay» (es gibt) presenta algo y «está» (ist) dice dónde está. Para decir «en la cocina» o «en el baño», aprende estas dos fórmulas: im con der y das (im Bad, im Garten, im Zimmer) e in der con die (in der Küche, in der Wohnung).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "cd1c471cef",
+   "es": "¿Dónde está el baño? — Aquí.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Wo ist das Bad? — Hier."
+  },
+  {
+   "id": "4034f5ce6b",
+   "es": "Preguntas wo ist…? y respondes hier o dort.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "333de31a03",
+   "es": "Dices dónde está algo con im (der, das) o in der (die).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "313b4b9435",
+   "es": "¿Qué significa «wo ist?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "be238bee9e",
+   "es": "¿qué es?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2305379b43",
+   "es": "¿Qué significa «dort»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cd8781997b",
+   "es": "dónde",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b9a3148665",
+   "es": "El celular está en el baño.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Das Handy ist im Bad."
+  },
+  {
+   "id": "eddb2d823d",
+   "es": "Bad es neutro (das Bad): en el baño se dice im Bad.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "im"
+  },
+  {
+   "id": "82190a2770",
+   "es": "Küche es femenino (die Küche): en la cocina se dice in der Küche.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "in der"
+  },
+  {
+   "id": "e68bbed990",
+   "es": "Lukas busca sus cosas en casa y Anna lo ayuda.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u6-suche"
+  },
+  {
+   "id": "bf4fccd616",
+   "es": "Anna",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.a1-u6-suche"
+  },
+  {
+   "id": "7df428330b",
+   "es": "¿Dónde está el celular de Lukas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u6-suche"
+  },
+  {
+   "id": "a0fc40048d",
+   "es": "En la cocina.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u6-suche"
+  },
+  {
+   "id": "a5dfb35960",
+   "es": "En el dormitorio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e2a4cc81ec",
+   "es": "En el baño.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7714a1f060",
+   "es": "En el jardín.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2d2d64a7fa",
+   "es": "Primero Anna piensa que está en el dormitorio, pero lo encuentra: «Hier ist es! In der Küche».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u6-suche"
+  },
+  {
+   "id": "b2b9302641",
+   "es": "¿Dónde está la llave?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u6-suche"
+  },
+  {
+   "id": "7052a41444",
+   "es": "Anna no lo sabe.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b1d69e6c0e",
+   "es": "Anna responde «Dort, im Bad»: allí, en el baño.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u6-suche"
+  },
+  {
+   "id": "d7b3cefce9",
+   "es": "¿Dónde está la cocina? — Aquí.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Wo ist die Küche? — Hier."
+  },
+  {
+   "id": "1aa9401806",
+   "es": "¿Dónde está tu celular? (Responde que está en el dormitorio.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wo ist dein Handy?"
+  },
+  {
+   "id": "0c6cd27ac1",
+   "es": "Eine Wohnung in Berlin",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1f735b2ef2",
+   "es": "Entender un anuncio y describir un apartamento.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2dea467851",
+   "es": "Los anuncios de vivienda en Alemania son cortos: «Drei Zimmer, Küche, Bad». Para describir un lugar ya tienes todo: es gibt (lo que hay), ist + adjetivo (cómo es) y wo ist…? (dónde está). Recuerda la regla del alemán: el verbo va en segundo lugar. Si la frase empieza con el lugar, el sujeto va después del verbo: im Garten gibt es einen Tisch.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "33a6d2ed56",
+   "es": "El apartamento es nuevo y bonito.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Die Wohnung ist neu und schön."
+  },
+  {
+   "id": "fca08a51e0",
+   "es": "En el jardín hay una mesa.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Im Garten gibt es einen Tisch."
+  },
+  {
+   "id": "15d2383702",
+   "es": "Entiendes un anuncio corto de un apartamento.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "65580f7492",
+   "es": "Describes una vivienda con es gibt, ist y wo ist…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "89752390a0",
+   "es": "Un anuncio de un apartamento en alquiler.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u6-anzeige"
+  },
+  {
+   "id": "ff6c7d90e5",
+   "es": "¿Cómo es el apartamento del anuncio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u6-anzeige"
+  },
+  {
+   "id": "c12cf3e070",
+   "es": "Nuevo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u6-anzeige"
+  },
+  {
+   "id": "90b1bea94c",
+   "es": "Viejo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "782e8ce1aa",
+   "es": "Pequeño.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "53a694e625",
+   "es": "El anuncio dice «Die Wohnung ist neu».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u6-anzeige"
+  },
+  {
+   "id": "a464a3449e",
+   "es": "¿Qué tiene además de las habitaciones, la cocina y el baño?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u6-anzeige"
+  },
+  {
+   "id": "fc86dc6965",
+   "es": "Un jardín.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u6-anzeige"
+  },
+  {
+   "id": "7143a85966",
+   "es": "Una puerta roja.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "004f7cab26",
+   "es": "Dos baños.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "68c9d8ab6b",
+   "es": "Nada más.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a39d275a27",
+   "es": "La última línea dice «Es gibt auch einen Garten»: también hay un jardín.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u6-anzeige"
+  },
+  {
+   "id": "368acf0a65",
+   "es": "¿Qué significa «das Wohnzimmer»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "342b401faf",
+   "es": "¿Qué significa «schön»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ea65cbecf8",
+   "es": "Mi celular está aquí.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mein Handy ist hier."
+  },
+  {
+   "id": "1a814b687f",
+   "es": "Si la frase empieza con im Garten, el verbo (gibt) va segundo y es después.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Im Garten gibt es einen Tisch."
+  },
+  {
+   "id": "70a24c6856",
+   "es": "No hay cama.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Es gibt kein Bett."
+  },
+  {
+   "id": "efecbf2c52",
+   "es": "Bett es neutro: kein no cambia (kein Bett). Keinen es para masculinos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "kein"
+  },
+  {
+   "id": "fbba65580b",
+   "es": "El apartamento es nuevo y tiene un jardín.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Die Wohnung ist neu und hat einen Garten."
+  }
+ ],
+ "stimuli": {
+  "de.stim.a1-u6-wohnung": {
+   "setting": "Max visita el apartamento nuevo de Lena.",
+   "lines": [
+    "Max: Hallo, Lena! Ist das deine Wohnung?",
+    "Lena: Ja! Die Wohnung hat drei Zimmer.",
+    "Max: Gibt es einen Garten?",
+    "Lena: Nein, es gibt keinen Garten.",
+    "Lena: Aber es gibt ein Wohnzimmer und zwei Schlafzimmer."
+   ]
+  },
+  "de.stim.a1-u6-suche": {
+   "setting": "Lukas busca sus cosas en casa y Anna lo ayuda.",
+   "lines": [
+    "Lukas: Anna, wo ist mein Handy?",
+    "Anna: Dein Handy? Es ist im Schlafzimmer.",
+    "Lukas: Nein, im Schlafzimmer ist es nicht.",
+    "Anna: Hier ist es! In der Küche.",
+    "Lukas: Danke! Und wo ist mein Schlüssel?",
+    "Anna: Dort, im Bad."
+   ]
+  },
+  "de.stim.a1-u6-anzeige": {
+   "setting": "Un anuncio de un apartamento en alquiler.",
+   "lines": [
+    "Schöne Wohnung in Berlin!",
+    "Drei Zimmer, Küche, Bad.",
+    "Die Wohnung ist neu.",
+    "Es gibt zwei Schlafzimmer und ein Wohnzimmer.",
+    "Das Wohnzimmer ist groß und hat vier Fenster.",
+    "Es gibt auch einen Garten."
+   ]
+  }
+ }
+}

@@ -142,6 +142,19 @@ const COURSES = [
     word: ['zhp-xie-xie', /obrigad/i],
     publish: '20270325120200_publish_zh_from_pt.sql',
   },
+  // Alemán para lusófonos (20270326120000_de_from_pt_course.sql).
+  {
+    code: 'de-from-pt',
+    target: 'de',
+    source: 'pt',
+    prefix: 'dep',
+    levels: [['A1', 17], ['A2', 13], ['B1', 12]],
+    lessons: 480,
+    words: 705,
+    exercises: 4199,
+    word: ['dep-danke', /obrigad/i],
+    publish: '20270326120200_publish_de_from_pt.sql',
+  },
   // Italiano para francófonos (20270315120000_it_from_fr_course.sql).
   {
     code: 'it-from-fr',

@@ -1,0 +1,1266 @@
+{
+ "unit": "a2-u13",
+ "level": "A2",
+ "titleTarget": "Frohe Feste!",
+ "strings": [
+  {
+   "id": "2838f75930",
+   "es": "Fiestas y cultura",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Frohe Feste!"
+  },
+  {
+   "id": "a280b011fd",
+   "es": "Navidad, Nochevieja, Pascua y el Oktoberfest: costumbres alemanas, wenn (si / cada vez que) y el adjetivo delante del sustantivo (ein schönes Fest).",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "551a9ad1da",
+   "es": "Puedes contar cómo se festejan las fiestas en Alemania y en tu país, decir qué haces si pasa algo y describir una fiesta con adjetivos.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "81f6559a31",
+   "es": "Wenn · el adjetivo delante del sustantivo",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "69d3863c87",
+   "es": "Wenn es «si» (condición) o «cada vez que»: manda el verbo al final de su frase, y la frase siguiente empieza por el verbo: wenn es regnet, feiern wir zu Hause. Para una sola vez en el pasado se usa als: als ich ein Kind war. Delante del sustantivo, el adjetivo lleva terminación: con ein, -er para der (ein gemütlicher Abend), -e para die (eine rote Kerze) y -es para das (ein schönes Fest); con der / die / das, casi siempre -e (der berühmte Weihnachtsmarkt).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "ab993263c9",
+   "es": "Si llueve, festejamos en casa.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Wenn es regnet, feiern wir zu Hause."
+  },
+  {
+   "id": "641be07506",
+   "es": "Es una fiesta linda.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Das ist ein schönes Fest."
+  },
+  {
+   "id": "1e2d19eb09",
+   "es": "El famoso mercado navideño está en Núremberg.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Der berühmte Weihnachtsmarkt ist in Nürnberg."
+  },
+  {
+   "id": "eea8f3ebe9",
+   "es": "la Navidad",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "Weihnachten"
+  },
+  {
+   "id": "a26260843b",
+   "es": "Navidad",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "Weihnachten"
+  },
+  {
+   "id": "87990cec30",
+   "es": "Para Navidad nos regalamos libros.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Zu Weihnachten schenken wir uns Bücher."
+  },
+  {
+   "id": "5c27cfe35e",
+   "es": "la Pascua",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "Ostern"
+  },
+  {
+   "id": "0aa70c823a",
+   "es": "Pascua",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "Ostern"
+  },
+  {
+   "id": "f8e7007858",
+   "es": "En Pascua, los niños buscan huevos en el jardín.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Zu Ostern suchen die Kinder Eier im Garten."
+  },
+  {
+   "id": "b743120f2f",
+   "es": "la Nochevieja",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "Silvester"
+  },
+  {
+   "id": "f80601d39a",
+   "es": "Nochevieja",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "Silvester"
+  },
+  {
+   "id": "c58f9ae392",
+   "es": "el fin de año",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "Silvester"
+  },
+  {
+   "id": "ac76beae59",
+   "es": "En Nochevieja hay fuegos artificiales.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "An Silvester gibt es ein Feuerwerk."
+  },
+  {
+   "id": "369b7e0f8a",
+   "es": "el calendario de Adviento",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "der Adventskalender"
+  },
+  {
+   "id": "39526db95b",
+   "es": "En diciembre, los niños tienen un calendario de Adviento.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Im Dezember haben die Kinder einen Adventskalender."
+  },
+  {
+   "id": "143cdcf40f",
+   "es": "el mercado navideño",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "der Weihnachtsmarkt"
+  },
+  {
+   "id": "aca468b645",
+   "es": "el mercado de Navidad",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Weihnachtsmarkt"
+  },
+  {
+   "id": "501ee547e4",
+   "es": "la feria de Navidad",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Weihnachtsmarkt"
+  },
+  {
+   "id": "82a00324a7",
+   "es": "El mercado navideño de Núremberg es muy famoso.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Der Weihnachtsmarkt in Nürnberg ist sehr berühmt."
+  },
+  {
+   "id": "f5a78c0347",
+   "es": "El Oktoberfest es una fiesta famosa.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Das Oktoberfest ist ein berühmtes Fest."
+  },
+  {
+   "id": "5fad1520d6",
+   "es": "la tradición",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "die Tradition"
+  },
+  {
+   "id": "d5a1f50f63",
+   "es": "Es una tradición antigua.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Das ist eine alte Tradition."
+  },
+  {
+   "id": "9356fa85f9",
+   "es": "la costumbre",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair",
+    "word.accepted"
+   ],
+   "target": "der Brauch"
+  },
+  {
+   "id": "3ed05efce6",
+   "es": "Es una costumbre típica.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Das ist ein typischer Brauch."
+  },
+  {
+   "id": "2ef9e6f4cb",
+   "es": "la vela",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "die Kerze"
+  },
+  {
+   "id": "64c69a4447",
+   "es": "Sobre la mesa hay una vela roja.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Auf dem Tisch ist eine rote Kerze."
+  },
+  {
+   "id": "02cb7f0de9",
+   "es": "la cerveza",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "das Bier"
+  },
+  {
+   "id": "7af9209146",
+   "es": "Cuando hace calor, tomo una cerveza fría.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Wenn es heiß ist, trinke ich ein kaltes Bier."
+  },
+  {
+   "id": "e78523ff55",
+   "es": "regalar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "schenken"
+  },
+  {
+   "id": "dc324df97d",
+   "es": "¿Qué le regalas a tu hermana?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Was schenkst du deiner Schwester?"
+  },
+  {
+   "id": "6575a34ddd",
+   "es": "típico",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "typisch"
+  },
+  {
+   "id": "4cf5ab964c",
+   "es": "El calendario de Adviento es típico de Alemania.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Der Adventskalender ist typisch deutsch."
+  },
+  {
+   "id": "71ff5fad81",
+   "es": "famoso",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "berühmt"
+  },
+  {
+   "id": "01eb334f2a",
+   "es": "conocido",
+   "kinds": [
+    "word.accepted",
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "berühmt"
+  },
+  {
+   "id": "e3499a2e4c",
+   "es": "El Oktoberfest de Múnich es muy famoso.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das Oktoberfest in München ist sehr berühmt."
+  },
+  {
+   "id": "2f674cd748",
+   "es": "acogedor",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "gemütlich"
+  },
+  {
+   "id": "8b4095b285",
+   "es": "agradable",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "gemütlich"
+  },
+  {
+   "id": "65d6ce8fe3",
+   "es": "cómodo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "gemütlich"
+  },
+  {
+   "id": "17b5596a02",
+   "es": "Es una noche acogedora.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Das ist ein gemütlicher Abend."
+  },
+  {
+   "id": "524acc212d",
+   "es": "si / cuando",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "wenn"
+  },
+  {
+   "id": "97a62ad21d",
+   "es": "si",
+   "kinds": [
+    "word.accepted",
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "wenn"
+  },
+  {
+   "id": "eb3048c2a9",
+   "es": "cada vez que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "wenn"
+  },
+  {
+   "id": "d2bd19a318",
+   "es": "los fuegos artificiales",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "das Feuerwerk"
+  },
+  {
+   "id": "f80fa915b6",
+   "es": "A medianoche hay grandes fuegos artificiales.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Um Mitternacht gibt es ein großes Feuerwerk."
+  },
+  {
+   "id": "c4d143126e",
+   "es": "el vino caliente",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "der Glühwein"
+  },
+  {
+   "id": "aa4dbad29a",
+   "es": "En el mercado navideño tomamos vino caliente.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Auf dem Weihnachtsmarkt trinken wir Glühwein."
+  },
+  {
+   "id": "421ff3eeda",
+   "es": "Advent und Weihnachten",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6a4c7a41f8",
+   "es": "Hablar de la Navidad, del Adviento y de los regalos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "12a250ba23",
+   "es": "En Alemania la Navidad es en invierno: hace frío y a veces nieva. En Adviento (las cuatro semanas antes de Navidad) los niños abren cada día una puertita (Türchen) del Adventskalender, del 1 al 24 de diciembre, y en casa se encienden velas (Kerzen). Los regalos se abren el 24 a la noche. Schenken es regalar: ich schenke meiner Mutter ein Buch (a quién, en dativo: meiner Mutter, meinem Bruder).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5d16f8564a",
+   "es": "Cuentas qué se hace en Adviento y en Navidad.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5a67575670",
+   "es": "Dices qué le regalas a alguien con schenken.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7febbca350",
+   "es": "¿Qué significa «Weihnachten»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d6b20bcfe2",
+   "es": "¿Qué significa «schenken»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "239d7021ff",
+   "es": "¿Qué le regalas a tu hermana para Navidad?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was schenkst du deiner Schwester zu Weihnachten?"
+  },
+  {
+   "id": "3770c27e7c",
+   "es": "Con du, el verbo termina en -st: du schenkst.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "schenkst"
+  },
+  {
+   "id": "c969e8165f",
+   "es": "El calendario de Adviento tiene 24 puertitas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Der Adventskalender hat 24 Türchen."
+  },
+  {
+   "id": "9388ba1ef0",
+   "es": "Del 1 al 24 de diciembre se abre cada día un Türchen (una puertita) con una sorpresa.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Türchen"
+  },
+  {
+   "id": "ab56951557",
+   "es": "Para Navidad le regalo un libro a mi hermano.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Zu Weihnachten schenke ich meinem Bruder ein Buch."
+  },
+  {
+   "id": "c5a506e5fc",
+   "es": "¿Qué le regalas a tu mamá para Navidad? (Responde que le regalas una vela.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was schenkst du deiner Mutter zu Weihnachten?"
+  },
+  {
+   "id": "a23ded1df5",
+   "es": "Auf dem Weihnachtsmarkt",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f07816dadd",
+   "es": "Describir el mercado navideño con adjetivos delante del sustantivo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2fd2f7268a",
+   "es": "En diciembre, muchas ciudades tienen un Weihnachtsmarkt: puestos de madera, luces, Glühwein (vino caliente con especias) y Lebkuchen. El de Núremberg es muy berühmt (famoso). Gemütlich es una palabra muy alemana: acogedor, cálido, a gusto. Delante del sustantivo, el adjetivo lleva terminación: ein gemütlicher Abend (der), eine rote Kerze (die); en acusativo masculino, -en: ich trinke einen warmen Glühwein.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b50887d601",
+   "es": "Describes el Weihnachtsmarkt con gemütlich y berühmt.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a84cc19f46",
+   "es": "Pones la terminación del adjetivo delante del sustantivo: ein gemütlicher Abend.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "356b4b9292",
+   "es": "¿Qué significa «gemütlich»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "363e3d71fc",
+   "es": "¿Qué significa «berühmt»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1e9dc808a0",
+   "es": "Der Abend es masculino: con ein, el adjetivo termina en -er.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "gemütlicher"
+  },
+  {
+   "id": "aa06e50640",
+   "es": "Tomo un vino caliente bien calentito.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich trinke einen warmen Glühwein."
+  },
+  {
+   "id": "03391f2f24",
+   "es": "Der Glühwein es masculino y aquí va en acusativo (einen): el adjetivo termina en -en.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "warmen"
+  },
+  {
+   "id": "a188983a58",
+   "es": "Carlos, un estudiante español en Alemania, le pregunta a Lena por el mercado navideño.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u13-markt"
+  },
+  {
+   "id": "435f980dfb",
+   "es": "¿Cómo es el Glühwein, según Lena?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u13-markt"
+  },
+  {
+   "id": "bb3acb5e51",
+   "es": "Muy caliente.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u13-markt"
+  },
+  {
+   "id": "2875e465b0",
+   "es": "Muy frío.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "51dfe3e81b",
+   "es": "Muy caro.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "58833af04f",
+   "es": "Muy dulce.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e4d9b15d90",
+   "es": "Carlos pregunta «Ist der warm?» y Lena responde «Ja, sehr warm!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u13-markt"
+  },
+  {
+   "id": "85891c4cd7",
+   "es": "Ir juntos a Núremberg, a su famoso mercado navideño.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u13-markt"
+  },
+  {
+   "id": "5bfebed063",
+   "es": "Comprar regalos en el supermercado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "53504720da",
+   "es": "Quedarse en casa porque hace frío.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7caa9514bd",
+   "es": "Ir a una fiesta en Berlín.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e0541e5aac",
+   "es": "Lena dice «Der Weihnachtsmarkt in Nürnberg ist sehr berühmt. Am Samstag fahren wir zusammen nach Nürnberg!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u13-markt"
+  },
+  {
+   "id": "d935489c2e",
+   "es": "¿Qué te parece el mercado navideño? (Responde que te parece muy acogedor.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wie findest du den Weihnachtsmarkt?"
+  },
+  {
+   "id": "6689665626",
+   "es": "Silvester",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "82f433a05e",
+   "es": "Contar el fin de año y decir qué haces si pasa algo, con wenn.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2a24ca01a3",
+   "es": "Silvester es la Nochevieja: a medianoche (um Mitternacht) hay Feuerwerk (fuegos artificiales) en las calles. Antes de Año Nuevo se desea Guten Rutsch! (literalmente, «¡buen deslizamiento!» al año nuevo). Wenn es «si» o «cada vez que» y manda el verbo al final; la frase siguiente empieza por el verbo: wenn es regnet, feiern wir zu Hause. Ojo: para una sola vez en el pasado no se usa wenn sino als (als ich ein Kind war).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0086631651",
+   "es": "Cuentas cómo se festeja Silvester.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8313020673",
+   "es": "Dices qué haces si pasa algo con wenn y el verbo al final.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "02ca174587",
+   "es": "¿Qué significa «Silvester»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "86d170eb05",
+   "es": "¿Qué significa «wenn»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1f293416fe",
+   "es": "Wenn es si (condición) o cuando, cada vez que; porque es weil y que, dass.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "wenn"
+  },
+  {
+   "id": "ef465eee8a",
+   "es": "Si hace buen tiempo, salimos a la calle.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wenn das Wetter gut ist, gehen wir auf die Straße."
+  },
+  {
+   "id": "959536d1d0",
+   "es": "Wenn manda el verbo al final de su frase: wenn das Wetter gut ist.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ist"
+  },
+  {
+   "id": "51e63cea38",
+   "es": "Cuando son las doce, hay fuegos artificiales.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wenn es zwölf Uhr ist, gibt es ein Feuerwerk."
+  },
+  {
+   "id": "dc657c9f37",
+   "es": "Hay = es gibt. Después de la frase con wenn, la otra frase empieza por el verbo: gibt es.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "gibt"
+  },
+  {
+   "id": "e7b185e706",
+   "es": "Cuando era niño, tenía un perro.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Als ich ein Kind war, hatte ich einen Hund."
+  },
+  {
+   "id": "7febba01cc",
+   "es": "Para algo que pasó una sola vez o en una época del pasado se usa als, no wenn.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Als"
+  },
+  {
+   "id": "1dc2dd82f2",
+   "es": "Sophie cuenta en una red social cómo festeja el fin de año.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u13-silvester"
+  },
+  {
+   "id": "316eda545a",
+   "es": "¿Qué hay en Berlín a medianoche?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u13-silvester"
+  },
+  {
+   "id": "85c6cae5a4",
+   "es": "Grandes fuegos artificiales.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u13-silvester"
+  },
+  {
+   "id": "8e3e68187d",
+   "es": "Un mercado navideño.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7ff81a8d2e",
+   "es": "Una fiesta en casa de Sophie.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ccf1ddb45b",
+   "es": "Nada especial.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "94851a8229",
+   "es": "Sophie escribe «Um Mitternacht gibt es ein großes Feuerwerk».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u13-silvester"
+  },
+  {
+   "id": "e8afdba3be",
+   "es": "¿Qué hacen Sophie y sus amigos si llueve?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u13-silvester"
+  },
+  {
+   "id": "c159c34a8f",
+   "es": "Festejan en casa.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u13-silvester"
+  },
+  {
+   "id": "7641d47fb2",
+   "es": "Salen igual a la calle.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "78727d0d0f",
+   "es": "No festejan.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b73abea168",
+   "es": "Van a otra ciudad.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "40549ebfe5",
+   "es": "Escribe «Wenn es regnet, feiern wir zu Hause».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u13-silvester"
+  },
+  {
+   "id": "bc3d0cc343",
+   "es": "¿Qué haces en Nochevieja? (Responde que festejas con amigos.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was machst du an Silvester?"
+  },
+  {
+   "id": "43971aec0c",
+   "es": "Ostern und Traditionen",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ffd2438a0c",
+   "es": "Hablar de la Pascua y de costumbres típicas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5f3144cadf",
+   "es": "Ostern (la Pascua) es en primavera en el hemisferio norte. Una costumbre (der Brauch) típica: los niños buscan en el jardín huevos de colores que, según la tradición, trae el conejo de Pascua. Die Tradition y der Brauch son casi sinónimos; typisch es típico: typisch deutsch. Con immer wenn hablas de lo que pasa cada vez: immer wenn Ostern ist, essen wir viel Schokolade.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0baf96f019",
+   "es": "Cuentas costumbres de Pascua con Brauch, Tradition y typisch.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "43e7fc8c07",
+   "es": "Dices qué pasa cada vez con immer wenn.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3e45c3d8d0",
+   "es": "¿Qué significa «Ostern»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7c7a59194a",
+   "es": "¿Qué significa «der Brauch»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0b414f8564",
+   "es": "El calendario de Adviento es una costumbre típicamente alemana.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Der Adventskalender ist ein typisch deutscher Brauch."
+  },
+  {
+   "id": "2d53f91914",
+   "es": "Deutscher (con -er después de ein) pide un sustantivo masculino: der Brauch.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Brauch"
+  },
+  {
+   "id": "a31ba3f234",
+   "es": "Eine alte pide un sustantivo femenino: die Tradition.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Tradition"
+  },
+  {
+   "id": "c56208d413",
+   "es": "Cada vez que es Pascua, comemos mucho chocolate.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Immer wenn Ostern ist, essen wir viel Schokolade."
+  },
+  {
+   "id": "b59765940a",
+   "es": "Después de la frase con wenn va el verbo y luego el sujeto: essen wir.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "essen"
+  },
+  {
+   "id": "eeccc0fc0e",
+   "es": "La Pascua es una linda tradición.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ostern ist eine schöne Tradition."
+  },
+  {
+   "id": "247c06907a",
+   "es": "¿Cuándo es la Pascua en Alemania? (Responde que es en primavera.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wann ist Ostern in Deutschland?"
+  },
+  {
+   "id": "df7ce3ac9e",
+   "es": "Ein schönes Fest",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "307ab657cc",
+   "es": "Describir una fiesta con adjetivos y repasar la unidad.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b4c1156319",
+   "es": "Das Fest es una fiesta grande o tradicional (das Oktoberfest, das Weihnachtsfest); die Party, una fiesta con amigos. El Oktoberfest de Múnich, con mucha cerveza (das Bier), empieza en septiembre. Con das y ein, el adjetivo termina en -es: ein schönes Fest, ein kaltes Bier.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9821516f15",
+   "es": "Describes una fiesta con un adjetivo delante: ein schönes Fest.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bb06203cd8",
+   "es": "Combinas wenn, los adjetivos y el vocabulario de las fiestas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cea625e723",
+   "es": "Carlos le escribe una postal a su amiga Ana desde Múnich.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u13-postkarte"
+  },
+  {
+   "id": "5f88c21f61",
+   "es": "¿Qué hay en el Oktoberfest, según Carlos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u13-postkarte"
+  },
+  {
+   "id": "6e04414f22",
+   "es": "Mucha cerveza y comida típica de Baviera.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u13-postkarte"
+  },
+  {
+   "id": "d89170b67c",
+   "es": "Fuegos artificiales a medianoche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "24a8ab9335",
+   "es": "Huevos de Pascua.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3cd4e876d2",
+   "es": "Carlos escribe «Es gibt viel Bier und typisches Essen aus Bayern».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u13-postkarte"
+  },
+  {
+   "id": "05a8a2a2d0",
+   "es": "¿Qué le propone Carlos a Ana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u13-postkarte"
+  },
+  {
+   "id": "c5f79cf70f",
+   "es": "Ir juntos a Múnich, si ella tiene ganas.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u13-postkarte"
+  },
+  {
+   "id": "b05acd762c",
+   "es": "Tomar mucha cerveza.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4a2f865af5",
+   "es": "Ir a Núremberg en diciembre.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "39fccdf04d",
+   "es": "Festejar Nochevieja en Berlín.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c073f3b8d5",
+   "es": "Escribe «Wenn du Lust hast, fahren wir zusammen nach München!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u13-postkarte"
+  },
+  {
+   "id": "5f361b9301",
+   "es": "¿Qué significa «das Fest»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "deea4fc7ca",
+   "es": "Das Fest es una fiesta grande o tradicional; die Party, una fiesta con amigos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "das Fest"
+  },
+  {
+   "id": "121ec7aede",
+   "es": "¿Qué significa «das Bier»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "906a0dbbab",
+   "es": "El Oktoberfest es una fiesta muy famosa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Das Oktoberfest ist ein sehr berühmtes Fest."
+  },
+  {
+   "id": "6d7b8f6d54",
+   "es": "Das Fest es neutro: con ein, el adjetivo termina en -es.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "berühmtes"
+  },
+  {
+   "id": "dfe0550d8a",
+   "es": "Das Bier es neutro: ein kaltes Bier.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "kaltes"
+  },
+  {
+   "id": "2c14f34e4c",
+   "es": "Festejamos una gran fiesta.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wir feiern ein großes Fest."
+  },
+  {
+   "id": "c9637f7d3e",
+   "es": "Cuando nieva, la Navidad es muy acogedora.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Wenn es schneit, ist Weihnachten sehr gemütlich."
+  }
+ ],
+ "stimuli": {
+  "de.stim.a2-u13-markt": {
+   "setting": "Carlos, un estudiante español en Alemania, le pregunta a Lena por el mercado navideño.",
+   "lines": [
+    "Carlos: Lena, was ist ein Weihnachtsmarkt?",
+    "Lena: Im Dezember gibt es in vielen Städten einen Weihnachtsmarkt.",
+    "Carlos: Und was macht ihr dort?",
+    "Lena: Wir trinken Glühwein, essen Lebkuchen und kaufen kleine Geschenke.",
+    "Carlos: Glühwein? Ist der warm?",
+    "Lena: Ja, sehr warm! Es ist kalt, aber auf dem Weihnachtsmarkt ist es sehr gemütlich.",
+    "Lena: Der Weihnachtsmarkt in Nürnberg ist sehr berühmt. Am Samstag fahren wir zusammen nach Nürnberg!"
+   ]
+  },
+  "de.stim.a2-u13-silvester": {
+   "setting": "Sophie cuenta en una red social cómo festeja el fin de año.",
+   "lines": [
+    "Um Mitternacht gibt es ein großes Feuerwerk.",
+    "Wir feiern immer mit Freunden.",
+    "Wenn das Wetter gut ist, gehen wir um Mitternacht auf die Straße.",
+    "Wenn es regnet, feiern wir zu Hause. Das ist auch schön!",
+    "Guten Rutsch!"
+   ]
+  },
+  "de.stim.a2-u13-postkarte": {
+   "setting": "Carlos le escribe una postal a su amiga Ana desde Múnich.",
+   "lines": [
+    "Hallo Ana!",
+    "Ich bin in München, auf dem Oktoberfest. Das Oktoberfest ist ein sehr berühmtes Fest.",
+    "Es gibt viel Bier und typisches Essen aus Bayern.",
+    "Ich trinke nicht viel Bier, aber ich finde das Fest sehr lustig.",
+    "Wenn du Lust hast, fahren wir zusammen nach München!",
+    "Bis bald!"
+   ]
+  }
+ }
+}

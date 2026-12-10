@@ -1,0 +1,1448 @@
+{
+ "unit": "a1-u09",
+ "level": "A1",
+ "titleTarget": "Wie spät ist es?",
+ "strings": [
+  {
+   "id": "ca0abd3414",
+   "es": "La hora y los días",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Wie spät ist es?"
+  },
+  {
+   "id": "88464aa350",
+   "es": "Wie spät ist es?, um acht Uhr, halb drei (= 2:30), Viertel nach y vor, los días de la semana con am.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "eb6d58a772",
+   "es": "Puedes preguntar y decir la hora, decir a qué hora y qué día haces algo y hablar de hoy, mañana y el fin de semana.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "1ce24f3e81",
+   "es": "Wie spät ist es? · um · halb · am Montag",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "e3766f5354",
+   "es": "Wie spät ist es? (¿qué hora es?) — Es ist acht Uhr. Para decir cuándo pasa algo: um + hora (um acht Uhr, a las ocho). La gran trampa: halb mira a la hora siguiente. Halb drei es media hora antes de las tres, o sea las 2:30. Viertel nach drei son las 3:15 y Viertel vor drei, las 2:45. Los días son masculinos y van con am: am Montag (el lunes), am Wochenende. Uhr es la hora del reloj (um drei Uhr); Stunde, la duración (drei Stunden).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "d02dec10d0",
+   "es": "¿Qué hora es? — Son las dos y media.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Wie spät ist es? — Es ist halb drei."
+  },
+  {
+   "id": "9510c3e358",
+   "es": "A las ocho voy al trabajo.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Um acht Uhr gehe ich zur Arbeit."
+  },
+  {
+   "id": "4d68f569b9",
+   "es": "El lunes trabajo.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Am Montag arbeite ich."
+  },
+  {
+   "id": "f2f527b438",
+   "es": "¿qué hora es?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "wie spät ist es?"
+  },
+  {
+   "id": "cfa8eb614b",
+   "es": "¿Qué hora es? — Son las ocho.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Wie spät ist es? — Es ist acht Uhr."
+  },
+  {
+   "id": "ad932b8aeb",
+   "es": "a las",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "um"
+  },
+  {
+   "id": "994b3af1d4",
+   "es": "a la",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "um"
+  },
+  {
+   "id": "ead975f74d",
+   "es": "A las siete me levanto.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Um sieben Uhr stehe ich auf."
+  },
+  {
+   "id": "721c9525ad",
+   "es": "media",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "halb"
+  },
+  {
+   "id": "82a8a10e7c",
+   "es": "y media",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "halb"
+  },
+  {
+   "id": "3f0d209ebb",
+   "es": "medio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "halb"
+  },
+  {
+   "id": "697879e38d",
+   "es": "Son las dos y media.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Es ist halb drei."
+  },
+  {
+   "id": "7f18d0a6a6",
+   "es": "cuarto (de hora)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "Viertel"
+  },
+  {
+   "id": "79cf04838a",
+   "es": "un cuarto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "Viertel"
+  },
+  {
+   "id": "19812be7f8",
+   "es": "Son las ocho y cuarto.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Es ist Viertel nach acht."
+  },
+  {
+   "id": "a36d9e355d",
+   "es": "la hora",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "die Stunde"
+  },
+  {
+   "id": "2f68085b77",
+   "es": "una hora",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Stunde"
+  },
+  {
+   "id": "8bc6cf6d26",
+   "es": "Trabajo ocho horas.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich arbeite acht Stunden."
+  },
+  {
+   "id": "6020ac9750",
+   "es": "lunes",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "Montag"
+  },
+  {
+   "id": "c1b9157516",
+   "es": "el lunes",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "Montag"
+  },
+  {
+   "id": "bd539dd597",
+   "es": "martes",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "Dienstag"
+  },
+  {
+   "id": "9dfb879d55",
+   "es": "el martes",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "Dienstag"
+  },
+  {
+   "id": "1469b60465",
+   "es": "El martes estudio alemán.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Am Dienstag lerne ich Deutsch."
+  },
+  {
+   "id": "ba08108cd6",
+   "es": "miércoles",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "Mittwoch"
+  },
+  {
+   "id": "dda217c108",
+   "es": "el miércoles",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "Mittwoch"
+  },
+  {
+   "id": "16d50c9265",
+   "es": "El miércoles hago las compras.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Am Mittwoch kaufe ich ein."
+  },
+  {
+   "id": "15b84102a7",
+   "es": "jueves",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "Donnerstag"
+  },
+  {
+   "id": "6bc422ce97",
+   "es": "el jueves",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "Donnerstag"
+  },
+  {
+   "id": "6d91a3d009",
+   "es": "El jueves cocino.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Am Donnerstag koche ich."
+  },
+  {
+   "id": "5b456b3ff1",
+   "es": "viernes",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "Freitag"
+  },
+  {
+   "id": "cebd31c2cb",
+   "es": "el viernes",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "Freitag"
+  },
+  {
+   "id": "b35f987113",
+   "es": "Hoy es viernes.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Heute ist Freitag."
+  },
+  {
+   "id": "04bc66d1db",
+   "es": "sábado",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "Samstag"
+  },
+  {
+   "id": "f06fc617a0",
+   "es": "el sábado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "Samstag"
+  },
+  {
+   "id": "ed25f84774",
+   "es": "El sábado duermo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Am Samstag schlafe ich."
+  },
+  {
+   "id": "7800630f3d",
+   "es": "domingo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "Sonntag"
+  },
+  {
+   "id": "862b9a00d7",
+   "es": "el domingo",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "Sonntag"
+  },
+  {
+   "id": "112b2daeed",
+   "es": "El domingo estoy en casa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Am Sonntag bin ich zu Hause."
+  },
+  {
+   "id": "b40f9b6bd6",
+   "es": "hoy",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "heute"
+  },
+  {
+   "id": "fa6826f526",
+   "es": "Hoy trabajo en casa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Heute arbeite ich zu Hause."
+  },
+  {
+   "id": "f968682da3",
+   "es": "mañana",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "morgen"
+  },
+  {
+   "id": "ad76d135d7",
+   "es": "¡Hasta mañana!",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Bis morgen!"
+  },
+  {
+   "id": "e8b34263d0",
+   "es": "la semana",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "die Woche"
+  },
+  {
+   "id": "b7d899ffee",
+   "es": "La semana tiene siete días.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Die Woche hat sieben Tage."
+  },
+  {
+   "id": "cb37729cfa",
+   "es": "el fin de semana",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "das Wochenende"
+  },
+  {
+   "id": "b31904a83a",
+   "es": "¿Qué haces el fin de semana?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Was machst du am Wochenende?"
+  },
+  {
+   "id": "078f91fbc8",
+   "es": "ahora",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "jetzt"
+  },
+  {
+   "id": "80fb02b39d",
+   "es": "Ahora voy a casa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Jetzt gehe ich nach Hause."
+  },
+  {
+   "id": "71eea649b3",
+   "es": "Wie spät ist es?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ffd39155f9",
+   "es": "Preguntar la hora y decir a qué hora haces algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "54edf58aa7",
+   "es": "Wie spät ist es? es «¿qué hora es?» (literalmente, «¿qué tan tarde es?»). Se responde es ist + número + Uhr, siempre en singular: es ist acht Uhr. Para decir cuándo pasa algo se usa um: um acht Uhr (a las ocho). Jetzt es ahora. En Alemania la puntualidad importa: si te citan um acht, se espera que llegues a las ocho, no después.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "18cb692ceb",
+   "es": "Preguntas wie spät ist es? y respondes es ist… Uhr.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f13e31dba8",
+   "es": "Dices a qué hora haces algo con um: um acht Uhr.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d4f3b186ba",
+   "es": "¿Qué significa «wie spät ist es?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4bb73f6c1f",
+   "es": "¿Qué significa «jetzt»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c83ab9681a",
+   "es": "Me levanto a las siete.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich stehe um sieben Uhr auf."
+  },
+  {
+   "id": "5e0b0b357a",
+   "es": "«A las» + hora se dice um: um sieben Uhr.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "um"
+  },
+  {
+   "id": "a798d76cbf",
+   "es": "Son las doce.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Es ist zwölf Uhr."
+  },
+  {
+   "id": "5230ea521f",
+   "es": "Después del número va Uhr, siempre en singular: zwölf Uhr.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Uhr"
+  },
+  {
+   "id": "b988cd4b19",
+   "es": "Si empiezas con um acht Uhr, el verbo (gehe) va segundo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Um acht Uhr gehe ich zur Arbeit."
+  },
+  {
+   "id": "6abd828941",
+   "es": "Max le pregunta la hora a Lena por la mañana.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u9-uhrzeit"
+  },
+  {
+   "id": "08d07a783a",
+   "es": "¿Qué hora es?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u9-uhrzeit"
+  },
+  {
+   "id": "7db3392cae",
+   "es": "Las ocho.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u9-uhrzeit"
+  },
+  {
+   "id": "49a5fcd908",
+   "es": "Las siete.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "23ad62843f",
+   "es": "Las nueve.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b5f5738471",
+   "es": "Las doce.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f33557685b",
+   "es": "Lena responde «Es ist acht Uhr».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u9-uhrzeit"
+  },
+  {
+   "id": "951ceceef9",
+   "es": "¿Por qué se despide Max tan rápido?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u9-uhrzeit"
+  },
+  {
+   "id": "bbfb535520",
+   "es": "Porque trabaja a las ocho.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u9-uhrzeit"
+  },
+  {
+   "id": "cd5007cec0",
+   "es": "Porque tiene hambre.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a7a3020e09",
+   "es": "Porque Lena se va.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "56694735cf",
+   "es": "Porque es domingo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "767af37017",
+   "es": "Max dice «Ich arbeite um acht!»: ya es la hora de trabajar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u9-uhrzeit"
+  },
+  {
+   "id": "9c04449856",
+   "es": "¿Qué hora es? — Son las diez.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Wie spät ist es? — Es ist zehn Uhr."
+  },
+  {
+   "id": "165292734a",
+   "es": "¿Qué hora es? (Responde que ahora son las tres.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wie spät ist es?"
+  },
+  {
+   "id": "699ad4111e",
+   "es": "Halb drei",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6a81eeb458",
+   "es": "Decir las medias horas, los cuartos y la duración.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "29454212dc",
+   "es": "Cuidado: halb mira a la hora siguiente. Halb drei es media hora antes de las tres, o sea las 2:30 (no las 3:30). Los cuartos: Viertel nach acht (8:15) y Viertel vor neun (8:45). Los minutos funcionan igual: zehn nach acht (8:10), fünf vor zwölf (11:55). Die Stunde es la hora como duración (zwei Stunden); Uhr, la hora del reloj.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6380a0385e",
+   "es": "Dices las medias con halb + la hora siguiente: halb drei = 2:30.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5acffd2012",
+   "es": "Dices los cuartos con Viertel nach y Viertel vor, y la duración con Stunden.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "752e7c1976",
+   "es": "¿Qué significa «halb drei»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "63758f1831",
+   "es": "las dos y media",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "halb drei"
+  },
+  {
+   "id": "dd142571b6",
+   "es": "las tres y media",
+   "kinds": [
+    "exercise.option",
+    "exercise.pair"
+   ]
+  },
+  {
+   "id": "936ee49d11",
+   "es": "las tres menos cuarto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "32311958a5",
+   "es": "las dos y cuarto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e1df8b46f0",
+   "es": "Halb drei es media hora antes de las tres: las 2:30.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "halb drei"
+  },
+  {
+   "id": "fc19682fe2",
+   "es": "¿Qué significa «Viertel nach acht»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "493a18303d",
+   "es": "las ocho y cuarto",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "Viertel nach acht"
+  },
+  {
+   "id": "cd389183e7",
+   "es": "las ocho menos cuarto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dd9a62737a",
+   "es": "las ocho y media",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "09adfa21b1",
+   "es": "las siete y media",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dd865edcee",
+   "es": "las cuatro menos cuarto",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "Viertel vor vier"
+  },
+  {
+   "id": "8212c196a4",
+   "es": "las cuatro y cuarto",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "Viertel nach vier"
+  },
+  {
+   "id": "ab3c8869b2",
+   "es": "la hora (duración)",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "die Stunde"
+  },
+  {
+   "id": "c029edec56",
+   "es": "Son las nueve y media.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Es ist halb zehn."
+  },
+  {
+   "id": "fc826afc95",
+   "es": "Las 9:30 son halb zehn: media hora antes de las diez.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "halb"
+  },
+  {
+   "id": "3ac9eb1e25",
+   "es": "Son las doce menos cuarto.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Es ist Viertel vor zwölf."
+  },
+  {
+   "id": "82962b7587",
+   "es": "Menos cuarto = Viertel vor; y cuarto = Viertel nach.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vor"
+  },
+  {
+   "id": "9a0dab7499",
+   "es": "¿Qué significa «die Stunde»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1e796cd5c1",
+   "es": "el día",
+   "kinds": [
+    "exercise.option",
+    "word.translation",
+    "exercise.pair"
+   ]
+  },
+  {
+   "id": "18cc4db635",
+   "es": "Stunde es la hora como duración (zwei Stunden). La hora del reloj se dice con Uhr: um zwei Uhr.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "die Stunde"
+  },
+  {
+   "id": "27a97f8dac",
+   "es": "¿Qué hora es? (Responde que son las cinco y cuarto.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wie spät ist es?"
+  },
+  {
+   "id": "39f2bd8f0e",
+   "es": "Am Montag",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e68c96ab8f",
+   "es": "Nombrar los días de lunes a jueves y decir qué haces cada día.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a286c01e10",
+   "es": "Los días son masculinos (der Montag) y, como todo sustantivo, van con mayúscula. Donde el español dice «el lunes», el alemán dice am Montag: con días, am; con horas, um. Mittwoch significa «mitad de la semana». Die Woche es la semana.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e251906f39",
+   "es": "Nombras Montag, Dienstag, Mittwoch y Donnerstag con mayúscula.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0db4825722",
+   "es": "Dices qué día haces algo con am: am Montag.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "744d5a000f",
+   "es": "¿Qué significa «Montag»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0a506aebc0",
+   "es": "¿Qué significa «Mittwoch»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "93ed7ea145",
+   "es": "Mittwoch = Mitte (mitad) + Woche (semana): el día del medio.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Mittwoch"
+  },
+  {
+   "id": "22de2e60fa",
+   "es": "Con los días se usa am (am Montag); con las horas, um (um acht Uhr).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Am"
+  },
+  {
+   "id": "0dcbb507b5",
+   "es": "La agenda de la semana de Anna.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u9-woche"
+  },
+  {
+   "id": "339c73a1ec",
+   "es": "¿Cuándo estudia alemán Anna?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u9-woche"
+  },
+  {
+   "id": "bac651e0c3",
+   "es": "El martes a las seis y media.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u9-woche"
+  },
+  {
+   "id": "97f0914655",
+   "es": "El martes a las siete y media.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "54aa5a6b4c",
+   "es": "El lunes a las doce.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0acc1df3d8",
+   "es": "El miércoles a las seis y media.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8954c6426f",
+   "es": "Dice «Am Dienstag lerne ich um halb sieben Deutsch»: halb sieben son las 6:30.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u9-woche"
+  },
+  {
+   "id": "42cfe24870",
+   "es": "¿Qué pasa el jueves?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u9-woche"
+  },
+  {
+   "id": "de045666d5",
+   "es": "Cocinan los abuelos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u9-woche"
+  },
+  {
+   "id": "98736be300",
+   "es": "Anna hace las compras.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "91f5b87b61",
+   "es": "Anna trabaja hasta las doce.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "554ecfb46d",
+   "es": "Anna estudia alemán.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2b7b37d369",
+   "es": "Dice «Am Donnerstag kochen Oma und Opa».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u9-woche"
+  },
+  {
+   "id": "948104aa1f",
+   "es": "¿Trabajas el lunes? (Responde que sí, que trabajas el lunes y el martes.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Arbeitest du am Montag?"
+  },
+  {
+   "id": "3a9856823f",
+   "es": "Das Wochenende",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5914f1453f",
+   "es": "Hablar de hoy, mañana y el fin de semana.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "137df136e3",
+   "es": "Das Wochenende (el fin de semana) son Samstag y Sonntag: am Wochenende. Heute es hoy y morgen, mañana (el día siguiente), con minúscula: no lo confundas con der Morgen (la mañana) ni con morgens (por la mañana). Bis morgen! es ¡hasta mañana! Dato cultural: en Alemania casi todas las tiendas cierran el domingo, así que las compras se hacen el sábado.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "532dc74e7b",
+   "es": "Nombras Freitag, Samstag y Sonntag y dices am Wochenende.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6138628231",
+   "es": "Distingues heute (hoy) y morgen (mañana) de morgens (por la mañana).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "42eb86382a",
+   "es": "¿Qué significa «das Wochenende»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "50ce095371",
+   "es": "¿Qué significa «morgen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "91d78d8896",
+   "es": "Morgen (con minúscula) es el día siguiente. «Por la mañana» se dice morgens.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "morgen"
+  },
+  {
+   "id": "ba47da1559",
+   "es": "Hoy es viernes. Mañana es sábado.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Heute ist Freitag. Morgen ist Samstag."
+  },
+  {
+   "id": "5cfeba09b2",
+   "es": "El sábado hago las compras.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Am Samstag kaufe ich ein."
+  },
+  {
+   "id": "4f3fefd64f",
+   "es": "Samstag es sábado. En Alemania, el domingo casi todo está cerrado.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Samstag"
+  },
+  {
+   "id": "c0a00d83b3",
+   "es": "Jonas y Lena hablan el viernes de sus planes.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u9-wochenende"
+  },
+  {
+   "id": "4cf19c53c7",
+   "es": "¿Qué hace Lena el domingo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u9-wochenende"
+  },
+  {
+   "id": "11ac8a4aaa",
+   "es": "Lena dice «Aber am Sonntag schlafe ich!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u9-wochenende"
+  },
+  {
+   "id": "a36e32a8fe",
+   "es": "¿Dónde va a estar Lena mañana por la noche?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u9-wochenende"
+  },
+  {
+   "id": "d480c3bda5",
+   "es": "En el trabajo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5ff191bec8",
+   "es": "No lo sabe.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f08da1aa06",
+   "es": "En casa de Jonas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d45a1067e8",
+   "es": "Dice «Morgen Abend bin ich zu Hause».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u9-wochenende"
+  },
+  {
+   "id": "083b260162",
+   "es": "¿Qué haces el fin de semana? (Responde que el sábado haces las compras y el domingo cocinas.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was machst du am Wochenende?"
+  },
+  {
+   "id": "3350b84485",
+   "es": "Bis morgen!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "bac684a8ac",
+   "es": "Combinar días y horas para hacer planes.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "fb77a39185",
+   "es": "Ahora puedes combinar todo: el día con am y la hora con um: am Sonntag um zehn Uhr. Para un rango se usa von… bis…: von Montag bis Freitag (de lunes a viernes). Y bis sola marca el final: ich arbeite bis halb acht (hasta las siete y media).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f4c8e8d0f2",
+   "es": "El domingo a las diez.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Am Sonntag um zehn Uhr."
+  },
+  {
+   "id": "f7315c1edd",
+   "es": "Trabajo hasta las siete y media.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich arbeite bis halb acht."
+  },
+  {
+   "id": "03ed48ddae",
+   "es": "Combinas am + día y um + hora.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "77e0b93e06",
+   "es": "Dices hasta cuándo con bis y un rango con von… bis…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6f49a24dbd",
+   "es": "Un mensaje de Max a Lena.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u9-nachricht"
+  },
+  {
+   "id": "e7a29036d4",
+   "es": "¿Hasta qué hora trabaja Max hoy?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u9-nachricht"
+  },
+  {
+   "id": "d3cd5e23aa",
+   "es": "Hasta las siete y media.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u9-nachricht"
+  },
+  {
+   "id": "06e8cf5d83",
+   "es": "Hasta las ocho y media.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "18de0b41ee",
+   "es": "Hasta las ocho.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "76dfcb10f7",
+   "es": "Hasta las diez.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0d6465d8c9",
+   "es": "Escribe «Heute arbeite ich bis halb acht»: halb acht son las 7:30.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u9-nachricht"
+  },
+  {
+   "id": "4b302900c8",
+   "es": "¿Qué le propone Max a Lena?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u9-nachricht"
+  },
+  {
+   "id": "bc507448aa",
+   "es": "Desayunar mañana a las diez.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u9-nachricht"
+  },
+  {
+   "id": "6201aff415",
+   "es": "Cenar hoy a las diez.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "03d44126e1",
+   "es": "Trabajar el sábado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0fb306a83b",
+   "es": "Desayunar hoy a las ocho.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3635efcf17",
+   "es": "Escribe «Morgen ist Samstag: Frühstück um zehn Uhr?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u9-nachricht"
+  },
+  {
+   "id": "f48da69398",
+   "es": "¿Qué significa «die Woche»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "dfaf48abdc",
+   "es": "¿Qué significa «Donnerstag»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6b8e4b46d8",
+   "es": "Trabajo de lunes a viernes.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich arbeite von Montag bis Freitag."
+  },
+  {
+   "id": "707a3a9f60",
+   "es": "«De… a…» se dice von… bis…: von Montag bis Freitag.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "bis"
+  },
+  {
+   "id": "92c04e396b",
+   "es": "El fin de semana duermo a menudo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Am Wochenende schlafe ich oft."
+  },
+  {
+   "id": "c2543b78a9",
+   "es": "Duermo ocho horas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich schlafe acht Stunden."
+  },
+  {
+   "id": "4c2eab52bc",
+   "es": "Para la duración se usa Stunden; Uhr es la hora del reloj.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Stunden"
+  },
+  {
+   "id": "370b1ce851",
+   "es": "Hoy es lunes y mañana es martes.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Heute ist Montag und morgen ist Dienstag."
+  },
+  {
+   "id": "0f354b0361",
+   "es": "¿Qué hora es ahora? (Responde que son las dos y media.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wie spät ist es jetzt?"
+  }
+ ],
+ "stimuli": {
+  "de.stim.a1-u9-uhrzeit": {
+   "setting": "Max le pregunta la hora a Lena por la mañana.",
+   "lines": [
+    "Max: Lena, wie spät ist es?",
+    "Lena: Es ist acht Uhr.",
+    "Max: Acht Uhr? Ich arbeite um acht! Tschüss!"
+   ]
+  },
+  "de.stim.a1-u9-woche": {
+   "setting": "La agenda de la semana de Anna.",
+   "lines": [
+    "Am Montag arbeite ich bis zwölf Uhr.",
+    "Am Dienstag lerne ich um halb sieben Deutsch.",
+    "Am Mittwoch kaufe ich ein.",
+    "Am Donnerstag kochen Oma und Opa."
+   ]
+  },
+  "de.stim.a1-u9-wochenende": {
+   "setting": "Jonas y Lena hablan el viernes de sus planes.",
+   "lines": [
+    "Jonas: Heute ist Freitag! Was machst du am Wochenende?",
+    "Lena: Am Samstag arbeite ich. Aber am Sonntag schlafe ich!",
+    "Jonas: Und morgen Abend?",
+    "Lena: Morgen Abend bin ich zu Hause.",
+    "Jonas: Gut! Bis morgen!"
+   ]
+  },
+  "de.stim.a1-u9-nachricht": {
+   "setting": "Un mensaje de Max a Lena.",
+   "lines": [
+    "Hallo, Lena!",
+    "Heute arbeite ich bis halb acht.",
+    "Morgen ist Samstag: Frühstück um zehn Uhr?",
+    "Bis morgen!"
+   ]
+  }
+ }
+}

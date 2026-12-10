@@ -1,0 +1,1203 @@
+{
+ "unit": "a1-u15",
+ "level": "A1",
+ "titleTarget": "Alles Gute!",
+ "strings": [
+  {
+   "id": "68930f492e",
+   "es": "Fechas y cumpleaños",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Alles Gute!"
+  },
+  {
+   "id": "0bfe6674cb",
+   "es": "Los meses, im Mai, la fecha con ordinales (der erste, am dritten), wann hast du Geburtstag? y alles Gute.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "71c61bfcb3",
+   "es": "Puedes decir los meses y la fecha, preguntar y decir cuándo es un cumpleaños y felicitar a alguien.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "fb124546d0",
+   "es": "Im + mes · der / am + ordinal",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "a1d7fad092",
+   "es": "Los meses son masculinos y van con mayúscula. «En mayo» es im Mai (im = in + dem). Para la fecha se usa el ordinal: der erste (1.), der zweite (2.), der dritte (3.), der vierte (4.)… Hasta 19 se agrega -te (der zehnte) y desde 20, -ste (der zwanzigste); erste y dritte son irregulares. En español decimos «el uno de mayo»; en alemán siempre es el primero: der erste Mai. Con un día concreto se usa am y el ordinal termina en -en: am ersten Mai, am dritten Juli. El cumpleaños «se tiene»: ich habe am dritten Mai Geburtstag.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "8c2c708a93",
+   "es": "Hoy es el 1 de mayo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Heute ist der erste Mai."
+  },
+  {
+   "id": "6bb592157d",
+   "es": "Mi cumpleaños es el 3 de julio.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ich habe am dritten Juli Geburtstag."
+  },
+  {
+   "id": "51d119c760",
+   "es": "En diciembre no trabajo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Im Dezember arbeite ich nicht."
+  },
+  {
+   "id": "9efa4ed510",
+   "es": "el mes",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Monat"
+  },
+  {
+   "id": "4c0f2a50cf",
+   "es": "Julio es un mes lindo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Der Juli ist ein schöner Monat."
+  },
+  {
+   "id": "bcba5b7025",
+   "es": "el año",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Jahr"
+  },
+  {
+   "id": "972501709b",
+   "es": "El año tiene doce meses.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Das Jahr hat zwölf Monate."
+  },
+  {
+   "id": "dd429c3c13",
+   "es": "Una semana tiene siete días.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Eine Woche hat sieben Tage."
+  },
+  {
+   "id": "95c14ab5a9",
+   "es": "la fecha",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Datum"
+  },
+  {
+   "id": "6dbaed39e8",
+   "es": "¿Qué fecha es hoy?",
+   "kinds": [
+    "word.example",
+    "example",
+    "context.question"
+   ],
+   "target": "Welches Datum ist heute?"
+  },
+  {
+   "id": "5293dc2952",
+   "es": "el cumpleaños",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "der Geburtstag"
+  },
+  {
+   "id": "e1b503a3a2",
+   "es": "Hoy es mi cumpleaños.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Heute ist mein Geburtstag."
+  },
+  {
+   "id": "0710eab930",
+   "es": "enero",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "Januar"
+  },
+  {
+   "id": "203881ee23",
+   "es": "En enero trabajo mucho.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Im Januar arbeite ich viel."
+  },
+  {
+   "id": "75e6c84820",
+   "es": "febrero",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "Februar"
+  },
+  {
+   "id": "886303e8f5",
+   "es": "En febrero estoy en Alemania.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Im Februar bin ich in Deutschland."
+  },
+  {
+   "id": "934ded44ae",
+   "es": "marzo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "März"
+  },
+  {
+   "id": "e1d153692a",
+   "es": "En marzo estudio alemán.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Im März lerne ich Deutsch."
+  },
+  {
+   "id": "74831bf043",
+   "es": "mayo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "Mai"
+  },
+  {
+   "id": "c0cdaa140c",
+   "es": "Mi cumpleaños es en mayo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich habe im Mai Geburtstag."
+  },
+  {
+   "id": "901be86d45",
+   "es": "julio",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "Juli"
+  },
+  {
+   "id": "ef8a98063a",
+   "es": "En julio estoy en España.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Im Juli bin ich in Spanien."
+  },
+  {
+   "id": "bd9ed22b98",
+   "es": "agosto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "August"
+  },
+  {
+   "id": "1e90314a4f",
+   "es": "En agosto no trabajo.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Im August arbeite ich nicht."
+  },
+  {
+   "id": "785c07307d",
+   "es": "octubre",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "Oktober"
+  },
+  {
+   "id": "b7fef9f575",
+   "es": "Hoy es el 3 de octubre.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Heute ist der dritte Oktober."
+  },
+  {
+   "id": "a2ee6272e9",
+   "es": "diciembre",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "Dezember"
+  },
+  {
+   "id": "26c0b098b7",
+   "es": "El cumpleaños de Lena es el 1 de diciembre.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Lena hat am ersten Dezember Geburtstag."
+  },
+  {
+   "id": "1aeceb527a",
+   "es": "el primero",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der erste"
+  },
+  {
+   "id": "bf7e909874",
+   "es": "el uno",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der erste"
+  },
+  {
+   "id": "08c73c39ea",
+   "es": "el 1",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der erste"
+  },
+  {
+   "id": "fab360b679",
+   "es": "Hoy es el 1 de marzo.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Heute ist der erste März."
+  },
+  {
+   "id": "4d91a46a63",
+   "es": "el tercero",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der dritte"
+  },
+  {
+   "id": "7a408d1939",
+   "es": "el tres",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der dritte"
+  },
+  {
+   "id": "88bf65002f",
+   "es": "el 3",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der dritte"
+  },
+  {
+   "id": "8a3eb26f20",
+   "es": "Mi cumpleaños es el 3 de mayo.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ich habe am dritten Mai Geburtstag."
+  },
+  {
+   "id": "a163875103",
+   "es": "feliz cumpleaños",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "alles Gute zum Geburtstag"
+  },
+  {
+   "id": "22a5e4313d",
+   "es": "¡Feliz cumpleaños, abuela!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Alles Gute zum Geburtstag, Oma!"
+  },
+  {
+   "id": "b56bd8c65d",
+   "es": "¿cuándo es tu cumpleaños?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "wann hast du Geburtstag?"
+  },
+  {
+   "id": "8c4ecb6aa5",
+   "es": "¡Hola, Max! ¿Cuándo es tu cumpleaños?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hallo, Max! Wann hast du Geburtstag?"
+  },
+  {
+   "id": "68f0274ce7",
+   "es": "Januar, Februar, März",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e18a96ff39",
+   "es": "Decir los meses de enero a mayo y decir «en enero».",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "bab55dbaa3",
+   "es": "Los meses en alemán se parecen al español, pero son masculinos y van con mayúscula: der Januar, der Mai. Para decir «en enero» se usa im (in + dem): im Januar, im Mai. März lleva ä, que suena como la e de «mes», y Mai se pronuncia «mai».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e3a0c37e79",
+   "es": "Mayo es un mes lindo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Der Mai ist ein schöner Monat."
+  },
+  {
+   "id": "6fa045a2fc",
+   "es": "Dices los meses con mayúscula: Januar, Februar, März, April, Mai.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "519f8818b2",
+   "es": "Para «en enero» usas im: im Januar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "97dc7da387",
+   "es": "¿Qué significa «Januar»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2ca1f6ef2c",
+   "es": "junio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eb1064d678",
+   "es": "¿Qué significa «der Monat»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d8a061b423",
+   "es": "Trabajo en febrero.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich arbeite im Februar."
+  },
+  {
+   "id": "a8222f61bc",
+   "es": "Con los meses se dice im: im Februar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "im"
+  },
+  {
+   "id": "ce93610435",
+   "es": "enero, febrero, marzo, abril, mayo",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Januar, Februar, März, April, Mai"
+  },
+  {
+   "id": "6ac9e4a8a9",
+   "es": "En mayo vivo en España.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Im Mai wohne ich in Spanien."
+  },
+  {
+   "id": "fbffafeaa5",
+   "es": "¿Cuándo estudias alemán? (Responde que en marzo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wann lernst du Deutsch?"
+  },
+  {
+   "id": "dd9dfee386",
+   "es": "Juli, August, Oktober, Dezember",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "103e2ee1df",
+   "es": "Decir todos los meses del año.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4342378f69",
+   "es": "Das Jahr (el año) tiene doce meses: Januar, Februar, März, April, Mai, Juni, Juli, August, September, Oktober, November, Dezember. Juli se dice «iuli», porque la j alemana suena como la y de «yo», y August lleva el acento en la primera sílaba: «áugust». Cuidado con Juni y Juli: suenan parecido.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "395fc82d25",
+   "es": "Dices los doce meses: Juni, Juli, August… Dezember.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2f5743a158",
+   "es": "Das Jahr hat zwölf Monate: el plural de Monat es Monate.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8c26cbae15",
+   "es": "¿Qué significa «Juli»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ac0fd07802",
+   "es": "Juli es julio; junio es Juni. La j suena como y: «iuli».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Juli"
+  },
+  {
+   "id": "ee12303f00",
+   "es": "¿Qué significa «das Jahr»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e3ad7a5d0f",
+   "es": "septiembre, octubre, noviembre, diciembre",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "September, Oktober, November, Dezember"
+  },
+  {
+   "id": "d11b496ca7",
+   "es": "¿Qué significa «Dezember»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a648ead98e",
+   "es": "noviembre",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "30c051f399",
+   "es": "¿Cuándo estás en Alemania? (Responde que en octubre.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wann bist du in Deutschland?"
+  },
+  {
+   "id": "1c23eacb63",
+   "es": "Der erste, der dritte",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d76b792a82",
+   "es": "Decir y preguntar la fecha con ordinales.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "cdda62770b",
+   "es": "Para la fecha se usan ordinales: der erste (1.), der zweite (2.), der dritte (3.), der vierte (4.)… Hasta 19 se agrega -te (der zehnte) y desde 20, -ste (der zwanzigste). Erste y dritte son irregulares. En español decimos «el uno de marzo»; en alemán siempre es el primero: der erste März. Se escribe con un punto: 3. Mai. La pregunta: welches Datum ist heute?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "20f6a043d1",
+   "es": "Dices la fecha con un ordinal: der erste, der zweite, der dritte Mai.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "01497719cc",
+   "es": "Preguntas welches Datum ist heute?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "728a33c232",
+   "es": "¿Qué significa «der erste»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a3420268ed",
+   "es": "el segundo",
+   "kinds": [
+    "exercise.option",
+    "exercise.pair"
+   ]
+  },
+  {
+   "id": "55f3da1425",
+   "es": "¿Qué significa «das Datum»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "431729e5eb",
+   "es": "Hoy es el 1 de enero.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Heute ist der erste Januar."
+  },
+  {
+   "id": "7b2c39484a",
+   "es": "Para la fecha se usa el ordinal: der erste, nunca «der eins».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "erste"
+  },
+  {
+   "id": "f9a3615820",
+   "es": "Der Tag, die Tage: el plural lleva -e.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Tage"
+  },
+  {
+   "id": "77ae034a25",
+   "es": "Paul le pregunta la fecha a Anna por la mañana.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u15-datum"
+  },
+  {
+   "id": "28f9a5dedd",
+   "es": "El 3 de octubre.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u15-datum"
+  },
+  {
+   "id": "38ee7f2d87",
+   "es": "El 1 de octubre.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5d903278f5",
+   "es": "El 3 de diciembre.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e40a93c647",
+   "es": "El 3 de agosto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a551e5c38e",
+   "es": "Anna dice «Heute ist der dritte Oktober».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u15-datum"
+  },
+  {
+   "id": "578fcb5fce",
+   "es": "¿Qué descubre Paul?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u15-datum"
+  },
+  {
+   "id": "b168c6150d",
+   "es": "Que hoy no trabaja.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u15-datum"
+  },
+  {
+   "id": "3ecc8bbe54",
+   "es": "Que hoy trabaja mucho.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "81ad07d4e1",
+   "es": "Que hoy es su cumpleaños.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b83c22c70c",
+   "es": "Que mañana es 3 de octubre.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2fc523a9da",
+   "es": "Paul dice «Dann arbeite ich heute nicht!». El 3 de octubre es el Día de la Unidad Alemana, feriado en todo el país.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u15-datum"
+  },
+  {
+   "id": "5fede111b0",
+   "es": "Hoy es el 20 de agosto.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Heute ist der zwanzigste August."
+  },
+  {
+   "id": "659ac26106",
+   "es": "¿Qué fecha es hoy? (Responde que hoy es el 4 de diciembre.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Welches Datum ist heute?"
+  },
+  {
+   "id": "b110beafea",
+   "es": "Wann hast du Geburtstag?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "22364d461b",
+   "es": "Preguntar y decir cuándo es un cumpleaños.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1d792bf827",
+   "es": "En alemán el cumpleaños «se tiene»: wann hast du Geburtstag? (¿cuándo es tu cumpleaños?) — ich habe am dritten Mai Geburtstag. Con un día concreto se usa am y el ordinal termina en -en: am ersten, am dritten, am zwanzigsten. Con el mes solo, im: ich habe im Mai Geburtstag. Para la edad, en cambio, se usa sein: ich bin zwanzig Jahre alt.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "bad714e3d8",
+   "es": "¿Cuándo es tu cumpleaños?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Wann hast du Geburtstag?"
+  },
+  {
+   "id": "f479742253",
+   "es": "Preguntas wann hast du Geburtstag? y respondes ich habe am … Geburtstag.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "95c00e1f54",
+   "es": "Con el día usas am + ordinal en -en (am ersten Mai); con el mes solo, im (im Mai).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "96515792a6",
+   "es": "¿Qué significa «der Geburtstag»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "198197b013",
+   "es": "¿Qué significa «wann hast du Geburtstag?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "77fa72b52e",
+   "es": "¿qué fecha es hoy?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "60997f529e",
+   "es": "Con un día concreto: am dritten Juli. Im va con el mes solo: im Juli.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "am"
+  },
+  {
+   "id": "8e18c078db",
+   "es": "Mi cumpleaños es el 1 de enero.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mein Geburtstag ist am ersten Januar."
+  },
+  {
+   "id": "8769766a4e",
+   "es": "Después de am, el ordinal termina en -en: am ersten.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ersten"
+  },
+  {
+   "id": "b926100d5b",
+   "es": "Lena y Jonas hablan de sus cumpleaños.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u15-geburtstag"
+  },
+  {
+   "id": "8cde60d687",
+   "es": "¿Cuándo es el cumpleaños de Jonas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u15-geburtstag"
+  },
+  {
+   "id": "bac5a4bd55",
+   "es": "El 3 de mayo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u15-geburtstag"
+  },
+  {
+   "id": "6fe00d640b",
+   "es": "El 1 de mayo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7a26ccc7ba",
+   "es": "El 3 de marzo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1a809d492b",
+   "es": "El 1 de diciembre.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0449b6f4d2",
+   "es": "Jonas responde «Am dritten Mai».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u15-geburtstag"
+  },
+  {
+   "id": "20766b57df",
+   "es": "¿Qué descubre Jonas al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u15-geburtstag"
+  },
+  {
+   "id": "a33aa4e7f2",
+   "es": "Que hoy es el cumpleaños de Lena.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u15-geburtstag"
+  },
+  {
+   "id": "c252fa0570",
+   "es": "Que mañana es su cumpleaños.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7fc72aaa2a",
+   "es": "Que Lena cumple en mayo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d86e1e34d2",
+   "es": "Que hoy es 3 de mayo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ad8a79b714",
+   "es": "Lena cumple «am ersten Dezember» y Jonas dice «Das ist heute!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u15-geburtstag"
+  },
+  {
+   "id": "0c76b4433a",
+   "es": "Mi cumpleaños es el 3 de marzo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich habe am dritten März Geburtstag."
+  },
+  {
+   "id": "fde43f873f",
+   "es": "¿Cuándo es tu cumpleaños? (Responde que es el 1 de octubre.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wann hast du Geburtstag?"
+  },
+  {
+   "id": "9e803d7e85",
+   "es": "Alles Gute zum Geburtstag!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "167feedd74",
+   "es": "Felicitar a alguien y repasar fechas y meses.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e949125c36",
+   "es": "Para felicitar: alles Gute zum Geburtstag! (literalmente «todo lo bueno para el cumpleaños»). En Alemania no se felicita antes del día: trae mala suerte. Y en el trabajo, quien cumple años suele llevar la torta para los demás. La fecha se escribe como en español, primero el día y después el mes: 3.5. es el 3 de mayo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5da8803c1f",
+   "es": "Felicitas con alles Gute zum Geburtstag!",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "37d3daba45",
+   "es": "Dices y preguntas fechas con ordinales: am ersten Mai, heute ist der dritte Juli.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7b8c241d71",
+   "es": "Mia le escribe a su abuelo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u15-karte"
+  },
+  {
+   "id": "ceafed26e3",
+   "es": "¿Por qué le escribe Mia a su abuelo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u15-karte"
+  },
+  {
+   "id": "c6abb9a065",
+   "es": "Para desearle feliz cumpleaños.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u15-karte"
+  },
+  {
+   "id": "ac2cd6c2a2",
+   "es": "Para invitarlo a viajar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "131f445e1c",
+   "es": "Para decirle que está enferma.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "307633924c",
+   "es": "Para preguntarle la fecha.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "958611f4ac",
+   "es": "Mia escribe «Alles Gute zum Geburtstag!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u15-karte"
+  },
+  {
+   "id": "72ae364b03",
+   "es": "¿Qué van a hacer el sábado?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u15-karte"
+  },
+  {
+   "id": "da713f9a9e",
+   "es": "Cocinar juntos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u15-karte"
+  },
+  {
+   "id": "2ab214e2dd",
+   "es": "Comer en un restaurante.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "09e519e492",
+   "es": "Ir al cine.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4aceedcd3c",
+   "es": "Nada: Mia trabaja.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b273f395de",
+   "es": "El mensaje dice «Am Samstag kochen wir zusammen».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u15-karte"
+  },
+  {
+   "id": "21a391e679",
+   "es": "¿Qué significa «alles Gute zum Geburtstag»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a27f1c75b6",
+   "es": "muchas gracias",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ced713856b",
+   "es": "¡Feliz cumpleaños!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Alles Gute zum Geburtstag!"
+  },
+  {
+   "id": "9bd0e8b5e2",
+   "es": "Hoy es el 3 de mayo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Heute ist der dritte Mai."
+  },
+  {
+   "id": "93c667168d",
+   "es": "La fecha va con der, porque se refiere a der Tag: der dritte Mai.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "der"
+  },
+  {
+   "id": "90f77674f8",
+   "es": "¡Feliz cumpleaños, Anna!",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Alles Gute zum Geburtstag, Anna!"
+  },
+  {
+   "id": "cefd270276",
+   "es": "¡Hoy es mi cumpleaños! (Felicítalo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Heute habe ich Geburtstag!"
+  }
+ ],
+ "stimuli": {
+  "de.stim.a1-u15-datum": {
+   "setting": "Paul le pregunta la fecha a Anna por la mañana.",
+   "lines": [
+    "Paul: Entschuldigung, welches Datum ist heute?",
+    "Anna: Heute ist der dritte Oktober.",
+    "Paul: Der dritte Oktober? Dann arbeite ich heute nicht!"
+   ]
+  },
+  "de.stim.a1-u15-geburtstag": {
+   "setting": "Lena y Jonas hablan de sus cumpleaños.",
+   "lines": [
+    "Lena: Jonas, wann hast du Geburtstag?",
+    "Jonas: Am dritten Mai. Und du?",
+    "Lena: Im Dezember. Am ersten Dezember.",
+    "Jonas: Am ersten Dezember? Das ist heute!"
+   ]
+  },
+  "de.stim.a1-u15-karte": {
+   "setting": "Mia le escribe a su abuelo.",
+   "lines": [
+    "Hallo, Opa!",
+    "Alles Gute zum Geburtstag!",
+    "Am Samstag kochen wir zusammen.",
+    "Bis Samstag!",
+    "Deine Mia"
+   ]
+  }
+ }
+}

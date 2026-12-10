@@ -1,0 +1,1200 @@
+{
+ "unit": "a2-u01",
+ "level": "A2",
+ "titleTarget": "Das Wochenende",
+ "strings": [
+  {
+   "id": "bfbba2d9bd",
+   "es": "¿Qué hiciste el fin de semana?",
+   "kinds": [
+    "unit.title",
+    "example",
+    "word.example"
+   ],
+   "target": "Das Wochenende"
+  },
+  {
+   "id": "d322b7fe8a",
+   "es": "El Perfekt con haben: habe… gemacht, hast… gegessen. Participios con ge-…-t, ge-…-en y besucht; gestern, letzte Woche, schon y noch nicht.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "4769f79a8d",
+   "es": "Puedes contar qué hiciste ayer o el fin de semana pasado, preguntar qué hizo otra persona y decir si ya hiciste algo o todavía no.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "79a92873c2",
+   "es": "El Perfekt con haben",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "15a5fb845d",
+   "es": "Para contar algo que ya pasó, en la conversación se usa el Perfekt: haben conjugado (habe, hast, hat, haben, habt) + participio. El participio va siempre al final de la frase y haben, en segundo lugar: Gestern habe ich Fußball gespielt. Los verbos regulares hacen el participio con ge- + raíz + -t (spielen → gespielt, kaufen → gekauft, machen → gemacht); si la raíz termina en t, con -et (arbeiten → gearbeitet). Muchos verbos irregulares terminan en -en y a veces cambian la vocal (essen → gegessen, trinken → getrunken, sehen → gesehen). Los verbos que empiezan con be- no llevan ge- (besuchen → besucht). Ojo: ich habe gegessen se traduce casi siempre «comí», no sólo «he comido».",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "e93998a8b5",
+   "es": "Ayer jugué al fútbol.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Gestern habe ich Fußball gespielt."
+  },
+  {
+   "id": "6faaae1cb1",
+   "es": "Todavía no comí.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Ich habe noch nicht gegessen."
+  },
+  {
+   "id": "e3dc8f246e",
+   "es": "hecho",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "gemacht"
+  },
+  {
+   "id": "b3da97b60a",
+   "es": "jugado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "gespielt"
+  },
+  {
+   "id": "1a68d5fd93",
+   "es": "Jugamos al fútbol.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Wir haben Fußball gespielt."
+  },
+  {
+   "id": "22e19cd545",
+   "es": "comprado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "gekauft"
+  },
+  {
+   "id": "17d0a7bf30",
+   "es": "Compré zapatos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich habe Schuhe gekauft."
+  },
+  {
+   "id": "286e75cefe",
+   "es": "trabajado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "gearbeitet"
+  },
+  {
+   "id": "19b45b3da7",
+   "es": "El sábado trabajé.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Am Samstag habe ich gearbeitet."
+  },
+  {
+   "id": "3d3c7c71bd",
+   "es": "cocinado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "gekocht"
+  },
+  {
+   "id": "e4c4a0d6df",
+   "es": "Mi papá cocinó.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mein Vater hat gekocht."
+  },
+  {
+   "id": "ca02844258",
+   "es": "comido",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "gegessen"
+  },
+  {
+   "id": "ee4aef71bd",
+   "es": "Comimos pizza.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Wir haben Pizza gegessen."
+  },
+  {
+   "id": "8548801879",
+   "es": "bebido",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "getrunken"
+  },
+  {
+   "id": "8496761095",
+   "es": "tomado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "getrunken"
+  },
+  {
+   "id": "c8885646fd",
+   "es": "Tomé un té.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich habe einen Tee getrunken."
+  },
+  {
+   "id": "179077dedb",
+   "es": "visto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "gesehen"
+  },
+  {
+   "id": "6b5e0e24c6",
+   "es": "Vi una película.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ich habe einen Film gesehen."
+  },
+  {
+   "id": "46493e8fea",
+   "es": "leído",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "gelesen"
+  },
+  {
+   "id": "a1256c7078",
+   "es": "Leí un libro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich habe ein Buch gelesen."
+  },
+  {
+   "id": "b44a455339",
+   "es": "dormido",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "geschlafen"
+  },
+  {
+   "id": "8b5c8fcae6",
+   "es": "El domingo dormí hasta tarde.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Am Sonntag habe ich lange geschlafen."
+  },
+  {
+   "id": "1e0bc424ac",
+   "es": "visitado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "besucht"
+  },
+  {
+   "id": "858b2953ed",
+   "es": "Visité a mi abuela.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ich habe meine Oma besucht."
+  },
+  {
+   "id": "7fba6b396b",
+   "es": "ayer",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "gestern"
+  },
+  {
+   "id": "c4f5cc9484",
+   "es": "Ayer trabajé.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Gestern habe ich gearbeitet."
+  },
+  {
+   "id": "78a5b38b1e",
+   "es": "pasado (la semana pasada)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "letzte"
+  },
+  {
+   "id": "72f9816af1",
+   "es": "último",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "letzte"
+  },
+  {
+   "id": "c8a29b4b5d",
+   "es": "última",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "letzte"
+  },
+  {
+   "id": "cefa5da5fd",
+   "es": "pasada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "letzte"
+  },
+  {
+   "id": "2bef083bfe",
+   "es": "La semana pasada leí mucho.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Letzte Woche habe ich viel gelesen."
+  },
+  {
+   "id": "6663103a3e",
+   "es": "ya",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "schon"
+  },
+  {
+   "id": "97a1310903",
+   "es": "Ya comí.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich habe schon gegessen."
+  },
+  {
+   "id": "3507791f4a",
+   "es": "todavía no",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "noch nicht"
+  },
+  {
+   "id": "8545a59c5e",
+   "es": "aún no",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "noch nicht"
+  },
+  {
+   "id": "08ebbc0e0d",
+   "es": "Todavía no leí el libro.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ich habe das Buch noch nicht gelesen."
+  },
+  {
+   "id": "1928952311",
+   "es": "la fiesta",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Party"
+  },
+  {
+   "id": "5aeb729e2b",
+   "es": "En la fiesta comimos mucho.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Wir haben auf der Party viel gegessen."
+  },
+  {
+   "id": "c11bacf90c",
+   "es": "Ich habe gespielt",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5e7743169b",
+   "es": "Contar qué hiciste ayer con el Perfekt de verbos regulares.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "149a101859",
+   "es": "Para hablar del pasado en una conversación, el alemán usa el Perfekt: haben + participio. Haben va en segundo lugar y el participio, al final: Gestern habe ich Fußball gespielt. Los verbos regulares forman el participio con ge- + raíz + -t: spielen → gespielt, kaufen → gekauft, machen → gemacht. Aunque se parece a nuestro «he jugado», se traduce como pretérito: ayer jugué.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8f3c637326",
+   "es": "¿Qué hiciste?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Was hast du gemacht?"
+  },
+  {
+   "id": "785448575e",
+   "es": "Cuentas el pasado con haben + participio al final: ich habe gespielt.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b38ff86bcd",
+   "es": "Formas el participio regular con ge- + raíz + -t: gemacht, gekauft.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "be7b88e866",
+   "es": "¿Qué significa «gespielt»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "38d5f91072",
+   "es": "¿Qué significa «gestern»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bf5ac01530",
+   "es": "Compré una chaqueta.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich habe eine Jacke gekauft."
+  },
+  {
+   "id": "61768b6655",
+   "es": "El Perfekt de kaufen va con haben; con ich: ich habe gekauft.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "habe"
+  },
+  {
+   "id": "3010606389",
+   "es": "¿Qué hiciste ayer?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was hast du gestern gemacht?"
+  },
+  {
+   "id": "97ff9c4b36",
+   "es": "El participio va al final: Was hast du gemacht? (machen → gemacht).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "gemacht"
+  },
+  {
+   "id": "e17508f749",
+   "es": "El sábado compré zapatos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Am Samstag habe ich Schuhe gekauft."
+  },
+  {
+   "id": "c38245a88d",
+   "es": "¿Qué compraste ayer? (Responde que compraste un libro.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was hast du gestern gekauft?"
+  },
+  {
+   "id": "5c17d4fff0",
+   "es": "Letzte Woche habe ich gearbeitet",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3e0eb796b5",
+   "es": "Usar participios en -et y sin ge-, y ubicar el pasado con letzte.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e9a1663b46",
+   "es": "Si la raíz termina en t, el participio lleva -et: arbeiten → gearbeitet. Los verbos que empiezan con be- no llevan ge-: besuchen → besucht. Para decir «pasado» se usa letzte, que cambia según el sustantivo: letzte Woche, letzten Samstag, letztes Wochenende. Si la frase empieza con el tiempo, el verbo sigue en segundo lugar: Letzte Woche habe ich gearbeitet.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b934394414",
+   "es": "La semana pasada trabajé mucho.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Letzte Woche habe ich viel gearbeitet."
+  },
+  {
+   "id": "48a5acf0b8",
+   "es": "Formas gearbeitet con -et y besucht sin ge-.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9ba3d388b3",
+   "es": "Dices cuándo pasó con letzte Woche, letzten Samstag o letztes Wochenende.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ffb56d087d",
+   "es": "¿Qué significa «gearbeitet»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a705fc58a2",
+   "es": "¿Qué significa «besucht»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8d13651e23",
+   "es": "Los verbos con be- no llevan ge-: besuchen → besucht.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "besucht"
+  },
+  {
+   "id": "b45e773796",
+   "es": "la semana pasada",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "letzte Woche"
+  },
+  {
+   "id": "d968b25ac4",
+   "es": "Woche es femenino (die Woche): letzte Woche.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "letzte"
+  },
+  {
+   "id": "fa510eeba4",
+   "es": "El domingo visitamos a mi abuela.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Am Sonntag haben wir meine Oma besucht."
+  },
+  {
+   "id": "8b24c06756",
+   "es": "Visitar a alguien es besuchen; el participio es besucht, sin ge-.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "besucht"
+  },
+  {
+   "id": "56f0b80390",
+   "es": "El fin de semana pasado cociné.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Letztes Wochenende habe ich gekocht."
+  },
+  {
+   "id": "fe4dff092b",
+   "es": "Ayer mi mamá cocinó.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Gestern hat meine Mutter gekocht."
+  },
+  {
+   "id": "feef54a4a2",
+   "es": "¿Qué hiciste la semana pasada? (Responde que visitaste a tus padres.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was hast du letzte Woche gemacht?"
+  },
+  {
+   "id": "7aa726d927",
+   "es": "Gegessen und getrunken",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "4b196bbab8",
+   "es": "Contar qué comiste y tomaste con participios irregulares en -en.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "43c7e82d80",
+   "es": "Muchos verbos irregulares hacen el participio con ge- + -en, y a veces cambian la vocal: essen → gegessen, trinken → getrunken. Hay que aprenderlos de a uno, como nuestro «hecho» o «visto». Haben se conjuga con la persona: ich habe, du hast, er hat, wir haben, ihr habt. Die Party es una fiesta entre amigos.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ab38381932",
+   "es": "¿Qué tomaron ustedes?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Was habt ihr getrunken?"
+  },
+  {
+   "id": "48d79e7d6f",
+   "es": "Usas participios irregulares en -en: gegessen, getrunken.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "931f82a68f",
+   "es": "Conjugas haben con cada persona: ich habe, ihr habt, wir haben.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fa26e21ece",
+   "es": "¿Qué significa «gegessen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0bd333e97e",
+   "es": "¿Qué significa «die Party»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "170bb5db96",
+   "es": "Me comí una manzana.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich habe einen Apfel gegessen."
+  },
+  {
+   "id": "7dcac25cc1",
+   "es": "essen (comer) → gegessen; trinken (beber) → getrunken.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "gegessen"
+  },
+  {
+   "id": "09d1b077b6",
+   "es": "¿Qué comieron ustedes?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was habt ihr gegessen?"
+  },
+  {
+   "id": "a9abaa440b",
+   "es": "El lunes, Mia y Jonas hablan del fin de semana.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u1-party"
+  },
+  {
+   "id": "4150950870",
+   "es": "Mia",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.a2-u1-party"
+  },
+  {
+   "id": "e20464fb5d",
+   "es": "¿Qué hizo Jonas el sábado durante el día?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u1-party"
+  },
+  {
+   "id": "c3924a63ab",
+   "es": "Trabajó.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u1-party"
+  },
+  {
+   "id": "e374080f13",
+   "es": "Fue a una fiesta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1e84809b87",
+   "es": "Visitó a su abuela.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1c0b063c10",
+   "es": "Cocinó en casa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1f77b44e1c",
+   "es": "Jonas dice «Am Samstag habe ich gearbeitet»; la fiesta fue a la noche.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u1-party"
+  },
+  {
+   "id": "13d863a43c",
+   "es": "¿Qué comieron y tomaron en la fiesta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u1-party"
+  },
+  {
+   "id": "33c1d3cbaa",
+   "es": "Pizza y jugo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u1-party"
+  },
+  {
+   "id": "cfb5d32b09",
+   "es": "Pan con queso y café.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5aa51dbb2a",
+   "es": "Pizza y té.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "73fd67fb13",
+   "es": "No comieron nada.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "de8d3f831a",
+   "es": "Jonas cuenta: «Wir haben Pizza gegessen und Saft getrunken».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u1-party"
+  },
+  {
+   "id": "87d29ef40a",
+   "es": "En la fiesta comimos pizza.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Auf der Party haben wir Pizza gegessen."
+  },
+  {
+   "id": "4b97b87b8d",
+   "es": "¿Qué tomaste hoy? (Responde que tomaste té.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was hast du heute getrunken?"
+  },
+  {
+   "id": "7c7f4c2c38",
+   "es": "Gesehen, gelesen, geschlafen",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "28b18e99c3",
+   "es": "Contar qué viste, qué leíste y cómo dormiste.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2a0f3344f5",
+   "es": "Otros participios en -en mantienen la vocal: sehen → gesehen, lesen → gelesen, schlafen → geschlafen. Aunque la frase sea larga, el participio va al final: Am Sonntag habe ich lange geschlafen. Nicht va antes del participio: Ich habe nicht gut geschlafen (no dormí bien).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "211dfa758c",
+   "es": "Usas gesehen, gelesen y geschlafen con el participio al final.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "48a2b90e30",
+   "es": "Niegas con nicht antes del participio: ich habe nicht gut geschlafen.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "eab72658f3",
+   "es": "¿Qué significa «gesehen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d207f54adf",
+   "es": "¿Qué significa «geschlafen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7bc47a420c",
+   "es": "¿Leíste el libro?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hast du das Buch gelesen?"
+  },
+  {
+   "id": "58da734df8",
+   "es": "lesen (leer) → gelesen; sehen (ver) → gesehen.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "gelesen"
+  },
+  {
+   "id": "6cb905f601",
+   "es": "Lena cuenta su fin de semana en una red social.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u1-sonntag"
+  },
+  {
+   "id": "83c9240474",
+   "es": "¿Qué hizo Lena el sábado por la noche?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u1-sonntag"
+  },
+  {
+   "id": "214b5136f9",
+   "es": "Vio una película con Paul.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u1-sonntag"
+  },
+  {
+   "id": "986b43aeec",
+   "es": "Leyó un libro sola.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "69a732d722",
+   "es": "Visitó a sus padres.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "53cb2220cf",
+   "es": "Durmió hasta tarde.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e0868a6c06",
+   "es": "Escribe «Am Abend haben Paul und ich zusammen einen Film gesehen».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u1-sonntag"
+  },
+  {
+   "id": "5b9bbdf84a",
+   "es": "¿Quién cocinó el domingo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u1-sonntag"
+  },
+  {
+   "id": "0434c7bf52",
+   "es": "El papá de Lena.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u1-sonntag"
+  },
+  {
+   "id": "50b2715801",
+   "es": "La mamá de Lena.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "662795458c",
+   "es": "Lena visitó a sus padres: «Mein Vater hat gekocht».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u1-sonntag"
+  },
+  {
+   "id": "8352236531",
+   "es": "Ayer vi una película.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Gestern habe ich einen Film gesehen."
+  },
+  {
+   "id": "15e8ba810e",
+   "es": "¿Qué hiciste el domingo? (Responde que leíste un libro.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was hast du am Sonntag gemacht?"
+  },
+  {
+   "id": "dc5efb891d",
+   "es": "Schon oder noch nicht?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "96555ebb21",
+   "es": "Preguntar si alguien ya hizo algo y responder ya o todavía no.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3cdffbc872",
+   "es": "Schon es «ya» y noch nicht, «todavía no». Van antes del participio: Ich habe schon gegessen. Ich habe noch nicht gegessen. Para preguntar, haben va primero: Hast du schon gegessen? En español decimos «¿ya comiste?»; en alemán es el mismo Perfekt de siempre.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ddce8965f5",
+   "es": "¿Ya comiste?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Hast du schon gegessen?"
+  },
+  {
+   "id": "53c4c9c13b",
+   "es": "No, todavía no.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Nein, noch nicht."
+  },
+  {
+   "id": "87815fc65c",
+   "es": "Preguntas con Hast du schon…? y respondes ja, schon o nein, noch nicht.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "37af676fc7",
+   "es": "Pones schon y noch nicht antes del participio.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1fa811064a",
+   "es": "Una mamá habla con su hijo Tim por la noche.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u1-schon"
+  },
+  {
+   "id": "ec0ee8b647",
+   "es": "Mutter",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.a2-u1-schon"
+  },
+  {
+   "id": "a382e6d9db",
+   "es": "¿Qué comió Tim?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u1-schon"
+  },
+  {
+   "id": "a40ccb8907",
+   "es": "Pizza.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ac190c9920",
+   "es": "Una manzana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3a2039672d",
+   "es": "Todavía no comió.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b1e5205268",
+   "es": "Tim responde «Ja, ich habe schon ein Brot mit Käse gegessen».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u1-schon"
+  },
+  {
+   "id": "223b7a418e",
+   "es": "¿Ya leyó Tim el libro?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u1-schon"
+  },
+  {
+   "id": "1a98683567",
+   "es": "No, todavía no: jugó al fútbol con Max.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u1-schon"
+  },
+  {
+   "id": "14c97146a6",
+   "es": "Sí, ya lo leyó.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1d10d7f7f9",
+   "es": "Sí, lo leyó con Max.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d2eda57a2b",
+   "es": "No, durmió toda la tarde.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "924d8b7f27",
+   "es": "Dice «Nein, noch nicht. Ich habe mit Max Fußball gespielt».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u1-schon"
+  },
+  {
+   "id": "4c5b3769db",
+   "es": "¿Qué significa «schon»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5a731a74f9",
+   "es": "¿Qué significa «noch nicht»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "95827848c4",
+   "es": "¿Ya comiste? — Sí, a las doce.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hast du schon gegessen? — Ja, um zwölf Uhr."
+  },
+  {
+   "id": "550f64ee9b",
+   "es": "«¿Ya…?» se pregunta con schon: Hast du schon gegessen?",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "schon"
+  },
+  {
+   "id": "c2cad3f94d",
+   "es": "¿Ya tomaste café? (Responde que sí, que ya tomaste café.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hast du schon Kaffee getrunken?"
+  }
+ ],
+ "stimuli": {
+  "de.stim.a2-u1-party": {
+   "setting": "El lunes, Mia y Jonas hablan del fin de semana.",
+   "lines": [
+    "Mia: Hallo, Jonas! Was hast du am Wochenende gemacht?",
+    "Jonas: Am Samstag habe ich gearbeitet. Aber am Abend hat meine Schwester eine Party gemacht.",
+    "Mia: Schön! Und was habt ihr gegessen?",
+    "Jonas: Wir haben Pizza gegessen und Saft getrunken. Und du?",
+    "Mia: Ich habe nicht viel gemacht. Ich habe zu Hause gekocht und meine Oma besucht."
+   ]
+  },
+  "de.stim.a2-u1-sonntag": {
+   "setting": "Lena cuenta su fin de semana en una red social.",
+   "lines": [
+    "Am Samstag habe ich lange geschlafen.",
+    "Dann habe ich zu Hause ein Buch gelesen.",
+    "Am Abend haben Paul und ich zusammen einen Film gesehen.",
+    "Am Sonntag habe ich meine Eltern besucht. Mein Vater hat gekocht und wir haben zusammen gegessen."
+   ]
+  },
+  "de.stim.a2-u1-schon": {
+   "setting": "Una mamá habla con su hijo Tim por la noche.",
+   "lines": [
+    "Mutter: Tim, es ist schon acht Uhr! Hast du schon gegessen?",
+    "Tim: Ja, ich habe schon ein Brot mit Käse gegessen.",
+    "Mutter: Gut. Und das Buch? Hast du es schon gelesen?",
+    "Tim: Nein, noch nicht. Ich habe mit Max Fußball gespielt.",
+    "Mutter: Tim! Dann jetzt bitte das Buch!"
+   ]
+  }
+ }
+}

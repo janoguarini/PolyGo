@@ -1,0 +1,1303 @@
+{
+ "unit": "a2-u11",
+ "level": "A2",
+ "titleTarget": "Wir treffen uns!",
+ "strings": [
+  {
+   "id": "a097fdffff",
+   "es": "Rutina y relaciones",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Wir treffen uns!"
+  },
+  {
+   "id": "11ca9df177",
+   "es": "Verbos reflexivos (sich freuen, sich treffen, sich ärgern), amigos, vecinos y pareja, y dónde están las cosas: auf, unter, neben, zwischen, hinter.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "869b02436b",
+   "es": "Puedes contar cómo te sientes y con quién te encuentras, hablar de tus amigos, vecinos y pareja, y decir dónde está algo.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "6444f3b21f",
+   "es": "Verbos reflexivos · preposiciones de lugar + dativo",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "874145a933",
+   "es": "Los verbos reflexivos llevan un pronombre, como en español: ich freue mich (me alegro), du freust dich, er / sie freut sich, wir freuen uns. Ojo con las preposiciones: sich freuen auf es esperar con ganas algo que viene; sich freuen über, alegrarse por algo que ya pasó o ya tienes; sich verlieben in es enamorarse «de». Para decir dónde está algo (wo?), auf, unter, neben, zwischen y hinter van con dativo: der / das → dem (auf dem Tisch), die → der (neben der Tür).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "37105b99e1",
+   "es": "Tengo ganas de que llegue el fin de semana.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Ich freue mich auf das Wochenende."
+  },
+  {
+   "id": "b47f519aaa",
+   "es": "Nos encontramos delante del cine.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Wir treffen uns vor dem Kino."
+  },
+  {
+   "id": "8d0f4da6d7",
+   "es": "El celular está sobre la mesa.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Das Handy liegt auf dem Tisch."
+  },
+  {
+   "id": "131c44863c",
+   "es": "alegrarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "sich freuen"
+  },
+  {
+   "id": "e9156eaefb",
+   "es": "estar contento",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sich freuen"
+  },
+  {
+   "id": "2a07a57d2e",
+   "es": "tener ganas",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "sich freuen"
+  },
+  {
+   "id": "4cf3de137d",
+   "es": "encontrarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "sich treffen"
+  },
+  {
+   "id": "5abde01ff9",
+   "es": "verse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sich treffen"
+  },
+  {
+   "id": "5ba749804c",
+   "es": "quedar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sich treffen"
+  },
+  {
+   "id": "4adebce14c",
+   "es": "Nos encontramos a las siete.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Wir treffen uns um sieben Uhr."
+  },
+  {
+   "id": "3fa20de09e",
+   "es": "enamorarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "sich verlieben"
+  },
+  {
+   "id": "45d1d1c511",
+   "es": "Me enamoré de mi vecino.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ich habe mich in meinen Nachbarn verliebt."
+  },
+  {
+   "id": "50a11d1d70",
+   "es": "enojarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "sich ärgern"
+  },
+  {
+   "id": "091c70da96",
+   "es": "enfadarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sich ärgern"
+  },
+  {
+   "id": "09bccca421",
+   "es": "molestarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sich ärgern"
+  },
+  {
+   "id": "2029095b9e",
+   "es": "Se enoja por la lluvia.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Er ärgert sich über den Regen."
+  },
+  {
+   "id": "2afc85ae1b",
+   "es": "descansar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "word.accepted"
+   ],
+   "target": "sich ausruhen"
+  },
+  {
+   "id": "feeae09690",
+   "es": "El domingo descanso.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Am Sonntag ruhe ich mich aus."
+  },
+  {
+   "id": "2c9e378375",
+   "es": "nos",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "uns"
+  },
+  {
+   "id": "2b2136d8d9",
+   "es": "a nosotros",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "uns"
+  },
+  {
+   "id": "5052806b2d",
+   "es": "Tenemos ganas de que llegue la fiesta.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Wir freuen uns auf die Party."
+  },
+  {
+   "id": "21b832be29",
+   "es": "el amigo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "der Freund"
+  },
+  {
+   "id": "bafd91bb7f",
+   "es": "el novio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Freund"
+  },
+  {
+   "id": "46ef479832",
+   "es": "Hoy me encuentro con un amigo.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Heute treffe ich mich mit einem Freund."
+  },
+  {
+   "id": "fbfbd0e042",
+   "es": "Mi vecino es muy amable.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Mein Nachbar ist sehr nett."
+  },
+  {
+   "id": "b37e2bf942",
+   "es": "la relación",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "die Beziehung"
+  },
+  {
+   "id": "d3cb6f47e9",
+   "es": "Estamos en una relación desde hace dos años.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Wir sind seit zwei Jahren in einer Beziehung."
+  },
+  {
+   "id": "5c8b00e993",
+   "es": "casarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "heiraten"
+  },
+  {
+   "id": "3806bc1134",
+   "es": "Queremos casarnos pronto.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Wir möchten bald heiraten."
+  },
+  {
+   "id": "6919d6353a",
+   "es": "sobre",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "auf"
+  },
+  {
+   "id": "7c7227e4e1",
+   "es": "encima de",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "auf"
+  },
+  {
+   "id": "2793fdc348",
+   "es": "debajo de",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "unter"
+  },
+  {
+   "id": "d6f7133401",
+   "es": "bajo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "unter"
+  },
+  {
+   "id": "6ee36a131d",
+   "es": "El gato está debajo de la cama.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Katze ist unter dem Bett."
+  },
+  {
+   "id": "e7d576c962",
+   "es": "al lado de",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "neben"
+  },
+  {
+   "id": "ba7b85f1f1",
+   "es": "junto a",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "neben"
+  },
+  {
+   "id": "1d6476bda1",
+   "es": "La silla está al lado de la puerta.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Der Stuhl ist neben der Tür."
+  },
+  {
+   "id": "5239d9e7ad",
+   "es": "entre",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "zwischen"
+  },
+  {
+   "id": "d14db369e7",
+   "es": "La farmacia está entre el correo y el banco.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Die Apotheke ist zwischen der Post und der Bank."
+  },
+  {
+   "id": "7a52a291d9",
+   "es": "detrás de",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "hinter"
+  },
+  {
+   "id": "698bf17a3d",
+   "es": "El jardín está detrás de la casa.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Der Garten ist hinter dem Haus."
+  },
+  {
+   "id": "c139576c98",
+   "es": "pelearse",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "sich streiten"
+  },
+  {
+   "id": "da85544205",
+   "es": "discutir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sich streiten"
+  },
+  {
+   "id": "219252d166",
+   "es": "Nunca se pelean.",
+   "kinds": [
+    "word.example",
+    "exercise.option"
+   ],
+   "target": "Sie streiten sich nie."
+  },
+  {
+   "id": "f1f805a09b",
+   "es": "Ich freue mich!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b6e65970c8",
+   "es": "Decir qué te alegra y qué te enoja con verbos reflexivos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6ec5ccf4bc",
+   "es": "Sich freuen (alegrarse) y sich ärgern (enojarse) llevan pronombre, como en español: ich freue mich, du freust dich, er / sie freut sich, wir freuen uns. Con auf hablas de algo que viene y esperas con ganas (ich freue mich auf das Wochenende); con über, de algo que ya pasó o ya tienes (ich freue mich über das Geschenk). Sich ärgern über es enojarse por algo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "086ae89fa7",
+   "es": "Usas mich, dich, sich y uns con los verbos reflexivos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "70ea811f40",
+   "es": "Distingues sich freuen auf (lo que viene) de sich freuen über (lo que ya pasó).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d37b20dd9c",
+   "es": "¿Qué significa «sich freuen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cea25f45f5",
+   "es": "¿Qué significa «sich ärgern»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e5b6405fd6",
+   "es": "me alegro",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "ich freue mich"
+  },
+  {
+   "id": "fbbbfe8055",
+   "es": "te alegras",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "du freust dich"
+  },
+  {
+   "id": "418b96f0d3",
+   "es": "nos alegramos",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "wir freuen uns"
+  },
+  {
+   "id": "d9b7221295",
+   "es": "se enoja",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "er ärgert sich"
+  },
+  {
+   "id": "dd58401af9",
+   "es": "Con wir, el pronombre reflexivo es uns.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "uns"
+  },
+  {
+   "id": "07b47d6b8a",
+   "es": "Me alegra el regalo. ¡Gracias!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich freue mich über das Geschenk. Danke!"
+  },
+  {
+   "id": "bc9f43f98e",
+   "es": "El regalo ya está aquí: sich freuen über. Con auf se habla de algo que todavía viene.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "über"
+  },
+  {
+   "id": "6dcf8c4802",
+   "es": "¿Tienes ganas de que lleguen las vacaciones?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Freust du dich auf den Urlaub?"
+  },
+  {
+   "id": "d327e27567",
+   "es": "Con du, el pronombre reflexivo es dich.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dich"
+  },
+  {
+   "id": "eec275164d",
+   "es": "¿Te enojas a menudo? (Responde que no, que nunca te enojas.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ärgerst du dich oft?"
+  },
+  {
+   "id": "d05ce61742",
+   "es": "Wir treffen uns",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1ac62765b2",
+   "es": "Quedar con alguien y decir cuándo descansas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d220363a1b",
+   "es": "Sich treffen es encontrarse con alguien: wir treffen uns um sieben (nos encontramos a las siete), ich treffe mich mit Lena. Con er / sie cambia la vocal: er trifft sich. Sich ausruhen (descansar) es separable: ich ruhe mich aus, con aus al final. Ojo: mein Freund suele ser «mi novio»; para «un amigo» se dice ein Freund (von mir).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d5b522a063",
+   "es": "Quedas con alguien con sich treffen (mit + persona).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5ffb8a421b",
+   "es": "Dices que descansas con ich ruhe mich aus, con aus al final.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d453e6d054",
+   "es": "¿Qué significa «sich treffen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e1c897620b",
+   "es": "¿Qué significa «sich ausruhen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fdbfa5d482",
+   "es": "¿Qué significa «der Freund»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0f6a013237",
+   "es": "Der Freund es el amigo, pero mein Freund suele entenderse como «mi novio». Un amigo: ein Freund von mir.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "der Freund"
+  },
+  {
+   "id": "314b495165",
+   "es": "Sich ausruhen es separable: ruhe va en segundo lugar y aus, al final.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "aus"
+  },
+  {
+   "id": "db57ff15bf",
+   "es": "Ella se encuentra a menudo con su hermana.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sie trifft sich oft mit ihrer Schwester."
+  },
+  {
+   "id": "7f1720e7f9",
+   "es": "Con er / sie, treffen cambia la vocal: sie trifft.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "trifft"
+  },
+  {
+   "id": "91770d5dbc",
+   "es": "Lena llama a su amigo Jonas para el fin de semana.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u11-treffen"
+  },
+  {
+   "id": "111a407525",
+   "es": "¿Dónde se encuentran el sábado?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u11-treffen"
+  },
+  {
+   "id": "3b8f1d4be1",
+   "es": "Delante del cine.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u11-treffen"
+  },
+  {
+   "id": "a7b05b4900",
+   "es": "En el parque.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9c6b713a75",
+   "es": "En casa de Lena.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "da452624f9",
+   "es": "En la estación.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "30114b7268",
+   "es": "Lena dice «Wir treffen uns mit Mia und Tom vor dem Kino».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u11-treffen"
+  },
+  {
+   "id": "ea44ff938b",
+   "es": "¿Qué hace Jonas el domingo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u11-treffen"
+  },
+  {
+   "id": "b7106aeec5",
+   "es": "Descansa, porque está muy cansado.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u11-treffen"
+  },
+  {
+   "id": "f485ddcb94",
+   "es": "Se encuentra con Mia y Tom.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7dcc216fe3",
+   "es": "Va al cine con Lena.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "420c8975cc",
+   "es": "Jonas responde «Am Sonntag ruhe ich mich aus. Ich bin sehr müde».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u11-treffen"
+  },
+  {
+   "id": "4fc539a617",
+   "es": "¿Tienes tiempo el domingo? (Responde que no, que el domingo descansas.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hast du am Sonntag Zeit?"
+  },
+  {
+   "id": "95403ed3c5",
+   "es": "Freunde, Nachbarn, Liebe",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6b756b2633",
+   "es": "Hablar de vecinos y de la pareja: enamorarse, pelearse, casarse.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "cf8150f62b",
+   "es": "Der Nachbar es el vecino; la vecina, die Nachbarin. Para la pareja: die Beziehung (la relación), sich verlieben in (enamorarse de: en alemán se dice in, no von), sich streiten (pelearse) y heiraten (casarse), que no es reflexivo: wir möchten heiraten. En pasado: wir haben uns gestritten.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7cb1f334b4",
+   "es": "Hablas de tu pareja con Beziehung, sich verlieben in y heiraten.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "552dad663c",
+   "es": "Cuentas una pelea con sich streiten: wir haben uns gestritten.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9063875cb9",
+   "es": "¿Qué significa «der Nachbar»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "45b95e0dd9",
+   "es": "Me enamoré de mi compañero de trabajo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich habe mich in meinen Kollegen verliebt."
+  },
+  {
+   "id": "907f5365b8",
+   "es": "Sich verlieben in + acusativo: donde el español dice «de», el alemán dice in.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "in"
+  },
+  {
+   "id": "825ba15dbd",
+   "es": "Paul y Emma nunca se pelean.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Paul und Emma streiten sich nie."
+  },
+  {
+   "id": "077781a67c",
+   "es": "Con sie (ellos), el pronombre reflexivo es sich.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sich"
+  },
+  {
+   "id": "a279f3b996",
+   "es": "Ayer nos peleamos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wir haben uns gestern gestritten."
+  },
+  {
+   "id": "d1e1c93025",
+   "es": "Sara escribe en una red social sobre sus vecinos y su novio.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u11-nachbarn"
+  },
+  {
+   "id": "142ad814a3",
+   "es": "¿Cómo es la relación de Paul y Emma?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u11-nachbarn"
+  },
+  {
+   "id": "0ce9e54e1b",
+   "es": "Muy buena: nunca se pelean y cocinan juntos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u11-nachbarn"
+  },
+  {
+   "id": "5486c4a0b7",
+   "es": "Se pelean a menudo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6a8dea84ac",
+   "es": "Se casan este año.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "93bb2a964c",
+   "es": "No se conocen bien.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "782942e142",
+   "es": "Sara escribe «Sie streiten sich nie und sie kochen oft zusammen».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u11-nachbarn"
+  },
+  {
+   "id": "53eef6ed00",
+   "es": "¿Qué cuenta Sara de ella y su novio Tom?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u11-nachbarn"
+  },
+  {
+   "id": "638928d509",
+   "es": "Se pelean a menudo, pero juntos son muy felices.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u11-nachbarn"
+  },
+  {
+   "id": "50b01d7c8d",
+   "es": "Están casados desde hace diez años.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "239274a77a",
+   "es": "Viven en otra ciudad.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5e0afaf399",
+   "es": "Escribe «Mein Freund Tom und ich streiten uns oft. Aber zusammen sind wir sehr glücklich!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u11-nachbarn"
+  },
+  {
+   "id": "69c93511b4",
+   "es": "¿Están casados? (Responde que no, pero que quieren casarse pronto.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Seid ihr verheiratet?"
+  },
+  {
+   "id": "622c36179a",
+   "es": "Auf, unter, neben",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a7471acdc4",
+   "es": "Decir dónde está algo con auf, unter y neben + dativo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "04e6bd3d43",
+   "es": "A la pregunta wo? (¿dónde?), auf (sobre), unter (debajo de) y neben (al lado de) van con dativo: der Tisch → auf dem Tisch, das Bett → unter dem Bett, die Tür → neben der Tür. Para objetos acostados se usa mucho liegen: das Handy liegt auf dem Tisch. Donde el español dice «en la mesa», el alemán precisa: auf dem Tisch.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b51084e58c",
+   "es": "Dices dónde está algo con auf, unter y neben.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "baa18149d8",
+   "es": "Después de estas preposiciones, der y das pasan a dem, y die a der.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "93c24e48ac",
+   "es": "¿Qué significa «unter»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bc3a8cd950",
+   "es": "¿Qué significa «neben»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "eae9aa98e9",
+   "es": "sobre la mesa",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "auf dem Tisch"
+  },
+  {
+   "id": "fbf5bcb7d4",
+   "es": "debajo de la cama",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "unter dem Bett"
+  },
+  {
+   "id": "13e6b9c912",
+   "es": "al lado de la puerta",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "neben der Tür"
+  },
+  {
+   "id": "6cf1cded08",
+   "es": "en la calle",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "auf der Straße"
+  },
+  {
+   "id": "1d76422003",
+   "es": "El gato duerme debajo de la cama.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Die Katze schläft unter dem Bett."
+  },
+  {
+   "id": "d5f279287c",
+   "es": "Die Tür es femenino: en dativo, die pasa a der (neben der Tür).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "der"
+  },
+  {
+   "id": "634a3889f7",
+   "es": "El libro está sobre la silla.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Das Buch liegt auf dem Stuhl."
+  },
+  {
+   "id": "d859a87e94",
+   "es": "Der Stuhl es masculino: en dativo, der pasa a dem (auf dem Stuhl).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dem"
+  },
+  {
+   "id": "037a086b8d",
+   "es": "La panadería está al lado del banco.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Die Bäckerei ist neben der Bank."
+  },
+  {
+   "id": "dad7a1029c",
+   "es": "¿Dónde está el gato? (Responde que está debajo de la cama.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wo ist die Katze?"
+  },
+  {
+   "id": "faab0deddb",
+   "es": "Zwischen und hinter",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5817b80325",
+   "es": "Ubicar cosas y lugares con zwischen y hinter, y repasar la unidad.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4ef136cc9a",
+   "es": "Zwischen es entre: zwischen der Post und der Bank. Hinter es detrás de: hinter dem Haus. Lo contrario de hinter es vor (delante de): vor dem Kino. Como auf, unter y neben, a la pregunta wo? van con dativo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "77e2cec667",
+   "es": "Ubicas algo entre dos cosas con zwischen y detrás con hinter.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b0ac43465b",
+   "es": "Combinas los verbos reflexivos y las preposiciones de lugar en una conversación.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a3bf29854a",
+   "es": "Tom tiene que salir y no encuentra la llave. Mia lo ayuda.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u11-schluessel"
+  },
+  {
+   "id": "81f3bf42a9",
+   "es": "Tom",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.a2-u11-schluessel"
+  },
+  {
+   "id": "b048eb2ff1",
+   "es": "¿Dónde estaba la llave?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u11-schluessel"
+  },
+  {
+   "id": "a918d8ecec",
+   "es": "Entre el celular y el bolso.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u11-schluessel"
+  },
+  {
+   "id": "403d27c31f",
+   "es": "Sobre la mesa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e8342cc422",
+   "es": "Debajo de la cama.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f4cddc7705",
+   "es": "Detrás de la puerta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6a17173360",
+   "es": "Mia dice «Hier ist er, zwischen dem Handy und der Tasche!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u11-schluessel"
+  },
+  {
+   "id": "19c4fa7884",
+   "es": "¿Cómo se siente Tom mientras busca la llave?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u11-schluessel"
+  },
+  {
+   "id": "60fffc1790",
+   "es": "Enojado, porque tiene que irse ya.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u11-schluessel"
+  },
+  {
+   "id": "7fc33efc6e",
+   "es": "Contento, porque se va de vacaciones.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fb74a1f0bb",
+   "es": "Cansado, porque quiere descansar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5db2c8d100",
+   "es": "Tranquilo: no tiene prisa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c4a1519950",
+   "es": "Tom dice «Ich muss jetzt gehen!» y «Ich ärgere mich so!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u11-schluessel"
+  },
+  {
+   "id": "cfe60e78a0",
+   "es": "¿Qué significa «zwischen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9c93e15f0b",
+   "es": "¿Qué significa «hinter»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "023086d88b",
+   "es": "delante de",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3ea2bff62e",
+   "es": "Hinter es detrás de; delante de se dice vor.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "hinter"
+  },
+  {
+   "id": "45671ecb47",
+   "es": "Detrás de la estación hay un parque.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hinter dem Bahnhof gibt es einen Park."
+  },
+  {
+   "id": "64b971f52f",
+   "es": "Der Bahnhof es masculino: en dativo, hinter dem Bahnhof.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dem"
+  },
+  {
+   "id": "8d9bd2e424",
+   "es": "Nos encontramos detrás del cine.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wir treffen uns hinter dem Kino."
+  },
+  {
+   "id": "e749691051",
+   "es": "La cama está entre la ventana y la puerta.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Das Bett ist zwischen dem Fenster und der Tür."
+  },
+  {
+   "id": "9788c22154",
+   "es": "Nos encontramos detrás de la estación.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Wir treffen uns hinter dem Bahnhof."
+  }
+ ],
+ "stimuli": {
+  "de.stim.a2-u11-treffen": {
+   "setting": "Lena llama a su amigo Jonas para el fin de semana.",
+   "lines": [
+    "Lena: Hallo, Jonas! Hast du am Samstag Zeit?",
+    "Jonas: Ja. Am Samstag muss ich nicht arbeiten.",
+    "Lena: Schön! Wir treffen uns mit Mia und Tom vor dem Kino.",
+    "Jonas: Um wie viel Uhr?",
+    "Lena: Um sieben. Und am Sonntag? Hast du dann auch Zeit?",
+    "Jonas: Nein, am Sonntag ruhe ich mich aus. Ich bin sehr müde."
+   ]
+  },
+  "de.stim.a2-u11-nachbarn": {
+   "setting": "Sara escribe en una red social sobre sus vecinos y su novio.",
+   "lines": [
+    "Ich wohne seit drei Jahren in Berlin.",
+    "Meine Nachbarn heißen Paul und Emma. Sie sind seit zehn Jahren verheiratet.",
+    "Sie streiten sich nie und sie kochen oft zusammen. Das ist schön!",
+    "Mein Freund Tom und ich streiten uns oft. Aber zusammen sind wir sehr glücklich!"
+   ]
+  },
+  "de.stim.a2-u11-schluessel": {
+   "setting": "Tom tiene que salir y no encuentra la llave. Mia lo ayuda.",
+   "lines": [
+    "Tom: Mia, wo ist mein Schlüssel? Ich muss jetzt gehen!",
+    "Mia: Ist er auf dem Tisch?",
+    "Tom: Nein, auf dem Tisch ist er nicht.",
+    "Mia: Und unter dem Bett? Oder hinter der Tür?",
+    "Tom: Nein! Ich ärgere mich so!",
+    "Mia: Ärgere dich nicht. Hier ist er, zwischen dem Handy und der Tasche!",
+    "Tom: Danke, Mia!"
+   ]
+  }
+ }
+}

@@ -1,0 +1,1623 @@
+{
+ "unit": "b1-u07",
+ "level": "B1",
+ "titleTarget": "Gesund leben",
+ "strings": [
+  {
+   "id": "5839914705",
+   "es": "Salud y bienestar",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Gesund leben"
+  },
+  {
+   "id": "2263e1083b",
+   "es": "Alimentación, ejercicio, sueño y hábitos; el consultorio y la Krankenkasse. La voz pasiva en presente (wird untersucht), man sollte y je … desto.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "39aff8354c",
+   "es": "Puedes hablar de tu alimentación, tu sueño y tus hábitos, entender lo que pasa en el consultorio y dar consejos de salud.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "1db94eaba2",
+   "es": "Passiv (wird untersucht) · man sollte · je … desto",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "c0aba1d636",
+   "es": "La voz pasiva cuenta lo que se hace sin decir quién lo hace: werden conjugado + participio al final (das Bein wird untersucht, die Tabletten werden bezahlt). Si quieres decir quién, usas von + dativo: von der Ärztin. En español solemos decir «se examina» o «lo examinan»; en alemán la pasiva es mucho más frecuente. Para consejos generales: man sollte + infinitivo al final (habría que, uno debería). Je … desto es «cuanto más…, más…»: después de je el verbo va al final; después de desto + comparativo, el verbo va justo después.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "8278f6b3bb",
+   "es": "En el consultorio examinan la pierna.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "In der Praxis wird das Bein untersucht."
+  },
+  {
+   "id": "175d88beb3",
+   "es": "Habría que tomar suficiente agua todos los días.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Man sollte jeden Tag ausreichend Wasser trinken."
+  },
+  {
+   "id": "af517c4d97",
+   "es": "Cuanto más me muevo, mejor duermo.",
+   "kinds": [
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Je mehr ich mich bewege, desto besser schlafe ich."
+  },
+  {
+   "id": "6f9f3ea63e",
+   "es": "la alimentación",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Ernährung"
+  },
+  {
+   "id": "1698619adb",
+   "es": "Una alimentación sana es muy importante.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eine gesunde Ernährung ist sehr wichtig."
+  },
+  {
+   "id": "68982918bb",
+   "es": "alimentarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "sich ernähren"
+  },
+  {
+   "id": "f6bf3418b6",
+   "es": "nutrirse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sich ernähren"
+  },
+  {
+   "id": "2d775a4503",
+   "es": "Me alimento de forma sana: mucha fruta y verdura.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ich ernähre mich gesund: viel Obst und Gemüse."
+  },
+  {
+   "id": "8654ac95fc",
+   "es": "moverse",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "sich bewegen"
+  },
+  {
+   "id": "556bdeaced",
+   "es": "hacer ejercicio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sich bewegen"
+  },
+  {
+   "id": "38b3b62ff9",
+   "es": "Deberías moverte más.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Du solltest dich mehr bewegen."
+  },
+  {
+   "id": "35334697ca",
+   "es": "el ejercicio físico",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "die Bewegung"
+  },
+  {
+   "id": "82bddee146",
+   "es": "el movimiento",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Bewegung"
+  },
+  {
+   "id": "2de109df69",
+   "es": "la actividad física",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Bewegung"
+  },
+  {
+   "id": "68d8d57279",
+   "es": "Una hora de ejercicio físico al día es sano.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eine Stunde Bewegung am Tag ist gesund."
+  },
+  {
+   "id": "29a8b25521",
+   "es": "relajarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "sich entspannen"
+  },
+  {
+   "id": "2232b676c9",
+   "es": "El fin de semana me relajo en el parque.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Am Wochenende entspanne ich mich im Park."
+  },
+  {
+   "id": "ba9f778f59",
+   "es": "el descanso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Schlaf"
+  },
+  {
+   "id": "7f06f1e4d4",
+   "es": "el dormir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Schlaf"
+  },
+  {
+   "id": "00b26a2fdf",
+   "es": "Necesito ocho horas de sueño.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Ich brauche acht Stunden Schlaf."
+  },
+  {
+   "id": "fa39b5c2b6",
+   "es": "suficiente",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ausreichend"
+  },
+  {
+   "id": "077e2e7eb9",
+   "es": "lo suficiente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ausreichend"
+  },
+  {
+   "id": "0f36fb655e",
+   "es": "¿Tomas suficiente agua?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Trinkst du ausreichend Wasser?"
+  },
+  {
+   "id": "e04f59f2bc",
+   "es": "bajar de peso",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "abnehmen"
+  },
+  {
+   "id": "a021e1c974",
+   "es": "adelgazar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "abnehmen"
+  },
+  {
+   "id": "49a1b79ad5",
+   "es": "Quiero bajar cinco kilos.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Ich möchte fünf Kilo abnehmen."
+  },
+  {
+   "id": "8568a24d23",
+   "es": "subir de peso",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "zunehmen"
+  },
+  {
+   "id": "6389d3c580",
+   "es": "engordar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "zunehmen"
+  },
+  {
+   "id": "db8eae96d8",
+   "es": "aumentar de peso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "zunehmen"
+  },
+  {
+   "id": "c2a329a846",
+   "es": "En invierno siempre subo un poco de peso.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Im Winter nehme ich immer ein bisschen zu."
+  },
+  {
+   "id": "df5ebd5c4a",
+   "es": "el peso",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Gewicht"
+  },
+  {
+   "id": "78c44cb913",
+   "es": "Mi peso es un poco alto.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mein Gewicht ist ein bisschen zu hoch."
+  },
+  {
+   "id": "2e9857ccab",
+   "es": "el consultorio",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Praxis"
+  },
+  {
+   "id": "8f9bda898e",
+   "es": "la consulta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Praxis"
+  },
+  {
+   "id": "ec42cc6123",
+   "es": "el consultorio médico",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Praxis"
+  },
+  {
+   "id": "e0e0f0c5e8",
+   "es": "El consultorio del Dr. Brandt está al lado de la farmacia.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Praxis von Dr. Brandt ist neben der Apotheke."
+  },
+  {
+   "id": "b497b42943",
+   "es": "el seguro médico",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "die Krankenkasse"
+  },
+  {
+   "id": "e3aaab5f18",
+   "es": "el seguro de salud",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Krankenkasse"
+  },
+  {
+   "id": "599c828976",
+   "es": "la obra social",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Krankenkasse"
+  },
+  {
+   "id": "858a99237c",
+   "es": "El seguro médico paga los medicamentos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Krankenkasse zahlt die Medikamente."
+  },
+  {
+   "id": "7613a8e1a2",
+   "es": "la receta",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Rezept"
+  },
+  {
+   "id": "039c2b807a",
+   "es": "la receta médica",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "das Rezept"
+  },
+  {
+   "id": "2274a4e1e5",
+   "es": "Con la receta voy a la farmacia.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mit dem Rezept gehe ich in die Apotheke."
+  },
+  {
+   "id": "3f54db43c7",
+   "es": "examinar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "untersuchen"
+  },
+  {
+   "id": "6ec97b7121",
+   "es": "revisar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "untersuchen"
+  },
+  {
+   "id": "5446f2204c",
+   "es": "hacer un chequeo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "untersuchen"
+  },
+  {
+   "id": "5758c7382d",
+   "es": "La médica me examina la pierna.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Ärztin untersucht mein Bein."
+  },
+  {
+   "id": "1aeebf16eb",
+   "es": "cuanto",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "je"
+  },
+  {
+   "id": "84eef3c667",
+   "es": "cuanto más",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je"
+  },
+  {
+   "id": "9e5a95fea1",
+   "es": "Cuanto más duermo, mejor me siento.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Je mehr ich schlafe, desto besser geht es mir."
+  },
+  {
+   "id": "96dffc0734",
+   "es": "tanto",
+   "kinds": [
+    "word.translation",
+    "word.accepted"
+   ],
+   "target": "desto"
+  },
+  {
+   "id": "d4dfbc8fd9",
+   "es": "tanto más",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "desto"
+  },
+  {
+   "id": "43bb8d0c2a",
+   "es": "Cuanto más temprano me acuesto, mejor duermo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je früher ich ins Bett gehe, desto besser schlafe ich."
+  },
+  {
+   "id": "91d65bdbfb",
+   "es": "el hábito",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Gewohnheit"
+  },
+  {
+   "id": "1b3ca3094a",
+   "es": "El café a la mañana es un viejo hábito mío.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Kaffee am Morgen ist eine alte Gewohnheit von mir."
+  },
+  {
+   "id": "03af5fdf9c",
+   "es": "Gesund essen",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b74f650b83",
+   "es": "Hablar de tu alimentación y de tu peso.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "78b03472b5",
+   "es": "Die Ernährung es la alimentación; sich ernähren (alimentarse) es reflexivo: ich ernähre mich, du ernährst dich, er ernährt sich. Abnehmen (bajar de peso) y zunehmen (subir de peso) son separables: ich nehme ab, er nimmt zu; en Perfekt, ich habe abgenommen. Das Gewicht es el peso, y se mide en Kilo (fünf Kilo, sin plural).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "869cf7047c",
+   "es": "Me alimento de forma sana.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich ernähre mich gesund."
+  },
+  {
+   "id": "086d48e227",
+   "es": "En invierno subo un poco de peso.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Im Winter nehme ich ein bisschen zu."
+  },
+  {
+   "id": "43c672c93c",
+   "es": "Hablas de tu alimentación con die Ernährung y sich ernähren.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "837d08b9c1",
+   "es": "Dices que bajas o subes de peso con abnehmen y zunehmen (ich nehme ab).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1cbcbf10f4",
+   "es": "¿Qué significa «die Ernährung»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5c4f73e41d",
+   "es": "¿Qué significa «abnehmen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8e9f5bd33b",
+   "es": "Con ich, el pronombre reflexivo es mich: ich ernähre mich.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mich"
+  },
+  {
+   "id": "40f3604d38",
+   "es": "Zunehmen (subir de peso) es separable: el zu va al final (ich nehme … zu). Con ab sería bajar de peso.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zu"
+  },
+  {
+   "id": "5e719b7a4e",
+   "es": "Tobias escribe en un foro de salud de Stuttgart.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u7-forum"
+  },
+  {
+   "id": "6f536ce796",
+   "es": "¿Por qué Tobias cambió su alimentación?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u7-forum"
+  },
+  {
+   "id": "11edf92a11",
+   "es": "Porque su médica le dijo que comiera más sano.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u7-forum"
+  },
+  {
+   "id": "c7babc7459",
+   "es": "Porque quería correr una maratón.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5a565c9985",
+   "es": "Porque su novia no come carne.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "16062389d1",
+   "es": "Escribe «Meine Ärztin hat gesagt, ich sollte mich gesünder ernähren».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u7-forum"
+  },
+  {
+   "id": "fb370c008c",
+   "es": "¿Cuánto peso bajó Tobias hasta ahora?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u7-forum"
+  },
+  {
+   "id": "d28d63ca36",
+   "es": "Seis kilos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u7-forum"
+  },
+  {
+   "id": "7bf3aa150a",
+   "es": "Diez kilos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e5c699e8a5",
+   "es": "Cinco kilos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6b0e6da1a7",
+   "es": "Nada: el fin de semana come pizza.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ac85e30dd5",
+   "es": "Tenía diez kilos de más y escribe «Ich habe schon sechs Kilo abgenommen!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u7-forum"
+  },
+  {
+   "id": "b956ccf474",
+   "es": "¿Cómo te alimentas? (Responde que te alimentas de forma muy sana.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wie ernährst du dich?"
+  },
+  {
+   "id": "0ceb85c909",
+   "es": "Bewegung und Schlaf",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6a7e015d01",
+   "es": "Hablar de ejercicio, descanso y sueño.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5424008b22",
+   "es": "Sich bewegen (moverse, hacer actividad física) y sich entspannen (relajarse) son reflexivos, como sich ernähren: ich bewege mich, du entspannst dich. Die Bewegung es el ejercicio físico, y der Schlaf, el sueño como descanso (un sueño que tienes de noche es der Traum). Ausreichend significa suficiente: ausreichend Schlaf, ausreichend Wasser.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6d236ad5bd",
+   "es": "Me muevo una hora todos los días.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich bewege mich jeden Tag eine Stunde."
+  },
+  {
+   "id": "a58c36d5e9",
+   "es": "A la noche me relajo con música.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Abends entspanne ich mich mit Musik."
+  },
+  {
+   "id": "f7ee8cde7a",
+   "es": "Hablas de ejercicio y descanso con sich bewegen, sich entspannen y die Bewegung.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4f7660ccc1",
+   "es": "Dices si algo alcanza con ausreichend (ausreichend Schlaf).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a10769b1ff",
+   "es": "¿Qué significa «sich entspannen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "164fe3bcd4",
+   "es": "¿Qué significa «ausreichend»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "667937c3e7",
+   "es": "regular",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "76356b8677",
+   "es": "Después del trabajo me relajo en el parque.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Nach der Arbeit entspanne ich mich im Park."
+  },
+  {
+   "id": "473e5872c3",
+   "es": "Sich entspannen es reflexivo: ich entspanne mich, du entspannst dich.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mich"
+  },
+  {
+   "id": "13b3e17adf",
+   "es": "Duermo sólo cinco horas. No es suficiente.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich schlafe nur fünf Stunden. Das ist nicht ausreichend."
+  },
+  {
+   "id": "6c6f16f188",
+   "es": "En una oficina de Zúrich, Ben habla con su colega Nina, que duerme mal.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u7-schlaf"
+  },
+  {
+   "id": "ebe3cd72b7",
+   "es": "¿Por qué Nina está tan cansada?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u7-schlaf"
+  },
+  {
+   "id": "d7433c1c25",
+   "es": "Porque hace semanas que duerme sólo cuatro o cinco horas.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u7-schlaf"
+  },
+  {
+   "id": "b6e813cbbe",
+   "es": "Porque trabaja de noche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "70f2769c54",
+   "es": "Porque va al trabajo en bicicleta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8f6188ee37",
+   "es": "Nina dice «Ich schlafe seit Wochen schlecht. Nur vier oder fünf Stunden pro Nacht», y Ben responde que no es suficiente.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u7-schlaf"
+  },
+  {
+   "id": "7f30a3ac72",
+   "es": "¿Qué hace Ben para moverse más?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u7-schlaf"
+  },
+  {
+   "id": "e613093a50",
+   "es": "Va al trabajo en bicicleta todos los días.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u7-schlaf"
+  },
+  {
+   "id": "2ac698d705",
+   "es": "Juega al fútbol los sábados.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ab6339f29c",
+   "es": "Nada en el lago.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "21250e2598",
+   "es": "Mira películas en el celular.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8020c3b88e",
+   "es": "Ben cuenta «Ich fahre jeden Tag mit dem Fahrrad zur Arbeit. Das ist gut für den Schlaf!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u7-schlaf"
+  },
+  {
+   "id": "4243b8f614",
+   "es": "¿Qué haces cuando estás estresado? (Responde que te relajas con música.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was machst du, wenn du gestresst bist?"
+  },
+  {
+   "id": "0d9a6db048",
+   "es": "In der Praxis",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "da943b141a",
+   "es": "Entender lo que pasa en el consultorio con la voz pasiva.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "388c24af47",
+   "es": "La voz pasiva (das Passiv) cuenta lo que se hace sin decir quién lo hace: werden conjugado + participio al final. Das Bein wird untersucht (examinan la pierna); die Tabletten werden bezahlt (se pagan las pastillas). Para decir quién lo hace: von + dativo (von der Ärztin, von der Krankenkasse). Los verbos con prefijo inseparable no llevan ge- en el participio: untersucht, verschrieben.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8cda0092ab",
+   "es": "Las pastillas las paga el seguro médico.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Die Tabletten werden von der Krankenkasse bezahlt."
+  },
+  {
+   "id": "55ce1eaba1",
+   "es": "Usas la pasiva: werden + participio al final (wird untersucht, werden bezahlt).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9af12d96cd",
+   "es": "Te manejas en el consultorio: der Termin, das Rezept, die Krankenkasse.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "25749e4a67",
+   "es": "¿Qué significa «die Praxis»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f28932b561",
+   "es": "¿Qué significa «Das Bein wird untersucht.»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2c0c8d093e",
+   "es": "Examinan la pierna.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "Das Bein wird untersucht."
+  },
+  {
+   "id": "8bdd7cfd83",
+   "es": "Examino la pierna.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a2cdf093ff",
+   "es": "Examinaron la pierna.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "63a01e0e64",
+   "es": "Voy a examinar la pierna.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4def884bb2",
+   "es": "Wird + participio (untersucht) es la pasiva en presente: alguien examina la pierna ahora.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Das Bein wird untersucht."
+  },
+  {
+   "id": "fad420c387",
+   "es": "El sujeto es singular (das Bein): wird + participio al final.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "wird"
+  },
+  {
+   "id": "abcf130143",
+   "es": "Los medicamentos los paga el seguro médico.",
+   "kinds": [
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Die Medikamente werden von der Krankenkasse bezahlt."
+  },
+  {
+   "id": "1bb44fc2e0",
+   "es": "El sujeto es plural (die Medikamente): werden + participio al final.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "werden"
+  },
+  {
+   "id": "ea314fbd74",
+   "es": "Laura llega a un consultorio de Hamburgo: primero habla con la recepcionista y después con la médica.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u7-praxis"
+  },
+  {
+   "id": "cad54955cd",
+   "es": "Frau Keller",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.b1-u7-praxis"
+  },
+  {
+   "id": "f0b8649dbd",
+   "es": "Laura",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.b1-u7-praxis"
+  },
+  {
+   "id": "f73a8f4aa4",
+   "es": "Dr. Brandt",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.b1-u7-praxis"
+  },
+  {
+   "id": "dcd1a653a4",
+   "es": "¿Por qué va Laura al consultorio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u7-praxis"
+  },
+  {
+   "id": "09de7a596f",
+   "es": "Porque hace días que le duele la espalda.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u7-praxis"
+  },
+  {
+   "id": "f7e05d467b",
+   "es": "Porque tiene fiebre.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0e74746767",
+   "es": "Porque le duele la cabeza.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c4e713ec32",
+   "es": "Porque necesita pastillas para dormir.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eb643e3daa",
+   "es": "Laura le dice a la recepcionista «Mein Rücken tut seit Tagen weh».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u7-praxis"
+  },
+  {
+   "id": "777e098a23",
+   "es": "¿Quién paga las pastillas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u7-praxis"
+  },
+  {
+   "id": "555ae26169",
+   "es": "El seguro médico.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u7-praxis"
+  },
+  {
+   "id": "4c2319a3cf",
+   "es": "Laura.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a5d8b9127f",
+   "es": "La médica.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "911a778f1b",
+   "es": "La farmacia.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "10a0c72458",
+   "es": "La médica responde «Nein, die Tabletten werden von der Krankenkasse bezahlt».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u7-praxis"
+  },
+  {
+   "id": "20a1e4c26d",
+   "es": "¿Tiene turno en el consultorio? (Responde que sí, mañana a las diez.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Haben Sie einen Termin in der Praxis?"
+  },
+  {
+   "id": "cd7a1fe9ae",
+   "es": "Je mehr, desto besser",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2f72920b25",
+   "es": "Hablar de hábitos y dar consejos con man sollte y je … desto.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "32491952b9",
+   "es": "Je … desto equivale a «cuanto más…, más…». Después de je, el verbo va al final; después de desto + comparativo, el verbo va justo después: je mehr ich schlafe, desto besser geht es mir. Para dar consejos generales: man sollte + infinitivo al final (habría que, uno debería). Die Gewohnheit es el hábito: eine gute Gewohnheit, eine schlechte Gewohnheit.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c91fc13354",
+   "es": "Habría que comer fruta todos los días.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Man sollte jeden Tag Obst essen."
+  },
+  {
+   "id": "78fac0014c",
+   "es": "Unes dos cosas que crecen juntas con je …, desto …",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b6da41eb8d",
+   "es": "Das consejos generales con man sollte y hablas de tus hábitos (die Gewohnheit).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "393c75d03c",
+   "es": "¿Qué significa «die Gewohnheit»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7ea39bd441",
+   "es": "¿Qué significa «je mehr …, desto besser»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b664df86cd",
+   "es": "cuanto más…, mejor",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "je mehr …, desto besser"
+  },
+  {
+   "id": "559ec9b2af",
+   "es": "más o menos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5f3d66550f",
+   "es": "cada vez peor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "af8a9e7643",
+   "es": "lo antes posible",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1734867dd3",
+   "es": "Después de desto + comparativo va el verbo: desto besser geht es mir.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "geht"
+  },
+  {
+   "id": "4ebc9880b0",
+   "es": "Man va con el verbo en tercera persona del singular: man sollte, man isst.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sollte"
+  },
+  {
+   "id": "b5f3d9c2ce",
+   "es": "Una revista de salud de Viena da consejos para dormir mejor.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.b1-u7-ratgeber"
+  },
+  {
+   "id": "a56fa39438",
+   "es": "Según la revista, ¿qué pasa si tomas café tarde?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u7-ratgeber"
+  },
+  {
+   "id": "997e39d495",
+   "es": "Duermes peor.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u7-ratgeber"
+  },
+  {
+   "id": "9e81649f97",
+   "es": "Duermes mejor.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f27ebbb28a",
+   "es": "Te despiertas más temprano.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0df8d31a76",
+   "es": "No pasa nada.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4047212dd6",
+   "es": "«Je später man Kaffee trinkt, desto schlechter schläft man»: cuanto más tarde, peor se duerme.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u7-ratgeber"
+  },
+  {
+   "id": "c51f04c903",
+   "es": "¿Dónde no debería estar el celular?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u7-ratgeber"
+  },
+  {
+   "id": "59abfd2455",
+   "es": "En la mesa del comedor.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "20b048fc57",
+   "es": "La revista dice «Das Handy sollte nicht im Schlafzimmer liegen».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u7-ratgeber"
+  },
+  {
+   "id": "c9c9518fdf",
+   "es": "¿Tienes un mal hábito? (Responde que sí: tomas demasiado café.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hast du eine schlechte Gewohnheit?"
+  },
+  {
+   "id": "62fbfd6ffa",
+   "es": "Gesunde Gewohnheiten",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "595887055c",
+   "es": "Dar consejos de salud y repasar la unidad.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7f7a3784d8",
+   "es": "En la consulta y en los consejos de salud se junta todo lo de la unidad: la pasiva (wird untersucht, werden bezahlt), man sollte para recomendaciones generales, du solltest para un amigo y je … desto para causas y efectos. Recuerda: con man, el verbo va en tercera persona (man sollte, man isst, man schläft).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5d31de60c5",
+   "es": "Con fiebre, habría que ir al médico.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mit Fieber sollte man zum Arzt gehen."
+  },
+  {
+   "id": "b8c6ba8799",
+   "es": "Cuanta más fruta comes, más sano estás.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je mehr Obst man isst, desto gesünder ist man."
+  },
+  {
+   "id": "867ae3eda9",
+   "es": "Das consejos de salud con man sollte, du solltest y je … desto.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "007a742b33",
+   "es": "Entiendes lo que pasa en el consultorio con la pasiva (wird untersucht).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f17ff9980a",
+   "es": "¿Qué pasa primero cuando Laura entra a ver a la médica?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u7-praxis"
+  },
+  {
+   "id": "7345ff4c7e",
+   "es": "Le examinan la espalda.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u7-praxis"
+  },
+  {
+   "id": "d25d0b54d1",
+   "es": "Le dan una receta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2f87e26e65",
+   "es": "Le piden la tarjeta del seguro.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c223de2a68",
+   "es": "Le dan pastillas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "173f75a972",
+   "es": "La médica dice «Zuerst wird Ihr Rücken untersucht»; la receta viene después.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u7-praxis"
+  },
+  {
+   "id": "0c3d0a189a",
+   "es": "¿Qué buen hábito recomienda la revista antes de dormir?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.b1-u7-ratgeber"
+  },
+  {
+   "id": "72f08e3f33",
+   "es": "Leer un libro.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.b1-u7-ratgeber"
+  },
+  {
+   "id": "f9b0be3f91",
+   "es": "Tomar un té.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1ee6e91824",
+   "es": "Mirar una película.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "34bd23c93e",
+   "es": "Hacer deporte.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2d25162b9e",
+   "es": "El último consejo es «Lesen Sie vor dem Schlaf ein Buch!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.b1-u7-ratgeber"
+  },
+  {
+   "id": "35c2e2dc82",
+   "es": "A la paciente la examina la médica.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Die Patientin wird von der Ärztin untersucht."
+  },
+  {
+   "id": "b8c25159ba",
+   "es": "Pasiva en presente con sujeto singular: wird + untersucht; quién lo hace, con von.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "wird"
+  },
+  {
+   "id": "c4c5c6a9ce",
+   "es": "No quiero subir de peso. Por eso como menos chocolate.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich möchte nicht zunehmen. Deshalb esse ich weniger Schokolade."
+  },
+  {
+   "id": "18a1f0b1fc",
+   "es": "La médica me escribe una receta.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Die Ärztin schreibt mir ein Rezept."
+  },
+  {
+   "id": "6f02e01c85",
+   "es": "Habría que moverse todos los días.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Man sollte sich jeden Tag bewegen."
+  },
+  {
+   "id": "e9e2720d05",
+   "es": "¿Qué es para ti un buen hábito? (Responde que te mueves todos los días.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was ist für dich eine gute Gewohnheit?"
+  },
+  {
+   "id": "a6d3b96f43",
+   "es": "Consejos para dormir mejor",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "183b7f62cb",
+   "es": "Una amiga te cuenta que duerme mal y está siempre cansada. Escríbele un mensaje con consejos: qué debería hacer (du solltest…, man sollte…), una relación con je … desto y un hábito tuyo que te hace bien (ich bewege mich…, ich entspanne mich…).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "def4248a98",
+   "es": "Das un consejo con du solltest o man sollte",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "aed47ca848",
+   "es": "Usas je … desto (je später…, desto schlechter…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "f92fd0e35f",
+   "es": "Hablas de un hábito (die Gewohnheit, ich bewege mich, ich entspanne mich, ich ernähre mich…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "9a8fd1cb4b",
+   "es": "Doy consejos con du solltest / man sollte + infinitivo al final.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "213142138b",
+   "es": "Uso je … desto con el verbo al final después de je y justo después de desto + comparativo.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "8600439d15",
+   "es": "Cuento un hábito mío con un verbo reflexivo (ich bewege mich, ich entspanne mich).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "de.stim.b1-u7-forum": {
+   "setting": "Tobias escribe en un foro de salud de Stuttgart.",
+   "lines": [
+    "Vor einem Jahr hatte ich zehn Kilo zu viel.",
+    "Ich habe jeden Abend Pizza und Schokolade gegessen.",
+    "Meine Ärztin hat gesagt, ich sollte mich gesünder ernähren.",
+    "Jetzt esse ich mehr Obst und Gemüse und weniger Fleisch.",
+    "Ich habe schon sechs Kilo abgenommen!",
+    "Aber am Wochenende esse ich trotzdem manchmal Pizza."
+   ]
+  },
+  "de.stim.b1-u7-schlaf": {
+   "setting": "En una oficina de Zúrich, Ben habla con su colega Nina, que duerme mal.",
+   "lines": [
+    "Ben: Nina, bist du müde? Du trinkst schon den dritten Kaffee.",
+    "Nina: Ja, ich schlafe seit Wochen schlecht. Nur vier oder fünf Stunden pro Nacht.",
+    "Ben: Das ist nicht ausreichend! Was machst du abends?",
+    "Nina: Ich arbeite oft bis zehn am Computer, und dann sehe ich im Bett noch Filme auf dem Handy.",
+    "Ben: Du solltest dich abends entspannen, ohne Handy. Und du solltest dich mehr bewegen.",
+    "Nina: Bewegung? Ich habe keine Zeit für Sport.",
+    "Ben: Ich fahre jeden Tag mit dem Fahrrad zur Arbeit. Das ist gut für den Schlaf!",
+    "Nina: Gut, ich versuche es. Morgen fahre ich auch mit dem Fahrrad."
+   ]
+  },
+  "de.stim.b1-u7-praxis": {
+   "setting": "Laura llega a un consultorio de Hamburgo: primero habla con la recepcionista y después con la médica.",
+   "lines": [
+    "Frau Keller: Guten Morgen! Haben Sie einen Termin?",
+    "Laura: Ja, um halb zehn. Ich heiße Laura Vogt. Mein Rücken tut seit Tagen weh.",
+    "Frau Keller: Ihre Karte von der Krankenkasse, bitte.",
+    "Laura: Hier, bitte.",
+    "Dr. Brandt: Frau Vogt? Kommen Sie bitte. Zuerst wird Ihr Rücken untersucht.",
+    "Dr. Brandt: Das ist kein großes Problem. Ich schreibe Ihnen ein Rezept für Tabletten.",
+    "Laura: Muss ich die Tabletten bezahlen?",
+    "Dr. Brandt: Nein, die Tabletten werden von der Krankenkasse bezahlt. Gute Besserung!"
+   ]
+  },
+  "de.stim.b1-u7-ratgeber": {
+   "setting": "Una revista de salud de Viena da consejos para dormir mejor.",
+   "lines": [
+    "Viele Leute schlafen schlecht.",
+    "Man sollte jeden Tag zur gleichen Zeit ins Bett gehen.",
+    "Je später man Kaffee trinkt, desto schlechter schläft man.",
+    "Das Handy sollte nicht im Schlafzimmer liegen.",
+    "Auch Bewegung hilft: Ein Spaziergang am Abend entspannt.",
+    "Und eine gute Gewohnheit: Lesen Sie vor dem Schlaf ein Buch!"
+   ]
+  }
+ }
+}

@@ -266,6 +266,16 @@ const EXTRA_COURSES: CourseDef[] = [
     status: 'hidden',
     levels: ['A1', 'A2', 'B1'],
   },
+  /** Alemán para lusófonos (docs/FROM_EN.md §7; prefijo dep). Oculto hasta la próxima versión. */
+  {
+    code: 'de-from-pt',
+    target: 'de',
+    source: 'pt',
+    isDefault: false,
+    position: 28,
+    status: 'hidden',
+    levels: ['A1', 'A2', 'B1'],
+  },
 ];
 
 /** Todos los cursos, también los ocultos (para reconocer un curso activo o inscripto). */
@@ -304,6 +314,7 @@ const PORTUGUESE_NAMES: Record<string, string> = {
   fr: 'francês',
   it: 'italiano',
   zh: 'chinês',
+  de: 'alemão',
 };
 
 /**

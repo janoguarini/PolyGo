@@ -1,0 +1,1235 @@
+{
+ "unit": "a1-u11",
+ "level": "A1",
+ "titleTarget": "Freizeit",
+ "strings": [
+  {
+   "id": "c90d1d96ad",
+   "es": "Tiempo libre",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Freizeit"
+  },
+  {
+   "id": "a1e21335b1",
+   "es": "Gern + verbo (ich spiele gern Fußball), ich mag + sustantivo, können (ich kann, du kannst) con el infinitivo al final, du liest. Deportes, música y cine.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "3183a68aa3",
+   "es": "Puedes decir qué te gusta hacer en tu tiempo libre y qué no, qué te gusta, qué sabes hacer, y proponer algo para hacer juntos.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "071d70443e",
+   "es": "Gern · ich mag · ich kann + infinitivo",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "894ad14811",
+   "es": "Con verbos, «me gusta» se dice conjugando el verbo y agregando gern: ich spiele gern Fußball (me gusta jugar al fútbol), ich tanze nicht gern. Con sustantivos se usa mögen: ich mag Musik, magst du Fußball? Können (poder, saber hacer algo) es irregular: ich kann, du kannst, er kann, wir können, y el segundo verbo va al final en infinitivo: ich kann gut schwimmen. Sehr refuerza: sehr gern es «me encanta».",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "444c467962",
+   "es": "Me gusta jugar al fútbol.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Ich spiele gern Fußball."
+  },
+  {
+   "id": "759aadd7ab",
+   "es": "Me gusta la música.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Ich mag Musik."
+  },
+  {
+   "id": "47cddcf124",
+   "es": "¿Sabes nadar?",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Kannst du schwimmen?"
+  },
+  {
+   "id": "3277d01b87",
+   "es": "con gusto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "gern"
+  },
+  {
+   "id": "8b65d4031b",
+   "es": "de buena gana",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "gern"
+  },
+  {
+   "id": "b9f58376bf",
+   "es": "jugar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "spielen"
+  },
+  {
+   "id": "440abaa351",
+   "es": "tocar (un instrumento)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "spielen"
+  },
+  {
+   "id": "095f3c95ba",
+   "es": "Los niños juegan juntos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Kinder spielen zusammen."
+  },
+  {
+   "id": "b356f1c1be",
+   "es": "el fútbol",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Fußball"
+  },
+  {
+   "id": "8ae955e7de",
+   "es": "Mi hermano juega al fútbol.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mein Bruder spielt Fußball."
+  },
+  {
+   "id": "f13f8e16a9",
+   "es": "leer",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "lesen"
+  },
+  {
+   "id": "77b706e690",
+   "es": "Me gusta leer libros.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ich lese gern Bücher."
+  },
+  {
+   "id": "3f5c5d6ba9",
+   "es": "nadar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "schwimmen"
+  },
+  {
+   "id": "adebbcdf18",
+   "es": "Sé nadar bien.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ich kann gut schwimmen."
+  },
+  {
+   "id": "52e9833dc9",
+   "es": "bailar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "tanzen"
+  },
+  {
+   "id": "424e2b32e2",
+   "es": "Nos encanta bailar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Wir tanzen sehr gern."
+  },
+  {
+   "id": "c8f1fc284c",
+   "es": "cantar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "singen"
+  },
+  {
+   "id": "47289b323c",
+   "es": "Mi hermana canta muy lindo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Meine Schwester singt sehr schön."
+  },
+  {
+   "id": "5fb2a0c544",
+   "es": "la música",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "die Musik"
+  },
+  {
+   "id": "82b1691881",
+   "es": "Me gusta escuchar música.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich höre gern Musik."
+  },
+  {
+   "id": "a274010cac",
+   "es": "el cine",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "das Kino"
+  },
+  {
+   "id": "19066da21e",
+   "es": "¿Vamos al cine esta noche?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Gehen wir heute Abend ins Kino?"
+  },
+  {
+   "id": "2279e634f5",
+   "es": "viajar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "word.accepted"
+   ],
+   "target": "reisen"
+  },
+  {
+   "id": "a8f3b93597",
+   "es": "Mis padres viajan a menudo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Meine Eltern reisen oft."
+  },
+  {
+   "id": "035615dcf1",
+   "es": "puedo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ich kann"
+  },
+  {
+   "id": "0492f8c99c",
+   "es": "sé (hacer algo)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ich kann"
+  },
+  {
+   "id": "ae7d7d039f",
+   "es": "yo puedo",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "ich kann"
+  },
+  {
+   "id": "f35875f833",
+   "es": "Sé bailar bien.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ich kann gut tanzen."
+  },
+  {
+   "id": "a8f581759d",
+   "es": "puedes",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "du kannst"
+  },
+  {
+   "id": "3ada105e29",
+   "es": "sabes (hacer algo)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "du kannst"
+  },
+  {
+   "id": "1944563472",
+   "es": "tú puedes",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "du kannst"
+  },
+  {
+   "id": "020b621299",
+   "es": "me gusta (+ sustantivo)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ich mag"
+  },
+  {
+   "id": "fcd5997228",
+   "es": "el tiempo libre",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Freizeit"
+  },
+  {
+   "id": "ffceb1384e",
+   "es": "¿Qué haces en tu tiempo libre?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Was machst du in der Freizeit?"
+  },
+  {
+   "id": "841bb71f99",
+   "es": "juntos",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "zusammen"
+  },
+  {
+   "id": "d41bd6647e",
+   "es": "juntas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "zusammen"
+  },
+  {
+   "id": "8193b47bf7",
+   "es": "Jugamos juntos al fútbol.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Wir spielen zusammen Fußball."
+  },
+  {
+   "id": "6e52ce99f4",
+   "es": "muy",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "sehr"
+  },
+  {
+   "id": "68faa687ba",
+   "es": "mucho",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sehr"
+  },
+  {
+   "id": "bf2ee4cfe6",
+   "es": "El cine es muy lindo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das Kino ist sehr schön."
+  },
+  {
+   "id": "745ab8d9e3",
+   "es": "Ich spiele gern Fußball",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "740fb7ab91",
+   "es": "Decir qué te gusta hacer con gern.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d652c5d3ee",
+   "es": "El alemán no tiene un «me gusta + verbo»: se conjuga el verbo y se agrega gern después. Ich spiele gern Fußball es «me gusta jugar al fútbol» (literalmente, «juego con gusto»). Lo contrario es nicht gern. Para preguntar: Was machst du gern? Fíjate que Fußball, como todo sustantivo, va con mayúscula, y va sin artículo después de spielen.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "863d551abf",
+   "es": "¿Qué te gusta hacer en tu tiempo libre?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Was machst du gern in der Freizeit?"
+  },
+  {
+   "id": "511fbbb521",
+   "es": "Dices qué te gusta hacer con el verbo + gern, y qué no con nicht gern.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f97e1e34df",
+   "es": "Preguntas por el tiempo libre con was machst du gern in der Freizeit?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ee574d2479",
+   "es": "¿Qué significa «gern»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8393ab2b8b",
+   "es": "Gern va después del verbo: ich spiele gern = me gusta jugar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "gern"
+  },
+  {
+   "id": "08d3761346",
+   "es": "¿Qué significa «spielen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f9dfee8dc8",
+   "es": "¿Qué significa «die Freizeit»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "279a954b44",
+   "es": "«Me gusta» con un verbo: el verbo conjugado + gern.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "gern"
+  },
+  {
+   "id": "cdb70e2da0",
+   "es": "A mi hermano le gusta jugar al fútbol.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mein Bruder spielt gern Fußball."
+  },
+  {
+   "id": "726dd99a1c",
+   "es": "Con er (mein Bruder): er spielt.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "spielt"
+  },
+  {
+   "id": "8b39541a91",
+   "es": "¿Te gusta jugar al fútbol? (Responde que no.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Spielst du gern Fußball?"
+  },
+  {
+   "id": "0589f07c5a",
+   "es": "Lesen, schwimmen, tanzen, singen",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "bd29337e74",
+   "es": "Nombrar actividades de tiempo libre y conjugarlas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7c14f3e974",
+   "es": "Schwimmen, tanzen y singen son regulares: ich tanze, du tanzt, er tanzt. Lesen cambia la vocal con du y con er / sie: du liest, sie liest. Z suena «ts» (tanzen se dice «tántsen») y w, como una v suave (schwimmen). El plural de Buch es Bücher.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e98abb35db",
+   "es": "¿Te gusta leer?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Liest du gern?"
+  },
+  {
+   "id": "fb0fcba9a1",
+   "es": "Nombras actividades: lesen, schwimmen, tanzen, singen.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "97024fb2c0",
+   "es": "Conjugas lesen con el cambio de vocal: du liest, er liest.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fdd2893bd3",
+   "es": "¿Qué significa «lesen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "58f4dd5762",
+   "es": "¿Qué significa «schwimmen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d54c002e67",
+   "es": "A Anna le gusta leer libros.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Anna liest gern Bücher."
+  },
+  {
+   "id": "ae102ef816",
+   "es": "Lesen cambia la vocal con du y con er / sie: du liest, sie liest.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "liest"
+  },
+  {
+   "id": "eafc77cbe9",
+   "es": "Nos gusta bailar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wir tanzen gern."
+  },
+  {
+   "id": "03c4a3f885",
+   "es": "¿Qué significa «singen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0cfbcc18a9",
+   "es": "Me gusta nadar.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich schwimme gern."
+  },
+  {
+   "id": "c36829a8ef",
+   "es": "¿Te gusta leer? (Responde que sí, que te gusta leer libros.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Liest du gern?"
+  },
+  {
+   "id": "325d3cca0d",
+   "es": "Ich mag Musik",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b57dbc65fd",
+   "es": "Decir qué te gusta con mögen y reforzar con sehr.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0ae170da3f",
+   "es": "Con un sustantivo, «me gusta» se dice con mögen: ich mag Musik, magst du Fußball? Al revés que en español, la persona a la que le gusta es el sujeto, y algo en general va sin artículo (me gusta la música → ich mag Musik). Con un verbo se sigue usando gern. Sehr (muy) refuerza: sehr gern es «me encanta». Ins Kino gehen es ir al cine.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7735dd2d6c",
+   "es": "Me encanta ir al cine.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ich gehe sehr gern ins Kino."
+  },
+  {
+   "id": "41993b3ab6",
+   "es": "Dices qué te gusta con ich mag + sustantivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fb7de35957",
+   "es": "Refuerzas con sehr: sehr gern, sehr schön.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e749ea61f2",
+   "es": "¿Qué significa «ich mag»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "249a6890a9",
+   "es": "juego",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "72469140e0",
+   "es": "¿Qué significa «das Kino»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c421bc4c5d",
+   "es": "¿Qué significa «sehr»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "76b75c93f1",
+   "es": "Me gusta el fútbol.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich mag Fußball."
+  },
+  {
+   "id": "6f9c92dd9d",
+   "es": "Con un sustantivo se usa mögen: ich mag Fußball. Gern va con verbos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mag"
+  },
+  {
+   "id": "7523a43a2d",
+   "es": "Jonas y Lena hablan de lo que les gusta hacer.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u11-freizeit"
+  },
+  {
+   "id": "2ec51b97af",
+   "es": "¿Qué le gusta a Lena?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u11-freizeit"
+  },
+  {
+   "id": "4ac1a0d1e0",
+   "es": "Leer, la música y cantar.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u11-freizeit"
+  },
+  {
+   "id": "11d038d706",
+   "es": "Bailar y cantar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b40de3f368",
+   "es": "El fútbol y la música.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "14ed936890",
+   "es": "Leer y bailar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "73dc053083",
+   "es": "Lena dice «Ich lese sehr gern», «ich mag Musik» y «ich singe gern»; no le gusta bailar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u11-freizeit"
+  },
+  {
+   "id": "272b3deb28",
+   "es": "¿Qué hace Jonas a menudo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u11-freizeit"
+  },
+  {
+   "id": "c428173077",
+   "es": "Juega al fútbol.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u11-freizeit"
+  },
+  {
+   "id": "0782b93065",
+   "es": "Va al cine.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b5035f2ab2",
+   "es": "Baila.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1218b39264",
+   "es": "Lee libros.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b2dd506508",
+   "es": "Jonas dice «Ich spiele oft Fußball».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u11-freizeit"
+  },
+  {
+   "id": "3a3d3e61a0",
+   "es": "Me gusta mucho la música.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich mag Musik sehr."
+  },
+  {
+   "id": "414e3c267f",
+   "es": "¿Te gusta ir al cine? (Responde que sí, que te encanta.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Gehst du gern ins Kino?"
+  },
+  {
+   "id": "59d73a9d9e",
+   "es": "Ich kann schwimmen",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "4010a0b43a",
+   "es": "Decir qué sabes o puedes hacer y proponer algo para hacer juntos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4ff1393ab0",
+   "es": "Können es poder y también saber hacer algo: ich kann schwimmen es «sé nadar». Es irregular: ich kann, du kannst, er kann, wir können. El segundo verbo va en infinitivo y al final de la frase: Wir können zusammen ins Kino gehen. Para decir que no puedes: ich kann nicht.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ad9c3100fe",
+   "es": "¿Sabes bailar?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Kannst du tanzen?"
+  },
+  {
+   "id": "47fd704cd9",
+   "es": "Dices qué sabes o puedes hacer con ich kann / du kannst + infinitivo al final.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "12044b8b35",
+   "es": "Propones un plan con wir können zusammen…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e3939607c2",
+   "es": "¿Qué significa «ich kann»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7bf1380633",
+   "es": "me gusta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8247d9132e",
+   "es": "Después de können, el segundo verbo va en infinitivo y al final.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tanzen"
+  },
+  {
+   "id": "f03d0daaf3",
+   "es": "¿Puedes esta noche?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Kannst du heute Abend?"
+  },
+  {
+   "id": "a4835e0ff8",
+   "es": "Con du: du kannst. En la pregunta, el verbo va primero.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Kannst"
+  },
+  {
+   "id": "e8dcecbc23",
+   "es": "Podemos ir juntos al cine.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wir können zusammen ins Kino gehen."
+  },
+  {
+   "id": "0ead6fc0a0",
+   "es": "Paul invita a su amiga Sophie a salir.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u11-kino"
+  },
+  {
+   "id": "851fbfb480",
+   "es": "¿Por qué Sophie no puede esta noche?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u11-kino"
+  },
+  {
+   "id": "5e9b67aaa7",
+   "es": "Porque trabaja.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u11-kino"
+  },
+  {
+   "id": "6ebc370bfd",
+   "es": "Porque no le gusta el cine.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "39d9b6c6aa",
+   "es": "Porque va a nadar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4449098a2a",
+   "es": "Porque está con su familia.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f31db950d8",
+   "es": "Sophie responde «Nein, ich kann nicht. Ich arbeite».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u11-kino"
+  },
+  {
+   "id": "30dc46184d",
+   "es": "¿Qué deciden al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u11-kino"
+  },
+  {
+   "id": "6ea0eda00a",
+   "es": "Ir juntos al cine mañana.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u11-kino"
+  },
+  {
+   "id": "be4db9bff7",
+   "es": "Ir al cine esta noche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fd6ef05ad5",
+   "es": "Jugar al fútbol mañana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9cce76854c",
+   "es": "No verse.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e2f239a58a",
+   "es": "Paul propone «Wir können zusammen ins Kino gehen» para mañana y Sophie dice «Ja, morgen kann ich».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u11-kino"
+  },
+  {
+   "id": "615601c1a6",
+   "es": "¿Sabes bailar? (Responde que sí, que bailas bien.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Kannst du tanzen?"
+  },
+  {
+   "id": "71a96a3cc9",
+   "es": "In der Freizeit reise ich gern",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d763413d86",
+   "es": "Contar qué haces en tu tiempo libre, con el verbo en segundo lugar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5358d67d97",
+   "es": "Si la frase empieza con otra cosa (In der Freizeit, Samstags, Heute), el verbo sigue en segundo lugar y el sujeto pasa detrás: In der Freizeit reise ich gern. Reisen es viajar: ich reise, du reist, er reist. En Alemania es muy común hacer deporte en un club del barrio (Verein) los fines de semana.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "11362bd56c",
+   "es": "En mi tiempo libre me encanta viajar.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "In der Freizeit reise ich sehr gern."
+  },
+  {
+   "id": "d1e4f4edda",
+   "es": "Los sábados jugamos juntos al fútbol.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Samstags spielen wir zusammen Fußball."
+  },
+  {
+   "id": "b1f17a1989",
+   "es": "Cuentas qué haces en tu tiempo libre: reisen, lesen, schwimmen…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "737d9bda68",
+   "es": "Pones el verbo en segundo lugar aunque la frase empiece con otra cosa.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a02ad358a2",
+   "es": "Sophie se presenta en un grupo de intercambio de idiomas.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u11-blog"
+  },
+  {
+   "id": "9d552e1f33",
+   "es": "¿Qué no le gusta hacer a Sophie?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u11-blog"
+  },
+  {
+   "id": "51dd32e6e1",
+   "es": "Cantar.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u11-blog"
+  },
+  {
+   "id": "1cd12aa912",
+   "es": "Leer.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3286ecaabf",
+   "es": "Viajar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fb6b511670",
+   "es": "Nadar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "913ffeece1",
+   "es": "Sophie escribe «aber ich singe nicht gern».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u11-blog"
+  },
+  {
+   "id": "d374eb82cb",
+   "es": "¿Qué hace Sophie los sábados?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u11-blog"
+  },
+  {
+   "id": "159c075fbe",
+   "es": "Juega al fútbol con su hermano.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u11-blog"
+  },
+  {
+   "id": "984cd74c1d",
+   "es": "Va al cine con su hermano.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "52aa09d7f1",
+   "es": "Viaja con su familia.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "48692e75fb",
+   "es": "Nada con su hermano.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d85272e2ec",
+   "es": "Escribe «Samstags spielen mein Bruder und ich zusammen Fußball».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u11-blog"
+  },
+  {
+   "id": "70c92a1fba",
+   "es": "¿Qué significa «reisen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9e717d8f10",
+   "es": "En mi tiempo libre me gusta viajar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "In der Freizeit reise ich gern."
+  },
+  {
+   "id": "bc391c1c17",
+   "es": "El verbo va en segundo lugar (reise) y el sujeto detrás: In der Freizeit reise ich gern.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "reise"
+  },
+  {
+   "id": "8d5baf503f",
+   "es": "¿Qué significa «die Musik»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "594146e4ba",
+   "es": "Me gusta leer y me gusta viajar.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich lese gern und ich reise gern."
+  },
+  {
+   "id": "565e0af675",
+   "es": "¿Qué te gusta hacer en tu tiempo libre? (Responde que te gusta nadar y bailar.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was machst du gern in der Freizeit?"
+  }
+ ],
+ "stimuli": {
+  "de.stim.a1-u11-freizeit": {
+   "setting": "Jonas y Lena hablan de lo que les gusta hacer.",
+   "lines": [
+    "Jonas: Lena, was machst du gern in der Freizeit?",
+    "Lena: Ich lese sehr gern. Und ich mag Musik.",
+    "Jonas: Tanzt du auch gern?",
+    "Lena: Nein, ich tanze nicht gern. Aber ich singe gern!",
+    "Jonas: Ich mag Fußball. Ich spiele oft Fußball."
+   ]
+  },
+  "de.stim.a1-u11-kino": {
+   "setting": "Paul invita a su amiga Sophie a salir.",
+   "lines": [
+    "Paul: Sophie, kannst du heute Abend?",
+    "Sophie: Heute Abend? Nein, ich kann nicht. Ich arbeite.",
+    "Paul: Und morgen? Wir können zusammen ins Kino gehen.",
+    "Sophie: Ja, morgen kann ich. Gern!"
+   ]
+  },
+  "de.stim.a1-u11-blog": {
+   "setting": "Sophie se presenta en un grupo de intercambio de idiomas.",
+   "lines": [
+    "Hallo! Ich heiße Sophie und ich bin zwanzig Jahre alt.",
+    "In der Freizeit reise ich sehr gern.",
+    "Ich lese auch gern und ich kann gut schwimmen.",
+    "Ich mag Musik, aber ich singe nicht gern.",
+    "Samstags spielen mein Bruder und ich zusammen Fußball."
+   ]
+  }
+ }
+}

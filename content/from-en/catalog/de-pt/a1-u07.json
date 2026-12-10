@@ -1,0 +1,1346 @@
+{
+ "unit": "a1-u07",
+ "level": "A1",
+ "titleTarget": "Essen und Trinken",
+ "strings": [
+  {
+   "id": "b3ed26df7c",
+   "es": "Comer y beber",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Essen und Trinken"
+  },
+  {
+   "id": "6a5b361e69",
+   "es": "Comidas y bebidas, essen y trinken, ich möchte einen Kaffee, ich habe Hunger, la cuenta.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "4730ee0b69",
+   "es": "Puedes decir qué comes y qué tomas, pedir en un café con ich möchte, decir que tienes hambre o sed y pedir la cuenta.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "35be3af2d9",
+   "es": "Ich möchte + einen · essen (isst) · Hunger haben",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "3212d7e70f",
+   "es": "Para pedir con cortesía: ich möchte (quisiera), du möchtest, Sie möchten. Lo que pides va en acusativo: sólo cambia el masculino (einen Kaffee, einen Apfel); ein Wasser y ein Brötchen no cambian. Trinken es regular (ich trinke, du trinkst, er trinkt), pero essen cambia la vocal: ich esse, du isst, er isst. Hambre y sed se «tienen», como en español: ich habe Hunger, ich habe Durst; y para negar, keinen: ich habe keinen Hunger.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "465c1a75d0",
+   "es": "Quisiera un café, por favor.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Ich möchte einen Kaffee, bitte."
+  },
+  {
+   "id": "4be7e2de59",
+   "es": "¿Qué comes?",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Was isst du?"
+  },
+  {
+   "id": "71813657b5",
+   "es": "Tengo hambre.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Ich habe Hunger."
+  },
+  {
+   "id": "2dcc7079c8",
+   "es": "el café",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "der Kaffee"
+  },
+  {
+   "id": "2d121377dd",
+   "es": "Tomo café.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ich trinke Kaffee."
+  },
+  {
+   "id": "72630fd7ec",
+   "es": "el té",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Tee"
+  },
+  {
+   "id": "be453b12c4",
+   "es": "¿Quisieras un té?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Möchtest du einen Tee?"
+  },
+  {
+   "id": "d06bdfda37",
+   "es": "el agua",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "das Wasser"
+  },
+  {
+   "id": "43f79fdfc4",
+   "es": "Un agua, por favor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ein Wasser, bitte."
+  },
+  {
+   "id": "44d1ce6043",
+   "es": "la leche",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Milch"
+  },
+  {
+   "id": "fc8325413c",
+   "es": "¿Tomas leche?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Trinkst du Milch?"
+  },
+  {
+   "id": "a043d3dd07",
+   "es": "el pan",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Brot"
+  },
+  {
+   "id": "0e724d191a",
+   "es": "El pan está rico.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das Brot ist lecker."
+  },
+  {
+   "id": "bdc37d3f04",
+   "es": "el panecillo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "das Brötchen"
+  },
+  {
+   "id": "dbdf35e0cc",
+   "es": "el pancito",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "das Brötchen"
+  },
+  {
+   "id": "445dbb3fd5",
+   "es": "el bolillo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "das Brötchen"
+  },
+  {
+   "id": "ab430b7a83",
+   "es": "Como un panecillo.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ich esse ein Brötchen."
+  },
+  {
+   "id": "99b01d422e",
+   "es": "el queso",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Käse"
+  },
+  {
+   "id": "6c22e87f0b",
+   "es": "Como pan y queso.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Ich esse Brot und Käse."
+  },
+  {
+   "id": "4e1624e2a1",
+   "es": "la manzana",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "der Apfel"
+  },
+  {
+   "id": "5839a57ddb",
+   "es": "La manzana es roja.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Der Apfel ist rot."
+  },
+  {
+   "id": "eebda34dca",
+   "es": "el huevo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Ei"
+  },
+  {
+   "id": "2fa70f7b31",
+   "es": "En el desayuno como un huevo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Zum Frühstück esse ich ein Ei."
+  },
+  {
+   "id": "663ab7d355",
+   "es": "el jugo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Saft"
+  },
+  {
+   "id": "33d58b4a19",
+   "es": "el zumo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Saft"
+  },
+  {
+   "id": "957c0e7665",
+   "es": "Quisiera un jugo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich möchte einen Saft."
+  },
+  {
+   "id": "868507cb69",
+   "es": "comer",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option",
+    "word.accepted"
+   ],
+   "target": "essen"
+  },
+  {
+   "id": "da3b67e06b",
+   "es": "beber",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "trinken"
+  },
+  {
+   "id": "43a4caf12a",
+   "es": "tomar",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "trinken"
+  },
+  {
+   "id": "f2ea482521",
+   "es": "Tomamos agua.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Wir trinken Wasser."
+  },
+  {
+   "id": "f02915974d",
+   "es": "quisiera",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ich möchte"
+  },
+  {
+   "id": "d6a5c28d73",
+   "es": "me gustaría",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ich möchte"
+  },
+  {
+   "id": "0df6065e90",
+   "es": "el hambre",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Hunger"
+  },
+  {
+   "id": "f3de3897af",
+   "es": "la sed",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Durst"
+  },
+  {
+   "id": "631acdfc85",
+   "es": "¿Tienes sed?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hast du Durst?"
+  },
+  {
+   "id": "50ed5d52c5",
+   "es": "delicioso",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "lecker"
+  },
+  {
+   "id": "1d281b3306",
+   "es": "rico",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "lecker"
+  },
+  {
+   "id": "cfbbedae74",
+   "es": "sabroso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "lecker"
+  },
+  {
+   "id": "4651072f41",
+   "es": "deliciosa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "lecker"
+  },
+  {
+   "id": "6767eb0e64",
+   "es": "¡El queso está delicioso!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Der Käse ist lecker!"
+  },
+  {
+   "id": "d7d37e8943",
+   "es": "la cuenta",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Rechnung"
+  },
+  {
+   "id": "e69ed3d7f4",
+   "es": "¡La cuenta, por favor!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Die Rechnung, bitte!"
+  },
+  {
+   "id": "60bb0d14da",
+   "es": "pagar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "zahlen"
+  },
+  {
+   "id": "2c55ebe12e",
+   "es": "Quisiera pagar.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ich möchte zahlen."
+  },
+  {
+   "id": "a1e9e0f953",
+   "es": "el desayuno",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Frühstück"
+  },
+  {
+   "id": "c9f10339ce",
+   "es": "En el desayuno tomo té.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Zum Frühstück trinke ich Tee."
+  },
+  {
+   "id": "b3b178140d",
+   "es": "Kaffee, Tee, Wasser",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9e029d0ebe",
+   "es": "Nombrar bebidas y decir qué tomas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3d90a758e8",
+   "es": "Der Kaffee, der Tee y der Saft son masculinos; die Milch es femenino, como «la leche». Ojo: das Wasser es neutro, aunque en español digamos «el agua». Trinken (beber, tomar) es regular: ich trinke, du trinkst, er / sie trinkt, wir trinken. Para hablar de la bebida en general no hace falta artículo: ich trinke Kaffee.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b29ddc1413",
+   "es": "¿Tomas té?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Trinkst du Tee?"
+  },
+  {
+   "id": "5e2c8f9141",
+   "es": "Nombras der Kaffee, der Tee, das Wasser, die Milch y der Saft.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b493b395e0",
+   "es": "Dices qué tomas con trinken: ich trinke, du trinkst, er trinkt.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1086fb47c0",
+   "es": "¿Qué significa «der Kaffee»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fba0fa9e47",
+   "es": "¿Qué significa «das Wasser»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a10ee2b89a",
+   "es": "Wasser es neutro: das Wasser, aunque en español digamos «el agua».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "das Wasser"
+  },
+  {
+   "id": "443a5d82a8",
+   "es": "Tú tomas café.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Du trinkst Kaffee."
+  },
+  {
+   "id": "c56b284b85",
+   "es": "Con du el verbo termina en -st: du trinkst.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "trinkst"
+  },
+  {
+   "id": "f6ae5697a6",
+   "es": "Él toma agua.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Er trinkt Wasser."
+  },
+  {
+   "id": "32176b3b3d",
+   "es": "Con er y sie el verbo termina en -t: er trinkt.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "trinkt"
+  },
+  {
+   "id": "94c9808418",
+   "es": "Tomo agua y café.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich trinke Wasser und Kaffee."
+  },
+  {
+   "id": "a467cc9723",
+   "es": "¿Tomas café? (Responde que no, que tomas té.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Trinkst du Kaffee?"
+  },
+  {
+   "id": "503708bd5d",
+   "es": "Brot, Käse, Brötchen",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a41587ce1e",
+   "es": "Nombrar comidas y decir qué comes.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "22186a85f9",
+   "es": "Essen (comer) cambia la vocal con du y er: ich esse, du isst, er isst (sin la e). El Brötchen es el panecillo que los alemanes compran por la mañana en la panadería: es la estrella del desayuno, con Käse o con un Ei. Ojo con el género: der Apfel (la manzana) es masculino; das Ei (el huevo) y das Brot (el pan), neutros. Plurales: zwei Äpfel, zwei Eier, zwei Brötchen.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "617a5f88c8",
+   "es": "¿Comes queso?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Isst du Käse?"
+  },
+  {
+   "id": "3906091555",
+   "es": "Nombras das Brot, das Brötchen, der Käse, der Apfel y das Ei.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "29d04ac8a0",
+   "es": "Dices qué comes con essen: ich esse, du isst, er isst.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "236741c135",
+   "es": "¿Qué significa «das Brötchen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ab8ebf3eef",
+   "es": "Brötchen es «pancito»: el panecillo de la panadería, típico del desayuno alemán.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "das Brötchen"
+  },
+  {
+   "id": "d183ea3ef9",
+   "es": "¿Qué significa «der Apfel»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5a487258e8",
+   "es": "Apfel es masculino: der Apfel. El plural es Äpfel.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "der Apfel"
+  },
+  {
+   "id": "4714769d91",
+   "es": "Max come pan y queso.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Max isst Brot und Käse."
+  },
+  {
+   "id": "fdecc1188e",
+   "es": "Essen cambia la vocal: er isst, du isst (no «esst»).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "isst"
+  },
+  {
+   "id": "48c9111463",
+   "es": "Como un huevo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich esse ein Ei."
+  },
+  {
+   "id": "2e0eee7aa1",
+   "es": "Ei es neutro (das Ei): ein Ei, sin cambio en acusativo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ein"
+  },
+  {
+   "id": "ac91f90b29",
+   "es": "¿Comes un panecillo?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Isst du ein Brötchen?"
+  },
+  {
+   "id": "1ad248fc3b",
+   "es": "¿Qué comes? (Responde que comes una manzana.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was isst du?"
+  },
+  {
+   "id": "cfd6fa69bc",
+   "es": "Ich möchte einen Kaffee",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "02fff784cb",
+   "es": "Pedir algo para comer o tomar con cortesía.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "eb3eb5b817",
+   "es": "Ich möchte es «quisiera»: la forma amable de pedir. Con du: was möchtest du?; con Sie: was möchten Sie? Lo que pides va en acusativo, y sólo cambia el masculino: einen Kaffee, einen Tee, einen Saft. Neutro y femenino quedan igual: ein Wasser, ein Brötchen. En un café basta con decir «einen Kaffee, bitte».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6a6a59884c",
+   "es": "¿Qué desea?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Was möchten Sie?"
+  },
+  {
+   "id": "eb5c4426e2",
+   "es": "Pides con ich möchte… bitte.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8e18dbb29b",
+   "es": "Usas einen con los masculinos: einen Kaffee, einen Saft.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0589b1898e",
+   "es": "¿Qué significa «ich möchte»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ea3dc747f1",
+   "es": "como",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b2a62fb52f",
+   "es": "tomo",
+   "kinds": [
+    "exercise.option",
+    "word.accepted"
+   ]
+  },
+  {
+   "id": "e2d1bf0475",
+   "es": "Quisiera un café.",
+   "kinds": [
+    "exercise.translation",
+    "word.example"
+   ],
+   "target": "Ich möchte einen Kaffee."
+  },
+  {
+   "id": "4ee7507b73",
+   "es": "Kaffee es masculino (der Kaffee): ich möchte einen Kaffee.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "einen"
+  },
+  {
+   "id": "cdc1144a11",
+   "es": "Quisiera un agua.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich möchte ein Wasser."
+  },
+  {
+   "id": "630303698e",
+   "es": "Wasser es neutro (das Wasser): ein no cambia.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ein"
+  },
+  {
+   "id": "6b6e6fa4c3",
+   "es": "¿Qué quisieras?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was möchtest du?"
+  },
+  {
+   "id": "b98bd8b7e0",
+   "es": "Con du: du möchtest. Ich möchte no lleva -e extra.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "möchtest"
+  },
+  {
+   "id": "b16e782af7",
+   "es": "Quisiera un panecillo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich möchte ein Brötchen."
+  },
+  {
+   "id": "6a063280df",
+   "es": "Anna pide algo en un café. Paul trabaja ahí.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u7-cafe"
+  },
+  {
+   "id": "9b5fd600d4",
+   "es": "¿Qué pide Anna para tomar?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u7-cafe"
+  },
+  {
+   "id": "016fcef49b",
+   "es": "Un café y un agua.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u7-cafe"
+  },
+  {
+   "id": "56e7217a4f",
+   "es": "Un té y un jugo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "443f9f7894",
+   "es": "Sólo un café.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8b78bd0b37",
+   "es": "Un café con leche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6665f7954e",
+   "es": "Anna dice «Einen Kaffee, bitte» y después «ich möchte auch ein Wasser».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u7-cafe"
+  },
+  {
+   "id": "9dce1ffa36",
+   "es": "¿Anna pide un panecillo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u7-cafe"
+  },
+  {
+   "id": "d7ae5cf7ea",
+   "es": "No, no quiere panecillo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u7-cafe"
+  },
+  {
+   "id": "e19e111c9f",
+   "es": "Sí, pide uno.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6481cac9a6",
+   "es": "Sí, pide dos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2fd698453d",
+   "es": "Paul le ofrece «ein Brötchen?» y Anna responde «Nein, danke».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u7-cafe"
+  },
+  {
+   "id": "e3229157c3",
+   "es": "Quisiera un jugo, por favor.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich möchte einen Saft, bitte."
+  },
+  {
+   "id": "cfb448653a",
+   "es": "¿Qué desea? (Pide un té, por favor.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was möchten Sie?"
+  },
+  {
+   "id": "8fb5cfa612",
+   "es": "Ich habe Hunger",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d83ebaeaa5",
+   "es": "Decir que tienes hambre o sed y hablar del desayuno.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1e013131c3",
+   "es": "Como en español, el hambre y la sed se «tienen»: ich habe Hunger, ich habe Durst (nunca con bin). Los dos son masculinos (der Hunger, der Durst), aunque «la sed» sea femenino. Para negar: ich habe keinen Hunger. Lecker es «rico, delicioso». Das Frühstück es el desayuno; zum Frühstück, «en el desayuno».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "04b12a471a",
+   "es": "¡Tengo hambre!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich habe Hunger!"
+  },
+  {
+   "id": "06a960f478",
+   "es": "En el desayuno como un panecillo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Zum Frühstück esse ich ein Brötchen."
+  },
+  {
+   "id": "0fc2fe7799",
+   "es": "Dices ich habe Hunger, ich habe Durst o ich habe keinen Hunger.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "31e1220823",
+   "es": "Hablas del desayuno con zum Frühstück y dices que algo es lecker.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2052cc9c2d",
+   "es": "¿Qué significa «der Durst»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0045cdfdaa",
+   "es": "¿Qué significa «lecker»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "01babbc50d",
+   "es": "No tengo hambre.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich habe keinen Hunger."
+  },
+  {
+   "id": "f8e7d6e8b7",
+   "es": "Un sustantivo se niega con kein. Hunger es masculino: ich habe keinen Hunger.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "keinen"
+  },
+  {
+   "id": "ca5100eee2",
+   "es": "Tengo sed.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich habe Durst."
+  },
+  {
+   "id": "25f523c9ed",
+   "es": "Como en español, la sed se tiene: ich habe Durst, no «ich bin Durst».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "habe"
+  },
+  {
+   "id": "dd2a1e1c0b",
+   "es": "Max cuenta en una red social qué desayuna.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u7-fruehstueck"
+  },
+  {
+   "id": "bdb8852572",
+   "es": "¿Qué come Max en el desayuno?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u7-fruehstueck"
+  },
+  {
+   "id": "b1cf020925",
+   "es": "Dos panecillos, un huevo y una manzana.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u7-fruehstueck"
+  },
+  {
+   "id": "9abb5f22d0",
+   "es": "Pan con queso.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "db1230527e",
+   "es": "Un panecillo y un huevo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0e88af65a4",
+   "es": "No come nada.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4dcab0e902",
+   "es": "Escribe «zwei Brötchen» y «auch ein Ei und einen Apfel».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u7-fruehstueck"
+  },
+  {
+   "id": "804f791c81",
+   "es": "¿Cómo toma Max el café?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u7-fruehstueck"
+  },
+  {
+   "id": "2bed2f6b29",
+   "es": "Sin leche.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u7-fruehstueck"
+  },
+  {
+   "id": "e42dbf8e0b",
+   "es": "Con leche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "85d97bd3e6",
+   "es": "Con jugo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "02ad3a6e41",
+   "es": "No toma café.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c88857809b",
+   "es": "Escribe «Ich trinke Kaffee ohne Milch»: ohne es «sin».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u7-fruehstueck"
+  },
+  {
+   "id": "3b480de370",
+   "es": "El desayuno está delicioso.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Das Frühstück ist lecker."
+  },
+  {
+   "id": "1f7e47d3aa",
+   "es": "¿Tienes hambre? (Responde que no, pero que tienes sed.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hast du Hunger?"
+  },
+  {
+   "id": "99ef028f46",
+   "es": "Die Rechnung, bitte!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "64d81e7af7",
+   "es": "Pedir la cuenta y pagar en un café.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3b4765473c",
+   "es": "Para terminar: die Rechnung, bitte! (la cuenta, por favor) o ich möchte zahlen (quisiera pagar). Te dirán cuánto es con das macht… Euro. En Alemania normalmente se paga en la mesa, a la persona que te atendió, y la propina se suma al pagar redondeando, no se deja sobre la mesa.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "afdcb2ec57",
+   "es": "Son ocho euros.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Das macht acht Euro."
+  },
+  {
+   "id": "0a2f96726c",
+   "es": "Pides la cuenta con die Rechnung, bitte o ich möchte zahlen.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6c76a0f800",
+   "es": "Entiendes el precio con das macht… Euro.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ebee7a82b6",
+   "es": "Jonas termina de desayunar en un café y pide la cuenta.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u7-rechnung"
+  },
+  {
+   "id": "b67cf9da96",
+   "es": "¿Cuánto paga Jonas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u7-rechnung"
+  },
+  {
+   "id": "056362b38c",
+   "es": "Doce euros.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u7-rechnung"
+  },
+  {
+   "id": "fe54b7b7a4",
+   "es": "Dos euros.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dece99d4b8",
+   "es": "Diez euros.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2cf8083127",
+   "es": "Veinte euros.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ed23b9559a",
+   "es": "La señora Weber dice «Das macht zwölf Euro».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u7-rechnung"
+  },
+  {
+   "id": "26fc5025c1",
+   "es": "¿Qué opina Jonas del desayuno?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u7-rechnung"
+  },
+  {
+   "id": "8c05eeac63",
+   "es": "Que está delicioso.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u7-rechnung"
+  },
+  {
+   "id": "529b5ef714",
+   "es": "Que es caro.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b16c7c3b1d",
+   "es": "Que es poco.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a296a2e2d7",
+   "es": "No dice nada.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9dfec294b9",
+   "es": "Jonas dice «Das Frühstück ist lecker!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u7-rechnung"
+  },
+  {
+   "id": "0d7bde265b",
+   "es": "¿Qué significa «die Rechnung»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cf12f3be1c",
+   "es": "¿Qué significa «zahlen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cfabf62dfc",
+   "es": "Quisiera la cuenta.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich möchte die Rechnung."
+  },
+  {
+   "id": "c2b8ddc89a",
+   "es": "¡El panecillo está delicioso!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Das Brötchen ist lecker!"
+  },
+  {
+   "id": "dce9095fb3",
+   "es": "La cuenta, por favor.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Die Rechnung, bitte."
+  },
+  {
+   "id": "e677d9de36",
+   "es": "Quisiera un café y un panecillo, por favor.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich möchte einen Kaffee und ein Brötchen, bitte."
+  }
+ ],
+ "stimuli": {
+  "de.stim.a1-u7-cafe": {
+   "setting": "Anna pide algo en un café. Paul trabaja ahí.",
+   "lines": [
+    "Paul: Guten Morgen! Was möchten Sie?",
+    "Anna: Einen Kaffee, bitte.",
+    "Paul: Und ein Brötchen?",
+    "Anna: Nein, danke. Aber ich möchte auch ein Wasser."
+   ]
+  },
+  "de.stim.a1-u7-fruehstueck": {
+   "setting": "Max cuenta en una red social qué desayuna.",
+   "lines": [
+    "Zum Frühstück esse ich zwei Brötchen.",
+    "Ich esse auch ein Ei und einen Apfel.",
+    "Ich trinke Kaffee ohne Milch.",
+    "Das Frühstück ist lecker!"
+   ]
+  },
+  "de.stim.a1-u7-rechnung": {
+   "setting": "Jonas termina de desayunar en un café y pide la cuenta.",
+   "lines": [
+    "Jonas: Die Rechnung, bitte!",
+    "Frau Weber: Zwei Kaffee und zwei Brötchen?",
+    "Jonas: Ja, und ein Wasser.",
+    "Frau Weber: Das macht zwölf Euro.",
+    "Jonas: Danke! Das Frühstück ist lecker!"
+   ]
+  }
+ }
+}

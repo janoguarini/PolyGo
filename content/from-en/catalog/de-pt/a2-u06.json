@@ -1,0 +1,1272 @@
+{
+ "unit": "a2-u06",
+ "level": "A2",
+ "titleTarget": "Hast du Lust?",
+ "strings": [
+  {
+   "id": "f1581f9d36",
+   "es": "Invitaciones y planes",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Hast du Lust?"
+  },
+  {
+   "id": "db2060ef3e",
+   "es": "Invitar y responder: hast du Lust?, natürlich, schade, vielleicht. Planes con werden y los separables einladen, abholen y mitbringen.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "bba32e5aaf",
+   "es": "Puedes invitar a alguien, aceptar o rechazar con cortesía, hablar de tus planes y organizar quién busca a quién y quién trae qué.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "03e66d0ddb",
+   "es": "Hast du Lust…? · werden · verbos separables",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "2c4893e7db",
+   "es": "Para invitar: Hast du Lust, ins Kino zu gehen? (¿tienes ganas de…?), con zu delante del infinitivo al final. El futuro se forma con werden + infinitivo al final: ich werde, du wirst, er wird, wir werden (Ich werde einen Kuchen kaufen). Para planes cercanos el alemán usa también el presente con una expresión de tiempo (Am Samstag feiere ich), igual que el español «el sábado festejo». Ojo: werden + número es cumplir años (Ich werde zwanzig). En los separables (einladen, abholen, mitbringen) el prefijo va al final: Ich lade Anna ein. Ich hole dich ab. Ich bringe einen Kuchen mit.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "40d923776a",
+   "es": "¿Tienes ganas de ir al cine?",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Hast du Lust, ins Kino zu gehen?"
+  },
+  {
+   "id": "df015bfdf8",
+   "es": "Voy a comprar un pastel.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Ich werde einen Kuchen kaufen."
+  },
+  {
+   "id": "de917fed4e",
+   "es": "Te paso a buscar a las ocho.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ich hole dich um acht Uhr ab."
+  },
+  {
+   "id": "8aba6e355b",
+   "es": "¿tienes ganas?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "hast du Lust?"
+  },
+  {
+   "id": "2dcaeafda1",
+   "es": "¿te apetece?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "hast du Lust?"
+  },
+  {
+   "id": "d388e1b65b",
+   "es": "¿quieres?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "hast du Lust?"
+  },
+  {
+   "id": "6f40d4b147",
+   "es": "la invitación",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "die Einladung"
+  },
+  {
+   "id": "268adbd57b",
+   "es": "¡Gracias por la invitación!",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Danke für die Einladung!"
+  },
+  {
+   "id": "770eae3bd2",
+   "es": "invitar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "einladen"
+  },
+  {
+   "id": "bb65e037c5",
+   "es": "Invito a Anna a mi fiesta.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich lade Anna zu meiner Party ein."
+  },
+  {
+   "id": "d9caa4db9c",
+   "es": "la celebración",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option",
+    "word.accepted"
+   ],
+   "target": "die Feier"
+  },
+  {
+   "id": "872a329a56",
+   "es": "el festejo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Feier"
+  },
+  {
+   "id": "9da32c2966",
+   "es": "La celebración es el sábado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Die Feier ist am Samstag."
+  },
+  {
+   "id": "8f633c5920",
+   "es": "celebrar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "feiern"
+  },
+  {
+   "id": "4492325697",
+   "es": "festejar",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "feiern"
+  },
+  {
+   "id": "109c080369",
+   "es": "Celebramos en el jardín.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Wir feiern im Garten."
+  },
+  {
+   "id": "9cd32f61ae",
+   "es": "el regalo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "das Geschenk"
+  },
+  {
+   "id": "cc24bc5c6e",
+   "es": "El regalo es para ti.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Das Geschenk ist für dich."
+  },
+  {
+   "id": "5c8c2fd972",
+   "es": "voy a (futuro)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ich werde"
+  },
+  {
+   "id": "6bfd3b8877",
+   "es": "vas a (futuro)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "du wirst"
+  },
+  {
+   "id": "adb69d22ac",
+   "es": "¿Qué vas a hacer el fin de semana?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Was wirst du am Wochenende machen?"
+  },
+  {
+   "id": "7689da0297",
+   "es": "tal vez",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "vielleicht"
+  },
+  {
+   "id": "bca1c5906f",
+   "es": "quizás",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "vielleicht"
+  },
+  {
+   "id": "39f3fe3fb1",
+   "es": "a lo mejor",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "vielleicht"
+  },
+  {
+   "id": "f1ad11362c",
+   "es": "Tal vez vengo el sábado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vielleicht komme ich am Samstag."
+  },
+  {
+   "id": "bdae5d555c",
+   "es": "claro",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "natürlich"
+  },
+  {
+   "id": "0cbb220710",
+   "es": "por supuesto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "natürlich"
+  },
+  {
+   "id": "57b8d5057b",
+   "es": "¡Sí, claro que voy!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ja, natürlich komme ich!"
+  },
+  {
+   "id": "7e0a2cdf66",
+   "es": "el tiempo (disponible)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "die Zeit"
+  },
+  {
+   "id": "f387657768",
+   "es": "El viernes no tengo tiempo.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Am Freitag habe ich keine Zeit."
+  },
+  {
+   "id": "405bc9f32a",
+   "es": "la cita",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Termin"
+  },
+  {
+   "id": "6d876a2754",
+   "es": "el turno",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Termin"
+  },
+  {
+   "id": "1d27ccbdc4",
+   "es": "Tengo una cita con el médico.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ich habe einen Termin beim Arzt."
+  },
+  {
+   "id": "6bba268e0b",
+   "es": "qué pena",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "schade"
+  },
+  {
+   "id": "38e32b6821",
+   "es": "qué lástima",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "schade"
+  },
+  {
+   "id": "183c300804",
+   "es": "¿No puedes venir? ¡Qué pena!",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Du kannst nicht kommen? Schade!"
+  },
+  {
+   "id": "fff76415c2",
+   "es": "ir a buscar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "abholen"
+  },
+  {
+   "id": "837c70d4fe",
+   "es": "pasar a buscar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "abholen"
+  },
+  {
+   "id": "4c3e9e4dab",
+   "es": "recoger",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "abholen"
+  },
+  {
+   "id": "aa4776f6d1",
+   "es": "traer",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "mitbringen"
+  },
+  {
+   "id": "eb755e0530",
+   "es": "llevar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "mitbringen"
+  },
+  {
+   "id": "45c2b6e565",
+   "es": "Traigo un pastel.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich bringe einen Kuchen mit."
+  },
+  {
+   "id": "827fe56769",
+   "es": "el pastel",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Kuchen"
+  },
+  {
+   "id": "0265b4219b",
+   "es": "la torta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Kuchen"
+  },
+  {
+   "id": "8245c679d4",
+   "es": "el bizcocho",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "der Kuchen"
+  },
+  {
+   "id": "f9688283ac",
+   "es": "¡El pastel está rico!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Der Kuchen ist lecker!"
+  },
+  {
+   "id": "33128d9a86",
+   "es": "Hast du Lust?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c2960e5038",
+   "es": "Invitar a alguien y aceptar una invitación.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8be36e935d",
+   "es": "Para invitar a un amigo: Hast du Lust…? (¿tienes ganas…?). Si sigue un verbo, va al final con zu: Hast du Lust zu kommen? Einladen (invitar) es separable: Ich lade Anna ein, con ein al final. Para aceptar: Ja, natürlich! (¡sí, claro!). Y para agradecer: Danke für die Einladung! Para festejar algo: feiern (Am Samstag feiere ich meinen Geburtstag) y la celebración es die Feier.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "35de102699",
+   "es": "El sábado festejo mi cumpleaños. ¿Tienes ganas de venir?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Am Samstag feiere ich meinen Geburtstag. Hast du Lust zu kommen?"
+  },
+  {
+   "id": "b5bb5fa0c7",
+   "es": "¡Sí, claro! ¡Gracias por la invitación!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ja, natürlich! Danke für die Einladung!"
+  },
+  {
+   "id": "2dde8bcb17",
+   "es": "Invitas con hast du Lust…? y einladen, con el prefijo ein al final.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a3a7589444",
+   "es": "Aceptas con ja, natürlich y agradeces la Einladung.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "eebad51511",
+   "es": "¿Qué significa «hast du Lust?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "01ed78487a",
+   "es": "¿tienes tiempo?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "72969a9872",
+   "es": "¿tienes hambre?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c9a48e5386",
+   "es": "¿Qué significa «natürlich»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b70e80dde8",
+   "es": "Invito a Anna y a Jonas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich lade Anna und Jonas ein."
+  },
+  {
+   "id": "be315b5566",
+   "es": "Einladen es separable: ich lade… ein, con ein al final.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "lade"
+  },
+  {
+   "id": "d46f9a3053",
+   "es": "Lena invita a su amigo Max a una fiesta.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u6-geburtstag"
+  },
+  {
+   "id": "f5203e09c1",
+   "es": "¿Qué celebra Lena el sábado?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u6-geburtstag"
+  },
+  {
+   "id": "a3c04affe7",
+   "es": "Su cumpleaños.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u6-geburtstag"
+  },
+  {
+   "id": "14ac6f6c85",
+   "es": "Su nuevo trabajo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c995831670",
+   "es": "Su boda.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f3effcd1b8",
+   "es": "Las vacaciones.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a2f43ddf80",
+   "es": "Lena dice «Am Samstag feiere ich meinen Geburtstag».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u6-geburtstag"
+  },
+  {
+   "id": "9d336a565e",
+   "es": "¿A qué hora es la celebración?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u6-geburtstag"
+  },
+  {
+   "id": "fa9366eeea",
+   "es": "A las ocho.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u6-geburtstag"
+  },
+  {
+   "id": "a224ac188d",
+   "es": "A las siete.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "00a7cd905f",
+   "es": "A las ocho y media.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0877efe14d",
+   "es": "Max pregunta «Wann ist die Feier?» y Lena responde «Um acht Uhr».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u6-geburtstag"
+  },
+  {
+   "id": "373ce4613b",
+   "es": "¿Tienes ganas de venir?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Hast du Lust zu kommen?"
+  },
+  {
+   "id": "7638436894",
+   "es": "El sábado festejo mi cumpleaños. ¿Tienes ganas de venir? (Acepta y agradece la invitación.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Am Samstag feiere ich meinen Geburtstag. Hast du Lust zu kommen?"
+  },
+  {
+   "id": "49615c1626",
+   "es": "Schade, ich habe keine Zeit",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7da0674cae",
+   "es": "Rechazar una invitación o dejarla en duda.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5be057bca7",
+   "es": "Para decir que no con cortesía: Schade! (¡qué pena!) y una razón: ich habe keine Zeit (no tengo tiempo), ich habe einen Termin (tengo una cita: con el médico, en el trabajo). Zeit no lleva artículo aquí: keine Zeit, como «no tengo tiempo». Si no sabes todavía: vielleicht (tal vez). En Alemania los planes se confirman con día y hora, y se respetan.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2d7167a5cc",
+   "es": "Qué pena, el viernes no tengo tiempo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Schade, am Freitag habe ich keine Zeit."
+  },
+  {
+   "id": "d5e4f6dd5b",
+   "es": "¿Tal vez el sábado?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Vielleicht am Samstag?"
+  },
+  {
+   "id": "9ac128d092",
+   "es": "Rechazas con schade y una razón: keine Zeit, einen Termin.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "dd7fdfa0fa",
+   "es": "Dejas un plan en duda con vielleicht.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7e474eecf7",
+   "es": "¿Qué significa «schade»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a96ce2576b",
+   "es": "¿Qué significa «der Termin»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a815c5bec7",
+   "es": "Tiempo libre para algo es Zeit: ich habe keine Zeit.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Zeit"
+  },
+  {
+   "id": "a254fb4bb0",
+   "es": "Jonas le propone un plan a su amiga Anna.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u6-kino"
+  },
+  {
+   "id": "a8a4ca4c44",
+   "es": "¿Por qué Anna no puede ir el viernes?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u6-kino"
+  },
+  {
+   "id": "296c8d7687",
+   "es": "Porque tiene una cita con el médico.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u6-kino"
+  },
+  {
+   "id": "51b5678d34",
+   "es": "Porque está enferma.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0b0798ca3e",
+   "es": "Porque tiene que trabajar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b072ed2ac9",
+   "es": "Anna dice «Ich habe einen Termin beim Arzt».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u6-kino"
+  },
+  {
+   "id": "434382e1e7",
+   "es": "¿Qué responde Anna sobre el sábado?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u6-kino"
+  },
+  {
+   "id": "0903e80d35",
+   "es": "Que tal vez, todavía no sabe.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u6-kino"
+  },
+  {
+   "id": "1ce4d4ebd7",
+   "es": "Que sí, claro.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3f4739b106",
+   "es": "Que no, tampoco puede.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "73f45d6464",
+   "es": "Que prefiere el domingo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fee28acd1b",
+   "es": "Anna responde «Vielleicht. Ich weiß es noch nicht».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u6-kino"
+  },
+  {
+   "id": "f00b29533d",
+   "es": "Qué pena, el sábado no tengo tiempo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Schade, am Samstag habe ich keine Zeit."
+  },
+  {
+   "id": "f909699f33",
+   "es": "¿Tienes ganas de ir al cine el viernes? (Responde que tal vez.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hast du Lust, am Freitag ins Kino zu gehen?"
+  },
+  {
+   "id": "e1b4359aed",
+   "es": "Ich werde…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "94478dcc7a",
+   "es": "Hablar de planes y del futuro con werden.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b04cefc0ee",
+   "es": "El futuro se forma con werden y el infinitivo al final de la oración: ich werde… kaufen, du wirst… kommen, er wird… feiern. Es como «voy a comprar», pero el infinitivo espera hasta el final: Ich werde ein Geschenk kaufen. Werden + edad es cumplir años: Am Samstag werde ich zwanzig.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "73ae4e42aa",
+   "es": "Voy a comprar un regalo.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ich werde ein Geschenk kaufen."
+  },
+  {
+   "id": "86d8acb2c4",
+   "es": "Hablas del futuro con werden y el infinitivo al final.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e40737a67f",
+   "es": "Conjugas ich werde, du wirst, er wird.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fb82b5296c",
+   "es": "¿Qué significa «das Geschenk»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9c76c66506",
+   "es": "¿Qué significa «du wirst»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a815dfdc9f",
+   "es": "tienes ganas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e5f37bd8b2",
+   "es": "Con ich: ich werde. Con du: du wirst. Con er o sie: er wird.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "werde"
+  },
+  {
+   "id": "393d10c961",
+   "es": "El sábado cumplo veinte años.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich werde am Samstag zwanzig"
+  },
+  {
+   "id": "9197521965",
+   "es": "voy a",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "ich werde"
+  },
+  {
+   "id": "4cd87cf21d",
+   "es": "vas a",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "du wirst"
+  },
+  {
+   "id": "9ba8d8eab5",
+   "es": "Voy a comprar un regalo para Anna.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich werde ein Geschenk für Anna kaufen."
+  },
+  {
+   "id": "8deefd7d6c",
+   "es": "¿Qué vas a hacer el fin de semana? (Responde que vas a festejar tu cumpleaños.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was wirst du am Wochenende machen?"
+  },
+  {
+   "id": "4af6682c20",
+   "es": "Abholen, mitbringen",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "349748c670",
+   "es": "Organizar quién busca a quién y quién trae qué.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "58972da123",
+   "es": "Abholen (ir a buscar a alguien) y mitbringen (traer, llevar algo a un lugar) son separables, como einladen: el prefijo va al final. Ich hole dich um acht Uhr ab. Ich bringe einen Kuchen mit. Con werden, el verbo queda entero al final: Ich werde einen Kuchen mitbringen. A una fiesta en Alemania se suele llevar algo: un Kuchen o algo para tomar.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4863581470",
+   "es": "Llevo un pastel.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ich bringe einen Kuchen mit."
+  },
+  {
+   "id": "b878987221",
+   "es": "Organizas un encuentro con abholen y mitbringen.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ad41ae12d8",
+   "es": "Pones el prefijo al final: ich hole… ab, ich bringe… mit.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a897e9602e",
+   "es": "¿Qué significa «abholen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ae8c634448",
+   "es": "¿Qué significa «der Kuchen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2cbbebd3f2",
+   "es": "Abholen es separable: ich hole… ab.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ab"
+  },
+  {
+   "id": "7880c35d40",
+   "es": "Mitbringen es separable: ich bringe… mit.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mit"
+  },
+  {
+   "id": "5585bc88fe",
+   "es": "Voy a buscar a Anna a la estación.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich hole Anna am Bahnhof ab"
+  },
+  {
+   "id": "1248a1cedf",
+   "es": "Voy a llevar un pastel.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich werde einen Kuchen mitbringen."
+  },
+  {
+   "id": "7cfa4bf0cb",
+   "es": "Con werden, el separable va entero al final: werde… mitbringen.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mitbringen"
+  },
+  {
+   "id": "91c35436a8",
+   "es": "Te paso a buscar a las siete.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich hole dich um sieben Uhr ab."
+  },
+  {
+   "id": "be3a90ef0b",
+   "es": "¿Qué traes? (Responde que llevas un pastel.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was bringst du mit?"
+  },
+  {
+   "id": "e79cecf53c",
+   "es": "Die Einladung",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "0673952d44",
+   "es": "Entender una invitación escrita y responderla.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5bfbe811b0",
+   "es": "Una invitación dice qué se celebra, cuándo, dónde y qué hay que llevar: Wir feiern um sieben Uhr im Garten. Bitte bringt Saft mit. Con ihr (ustedes, entre amigos) el imperativo es bringt… mit, y «los» o «a ustedes» es euch: Ich lade euch ein. Para responder: Danke für die Einladung! Ich komme gern. O: Schade, ich habe keine Zeit.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e27c0b4c90",
+   "es": "Los invito a mi celebración.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ich lade euch zu meiner Feier ein."
+  },
+  {
+   "id": "027d5c61c0",
+   "es": "¡Gracias por la invitación! Llevo un pastel.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Danke für die Einladung! Ich bringe einen Kuchen mit."
+  },
+  {
+   "id": "d1303870cc",
+   "es": "Entiendes una invitación: qué, cuándo, dónde y qué llevar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4793a5e03c",
+   "es": "Respondes aceptando o rechazando con cortesía.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "df4a5c0c1f",
+   "es": "Sophie invita a sus amigos a su cumpleaños.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u6-einladung"
+  },
+  {
+   "id": "a8ce626827",
+   "es": "¿Qué tienen que llevar los invitados?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u6-einladung"
+  },
+  {
+   "id": "d51d6de651",
+   "es": "Jugo o agua.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u6-einladung"
+  },
+  {
+   "id": "2b326dc28f",
+   "es": "Un regalo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e908adcfc2",
+   "es": "Un pastel.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "37bbfe6f3e",
+   "es": "Sophie escribe «Bitte bringt Saft oder Wasser mit. Keine Geschenke, bitte!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u6-einladung"
+  },
+  {
+   "id": "4803089052",
+   "es": "¿Dónde busca Sophie a sus amigos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u6-einladung"
+  },
+  {
+   "id": "a923f2df1d",
+   "es": "En la estación, a las seis y media.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u6-einladung"
+  },
+  {
+   "id": "2d7c7b641f",
+   "es": "En el jardín, a las siete.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9f7ef9f154",
+   "es": "En su casa, a las ocho.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "46b8b6ecf2",
+   "es": "En la parada, a las seis.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e34694a76b",
+   "es": "Escribe «Ich hole euch um halb sieben am Bahnhof ab». Halb sieben son las seis y media.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u6-einladung"
+  },
+  {
+   "id": "469602e8d2",
+   "es": "A ustedes (amigos) es euch: ich lade euch ein.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "euch"
+  },
+  {
+   "id": "327e59ef29",
+   "es": "¿Qué significa «mitbringen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "523508d3c1",
+   "es": "¿Vas a traer un pastel?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wirst du einen Kuchen mitbringen"
+  },
+  {
+   "id": "d244229306",
+   "es": "¿Qué significa «vielleicht»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c16a13caeb",
+   "es": "¿Tienes ganas de venir a mi celebración el sábado? (Rechaza: qué pena, tienes una cita.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hast du Lust, am Samstag zu meiner Feier zu kommen?"
+  }
+ ],
+ "stimuli": {
+  "de.stim.a2-u6-geburtstag": {
+   "setting": "Lena invita a su amigo Max a una fiesta.",
+   "lines": [
+    "Lena: Hallo, Max! Am Samstag feiere ich meinen Geburtstag. Hast du Lust zu kommen?",
+    "Max: Ja, natürlich! Wann ist die Feier?",
+    "Lena: Um acht Uhr, in meiner Wohnung. Ich lade auch Jonas und Anna ein.",
+    "Max: Super! Danke für die Einladung!"
+   ]
+  },
+  "de.stim.a2-u6-kino": {
+   "setting": "Jonas le propone un plan a su amiga Anna.",
+   "lines": [
+    "Jonas: Hast du Lust, am Freitag ins Kino zu gehen?",
+    "Anna: Schade, am Freitag habe ich keine Zeit. Ich habe einen Termin beim Arzt.",
+    "Jonas: Und am Samstag?",
+    "Anna: Vielleicht. Ich weiß es noch nicht."
+   ]
+  },
+  "de.stim.a2-u6-einladung": {
+   "setting": "Sophie invita a sus amigos a su cumpleaños.",
+   "lines": [
+    "Hallo zusammen!",
+    "Am Samstag werde ich zwanzig! Ich lade euch zu meiner Feier ein.",
+    "Wir feiern um sieben Uhr im Garten.",
+    "Bitte bringt Saft oder Wasser mit. Keine Geschenke, bitte!",
+    "Ich hole euch um halb sieben am Bahnhof ab.",
+    "Bis Samstag! Sophie"
+   ]
+  }
+ }
+}

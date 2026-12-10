@@ -1,0 +1,1428 @@
+{
+ "unit": "a1-u01",
+ "level": "A1",
+ "titleTarget": "Hallo!",
+ "strings": [
+  {
+   "id": "f09b2f0644",
+   "es": "Saludos y presentaciones",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Hallo!"
+  },
+  {
+   "id": "8fce72edd9",
+   "es": "Saludar y despedirse, du y Sie, wie geht’s?, ich heiße. Cómo suenan ß, ei, ie y w.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "42eae61cfd",
+   "es": "Puedes saludar y despedirte según la hora y la persona, preguntar cómo está alguien, presentarte y decir tu nombre.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "ce495abef7",
+   "es": "Du y Sie · ich heiße",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "e01d260175",
+   "es": "Con amigos, familia y niños se usa du (wie heißt du?, und dir?); con desconocidos, en un negocio o con una persona mayor, Sie, siempre con mayúscula (und Ihnen?), junto con Herr o Frau + apellido. Para presentarse: ich heiße + nombre. En alemán todos los sustantivos van con mayúscula: Morgen, Tag, Abend. La ß suena como una s (heiße), ei como «ai» y ie como una i larga (Wiedersehen).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "c3aced5f7d",
+   "es": "Buen día, señora Müller.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Guten Tag, Frau Müller."
+  },
+  {
+   "id": "120d8c2c89",
+   "es": "¡Hola! Me llamo Lukas.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Hallo! Ich heiße Lukas."
+  },
+  {
+   "id": "a5b0519f94",
+   "es": "¿Cómo estás? — Bien, gracias.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Wie geht's? — Gut, danke."
+  },
+  {
+   "id": "b221d9dbb0",
+   "es": "hola",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "hallo"
+  },
+  {
+   "id": "468e446362",
+   "es": "¡Hola, Anna!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hallo, Anna!"
+  },
+  {
+   "id": "5ab4d7f1fc",
+   "es": "buenos días",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "guten Morgen"
+  },
+  {
+   "id": "547d939556",
+   "es": "¡Buenos días, señora Müller!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Guten Morgen, Frau Müller!"
+  },
+  {
+   "id": "4940fdd007",
+   "es": "buen día",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "guten Tag"
+  },
+  {
+   "id": "0de6a7102e",
+   "es": "buenas tardes",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "guten Tag"
+  },
+  {
+   "id": "a2df09ef64",
+   "es": "Buen día, señor Schmidt.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Guten Tag, Herr Schmidt."
+  },
+  {
+   "id": "444931423f",
+   "es": "buenas noches (al llegar)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "guten Abend"
+  },
+  {
+   "id": "96efe7aaa9",
+   "es": "Buenas noches, señora Weber.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Guten Abend, Frau Weber."
+  },
+  {
+   "id": "266dd25dac",
+   "es": "chao",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "tschüss"
+  },
+  {
+   "id": "2274631b81",
+   "es": "chau",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tschüss"
+  },
+  {
+   "id": "03ae241b68",
+   "es": "adiós, informal",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tschüss"
+  },
+  {
+   "id": "6f7a3c5180",
+   "es": "¡Chao, Max!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tschüss, Max!"
+  },
+  {
+   "id": "b21b0777c6",
+   "es": "adiós",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "auf Wiedersehen"
+  },
+  {
+   "id": "6c60d59c50",
+   "es": "hasta luego",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "auf Wiedersehen"
+  },
+  {
+   "id": "b0f2ed7de7",
+   "es": "Adiós, señor Müller.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Auf Wiedersehen, Herr Müller."
+  },
+  {
+   "id": "c7079cc39a",
+   "es": "hasta pronto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "bis bald"
+  },
+  {
+   "id": "12fd25d505",
+   "es": "nos vemos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "bis bald"
+  },
+  {
+   "id": "deb0407063",
+   "es": "¡Chao, Anna! ¡Hasta pronto!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tschüss, Anna! Bis bald!"
+  },
+  {
+   "id": "3f8852329b",
+   "es": "gracias",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "danke"
+  },
+  {
+   "id": "68df1903c7",
+   "es": "Gracias, señora Weber.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Danke, Frau Weber."
+  },
+  {
+   "id": "87d73033cc",
+   "es": "por favor",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "bitte"
+  },
+  {
+   "id": "847c9e5d00",
+   "es": "de nada",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "bitte"
+  },
+  {
+   "id": "49ff923aa7",
+   "es": "¡Sí, por favor!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ja, bitte!"
+  },
+  {
+   "id": "4f87498b67",
+   "es": "sí",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ja"
+  },
+  {
+   "id": "fe336d8e2a",
+   "es": "¡Sí, gracias!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ja, danke!"
+  },
+  {
+   "id": "9390298f3f",
+   "es": "no",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "nein"
+  },
+  {
+   "id": "1b2d883c35",
+   "es": "No, gracias.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Nein, danke."
+  },
+  {
+   "id": "bbeffe60c3",
+   "es": "¿cómo estás?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "wie geht's?"
+  },
+  {
+   "id": "d72c07a48b",
+   "es": "¿qué tal?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "wie geht's?"
+  },
+  {
+   "id": "bb333a6d17",
+   "es": "¿cómo te va?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "wie geht's?"
+  },
+  {
+   "id": "87be6b8dd4",
+   "es": "¡Hola, Lena! ¿Cómo estás?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hallo, Lena! Wie geht's?"
+  },
+  {
+   "id": "48b3f8392f",
+   "es": "bien",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "gut"
+  },
+  {
+   "id": "897d500155",
+   "es": "Bien, gracias.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Gut, danke."
+  },
+  {
+   "id": "9ba8596b81",
+   "es": "¿y tú?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "und dir?"
+  },
+  {
+   "id": "6003e56069",
+   "es": "Bien, gracias. ¿Y tú?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Gut, danke. Und dir?"
+  },
+  {
+   "id": "cc820a1a49",
+   "es": "¿y usted?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "und Ihnen?"
+  },
+  {
+   "id": "94c2c64b6e",
+   "es": "Bien, gracias. ¿Y usted?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Gut, danke. Und Ihnen?"
+  },
+  {
+   "id": "cf64fa769b",
+   "es": "me llamo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ich heiße"
+  },
+  {
+   "id": "0fc32f4bb3",
+   "es": "Me llamo Anna.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ich heiße Anna."
+  },
+  {
+   "id": "90e09d730f",
+   "es": "¿cómo te llamas?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "wie heißt du?"
+  },
+  {
+   "id": "561a0d1d9c",
+   "es": "¡Hola! ¿Cómo te llamas?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hallo! Wie heißt du?"
+  },
+  {
+   "id": "4d17c35987",
+   "es": "mucho gusto",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "freut mich"
+  },
+  {
+   "id": "7ba55c25e9",
+   "es": "encantado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "freut mich"
+  },
+  {
+   "id": "5b308c2d7d",
+   "es": "encantada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "freut mich"
+  },
+  {
+   "id": "36cd8c43e5",
+   "es": "Me llamo Paul. — ¡Mucho gusto!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich heiße Paul. — Freut mich!"
+  },
+  {
+   "id": "ea6f982f15",
+   "es": "señor",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "Herr"
+  },
+  {
+   "id": "1788f20881",
+   "es": "¡Buen día, señor Müller!",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Guten Tag, Herr Müller!"
+  },
+  {
+   "id": "8c633bd2a6",
+   "es": "señora",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "Frau"
+  },
+  {
+   "id": "3a3a209248",
+   "es": "Gracias, señora Schmidt.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Danke, Frau Schmidt."
+  },
+  {
+   "id": "041c146def",
+   "es": "Hallo, guten Morgen, tschüss",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d30afd4711",
+   "es": "Saludar y despedirse según la hora y la persona.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "982883c946",
+   "es": "Guten Morgen se dice hasta media mañana; guten Tag, durante el día; guten Abend, desde la tarde-noche. Hallo es informal y tschüss, el chao de todos los días. Para despedirse con alguien que tratas de usted: auf Wiedersehen. Con un desconocido se agrega Herr o Frau + apellido. Morgen, Tag y Abend van con mayúscula: son sustantivos.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4e40fd4533",
+   "es": "¡Chao, Max! ¡Hasta pronto!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Tschüss, Max! Bis bald!"
+  },
+  {
+   "id": "d3eb8c57ed",
+   "es": "Saludas con guten Morgen, guten Tag, guten Abend o hallo según la hora y la persona.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0fc039aa85",
+   "es": "Te despides con tschüss, auf Wiedersehen o bis bald.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cb94aeab27",
+   "es": "¿Qué significa «hallo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "30ca93051b",
+   "es": "¿Qué significa «auf Wiedersehen»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fae62217be",
+   "es": "Une cada palabra con su significado",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c20f2db3aa",
+   "es": "Escucha y elige lo que oyes",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "68e1933344",
+   "es": "Completa la frase",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4736cb6c5c",
+   "es": "¡Hola, Max!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hallo, Max!"
+  },
+  {
+   "id": "1727aa3c9b",
+   "es": "Con un amigo se saluda con hallo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Hallo"
+  },
+  {
+   "id": "ace3c308dd",
+   "es": "Herr es señor y Frau, señora. Van delante del apellido.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Herr"
+  },
+  {
+   "id": "1fb53b057d",
+   "es": "¿Qué significa «guten Tag»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ce93a68805",
+   "es": "Traduce al alemán",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b97559d5e3",
+   "es": "Buenos días, señora Müller.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Guten Morgen, Frau Müller."
+  },
+  {
+   "id": "c22182a529",
+   "es": "Adiós, señor Schmidt.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Auf Wiedersehen, Herr Schmidt."
+  },
+  {
+   "id": "1f47515228",
+   "es": "Danke, bitte",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c414f3cb73",
+   "es": "Agradecer, pedir por favor y responder sí o no.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4e9b10b06b",
+   "es": "Danke es gracias. Bitte sirve para dos cosas: por favor (ja, bitte) y de nada, cuando alguien te agradece (danke! — bitte!). Ja es sí y nein, no. La j alemana suena como la y de «yo»: ja se dice «ya».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f5a606e716",
+   "es": "¡Gracias! — ¡De nada!",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Danke! — Bitte!"
+  },
+  {
+   "id": "17e152ff6e",
+   "es": "Agradeces con danke y respondes bitte.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "24dd2227f7",
+   "es": "Dices sí y no con ja y nein, y pides algo con bitte.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7ca9af6519",
+   "es": "¿Qué significa «danke»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cbeb184e9d",
+   "es": "¿Qué significa «bitte»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7ea3ce7b4f",
+   "es": "Bitte es por favor y también la respuesta a danke: de nada.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "bitte"
+  },
+  {
+   "id": "66d553180f",
+   "es": "A danke se responde bitte (de nada).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Bitte"
+  },
+  {
+   "id": "dd551ed120",
+   "es": "¿Qué significa «ja»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b17b73ff16",
+   "es": "Sí, gracias.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ja, danke."
+  },
+  {
+   "id": "65b71d8e1a",
+   "es": "Responde en alemán",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "24912e8689",
+   "es": "¡Muchas gracias! (Responde «de nada».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vielen Dank!"
+  },
+  {
+   "id": "bd23ea6cdb",
+   "es": "Wie geht's?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "10562fcbf9",
+   "es": "Preguntar y responder cómo está alguien.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4230fbfe99",
+   "es": "Wie geht's? (¿cómo estás?) es la pregunta de todos los días; se responde gut, danke. Para devolver la pregunta: und dir? a un amigo y und Ihnen? a alguien que tratas de Sie. Ihnen va con mayúscula, como Sie. Con Sie también se pregunta completo: wie geht es Ihnen?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0bb5a4ac4c",
+   "es": "¿Cómo estás? — Bien, gracias. ¿Y tú?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Wie geht's? — Gut, danke. Und dir?"
+  },
+  {
+   "id": "b133365dc8",
+   "es": "Preguntas wie geht's? y respondes gut, danke.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "934f264d3a",
+   "es": "Devuelves la pregunta con und dir? o und Ihnen?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "610f8a1945",
+   "es": "¿Qué significa «wie geht's?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "eec0a37984",
+   "es": "¿Qué significa «und Ihnen?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1a5139cf1b",
+   "es": "Und Ihnen? es para alguien que tratas de Sie; und dir?, para un amigo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "und Ihnen?"
+  },
+  {
+   "id": "bc1a517a81",
+   "es": "¡Hola, Lena! ¿Cómo estás? — Bien, gracias. ¿Y tú?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hallo, Lena! Wie geht's? — Gut, danke. Und dir?"
+  },
+  {
+   "id": "74cb5cbdfe",
+   "es": "Entre amigos (hallo) se pregunta und dir?",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dir"
+  },
+  {
+   "id": "acc8ed7aa6",
+   "es": "Buen día, señor Schmidt. Bien, gracias. ¿Y usted?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Guten Tag, Herr Schmidt. Gut, danke. Und Ihnen?"
+  },
+  {
+   "id": "40721771df",
+   "es": "Con Herr o Frau se usa Sie: und Ihnen?",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Ihnen"
+  },
+  {
+   "id": "94473c714f",
+   "es": "Escucha y responde",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5026efa79f",
+   "es": "Dos vecinos se encuentran en la panadería por la mañana.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u1-baeckerei"
+  },
+  {
+   "id": "67ad076c34",
+   "es": "Herr Schmidt",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.a1-u1-baeckerei"
+  },
+  {
+   "id": "0312aef134",
+   "es": "Frau Weber",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.a1-u1-baeckerei"
+  },
+  {
+   "id": "a0f510f0dd",
+   "es": "¿Cómo está el señor Schmidt?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u1-baeckerei"
+  },
+  {
+   "id": "39c60d358c",
+   "es": "Bien.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u1-baeckerei"
+  },
+  {
+   "id": "0f73e843fa",
+   "es": "Mal.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b26dec2cb0",
+   "es": "No lo dice.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dccd054a18",
+   "es": "Cansado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fe866d9e48",
+   "es": "El señor Schmidt responde «Gut, danke»: está bien.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u1-baeckerei"
+  },
+  {
+   "id": "593ee77318",
+   "es": "¿Cómo se tratan la señora Weber y el señor Schmidt?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u1-baeckerei"
+  },
+  {
+   "id": "91213ba0bd",
+   "es": "De usted (Sie): se dicen Herr y Frau.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u1-baeckerei"
+  },
+  {
+   "id": "e2ef091b8c",
+   "es": "De tú (du): son amigos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "758da1507a",
+   "es": "Ella usa du y él, Sie.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f8d8c4eaba",
+   "es": "No se saludan.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a85441307c",
+   "es": "Se saludan con «Herr Schmidt» y «Frau Weber» y se preguntan «Und Ihnen?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u1-baeckerei"
+  },
+  {
+   "id": "5796587111",
+   "es": "¡Hola! ¿Cómo estás? (Responde que estás bien y pregúntale a tu amigo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hallo! Wie geht's?"
+  },
+  {
+   "id": "f00104224a",
+   "es": "Ich heiße…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ceaa428d87",
+   "es": "Presentarse y preguntar el nombre.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b1a8789b7a",
+   "es": "Para decir tu nombre: ich heiße + nombre. Para preguntar a un amigo: wie heißt du? Al conocer a alguien se dice freut mich (mucho gusto). La ß suena como una s y ei, como «ai»: heiße se dice «jaise». Si no tienes ß en el teclado, puedes escribir ss: ich heisse.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8da98da9a0",
+   "es": "¿Cómo te llamas?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Wie heißt du?"
+  },
+  {
+   "id": "25f0b27c68",
+   "es": "Dices tu nombre con ich heiße.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c0ac6cab79",
+   "es": "Preguntas el nombre con wie heißt du? y respondes freut mich.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9cd328823b",
+   "es": "¿Qué significa «ich heiße»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bfd158c6cb",
+   "es": "¿Qué significa «freut mich»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a404d1a15d",
+   "es": "Me llamo Lukas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich heiße Lukas."
+  },
+  {
+   "id": "632299ab66",
+   "es": "Con ich: ich heiße. Con du: du heißt.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "heiße"
+  },
+  {
+   "id": "dc3bbf2a1a",
+   "es": "Me llamo Paul. — ¡Mucho gusto, Paul!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich heiße Paul. — Freut mich, Paul!"
+  },
+  {
+   "id": "ea74947052",
+   "es": "Ordena las palabras",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b3978a0144",
+   "es": "Dos jóvenes se conocen en una reunión de amigos.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u1-party"
+  },
+  {
+   "id": "92c138b844",
+   "es": "Lena",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.a1-u1-party"
+  },
+  {
+   "id": "9b67e15f27",
+   "es": "Jonas",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "de.stim.a1-u1-party"
+  },
+  {
+   "id": "55bd916262",
+   "es": "¿Cómo se llama el chico?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u1-party"
+  },
+  {
+   "id": "123c4f49f3",
+   "es": "Jonas.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u1-party"
+  },
+  {
+   "id": "6219f1c060",
+   "es": "Lena.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "70c879f050",
+   "es": "Paul.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d2fae107e7",
+   "es": "Él responde «Ich heiße Jonas».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u1-party"
+  },
+  {
+   "id": "1a3860231d",
+   "es": "¿Cómo se tratan Lena y Jonas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u1-party"
+  },
+  {
+   "id": "c3a755b285",
+   "es": "De tú (du), como amigos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u1-party"
+  },
+  {
+   "id": "959074110c",
+   "es": "De usted (Sie), porque no se conocen.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "89c9b4f244",
+   "es": "Lena usa Sie y Jonas, du.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6d1dc6cd3d",
+   "es": "Con Herr y Frau.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "86b7dd0d9c",
+   "es": "Se saludan con «Hallo» y Lena pregunta «Wie heißt du?» y «Und dir?»: es el registro informal.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u1-party"
+  },
+  {
+   "id": "78f1425456",
+   "es": "Me llamo Sophie.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ich heiße Sophie."
+  },
+  {
+   "id": "5743bc7ee7",
+   "es": "¿Cómo te llamas? (Responde que te llamas Ana.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Wie heißt du?"
+  },
+  {
+   "id": "f8c1dd9353",
+   "es": "Una conversación completa",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "33a4f95cb4",
+   "es": "Saludar, presentarse y despedirse en una conversación.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "bc66e22396",
+   "es": "Una conversación corta en alemán: saludo (guten Tag / hallo), pregunta (wie geht's?), presentación (ich heiße…) y despedida (tschüss, auf Wiedersehen, bis bald). Recuerda el registro: du con amigos, Sie con desconocidos. Y vielen Dank es muchas gracias.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f148d10d9c",
+   "es": "¡Buenas noches, señora Weber! ¿Qué tal?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Guten Abend, Frau Weber! Wie geht's?"
+  },
+  {
+   "id": "d515583f24",
+   "es": "¡Muchas gracias! ¡Hasta pronto!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Vielen Dank! Bis bald!"
+  },
+  {
+   "id": "9ed2682d78",
+   "es": "Armas una conversación corta del saludo a la despedida.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "31daa0dbbf",
+   "es": "Usas du o Sie según con quién hablas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9e4a27efbc",
+   "es": "Lee y responde",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "991c18f576",
+   "es": "Un mensaje de Sophie a su amigo Max.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a1-u1-nachricht"
+  },
+  {
+   "id": "4fb368b442",
+   "es": "¿Cómo se despide Sophie?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u1-nachricht"
+  },
+  {
+   "id": "d62023a638",
+   "es": "Con «hasta pronto».",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u1-nachricht"
+  },
+  {
+   "id": "59716e7d37",
+   "es": "Con «buenas noches».",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "32ee418841",
+   "es": "Con «adiós, señor».",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "35640e2ba8",
+   "es": "No se despide.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ace5d18e46",
+   "es": "El mensaje termina con «Bis bald!», hasta pronto.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u1-nachricht"
+  },
+  {
+   "id": "e6782c4d23",
+   "es": "¿Qué le dice Sophie a Max?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a1-u1-nachricht"
+  },
+  {
+   "id": "95a44a5692",
+   "es": "Le pregunta cómo está y le da las gracias.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a1-u1-nachricht"
+  },
+  {
+   "id": "2b60ed3cc5",
+   "es": "Le dice su nombre por primera vez.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ff6919790d",
+   "es": "Le pide algo por favor.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "aff821c1d0",
+   "es": "Le dice que está mal.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "57d2eb39d8",
+   "es": "Escribe «Wie geht's?» y «Vielen Dank!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a1-u1-nachricht"
+  },
+  {
+   "id": "ee1fe88fdc",
+   "es": "¡Buenos días, señora Müller! ¿Y usted?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Guten Morgen, Frau Müller! Und Ihnen?"
+  },
+  {
+   "id": "dbf29bb945",
+   "es": "Con Frau se usa Sie: und Ihnen?",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Ihnen"
+  },
+  {
+   "id": "33468a5ba7",
+   "es": "¿Qué significa «bis bald»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2bbac92cd2",
+   "es": "¿Qué significa «wie heißt du?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fb1a7370d7",
+   "es": "Me llamo Carlos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich heiße Carlos."
+  },
+  {
+   "id": "7bb5f003dd",
+   "es": "¿Qué significa «nein»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b073b5eb87",
+   "es": "Hola, me llamo Lukas. ¿Cómo te llamas?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Hallo, ich heiße Lukas. Wie heißt du?"
+  },
+  {
+   "id": "def8c0c894",
+   "es": "¡Muchas gracias, señora Weber! ¡Hasta pronto!",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Vielen Dank, Frau Weber! Bis bald!"
+  }
+ ],
+ "stimuli": {
+  "de.stim.a1-u1-baeckerei": {
+   "setting": "Dos vecinos se encuentran en la panadería por la mañana.",
+   "lines": [
+    "Herr Schmidt: Guten Morgen, Frau Weber!",
+    "Frau Weber: Guten Morgen, Herr Schmidt! Wie geht es Ihnen?",
+    "Herr Schmidt: Gut, danke. Und Ihnen?",
+    "Frau Weber: Gut, danke!"
+   ]
+  },
+  "de.stim.a1-u1-party": {
+   "setting": "Dos jóvenes se conocen en una reunión de amigos.",
+   "lines": [
+    "Lena: Hallo! Ich heiße Lena. Wie heißt du?",
+    "Jonas: Hallo, Lena! Ich heiße Jonas.",
+    "Lena: Freut mich, Jonas!",
+    "Jonas: Freut mich! Wie geht's?",
+    "Lena: Gut, danke. Und dir?"
+   ]
+  },
+  "de.stim.a1-u1-nachricht": {
+   "setting": "Un mensaje de Sophie a su amigo Max.",
+   "lines": [
+    "Hallo, Max!",
+    "Wie geht's?",
+    "Vielen Dank!",
+    "Bis bald!",
+    "Sophie"
+   ]
+  }
+ }
+}

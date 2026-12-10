@@ -1,0 +1,1396 @@
+{
+ "unit": "a2-u05",
+ "level": "A2",
+ "titleTarget": "Was ist passiert?",
+ "strings": [
+  {
+   "id": "a1711f29bb",
+   "es": "¿Qué pasó?",
+   "kinds": [
+    "unit.title",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Was ist passiert?"
+  },
+  {
+   "id": "554b33eecd",
+   "es": "Contar un hecho: was ist passiert?, verloren, gefunden, vergessen; weil y dass con el verbo al final; zuerst, danach, endlich.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "b724ce3688",
+   "es": "Puedes preguntar qué pasó y contar un hecho (una pérdida, un olvido, un accidente): qué pasó primero y después, por qué y cómo terminó.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "2c6dce5dbf",
+   "es": "Weil y dass: el verbo al final",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "da70f854b2",
+   "es": "Weil (porque) y dass (que) abren una oración subordinada y mandan el verbo conjugado al final, con una coma delante: Ich bin zu Hause, weil ich krank bin (literalmente «porque yo enfermo estoy»). En el Perfekt, el auxiliar va al final de todo: …, weil ich meinen Schlüssel vergessen habe. En español el orden no cambia; en alemán es la regla más visible de la subordinada. En cambio, después de zuerst, danach, dann o plötzlich el verbo va en segundo lugar: Danach habe ich… Passieren arma el Perfekt con sein: Was ist passiert?",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "22226225ca",
+   "es": "Me quedé en casa porque estaba enfermo.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Ich bin zu Hause geblieben, weil ich krank war."
+  },
+  {
+   "id": "33957e5c44",
+   "es": "Sé que perdiste tu billetera.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Ich weiß, dass du deine Geldbörse verloren hast."
+  },
+  {
+   "id": "ec794a9e96",
+   "es": "Primero tuve miedo. Después llamé a la policía.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Zuerst hatte ich Angst. Danach habe ich die Polizei gerufen."
+  },
+  {
+   "id": "e94c0074c1",
+   "es": "¿qué pasó?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "was ist passiert?"
+  },
+  {
+   "id": "80327250fb",
+   "es": "¿qué ha pasado?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "was ist passiert?"
+  },
+  {
+   "id": "328f293f8d",
+   "es": "¿qué sucedió?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "was ist passiert?"
+  },
+  {
+   "id": "fadc05f342",
+   "es": "¡Hola, Max! ¿Qué pasó?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hallo, Max! Was ist passiert?"
+  },
+  {
+   "id": "0ecb91a89d",
+   "es": "porque",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "weil"
+  },
+  {
+   "id": "cd7b208389",
+   "es": "Estoy en casa porque estoy enfermo.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ich bin zu Hause, weil ich krank bin."
+  },
+  {
+   "id": "80870ad521",
+   "es": "que (conjunción)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "dass"
+  },
+  {
+   "id": "c57b7501cd",
+   "es": "que",
+   "kinds": [
+    "word.accepted",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "dass"
+  },
+  {
+   "id": "f8890b92a0",
+   "es": "Sé que estás cansado.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ich weiß, dass du müde bist."
+  },
+  {
+   "id": "124c7e65b0",
+   "es": "de repente",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "plötzlich"
+  },
+  {
+   "id": "19b498cec0",
+   "es": "de pronto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "plötzlich"
+  },
+  {
+   "id": "8a02052516",
+   "es": "De repente, un perro corrió a la calle.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Plötzlich ist ein Hund auf die Straße gelaufen."
+  },
+  {
+   "id": "8ffbcf002e",
+   "es": "primero",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "zuerst"
+  },
+  {
+   "id": "fd7b7ce025",
+   "es": "Primero desayuné.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Zuerst habe ich gefrühstückt."
+  },
+  {
+   "id": "2b435132d6",
+   "es": "Después fui al trabajo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Danach bin ich zur Arbeit gegangen."
+  },
+  {
+   "id": "de0ff9ecc4",
+   "es": "por fin",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "endlich"
+  },
+  {
+   "id": "bc65fe9945",
+   "es": "finalmente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "endlich"
+  },
+  {
+   "id": "35a8c4a57d",
+   "es": "¡Por fin encontré mi llave!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Endlich habe ich meinen Schlüssel gefunden!"
+  },
+  {
+   "id": "e086cad878",
+   "es": "el accidente",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "der Unfall"
+  },
+  {
+   "id": "ae201013ff",
+   "es": "Tuve un accidente con la bicicleta.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Ich hatte einen Unfall mit dem Fahrrad."
+  },
+  {
+   "id": "a17bd36b4c",
+   "es": "perdido",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "verloren"
+  },
+  {
+   "id": "d79f85621f",
+   "es": "perdí",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "verloren"
+  },
+  {
+   "id": "23ae237186",
+   "es": "perder",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "verloren"
+  },
+  {
+   "id": "3d3ced6ef2",
+   "es": "Perdí mi billetera.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ich habe meine Geldbörse verloren."
+  },
+  {
+   "id": "9a11174c3d",
+   "es": "encontrado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "gefunden"
+  },
+  {
+   "id": "5756088664",
+   "es": "encontré",
+   "kinds": [
+    "word.accepted",
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "gefunden"
+  },
+  {
+   "id": "d44be5a4fa",
+   "es": "encontrar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "gefunden"
+  },
+  {
+   "id": "71ddc3d28f",
+   "es": "Una mujer encontró mi billetera.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eine Frau hat meine Geldbörse gefunden."
+  },
+  {
+   "id": "def7e9595b",
+   "es": "olvidado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "vergessen"
+  },
+  {
+   "id": "efe5e79f97",
+   "es": "olvidar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "vergessen"
+  },
+  {
+   "id": "5c1d4086a3",
+   "es": "olvidé",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "vergessen"
+  },
+  {
+   "id": "f27274696d",
+   "es": "Olvidé mi llave.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich habe meinen Schlüssel vergessen."
+  },
+  {
+   "id": "23446d4d4b",
+   "es": "la policía",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Polizei"
+  },
+  {
+   "id": "b4b4044804",
+   "es": "Fui a la policía.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich bin zur Polizei gegangen."
+  },
+  {
+   "id": "8a89c99e25",
+   "es": "la ayuda",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "die Hilfe"
+  },
+  {
+   "id": "9da9adbcb2",
+   "es": "¡socorro!",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Hilfe"
+  },
+  {
+   "id": "fa30e23fd3",
+   "es": "¡Ayuda! ¡Necesito ayuda!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hilfe! Ich brauche Hilfe!"
+  },
+  {
+   "id": "d57bd114ad",
+   "es": "lamentablemente",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "leider"
+  },
+  {
+   "id": "0ca588cda7",
+   "es": "por desgracia",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "leider"
+  },
+  {
+   "id": "ead6a776e2",
+   "es": "desafortunadamente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "leider"
+  },
+  {
+   "id": "ca562a89d2",
+   "es": "Lamentablemente, perdí el boleto.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Leider habe ich die Fahrkarte verloren."
+  },
+  {
+   "id": "36d3799b5e",
+   "es": "por suerte",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "zum Glück"
+  },
+  {
+   "id": "732f85d76e",
+   "es": "afortunadamente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "zum Glück"
+  },
+  {
+   "id": "5f35ee6dde",
+   "es": "menos mal",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "zum Glück"
+  },
+  {
+   "id": "2b36a52a24",
+   "es": "Por suerte no pasó mucho.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Zum Glück ist nicht viel passiert."
+  },
+  {
+   "id": "53c407af94",
+   "es": "la billetera",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "die Geldbörse"
+  },
+  {
+   "id": "2c6aa76cee",
+   "es": "el monedero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "die Geldbörse"
+  },
+  {
+   "id": "ca55c85386",
+   "es": "Mi billetera está en el bolso.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Meine Geldbörse ist in der Tasche."
+  },
+  {
+   "id": "1a0c81dcc5",
+   "es": "el miedo",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "die Angst"
+  },
+  {
+   "id": "8b1cfbed81",
+   "es": "Tuve miedo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ich hatte Angst."
+  },
+  {
+   "id": "7f42100ae5",
+   "es": "Was ist passiert?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "71af72e757",
+   "es": "Preguntar qué pasó y hablar de un accidente.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "277e825d9c",
+   "es": "Was ist passiert? es «¿qué pasó?». Passieren arma el Perfekt con sein, como los verbos de movimiento: ist passiert. Para un accidente: der Unfall (ich hatte einen Unfall, tuve un accidente). Si alguien necesita ayuda: Hilfe! Y para avisar a la policía: die Polizei. En Alemania el número de la policía es el 110.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6537dad406",
+   "es": "Tuve un accidente.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich hatte einen Unfall."
+  },
+  {
+   "id": "070ffaafac",
+   "es": "Preguntas qué pasó con was ist passiert?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4187120d5f",
+   "es": "Hablas de un accidente con der Unfall, die Polizei y die Hilfe.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9d0271add3",
+   "es": "¿Qué significa «was ist passiert?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f9ded106d3",
+   "es": "¿dónde estás?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b57b831d8f",
+   "es": "¿Qué significa «der Unfall»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c26cce342a",
+   "es": "Passieren arma el Perfekt con sein: was ist passiert?",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "passiert"
+  },
+  {
+   "id": "ee2bfef999",
+   "es": "¡Ayuda! ¡Necesito a la policía!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hilfe! Ich brauche die Polizei!"
+  },
+  {
+   "id": "9d9e6f7a2d",
+   "es": "Ayer tuve un accidente.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich hatte gestern einen Unfall"
+  },
+  {
+   "id": "bd3d7d1144",
+   "es": "Verloren, gefunden, vergessen",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "89d4aaad50",
+   "es": "Contar que perdiste, encontraste u olvidaste algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8b65d0b293",
+   "es": "Tres participios irregulares para contar problemas: verloren (de verlieren, perder), gefunden (de finden, encontrar) y vergessen (igual que el infinitivo: olvidar). Van con haben y al final de la oración: Ich habe meine Geldbörse verloren. Para comentar: leider (lamentablemente) y zum Glück (por suerte). Después de leider o zum Glück, el verbo va en segundo lugar: Zum Glück hat eine Frau…",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3606821a97",
+   "es": "Lamentablemente, perdí mi billetera.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Leider habe ich meine Geldbörse verloren."
+  },
+  {
+   "id": "061877245b",
+   "es": "Por suerte, una mujer encontró la billetera.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Zum Glück hat eine Frau die Geldbörse gefunden."
+  },
+  {
+   "id": "fb4c744bd4",
+   "es": "Cuentas qué perdiste, encontraste u olvidaste con verloren, gefunden y vergessen.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "109f7ffa21",
+   "es": "Comentas con leider o zum Glück y el verbo en segundo lugar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7e0f607a2e",
+   "es": "¿Qué significa «verloren»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "689d072dec",
+   "es": "¿Qué significa «zum Glück»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3abacba6af",
+   "es": "Zum Glück es por suerte; leider, lamentablemente.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zum Glück"
+  },
+  {
+   "id": "0b2c93d132",
+   "es": "Perder es verlieren; el participio es verloren y va al final.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "verloren"
+  },
+  {
+   "id": "45f7f94db0",
+   "es": "Lamentablemente, olvidé el boleto.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Leider habe ich die Fahrkarte vergessen."
+  },
+  {
+   "id": "81d2fe697b",
+   "es": "Olvidar el boleto es una mala noticia: leider.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Leider"
+  },
+  {
+   "id": "ae7338652c",
+   "es": "Anna se encuentra con su amigo Max, que está preocupado.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u5-geldboerse"
+  },
+  {
+   "id": "ae05723b6b",
+   "es": "¿Qué perdió Max?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u5-geldboerse"
+  },
+  {
+   "id": "07a95c81fd",
+   "es": "Su billetera.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u5-geldboerse"
+  },
+  {
+   "id": "0c2b1f578e",
+   "es": "Su llave.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6c07736f29",
+   "es": "Su celular.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ec76390a0e",
+   "es": "Su bolso.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2d9d021912",
+   "es": "Max dice «Ich habe meine Geldbörse verloren!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u5-geldboerse"
+  },
+  {
+   "id": "5f72915468",
+   "es": "¿Dónde estuvo Max hoy?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u5-geldboerse"
+  },
+  {
+   "id": "099676c656",
+   "es": "En el supermercado y después en el autobús.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u5-geldboerse"
+  },
+  {
+   "id": "33430b08b0",
+   "es": "En la estación y en el tren.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c15b785c1d",
+   "es": "En la oficina y en el carro.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5b0f501405",
+   "es": "En la panadería y en el parque.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2a9fa27517",
+   "es": "Max responde «Im Supermarkt und dann im Bus».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u5-geldboerse"
+  },
+  {
+   "id": "ea163add45",
+   "es": "Por suerte, encontré mi billetera.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Zum Glück habe ich meine Geldbörse gefunden."
+  },
+  {
+   "id": "7e8f77ddda",
+   "es": "¿Qué pasó? (Responde que olvidaste tu llave.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was ist passiert?"
+  },
+  {
+   "id": "102c647fc5",
+   "es": "Weil…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1c068128ee",
+   "es": "Dar la causa de algo con weil y contar un susto.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "cb03d29645",
+   "es": "Weil es «porque», pero cambia el orden: el verbo conjugado va al final de la oración, después de una coma. Ich bin zu Hause, weil ich krank bin. En el Perfekt, el auxiliar queda al final de todo: weil ich einen Unfall gehabt habe, o más corto con hatte: weil ich einen Unfall hatte. Plötzlich (de repente) es un adverbio: el verbo va en segundo lugar (Plötzlich ist ein Hund…). Tener miedo es Angst haben, sin artículo: ich hatte Angst.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3fc43e907a",
+   "es": "De repente tuve miedo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Plötzlich hatte ich Angst."
+  },
+  {
+   "id": "b0fc5bcefd",
+   "es": "Das la causa con weil y el verbo al final.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cdde191c7d",
+   "es": "Cuentas un susto con plötzlich y Angst haben.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4d6328c971",
+   "es": "¿Qué significa «weil»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "119ab67ef6",
+   "es": "¿Qué significa «plötzlich»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4f56373a29",
+   "es": "Con weil el verbo conjugado va al final: weil ich krank bin.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "bin"
+  },
+  {
+   "id": "326ed96e0a",
+   "es": "Tuve miedo porque el perro era grande.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ich hatte Angst, weil der Hund groß war."
+  },
+  {
+   "id": "1639f17e0b",
+   "es": "Tener miedo es Angst haben, sin artículo, como Hunger haben.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Angst"
+  },
+  {
+   "id": "897f164706",
+   "es": "Jonas le escribe a su compañera de trabajo Lena.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u5-unfall"
+  },
+  {
+   "id": "a57af7dfc4",
+   "es": "¿Por qué Jonas no está en la oficina?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u5-unfall"
+  },
+  {
+   "id": "93ccbd0db0",
+   "es": "Porque tuvo un accidente.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u5-unfall"
+  },
+  {
+   "id": "394079501c",
+   "es": "Porque perdió su billetera.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e80a80f0c4",
+   "es": "Porque está de vacaciones.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "756600a92e",
+   "es": "Porque olvidó su llave.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "20bb0a2df3",
+   "es": "Escribe «Ich bin heute nicht im Büro, weil ich einen Unfall hatte».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u5-unfall"
+  },
+  {
+   "id": "4838e5a371",
+   "es": "¿Qué pasó de repente?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u5-unfall"
+  },
+  {
+   "id": "14c24e8ed5",
+   "es": "Un perro corrió a la calle.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u5-unfall"
+  },
+  {
+   "id": "5d92c89054",
+   "es": "Un carro chocó la bicicleta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3e1c5c7cf2",
+   "es": "Empezó a llover.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "81a47e61c3",
+   "es": "Llegó la policía.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cbdfa702bd",
+   "es": "Escribe «Plötzlich ist ein Hund auf die Straße gelaufen» y después «Ich hatte Angst».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u5-unfall"
+  },
+  {
+   "id": "b22dd5dd67",
+   "es": "¿Por qué no estuviste en la oficina? (Responde: porque tuve un accidente.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Warum warst du nicht im Büro?"
+  },
+  {
+   "id": "1586586db5",
+   "es": "Ich weiß, dass…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c2beea12a3",
+   "es": "Contar lo que sabes o lo que dice alguien con dass.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "69caa3ff53",
+   "es": "Dass es «que» cuando une dos oraciones: Ich weiß, dass… (sé que…), Er sagt, dass… (dice que…). Como con weil, el verbo conjugado va al final y siempre hay coma: Ich weiß, dass er im Auto war. Ojo: dass (conjunción) se escribe con ss; das con una s es el artículo o «eso». Una exclamación muy común: Schön, dass du da bist! (¡Qué bueno que estés aquí!).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a28420bcb7",
+   "es": "Sé que estaba en el carro.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ich weiß, dass er im Auto war."
+  },
+  {
+   "id": "558aa672ae",
+   "es": "Dice que encontró la llave.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Er sagt, dass er den Schlüssel gefunden hat."
+  },
+  {
+   "id": "e79f3fabfb",
+   "es": "Unes dos oraciones con dass y el verbo al final.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "173e01cf41",
+   "es": "Distingues dass (que) de das (el artículo o «eso»).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e76514d008",
+   "es": "¿Qué significa «dass»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "68ce342c07",
+   "es": "La conjunción «que» es dass, con ss. Das es el artículo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dass"
+  },
+  {
+   "id": "81e5453326",
+   "es": "Con dass el auxiliar va al final: dass er … gefunden hat.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "hat"
+  },
+  {
+   "id": "e6d945cd50",
+   "es": "Encontró la billetera en el autobús.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Er hat die Geldbörse im Bus gefunden"
+  },
+  {
+   "id": "62dc0d6e58",
+   "es": "Paul busca su llave antes de salir; Sophie lo ayuda.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u5-schluessel"
+  },
+  {
+   "id": "b6cb5bff36",
+   "es": "Según Sophie, ¿dónde estaba la llave ayer?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u5-schluessel"
+  },
+  {
+   "id": "31c5653e74",
+   "es": "En el carro.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u5-schluessel"
+  },
+  {
+   "id": "f51c4ebf34",
+   "es": "En el bolso.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d4f0bfb1c8",
+   "es": "En la oficina.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5b93906573",
+   "es": "Sophie dice «Ich weiß, dass er gestern im Auto war».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u5-schluessel"
+  },
+  {
+   "id": "1a6bd90c5a",
+   "es": "¿Dónde encuentra Paul la llave?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u5-schluessel"
+  },
+  {
+   "id": "ab9c49f98b",
+   "es": "No la encuentra.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2fd67a33a3",
+   "es": "Paul pregunta «Und in der Küche?» y dice «Ja! Hier ist er!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u5-schluessel"
+  },
+  {
+   "id": "4dc9f8177a",
+   "es": "Él dice que tuvo un accidente.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Er sagt, dass er einen Unfall hatte."
+  },
+  {
+   "id": "4d4b6f3f02",
+   "es": "Zuerst, danach, endlich",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a87667ad68",
+   "es": "Contar un hecho en orden, del principio al final.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "299591f7a7",
+   "es": "Para ordenar un relato: zuerst (primero), danach o dann (después) y endlich (por fin, cuando algo esperado llega). Son adverbios: ocupan el primer lugar y el verbo va segundo, antes del sujeto: Zuerst habe ich…, Danach bin ich…, Endlich hat… En español decimos «después yo fui»; en alemán, «después fui yo»: Danach bin ich gegangen.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "163a85b711",
+   "es": "Primero olvidé mi llave.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Zuerst habe ich meinen Schlüssel vergessen."
+  },
+  {
+   "id": "36ba4b68e7",
+   "es": "Después fui a la policía.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Danach bin ich zur Polizei gegangen."
+  },
+  {
+   "id": "a50c54094d",
+   "es": "Ordenas un relato con zuerst, danach, dann y endlich.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9cf3939eb8",
+   "es": "Después de esos adverbios pones el verbo en segundo lugar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "eccb161e02",
+   "es": "Una publicación de Lukas en una red social.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "de.stim.a2-u5-tag"
+  },
+  {
+   "id": "050cca889e",
+   "es": "¿Qué le pasó primero a Lukas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u5-tag"
+  },
+  {
+   "id": "1db3d6f159",
+   "es": "Olvidó su llave.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u5-tag"
+  },
+  {
+   "id": "81cf518d1d",
+   "es": "Perdió su billetera.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "929cf86d71",
+   "es": "Tuvo un accidente.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e822f8825b",
+   "es": "Fue a la policía.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d222834d93",
+   "es": "Escribe «Zuerst habe ich meinen Schlüssel vergessen».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u5-tag"
+  },
+  {
+   "id": "ed2686e1cf",
+   "es": "¿Cómo termina la historia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "de.stim.a2-u5-tag"
+  },
+  {
+   "id": "d70113f414",
+   "es": "Una mujer encontró su billetera.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "de.stim.a2-u5-tag"
+  },
+  {
+   "id": "11f732b028",
+   "es": "La policía encontró su billetera.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c4b2fa5059",
+   "es": "No encuentra su billetera.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b70e417ec9",
+   "es": "Lukas encontró su llave en el tren.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "820cde062c",
+   "es": "Escribe «Am Abend ist eine Frau gekommen: Sie hat meine Geldbörse gefunden!» y «Endlich!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de.stim.a2-u5-tag"
+  },
+  {
+   "id": "d89256408e",
+   "es": "¿Qué significa «endlich»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b133729bd9",
+   "es": "Primero desayuné. Después fui al trabajo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Zuerst habe ich gefrühstückt. Danach bin ich zur Arbeit gegangen."
+  },
+  {
+   "id": "69665113e3",
+   "es": "Gehen arma el Perfekt con sein, y después de danach el verbo va en segundo lugar: Danach bin ich…",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "bin"
+  },
+  {
+   "id": "e03fee3947",
+   "es": "Primero tuve miedo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Zuerst hatte ich Angst"
+  },
+  {
+   "id": "a95000c0d1",
+   "es": "Primero perdí mi llave. Después fui a la policía.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Zuerst habe ich meinen Schlüssel verloren. Danach bin ich zur Polizei gegangen."
+  },
+  {
+   "id": "2f746e4ed5",
+   "es": "¿Qué pasó? (Cuenta que perdiste tu billetera y que, por suerte, una mujer la encontró.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Was ist passiert?"
+  }
+ ],
+ "stimuli": {
+  "de.stim.a2-u5-geldboerse": {
+   "setting": "Anna se encuentra con su amigo Max, que está preocupado.",
+   "lines": [
+    "Anna: Hallo, Max! Was ist passiert?",
+    "Max: Ich habe meine Geldbörse verloren! Meine Fahrkarte ist auch in der Geldbörse.",
+    "Anna: Oh nein! Wo warst du heute?",
+    "Max: Im Supermarkt und dann im Bus.",
+    "Anna: Komm, wir gehen zusammen zum Supermarkt."
+   ]
+  },
+  "de.stim.a2-u5-unfall": {
+   "setting": "Jonas le escribe a su compañera de trabajo Lena.",
+   "lines": [
+    "Hallo, Lena!",
+    "Ich bin heute nicht im Büro, weil ich einen Unfall hatte.",
+    "Ich bin mit dem Fahrrad zur Arbeit gefahren. Plötzlich ist ein Hund auf die Straße gelaufen.",
+    "Ich hatte Angst und bin vom Fahrrad gefallen.",
+    "Zum Glück ist nicht viel passiert. Ich bin zu Hause, weil ich ein bisschen müde bin.",
+    "Bis morgen! Jonas"
+   ]
+  },
+  "de.stim.a2-u5-schluessel": {
+   "setting": "Paul busca su llave antes de salir; Sophie lo ayuda.",
+   "lines": [
+    "Paul: Sophie, weißt du, wo mein Schlüssel ist?",
+    "Sophie: Nein. Aber ich weiß, dass er gestern im Auto war.",
+    "Paul: Im Auto ist er nicht. Und in der Küche? Ja! Hier ist er!",
+    "Sophie: Schön, dass du den Schlüssel gefunden hast!"
+   ]
+  },
+  "de.stim.a2-u5-tag": {
+   "setting": "Una publicación de Lukas en una red social.",
+   "lines": [
+    "Gestern war kein guter Tag.",
+    "Zuerst habe ich meinen Schlüssel vergessen.",
+    "Danach habe ich im Zug meine Geldbörse verloren.",
+    "Dann bin ich zur Polizei gegangen, aber die Polizei hatte die Geldbörse nicht.",
+    "Am Abend ist eine Frau gekommen: Sie hat meine Geldbörse gefunden!",
+    "Endlich! Zum Glück gibt es nette Leute."
+   ]
+  }
+ }
+}
